@@ -158,6 +158,14 @@ pub enum ResolvedExpressionKind<'id> {
         op: ResolvedAssignOp,
         value: Box<ResolvedExpression<'id>>,
     },
+    /// Macro call (e.g., `format!()`, `vec![]`, `println!()`)
+    MacroCall {
+        name: String,
+        /// For format-like macros: the format string
+        format_string: Option<String>,
+        /// The arguments to the macro
+        args: Vec<ResolvedExpression<'id>>,
+    },
 }
 
 /// Assignment operators for compound assignment expressions

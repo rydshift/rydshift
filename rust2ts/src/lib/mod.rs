@@ -28,5 +28,7 @@ pub mod user_management;
 pub mod complete_example;
 
 // Macro inlining test modules
+pub mod closure_types_test;
 pub mod simple_macro_test;
+pub mod slice_pattern_test;
 pub mod test_macros;

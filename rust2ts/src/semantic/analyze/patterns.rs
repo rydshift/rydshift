@@ -94,10 +94,55 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedPattern::Struct { struct_id, fields, has_rest }
             }
             syn::Pat::Slice(pat_slice) => {
-                let front: Vec<_> = pat_slice.elems.iter()
-                    .map(|p| self.analyze_pattern(p))
-                    .collect();
-                ResolvedPattern::Slice { front, middle: None, back: Vec::new() }
+                // Handle slice patterns like [first, rest @ ..], [first, .., last], [a, b, c]
+                let mut front = Vec::new();
+                let mut middle = None;
+                let mut back = Vec::new();
+                let mut seen_rest = false;
+
+                for elem in &pat_slice.elems {
+                    match elem {
+                        syn::Pat::Rest(_) => {
+                            // This is a `..` without binding
+                            seen_rest = true;
+                        }
+                        syn::Pat::Ident(pat_ident) if pat_ident.subpat.is_some() => {
+                            // This is `rest @ ..` pattern
+                            if let Some((_, subpat)) = &pat_ident.subpat {
+                                if matches!(**subpat, syn::Pat::Rest(_)) {
+                                    // Create a variable for the rest binding
+                                    let name = pat_ident.ident.to_string();
+                                    let info = SymbolInfo::Variable {
+                                        name: name.clone(),
+                                        ty: ResolvedType::Unknown,
+                                    };
+                                    let id = self.module.symbol_table.add(info);
+                                    let _ = self.current_scope.define(name, id);
+                                    middle = Some(id);
+                                    seen_rest = true;
+                                } else {
+                                    // Regular pattern with subpattern
+                                    let p = self.analyze_pattern(elem);
+                                    if seen_rest {
+                                        back.push(p);
+                                    } else {
+                                        front.push(p);
+                                    }
+                                }
+                            }
+                        }
+                        _ => {
+                            let p = self.analyze_pattern(elem);
+                            if seen_rest {
+                                back.push(p);
+                            } else {
+                                front.push(p);
+                            }
+                        }
+                    }
+                }
+
+                ResolvedPattern::Slice { front, middle, back }
             }
             syn::Pat::TupleStruct(pat_ts) => {
                 // Treat tuple structs like tuples for now
@@ -116,6 +161,39 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::Pat::Reference(pat_ref) => {
                 // Just analyze the inner pattern
                 self.analyze_pattern(&pat_ref.pat)
+            }
+            syn::Pat::Type(pat_type) => {
+                // This is a typed pattern like `x: i32` in closures
+                // First resolve the type
+                let resolved_type = self.resolve_type(&pat_type.ty);
+
+                // Then analyze the inner pattern, but update its type
+                match &*pat_type.pat {
+                    syn::Pat::Ident(pat_ident) => {
+                        let name = pat_ident.ident.to_string();
+                        let is_ref = pat_ident.by_ref.is_some();
+                        let is_mut = pat_ident.mutability.is_some();
+
+                        // Create a symbol with the explicit type
+                        let info = SymbolInfo::Variable {
+                            name: name.clone(),
+                            ty: resolved_type,
+                        };
+                        let id = self.module.symbol_table.add(info);
+                        let _ = self.current_scope.define(name.clone(), id);
+
+                        ResolvedPattern::Identifier {
+                            name,
+                            id,
+                            is_ref,
+                            is_mut,
+                        }
+                    }
+                    _ => {
+                        // For other patterns with types, just analyze the inner pattern
+                        self.analyze_pattern(&pat_type.pat)
+                    }
+                }
             }
             _ => ResolvedPattern::Wildcard,
         }

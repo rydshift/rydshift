@@ -8,9 +8,9 @@ use convert_case::{Case, Casing};
 use swc_common::{SyntaxContext, DUMMY_SP};
 use swc_ecma_ast::{
     ArrayLit, ArrowExpr, AssignExpr, AssignOp, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr,
-    CallExpr, Callee, CondExpr, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number,
-    ObjectLit, ParenExpr, Pat, PropOrSpread, ReturnStmt, Stmt, Str, UnaryExpr,
-    UnaryOp,
+    CallExpr, Callee, ComputedPropName, CondExpr, Expr, ExprOrSpread, Ident, IdentName, Lit,
+    MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, Pat, PropOrSpread, ReturnStmt, Stmt, Str,
+    UnaryExpr, UnaryOp,
 };
 
 use super::Codegen;
@@ -127,6 +127,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedExpressionKind::Assign { target, op, value } => {
                 self.compile_assign(target, op, value)
             }
+            ResolvedExpressionKind::MacroCall {
+                name,
+                format_string,
+                args,
+            } => self.compile_macro_call(name, format_string.as_deref(), args),
         }
     }
 
@@ -409,7 +414,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 }))),
             }),
 
-            "to_string" => receiver_expr, // Strings are already strings in TS
+            "to_string" | "into" | "from" => receiver_expr, // Type conversions are implicit in TS
 
             "clone" => Expr::Call(CallExpr {
                 span: DUMMY_SP,
@@ -701,7 +706,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
         arms: &[crate::semantic::ResolvedMatchArm<'id>],
     ) -> Expr {
         // Create an IIFE that implements the match as if-else chain
-        // (() => { const __match = expr; const { a, b } = __match; if (guard) return ...; ... })()
+        // (() => { const __match = expr; if (cond1) { bindings; return body1; } if (cond2) ... })()
 
         let scrutinee_expr = self.compile_expr(scrutinee);
 
@@ -727,64 +732,105 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }))),
         ];
 
-        // Process each arm - wrap each in an if(true) block for its own scope
+        // Process each arm
         for arm in arms {
-            // Build the statements for this arm
-            let mut arm_stmts: Vec<Stmt> = vec![];
+            // Generate pattern condition (for slice patterns, literals, etc.)
+            let pattern_condition = self.compile_pattern_condition(&arm.pattern, &temp_var);
+
+            // Build the statements for this arm's body block
+            let mut body_stmts: Vec<Stmt> = vec![];
 
             // Extract pattern bindings - destructure from __match
             if self.pattern_has_bindings(&arm.pattern) {
-                let pattern = self.compile_pattern(&arm.pattern);
-                arm_stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
-                    swc_ecma_ast::VarDecl {
-                        span: DUMMY_SP,
-                        kind: swc_ecma_ast::VarDeclKind::Const,
-                        declare: false,
-                        decls: vec![swc_ecma_ast::VarDeclarator {
+                // Handle slice patterns specially for [first, .., last]
+                if let crate::semantic::ResolvedPattern::Slice { front, middle: _, back } = &arm.pattern {
+                    if !back.is_empty() {
+                        // Generate individual bindings for [first, .., last] pattern
+                        self.compile_slice_pattern_bindings(&mut body_stmts, front, back, &temp_var);
+                    } else {
+                        // Normal destructuring for [first, ...rest]
+                        let pattern = self.compile_pattern(&arm.pattern);
+                        body_stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
+                            swc_ecma_ast::VarDecl {
+                                span: DUMMY_SP,
+                                kind: swc_ecma_ast::VarDeclKind::Const,
+                                declare: false,
+                                decls: vec![swc_ecma_ast::VarDeclarator {
+                                    span: DUMMY_SP,
+                                    name: pattern,
+                                    init: Some(Box::new(Expr::Ident(temp_var.clone()))),
+                                    definite: false,
+                                }],
+                                ctxt: SyntaxContext::empty(),
+                            },
+                        ))));
+                    }
+                } else {
+                    let pattern = self.compile_pattern(&arm.pattern);
+                    body_stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
+                        swc_ecma_ast::VarDecl {
                             span: DUMMY_SP,
-                            name: pattern,
-                            init: Some(Box::new(Expr::Ident(temp_var.clone()))),
-                            definite: false,
-                        }],
-                        ctxt: SyntaxContext::empty(),
-                    },
-                ))));
+                            kind: swc_ecma_ast::VarDeclKind::Const,
+                            declare: false,
+                            decls: vec![swc_ecma_ast::VarDeclarator {
+                                span: DUMMY_SP,
+                                name: pattern,
+                                init: Some(Box::new(Expr::Ident(temp_var.clone()))),
+                                definite: false,
+                            }],
+                            ctxt: SyntaxContext::empty(),
+                        },
+                    ))));
+                }
             }
 
             // Compile the body
             let body_expr = self.compile_expr(&arm.body);
 
-            // If there's a guard, wrap in an if statement with its own scope
-            if let Some(guard) = &arm.guard {
+            // Add guard check if present
+            let final_condition = if let Some(guard) = &arm.guard {
                 let guard_expr = self.compile_expr(guard);
-                arm_stmts.push(Stmt::If(swc_ecma_ast::IfStmt {
-                    span: DUMMY_SP,
-                    test: Box::new(guard_expr),
-                    cons: Box::new(Stmt::Return(ReturnStmt {
+                if let Some(pc) = pattern_condition {
+                    // pattern_condition && guard
+                    Some(Expr::Bin(BinExpr {
                         span: DUMMY_SP,
-                        arg: Some(Box::new(body_expr)),
+                        op: BinaryOp::LogicalAnd,
+                        left: Box::new(pc),
+                        right: Box::new(guard_expr),
+                    }))
+                } else {
+                    Some(guard_expr)
+                }
+            } else {
+                pattern_condition
+            };
+
+            // Add return statement
+            body_stmts.push(Stmt::Return(ReturnStmt {
+                span: DUMMY_SP,
+                arg: Some(Box::new(body_expr)),
+            }));
+
+            // Wrap in if statement if there's a condition
+            if let Some(condition) = final_condition {
+                stmts.push(Stmt::If(swc_ecma_ast::IfStmt {
+                    span: DUMMY_SP,
+                    test: Box::new(condition),
+                    cons: Box::new(Stmt::Block(BlockStmt {
+                        span: DUMMY_SP,
+                        stmts: body_stmts,
+                        ctxt: SyntaxContext::empty(),
                     })),
                     alt: None,
                 }));
-                // Wrap the arm statements in a block for its own scope
-                stmts.push(Stmt::Block(BlockStmt {
-                    span: DUMMY_SP,
-                    stmts: arm_stmts,
-                    ctxt: SyntaxContext::empty(),
-                }));
             } else {
-                // No guard - just return the body directly with destructuring
-                arm_stmts.push(Stmt::Return(ReturnStmt {
-                    span: DUMMY_SP,
-                    arg: Some(Box::new(body_expr)),
-                }));
-                // Add the final arm and stop processing
+                // No condition - this is a catch-all, add directly and break
                 stmts.push(Stmt::Block(BlockStmt {
                     span: DUMMY_SP,
-                    stmts: arm_stmts,
+                    stmts: body_stmts,
                     ctxt: SyntaxContext::empty(),
                 }));
-                break; // No need to process more arms after an unconditional return
+                break;
             }
         }
 
@@ -812,6 +858,244 @@ impl<'a, 'id> Codegen<'a, 'id> {
             type_args: None,
             ctxt: SyntaxContext::empty(),
         })
+    }
+
+    /// Generate a condition expression for a pattern match
+    /// Returns None for patterns that always match (wildcards, catch-all identifiers)
+    fn compile_pattern_condition(
+        &self,
+        pattern: &crate::semantic::ResolvedPattern<'id>,
+        scrutinee: &Ident,
+    ) -> Option<Expr> {
+        use crate::semantic::ResolvedPattern;
+        match pattern {
+            ResolvedPattern::Wildcard => None, // Always matches
+            ResolvedPattern::Identifier { .. } => None, // Always matches (binds to value)
+            ResolvedPattern::Literal(lit) => {
+                // Compare scrutinee === literal
+                let lit_expr = self.compile_literal(lit);
+                Some(Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::EqEqEq,
+                    left: Box::new(Expr::Ident(scrutinee.clone())),
+                    right: Box::new(lit_expr),
+                }))
+            }
+            ResolvedPattern::Slice { front, middle, back } => {
+                // Generate length condition for slice patterns
+                let front_len = front.len();
+                let back_len = back.len();
+                let min_len = front_len + back_len;
+
+                if middle.is_some() || (front_len > 0 && back_len > 0) {
+                    // [first, rest @ ..] or [first, .., last] - min length check
+                    Some(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::GtEq,
+                        left: Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(scrutinee.clone())),
+                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                        })),
+                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: min_len as f64,
+                            raw: None,
+                        }))),
+                    }))
+                } else if front_len > 0 {
+                    // [a, b, c] - exact length check
+                    Some(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::EqEqEq,
+                        left: Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(scrutinee.clone())),
+                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                        })),
+                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: front_len as f64,
+                            raw: None,
+                        }))),
+                    }))
+                } else {
+                    // [] - empty array check
+                    Some(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::EqEqEq,
+                        left: Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(scrutinee.clone())),
+                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                        })),
+                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: 0.0,
+                            raw: None,
+                        }))),
+                    }))
+                }
+            }
+            ResolvedPattern::Tuple(patterns) => {
+                // Tuple with specific length
+                let len = patterns.len();
+                Some(Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::EqEqEq,
+                    left: Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(scrutinee.clone())),
+                        prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                    })),
+                    right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                        span: DUMMY_SP,
+                        value: len as f64,
+                        raw: None,
+                    }))),
+                }))
+            }
+            ResolvedPattern::Or(patterns) => {
+                // Any of the patterns matches
+                let conditions: Vec<_> = patterns
+                    .iter()
+                    .filter_map(|p| self.compile_pattern_condition(p, scrutinee))
+                    .collect();
+                if conditions.is_empty() {
+                    None
+                } else {
+                    Some(conditions.into_iter().reduce(|acc, cond| {
+                        Expr::Bin(BinExpr {
+                            span: DUMMY_SP,
+                            op: BinaryOp::LogicalOr,
+                            left: Box::new(acc),
+                            right: Box::new(cond),
+                        })
+                    }).unwrap())
+                }
+            }
+            ResolvedPattern::Range { start, end, inclusive } => {
+                // scrutinee >= start && scrutinee <= end (or < for exclusive)
+                let start_expr = self.compile_expr(start);
+                let end_expr = self.compile_expr(end);
+                let end_op = if *inclusive {
+                    BinaryOp::LtEq
+                } else {
+                    BinaryOp::Lt
+                };
+                Some(Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::LogicalAnd,
+                    left: Box::new(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::GtEq,
+                        left: Box::new(Expr::Ident(scrutinee.clone())),
+                        right: Box::new(start_expr),
+                    })),
+                    right: Box::new(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: end_op,
+                        left: Box::new(Expr::Ident(scrutinee.clone())),
+                        right: Box::new(end_expr),
+                    })),
+                }))
+            }
+            _ => None, // Struct patterns and others - treat as always matching for now
+        }
+    }
+
+    /// Generate bindings for slice patterns like [first, .., last]
+    /// where we can't use normal destructuring
+    fn compile_slice_pattern_bindings(
+        &self,
+        stmts: &mut Vec<Stmt>,
+        front: &[crate::semantic::ResolvedPattern<'id>],
+        back: &[crate::semantic::ResolvedPattern<'id>],
+        scrutinee: &Ident,
+    ) {
+        // For [first, second, .., second_last, last]:
+        // const first = __match[0];
+        // const second = __match[1];
+        // const second_last = __match[__match.length - 2];
+        // const last = __match[__match.length - 1];
+
+        // Generate front element bindings
+        for (i, pattern) in front.iter().enumerate() {
+            if self.pattern_has_bindings(pattern) {
+                let name = self.compile_pattern(pattern);
+                let index_expr = Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(scrutinee.clone())),
+                    prop: MemberProp::Computed(ComputedPropName {
+                        span: DUMMY_SP,
+                        expr: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: i as f64,
+                            raw: None,
+                        }))),
+                    }),
+                });
+                stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
+                    swc_ecma_ast::VarDecl {
+                        span: DUMMY_SP,
+                        kind: swc_ecma_ast::VarDeclKind::Const,
+                        declare: false,
+                        decls: vec![swc_ecma_ast::VarDeclarator {
+                            span: DUMMY_SP,
+                            name,
+                            init: Some(Box::new(index_expr)),
+                            definite: false,
+                        }],
+                        ctxt: SyntaxContext::empty(),
+                    },
+                ))));
+            }
+        }
+
+        // Generate back element bindings (from the end)
+        let back_len = back.len();
+        for (i, pattern) in back.iter().enumerate() {
+            if self.pattern_has_bindings(pattern) {
+                let name = self.compile_pattern(pattern);
+                let offset = back_len - i;
+                // __match[__match.length - offset]
+                let index_expr = Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(scrutinee.clone())),
+                    prop: MemberProp::Computed(ComputedPropName {
+                        span: DUMMY_SP,
+                        expr: Box::new(Expr::Bin(BinExpr {
+                            span: DUMMY_SP,
+                            op: BinaryOp::Sub,
+                            left: Box::new(Expr::Member(MemberExpr {
+                                span: DUMMY_SP,
+                                obj: Box::new(Expr::Ident(scrutinee.clone())),
+                                prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                            })),
+                            right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                                span: DUMMY_SP,
+                                value: offset as f64,
+                                raw: None,
+                            }))),
+                        })),
+                    }),
+                });
+                stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
+                    swc_ecma_ast::VarDecl {
+                        span: DUMMY_SP,
+                        kind: swc_ecma_ast::VarDeclKind::Const,
+                        declare: false,
+                        decls: vec![swc_ecma_ast::VarDeclarator {
+                            span: DUMMY_SP,
+                            name,
+                            init: Some(Box::new(index_expr)),
+                            definite: false,
+                        }],
+                        ctxt: SyntaxContext::empty(),
+                    },
+                ))));
+            }
+        }
     }
 
     /// Check if a pattern has any variable bindings that need to be extracted
@@ -935,10 +1219,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
         params: &[crate::semantic::ResolvedPattern<'id>],
         body: &ResolvedExpression<'id>,
     ) -> Expr {
-        // Compile each parameter pattern into a Pat
+        use crate::codegen::types::TypeCompiler;
+
+        // Compile each parameter pattern into a Pat with type annotations
+        let type_compiler = TypeCompiler::new();
         let compiled_params: Vec<Pat> = params
             .iter()
-            .map(|p| self.compile_pattern(p))
+            .map(|p| self.compile_pattern_with_type(p, &type_compiler))
             .collect();
 
         Expr::Arrow(ArrowExpr {
@@ -951,6 +1238,67 @@ impl<'a, 'id> Codegen<'a, 'id> {
             return_type: None,
             ctxt: SyntaxContext::empty(),
         })
+    }
+
+    /// Compile a pattern with type annotation for closure parameters
+    fn compile_pattern_with_type(
+        &self,
+        pattern: &crate::semantic::ResolvedPattern<'id>,
+        type_compiler: &crate::codegen::types::TypeCompiler,
+    ) -> Pat {
+        use crate::semantic::{ResolvedPattern, ResolvedType, SymbolInfo};
+
+        match pattern {
+            ResolvedPattern::Identifier { name, id, .. } => {
+                // Look up the type from the symbol table
+                let type_ann = if let Some(SymbolInfo::Variable { ty, .. }) =
+                    self.module.symbol_table.get(*id)
+                {
+                    // Only add type annotation if we have a concrete type (not Unknown)
+                    if !matches!(ty, ResolvedType::Unknown) {
+                        let ts_type = type_compiler.compile(ty);
+                        Some(Box::new(swc_ecma_ast::TsTypeAnn {
+                            span: DUMMY_SP,
+                            type_ann: Box::new(ts_type),
+                        }))
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                };
+
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(
+                        name.to_case(Case::Camel).into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ),
+                    type_ann,
+                })
+            }
+            ResolvedPattern::Tuple(patterns) => {
+                let elems: Vec<Option<Pat>> = patterns
+                    .iter()
+                    .map(|p| Some(self.compile_pattern_with_type(p, type_compiler)))
+                    .collect();
+                Pat::Array(swc_ecma_ast::ArrayPat {
+                    span: DUMMY_SP,
+                    elems,
+                    optional: false,
+                    type_ann: None,
+                })
+            }
+            ResolvedPattern::Wildcard => {
+                let unique_name = self.unique_wildcard();
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                })
+            }
+            // For other patterns, fall back to regular pattern compilation
+            _ => self.compile_pattern(pattern),
+        }
     }
 
     fn compile_loop_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {
@@ -1097,6 +1445,491 @@ impl<'a, 'id> Codegen<'a, 'id> {
             DUMMY_SP,
             SyntaxContext::empty(),
         ))
+    }
+
+    fn compile_macro_call(
+        &self,
+        name: &str,
+        format_string: Option<&str>,
+        args: &[ResolvedExpression<'id>],
+    ) -> Expr {
+        match name {
+            // format!("template {}", arg) -> template literal or string concat
+            "format" => self.compile_format_macro(format_string, args),
+
+            // vec![a, b, c] -> [a, b, c]
+            "vec" => {
+                let elems: Vec<Option<ExprOrSpread>> = args
+                    .iter()
+                    .map(|e| {
+                        Some(ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(self.compile_expr(e)),
+                        })
+                    })
+                    .collect();
+                Expr::Array(ArrayLit {
+                    span: DUMMY_SP,
+                    elems,
+                })
+            }
+
+            // println!("template {}", arg) -> console.log(template)
+            "println" | "print" => {
+                let log_arg = if let Some(fmt) = format_string {
+                    self.compile_format_string(fmt, args)
+                } else if let Some(first) = args.first() {
+                    self.compile_expr(first)
+                } else {
+                    Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "".into(),
+                        raw: None,
+                    }))
+                };
+                self.console_call("log", log_arg)
+            }
+
+            // eprintln!("template {}", arg) -> console.error(template)
+            "eprintln" | "eprint" => {
+                let log_arg = if let Some(fmt) = format_string {
+                    self.compile_format_string(fmt, args)
+                } else if let Some(first) = args.first() {
+                    self.compile_expr(first)
+                } else {
+                    Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "".into(),
+                        raw: None,
+                    }))
+                };
+                self.console_call("error", log_arg)
+            }
+
+            // panic!("message") -> throw new Error("message")
+            "panic" => {
+                let msg = if let Some(fmt) = format_string {
+                    self.compile_format_string(fmt, args)
+                } else {
+                    Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "panic!".into(),
+                        raw: None,
+                    }))
+                };
+                self.throw_error(msg)
+            }
+
+            // unreachable!() -> throw new Error("unreachable")
+            "unreachable" => {
+                let msg = if let Some(fmt) = format_string {
+                    self.compile_format_string(fmt, args)
+                } else {
+                    Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "unreachable code reached".into(),
+                        raw: None,
+                    }))
+                };
+                self.throw_error(msg)
+            }
+
+            // todo!() -> throw new Error("not yet implemented")
+            "todo" => {
+                let msg = if let Some(fmt) = format_string {
+                    self.compile_format_string(fmt, args)
+                } else {
+                    Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "not yet implemented".into(),
+                        raw: None,
+                    }))
+                };
+                self.throw_error(msg)
+            }
+
+            // unimplemented!() -> throw new Error("not implemented")
+            "unimplemented" => {
+                let msg = if let Some(fmt) = format_string {
+                    self.compile_format_string(fmt, args)
+                } else {
+                    Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "not implemented".into(),
+                        raw: None,
+                    }))
+                };
+                self.throw_error(msg)
+            }
+
+            // assert!(condition) -> if (!condition) throw new Error("assertion failed")
+            // assert!(condition, "message") -> if (!condition) throw new Error("message")
+            "assert" | "debug_assert" => {
+                if let Some(first) = args.first() {
+                    let condition = self.compile_expr(first);
+                    let msg = if let Some(fmt) = format_string {
+                        // format string is the second argument
+                        self.compile_format_string(fmt, &args[1..])
+                    } else {
+                        Expr::Lit(Lit::Str(Str {
+                            span: DUMMY_SP,
+                            value: "assertion failed".into(),
+                            raw: None,
+                        }))
+                    };
+                    self.compile_assert(condition, msg)
+                } else {
+                    self.undefined_expr()
+                }
+            }
+
+            // assert_eq!(a, b) -> if (a !== b) throw new Error("assertion failed: a != b")
+            "assert_eq" | "debug_assert_eq" => {
+                if args.len() >= 2 {
+                    let left = self.compile_expr(&args[0]);
+                    let right = self.compile_expr(&args[1]);
+                    let condition = Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::EqEqEq,
+                        left: Box::new(left),
+                        right: Box::new(right),
+                    });
+                    let msg = Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "assertion failed: values are not equal".into(),
+                        raw: None,
+                    }));
+                    self.compile_assert(condition, msg)
+                } else {
+                    self.undefined_expr()
+                }
+            }
+
+            // assert_ne!(a, b) -> if (a === b) throw new Error("assertion failed: a == b")
+            "assert_ne" | "debug_assert_ne" => {
+                if args.len() >= 2 {
+                    let left = self.compile_expr(&args[0]);
+                    let right = self.compile_expr(&args[1]);
+                    let condition = Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::NotEqEq,
+                        left: Box::new(left),
+                        right: Box::new(right),
+                    });
+                    let msg = Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "assertion failed: values are equal".into(),
+                        raw: None,
+                    }));
+                    self.compile_assert(condition, msg)
+                } else {
+                    self.undefined_expr()
+                }
+            }
+
+            // dbg!(expr) -> (console.log(expr), expr)[1] or just expr with side-effect
+            "dbg" => {
+                if let Some(first) = args.first() {
+                    let expr = self.compile_expr(first);
+                    // Create: (console.log("expr =", expr), expr)
+                    // We'll just return the expression and log it
+                    let log_call = Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(Ident::new(
+                                "console".into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ))),
+                            prop: MemberProp::Ident(IdentName::new("log".into(), DUMMY_SP)),
+                        }))),
+                        args: vec![ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(expr.clone()),
+                        }],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    });
+                    // Use comma expression to log and return: (console.log(x), x)
+                    Expr::Paren(ParenExpr {
+                        span: DUMMY_SP,
+                        expr: Box::new(Expr::Seq(swc_ecma_ast::SeqExpr {
+                            span: DUMMY_SP,
+                            exprs: vec![Box::new(log_call), Box::new(expr)],
+                        })),
+                    })
+                } else {
+                    self.undefined_expr()
+                }
+            }
+
+            // Unknown macro - return undefined
+            _ => self.undefined_expr(),
+        }
+    }
+
+    /// Compile format!() macro to a template literal
+    fn compile_format_macro(
+        &self,
+        format_string: Option<&str>,
+        args: &[ResolvedExpression<'id>],
+    ) -> Expr {
+        if let Some(fmt) = format_string {
+            self.compile_format_string(fmt, args)
+        } else {
+            // No format string - just concatenate args
+            if args.is_empty() {
+                Expr::Lit(Lit::Str(Str {
+                    span: DUMMY_SP,
+                    value: "".into(),
+                    raw: None,
+                }))
+            } else if args.len() == 1 {
+                self.compile_expr(&args[0])
+            } else {
+                // Join with empty string
+                let compiled_args: Vec<Expr> = args.iter().map(|a| self.compile_expr(a)).collect();
+                compiled_args.into_iter().reduce(|acc, arg| {
+                    Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::Add,
+                        left: Box::new(acc),
+                        right: Box::new(arg),
+                    })
+                }).unwrap_or_else(|| self.undefined_expr())
+            }
+        }
+    }
+
+    /// Compile a format string with arguments to a template literal
+    fn compile_format_string(&self, fmt: &str, args: &[ResolvedExpression<'id>]) -> Expr {
+        // Parse format string and build template literal
+        // Format: "text {} more {} end" with args [a, b]
+        // Result: `text ${a} more ${b} end`
+
+        let mut quasis = Vec::new();
+        let mut exprs = Vec::new();
+        let mut current_text = String::new();
+        let mut chars = fmt.chars().peekable();
+        let mut arg_idx = 0;
+
+        while let Some(c) = chars.next() {
+            if c == '{' {
+                if chars.peek() == Some(&'{') {
+                    // Escaped {{ -> {
+                    chars.next();
+                    current_text.push('{');
+                } else {
+                    // Start of placeholder
+                    // Read until }
+                    let mut placeholder = String::new();
+                    while let Some(pc) = chars.next() {
+                        if pc == '}' {
+                            break;
+                        }
+                        placeholder.push(pc);
+                    }
+
+                    // Add the text before this placeholder
+                    quasis.push(swc_ecma_ast::TplElement {
+                        span: DUMMY_SP,
+                        tail: false,
+                        cooked: Some(current_text.clone().into()),
+                        raw: current_text.clone().into(),
+                    });
+                    current_text.clear();
+
+                    // Add the expression
+                    // Check if placeholder has a name (e.g., {name} or {0})
+                    let expr = if placeholder.is_empty() || placeholder.starts_with(':') {
+                        // Positional: {} or {:?}
+                        if arg_idx < args.len() {
+                            let e = self.compile_expr(&args[arg_idx]);
+                            arg_idx += 1;
+                            e
+                        } else {
+                            self.undefined_expr()
+                        }
+                    } else if let Ok(idx) = placeholder.parse::<usize>() {
+                        // Numbered: {0}, {1}
+                        if idx < args.len() {
+                            self.compile_expr(&args[idx])
+                        } else {
+                            self.undefined_expr()
+                        }
+                    } else {
+                        // Named placeholder - just use as variable name
+                        Expr::Ident(Ident::new(
+                            placeholder.to_case(Case::Camel).into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ))
+                    };
+                    exprs.push(Box::new(expr));
+                }
+            } else if c == '}' {
+                if chars.peek() == Some(&'}') {
+                    // Escaped }} -> }
+                    chars.next();
+                    current_text.push('}');
+                } else {
+                    current_text.push(c);
+                }
+            } else {
+                current_text.push(c);
+            }
+        }
+
+        // Add final text
+        quasis.push(swc_ecma_ast::TplElement {
+            span: DUMMY_SP,
+            tail: true,
+            cooked: Some(current_text.clone().into()),
+            raw: current_text.into(),
+        });
+
+        // If no expressions, just return a string literal
+        if exprs.is_empty() {
+            let text = quasis.first().map(|q| q.raw.to_string()).unwrap_or_default();
+            return Expr::Lit(Lit::Str(Str {
+                span: DUMMY_SP,
+                value: text.into(),
+                raw: None,
+            }));
+        }
+
+        Expr::Tpl(swc_ecma_ast::Tpl {
+            span: DUMMY_SP,
+            exprs,
+            quasis,
+        })
+    }
+
+    /// Create a console.xxx(arg) call
+    fn console_call(&self, method: &str, arg: Expr) -> Expr {
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(Expr::Ident(Ident::new(
+                    "console".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                prop: MemberProp::Ident(IdentName::new(method.into(), DUMMY_SP)),
+            }))),
+            args: vec![ExprOrSpread {
+                spread: None,
+                expr: Box::new(arg),
+            }],
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
+    }
+
+    /// Create a throw new Error(msg) expression
+    /// Note: In expression context, we wrap in an IIFE
+    fn throw_error(&self, msg: Expr) -> Expr {
+        // (() => { throw new Error(msg); })()
+        let throw_stmt = Stmt::Throw(swc_ecma_ast::ThrowStmt {
+            span: DUMMY_SP,
+            arg: Box::new(Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "Error".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(msg),
+                }]),
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            })),
+        });
+
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
+                span: DUMMY_SP,
+                expr: Box::new(Expr::Arrow(ArrowExpr {
+                    span: DUMMY_SP,
+                    params: vec![],
+                    body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
+                        span: DUMMY_SP,
+                        stmts: vec![throw_stmt],
+                        ctxt: SyntaxContext::empty(),
+                    })),
+                    is_async: false,
+                    is_generator: false,
+                    type_params: None,
+                    return_type: None,
+                    ctxt: SyntaxContext::empty(),
+                })),
+            }))),
+            args: vec![],
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
+    }
+
+    /// Compile assert: if (!condition) throw new Error(msg)
+    fn compile_assert(&self, condition: Expr, msg: Expr) -> Expr {
+        // (() => { if (!condition) throw new Error(msg); })()
+        let throw_stmt = Stmt::Throw(swc_ecma_ast::ThrowStmt {
+            span: DUMMY_SP,
+            arg: Box::new(Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "Error".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(msg),
+                }]),
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            })),
+        });
+
+        let if_stmt = Stmt::If(swc_ecma_ast::IfStmt {
+            span: DUMMY_SP,
+            test: Box::new(Expr::Unary(UnaryExpr {
+                span: DUMMY_SP,
+                op: UnaryOp::Bang,
+                arg: Box::new(condition),
+            })),
+            cons: Box::new(throw_stmt),
+            alt: None,
+        });
+
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
+                span: DUMMY_SP,
+                expr: Box::new(Expr::Arrow(ArrowExpr {
+                    span: DUMMY_SP,
+                    params: vec![],
+                    body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
+                        span: DUMMY_SP,
+                        stmts: vec![if_stmt],
+                        ctxt: SyntaxContext::empty(),
+                    })),
+                    is_async: false,
+                    is_generator: false,
+                    type_params: None,
+                    return_type: None,
+                    ctxt: SyntaxContext::empty(),
+                })),
+            }))),
+            args: vec![],
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
     }
 }
 

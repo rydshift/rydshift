@@ -153,10 +153,74 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     type_ann: None,
                 })
             }
+            crate::semantic::ResolvedPattern::Slice { front, middle, back } => {
+                // Compile slice pattern to array destructuring
+                // [first, rest @ ..] -> [first, ...rest]
+                // [first, .., last] -> [first, ..._, last] (we'll use a different approach)
+                // [a, b, c] -> [a, b, c]
+
+                let mut elems: Vec<Option<Pat>> = front
+                    .iter()
+                    .map(|p| Some(self.compile_pattern(p)))
+                    .collect();
+
+                // If there's a middle binding (rest @ ..)
+                if let Some(rest_id) = middle {
+                    // Get the name for the rest binding
+                    let rest_name = if let Some(info) = self.module.symbol_table.get(*rest_id) {
+                        match info {
+                            crate::semantic::SymbolInfo::Variable { name, .. } => name.to_case(Case::Camel),
+                            _ => "rest".to_string(),
+                        }
+                    } else {
+                        "rest".to_string()
+                    };
+
+                    elems.push(Some(Pat::Rest(swc_ecma_ast::RestPat {
+                        span: DUMMY_SP,
+                        dot3_token: DUMMY_SP,
+                        arg: Box::new(Pat::Ident(swc_ecma_ast::BindingIdent {
+                            id: Ident::new(rest_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                            type_ann: None,
+                        })),
+                        type_ann: None,
+                    })));
+                } else if !back.is_empty() {
+                    // If there's no named rest but there are back elements,
+                    // we need to use a rest placeholder
+                    let rest_name = self.unique_wildcard();
+                    elems.push(Some(Pat::Rest(swc_ecma_ast::RestPat {
+                        span: DUMMY_SP,
+                        dot3_token: DUMMY_SP,
+                        arg: Box::new(Pat::Ident(swc_ecma_ast::BindingIdent {
+                            id: Ident::new(rest_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                            type_ann: None,
+                        })),
+                        type_ann: None,
+                    })));
+                }
+
+                // Add back elements
+                // Note: JavaScript doesn't support [first, ..., last] directly,
+                // so we'll need to handle this differently in match expressions
+                // For now, we add back elements but this will only work correctly
+                // when used with explicit length checking
+                for p in back {
+                    elems.push(Some(self.compile_pattern(p)));
+                }
+
+                Pat::Array(swc_ecma_ast::ArrayPat {
+                    span: DUMMY_SP,
+                    elems,
+                    optional: false,
+                    type_ann: None,
+                })
+            }
             _ => {
                 // For other patterns, default to a wildcard
+                let unique_name = self.unique_wildcard();
                 Pat::Ident(swc_ecma_ast::BindingIdent {
-                    id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
+                    id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
                     type_ann: None,
                 })
             }

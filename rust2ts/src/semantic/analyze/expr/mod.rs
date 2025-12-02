@@ -19,6 +19,7 @@ mod expr_cast;
 mod expr_return;
 mod expr_break;
 mod expr_continue;
+mod expr_macro;
 
 use crate::semantic::{
     ResolvedAssignOp, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
@@ -56,6 +57,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::Expr::Assign(e) => self.analyze_expr_assign(e),
             syn::Expr::Range(e) => self.analyze_expr_range(e),
             syn::Expr::Let(e) => self.analyze_expr_let(e),
+            syn::Expr::Macro(e) => self.analyze_expr_macro(e),
             _ => (
                 ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
                 ResolvedType::Unit,

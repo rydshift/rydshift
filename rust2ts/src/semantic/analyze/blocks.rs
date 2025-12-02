@@ -1,4 +1,7 @@
-use crate::semantic::{ResolvedBlock, ResolvedStatement, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{
+    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedStatement,
+    ResolvedType, PrimitiveType, SemanticAnalyzer,
+};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -38,8 +41,36 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         statements.push(ResolvedStatement::Expression(Box::new(resolved_expr)));
                     }
                 }
-                syn::Stmt::Macro(_) => {
-                    // Ignore macros for now
+                syn::Stmt::Macro(stmt_macro) => {
+                    // Analyze macro statements (like panic!(), println!(), etc.)
+                    let macro_name = stmt_macro.mac.path.segments.last()
+                        .map(|s| s.ident.to_string())
+                        .unwrap_or_default();
+
+                    // Parse macro tokens similar to expr_macro
+                    let tokens_str = stmt_macro.mac.tokens.to_string();
+                    let (format_string, args) = self.parse_macro_args_for_stmt(&tokens_str, &macro_name);
+
+                    // Create a macro expression
+                    let return_type = match macro_name.as_str() {
+                        "println" | "eprintln" | "print" | "eprint" | "assert" | "assert_eq" | "assert_ne"
+                        | "debug_assert" | "debug_assert_eq" | "debug_assert_ne" => crate::semantic::ResolvedType::Unit,
+                        "dbg" => args.first()
+                            .map(|a| a.resolved_type.clone())
+                            .unwrap_or(crate::semantic::ResolvedType::Unknown),
+                        "panic" | "unreachable" | "unimplemented" | "todo" => crate::semantic::ResolvedType::Never,
+                        _ => crate::semantic::ResolvedType::Unknown,
+                    };
+
+                    let expr = crate::semantic::ResolvedExpression {
+                        kind: crate::semantic::ResolvedExpressionKind::MacroCall {
+                            name: macro_name,
+                            format_string,
+                            args,
+                        },
+                        resolved_type: return_type,
+                    };
+                    statements.push(ResolvedStatement::Expression(Box::new(expr)));
                 }
             }
         }
@@ -72,6 +103,144 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             pattern,
             resolved_type,
             initializer,
+        }
+    }
+
+    /// Parse macro arguments for statement-level macros
+    /// Returns (format_string if present, list of expressions)
+    fn parse_macro_args_for_stmt(
+        &mut self,
+        tokens_str: &str,
+        macro_name: &str,
+    ) -> (Option<String>, Vec<ResolvedExpression<'id>>) {
+        let tokens_str = tokens_str.trim();
+
+        // For format-like macros, the first argument is a format string
+        let is_format_macro = matches!(
+            macro_name,
+            "format"
+                | "println"
+                | "eprintln"
+                | "print"
+                | "eprint"
+                | "panic"
+                | "assert"
+                | "write"
+                | "writeln"
+        );
+
+        if tokens_str.is_empty() {
+            return (None, Vec::new());
+        }
+
+        // Split by commas (being careful about nested structures)
+        let parts = self.split_macro_args_for_stmt(tokens_str);
+
+        let mut format_string = None;
+        let mut args = Vec::new();
+        let mut start_idx = 0;
+
+        // Extract format string if this is a format macro
+        if is_format_macro && !parts.is_empty() {
+            let first = parts[0].trim();
+            if first.starts_with('"') || first.starts_with("r#") || first.starts_with("r\"") {
+                // Extract the string literal
+                format_string = Some(self.extract_string_literal_for_stmt(first));
+                start_idx = 1;
+            }
+        }
+
+        // Parse remaining arguments as expressions
+        for part in parts.iter().skip(start_idx) {
+            let part = part.trim();
+            if part.is_empty() {
+                continue;
+            }
+
+            // Try to parse as a syn expression
+            if let Ok(expr) = syn::parse_str::<syn::Expr>(part) {
+                args.push(self.analyze_expr(&expr));
+            } else {
+                // Fallback: create a literal expression for the string
+                args.push(ResolvedExpression {
+                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::String(part.to_string())),
+                    resolved_type: ResolvedType::Primitive(PrimitiveType::String),
+                });
+            }
+        }
+
+        (format_string, args)
+    }
+
+    /// Split macro arguments by commas, respecting nested structures
+    fn split_macro_args_for_stmt(&self, s: &str) -> Vec<String> {
+        let mut parts = Vec::new();
+        let mut current = String::new();
+        let mut depth = 0;
+        let mut in_string = false;
+        let mut escape_next = false;
+
+        for c in s.chars() {
+            if escape_next {
+                current.push(c);
+                escape_next = false;
+                continue;
+            }
+
+            match c {
+                '\\' if in_string => {
+                    current.push(c);
+                    escape_next = true;
+                }
+                '"' => {
+                    in_string = !in_string;
+                    current.push(c);
+                }
+                '(' | '[' | '{' | '<' if !in_string => {
+                    depth += 1;
+                    current.push(c);
+                }
+                ')' | ']' | '}' | '>' if !in_string => {
+                    depth -= 1;
+                    current.push(c);
+                }
+                ',' if depth == 0 && !in_string => {
+                    parts.push(current.trim().to_string());
+                    current = String::new();
+                }
+                _ => {
+                    current.push(c);
+                }
+            }
+        }
+
+        if !current.trim().is_empty() {
+            parts.push(current.trim().to_string());
+        }
+
+        parts
+    }
+
+    /// Extract content from a Rust string literal
+    fn extract_string_literal_for_stmt(&self, s: &str) -> String {
+        let s = s.trim();
+        if s.starts_with("r#\"") && s.ends_with("\"#") {
+            // Raw string: r#"content"#
+            s[3..s.len() - 2].to_string()
+        } else if s.starts_with("r\"") && s.ends_with('"') {
+            // Raw string: r"content"
+            s[2..s.len() - 1].to_string()
+        } else if s.starts_with('"') && s.ends_with('"') {
+            // Regular string: "content"
+            let content = &s[1..s.len() - 1];
+            content
+                .replace("\\n", "\n")
+                .replace("\\t", "\t")
+                .replace("\\r", "\r")
+                .replace("\\\"", "\"")
+                .replace("\\\\", "\\")
+        } else {
+            s.to_string()
         }
     }
 }
