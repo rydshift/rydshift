@@ -28,6 +28,22 @@ impl<'a, 'id> Codegen<'a, 'id> {
         format!("_{}", id)
     }
 
+    /// Check if an enum is a "simple" enum (all unit variants)
+    /// Simple enums are compiled to string literal unions in TypeScript
+    pub(crate) fn is_simple_enum(&self, enum_name: &str) -> bool {
+        // Look up the enum in the symbol table
+        for (_, info) in self.module.symbol_table.iter() {
+            if let ir::SymbolInfo::Enum { name, variants, .. } = info {
+                if name == enum_name {
+                    // Check if all variants are unit variants
+                    return variants.values().all(|v| matches!(v, ir::EnumVariant::Unit));
+                }
+            }
+        }
+        // If we can't find the enum, assume it's complex to be safe
+        false
+    }
+
     pub fn generate(&self) -> Module {
         let mut body = Vec::new();
         for item in &self.module.items {

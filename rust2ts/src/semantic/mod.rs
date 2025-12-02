@@ -62,6 +62,10 @@ impl<'id> SymbolTable<'id> {
     pub fn get_mut(&mut self, id: SymbolId) -> Option<&mut SymbolInfo<'id>> {
         self.symbols.get_mut(&id)
     }
+    /// Iterate over all symbols in the table
+    pub fn iter(&self) -> impl Iterator<Item = (&SymbolId, &SymbolInfo<'id>)> {
+        self.symbols.iter()
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -240,7 +244,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 // The main `Visit` implementation for the analyzer.
 impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
     fn visit_file(&mut self, file: &'ast syn::File) {
-        // First pass: Define all top-level types (structs, enums, traits)
+        // First pass: Define all top-level types (structs, enums, traits) and functions
         // so they are known before we analyze function bodies and impls.
         for item in &file.items {
             match item {
@@ -252,6 +256,9 @@ impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
                 }
                 syn::Item::Trait(i) => {
                     self.pre_declare_trait(i);
+                }
+                syn::Item::Fn(i) => {
+                    self.pre_declare_fn(i);
                 }
                 _ => {}
             }

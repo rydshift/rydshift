@@ -4,6 +4,58 @@ use crate::semantic::{
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Pre-declare a function so it can be referenced before its full analysis.
+    /// This enables forward references to functions defined later in the file.
+    pub(crate) fn pre_declare_fn(&mut self, item: &syn::ItemFn) {
+        let name = item.sig.ident.to_string();
+
+        // Create basic parameter types (resolve types but not bodies)
+        let mut param_names = Vec::new();
+        let mut param_types = Vec::new();
+        for input in &item.sig.inputs {
+            match input {
+                syn::FnArg::Typed(pat_type) => {
+                    let ty = self.resolve_type(&pat_type.ty);
+                    param_types.push(ty);
+                    // Extract parameter name from pattern
+                    let param_name = if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
+                        pat_ident.ident.to_string()
+                    } else {
+                        format!("arg{}", param_names.len())
+                    };
+                    param_names.push(param_name);
+                }
+                syn::FnArg::Receiver(_) => {
+                    param_names.push("self".to_string());
+                    param_types.push(ResolvedType::Unknown);
+                }
+            }
+        }
+
+        // Analyze Return Type
+        let return_type = match &item.sig.output {
+            syn::ReturnType::Default => ResolvedType::Unit,
+            syn::ReturnType::Type(_, ty) => self.resolve_type(ty),
+        };
+
+        let signature = FunctionType {
+            param_names,
+            param_types,
+            return_type: Box::new(return_type),
+        };
+
+        let info = SymbolInfo::Function {
+            name: name.clone(),
+            signature,
+            generics: Vec::new(),
+            owner_type: None,
+            param_patterns: Vec::new(), // Populated in full analysis
+        };
+
+        let id = self.module.symbol_table.add(info);
+        let _ = self.current_scope.define(name, id);
+    }
+
     pub(crate) fn analyze_item_fn(&mut self, item: &syn::ItemFn) -> ResolvedItem<'id> {
         let name = item.sig.ident.to_string();
 
@@ -52,18 +104,28 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             return_type: Box::new(return_type.clone()),
         };
 
-        // 4. Register Symbol
-        // TODO: Check if already defined (e.g. pre-pass).
-        let info = SymbolInfo::Function {
-            name: name.clone(),
-            signature,
-            generics: Vec::new(),
-            owner_type: None, // Standalone function, not in an impl block
-            param_patterns,
+        // 4. Register Symbol - check if already pre-declared
+        let id = if let Some(existing_id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
+            // Update the pre-declared symbol with param_patterns
+            if let Some(SymbolInfo::Function { param_patterns: existing_patterns, .. }) =
+                self.module.symbol_table.get_mut(existing_id)
+            {
+                *existing_patterns = param_patterns;
+            }
+            existing_id
+        } else {
+            // Create new symbol (nested function case)
+            let info = SymbolInfo::Function {
+                name: name.clone(),
+                signature,
+                generics: Vec::new(),
+                owner_type: None, // Standalone function, not in an impl block
+                param_patterns,
+            };
+            let id = self.module.symbol_table.add(info);
+            let _ = self.current_scope.define(name.clone(), id);
+            id
         };
-        
-        let id = self.module.symbol_table.add(info);
-        let _ = self.current_scope.define(name.clone(), id);
 
         // 5. Analyze Body
         self.function_return_type_stack.push(return_type);

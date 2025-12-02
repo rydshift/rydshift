@@ -2,7 +2,7 @@
 
 use crate::semantic::{
     EnumVariantKind, ResolvedAssignOp, ResolvedBinaryOp, ResolvedExpression,
-    ResolvedExpressionKind, ResolvedLiteral, ResolvedUnaryOp, SymbolInfo,
+    ResolvedExpressionKind, ResolvedLiteral, ResolvedType, ResolvedUnaryOp, SymbolInfo,
 };
 use convert_case::{Case, Casing};
 use swc_common::{SyntaxContext, DUMMY_SP};
@@ -486,6 +486,20 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 expr: Box::new(self.compile_expr(arg)),
             })
             .collect();
+
+        // Check if this is a user-defined method on a struct/enum
+        // If so, we need to use the namespace pattern: TypeName.methodName(self, args)
+        // First try with the receiver's type if known
+        if let Some(type_name) = self.get_user_defined_type_name(&receiver.resolved_type) {
+            if self.is_user_defined_method(&type_name, method_name) {
+                return self.namespace_method_call(&type_name, method_name, receiver_expr, compiled_args);
+            }
+        }
+        // Fallback: check if there's any user-defined method with this name
+        // This handles cases where the receiver type is Unknown but the method exists
+        if let Some(owner_type) = self.find_method_owner_type(method_name) {
+            return self.namespace_method_call(&owner_type, method_name, receiver_expr, compiled_args);
+        }
 
         // Handle Rust-to-TypeScript method mappings
         match method_name {
@@ -1177,22 +1191,42 @@ impl<'a, 'id> Codegen<'a, 'id> {
                             }))),
                         }))
                     }
-                    // For user-defined enums, check __match.tag === "VariantName"
+                    // For user-defined enums, check if it's a simple enum (all unit variants)
+                    // Simple enums: __match === "VariantName"
+                    // Complex enums: __match.tag === "VariantName"
                     _ => {
-                        Some(Expr::Bin(BinExpr {
-                            span: DUMMY_SP,
-                            op: BinaryOp::EqEqEq,
-                            left: Box::new(Expr::Member(MemberExpr {
+                        // Try to determine if this is a simple enum
+                        let is_simple_enum = self.is_simple_enum(enum_name);
+
+                        if is_simple_enum {
+                            // Simple enum - direct comparison
+                            Some(Expr::Bin(BinExpr {
                                 span: DUMMY_SP,
-                                obj: Box::new(Expr::Ident(scrutinee.clone())),
-                                prop: MemberProp::Ident(IdentName::new("tag".into(), DUMMY_SP)),
-                            })),
-                            right: Box::new(Expr::Lit(Lit::Str(Str {
+                                op: BinaryOp::EqEqEq,
+                                left: Box::new(Expr::Ident(scrutinee.clone())),
+                                right: Box::new(Expr::Lit(Lit::Str(Str {
+                                    span: DUMMY_SP,
+                                    value: variant_name.clone().into(),
+                                    raw: None,
+                                }))),
+                            }))
+                        } else {
+                            // Complex enum - check .tag property
+                            Some(Expr::Bin(BinExpr {
                                 span: DUMMY_SP,
-                                value: variant_name.clone().into(),
-                                raw: None,
-                            }))),
-                        }))
+                                op: BinaryOp::EqEqEq,
+                                left: Box::new(Expr::Member(MemberExpr {
+                                    span: DUMMY_SP,
+                                    obj: Box::new(Expr::Ident(scrutinee.clone())),
+                                    prop: MemberProp::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+                                })),
+                                right: Box::new(Expr::Lit(Lit::Str(Str {
+                                    span: DUMMY_SP,
+                                    value: variant_name.clone().into(),
+                                    raw: None,
+                                }))),
+                            }))
+                        }
                     }
                 }
             }
@@ -2326,6 +2360,73 @@ impl<'a, 'id> Codegen<'a, 'id> {
             // Default: return undefined (shouldn't happen)
             _ => self.undefined_expr(),
         }
+    }
+
+    /// Get the user-defined type name from a resolved type (if it's a struct or enum)
+    fn get_user_defined_type_name(&self, ty: &ResolvedType<'id>) -> Option<String> {
+        match ty {
+            ResolvedType::Named(named) => Some(named.name.clone()),
+            ResolvedType::Reference(ref_ty) => self.get_user_defined_type_name(&ref_ty.element_type),
+            _ => None,
+        }
+    }
+
+    /// Check if a method is a user-defined method on a struct/enum
+    fn is_user_defined_method(&self, type_name: &str, method_name: &str) -> bool {
+        // Check if there's a function with owner_type matching this type
+        for (_, info) in self.module.symbol_table.iter() {
+            if let SymbolInfo::Function { name, owner_type: Some(owner), .. } = info {
+                if owner == type_name && name == method_name {
+                    return true;
+                }
+            }
+        }
+        false
+    }
+
+    /// Find the owner type for a method by looking it up in the symbol table
+    fn find_method_owner_type(&self, method_name: &str) -> Option<String> {
+        for (_, info) in self.module.symbol_table.iter() {
+            if let SymbolInfo::Function { name, owner_type: Some(owner), .. } = info {
+                if name == method_name {
+                    return Some(owner.clone());
+                }
+            }
+        }
+        None
+    }
+
+    /// Generate a namespace-style method call: TypeName.methodName(receiver, ...args)
+    fn namespace_method_call(
+        &self,
+        type_name: &str,
+        method_name: &str,
+        receiver: Expr,
+        mut args: Vec<ExprOrSpread>,
+    ) -> Expr {
+        let ts_method_name = escape_reserved_word(&method_name.to_case(Case::Snake));
+
+        // Prepend receiver as first argument (self)
+        args.insert(0, ExprOrSpread {
+            spread: None,
+            expr: Box::new(receiver),
+        });
+
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(Expr::Ident(Ident::new(
+                    type_name.into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                prop: MemberProp::Ident(IdentName::new(ts_method_name.into(), DUMMY_SP)),
+            }))),
+            args,
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
     }
 }
 
