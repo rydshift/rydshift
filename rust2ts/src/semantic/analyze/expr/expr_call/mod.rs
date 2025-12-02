@@ -1,6 +1,7 @@
 //! # Semantic Analyzer: Function Call Analysis
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Call` variants.
+mod method;
 
 use crate::semantic::{
     EnumVariant, EnumVariantKind, NamedType, ResolvedExpression, ResolvedExpressionKind,
@@ -41,8 +42,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 }
 
                 // Check if this is an enum variant with arguments (e.g., Option::Some(value))
-                if let Some(enum_id) =
-                    self.current_scope.resolve(&type_name, &self.generic_context_stack)
+                if let Some(enum_id) = self
+                    .current_scope
+                    .resolve(&type_name, &self.generic_context_stack)
                 {
                     if let Some(SymbolInfo::Enum {
                         name: enum_name,
@@ -85,14 +87,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let name = path.segments[0].ident.to_string();
 
                 // Check for well-known prelude enum variants (Some, None, Ok, Err)
-                if let Some((kind, ty)) =
-                    self.try_prelude_enum_variant(&name, args.clone())
-                {
+                if let Some((kind, ty)) = self.try_prelude_enum_variant(&name, args.clone()) {
                     return (kind, ty);
                 }
 
                 // Try to resolve as a type in scope (tuple struct or enum variant)
-                if let Some(id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
+                if let Some(id) = self
+                    .current_scope
+                    .resolve(&name, &self.generic_context_stack)
+                {
                     // Clone the symbol info to avoid borrow conflicts
                     let symbol_info = self.module.symbol_table.get(id).cloned();
                     match symbol_info {
@@ -225,8 +228,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Extract type arguments from a path (e.g., `collect::<Vec<_>>()`)
     fn extract_type_args_from_path(&mut self, path: &syn::Path) -> Vec<ResolvedType<'id>> {
-        path.segments.last().map_or(vec![], |segment| {
-            match &segment.arguments {
+        path.segments
+            .last()
+            .map_or(vec![], |segment| match &segment.arguments {
                 syn::PathArguments::AngleBracketed(angle_args) => angle_args
                     .args
                     .iter()
@@ -236,8 +240,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     })
                     .collect(),
                 _ => vec![],
-            }
-        })
+            })
     }
 
     /// Try to handle prelude enum variants (Some, None, Ok, Err)
@@ -383,6 +386,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 | "SystemTime"
                 | "Duration"
                 | "PhantomData"
+                // Primitives
+                | "i8" | "i16" | "i32" | "i64" | "i128" | "isize"
+                | "u8" | "u16" | "u32" | "u64" | "u128" | "usize"
+                | "f32" | "f64" | "bool" | "char"
         );
 
         let is_constructor = matches!(
@@ -391,13 +398,26 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         );
 
         if is_std_type && is_constructor {
+            let return_type = match type_name {
+                "i64" | "u64" | "i128" | "u128" => {
+                    ResolvedType::Primitive(crate::semantic::PrimitiveType::BigInt)
+                }
+                "i8" | "i16" | "i32" | "u8" | "u16" | "u32" | "usize" | "isize" | "f32" | "f64" => {
+                    ResolvedType::Primitive(crate::semantic::PrimitiveType::Number)
+                }
+                "bool" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Bool),
+                "char" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Char),
+                "String" => ResolvedType::Primitive(crate::semantic::PrimitiveType::String),
+                _ => ResolvedType::Unknown,
+            };
+
             Some((
                 ResolvedExpressionKind::StdTypeConstructor {
                     type_name: type_name.to_string(),
                     method_name: method_name.to_string(),
                     args,
                 },
-                ResolvedType::Unknown, // Type will be inferred from context
+                return_type,
             ))
         } else {
             None

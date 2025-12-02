@@ -4,9 +4,7 @@
 //! which specific function (`impl` method or trait method) is being called based on
 //! the receiver's type.
 
-use crate::semantic::{
-    GenericParam, NamedType, PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolInfo,
-};
+use crate::semantic::{NamedType, ResolvedType, SemanticAnalyzer, SymbolInfo};
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Resolves a method name on a given receiver type to its signature.
@@ -122,10 +120,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }) = self.module.symbol_table.get(type_symbol_id)
         {
             // Iterate over all traits this type implements.
-            for trait_id in implemented_traits.values() {
+            for &trait_id_key in implemented_traits.keys() {
                 // Look up the trait's definition.
                 if let Some(SymbolInfo::Trait { methods, .. }) =
-                    self.module.symbol_table.get(*trait_id)
+                    self.module.symbol_table.get(trait_id_key)
                 {
                     // Check if this trait contains the method we're looking for.
                     if let Some(method_id) = methods.get(method_name) {
@@ -142,45 +140,5 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
         None
-    }
-
-    /// Gets the type that results from a single dereference operation,
-    /// implementing the logic for `Deref` coercion.
-    fn get_dereferenced_type(&self, ty: &ResolvedType<'id>) -> Option<ResolvedType<'id>> {
-        match ty {
-            // `&T` or `&mut T` dereferences to `T`.
-            ResolvedType::Reference(r) => Some(*r.element_type.clone()),
-
-            // Handle smart pointers from the standard library.
-            ResolvedType::Generic(g) => {
-                match g.base.name.as_str() {
-                    // `Box<T>`, `Rc<T>`, `Arc<T>` all dereference to `T`.
-                    "Box" | "Rc" | "Arc" => {
-                        if let Some(GenericParam::Type(inner_type)) = g.params.first() {
-                            Some(inner_type.clone())
-                        } else {
-                            None
-                        }
-                    }
-                    // `Vec<T>` dereferences to `&[T]` (a slice).
-                    "Vec" => {
-                        if let Some(GenericParam::Type(inner_type)) = g.params.first() {
-                            Some(ResolvedType::Slice(Box::new(inner_type.clone())))
-                        } else {
-                            None
-                        }
-                    }
-                    _ => None,
-                }
-            }
-
-            // `String` dereferences to `&str`. For our IR, this is a slice of characters.
-            ResolvedType::Primitive(PrimitiveType::String) => Some(ResolvedType::Slice(Box::new(
-                ResolvedType::Primitive(PrimitiveType::Char),
-            ))),
-
-            // Other types do not dereference by default.
-            _ => None,
-        }
     }
 }

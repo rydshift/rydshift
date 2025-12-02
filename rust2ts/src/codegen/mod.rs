@@ -1,11 +1,13 @@
-pub mod items;
-pub mod types;
+pub mod block;
 pub mod expressions;
+pub mod items;
+pub mod pattern;
 pub mod statements;
+pub mod types;
 
 use crate::semantic as ir;
-use swc_ecma_ast::Module;
 use std::cell::Cell;
+use swc_ecma_ast::Module;
 
 pub struct Codegen<'a, 'id> {
     pub module: &'a ir::Module<'id>,
@@ -18,6 +20,25 @@ impl<'a, 'id> Codegen<'a, 'id> {
         Self {
             module,
             wildcard_counter: Cell::new(0),
+        }
+    }
+
+    /// Escapes TypeScript/JavaScript reserved words
+    pub(crate) fn escape_reserved_word(&self, name: &str) -> String {
+        match name {
+            // Special case: "new" becomes "make" (more idiomatic)
+            "new" => "make".to_string(),
+            // Other keywords get underscore suffix
+            "delete" | "typeof" | "void" | "in" | "instanceof" | "this" | "super" | "class"
+            | "extends" | "const" | "let" | "var" | "function" | "return" | "if" | "else"
+            | "for" | "while" | "do" | "switch" | "case" | "break" | "continue" | "default"
+            | "throw" | "try" | "catch" | "finally" | "with" | "yield" | "async" | "await"
+            | "import" | "export" | "static" | "public" | "private" | "protected"
+            | "implements" | "interface" | "package" | "enum" | "null" | "true" | "false"
+            | "undefined" | "debugger" => {
+                format!("{}_", name)
+            }
+            _ => name.to_string(),
         }
     }
 
@@ -36,7 +57,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
             if let ir::SymbolInfo::Enum { name, variants, .. } = info {
                 if name == enum_name {
                     // Check if all variants are unit variants
-                    return variants.values().all(|v| matches!(v, ir::EnumVariant::Unit));
+                    return variants
+                        .values()
+                        .all(|v| matches!(v, ir::EnumVariant::Unit));
                 }
             }
         }
@@ -48,10 +71,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
         let mut body = Vec::new();
         for item in &self.module.items {
             if let Some(module_items) = self.generate_item(item) {
-                 body.extend(module_items);
+                body.extend(module_items);
             }
         }
-        
+
         Module {
             span: swc_common::DUMMY_SP,
             body,

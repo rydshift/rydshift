@@ -75,7 +75,7 @@ impl TypeCompiler {
     fn compile_any(&self) -> TsType {
         TsType::TsKeywordType(TsKeywordType {
             span: DUMMY_SP,
-            kind: TsKeywordTypeKind::TsAnyKeyword,
+            kind: TsKeywordTypeKind::TsUnknownKeyword,
         })
     }
 
@@ -209,7 +209,7 @@ impl TypeCompiler {
             // PhantomData<T> -> void (zero-sized type marker, doesn't exist at runtime)
             "PhantomData" => TsType::TsKeywordType(TsKeywordType {
                 span: DUMMY_SP,
-                kind: TsKeywordTypeKind::TsVoidKeyword,
+                kind: TsKeywordTypeKind::TsUndefinedKeyword,
             }),
             // Formatter (from fmt::Formatter) -> any (used in Display trait, just pass through)
             "Formatter" => self.compile_any(),
@@ -365,7 +365,7 @@ impl TypeCompiler {
     fn compile_unit(&self) -> TsType {
         TsType::TsKeywordType(TsKeywordType {
             span: DUMMY_SP,
-            kind: TsKeywordTypeKind::TsVoidKeyword,
+            kind: TsKeywordTypeKind::TsUndefinedKeyword,
         })
     }
 }

@@ -1,0 +1,633 @@
+use swc_common::{DUMMY_SP, SyntaxContext};
+use swc_ecma_ast::{
+    BinExpr, BinaryOp, ComputedPropName, Decl, Expr, Ident, IdentName, Lit, MemberExpr, MemberProp,
+    Pat, PropName, Stmt, Str,
+};
+use convert_case::{Case, Casing};
+
+use super::Codegen;
+use crate::semantic::{ResolvedExpression, ResolvedPattern};
+
+impl<'a, 'id> Codegen<'a, 'id> {
+    /// Generate a condition expression for a pattern match
+    /// Returns None for patterns that always match (wildcards, catch-all identifiers)
+    pub(crate) fn compile_pattern_condition(
+        &self,
+        pattern: &ResolvedPattern<'id>,
+        scrutinee: &Ident,
+    ) -> Option<Expr> {
+        use crate::semantic::{EnumVariantPattern, ResolvedPattern, ResolvedType};
+        match pattern {
+            ResolvedPattern::Wildcard => None,          // Always matches
+            ResolvedPattern::Identifier { .. } => None, // Always matches (binds to value)
+            ResolvedPattern::Literal(lit) => {
+                // Compare scrutinee === literal
+                let lit_expr = self.compile_literal(lit, None);
+                Some(Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::EqEqEq,
+                    left: Box::new(Expr::Ident(scrutinee.clone())),
+                    right: Box::new(lit_expr),
+                }))
+            }
+            ResolvedPattern::Slice {
+                front,
+                middle,
+                back,
+            } => {
+                // Generate length condition for slice patterns
+                let front_len = front.len();
+                let back_len = back.len();
+                let min_len = front_len + back_len;
+
+                if middle.is_some() || (front_len > 0 && back_len > 0) {
+                    // [first, rest @ ..] or [first, .., last] - min length check
+                    Some(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::GtEq,
+                        left: Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(scrutinee.clone())),
+                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                        })),
+                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: min_len as f64,
+                            raw: None,
+                        }))),
+                    }))
+                } else if front_len > 0 {
+                    // [a, b, c] - exact length check
+                    Some(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::EqEqEq,
+                        left: Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(scrutinee.clone())),
+                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                        })),
+                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: front_len as f64,
+                            raw: None,
+                        }))),
+                    }))
+                } else {
+                    // [] - empty array check
+                    Some(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::EqEqEq,
+                        left: Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(scrutinee.clone())),
+                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                        })),
+                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: 0.0,
+                            raw: None,
+                        }))),
+                    }))
+                }
+            }
+            ResolvedPattern::Tuple(patterns) => {
+                // Tuple with specific length
+                let len = patterns.len();
+                Some(Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::EqEqEq,
+                    left: Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(scrutinee.clone())),
+                        prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                    })),
+                    right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                        span: DUMMY_SP,
+                        value: len as f64,
+                        raw: None,
+                    }))),
+                }))
+            }
+            ResolvedPattern::Or(patterns) => {
+                // Any of the patterns matches
+                let conditions: Vec<_> = patterns
+                    .iter()
+                    .filter_map(|p| self.compile_pattern_condition(p, scrutinee))
+                    .collect();
+                if conditions.is_empty() {
+                    None
+                } else {
+                    Some(
+                        conditions
+                            .into_iter()
+                            .reduce(|acc, cond| {
+                                Expr::Bin(BinExpr {
+                                    span: DUMMY_SP,
+                                    op: BinaryOp::LogicalOr,
+                                    left: Box::new(acc),
+                                    right: Box::new(cond),
+                                })
+                            })
+                            .unwrap(),
+                    )
+                }
+            }
+            ResolvedPattern::Range {
+                start,
+                end,
+                inclusive,
+            } => {
+                // scrutinee >= start && scrutinee <= end (or < for exclusive)
+                let start_expr = self.compile_expr(start);
+                let end_expr = self.compile_expr(end);
+                let end_op = if *inclusive {
+                    BinaryOp::LtEq
+                } else {
+                    BinaryOp::Lt
+                };
+                Some(Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::LogicalAnd,
+                    left: Box::new(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::GtEq,
+                        left: Box::new(Expr::Ident(scrutinee.clone())),
+                        right: Box::new(start_expr),
+                    })),
+                    right: Box::new(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: end_op,
+                        left: Box::new(Expr::Ident(scrutinee.clone())),
+                        right: Box::new(end_expr),
+                    })),
+                }))
+            }
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                variant_pattern: _,
+            } => {
+                // Handle Option and Result specially since they have different representations
+                match (enum_name.as_str(), variant_name.as_str()) {
+                    // Option<T> is represented as T | null
+                    ("Option", "Some") => {
+                        // __match !== null
+                        Some(Expr::Bin(BinExpr {
+                            span: DUMMY_SP,
+                            op: BinaryOp::NotEqEq,
+                            left: Box::new(Expr::Ident(scrutinee.clone())),
+                            right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null {
+                                span: DUMMY_SP,
+                            }))),
+                        }))
+                    }
+                    ("Option", "None") => {
+                        // __match === null
+                        Some(Expr::Bin(BinExpr {
+                            span: DUMMY_SP,
+                            op: BinaryOp::EqEqEq,
+                            left: Box::new(Expr::Ident(scrutinee.clone())),
+                            right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null {
+                                span: DUMMY_SP,
+                            }))),
+                        }))
+                    }
+                    // Result<T, E> is represented as { ok: true, value: T } | { ok: false, error: E }
+                    ("Result", "Ok") => {
+                        // __match.ok === true
+                        Some(Expr::Bin(BinExpr {
+                            span: DUMMY_SP,
+                            op: BinaryOp::EqEqEq,
+                            left: Box::new(Expr::Member(MemberExpr {
+                                span: DUMMY_SP,
+                                obj: Box::new(Expr::Ident(scrutinee.clone())),
+                                prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                            })),
+                            right: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                span: DUMMY_SP,
+                                value: true,
+                            }))),
+                        }))
+                    }
+                    ("Result", "Err") => {
+                        // __match.ok === false
+                        Some(Expr::Bin(BinExpr {
+                            span: DUMMY_SP,
+                            op: BinaryOp::EqEqEq,
+                            left: Box::new(Expr::Member(MemberExpr {
+                                span: DUMMY_SP,
+                                obj: Box::new(Expr::Ident(scrutinee.clone())),
+                                prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                            })),
+                            right: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                span: DUMMY_SP,
+                                value: false,
+                            }))),
+                        }))
+                    }
+                    // For user-defined enums, check if it's a simple enum (all unit variants)
+                    // Simple enums: __match === "VariantName"
+                    // Complex enums: __match.tag === "VariantName"
+                    _ => {
+                        // Try to determine if this is a simple enum
+                        let is_simple_enum = self.is_simple_enum(enum_name);
+
+                        if is_simple_enum {
+                            // Simple enum - direct comparison
+                            Some(Expr::Bin(BinExpr {
+                                span: DUMMY_SP,
+                                op: BinaryOp::EqEqEq,
+                                left: Box::new(Expr::Ident(scrutinee.clone())),
+                                right: Box::new(Expr::Lit(Lit::Str(Str {
+                                    span: DUMMY_SP,
+                                    value: variant_name.clone().into(),
+                                    raw: None,
+                                }))),
+                            }))
+                        } else {
+                            // Complex enum - check .tag property
+                            Some(Expr::Bin(BinExpr {
+                                span: DUMMY_SP,
+                                op: BinaryOp::EqEqEq,
+                                left: Box::new(Expr::Member(MemberExpr {
+                                    span: DUMMY_SP,
+                                    obj: Box::new(Expr::Ident(scrutinee.clone())),
+                                    prop: MemberProp::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+                                })),
+                                right: Box::new(Expr::Lit(Lit::Str(Str {
+                                    span: DUMMY_SP,
+                                    value: variant_name.clone().into(),
+                                    raw: None,
+                                }))),
+                            }))
+                        }
+                    }
+                }
+            }
+            _ => None, // Struct patterns and others - treat as always matching for now
+        }
+    }
+
+    /// Generate bindings for slice patterns like [first, .., last]
+    /// where we can't use normal destructuring
+    pub(crate) fn compile_slice_pattern_bindings(
+        &self,
+        stmts: &mut Vec<Stmt>,
+        front: &[ResolvedPattern<'id>],
+        back: &[ResolvedPattern<'id>],
+        scrutinee: &Ident,
+    ) {
+        // For [first, second, .., second_last, last]:
+        // const first = __match[0];
+        // const second = __match[1];
+        // const second_last = __match[__match.length - 2];
+        // const last = __match[__match.length - 1];
+
+        // Generate front element bindings
+        for (i, pattern) in front.iter().enumerate() {
+            if self.pattern_has_bindings(pattern) {
+                let name = self.compile_pattern(pattern);
+                let index_expr = Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(scrutinee.clone())),
+                    prop: MemberProp::Computed(ComputedPropName {
+                        span: DUMMY_SP,
+                        expr: Box::new(Expr::Lit(swc_ecma_ast::Lit::Num(swc_ecma_ast::Number {
+                            span: DUMMY_SP,
+                            value: i as f64,
+                            raw: None,
+                        }))),
+                    }),
+                });
+                stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
+                    swc_ecma_ast::VarDecl {
+                        span: DUMMY_SP,
+                        kind: swc_ecma_ast::VarDeclKind::Const,
+                        declare: false,
+                        decls: vec![swc_ecma_ast::VarDeclarator {
+                            span: DUMMY_SP,
+                            name,
+                            init: Some(Box::new(index_expr)),
+                            definite: false,
+                        }],
+                        ctxt: SyntaxContext::empty(),
+                    },
+                ))));
+            }
+        }
+
+        // Generate back element bindings (from the end)
+        let back_len = back.len();
+        for (i, pattern) in back.iter().enumerate() {
+            if self.pattern_has_bindings(pattern) {
+                let name = self.compile_pattern(pattern);
+                let offset = back_len - i;
+                // __match[__match.length - offset]
+                let index_expr = Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(scrutinee.clone())),
+                    prop: MemberProp::Computed(ComputedPropName {
+                        span: DUMMY_SP,
+                        expr: Box::new(Expr::Bin(BinExpr {
+                            span: DUMMY_SP,
+                            op: BinaryOp::Sub,
+                            left: Box::new(Expr::Member(MemberExpr {
+                                span: DUMMY_SP,
+                                obj: Box::new(Expr::Ident(scrutinee.clone())),
+                                prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                            })),
+                            right: Box::new(Expr::Lit(swc_ecma_ast::Lit::Num(swc_ecma_ast::Number {
+                                span: DUMMY_SP,
+                                value: offset as f64,
+                                raw: None,
+                            }))),
+                        })),
+                    }),
+                });
+                stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
+                    swc_ecma_ast::VarDecl {
+                        span: DUMMY_SP,
+                        kind: swc_ecma_ast::VarDeclKind::Const,
+                        declare: false,
+                        decls: vec![swc_ecma_ast::VarDeclarator {
+                            span: DUMMY_SP,
+                            name,
+                            init: Some(Box::new(index_expr)),
+                            definite: false,
+                        }],
+                        ctxt: SyntaxContext::empty(),
+                    },
+                ))));
+            }
+        }
+    }
+
+    /// Check if a pattern has any variable bindings that need to be extracted
+    pub(crate) fn pattern_has_bindings(&self, pattern: &ResolvedPattern<'id>) -> bool {
+        use crate::semantic::{EnumVariantPattern, ResolvedPattern};
+        match pattern {
+            ResolvedPattern::Identifier { .. } => true,
+            ResolvedPattern::Tuple(patterns) => {
+                patterns.iter().any(|p| self.pattern_has_bindings(p))
+            }
+            ResolvedPattern::Struct { fields, .. } => {
+                fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
+            }
+            ResolvedPattern::Wildcard => false,
+            ResolvedPattern::Literal(_) => false,
+            ResolvedPattern::Or(patterns) => patterns.iter().any(|p| self.pattern_has_bindings(p)),
+            ResolvedPattern::At { .. } => true,
+            ResolvedPattern::Range { .. } => false,
+            ResolvedPattern::Slice {
+                front,
+                middle,
+                back,
+            } => {
+                front.iter().any(|p| self.pattern_has_bindings(p))
+                    || middle.is_some() // middle is a SymbolId, so any value means a binding exists
+                    || back.iter().any(|p| self.pattern_has_bindings(p))
+            }
+            ResolvedPattern::EnumVariant {
+                variant_pattern, ..
+            } => match variant_pattern {
+                EnumVariantPattern::Unit => false,
+                EnumVariantPattern::Tuple(patterns) => {
+                    patterns.iter().any(|p| self.pattern_has_bindings(p))
+                }
+                EnumVariantPattern::Struct(fields) => {
+                    fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
+                }
+            },
+        }
+    }
+    /// Compile a pattern with type annotation for closure parameters
+    pub(crate) fn compile_pattern_with_type(
+        &self,
+        pattern: &ResolvedPattern<'id>,
+        type_compiler: &crate::codegen::types::TypeCompiler,
+    ) -> Pat {
+        use crate::semantic::{ResolvedPattern, ResolvedType, SymbolInfo};
+
+        match pattern {
+            ResolvedPattern::Identifier { name, id, .. } => {
+                // Look up the type from the symbol table
+                let type_ann = if let Some(SymbolInfo::Variable { ty, .. }) =
+                    self.module.symbol_table.get(*id)
+                {
+                    // Only add type annotation if we have a concrete type (not Unknown)
+                    if !matches!(ty, ResolvedType::Unknown) {
+                        let ts_type = type_compiler.compile(ty);
+                        Some(Box::new(swc_ecma_ast::TsTypeAnn {
+                            span: DUMMY_SP,
+                            type_ann: Box::new(ts_type),
+                        }))
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                };
+
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(
+                        name.to_case(Case::Camel).into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ),
+                    type_ann,
+                })
+            }
+            ResolvedPattern::Tuple(patterns) => {
+                let elems: Vec<Option<Pat>> = patterns
+                    .iter()
+                    .map(|p| Some(self.compile_pattern_with_type(p, type_compiler)))
+                    .collect();
+                Pat::Array(swc_ecma_ast::ArrayPat {
+                    span: DUMMY_SP,
+                    elems,
+                    optional: false,
+                    type_ann: None,
+                })
+            }
+            ResolvedPattern::Wildcard => {
+                let unique_name = self.unique_wildcard();
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                })
+            }
+            // For other patterns, fall back to regular pattern compilation
+            _ => self.compile_pattern(pattern),
+        }
+    }
+    /// Convert a pattern to a destructuring Pat, returning None if the pattern
+    /// cannot or should not be destructured (e.g., literals, ranges)
+    pub(crate) fn pattern_to_destructuring_pat(
+        &self,
+        pattern: &ResolvedPattern<'id>,
+    ) -> Option<Pat> {
+        match pattern {
+            // Patterns that can be destructured
+            ResolvedPattern::Identifier { .. }
+            | ResolvedPattern::Tuple(_)
+            | ResolvedPattern::Struct { .. }
+            | ResolvedPattern::Slice { .. }
+            | ResolvedPattern::At { .. } => Some(self.compile_pattern(pattern)),
+            // Patterns that cannot/should not be destructured
+            ResolvedPattern::Wildcard
+            | ResolvedPattern::Literal(_)
+            | ResolvedPattern::Range { .. }
+            | ResolvedPattern::Or(_)
+            | ResolvedPattern::EnumVariant { .. } => None,
+        }
+    }
+
+    /// Converts a ResolvedPattern to a TypeScript destructuring pattern (Pat)
+    pub(crate) fn compile_pattern(&self, pattern: &ResolvedPattern<'id>) -> Pat {
+        match pattern {
+            ResolvedPattern::Identifier { name, .. } => {
+                let ts_name = if name.starts_with('_') {
+                    name.clone()
+                } else {
+                    name.to_case(Case::Camel)
+                };
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                })
+            }
+            ResolvedPattern::Tuple(elements) => {
+                let elem_pats: Vec<Option<Pat>> = elements
+                    .iter()
+                    .map(|p| self.compile_pattern(p).into())
+                    .collect();
+                Pat::Array(swc_ecma_ast::ArrayPat {
+                    span: DUMMY_SP,
+                    elems: elem_pats,
+                    optional: false,
+                    type_ann: None,
+                })
+            }
+            ResolvedPattern::Struct { fields, .. } => {
+                let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
+                    .iter()
+                    .filter_map(|(field_name, subpattern)| {
+                        let ts_field_name = field_name.to_case(Case::Camel);
+
+                        // Check if we can use shorthand syntax { x } instead of { x: x }
+                        if let ResolvedPattern::Identifier {
+                            name: binding_name, ..
+                        } = subpattern
+                        {
+                            let binding_ts_name = if binding_name.starts_with('_') {
+                                binding_name.clone()
+                            } else {
+                                binding_name.to_case(Case::Camel)
+                            };
+                            if ts_field_name == binding_ts_name {
+                                // Use shorthand: { x } instead of { x: x }
+                                return Some(swc_ecma_ast::ObjectPatProp::Assign(
+                                    swc_ecma_ast::AssignPatProp {
+                                        span: DUMMY_SP,
+                                        key: Ident::new(
+                                            ts_field_name.into(),
+                                            DUMMY_SP,
+                                            SyntaxContext::empty(),
+                                        )
+                                        .into(),
+                                        value: None,
+                                    },
+                                ));
+                            }
+                        }
+
+                        let value_pat = self.compile_pattern(subpattern);
+                        Some(swc_ecma_ast::ObjectPatProp::KeyValue(
+                            swc_ecma_ast::KeyValuePatProp {
+                                key: PropName::Ident(swc_ecma_ast::IdentName::new(
+                                    ts_field_name.into(),
+                                    DUMMY_SP,
+                                )),
+                                value: Box::new(value_pat),
+                            },
+                        ))
+                    })
+                    .collect();
+                Pat::Object(swc_ecma_ast::ObjectPat {
+                    span: DUMMY_SP,
+                    props,
+                    optional: false,
+                    type_ann: None,
+                })
+            }
+            ResolvedPattern::Wildcard => {
+                // Use underscore for wildcard
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                })
+            }
+            ResolvedPattern::At { name, .. } => {
+                // For @ patterns, just use the name
+                let ts_name = if name.starts_with('_') {
+                    name.clone()
+                } else {
+                    name.to_case(Case::Camel)
+                };
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                })
+            }
+            ResolvedPattern::Slice { front, middle, .. } => {
+                let mut elem_pats: Vec<Option<Pat>> = front
+                    .iter()
+                    .map(|p| Some(self.compile_pattern(p)))
+                    .collect();
+
+                // Add rest element if there's a middle binding
+                if let Some(rest_id) = middle {
+                    if let Some(crate::semantic::SymbolInfo::Variable { name, .. }) =
+                        self.module.symbol_table.get(*rest_id)
+                    {
+                        let ts_name = if name.starts_with('_') {
+                            name.clone()
+                        } else {
+                            name.to_case(Case::Camel)
+                        };
+                        elem_pats.push(Some(Pat::Rest(swc_ecma_ast::RestPat {
+                            span: DUMMY_SP,
+                            dot3_token: DUMMY_SP,
+                            arg: Box::new(Pat::Ident(swc_ecma_ast::BindingIdent {
+                                id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                                type_ann: None,
+                            })),
+                            type_ann: None,
+                        })));
+                    }
+                }
+
+                Pat::Array(swc_ecma_ast::ArrayPat {
+                    span: DUMMY_SP,
+                    elems: elem_pats,
+                    optional: false,
+                    type_ann: None,
+                })
+            }
+            // Other patterns (literal, range, enum variants) cannot be directly converted to Pat.
+            // These should ideally be handled by guards or further decomposition in match statements.
+            _ => {
+                // For now, return a wildcard pattern to avoid compilation errors,
+                // but this indicates a potential loss of information for pattern matching
+                Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(
+                        self.unique_wildcard().into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ),
+                    type_ann: None,
+                })
+            }
+        }
+    }
+}

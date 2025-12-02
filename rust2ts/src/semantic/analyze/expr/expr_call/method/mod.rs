@@ -6,10 +6,7 @@
 
 mod resolution;
 
-use crate::semantic::{
-    ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolId,
-    SymbolInfo,
-};
+use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -21,31 +18,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///     and signature retrieval.
     /// 3.  Performs type checking based on the resolved signature.
     /// 4.  Constructs the final `ResolvedExpressionKind::MethodCall` IR node.
-    pub(super) fn analyze_expr_method_call(
+    pub fn analyze_expr_method_call(
         &mut self,
         expr: &syn::ExprMethodCall,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        // 1. Analyze the receiver and arguments first.
-        let receiver = self.analyze_expr(&expr.receiver);
+        let receiver = Box::new(self.analyze_expr(&expr.receiver));
         let method_name = expr.method.to_string();
         let args: Vec<ResolvedExpression<'id>> =
             expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
-        // 2. Delegate the complex resolution logic.
-        let (param_types, return_type) =
-            self.resolve_method_call(&receiver.resolved_type, &method_name);
-
-        // 3. Perform basic type checking.
-        if args.len() != param_types.len() {
-            eprintln!(
-                "Error: Mismatched argument count for method '{}'. Expected {}, found {}.",
-                method_name,
-                param_types.len(),
-                args.len()
-            );
-        } // Further type checks would go here...
-
-        // 4. Resolve generic type arguments from the "turbofish" syntax `::<>`.
+        // Resolve type arguments if present
         let type_args = if let Some(turbofish) = &expr.turbofish {
             turbofish
                 .args
@@ -56,17 +38,20 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 })
                 .collect()
         } else {
-            vec![]
+            Vec::new()
         };
 
-        // 5. Construct the final IR node.
-        let kind = ResolvedExpressionKind::MethodCall {
-            receiver: Box::new(receiver),
-            method_name,
-            args,
-            type_args,
-        };
+        // Try to determine return type from receiver type and method name
+        let return_type = self.resolve_method_return_type(&receiver.resolved_type, &method_name);
 
-        (kind, return_type)
+        (
+            ResolvedExpressionKind::MethodCall {
+                receiver,
+                method_name,
+                args,
+                type_args,
+            },
+            return_type,
+        )
     }
 }

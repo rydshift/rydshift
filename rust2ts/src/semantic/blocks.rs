@@ -204,6 +204,8 @@ pub enum ResolvedExpressionKind<'id> {
         /// Arguments for tuple variants (empty for unit variants like None)
         args: Vec<ResolvedExpression<'id>>,
     },
+    /// Try expression `?` operator
+    Try(Box<ResolvedExpression<'id>>),
 }
 
 /// Represents the kind of enum variant for EnumVariantLiteral

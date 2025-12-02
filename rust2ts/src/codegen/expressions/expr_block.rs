@@ -1,0 +1,40 @@
+use swc_common::{DUMMY_SP, SyntaxContext};
+use swc_ecma_ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr};
+use super::Codegen;
+
+impl<'a, 'id> Codegen<'a, 'id> {
+    pub(crate) fn compile_block_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {
+        // If block has only a tail expression, return it directly
+        if block.statements.is_empty()
+            && let Some(tail) = &block.tail_expression
+        {
+            return self.compile_expr(tail);
+        }
+
+        // Otherwise, create an IIFE
+        let stmts = self.compile_block_stmts(block);
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
+                span: DUMMY_SP,
+                expr: Box::new(Expr::Arrow(ArrowExpr {
+                    span: DUMMY_SP,
+                    params: vec![],
+                    body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
+                        span: DUMMY_SP,
+                        stmts,
+                        ctxt: SyntaxContext::empty(),
+                    })),
+                    is_async: false,
+                    is_generator: false,
+                    type_params: None,
+                    return_type: None,
+                    ctxt: SyntaxContext::empty(),
+                })),
+            }))),
+            args: vec![],
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
+    }
+}

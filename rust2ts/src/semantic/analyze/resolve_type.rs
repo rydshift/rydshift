@@ -141,7 +141,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         {
             match info {
                 SymbolInfo::Struct { name: struct_name, .. }
-                | SymbolInfo::Enum { name: struct_name, .. } => {
+                | SymbolInfo::Enum { name: struct_name, .. }
+                | SymbolInfo::Trait {
+                    name: struct_name, ..
+                } => {
                     let named_type = NamedType {
                         name: struct_name.clone(),
                         id,
@@ -158,7 +161,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
                     return ResolvedType::Named(named_type);
                 }
-                SymbolInfo::GenericParam { name: param_name } => {
+                SymbolInfo::TypeAlias { target, .. } => {
+                    // Return the target type of the alias
+                    // If generic args are provided, we might need to substitute them (TODO)
+                    // For now, just return the target.
+                    return target.clone();
+                }
+                SymbolInfo::GenericParam { name: param_name, .. } => {
                     // Return a placeholder named type for generic params
                     return ResolvedType::Named(NamedType {
                         name: param_name.clone(),
@@ -175,7 +184,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             return self.make_generic_type(&name, generic_args);
         }
 
-        ResolvedType::Unknown
+        // Fallback: Assume it's a named type we missed or from stdlib (like Add, Copy, Debug)
+        // Return a placeholder NamedType instead of Unknown to allow analysis to proceed
+        ResolvedType::Named(NamedType {
+            name: name.clone(),
+            id: crate::semantic::SymbolId::stdlib_placeholder(),
+            token: self.module.id,
+        })
     }
 
     /// Extract generic type arguments from path arguments

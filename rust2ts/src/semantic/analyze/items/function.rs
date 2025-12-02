@@ -1,6 +1,4 @@
-use crate::semantic::{
-    FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo,
-};
+use crate::semantic::{FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -10,7 +8,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let name = item.sig.ident.to_string();
 
         // Extract generic parameter names
-        let generics: Vec<String> = item.sig.generics.params.iter()
+        let generics: Vec<String> = item
+            .sig
+            .generics
+            .params
+            .iter()
             .filter_map(|param| {
                 if let syn::GenericParam::Type(type_param) = param {
                     Some(type_param.ident.to_string())
@@ -121,10 +123,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         // 4. Register Symbol - check if already pre-declared
-        let id = if let Some(existing_id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
+        let id = if let Some(existing_id) = self
+            .current_scope
+            .resolve(&name, &self.generic_context_stack)
+        {
             // Update the pre-declared symbol with param_patterns
-            if let Some(SymbolInfo::Function { param_patterns: existing_patterns, .. }) =
-                self.module.symbol_table.get_mut(existing_id)
+            if let Some(SymbolInfo::Function {
+                param_patterns: existing_patterns,
+                ..
+            }) = self.module.symbol_table.get_mut(existing_id)
             {
                 *existing_patterns = param_patterns;
             }
@@ -151,7 +158,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         std::mem::swap(&mut self.current_scope, &mut fn_scope);
 
         // Bind arguments to scope - analyze each parameter pattern
-        for (i, input) in item.sig.inputs.iter().enumerate() {
+        for input in item.sig.inputs.iter() {
             match input {
                 syn::FnArg::Typed(pat_type) => {
                     // Analyze the pattern - this registers the variable in the scope
@@ -170,7 +177,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         let body = self.analyze_block(&item.block);
-        
+
         std::mem::swap(&mut self.current_scope, &mut fn_scope);
         self.function_return_type_stack.pop();
 

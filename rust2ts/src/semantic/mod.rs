@@ -159,6 +159,7 @@ pub enum SymbolInfo<'id> {
     },
     GenericParam {
         name: String,
+        bounds: Vec<ResolvedType<'id>>,
     },
     /// Represents a `#[wasm_bindgen]` module. The code within is not translated
     /// but is compiled to WASM and imported by the generated TypeScript.
@@ -224,15 +225,86 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Pushes a new generic context onto the stack when entering a generic scope.
     fn enter_generic_scope(&mut self, generics: &syn::Generics) {
         let mut generic_scope = HashMap::new();
+        // 1. Register names
         for param in &generics.params {
             if let syn::GenericParam::Type(type_param) = param {
                 let name = type_param.ident.to_string();
-                let info = SymbolInfo::GenericParam { name: name.clone() };
+                let info = SymbolInfo::GenericParam {
+                    name: name.clone(),
+                    bounds: Vec::new(),
+                };
                 let id = self.module.symbol_table.add(info);
                 generic_scope.insert(name, id);
             }
         }
         self.generic_context_stack.push(generic_scope);
+
+        // 2. Collect bounds to resolve (to avoid borrow checker issues)
+        let mut updates: Vec<(SymbolId, Vec<ResolvedType<'id>>)> = Vec::new();
+
+        // From inline bounds: <T: Add>
+        for param in &generics.params {
+            if let syn::GenericParam::Type(type_param) = param
+                && !type_param.bounds.is_empty()
+                && let Some(id) = self
+                    .generic_context_stack
+                    .last()
+                    .unwrap()
+                    .get(&type_param.ident.to_string())
+                    .copied()
+            {
+                let mut resolved_bounds = Vec::new();
+
+                for bound in &type_param.bounds {
+                    if let syn::TypeParamBound::Trait(trait_bound) = bound {
+                        let ty = syn::Type::Path(syn::TypePath {
+                            qself: None,
+                            path: trait_bound.path.clone(),
+                        });
+                        resolved_bounds.push(self.resolve_type(&ty));
+                    }
+                }
+
+                if !resolved_bounds.is_empty() {
+                    updates.push((id, resolved_bounds));
+                }
+            }
+        }
+
+        // From where clause: where T: Add
+        if let Some(where_clause) = &generics.where_clause {
+            for predicate in &where_clause.predicates {
+                if let syn::WherePredicate::Type(predicate_type) = predicate {
+                    // Resolve the bounded type (T)
+                    let bounded_ty = self.resolve_type(&predicate_type.bounded_ty);
+
+                    if let ResolvedType::Named(named_ty) = bounded_ty {
+                        let mut resolved_bounds = Vec::new();
+                        for bound in &predicate_type.bounds {
+                            if let syn::TypeParamBound::Trait(trait_bound) = bound {
+                                let ty = syn::Type::Path(syn::TypePath {
+                                    qself: None,
+                                    path: trait_bound.path.clone(),
+                                });
+                                resolved_bounds.push(self.resolve_type(&ty));
+                            }
+                        }
+                        if !resolved_bounds.is_empty() {
+                            updates.push((named_ty.id, resolved_bounds));
+                        }
+                    }
+                }
+            }
+        }
+
+        // 3. Apply updates
+        for (id, new_bounds) in updates {
+            if let Some(SymbolInfo::GenericParam { bounds, .. }) =
+                self.module.symbol_table.get_mut(id)
+            {
+                bounds.extend(new_bounds);
+            }
+        }
     }
 
     /// Pops the generic context from the stack when leaving a generic scope.

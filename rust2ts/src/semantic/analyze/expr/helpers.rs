@@ -1,0 +1,276 @@
+use crate::semantic::{
+    PrimitiveType, ResolvedExpressionKind, ResolvedLiteral, ResolvedType, SemanticAnalyzer,
+};
+
+/// Smart pointer types that can be dereferenced
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SmartPointerType {
+    Box,
+    Rc,
+    Arc,
+    RefCell,
+    Cell,
+}
+
+impl SmartPointerType {
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "Box" => Some(Self::Box),
+            "Rc" => Some(Self::Rc),
+            "Arc" => Some(Self::Arc),
+            "RefCell" => Some(Self::RefCell),
+            "Cell" => Some(Self::Cell),
+            _ => None,
+        }
+    }
+}
+
+/// Standard library math constants
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MathConstant {
+    Pi,
+    E,
+    Tau,
+    Sqrt2,
+    Ln2,
+    Ln10,
+}
+
+impl MathConstant {
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "PI" => Some(Self::Pi),
+            "E" => Some(Self::E),
+            "TAU" => Some(Self::Tau),
+            "SQRT_2" => Some(Self::Sqrt2),
+            "LN_2" => Some(Self::Ln2),
+            "LN_10" => Some(Self::Ln10),
+            _ => None,
+        }
+    }
+
+    pub fn to_js(&self) -> &'static str {
+        match self {
+            Self::Pi => "Math.PI",
+            Self::E => "Math.E",
+            Self::Tau => "(2 * Math.PI)",
+            Self::Sqrt2 => "Math.SQRT2",
+            Self::Ln2 => "Math.LN2",
+            Self::Ln10 => "Math.LN10",
+        }
+    }
+}
+
+/// Common method names with known return type patterns
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KnownMethod {
+    // Methods that return the same type
+    ToString,
+    Clone,
+    // Methods that return number
+    Len,
+    // Methods that return bool
+    IsEmpty,
+    Contains,
+    StartsWith,
+    EndsWith,
+    // Methods that return unit
+    Push,
+    Pop,
+    Clear,
+    Insert,
+    Remove,
+    // Iterator methods
+    Iter,
+    IntoIter,
+    IterMut,
+    Map,
+    Filter,
+    FilterMap,
+    Collect,
+    // Option/Result methods
+    Unwrap,
+    UnwrapOr,
+    Expect,
+}
+
+impl KnownMethod {
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "to_string" => Some(Self::ToString),
+            "clone" => Some(Self::Clone),
+            "len" => Some(Self::Len),
+            "is_empty" => Some(Self::IsEmpty),
+            "contains" => Some(Self::Contains),
+            "starts_with" => Some(Self::StartsWith),
+            "ends_with" => Some(Self::EndsWith),
+            "push" => Some(Self::Push),
+            "pop" => Some(Self::Pop),
+            "clear" => Some(Self::Clear),
+            "insert" => Some(Self::Insert),
+            "remove" => Some(Self::Remove),
+            "iter" => Some(Self::Iter),
+            "into_iter" => Some(Self::IntoIter),
+            "iter_mut" => Some(Self::IterMut),
+            "map" => Some(Self::Map),
+            "filter" => Some(Self::Filter),
+            "filter_map" => Some(Self::FilterMap),
+            "collect" => Some(Self::Collect),
+            "unwrap" => Some(Self::Unwrap),
+            "unwrap_or" => Some(Self::UnwrapOr),
+            "expect" => Some(Self::Expect),
+            _ => None,
+        }
+    }
+}
+
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Gets the inner type of a reference type (dereference)
+    pub(crate) fn get_dereferenced_type(
+        &self,
+        ty: &ResolvedType<'id>,
+    ) -> Option<ResolvedType<'id>> {
+        match ty {
+            ResolvedType::Reference(ref_type) => Some((*ref_type.element_type).clone()),
+            ResolvedType::Generic(generic) => {
+                // Handle Box<T>, Rc<T>, Arc<T>, etc.
+                if SmartPointerType::from_str(&generic.base.name).is_some() {
+                    if let Some(crate::semantic::GenericParam::Type(inner)) =
+                        generic.params.first()
+                    {
+                        Some(inner.clone())
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                }
+            }
+            _ => None,
+        }
+    }
+
+    /// Unifies types from a vector of types (for match arms, loop breaks, etc.)
+    pub(crate) fn unify_branch_types_for_vec(
+        &self,
+        types: Vec<ResolvedType<'id>>,
+    ) -> Option<ResolvedType<'id>> {
+        if types.is_empty() {
+            return None;
+        }
+
+        let mut result = types[0].clone();
+        for ty in types.iter().skip(1) {
+            result = self.unify_two_types(&result, ty);
+        }
+        Some(result)
+    }
+
+    /// Unifies two types, finding a common type between them
+    pub(crate) fn unify_two_types(
+        &self,
+        a: &ResolvedType<'id>,
+        b: &ResolvedType<'id>,
+    ) -> ResolvedType<'id> {
+        if a == b {
+            return a.clone();
+        }
+        if *a == ResolvedType::Never {
+            return b.clone();
+        }
+        if *b == ResolvedType::Never {
+            return a.clone();
+        }
+        if *a == ResolvedType::Unknown || *b == ResolvedType::Unknown {
+            return ResolvedType::Unknown;
+        }
+        // Types are incompatible - return the first
+        a.clone()
+    }
+    /// Try to handle stdlib constants like SystemTime::UNIX_EPOCH, std::f64::consts::PI, etc.
+    pub fn try_std_constant(
+        &self,
+        type_name: &str,
+        const_name: &str,
+    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+        // SystemTime::UNIX_EPOCH
+        if type_name == "SystemTime" && const_name == "UNIX_EPOCH" {
+            return Some((
+                ResolvedExpressionKind::StdTypeConstructor {
+                    type_name: "SystemTime".to_string(),
+                    method_name: "UNIX_EPOCH".to_string(),
+                    args: vec![],
+                },
+                ResolvedType::Unknown,
+            ));
+        }
+
+        // f64::consts or similar - these are typically accessed through std::f64::consts::PI
+        if matches!(type_name, "f64" | "f32") {
+            if let Some(constant) = MathConstant::from_str(const_name) {
+                return Some((
+                    ResolvedExpressionKind::Literal(ResolvedLiteral::String(
+                        constant.to_js().to_string(),
+                    )),
+                    ResolvedType::Primitive(PrimitiveType::Number),
+                ));
+            }
+        }
+
+        None
+    }
+
+    pub fn resolve_method_return_type(
+        &self,
+        receiver_type: &ResolvedType<'id>,
+        method_name: &str,
+    ) -> ResolvedType<'id> {
+        let Some(method) = KnownMethod::from_str(method_name) else {
+            return ResolvedType::Unknown;
+        };
+
+        match method {
+            // Methods that return the same type
+            KnownMethod::ToString | KnownMethod::Clone => receiver_type.clone(),
+
+            // Methods that return number
+            KnownMethod::Len => ResolvedType::Primitive(PrimitiveType::Number),
+
+            // Methods that return bool
+            KnownMethod::IsEmpty
+            | KnownMethod::Contains
+            | KnownMethod::StartsWith
+            | KnownMethod::EndsWith => ResolvedType::Primitive(PrimitiveType::Bool),
+
+            // Methods that return unit
+            KnownMethod::Push
+            | KnownMethod::Pop
+            | KnownMethod::Clear
+            | KnownMethod::Insert
+            | KnownMethod::Remove => ResolvedType::Unit,
+
+            // Iterator methods that preserve type
+            KnownMethod::Iter
+            | KnownMethod::IntoIter
+            | KnownMethod::IterMut
+            | KnownMethod::Map
+            | KnownMethod::Filter
+            | KnownMethod::FilterMap => receiver_type.clone(),
+
+            // Would need turbofish to determine
+            KnownMethod::Collect => ResolvedType::Unknown,
+
+            // Option/Result unwrap methods
+            KnownMethod::Unwrap | KnownMethod::UnwrapOr | KnownMethod::Expect => {
+                // For Option<T>, return T
+                if let ResolvedType::Generic(g) = receiver_type
+                    && g.base.name == "Option"
+                    && let Some(crate::semantic::GenericParam::Type(inner)) = g.params.first()
+                {
+                    return inner.clone();
+                }
+                ResolvedType::Unknown
+            }
+        }
+    }
+}
