@@ -27,7 +27,15 @@ use syn::visit::Visit;
 pub struct ModuleId<'id>(pub Id<'id>);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct SymbolId(usize);
+pub struct SymbolId(pub usize);
+
+impl SymbolId {
+    /// Creates a placeholder SymbolId for standard library types.
+    /// These are not registered in the symbol table.
+    pub const fn stdlib_placeholder() -> Self {
+        Self(usize::MAX)
+    }
+}
 
 #[derive(Debug)]
 pub struct SymbolTable<'id> {

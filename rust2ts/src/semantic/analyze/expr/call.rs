@@ -80,9 +80,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 }
             }
 
-            // Single-segment path: could be a tuple struct or regular function
+            // Single-segment path: could be a tuple struct, regular function, or prelude enum variant
             if path.segments.len() == 1 {
                 let name = path.segments[0].ident.to_string();
+
+                // Check for well-known prelude enum variants (Some, None, Ok, Err)
+                if let Some((kind, ty)) =
+                    self.try_prelude_enum_variant(&name, args.clone())
+                {
+                    return (kind, ty);
+                }
 
                 // Try to resolve as a type in scope (tuple struct or enum variant)
                 if let Some(id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
@@ -231,6 +238,119 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 _ => vec![],
             }
         })
+    }
+
+    /// Try to handle prelude enum variants (Some, None, Ok, Err)
+    fn try_prelude_enum_variant(
+        &self,
+        name: &str,
+        args: Vec<ResolvedExpression<'id>>,
+    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+        use crate::semantic::{GenericParam, GenericType, SymbolId};
+
+        match name {
+            "Some" => {
+                // Some(value) - infer type from the argument
+                let inner_type = args
+                    .first()
+                    .map(|arg| arg.resolved_type.clone())
+                    .unwrap_or(ResolvedType::Unknown);
+
+                let option_type = ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: "Option".to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![GenericParam::Type(inner_type)],
+                });
+
+                Some((
+                    ResolvedExpressionKind::PreludeEnumVariant {
+                        enum_name: "Option".to_string(),
+                        variant_name: "Some".to_string(),
+                        args,
+                    },
+                    option_type,
+                ))
+            }
+            "None" => {
+                let option_type = ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: "Option".to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![GenericParam::Type(ResolvedType::Unknown)],
+                });
+
+                Some((
+                    ResolvedExpressionKind::PreludeEnumVariant {
+                        enum_name: "Option".to_string(),
+                        variant_name: "None".to_string(),
+                        args: vec![],
+                    },
+                    option_type,
+                ))
+            }
+            "Ok" => {
+                // Ok(value) - infer type from the argument
+                let inner_type = args
+                    .first()
+                    .map(|arg| arg.resolved_type.clone())
+                    .unwrap_or(ResolvedType::Unknown);
+
+                let result_type = ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: "Result".to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![
+                        GenericParam::Type(inner_type),
+                        GenericParam::Type(ResolvedType::Unknown),
+                    ],
+                });
+
+                Some((
+                    ResolvedExpressionKind::PreludeEnumVariant {
+                        enum_name: "Result".to_string(),
+                        variant_name: "Ok".to_string(),
+                        args,
+                    },
+                    result_type,
+                ))
+            }
+            "Err" => {
+                // Err(error) - infer type from the argument
+                let inner_type = args
+                    .first()
+                    .map(|arg| arg.resolved_type.clone())
+                    .unwrap_or(ResolvedType::Unknown);
+
+                let result_type = ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: "Result".to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![
+                        GenericParam::Type(ResolvedType::Unknown),
+                        GenericParam::Type(inner_type),
+                    ],
+                });
+
+                Some((
+                    ResolvedExpressionKind::PreludeEnumVariant {
+                        enum_name: "Result".to_string(),
+                        variant_name: "Err".to_string(),
+                        args,
+                    },
+                    result_type,
+                ))
+            }
+            _ => None,
+        }
     }
 
     /// Try to handle standard library type constructors

@@ -301,6 +301,34 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 inherent_methods: _,
                 implemented_traits: _,
             } => {
+                // Unit structs (no fields) become empty namespaces
+                // This allows them to have static methods via impl blocks
+                if fields.is_empty() {
+                    let namespace_decl = TsModuleDecl {
+                        span: DUMMY_SP,
+                        declare: false,
+                        global: false,
+                        namespace: true,
+                        id: TsModuleName::Ident(Ident::new(
+                            name.clone().into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        )),
+                        body: Some(TsNamespaceBody::TsModuleBlock(TsModuleBlock {
+                            span: DUMMY_SP,
+                            body: vec![],
+                        })),
+                    };
+
+                    return Some(vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(
+                        ExportDecl {
+                            span: DUMMY_SP,
+                            decl: Decl::TsModule(Box::new(namespace_decl)),
+                        },
+                    ))]);
+                }
+
+                // Regular structs with fields become interfaces
                 let interface_name = name.clone();
                 let ident = Ident::new(interface_name.into(), DUMMY_SP, SyntaxContext::empty());
                 let type_compiler = TypeCompiler::new();

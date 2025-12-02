@@ -1,5 +1,5 @@
-use crate::semantic::{self, ResolvedType, GenericParam};
-use swc_common::{DUMMY_SP, SyntaxContext};
+use crate::semantic::{self, GenericParam, ResolvedType};
+use swc_common::{SyntaxContext, DUMMY_SP};
 use swc_ecma_ast::{TsArrayType, TsTupleElement, TsTupleType};
 use swc_ecma_ast::{
     TsKeywordType, TsKeywordTypeKind, TsType, TsTypeRef, TsUnionOrIntersectionType, TsUnionType,
@@ -20,14 +20,56 @@ impl TypeCompiler {
             ResolvedType::Tuple(elements) => self.compile_tuple(elements),
             ResolvedType::Unit => self.compile_unit(),
             ResolvedType::Reference(r) => self.compile(&r.element_type),
-            ResolvedType::Array { element_type, .. } => {
-                 TsType::TsArrayType(TsArrayType {
-                    span: DUMMY_SP,
-                    elem_type: Box::new(self.compile(element_type)),
-                })
-            }
-            _ => self.compile_any(),
+            ResolvedType::Array { element_type, .. } => TsType::TsArrayType(TsArrayType {
+                span: DUMMY_SP,
+                elem_type: Box::new(self.compile(element_type)),
+            }),
+            ResolvedType::Slice(element_type) => TsType::TsArrayType(TsArrayType {
+                span: DUMMY_SP,
+                elem_type: Box::new(self.compile(element_type)),
+            }),
+            ResolvedType::Never => TsType::TsKeywordType(TsKeywordType {
+                span: DUMMY_SP,
+                kind: TsKeywordTypeKind::TsNeverKeyword,
+            }),
+            ResolvedType::Function(func) => self.compile_function_type(func),
+            ResolvedType::Unknown => self.compile_any(),
         }
+    }
+
+    fn compile_function_type(&self, func: &semantic::FunctionType) -> TsType {
+        use swc_ecma_ast::{TsFnOrConstructorType, TsFnParam, TsFnType};
+
+        let params: Vec<TsFnParam> = func
+            .param_names
+            .iter()
+            .zip(func.param_types.iter())
+            .map(|(name, ty)| {
+                TsFnParam::Ident(swc_ecma_ast::BindingIdent {
+                    id: swc_ecma_ast::Ident::new(
+                        name.clone().into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ),
+                    type_ann: Some(Box::new(swc_ecma_ast::TsTypeAnn {
+                        span: DUMMY_SP,
+                        type_ann: Box::new(self.compile(ty)),
+                    })),
+                })
+            })
+            .collect();
+
+        let return_type = Box::new(swc_ecma_ast::TsTypeAnn {
+            span: DUMMY_SP,
+            type_ann: Box::new(self.compile(&func.return_type)),
+        });
+
+        TsType::TsFnOrConstructorType(TsFnOrConstructorType::TsFnType(TsFnType {
+            span: DUMMY_SP,
+            params,
+            type_params: None,
+            type_ann: return_type,
+        }))
     }
 
     fn compile_any(&self) -> TsType {
@@ -69,24 +111,30 @@ impl TypeCompiler {
 
     fn compile_generic_type(&self, generic_type: &semantic::GenericType) -> TsType {
         match generic_type.base.name.as_str() {
+            // Option<T> -> T | null
             "Option" => {
-                if let Some(inner) = generic_type.params.first().and_then(|p| self.extract_type(p)) {
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
                     let inner_type = self.compile(inner);
                     let null_type = TsType::TsKeywordType(TsKeywordType {
                         span: DUMMY_SP,
                         kind: TsKeywordTypeKind::TsNullKeyword,
                     });
-                    return TsType::TsUnionOrIntersectionType(TsUnionOrIntersectionType::TsUnionType(
-                        TsUnionType {
+                    return TsType::TsUnionOrIntersectionType(
+                        TsUnionOrIntersectionType::TsUnionType(TsUnionType {
                             span: DUMMY_SP,
                             types: vec![Box::new(inner_type), Box::new(null_type)],
-                        },
-                    ));
+                        }),
+                    );
                 }
                 self.compile_any()
             }
-            "Vec" => {
-                if let Some(inner) = generic_type.params.first().and_then(|p| self.extract_type(p)) {
+            // Vec<T>, VecDeque<T>, LinkedList<T>, BinaryHeap<T> -> T[]
+            "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" => {
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
                     let inner_type = self.compile(inner);
                     return TsType::TsArrayType(TsArrayType {
                         span: DUMMY_SP,
@@ -95,11 +143,80 @@ impl TypeCompiler {
                 }
                 self.compile_any()
             }
+            // Result<T, E> -> { ok: T } | { err: E } (discriminated union)
+            "Result" => {
+                let mut params_iter = generic_type.params.iter();
+                let ok_type = params_iter.next().and_then(|p| self.extract_type(p));
+                let err_type = params_iter.next().and_then(|p| self.extract_type(p));
+
+                match (ok_type, err_type) {
+                    (Some(ok), Some(err)) => {
+                        // Create discriminated union: { ok: true, value: T } | { ok: false, error: E }
+                        let ok_variant = self.make_result_variant(true, self.compile(ok));
+                        let err_variant = self.make_result_variant(false, self.compile(err));
+                        TsType::TsUnionOrIntersectionType(TsUnionOrIntersectionType::TsUnionType(
+                            TsUnionType {
+                                span: DUMMY_SP,
+                                types: vec![Box::new(ok_variant), Box::new(err_variant)],
+                            },
+                        ))
+                    }
+                    (Some(ok), None) => self.compile(ok),
+                    _ => self.compile_any(),
+                }
+            }
+            // Box<T>, Rc<T>, Arc<T>, RefCell<T>, Cell<T>, Mutex<T>, RwLock<T> -> T (transparent)
+            "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock" => {
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    return self.compile(inner);
+                }
+                self.compile_any()
+            }
+            // HashMap<K, V>, BTreeMap<K, V> -> Map<K, V>
+            "HashMap" | "BTreeMap" => {
+                let mut params_iter = generic_type.params.iter();
+                let key_type = params_iter.next().and_then(|p| self.extract_type(p));
+                let value_type = params_iter.next().and_then(|p| self.extract_type(p));
+
+                match (key_type, value_type) {
+                    (Some(k), Some(v)) => self.make_ts_type_ref(
+                        "Map",
+                        vec![Box::new(self.compile(k)), Box::new(self.compile(v))],
+                    ),
+                    _ => self.compile_any(),
+                }
+            }
+            // HashSet<T>, BTreeSet<T> -> Set<T>
+            "HashSet" | "BTreeSet" => {
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    return self.make_ts_type_ref("Set", vec![Box::new(self.compile(inner))]);
+                }
+                self.compile_any()
+            }
+            // Cow<T> -> T (transparent for codegen purposes)
+            "Cow" => {
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    return self.compile(inner);
+                }
+                self.compile_any()
+            }
+            // Default: keep as generic type reference
             _ => {
-                let base_type_name =
-                    swc_ecma_ast::Ident::new(generic_type.base.name.clone().into(), DUMMY_SP, SyntaxContext::empty());
-                
-                let params: Vec<Box<TsType>> = generic_type.params.iter()
+                let base_type_name = swc_ecma_ast::Ident::new(
+                    generic_type.base.name.clone().into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                );
+
+                let params: Vec<Box<TsType>> = generic_type
+                    .params
+                    .iter()
                     .filter_map(|p| self.extract_type(p).map(|t| Box::new(self.compile(t))))
                     .collect();
 
@@ -119,6 +236,84 @@ impl TypeCompiler {
                 })
             }
         }
+    }
+
+    /// Helper to create a Result variant type: { ok: true/false, value/error: T }
+    fn make_result_variant(&self, is_ok: bool, inner_type: TsType) -> TsType {
+        use swc_ecma_ast::{TsLit, TsLitType, TsPropertySignature, TsTypeLit};
+
+        let (tag_value, field_name) = if is_ok {
+            (true, "value")
+        } else {
+            (false, "error")
+        };
+
+        let ok_prop = TsPropertySignature {
+            span: DUMMY_SP,
+            readonly: true,
+            key: Box::new(swc_ecma_ast::Expr::Ident(swc_ecma_ast::Ident::new(
+                "ok".into(),
+                DUMMY_SP,
+                SyntaxContext::empty(),
+            ))),
+            computed: false,
+            optional: false,
+            type_ann: Some(Box::new(swc_ecma_ast::TsTypeAnn {
+                span: DUMMY_SP,
+                type_ann: Box::new(TsType::TsLitType(TsLitType {
+                    span: DUMMY_SP,
+                    lit: TsLit::Bool(swc_ecma_ast::Bool {
+                        span: DUMMY_SP,
+                        value: tag_value,
+                    }),
+                })),
+            })),
+        };
+
+        let value_prop = TsPropertySignature {
+            span: DUMMY_SP,
+            readonly: false,
+            key: Box::new(swc_ecma_ast::Expr::Ident(swc_ecma_ast::Ident::new(
+                field_name.into(),
+                DUMMY_SP,
+                SyntaxContext::empty(),
+            ))),
+            computed: false,
+            optional: false,
+            type_ann: Some(Box::new(swc_ecma_ast::TsTypeAnn {
+                span: DUMMY_SP,
+                type_ann: Box::new(inner_type),
+            })),
+        };
+
+        TsType::TsTypeLit(TsTypeLit {
+            span: DUMMY_SP,
+            members: vec![
+                swc_ecma_ast::TsTypeElement::TsPropertySignature(ok_prop),
+                swc_ecma_ast::TsTypeElement::TsPropertySignature(value_prop),
+            ],
+        })
+    }
+
+    /// Helper to create a TypeScript type reference with parameters
+    fn make_ts_type_ref(&self, name: &str, params: Vec<Box<TsType>>) -> TsType {
+        let type_name =
+            swc_ecma_ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
+
+        let type_params = if params.is_empty() {
+            None
+        } else {
+            Some(Box::new(swc_ecma_ast::TsTypeParamInstantiation {
+                span: DUMMY_SP,
+                params,
+            }))
+        };
+
+        TsType::TsTypeRef(TsTypeRef {
+            span: DUMMY_SP,
+            type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
+            type_params,
+        })
     }
 
     fn compile_tuple(&self, elements: &[ResolvedType]) -> TsType {

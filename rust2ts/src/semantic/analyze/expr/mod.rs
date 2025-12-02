@@ -75,12 +75,34 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         expr: &syn::ExprPath,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        use crate::semantic::{GenericParam, GenericType, NamedType, SymbolId};
+
         // Get the path segments
         let path = &expr.path;
 
         // Simple case: single-segment path (variable or function name)
         if path.segments.len() == 1 {
             let name = path.segments[0].ident.to_string();
+
+            // Handle `None` as a special prelude enum variant
+            if name == "None" {
+                let option_type = ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: "Option".to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![GenericParam::Type(ResolvedType::Unknown)],
+                });
+                return (
+                    ResolvedExpressionKind::PreludeEnumVariant {
+                        enum_name: "Option".to_string(),
+                        variant_name: "None".to_string(),
+                        args: vec![],
+                    },
+                    option_type,
+                );
+            }
 
             // Try to resolve as a variable in scope
             if let Some(id) = self.current_scope.resolve(&name, &self.generic_context_stack)

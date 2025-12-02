@@ -193,6 +193,16 @@ pub enum ResolvedExpressionKind<'id> {
         /// Arguments to the constructor
         args: Vec<ResolvedExpression<'id>>,
     },
+    /// Prelude enum variant construction (e.g., `Some(value)`, `None`, `Ok(value)`, `Err(error)`)
+    /// These are special because they're not explicitly imported but always available
+    PreludeEnumVariant {
+        /// The enum name (e.g., "Option", "Result")
+        enum_name: String,
+        /// The variant name (e.g., "Some", "None", "Ok", "Err")
+        variant_name: String,
+        /// Arguments for tuple variants (empty for unit variants like None)
+        args: Vec<ResolvedExpression<'id>>,
+    },
 }
 
 /// Represents the kind of enum variant for EnumVariantLiteral
