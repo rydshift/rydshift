@@ -3,8 +3,8 @@
 //! This module contains the implementation for analyzing `syn::Expr::If` variants.
 
 use crate::semantic::{
-    PrimitiveType, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedType,
-    SemanticAnalyzer,
+    PrimitiveType, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
+    ResolvedStatement, ResolvedType, SemanticAnalyzer,
 };
 use syn;
 
@@ -22,21 +22,60 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         expr: &syn::ExprIf,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        // 1. Analyze the condition.
-        let condition = self.analyze_expr(&expr.cond);
+        // Check if this is an if-let pattern (e.g., `if let Some(x) = value`)
+        let (condition, if_let_binding) = if let syn::Expr::Let(let_expr) = &*expr.cond {
+            // This is an if-let pattern
+            // Analyze the scrutinee (the expression being matched)
+            let scrutinee = self.analyze_expr(&let_expr.expr);
 
-        // 2. Type-check the condition. It must be a boolean.
-        if condition.resolved_type != ResolvedType::Primitive(PrimitiveType::Bool)
-            && condition.resolved_type != ResolvedType::Unknown
-        {
-            eprintln!(
-                "Error: Mismatched types. `if` condition must be a boolean, but found `{:?}`.",
-                condition.resolved_type
-            );
-        }
+            // Analyze the pattern to extract bindings
+            let pattern = self.analyze_pattern(&let_expr.pat);
+
+            // Generate the condition: scrutinee !== undefined
+            let condition = ResolvedExpression {
+                kind: ResolvedExpressionKind::BinaryOp {
+                    op: crate::semantic::ResolvedBinaryOp::Ne,
+                    left: Box::new(scrutinee.clone()),
+                    right: Box::new(ResolvedExpression {
+                        kind: ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
+                        resolved_type: ResolvedType::Unit,
+                    }),
+                },
+                resolved_type: ResolvedType::Primitive(PrimitiveType::Bool),
+            };
+
+            // Store the binding info (scrutinee and pattern) for injecting into then_block
+            (condition, Some((scrutinee, pattern)))
+        } else {
+            // Regular if expression
+            let condition = self.analyze_expr(&expr.cond);
+
+            // Type-check the condition. It must be a boolean.
+            if condition.resolved_type != ResolvedType::Primitive(PrimitiveType::Bool)
+                && condition.resolved_type != ResolvedType::Unknown
+            {
+                eprintln!(
+                    "Error: Mismatched types. `if` condition must be a boolean, but found `{:?}`.",
+                    condition.resolved_type
+                );
+            }
+
+            (condition, None)
+        };
 
         // 3. Analyze the `then` block.
-        let then_block = self.analyze_block(&expr.then_branch);
+        let mut then_block = self.analyze_block(&expr.then_branch);
+
+        // If this is an if-let, inject the destructuring statement at the start of then_block
+        if let Some((scrutinee, pattern)) = if_let_binding {
+            let let_stmt = ResolvedStatement::Let {
+                pattern,
+                resolved_type: scrutinee.resolved_type.clone(),
+                initializer: Some(Box::new(scrutinee)),
+            };
+            then_block.statements.insert(0, let_stmt);
+        }
+
         let then_type = then_block
             .tail_expression
             .as_ref()

@@ -49,11 +49,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // 3. Resolve Fields
         let mut resolved_fields = Vec::new();
-        for field in &item.fields {
+        for (index, field) in item.fields.iter().enumerate() {
             let field_name = field.ident.as_ref().map(|i| i.to_string()).unwrap_or_else(|| {
-                // Tuple struct fields
-                // We might use index as name or handle differently
-                "0".to_string() // Simplified
+                // Tuple struct fields - use the index as the field name
+                index.to_string()
             });
             let field_type = self.resolve_type(&field.ty);
             resolved_fields.push((field_name, field_type));

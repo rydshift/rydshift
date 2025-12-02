@@ -120,6 +120,8 @@ pub enum SymbolInfo<'id> {
         generics: Vec<String>,
         /// The name of the type this function belongs to (for impl methods)
         owner_type: Option<String>,
+        /// Destructuring patterns for each parameter. If None, the parameter is a simple identifier.
+        param_patterns: Vec<Option<ResolvedPattern<'id>>>,
     },
     Struct {
         name: String,

@@ -59,7 +59,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let param_names: Vec<String> = params
             .iter()
             .enumerate()
-            .map(|(i, p)| self.get_pattern_name(p).unwrap_or_else(|| format!("arg{}", i)))
+            .map(|(i, p)| {
+                if let crate::semantic::ResolvedPattern::Identifier { name, .. } = p {
+                    name.clone()
+                } else {
+                    format!("arg{}", i)
+                }
+            })
             .collect();
 
         let resolved_type = ResolvedType::Function(FunctionType {

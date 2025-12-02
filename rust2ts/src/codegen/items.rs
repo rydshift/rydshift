@@ -2,13 +2,14 @@
 
 use crate::codegen::types::TypeCompiler;
 use crate::codegen::Codegen;
-use crate::semantic::{EnumVariant, ResolvedItem, SymbolInfo};
+use crate::semantic::{EnumVariant, ResolvedItem, ResolvedPattern, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_common::{SyntaxContext, DUMMY_SP};
 use swc_ecma_ast::{
-    Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat,
-    TsInterfaceBody, TsInterfaceDecl, TsModuleBlock, TsModuleDecl, TsModuleName,
-    TsNamespaceBody, TsPropertySignature, TsTypeAnn, TsTypeElement,
+    BlockStmt, Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat,
+    Stmt, TsInterfaceBody, TsInterfaceDecl, TsModuleBlock, TsModuleDecl, TsModuleName,
+    TsNamespaceBody, TsPropertySignature, TsTypeAnn, TsTypeElement, VarDecl, VarDeclKind,
+    VarDeclarator,
 };
 
 impl<'a, 'id> Codegen<'a, 'id> {
@@ -34,6 +35,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 signature,
                 generics: _,
                 owner_type: _,
+                param_patterns,
             } => {
                 let func_name = name.to_case(Case::Camel);
                 let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
@@ -69,14 +71,27 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     type_ann: Box::new(type_compiler.compile(&signature.return_type)),
                 }));
 
-                // Generate function body
-                let body_block = Some(self.compile_block(body));
+                // Generate function body with destructuring statements prepended
+                let mut body_block = self.compile_block(body);
+
+                // Generate destructuring statements for parameters with patterns
+                let destructuring_stmts = self.generate_destructuring_statements(
+                    &signature.param_names,
+                    param_patterns,
+                );
+
+                // Prepend destructuring statements to the function body
+                if !destructuring_stmts.is_empty() {
+                    let mut new_stmts = destructuring_stmts;
+                    new_stmts.extend(body_block.stmts);
+                    body_block.stmts = new_stmts;
+                }
 
                 let function = Function {
                     params,
                     decorators: Vec::new(),
                     span: DUMMY_SP,
-                    body: body_block,
+                    body: Some(body_block),
                     is_generator: false,
                     is_async: false,
                     type_params: None,
@@ -98,6 +113,142 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 ))])
             }
             _ => None,
+        }
+    }
+
+    /// Generates destructuring statements for function parameters with patterns
+    fn generate_destructuring_statements(
+        &self,
+        param_names: &[String],
+        param_patterns: &[Option<ResolvedPattern<'id>>],
+    ) -> Vec<Stmt> {
+        let mut stmts = Vec::new();
+
+        for (i, pattern_opt) in param_patterns.iter().enumerate() {
+            if let Some(pattern) = pattern_opt {
+                let param_name = &param_names[i];
+                let ts_param_name = param_name.to_case(Case::Camel);
+
+                // Generate: const <pattern> = <param_name>;
+                if let Some(destructuring_pat) = self.pattern_to_destructuring_pat(pattern) {
+                    let var_decl = VarDecl {
+                        span: DUMMY_SP,
+                        kind: VarDeclKind::Const,
+                        declare: false,
+                        decls: vec![VarDeclarator {
+                            span: DUMMY_SP,
+                            name: destructuring_pat,
+                            init: Some(Box::new(swc_ecma_ast::Expr::Ident(Ident::new(
+                                ts_param_name.into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            )))),
+                            definite: false,
+                        }],
+                        ctxt: SyntaxContext::empty(),
+                    };
+
+                    stmts.push(Stmt::Decl(Decl::Var(Box::new(var_decl))));
+                }
+            }
+        }
+
+        stmts
+    }
+
+    /// Converts a ResolvedPattern to a TypeScript destructuring pattern (Pat)
+    fn pattern_to_destructuring_pat(&self, pattern: &ResolvedPattern<'id>) -> Option<Pat> {
+        match pattern {
+            ResolvedPattern::Identifier { name, .. } => {
+                let ts_name = name.to_case(Case::Camel);
+                Some(Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                }))
+            }
+            ResolvedPattern::Tuple(elements) => {
+                let elem_pats: Vec<Option<Pat>> = elements
+                    .iter()
+                    .map(|p| self.pattern_to_destructuring_pat(p))
+                    .collect();
+                Some(Pat::Array(swc_ecma_ast::ArrayPat {
+                    span: DUMMY_SP,
+                    elems: elem_pats,
+                    optional: false,
+                    type_ann: None,
+                }))
+            }
+            ResolvedPattern::Struct { fields, .. } => {
+                let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
+                    .iter()
+                    .filter_map(|(field_name, subpattern)| {
+                        let ts_field_name = field_name.to_case(Case::Camel);
+                        let value_pat = self.pattern_to_destructuring_pat(subpattern)?;
+
+                        Some(swc_ecma_ast::ObjectPatProp::KeyValue(
+                            swc_ecma_ast::KeyValuePatProp {
+                                key: swc_ecma_ast::PropName::Ident(
+                                    swc_ecma_ast::IdentName::new(ts_field_name.into(), DUMMY_SP)
+                                ),
+                                value: Box::new(value_pat),
+                            },
+                        ))
+                    })
+                    .collect();
+                Some(Pat::Object(swc_ecma_ast::ObjectPat {
+                    span: DUMMY_SP,
+                    props,
+                    optional: false,
+                    type_ann: None,
+                }))
+            }
+            ResolvedPattern::Wildcard => {
+                // Use underscore for wildcard
+                Some(Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                }))
+            }
+            ResolvedPattern::At { name, .. } => {
+                // For @ patterns, just use the name
+                let ts_name = name.to_case(Case::Camel);
+                Some(Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    type_ann: None,
+                }))
+            }
+            ResolvedPattern::Slice { front, middle, .. } => {
+                let mut elem_pats: Vec<Option<Pat>> = front
+                    .iter()
+                    .map(|p| self.pattern_to_destructuring_pat(p))
+                    .collect();
+
+                // Add rest element if there's a middle binding
+                if let Some(rest_id) = middle {
+                    if let Some(crate::semantic::SymbolInfo::Variable { name, .. }) =
+                        self.module.symbol_table.get(*rest_id)
+                    {
+                        let ts_name = name.to_case(Case::Camel);
+                        elem_pats.push(Some(Pat::Rest(swc_ecma_ast::RestPat {
+                            span: DUMMY_SP,
+                            dot3_token: DUMMY_SP,
+                            arg: Box::new(Pat::Ident(swc_ecma_ast::BindingIdent {
+                                id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                                type_ann: None,
+                            })),
+                            type_ann: None,
+                        })));
+                    }
+                }
+
+                Some(Pat::Array(swc_ecma_ast::ArrayPat {
+                    span: DUMMY_SP,
+                    elems: elem_pats,
+                    optional: false,
+                    type_ann: None,
+                }))
+            }
+            _ => None, // Other patterns not yet supported
         }
     }
 

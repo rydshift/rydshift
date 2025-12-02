@@ -13,23 +13,29 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // 2. Analyze Parameters
         let mut param_names = Vec::new();
         let mut param_types = Vec::new();
+        let mut param_patterns = Vec::new();
         for input in &item.sig.inputs {
             match input {
                 syn::FnArg::Typed(pat_type) => {
                     let ty = self.resolve_type(&pat_type.ty);
                     param_types.push(ty);
                     // Extract parameter name from pattern
-                    let param_name = if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
-                        pat_ident.ident.to_string()
+                    let (param_name, pattern) = if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
+                        // Simple identifier - no destructuring needed
+                        (pat_ident.ident.to_string(), None)
                     } else {
-                        format!("arg{}", param_names.len())
+                        // Complex pattern - needs destructuring
+                        let pattern = self.analyze_pattern(&pat_type.pat);
+                        (format!("arg{}", param_names.len()), Some(pattern))
                     };
                     param_names.push(param_name);
+                    param_patterns.push(pattern);
                 }
                 syn::FnArg::Receiver(_) => {
                     // self argument
                     param_names.push("self".to_string());
                     param_types.push(ResolvedType::Unknown);
+                    param_patterns.push(None);
                 }
             }
         }
@@ -53,6 +59,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             signature,
             generics: Vec::new(),
             owner_type: None, // Standalone function, not in an impl block
+            param_patterns,
         };
         
         let id = self.module.symbol_table.add(info);
