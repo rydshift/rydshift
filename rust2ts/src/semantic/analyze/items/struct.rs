@@ -1,26 +1,16 @@
-use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
-use syn;
+use crate::semantic::{GenericParamDef, ResolvedItem, SemanticAnalyzer, SymbolInfo};
 use std::collections::HashMap;
+use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn pre_declare_struct(&mut self, item: &syn::ItemStruct) {
         let name = item.ident.to_string();
 
-        // Extract generic parameter names
-        let generics: Vec<String> = item.generics.params.iter()
-            .filter_map(|param| {
-                if let syn::GenericParam::Type(type_param) = param {
-                    Some(type_param.ident.to_string())
-                } else {
-                    None
-                }
-            })
-            .collect();
-
+        // Pre-declare with empty generics - bounds will be populated in analyze_item_struct
         let info = SymbolInfo::Struct {
             name: name.clone(),
-            fields: Vec::new(), // Empty for now, populated in analyze_item_struct
-            generics,
+            fields: Vec::new(),
+            generics: Vec::new(),
             inherent_methods: HashMap::new(),
             implemented_traits: HashMap::new(),
         };
@@ -32,7 +22,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     pub(crate) fn analyze_item_struct(&mut self, item: &syn::ItemStruct) -> ResolvedItem<'id> {
         let name = item.ident.to_string();
-        
+
         // 1. Resolve ID (should exist from pre-pass)
         // If it doesn't exist (e.g. defined inside a function?), we might need to define it now.
         // But 'visit_file' only runs pre-pass on top-level items.
@@ -41,7 +31,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             id
         } else {
             // Create it now (nested struct case)
-             let info = SymbolInfo::Struct {
+            let info = SymbolInfo::Struct {
                 name: name.clone(),
                 fields: Vec::new(),
                 generics: Vec::new(),
@@ -53,23 +43,36 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             id
         };
 
-        // 2. Enter Generic Scope - this allows T, U, etc. to be resolved
+        // 2. Enter Generic Scope - this allows T, U, etc. to be resolved and collects bounds
         self.enter_generic_scope(&item.generics);
 
-        // 3. Resolve Fields
+        // 3. Collect generic parameters with bounds
+        let generics = self.collect_generic_params(&item.generics);
+
+        // 4. Resolve Fields
         let mut resolved_fields = Vec::new();
         for (index, field) in item.fields.iter().enumerate() {
-            let field_name = field.ident.as_ref().map(|i| i.to_string()).unwrap_or_else(|| {
-                // Tuple struct fields - use the index as the field name
-                index.to_string()
-            });
+            let field_name = field
+                .ident
+                .as_ref()
+                .map(|i| i.to_string())
+                .unwrap_or_else(|| {
+                    // Tuple struct fields - use the index as the field name
+                    index.to_string()
+                });
             let field_type = self.resolve_type(&field.ty);
             resolved_fields.push((field_name, field_type));
         }
 
-        // 4. Update SymbolInfo
-        if let Some(SymbolInfo::Struct { fields, .. }) = self.module.symbol_table.get_mut(id) {
+        // 5. Update SymbolInfo with fields and generics (with bounds)
+        if let Some(SymbolInfo::Struct {
+            fields,
+            generics: stored_generics,
+            ..
+        }) = self.module.symbol_table.get_mut(id)
+        {
             *fields = resolved_fields;
+            *stored_generics = generics;
         }
 
         self.leave_generic_scope();

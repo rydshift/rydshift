@@ -6,7 +6,10 @@
 
 mod resolution;
 
-use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{
+    GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind,
+    ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
+};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -26,6 +29,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let method_name = expr.method.to_string();
         let args: Vec<ResolvedExpression<'id>> =
             expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
+
+        // Try to infer collection type parameters from method calls
+        self.try_infer_collection_type(&receiver, &method_name, &args);
 
         // Resolve type arguments if present
         let type_args = if let Some(turbofish) = &expr.turbofish {
@@ -53,5 +59,108 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             },
             return_type,
         )
+    }
+
+    /// Try to infer collection type parameters from method calls like .insert(), .add()
+    /// This updates the variable's type in the symbol table if we can infer the types.
+    fn try_infer_collection_type(
+        &mut self,
+        receiver: &ResolvedExpression<'id>,
+        method_name: &str,
+        args: &[ResolvedExpression<'id>],
+    ) {
+        // Only handle insert/add methods
+        if !matches!(method_name, "insert" | "add" | "push" | "push_back" | "push_front") {
+            return;
+        }
+
+        // Get the variable ID from the receiver if it's a simple variable
+        let var_id = match &receiver.kind {
+            ResolvedExpressionKind::Variable(id) => *id,
+            _ => return,
+        };
+
+        // Check if the variable has an Unknown type that needs inference
+        let needs_inference = match &receiver.resolved_type {
+            ResolvedType::Unknown => true,
+            ResolvedType::Generic(g) => {
+                // Check if any type params are Unknown
+                g.params.iter().any(|p| matches!(p, GenericParam::Type(ResolvedType::Unknown)))
+            }
+            _ => false,
+        };
+
+        if !needs_inference {
+            return;
+        }
+
+        // Get the variable info to determine the collection type
+        let collection_name = if let Some(info) = self.module.symbol_table.get(var_id) {
+            if let SymbolInfo::Variable { ty, .. } = info {
+                match ty {
+                    ResolvedType::Generic(g) => Some(g.base.name.clone()),
+                    ResolvedType::Named(n) => Some(n.name.clone()),
+                    _ => None,
+                }
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+
+        // Infer types based on the method and arguments
+        let inferred_type = match (collection_name.as_deref(), method_name, args.len()) {
+            // HashSet/BTreeSet.insert(value) -> infer element type
+            (Some(name @ ("HashSet" | "BTreeSet")), "insert" | "add", 1) => {
+                let element_type = args[0].resolved_type.clone();
+                Some(ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: name.to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![GenericParam::Type(element_type)],
+                }))
+            }
+            // HashMap/BTreeMap.insert(key, value) -> infer key and value types
+            (Some(name @ ("HashMap" | "BTreeMap")), "insert", 2) => {
+                let key_type = args[0].resolved_type.clone();
+                let value_type = args[1].resolved_type.clone();
+                Some(ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: name.to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![
+                        GenericParam::Type(key_type),
+                        GenericParam::Type(value_type),
+                    ],
+                }))
+            }
+            // Vec/VecDeque.push(value) -> infer element type
+            (Some(name @ ("Vec" | "VecDeque" | "LinkedList")), "push" | "push_back" | "push_front", 1) => {
+                let element_type = args[0].resolved_type.clone();
+                Some(ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: name.to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![GenericParam::Type(element_type)],
+                }))
+            }
+            _ => None,
+        };
+
+        // Update the variable's type in the symbol table
+        if let Some(new_type) = inferred_type {
+            if let Some(info) = self.module.symbol_table.get_mut(var_id) {
+                if let SymbolInfo::Variable { ty, .. } = info {
+                    *ty = new_type;
+                }
+            }
+        }
     }
 }

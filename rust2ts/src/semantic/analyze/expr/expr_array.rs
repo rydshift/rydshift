@@ -2,7 +2,7 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Array` variants.
 
-use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -21,7 +21,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         expr: &syn::ExprArray,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
         // This handles the `[elem1, elem2, ...]` form.
-        let elements: Vec<ResolvedExpression<'id>> = expr
+        let mut elements: Vec<ResolvedExpression<'id>> = expr
             .elems
             .iter()
             .map(|elem_expr| self.analyze_expr(elem_expr))
@@ -31,6 +31,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let element_types: Vec<ResolvedType<'id>> =
             elements.iter().map(|e| e.resolved_type.clone()).collect();
         let common_element_type = self.unify_element_types(&element_types);
+
+        // Coerce each element's type to the unified common type.
+        // This ensures codegen has correct type info (e.g., Number → BigInt).
+        for elem in &mut elements {
+            self.coerce_to_type(elem, &common_element_type);
+        }
 
         let resolved_type = ResolvedType::Array {
             element_type: Box::new(common_element_type),
@@ -44,34 +50,83 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Finds the common type among a list of element types.
     /// This is a critical part of type inference for array literals.
+    ///
+    /// For numeric types, if any element is explicitly BigInt (e.g., from `1i64`),
+    /// all Number types are coerced to BigInt.
     fn unify_element_types(&self, types: &[ResolvedType<'id>]) -> ResolvedType<'id> {
         if types.is_empty() {
-            // An empty array `[]` needs more context to infer its type.
             return ResolvedType::Unknown;
         }
 
-        // Find the first "real" type in the list, ignoring `Never` types.
-        let first_type = match types.iter().find(|t| **t != ResolvedType::Never) {
-            Some(t) => t,
-            // If all elements are `!`, the array type is `[!; N]`.
-            None => return ResolvedType::Never,
+        // Find the first "real" type (ignoring Never and Unknown)
+        let first_real_type = types.iter()
+            .find(|t| !matches!(t, ResolvedType::Never | ResolvedType::Unknown));
+
+        let Some(first_type) = first_real_type else {
+            // All types are Never or Unknown
+            return if types.iter().all(|t| *t == ResolvedType::Never) {
+                ResolvedType::Never
+            } else {
+                ResolvedType::Unknown
+            };
         };
 
-        // Check if all other "real" types are compatible with the first one.
+        // Try to unify all types with the first one
+        let mut unified = first_type.clone();
         for other_type in types {
-            if *other_type != ResolvedType::Never
-                && *other_type != ResolvedType::Unknown
-                && *other_type != *first_type
-            {
-                eprintln!(
-                    "Error: Mismatched types in array literal. Expected `{:?}`, but found `{:?}`.",
-                    first_type, other_type
-                );
-                // On mismatch, we can't determine a common type.
+            if let Some(merged) = self.try_unify_types(&unified, other_type) {
+                unified = merged;
+            } else {
+                // Types are incompatible
                 return ResolvedType::Unknown;
             }
         }
 
-        first_type.clone()
+        unified
+    }
+
+    /// Try to unify two types into a common type.
+    /// Returns None if the types are incompatible.
+    fn try_unify_types(&self, a: &ResolvedType<'id>, b: &ResolvedType<'id>) -> Option<ResolvedType<'id>> {
+        // Equal types unify trivially
+        if a == b {
+            return Some(a.clone());
+        }
+
+        // Never and Unknown are wildcards
+        match (a, b) {
+            (ResolvedType::Never, other) | (other, ResolvedType::Never) => {
+                return Some(other.clone());
+            }
+            (ResolvedType::Unknown, other) | (other, ResolvedType::Unknown) => {
+                return Some(other.clone());
+            }
+            _ => {}
+        }
+
+        // Numeric coercion: Number and BigInt unify to BigInt
+        // (In Rust, explicit i64 type propagates to untyped integer literals)
+        match (a, b) {
+            (ResolvedType::Primitive(PrimitiveType::Number), ResolvedType::Primitive(PrimitiveType::BigInt))
+            | (ResolvedType::Primitive(PrimitiveType::BigInt), ResolvedType::Primitive(PrimitiveType::Number)) => {
+                return Some(ResolvedType::Primitive(PrimitiveType::BigInt));
+            }
+            _ => {}
+        }
+
+        // Tuple types: unify element-by-element
+        if let (ResolvedType::Tuple(a_elems), ResolvedType::Tuple(b_elems)) = (a, b) {
+            if a_elems.len() != b_elems.len() {
+                return None;
+            }
+            let unified_elems: Option<Vec<_>> = a_elems.iter()
+                .zip(b_elems.iter())
+                .map(|(ae, be)| self.try_unify_types(ae, be))
+                .collect();
+            return unified_elems.map(ResolvedType::Tuple);
+        }
+
+        // Types don't unify
+        None
     }
 }

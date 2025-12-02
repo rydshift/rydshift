@@ -1,6 +1,6 @@
 use crate::semantic::{
-    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedStatement,
-    ResolvedType, PrimitiveType, SemanticAnalyzer,
+    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern,
+    ResolvedStatement, ResolvedType, PrimitiveType, SemanticAnalyzer, SymbolInfo,
 };
 use syn;
 
@@ -98,6 +98,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             .as_ref()
             .map(|e| e.resolved_type.clone())
             .unwrap_or(ResolvedType::Unknown);
+
+        // Update the variable's type in the symbol table with the resolved type
+        // This is important for type inference (e.g., HashSet::new() followed by .insert())
+        if let ResolvedPattern::Identifier { id, .. } = &pattern {
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(*id) {
+                *ty = resolved_type.clone();
+            }
+        }
 
         ResolvedStatement::Let {
             pattern,

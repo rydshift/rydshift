@@ -151,7 +151,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
         })
     }
 
-    pub(crate) fn compile_array_literal(&self, elements: &[ResolvedExpression<'id>]) -> Expr {
+    pub(crate) fn compile_array_literal(
+        &self,
+        elements: &[ResolvedExpression<'id>],
+        array_type: &ResolvedType<'id>,
+    ) -> Expr {
         let elems: Vec<Option<ExprOrSpread>> = elements
             .iter()
             .map(|e| {
@@ -162,9 +166,40 @@ impl<'a, 'id> Codegen<'a, 'id> {
             })
             .collect();
 
-        Expr::Array(ArrayLit {
+        let array_expr = Expr::Array(ArrayLit {
             span: DUMMY_SP,
             elems,
-        })
+        });
+
+        // If the element type is a tuple, wrap with explicit type assertion.
+        // This prevents TypeScript from widening [string, bigint] to (string | bigint)[].
+        let element_type = match array_type {
+            ResolvedType::Array { element_type, .. } => Some(element_type.as_ref()),
+            ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
+            _ => None,
+        };
+
+        if let Some(elem_ty) = element_type {
+            if matches!(elem_ty, ResolvedType::Tuple(_)) {
+                use crate::codegen::types::TypeCompiler;
+                use swc_ecma_ast::{TsArrayType, TsAsExpr, TsType};
+
+                let type_compiler = TypeCompiler::new();
+                let element_ts_type = type_compiler.compile(elem_ty);
+
+                let array_ts_type = TsType::TsArrayType(TsArrayType {
+                    span: DUMMY_SP,
+                    elem_type: Box::new(element_ts_type),
+                });
+
+                return Expr::TsAs(TsAsExpr {
+                    span: DUMMY_SP,
+                    expr: Box::new(array_expr),
+                    type_ann: Box::new(array_ts_type),
+                });
+            }
+        }
+
+        array_expr
     }
 }

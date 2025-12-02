@@ -127,7 +127,6 @@ pub enum JsGlobal {
     Math,
     Number,
     StructuredClone,
-    IsNaN,
 }
 
 impl JsGlobal {
@@ -137,7 +136,6 @@ impl JsGlobal {
             Self::Math => "Math",
             Self::Number => "Number",
             Self::StructuredClone => "structuredClone",
-            Self::IsNaN => "isNaN",
         }
     }
 }
@@ -340,6 +338,11 @@ impl RenamedMethod {
                 | Self::PopBack
         )
     }
+
+    /// Returns true if this method returns undefined but should return null for Option<T>
+    pub fn needs_null_coalesce(&self) -> bool {
+        matches!(self, Self::Find | Self::Get | Self::Pop | Self::PopFront | Self::PopBack)
+    }
 }
 
 /// Math methods that call Math.* static functions
@@ -459,6 +462,14 @@ impl CustomMethod {
     }
 }
 
+/// Helper to wrap an expression with `as const` for literal type preservation
+fn as_const(expr: Expr) -> Expr {
+    Expr::TsConstAssertion(swc_ecma_ast::TsConstAssertion {
+        span: DUMMY_SP,
+        expr: Box::new(expr),
+    })
+}
+
 impl<'a, 'id> Codegen<'a, 'id> {
     /// Generate a namespace-style method call: TypeName.methodName(receiver, ...args)
     fn namespace_method_call(
@@ -549,7 +560,18 @@ impl<'a, 'id> Codegen<'a, 'id> {
             } else {
                 vec![]
             };
-            return self.member_call(receiver_expr, renamed.js_method().as_str(), args);
+            let call = self.member_call(receiver_expr, renamed.js_method().as_str(), args);
+
+            // Methods that return undefined but should return null for Option<T>
+            if renamed.needs_null_coalesce() {
+                return Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::NullishCoalescing,
+                    left: Box::new(call),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                });
+            }
+            return call;
         }
 
         // 3. Math methods - call Math.* static functions
@@ -708,6 +730,12 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 let element_type = match &receiver.resolved_type {
                     ResolvedType::Array { element_type, .. }
                     | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
+                    // Handle &[T] references
+                    ResolvedType::Reference(r) => match r.element_type.as_ref() {
+                        ResolvedType::Array { element_type, .. }
+                        | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
+                        _ => None,
+                    },
                     ResolvedType::Generic(generic) => {
                         // Assume first param is the element type for Vec, etc.
                         generic.params.first().and_then(|p| match p {
@@ -774,27 +802,31 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         type_ann: Box::new(tuple_type),
                     })
                 } else {
-                    // Fallback without cast
-                    Expr::Array(ArrayLit {
+                    // Fallback: use `as const` to preserve tuple type
+                    use swc_ecma_ast::TsConstAssertion;
+                    Expr::TsConstAssertion(TsConstAssertion {
                         span: DUMMY_SP,
-                        elems: vec![
-                            Some(ExprOrSpread {
-                                spread: None,
-                                expr: Box::new(Expr::Ident(Ident::new(
-                                    InternalVar::TempI.as_str().into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                ))),
-                            }),
-                            Some(ExprOrSpread {
-                                spread: None,
-                                expr: Box::new(Expr::Ident(Ident::new(
-                                    InternalVar::TempV.as_str().into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                ))),
-                            }),
-                        ],
+                        expr: Box::new(Expr::Array(ArrayLit {
+                            span: DUMMY_SP,
+                            elems: vec![
+                                Some(ExprOrSpread {
+                                    spread: None,
+                                    expr: Box::new(Expr::Ident(Ident::new(
+                                        InternalVar::TempI.as_str().into(),
+                                        DUMMY_SP,
+                                        SyntaxContext::empty(),
+                                    ))),
+                                }),
+                                Some(ExprOrSpread {
+                                    spread: None,
+                                    expr: Box::new(Expr::Ident(Ident::new(
+                                        InternalVar::TempV.as_str().into(),
+                                        DUMMY_SP,
+                                        SyntaxContext::empty(),
+                                    ))),
+                                }),
+                            ],
+                        })),
                     })
                 };
 
@@ -980,14 +1012,18 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     .into(),
                 );
 
-                // Check isNaN(__n)
+                // Check Number.isNaN(__n)
                 let check_nan = Expr::Call(CallExpr {
                     span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                        JsGlobal::IsNaN.as_str().into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    )))),
+                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(Ident::new(
+                            JsGlobal::Number.as_str().into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ))),
+                        prop: MemberProp::Ident(IdentName::new("isNaN".into(), DUMMY_SP)),
+                    }))),
                     args: vec![ExprOrSpread {
                         spread: None,
                         expr: Box::new(Expr::Ident(temp_var.clone())),
@@ -996,8 +1032,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     ctxt: SyntaxContext::empty(),
                 });
 
-                // Error result: { ok: false, error: ... }
-                let error_res = Expr::Object(ObjectLit {
+                // Error result: { ok: false, error: ... } as const
+                let error_res = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
                         PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
@@ -1038,10 +1074,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                             },
                         ))),
                     ],
-                });
+                }));
 
-                // Ok result: { ok: true, value: __n }
-                let ok_res = Expr::Object(ObjectLit {
+                // Ok result: { ok: true, value: __n } as const
+                let ok_res = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
                         PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
@@ -1066,7 +1102,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                             },
                         ))),
                     ],
-                });
+                }));
 
                 // IIFE wrapping
                 Expr::Call(CallExpr {
@@ -1127,9 +1163,18 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     .into(),
                 );
 
+                // Wrap arrow functions in parentheses for IIFE: ((_) => ...)(...)
+                let callee_expr = match compiled_args[0].expr.as_ref() {
+                    Expr::Arrow(_) => Expr::Paren(ParenExpr {
+                        span: DUMMY_SP,
+                        expr: compiled_args[0].expr.clone(),
+                    }),
+                    _ => *compiled_args[0].expr.clone(),
+                };
+
                 let op_call = Expr::Call(CallExpr {
                     span: DUMMY_SP,
-                    callee: Callee::Expr(compiled_args[0].expr.clone()),
+                    callee: Callee::Expr(Box::new(callee_expr)),
                     args: vec![ExprOrSpread {
                         spread: None,
                         expr: Box::new(Expr::Member(MemberExpr {
@@ -1142,8 +1187,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     ctxt: SyntaxContext::empty(),
                 });
 
-                // Error result construction: { ok: false, error: op(res.error) }
-                let error_res = Expr::Object(ObjectLit {
+                // Error result construction: { ok: false, error: op(res.error) } as const
+                let error_res = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
                         PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
@@ -1168,7 +1213,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                             },
                         ))),
                     ],
-                });
+                }));
 
                 // if (!__res.ok) return { ok: false, error: op(__res.error) }; return __res;
                 let if_stmt = Stmt::If(swc_ecma_ast::IfStmt {

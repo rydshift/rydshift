@@ -113,6 +113,13 @@ impl Scope {
     }
 }
 
+/// A generic parameter definition with its name and trait bounds.
+#[derive(Debug, Clone)]
+pub struct GenericParamDef<'id> {
+    pub name: String,
+    pub bounds: Vec<ResolvedType<'id>>,
+}
+
 pub struct Module<'id> {
     pub id: ModuleId<'id>,
     pub symbol_table: SymbolTable<'id>,
@@ -129,7 +136,7 @@ pub enum SymbolInfo<'id> {
     Function {
         name: String,
         signature: FunctionType<'id>,
-        generics: Vec<String>,
+        generics: Vec<GenericParamDef<'id>>,
         /// The name of the type this function belongs to (for impl methods)
         owner_type: Option<String>,
         /// Destructuring patterns for each parameter. If None, the parameter is a simple identifier.
@@ -138,14 +145,14 @@ pub enum SymbolInfo<'id> {
     Struct {
         name: String,
         fields: Vec<(String, ResolvedType<'id>)>,
-        generics: Vec<String>,
+        generics: Vec<GenericParamDef<'id>>,
         inherent_methods: HashMap<String, SymbolId>,
         implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
     },
     Enum {
         name: String,
         variants: HashMap<String, EnumVariant<'id>>,
-        generics: Vec<String>,
+        generics: Vec<GenericParamDef<'id>>,
         inherent_methods: HashMap<String, SymbolId>,
         implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
     },
@@ -170,6 +177,17 @@ pub enum SymbolInfo<'id> {
     ForeignModule {
         name: String,
         functions: HashMap<String, SymbolId>,
+    },
+    /// Represents an inline module declaration (`mod name { ... }`).
+    Module {
+        name: String,
+        items: Vec<SymbolId>,
+    },
+    /// Represents a static variable (`static NAME: Type = value`).
+    Static {
+        name: String,
+        ty: ResolvedType<'id>,
+        is_mutable: bool,
     },
 }
 
@@ -216,6 +234,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::Item::Const(i) => self.analyze_item_const(i),
             syn::Item::Use(i) => self.analyze_item_use(i),
             syn::Item::ForeignMod(i) => self.analyze_item_foreign_mod(i),
+            syn::Item::Mod(i) => self.analyze_item_mod(i),
+            syn::Item::Static(i) => self.analyze_item_static(i),
             _ => ResolvedItem::ForeignModule, // Placeholder for less common items
         }
     }
@@ -310,6 +330,43 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Pops the generic context from the stack when leaving a generic scope.
     fn leave_generic_scope(&mut self) {
         self.generic_context_stack.pop();
+    }
+
+    /// Collects generic parameters with their bounds from the current generic scope.
+    /// Must be called after `enter_generic_scope`.
+    pub(crate) fn collect_generic_params(
+        &self,
+        generics: &syn::Generics,
+    ) -> Vec<GenericParamDef<'id>> {
+        let current_scope = match self.generic_context_stack.last() {
+            Some(scope) => scope,
+            None => return Vec::new(),
+        };
+
+        generics
+            .params
+            .iter()
+            .filter_map(|param| {
+                if let syn::GenericParam::Type(type_param) = param {
+                    let name = type_param.ident.to_string();
+                    // Look up the symbol to get the resolved bounds
+                    let bounds = if let Some(id) = current_scope.get(&name) {
+                        if let Some(SymbolInfo::GenericParam { bounds, .. }) =
+                            self.module.symbol_table.get(*id)
+                        {
+                            bounds.clone()
+                        } else {
+                            Vec::new()
+                        }
+                    } else {
+                        Vec::new()
+                    };
+                    Some(GenericParamDef { name, bounds })
+                } else {
+                    None
+                }
+            })
+            .collect()
     }
 }
 

@@ -1,18 +1,59 @@
 use super::Codegen;
 use crate::semantic::{
-    PrimitiveType, ResolvedBinaryOp, ResolvedExpression, ResolvedType, SymbolInfo,
+    PrimitiveType, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind, ResolvedType,
+    SymbolInfo,
 };
-use swc_common::DUMMY_SP;
-use swc_ecma_ast::{BinExpr, BinaryOp, Expr, ParenExpr};
+use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_ecma_ast::{BinExpr, BinaryOp, CondExpr, Expr, Ident, Lit, ParenExpr, Str};
 
 impl<'a, 'id> Codegen<'a, 'id> {
+    /// Get the precedence of a binary operator (higher = binds tighter)
+    fn op_precedence(op: &ResolvedBinaryOp) -> u8 {
+        match op {
+            ResolvedBinaryOp::Or => 1,
+            ResolvedBinaryOp::And => 2,
+            ResolvedBinaryOp::BitOr => 3,
+            ResolvedBinaryOp::BitXor => 4,
+            ResolvedBinaryOp::BitAnd => 5,
+            ResolvedBinaryOp::Eq | ResolvedBinaryOp::Ne => 6,
+            ResolvedBinaryOp::Lt
+            | ResolvedBinaryOp::Le
+            | ResolvedBinaryOp::Gt
+            | ResolvedBinaryOp::Ge => 7,
+            ResolvedBinaryOp::Shl | ResolvedBinaryOp::Shr => 8,
+            ResolvedBinaryOp::Add | ResolvedBinaryOp::Sub => 9,
+            ResolvedBinaryOp::Mul | ResolvedBinaryOp::Div | ResolvedBinaryOp::Rem => 10,
+        }
+    }
+
+    /// Wrap an expression in parentheses if it's a binary operation with lower precedence
+    fn maybe_paren(&self, expr: Expr, child_op: Option<&ResolvedBinaryOp>, parent_op: &ResolvedBinaryOp) -> Expr {
+        if let Some(child) = child_op {
+            // If child has lower precedence than parent, wrap in parens
+            if Self::op_precedence(child) < Self::op_precedence(parent_op) {
+                return Expr::Paren(ParenExpr {
+                    span: DUMMY_SP,
+                    expr: Box::new(expr),
+                });
+            }
+        }
+        expr
+    }
+
+    /// Extract the operator from a resolved expression if it's a binary op
+    fn get_binary_op<'b>(expr: &'b ResolvedExpression<'id>) -> Option<&'b ResolvedBinaryOp> {
+        match &expr.kind {
+            ResolvedExpressionKind::BinaryOp { op, .. } => Some(op),
+            _ => None,
+        }
+    }
+
     pub(crate) fn compile_binary_op(
         &self,
         op: &ResolvedBinaryOp,
         left: &ResolvedExpression<'id>,
         right: &ResolvedExpression<'id>,
     ) -> Expr {
-        // use crate::semantic::{PrimitiveType, SymbolInfo}; // These are now imported at the top
 
         let is_left_bigint = matches!(
             left.resolved_type,
@@ -23,91 +64,87 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedType::Primitive(PrimitiveType::BigInt)
         );
 
-        // Helper to check if a type is a generic parameter with a relevant trait bound
-        let has_trait_bound = |ty: &ResolvedType<'id>| -> bool {
-            if let ResolvedType::Named(named) = ty
-                && let Some(SymbolInfo::GenericParam { bounds, .. }) =
-                    self.module.symbol_table.get(named.id)
-            {
-                let required_trait = match op {
-                    ResolvedBinaryOp::Add => "Add",
-                    ResolvedBinaryOp::Sub => "Sub",
-                    ResolvedBinaryOp::Mul => "Mul",
-                    ResolvedBinaryOp::Div => "Div",
-                    ResolvedBinaryOp::Rem => "Rem",
-                    ResolvedBinaryOp::Eq | ResolvedBinaryOp::Ne => "PartialEq",
-                    ResolvedBinaryOp::Lt
-                    | ResolvedBinaryOp::Le
-                    | ResolvedBinaryOp::Gt
-                    | ResolvedBinaryOp::Ge => "PartialOrd",
-                    // Bitwise usually implied by numbers, but could be BitAnd etc.
-                    _ => return false,
-                };
+        // Helper to check if a type is a known concrete primitive (number, bigint, string, bool)
+        let is_concrete_primitive = |ty: &ResolvedType<'id>| -> bool {
+            matches!(
+                ty,
+                ResolvedType::Primitive(PrimitiveType::Number)
+                    | ResolvedType::Primitive(PrimitiveType::BigInt)
+                    | ResolvedType::Primitive(PrimitiveType::String)
+                    | ResolvedType::Primitive(PrimitiveType::Bool)
+            )
+        };
 
-                for bound in bounds {
-                    let bound_name = match bound {
-                        ResolvedType::Named(n) => &n.name,
-                        ResolvedType::Generic(g) => &g.base.name,
-                        _ => continue,
-                    };
-                    // Match loosely on name (e.g. "Add" vs "std::ops::Add")
-                    if bound_name.ends_with(required_trait) {
-                        return true;
-                    }
-                }
+        // Helper to check if a type is a generic parameter that needs runtime type checking
+        // We only want runtime checks for actual generic parameters like T in `fn add<T: Add>(a: T, b: T)`
+        // NOT for Unknown types (which just mean the semantic analyzer couldn't resolve the type)
+        let is_generic_param = |ty: &ResolvedType<'id>| -> bool {
+            // If it's a concrete primitive, definitely not generic
+            if is_concrete_primitive(ty) {
+                return false;
             }
-
-            false
+            match ty {
+                // Unknown types should NOT trigger runtime checks - they're just unresolved types
+                ResolvedType::Unknown => false,
+                // Check if this is a generic parameter
+                ResolvedType::Named(named) => {
+                    // Check if this is a GenericParam symbol with arithmetic bounds
+                    if let Some(info) = self.module.symbol_table.get(named.id) {
+                        if let SymbolInfo::GenericParam { bounds, .. } = info {
+                            // Only trigger runtime checks if the generic has arithmetic trait bounds
+                            return bounds.iter().any(|bound| {
+                                if let ResolvedType::Named(bound_named) = bound {
+                                    matches!(
+                                        bound_named.name.as_str(),
+                                        "Add" | "Sub" | "Mul" | "Div" | "Rem"
+                                    )
+                                } else {
+                                    false
+                                }
+                            });
+                        }
+                    }
+                    false
+                }
+                _ => false,
+            }
         };
 
+        // Only use generic handling if at least one operand is a generic parameter with arithmetic bounds
         let is_generic_op =
-            has_trait_bound(&left.resolved_type) || has_trait_bound(&right.resolved_type);
+            is_generic_param(&left.resolved_type) || is_generic_param(&right.resolved_type);
 
-        // Wrap operands in parentheses to ensure precedence is preserved.
-        // The formatter (Biome) will remove unnecessary parentheses.
-        let wrap_in_paren = |e: Expr| -> Expr {
-            Expr::Paren(ParenExpr {
-                span: DUMMY_SP,
-                expr: Box::new(e),
-            })
-        };
+        // For generic arithmetic ops, generate runtime type checks
+        if is_generic_op {
+            return self.compile_generic_binary_op(op, left, right);
+        }
 
-        let cast_to_any = |e: Expr| -> Expr {
-            Expr::TsAs(swc_ecma_ast::TsAsExpr {
-                span: DUMMY_SP,
-                expr: Box::new(e),
-                type_ann: Box::new(swc_ecma_ast::TsType::TsKeywordType(
-                    swc_ecma_ast::TsKeywordType {
-                        span: DUMMY_SP,
-                        kind: swc_ecma_ast::TsKeywordTypeKind::TsAnyKeyword,
-                    },
-                )),
-            })
-        };
+        // Get the child operators for precedence checking
+        let left_child_op = Self::get_binary_op(left);
+        let right_child_op = Self::get_binary_op(right);
 
         let (left_expr, right_expr) = if is_left_bigint && !is_right_bigint {
             (
-                Box::new(wrap_in_paren(self.compile_expr(left))),
-                Box::new(wrap_in_paren(
-                    self.convert_to_bigint(self.compile_expr(right)),
-                )),
+                Box::new(self.maybe_paren(self.compile_expr(left), left_child_op, op)),
+                Box::new(self.convert_to_bigint(self.maybe_paren(
+                    self.compile_expr(right),
+                    right_child_op,
+                    op,
+                ))),
             )
         } else if !is_left_bigint && is_right_bigint {
             (
-                Box::new(wrap_in_paren(
-                    self.convert_to_bigint(self.compile_expr(left)),
-                )),
-                Box::new(wrap_in_paren(self.compile_expr(right))),
-            )
-        } else if is_generic_op {
-            (
-                Box::new(cast_to_any(self.compile_expr(left))),
-                Box::new(cast_to_any(self.compile_expr(right))),
+                Box::new(self.convert_to_bigint(self.maybe_paren(
+                    self.compile_expr(left),
+                    left_child_op,
+                    op,
+                ))),
+                Box::new(self.maybe_paren(self.compile_expr(right), right_child_op, op)),
             )
         } else {
             (
-                Box::new(wrap_in_paren(self.compile_expr(left))),
-                Box::new(wrap_in_paren(self.compile_expr(right))),
+                Box::new(self.maybe_paren(self.compile_expr(left), left_child_op, op)),
+                Box::new(self.maybe_paren(self.compile_expr(right), right_child_op, op)),
             )
         };
 
@@ -137,6 +174,135 @@ impl<'a, 'id> Codegen<'a, 'id> {
             op: binary_op,
             left: left_expr,
             right: right_expr,
+        })
+    }
+
+    /// Compile a generic binary operation with runtime type checks:
+    /// typeof a === 'bigint' ? a + (b as bigint)
+    ///     : typeof a === 'string' ? a + (b as string)
+    ///         : typeof a === 'object' && a !== null && 'add' in a ? a.add(a, b)
+    ///             : (a as number) + (b as number)
+    fn compile_generic_binary_op(
+        &self,
+        op: &ResolvedBinaryOp,
+        left: &ResolvedExpression<'id>,
+        right: &ResolvedExpression<'id>,
+    ) -> Expr {
+        let left_expr = self.compile_expr(left);
+        let right_expr = self.compile_expr(right);
+
+        let binary_op = match op {
+            ResolvedBinaryOp::Add => BinaryOp::Add,
+            ResolvedBinaryOp::Sub => BinaryOp::Sub,
+            ResolvedBinaryOp::Mul => BinaryOp::Mul,
+            ResolvedBinaryOp::Div => BinaryOp::Div,
+            ResolvedBinaryOp::Rem => BinaryOp::Mod,
+            _ => {
+                // For non-arithmetic ops, just do the operation directly
+                return Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: match op {
+                        ResolvedBinaryOp::And => BinaryOp::LogicalAnd,
+                        ResolvedBinaryOp::Or => BinaryOp::LogicalOr,
+                        ResolvedBinaryOp::Eq => BinaryOp::EqEqEq,
+                        ResolvedBinaryOp::Ne => BinaryOp::NotEqEq,
+                        ResolvedBinaryOp::Lt => BinaryOp::Lt,
+                        ResolvedBinaryOp::Le => BinaryOp::LtEq,
+                        ResolvedBinaryOp::Gt => BinaryOp::Gt,
+                        ResolvedBinaryOp::Ge => BinaryOp::GtEq,
+                        _ => BinaryOp::Add, // fallback
+                    },
+                    left: Box::new(left_expr),
+                    right: Box::new(right_expr),
+                });
+            }
+        };
+
+        // Helper to create: typeof x === 'type'
+        let typeof_check = |expr: Expr, type_str: &str| -> Expr {
+            Expr::Bin(BinExpr {
+                span: DUMMY_SP,
+                op: BinaryOp::EqEqEq,
+                left: Box::new(Expr::Unary(swc_ecma_ast::UnaryExpr {
+                    span: DUMMY_SP,
+                    op: swc_ecma_ast::UnaryOp::TypeOf,
+                    arg: Box::new(expr),
+                })),
+                right: Box::new(Expr::Lit(Lit::Str(Str {
+                    span: DUMMY_SP,
+                    value: type_str.into(),
+                    raw: None,
+                }))),
+            })
+        };
+
+        // Helper to cast: (x as Type)
+        let cast_to = |expr: Expr, kind: swc_ecma_ast::TsKeywordTypeKind| -> Expr {
+            Expr::Paren(swc_ecma_ast::ParenExpr {
+                span: DUMMY_SP,
+                expr: Box::new(Expr::TsAs(swc_ecma_ast::TsAsExpr {
+                    span: DUMMY_SP,
+                    expr: Box::new(expr),
+                    type_ann: Box::new(swc_ecma_ast::TsType::TsKeywordType(
+                        swc_ecma_ast::TsKeywordType { span: DUMMY_SP, kind },
+                    )),
+                })),
+            })
+        };
+
+        // Build: (a as number) + (b as number) - the default/number case
+        let number_op = Expr::Bin(BinExpr {
+            span: DUMMY_SP,
+            op: binary_op,
+            left: Box::new(cast_to(
+                left_expr.clone(),
+                swc_ecma_ast::TsKeywordTypeKind::TsNumberKeyword,
+            )),
+            right: Box::new(cast_to(
+                right_expr.clone(),
+                swc_ecma_ast::TsKeywordTypeKind::TsNumberKeyword,
+            )),
+        });
+
+        // Build: a + (b as string) - for strings (only for Add)
+        // For non-Add ops, strings don't apply so we fall through to number
+        let string_or_number = if matches!(op, ResolvedBinaryOp::Add) {
+            let string_op = Expr::Bin(BinExpr {
+                span: DUMMY_SP,
+                op: BinaryOp::Add,
+                left: Box::new(left_expr.clone()),
+                right: Box::new(cast_to(
+                    right_expr.clone(),
+                    swc_ecma_ast::TsKeywordTypeKind::TsStringKeyword,
+                )),
+            });
+            Expr::Cond(CondExpr {
+                span: DUMMY_SP,
+                test: Box::new(typeof_check(left_expr.clone(), "string")),
+                cons: Box::new(string_op),
+                alt: Box::new(number_op),
+            })
+        } else {
+            number_op
+        };
+
+        // Build: a + (b as bigint) - for bigints
+        let bigint_op = Expr::Bin(BinExpr {
+            span: DUMMY_SP,
+            op: binary_op,
+            left: Box::new(left_expr.clone()),
+            right: Box::new(cast_to(
+                right_expr.clone(),
+                swc_ecma_ast::TsKeywordTypeKind::TsBigIntKeyword,
+            )),
+        });
+
+        // Build: typeof a === 'bigint' ? bigint_op : string_or_number
+        Expr::Cond(CondExpr {
+            span: DUMMY_SP,
+            test: Box::new(typeof_check(left_expr, "bigint")),
+            cons: Box::new(bigint_op),
+            alt: Box::new(string_or_number),
         })
     }
 }

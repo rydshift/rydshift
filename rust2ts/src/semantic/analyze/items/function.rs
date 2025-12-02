@@ -1,4 +1,6 @@
-use crate::semantic::{FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{
+    FunctionType, GenericParamDef, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo,
+};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -7,23 +9,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn pre_declare_fn(&mut self, item: &syn::ItemFn) {
         let name = item.sig.ident.to_string();
 
-        // Extract generic parameter names
-        let generics: Vec<String> = item
-            .sig
-            .generics
-            .params
-            .iter()
-            .filter_map(|param| {
-                if let syn::GenericParam::Type(type_param) = param {
-                    Some(type_param.ident.to_string())
-                } else {
-                    None
-                }
-            })
-            .collect();
-
-        // Enter generic scope for type resolution
+        // Enter generic scope for type resolution (this also collects bounds)
         self.enter_generic_scope(&item.sig.generics);
+
+        // Extract generic parameters with their bounds
+        let generics = self.collect_generic_params(&item.sig.generics);
 
         // Create basic parameter types (resolve types but not bodies)
         let mut param_names = Vec::new();
@@ -138,10 +128,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             existing_id
         } else {
             // Create new symbol (nested function case)
+            let generics = self.collect_generic_params(&item.sig.generics);
             let info = SymbolInfo::Function {
                 name: name.clone(),
                 signature,
-                generics: Vec::new(),
+                generics,
                 owner_type: None, // Standalone function, not in an impl block
                 param_patterns,
             };

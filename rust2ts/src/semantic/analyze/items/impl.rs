@@ -1,4 +1,7 @@
-use crate::semantic::{FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo, SymbolId};
+use crate::semantic::{
+    FunctionType, GenericParamDef, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolId,
+    SymbolInfo,
+};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -61,6 +64,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ) -> ResolvedItem<'id> {
         let name = method.sig.ident.to_string();
 
+        // Enter generic scope for method generics (collects bounds)
+        self.enter_generic_scope(&method.sig.generics);
+
+        // Collect generic parameters with bounds
+        let generics = self.collect_generic_params(&method.sig.generics);
+
         // Analyze Parameters
         let mut param_names = Vec::new();
         let mut param_types = Vec::new();
@@ -108,7 +117,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let info = SymbolInfo::Function {
             name: name.clone(),
             signature: signature.clone(),
-            generics: Vec::new(),
+            generics,
             owner_type: type_name.map(|s| s.to_string()),
             param_patterns,
         };
@@ -153,6 +162,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         std::mem::swap(&mut self.current_scope, &mut fn_scope);
         self.function_return_type_stack.pop();
+        self.leave_generic_scope();
 
         ResolvedItem::Function { id, body }
     }

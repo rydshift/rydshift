@@ -25,28 +25,34 @@ impl<'a, 'id> Codegen<'a, 'id> {
         } => {
             let func_name = name.to_case(Case::Camel);
             let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
-            let type_compiler = TypeCompiler::new();
 
-            // Generate type parameters from generics
-            let type_params = if generics.is_empty() {
-                None
-            } else {
+            // Use type compiler that substitutes arithmetic generics with primitive union
+            let type_compiler = TypeCompiler::with_generics(generics);
+
+            // Generate type parameters, filtering out those with arithmetic bounds
+            // (they get substituted with number | bigint | string instead)
+            let type_params = {
                 let params: Vec<TsTypeParam> = generics
                     .iter()
+                    .filter(|g| !TypeCompiler::has_arithmetic_bounds(&g.bounds))
                     .map(|g| TsTypeParam {
                         span: DUMMY_SP,
-                        name: Ident::new(g.clone().into(), DUMMY_SP, SyntaxContext::empty()),
+                        name: Ident::new(g.name.clone().into(), DUMMY_SP, SyntaxContext::empty()),
                         is_in: false,
                         is_out: false,
                         is_const: false,
-                        constraint: None,
+                        constraint: type_compiler.compile_trait_bounds(&g.bounds),
                         default: None,
                     })
                     .collect();
-                Some(Box::new(TsTypeParamDecl {
-                    span: DUMMY_SP,
-                    params,
-                }))
+                if params.is_empty() {
+                    None
+                } else {
+                    Some(Box::new(TsTypeParamDecl {
+                        span: DUMMY_SP,
+                        params,
+                    }))
+                }
             };
 
             // Generate parameters from signature

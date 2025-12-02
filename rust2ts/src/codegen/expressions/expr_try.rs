@@ -34,15 +34,18 @@ impl<'a, 'id> Codegen<'a, 'id> {
         // For Result: if (!__try.ok) return __try; return __try.value;
         // For Option: if (__try === null || __try === undefined) return undefined; return __try;
 
-        // Let's check the resolved type of the inner expression if possible
-        let is_result = if let ResolvedType::Generic(generic) = &expr.resolved_type {
-            generic.base.name == "Result"
-        } else {
-            false
+        // Check if this is a Result type
+        let is_result = match &expr.resolved_type {
+            ResolvedType::Generic(generic) => generic.base.name == "Result",
+            ResolvedType::Named(named) => named.name == "Result",
+            // Default to Result handling for Unknown types (common with map_err, etc.)
+            ResolvedType::Unknown => true,
+            _ => false,
         };
 
         let (check_stmt, return_expr) = if is_result {
-            // Result handling
+            // Result handling: throw on error so IIFE returns only the value type
+            // The throw will propagate, matching Rust's early-return semantics
             (
                 Stmt::If(swc_ecma_ast::IfStmt {
                     span: DUMMY_SP,
@@ -55,9 +58,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
                             prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
                         })),
                     })),
-                    cons: Box::new(Stmt::Return(ReturnStmt {
+                    cons: Box::new(Stmt::Throw(swc_ecma_ast::ThrowStmt {
                         span: DUMMY_SP,
-                        arg: Some(Box::new(Expr::Ident(temp_var.clone()))),
+                        arg: Box::new(Expr::Ident(temp_var.clone())),
                     })),
                     alt: None,
                 }),

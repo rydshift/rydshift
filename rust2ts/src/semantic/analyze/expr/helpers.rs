@@ -1,5 +1,6 @@
 use crate::semantic::{
-    PrimitiveType, ResolvedExpressionKind, ResolvedLiteral, ResolvedType, SemanticAnalyzer,
+    PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedType,
+    SemanticAnalyzer,
 };
 
 /// Smart pointer types that can be dereferenced
@@ -230,8 +231,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         match method {
-            // Methods that return the same type
-            KnownMethod::ToString | KnownMethod::Clone => receiver_type.clone(),
+            // to_string() always returns String
+            KnownMethod::ToString => ResolvedType::Primitive(PrimitiveType::String),
+
+            // clone() returns the same type
+            KnownMethod::Clone => receiver_type.clone(),
 
             // Methods that return number
             KnownMethod::Len => ResolvedType::Primitive(PrimitiveType::Number),
@@ -270,6 +274,50 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     return inner.clone();
                 }
                 ResolvedType::Unknown
+            }
+        }
+    }
+
+    /// Coerces an expression's type to match a target type when they are compatible
+    /// but different (e.g., Number → BigInt). This updates the expression's
+    /// `resolved_type` in place, enabling correct code generation.
+    ///
+    /// For tuple/array expressions, this recursively coerces child elements.
+    pub(crate) fn coerce_to_type(
+        &self,
+        expr: &mut ResolvedExpression<'id>,
+        target: &ResolvedType<'id>,
+    ) {
+        // Skip if already matching or target is Unknown/Never
+        if expr.resolved_type == *target
+            || matches!(target, ResolvedType::Unknown | ResolvedType::Never)
+        {
+            return;
+        }
+
+        // Handle primitive coercion (Number → BigInt)
+        if let (
+            ResolvedType::Primitive(PrimitiveType::Number),
+            ResolvedType::Primitive(PrimitiveType::BigInt),
+        ) = (&expr.resolved_type, target)
+        {
+            expr.resolved_type = target.clone();
+            return;
+        }
+
+        // Handle tuple coercion: coerce each element recursively
+        if let (ResolvedType::Tuple(src_elems), ResolvedType::Tuple(target_elems)) =
+            (&expr.resolved_type, target)
+        {
+            if src_elems.len() == target_elems.len() {
+                // Coerce inner elements if this is a TupleLiteral
+                if let ResolvedExpressionKind::TupleLiteral(elements) = &mut expr.kind {
+                    for (elem, target_elem_type) in elements.iter_mut().zip(target_elems.iter()) {
+                        self.coerce_to_type(elem, target_elem_type);
+                    }
+                }
+                // Update the expression's type to the target tuple type
+                expr.resolved_type = target.clone();
             }
         }
     }

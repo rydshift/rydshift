@@ -1,5 +1,6 @@
 use crate::semantic::{
-    ResolvedExpressionKind, ResolvedLiteral, ResolvedType, SemanticAnalyzer, SymbolInfo,
+    EnumVariant, EnumVariantKind, ResolvedExpressionKind, ResolvedLiteral, ResolvedType,
+    SemanticAnalyzer, SymbolInfo,
 };
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -72,15 +73,40 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             if let Some(type_id) = self
                 .current_scope
                 .resolve(&type_name, &self.generic_context_stack)
-                && let Some(SymbolInfo::Enum { .. }) = self.module.symbol_table.get(type_id)
+                && let Some(SymbolInfo::Enum { name: enum_name, variants, .. }) =
+                    self.module.symbol_table.get(type_id)
             {
-                // For enum variants, we return the enum type
-                let ty = ResolvedType::Named(crate::semantic::NamedType {
-                    name: type_name,
-                    id: type_id,
-                    token: self.module.id,
-                });
-                return (ResolvedExpressionKind::Variable(type_id), ty);
+                // Check if the second segment is a variant name
+                if let Some(variant) = variants.get(&method_name) {
+                    // For enum variants, we return the enum type
+                    let ty = ResolvedType::Named(crate::semantic::NamedType {
+                        name: enum_name.clone(),
+                        id: type_id,
+                        token: self.module.id,
+                    });
+
+                    let variant_kind = match variant {
+                        EnumVariant::Unit => EnumVariantKind::Unit,
+                        EnumVariant::Tuple(_) => {
+                            // Tuple variants without arguments - will be called with args later
+                            EnumVariantKind::Unit
+                        }
+                        EnumVariant::Struct(_) => {
+                            // Struct variants without fields - will be constructed with fields later
+                            EnumVariantKind::Unit
+                        }
+                    };
+
+                    return (
+                        ResolvedExpressionKind::EnumVariantLiteral {
+                            enum_id: type_id,
+                            enum_name: enum_name.clone(),
+                            variant_name: method_name.clone(),
+                            variant_kind,
+                        },
+                        ty,
+                    );
+                }
             }
 
             // Try to resolve as a static/associated method call like Calculator::new

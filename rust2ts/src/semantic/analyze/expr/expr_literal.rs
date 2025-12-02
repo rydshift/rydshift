@@ -14,15 +14,18 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             ),
             syn::Lit::Int(i) => {
                 let suffix = i.suffix();
-                let ty = if suffix.contains("64") || suffix.contains("128") {
+                let is_bigint = suffix.contains("64") || suffix.contains("128");
+                let ty = if is_bigint {
                     PrimitiveType::BigInt
                 } else {
                     PrimitiveType::Number
                 };
-                (
-                    ResolvedLiteral::Number(i.base10_digits().to_string()),
-                    ResolvedType::Primitive(ty),
-                )
+                let lit = if is_bigint {
+                    ResolvedLiteral::BigInt(i.base10_digits().to_string())
+                } else {
+                    ResolvedLiteral::Number(i.base10_digits().to_string())
+                };
+                (lit, ResolvedType::Primitive(ty))
             }
             syn::Lit::Float(f) => (
                 ResolvedLiteral::Number(f.base10_digits().to_string()),

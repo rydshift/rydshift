@@ -194,27 +194,34 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 }
             }
 
-            // dbg!(expr) -> (console.log(expr), expr)[1] or just expr with side-effect
+            // dbg!(expr) -> ((__v) => { console.log(__v); return __v; })(expr)
+            // Evaluates expr once, logs the value, returns the value
             "dbg" => {
                 if let Some(first) = args.first() {
                     let expr = self.compile_expr(first);
 
-                    // Log the expression
-                    let log_arg = Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "dbg!".into(),
-                        raw: None,
-                    }));
-                    let log_call = self.console_call("log", log_arg);
+                    // Create parameter: __v
+                    let param_ident = Ident::new("__dbg".into(), DUMMY_SP, SyntaxContext::empty());
 
-                    // Create IIFE: (() => { console.log("dbg!"); return expr; })()
+                    // console.log(__v)
+                    let log_call = self.console_call(
+                        "log",
+                        Expr::Ident(param_ident.clone()),
+                    );
+
+                    // Create IIFE: ((__v) => { console.log(__v); return __v; })(expr)
                     Expr::Call(CallExpr {
                         span: DUMMY_SP,
                         callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
                             span: DUMMY_SP,
                             expr: Box::new(Expr::Arrow(ArrowExpr {
                                 span: DUMMY_SP,
-                                params: vec![],
+                                params: vec![swc_ecma_ast::Pat::Ident(
+                                    swc_ecma_ast::BindingIdent {
+                                        id: param_ident.clone(),
+                                        type_ann: None,
+                                    },
+                                )],
                                 body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
                                     span: DUMMY_SP,
                                     stmts: vec![
@@ -224,7 +231,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                                         }),
                                         Stmt::Return(ReturnStmt {
                                             span: DUMMY_SP,
-                                            arg: Some(Box::new(expr)),
+                                            arg: Some(Box::new(Expr::Ident(param_ident))),
                                         }),
                                     ],
                                     ctxt: SyntaxContext::empty(),
@@ -236,7 +243,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                                 ctxt: SyntaxContext::empty(),
                             })),
                         }))),
-                        args: vec![],
+                        args: vec![ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(expr),
+                        }],
                         type_args: None,
                         ctxt: SyntaxContext::empty(),
                     })

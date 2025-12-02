@@ -25,7 +25,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         let mut body_scope = self.current_scope.new_child();
         std::mem::swap(&mut self.current_scope, &mut body_scope);
-        let pattern = self.analyze_pattern(&expr.pat);
+        let pattern = self.analyze_pattern_with_type(&expr.pat, &item_type);
         let block = self.analyze_block(&expr.body);
         std::mem::swap(&mut self.current_scope, &mut body_scope);
 

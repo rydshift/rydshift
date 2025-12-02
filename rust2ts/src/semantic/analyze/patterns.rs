@@ -5,6 +5,59 @@ use crate::semantic::{
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Analyze a pattern with a known type hint.
+    /// This is used for for-loop patterns where we know the iterator item type.
+    pub(crate) fn analyze_pattern_with_type(
+        &mut self,
+        pat: &syn::Pat,
+        type_hint: &ResolvedType<'id>,
+    ) -> ResolvedPattern<'id> {
+        match (pat, type_hint) {
+            // Simple identifier pattern with known type
+            (syn::Pat::Ident(pat_ident), _) if !matches!(type_hint, ResolvedType::Unknown) => {
+                let name = pat_ident.ident.to_string();
+                let is_ref = pat_ident.by_ref.is_some();
+                let is_mut = pat_ident.mutability.is_some();
+
+                // Create a new variable with the known type
+                let info = SymbolInfo::Variable {
+                    name: name.clone(),
+                    ty: type_hint.clone(),
+                };
+                let id = self.module.symbol_table.add(info);
+                let _ = self.current_scope.define(name.clone(), id);
+
+                if let Some((_, subpattern)) = &pat_ident.subpat {
+                    let subpat = self.analyze_pattern(subpattern);
+                    return ResolvedPattern::At {
+                        id,
+                        name,
+                        subpattern: Box::new(subpat),
+                    };
+                }
+
+                ResolvedPattern::Identifier {
+                    name,
+                    id,
+                    is_ref,
+                    is_mut,
+                }
+            }
+            // Tuple pattern with tuple type - extract element types
+            (syn::Pat::Tuple(pat_tuple), ResolvedType::Tuple(element_types)) => {
+                let patterns: Vec<_> = pat_tuple
+                    .elems
+                    .iter()
+                    .zip(element_types.iter().chain(std::iter::repeat(&ResolvedType::Unknown)))
+                    .map(|(p, ty)| self.analyze_pattern_with_type(p, ty))
+                    .collect();
+                ResolvedPattern::Tuple(patterns)
+            }
+            // Fallback to regular analysis
+            _ => self.analyze_pattern(pat),
+        }
+    }
+
     pub(crate) fn analyze_pattern(&mut self, pat: &syn::Pat) -> ResolvedPattern<'id> {
         match pat {
             syn::Pat::Ident(pat_ident) => {
@@ -74,14 +127,45 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedPattern::Range { start, end, inclusive }
             }
             syn::Pat::Struct(pat_struct) => {
-                // Try to resolve the struct type
-                let struct_name = pat_struct.path.segments.last()
+                // First, try to resolve as an enum struct variant (like Message::Move { x, y })
+                if let Some((enum_name, variant_name)) =
+                    self.resolve_enum_variant_path(&pat_struct.path)
+                {
+                    let fields: Vec<_> = pat_struct
+                        .fields
+                        .iter()
+                        .map(|field| {
+                            let field_name = match &field.member {
+                                syn::Member::Named(ident) => ident.to_string(),
+                                syn::Member::Unnamed(idx) => idx.index.to_string(),
+                            };
+                            let pattern = self.analyze_pattern(&field.pat);
+                            (field_name, pattern)
+                        })
+                        .collect();
+
+                    return ResolvedPattern::EnumVariant {
+                        enum_name,
+                        variant_name,
+                        variant_pattern: EnumVariantPattern::Struct(fields),
+                    };
+                }
+
+                // Otherwise, try to resolve the struct type
+                let struct_name = pat_struct
+                    .path
+                    .segments
+                    .last()
                     .map(|s| s.ident.to_string())
                     .unwrap_or_default();
-                let struct_id = self.current_scope.resolve(&struct_name, &self.generic_context_stack)
+                let struct_id = self
+                    .current_scope
+                    .resolve(&struct_name, &self.generic_context_stack)
                     .unwrap_or(crate::semantic::SymbolId(0)); // placeholder
 
-                let fields: Vec<_> = pat_struct.fields.iter()
+                let fields: Vec<_> = pat_struct
+                    .fields
+                    .iter()
                     .map(|field| {
                         let field_name = match &field.member {
                             syn::Member::Named(ident) => ident.to_string(),
@@ -94,7 +178,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
                 let has_rest = pat_struct.rest.is_some();
 
-                ResolvedPattern::Struct { struct_id, fields, has_rest }
+                ResolvedPattern::Struct {
+                    struct_id,
+                    fields,
+                    has_rest,
+                }
             }
             syn::Pat::Slice(pat_slice) => {
                 // Handle slice patterns like [first, rest @ ..], [first, .., last], [a, b, c]

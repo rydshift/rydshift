@@ -19,13 +19,15 @@ mod expr_unary;
 mod expr_while;
 mod helpers;
 
-use crate::semantic::{EnumVariantKind, ResolvedExpression, ResolvedExpressionKind, SymbolInfo};
+use crate::semantic::{
+    EnumVariant, EnumVariantKind, ResolvedExpression, ResolvedExpressionKind, SymbolId, SymbolInfo,
+};
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName,
-    Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, PropOrSpread, Stmt, Str, UnaryExpr,
-    UnaryOp,
+    Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, PropOrSpread, Stmt, Str,
+    TsConstAssertion, UnaryExpr, UnaryOp,
 };
 
 pub(super) use super::Codegen;
@@ -92,7 +94,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 base: _,
             } => self.compile_struct_literal(*struct_id, fields),
             ResolvedExpressionKind::TupleLiteral(elements) => self.compile_tuple_literal(elements),
-            ResolvedExpressionKind::ArrayLiteral(elements) => self.compile_array_literal(elements),
+            ResolvedExpressionKind::ArrayLiteral(elements) => {
+                self.compile_array_literal(elements, &expr.resolved_type)
+            }
             ResolvedExpressionKind::Closure {
                 params,
                 body,
@@ -155,16 +159,16 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 fields,
             } => self.compile_tuple_struct_literal(struct_name, fields),
             ResolvedExpressionKind::EnumVariantLiteral {
-                enum_id: _,
+                enum_id,
                 enum_name: _,
                 variant_name,
                 variant_kind,
-            } => self.compile_enum_variant_literal(variant_name, variant_kind),
+            } => self.compile_enum_variant_literal(*enum_id, variant_name, variant_kind),
             ResolvedExpressionKind::StdTypeConstructor {
                 type_name,
                 method_name,
                 args,
-            } => self.compile_std_type_constructor(type_name, method_name, args),
+            } => self.compile_std_type_constructor(type_name, method_name, args, &expr.resolved_type),
             ResolvedExpressionKind::PreludeEnumVariant {
                 enum_name,
                 variant_name,
@@ -388,25 +392,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
         })
     }
 
-    /// Compile tuple struct literal: Cents(100) -> { tag: "Cents", 0: 100 }
+    /// Compile tuple struct literal: Cents(100) -> { 0: 100 }
     fn compile_tuple_struct_literal(
         &self,
-        struct_name: &str,
+        _struct_name: &str,
         fields: &[ResolvedExpression<'id>],
     ) -> Expr {
-        let mut props: Vec<PropOrSpread> = vec![
-            // Add the discriminant tag
-            PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                swc_ecma_ast::KeyValueProp {
-                    key: swc_ecma_ast::PropName::Ident(IdentName::new("tag".into(), DUMMY_SP)),
-                    value: Box::new(Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: struct_name.into(),
-                        raw: None,
-                    }))),
-                },
-            ))),
-        ];
+        let mut props: Vec<PropOrSpread> = vec![];
 
         // Add numbered fields
         for (idx, value) in fields.iter().enumerate() {
@@ -429,11 +421,31 @@ impl<'a, 'id> Codegen<'a, 'id> {
     }
 
     /// Compile enum variant literal: Message::Move { x, y } -> { tag: "Move", x, y }
+    /// For simple enums (all unit variants): TrafficLight::Red -> "Red"
     fn compile_enum_variant_literal(
         &self,
+        enum_id: SymbolId,
         variant_name: &str,
         variant_kind: &EnumVariantKind<'id>,
     ) -> Expr {
+        // Check if this is a simple enum (all unit variants)
+        // If so, unit variants should be string literals, not objects
+        if matches!(variant_kind, EnumVariantKind::Unit) {
+            if let Some(symbol) = self.module.symbol_table.get(enum_id) {
+                if let SymbolInfo::Enum { variants, .. } = symbol {
+                    let is_simple_enum = variants.values().all(|v| matches!(v, EnumVariant::Unit));
+                    if is_simple_enum {
+                        // Return just the string literal for simple enums
+                        return Expr::Lit(Lit::Str(Str {
+                            span: DUMMY_SP,
+                            value: variant_name.into(),
+                            raw: None,
+                        }));
+                    }
+                }
+            }
+        }
+
         let mut props: Vec<PropOrSpread> = vec![
             // Add the discriminant tag
             PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
@@ -450,7 +462,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         match variant_kind {
             EnumVariantKind::Unit => {
-                // Unit variant: just { tag: "Quit" }
+                // Unit variant for complex enum: { tag: "Quit" }
             }
             EnumVariantKind::Tuple(fields) => {
                 // Tuple variant: { tag: "Move", 0: x, 1: y }
@@ -483,9 +495,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }
         }
 
-        Expr::Object(ObjectLit {
+        // Wrap in `as const` to preserve literal types for discriminated unions
+        Expr::TsConstAssertion(TsConstAssertion {
             span: DUMMY_SP,
-            props,
+            expr: Box::new(Expr::Object(ObjectLit {
+                span: DUMMY_SP,
+                props,
+            })),
         })
     }
 }

@@ -120,7 +120,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             "Result" => {
                 return self.make_generic_type("Result", generic_args);
             }
-            "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock" => {
+            "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock" | "PhantomData" => {
                 return self.make_generic_type(&name, generic_args);
             }
             "HashMap" | "BTreeMap" => {
@@ -194,7 +194,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Extract generic type arguments from path arguments
-    fn extract_generic_args(
+    pub(crate) fn extract_generic_args(
         &mut self,
         arguments: &syn::PathArguments,
     ) -> Vec<GenericParam<'id>> {

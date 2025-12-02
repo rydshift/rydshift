@@ -4,6 +4,8 @@ mod item_const;
 mod item_enum;
 mod item_function;
 mod item_impl;
+mod item_module;
+mod item_static;
 mod item_struct;
 
 use crate::codegen::Codegen;
@@ -20,6 +22,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedItem::Enum { id } => self.generate_enum(*id),
             ResolvedItem::Impl { type_id, items, .. } => self.generate_impl(*type_id, items),
             ResolvedItem::Const { name, value, .. } => self.generate_const(name, value),
+            ResolvedItem::Module { id, items } => self.generate_module(*id, items),
+            ResolvedItem::Static { id } => self.generate_static(*id),
             _ => None,
         }
     }

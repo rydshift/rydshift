@@ -614,7 +614,150 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     type_ann: None,
                 })
             }
-            // Other patterns (literal, range, enum variants) cannot be directly converted to Pat.
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name: _,
+                variant_pattern,
+            } => {
+                use crate::semantic::EnumVariantPattern;
+                match variant_pattern {
+                    EnumVariantPattern::Unit => {
+                        // Unit variant doesn't need destructuring
+                        Pat::Ident(swc_ecma_ast::BindingIdent {
+                            id: Ident::new(
+                                self.unique_wildcard().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
+                            type_ann: None,
+                        })
+                    }
+                    EnumVariantPattern::Tuple(patterns) => {
+                        // For Option/Result, the value is directly accessible
+                        // For other enums, tuple fields are accessed by index (0, 1, etc.)
+                        if enum_name == "Option" {
+                            // Option::Some(x) -> destructure directly
+                            if patterns.len() == 1 {
+                                self.compile_pattern(&patterns[0])
+                            } else {
+                                let elem_pats: Vec<Option<Pat>> = patterns
+                                    .iter()
+                                    .map(|p| Some(self.compile_pattern(p)))
+                                    .collect();
+                                Pat::Array(swc_ecma_ast::ArrayPat {
+                                    span: DUMMY_SP,
+                                    elems: elem_pats,
+                                    optional: false,
+                                    type_ann: None,
+                                })
+                            }
+                        } else if enum_name == "Result" {
+                            // Result::Ok(x) or Result::Err(e) -> destructure .value or .error
+                            if patterns.len() == 1 {
+                                self.compile_pattern(&patterns[0])
+                            } else {
+                                let elem_pats: Vec<Option<Pat>> = patterns
+                                    .iter()
+                                    .map(|p| Some(self.compile_pattern(p)))
+                                    .collect();
+                                Pat::Array(swc_ecma_ast::ArrayPat {
+                                    span: DUMMY_SP,
+                                    elems: elem_pats,
+                                    optional: false,
+                                    type_ann: None,
+                                })
+                            }
+                        } else {
+                            // User-defined enum tuple variant: { tag, 0: x, 1: y }
+                            // Destructure numeric fields directly from the object
+                            let props: Vec<swc_ecma_ast::ObjectPatProp> = patterns
+                                .iter()
+                                .enumerate()
+                                .map(|(idx, p)| {
+                                    let inner_pat = self.compile_pattern(p);
+                                    swc_ecma_ast::ObjectPatProp::KeyValue(
+                                        swc_ecma_ast::KeyValuePatProp {
+                                            key: PropName::Computed(ComputedPropName {
+                                                span: DUMMY_SP,
+                                                expr: Box::new(Expr::Lit(Lit::Num(
+                                                    swc_ecma_ast::Number {
+                                                        span: DUMMY_SP,
+                                                        value: idx as f64,
+                                                        raw: None,
+                                                    },
+                                                ))),
+                                            }),
+                                            value: Box::new(inner_pat),
+                                        },
+                                    )
+                                })
+                                .collect();
+                            Pat::Object(swc_ecma_ast::ObjectPat {
+                                span: DUMMY_SP,
+                                props,
+                                optional: false,
+                                type_ann: None,
+                            })
+                        }
+                    }
+                    EnumVariantPattern::Struct(fields) => {
+                        // Struct variant: Message::Move { x, y } -> { x, y }
+                        // Fields are directly on the variant object, not nested
+                        let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
+                            .iter()
+                            .map(|(field_name, subpattern)| {
+                                let ts_field_name = field_name.to_case(Case::Camel);
+
+                                // Check if we can use shorthand syntax { x } instead of { x: x }
+                                if let ResolvedPattern::Identifier {
+                                    name: binding_name, ..
+                                } = subpattern
+                                {
+                                    let binding_ts_name = if binding_name.starts_with('_') {
+                                        binding_name.clone()
+                                    } else {
+                                        binding_name.to_case(Case::Camel)
+                                    };
+                                    if ts_field_name == binding_ts_name {
+                                        return swc_ecma_ast::ObjectPatProp::Assign(
+                                            swc_ecma_ast::AssignPatProp {
+                                                span: DUMMY_SP,
+                                                key: Ident::new(
+                                                    ts_field_name.into(),
+                                                    DUMMY_SP,
+                                                    SyntaxContext::empty(),
+                                                )
+                                                .into(),
+                                                value: None,
+                                            },
+                                        );
+                                    }
+                                }
+
+                                let value_pat = self.compile_pattern(subpattern);
+                                swc_ecma_ast::ObjectPatProp::KeyValue(
+                                    swc_ecma_ast::KeyValuePatProp {
+                                        key: PropName::Ident(swc_ecma_ast::IdentName::new(
+                                            ts_field_name.into(),
+                                            DUMMY_SP,
+                                        )),
+                                        value: Box::new(value_pat),
+                                    },
+                                )
+                            })
+                            .collect();
+
+                        // Fields are directly on the variant object
+                        Pat::Object(swc_ecma_ast::ObjectPat {
+                            span: DUMMY_SP,
+                            props,
+                            optional: false,
+                            type_ann: None,
+                        })
+                    }
+                }
+            }
+            // Other patterns (literal, range) cannot be directly converted to Pat.
             // These should ideally be handled by guards or further decomposition in match statements.
             _ => {
                 // For now, return a wildcard pattern to avoid compilation errors,

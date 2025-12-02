@@ -32,3 +32,7 @@ pub mod closure_types_test;
 pub mod simple_macro_test;
 pub mod slice_pattern_test;
 pub mod test_macros;
+
+// Advanced features test module
+pub mod advanced_features;
+pub mod giga_complex;

@@ -1,7 +1,7 @@
 use super::Codegen;
 use crate::semantic::ResolvedExpression;
 use swc_common::DUMMY_SP;
-use swc_ecma_ast::{Expr, IdentName, Lit, ObjectLit, ParenExpr, PropOrSpread};
+use swc_ecma_ast::{Expr, IdentName, Lit, ObjectLit, PropOrSpread, TsConstAssertion};
 
 impl<'a, 'id> Codegen<'a, 'id> {
     /// Compile prelude enum variants (Some, None, Ok, Err)
@@ -22,8 +22,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }
             // None -> null
             ("Option", "None") => Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP })),
-            // Ok(value) -> ({ ok: true, value: value })
-            // Wrapped in parens to prevent misinterpretation as a block in arrow functions
+            // Ok(value) -> ({ ok: true, value: value } as const)
             ("Result", "Ok") => {
                 let value_expr = if let Some(arg) = args.first() {
                     self.compile_expr(arg)
@@ -53,8 +52,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         },
                     ))),
                 ];
-                // Wrap in parentheses to ensure it's parsed as an object literal, not a block
-                Expr::Paren(ParenExpr {
+                // Use as const to preserve literal types for ok: true
+                Expr::TsConstAssertion(TsConstAssertion {
                     span: DUMMY_SP,
                     expr: Box::new(Expr::Object(ObjectLit {
                         span: DUMMY_SP,
@@ -62,8 +61,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     })),
                 })
             }
-            // Err(error) -> ({ ok: false, error: error })
-            // Wrapped in parens to prevent misinterpretation as a block in arrow functions
+            // Err(error) -> ({ ok: false, error: error } as const)
             ("Result", "Err") => {
                 let error_expr = if let Some(arg) = args.first() {
                     self.compile_expr(arg)
@@ -93,8 +91,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         },
                     ))),
                 ];
-                // Wrap in parentheses to ensure it's parsed as an object literal, not a block
-                Expr::Paren(ParenExpr {
+                // Use as const to preserve literal types for ok: false
+                Expr::TsConstAssertion(TsConstAssertion {
                     span: DUMMY_SP,
                     expr: Box::new(Expr::Object(ObjectLit {
                         span: DUMMY_SP,

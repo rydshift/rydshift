@@ -1,15 +1,71 @@
-use crate::semantic::{self, GenericParam, ResolvedType};
+use crate::semantic::{self, GenericParam, GenericParamDef, ResolvedType};
+use std::collections::HashSet;
 use swc_common::{SyntaxContext, DUMMY_SP};
 use swc_ecma_ast::{TsArrayType, TsTupleElement, TsTupleType};
 use swc_ecma_ast::{
     TsKeywordType, TsKeywordTypeKind, TsType, TsTypeRef, TsUnionOrIntersectionType, TsUnionType,
 };
 
-pub struct TypeCompiler;
+pub struct TypeCompiler {
+    /// Generic names that should be replaced with `number | bigint | string`
+    arithmetic_generics: HashSet<String>,
+}
 
 impl TypeCompiler {
     pub fn new() -> Self {
-        Self
+        Self {
+            arithmetic_generics: HashSet::new(),
+        }
+    }
+
+    /// Create a TypeCompiler that substitutes arithmetic-bounded generics with the primitive union
+    pub fn with_generics(generics: &[GenericParamDef]) -> Self {
+        let arithmetic_generics: HashSet<String> = generics
+            .iter()
+            .filter(|g| Self::has_arithmetic_bounds(&g.bounds))
+            .map(|g| g.name.clone())
+            .collect();
+        Self { arithmetic_generics }
+    }
+
+    /// Check if bounds contain arithmetic traits (Add, Sub, Mul, Div, Rem)
+    pub fn has_arithmetic_bounds(bounds: &[ResolvedType]) -> bool {
+        bounds.iter().any(|bound| match bound {
+            ResolvedType::Named(named) => {
+                matches!(
+                    named.name.as_str(),
+                    "Add" | "Sub" | "Mul" | "Div" | "Rem" | "Neg"
+                )
+            }
+            ResolvedType::Generic(generic) => {
+                matches!(
+                    generic.base.name.as_str(),
+                    "Add" | "Sub" | "Mul" | "Div" | "Rem" | "Neg"
+                )
+            }
+            _ => false,
+        })
+    }
+
+    /// Returns the primitive union type: number | bigint | string
+    fn primitive_union(&self) -> TsType {
+        TsType::TsUnionOrIntersectionType(TsUnionOrIntersectionType::TsUnionType(TsUnionType {
+            span: DUMMY_SP,
+            types: vec![
+                Box::new(TsType::TsKeywordType(TsKeywordType {
+                    span: DUMMY_SP,
+                    kind: TsKeywordTypeKind::TsNumberKeyword,
+                })),
+                Box::new(TsType::TsKeywordType(TsKeywordType {
+                    span: DUMMY_SP,
+                    kind: TsKeywordTypeKind::TsBigIntKeyword,
+                })),
+                Box::new(TsType::TsKeywordType(TsKeywordType {
+                    span: DUMMY_SP,
+                    kind: TsKeywordTypeKind::TsStringKeyword,
+                })),
+            ],
+        }))
     }
 
     pub fn compile(&self, resolved_type: &ResolvedType) -> TsType {
@@ -94,7 +150,13 @@ impl TypeCompiler {
     }
 
     fn compile_named_type(&self, named_type: &semantic::NamedType) -> TsType {
-        let type_name = swc_ecma_ast::Ident::new(named_type.name.clone().into(), DUMMY_SP, SyntaxContext::empty());
+        // If this is an arithmetic generic, substitute with the primitive union
+        if self.arithmetic_generics.contains(&named_type.name) {
+            return self.primitive_union();
+        }
+
+        let type_name =
+            swc_ecma_ast::Ident::new(named_type.name.clone().into(), DUMMY_SP, SyntaxContext::empty());
         TsType::TsTypeRef(TsTypeRef {
             span: DUMMY_SP,
             type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
@@ -206,11 +268,19 @@ impl TypeCompiler {
                 }
                 self.compile_any()
             }
-            // PhantomData<T> -> void (zero-sized type marker, doesn't exist at runtime)
-            "PhantomData" => TsType::TsKeywordType(TsKeywordType {
-                span: DUMMY_SP,
-                kind: TsKeywordTypeKind::TsUndefinedKeyword,
-            }),
+            // PhantomData<T> -> T (extract the inner type parameter)
+            "PhantomData" => {
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    return self.compile(inner);
+                }
+                // Fallback if no type parameter
+                TsType::TsKeywordType(TsKeywordType {
+                    span: DUMMY_SP,
+                    kind: TsKeywordTypeKind::TsNeverKeyword,
+                })
+            }
             // Formatter (from fmt::Formatter) -> any (used in Display trait, just pass through)
             "Formatter" => self.compile_any(),
             // Instant -> number (timestamp)
@@ -367,5 +437,58 @@ impl TypeCompiler {
             span: DUMMY_SP,
             kind: TsKeywordTypeKind::TsUndefinedKeyword,
         })
+    }
+
+    /// Compile a list of trait bounds to a TypeScript constraint type.
+    /// Returns None if no meaningful constraint can be derived.
+    pub fn compile_trait_bounds(&self, bounds: &[ResolvedType]) -> Option<Box<TsType>> {
+        // Map Rust trait bounds to TypeScript types
+        // For arithmetic traits (Add, Sub, Mul, Div), constrain to number | bigint
+        let has_arithmetic_trait = bounds.iter().any(|bound| match bound {
+            ResolvedType::Named(named) => {
+                matches!(
+                    named.name.as_str(),
+                    "Add" | "Sub" | "Mul" | "Div" | "Rem" | "Neg"
+                )
+            }
+            ResolvedType::Generic(generic) => {
+                matches!(
+                    generic.base.name.as_str(),
+                    "Add" | "Sub" | "Mul" | "Div" | "Rem" | "Neg"
+                )
+            }
+            _ => false,
+        });
+
+        if has_arithmetic_trait {
+            // number | bigint | string
+            let number_type = TsType::TsKeywordType(TsKeywordType {
+                span: DUMMY_SP,
+                kind: TsKeywordTypeKind::TsNumberKeyword,
+            });
+            let bigint_type = TsType::TsKeywordType(TsKeywordType {
+                span: DUMMY_SP,
+                kind: TsKeywordTypeKind::TsBigIntKeyword,
+            });
+            let string_type = TsType::TsKeywordType(TsKeywordType {
+                span: DUMMY_SP,
+                kind: TsKeywordTypeKind::TsStringKeyword,
+            });
+
+            return Some(Box::new(TsType::TsUnionOrIntersectionType(
+                TsUnionOrIntersectionType::TsUnionType(TsUnionType {
+                    span: DUMMY_SP,
+                    types: vec![
+                        Box::new(number_type),
+                        Box::new(bigint_type),
+                        Box::new(string_type),
+                    ],
+                }),
+            )));
+        }
+
+        // Other traits like Clone, Copy, Debug, Display, etc. don't have TS equivalents
+        // so we don't emit a constraint
+        None
     }
 }

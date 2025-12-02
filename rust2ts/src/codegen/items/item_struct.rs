@@ -55,7 +55,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 let ident = Ident::new(interface_name.into(), DUMMY_SP, SyntaxContext::empty());
                 let type_compiler = TypeCompiler::new();
 
-                // Generate type parameters from generics
+                // Generate type parameters from generics with constraints from bounds
                 let type_params = if generics.is_empty() {
                     None
                 } else {
@@ -63,11 +63,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         .iter()
                         .map(|g| TsTypeParam {
                             span: DUMMY_SP,
-                            name: Ident::new(g.clone().into(), DUMMY_SP, SyntaxContext::empty()),
+                            name: Ident::new(g.name.clone().into(), DUMMY_SP, SyntaxContext::empty()),
                             is_in: false,
                             is_out: false,
                             is_const: false,
-                            constraint: None,
+                            constraint: type_compiler.compile_trait_bounds(&g.bounds),
                             default: None,
                         })
                         .collect();

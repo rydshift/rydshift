@@ -4,8 +4,8 @@
 mod method;
 
 use crate::semantic::{
-    EnumVariant, EnumVariantKind, NamedType, ResolvedExpression, ResolvedExpressionKind,
-    ResolvedType, SemanticAnalyzer, SymbolInfo,
+    EnumVariant, EnumVariantKind, GenericParam, GenericType, NamedType, ResolvedExpression,
+    ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
 };
 use syn;
 
@@ -34,9 +34,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let type_name = path.segments[0].ident.to_string();
                 let method_name = path.segments[1].ident.to_string();
 
+                // Extract turbofish type arguments if present (e.g., HashMap::<K, V>::new())
+                let turbofish_args = self.extract_generic_args(&path.segments[0].arguments);
+
                 // Check if this is a standard library type constructor
                 if let Some((kind, ty)) =
-                    self.try_std_type_constructor(&type_name, &method_name, args.clone())
+                    self.try_std_type_constructor(&type_name, &method_name, args.clone(), turbofish_args)
                 {
                     return (kind, ty);
                 }
@@ -362,6 +365,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         type_name: &str,
         method_name: &str,
         args: Vec<ResolvedExpression<'id>>,
+        turbofish_args: Vec<GenericParam<'id>>,
     ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
         // Check if this is a known std library type constructor
         let is_std_type = matches!(
@@ -408,6 +412,58 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 "bool" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Bool),
                 "char" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Char),
                 "String" => ResolvedType::Primitive(crate::semantic::PrimitiveType::String),
+                // Collection types - use turbofish args if present, otherwise Unknown params for later inference
+                "HashMap" | "BTreeMap" => {
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else {
+                        // Use Unknown params - will be inferred from .insert() calls
+                        vec![
+                            GenericParam::Type(ResolvedType::Unknown),
+                            GenericParam::Type(ResolvedType::Unknown),
+                        ]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
+                "HashSet" | "BTreeSet" => {
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else {
+                        // Use Unknown param - will be inferred from .insert() calls
+                        vec![GenericParam::Type(ResolvedType::Unknown)]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
+                "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" => {
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else {
+                        // Use Unknown param - will be inferred from .push() calls
+                        vec![GenericParam::Type(ResolvedType::Unknown)]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
                 _ => ResolvedType::Unknown,
             };
 

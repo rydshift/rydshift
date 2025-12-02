@@ -1,6 +1,6 @@
 use crate::semantic::ResolvedExpression;
 use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{ArrowExpr, BlockStmtOrExpr, Expr, Pat};
+use swc_ecma_ast::{ArrowExpr, BlockStmtOrExpr, Expr, ParenExpr, Pat};
 use super::Codegen;
 
 impl<'a, 'id> Codegen<'a, 'id> {
@@ -18,10 +18,23 @@ impl<'a, 'id> Codegen<'a, 'id> {
             .map(|p| self.compile_pattern_with_type(p, &type_compiler))
             .collect();
 
+        let body_expr = self.compile_expr(body);
+
+        // Wrap object literals in parentheses to avoid ambiguity with block statements
+        // e.g., (x) => ({ a: 1 }) instead of (x) => { a: 1 }
+        let body_expr = if matches!(body_expr, Expr::Object(_)) {
+            Expr::Paren(ParenExpr {
+                span: DUMMY_SP,
+                expr: Box::new(body_expr),
+            })
+        } else {
+            body_expr
+        };
+
         Expr::Arrow(ArrowExpr {
             span: DUMMY_SP,
             params: compiled_params,
-            body: Box::new(BlockStmtOrExpr::Expr(Box::new(self.compile_expr(body)))),
+            body: Box::new(BlockStmtOrExpr::Expr(Box::new(body_expr))),
             is_async: false,
             is_generator: false,
             type_params: None,

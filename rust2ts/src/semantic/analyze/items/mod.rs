@@ -8,3 +8,4 @@ pub mod type_alias;
 pub mod r#const;
 pub mod r#use;
 pub mod foreign_mod;
+pub mod r#static;

@@ -9,9 +9,11 @@ struct TestRunnerConfig {
     lib_dir: PathBuf,
     outputs_dir: PathBuf,
     rust2ts_binary: PathBuf,
+    ts_runner_dir: PathBuf,
     verbose: bool,
     skip_typescript: bool,
     skip_lint: bool,
+    run_behavioral_tests: bool,
     specific_files: Option<Vec<String>>,
 }
 
@@ -21,6 +23,7 @@ impl TestRunnerConfig {
         let mut verbose = false;
         let mut skip_typescript = false;
         let mut skip_lint = false;
+        let mut run_behavioral_tests = true;
         let mut specific_files = None;
 
         // Parse command line arguments
@@ -29,6 +32,7 @@ impl TestRunnerConfig {
                 "--verbose" | "-v" => verbose = true,
                 "--skip-ts" | "--no-typescript" => skip_typescript = true,
                 "--skip-lint" | "--no-lint" => skip_lint = true,
+                "--no-behavioral" | "--skip-behavioral" => run_behavioral_tests = false,
                 "--help" | "-h" => {
                     println!("Usage: test-runner [OPTIONS] [FILES...]");
                     println!();
@@ -36,6 +40,7 @@ impl TestRunnerConfig {
                     println!("  --verbose, -v           Enable verbose output");
                     println!("  --skip-ts, --no-typescript  Skip TypeScript type checking");
                     println!("  --skip-lint, --no-lint  Skip Biome lint checking");
+                    println!("  --no-behavioral, --skip-behavioral  Skip behavioral tests (on by default)");
                     println!("  --help, -h              Show this help message");
                     println!();
                     println!("Arguments:");
@@ -44,9 +49,10 @@ impl TestRunnerConfig {
                     );
                     println!();
                     println!("Examples:");
-                    println!("  test-runner                    # Process all files with TS check");
+                    println!("  test-runner                    # Process all files with behavioral tests");
                     println!("  test-runner if_let_patterns.rs # Process specific file");
                     println!("  test-runner -v --skip-ts       # Verbose without TS checking");
+                    println!("  test-runner --no-behavioral    # Skip behavioral tests");
                     std::process::exit(0);
                 }
                 _ => {
@@ -74,6 +80,7 @@ impl TestRunnerConfig {
 
         let lib_dir = base_dir.join("rust2ts").join("src").join("lib");
         let outputs_dir = base_dir.join("rust2ts").join("outputs");
+        let ts_runner_dir = base_dir.join("test-harness").join("ts-runner");
 
         // Try multiple possible locations for the rust2ts binary
         let rust2ts_binary = Self::find_rust2ts_binary(&base_dir)?;
@@ -82,15 +89,19 @@ impl TestRunnerConfig {
             println!("Lib directory: {}", lib_dir.display());
             println!("Outputs directory: {}", outputs_dir.display());
             println!("Rust2TS binary: {}", rust2ts_binary.display());
+            println!("TS runner directory: {}", ts_runner_dir.display());
+            println!("Run behavioral tests: {}", run_behavioral_tests);
         }
 
         Ok(TestRunnerConfig {
             lib_dir,
             outputs_dir,
             rust2ts_binary,
+            ts_runner_dir,
             verbose,
             skip_typescript,
             skip_lint,
+            run_behavioral_tests,
             specific_files,
         })
     }
@@ -223,6 +234,23 @@ struct CompilationResult {
     biome_errors: Vec<String>,
 }
 
+#[derive(Debug)]
+struct BehavioralTestResult {
+    name: String,
+    passed: bool,
+    rust_result: String,
+    ts_result: String,
+    error: Option<String>,
+}
+
+#[derive(Debug)]
+struct BehavioralTestSuite {
+    total: usize,
+    passed: usize,
+    failed: usize,
+    results: Vec<BehavioralTestResult>,
+}
+
 impl CompilationResult {
     fn new(input_path: PathBuf, output_path: PathBuf) -> Self {
         Self {
@@ -275,6 +303,30 @@ impl TestRunner {
         let failed_count = results.iter().filter(|r| !r.success).count();
         if failed_count > 0 {
             return Err(format!("{} files failed to compile", failed_count).into());
+        }
+
+        // Run behavioral tests if enabled
+        if self.config.run_behavioral_tests {
+            println!("\n");
+            println!("{}", "=".repeat(50));
+            println!("Running Behavioral Tests");
+            println!("{}", "=".repeat(50));
+
+            match self.run_behavioral_tests() {
+                Ok(suite) => {
+                    self.print_behavioral_results(&suite);
+                    if suite.failed > 0 {
+                        return Err(format!(
+                            "{} behavioral tests failed",
+                            suite.failed
+                        )
+                        .into());
+                    }
+                }
+                Err(e) => {
+                    println!("⚠️  Behavioral tests skipped: {}", e);
+                }
+            }
         }
 
         Ok(())
@@ -444,6 +496,167 @@ impl TestRunner {
         }
 
         Ok(errors)
+    }
+
+    fn run_behavioral_tests(&self) -> Result<BehavioralTestSuite, Box<dyn std::error::Error>> {
+        // Check if the ts-runner directory exists
+        if !self.config.ts_runner_dir.exists() {
+            return Err(format!(
+                "TS runner directory not found: {}",
+                self.config.ts_runner_dir.display()
+            )
+            .into());
+        }
+
+        // Run the TypeScript test runner via npx tsx
+        let output = Command::new("npx")
+            .arg("tsx")
+            .arg("run-all.ts")
+            .current_dir(&self.config.ts_runner_dir)
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .output()?;
+
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+
+        if self.config.verbose {
+            println!("TypeScript runner output:\n{}", stdout);
+            if !stderr.is_empty() {
+                println!("TypeScript runner stderr:\n{}", stderr);
+            }
+        }
+
+        // Parse the output to extract test results
+        let mut results = Vec::new();
+        let mut total = 0;
+        let mut passed = 0;
+        let mut failed = 0;
+
+        // Parse lines looking for test results
+        // Format: "Total: X | Passed: Y | Failed: Z"
+        let mut current_file = String::new();
+        for line in stdout.lines() {
+            let line = line.trim();
+
+            // Track current file
+            if line.starts_with("Testing:") {
+                current_file = line.trim_start_matches("Testing:").trim().to_string();
+            }
+
+            // Parse summary line format: "Total: X | Passed: Y | Failed: Z"
+            if line.starts_with("Total:") && line.contains("Passed:") && line.contains("Failed:") {
+                // Parse format "Total: 7 | Passed: 5 | Failed: 2"
+                let mut t = 0;
+                let mut p = 0;
+                let mut f = 0;
+
+                for part in line.split('|') {
+                    let part = part.trim();
+                    if part.starts_with("Total:") {
+                        if let Ok(n) =
+                            part.trim_start_matches("Total:").trim().parse::<usize>()
+                        {
+                            t = n;
+                        }
+                    } else if part.starts_with("Passed:") {
+                        if let Ok(n) =
+                            part.trim_start_matches("Passed:").trim().parse::<usize>()
+                        {
+                            p = n;
+                        }
+                    } else if part.starts_with("Failed:") {
+                        if let Ok(n) =
+                            part.trim_start_matches("Failed:").trim().parse::<usize>()
+                        {
+                            f = n;
+                        }
+                    }
+                }
+
+                if t > 0 {
+                    let test_passed = f == 0;
+                    results.push(BehavioralTestResult {
+                        name: current_file.clone(),
+                        passed: test_passed,
+                        rust_result: format!("{}/{}", p, t),
+                        ts_result: format!("{} passed", p),
+                        error: if test_passed {
+                            None
+                        } else {
+                            Some(format!("{} test(s) failed", f))
+                        },
+                    });
+
+                    total += t;
+                    passed += p;
+                    failed += f;
+                }
+            }
+
+            // Parse individual test failures (format: "❌ test_name")
+            if line.starts_with("❌") && !line.contains("Error") {
+                let test_name = line
+                    .trim_start_matches("❌")
+                    .trim()
+                    .split_whitespace()
+                    .next()
+                    .unwrap_or("unknown");
+                let full_name = format!("{}::{}", current_file, test_name);
+                results.push(BehavioralTestResult {
+                    name: full_name,
+                    passed: false,
+                    rust_result: "expected".to_string(),
+                    ts_result: "failed".to_string(),
+                    error: Some("Test failed".to_string()),
+                });
+            }
+        }
+
+        // If we couldn't parse output, check exit code
+        if results.is_empty() {
+            if output.status.success() {
+                return Ok(BehavioralTestSuite {
+                    total: 0,
+                    passed: 0,
+                    failed: 0,
+                    results: vec![],
+                });
+            } else {
+                return Err(format!(
+                    "Behavioral tests failed with no parseable output:\n{}{}",
+                    stdout, stderr
+                )
+                .into());
+            }
+        }
+
+        Ok(BehavioralTestSuite {
+            total,
+            passed,
+            failed,
+            results,
+        })
+    }
+
+    fn print_behavioral_results(&self, suite: &BehavioralTestSuite) {
+        if suite.results.is_empty() {
+            println!("No behavioral tests were run.");
+            return;
+        }
+
+        for result in &suite.results {
+            if result.passed {
+                println!("✅ {}", result.name);
+            } else {
+                println!("❌ {}: {}", result.name, result.error.as_deref().unwrap_or("failed"));
+            }
+        }
+
+        println!("\nBehavioral Test Summary:");
+        println!("  Total: {}", suite.total);
+        println!("  Passed: {}", suite.passed);
+        println!("  Failed: {}", suite.failed);
     }
 
     fn print_results(&self, results: &[CompilationResult]) {

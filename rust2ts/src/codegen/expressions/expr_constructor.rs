@@ -1,15 +1,42 @@
-use crate::semantic::{ResolvedExpression};
+use crate::codegen::types::TypeCompiler;
+use crate::semantic::{GenericParam, GenericType, ResolvedExpression, ResolvedType};
 use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{ArrayLit, BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, Str};
+use swc_ecma_ast::{ArrayLit, BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, Str, TsTypeParamInstantiation};
 use super::Codegen;
 
 impl<'a, 'id> Codegen<'a, 'id> {
+    /// Extract type arguments from a resolved type for use in generic constructors
+    fn extract_type_args(&self, resolved_type: &ResolvedType<'id>) -> Option<Box<TsTypeParamInstantiation>> {
+        if let ResolvedType::Generic(GenericType { params, .. }) = resolved_type {
+            let type_compiler = TypeCompiler::new();
+            let types: Vec<Box<swc_ecma_ast::TsType>> = params
+                .iter()
+                .filter_map(|p| {
+                    if let GenericParam::Type(t) = p {
+                        Some(Box::new(type_compiler.compile(t)))
+                    } else {
+                        None
+                    }
+                })
+                .collect();
+
+            if !types.is_empty() {
+                return Some(Box::new(TsTypeParamInstantiation {
+                    span: DUMMY_SP,
+                    params: types,
+                }));
+            }
+        }
+        None
+    }
+
     /// Compile standard library type constructor
     pub(crate) fn compile_std_type_constructor(
         &self,
         type_name: &str,
         method_name: &str,
         args: &[ResolvedExpression<'id>],
+        resolved_type: &ResolvedType<'id>,
     ) -> Expr {
     match (type_name, method_name) {
         // Vec::new() -> []
@@ -40,7 +67,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 }))
             }
         }
-        // HashMap::new(), BTreeMap::new() -> new Map()
+        // HashMap::new(), BTreeMap::new() -> new Map<K, V>()
         ("HashMap" | "BTreeMap", "new" | "default") => Expr::New(swc_ecma_ast::NewExpr {
             span: DUMMY_SP,
             callee: Box::new(Expr::Ident(Ident::new(
@@ -49,10 +76,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 SyntaxContext::empty(),
             ))),
             args: Some(vec![]),
-            type_args: None,
+            type_args: self.extract_type_args(resolved_type),
             ctxt: SyntaxContext::empty(),
         }),
-        // HashSet::new(), BTreeSet::new() -> new Set()
+        // HashSet::new(), BTreeSet::new() -> new Set<T>()
         ("HashSet" | "BTreeSet", "new" | "default") => Expr::New(swc_ecma_ast::NewExpr {
             span: DUMMY_SP,
             callee: Box::new(Expr::Ident(Ident::new(
@@ -61,7 +88,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 SyntaxContext::empty(),
             ))),
             args: Some(vec![]),
-            type_args: None,
+            type_args: self.extract_type_args(resolved_type),
             ctxt: SyntaxContext::empty(),
         }),
         // VecDeque::new() -> []

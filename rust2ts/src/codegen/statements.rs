@@ -1,10 +1,14 @@
 //! Statement code generation - translates ResolvedStatement to SWC Stmt
 
-use crate::semantic::{ResolvedBlock, ResolvedStatement, ResolvedType};
-use convert_case::{Case, Casing};
+use crate::semantic::{
+    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedPattern, ResolvedStatement,
+    ResolvedType, SymbolInfo,
+};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    Decl, ExprStmt, Ident, Pat, ReturnStmt, Stmt, VarDecl, VarDeclKind, VarDeclarator,
+    CallExpr, Callee, Decl, Expr, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp,
+    ObjectLit, Pat, PropOrSpread, ReturnStmt, Stmt, TsConstAssertion, UnaryExpr, UnaryOp, VarDecl,
+    VarDeclKind, VarDeclarator,
 };
 
 use super::Codegen;
@@ -19,10 +23,26 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 ..
             } => self.compile_let_stmt(pattern, initializer.as_deref()),
             ResolvedStatement::Expression(expr) => {
-                vec![Stmt::Expr(ExprStmt {
-                    span: DUMMY_SP,
-                    expr: Box::new(self.compile_expr(expr)),
-                })]
+                // Check if this is a return expression - needs special handling
+                if let ResolvedExpressionKind::Return(inner) = &expr.kind {
+                    vec![Stmt::Return(ReturnStmt {
+                        span: DUMMY_SP,
+                        arg: inner.as_ref().map(|e| Box::new(self.compile_expr(e))),
+                    })]
+                // Check if this is an if expression with early returns - compile as statement
+                } else if let ResolvedExpressionKind::If {
+                    condition,
+                    then_block,
+                    else_block,
+                } = &expr.kind
+                {
+                    self.compile_if_stmt(condition, then_block, else_block.as_ref())
+                } else {
+                    vec![Stmt::Expr(ExprStmt {
+                        span: DUMMY_SP,
+                        expr: Box::new(self.compile_expr(expr)),
+                    })]
+                }
             }
             ResolvedStatement::Item(_) => {
                 // Items are handled separately at the module level
@@ -36,8 +56,27 @@ impl<'a, 'id> Codegen<'a, 'id> {
         pattern: &crate::semantic::ResolvedPattern<'id>,
         initializer: Option<&crate::semantic::ResolvedExpression<'id>>,
     ) -> Vec<Stmt> {
+        // Check if initializer is a Try (?) expression - needs special handling
+        if let Some(init_expr) = initializer {
+            if let ResolvedExpressionKind::Try(inner) = &init_expr.kind {
+                return self.compile_let_with_try(pattern, inner);
+            }
+        }
+
         let pat = self.compile_pattern(pattern);
-        let init = initializer.map(|e| Box::new(self.compile_expr(e)));
+
+        // For collection constructors (HashSet::new, HashMap::new, etc.), use the variable's
+        // inferred type from the symbol table instead of the expression's type.
+        // This allows type inference from .insert() calls to propagate.
+        let init = initializer.map(|e| {
+            if let ResolvedExpressionKind::StdTypeConstructor { type_name, method_name, args } = &e.kind {
+                // Get the variable's inferred type from the symbol table
+                let inferred_type = self.get_variable_type_from_pattern(pattern);
+                Box::new(self.compile_std_type_constructor(type_name, method_name, args, &inferred_type))
+            } else {
+                Box::new(self.compile_expr(e))
+            }
+        });
 
         // Use `const` for immutable bindings, `let` for mutable
         // Rust: `let x` -> TS: `const x`
@@ -62,6 +101,377 @@ impl<'a, 'id> Codegen<'a, 'id> {
         })))]
     }
 
+    /// Get the variable's type from the symbol table based on the pattern.
+    /// This is used to get the inferred type for collection constructors.
+    fn get_variable_type_from_pattern(&self, pattern: &ResolvedPattern<'id>) -> ResolvedType<'id> {
+        if let ResolvedPattern::Identifier { id, .. } = pattern {
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id) {
+                return ty.clone();
+            }
+        }
+        ResolvedType::Unknown
+    }
+
+    /// Compile `let x = expr?;` with special handling for map_err patterns.
+    ///
+    /// For `let n = s.parse().map_err(|_| Error)?;` generates:
+    /// ```typescript
+    /// const n = Number(s);
+    /// if (Number.isNaN(n)) {
+    ///     return { ok: false, error: { tag: "Error" } } as const;
+    /// }
+    /// ```
+    fn compile_let_with_try(
+        &self,
+        pattern: &crate::semantic::ResolvedPattern<'id>,
+        inner_expr: &ResolvedExpression<'id>,
+    ) -> Vec<Stmt> {
+        // Check for map_err pattern: expr.map_err(closure)?
+        if let ResolvedExpressionKind::MethodCall {
+            receiver,
+            method_name,
+            args,
+            ..
+        } = &inner_expr.kind
+        {
+            if method_name == "map_err" && args.len() == 1 {
+                return self.compile_try_with_map_err(pattern, receiver, &args[0]);
+            }
+        }
+
+        // Default: simple try pattern without map_err
+        self.compile_simple_try(pattern, inner_expr)
+    }
+
+    /// Compile `let x = base_expr.map_err(closure)?`
+    /// Generates flattened if-return code
+    fn compile_try_with_map_err(
+        &self,
+        pattern: &crate::semantic::ResolvedPattern<'id>,
+        base_expr: &ResolvedExpression<'id>,
+        error_closure: &ResolvedExpression<'id>,
+    ) -> Vec<Stmt> {
+        // Extract the closure body (the mapped error expression)
+        let mapped_error = if let ResolvedExpressionKind::Closure { body, .. } = &error_closure.kind
+        {
+            self.compile_expr(body)
+        } else {
+            // Fallback: just compile the expression directly
+            self.compile_expr(error_closure)
+        };
+
+        // Check if base_expr is str.parse() - needs special handling
+        if let ResolvedExpressionKind::MethodCall {
+            receiver,
+            method_name,
+            ..
+        } = &base_expr.kind
+        {
+            if method_name == "parse" {
+                return self.compile_parse_with_error(pattern, receiver, mapped_error);
+            }
+        }
+
+        // Default: compile as Result check with mapped error
+        self.compile_result_try_with_mapped_error(pattern, base_expr, mapped_error)
+    }
+
+    /// Compile `let n = s.parse().map_err(closure)?` for string parsing
+    /// Generates: const n = Number(s); if (Number.isNaN(n)) { return error; }
+    fn compile_parse_with_error(
+        &self,
+        pattern: &crate::semantic::ResolvedPattern<'id>,
+        string_expr: &ResolvedExpression<'id>,
+        mapped_error: Expr,
+    ) -> Vec<Stmt> {
+        let compiled_string = self.compile_expr(string_expr);
+        let pat = self.compile_pattern(pattern);
+        let kind = if self.is_pattern_mutable(pattern) {
+            VarDeclKind::Let
+        } else {
+            VarDeclKind::Const
+        };
+
+        // const n = Number(s);
+        let var_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
+            span: DUMMY_SP,
+            kind,
+            declare: false,
+            decls: vec![VarDeclarator {
+                span: DUMMY_SP,
+                name: pat.clone(),
+                init: Some(Box::new(Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
+                        "Number".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    )))),
+                    args: vec![swc_ecma_ast::ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(compiled_string),
+                    }],
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
+                }))),
+                definite: false,
+            }],
+            ctxt: SyntaxContext::empty(),
+        })));
+
+        // Get the variable name for the isNaN check
+        let var_ident = self.pattern_to_ident(pattern);
+
+        // if (Number.isNaN(n)) { return { ok: false, error: mapped_error } as const; }
+        let error_return = self.make_error_result(mapped_error);
+        let check_stmt = Stmt::If(swc_ecma_ast::IfStmt {
+            span: DUMMY_SP,
+            test: Box::new(Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "Number".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("isNaN".into(), DUMMY_SP)),
+                }))),
+                args: vec![swc_ecma_ast::ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(Expr::Ident(var_ident)),
+                }],
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            })),
+            cons: Box::new(Stmt::Return(ReturnStmt {
+                span: DUMMY_SP,
+                arg: Some(Box::new(error_return)),
+            })),
+            alt: None,
+        });
+
+        vec![var_decl, check_stmt]
+    }
+
+    /// Compile a generic Result try with mapped error
+    fn compile_result_try_with_mapped_error(
+        &self,
+        pattern: &crate::semantic::ResolvedPattern<'id>,
+        base_expr: &ResolvedExpression<'id>,
+        mapped_error: Expr,
+    ) -> Vec<Stmt> {
+        let temp_var = Ident::new("__res".into(), DUMMY_SP, SyntaxContext::empty());
+        let compiled_base = self.compile_expr(base_expr);
+
+        // const __res = base_expr;
+        let res_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
+            span: DUMMY_SP,
+            kind: VarDeclKind::Const,
+            declare: false,
+            decls: vec![VarDeclarator {
+                span: DUMMY_SP,
+                name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: temp_var.clone(),
+                    type_ann: None,
+                }),
+                init: Some(Box::new(compiled_base)),
+                definite: false,
+            }],
+            ctxt: SyntaxContext::empty(),
+        })));
+
+        // if (!__res.ok) { return { ok: false, error: mapped_error } as const; }
+        let error_return = self.make_error_result(mapped_error);
+        let check_stmt = Stmt::If(swc_ecma_ast::IfStmt {
+            span: DUMMY_SP,
+            test: Box::new(Expr::Unary(UnaryExpr {
+                span: DUMMY_SP,
+                op: UnaryOp::Bang,
+                arg: Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(temp_var.clone())),
+                    prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                })),
+            })),
+            cons: Box::new(Stmt::Return(ReturnStmt {
+                span: DUMMY_SP,
+                arg: Some(Box::new(error_return)),
+            })),
+            alt: None,
+        });
+
+        // const x = __res.value;
+        let pat = self.compile_pattern(pattern);
+        let kind = if self.is_pattern_mutable(pattern) {
+            VarDeclKind::Let
+        } else {
+            VarDeclKind::Const
+        };
+
+        let value_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
+            span: DUMMY_SP,
+            kind,
+            declare: false,
+            decls: vec![VarDeclarator {
+                span: DUMMY_SP,
+                name: pat,
+                init: Some(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(temp_var)),
+                    prop: MemberProp::Ident(IdentName::new("value".into(), DUMMY_SP)),
+                }))),
+                definite: false,
+            }],
+            ctxt: SyntaxContext::empty(),
+        })));
+
+        vec![res_decl, check_stmt, value_decl]
+    }
+
+    /// Compile simple try without map_err
+    fn compile_simple_try(
+        &self,
+        pattern: &crate::semantic::ResolvedPattern<'id>,
+        inner_expr: &ResolvedExpression<'id>,
+    ) -> Vec<Stmt> {
+        let temp_var = Ident::new("__try".into(), DUMMY_SP, SyntaxContext::empty());
+        let compiled_inner = self.compile_expr(inner_expr);
+
+        // const __try = expr;
+        let try_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
+            span: DUMMY_SP,
+            kind: VarDeclKind::Const,
+            declare: false,
+            decls: vec![VarDeclarator {
+                span: DUMMY_SP,
+                name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                    id: temp_var.clone(),
+                    type_ann: None,
+                }),
+                init: Some(Box::new(compiled_inner)),
+                definite: false,
+            }],
+            ctxt: SyntaxContext::empty(),
+        })));
+
+        // if (!__try.ok) return __try;
+        let check_stmt = Stmt::If(swc_ecma_ast::IfStmt {
+            span: DUMMY_SP,
+            test: Box::new(Expr::Unary(UnaryExpr {
+                span: DUMMY_SP,
+                op: UnaryOp::Bang,
+                arg: Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(temp_var.clone())),
+                    prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                })),
+            })),
+            cons: Box::new(Stmt::Return(ReturnStmt {
+                span: DUMMY_SP,
+                arg: Some(Box::new(Expr::Ident(temp_var.clone()))),
+            })),
+            alt: None,
+        });
+
+        // const x = __try.value;
+        let pat = self.compile_pattern(pattern);
+        let kind = if self.is_pattern_mutable(pattern) {
+            VarDeclKind::Let
+        } else {
+            VarDeclKind::Const
+        };
+
+        let value_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
+            span: DUMMY_SP,
+            kind,
+            declare: false,
+            decls: vec![VarDeclarator {
+                span: DUMMY_SP,
+                name: pat,
+                init: Some(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(temp_var)),
+                    prop: MemberProp::Ident(IdentName::new("value".into(), DUMMY_SP)),
+                }))),
+                definite: false,
+            }],
+            ctxt: SyntaxContext::empty(),
+        })));
+
+        vec![try_decl, check_stmt, value_decl]
+    }
+
+    /// Create { ok: false, error: expr } as const
+    fn make_error_result(&self, error_expr: Expr) -> Expr {
+        Expr::TsConstAssertion(TsConstAssertion {
+            span: DUMMY_SP,
+            expr: Box::new(Expr::Object(ObjectLit {
+                span: DUMMY_SP,
+                props: vec![
+                    PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                        swc_ecma_ast::KeyValueProp {
+                            key: swc_ecma_ast::PropName::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                            value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                span: DUMMY_SP,
+                                value: false,
+                            }))),
+                        },
+                    ))),
+                    PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                        swc_ecma_ast::KeyValueProp {
+                            key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                "error".into(),
+                                DUMMY_SP,
+                            )),
+                            value: Box::new(error_expr),
+                        },
+                    ))),
+                ],
+            })),
+        })
+    }
+
+    /// Create { ok: true, value: expr } as const
+    fn make_ok_result(&self, value_expr: Expr) -> Expr {
+        Expr::TsConstAssertion(TsConstAssertion {
+            span: DUMMY_SP,
+            expr: Box::new(Expr::Object(ObjectLit {
+                span: DUMMY_SP,
+                props: vec![
+                    PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                        swc_ecma_ast::KeyValueProp {
+                            key: swc_ecma_ast::PropName::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                            value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                span: DUMMY_SP,
+                                value: true,
+                            }))),
+                        },
+                    ))),
+                    PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                        swc_ecma_ast::KeyValueProp {
+                            key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                "value".into(),
+                                DUMMY_SP,
+                            )),
+                            value: Box::new(value_expr),
+                        },
+                    ))),
+                ],
+            })),
+        })
+    }
+
+    /// Extract identifier from pattern (for simple identifier patterns)
+    fn pattern_to_ident(&self, pattern: &crate::semantic::ResolvedPattern<'id>) -> Ident {
+        match pattern {
+            crate::semantic::ResolvedPattern::Identifier { name, .. } => {
+                Ident::new(name.clone().into(), DUMMY_SP, SyntaxContext::empty())
+            }
+            _ => Ident::new("__v".into(), DUMMY_SP, SyntaxContext::empty()),
+        }
+    }
+
     /// Check if a pattern contains any mutable bindings
     fn is_pattern_mutable(&self, pattern: &crate::semantic::ResolvedPattern<'id>) -> bool {
         match pattern {
@@ -81,6 +491,39 @@ impl<'a, 'id> Codegen<'a, 'id> {
             _ => false,
         }
     }
+
+    /// Compile an if expression as a statement (for early returns, etc.)
+    fn compile_if_stmt(
+        &self,
+        condition: &crate::semantic::ResolvedExpression<'id>,
+        then_block: &ResolvedBlock<'id>,
+        else_block: Option<&ResolvedBlock<'id>>,
+    ) -> Vec<Stmt> {
+        let test = Box::new(self.compile_expr(condition));
+        let cons_stmts = self.compile_block_stmts(then_block);
+        let cons = Box::new(Stmt::Block(swc_ecma_ast::BlockStmt {
+            span: DUMMY_SP,
+            stmts: cons_stmts,
+            ctxt: SyntaxContext::empty(),
+        }));
+
+        let alt = else_block.map(|else_b| {
+            let alt_stmts = self.compile_block_stmts(else_b);
+            Box::new(Stmt::Block(swc_ecma_ast::BlockStmt {
+                span: DUMMY_SP,
+                stmts: alt_stmts,
+                ctxt: SyntaxContext::empty(),
+            }))
+        });
+
+        vec![Stmt::If(swc_ecma_ast::IfStmt {
+            span: DUMMY_SP,
+            test,
+            cons,
+            alt,
+        })]
+    }
+
     /// Compile a block's statements into a vector of SWC statements
     pub(crate) fn compile_block_stmts(&self, block: &ResolvedBlock<'id>) -> Vec<Stmt> {
         let mut stmts: Vec<Stmt> = block
