@@ -1,6 +1,5 @@
 mod semantic;
 mod codegen;
-mod utils;
 
 use std::env;
 use std::fs;

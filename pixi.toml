@@ -1,0 +1,14 @@
+[workspace]
+authors = ["rymskip <17lochinskij@protonmail.com>"]
+channels = ["conda-forge"]
+name = "rydshift"
+platforms = ["osx-64"]
+version = "0.1.0"
+
+[tasks]
+build = "cargo build"
+test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
+test-verbose = { cmd = "./target/debug/test-runner -v", depends-on = ["build"] }
+test-ts = { cmd = "./target/debug/test-runner --check-ts", depends-on = ["build"] }
+
+[dependencies]

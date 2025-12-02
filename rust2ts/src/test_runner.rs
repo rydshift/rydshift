@@ -10,7 +10,8 @@ struct TestRunnerConfig {
     outputs_dir: PathBuf,
     rust2ts_binary: PathBuf,
     verbose: bool,
-    check_typescript: bool,
+    skip_typescript: bool,
+    skip_lint: bool,
     specific_files: Option<Vec<String>>,
 }
 
@@ -18,20 +19,23 @@ impl TestRunnerConfig {
     fn new() -> Result<Self, Box<dyn std::error::Error>> {
         let args: Vec<String> = env::args().collect();
         let mut verbose = false;
-        let mut check_typescript = false;
+        let mut skip_typescript = false;
+        let mut skip_lint = false;
         let mut specific_files = None;
 
         // Parse command line arguments
         for arg in &args[1..] {
             match arg.as_str() {
                 "--verbose" | "-v" => verbose = true,
-                "--check-ts" | "--typescript" => check_typescript = true,
+                "--skip-ts" | "--no-typescript" => skip_typescript = true,
+                "--skip-lint" | "--no-lint" => skip_lint = true,
                 "--help" | "-h" => {
                     println!("Usage: test-runner [OPTIONS] [FILES...]");
                     println!();
                     println!("Options:");
                     println!("  --verbose, -v           Enable verbose output");
-                    println!("  --check-ts, --typescript Check TypeScript compilation");
+                    println!("  --skip-ts, --no-typescript  Skip TypeScript type checking");
+                    println!("  --skip-lint, --no-lint  Skip Biome lint checking");
                     println!("  --help, -h              Show this help message");
                     println!();
                     println!("Arguments:");
@@ -40,9 +44,9 @@ impl TestRunnerConfig {
                     );
                     println!();
                     println!("Examples:");
-                    println!("  test-runner                    # Process all files");
+                    println!("  test-runner                    # Process all files with TS check");
                     println!("  test-runner if_let_patterns.rs # Process specific file");
-                    println!("  test-runner -v --check-ts      # Verbose with TS checking");
+                    println!("  test-runner -v --skip-ts       # Verbose without TS checking");
                     std::process::exit(0);
                 }
                 _ => {
@@ -85,7 +89,8 @@ impl TestRunnerConfig {
             outputs_dir,
             rust2ts_binary,
             verbose,
-            check_typescript,
+            skip_typescript,
+            skip_lint,
             specific_files,
         })
     }
@@ -215,6 +220,7 @@ struct CompilationResult {
     success: bool,
     error_message: Option<String>,
     typescript_errors: Vec<String>,
+    biome_errors: Vec<String>,
 }
 
 impl CompilationResult {
@@ -225,6 +231,7 @@ impl CompilationResult {
             success: false,
             error_message: None,
             typescript_errors: Vec::new(),
+            biome_errors: Vec::new(),
         }
     }
 }
@@ -299,11 +306,35 @@ impl TestRunner {
             .output()?;
 
         if output.status.success() {
-            result.success = true;
+            // Format the output file with biome first
+            self.format_with_biome(&output_path);
 
-            // Check TypeScript compilation if requested
-            if self.config.check_typescript {
+            // Check TypeScript compilation unless skipped
+            if !self.config.skip_typescript {
                 result.typescript_errors = self.check_typescript_compilation(&output_path)?;
+            }
+
+            // Check Biome lint unless skipped
+            if !self.config.skip_lint {
+                result.biome_errors = self.check_biome_lint(&output_path)?;
+            }
+
+            // Mark as failed if there are any errors
+            let ts_errors = result.typescript_errors.len();
+            let biome_errors = result.biome_errors.len();
+
+            if ts_errors == 0 && biome_errors == 0 {
+                result.success = true;
+            } else {
+                result.success = false;
+                let mut error_parts = Vec::new();
+                if ts_errors > 0 {
+                    error_parts.push(format!("{} TypeScript error(s)", ts_errors));
+                }
+                if biome_errors > 0 {
+                    error_parts.push(format!("{} Biome error(s)", biome_errors));
+                }
+                result.error_message = Some(error_parts.join(", "));
             }
         } else {
             result.success = false;
@@ -324,6 +355,10 @@ impl TestRunner {
             .arg("--noEmit")
             .arg("--skipLibCheck")
             .arg("--strict")
+            .arg("--target")
+            .arg("ES2020")
+            .arg("--moduleResolution")
+            .arg("node")
             .arg(ts_file)
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -332,18 +367,78 @@ impl TestRunner {
         match tsc_output {
             Ok(output) => {
                 if !output.status.success() {
+                    // tsc outputs errors to stdout, not stderr
+                    let stdout = String::from_utf8_lossy(&output.stdout);
                     let stderr = String::from_utf8_lossy(&output.stderr);
-                    for line in stderr.lines() {
-                        if line.contains("error") {
+
+                    // Collect errors from both stdout and stderr
+                    for line in stdout.lines().chain(stderr.lines()) {
+                        if line.contains("error TS") {
                             errors.push(line.to_string());
                         }
                     }
                 }
             }
-            Err(_) => {
-                // tsc not available, skip TypeScript checking
+            Err(e) => {
+                // tsc not available
                 if self.config.verbose {
-                    println!("  Note: tsc not available, skipping TypeScript compilation check");
+                    println!("  Note: tsc not available ({}), skipping TypeScript check", e);
+                }
+            }
+        }
+
+        Ok(errors)
+    }
+
+    fn format_with_biome(&self, ts_file: &Path) {
+        // Run biome format to fix formatting issues
+        let _ = Command::new("biome")
+            .arg("format")
+            .arg("--write")
+            .arg(ts_file)
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .output();
+        // Ignore errors - biome might not be available
+    }
+
+    fn check_biome_lint(
+        &self,
+        ts_file: &Path,
+    ) -> Result<Vec<String>, Box<dyn std::error::Error>> {
+        let mut errors = Vec::new();
+
+        // Run biome lint only (not format check since we already formatted)
+        let biome_output = Command::new("biome")
+            .arg("lint")
+            .arg(ts_file)
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .output();
+
+        match biome_output {
+            Ok(output) => {
+                if !output.status.success() {
+                    let stdout = String::from_utf8_lossy(&output.stdout);
+                    let stderr = String::from_utf8_lossy(&output.stderr);
+
+                    // Collect actual lint error lines
+                    for line in stdout.lines().chain(stderr.lines()) {
+                        // Skip summary lines, only get actual errors
+                        let trimmed = line.trim();
+                        if (trimmed.contains("error[") || trimmed.contains("lint/"))
+                            && !trimmed.contains("Found")
+                            && !trimmed.contains("Some errors")
+                        {
+                            errors.push(trimmed.to_string());
+                        }
+                    }
+                }
+            }
+            Err(e) => {
+                // biome not available
+                if self.config.verbose {
+                    println!("  Note: biome not available ({}), skipping lint check", e);
                 }
             }
         }
@@ -361,32 +456,36 @@ impl TestRunner {
         for result in results {
             if result.success {
                 success_count += 1;
-                print!(
+                println!(
                     "✅ {} → {}",
                     result.input_path.file_name().unwrap().to_string_lossy(),
                     result.output_path.file_name().unwrap().to_string_lossy()
                 );
-
-                if !result.typescript_errors.is_empty() {
-                    println!(" (⚠️  {} TS errors)", result.typescript_errors.len());
-                    if self.config.verbose {
-                        for error in &result.typescript_errors {
-                            println!("    {}", error);
-                        }
-                    }
-                } else {
-                    println!();
-                }
             } else {
                 error_count += 1;
                 println!(
-                    "❌ {}: {}",
+                    "❌ {} → {}: {}",
                     result.input_path.file_name().unwrap().to_string_lossy(),
+                    result.output_path.file_name().unwrap().to_string_lossy(),
                     result
                         .error_message
                         .as_ref()
                         .unwrap_or(&"Unknown error".to_string())
                 );
+                // Show TypeScript errors if present
+                if !result.typescript_errors.is_empty() {
+                    println!("  TypeScript errors:");
+                    for error in &result.typescript_errors {
+                        println!("    {}", error);
+                    }
+                }
+                // Show Biome errors if present
+                if !result.biome_errors.is_empty() {
+                    println!("  Biome errors:");
+                    for error in &result.biome_errors {
+                        println!("    {}", error);
+                    }
+                }
             }
         }
 
