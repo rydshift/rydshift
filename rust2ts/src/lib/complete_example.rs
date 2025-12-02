@@ -5,8 +5,8 @@
 // Basic functions with snake_case names and parameters
 pub fn calculate_user_score(base_points: i32, bonus_multiplier: f64, time_factor: f64) -> i32 {
     let calculated_bonus = (base_points as f64 * bonus_multiplier * time_factor) as i32;
-    let final_score = base_points + calculated_bonus;
-    final_score
+    
+    base_points + calculated_bonus
 }
 
 pub fn validate_email_address(email_input: String, require_domain: bool) -> bool {
@@ -225,6 +225,12 @@ impl UserAccount {
     pub fn add_account_balance(&mut self, amount_to_add: f64) -> f64 {
         self.account_balance += amount_to_add;
         self.account_balance
+    }
+}
+
+impl Default for NotificationPreferences {
+    fn default() -> Self {
+        Self::new()
     }
 }
 

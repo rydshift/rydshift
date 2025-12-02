@@ -313,7 +313,7 @@ fn main() {
     let a: i32 = ANSWER;
     let b: i64 = 9_007_199_254_740_992; // > 2^53 for TS bigint mapping
     let c: u128 = 1_000_000_000_000_000_000_000_000_000_000u128;
-    let pi: f64 = 3.14159;
+    let pi: f64 = std::f64::consts::PI;
     let ok: bool = FLAG;
     let letter: char = EMOJI;
 

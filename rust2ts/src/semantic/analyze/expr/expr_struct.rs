@@ -1,0 +1,201 @@
+//! # Semantic Analyzer: Struct Literal Expression Analysis
+//!
+//! This module contains the implementation for analyzing `syn::Expr::Struct` variants.
+
+use crate::semantic::{
+    NamedType, ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
+    SymbolId, SymbolInfo,
+};
+use std::collections::HashSet;
+use syn;
+
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Analyzes a struct literal expression (e.g., `User { id: 1, name: "A" }`).
+    ///
+    /// This function handles the following logic:
+    /// 1.  Resolves the struct path (e.g., `User`) to a `SymbolId`.
+    /// 2.  Looks up the struct's definition in the symbol table to get its fields.
+    /// 3.  Analyzes each field expression provided in the literal.
+    /// 4.  Performs type checking for each field against the struct's definition.
+    /// 5.  Analyzes the optional `..base` expression for struct updates.
+    /// 6.  Validates that all required fields are present and no extraneous fields exist.
+    /// 7.  Constructs the `ResolvedExpressionKind::StructLiteral` IR node.
+    pub(super) fn analyze_expr_struct(
+        &mut self,
+        expr: &syn::ExprStruct,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        // 1. Resolve the struct's name to a SymbolId.
+        let struct_name = if let Some(ident) = expr.path.get_ident() {
+            ident.to_string()
+        } else {
+            eprintln!("Error: Complex paths for struct literals are not yet supported.");
+            // Return a placeholder on error.
+            return (
+                ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
+                ResolvedType::Unknown,
+            );
+        };
+
+        let struct_id = self.current_scope.resolve(&struct_name, &self.generic_context_stack).unwrap_or_else(|| {
+            eprintln!("Error: Cannot find struct `{}` in this scope.", struct_name);
+            SymbolId(usize::MAX)
+        });
+
+        // 2. Look up the struct's definition.
+        let (struct_fields, struct_type) = if let Some(SymbolInfo::Struct { fields, .. }) =
+            self.module.symbol_table.get(struct_id)
+        {
+            // Create the resolved type for the struct itself.
+            let resolved_struct_type = ResolvedType::Named(NamedType {
+                name: struct_name,
+                id: struct_id,
+                // The token would be retrieved from the struct's SymbolInfo
+                token: self.module.id,
+            });
+            (fields.clone(), resolved_struct_type)
+        } else {
+            eprintln!("Error: `{}` is not a struct.", struct_name);
+            (vec![], ResolvedType::Unknown)
+        };
+
+        // 3. Analyze each provided field.
+        let mut provided_field_names = HashSet::new();
+        let fields: Vec<(String, ResolvedExpression<'id>)> = expr
+            .fields
+            .iter()
+            .map(|field| {
+                let field_name = match &field.member {
+                    syn::Member::Named(ident) => ident.to_string(),
+                    syn::Member::Unnamed(idx) => idx.index.to_string(),
+                };
+                provided_field_names.insert(field_name.clone());
+
+                let field_expr = self.analyze_expr(&field.expr);
+
+                // 4. Perform type checking.
+                if let Some((_, expected_type)) =
+                    struct_fields.iter().find(|(name, _)| *name == field_name)
+                {
+                    if field_expr.resolved_type != *expected_type
+                        && field_expr.resolved_type != ResolvedType::Unknown
+                    {
+                        eprintln!(
+                            "Error: Mismatched type for field `{}`. Expected `{:?}`, found `{:?}`.",
+                            field_name, expected_type, field_expr.resolved_type
+                        );
+                    }
+                } else {
+                    eprintln!(
+                        "Error: Struct `{}` has no field named `{}`.",
+                        struct_type,
+                        field_name
+                    );
+                }
+
+                (field_name, field_expr)
+            })
+            .collect();
+
+        // 5. Analyze the `..base` expression.
+        let base = expr.rest.as_ref().map(|rest_expr| {
+            let base_expr = self.analyze_expr(rest_expr);
+            // The base must be of the same type as the struct being constructed.
+            if base_expr.resolved_type != struct_type
+                && base_expr.resolved_type != ResolvedType::Unknown
+            {
+                eprintln!(
+                    "Error: Functional update base is of type `{:?}`, but must be of type `{:?}`",
+                    base_expr.resolved_type, struct_type
+                );
+            }
+            Box::new(base_expr)
+        });
+
+        // 6. Validate field completeness if there's no `..base`.
+        if base.is_none() {
+            for (expected_field, _) in &struct_fields {
+                if !provided_field_names.contains(expected_field) {
+                    eprintln!(
+                        "Error: Field `{}` is missing from struct literal.",
+                        expected_field
+                    );
+                }
+            }
+        }
+
+        // 7. Construct the final IR node.
+        let kind = ResolvedExpressionKind::StructLiteral {
+            struct_id,
+            fields,
+            base,
+        };
+
+        (kind, struct_type)
+    }
+}
+
+// Helper for displaying the type name
+impl std::fmt::Display for ResolvedType<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        use crate::semantic::PrimitiveType;
+        match self {
+            ResolvedType::Named(n) => write!(f, "{}", n.name),
+            ResolvedType::Primitive(p) => match p {
+                PrimitiveType::String => write!(f, "String"),
+                PrimitiveType::Char => write!(f, "char"),
+                PrimitiveType::Bool => write!(f, "bool"),
+                PrimitiveType::Number => write!(f, "{{number}}"),
+                PrimitiveType::BigInt => write!(f, "{{integer}}"),
+            },
+            ResolvedType::Generic(g) => {
+                write!(f, "{}<", g.base.name)?;
+                for (i, p) in g.params.iter().enumerate() {
+                    if i > 0 {
+                        write!(f, ", ")?;
+                    }
+                    write!(f, "{}", p)?;
+                }
+                write!(f, ">")
+            }
+            ResolvedType::Tuple(elems) => {
+                write!(f, "(")?;
+                for (i, e) in elems.iter().enumerate() {
+                    if i > 0 {
+                        write!(f, ", ")?;
+                    }
+                    write!(f, "{}", e)?;
+                }
+                write!(f, ")")
+            }
+            ResolvedType::Reference(r) => write!(f, "&{}", r.element_type),
+            ResolvedType::Function(func) => {
+                write!(f, "fn(")?;
+                for (i, p) in func.param_types.iter().enumerate() {
+                    if i > 0 {
+                        write!(f, ", ")?;
+                    }
+                    write!(f, "{}", p)?;
+                }
+                write!(f, ") -> {}", func.return_type)
+            }
+            ResolvedType::Array {
+                element_type,
+                length,
+            } => write!(f, "[{}; {}]", element_type, length),
+            ResolvedType::Slice(elem) => write!(f, "[{}]", elem),
+            ResolvedType::Unit => write!(f, "()"),
+            ResolvedType::Never => write!(f, "!"),
+            ResolvedType::Unknown => write!(f, "{{unknown}}"),
+        }
+    }
+}
+
+impl std::fmt::Display for crate::semantic::GenericParam<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            crate::semantic::GenericParam::Type(t) => write!(f, "{}", t),
+            crate::semantic::GenericParam::Lifetime(l) => write!(f, "'{}", l),
+            crate::semantic::GenericParam::Const(c) => write!(f, "{}", c),
+        }
+    }
+}

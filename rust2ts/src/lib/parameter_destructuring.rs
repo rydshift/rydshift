@@ -183,10 +183,7 @@ pub fn test_closure_with_destructuring() -> i32 {
 
 // Function with generic destructuring - fixed to handle None case
 pub fn test_generic_destructuring<T>(option: Option<T>) -> Option<T> {
-    match option {
-        Some(value) => Some(value),
-        None => None,
-    }
+    option
 }
 
 // Function with where clause and destructuring

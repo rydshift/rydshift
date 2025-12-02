@@ -41,7 +41,7 @@ pub fn test_print_without_newline() {
 pub fn test_eprintln_error_output() {
     eprintln!("This is an error message");
     eprintln!("Error code: {}", 404);
-    eprintln!("Failed to process: {}", "user_data.json");
+    eprintln!("Failed to process: user_data.json");
 }
 
 pub fn test_complex_formatting() {

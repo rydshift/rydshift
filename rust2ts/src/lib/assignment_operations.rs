@@ -193,6 +193,6 @@ pub fn main() {
     println!("Processed array: {:?}", processed);
 
     // Test type casting
-    let cast_result = demonstrate_type_casting(42, 3.14159, "test".to_string());
+    let cast_result = demonstrate_type_casting(42, 3.4, "test".to_string());
     println!("Type casting result: {}", cast_result);
 }

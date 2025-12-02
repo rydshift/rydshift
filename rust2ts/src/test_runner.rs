@@ -109,18 +109,15 @@ impl TestRunnerConfig {
         }
 
         // Approach 3: Try relative to the binary location
-        if let Ok(exe_path) = env::current_exe() {
-            if let Some(exe_dir) = exe_path.parent() {
+        if let Ok(exe_path) = env::current_exe()
+            && let Some(exe_dir) = exe_path.parent() {
                 // Go up to target/debug and then to workspace root
-                if let Some(target_dir) = exe_dir.parent() {
-                    if let Some(workspace_root) = target_dir.parent() {
-                        if workspace_root.join("rust2ts").exists() {
+                if let Some(target_dir) = exe_dir.parent()
+                    && let Some(workspace_root) = target_dir.parent()
+                        && workspace_root.join("rust2ts").exists() {
                             return Ok(workspace_root.to_path_buf());
                         }
-                    }
-                }
             }
-        }
 
         Err("Could not find workspace root directory containing rust2ts/".into())
     }
@@ -195,8 +192,8 @@ impl TestRunnerConfig {
             {
                 let path = entry.path();
                 if path.is_file()
-                    && path.extension().map_or(false, |ext| ext == "rs")
-                    && path.file_name().map_or(false, |name| name != "mod.rs")
+                    && path.extension().is_some_and(|ext| ext == "rs")
+                    && path.file_name().is_some_and(|name| name != "mod.rs")
                 {
                     files.push(path.to_path_buf());
                 }

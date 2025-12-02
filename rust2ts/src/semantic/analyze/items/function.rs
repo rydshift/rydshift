@@ -1,0 +1,96 @@
+use crate::semantic::{
+    FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo,
+};
+use syn;
+
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    pub(crate) fn analyze_item_fn(&mut self, item: &syn::ItemFn) -> ResolvedItem<'id> {
+        let name = item.sig.ident.to_string();
+
+        // 1. Enter Generic Scope (Placeholder)
+        // self.enter_generic_scope(&item.sig.generics);
+
+        // 2. Analyze Parameters
+        let mut param_names = Vec::new();
+        let mut param_types = Vec::new();
+        for input in &item.sig.inputs {
+            match input {
+                syn::FnArg::Typed(pat_type) => {
+                    let ty = self.resolve_type(&pat_type.ty);
+                    param_types.push(ty);
+                    // Extract parameter name from pattern
+                    let param_name = if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
+                        pat_ident.ident.to_string()
+                    } else {
+                        format!("arg{}", param_names.len())
+                    };
+                    param_names.push(param_name);
+                }
+                syn::FnArg::Receiver(_) => {
+                    // self argument
+                    param_names.push("self".to_string());
+                    param_types.push(ResolvedType::Unknown);
+                }
+            }
+        }
+
+        // 3. Analyze Return Type
+        let return_type = match &item.sig.output {
+            syn::ReturnType::Default => ResolvedType::Unit,
+            syn::ReturnType::Type(_, ty) => self.resolve_type(ty),
+        };
+
+        let signature = FunctionType {
+            param_names: param_names.clone(),
+            param_types: param_types.clone(),
+            return_type: Box::new(return_type.clone()),
+        };
+
+        // 4. Register Symbol
+        // TODO: Check if already defined (e.g. pre-pass).
+        let info = SymbolInfo::Function {
+            name: name.clone(),
+            signature,
+            generics: Vec::new(),
+            owner_type: None, // Standalone function, not in an impl block
+        };
+        
+        let id = self.module.symbol_table.add(info);
+        let _ = self.current_scope.define(name.clone(), id);
+
+        // 5. Analyze Body
+        self.function_return_type_stack.push(return_type);
+
+        // Scope for function body
+        let mut fn_scope = self.current_scope.new_child();
+        std::mem::swap(&mut self.current_scope, &mut fn_scope);
+
+        // Bind arguments to scope - analyze each parameter pattern
+        for (i, input) in item.sig.inputs.iter().enumerate() {
+            match input {
+                syn::FnArg::Typed(pat_type) => {
+                    // Analyze the pattern - this registers the variable in the scope
+                    let _ = self.analyze_pattern(&pat_type.pat);
+                }
+                syn::FnArg::Receiver(_) => {
+                    // self parameter - register as "self" variable
+                    let info = SymbolInfo::Variable {
+                        name: "self".to_string(),
+                        ty: ResolvedType::Unknown,
+                    };
+                    let param_id = self.module.symbol_table.add(info);
+                    let _ = self.current_scope.define("self".to_string(), param_id);
+                }
+            }
+        }
+
+        let body = self.analyze_block(&item.block);
+        
+        std::mem::swap(&mut self.current_scope, &mut fn_scope);
+        self.function_return_type_stack.pop();
+
+        // self.leave_generic_scope();
+
+        ResolvedItem::Function { id, body }
+    }
+}

@@ -4,8 +4,8 @@ pub fn add_two_numbers(first_number: i32, second_number: i32) -> i32 {
 
 pub fn calculate_discount_price(original_price: f64, discount_rate: f64) -> f64 {
     let discount_amount = original_price * discount_rate;
-    let final_price = original_price - discount_amount;
-    final_price
+    
+    original_price - discount_amount
 }
 
 pub fn get_user_display_name(first_name: String, last_name: String) -> String {
@@ -33,6 +33,6 @@ pub fn process_list_items(input_list: Vec<String>) -> Vec<String> {
 }
 
 pub fn convert_temperature_units(celsius_temp: f64) -> f64 {
-    let fahrenheit_temp = (celsius_temp * 9.0 / 5.0) + 32.0;
-    fahrenheit_temp
+    
+    (celsius_temp * 9.0 / 5.0) + 32.0
 }

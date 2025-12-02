@@ -1,0 +1,279 @@
+//! # Semantic Analyzer Main Module (Exhaustive & Final)
+//!
+//! This module contains the core logic for the semantic analysis phase.
+//! It defines the `SemanticAnalyzer` struct, which traverses the `syn` AST,
+//! resolves symbols and types, and builds our high-level Intermediate Representation (IR).
+
+// --- Module Structure ---
+pub mod analyze;
+pub mod blocks;
+pub mod patterns;
+pub mod statements;
+pub mod types;
+
+pub use blocks::*;
+pub use patterns::*;
+pub use statements::*;
+pub use types::*;
+
+// --- Crates ---
+use generativity::{Guard, Id};
+use std::collections::HashMap;
+use syn::visit::Visit;
+
+// --- Core Data Structures ---
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct ModuleId<'id>(pub Id<'id>);
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct SymbolId(usize);
+
+#[derive(Debug)]
+pub struct SymbolTable<'id> {
+    symbols: HashMap<SymbolId, SymbolInfo<'id>>,
+    next_id: usize,
+}
+
+impl<'id> SymbolTable<'id> {
+    fn new() -> Self {
+        Self {
+            symbols: HashMap::new(),
+            next_id: 0,
+        }
+    }
+    fn add(&mut self, symbol_info: SymbolInfo<'id>) -> SymbolId {
+        let id = SymbolId(self.next_id);
+        self.next_id += 1;
+        self.symbols.insert(id, symbol_info);
+        id
+    }
+    pub fn get(&self, id: SymbolId) -> Option<&SymbolInfo<'id>> {
+        self.symbols.get(&id)
+    }
+    pub fn get_mut(&mut self, id: SymbolId) -> Option<&mut SymbolInfo<'id>> {
+        self.symbols.get_mut(&id)
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct Scope {
+    parent: Option<Box<Scope>>,
+    symbols: HashMap<String, SymbolId>,
+}
+
+impl Scope {
+    fn new() -> Self {
+        Self {
+            parent: None,
+            symbols: HashMap::new(),
+        }
+    }
+    fn new_child(&self) -> Scope {
+        Self {
+            parent: Some(Box::new(self.clone())),
+            symbols: HashMap::new(),
+        }
+    }
+    fn define(&mut self, name: String, id: SymbolId) -> Result<(), ()> {
+        if let std::collections::hash_map::Entry::Vacant(e) = self.symbols.entry(name) {
+            e.insert(id);
+            Ok(())
+        } else {
+            Err(())
+        }
+    }
+    fn resolve(
+        &self,
+        name: &str,
+        generic_context: &[HashMap<String, SymbolId>],
+    ) -> Option<SymbolId> {
+        self.symbols.get(name).copied().or_else(|| {
+            for generic_scope in generic_context.iter().rev() {
+                if let Some(id) = generic_scope.get(name) {
+                    return Some(*id);
+                }
+            }
+            self.parent
+                .as_ref()
+                .and_then(|p| p.resolve(name, generic_context))
+        })
+    }
+}
+
+pub struct Module<'id> {
+    pub id: ModuleId<'id>,
+    pub symbol_table: SymbolTable<'id>,
+    pub items: Vec<ResolvedItem<'id>>,
+}
+
+/// Represents the detailed information stored for each symbol.
+#[derive(Debug, Clone)]
+pub enum SymbolInfo<'id> {
+    Variable {
+        name: String,
+        ty: ResolvedType<'id>,
+    },
+    Function {
+        name: String,
+        signature: FunctionType<'id>,
+        generics: Vec<String>,
+        /// The name of the type this function belongs to (for impl methods)
+        owner_type: Option<String>,
+    },
+    Struct {
+        name: String,
+        fields: Vec<(String, ResolvedType<'id>)>,
+        generics: Vec<String>,
+        inherent_methods: HashMap<String, SymbolId>,
+        implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
+    },
+    Enum {
+        name: String,
+        variants: HashMap<String, EnumVariant<'id>>,
+        generics: Vec<String>,
+        inherent_methods: HashMap<String, SymbolId>,
+        implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
+    },
+    Trait {
+        name: String,
+        methods: HashMap<String, SymbolId>,
+    },
+    TypeAlias {
+        name: String,
+        target: ResolvedType<'id>,
+    },
+    GenericParam {
+        name: String,
+    },
+    /// Represents a `#[wasm_bindgen]` module. The code within is not translated
+    /// but is compiled to WASM and imported by the generated TypeScript.
+    WasmBindgenModule {
+        functions: HashMap<String, SymbolId>,
+    },
+    /// Represents a generic `extern` block for FFI.
+    ForeignModule {
+        name: String,
+        functions: HashMap<String, SymbolId>,
+    },
+}
+
+#[derive(Debug, Clone)]
+pub struct ImplInfo<'id> {
+    pub trait_name: String,
+    pub generic_bindings: HashMap<String, ResolvedType<'id>>,
+    pub associated_types: HashMap<String, ResolvedType<'id>>,
+}
+
+#[derive(Debug, Clone)]
+pub enum EnumVariant<'id> {
+    Unit,
+    Tuple(Vec<ResolvedType<'id>>),
+    Struct(Vec<(String, ResolvedType<'id>)>),
+}
+
+// --- The Analyzer ---
+
+pub struct SemanticAnalyzer<'a, 'id> {
+    pub(super) module: &'a mut Module<'id>,
+    pub(super) current_scope: Scope,
+    pub(super) function_return_type_stack: Vec<ResolvedType<'id>>,
+    pub(super) loop_break_type_stack: Vec<Option<ResolvedType<'id>>>,
+    pub(super) loop_label_stack: Vec<Option<String>>,
+    pub(super) async_context_stack: Vec<bool>,
+    pub(super) unsafe_context_stack: Vec<bool>,
+    pub(super) generic_context_stack: Vec<HashMap<String, SymbolId>>,
+    /// The current Self type name when inside an impl block (e.g., "Calculator")
+    pub(super) current_self_type_name: Option<String>,
+}
+
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    // This is the new, central dispatcher for analyzing items.
+    // It will call dedicated helpers from the `src/semantic/analyze/items/` directory.
+    fn analyze_item(&mut self, item: &syn::Item) -> ResolvedItem<'id> {
+        match item {
+            syn::Item::Fn(i) => self.analyze_item_fn(i),
+            syn::Item::Struct(i) => self.analyze_item_struct(i),
+            syn::Item::Enum(i) => self.analyze_item_enum(i),
+            syn::Item::Impl(i) => self.analyze_item_impl(i),
+            syn::Item::Trait(i) => self.analyze_item_trait(i),
+            syn::Item::Type(i) => self.analyze_item_type_alias(i),
+            syn::Item::Const(i) => self.analyze_item_const(i),
+            syn::Item::Use(i) => self.analyze_item_use(i),
+            syn::Item::ForeignMod(i) => self.analyze_item_foreign_mod(i),
+            _ => ResolvedItem::ForeignModule, // Placeholder for less common items
+        }
+    }
+
+    // --- Context Management & Resolution ---
+
+    /// Pushes a new generic context onto the stack when entering a generic scope.
+    fn enter_generic_scope(&mut self, generics: &syn::Generics) {
+        let mut generic_scope = HashMap::new();
+        for param in &generics.params {
+            if let syn::GenericParam::Type(type_param) = param {
+                let name = type_param.ident.to_string();
+                let info = SymbolInfo::GenericParam { name: name.clone() };
+                let id = self.module.symbol_table.add(info);
+                generic_scope.insert(name, id);
+            }
+        }
+        self.generic_context_stack.push(generic_scope);
+    }
+
+    /// Pops the generic context from the stack when leaving a generic scope.
+    fn leave_generic_scope(&mut self) {
+        self.generic_context_stack.pop();
+    }
+}
+
+// The main `Visit` implementation for the analyzer.
+impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
+    fn visit_file(&mut self, file: &'ast syn::File) {
+        // First pass: Define all top-level types (structs, enums, traits)
+        // so they are known before we analyze function bodies and impls.
+        for item in &file.items {
+            match item {
+                syn::Item::Struct(i) => {
+                    self.pre_declare_struct(i);
+                }
+                syn::Item::Enum(i) => {
+                    self.pre_declare_enum(i);
+                }
+                syn::Item::Trait(i) => {
+                    self.pre_declare_trait(i);
+                }
+                _ => {}
+            }
+        }
+
+        // Second pass: Analyze all items in detail.
+        for item in &file.items {
+            let analyzed = self.analyze_item(item);
+            self.module.items.push(analyzed);
+        }
+    }
+}
+
+/// The main entry point for the semantic analysis phase.
+pub fn analyze_file<'id>(file: &syn::File, guard: Guard<'id>) -> Result<Module<'id>, ()> {
+    let module_id = ModuleId(guard.into());
+    let mut module = Module {
+        id: module_id,
+        symbol_table: SymbolTable::new(),
+        items: Vec::new(),
+    };
+    let mut analyzer = SemanticAnalyzer {
+        module: &mut module,
+        current_scope: Scope::new(),
+        function_return_type_stack: Vec::new(),
+        loop_break_type_stack: Vec::new(),
+        loop_label_stack: Vec::new(),
+        async_context_stack: vec![false], // Start in a non-async context
+        unsafe_context_stack: vec![false], // Start in a safe context
+        generic_context_stack: Vec::new(),
+        current_self_type_name: None,
+    };
+    analyzer.visit_file(file);
+    Ok(module)
+}

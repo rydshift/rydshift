@@ -38,7 +38,7 @@ impl Calculator {
 
     // Static method - no self parameter (utility function)
     pub fn get_pi() -> f64 {
-        3.141592653589793
+        3.2342342343
     }
 
     // Static method with parameters

@@ -9,7 +9,7 @@ pub fn test_basic_if_let_some(maybe_number: Option<i32>) -> String {
 }
 
 pub fn test_basic_if_let_none(maybe_number: Option<i32>) -> String {
-    if let None = maybe_number {
+    if maybe_number.is_none() {
         "Value is None".to_string()
     } else {
         "Value exists".to_string()
@@ -76,17 +76,11 @@ pub fn test_multiple_option_match(first: Option<i32>, second: Option<i32>) -> St
 }
 
 pub fn test_option_unwrap_or(maybe_value: Option<i32>) -> i32 {
-    match maybe_value {
-        Some(value) => value,
-        None => 0,
-    }
+    maybe_value.unwrap_or_default()
 }
 
 pub fn test_option_map_like(maybe_string: Option<String>) -> Option<usize> {
-    match maybe_string {
-        Some(s) => Some(s.len()),
-        None => None,
-    }
+    maybe_string.map(|s| s.len())
 }
 
 pub fn test_option_and_then_like(maybe_num: Option<i32>) -> Option<String> {
@@ -110,15 +104,9 @@ pub struct User {
 }
 
 pub fn test_option_is_some_none(maybe_value: Option<i32>) -> (bool, bool) {
-    let is_some = match maybe_value {
-        Some(_) => true,
-        None => false,
-    };
+    let is_some = maybe_value.is_some();
 
-    let is_none = match maybe_value {
-        None => true,
-        Some(_) => false,
-    };
+    let is_none = maybe_value.is_none();
 
     (is_some, is_none)
 }

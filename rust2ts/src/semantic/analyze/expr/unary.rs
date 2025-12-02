@@ -1,0 +1,88 @@
+//! # Semantic Analyzer: Unary Expression Analysis
+//!
+//! This module contains the implementation for analyzing `syn::Expr::Unary` variants.
+
+use crate::semantic::{
+    PrimitiveType, ResolvedExpressionKind, ResolvedType, ResolvedUnaryOp,
+    SemanticAnalyzer,
+};
+use syn;
+
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Analyzes a unary expression (`-x`, `!y`, `*z`).
+    ///
+    /// This function handles the following logic:
+    /// 1.  Recursively analyzes the operand expression.
+    /// 2.  Maps the `syn::UnOp` to our internal `ResolvedUnaryOp`.
+    /// 3.  Determines the result type by resolving the appropriate trait (`Neg`, `Not`, `Deref`).
+    /// 4.  Constructs the final `ResolvedExpression` IR node.
+    pub(super) fn analyze_expr_unary(
+        &mut self,
+        expr: &syn::ExprUnary,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        let operand = self.analyze_expr(&expr.expr);
+
+        match expr.op {
+            // Handle negation (`-`)
+            syn::UnOp::Neg(_) => {
+                let op = ResolvedUnaryOp::Neg;
+                // The result type is the `Output` of the `Neg` trait for the operand's type.
+                let resolved_type = self.resolve_trait_output_type(
+                    &operand.resolved_type,
+                    &operand.resolved_type,
+                    "Neg",
+                );
+                let kind = ResolvedExpressionKind::UnaryOp {
+                    op,
+                    operand: Box::new(operand),
+                };
+                (kind, resolved_type)
+            }
+            // Handle logical NOT (`!`)
+            syn::UnOp::Not(_) => {
+                let op = ResolvedUnaryOp::Not;
+                // Type check: `!` only works on booleans.
+                if operand.resolved_type != ResolvedType::Primitive(PrimitiveType::Bool) {
+                    eprintln!(
+                        "Error: Cannot apply logical NOT `!` to non-boolean type {:?}.",
+                        operand.resolved_type
+                    );
+                }
+                // The result type is the `Output` of the `Not` trait, which is always bool.
+                let resolved_type = self.resolve_trait_output_type(
+                    &operand.resolved_type,
+                    &operand.resolved_type,
+                    "Not",
+                );
+                let kind = ResolvedExpressionKind::UnaryOp {
+                    op,
+                    operand: Box::new(operand),
+                };
+                (kind, resolved_type)
+            }
+            // Handle dereferencing (`*`)
+            syn::UnOp::Deref(_) => {
+                // The result type is the inner type of a reference, Box, etc.
+                let resolved_type = self
+                    .get_dereferenced_type(&operand.resolved_type)
+                    .unwrap_or_else(|| {
+                        eprintln!(
+                            "Error: Type `{:?}` cannot be dereferenced.",
+                            operand.resolved_type
+                        );
+                        ResolvedType::Unknown
+                    });
+                let kind = ResolvedExpressionKind::Dereference(Box::new(operand));
+                (kind, resolved_type)
+            }
+            // Handle any other unary operators (future-proofing)
+            _ => {
+                eprintln!("Error: Unknown unary operator.");
+                (
+                    ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
+                    ResolvedType::Unknown,
+                )
+            }
+        }
+    }
+}

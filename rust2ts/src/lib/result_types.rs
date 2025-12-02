@@ -91,10 +91,7 @@ pub fn test_result_parameter_destructuring_err(result: Result<i32, String>) -> S
 }
 
 pub fn test_result_unwrap_or(result: Result<i32, String>) -> i32 {
-    match result {
-        Ok(value) => value,
-        Err(_) => 0,
-    }
+    result.unwrap_or_default()
 }
 
 pub fn test_result_map_like(result: Result<String, String>) -> Result<usize, String> {
@@ -133,15 +130,9 @@ pub fn test_multiple_result_match(
 }
 
 pub fn test_result_is_ok_err(result: Result<i32, String>) -> (bool, bool) {
-    let is_ok = match result {
-        Ok(_) => true,
-        Err(_) => false,
-    };
+    let is_ok = result.is_ok();
 
-    let is_err = match result {
-        Err(_) => true,
-        Ok(_) => false,
-    };
+    let is_err = result.is_err();
 
     (is_ok, is_err)
 }
@@ -159,15 +150,9 @@ pub fn test_result_question_mark_like(
     first: Result<i32, String>,
     second: Result<i32, String>,
 ) -> Result<i32, String> {
-    let a = match first {
-        Ok(val) => val,
-        Err(e) => return Err(e),
-    };
+    let a = first?;
 
-    let b = match second {
-        Ok(val) => val,
-        Err(e) => return Err(e),
-    };
+    let b = second?;
 
     Ok(a + b)
 }
