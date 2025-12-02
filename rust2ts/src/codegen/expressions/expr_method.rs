@@ -729,23 +729,53 @@ impl<'a, 'id> Codegen<'a, 'id> {
         match method {
             CustomMethod::Enumerate => {
                 // Determine element type T from receiver
-                let element_type = match &receiver.resolved_type {
-                    ResolvedType::Array { element_type, .. }
-                    | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
-                    // Handle &[T] references
-                    ResolvedType::Reference(r) => match r.element_type.as_ref() {
-                        ResolvedType::Array { element_type, .. }
-                        | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
-                        _ => None,
-                    },
-                    ResolvedType::Generic(generic) => {
-                        // Assume first param is the element type for Vec, etc.
-                        generic.params.first().and_then(|p| match p {
-                            crate::semantic::GenericParam::Type(t) => Some(t),
+                // For Maps (HashMap, BTreeMap), element type is [K, V] tuple
+                let map_tuple_type: Option<ResolvedType<'id>> = match &receiver.resolved_type {
+                    ResolvedType::Generic(generic)
+                        if matches!(
+                            generic.base.name.as_str(),
+                            "HashMap" | "BTreeMap" | "Map"
+                        ) =>
+                    {
+                        // Map iteration yields [K, V] tuples
+                        let mut params_iter = generic.params.iter();
+                        let key_type = params_iter.next().and_then(|p| match p {
+                            crate::semantic::GenericParam::Type(t) => Some(t.clone()),
                             _ => None,
-                        })
+                        });
+                        let value_type = params_iter.next().and_then(|p| match p {
+                            crate::semantic::GenericParam::Type(t) => Some(t.clone()),
+                            _ => None,
+                        });
+                        match (key_type, value_type) {
+                            (Some(k), Some(v)) => Some(ResolvedType::Tuple(vec![k, v])),
+                            _ => None,
+                        }
                     }
                     _ => None,
+                };
+
+                let element_type: Option<&ResolvedType<'id>> = if map_tuple_type.is_some() {
+                    map_tuple_type.as_ref()
+                } else {
+                    match &receiver.resolved_type {
+                        ResolvedType::Array { element_type, .. }
+                        | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
+                        // Handle &[T] references
+                        ResolvedType::Reference(r) => match r.element_type.as_ref() {
+                            ResolvedType::Array { element_type, .. }
+                            | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
+                            _ => None,
+                        },
+                        ResolvedType::Generic(generic) => {
+                            // Assume first param is the element type for Vec, etc.
+                            generic.params.first().and_then(|p| match p {
+                                crate::semantic::GenericParam::Type(t) => Some(t),
+                                _ => None,
+                            })
+                        }
+                        _ => None,
+                    }
                 };
 
                 // Create arrow function: (v, i) => [i, v] as [number, T]
