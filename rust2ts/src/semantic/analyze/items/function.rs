@@ -9,6 +9,20 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn pre_declare_fn(&mut self, item: &syn::ItemFn) {
         let name = item.sig.ident.to_string();
 
+        // Extract generic parameter names
+        let generics: Vec<String> = item.sig.generics.params.iter()
+            .filter_map(|param| {
+                if let syn::GenericParam::Type(type_param) = param {
+                    Some(type_param.ident.to_string())
+                } else {
+                    None
+                }
+            })
+            .collect();
+
+        // Enter generic scope for type resolution
+        self.enter_generic_scope(&item.sig.generics);
+
         // Create basic parameter types (resolve types but not bodies)
         let mut param_names = Vec::new();
         let mut param_types = Vec::new();
@@ -38,6 +52,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::ReturnType::Type(_, ty) => self.resolve_type(ty),
         };
 
+        self.leave_generic_scope();
+
         let signature = FunctionType {
             param_names,
             param_types,
@@ -47,7 +63,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let info = SymbolInfo::Function {
             name: name.clone(),
             signature,
-            generics: Vec::new(),
+            generics,
             owner_type: None,
             param_patterns: Vec::new(), // Populated in full analysis
         };
@@ -59,8 +75,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn analyze_item_fn(&mut self, item: &syn::ItemFn) -> ResolvedItem<'id> {
         let name = item.sig.ident.to_string();
 
-        // 1. Enter Generic Scope (Placeholder)
-        // self.enter_generic_scope(&item.sig.generics);
+        // 1. Enter Generic Scope - this allows T, U, etc. to be resolved
+        self.enter_generic_scope(&item.sig.generics);
 
         // 2. Analyze Parameters
         let mut param_names = Vec::new();
@@ -158,7 +174,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         std::mem::swap(&mut self.current_scope, &mut fn_scope);
         self.function_return_type_stack.pop();
 
-        // self.leave_generic_scope();
+        self.leave_generic_scope();
 
         ResolvedItem::Function { id, body }
     }

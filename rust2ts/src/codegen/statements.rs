@@ -107,9 +107,23 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
                     .iter()
                     .map(|(name, pat)| {
+                        let ts_name = name.to_case(Case::Camel);
+                        // Check if we can use shorthand syntax { x } instead of { x: x }
+                        if let crate::semantic::ResolvedPattern::Identifier { name: binding_name, .. } = pat {
+                            let binding_ts_name = binding_name.to_case(Case::Camel);
+                            if ts_name == binding_ts_name {
+                                // Use shorthand: { x } instead of { x: x }
+                                return swc_ecma_ast::ObjectPatProp::Assign(swc_ecma_ast::AssignPatProp {
+                                    span: DUMMY_SP,
+                                    key: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()).into(),
+                                    value: None,
+                                });
+                            }
+                        }
+                        // Use full form: { key: value }
                         swc_ecma_ast::ObjectPatProp::KeyValue(swc_ecma_ast::KeyValuePatProp {
                             key: swc_ecma_ast::PropName::Ident(IdentName::new(
-                                name.to_case(Case::Camel).into(),
+                                ts_name.into(),
                                 DUMMY_SP,
                             )),
                             value: Box::new(self.compile_pattern(pat)),
@@ -249,21 +263,33 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         })
                     }
                     // Result<T, E> is represented as { ok: true, value: T } | { ok: false, error: E }
-                    // Ok(value) -> destructure { value: value }
+                    // Ok(value) -> destructure { value }
                     ("Result", "Ok", EnumVariantPattern::Tuple(patterns)) => {
                         if let Some(inner_pat) = patterns.first() {
                             let inner = self.compile_pattern(inner_pat);
+                            // Check if we can use shorthand { value } instead of { value: value }
+                            let prop = if let Pat::Ident(swc_ecma_ast::BindingIdent { id, .. }) = &inner {
+                                if id.sym.as_ref() == "value" {
+                                    swc_ecma_ast::ObjectPatProp::Assign(swc_ecma_ast::AssignPatProp {
+                                        span: DUMMY_SP,
+                                        key: Ident::new("value".into(), DUMMY_SP, SyntaxContext::empty()).into(),
+                                        value: None,
+                                    })
+                                } else {
+                                    swc_ecma_ast::ObjectPatProp::KeyValue(swc_ecma_ast::KeyValuePatProp {
+                                        key: swc_ecma_ast::PropName::Ident(IdentName::new("value".into(), DUMMY_SP)),
+                                        value: Box::new(inner),
+                                    })
+                                }
+                            } else {
+                                swc_ecma_ast::ObjectPatProp::KeyValue(swc_ecma_ast::KeyValuePatProp {
+                                    key: swc_ecma_ast::PropName::Ident(IdentName::new("value".into(), DUMMY_SP)),
+                                    value: Box::new(inner),
+                                })
+                            };
                             Pat::Object(swc_ecma_ast::ObjectPat {
                                 span: DUMMY_SP,
-                                props: vec![swc_ecma_ast::ObjectPatProp::KeyValue(
-                                    swc_ecma_ast::KeyValuePatProp {
-                                        key: swc_ecma_ast::PropName::Ident(IdentName::new(
-                                            "value".into(),
-                                            DUMMY_SP,
-                                        )),
-                                        value: Box::new(inner),
-                                    },
-                                )],
+                                props: vec![prop],
                                 optional: false,
                                 type_ann: None,
                             })
@@ -275,21 +301,33 @@ impl<'a, 'id> Codegen<'a, 'id> {
                             })
                         }
                     }
-                    // Err(error) -> destructure { error: error }
+                    // Err(error) -> destructure { error }
                     ("Result", "Err", EnumVariantPattern::Tuple(patterns)) => {
                         if let Some(inner_pat) = patterns.first() {
                             let inner = self.compile_pattern(inner_pat);
+                            // Check if we can use shorthand { error } instead of { error: error }
+                            let prop = if let Pat::Ident(swc_ecma_ast::BindingIdent { id, .. }) = &inner {
+                                if id.sym.as_ref() == "error" {
+                                    swc_ecma_ast::ObjectPatProp::Assign(swc_ecma_ast::AssignPatProp {
+                                        span: DUMMY_SP,
+                                        key: Ident::new("error".into(), DUMMY_SP, SyntaxContext::empty()).into(),
+                                        value: None,
+                                    })
+                                } else {
+                                    swc_ecma_ast::ObjectPatProp::KeyValue(swc_ecma_ast::KeyValuePatProp {
+                                        key: swc_ecma_ast::PropName::Ident(IdentName::new("error".into(), DUMMY_SP)),
+                                        value: Box::new(inner),
+                                    })
+                                }
+                            } else {
+                                swc_ecma_ast::ObjectPatProp::KeyValue(swc_ecma_ast::KeyValuePatProp {
+                                    key: swc_ecma_ast::PropName::Ident(IdentName::new("error".into(), DUMMY_SP)),
+                                    value: Box::new(inner),
+                                })
+                            };
                             Pat::Object(swc_ecma_ast::ObjectPat {
                                 span: DUMMY_SP,
-                                props: vec![swc_ecma_ast::ObjectPatProp::KeyValue(
-                                    swc_ecma_ast::KeyValuePatProp {
-                                        key: swc_ecma_ast::PropName::Ident(IdentName::new(
-                                            "error".into(),
-                                            DUMMY_SP,
-                                        )),
-                                        value: Box::new(inner),
-                                    },
-                                )],
+                                props: vec![prop],
                                 optional: false,
                                 type_ann: None,
                             })
@@ -344,10 +382,22 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
                             .iter()
                             .map(|(name, pat)| {
+                                let ts_name = name.to_case(Case::Camel);
+                                // Check if we can use shorthand syntax { x } instead of { x: x }
+                                if let crate::semantic::ResolvedPattern::Identifier { name: binding_name, .. } = pat {
+                                    let binding_ts_name = binding_name.to_case(Case::Camel);
+                                    if ts_name == binding_ts_name {
+                                        return swc_ecma_ast::ObjectPatProp::Assign(swc_ecma_ast::AssignPatProp {
+                                            span: DUMMY_SP,
+                                            key: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()).into(),
+                                            value: None,
+                                        });
+                                    }
+                                }
                                 swc_ecma_ast::ObjectPatProp::KeyValue(
                                     swc_ecma_ast::KeyValuePatProp {
                                         key: swc_ecma_ast::PropName::Ident(IdentName::new(
-                                            name.to_case(Case::Camel).into(),
+                                            ts_name.into(),
                                             DUMMY_SP,
                                         )),
                                         value: Box::new(self.compile_pattern(pat)),

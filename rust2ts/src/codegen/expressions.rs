@@ -1142,15 +1142,14 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
             match &arm.pattern {
                 ResolvedPattern::EnumVariant { variant_name, .. } => {
-                    cases.push(swc_ecma_ast::SwitchCase {
-                        span: DUMMY_SP,
-                        test: Some(Box::new(Expr::Lit(Lit::Str(Str {
+                    cases.push(self.make_switch_case(
+                        Some(Box::new(Expr::Lit(Lit::Str(Str {
                             span: DUMMY_SP,
                             value: variant_name.clone().into(),
                             raw: None,
                         })))),
-                        cons: body_stmts,
-                    });
+                        body_stmts,
+                    ));
                 }
                 ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => {
                     default_stmts = Some(body_stmts);
@@ -1161,11 +1160,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         // Add default case if present
         if let Some(stmts) = default_stmts {
-            cases.push(swc_ecma_ast::SwitchCase {
-                span: DUMMY_SP,
-                test: None,
-                cons: stmts,
-            });
+            cases.push(self.make_switch_case(None, stmts));
         }
 
         self.wrap_switch_in_iife(scrutinee_expr, cases)
@@ -1218,29 +1213,27 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 let variant_arms_list = variant_arms.get(variant_name).unwrap();
                 let case_stmts = self.compile_variant_case_body(variant_arms_list, &temp_var);
 
-                cases.push(swc_ecma_ast::SwitchCase {
-                    span: DUMMY_SP,
-                    test: Some(Box::new(Expr::Lit(Lit::Str(Str {
+                cases.push(self.make_switch_case(
+                    Some(Box::new(Expr::Lit(Lit::Str(Str {
                         span: DUMMY_SP,
                         value: variant_name.clone().into(),
                         raw: None,
                     })))),
-                    cons: case_stmts,
-                });
+                    case_stmts,
+                ));
             }
         }
 
         // Add default case if there's a wildcard
         if let Some(arm) = wildcard_arm {
             let body_expr = self.compile_expr(&arm.body);
-            cases.push(swc_ecma_ast::SwitchCase {
-                span: DUMMY_SP,
-                test: None,
-                cons: vec![Stmt::Return(ReturnStmt {
+            cases.push(self.make_switch_case(
+                None,
+                vec![Stmt::Return(ReturnStmt {
                     span: DUMMY_SP,
                     arg: Some(Box::new(body_expr)),
                 })],
-            });
+            ));
         }
 
         // Build: const __match = scrutinee; switch (__match.tag) { ... }
@@ -1283,27 +1276,25 @@ impl<'a, 'id> Codegen<'a, 'id> {
         // case true (Ok)
         if !ok_arms.is_empty() {
             let case_stmts = self.compile_variant_case_body(&ok_arms, &temp_var);
-            cases.push(swc_ecma_ast::SwitchCase {
-                span: DUMMY_SP,
-                test: Some(Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+            cases.push(self.make_switch_case(
+                Some(Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
                     span: DUMMY_SP,
                     value: true,
                 })))),
-                cons: case_stmts,
-            });
+                case_stmts,
+            ));
         }
 
         // case false (Err)
         if !err_arms.is_empty() {
             let case_stmts = self.compile_variant_case_body(&err_arms, &temp_var);
-            cases.push(swc_ecma_ast::SwitchCase {
-                span: DUMMY_SP,
-                test: Some(Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+            cases.push(self.make_switch_case(
+                Some(Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
                     span: DUMMY_SP,
                     value: false,
                 })))),
-                cons: case_stmts,
-            });
+                case_stmts,
+            ));
         }
 
         // Build: const __match = scrutinee; switch (__match.ok) { ... }
@@ -1348,11 +1339,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
             match &arm.pattern {
                 ResolvedPattern::Literal(lit) => {
                     let lit_expr = self.compile_literal(lit);
-                    cases.push(swc_ecma_ast::SwitchCase {
-                        span: DUMMY_SP,
-                        test: Some(Box::new(lit_expr)),
-                        cons: body_stmts,
-                    });
+                    cases.push(self.make_switch_case(
+                        Some(Box::new(lit_expr)),
+                        body_stmts,
+                    ));
                 }
                 ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => {
                     default_stmts = Some(body_stmts);
@@ -1362,11 +1352,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
         }
 
         if let Some(stmts) = default_stmts {
-            cases.push(swc_ecma_ast::SwitchCase {
-                span: DUMMY_SP,
-                test: None,
-                cons: stmts,
-            });
+            cases.push(self.make_switch_case(None, stmts));
         }
 
         self.wrap_switch_in_iife(scrutinee_expr, cases)
@@ -1479,11 +1465,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     alt: None,
                 }));
             } else {
-                stmts.push(Stmt::Block(BlockStmt {
-                    span: DUMMY_SP,
-                    stmts: body_stmts,
-                    ctxt: SyntaxContext::empty(),
-                }));
+                // No condition means the pattern always matches (wildcard/fallthrough)
+                // Add statements directly without wrapping in unnecessary block
+                stmts.extend(body_stmts);
                 break;
             }
         }
@@ -1577,6 +1561,20 @@ impl<'a, 'id> Codegen<'a, 'id> {
         }
 
         stmts
+    }
+
+    /// Create a SwitchCase with statements wrapped in a block.
+    /// This is required by JavaScript/TypeScript when case bodies contain variable declarations.
+    fn make_switch_case(&self, test: Option<Box<Expr>>, stmts: Vec<Stmt>) -> swc_ecma_ast::SwitchCase {
+        swc_ecma_ast::SwitchCase {
+            span: DUMMY_SP,
+            test,
+            cons: vec![Stmt::Block(BlockStmt {
+                span: DUMMY_SP,
+                stmts,
+                ctxt: SyntaxContext::empty(),
+            })],
+        }
     }
 
     /// Wrap switch in IIFE: (() => { switch(expr) { ... } })()

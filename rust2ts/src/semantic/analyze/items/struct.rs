@@ -5,17 +5,26 @@ use std::collections::HashMap;
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn pre_declare_struct(&mut self, item: &syn::ItemStruct) {
         let name = item.ident.to_string();
-        
-        // TODO: Handle generics in pre-declaration
-        
+
+        // Extract generic parameter names
+        let generics: Vec<String> = item.generics.params.iter()
+            .filter_map(|param| {
+                if let syn::GenericParam::Type(type_param) = param {
+                    Some(type_param.ident.to_string())
+                } else {
+                    None
+                }
+            })
+            .collect();
+
         let info = SymbolInfo::Struct {
             name: name.clone(),
             fields: Vec::new(), // Empty for now, populated in analyze_item_struct
-            generics: Vec::new(),
+            generics,
             inherent_methods: HashMap::new(),
             implemented_traits: HashMap::new(),
         };
-        
+
         let id = self.module.symbol_table.add(info);
         // We define it in the scope so it can be resolved by other types
         let _ = self.current_scope.define(name, id);
@@ -44,8 +53,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             id
         };
 
-        // 2. Enter Generic Scope (TODO)
-        // self.enter_generic_scope(&item.generics);
+        // 2. Enter Generic Scope - this allows T, U, etc. to be resolved
+        self.enter_generic_scope(&item.generics);
 
         // 3. Resolve Fields
         let mut resolved_fields = Vec::new();
@@ -63,7 +72,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             *fields = resolved_fields;
         }
 
-        // self.leave_generic_scope();
+        self.leave_generic_scope();
 
         ResolvedItem::Struct { id }
     }

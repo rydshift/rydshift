@@ -8,8 +8,8 @@ use swc_common::{SyntaxContext, DUMMY_SP};
 use swc_ecma_ast::{
     BlockStmt, Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat,
     Stmt, TsInterfaceBody, TsInterfaceDecl, TsModuleBlock, TsModuleDecl, TsModuleName,
-    TsNamespaceBody, TsPropertySignature, TsTypeAnn, TsTypeElement, VarDecl, VarDeclKind,
-    VarDeclarator,
+    TsNamespaceBody, TsPropertySignature, TsTypeAnn, TsTypeElement, TsTypeParam,
+    TsTypeParamDecl, VarDecl, VarDeclKind, VarDeclarator,
 };
 
 impl<'a, 'id> Codegen<'a, 'id> {
@@ -72,13 +72,35 @@ impl<'a, 'id> Codegen<'a, 'id> {
             SymbolInfo::Function {
                 name,
                 signature,
-                generics: _,
+                generics,
                 owner_type: _,
                 param_patterns,
             } => {
                 let func_name = name.to_case(Case::Camel);
                 let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
                 let type_compiler = TypeCompiler::new();
+
+                // Generate type parameters from generics
+                let type_params = if generics.is_empty() {
+                    None
+                } else {
+                    let params: Vec<TsTypeParam> = generics
+                        .iter()
+                        .map(|g| TsTypeParam {
+                            span: DUMMY_SP,
+                            name: Ident::new(g.clone().into(), DUMMY_SP, SyntaxContext::empty()),
+                            is_in: false,
+                            is_out: false,
+                            is_const: false,
+                            constraint: None,
+                            default: None,
+                        })
+                        .collect();
+                    Some(Box::new(TsTypeParamDecl {
+                        span: DUMMY_SP,
+                        params,
+                    }))
+                };
 
                 // Generate parameters from signature
                 let params: Vec<Param> = signature
@@ -133,7 +155,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     body: Some(body_block),
                     is_generator: false,
                     is_async: false,
-                    type_params: None,
+                    type_params,
                     return_type,
                     ctxt: SyntaxContext::empty(),
                 };
@@ -222,8 +244,23 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     .iter()
                     .filter_map(|(field_name, subpattern)| {
                         let ts_field_name = field_name.to_case(Case::Camel);
-                        let value_pat = self.pattern_to_destructuring_pat(subpattern)?;
 
+                        // Check if we can use shorthand syntax { x } instead of { x: x }
+                        if let ResolvedPattern::Identifier { name: binding_name, .. } = subpattern {
+                            let binding_ts_name = binding_name.to_case(Case::Camel);
+                            if ts_field_name == binding_ts_name {
+                                // Use shorthand: { x } instead of { x: x }
+                                return Some(swc_ecma_ast::ObjectPatProp::Assign(
+                                    swc_ecma_ast::AssignPatProp {
+                                        span: DUMMY_SP,
+                                        key: Ident::new(ts_field_name.into(), DUMMY_SP, SyntaxContext::empty()).into(),
+                                        value: None,
+                                    },
+                                ));
+                            }
+                        }
+
+                        let value_pat = self.pattern_to_destructuring_pat(subpattern)?;
                         Some(swc_ecma_ast::ObjectPatProp::KeyValue(
                             swc_ecma_ast::KeyValuePatProp {
                                 key: swc_ecma_ast::PropName::Ident(
@@ -297,7 +334,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             SymbolInfo::Struct {
                 name,
                 fields,
-                generics: _,
+                generics,
                 inherent_methods: _,
                 implemented_traits: _,
             } => {
@@ -333,6 +370,28 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 let ident = Ident::new(interface_name.into(), DUMMY_SP, SyntaxContext::empty());
                 let type_compiler = TypeCompiler::new();
 
+                // Generate type parameters from generics
+                let type_params = if generics.is_empty() {
+                    None
+                } else {
+                    let params: Vec<TsTypeParam> = generics
+                        .iter()
+                        .map(|g| TsTypeParam {
+                            span: DUMMY_SP,
+                            name: Ident::new(g.clone().into(), DUMMY_SP, SyntaxContext::empty()),
+                            is_in: false,
+                            is_out: false,
+                            is_const: false,
+                            constraint: None,
+                            default: None,
+                        })
+                        .collect();
+                    Some(Box::new(TsTypeParamDecl {
+                        span: DUMMY_SP,
+                        params,
+                    }))
+                };
+
                 // Generate interface properties for fields
                 let body: Vec<TsTypeElement> = fields
                     .iter()
@@ -360,7 +419,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     span: DUMMY_SP,
                     id: ident,
                     declare: false,
-                    type_params: None,
+                    type_params,
                     extends: Vec::new(),
                     body: TsInterfaceBody {
                         span: DUMMY_SP,
@@ -385,10 +444,31 @@ impl<'a, 'id> Codegen<'a, 'id> {
             SymbolInfo::Enum {
                 name,
                 variants,
-                generics: _,
+                generics,
                 inherent_methods: _,
                 implemented_traits: _,
             } => {
+                // Generate type parameters from generics
+                let type_params = if generics.is_empty() {
+                    None
+                } else {
+                    let params: Vec<TsTypeParam> = generics
+                        .iter()
+                        .map(|g| TsTypeParam {
+                            span: DUMMY_SP,
+                            name: Ident::new(g.clone().into(), DUMMY_SP, SyntaxContext::empty()),
+                            is_in: false,
+                            is_out: false,
+                            is_const: false,
+                            constraint: None,
+                            default: None,
+                        })
+                        .collect();
+                    Some(Box::new(TsTypeParamDecl {
+                        span: DUMMY_SP,
+                        params,
+                    }))
+                };
                 // For Rust enums, generate TypeScript type alias with union
                 // For simple enums (unit variants), use string literal union
                 // For complex enums, use discriminated union
@@ -521,7 +601,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         span: DUMMY_SP,
                         declare: false,
                         id: ident,
-                        type_params: None,
+                        type_params: type_params.clone(),
                         type_ann: Box::new(union_type),
                     };
 
@@ -565,7 +645,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         span: DUMMY_SP,
                         declare: false,
                         id: ident,
-                        type_params: None,
+                        type_params,
                         type_ann: Box::new(union_type),
                     };
 
