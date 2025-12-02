@@ -268,7 +268,45 @@ impl<'a, 'id> Codegen<'a, 'id> {
         base: &ResolvedExpression<'id>,
         index: &ResolvedExpression<'id>,
     ) -> Expr {
+        use crate::semantic::ResolvedExpressionKind;
+
         let base_expr = self.compile_expr(base);
+
+        // Handle tuple index (e.g., m[(1, 2)] for Matrix types)
+        // This expands to chained indexing: m[0][1][2]
+        // where 0 accesses the inner array field, then 1 and 2 are row/col indices
+        if let ResolvedExpressionKind::TupleLiteral(tuple_elements) = &index.kind {
+            // Start with base[0] to access the inner array field
+            let mut result = Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(base_expr),
+                prop: MemberProp::Computed(swc_ecma_ast::ComputedPropName {
+                    span: DUMMY_SP,
+                    expr: Box::new(Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: 0.0,
+                        raw: None,
+                    }))),
+                }),
+            });
+
+            // Chain each tuple element as an index: [row][col]
+            for elem in tuple_elements {
+                let elem_expr = self.compile_expr(elem);
+                result = Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(result),
+                    prop: MemberProp::Computed(swc_ecma_ast::ComputedPropName {
+                        span: DUMMY_SP,
+                        expr: Box::new(elem_expr),
+                    }),
+                });
+            }
+
+            return result;
+        }
+
+        // Standard single-value index
         let index_expr = self.compile_expr(index);
         Expr::Member(MemberExpr {
             span: DUMMY_SP,
