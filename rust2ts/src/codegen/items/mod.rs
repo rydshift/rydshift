@@ -7,6 +7,7 @@ mod item_impl;
 mod item_module;
 mod item_static;
 mod item_struct;
+mod item_type_alias;
 
 use crate::codegen::Codegen;
 use crate::semantic::{ResolvedItem, ResolvedPattern};
@@ -24,6 +25,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedItem::Const { name, value, .. } => self.generate_const(name, value),
             ResolvedItem::Module { id, items } => self.generate_module(*id, items),
             ResolvedItem::Static { id } => self.generate_static(*id),
+            ResolvedItem::TypeAlias { id } => self.generate_type_alias(*id),
             _ => None,
         }
     }

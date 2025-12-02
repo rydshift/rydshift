@@ -430,6 +430,7 @@ pub enum CustomMethod {
     IsNone,
     Clone,
     UnwrapOr,
+    OkOr,
     Parse,
     MapErr,
     Chars,
@@ -450,6 +451,7 @@ impl CustomMethod {
             "is_none" => Some(Self::IsNone),
             "clone" => Some(Self::Clone),
             "unwrap_or" => Some(Self::UnwrapOr),
+            "ok_or" => Some(Self::OkOr),
             "parse" => Some(Self::Parse),
             "map_err" => Some(Self::MapErr),
             "chars" => Some(Self::Chars),
@@ -969,6 +971,133 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     op: BinaryOp::NullishCoalescing,
                     left: Box::new(receiver_expr),
                     right: compiled_args[0].expr.clone(),
+                })
+            }
+
+            CustomMethod::OkOr if compiled_args.len() == 1 => {
+                // Option<T>.ok_or(err) -> Result<T, E>
+                // receiver !== null ? { ok: true, value: receiver } : { ok: false, error: err }
+                let temp_var =
+                    Ident::new("__opt".into(), DUMMY_SP, SyntaxContext::empty());
+
+                // Store receiver in temp var to avoid double evaluation
+                let var_decl = Stmt::Decl(
+                    VarDecl {
+                        span: DUMMY_SP,
+                        kind: VarDeclKind::Const,
+                        declare: false,
+                        decls: vec![VarDeclarator {
+                            span: DUMMY_SP,
+                            name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                                id: temp_var.clone(),
+                                type_ann: None,
+                            }),
+                            init: Some(Box::new(receiver_expr)),
+                            definite: false,
+                        }],
+                        ctxt: SyntaxContext::empty(),
+                    }
+                    .into(),
+                );
+
+                // __opt !== null
+                let condition = Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::NotEqEq,
+                    left: Box::new(Expr::Ident(temp_var.clone())),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                });
+
+                // { ok: true, value: __opt } as const
+                let ok_result = as_const(Expr::Object(ObjectLit {
+                    span: DUMMY_SP,
+                    props: vec![
+                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                            swc_ecma_ast::KeyValueProp {
+                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                    JsProperty::Ok.as_str().into(),
+                                    DUMMY_SP,
+                                )),
+                                value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                    span: DUMMY_SP,
+                                    value: true,
+                                }))),
+                            },
+                        ))),
+                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                            swc_ecma_ast::KeyValueProp {
+                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                    JsProperty::Value.as_str().into(),
+                                    DUMMY_SP,
+                                )),
+                                value: Box::new(Expr::Ident(temp_var.clone())),
+                            },
+                        ))),
+                    ],
+                }));
+
+                // { ok: false, error: err } as const
+                let err_result = as_const(Expr::Object(ObjectLit {
+                    span: DUMMY_SP,
+                    props: vec![
+                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                            swc_ecma_ast::KeyValueProp {
+                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                    JsProperty::Ok.as_str().into(),
+                                    DUMMY_SP,
+                                )),
+                                value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                    span: DUMMY_SP,
+                                    value: false,
+                                }))),
+                            },
+                        ))),
+                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                            swc_ecma_ast::KeyValueProp {
+                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                    JsProperty::Error.as_str().into(),
+                                    DUMMY_SP,
+                                )),
+                                value: compiled_args[0].expr.clone(),
+                            },
+                        ))),
+                    ],
+                }));
+
+                // IIFE: (() => { const __opt = receiver; return __opt !== null ? ok : err; })()
+                Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
+                        span: DUMMY_SP,
+                        expr: Box::new(Expr::Arrow(ArrowExpr {
+                            span: DUMMY_SP,
+                            params: vec![],
+                            body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
+                                span: DUMMY_SP,
+                                stmts: vec![
+                                    var_decl,
+                                    Stmt::Return(ReturnStmt {
+                                        span: DUMMY_SP,
+                                        arg: Some(Box::new(Expr::Cond(CondExpr {
+                                            span: DUMMY_SP,
+                                            test: Box::new(condition),
+                                            cons: Box::new(ok_result),
+                                            alt: Box::new(err_result),
+                                        }))),
+                                    }),
+                                ],
+                                ctxt: SyntaxContext::empty(),
+                            })),
+                            is_async: false,
+                            is_generator: false,
+                            type_params: None,
+                            return_type: None,
+                            ctxt: SyntaxContext::empty(),
+                        })),
+                    }))),
+                    args: vec![],
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
                 })
             }
 
