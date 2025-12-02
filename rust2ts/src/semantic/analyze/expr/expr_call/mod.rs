@@ -22,15 +22,22 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         expr: &syn::ExprCall,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        self.analyze_expr_call_with_expected(expr, None)
+    }
+
+    /// Analyzes a function call expression with optional expected type hint.
+    /// This enables bidirectional type inference for function arguments.
+    pub(super) fn analyze_expr_call_with_expected(
+        &mut self,
+        expr: &syn::ExprCall,
+        expected: Option<&ResolvedType<'id>>,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
         // First, check if this is a path expression (most common case)
         if let syn::Expr::Path(path_expr) = &*expr.func {
             let path = &path_expr.path;
 
-            // Analyze arguments first as they're needed for all cases
-            let args: Vec<ResolvedExpression<'id>> =
-                expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
-
-            // Check for std library type constructors (e.g., Vec::new(), String::from())
+            // Check for std library type constructors BEFORE analyzing args
+            // so we can pass expected types to the arguments
             if path.segments.len() == 2 {
                 let type_name = path.segments[0].ident.to_string();
                 let method_name = path.segments[1].ident.to_string();
@@ -38,9 +45,19 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // Extract turbofish type arguments if present (e.g., HashMap::<K, V>::new())
                 let turbofish_args = self.extract_generic_args(&path.segments[0].arguments);
 
+                // Determine expected argument types based on expected return type
+                let expected_arg_type = self.infer_constructor_arg_type(&type_name, &method_name, expected);
+
+                // Analyze arguments with expected type hint
+                let args: Vec<ResolvedExpression<'id>> = expr
+                    .args
+                    .iter()
+                    .map(|arg| self.analyze_expr_with_expected(arg, expected_arg_type.as_ref()))
+                    .collect();
+
                 // Check if this is a standard library type constructor
                 if let Some((kind, ty)) =
-                    self.try_std_type_constructor(&type_name, &method_name, args.clone(), turbofish_args)
+                    self.try_std_type_constructor_with_expected(&type_name, &method_name, args.clone(), turbofish_args, expected)
                 {
                     return (kind, ty);
                 }
@@ -90,6 +107,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             if path.segments.len() == 1 {
                 let name = path.segments[0].ident.to_string();
 
+                // Analyze arguments (without expected type hint for these cases)
+                let args: Vec<ResolvedExpression<'id>> =
+                    expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
+
                 // Check for well-known prelude enum variants (Some, None, Ok, Err)
                 if let Some((kind, ty)) = self.try_prelude_enum_variant(&name, args.clone()) {
                     return (kind, ty);
@@ -125,7 +146,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                     })
                                 } else {
                                     // Infer generic type parameters from field values
-                                    // For tuple structs, we look at the field values to infer T
+                                    // For tuple structs, we need to extract the inner type
+                                    // e.g., Boxed<T>(Box<T>) with arg Box<Cents> -> T = Cents
                                     let type_params: Vec<GenericParam<'id>> = generics
                                         .iter()
                                         .enumerate()
@@ -133,8 +155,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                             // Try to infer from field types
                                             // Match the field position with the generic parameter
                                             if let Some(arg) = args.get(i) {
-                                                // For tuple structs, each field corresponds to a potential generic param
-                                                // Extract the inner type if it's wrapped (e.g., Vec<T> -> T, Box<T> -> T)
+                                                // For tuple structs, extract the inner type if wrapped
+                                                // e.g., Box<Cents> -> Cents for Boxed<T>(Box<T>)
                                                 let inferred = self.extract_element_type(&arg.resolved_type);
                                                 GenericParam::Type(inferred)
                                             } else if !g.bounds.is_empty() {
@@ -448,10 +470,18 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 "bool" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Bool),
                 "char" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Char),
                 "String" => ResolvedType::Primitive(crate::semantic::PrimitiveType::String),
-                // Collection types - use turbofish args if present, otherwise Unknown params for later inference
+                // Collection types - use turbofish args if present, otherwise infer from arguments
                 "HashMap" | "BTreeMap" => {
                     let params = if !turbofish_args.is_empty() {
                         turbofish_args
+                    } else if method_name == "from" && !args.is_empty() {
+                        // Try to infer K, V types from HashMap::from([...]) array argument
+                        // The array should contain tuples like [(k1, v1), (k2, v2), ...]
+                        self.infer_map_types_from_array(&args[0])
+                            .unwrap_or_else(|| vec![
+                                GenericParam::Type(ResolvedType::Unknown),
+                                GenericParam::Type(ResolvedType::Unknown),
+                            ])
                     } else {
                         // Use Unknown params - will be inferred from .insert() calls
                         vec![
@@ -489,6 +519,26 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         turbofish_args
                     } else {
                         // Use Unknown param - will be inferred from .push() calls
+                        vec![GenericParam::Type(ResolvedType::Unknown)]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
+                // Smart pointer constructors: Box::new(value), Rc::new(value), Arc::new(value)
+                // Infer the inner type from the argument
+                "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock" => {
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else if method_name == "new" && !args.is_empty() {
+                        // Infer inner type from the argument
+                        vec![GenericParam::Type(args[0].resolved_type.clone())]
+                    } else {
                         vec![GenericParam::Type(ResolvedType::Unknown)]
                     };
                     ResolvedType::Generic(GenericType {
@@ -541,6 +591,248 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 self.extract_element_type(element_type)
             }
             _ => ty.clone(),
+        }
+    }
+
+    /// Infer Map<K, V> type parameters from an array literal argument.
+    /// For HashMap::from([("a", 1), ("b", 2)]), extract K=String, V=Number from the first tuple.
+    fn infer_map_types_from_array(&self, arg: &ResolvedExpression<'id>) -> Option<Vec<GenericParam<'id>>> {
+        // Check if the argument is an array type with tuple elements
+        match &arg.resolved_type {
+            ResolvedType::Array { element_type, .. } => {
+                // Element type should be a tuple (K, V)
+                if let ResolvedType::Tuple(tuple_elems) = element_type.as_ref() {
+                    if tuple_elems.len() == 2 {
+                        return Some(vec![
+                            GenericParam::Type(tuple_elems[0].clone()),
+                            GenericParam::Type(tuple_elems[1].clone()),
+                        ]);
+                    }
+                }
+            }
+            ResolvedType::Slice(element_type) => {
+                // Element type should be a tuple (K, V)
+                if let ResolvedType::Tuple(tuple_elems) = element_type.as_ref() {
+                    if tuple_elems.len() == 2 {
+                        return Some(vec![
+                            GenericParam::Type(tuple_elems[0].clone()),
+                            GenericParam::Type(tuple_elems[1].clone()),
+                        ]);
+                    }
+                }
+            }
+            _ => {}
+        }
+
+        // Also check if the expression itself is an ArrayLiteral
+        if let ResolvedExpressionKind::ArrayLiteral(elements) = &arg.kind {
+            if let Some(first_elem) = elements.first() {
+                // Check if it's a tuple
+                if let ResolvedType::Tuple(tuple_elems) = &first_elem.resolved_type {
+                    if tuple_elems.len() == 2 {
+                        return Some(vec![
+                            GenericParam::Type(tuple_elems[0].clone()),
+                            GenericParam::Type(tuple_elems[1].clone()),
+                        ]);
+                    }
+                }
+            }
+        }
+
+        None
+    }
+
+    /// Infer the expected argument type for a constructor based on the expected return type.
+    /// For example, BTreeMap::from(array) with expected BTreeMap<String, String>
+    /// should expect the array to have elements of type (String, String).
+    fn infer_constructor_arg_type(
+        &self,
+        type_name: &str,
+        method_name: &str,
+        expected: Option<&ResolvedType<'id>>,
+    ) -> Option<ResolvedType<'id>> {
+        let expected = expected?;
+
+        // For Map::from(array), expect array of (K, V) tuples
+        if matches!(type_name, "HashMap" | "BTreeMap") && method_name == "from" {
+            if let ResolvedType::Generic(g) = expected {
+                if g.params.len() >= 2 {
+                    if let (Some(GenericParam::Type(k)), Some(GenericParam::Type(v))) =
+                        (g.params.get(0), g.params.get(1))
+                    {
+                        // Expected array element type is (K, V)
+                        return Some(ResolvedType::Array {
+                            element_type: Box::new(ResolvedType::Tuple(vec![k.clone(), v.clone()])),
+                            length: 0, // Length is unknown at this point
+                        });
+                    }
+                }
+            }
+        }
+
+        // For Set::from(array), expect array of T
+        if matches!(type_name, "HashSet" | "BTreeSet") && method_name == "from" {
+            if let ResolvedType::Generic(g) = expected {
+                if let Some(GenericParam::Type(elem_type)) = g.params.first() {
+                    return Some(ResolvedType::Array {
+                        element_type: Box::new(elem_type.clone()),
+                        length: 0,
+                    });
+                }
+            }
+        }
+
+        None
+    }
+
+    /// Try to handle standard library type constructors with expected type hint.
+    fn try_std_type_constructor_with_expected(
+        &self,
+        type_name: &str,
+        method_name: &str,
+        args: Vec<ResolvedExpression<'id>>,
+        turbofish_args: Vec<GenericParam<'id>>,
+        expected: Option<&ResolvedType<'id>>,
+    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+        // Check if this is a known std library type constructor
+        let is_std_type = matches!(
+            type_name,
+            "Vec"
+                | "String"
+                | "HashMap"
+                | "HashSet"
+                | "BTreeMap"
+                | "BTreeSet"
+                | "VecDeque"
+                | "LinkedList"
+                | "BinaryHeap"
+                | "Box"
+                | "Rc"
+                | "Arc"
+                | "RefCell"
+                | "Cell"
+                | "Mutex"
+                | "RwLock"
+                | "Instant"
+                | "SystemTime"
+                | "Duration"
+                | "PhantomData"
+                // Primitives
+                | "i8" | "i16" | "i32" | "i64" | "i128" | "isize"
+                | "u8" | "u16" | "u32" | "u64" | "u128" | "usize"
+                | "f32" | "f64" | "bool" | "char"
+        );
+
+        let is_constructor = matches!(
+            method_name,
+            "new" | "from" | "with_capacity" | "default" | "from_iter" | "now" | "UNIX_EPOCH"
+        );
+
+        if is_std_type && is_constructor {
+            let return_type = match type_name {
+                "i64" | "u64" | "i128" | "u128" => {
+                    ResolvedType::Primitive(crate::semantic::PrimitiveType::BigInt)
+                }
+                "i8" | "i16" | "i32" | "u8" | "u16" | "u32" | "usize" | "isize" | "f32" | "f64" => {
+                    ResolvedType::Primitive(crate::semantic::PrimitiveType::Number)
+                }
+                "bool" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Bool),
+                "char" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Char),
+                "String" => ResolvedType::Primitive(crate::semantic::PrimitiveType::String),
+                // Collection types - use expected type, turbofish, or infer from arguments
+                "HashMap" | "BTreeMap" => {
+                    // Priority: turbofish > expected > inferred from args
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else if let Some(ResolvedType::Generic(g)) = expected {
+                        // Use expected type parameters if available
+                        g.params.clone()
+                    } else if method_name == "from" && !args.is_empty() {
+                        self.infer_map_types_from_array(&args[0])
+                            .unwrap_or_else(|| vec![
+                                GenericParam::Type(ResolvedType::Unknown),
+                                GenericParam::Type(ResolvedType::Unknown),
+                            ])
+                    } else {
+                        vec![
+                            GenericParam::Type(ResolvedType::Unknown),
+                            GenericParam::Type(ResolvedType::Unknown),
+                        ]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
+                "HashSet" | "BTreeSet" => {
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else if let Some(ResolvedType::Generic(g)) = expected {
+                        g.params.clone()
+                    } else {
+                        vec![GenericParam::Type(ResolvedType::Unknown)]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
+                "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" => {
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else if let Some(ResolvedType::Generic(g)) = expected {
+                        g.params.clone()
+                    } else {
+                        vec![GenericParam::Type(ResolvedType::Unknown)]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
+                // Smart pointer constructors
+                "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock" => {
+                    let params = if !turbofish_args.is_empty() {
+                        turbofish_args
+                    } else if method_name == "new" && !args.is_empty() {
+                        vec![GenericParam::Type(args[0].resolved_type.clone())]
+                    } else {
+                        vec![GenericParam::Type(ResolvedType::Unknown)]
+                    };
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(NamedType {
+                            name: type_name.to_string(),
+                            id: SymbolId::stdlib_placeholder(),
+                            token: self.module.id,
+                        }),
+                        params,
+                    })
+                }
+                _ => ResolvedType::Unknown,
+            };
+
+            Some((
+                ResolvedExpressionKind::StdTypeConstructor {
+                    type_name: type_name.to_string(),
+                    method_name: method_name.to_string(),
+                    args,
+                },
+                return_type,
+            ))
+        } else {
+            None
         }
     }
 }

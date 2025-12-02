@@ -20,17 +20,40 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         expr: &syn::ExprArray,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        // This handles the `[elem1, elem2, ...]` form.
+        self.analyze_expr_array_with_expected(expr, None)
+    }
+
+    /// Analyzes an array literal with optional expected type hint.
+    /// This enables bidirectional type inference for array elements.
+    pub(super) fn analyze_expr_array_with_expected(
+        &mut self,
+        expr: &syn::ExprArray,
+        expected: Option<&ResolvedType<'id>>,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        // Extract expected element type from array/slice type if available
+        let expected_element_type: Option<&ResolvedType<'id>> = match expected {
+            Some(ResolvedType::Array { element_type, .. }) => Some(element_type.as_ref()),
+            Some(ResolvedType::Slice(element_type)) => Some(element_type.as_ref()),
+            _ => None,
+        };
+
+        // Analyze each element with the expected element type
         let mut elements: Vec<ResolvedExpression<'id>> = expr
             .elems
             .iter()
-            .map(|elem_expr| self.analyze_expr(elem_expr))
+            .map(|elem_expr| self.analyze_expr_with_expected(elem_expr, expected_element_type))
             .collect();
 
         // Unify the types of all elements to find the common type.
+        // If we have an expected element type, prefer that for unification.
         let element_types: Vec<ResolvedType<'id>> =
             elements.iter().map(|e| e.resolved_type.clone()).collect();
-        let common_element_type = self.unify_element_types(&element_types);
+        let common_element_type = if let Some(expected_elem) = expected_element_type {
+            // Use expected type as the unified type
+            expected_elem.clone()
+        } else {
+            self.unify_element_types(&element_types)
+        };
 
         // Coerce each element's type to the unified common type.
         // This ensures codegen has correct type info (e.g., Number → BigInt).

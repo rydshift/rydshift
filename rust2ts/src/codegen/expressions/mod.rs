@@ -189,7 +189,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 self.compile_js_global_constant(*constant)
             }
             ResolvedExpressionKind::Range { start, end, inclusive } => {
-                self.compile_range_expr(start.as_deref(), end.as_deref(), *inclusive)
+                self.compile_range_expr(start.as_deref(), end.as_deref(), *inclusive, &expr.resolved_type)
             }
         }
     }
@@ -666,20 +666,65 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
     /// Compile a range expression (e.g., 0..10, 0..=9) to an array
     /// Generates: Array.from({ length: N }, (_, i) => start + i)
-    fn compile_range_expr(
+    /// For BigInt types: Array.from({ length: Number(end - start) + 1 }, (_, i) => BigInt(start) + BigInt(i))
+    pub(crate) fn compile_range_expr(
         &self,
         start: Option<&ResolvedExpression<'id>>,
         end: Option<&ResolvedExpression<'id>>,
         inclusive: bool,
+        resolved_type: &ResolvedType<'id>,
     ) -> Expr {
+        use crate::semantic::PrimitiveType;
+
+        // Check if the range produces BigInt values
+        let is_bigint = match resolved_type {
+            ResolvedType::Slice(elem) | ResolvedType::Array { element_type: elem, .. } => {
+                matches!(elem.as_ref(), ResolvedType::Primitive(PrimitiveType::BigInt))
+            }
+            ResolvedType::Generic(g) if g.base.name == "Vec" => {
+                g.params.first().map_or(false, |p| {
+                    matches!(p, crate::semantic::GenericParam::Type(ResolvedType::Primitive(PrimitiveType::BigInt)))
+                })
+            }
+            _ => {
+                // Also check if start/end are BigInt types
+                start.map_or(false, |s| matches!(&s.resolved_type, ResolvedType::Primitive(PrimitiveType::BigInt)))
+                    || end.map_or(false, |e| matches!(&e.resolved_type, ResolvedType::Primitive(PrimitiveType::BigInt)))
+            }
+        };
+
         // Default start to 0 if not provided
         let start_expr = start
             .map(|s| self.compile_expr(s))
-            .unwrap_or_else(|| Expr::Lit(Lit::Num(Number {
-                span: DUMMY_SP,
-                value: 0.0,
-                raw: None,
-            })));
+            .unwrap_or_else(|| {
+                if is_bigint {
+                    // BigInt(0)
+                    Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
+                            "BigInt".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        )))),
+                        args: vec![ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(Expr::Lit(Lit::Num(Number {
+                                span: DUMMY_SP,
+                                value: 0.0,
+                                raw: None,
+                            }))),
+                        }],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    })
+                } else {
+                    Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: 0.0,
+                        raw: None,
+                    }))
+                }
+            });
 
         // If no end, return empty array
         let Some(end) = end else {
@@ -691,8 +736,52 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         let end_expr = self.compile_expr(end);
 
+        // For BigInt, wrap start in BigInt() if it's a literal number
+        let start_for_body = if is_bigint {
+            // Always wrap start in BigInt for BigInt ranges
+            self.wrap_in_bigint(start_expr.clone())
+        } else {
+            start_expr.clone()
+        };
+
         // Calculate length: (end - start) for exclusive, (end - start + 1) for inclusive
-        let length_expr = if inclusive {
+        // For BigInt, we need to use Number() to convert for the length
+        let length_expr = if is_bigint {
+            // Number(end - start) + 1 (or just Number(end - start) for exclusive)
+            let diff = Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
+                    "Number".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                )))),
+                args: vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::Sub,
+                        left: Box::new(end_expr),
+                        right: Box::new(start_expr.clone()),
+                    })),
+                }],
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            });
+            if inclusive {
+                Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::Add,
+                    left: Box::new(diff),
+                    right: Box::new(Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: 1.0,
+                        raw: None,
+                    }))),
+                })
+            } else {
+                diff
+            }
+        } else if inclusive {
             // (end - start + 1)
             Expr::Bin(BinExpr {
                 span: DUMMY_SP,
@@ -719,6 +808,30 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 op: BinaryOp::Sub,
                 left: Box::new(end_expr),
                 right: Box::new(start_expr.clone()),
+            })
+        };
+
+        // Build the mapper body: start + i (or BigInt(start) + BigInt(i) for BigInt)
+        let index_expr = Expr::Ident(Ident::new(
+            "__i".into(),
+            DUMMY_SP,
+            SyntaxContext::empty(),
+        ));
+        let mapper_body = if is_bigint {
+            // BigInt(start) + BigInt(__i)
+            Expr::Bin(BinExpr {
+                span: DUMMY_SP,
+                op: BinaryOp::Add,
+                left: Box::new(start_for_body),
+                right: Box::new(self.wrap_in_bigint(index_expr)),
+            })
+        } else {
+            // start + __i
+            Expr::Bin(BinExpr {
+                span: DUMMY_SP,
+                op: BinaryOp::Add,
+                left: Box::new(start_expr),
+                right: Box::new(index_expr),
             })
         };
 
@@ -751,7 +864,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         )))],
                     })),
                 },
-                // (_, i) => start + i
+                // (_, i) => start + i (or BigInt version)
                 ExprOrSpread {
                     spread: None,
                     expr: Box::new(Expr::Arrow(ArrowExpr {
@@ -766,16 +879,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                                 type_ann: None,
                             }),
                         ],
-                        body: Box::new(BlockStmtOrExpr::Expr(Box::new(Expr::Bin(BinExpr {
-                            span: DUMMY_SP,
-                            op: BinaryOp::Add,
-                            left: Box::new(start_expr),
-                            right: Box::new(Expr::Ident(Ident::new(
-                                "__i".into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))),
-                        })))),
+                        body: Box::new(BlockStmtOrExpr::Expr(Box::new(mapper_body))),
                         is_async: false,
                         is_generator: false,
                         type_params: None,
@@ -784,6 +888,24 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     })),
                 },
             ],
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
+    }
+
+    /// Wrap an expression in BigInt()
+    fn wrap_in_bigint(&self, expr: Expr) -> Expr {
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
+                "BigInt".into(),
+                DUMMY_SP,
+                SyntaxContext::empty(),
+            )))),
+            args: vec![ExprOrSpread {
+                spread: None,
+                expr: Box::new(expr),
+            }],
             type_args: None,
             ctxt: SyntaxContext::empty(),
         })

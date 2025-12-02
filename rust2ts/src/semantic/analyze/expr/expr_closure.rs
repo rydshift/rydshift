@@ -24,16 +24,41 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         expr: &syn::ExprClosure,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        self.analyze_expr_closure_with_expected(expr, None)
+    }
+
+    /// Analyzes a closure expression with optional expected type hint.
+    /// This enables bidirectional type inference for closure parameters and return type.
+    pub(super) fn analyze_expr_closure_with_expected(
+        &mut self,
+        expr: &syn::ExprClosure,
+        expected: Option<&ResolvedType<'id>>,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        // Extract expected parameter types and return type from function type if available
+        let (expected_param_types, expected_return_type): (Option<&[ResolvedType<'id>]>, Option<&ResolvedType<'id>>) =
+            match expected {
+                Some(ResolvedType::Function(func_type)) => {
+                    (Some(func_type.param_types.as_slice()), Some(func_type.return_type.as_ref()))
+                }
+                _ => (None, None),
+            };
+
         // 1. Create a new scope for the closure's parameters and body.
         let mut closure_scope = self.current_scope.new_child();
         std::mem::swap(&mut self.current_scope, &mut closure_scope);
 
-        // 2. Analyze the parameters
+        // 2. Analyze the parameters with expected types
         let params: Vec<_> = expr
             .inputs
             .iter()
-            .map(|pat| {
-                self.analyze_pattern(pat)
+            .enumerate()
+            .map(|(i, pat)| {
+                let expected_param = expected_param_types.and_then(|p| p.get(i));
+                if let Some(expected_ty) = expected_param {
+                    self.analyze_pattern_with_type(pat, expected_ty)
+                } else {
+                    self.analyze_pattern(pat)
+                }
             })
             .collect();
 
@@ -47,7 +72,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // 4. Determine the return type.
         let return_type = match &expr.output {
-            syn::ReturnType::Default => body.resolved_type.clone(), // Inferred from body
+            syn::ReturnType::Default => {
+                // Use expected return type if available and body type is Unknown
+                if body.resolved_type == ResolvedType::Unknown {
+                    expected_return_type.cloned().unwrap_or_else(|| body.resolved_type.clone())
+                } else {
+                    body.resolved_type.clone()
+                }
+            }
             syn::ReturnType::Type(_, ty) => self.resolve_type(ty),  // Explicit return type
         };
 

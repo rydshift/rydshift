@@ -65,14 +65,29 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         let pat = self.compile_pattern(pattern);
 
+        // Get the variable's declared type from the symbol table (from type annotation)
+        let declared_type = self.get_variable_type_from_pattern(pattern);
+
         // For collection constructors (HashSet::new, HashMap::new, etc.), use the variable's
         // inferred type from the symbol table instead of the expression's type.
         // This allows type inference from .insert() calls to propagate.
         let init = initializer.map(|e| {
             if let ResolvedExpressionKind::StdTypeConstructor { type_name, method_name, args } = &e.kind {
-                // Get the variable's inferred type from the symbol table
-                let inferred_type = self.get_variable_type_from_pattern(pattern);
-                Box::new(self.compile_std_type_constructor(type_name, method_name, args, &inferred_type))
+                Box::new(self.compile_std_type_constructor(type_name, method_name, args, &declared_type))
+            } else if let ResolvedExpressionKind::MethodCall { receiver, method_name, .. } = &e.kind {
+                // Handle .collect() on range expressions - pass the declared type for BigInt handling
+                if method_name == "collect" {
+                    if let ResolvedExpressionKind::Range { start, end, inclusive } = &receiver.kind {
+                        // Compile range with the declared type (e.g., Vec<bigint>)
+                        return Box::new(self.compile_range_expr(
+                            start.as_deref(),
+                            end.as_deref(),
+                            *inclusive,
+                            &declared_type,
+                        ));
+                    }
+                }
+                Box::new(self.compile_expr(e))
             } else {
                 Box::new(self.compile_expr(e))
             }

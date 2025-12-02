@@ -62,6 +62,54 @@ impl MathConstant {
     }
 }
 
+/// Methods with generic return types that require bidirectional type inference.
+/// These methods have return types that cannot be determined from the receiver alone
+/// and require context (type annotation, struct field type, function parameter type) to resolve.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GenericReturnMethod {
+    /// `.into()` - converts to any compatible type
+    Into,
+    /// `.try_into()` - fallible conversion
+    TryInto,
+    /// `Default::default()` - creates default value of contextual type
+    Default,
+    /// `.unwrap_or_default()` - returns default of inner type
+    UnwrapOrDefault,
+    /// `.collect()` - collects iterator into contextual collection type
+    Collect,
+    /// `FromIterator::from_iter()` - creates collection from iterator
+    FromIterator,
+    /// `.parse()` - parses string into contextual type
+    Parse,
+    /// `.cloned()` - clones iterator elements
+    Cloned,
+    /// `.copied()` - copies iterator elements
+    Copied,
+}
+
+impl GenericReturnMethod {
+    /// Returns the method enum variant if this method name has a generic return type
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "into" => Some(Self::Into),
+            "try_into" => Some(Self::TryInto),
+            "default" => Some(Self::Default),
+            "unwrap_or_default" => Some(Self::UnwrapOrDefault),
+            "collect" => Some(Self::Collect),
+            "from_iter" => Some(Self::FromIterator),
+            "parse" => Some(Self::Parse),
+            "cloned" => Some(Self::Cloned),
+            "copied" => Some(Self::Copied),
+            _ => None,
+        }
+    }
+
+    /// Returns true if this method should use the expected type as-is
+    pub fn uses_expected_directly(&self) -> bool {
+        matches!(self, Self::Into | Self::Default | Self::Parse | Self::Collect | Self::FromIterator)
+    }
+}
+
 /// Common method names with known return type patterns
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KnownMethod {
@@ -268,8 +316,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             | KnownMethod::Filter
             | KnownMethod::FilterMap => receiver_type.clone(),
 
-            // Would need turbofish to determine
-            KnownMethod::Collect => ResolvedType::Unknown,
+            // Collect returns the receiver type (passthrough for iterator chains)
+            // The actual type will be determined by type annotations or turbofish
+            KnownMethod::Collect => receiver_type.clone(),
 
             // Option/Result unwrap methods
             KnownMethod::Unwrap | KnownMethod::UnwrapOr | KnownMethod::Expect => {

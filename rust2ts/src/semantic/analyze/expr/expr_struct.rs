@@ -58,7 +58,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             (vec![], ResolvedType::Unknown)
         };
 
-        // 3. Analyze each provided field.
+        // 3. Analyze each provided field with expected type hints.
         let mut provided_field_names = HashSet::new();
         let fields: Vec<(String, ResolvedExpression<'id>)> = expr
             .fields
@@ -70,18 +70,23 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 };
                 provided_field_names.insert(field_name.clone());
 
-                let field_expr = self.analyze_expr(&field.expr);
+                // Look up the expected type for this field (for bidirectional type inference)
+                let expected_type = struct_fields
+                    .iter()
+                    .find(|(name, _)| *name == field_name)
+                    .map(|(_, ty)| ty);
+
+                // Analyze field expression with expected type hint
+                let field_expr = self.analyze_expr_with_expected(&field.expr, expected_type);
 
                 // 4. Perform type checking.
-                if let Some((_, expected_type)) =
-                    struct_fields.iter().find(|(name, _)| *name == field_name)
-                {
-                    if field_expr.resolved_type != *expected_type
+                if let Some(expected_ty) = expected_type {
+                    if field_expr.resolved_type != *expected_ty
                         && field_expr.resolved_type != ResolvedType::Unknown
                     {
                         eprintln!(
                             "Error: Mismatched type for field `{}`. Expected `{:?}`, found `{:?}`.",
-                            field_name, expected_type, field_expr.resolved_type
+                            field_name, expected_ty, field_expr.resolved_type
                         );
                     }
                 } else {

@@ -86,24 +86,47 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Analyze a local (let) statement
     fn analyze_local(&mut self, local: &syn::Local) -> ResolvedStatement<'id> {
         // Analyze the pattern - this creates the variable in the symbol table
+        // Note: If the pattern has a type annotation (e.g., `let x: i64 = ...`),
+        // the variable is created with that explicit type
         let pattern = self.analyze_pattern(&local.pat);
 
-        // Analyze the initializer expression if present
+        // Get the explicit type annotation from the pattern if present
+        let explicit_type = if let ResolvedPattern::Identifier { id, .. } = &pattern {
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id) {
+                if !matches!(ty, ResolvedType::Unknown) {
+                    Some(ty.clone())
+                } else {
+                    None
+                }
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+
+        // Analyze the initializer expression with expected type hint if present
+        // This enables bidirectional type inference for generic methods like .into(), .collect()
         let initializer = local.init.as_ref().map(|init| {
-            Box::new(self.analyze_expr(&init.expr))
+            Box::new(self.analyze_expr_with_expected(&init.expr, explicit_type.as_ref()))
         });
 
-        // Get the type from the initializer, or use Unknown
-        let resolved_type = initializer
-            .as_ref()
-            .map(|e| e.resolved_type.clone())
+        // Determine the final resolved type:
+        // 1. Use explicit type annotation if present (e.g., `let nums: Vec<i64> = ...`)
+        // 2. Otherwise use the initializer's type
+        // 3. Fall back to Unknown
+        let resolved_type = explicit_type
+            .or_else(|| initializer.as_ref().map(|e| e.resolved_type.clone()))
             .unwrap_or(ResolvedType::Unknown);
 
         // Update the variable's type in the symbol table with the resolved type
-        // This is important for type inference (e.g., HashSet::new() followed by .insert())
+        // Only update if the current type is Unknown (don't overwrite explicit annotations)
         if let ResolvedPattern::Identifier { id, .. } = &pattern {
             if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(*id) {
-                *ty = resolved_type.clone();
+                // Only update if current type is Unknown or the new type is more specific
+                if matches!(ty, ResolvedType::Unknown) {
+                    *ty = resolved_type.clone();
+                }
             }
         }
 

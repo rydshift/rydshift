@@ -19,21 +19,41 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         expr: &syn::ExprTuple,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        // 1. & 2. Analyze each element expression.
+        self.analyze_expr_tuple_with_expected(expr, None)
+    }
+
+    /// Analyzes a tuple literal with optional expected type hint.
+    /// This enables bidirectional type inference for tuple elements.
+    pub(super) fn analyze_expr_tuple_with_expected(
+        &mut self,
+        expr: &syn::ExprTuple,
+        expected: Option<&ResolvedType<'id>>,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        // Extract expected element types from the tuple type if available
+        let expected_element_types: Option<&[ResolvedType<'id>]> = match expected {
+            Some(ResolvedType::Tuple(elems)) => Some(elems.as_slice()),
+            _ => None,
+        };
+
+        // Analyze each element with its expected type if available
         let elements: Vec<ResolvedExpression<'id>> = expr
             .elems
             .iter()
-            .map(|elem_expr| self.analyze_expr(elem_expr))
+            .enumerate()
+            .map(|(i, elem_expr)| {
+                let expected_elem = expected_element_types.and_then(|e| e.get(i));
+                self.analyze_expr_with_expected(elem_expr, expected_elem)
+            })
             .collect();
 
-        // 3. Collect the resolved types of the elements.
+        // Collect the resolved types of the elements.
         let element_types: Vec<ResolvedType<'id>> =
             elements.iter().map(|e| e.resolved_type.clone()).collect();
 
-        // 4. The resolved type of the expression is a tuple of the element types.
+        // The resolved type of the expression is a tuple of the element types.
         let resolved_type = ResolvedType::Tuple(element_types);
 
-        // 5. Construct the final IR node.
+        // Construct the final IR node.
         let kind = ResolvedExpressionKind::TupleLiteral(elements);
 
         (kind, resolved_type)

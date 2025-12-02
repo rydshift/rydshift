@@ -6,6 +6,7 @@
 
 mod resolution;
 
+use super::super::helpers::GenericReturnMethod;
 use crate::semantic::{
     GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind,
     ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
@@ -25,6 +26,22 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         expr: &syn::ExprMethodCall,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        self.analyze_expr_method_call_with_expected(expr, None)
+    }
+
+    /// Analyzes a method call expression with an optional expected type hint.
+    /// This enables bidirectional type inference for methods with generic return types
+    /// like `.into()`, `.collect()`, `.parse()`, etc.
+    ///
+    /// Type resolution priority:
+    /// 1. Turbofish explicit type (highest priority)
+    /// 2. Expected type from context (for generic return methods)
+    /// 3. Bottom-up inference from receiver (fallback)
+    pub fn analyze_expr_method_call_with_expected(
+        &mut self,
+        expr: &syn::ExprMethodCall,
+        expected: Option<&ResolvedType<'id>>,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
         let receiver = Box::new(self.analyze_expr(&expr.receiver));
         let method_name = expr.method.to_string();
         let args: Vec<ResolvedExpression<'id>> =
@@ -33,8 +50,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Try to infer collection type parameters from method calls
         self.try_infer_collection_type(&receiver, &method_name, &args);
 
-        // Resolve type arguments if present
-        let type_args = if let Some(turbofish) = &expr.turbofish {
+        // Resolve type arguments if present (turbofish has highest priority)
+        let type_args: Vec<ResolvedType<'id>> = if let Some(turbofish) = &expr.turbofish {
             turbofish
                 .args
                 .iter()
@@ -47,8 +64,57 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             Vec::new()
         };
 
-        // Try to determine return type from receiver type and method name
-        let return_type = self.resolve_method_return_type(&receiver.resolved_type, &method_name);
+        // Determine return type with priority:
+        // 1. Turbofish (explicit type annotation)
+        // 2. Expected type (for generic return methods)
+        // 3. Bottom-up inference
+        let return_type = if !type_args.is_empty() {
+            // Turbofish has highest priority
+            if method_name == "collect" {
+                type_args[0].clone()
+            } else {
+                type_args[0].clone()
+            }
+        } else if let Some(expected_ty) = expected {
+            // Check if this method has a generic return type that should use expected
+            if let Some(generic_method) = GenericReturnMethod::from_str(&method_name) {
+                if generic_method.uses_expected_directly() {
+                    // Methods like .into(), .collect(), .parse() use expected type directly
+                    expected_ty.clone()
+                } else {
+                    // Methods like .unwrap_or_default() need special handling
+                    match generic_method {
+                        GenericReturnMethod::UnwrapOrDefault => {
+                            // For Option<T>.unwrap_or_default(), return the inner type
+                            if let ResolvedType::Generic(g) = &receiver.resolved_type {
+                                if g.base.name == "Option" || g.base.name == "Result" {
+                                    if let Some(GenericParam::Type(inner)) = g.params.first() {
+                                        inner.clone()
+                                    } else {
+                                        expected_ty.clone()
+                                    }
+                                } else {
+                                    expected_ty.clone()
+                                }
+                            } else {
+                                expected_ty.clone()
+                            }
+                        }
+                        GenericReturnMethod::Cloned | GenericReturnMethod::Copied => {
+                            // These preserve the iterator but dereference element type
+                            receiver.resolved_type.clone()
+                        }
+                        _ => expected_ty.clone(),
+                    }
+                }
+            } else {
+                // Not a generic return method, use bottom-up inference
+                self.resolve_method_return_type(&receiver.resolved_type, &method_name)
+            }
+        } else {
+            // No expected type, use bottom-up inference
+            self.resolve_method_return_type(&receiver.resolved_type, &method_name)
+        };
 
         (
             ResolvedExpressionKind::MethodCall {
