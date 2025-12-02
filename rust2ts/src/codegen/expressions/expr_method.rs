@@ -851,8 +851,42 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     return_type: None,
                     ctxt: SyntaxContext::empty(),
                 });
+
+                // Map and Set don't have .map() - need to convert to array first
+                let is_map_or_set = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Generic(g) if matches!(
+                        g.base.name.as_str(),
+                        "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
+                    )
+                );
+
+                let iterable_expr = if is_map_or_set {
+                    // Wrap in Array.from(receiver) for Map/Set
+                    Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(Ident::new(
+                                "Array".into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ))),
+                            prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
+                        }))),
+                        args: vec![ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(receiver_expr),
+                        }],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    })
+                } else {
+                    receiver_expr
+                };
+
                 self.member_call(
-                    receiver_expr,
+                    iterable_expr,
                     JsMethod::Map.as_str(),
                     vec![ExprOrSpread {
                         spread: None,
@@ -914,11 +948,22 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 )
             }
 
-            CustomMethod::Len => Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(receiver_expr),
-                prop: MemberProp::Ident(IdentName::new(JsProperty::Length.as_str().into(), DUMMY_SP)),
-            }),
+            CustomMethod::Len => {
+                // Map and Set use .size, arrays use .length
+                let is_map_or_set = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Generic(g) if matches!(
+                        g.base.name.as_str(),
+                        "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
+                    )
+                );
+                let prop_name = if is_map_or_set { "size" } else { JsProperty::Length.as_str() };
+                Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(receiver_expr),
+                    prop: MemberProp::Ident(IdentName::new(prop_name.into(), DUMMY_SP)),
+                })
+            }
 
             CustomMethod::IsSome => Expr::Bin(BinExpr {
                 span: DUMMY_SP,
