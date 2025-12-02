@@ -3,8 +3,8 @@
 //! This module contains the implementation for analyzing `syn::Expr::If` variants.
 
 use crate::semantic::{
-    PrimitiveType, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
-    ResolvedStatement, ResolvedType, SemanticAnalyzer,
+    EnumVariantPattern, PrimitiveType, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind,
+    ResolvedLiteral, ResolvedPattern, ResolvedStatement, ResolvedType, SemanticAnalyzer,
 };
 use syn;
 
@@ -31,18 +31,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // Analyze the pattern to extract bindings
             let pattern = self.analyze_pattern(&let_expr.pat);
 
-            // Generate the condition: scrutinee !== undefined
-            let condition = ResolvedExpression {
-                kind: ResolvedExpressionKind::BinaryOp {
-                    op: crate::semantic::ResolvedBinaryOp::Ne,
-                    left: Box::new(scrutinee.clone()),
-                    right: Box::new(ResolvedExpression {
-                        kind: ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
-                        resolved_type: ResolvedType::Unit,
-                    }),
-                },
-                resolved_type: ResolvedType::Primitive(PrimitiveType::Bool),
-            };
+            // Generate the condition based on the pattern type
+            let condition = self.generate_if_let_condition(&scrutinee, &pattern);
 
             // Store the binding info (scrutinee and pattern) for injecting into then_block
             (condition, Some((scrutinee, pattern)))
@@ -172,5 +162,194 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Return the `then` type as a fallback to allow analysis to continue.
         then_type.clone()
+    }
+
+    /// Generates the appropriate condition expression for an if-let pattern.
+    /// This handles different pattern types:
+    /// - Option::Some(x) -> scrutinee !== null
+    /// - Option::None -> scrutinee === null
+    /// - Result::Ok(x) -> scrutinee.ok === true
+    /// - Result::Err(e) -> scrutinee.ok === false
+    /// - Enum::Variant -> scrutinee.tag === "Variant" (or scrutinee === "Variant" for simple enums)
+    /// - Other patterns -> scrutinee !== null (fallback for Option-like unwrapping)
+    fn generate_if_let_condition(
+        &self,
+        scrutinee: &ResolvedExpression<'id>,
+        pattern: &ResolvedPattern<'id>,
+    ) -> ResolvedExpression<'id> {
+        match pattern {
+            // Handle Option::Some(x) -> scrutinee !== null
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } if enum_name == "Option" && variant_name == "Some" => {
+                self.make_null_check(scrutinee, false) // !== null
+            }
+
+            // Handle Option::None -> scrutinee === null
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } if enum_name == "Option" && variant_name == "None" => {
+                self.make_null_check(scrutinee, true) // === null
+            }
+
+            // Handle Result::Ok(x) -> scrutinee.ok === true
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } if enum_name == "Result" && variant_name == "Ok" => {
+                self.make_result_check(scrutinee, true) // .ok === true
+            }
+
+            // Handle Result::Err(e) -> scrutinee.ok === false
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } if enum_name == "Result" && variant_name == "Err" => {
+                self.make_result_check(scrutinee, false) // .ok === false
+            }
+
+            // Handle other enum variants -> scrutinee.tag === "VariantName"
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } => {
+                // For user-defined enums, check if it's a simple enum (all unit variants)
+                // Simple enums: scrutinee === "VariantName"
+                // Complex enums: scrutinee.tag === "VariantName"
+                let is_simple = self.is_simple_enum(enum_name);
+                self.make_enum_tag_check(scrutinee, variant_name, is_simple)
+            }
+
+            // Handle struct patterns - for Option<Struct>, we check !== null
+            ResolvedPattern::Struct { .. } => {
+                // When destructuring a struct from Option<Struct>, check !== null
+                self.make_null_check(scrutinee, false)
+            }
+
+            // Handle tuple patterns - for Option<(T, U)>, check !== null
+            ResolvedPattern::Tuple(_) => {
+                self.make_null_check(scrutinee, false)
+            }
+
+            // Handle identifier patterns - for Option<T>, check !== null
+            ResolvedPattern::Identifier { .. } => {
+                self.make_null_check(scrutinee, false)
+            }
+
+            // Default fallback: !== null (most common case for if-let with Option)
+            _ => self.make_null_check(scrutinee, false),
+        }
+    }
+
+    /// Creates a null check expression: scrutinee !== null or scrutinee === null
+    fn make_null_check(
+        &self,
+        scrutinee: &ResolvedExpression<'id>,
+        is_eq: bool,
+    ) -> ResolvedExpression<'id> {
+        let op = if is_eq {
+            crate::semantic::ResolvedBinaryOp::Eq
+        } else {
+            crate::semantic::ResolvedBinaryOp::Ne
+        };
+
+        ResolvedExpression {
+            kind: ResolvedExpressionKind::BinaryOp {
+                op,
+                left: Box::new(scrutinee.clone()),
+                right: Box::new(ResolvedExpression {
+                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::Null),
+                    resolved_type: ResolvedType::Unit,
+                }),
+            },
+            resolved_type: ResolvedType::Primitive(PrimitiveType::Bool),
+        }
+    }
+
+    /// Creates a Result check expression: scrutinee.ok === true or scrutinee.ok === false
+    fn make_result_check(
+        &self,
+        scrutinee: &ResolvedExpression<'id>,
+        is_ok: bool,
+    ) -> ResolvedExpression<'id> {
+        // scrutinee.ok
+        let field_access = ResolvedExpression {
+            kind: ResolvedExpressionKind::FieldAccess {
+                base: Box::new(scrutinee.clone()),
+                field: "ok".to_string(),
+            },
+            resolved_type: ResolvedType::Primitive(PrimitiveType::Bool),
+        };
+
+        // scrutinee.ok === true/false
+        ResolvedExpression {
+            kind: ResolvedExpressionKind::BinaryOp {
+                op: crate::semantic::ResolvedBinaryOp::Eq,
+                left: Box::new(field_access),
+                right: Box::new(ResolvedExpression {
+                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::Bool(is_ok)),
+                    resolved_type: ResolvedType::Primitive(PrimitiveType::Bool),
+                }),
+            },
+            resolved_type: ResolvedType::Primitive(PrimitiveType::Bool),
+        }
+    }
+
+    /// Creates an enum tag check: scrutinee.tag === "VariantName" or scrutinee === "VariantName"
+    fn make_enum_tag_check(
+        &self,
+        scrutinee: &ResolvedExpression<'id>,
+        variant_name: &str,
+        is_simple_enum: bool,
+    ) -> ResolvedExpression<'id> {
+        let left = if is_simple_enum {
+            // Simple enum: scrutinee === "VariantName"
+            scrutinee.clone()
+        } else {
+            // Complex enum: scrutinee.tag === "VariantName"
+            ResolvedExpression {
+                kind: ResolvedExpressionKind::FieldAccess {
+                    base: Box::new(scrutinee.clone()),
+                    field: "tag".to_string(),
+                },
+                resolved_type: ResolvedType::Primitive(PrimitiveType::String),
+            }
+        };
+
+        ResolvedExpression {
+            kind: ResolvedExpressionKind::BinaryOp {
+                op: crate::semantic::ResolvedBinaryOp::Eq,
+                left: Box::new(left),
+                right: Box::new(ResolvedExpression {
+                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::String(
+                        variant_name.to_string(),
+                    )),
+                    resolved_type: ResolvedType::Primitive(PrimitiveType::String),
+                }),
+            },
+            resolved_type: ResolvedType::Primitive(PrimitiveType::Bool),
+        }
+    }
+
+    /// Check if an enum is "simple" (all unit variants)
+    fn is_simple_enum(&self, enum_name: &str) -> bool {
+        use crate::semantic::{EnumVariant, SymbolInfo};
+
+        for (_, info) in self.module.symbol_table.iter() {
+            if let SymbolInfo::Enum { name, variants, .. } = info {
+                if name == enum_name {
+                    return variants.values().all(|v| matches!(v, EnumVariant::Unit));
+                }
+            }
+        }
+        // If we can't find the enum, assume it's complex to be safe
+        false
     }
 }

@@ -161,6 +161,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             );
                         }
             }
+
+            // Handle stdlib constants like SystemTime::UNIX_EPOCH
+            if let Some((kind, ty)) = self.try_std_constant(&type_name, &method_name) {
+                return (kind, ty);
+            }
         }
 
         // Fallback: couldn't resolve the path
@@ -200,6 +205,43 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             _ => (ResolvedLiteral::Unit, ResolvedType::Unit),
         };
         (ResolvedExpressionKind::Literal(resolved_lit), resolved_type)
+    }
+
+    /// Try to handle stdlib constants like SystemTime::UNIX_EPOCH, std::f64::consts::PI, etc.
+    fn try_std_constant(
+        &self,
+        type_name: &str,
+        const_name: &str,
+    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+        match (type_name, const_name) {
+            // SystemTime::UNIX_EPOCH
+            ("SystemTime", "UNIX_EPOCH") => Some((
+                ResolvedExpressionKind::StdTypeConstructor {
+                    type_name: "SystemTime".to_string(),
+                    method_name: "UNIX_EPOCH".to_string(),
+                    args: vec![],
+                },
+                ResolvedType::Unknown,
+            )),
+            // f64::consts or similar - these are typically accessed through std::f64::consts::PI
+            // But for now, we'll just handle common math constants
+            ("f64" | "f32", "PI" | "E" | "TAU" | "SQRT_2" | "LN_2" | "LN_10") => {
+                let value = match const_name {
+                    "PI" => "Math.PI",
+                    "E" => "Math.E",
+                    "TAU" => "(2 * Math.PI)",
+                    "SQRT_2" => "Math.SQRT2",
+                    "LN_2" => "Math.LN2",
+                    "LN_10" => "Math.LN10",
+                    _ => return None,
+                };
+                Some((
+                    ResolvedExpressionKind::Literal(ResolvedLiteral::String(value.to_string())),
+                    ResolvedType::Primitive(PrimitiveType::Number),
+                ))
+            }
+            _ => None,
+        }
     }
 
     pub(super) fn analyze_expr_block(

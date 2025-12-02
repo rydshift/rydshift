@@ -17,6 +17,7 @@ pub enum ResolvedLiteral {
     BigInt(String), // Stored as string for the same reason
     Bool(bool),
     Unit,
+    Null, // JavaScript null literal (for Option::None representation)
 }
 
 /// Represents a binary operator.

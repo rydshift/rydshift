@@ -139,6 +139,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     ResolvedType::Primitive(PrimitiveType::Bool)
                 }
                 crate::semantic::ResolvedLiteral::Unit => ResolvedType::Unit,
+                crate::semantic::ResolvedLiteral::Null => ResolvedType::Unit,
             },
             ResolvedPattern::Wildcard => ResolvedType::Unknown,
             ResolvedPattern::At { subpattern, .. } => self.get_pattern_type(subpattern),

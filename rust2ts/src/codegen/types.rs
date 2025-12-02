@@ -206,6 +206,36 @@ impl TypeCompiler {
                 }
                 self.compile_any()
             }
+            // PhantomData<T> -> void (zero-sized type marker, doesn't exist at runtime)
+            "PhantomData" => TsType::TsKeywordType(TsKeywordType {
+                span: DUMMY_SP,
+                kind: TsKeywordTypeKind::TsVoidKeyword,
+            }),
+            // Formatter (from fmt::Formatter) -> any (used in Display trait, just pass through)
+            "Formatter" => self.compile_any(),
+            // Instant -> number (timestamp)
+            "Instant" => TsType::TsKeywordType(TsKeywordType {
+                span: DUMMY_SP,
+                kind: TsKeywordTypeKind::TsNumberKeyword,
+            }),
+            // SystemTime -> Date
+            "SystemTime" => {
+                let type_name = swc_ecma_ast::Ident::new(
+                    "Date".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                );
+                TsType::TsTypeRef(TsTypeRef {
+                    span: DUMMY_SP,
+                    type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
+                    type_params: None,
+                })
+            }
+            // Duration -> number (milliseconds)
+            "Duration" => TsType::TsKeywordType(TsKeywordType {
+                span: DUMMY_SP,
+                kind: TsKeywordTypeKind::TsNumberKeyword,
+            }),
             // Default: keep as generic type reference
             _ => {
                 let base_type_name = swc_ecma_ast::Ident::new(

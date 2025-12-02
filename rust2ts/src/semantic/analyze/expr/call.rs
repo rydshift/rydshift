@@ -379,11 +379,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 | "Cell"
                 | "Mutex"
                 | "RwLock"
+                | "Instant"
+                | "SystemTime"
+                | "Duration"
+                | "PhantomData"
         );
 
         let is_constructor = matches!(
             method_name,
-            "new" | "from" | "with_capacity" | "default" | "from_iter"
+            "new" | "from" | "with_capacity" | "default" | "from_iter" | "now" | "UNIX_EPOCH"
         );
 
         if is_std_type && is_constructor {
