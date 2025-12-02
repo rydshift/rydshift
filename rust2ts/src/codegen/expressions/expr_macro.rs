@@ -134,10 +134,12 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     }
 
                     let condition = self.compile_expr(first);
-                    let msg = if let Some(fmt) = format_string {
-                        // format string is the second argument
-                        self.compile_format_string(fmt, &args[1..])
+                    // Check if there's a second argument (the message)
+                    let msg = if let Some(msg_arg) = args.get(1) {
+                        // Use the second argument as the message
+                        self.compile_expr(msg_arg)
                     } else {
+                        // Default message
                         Expr::Lit(Lit::Str(Str {
                             span: DUMMY_SP,
                             value: "assertion failed".into(),

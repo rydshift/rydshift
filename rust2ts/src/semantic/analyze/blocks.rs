@@ -124,6 +124,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let tokens_str = tokens_str.trim();
 
         // For format-like macros, the first argument is a format string
+        // Note: assert is NOT a format macro - its first arg is a condition expression
         let is_format_macro = matches!(
             macro_name,
             "format"
@@ -132,7 +133,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 | "print"
                 | "eprint"
                 | "panic"
-                | "assert"
                 | "write"
                 | "writeln"
         );
@@ -184,11 +184,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn split_macro_args_for_stmt(&self, s: &str) -> Vec<String> {
         let mut parts = Vec::new();
         let mut current = String::new();
-        let mut depth = 0;
+        let mut depth: usize = 0;
+        let mut angle_depth: usize = 0; // Track angle brackets separately
         let mut in_string = false;
         let mut escape_next = false;
+        let mut chars = s.chars().peekable();
 
-        for c in s.chars() {
+        while let Some(c) = chars.next() {
             if escape_next {
                 current.push(c);
                 escape_next = false;
@@ -204,15 +206,31 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     in_string = !in_string;
                     current.push(c);
                 }
-                '(' | '[' | '{' | '<' if !in_string => {
+                '(' | '[' | '{' if !in_string => {
                     depth += 1;
                     current.push(c);
                 }
-                ')' | ']' | '}' | '>' if !in_string => {
-                    depth -= 1;
+                ')' | ']' | '}' if !in_string => {
+                    depth = depth.saturating_sub(1);
                     current.push(c);
                 }
-                ',' if depth == 0 && !in_string => {
+                // Only treat < as opening bracket if followed by an identifier (generic type)
+                '<' if !in_string => {
+                    // Check if this looks like a generic type (preceded by identifier or ::)
+                    let trimmed = current.trim_end();
+                    let is_generic = trimmed.ends_with(|c: char| c.is_alphanumeric() || c == '_' || c == ':');
+                    if is_generic {
+                        angle_depth += 1;
+                    }
+                    current.push(c);
+                }
+                '>' if !in_string => {
+                    if angle_depth > 0 {
+                        angle_depth -= 1;
+                    }
+                    current.push(c);
+                }
+                ',' if depth == 0 && angle_depth == 0 && !in_string => {
                     parts.push(current.trim().to_string());
                     current = String::new();
                 }

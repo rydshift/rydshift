@@ -1,6 +1,6 @@
 use crate::semantic::{
-    PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedType,
-    SemanticAnalyzer,
+    JsGlobalConstant, PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
+    ResolvedType, SemanticAnalyzer,
 };
 
 /// Smart pointer types that can be dereferenced
@@ -208,11 +208,18 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // f64::consts or similar - these are typically accessed through std::f64::consts::PI
         if matches!(type_name, "f64" | "f32") {
-            if let Some(constant) = MathConstant::from_str(const_name) {
+            let js_const = match const_name {
+                "PI" => Some(JsGlobalConstant::MathPi),
+                "E" => Some(JsGlobalConstant::MathE),
+                "TAU" => Some(JsGlobalConstant::MathTau),
+                "SQRT_2" => Some(JsGlobalConstant::MathSqrt2),
+                "LN_2" => Some(JsGlobalConstant::MathLn2),
+                "LN_10" => Some(JsGlobalConstant::MathLn10),
+                _ => None,
+            };
+            if let Some(constant) = js_const {
                 return Some((
-                    ResolvedExpressionKind::Literal(ResolvedLiteral::String(
-                        constant.to_js().to_string(),
-                    )),
+                    ResolvedExpressionKind::JsGlobalConstant(constant),
                     ResolvedType::Primitive(PrimitiveType::Number),
                 ));
             }

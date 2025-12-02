@@ -40,6 +40,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Parse arguments from the token stream
         let (format_string, args) = self.parse_macro_args(&tokens_str, &macro_name);
 
+
         // Determine return type based on macro
         let return_type = match macro_name.as_str() {
             "format" => ResolvedType::Primitive(PrimitiveType::String),
@@ -81,17 +82,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let tokens_str = tokens_str.trim();
 
         // For format-like macros, the first argument is a format string
+        // Note: assert! is NOT a format macro - its first arg is a condition expression
         let is_format_macro = matches!(
             macro_name,
-            "format"
-                | "println"
-                | "eprintln"
-                | "print"
-                | "eprint"
-                | "panic"
-                | "assert"
-                | "write"
-                | "writeln"
+            "format" | "println" | "eprintln" | "print" | "eprint" | "panic" | "write" | "writeln"
         );
 
         if tokens_str.is_empty() {
@@ -142,7 +136,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn split_macro_args(&self, s: &str) -> Vec<String> {
         let mut parts = Vec::new();
         let mut current = String::new();
-        let mut depth = 0;
+        let mut depth: usize = 0;
+        let mut angle_depth: usize = 0; // Track angle brackets separately
         let mut in_string = false;
         let mut escape_next = false;
         let mut chars = s.chars().peekable();
@@ -163,15 +158,31 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     in_string = !in_string;
                     current.push(c);
                 }
-                '(' | '[' | '{' | '<' if !in_string => {
+                '(' | '[' | '{' if !in_string => {
                     depth += 1;
                     current.push(c);
                 }
-                ')' | ']' | '}' | '>' if !in_string => {
-                    depth -= 1;
+                ')' | ']' | '}' if !in_string => {
+                    depth = depth.saturating_sub(1);
                     current.push(c);
                 }
-                ',' if depth == 0 && !in_string => {
+                // Only treat < as opening bracket if preceded by identifier (generic type)
+                '<' if !in_string => {
+                    let trimmed = current.trim_end();
+                    let is_generic =
+                        trimmed.ends_with(|c: char| c.is_alphanumeric() || c == '_' || c == ':');
+                    if is_generic {
+                        angle_depth += 1;
+                    }
+                    current.push(c);
+                }
+                '>' if !in_string => {
+                    if angle_depth > 0 {
+                        angle_depth -= 1;
+                    }
+                    current.push(c);
+                }
+                ',' if depth == 0 && angle_depth == 0 && !in_string => {
                     parts.push(current.trim().to_string());
                     current = String::new();
                 }

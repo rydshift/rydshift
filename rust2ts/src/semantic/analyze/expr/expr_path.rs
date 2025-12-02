@@ -132,6 +132,22 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
 
+        // Handle longer stdlib paths like std::f64::consts::PI
+        if path.segments.len() >= 3 {
+            let last_segment = path.segments.last().unwrap().ident.to_string();
+            let second_last = path.segments.get(path.segments.len() - 2).map(|s| s.ident.to_string());
+            let third_last = path.segments.get(path.segments.len() - 3).map(|s| s.ident.to_string());
+
+            // Check for std::f64::consts::PI pattern
+            if matches!(third_last.as_deref(), Some("f64" | "f32"))
+                && matches!(second_last.as_deref(), Some("consts"))
+            {
+                if let Some((kind, ty)) = self.try_std_constant("f64", &last_segment) {
+                    return (kind, ty);
+                }
+            }
+        }
+
         // Fallback: couldn't resolve the path
         (
             ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),

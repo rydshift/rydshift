@@ -20,14 +20,15 @@ mod expr_while;
 mod helpers;
 
 use crate::semantic::{
-    EnumVariant, EnumVariantKind, ResolvedExpression, ResolvedExpressionKind, SymbolId, SymbolInfo,
+    EnumVariant, EnumVariantKind, JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind,
+    SymbolId, SymbolInfo,
 };
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName,
-    Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, PropOrSpread, Stmt, Str,
-    TsConstAssertion, UnaryExpr, UnaryOp,
+    ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ExprOrSpread,
+    Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, PropOrSpread,
+    Stmt, Str, TsConstAssertion, UnaryExpr, UnaryOp,
 };
 
 pub(super) use super::Codegen;
@@ -42,11 +43,19 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedExpressionKind::Variable(id) => {
                 if let Some(info) = self.module.symbol_table.get(*id) {
                     match info {
-                        SymbolInfo::Variable { name, .. } => Expr::Ident(Ident::new(
-                            name.to_case(Case::Camel).into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        )),
+                        SymbolInfo::Variable { name, .. } => {
+                            // Preserve SCREAMING_SNAKE_CASE for constants
+                            let ts_name = if name.chars().all(|c| c.is_uppercase() || c == '_' || c.is_numeric()) {
+                                name.clone()
+                            } else {
+                                name.to_case(Case::Camel)
+                            };
+                            Expr::Ident(Ident::new(
+                                ts_name.into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ))
+                        }
                         SymbolInfo::Function { name, .. } => Expr::Ident(Ident::new(
                             name.to_case(Case::Camel).into(),
                             DUMMY_SP,
@@ -175,7 +184,45 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 args,
             } => self.compile_prelude_enum_variant(enum_name, variant_name, args),
             ResolvedExpressionKind::Try(expr) => self.compile_try_expr(expr),
+            ResolvedExpressionKind::JsGlobalConstant(constant) => {
+                self.compile_js_global_constant(*constant)
+            }
         }
+    }
+
+    fn compile_js_global_constant(&self, constant: JsGlobalConstant) -> Expr {
+        match constant {
+            JsGlobalConstant::MathPi => self.math_property("PI"),
+            JsGlobalConstant::MathE => self.math_property("E"),
+            JsGlobalConstant::MathTau => {
+                // TAU = 2 * PI
+                Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::Mul,
+                    left: Box::new(Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: 2.0,
+                        raw: None,
+                    }))),
+                    right: Box::new(self.math_property("PI")),
+                })
+            }
+            JsGlobalConstant::MathSqrt2 => self.math_property("SQRT2"),
+            JsGlobalConstant::MathLn2 => self.math_property("LN2"),
+            JsGlobalConstant::MathLn10 => self.math_property("LN10"),
+        }
+    }
+
+    fn math_property(&self, prop: &str) -> Expr {
+        Expr::Member(MemberExpr {
+            span: DUMMY_SP,
+            obj: Box::new(Expr::Ident(Ident::new(
+                "Math".into(),
+                DUMMY_SP,
+                SyntaxContext::empty(),
+            ))),
+            prop: MemberProp::Ident(IdentName::new(prop.into(), DUMMY_SP)),
+        })
     }
 
     fn convert_to_bigint(&self, expr: Expr) -> Expr {
@@ -399,7 +446,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
             test: Box::new(Expr::Unary(UnaryExpr {
                 span: DUMMY_SP,
                 op: UnaryOp::Bang,
-                arg: Box::new(condition),
+                // Wrap condition in parentheses to ensure correct precedence: !(cond) not !cond
+                arg: Box::new(Expr::Paren(ParenExpr {
+                    span: DUMMY_SP,
+                    expr: Box::new(condition),
+                })),
             })),
             cons: Box::new(throw_stmt),
             alt: None,
