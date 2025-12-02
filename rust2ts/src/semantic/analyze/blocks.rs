@@ -77,6 +77,33 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         std::mem::swap(&mut self.current_scope, &mut block_scope);
 
+        // Backpropagate return type to tail expression variable
+        // If the tail expression is a simple variable reference with Unknown type params,
+        // and we have an expected return type from the function context, update the variable's type.
+        if let Some(tail) = &tail_expression {
+            if let ResolvedExpressionKind::Variable(var_id) = &tail.kind {
+                if let Some(expected_return_type) = self.function_return_type_stack.last().cloned() {
+                    // Check if update is needed first (immutable borrow)
+                    let should_update = if let Some(SymbolInfo::Variable { ty, .. }) =
+                        self.module.symbol_table.get(*var_id)
+                    {
+                        self.should_update_type(ty, &expected_return_type)
+                    } else {
+                        false
+                    };
+
+                    // Then update if needed (mutable borrow)
+                    if should_update {
+                        if let Some(SymbolInfo::Variable { ty, .. }) =
+                            self.module.symbol_table.get_mut(*var_id)
+                        {
+                            *ty = expected_return_type;
+                        }
+                    }
+                }
+            }
+        }
+
         ResolvedBlock {
             statements,
             tail_expression,

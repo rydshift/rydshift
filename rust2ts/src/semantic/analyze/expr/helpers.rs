@@ -1,6 +1,6 @@
 use crate::semantic::{
-    JsGlobalConstant, PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
-    ResolvedType, SemanticAnalyzer,
+    GenericParam, JsGlobalConstant, PrimitiveType, ResolvedExpression, ResolvedExpressionKind,
+    ResolvedLiteral, ResolvedType, SemanticAnalyzer,
 };
 
 /// Smart pointer types that can be dereferenced
@@ -375,6 +375,33 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // Update the expression's type to the target tuple type
                 expr.resolved_type = target.clone();
             }
+        }
+    }
+
+    /// Determines if a type should be updated based on an expected type.
+    /// Returns true if the current type has Unknown parameters that the expected type could resolve.
+    pub(crate) fn should_update_type(
+        &self,
+        current: &ResolvedType<'id>,
+        expected: &ResolvedType<'id>,
+    ) -> bool {
+        match (current, expected) {
+            // Direct Unknown should be updated
+            (ResolvedType::Unknown, _) => true,
+
+            // Generic types with Unknown params should be updated if expected has same base type
+            (ResolvedType::Generic(curr_g), ResolvedType::Generic(exp_g)) => {
+                // Same base type, check if any current params are Unknown
+                if curr_g.base.name == exp_g.base.name {
+                    curr_g
+                        .params
+                        .iter()
+                        .any(|p| matches!(p, GenericParam::Type(ResolvedType::Unknown)))
+                } else {
+                    false
+                }
+            }
+            _ => false,
         }
     }
 }

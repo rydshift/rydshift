@@ -8,7 +8,7 @@ mod resolution;
 
 use super::super::helpers::GenericReturnMethod;
 use crate::semantic::{
-    GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind,
+    FunctionType, GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind,
     ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
 };
 use syn;
@@ -127,7 +127,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         )
     }
 
-    /// Try to infer collection type parameters from method calls like .insert(), .add()
+    /// Try to infer collection type parameters from method calls like .insert(), .add(), .entry()
     /// This updates the variable's type in the symbol table if we can infer the types.
     fn try_infer_collection_type(
         &mut self,
@@ -135,6 +135,18 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         method_name: &str,
         args: &[ResolvedExpression<'id>],
     ) {
+        // Handle .entry() method for HashMap/BTreeMap - infers K from key argument
+        if method_name == "entry" && args.len() == 1 {
+            self.try_infer_map_key_from_entry(receiver, &args[0]);
+            return;
+        }
+
+        // Handle .or_insert() method for Entry - infers V from value argument
+        if matches!(method_name, "or_insert" | "or_insert_with" | "or_default") {
+            self.try_infer_map_value_from_or_insert(receiver, args, method_name);
+            return;
+        }
+
         // Only handle insert/add methods
         if !matches!(method_name, "insert" | "add" | "push" | "push_back" | "push_front") {
             return;
@@ -227,6 +239,182 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     *ty = new_type;
                 }
             }
+        }
+    }
+
+    /// Infer map key type from .entry(key) call
+    /// Example: map.entry("hello") -> infers K = String
+    fn try_infer_map_key_from_entry(
+        &mut self,
+        receiver: &ResolvedExpression<'id>,
+        key_arg: &ResolvedExpression<'id>,
+    ) {
+        // Get the variable ID from the receiver
+        let var_id = match &receiver.kind {
+            ResolvedExpressionKind::Variable(id) => *id,
+            _ => return,
+        };
+
+        let key_type = key_arg.resolved_type.clone();
+
+        // Get current type and check if K needs inference
+        let (collection_name, current_params) =
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(var_id) {
+                if let ResolvedType::Generic(g) = ty {
+                    if matches!(g.base.name.as_str(), "HashMap" | "BTreeMap") {
+                        (g.base.name.clone(), g.params.clone())
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            };
+
+        // Check if K is Unknown
+        let k_is_unknown = current_params
+            .first()
+            .map(|p| matches!(p, GenericParam::Type(ResolvedType::Unknown)))
+            .unwrap_or(false);
+
+        if !k_is_unknown {
+            return;
+        }
+
+        // Build new params with inferred K, preserve V
+        let v_type = current_params
+            .get(1)
+            .cloned()
+            .unwrap_or(GenericParam::Type(ResolvedType::Unknown));
+
+        let new_type = ResolvedType::Generic(GenericType {
+            base: Box::new(NamedType {
+                name: collection_name,
+                id: SymbolId::stdlib_placeholder(),
+                token: self.module.id,
+            }),
+            params: vec![GenericParam::Type(key_type), v_type],
+        });
+
+        // Update the symbol table
+        if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(var_id) {
+            *ty = new_type;
+        }
+    }
+
+    /// Infer map value type from .or_insert(value) call
+    /// Example: map.entry(k).or_insert(0) -> infers V = usize
+    fn try_infer_map_value_from_or_insert(
+        &mut self,
+        receiver: &ResolvedExpression<'id>,
+        args: &[ResolvedExpression<'id>],
+        method_name: &str,
+    ) {
+        // The receiver should be the result of .entry(key)
+        // We need to trace back through the method chain to find the map variable
+        let (map_var_id, key_type) = match &receiver.kind {
+            ResolvedExpressionKind::MethodCall {
+                receiver: inner_recv,
+                method_name: inner_method,
+                args: entry_args,
+                ..
+            } if inner_method == "entry" => {
+                // Get the map variable ID
+                let map_id = match &inner_recv.kind {
+                    ResolvedExpressionKind::Variable(id) => *id,
+                    _ => return,
+                };
+                // Get the key type from entry args
+                let k_type = entry_args.first().map(|a| a.resolved_type.clone());
+                (map_id, k_type)
+            }
+            _ => return,
+        };
+
+        // Determine the value type from the argument
+        let value_type = match method_name {
+            "or_insert" if !args.is_empty() => args[0].resolved_type.clone(),
+            "or_insert_with" if !args.is_empty() => {
+                // For or_insert_with, the arg is a closure that returns the value type
+                match &args[0].resolved_type {
+                    ResolvedType::Function(fn_type) => (*fn_type.return_type).clone(),
+                    _ => return,
+                }
+            }
+            "or_default" => {
+                // Can't infer type from or_default without more context
+                return;
+            }
+            _ => return,
+        };
+
+        // Get current type and update
+        let (collection_name, current_params) =
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(map_var_id)
+            {
+                if let ResolvedType::Generic(g) = ty {
+                    if matches!(g.base.name.as_str(), "HashMap" | "BTreeMap") {
+                        (g.base.name.clone(), g.params.clone())
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            };
+
+        // Build new params - use key_type if available and K is Unknown, use value_type for V
+        let k_param = if let Some(kt) = key_type {
+            let k_is_unknown = current_params
+                .first()
+                .map(|p| matches!(p, GenericParam::Type(ResolvedType::Unknown)))
+                .unwrap_or(false);
+            if k_is_unknown {
+                GenericParam::Type(kt)
+            } else {
+                current_params
+                    .first()
+                    .cloned()
+                    .unwrap_or(GenericParam::Type(ResolvedType::Unknown))
+            }
+        } else {
+            current_params
+                .first()
+                .cloned()
+                .unwrap_or(GenericParam::Type(ResolvedType::Unknown))
+        };
+
+        let v_is_unknown = current_params
+            .get(1)
+            .map(|p| matches!(p, GenericParam::Type(ResolvedType::Unknown)))
+            .unwrap_or(true);
+
+        let v_param = if v_is_unknown {
+            GenericParam::Type(value_type)
+        } else {
+            current_params
+                .get(1)
+                .cloned()
+                .unwrap_or(GenericParam::Type(ResolvedType::Unknown))
+        };
+
+        let new_type = ResolvedType::Generic(GenericType {
+            base: Box::new(NamedType {
+                name: collection_name,
+                id: SymbolId::stdlib_placeholder(),
+                token: self.module.id,
+            }),
+            params: vec![k_param, v_param],
+        });
+
+        // Update the symbol table
+        if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(map_var_id)
+        {
+            *ty = new_type;
         }
     }
 }
