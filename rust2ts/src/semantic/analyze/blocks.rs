@@ -146,21 +146,66 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             .or_else(|| initializer.as_ref().map(|e| e.resolved_type.clone()))
             .unwrap_or(ResolvedType::Unknown);
 
-        // Update the variable's type in the symbol table with the resolved type
-        // Only update if the current type is Unknown (don't overwrite explicit annotations)
-        if let ResolvedPattern::Identifier { id, .. } = &pattern {
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(*id) {
-                // Only update if current type is Unknown or the new type is more specific
-                if matches!(ty, ResolvedType::Unknown) {
-                    *ty = resolved_type.clone();
-                }
-            }
-        }
+        // Update variable types in the symbol table with the resolved type
+        // This handles both simple identifiers and complex patterns like tuple destructuring
+        self.propagate_type_to_pattern(&pattern, &resolved_type);
 
         ResolvedStatement::Let {
             pattern,
             resolved_type,
             initializer,
+        }
+    }
+
+    /// Recursively propagate a resolved type to all variables within a pattern.
+    /// This handles tuple destructuring by matching element types to pattern elements.
+    fn propagate_type_to_pattern(
+        &mut self,
+        pattern: &ResolvedPattern<'id>,
+        resolved_type: &ResolvedType<'id>,
+    ) {
+        match (pattern, resolved_type) {
+            // Simple identifier - update the variable's type
+            (ResolvedPattern::Identifier { id, .. }, ty) => {
+                if let Some(SymbolInfo::Variable { ty: var_ty, .. }) =
+                    self.module.symbol_table.get_mut(*id)
+                {
+                    if matches!(var_ty, ResolvedType::Unknown) {
+                        *var_ty = ty.clone();
+                    }
+                }
+            }
+
+            // Tuple pattern with tuple type - propagate element types
+            (ResolvedPattern::Tuple(sub_patterns), ResolvedType::Tuple(element_types)) => {
+                for (sub_pattern, element_type) in sub_patterns.iter().zip(element_types.iter()) {
+                    self.propagate_type_to_pattern(sub_pattern, element_type);
+                }
+            }
+
+            // Tuple struct pattern - propagate element types
+            (ResolvedPattern::TupleStruct { patterns, .. }, ResolvedType::Tuple(element_types)) => {
+                for (sub_pattern, element_type) in patterns.iter().zip(element_types.iter()) {
+                    self.propagate_type_to_pattern(sub_pattern, element_type);
+                }
+            }
+
+            // At pattern (name @ subpattern) - propagate to both
+            (ResolvedPattern::At { id, subpattern, .. }, ty) => {
+                // Update the binding variable
+                if let Some(SymbolInfo::Variable { ty: var_ty, .. }) =
+                    self.module.symbol_table.get_mut(*id)
+                {
+                    if matches!(var_ty, ResolvedType::Unknown) {
+                        *var_ty = ty.clone();
+                    }
+                }
+                // Also propagate to subpattern
+                self.propagate_type_to_pattern(subpattern, ty);
+            }
+
+            // Other patterns (Wildcard, Literal, etc.) don't need type propagation
+            _ => {}
         }
     }
 
