@@ -102,6 +102,47 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
 
+        // Handle qualified associated types like `C::Item` where C is a generic parameter
+        if type_path.path.segments.len() == 2 {
+            let first_segment = &type_path.path.segments[0];
+            let second_segment = &type_path.path.segments[1];
+            let first_name = first_segment.ident.to_string();
+            let second_name = second_segment.ident.to_string();
+
+            // Check if the first segment is a generic parameter
+            if let Some(id) = self
+                .current_scope
+                .resolve(&first_name, &self.generic_context_stack)
+            {
+                if let Some(SymbolInfo::GenericParam { bounds, .. }) =
+                    self.module.symbol_table.get(id)
+                {
+                    // Check if any bound has the associated type we're looking for
+                    for bound in bounds {
+                        if let ResolvedType::Named(named) = bound {
+                            // Look up the trait to see if it has this associated type
+                            if let Some(trait_id) = self
+                                .current_scope
+                                .resolve(&named.name, &self.generic_context_stack)
+                            {
+                                if let Some(SymbolInfo::Trait {
+                                    associated_types, ..
+                                }) = self.module.symbol_table.get(trait_id)
+                                {
+                                    if associated_types.contains(&second_name) {
+                                        return ResolvedType::QualifiedAssociatedType {
+                                            generic_name: first_name,
+                                            assoc_type_name: second_name,
+                                        };
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // Get the last segment (the actual type name)
         let last_segment = type_path.path.segments.last().unwrap();
         let name = last_segment.ident.to_string();

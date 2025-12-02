@@ -158,7 +158,11 @@ pub enum SymbolInfo<'id> {
     },
     Trait {
         name: String,
-        methods: HashMap<String, SymbolId>,
+        generics: Vec<GenericParamDef<'id>>,
+        /// Associated types declared in the trait (e.g., `type Item;`)
+        associated_types: Vec<String>,
+        /// Method signatures (name -> signature)
+        method_signatures: HashMap<String, FunctionType<'id>>,
     },
     TypeAlias {
         name: String,

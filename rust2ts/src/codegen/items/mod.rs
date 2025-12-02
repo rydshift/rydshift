@@ -7,6 +7,7 @@ mod item_impl;
 mod item_module;
 mod item_static;
 mod item_struct;
+mod item_trait;
 mod item_type_alias;
 
 use crate::codegen::Codegen;
@@ -26,12 +27,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedItem::Module { id, items } => self.generate_module(*id, items),
             ResolvedItem::Static { id } => self.generate_static(*id),
             ResolvedItem::TypeAlias { id } => self.generate_type_alias(*id),
+            ResolvedItem::Trait { id } => self.generate_trait(*id),
             _ => None,
         }
     }
 
     /// Generates destructuring statements for function parameters with patterns
-    fn generate_destructuring_statements(
+    pub(crate) fn generate_destructuring_statements(
         &self,
         param_names: &[String],
         param_patterns: &[Option<ResolvedPattern<'id>>],

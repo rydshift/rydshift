@@ -99,4 +99,12 @@ pub enum ResolvedType<'id> {
     /// error handling, allowing the compiler to continue analysis even
     /// if it encounters an unknown type.
     Unknown,
+    /// A qualified associated type like `C::Item` where `C` is a generic parameter
+    /// bound to a trait with associated type `Item`. Compiles to `C["Item"]` in TypeScript.
+    QualifiedAssociatedType {
+        /// The generic parameter name (e.g., "C")
+        generic_name: String,
+        /// The associated type name (e.g., "Item")
+        assoc_type_name: String,
+    },
 }

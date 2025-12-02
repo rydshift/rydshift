@@ -268,6 +268,10 @@ impl std::fmt::Display for ResolvedType<'_> {
             ResolvedType::Unit => write!(f, "()"),
             ResolvedType::Never => write!(f, "!"),
             ResolvedType::Unknown => write!(f, "{{unknown}}"),
+            ResolvedType::QualifiedAssociatedType {
+                generic_name,
+                assoc_type_name,
+            } => write!(f, "{}::{}", generic_name, assoc_type_name),
         }
     }
 }

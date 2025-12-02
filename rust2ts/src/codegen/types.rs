@@ -9,12 +9,15 @@ use swc_ecma_ast::{
 pub struct TypeCompiler {
     /// Generic names that should be replaced with `number | bigint | string`
     arithmetic_generics: HashSet<String>,
+    /// Associated type names that should be compiled as `this["TypeName"]`
+    associated_types: HashSet<String>,
 }
 
 impl TypeCompiler {
     pub fn new() -> Self {
         Self {
             arithmetic_generics: HashSet::new(),
+            associated_types: HashSet::new(),
         }
     }
 
@@ -25,7 +28,18 @@ impl TypeCompiler {
             .filter(|g| Self::has_arithmetic_bounds(&g.bounds))
             .map(|g| g.name.clone())
             .collect();
-        Self { arithmetic_generics }
+        Self {
+            arithmetic_generics,
+            associated_types: HashSet::new(),
+        }
+    }
+
+    /// Create a TypeCompiler that compiles associated types as `this["TypeName"]`
+    pub fn with_associated_types(associated_types: &[String]) -> Self {
+        Self {
+            arithmetic_generics: HashSet::new(),
+            associated_types: associated_types.iter().cloned().collect(),
+        }
     }
 
     /// Check if bounds contain arithmetic traits (Add, Sub, Mul, Div, Rem)
@@ -90,7 +104,36 @@ impl TypeCompiler {
             }),
             ResolvedType::Function(func) => self.compile_function_type(func),
             ResolvedType::Unknown => self.compile_any(),
+            ResolvedType::QualifiedAssociatedType {
+                generic_name,
+                assoc_type_name,
+            } => self.compile_qualified_associated_type(generic_name, assoc_type_name),
         }
+    }
+
+    /// Compile a qualified associated type like `C::Item` to `C["Item"]`
+    fn compile_qualified_associated_type(&self, generic_name: &str, assoc_type_name: &str) -> TsType {
+        TsType::TsIndexedAccessType(swc_ecma_ast::TsIndexedAccessType {
+            span: DUMMY_SP,
+            readonly: false,
+            obj_type: Box::new(TsType::TsTypeRef(TsTypeRef {
+                span: DUMMY_SP,
+                type_name: swc_ecma_ast::TsEntityName::Ident(swc_ecma_ast::Ident::new(
+                    generic_name.into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                )),
+                type_params: None,
+            })),
+            index_type: Box::new(TsType::TsLitType(swc_ecma_ast::TsLitType {
+                span: DUMMY_SP,
+                lit: swc_ecma_ast::TsLit::Str(swc_ecma_ast::Str {
+                    span: DUMMY_SP,
+                    value: assoc_type_name.into(),
+                    raw: None,
+                }),
+            })),
+        })
     }
 
     fn compile_function_type(&self, func: &semantic::FunctionType) -> TsType {
@@ -153,6 +196,25 @@ impl TypeCompiler {
         // If this is an arithmetic generic, substitute with the primitive union
         if self.arithmetic_generics.contains(&named_type.name) {
             return self.primitive_union();
+        }
+
+        // If this is an associated type, compile as `this["TypeName"]`
+        if self.associated_types.contains(&named_type.name) {
+            return TsType::TsIndexedAccessType(swc_ecma_ast::TsIndexedAccessType {
+                span: DUMMY_SP,
+                readonly: false,
+                obj_type: Box::new(TsType::TsThisType(swc_ecma_ast::TsThisType {
+                    span: DUMMY_SP,
+                })),
+                index_type: Box::new(TsType::TsLitType(swc_ecma_ast::TsLitType {
+                    span: DUMMY_SP,
+                    lit: swc_ecma_ast::TsLit::Str(swc_ecma_ast::Str {
+                        span: DUMMY_SP,
+                        value: named_type.name.clone().into(),
+                        raw: None,
+                    }),
+                })),
+            });
         }
 
         let type_name =
@@ -485,6 +547,94 @@ impl TypeCompiler {
                     ],
                 }),
             )));
+        }
+
+        // Check for user-defined traits that we've compiled to interfaces
+        // These should generate `extends TraitName` constraints
+        let user_traits: Vec<&str> = bounds
+            .iter()
+            .filter_map(|bound| match bound {
+                ResolvedType::Named(named) => {
+                    // Skip standard library traits that don't have TS equivalents
+                    if matches!(
+                        named.name.as_str(),
+                        "Clone"
+                            | "Copy"
+                            | "Debug"
+                            | "Display"
+                            | "Default"
+                            | "PartialEq"
+                            | "Eq"
+                            | "PartialOrd"
+                            | "Ord"
+                            | "Hash"
+                            | "Send"
+                            | "Sync"
+                            | "Sized"
+                            | "Unpin"
+                            | "Iterator"
+                            | "IntoIterator"
+                            | "Index"
+                            | "IndexMut"
+                            | "Deref"
+                            | "DerefMut"
+                            | "Drop"
+                            | "From"
+                            | "Into"
+                            | "TryFrom"
+                            | "TryInto"
+                            | "AsRef"
+                            | "AsMut"
+                            | "Borrow"
+                            | "BorrowMut"
+                            | "ToOwned"
+                    ) {
+                        None
+                    } else {
+                        Some(named.name.as_str())
+                    }
+                }
+                _ => None,
+            })
+            .collect();
+
+        if !user_traits.is_empty() {
+            // Generate extends constraint for user-defined traits
+            if user_traits.len() == 1 {
+                return Some(Box::new(TsType::TsTypeRef(TsTypeRef {
+                    span: DUMMY_SP,
+                    type_name: swc_ecma_ast::TsEntityName::Ident(swc_ecma_ast::Ident::new(
+                        user_traits[0].into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    )),
+                    type_params: None,
+                })));
+            } else {
+                // Multiple traits: use intersection type
+                let types: Vec<Box<TsType>> = user_traits
+                    .iter()
+                    .map(|name| {
+                        Box::new(TsType::TsTypeRef(TsTypeRef {
+                            span: DUMMY_SP,
+                            type_name: swc_ecma_ast::TsEntityName::Ident(swc_ecma_ast::Ident::new(
+                                (*name).into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            )),
+                            type_params: None,
+                        }))
+                    })
+                    .collect();
+                return Some(Box::new(TsType::TsUnionOrIntersectionType(
+                    TsUnionOrIntersectionType::TsIntersectionType(
+                        swc_ecma_ast::TsIntersectionType {
+                            span: DUMMY_SP,
+                            types,
+                        },
+                    ),
+                )));
+            }
         }
 
         // Other traits like Clone, Copy, Debug, Display, etc. don't have TS equivalents

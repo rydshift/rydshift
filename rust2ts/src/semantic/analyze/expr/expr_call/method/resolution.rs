@@ -122,19 +122,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // Iterate over all traits this type implements.
             for &trait_id_key in implemented_traits.keys() {
                 // Look up the trait's definition.
-                if let Some(SymbolInfo::Trait { methods, .. }) =
+                if let Some(SymbolInfo::Trait { method_signatures, .. }) =
                     self.module.symbol_table.get(trait_id_key)
                 {
                     // Check if this trait contains the method we're looking for.
-                    if let Some(method_id) = methods.get(method_name) {
-                        if let Some(SymbolInfo::Function { signature, .. }) =
-                            self.module.symbol_table.get(*method_id)
-                        {
-                            return Some((
-                                signature.param_types.clone(),
-                                *signature.return_type.clone(),
-                            ));
-                        }
+                    if let Some(signature) = method_signatures.get(method_name) {
+                        return Some((
+                            signature.param_types.clone(),
+                            *signature.return_type.clone(),
+                        ));
                     }
                 }
             }
