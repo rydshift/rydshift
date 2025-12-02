@@ -3,8 +3,8 @@
 //! This module contains the implementation for analyzing `syn::Expr::Struct` variants.
 
 use crate::semantic::{
-    NamedType, ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
-    SymbolId, SymbolInfo,
+    EnumVariant, EnumVariantKind, NamedType, ResolvedExpression, ResolvedExpressionKind,
+    ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
 };
 use std::collections::HashSet;
 use syn;
@@ -20,13 +20,90 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// 5.  Analyzes the optional `..base` expression for struct updates.
     /// 6.  Validates that all required fields are present and no extraneous fields exist.
     /// 7.  Constructs the `ResolvedExpressionKind::StructLiteral` IR node.
+    ///
+    /// Also handles enum struct variants (e.g., `Message::Move { x: 0, y: 0 }`).
     pub(super) fn analyze_expr_struct(
         &mut self,
         expr: &syn::ExprStruct,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        // 1. Resolve the struct's name to a SymbolId.
+        // 1. Try to resolve the path - could be a simple struct name or an enum variant path
         let struct_name = if let Some(ident) = expr.path.get_ident() {
             ident.to_string()
+        } else if expr.path.segments.len() == 2 {
+            // This might be an enum struct variant like `Message::Move { x, y }`
+            let enum_name = expr.path.segments[0].ident.to_string();
+            let variant_name = expr.path.segments[1].ident.to_string();
+
+            // Try to resolve the enum
+            if let Some(enum_id) = self
+                .current_scope
+                .resolve(&enum_name, &self.generic_context_stack)
+            {
+                // Extract enum info first to avoid borrow issues
+                let enum_info = if let Some(SymbolInfo::Enum {
+                    variants,
+                    name: stored_enum_name,
+                    ..
+                }) = self.module.symbol_table.get(enum_id)
+                {
+                    if let Some(EnumVariant::Struct(variant_fields)) = variants.get(&variant_name) {
+                        Some((stored_enum_name.clone(), variant_fields.clone()))
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                };
+
+                if let Some((stored_enum_name, variant_fields)) = enum_info {
+                    // Analyze the fields (no longer borrowing from symbol table)
+                    let fields: Vec<(String, ResolvedExpression<'id>)> = expr
+                        .fields
+                        .iter()
+                        .map(|field| {
+                            let field_name = match &field.member {
+                                syn::Member::Named(ident) => ident.to_string(),
+                                syn::Member::Unnamed(idx) => idx.index.to_string(),
+                            };
+
+                            // Look up expected type for this field
+                            let expected_type = variant_fields
+                                .iter()
+                                .find(|(name, _)| *name == field_name)
+                                .map(|(_, ty)| ty);
+
+                            let field_expr =
+                                self.analyze_expr_with_expected(&field.expr, expected_type);
+
+                            (field_name, field_expr)
+                        })
+                        .collect();
+
+                    // Build the enum type
+                    let enum_type = ResolvedType::Named(NamedType {
+                        name: stored_enum_name.clone(),
+                        id: enum_id,
+                        token: self.module.id,
+                    });
+
+                    return (
+                        ResolvedExpressionKind::EnumVariantLiteral {
+                            enum_id,
+                            enum_name: stored_enum_name,
+                            variant_name,
+                            variant_kind: EnumVariantKind::Struct(fields),
+                        },
+                        enum_type,
+                    );
+                }
+            }
+
+            // If we get here, it's not an enum variant we recognize
+            eprintln!("Error: Complex paths for struct literals are not yet supported.");
+            return (
+                ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
+                ResolvedType::Unknown,
+            );
         } else {
             eprintln!("Error: Complex paths for struct literals are not yet supported.");
             // Return a placeholder on error.
