@@ -79,6 +79,28 @@ impl<'a, 'id> Codegen<'a, 'id> {
             type_args: self.extract_type_args(resolved_type),
             ctxt: SyntaxContext::empty(),
         }),
+        // HashMap::from([...]), BTreeMap::from([...]) -> new Map<K, V>([...])
+        ("HashMap" | "BTreeMap", "from") => {
+            let map_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
+            } else {
+                vec![]
+            };
+            Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "Map".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(map_args),
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
         // HashSet::new(), BTreeSet::new() -> new Set<T>()
         ("HashSet" | "BTreeSet", "new" | "default") => Expr::New(swc_ecma_ast::NewExpr {
             span: DUMMY_SP,

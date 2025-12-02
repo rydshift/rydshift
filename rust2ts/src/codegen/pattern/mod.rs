@@ -108,6 +108,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     }))),
                 }))
             }
+            ResolvedPattern::TupleStruct { .. } => {
+                // Tuple structs are type-checked statically, no runtime condition needed
+                None
+            }
             ResolvedPattern::Or(patterns) => {
                 // Any of the patterns matches
                 let conditions: Vec<_> = patterns
@@ -370,6 +374,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedPattern::Tuple(patterns) => {
                 patterns.iter().any(|p| self.pattern_has_bindings(p))
             }
+            ResolvedPattern::TupleStruct { patterns, .. } => {
+                patterns.iter().any(|p| self.pattern_has_bindings(p))
+            }
             ResolvedPattern::Struct { fields, .. } => {
                 fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
             }
@@ -449,6 +456,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     type_ann: None,
                 })
             }
+            ResolvedPattern::TupleStruct { .. } => {
+                // Use the regular compile_pattern which handles TupleStruct with type annotation
+                self.compile_pattern(pattern)
+            }
             ResolvedPattern::Wildcard => {
                 let unique_name = self.unique_wildcard();
                 Pat::Ident(swc_ecma_ast::BindingIdent {
@@ -470,6 +481,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             // Patterns that can be destructured
             ResolvedPattern::Identifier { .. }
             | ResolvedPattern::Tuple(_)
+            | ResolvedPattern::TupleStruct { .. }
             | ResolvedPattern::Struct { .. }
             | ResolvedPattern::Slice { .. }
             | ResolvedPattern::At { .. } => Some(self.compile_pattern(pattern)),
@@ -506,6 +518,49 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     elems: elem_pats,
                     optional: false,
                     type_ann: None,
+                })
+            }
+            ResolvedPattern::TupleStruct {
+                struct_name,
+                patterns,
+            } => {
+                // Tuple struct pattern: Point(x, y) -> { 0: x, 1: y }: Point
+                let props: Vec<swc_ecma_ast::ObjectPatProp> = patterns
+                    .iter()
+                    .enumerate()
+                    .map(|(idx, p)| {
+                        let inner_pat = self.compile_pattern(p);
+                        swc_ecma_ast::ObjectPatProp::KeyValue(swc_ecma_ast::KeyValuePatProp {
+                            key: PropName::Computed(ComputedPropName {
+                                span: DUMMY_SP,
+                                expr: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                                    span: DUMMY_SP,
+                                    value: idx as f64,
+                                    raw: None,
+                                }))),
+                            }),
+                            value: Box::new(inner_pat),
+                        })
+                    })
+                    .collect();
+                Pat::Object(swc_ecma_ast::ObjectPat {
+                    span: DUMMY_SP,
+                    props,
+                    optional: false,
+                    type_ann: Some(Box::new(swc_ecma_ast::TsTypeAnn {
+                        span: DUMMY_SP,
+                        type_ann: Box::new(swc_ecma_ast::TsType::TsTypeRef(
+                            swc_ecma_ast::TsTypeRef {
+                                span: DUMMY_SP,
+                                type_name: swc_ecma_ast::TsEntityName::Ident(Ident::new(
+                                    struct_name.clone().into(),
+                                    DUMMY_SP,
+                                    SyntaxContext::empty(),
+                                )),
+                                type_params: None,
+                            },
+                        )),
+                    })),
                 })
             }
             ResolvedPattern::Struct { fields, .. } => {

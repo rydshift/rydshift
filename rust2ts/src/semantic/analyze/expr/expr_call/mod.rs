@@ -4,9 +4,10 @@
 mod method;
 
 use crate::semantic::{
-    EnumVariant, EnumVariantKind, GenericParam, GenericType, NamedType, ResolvedExpression,
+    EnumVariant, EnumVariantKind, GenericType, NamedType, ResolvedExpression,
     ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
 };
+use crate::semantic::types::GenericParam;
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -105,6 +106,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         Some(SymbolInfo::Struct {
                             name: struct_name,
                             fields,
+                            generics,
                             ..
                         }) => {
                             // Check if this is a tuple struct (fields have numeric names like "0", "1")
@@ -114,11 +116,45 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                     .is_some_and(|(name, _)| name.parse::<usize>().is_ok());
 
                             if is_tuple_struct {
-                                let ty = ResolvedType::Named(NamedType {
-                                    name: struct_name.clone(),
-                                    id,
-                                    token: self.module.id,
-                                });
+                                // Build the resolved type, handling generics if present
+                                let ty = if generics.is_empty() {
+                                    ResolvedType::Named(NamedType {
+                                        name: struct_name.clone(),
+                                        id,
+                                        token: self.module.id,
+                                    })
+                                } else {
+                                    // Infer generic type parameters from field values
+                                    // For tuple structs, we look at the field values to infer T
+                                    let type_params: Vec<GenericParam<'id>> = generics
+                                        .iter()
+                                        .enumerate()
+                                        .map(|(i, g)| {
+                                            // Try to infer from field types
+                                            // Match the field position with the generic parameter
+                                            if let Some(arg) = args.get(i) {
+                                                // For tuple structs, each field corresponds to a potential generic param
+                                                // Extract the inner type if it's wrapped (e.g., Vec<T> -> T, Box<T> -> T)
+                                                let inferred = self.extract_element_type(&arg.resolved_type);
+                                                GenericParam::Type(inferred)
+                                            } else if !g.bounds.is_empty() {
+                                                // If we have bounds, try first bound as fallback
+                                                GenericParam::Type(g.bounds.first().cloned().unwrap_or(ResolvedType::Unknown))
+                                            } else {
+                                                GenericParam::Type(ResolvedType::Unknown)
+                                            }
+                                        })
+                                        .collect();
+
+                                    ResolvedType::Generic(GenericType {
+                                        base: Box::new(NamedType {
+                                            name: struct_name.clone(),
+                                            id,
+                                            token: self.module.id,
+                                        }),
+                                        params: type_params,
+                                    })
+                                };
 
                                 return (
                                     ResolvedExpressionKind::TupleStructLiteral {
@@ -477,6 +513,34 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             ))
         } else {
             None
+        }
+    }
+
+    /// Extract the inner element type from a container type.
+    /// For example: Vec<i32> -> i32, Box<String> -> String, [[T; C]; R] -> T
+    fn extract_element_type(&self, ty: &ResolvedType<'id>) -> ResolvedType<'id> {
+        match ty {
+            ResolvedType::Generic(generic_ty) => {
+                // For generic types, extract the first type parameter
+                generic_ty
+                    .params
+                    .iter()
+                    .find_map(|p| {
+                        if let GenericParam::Type(inner) = p {
+                            Some(self.extract_element_type(inner))
+                        } else {
+                            None
+                        }
+                    })
+                    .unwrap_or_else(|| ty.clone())
+            }
+            ResolvedType::Slice(elem) | ResolvedType::Reference(crate::semantic::ReferenceType { element_type: elem, .. }) => {
+                self.extract_element_type(elem)
+            }
+            ResolvedType::Array { element_type, .. } => {
+                self.extract_element_type(element_type)
+            }
+            _ => ty.clone(),
         }
     }
 }

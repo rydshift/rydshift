@@ -122,6 +122,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     ResolvedType::Unknown
                 }
             }
+            ResolvedPattern::TupleStruct { struct_name, .. } => {
+                // Return a named type for the tuple struct
+                ResolvedType::Named(crate::semantic::NamedType {
+                    name: struct_name.clone(),
+                    id: crate::semantic::SymbolId(0), // placeholder
+                    token: self.module.id,
+                })
+            }
             ResolvedPattern::Literal(lit) => match lit {
                 crate::semantic::ResolvedLiteral::String(_) => {
                     ResolvedType::Primitive(PrimitiveType::String)

@@ -30,6 +30,15 @@ pub enum ResolvedPattern<'id> {
     /// Example: `let (a, b) = (1, 2);`
     Tuple(Vec<ResolvedPattern<'id>>),
 
+    /// A tuple struct pattern, used for destructuring tuple structs.
+    /// Example: `let Point(x, y) = point;`
+    TupleStruct {
+        /// The name of the struct type being destructured.
+        struct_name: String,
+        /// The patterns for each tuple field.
+        patterns: Vec<ResolvedPattern<'id>>,
+    },
+
     /// A struct pattern, used for destructuring structs.
     /// Example: `let MyStruct { field_a, field_b: new_name } = s;`
     Struct {

@@ -253,6 +253,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     };
                 }
 
+                // Check if this is a tuple struct pattern
+                if let Some(struct_name) = self.resolve_tuple_struct_path(path) {
+                    return ResolvedPattern::TupleStruct {
+                        struct_name,
+                        patterns,
+                    };
+                }
+
                 // Otherwise treat as regular tuple pattern
                 ResolvedPattern::Tuple(patterns)
             }
@@ -351,6 +359,29 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         // For simplicity, we'll assume unqualified variants are from
                         // an enum that's contextually obvious
                         // This is a heuristic that works for most cases
+                    }
+                }
+            }
+        }
+
+        None
+    }
+
+    /// Try to resolve a path as a tuple struct.
+    /// Returns Some(struct_name) if it's a tuple struct, None otherwise.
+    fn resolve_tuple_struct_path(&self, path: &syn::Path) -> Option<String> {
+        // Single-segment path like `Point`
+        if path.segments.len() == 1 {
+            let name = path.segments[0].ident.to_string();
+
+            // Check if this name resolves to a struct in scope
+            if let Some(id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
+                if let Some(SymbolInfo::Struct { name, fields, .. }) =
+                    self.module.symbol_table.get(id)
+                {
+                    // Check if it's a tuple struct by checking if first field is "0"
+                    if fields.first().is_some_and(|(field_name, _)| field_name == "0") {
+                        return Some(name.clone());
                     }
                 }
             }

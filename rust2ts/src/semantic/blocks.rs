@@ -208,6 +208,12 @@ pub enum ResolvedExpressionKind<'id> {
     Try(Box<ResolvedExpression<'id>>),
     /// Global JavaScript constant (e.g., `Math.PI`, `Math.E`)
     JsGlobalConstant(JsGlobalConstant),
+    /// Range expression (e.g., `0..10`, `0..=9`)
+    Range {
+        start: Option<Box<ResolvedExpression<'id>>>,
+        end: Option<Box<ResolvedExpression<'id>>>,
+        inclusive: bool,
+    },
 }
 
 /// Known JavaScript global constants

@@ -1,8 +1,10 @@
-use crate::semantic::{PrimitiveType, ResolvedExpression, ResolvedLiteral, ResolvedType, SymbolId};
+use crate::codegen::types::TypeCompiler;
+use crate::semantic::{PrimitiveType, ResolvedExpression, ResolvedLiteral, ResolvedType, SymbolId, SymbolInfo};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{ArrayLit, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, Number, ObjectLit, PropOrSpread, Str};
 use super::Codegen;
 use convert_case::{Case, Casing};
+use std::collections::HashMap;
 
 impl<'a, 'id> Codegen<'a, 'id> {
     pub(crate) fn compile_literal(&self, lit: &ResolvedLiteral, ty: Option<&ResolvedType<'id>>) -> Expr {
@@ -110,27 +112,76 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
     pub(crate) fn compile_struct_literal(
         &self,
-        _struct_id: SymbolId,
+        struct_id: SymbolId,
         fields: &[(String, ResolvedExpression<'id>)],
+        resolved_type: &ResolvedType<'id>,
     ) -> Expr {
+        // Get field types from symbol table
+        let field_types: HashMap<String, ResolvedType<'id>> =
+            if let Some(SymbolInfo::Struct { fields: struct_fields, .. }) =
+                self.module.symbol_table.get(struct_id)
+            {
+                struct_fields.iter().cloned().collect()
+            } else {
+                HashMap::new()
+            };
+
         let props: Vec<PropOrSpread> = fields
             .iter()
             .map(|(name, value)| {
+                let compiled_value = self.compile_expr(value);
+
+                // Check if this field should be bigint but the value is a number literal
+                let field_is_bigint = field_types
+                    .get(name)
+                    .is_some_and(|ty| matches!(ty, ResolvedType::Primitive(PrimitiveType::BigInt)));
+
+                let final_value = if field_is_bigint && !self.is_bigint_expr(&compiled_value) {
+                    // Wrap with BigInt()
+                    Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
+                            "BigInt".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        )))),
+                        args: vec![ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(compiled_value),
+                        }],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    })
+                } else {
+                    compiled_value
+                };
+
                 PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
                     swc_ecma_ast::KeyValueProp {
                         key: swc_ecma_ast::PropName::Ident(IdentName::new(
                             name.to_case(Case::Camel).into(),
                             DUMMY_SP,
                         )),
-                        value: Box::new(self.compile_expr(value)),
+                        value: Box::new(final_value),
                     },
                 )))
             })
             .collect();
 
-        Expr::Object(ObjectLit {
+        let obj_lit = Expr::Object(ObjectLit {
             span: DUMMY_SP,
             props,
+        });
+
+        // Use type compiler to generate the full type with generics
+        let type_compiler = TypeCompiler::new();
+        let ts_type = type_compiler.compile(resolved_type);
+
+        // Wrap with type assertion: { field: val } as StructName
+        Expr::TsAs(swc_ecma_ast::TsAsExpr {
+            span: DUMMY_SP,
+            expr: Box::new(obj_lit),
+            type_ann: Box::new(ts_type),
         })
     }
 
