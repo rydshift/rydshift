@@ -124,8 +124,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 })
             }
             crate::semantic::ResolvedPattern::Wildcard => {
+                // Generate unique name to avoid redeclaration errors in TypeScript
+                let unique_name = self.unique_wildcard();
                 Pat::Ident(swc_ecma_ast::BindingIdent {
-                    id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
+                    id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
                     type_ann: None,
                 })
             }
@@ -134,8 +136,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 if let Some(first) = patterns.first() {
                     self.compile_pattern(first)
                 } else {
+                    let unique_name = self.unique_wildcard();
                     Pat::Ident(swc_ecma_ast::BindingIdent {
-                        id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
+                        id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
                         type_ann: None,
                     })
                 }

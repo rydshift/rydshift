@@ -55,6 +55,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::Expr::Continue(e) => self.analyze_expr_continue(e),
             syn::Expr::Assign(e) => self.analyze_expr_assign(e),
             syn::Expr::Range(e) => self.analyze_expr_range(e),
+            syn::Expr::Let(e) => self.analyze_expr_let(e),
             _ => (
                 ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
                 ResolvedType::Unit,
@@ -311,6 +312,32 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let _start = expr.start.as_ref().map(|e| self.analyze_expr(e));
         let _end = expr.end.as_ref().map(|e| self.analyze_expr(e));
         (ResolvedExpressionKind::Literal(ResolvedLiteral::Unit), ResolvedType::Unknown)
+    }
+
+    fn analyze_expr_let(
+        &mut self,
+        expr: &syn::ExprLet,
+    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        // `if let Some(x) = value` patterns
+        // The expression being matched
+        let scrutinee = self.analyze_expr(&expr.expr);
+
+        // Analyze the pattern to extract bindings
+        let _pattern = self.analyze_pattern(&expr.pat);
+
+        // For `if let`, the result is a boolean (whether the pattern matches)
+        // For Option types, this becomes `value !== null`
+        // For now, we generate a comparison against null
+        let kind = ResolvedExpressionKind::BinaryOp {
+            op: crate::semantic::ResolvedBinaryOp::Ne,
+            left: Box::new(scrutinee),
+            right: Box::new(ResolvedExpression {
+                kind: ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
+                resolved_type: ResolvedType::Unit,
+            }),
+        };
+
+        (kind, ResolvedType::Primitive(PrimitiveType::Bool))
     }
 
     // --- Helper Methods ---

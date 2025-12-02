@@ -27,6 +27,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // 1. Analyze the base expression.
         let base = self.analyze_expr(&expr.base);
 
+        // Extract the field name from the syntax (always available)
+        let syntactic_field_name = match &expr.member {
+            syn::Member::Named(ident) => ident.to_string(),
+            syn::Member::Unnamed(index) => index.index.to_string(),
+        };
+
         // 2. Resolve the field and its type based on the base's type.
         let (field_name, resolved_type) = match &base.resolved_type {
             // Case 3a: Accessing a field on a named struct.
@@ -86,12 +92,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
                 (index.to_string(), field_type)
             }
+            // Fallback: Use the syntactic field name even when type is unknown
             _ => {
-                eprintln!(
-                    "Error: Attempted to access a field on a type that is not a struct or tuple: {:?}.",
-                    base.resolved_type
-                );
-                ("".to_string(), ResolvedType::Unknown)
+                // Still produce valid code by using the field name from syntax
+                (syntactic_field_name, ResolvedType::Unknown)
             }
         };
 

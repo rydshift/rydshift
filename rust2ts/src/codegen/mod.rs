@@ -5,14 +5,27 @@ pub mod statements;
 
 use crate::semantic as ir;
 use swc_ecma_ast::Module;
+use std::cell::Cell;
 
 pub struct Codegen<'a, 'id> {
     pub module: &'a ir::Module<'id>,
+    /// Counter for generating unique wildcard names
+    wildcard_counter: Cell<u32>,
 }
 
 impl<'a, 'id> Codegen<'a, 'id> {
     pub fn new(module: &'a ir::Module<'id>) -> Self {
-        Self { module }
+        Self {
+            module,
+            wildcard_counter: Cell::new(0),
+        }
+    }
+
+    /// Generate a unique wildcard name to avoid redeclaration errors
+    pub(crate) fn unique_wildcard(&self) -> String {
+        let id = self.wildcard_counter.get();
+        self.wildcard_counter.set(id + 1);
+        format!("_{}", id)
     }
 
     pub fn generate(&self) -> Module {

@@ -77,12 +77,12 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedExpressionKind::TupleLiteral(elements) => self.compile_tuple_literal(elements),
             ResolvedExpressionKind::ArrayLiteral(elements) => self.compile_array_literal(elements),
             ResolvedExpressionKind::Closure {
-                params: _,
+                params,
                 body,
                 return_type: _,
             } => {
-                // For closures, we create an arrow function
-                self.compile_closure_simple(body)
+                // For closures, we create an arrow function with parameters
+                self.compile_closure(params, body)
             }
             ResolvedExpressionKind::Reference { expression, .. } => {
                 // References are transparent in TypeScript
@@ -578,14 +578,33 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
     fn compile_field_access(&self, base: &ResolvedExpression<'id>, field_name: &str) -> Expr {
         let base_expr = self.compile_expr(base);
-        Expr::Member(MemberExpr {
-            span: DUMMY_SP,
-            obj: Box::new(base_expr),
-            prop: MemberProp::Ident(IdentName::new(
-                field_name.to_case(Case::Camel).into(),
-                DUMMY_SP,
-            )),
-        })
+
+        // Check if field_name is a numeric index (tuple access like .0, .1)
+        if let Ok(index) = field_name.parse::<usize>() {
+            // Use bracket notation for numeric indices: tuple[0] instead of tuple.0
+            Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(base_expr),
+                prop: MemberProp::Computed(swc_ecma_ast::ComputedPropName {
+                    span: DUMMY_SP,
+                    expr: Box::new(Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: index as f64,
+                        raw: None,
+                    }))),
+                }),
+            })
+        } else {
+            // Use dot notation for named fields
+            Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(base_expr),
+                prop: MemberProp::Ident(IdentName::new(
+                    field_name.to_case(Case::Camel).into(),
+                    DUMMY_SP,
+                )),
+            })
+        }
     }
 
     fn compile_index_access(
@@ -641,13 +660,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
         arms: &[crate::semantic::ResolvedMatchArm<'id>],
     ) -> Expr {
         // Create an IIFE that implements the match as if-else chain
-        // (() => { const __match = expr; if (...) return ...; else if ... })()
+        // (() => { const __match = expr; const { a, b } = __match; if (guard) return ...; ... })()
 
         let scrutinee_expr = self.compile_expr(scrutinee);
 
         let temp_var = Ident::new("__match".into(), DUMMY_SP, SyntaxContext::empty());
 
-        // Build the if-else chain
+        // Build the statements
         let mut stmts: Vec<Stmt> = vec![
             // const __match = scrutinee;
             Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(swc_ecma_ast::VarDecl {
@@ -667,13 +686,65 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }))),
         ];
 
-        // Add if-else chain for arms
-        // For now, just return the first arm's body (simplified)
-        if let Some(first_arm) = arms.first() {
-            stmts.push(Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(self.compile_expr(&first_arm.body))),
-            }));
+        // Process each arm - wrap each in an if(true) block for its own scope
+        for arm in arms {
+            // Build the statements for this arm
+            let mut arm_stmts: Vec<Stmt> = vec![];
+
+            // Extract pattern bindings - destructure from __match
+            if self.pattern_has_bindings(&arm.pattern) {
+                let pattern = self.compile_pattern(&arm.pattern);
+                arm_stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
+                    swc_ecma_ast::VarDecl {
+                        span: DUMMY_SP,
+                        kind: swc_ecma_ast::VarDeclKind::Const,
+                        declare: false,
+                        decls: vec![swc_ecma_ast::VarDeclarator {
+                            span: DUMMY_SP,
+                            name: pattern,
+                            init: Some(Box::new(Expr::Ident(temp_var.clone()))),
+                            definite: false,
+                        }],
+                        ctxt: SyntaxContext::empty(),
+                    },
+                ))));
+            }
+
+            // Compile the body
+            let body_expr = self.compile_expr(&arm.body);
+
+            // If there's a guard, wrap in an if statement with its own scope
+            if let Some(guard) = &arm.guard {
+                let guard_expr = self.compile_expr(guard);
+                arm_stmts.push(Stmt::If(swc_ecma_ast::IfStmt {
+                    span: DUMMY_SP,
+                    test: Box::new(guard_expr),
+                    cons: Box::new(Stmt::Return(ReturnStmt {
+                        span: DUMMY_SP,
+                        arg: Some(Box::new(body_expr)),
+                    })),
+                    alt: None,
+                }));
+                // Wrap the arm statements in a block for its own scope
+                stmts.push(Stmt::Block(BlockStmt {
+                    span: DUMMY_SP,
+                    stmts: arm_stmts,
+                    ctxt: SyntaxContext::empty(),
+                }));
+            } else {
+                // No guard - just return the body directly with destructuring
+                arm_stmts.push(Stmt::Return(ReturnStmt {
+                    span: DUMMY_SP,
+                    arg: Some(Box::new(body_expr)),
+                }));
+                // Add the final arm and stop processing
+                stmts.push(Stmt::Block(BlockStmt {
+                    span: DUMMY_SP,
+                    stmts: arm_stmts,
+                    ctxt: SyntaxContext::empty(),
+                }));
+                break; // No need to process more arms after an unconditional return
+            }
         }
 
         // Wrap in IIFE
@@ -700,6 +771,28 @@ impl<'a, 'id> Codegen<'a, 'id> {
             type_args: None,
             ctxt: SyntaxContext::empty(),
         })
+    }
+
+    /// Check if a pattern has any variable bindings that need to be extracted
+    fn pattern_has_bindings(&self, pattern: &crate::semantic::ResolvedPattern<'id>) -> bool {
+        use crate::semantic::ResolvedPattern;
+        match pattern {
+            ResolvedPattern::Identifier { .. } => true,
+            ResolvedPattern::Tuple(patterns) => patterns.iter().any(|p| self.pattern_has_bindings(p)),
+            ResolvedPattern::Struct { fields, .. } => {
+                fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
+            }
+            ResolvedPattern::Wildcard => false,
+            ResolvedPattern::Literal(_) => false,
+            ResolvedPattern::Or(patterns) => patterns.iter().any(|p| self.pattern_has_bindings(p)),
+            ResolvedPattern::At { .. } => true,
+            ResolvedPattern::Range { .. } => false,
+            ResolvedPattern::Slice { front, middle, back } => {
+                front.iter().any(|p| self.pattern_has_bindings(p))
+                    || middle.is_some() // middle is a SymbolId, so any value means a binding exists
+                    || back.iter().any(|p| self.pattern_has_bindings(p))
+            }
+        }
     }
 
     fn compile_block_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {
@@ -796,10 +889,20 @@ impl<'a, 'id> Codegen<'a, 'id> {
         })
     }
 
-    fn compile_closure_simple(&self, body: &ResolvedExpression<'id>) -> Expr {
+    fn compile_closure(
+        &self,
+        params: &[crate::semantic::ResolvedPattern<'id>],
+        body: &ResolvedExpression<'id>,
+    ) -> Expr {
+        // Compile each parameter pattern into a Pat
+        let compiled_params: Vec<Pat> = params
+            .iter()
+            .map(|p| self.compile_pattern(p))
+            .collect();
+
         Expr::Arrow(ArrowExpr {
             span: DUMMY_SP,
-            params: vec![], // TODO: Add params
+            params: compiled_params,
             body: Box::new(BlockStmtOrExpr::Expr(Box::new(self.compile_expr(body)))),
             is_async: false,
             is_generator: false,
