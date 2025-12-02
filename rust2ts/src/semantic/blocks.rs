@@ -166,6 +166,44 @@ pub enum ResolvedExpressionKind<'id> {
         /// The arguments to the macro
         args: Vec<ResolvedExpression<'id>>,
     },
+    /// Tuple struct construction (e.g., `Cents(100)`, `Point(1.0, 2.0)`)
+    TupleStructLiteral {
+        struct_id: SymbolId,
+        /// The name of the struct (for codegen)
+        struct_name: String,
+        /// The tuple fields in order
+        fields: Vec<ResolvedExpression<'id>>,
+    },
+    /// Enum variant construction (e.g., `Message::Move { x, y }`, `Option::Some(value)`)
+    EnumVariantLiteral {
+        enum_id: SymbolId,
+        /// The name of the enum (for codegen)
+        enum_name: String,
+        /// The name of the variant (e.g., "Move", "Some")
+        variant_name: String,
+        /// The variant kind with fields
+        variant_kind: EnumVariantKind<'id>,
+    },
+    /// Standard library type constructor (e.g., `Vec::new()`, `String::from()`)
+    StdTypeConstructor {
+        /// The type name (e.g., "Vec", "String", "HashMap")
+        type_name: String,
+        /// The constructor method (e.g., "new", "from", "with_capacity")
+        method_name: String,
+        /// Arguments to the constructor
+        args: Vec<ResolvedExpression<'id>>,
+    },
+}
+
+/// Represents the kind of enum variant for EnumVariantLiteral
+#[derive(Debug, Clone, PartialEq)]
+pub enum EnumVariantKind<'id> {
+    /// Unit variant (e.g., `None`, `Quit`)
+    Unit,
+    /// Tuple variant (e.g., `Some(value)`, `Move(x, y)`)
+    Tuple(Vec<ResolvedExpression<'id>>),
+    /// Struct variant (e.g., `Move { x, y }`)
+    Struct(Vec<(String, ResolvedExpression<'id>)>),
 }
 
 /// Assignment operators for compound assignment expressions

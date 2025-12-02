@@ -1,8 +1,8 @@
 //! Expression code generation - translates ResolvedExpression to SWC AST
 
 use crate::semantic::{
-    ResolvedAssignOp, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind,
-    ResolvedLiteral, ResolvedUnaryOp, SymbolInfo,
+    EnumVariantKind, ResolvedAssignOp, ResolvedBinaryOp, ResolvedExpression,
+    ResolvedExpressionKind, ResolvedLiteral, ResolvedUnaryOp, SymbolInfo,
 };
 use convert_case::{Case, Casing};
 use swc_common::{SyntaxContext, DUMMY_SP};
@@ -132,6 +132,22 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 format_string,
                 args,
             } => self.compile_macro_call(name, format_string.as_deref(), args),
+            ResolvedExpressionKind::TupleStructLiteral {
+                struct_id: _,
+                struct_name,
+                fields,
+            } => self.compile_tuple_struct_literal(struct_name, fields),
+            ResolvedExpressionKind::EnumVariantLiteral {
+                enum_id: _,
+                enum_name: _,
+                variant_name,
+                variant_kind,
+            } => self.compile_enum_variant_literal(variant_name, variant_kind),
+            ResolvedExpressionKind::StdTypeConstructor {
+                type_name,
+                method_name,
+                args,
+            } => self.compile_std_type_constructor(type_name, method_name, args),
         }
     }
 
@@ -1000,6 +1016,27 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     })),
                 }))
             }
+            ResolvedPattern::EnumVariant {
+                enum_name: _,
+                variant_name,
+                variant_pattern: _,
+            } => {
+                // Check __match.tag === "VariantName"
+                Some(Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::EqEqEq,
+                    left: Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(scrutinee.clone())),
+                        prop: MemberProp::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+                    })),
+                    right: Box::new(Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: variant_name.clone().into(),
+                        raw: None,
+                    }))),
+                }))
+            }
             _ => None, // Struct patterns and others - treat as always matching for now
         }
     }
@@ -1100,10 +1137,12 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
     /// Check if a pattern has any variable bindings that need to be extracted
     fn pattern_has_bindings(&self, pattern: &crate::semantic::ResolvedPattern<'id>) -> bool {
-        use crate::semantic::ResolvedPattern;
+        use crate::semantic::{EnumVariantPattern, ResolvedPattern};
         match pattern {
             ResolvedPattern::Identifier { .. } => true,
-            ResolvedPattern::Tuple(patterns) => patterns.iter().any(|p| self.pattern_has_bindings(p)),
+            ResolvedPattern::Tuple(patterns) => {
+                patterns.iter().any(|p| self.pattern_has_bindings(p))
+            }
             ResolvedPattern::Struct { fields, .. } => {
                 fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
             }
@@ -1117,6 +1156,15 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     || middle.is_some() // middle is a SymbolId, so any value means a binding exists
                     || back.iter().any(|p| self.pattern_has_bindings(p))
             }
+            ResolvedPattern::EnumVariant { variant_pattern, .. } => match variant_pattern {
+                EnumVariantPattern::Unit => false,
+                EnumVariantPattern::Tuple(patterns) => {
+                    patterns.iter().any(|p| self.pattern_has_bindings(p))
+                }
+                EnumVariantPattern::Struct(fields) => {
+                    fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
+                }
+            },
         }
     }
 
@@ -1930,6 +1978,195 @@ impl<'a, 'id> Codegen<'a, 'id> {
             type_args: None,
             ctxt: SyntaxContext::empty(),
         })
+    }
+
+    /// Compile tuple struct literal: Cents(100) -> { tag: "Cents", 0: 100 }
+    fn compile_tuple_struct_literal(
+        &self,
+        struct_name: &str,
+        fields: &[ResolvedExpression<'id>],
+    ) -> Expr {
+        let mut props: Vec<PropOrSpread> = vec![
+            // Add the discriminant tag
+            PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                swc_ecma_ast::KeyValueProp {
+                    key: swc_ecma_ast::PropName::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+                    value: Box::new(Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: struct_name.into(),
+                        raw: None,
+                    }))),
+                },
+            ))),
+        ];
+
+        // Add numbered fields
+        for (idx, value) in fields.iter().enumerate() {
+            props.push(PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                swc_ecma_ast::KeyValueProp {
+                    key: swc_ecma_ast::PropName::Num(Number {
+                        span: DUMMY_SP,
+                        value: idx as f64,
+                        raw: None,
+                    }),
+                    value: Box::new(self.compile_expr(value)),
+                },
+            ))));
+        }
+
+        Expr::Object(ObjectLit {
+            span: DUMMY_SP,
+            props,
+        })
+    }
+
+    /// Compile enum variant literal: Message::Move { x, y } -> { tag: "Move", x, y }
+    fn compile_enum_variant_literal(
+        &self,
+        variant_name: &str,
+        variant_kind: &EnumVariantKind<'id>,
+    ) -> Expr {
+        let mut props: Vec<PropOrSpread> = vec![
+            // Add the discriminant tag
+            PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                swc_ecma_ast::KeyValueProp {
+                    key: swc_ecma_ast::PropName::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+                    value: Box::new(Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: variant_name.into(),
+                        raw: None,
+                    }))),
+                },
+            ))),
+        ];
+
+        match variant_kind {
+            EnumVariantKind::Unit => {
+                // Unit variant: just { tag: "Quit" }
+            }
+            EnumVariantKind::Tuple(fields) => {
+                // Tuple variant: { tag: "Move", 0: x, 1: y }
+                for (idx, value) in fields.iter().enumerate() {
+                    props.push(PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                        swc_ecma_ast::KeyValueProp {
+                            key: swc_ecma_ast::PropName::Num(Number {
+                                span: DUMMY_SP,
+                                value: idx as f64,
+                                raw: None,
+                            }),
+                            value: Box::new(self.compile_expr(value)),
+                        },
+                    ))));
+                }
+            }
+            EnumVariantKind::Struct(fields) => {
+                // Struct variant: { tag: "Move", x: 10, y: 20 }
+                for (name, value) in fields {
+                    props.push(PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
+                        swc_ecma_ast::KeyValueProp {
+                            key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                name.to_case(Case::Camel).into(),
+                                DUMMY_SP,
+                            )),
+                            value: Box::new(self.compile_expr(value)),
+                        },
+                    ))));
+                }
+            }
+        }
+
+        Expr::Object(ObjectLit {
+            span: DUMMY_SP,
+            props,
+        })
+    }
+
+    /// Compile standard library type constructor
+    fn compile_std_type_constructor(
+        &self,
+        type_name: &str,
+        method_name: &str,
+        args: &[ResolvedExpression<'id>],
+    ) -> Expr {
+        match (type_name, method_name) {
+            // Vec::new() -> []
+            ("Vec", "new") | ("Vec", "default") => Expr::Array(ArrayLit {
+                span: DUMMY_SP,
+                elems: vec![],
+            }),
+            // Vec::with_capacity(n) -> []
+            ("Vec", "with_capacity") => Expr::Array(ArrayLit {
+                span: DUMMY_SP,
+                elems: vec![],
+            }),
+            // String::new() -> ""
+            ("String", "new") | ("String", "default") => Expr::Lit(Lit::Str(Str {
+                span: DUMMY_SP,
+                value: "".into(),
+                raw: None,
+            })),
+            // String::from(s) -> s
+            ("String", "from") => {
+                if let Some(arg) = args.first() {
+                    self.compile_expr(arg)
+                } else {
+                    Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: "".into(),
+                        raw: None,
+                    }))
+                }
+            }
+            // HashMap::new(), BTreeMap::new() -> new Map()
+            ("HashMap" | "BTreeMap", "new" | "default") => Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "Map".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(vec![]),
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            }),
+            // HashSet::new(), BTreeSet::new() -> new Set()
+            ("HashSet" | "BTreeSet", "new" | "default") => Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "Set".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(vec![]),
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            }),
+            // VecDeque::new() -> []
+            ("VecDeque" | "LinkedList" | "BinaryHeap", "new" | "default") => {
+                Expr::Array(ArrayLit {
+                    span: DUMMY_SP,
+                    elems: vec![],
+                })
+            }
+            // Box::new(value), Rc::new(value), Arc::new(value) -> value
+            ("Box" | "Rc" | "Arc" | "RefCell" | "Cell", "new") => {
+                if let Some(arg) = args.first() {
+                    self.compile_expr(arg)
+                } else {
+                    self.undefined_expr()
+                }
+            }
+            // Mutex::new(value), RwLock::new(value) -> { value, locked: false }
+            ("Mutex" | "RwLock", "new") => {
+                if let Some(arg) = args.first() {
+                    self.compile_expr(arg)
+                } else {
+                    self.undefined_expr()
+                }
+            }
+            // Default: return undefined (shouldn't happen)
+            _ => self.undefined_expr(),
+        }
     }
 }
 

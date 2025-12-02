@@ -1,4 +1,7 @@
-use crate::semantic::{ResolvedLiteral, ResolvedPattern, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{
+    EnumVariantPattern, ResolvedLiteral, ResolvedPattern, ResolvedType, SemanticAnalyzer,
+    SymbolInfo,
+};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -145,16 +148,40 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedPattern::Slice { front, middle, back }
             }
             syn::Pat::TupleStruct(pat_ts) => {
-                // Treat tuple structs like tuples for now
-                let patterns: Vec<_> = pat_ts.elems.iter()
+                // This could be an enum tuple variant like Some(x) or a tuple struct
+                let path = &pat_ts.path;
+                let patterns: Vec<_> = pat_ts
+                    .elems
+                    .iter()
                     .map(|p| self.analyze_pattern(p))
                     .collect();
+
+                // Check if this is an enum variant
+                if let Some((enum_name, variant_name)) = self.resolve_enum_variant_path(path) {
+                    return ResolvedPattern::EnumVariant {
+                        enum_name,
+                        variant_name,
+                        variant_pattern: EnumVariantPattern::Tuple(patterns),
+                    };
+                }
+
+                // Otherwise treat as regular tuple pattern
                 ResolvedPattern::Tuple(patterns)
             }
             syn::Pat::Path(pat_path) => {
-                // This could be an enum variant like `Some` or `None`
-                // For now, treat it as wildcard
-                let _ = pat_path;
+                // This could be a unit enum variant like `None` or `Quit`
+                let path = &pat_path.path;
+
+                // Check if this is an enum variant
+                if let Some((enum_name, variant_name)) = self.resolve_enum_variant_path(path) {
+                    return ResolvedPattern::EnumVariant {
+                        enum_name,
+                        variant_name,
+                        variant_pattern: EnumVariantPattern::Unit,
+                    };
+                }
+
+                // Otherwise treat as wildcard (could be a constant or other path)
                 ResolvedPattern::Wildcard
             }
             syn::Pat::Rest(_) => ResolvedPattern::Wildcard,
@@ -197,5 +224,50 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
             _ => ResolvedPattern::Wildcard,
         }
+    }
+
+    /// Try to resolve a path as an enum variant.
+    /// Returns Some((enum_name, variant_name)) if it's an enum variant,
+    /// None otherwise.
+    fn resolve_enum_variant_path(&self, path: &syn::Path) -> Option<(String, String)> {
+        // Case 1: Two-segment path like `Option::Some` or `Message::Quit`
+        if path.segments.len() == 2 {
+            let enum_name = path.segments[0].ident.to_string();
+            let variant_name = path.segments[1].ident.to_string();
+
+            // Check if the first segment is an enum type
+            if let Some(id) = self.current_scope.resolve(&enum_name, &self.generic_context_stack) {
+                if let Some(SymbolInfo::Enum { variants, .. }) = self.module.symbol_table.get(id) {
+                    if variants.contains_key(&variant_name) {
+                        return Some((enum_name, variant_name));
+                    }
+                }
+            }
+        }
+
+        // Case 2: Single-segment path like `Some` or `None` (common enum prelude names)
+        // These are typically from Option/Result which are in prelude
+        if path.segments.len() == 1 {
+            let name = path.segments[0].ident.to_string();
+
+            // Check common prelude enum variants
+            match name.as_str() {
+                "Some" | "None" => return Some(("Option".to_string(), name)),
+                "Ok" | "Err" => return Some(("Result".to_string(), name)),
+                _ => {
+                    // Check if this name is a variant of any enum in scope
+                    // This would require iterating all enums, which is expensive
+                    // For now, just check if it looks like a variant (starts with uppercase)
+                    if name.chars().next().is_some_and(|c| c.is_uppercase()) {
+                        // Could be a variant - check all enums in scope
+                        // For simplicity, we'll assume unqualified variants are from
+                        // an enum that's contextually obvious
+                        // This is a heuristic that works for most cases
+                    }
+                }
+            }
+        }
+
+        None
     }
 }

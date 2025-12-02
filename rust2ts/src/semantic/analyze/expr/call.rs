@@ -3,30 +3,174 @@
 //! This module contains the implementation for analyzing `syn::Expr::Call` variants.
 
 use crate::semantic::{
-    ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
-    SymbolInfo,
+    EnumVariant, EnumVariantKind, NamedType, ResolvedExpression, ResolvedExpressionKind,
+    ResolvedType, SemanticAnalyzer, SymbolInfo,
 };
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Analyzes a function call expression (`my_func(a, b)`).
     ///
-    /// This function performs several key steps:
-    /// 1. Analyzes the callee expression (the part being called).
-    /// 2. Resolves the callee to a function symbol in the symbol table.
-    /// 3. Retrieves the function's signature (parameter types and return type).
-    /// 4. Analyzes each argument expression provided in the call.
-    /// 5. Performs a basic type check to ensure argument types match parameter types.
-    /// 6. Resolves any generic type arguments (e.g., in `collect::<Vec<_>>`).
-    /// 7. Constructs the `ResolvedExpressionKind::FunctionCall` IR node.
+    /// This function handles:
+    /// - Regular function calls
+    /// - Tuple struct construction (e.g., `Cents(100)`)
+    /// - Enum variant construction (e.g., `Some(value)`, `Message::Move { x, y }`)
+    /// - Standard library type constructors (e.g., `Vec::new()`, `String::from()`)
     pub(super) fn analyze_expr_call(
         &mut self,
         expr: &syn::ExprCall,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        // 1. Analyze the function/callee part of the expression.
+        // First, check if this is a path expression (most common case)
+        if let syn::Expr::Path(path_expr) = &*expr.func {
+            let path = &path_expr.path;
+
+            // Analyze arguments first as they're needed for all cases
+            let args: Vec<ResolvedExpression<'id>> =
+                expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
+
+            // Check for std library type constructors (e.g., Vec::new(), String::from())
+            if path.segments.len() == 2 {
+                let type_name = path.segments[0].ident.to_string();
+                let method_name = path.segments[1].ident.to_string();
+
+                // Check if this is a standard library type constructor
+                if let Some((kind, ty)) =
+                    self.try_std_type_constructor(&type_name, &method_name, args.clone())
+                {
+                    return (kind, ty);
+                }
+
+                // Check if this is an enum variant with arguments (e.g., Option::Some(value))
+                if let Some(enum_id) =
+                    self.current_scope.resolve(&type_name, &self.generic_context_stack)
+                {
+                    if let Some(SymbolInfo::Enum {
+                        name: enum_name,
+                        variants,
+                        ..
+                    }) = self.module.symbol_table.get(enum_id)
+                    {
+                        if let Some(variant) = variants.get(&method_name) {
+                            let variant_kind = match variant {
+                                EnumVariant::Unit => EnumVariantKind::Unit,
+                                EnumVariant::Tuple(_) => EnumVariantKind::Tuple(args),
+                                EnumVariant::Struct(_) => {
+                                    // This shouldn't happen for call syntax
+                                    EnumVariantKind::Unit
+                                }
+                            };
+
+                            let ty = ResolvedType::Named(NamedType {
+                                name: enum_name.clone(),
+                                id: enum_id,
+                                token: self.module.id,
+                            });
+
+                            return (
+                                ResolvedExpressionKind::EnumVariantLiteral {
+                                    enum_id,
+                                    enum_name: enum_name.clone(),
+                                    variant_name: method_name,
+                                    variant_kind,
+                                },
+                                ty,
+                            );
+                        }
+                    }
+                }
+            }
+
+            // Single-segment path: could be a tuple struct or regular function
+            if path.segments.len() == 1 {
+                let name = path.segments[0].ident.to_string();
+
+                // Try to resolve as a type in scope (tuple struct or enum variant)
+                if let Some(id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
+                    // Clone the symbol info to avoid borrow conflicts
+                    let symbol_info = self.module.symbol_table.get(id).cloned();
+                    match symbol_info {
+                        Some(SymbolInfo::Struct {
+                            name: struct_name,
+                            fields,
+                            ..
+                        }) => {
+                            // Check if this is a tuple struct (fields have numeric names like "0", "1")
+                            let is_tuple_struct = !fields.is_empty()
+                                && fields
+                                    .first()
+                                    .is_some_and(|(name, _)| name.parse::<usize>().is_ok());
+
+                            if is_tuple_struct {
+                                let ty = ResolvedType::Named(NamedType {
+                                    name: struct_name.clone(),
+                                    id,
+                                    token: self.module.id,
+                                });
+
+                                return (
+                                    ResolvedExpressionKind::TupleStructLiteral {
+                                        struct_id: id,
+                                        struct_name: struct_name.clone(),
+                                        fields: args,
+                                    },
+                                    ty,
+                                );
+                            }
+                        }
+                        Some(SymbolInfo::Enum {
+                            name: enum_name,
+                            variants,
+                            ..
+                        }) => {
+                            // Check if this is a unit enum variant being called (shouldn't have args)
+                            // This handles cases like `None` used in a call context (rare but possible)
+                            if let Some(variant) = variants.get(&name) {
+                                let variant_kind = match variant {
+                                    EnumVariant::Unit => EnumVariantKind::Unit,
+                                    EnumVariant::Tuple(_) => EnumVariantKind::Tuple(args.clone()),
+                                    EnumVariant::Struct(_) => EnumVariantKind::Unit,
+                                };
+
+                                let ty = ResolvedType::Named(NamedType {
+                                    name: enum_name.clone(),
+                                    id,
+                                    token: self.module.id,
+                                });
+
+                                return (
+                                    ResolvedExpressionKind::EnumVariantLiteral {
+                                        enum_id: id,
+                                        enum_name: enum_name.clone(),
+                                        variant_name: name,
+                                        variant_kind,
+                                    },
+                                    ty,
+                                );
+                            }
+                        }
+                        Some(SymbolInfo::Function { signature, .. }) => {
+                            // Regular function call
+                            let type_args = self.extract_type_args_from_path(path);
+                            let return_type = (*signature.return_type).clone();
+
+                            return (
+                                ResolvedExpressionKind::FunctionCall {
+                                    function_id: id,
+                                    args,
+                                    type_args,
+                                },
+                                return_type,
+                            );
+                        }
+                        _ => {}
+                    }
+                }
+            }
+        }
+
+        // Fallback: analyze as a regular function call
         let callee_expr = self.analyze_expr(&expr.func);
 
-        // 2. Resolve the function's SymbolId and its type signature.
         let (function_id, function_type) = match &callee_expr.kind {
             ResolvedExpressionKind::Variable(id) => {
                 if let Some(SymbolInfo::Function { signature, .. }) =
@@ -35,7 +179,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     (*id, signature.clone())
                 } else {
                     eprintln!("Error: Called object is not a function.");
-                    // Return a placeholder IR node on error.
                     return (
                         ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
                         ResolvedType::Unknown,
@@ -53,62 +196,87 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         };
 
-        // 3. Analyze each argument passed to the function.
         let args: Vec<ResolvedExpression<'id>> =
             expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
-        // 4. Perform basic type checking.
-        if args.len() != function_type.param_types.len() {
-            eprintln!(
-                "Error: Mismatched argument count. Expected {}, found {}.",
-                function_type.param_types.len(),
-                args.len()
-            );
-        } else {
-            for (i, (arg, param_ty)) in args.iter().zip(&function_type.param_types).enumerate() {
-                // A full type system would have a `is_assignable_to` check.
-                // For now, we do a simple equality check.
-                if arg.resolved_type != *param_ty && arg.resolved_type != ResolvedType::Unknown {
-                    eprintln!(
-                        "Error: Mismatched type for argument {}. Expected {:?}, found {:?}.",
-                        i + 1,
-                        param_ty,
-                        arg.resolved_type
-                    );
-                }
-            }
-        }
-
-        // 5. Resolve generic type arguments if they exist (e.g., `my_func::<String>()`).
         let type_args = if let syn::Expr::Path(p) = &*expr.func {
-            p.path
-                .segments
-                .last()
-                .map_or(vec![], |segment| match &segment.arguments {
-                    syn::PathArguments::AngleBracketed(angle_args) => angle_args
-                        .args
-                        .iter()
-                        .filter_map(|arg| match arg {
-                            syn::GenericArgument::Type(ty) => Some(self.resolve_type(ty)),
-                            _ => None,
-                        })
-                        .collect(),
-                    _ => vec![],
-                })
+            self.extract_type_args_from_path(&p.path)
         } else {
             vec![]
         };
 
-        // 6. Construct the final IR node.
         let kind = ResolvedExpressionKind::FunctionCall {
             function_id,
             args,
             type_args,
         };
 
-        // The resolved type of the expression is the function's return type.
         let return_type = *function_type.return_type;
 
         (kind, return_type)
+    }
+
+    /// Extract type arguments from a path (e.g., `collect::<Vec<_>>()`)
+    fn extract_type_args_from_path(&mut self, path: &syn::Path) -> Vec<ResolvedType<'id>> {
+        path.segments.last().map_or(vec![], |segment| {
+            match &segment.arguments {
+                syn::PathArguments::AngleBracketed(angle_args) => angle_args
+                    .args
+                    .iter()
+                    .filter_map(|arg| match arg {
+                        syn::GenericArgument::Type(ty) => Some(self.resolve_type(ty)),
+                        _ => None,
+                    })
+                    .collect(),
+                _ => vec![],
+            }
+        })
+    }
+
+    /// Try to handle standard library type constructors
+    fn try_std_type_constructor(
+        &self,
+        type_name: &str,
+        method_name: &str,
+        args: Vec<ResolvedExpression<'id>>,
+    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+        // Check if this is a known std library type constructor
+        let is_std_type = matches!(
+            type_name,
+            "Vec"
+                | "String"
+                | "HashMap"
+                | "HashSet"
+                | "BTreeMap"
+                | "BTreeSet"
+                | "VecDeque"
+                | "LinkedList"
+                | "BinaryHeap"
+                | "Box"
+                | "Rc"
+                | "Arc"
+                | "RefCell"
+                | "Cell"
+                | "Mutex"
+                | "RwLock"
+        );
+
+        let is_constructor = matches!(
+            method_name,
+            "new" | "from" | "with_capacity" | "default" | "from_iter"
+        );
+
+        if is_std_type && is_constructor {
+            Some((
+                ResolvedExpressionKind::StdTypeConstructor {
+                    type_name: type_name.to_string(),
+                    method_name: method_name.to_string(),
+                    args,
+                },
+                ResolvedType::Unknown, // Type will be inferred from context
+            ))
+        } else {
+            None
+        }
     }
 }

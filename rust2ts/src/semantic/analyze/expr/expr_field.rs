@@ -35,16 +35,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // 2. Resolve the field and its type based on the base's type.
         let (field_name, resolved_type) = match &base.resolved_type {
-            // Case 3a: Accessing a field on a named struct.
+            // Case 3a: Accessing a field on a named struct (regular or tuple struct).
             ResolvedType::Named(named_type) => {
-                let field_name = if let syn::Member::Named(ident) = &expr.member {
-                    ident.to_string()
-                } else {
-                    eprintln!("Error: Expected a named field for a struct.");
-                    return (
-                        ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
-                        ResolvedType::Unknown,
-                    );
+                // Get the field name (works for both named fields and tuple indices)
+                let field_name = match &expr.member {
+                    syn::Member::Named(ident) => ident.to_string(),
+                    syn::Member::Unnamed(index) => index.index.to_string(),
                 };
 
                 // Look up the struct's definition to find the field's type.

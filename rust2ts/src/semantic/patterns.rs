@@ -74,4 +74,25 @@ pub enum ResolvedPattern<'id> {
         middle: Option<SymbolId>,
         back: Vec<ResolvedPattern<'id>>,
     },
+
+    /// An enum variant pattern, e.g., `Some(x)`, `None`, `Message::Move { x, y }`.
+    EnumVariant {
+        /// The enum type name (e.g., "Option", "Message")
+        enum_name: String,
+        /// The variant name (e.g., "Some", "None", "Move")
+        variant_name: String,
+        /// The kind of variant pattern
+        variant_pattern: EnumVariantPattern<'id>,
+    },
+}
+
+/// Represents the pattern inside an enum variant match
+#[derive(Debug, Clone, PartialEq)]
+pub enum EnumVariantPattern<'id> {
+    /// Unit variant: `None`, `Quit`
+    Unit,
+    /// Tuple variant: `Some(x)`, `Move(x, y)`
+    Tuple(Vec<ResolvedPattern<'id>>),
+    /// Struct variant: `Move { x, y }`
+    Struct(Vec<(String, ResolvedPattern<'id>)>),
 }

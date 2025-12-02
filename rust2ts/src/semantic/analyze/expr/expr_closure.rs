@@ -152,6 +152,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     .map_or(ResolvedType::Unknown, |p| self.get_pattern_type(p));
                 ResolvedType::Slice(Box::new(element_type))
             }
+            ResolvedPattern::EnumVariant { enum_name, .. } => {
+                // Return unknown for now - would need to look up the enum type
+                ResolvedType::Named(crate::semantic::NamedType {
+                    name: enum_name.clone(),
+                    id: crate::semantic::SymbolId(0), // placeholder
+                    token: self.module.id,
+                })
+            }
         }
     }
 

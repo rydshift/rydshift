@@ -216,6 +216,75 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     type_ann: None,
                 })
             }
+            crate::semantic::ResolvedPattern::EnumVariant {
+                variant_pattern, ..
+            } => {
+                // For enum variant patterns, we extract bindings from the inner pattern
+                // The tag check is handled in compile_pattern_condition
+                use crate::semantic::EnumVariantPattern;
+                match variant_pattern {
+                    EnumVariantPattern::Unit => {
+                        // No bindings to extract
+                        let unique_name = self.unique_wildcard();
+                        Pat::Ident(swc_ecma_ast::BindingIdent {
+                            id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                            type_ann: None,
+                        })
+                    }
+                    EnumVariantPattern::Tuple(patterns) => {
+                        // Destructure as { 0: a, 1: b } from the enum value
+                        let props: Vec<swc_ecma_ast::ObjectPatProp> = patterns
+                            .iter()
+                            .enumerate()
+                            .filter_map(|(idx, pat)| {
+                                // Skip wildcards
+                                if matches!(pat, crate::semantic::ResolvedPattern::Wildcard) {
+                                    return None;
+                                }
+                                Some(swc_ecma_ast::ObjectPatProp::KeyValue(
+                                    swc_ecma_ast::KeyValuePatProp {
+                                        key: swc_ecma_ast::PropName::Num(swc_ecma_ast::Number {
+                                            span: DUMMY_SP,
+                                            value: idx as f64,
+                                            raw: None,
+                                        }),
+                                        value: Box::new(self.compile_pattern(pat)),
+                                    },
+                                ))
+                            })
+                            .collect();
+                        Pat::Object(swc_ecma_ast::ObjectPat {
+                            span: DUMMY_SP,
+                            props,
+                            optional: false,
+                            type_ann: None,
+                        })
+                    }
+                    EnumVariantPattern::Struct(fields) => {
+                        // Destructure named fields from the enum value
+                        let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
+                            .iter()
+                            .map(|(name, pat)| {
+                                swc_ecma_ast::ObjectPatProp::KeyValue(
+                                    swc_ecma_ast::KeyValuePatProp {
+                                        key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                            name.to_case(Case::Camel).into(),
+                                            DUMMY_SP,
+                                        )),
+                                        value: Box::new(self.compile_pattern(pat)),
+                                    },
+                                )
+                            })
+                            .collect();
+                        Pat::Object(swc_ecma_ast::ObjectPat {
+                            span: DUMMY_SP,
+                            props,
+                            optional: false,
+                            type_ann: None,
+                        })
+                    }
+                }
+            }
             _ => {
                 // For other patterns, default to a wildcard
                 let unique_name = self.unique_wildcard();

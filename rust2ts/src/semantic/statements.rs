@@ -23,7 +23,13 @@ pub struct ResolvedMatchArm<'id> {
 #[derive(Debug, Clone, PartialEq)]
 pub enum ResolvedItem<'id> {
     /// A `const` item.
-    Const { id: SymbolId },
+    Const {
+        id: SymbolId,
+        /// The name of the const
+        name: String,
+        /// The value expression
+        value: crate::semantic::ResolvedExpression<'id>,
+    },
     /// An `enum` definition.
     Enum { id: SymbolId },
     /// An `extern crate` declaration.
