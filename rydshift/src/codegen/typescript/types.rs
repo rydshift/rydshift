@@ -69,8 +69,7 @@ impl<'a> TypeCompiler<'a> {
             // Only substitute generics with NON-Add arithmetic bounds
             // Add-bounded generics use runtime delegates
             .filter(|g| {
-                Self::has_non_add_arithmetic_bounds(&g.bounds)
-                    && !Self::has_add_bound(&g.bounds)
+                Self::has_non_add_arithmetic_bounds(&g.bounds) && !Self::has_add_bound(&g.bounds)
             })
             .map(|g| g.name.clone())
             .collect();
@@ -94,10 +93,7 @@ impl<'a> TypeCompiler<'a> {
     fn has_non_add_arithmetic_bounds(bounds: &[ResolvedType]) -> bool {
         bounds.iter().any(|bound| match bound {
             ResolvedType::Named(named) => {
-                matches!(
-                    named.name.as_str(),
-                    "Sub" | "Mul" | "Div" | "Rem" | "Neg"
-                )
+                matches!(named.name.as_str(), "Sub" | "Mul" | "Div" | "Rem" | "Neg")
             }
             ResolvedType::Generic(generic) => {
                 matches!(
@@ -190,7 +186,11 @@ impl<'a> TypeCompiler<'a> {
     }
 
     /// Compile a qualified associated type like `C::Item` to `C["Item"]`
-    fn compile_qualified_associated_type(&self, generic_name: &str, assoc_type_name: &str) -> TsType {
+    fn compile_qualified_associated_type(
+        &self,
+        generic_name: &str,
+        assoc_type_name: &str,
+    ) -> TsType {
         TsType::TsIndexedAccessType(swc_ecma_ast::TsIndexedAccessType {
             span: DUMMY_SP,
             readonly: false,
@@ -295,8 +295,11 @@ impl<'a> TypeCompiler<'a> {
             });
         }
 
-        let type_name =
-            swc_ecma_ast::Ident::new(named_type.name.clone().into(), DUMMY_SP, SyntaxContext::empty());
+        let type_name = swc_ecma_ast::Ident::new(
+            named_type.name.clone().into(),
+            DUMMY_SP,
+            SyntaxContext::empty(),
+        );
         TsType::TsTypeRef(TsTypeRef {
             span: DUMMY_SP,
             type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
@@ -315,8 +318,10 @@ impl<'a> TypeCompiler<'a> {
         match generic_type.base.name.as_str() {
             // Option<T> -> T | null
             "Option" => {
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     let inner_type = self.compile(inner);
                     let null_type = TsType::TsKeywordType(TsKeywordType {
@@ -335,8 +340,10 @@ impl<'a> TypeCompiler<'a> {
             // Vec<T> -> Vec<T> (shim class)
             "Vec" => {
                 self.mark_shim_used(ShimType::Vec);
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     let inner_type = self.compile(inner);
                     return self.make_ts_type_ref("Vec", vec![Box::new(inner_type)]);
@@ -346,8 +353,10 @@ impl<'a> TypeCompiler<'a> {
             // VecDeque<T> -> VecDeque<T> (shim class)
             "VecDeque" => {
                 self.mark_shim_used(ShimType::VecDeque);
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     let inner_type = self.compile(inner);
                     return self.make_ts_type_ref("VecDeque", vec![Box::new(inner_type)]);
@@ -357,8 +366,10 @@ impl<'a> TypeCompiler<'a> {
             // LinkedList<T> -> LinkedList<T> (shim class)
             "LinkedList" => {
                 self.mark_shim_used(ShimType::LinkedList);
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     let inner_type = self.compile(inner);
                     return self.make_ts_type_ref("LinkedList", vec![Box::new(inner_type)]);
@@ -368,8 +379,10 @@ impl<'a> TypeCompiler<'a> {
             // BinaryHeap<T> -> BinaryHeap<T> (shim class)
             "BinaryHeap" => {
                 self.mark_shim_used(ShimType::BinaryHeap);
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     let inner_type = self.compile(inner);
                     return self.make_ts_type_ref("BinaryHeap", vec![Box::new(inner_type)]);
@@ -400,8 +413,10 @@ impl<'a> TypeCompiler<'a> {
             }
             // Box<T>, Rc<T>, Arc<T>, RefCell<T>, Cell<T>, Mutex<T>, RwLock<T> -> T (transparent)
             "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock" => {
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     return self.compile(inner);
                 }
@@ -440,8 +455,10 @@ impl<'a> TypeCompiler<'a> {
             // HashSet<T> -> HashSet<T> (shim class)
             "HashSet" => {
                 self.mark_shim_used(ShimType::HashSet);
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     return self.make_ts_type_ref("HashSet", vec![Box::new(self.compile(inner))]);
                 }
@@ -450,8 +467,10 @@ impl<'a> TypeCompiler<'a> {
             // BTreeSet<T> -> BTreeSet<T> (shim class)
             "BTreeSet" => {
                 self.mark_shim_used(ShimType::BTreeSet);
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     return self.make_ts_type_ref("BTreeSet", vec![Box::new(self.compile(inner))]);
                 }
@@ -459,8 +478,10 @@ impl<'a> TypeCompiler<'a> {
             }
             // Cow<T> -> T (transparent for codegen purposes)
             "Cow" => {
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     return self.compile(inner);
                 }
@@ -468,8 +489,10 @@ impl<'a> TypeCompiler<'a> {
             }
             // PhantomData<T> -> T (extract the inner type parameter)
             "PhantomData" => {
-                if let Some(inner) =
-                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                if let Some(inner) = generic_type
+                    .params
+                    .first()
+                    .and_then(|p| self.extract_type(p))
                 {
                     return self.compile(inner);
                 }
@@ -488,11 +511,8 @@ impl<'a> TypeCompiler<'a> {
             }),
             // SystemTime -> Date
             "SystemTime" => {
-                let type_name = swc_ecma_ast::Ident::new(
-                    "Date".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                );
+                let type_name =
+                    swc_ecma_ast::Ident::new("Date".into(), DUMMY_SP, SyntaxContext::empty());
                 TsType::TsTypeRef(TsTypeRef {
                     span: DUMMY_SP,
                     type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
@@ -595,8 +615,7 @@ impl<'a> TypeCompiler<'a> {
 
     /// Helper to create a TypeScript type reference with parameters
     fn make_ts_type_ref(&self, name: &str, params: Vec<Box<TsType>>) -> TsType {
-        let type_name =
-            swc_ecma_ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
+        let type_name = swc_ecma_ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
 
         let type_params = if params.is_empty() {
             None

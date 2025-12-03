@@ -1,0 +1,12 @@
+{
+	"name": "@rydshift/test-harness",
+	"version": "0.1.0",
+	"description": "TypeScript test runner for Rust2TS verification",
+	"type": "module",
+	"main": "runner.ts",
+	"scripts": {
+		"test": "bun runner.ts",
+		"test:advanced": "bun runner.ts ../../rydshift/outputs/advanced_features.ts",
+		"test:all": "bun run-all.ts"
+	}
+}

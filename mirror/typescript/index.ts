@@ -1,3 +1,7 @@
+import { Item } from "./item";
+
+Item.make(9);
+typeof Item;
 export enum Ordering {
 	Less = -1,
 	Equal = 0,
@@ -95,29 +99,21 @@ export interface Hash<T> {
 	hash(self: T, state: Hasher): void;
 }
 
-export class Vec<T> {
-	[index: number]: T;
-	private inner: T[];
+export class Vec<T> extends Array<T> {
+	/** Associated type for Container trait */
+	declare readonly Item: T;
 
 	constructor(elements?: T[]) {
-		this.inner = elements ? [...elements] : [];
-		// Return a Proxy to enable bracket notation (vec[0], vec[0] = value)
-		return new Proxy(this, {
-			get(target, prop) {
-				if (typeof prop === "string" && /^\d+$/.test(prop)) {
-					return target.inner[Number(prop)];
-				}
-				return (target as any)[prop];
-			},
-			set(target, prop, value) {
-				if (typeof prop === "string" && /^\d+$/.test(prop)) {
-					target.inner[Number(prop)] = value;
-					return true;
-				}
-				(target as any)[prop] = value;
-				return true;
-			},
-		});
+		if (elements) {
+			super(...elements);
+		} else {
+			super();
+		}
+	}
+
+	// Ensure map/filter etc return Array, not Vec, to avoid constructor issues
+	static get [Symbol.species](): ArrayConstructor {
+		return Array;
 	}
 
 	static new<T>(): Vec<T> {
@@ -133,131 +129,77 @@ export class Vec<T> {
 		return new Vec(Array.from({ length: len }, (_, i) => start + i));
 	}
 
-	static rangeBigInt(start: number | bigint, end: number | bigint, inclusive = false): Vec<bigint> {
+	static rangeBigInt(
+		start: number | bigint,
+		end: number | bigint,
+		inclusive = false,
+	): Vec<bigint> {
 		const s = BigInt(start);
 		const e = BigInt(end);
 		const len = Number(inclusive ? e - s + 1n : e - s);
 		return new Vec(Array.from({ length: len }, (_, i) => s + BigInt(i)));
 	}
 
-	push(value: T): void {
-		this.inner.push(value);
+	push(...items: T[]): number {
+		return super.push(...items);
 	}
 
 	pop(): T | undefined {
-		return this.inner.pop();
+		return super.pop();
 	}
 
 	get(index: number): T | undefined {
-		return this.inner[index];
+		return this[index];
 	}
 
 	len(): number {
-		return this.inner.length;
+		return this.length;
 	}
 
 	isEmpty(): boolean {
-		return this.inner.length === 0;
+		return this.length === 0;
 	}
 
 	clear(): void {
-		this.inner = [];
+		this.length = 0;
 	}
 
 	insert(index: number, element: T): void {
-		if (index > this.inner.length) {
+		if (index > this.length) {
 			throw new Error(
-				`index out of bounds: the len is ${this.inner.length} but the index is ${index}`,
+				`index out of bounds: the len is ${this.length} but the index is ${index}`,
 			);
 		}
-		this.inner.splice(index, 0, element);
+		this.splice(index, 0, element);
 	}
 
 	remove(index: number): T {
-		if (index >= this.inner.length) {
+		if (index >= this.length) {
 			throw new Error(
-				`index out of bounds: the len is ${this.inner.length} but the index is ${index}`,
+				`index out of bounds: the len is ${this.length} but the index is ${index}`,
 			);
 		}
-		return this.inner.splice(index, 1)[0];
+		return this.splice(index, 1)[0];
 	}
 
 	asSlice(): Slice<T> {
-		return new Slice(this.inner);
+		return new Slice(this);
 	}
 
 	first(): T | undefined {
-		return this.inner[0];
+		return this[0];
 	}
 
 	last(): T | undefined {
-		return this.inner[this.inner.length - 1];
+		return this[this.length - 1];
 	}
 
 	contains(value: T): boolean {
-		return this.inner.includes(value);
+		return this.includes(value);
 	}
 
 	toVec(): Vec<T> {
 		return this;
-	}
-
-	// Iterator methods - delegate to inner array
-	find(predicate: (value: T, index: number, array: T[]) => boolean): T | undefined {
-		return this.inner.find(predicate);
-	}
-
-	map<U>(callbackfn: (value: T, index: number, array: T[]) => U): U[] {
-		return this.inner.map(callbackfn);
-	}
-
-	filter(predicate: (value: T, index: number, array: T[]) => boolean): T[] {
-		return this.inner.filter(predicate);
-	}
-
-	forEach(callbackfn: (value: T, index: number, array: T[]) => void): void {
-		this.inner.forEach(callbackfn);
-	}
-
-	some(predicate: (value: T, index: number, array: T[]) => boolean): boolean {
-		return this.inner.some(predicate);
-	}
-
-	every(predicate: (value: T, index: number, array: T[]) => boolean): boolean {
-		return this.inner.every(predicate);
-	}
-
-	reduce<U>(callbackfn: (previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U, initialValue: U): U {
-		return this.inner.reduce(callbackfn, initialValue);
-	}
-
-	slice(start?: number, end?: number): T[] {
-		return this.inner.slice(start, end);
-	}
-
-	concat(...items: (T | T[])[]): T[] {
-		return this.inner.concat(...items);
-	}
-
-	flat<D extends number = 1>(depth?: D): T extends Vec<infer U> ? Vec<U> : T extends readonly (infer U)[] ? Vec<U> : Vec<T> {
-		return Vec.from(this.inner.flat(depth)) as any;
-	}
-
-	join(separator?: string): string {
-		return this.inner.join(separator);
-	}
-
-	reverse(): T[] {
-		return this.inner.reverse();
-	}
-
-	sort(compareFn?: (a: T, b: T) => number): T[] {
-		return this.inner.sort(compareFn);
-	}
-
-	// Make Vec iterable
-	[Symbol.iterator](): Iterator<T> {
-		return this.inner[Symbol.iterator]();
 	}
 }
 
@@ -266,6 +208,8 @@ export class Vec<T> {
  * Maps to Rust's `&[T]` type.
  */
 export class Slice<T> {
+	/** Associated type for Container trait */
+	declare readonly Item: T;
 	private readonly inner: readonly T[];
 
 	constructor(elements: readonly T[]) {
@@ -301,7 +245,9 @@ export class Slice<T> {
 	}
 
 	// Iterator methods
-	find(predicate: (value: T, index: number, array: readonly T[]) => boolean): T | undefined {
+	find(
+		predicate: (value: T, index: number, array: readonly T[]) => boolean,
+	): T | undefined {
 		return this.inner.find(predicate);
 	}
 
@@ -309,23 +255,39 @@ export class Slice<T> {
 		return this.inner.map(callbackfn);
 	}
 
-	filter(predicate: (value: T, index: number, array: readonly T[]) => boolean): T[] {
+	filter(
+		predicate: (value: T, index: number, array: readonly T[]) => boolean,
+	): T[] {
 		return this.inner.filter(predicate);
 	}
 
-	forEach(callbackfn: (value: T, index: number, array: readonly T[]) => void): void {
+	forEach(
+		callbackfn: (value: T, index: number, array: readonly T[]) => void,
+	): void {
 		this.inner.forEach(callbackfn);
 	}
 
-	some(predicate: (value: T, index: number, array: readonly T[]) => boolean): boolean {
+	some(
+		predicate: (value: T, index: number, array: readonly T[]) => boolean,
+	): boolean {
 		return this.inner.some(predicate);
 	}
 
-	every(predicate: (value: T, index: number, array: readonly T[]) => boolean): boolean {
+	every(
+		predicate: (value: T, index: number, array: readonly T[]) => boolean,
+	): boolean {
 		return this.inner.every(predicate);
 	}
 
-	reduce<U>(callbackfn: (previousValue: U, currentValue: T, currentIndex: number, array: readonly T[]) => U, initialValue: U): U {
+	reduce<U>(
+		callbackfn: (
+			previousValue: U,
+			currentValue: T,
+			currentIndex: number,
+			array: readonly T[],
+		) => U,
+		initialValue: U,
+	): U {
 		return this.inner.reduce(callbackfn, initialValue);
 	}
 
@@ -390,6 +352,14 @@ export class Option<T> {
 		}
 		return Option.none();
 	}
+
+	unwrapOrDefault(): T {
+		if (this.hasValue) {
+			return this.value as T;
+		}
+		// Return type-appropriate default (best effort)
+		return "" as unknown as T;
+	}
 }
 
 export class Result<T, E> {
@@ -397,7 +367,11 @@ export class Result<T, E> {
 	private error: E | undefined;
 	private isSuccess: boolean;
 
-	private constructor(value: T | undefined, error: E | undefined, isSuccess: boolean) {
+	private constructor(
+		value: T | undefined,
+		error: E | undefined,
+		isSuccess: boolean,
+	) {
 		this.value = value;
 		this.error = error;
 		this.isSuccess = isSuccess;
@@ -421,14 +395,18 @@ export class Result<T, E> {
 
 	unwrap(): T {
 		if (!this.isSuccess) {
-			throw new Error(`called \`Result::unwrap()\` on an \`Err\` value: ${this.error}`);
+			throw new Error(
+				`called \`Result::unwrap()\` on an \`Err\` value: ${this.error}`,
+			);
 		}
 		return this.value as T;
 	}
 
 	unwrapErr(): E {
 		if (this.isSuccess) {
-			throw new Error(`called \`Result::unwrap_err()\` on an \`Ok\` value: ${this.value}`);
+			throw new Error(
+				`called \`Result::unwrap_err()\` on an \`Ok\` value: ${this.value}`,
+			);
 		}
 		return this.error as E;
 	}
@@ -450,105 +428,105 @@ export class Result<T, E> {
 
 // Entry API for HashMap and BTreeMap
 export interface IMapEntry<K, V> {
-    orInsert(defaultValue: V): V;
-    orInsertWith(setter: () => V): V;
-    key(): K;
+	orInsert(defaultValue: V): V;
+	orInsertWith(setter: () => V): V;
+	key(): K;
 }
 
 export class OccupiedEntry<K, V> implements IMapEntry<K, V> {
-    private map: Map<K, V>;
-    private readonly _key: K;
-    private _value: V;
+	private map: Map<K, V>;
+	private readonly _key: K;
+	private _value: V;
 
-    constructor(map: Map<K, V>, key: K, value: V) {
-        this.map = map;
-        this._key = key;
-        this._value = value;
-    }
+	constructor(map: Map<K, V>, key: K, value: V) {
+		this.map = map;
+		this._key = key;
+		this._value = value;
+	}
 
-    orInsert(defaultValue: V): V {
-        return this._value;
-    }
+	orInsert(defaultValue: V): V {
+		return this._value;
+	}
 
-    orInsertWith(setter: () => V): V {
-        return this._value;
-    }
+	orInsertWith(setter: () => V): V {
+		return this._value;
+	}
 
-    get(): V {
-        return this._value;
-    }
-    
-    getMut(): V {
-        return this._value;
-    }
+	get(): V {
+		return this._value;
+	}
 
-    insert(value: V): V {
-        const old = this.map.get(this._key);
-        this.map.set(this._key, value);
-        this._value = value;
-        return old!;
-    }
-    
-    key(): K {
-        return this._key;
-    }
+	getMut(): V {
+		return this._value;
+	}
 
-    remove(): V {
-        this.map.delete(this._key);
-        return this._value;
-    }
+	insert(value: V): V {
+		const old = this.map.get(this._key);
+		this.map.set(this._key, value);
+		this._value = value;
+		return old!;
+	}
 
-    // New methods to reflect Rust's API better
-    removeEntry(): [K, V] {
-        this.map.delete(this._key);
-        return [this._key, this._value];
-    }
+	key(): K {
+		return this._key;
+	}
 
-    intoMut(): V {
-        return this._value;
-    }
+	remove(): V {
+		this.map.delete(this._key);
+		return this._value;
+	}
 
-    // Set the value and return a mutable reference to it (in TS, the value itself)
-    // This allows `entry.and_modify(|v| *v += 1)` to be simulated.
-    andModify(f: (value: V) => void): OccupiedEntry<K, V> {
-        f(this._value);
-        this.map.set(this._key, this._value); // Ensure map is updated if value is primitive
-        return this;
-    }
+	// New methods to reflect Rust's API better
+	removeEntry(): [K, V] {
+		this.map.delete(this._key);
+		return [this._key, this._value];
+	}
+
+	intoMut(): V {
+		return this._value;
+	}
+
+	// Set the value and return a mutable reference to it (in TS, the value itself)
+	// This allows `entry.and_modify(|v| *v += 1)` to be simulated.
+	andModify(f: (value: V) => void): OccupiedEntry<K, V> {
+		f(this._value);
+		this.map.set(this._key, this._value); // Ensure map is updated if value is primitive
+		return this;
+	}
 }
 
 export class VacantEntry<K, V> implements IMapEntry<K, V> {
-    private map: Map<K, V>;
-    private readonly _key: K;
+	private map: Map<K, V>;
+	private readonly _key: K;
 
-    constructor(map: Map<K, V>, key: K) {
-        this.map = map;
-        this._key = key;
-    }
+	constructor(map: Map<K, V>, key: K) {
+		this.map = map;
+		this._key = key;
+	}
 
-    orInsert(defaultValue: V): V {
-        this.map.set(this._key, defaultValue);
-        return defaultValue;
-    }
+	orInsert(defaultValue: V): V {
+		this.map.set(this._key, defaultValue);
+		return defaultValue;
+	}
 
-    orInsertWith(setter: () => V): V {
-        const value = setter();
-        this.map.set(this._key, value);
-        return value;
-    }
+	orInsertWith(setter: () => V): V {
+		const value = setter();
+		this.map.set(this._key, value);
+		return value;
+	}
 
-    insert(value: V): V {
-        this.map.set(this._key, value);
-        return value;
-    }
+	insert(value: V): V {
+		this.map.set(this._key, value);
+		return value;
+	}
 
-    key(): K {
-        return this._key;
-    }
-    
-    intoKey(): K {
-        return this._key;
-    }
+	key(): K {
+		return this._key;
+	}
+
+	intoKey(): K {
+		return this._key;
+	}
 }
 
 export type Entry<K, V> = OccupiedEntry<K, V> | VacantEntry<K, V>;
@@ -596,13 +574,13 @@ export class HashMap<K, V> {
 		this.inner.clear();
 	}
 
-    entry(key: K): Entry<K, V> {
-        if (this.inner.has(key)) {
-            return new OccupiedEntry(this.inner, key, this.inner.get(key)!);
-        } else {
-            return new VacantEntry(this.inner, key);
-        }
-    }
+	entry(key: K): Entry<K, V> {
+		if (this.inner.has(key)) {
+			return new OccupiedEntry(this.inner, key, this.inner.get(key)!);
+		} else {
+			return new VacantEntry(this.inner, key);
+		}
+	}
 
 	[Symbol.iterator](): Iterator<[K, V]> {
 		return this.inner[Symbol.iterator]();
@@ -707,7 +685,9 @@ export class VecDeque<T> {
 	}
 
 	// Iterator methods
-	find(predicate: (value: T, index: number, array: T[]) => boolean): T | undefined {
+	find(
+		predicate: (value: T, index: number, array: T[]) => boolean,
+	): T | undefined {
 		return this.inner.find(predicate);
 	}
 
@@ -776,7 +756,9 @@ export class LinkedList<T> {
 	}
 
 	// Iterator methods
-	find(predicate: (value: T, index: number, array: T[]) => boolean): T | undefined {
+	find(
+		predicate: (value: T, index: number, array: T[]) => boolean,
+	): T | undefined {
 		return this.inner.find(predicate);
 	}
 
@@ -840,13 +822,13 @@ export class BTreeMap<K, V> {
 		this.inner.clear();
 	}
 
-    entry(key: K): Entry<K, V> {
-        if (this.inner.has(key)) {
-            return new OccupiedEntry(this.inner, key, this.inner.get(key)!);
-        } else {
-            return new VacantEntry(this.inner, key);
-        }
-    }
+	entry(key: K): Entry<K, V> {
+		if (this.inner.has(key)) {
+			return new OccupiedEntry(this.inner, key, this.inner.get(key)!);
+		} else {
+			return new VacantEntry(this.inner, key);
+		}
+	}
 
 	[Symbol.iterator](): Iterator<[K, V]> {
 		return this.inner[Symbol.iterator]();

@@ -13,9 +13,9 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 console_error_panic_hook = { version = "0.1", optional = true }
 
-# Reference to the rust2ts test lib for running Rust-side tests
-# The lib is named "tests" in rust2ts/Cargo.toml
-tests = { package = "rust2ts", path = "../rust2ts" }
+# Reference to the rydshift test lib for running Rust-side tests
+# The lib is named "tests" in rydshift/Cargo.toml
+tests = { package = "rydshift", path = "../rydshift" }
 
 [dev-dependencies]
 wasm-bindgen-test = "0.3"
