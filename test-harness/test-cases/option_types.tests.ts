@@ -46,7 +46,7 @@ export const tests: TestCaseDefinition[] = [
 		name: "match_option_simple_some",
 		module: "option_types",
 		function: "testMatchOptionSimple",
-		args: [{ value: '"hello"', type: "string" }],
+		args: [{ value: "hello", type: "string" }],
 		expected: { value: "Text: hello", type: "string" },
 		comparison: "eq",
 	},
@@ -84,7 +84,7 @@ export const tests: TestCaseDefinition[] = [
 		function: "testOptionInIfLetChain",
 		args: [
 			{ value: "10", type: "number" },
-			{ value: '"world"', type: "string" },
+			{ value: "world", type: "string" },
 		],
 		expected: { value: "Both: 10 and world", type: "string" },
 		comparison: "eq",

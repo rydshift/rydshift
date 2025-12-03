@@ -80,12 +80,13 @@ export const tests: TestCaseDefinition[] = [
 	},
 
 	// Multi shadow - complex shadowing with a and b
+	// a=1, b=2, then a=a+b=3, b=a+b=5, a=a+b=8, return a+b=13
 	{
 		name: "multi_shadow",
 		module: "shadowing_test",
 		function: "multiShadow",
 		args: [],
-		expected: { value: "11", type: "number" },
+		expected: { value: "13", type: "number" },
 		comparison: "eq",
 	},
 

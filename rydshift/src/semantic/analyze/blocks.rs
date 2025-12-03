@@ -313,11 +313,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     depth = depth.saturating_sub(1);
                     current.push(c);
                 }
-                // Only treat < as opening bracket if followed by an identifier (generic type)
+                // Only treat < as opening bracket if preceded by identifier WITHOUT whitespace
+                // (generic type like Vec<T> vs comparison like x < y)
                 '<' if !in_string => {
-                    // Check if this looks like a generic type (preceded by identifier or ::)
-                    let trimmed = current.trim_end();
-                    let is_generic = trimmed.ends_with(|c: char| c.is_alphanumeric() || c == '_' || c == ':');
+                    // Check if preceded directly by an identifier (no whitespace)
+                    // Generic brackets: Vec<T>, Option<String> - no space before <
+                    // Comparisons: x < y, a < b - space before <
+                    let is_generic = current.ends_with(|c: char| c.is_alphanumeric() || c == '_');
                     if is_generic {
                         angle_depth += 1;
                     }

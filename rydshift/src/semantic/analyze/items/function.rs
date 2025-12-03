@@ -70,32 +70,32 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // 1. Enter Generic Scope - this allows T, U, etc. to be resolved
         self.enter_generic_scope(&item.sig.generics);
 
-        // 2. Analyze Parameters
+        // 2. Analyze Parameters - first pass just collects names and types
+        // We record which parameters have complex patterns but don't analyze them yet
         let mut param_names = Vec::new();
         let mut param_types = Vec::new();
-        let mut param_patterns = Vec::new();
+        let mut has_complex_pattern = Vec::new();
         for input in &item.sig.inputs {
             match input {
                 syn::FnArg::Typed(pat_type) => {
                     let ty = self.resolve_type(&pat_type.ty);
                     param_types.push(ty);
                     // Extract parameter name from pattern
-                    let (param_name, pattern) = if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
+                    let (param_name, is_complex) = if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
                         // Simple identifier - no destructuring needed
-                        (pat_ident.ident.to_string(), None)
+                        (pat_ident.ident.to_string(), false)
                     } else {
-                        // Complex pattern - needs destructuring
-                        let pattern = self.analyze_pattern(&pat_type.pat);
-                        (format!("arg{}", param_names.len()), Some(pattern))
+                        // Complex pattern - will be analyzed in function scope
+                        (format!("arg{}", param_names.len()), true)
                     };
                     param_names.push(param_name);
-                    param_patterns.push(pattern);
+                    has_complex_pattern.push(is_complex);
                 }
                 syn::FnArg::Receiver(_) => {
                     // self argument
                     param_names.push("self".to_string());
                     param_types.push(ResolvedType::Unknown);
-                    param_patterns.push(None);
+                    has_complex_pattern.push(false);
                 }
             }
         }
@@ -113,18 +113,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         // 4. Register Symbol - check if already pre-declared
+        // We'll update param_patterns after analyzing them in the function scope
         let id = if let Some(existing_id) = self
             .current_scope
             .resolve(&name, &self.generic_context_stack)
         {
-            // Update the pre-declared symbol with param_patterns
-            if let Some(SymbolInfo::Function {
-                param_patterns: existing_patterns,
-                ..
-            }) = self.module.symbol_table.get_mut(existing_id)
-            {
-                *existing_patterns = param_patterns;
-            }
             existing_id
         } else {
             // Create new symbol (nested function case)
@@ -134,7 +127,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 signature,
                 generics,
                 owner_type: None, // Standalone function, not in an impl block
-                param_patterns,
+                param_patterns: Vec::new(), // Will be populated after analyzing in function scope
             };
             let id = self.module.symbol_table.add(info);
             let _ = self.current_scope.define(name.clone(), id);
@@ -149,6 +142,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         std::mem::swap(&mut self.current_scope, &mut fn_scope);
 
         // Bind arguments to scope - analyze each parameter pattern WITH type info
+        // Also capture patterns for destructuring codegen
+        let mut param_patterns = Vec::new();
         let mut type_idx = 0;
         for input in item.sig.inputs.iter() {
             match input {
@@ -156,7 +151,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     // Get the resolved type for this parameter
                     let param_type = param_types.get(type_idx).cloned().unwrap_or(ResolvedType::Unknown);
                     // Analyze the pattern WITH type - this registers the variable with correct type
-                    let _ = self.analyze_pattern_with_type(&pat_type.pat, &param_type);
+                    let pattern = self.analyze_pattern_with_type(&pat_type.pat, &param_type);
+                    // Only store complex patterns (not simple identifiers)
+                    if has_complex_pattern.get(type_idx).copied().unwrap_or(false) {
+                        param_patterns.push(Some(pattern));
+                    } else {
+                        param_patterns.push(None);
+                    }
                     type_idx += 1;
                 }
                 syn::FnArg::Receiver(_) => {
@@ -167,9 +168,19 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     };
                     let param_id = self.module.symbol_table.add(info);
                     let _ = self.current_scope.define("self".to_string(), param_id);
+                    param_patterns.push(None);
                     type_idx += 1;
                 }
             }
+        }
+
+        // Update the symbol with the param_patterns analyzed in function scope
+        if let Some(SymbolInfo::Function {
+            param_patterns: existing_patterns,
+            ..
+        }) = self.module.symbol_table.get_mut(id)
+        {
+            *existing_patterns = param_patterns;
         }
 
         let body = self.analyze_block(&item.block);

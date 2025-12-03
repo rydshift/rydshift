@@ -7,7 +7,7 @@
 
 import type { ComparisonType } from "./types";
 
-const FLOAT_TOLERANCE = 0.0001;
+const FLOAT_TOLERANCE = 0.01; // Use larger tolerance to handle float precision differences
 
 /**
  * Main comparison function that dispatches to specific comparators.

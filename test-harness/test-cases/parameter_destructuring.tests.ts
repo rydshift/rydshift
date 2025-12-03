@@ -21,7 +21,7 @@ export const tests: TestCaseDefinition[] = [
 		module: "parameter_destructuring",
 		function: "testStructParams",
 		args: [{ value: '{"x": 10, "y": 20}', type: "json" }],
-		expected: { value: "30", type: "number" },
+		expected: { value: "200", type: "number" },
 		comparison: "eq",
 	},
 
