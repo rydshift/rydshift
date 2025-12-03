@@ -55,6 +55,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         let id = self.module.symbol_table.add(info);
-        let _ = self.current_scope.define(name.to_string(), id);
+        let _ = self.define_in_scope(name.to_string(), id);
     }
 }

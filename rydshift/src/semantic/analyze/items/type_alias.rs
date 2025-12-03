@@ -8,7 +8,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         
         let info = SymbolInfo::TypeAlias { name: name.clone(), target: ty };
         let id = self.module.symbol_table.add(info);
-        let _ = self.current_scope.define(name, id);
+        let _ = self.define_in_scope(name, id);
 
         ResolvedItem::TypeAlias { id }
     }

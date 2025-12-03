@@ -7,11 +7,13 @@
 // --- Module Structure ---
 pub mod analyze;
 pub mod blocks;
+pub mod context;
 pub mod patterns;
 pub mod statements;
 pub mod types;
 
 pub use blocks::*;
+pub use context::*;
 pub use patterns::*;
 pub use statements::*;
 pub use types::*;
@@ -40,6 +42,20 @@ impl SymbolId {
     }
 }
 
+/// The result of resolving a name or path.
+///
+/// This is the unified type for what any identifier or path resolves to,
+/// enabling a single resolution entry point for the semantic analyzer.
+#[derive(Debug, Clone)]
+pub enum ResolvedName<'id> {
+    /// A symbol in the current module's scope or symbol table.
+    Symbol(SymbolId),
+    /// A type from the TypeRegistry (std/core/external crates).
+    Type(ResolvedType<'id>),
+    /// A module namespace (for path resolution like `foo::bar`).
+    Module(ModuleId<'id>),
+}
+
 #[derive(Debug)]
 pub struct SymbolTable<'id> {
     symbols: HashMap<SymbolId, SymbolInfo<'id>>,
@@ -47,13 +63,13 @@ pub struct SymbolTable<'id> {
 }
 
 impl<'id> SymbolTable<'id> {
-    fn new() -> Self {
+    pub fn new() -> Self {
         Self {
             symbols: HashMap::new(),
             next_id: 0,
         }
     }
-    fn add(&mut self, symbol_info: SymbolInfo<'id>) -> SymbolId {
+    pub fn add(&mut self, symbol_info: SymbolInfo<'id>) -> SymbolId {
         let id = SymbolId(self.next_id);
         self.next_id += 1;
         self.symbols.insert(id, symbol_info);
@@ -71,75 +87,6 @@ impl<'id> SymbolTable<'id> {
     }
 }
 
-#[derive(Debug, Clone)]
-pub struct Scope {
-    parent: Option<Box<Scope>>,
-    symbols: HashMap<String, SymbolId>,
-    /// Tracks shadow counts for variable names to generate unique output names.
-    /// Key is the original Rust name, value is the next shadow index to use.
-    shadow_counts: HashMap<String, u32>,
-}
-
-impl Scope {
-    fn new() -> Self {
-        Self {
-            parent: None,
-            symbols: HashMap::new(),
-            shadow_counts: HashMap::new(),
-        }
-    }
-    fn new_child(&self) -> Scope {
-        Self {
-            parent: Some(Box::new(self.clone())),
-            symbols: HashMap::new(),
-            // Inherit shadow counts so nested scopes continue the numbering sequence
-            shadow_counts: self.shadow_counts.clone(),
-        }
-    }
-    /// Define a symbol in the current scope.
-    /// If the name shadows a previous definition (in this scope or any parent),
-    /// returns a renamed version (e.g., "x__1", "x__2").
-    /// Otherwise returns the original name.
-    fn define(&mut self, name: String, id: SymbolId) -> String {
-        // Check if this name already exists in current scope or any parent scope
-        let is_shadowing = self.symbols.contains_key(&name)
-            || self
-                .parent
-                .as_ref()
-                .map_or(false, |p| p.resolve(&name, &[]).is_some());
-
-        let output_name = if is_shadowing {
-            // Get or initialize the shadow count for this name
-            let count = self.shadow_counts.entry(name.clone()).or_insert(0);
-            *count += 1;
-            // Use $N suffix - $ is valid in JS identifiers and won't be transformed by camelCase
-            format!("{}${}", name, count)
-        } else {
-            name.clone()
-        };
-
-        // Map original name -> SymbolId (for resolution by original name)
-        self.symbols.insert(name, id);
-
-        output_name
-    }
-    fn resolve(
-        &self,
-        name: &str,
-        generic_context: &[HashMap<String, SymbolId>],
-    ) -> Option<SymbolId> {
-        self.symbols.get(name).copied().or_else(|| {
-            for generic_scope in generic_context.iter().rev() {
-                if let Some(id) = generic_scope.get(name) {
-                    return Some(*id);
-                }
-            }
-            self.parent
-                .as_ref()
-                .and_then(|p| p.resolve(name, generic_context))
-        })
-    }
-}
 
 /// A generic parameter definition with its name and trait bounds.
 #[derive(Debug, Clone)]
@@ -240,16 +187,307 @@ pub enum EnumVariant<'id> {
 // --- The Analyzer ---
 
 pub struct SemanticAnalyzer<'a, 'id> {
+    /// The module being analyzed (contains items).
     pub(super) module: &'a mut Module<'id>,
-    pub(super) current_scope: Scope,
-    pub(super) function_return_type_stack: Vec<ResolvedType<'id>>,
-    pub(super) loop_break_type_stack: Vec<Option<ResolvedType<'id>>>,
-    pub(super) loop_label_stack: Vec<Option<String>>,
-    pub(super) async_context_stack: Vec<bool>,
-    pub(super) unsafe_context_stack: Vec<bool>,
+
+    // --- Arena-based scope management ---
+    /// The scope tree for this module.
+    pub(super) scope_tree: ScopeTree,
+    /// Current scope ID (index into scope_tree).
+    pub(super) current_scope: ScopeId,
+
+    // --- Context frames (replace parallel stacks) ---
+    /// Stack of function contexts (return type, async, unsafe, generics, self type).
+    pub(super) fn_stack: Vec<FnFrame<'id>>,
+    /// Stack of loop contexts (break type, label).
+    pub(super) loop_stack: Vec<LoopFrame<'id>>,
+
+    // --- Generic context (still needed for cross-scope generic resolution) ---
+    /// Stack of generic type parameter scopes.
+    /// Each entry maps generic param names (T, U) to their SymbolIds.
     pub(super) generic_context_stack: Vec<HashMap<String, SymbolId>>,
-    /// The current Self type name when inside an impl block (e.g., "Calculator")
-    pub(super) current_self_type_name: Option<String>,
+
+    /// Optional type registry for external type resolution (from rustdoc JSON).
+    pub(super) registry: Option<&'a crate::registry::TypeRegistry>,
+}
+
+// --- Compatibility helpers for gradual migration ---
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Get the current function's return type (if inside a function).
+    pub(super) fn current_return_type(&self) -> Option<&ResolvedType<'id>> {
+        self.fn_stack.last().map(|f| &f.return_type)
+    }
+
+    /// Check if we're in an async context.
+    pub(super) fn is_async_context(&self) -> bool {
+        self.fn_stack.last().map(|f| f.is_async).unwrap_or(false)
+    }
+
+    /// Check if we're in an unsafe context.
+    pub(super) fn is_unsafe_context(&self) -> bool {
+        self.fn_stack.last().map(|f| f.is_unsafe).unwrap_or(false)
+    }
+
+    /// Get the current Self type name (if inside an impl).
+    pub(super) fn current_self_type_name(&self) -> Option<&str> {
+        self.fn_stack
+            .iter()
+            .rev()
+            .find_map(|f| f.self_type_name.as_deref())
+    }
+
+    /// Get the current loop's break type (if inside a loop).
+    pub(super) fn current_loop_break_type(&self) -> Option<&Option<ResolvedType<'id>>> {
+        self.loop_stack.last().map(|l| &l.break_type)
+    }
+
+    /// Get the current loop's label (if inside a loop).
+    pub(super) fn current_loop_label(&self) -> Option<&str> {
+        self.loop_stack.last().and_then(|l| l.label.as_deref())
+    }
+
+    /// Find the break type for a labeled loop.
+    pub(super) fn find_loop_break_type(&self, label: Option<&str>) -> Option<&Option<ResolvedType<'id>>> {
+        match label {
+            Some(target_label) => {
+                self.loop_stack
+                    .iter()
+                    .rev()
+                    .find(|l| l.label.as_deref() == Some(target_label))
+                    .map(|l| &l.break_type)
+            }
+            None => self.current_loop_break_type(),
+        }
+    }
+
+    // --- Scope management helpers ---
+
+    /// Enter a new child scope of the given kind.
+    pub(super) fn enter_scope(&mut self, kind: ScopeKind) {
+        let new_scope = self.scope_tree.new_child(self.current_scope, kind);
+        self.current_scope = new_scope;
+    }
+
+    /// Leave the current scope, returning to the parent.
+    pub(super) fn leave_scope(&mut self) {
+        if let Some(parent) = self.scope_tree.parent(self.current_scope) {
+            self.current_scope = parent;
+        }
+    }
+
+    /// Define a symbol in the current scope.
+    /// Returns the output name (may be renamed for shadowing, e.g., "x$1").
+    pub(super) fn define_in_scope(&mut self, name: String, id: SymbolId) -> String {
+        self.scope_tree.define(self.current_scope, name, id)
+    }
+
+    /// Resolve a name in the current scope (walks parent chain + generic context).
+    pub(super) fn resolve_in_scope(&self, name: &str) -> Option<SymbolId> {
+        self.scope_tree.resolve(self.current_scope, name, &self.generic_context_stack)
+    }
+
+    // --- Unified Name Resolution ---
+
+    /// Resolve a single identifier using the layered resolution chain.
+    ///
+    /// Resolution order:
+    /// 1. Generic context stack (for type parameters like T, U)
+    /// 2. Current + parent scopes via scope_tree
+    /// 3. Module-local symbols (via imports)
+    /// 4. Other modules / crate root (project context) - TODO
+    /// 5. Type registry (std/core)
+    pub fn resolve_ident(&self, name: &str) -> Option<ResolvedName<'id>> {
+        // 1-2. Check scope chain + generic context
+        if let Some(sym) = self.resolve_in_scope(name) {
+            return Some(ResolvedName::Symbol(sym));
+        }
+
+        // 3. Check imports - currently handled by scope (TypeAlias entries)
+        // TODO: Add explicit import resolution when imports Vec is populated
+
+        // 4. Other modules / crate root
+        // TODO: Implement when ProjectContext has modules map
+
+        // 5. Type registry (std/core)
+        if let Some(registry) = self.registry {
+            if let Some(item) = registry.get_by_name(name).into_iter().next() {
+                // Convert registry item to ResolvedType
+                let resolved_type = self.convert_registry_item_to_resolved_name(item);
+                return Some(resolved_type);
+            }
+        }
+
+        None
+    }
+
+    /// Resolve a path (e.g., `foo::bar::Baz`) using the layered resolution chain.
+    ///
+    /// For single-segment paths, delegates to `resolve_ident`.
+    /// For multi-segment paths, resolves the first segment and then walks
+    /// through namespaces for subsequent segments.
+    pub fn resolve_path(&self, segments: &[String]) -> Option<ResolvedName<'id>> {
+        match segments {
+            [] => None,
+            [single] => self.resolve_ident(single),
+            [first, rest @ ..] => {
+                let base = self.resolve_ident(first)?;
+                self.resolve_path_from_base(base, rest)
+            }
+        }
+    }
+
+    /// Continue resolving a path from an already-resolved base.
+    fn resolve_path_from_base(
+        &self,
+        mut base: ResolvedName<'id>,
+        rest: &[String],
+    ) -> Option<ResolvedName<'id>> {
+        for seg in rest {
+            base = match base {
+                ResolvedName::Module(m) => self.resolve_in_module_namespace(m, seg)?,
+                ResolvedName::Symbol(sym) => self.resolve_in_symbol_namespace(sym, seg)?,
+                ResolvedName::Type(ref ty) => self.resolve_in_type_namespace(ty, seg)?,
+            };
+        }
+        Some(base)
+    }
+
+    /// Resolve a name within a module's namespace.
+    fn resolve_in_module_namespace(&self, _module_id: ModuleId<'id>, _name: &str) -> Option<ResolvedName<'id>> {
+        // TODO: Implement when ProjectContext has modules map
+        // Will look up the module's exported symbols
+        None
+    }
+
+    /// Resolve a name within a symbol's namespace (e.g., associated items).
+    fn resolve_in_symbol_namespace(&self, sym: SymbolId, name: &str) -> Option<ResolvedName<'id>> {
+        // Handle associated items: MyType::method, MyTrait::Assoc
+        if let Some(info) = self.module.symbol_table.get(sym) {
+            match info {
+                SymbolInfo::Struct { inherent_methods, .. } => {
+                    if let Some(&method_id) = inherent_methods.get(name) {
+                        return Some(ResolvedName::Symbol(method_id));
+                    }
+                }
+                SymbolInfo::Enum { inherent_methods, variants, .. } => {
+                    // Check variants first
+                    if variants.contains_key(name) {
+                        return Some(ResolvedName::Symbol(sym)); // Return enum itself for variant access
+                    }
+                    if let Some(&method_id) = inherent_methods.get(name) {
+                        return Some(ResolvedName::Symbol(method_id));
+                    }
+                }
+                SymbolInfo::Trait { associated_types, method_signatures, .. } => {
+                    if associated_types.contains(&name.to_string()) {
+                        // Associated type - return as a symbol reference
+                        return Some(ResolvedName::Symbol(sym));
+                    }
+                    if method_signatures.contains_key(name) {
+                        return Some(ResolvedName::Symbol(sym));
+                    }
+                }
+                SymbolInfo::Module { items, .. } => {
+                    // Inline module - search its items
+                    for &item_id in items {
+                        if let Some(item_info) = self.module.symbol_table.get(item_id) {
+                            let item_name = match item_info {
+                                SymbolInfo::Function { name, .. } => Some(name.as_str()),
+                                SymbolInfo::Struct { name, .. } => Some(name.as_str()),
+                                SymbolInfo::Enum { name, .. } => Some(name.as_str()),
+                                SymbolInfo::Trait { name, .. } => Some(name.as_str()),
+                                SymbolInfo::TypeAlias { name, .. } => Some(name.as_str()),
+                                _ => None,
+                            };
+                            if item_name == Some(name) {
+                                return Some(ResolvedName::Symbol(item_id));
+                            }
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        None
+    }
+
+    /// Resolve a name within a type's namespace (for registry types).
+    fn resolve_in_type_namespace(&self, ty: &ResolvedType<'id>, name: &str) -> Option<ResolvedName<'id>> {
+        // For types from the registry, look up associated items
+        if let Some(registry) = self.registry {
+            let type_name = match ty {
+                ResolvedType::Named(named) => &named.name,
+                ResolvedType::Generic(generic) => &generic.base.name,
+                _ => return None,
+            };
+
+            // Try to find a method on this type
+            if let Some(_method) = registry.find_method(type_name, name) {
+                // Return as a type since we can't create a proper SymbolId for registry items
+                return Some(ResolvedName::Type(ty.clone()));
+            }
+        }
+        None
+    }
+
+    /// Convert a registry item to a ResolvedName.
+    fn convert_registry_item_to_resolved_name(&self, item: &crate::registry::RegistryItem) -> ResolvedName<'id> {
+        use crate::registry::RegistryItem;
+
+        let named_type = match item {
+            RegistryItem::Struct(s) => NamedType {
+                name: s.name.clone(),
+                id: SymbolId::stdlib_placeholder(),
+                token: self.module.id,
+            },
+            RegistryItem::Enum(e) => NamedType {
+                name: e.name.clone(),
+                id: SymbolId::stdlib_placeholder(),
+                token: self.module.id,
+            },
+            RegistryItem::Trait(t) => NamedType {
+                name: t.name.clone(),
+                id: SymbolId::stdlib_placeholder(),
+                token: self.module.id,
+            },
+            _ => {
+                return ResolvedName::Type(ResolvedType::Unknown);
+            }
+        };
+
+        ResolvedName::Type(ResolvedType::Named(named_type))
+    }
+
+    // --- Function context helpers ---
+
+    /// Enter a function context.
+    pub(super) fn enter_function(&mut self, return_type: ResolvedType<'id>, is_async: bool, is_unsafe: bool) {
+        self.fn_stack.push(FnFrame::new(return_type, is_async, is_unsafe));
+    }
+
+    /// Enter a function context with self type (for impl methods).
+    pub(super) fn enter_method(&mut self, return_type: ResolvedType<'id>, is_async: bool, is_unsafe: bool, self_type_name: String) {
+        let mut frame = FnFrame::new(return_type, is_async, is_unsafe);
+        frame.self_type_name = Some(self_type_name);
+        self.fn_stack.push(frame);
+    }
+
+    /// Leave the current function context.
+    pub(super) fn leave_function(&mut self) {
+        self.fn_stack.pop();
+    }
+
+    // --- Loop context helpers ---
+
+    /// Enter a loop context.
+    pub(super) fn enter_loop(&mut self, break_type: Option<ResolvedType<'id>>, label: Option<String>) {
+        self.loop_stack.push(LoopFrame::new(break_type, label));
+    }
+
+    /// Leave the current loop context.
+    pub(super) fn leave_loop(&mut self) {
+        self.loop_stack.pop();
+    }
 }
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -435,6 +673,18 @@ impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
 
 /// The main entry point for the semantic analysis phase.
 pub fn analyze_file<'id>(file: &syn::File, guard: Guard<'id>) -> Result<Module<'id>, ()> {
+    analyze_file_with_registry(file, guard, None)
+}
+
+/// Entry point for semantic analysis with an optional type registry.
+///
+/// The registry provides type information for external dependencies (including std/core)
+/// parsed from rustdoc JSON output.
+pub fn analyze_file_with_registry<'id>(
+    file: &syn::File,
+    guard: Guard<'id>,
+    registry: Option<&crate::registry::TypeRegistry>,
+) -> Result<Module<'id>, ()> {
     let module_id = ModuleId(guard.into());
     let mut module = Module {
         id: module_id,
@@ -443,17 +693,138 @@ pub fn analyze_file<'id>(file: &syn::File, guard: Guard<'id>) -> Result<Module<'
     };
     let mut analyzer = SemanticAnalyzer {
         module: &mut module,
-        current_scope: Scope::new(),
-        function_return_type_stack: Vec::new(),
-        loop_break_type_stack: Vec::new(),
-        loop_label_stack: Vec::new(),
-        async_context_stack: vec![false], // Start in a non-async context
-        unsafe_context_stack: vec![false], // Start in a safe context
+        scope_tree: ScopeTree::new(),
+        current_scope: ScopeId::ROOT,
+        fn_stack: Vec::new(),
+        loop_stack: Vec::new(),
         generic_context_stack: Vec::new(),
-        current_self_type_name: None,
+        registry,
     };
     analyzer.visit_file(file);
     Ok(module)
+}
+
+// ============================================================================
+// Project Analysis (Multi-file)
+// ============================================================================
+
+/// Error type for project analysis.
+#[derive(Debug)]
+pub enum ProjectError {
+    /// Failed to parse a file.
+    ParseError(String),
+    /// Failed to analyze a module.
+    AnalysisError(String),
+}
+
+impl std::fmt::Display for ProjectError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            ProjectError::ParseError(msg) => write!(f, "Parse error: {}", msg),
+            ProjectError::AnalysisError(msg) => write!(f, "Analysis error: {}", msg),
+        }
+    }
+}
+
+impl std::error::Error for ProjectError {}
+
+/// Result of analyzing an entire project.
+///
+/// Contains all analyzed modules and the project context with cross-module information.
+pub struct AnalyzedProject<'a, 'id> {
+    /// The project context with module map and global symbols.
+    pub context: ProjectContext<'a, 'id>,
+    /// The analyzed modules as `Module` structs (for codegen compatibility).
+    pub modules: HashMap<String, Module<'id>>,
+}
+
+/// Analyze an entire project (multiple modules).
+///
+/// This function performs a two-pass analysis:
+/// 1. **Pass 1 (Collection)**: Parse all files and collect top-level definitions
+///    (structs, enums, functions, etc.) so they're known before analyzing bodies.
+/// 2. **Pass 2 (Analysis)**: Full semantic analysis of each module with cross-module
+///    resolution enabled.
+///
+/// # Arguments
+/// * `parsed_modules` - Pre-parsed modules (use `ParsedModule::new()` to create)
+/// * `guard` - Generativity guard for the lifetime marker
+/// * `registry` - Optional type registry for external types (std/core)
+///
+/// # Example
+/// ```ignore
+/// use rydshift::semantic::{analyze_project, ParsedModule};
+///
+/// let modules = vec![
+///     ParsedModule::new(
+///         PathBuf::from("src/lib.rs"),
+///         syn::parse_file(&source)?,
+///         vec!["crate".to_string()],
+///     ),
+/// ];
+///
+/// generativity::make_guard!(guard);
+/// let project = analyze_project(&modules, guard, None)?;
+/// ```
+pub fn analyze_project<'a, 'id>(
+    parsed_modules: &[ParsedModule],
+    guard: Guard<'id>,
+    registry: Option<&'a crate::registry::TypeRegistry>,
+) -> Result<AnalyzedProject<'a, 'id>, ProjectError> {
+    let mut project_context = ProjectContext::new(registry);
+    let mut analyzed_modules: HashMap<String, Module<'id>> = HashMap::new();
+    let module_id = ModuleId(guard.into());
+
+    // Pass 1: Create module entries and collect top-level definitions
+    // For now, we do a simplified single-pass approach
+    // A full implementation would do:
+    // 1. Pre-declare all top-level items across all modules
+    // 2. Then analyze bodies with cross-module resolution
+
+    for parsed in parsed_modules {
+        let path_str = parsed.path.join("::");
+
+        // Create module context entry
+        project_context.add_module(parsed.path.clone());
+
+        // Analyze the module
+        let mut module = Module {
+            id: module_id,
+            symbol_table: SymbolTable::new(),
+            items: Vec::new(),
+        };
+
+        // Scope for the analyzer borrow
+        let scope_tree = {
+            let mut analyzer = SemanticAnalyzer {
+                module: &mut module,
+                scope_tree: ScopeTree::new(),
+                current_scope: ScopeId::ROOT,
+                fn_stack: Vec::new(),
+                loop_stack: Vec::new(),
+                generic_context_stack: Vec::new(),
+                registry,
+            };
+
+            // Use visit_file which handles both passes internally
+            analyzer.visit_file(&parsed.ast);
+
+            // Return the scope tree before the borrow ends
+            std::mem::take(&mut analyzer.scope_tree)
+        };
+
+        // Copy the scope tree to the module context
+        if let Some(ctx) = project_context.get_module_mut(&path_str) {
+            ctx.scope_tree = scope_tree;
+        }
+
+        analyzed_modules.insert(path_str, module);
+    }
+
+    Ok(AnalyzedProject {
+        context: project_context,
+        modules: analyzed_modules,
+    })
 }
 
 // --- SemanticInfo Trait ---

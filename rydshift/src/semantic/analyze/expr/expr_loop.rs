@@ -25,15 +25,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let inferred_break_type = self.infer_loop_break_type(&expr.body, label.as_deref());
 
         // 2. Push context before analyzing the body.
-        self.loop_break_type_stack.push(inferred_break_type.clone());
-        self.loop_label_stack.push(label.clone());
+        self.enter_loop(inferred_break_type.clone(), label.clone());
 
         // 3. Analyze the loop's body.
         let block = self.analyze_block(&expr.body);
 
         // 4. Pop context after analysis.
-        self.loop_label_stack.pop();
-        self.loop_break_type_stack.pop();
+        self.leave_loop();
 
         // The type of the loop expression is the type of the value it breaks with.
         let resolved_type = inferred_break_type.unwrap_or(ResolvedType::Never);

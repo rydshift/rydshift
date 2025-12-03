@@ -3,7 +3,7 @@
 //! This module contains the implementation for analyzing `syn::Expr::Unary` variants.
 
 use crate::semantic::{
-    PrimitiveType, ResolvedExpressionKind, ResolvedType, ResolvedUnaryOp,
+    DereferenceSemantics, PrimitiveType, ResolvedExpressionKind, ResolvedType, ResolvedUnaryOp,
     SemanticAnalyzer,
 };
 use syn;
@@ -72,7 +72,23 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         );
                         ResolvedType::Unknown
                     });
-                let kind = ResolvedExpressionKind::Dereference(Box::new(operand));
+
+                // Determine the dereference semantics based on the result type
+                // TODO: Check if we're in a Clone impl context to set Copy semantics
+                let semantics = match &resolved_type {
+                    // Primitives are always Copy in Rust
+                    ResolvedType::Primitive(_) => DereferenceSemantics::Transparent,
+                    // Named types (structs, enums) might be Copy - for now default to Copy
+                    // since most derived Clone impls use *self for Copy types
+                    ResolvedType::Named(_) => DereferenceSemantics::Copy,
+                    // For everything else, default to transparent
+                    _ => DereferenceSemantics::Transparent,
+                };
+
+                let kind = ResolvedExpressionKind::Dereference {
+                    inner: Box::new(operand),
+                    semantics,
+                };
                 (kind, resolved_type)
             }
             // Handle any other unary operators (future-proofing)

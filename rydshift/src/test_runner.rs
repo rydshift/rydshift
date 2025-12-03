@@ -4,6 +4,140 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use walkdir::WalkDir;
 
+// ============================================================================
+// Inline expand module for the test-runner binary
+// (The expand module is part of main.rs, not accessible from this binary)
+// ============================================================================
+
+/// Find Cargo.toml by walking up from the given file path
+fn find_cargo_manifest(file_path: &Path) -> Option<PathBuf> {
+    let file_path = file_path.canonicalize().ok()?;
+    let mut current = file_path.parent()?;
+
+    loop {
+        let manifest = current.join("Cargo.toml");
+        if manifest.exists() {
+            return Some(manifest);
+        }
+        match current.parent() {
+            Some(parent) => current = parent,
+            None => return None,
+        }
+    }
+}
+
+/// Get the library root path from Cargo.toml
+fn get_lib_root(manifest_path: &Path) -> Option<PathBuf> {
+    let content = fs::read_to_string(manifest_path).ok()?;
+    let manifest_dir = manifest_path.parent()?;
+
+    let mut in_lib = false;
+    for line in content.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with('[') {
+            in_lib = trimmed == "[lib]";
+            continue;
+        }
+        if in_lib && trimmed.starts_with("path") {
+            if let Some(eq_pos) = trimmed.find('=') {
+                let value = trimmed[eq_pos + 1..].trim();
+                let path_str = value
+                    .trim_start_matches('"')
+                    .trim_start_matches('\'')
+                    .trim_end_matches('"')
+                    .trim_end_matches('\'');
+                let lib_path = manifest_dir.join(path_str);
+                return lib_path.parent().map(|p| p.to_path_buf());
+            }
+        }
+    }
+
+    let default_lib = manifest_dir.join("src/lib.rs");
+    if default_lib.exists() {
+        return Some(manifest_dir.join("src"));
+    }
+    None
+}
+
+/// Compute the module path for a given file relative to a Cargo manifest
+fn compute_module_path(file_path: &Path, manifest_path: &Path) -> Option<String> {
+    let file_path = file_path.canonicalize().ok()?;
+    let manifest_dir = manifest_path.parent()?;
+
+    let lib_root = get_lib_root(manifest_path).unwrap_or_else(|| manifest_dir.join("src"));
+    let relative = file_path.strip_prefix(&lib_root).ok()?;
+
+    let file_name = relative.file_name()?.to_str()?;
+    if relative.parent().map_or(true, |p| p.as_os_str().is_empty()) {
+        if file_name == "lib.rs" || file_name == "main.rs" || file_name == "mod.rs" {
+            return None;
+        }
+    }
+
+    let mut parts = Vec::new();
+    for component in relative.iter() {
+        let s = component.to_str()?;
+        if s.ends_with(".rs") {
+            let module_name = s.strip_suffix(".rs")?;
+            if module_name != "mod" {
+                parts.push(module_name.to_string());
+            }
+        } else {
+            parts.push(s.to_string());
+        }
+    }
+
+    if parts.is_empty() {
+        None
+    } else {
+        Some(parts.join("::"))
+    }
+}
+
+/// Expand macros in a Rust source file using cargo expand
+fn expand_source(input_path: &Path) -> Result<String, String> {
+    let manifest_path = find_cargo_manifest(input_path)
+        .ok_or_else(|| "No Cargo.toml found".to_string())?;
+
+    let module_path = compute_module_path(input_path, &manifest_path);
+
+    let mut cmd = Command::new("cargo");
+    cmd.arg("expand");
+    cmd.arg("--manifest-path").arg(&manifest_path);
+    cmd.arg("--lib");
+
+    // --ugly only works when expanding the entire crate
+    if module_path.is_none() {
+        cmd.arg("--ugly");
+    }
+
+    if let Some(ref module) = module_path {
+        cmd.arg(module);
+    }
+
+    if let Some(manifest_dir) = manifest_path.parent() {
+        cmd.current_dir(manifest_dir);
+    }
+
+    let output = cmd
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .map_err(|e| format!("Failed to run cargo expand: {}", e))?;
+
+    if output.status.success() {
+        String::from_utf8(output.stdout)
+            .map_err(|e| format!("Invalid UTF-8 in expanded output: {}", e))
+    } else {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        Err(format!("cargo expand failed: {}", stderr))
+    }
+}
+
+// ============================================================================
+// Test Runner Implementation
+// ============================================================================
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum OutputFormat {
     TypeScript,
@@ -40,6 +174,8 @@ struct TestRunnerConfig {
     output_format: OutputFormat,
     /// None = default (expansion enabled), Some(true) = force expand, Some(false) = no expand
     expand: Option<bool>,
+    /// Debug mode: outputs each file to a directory with both generated code and expanded source
+    debug_mode: bool,
 }
 
 impl TestRunnerConfig {
@@ -52,6 +188,7 @@ impl TestRunnerConfig {
         let mut specific_files = None;
         let mut output_format = OutputFormat::TypeScript; // Default to TypeScript
         let mut expand = None;
+        let mut debug_mode = true; // Default to debug mode
 
         // Parse command line arguments
         for arg in &args[1..] {
@@ -64,6 +201,8 @@ impl TestRunnerConfig {
                 "--ts" | "--typescript" => output_format = OutputFormat::TypeScript,
                 "--expand" => expand = Some(true),
                 "--no-expand" => expand = Some(false),
+                "--debug" => debug_mode = true,
+                "--no-debug" => debug_mode = false,
                 "--help" | "-h" => {
                     println!("Usage: test-runner [OPTIONS] [FILES...]");
                     println!();
@@ -73,6 +212,8 @@ impl TestRunnerConfig {
                     println!("  --ts, --typescript      Output TypeScript with type annotations (default)");
                     println!("  --expand                Enable macro expansion via cargo expand (default)");
                     println!("  --no-expand             Disable macro expansion");
+                    println!("  --debug                 Debug mode: output to dir with generated code + expanded source (default)");
+                    println!("  --no-debug              Flat mode: output single file per input");
                     println!("  --skip-ts, --no-typescript  Skip TypeScript type checking");
                     println!("  --skip-lint, --no-lint  Skip Biome lint checking");
                     println!("  --no-behavioral, --skip-behavioral  Skip behavioral tests (on by default)");
@@ -83,10 +224,15 @@ impl TestRunnerConfig {
                         "  FILES...                Specific .rs files to process (default: all)"
                     );
                     println!();
+                    println!("Output Structure (debug mode - default):");
+                    println!("  outputs/<format>/<file_name>/");
+                    println!("    ├── output.<ts|js>       Generated TypeScript/JavaScript");
+                    println!("    └── source.expanded.rs   Macro-expanded Rust source");
+                    println!();
                     println!("Examples:");
-                    println!("  test-runner                    # Process all files to TypeScript");
+                    println!("  test-runner                    # Process all files (debug mode)");
+                    println!("  test-runner --no-debug         # Flat output (single file per input)");
                     println!("  test-runner --js               # Process all files to JavaScript");
-                    println!("  test-runner --expand           # Process with macro expansion");
                     println!("  test-runner if_let_patterns.rs # Process specific file");
                     println!("  test-runner -v --skip-ts       # Verbose without TS checking");
                     println!("  test-runner --no-behavioral    # Skip behavioral tests");
@@ -131,6 +277,7 @@ impl TestRunnerConfig {
             println!("Rydshift binary: {}", rydshift_binary.display());
             println!("TS runner directory: {}", ts_runner_dir.display());
             println!("Output format: {}", output_format.name());
+            println!("Debug mode: {}", debug_mode);
             println!("Run behavioral tests: {}", run_behavioral_tests);
         }
 
@@ -146,6 +293,7 @@ impl TestRunnerConfig {
             specific_files,
             output_format,
             expand,
+            debug_mode,
         })
     }
 
@@ -273,6 +421,8 @@ impl TestRunnerConfig {
 struct CompilationResult {
     input_path: PathBuf,
     output_path: PathBuf,
+    /// Path to the expanded source file (only in debug mode)
+    expanded_source_path: Option<PathBuf>,
     success: bool,
     error_message: Option<String>,
     typescript_errors: Vec<String>,
@@ -297,10 +447,11 @@ struct BehavioralTestSuite {
 }
 
 impl CompilationResult {
-    fn new(input_path: PathBuf, output_path: PathBuf) -> Self {
+    fn new(input_path: PathBuf, output_path: PathBuf, expanded_source_path: Option<PathBuf>) -> Self {
         Self {
             input_path,
             output_path,
+            expanded_source_path,
             success: false,
             error_message: None,
             typescript_errors: Vec::new(),
@@ -383,9 +534,27 @@ impl TestRunner {
     ) -> Result<CompilationResult, Box<dyn std::error::Error>> {
         let base_name = input_path.file_stem().unwrap().to_string_lossy();
         let ext = self.config.output_format.extension();
-        let output_path = self.config.outputs_dir.join(format!("{}.{}", base_name, ext));
 
-        let mut result = CompilationResult::new(input_path.to_path_buf(), output_path.clone());
+        // Determine output paths based on debug mode
+        let (output_path, expanded_source_path) = if self.config.debug_mode {
+            // Debug mode: create a directory for each file
+            let file_dir = self.config.outputs_dir.join(base_name.as_ref());
+            fs::create_dir_all(&file_dir)?;
+
+            let output = file_dir.join(format!("output.{}", ext));
+            let expanded = file_dir.join("source.expanded.rs");
+            (output, Some(expanded))
+        } else {
+            // Flat mode: single file per input
+            let output = self.config.outputs_dir.join(format!("{}.{}", base_name, ext));
+            (output, None)
+        };
+
+        let mut result = CompilationResult::new(
+            input_path.to_path_buf(),
+            output_path.clone(),
+            expanded_source_path.clone(),
+        );
 
         if self.config.verbose {
             println!(
@@ -394,6 +563,41 @@ impl TestRunner {
                 output_path.display(),
                 self.config.output_format.name()
             );
+            if let Some(ref expanded) = expanded_source_path {
+                println!("  Expanded source: {}", expanded.display());
+            }
+        }
+
+        // If debug mode, get the expanded source
+        if self.config.debug_mode {
+            if let Some(ref expanded_path) = expanded_source_path {
+                // Check if expansion is disabled
+                let should_expand = match self.config.expand {
+                    Some(false) => false,
+                    _ => true, // Default or explicit --expand
+                };
+
+                if should_expand {
+                    match expand_source(input_path) {
+                        Ok(expanded) => {
+                            fs::write(expanded_path, expanded)?;
+                            if self.config.verbose {
+                                println!("  Expanded source written to {}", expanded_path.display());
+                            }
+                        }
+                        Err(e) => {
+                            // Expansion failed - just copy the original source
+                            if self.config.verbose {
+                                println!("  Note: Expansion failed ({}), copying original source", e);
+                            }
+                            fs::copy(input_path, expanded_path)?;
+                        }
+                    }
+                } else {
+                    // Expansion disabled - just copy the original source
+                    fs::copy(input_path, expanded_path)?;
+                }
+            }
         }
 
         // Run the compiler
@@ -730,24 +934,51 @@ impl TestRunner {
         let mut error_count = 0;
 
         for result in results {
+            let input_name = result.input_path.file_name().unwrap().to_string_lossy();
+
             if result.success {
                 success_count += 1;
-                println!(
-                    "✅ {} → {}",
-                    result.input_path.file_name().unwrap().to_string_lossy(),
-                    result.output_path.file_name().unwrap().to_string_lossy()
-                );
+                if self.config.debug_mode {
+                    // In debug mode, show the directory path
+                    let dir_name = result.output_path.parent()
+                        .and_then(|p| p.file_name())
+                        .map(|n| n.to_string_lossy())
+                        .unwrap_or_default();
+                    println!("✅ {} → {}/", input_name, dir_name);
+                } else {
+                    println!(
+                        "✅ {} → {}",
+                        input_name,
+                        result.output_path.file_name().unwrap().to_string_lossy()
+                    );
+                }
             } else {
                 error_count += 1;
-                println!(
-                    "❌ {} → {}: {}",
-                    result.input_path.file_name().unwrap().to_string_lossy(),
-                    result.output_path.file_name().unwrap().to_string_lossy(),
-                    result
-                        .error_message
-                        .as_ref()
-                        .unwrap_or(&"Unknown error".to_string())
-                );
+                if self.config.debug_mode {
+                    let dir_name = result.output_path.parent()
+                        .and_then(|p| p.file_name())
+                        .map(|n| n.to_string_lossy())
+                        .unwrap_or_default();
+                    println!(
+                        "❌ {} → {}/: {}",
+                        input_name,
+                        dir_name,
+                        result
+                            .error_message
+                            .as_ref()
+                            .unwrap_or(&"Unknown error".to_string())
+                    );
+                } else {
+                    println!(
+                        "❌ {} → {}: {}",
+                        input_name,
+                        result.output_path.file_name().unwrap().to_string_lossy(),
+                        result
+                            .error_message
+                            .as_ref()
+                            .unwrap_or(&"Unknown error".to_string())
+                    );
+                }
                 // Show TypeScript errors if present
                 if !result.typescript_errors.is_empty() {
                     println!("  TypeScript errors:");
@@ -769,6 +1000,14 @@ impl TestRunner {
         println!("  Successful: {}", success_count);
         println!("  Failed: {}", error_count);
         println!("  Total: {}", results.len());
+
+        if self.config.debug_mode && success_count > 0 {
+            println!("\nOutput Structure (debug mode):");
+            println!("  {}/", self.config.outputs_dir.display());
+            println!("    └── <file_name>/");
+            println!("        ├── output.{}", self.config.output_format.extension());
+            println!("        └── source.expanded.rs");
+        }
 
         if error_count > 0 {
             println!("\nFailed files:");

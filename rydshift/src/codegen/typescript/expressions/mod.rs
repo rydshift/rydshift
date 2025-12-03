@@ -123,9 +123,26 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 // References are transparent in TypeScript
                 self.compile_expr(expression)
             }
-            ResolvedExpressionKind::Dereference(expr) => {
-                // Dereferences are transparent in TypeScript
-                self.compile_expr(expr)
+            ResolvedExpressionKind::Dereference { inner, semantics } => {
+                use crate::semantic::DereferenceSemantics;
+                match semantics {
+                    DereferenceSemantics::Transparent | DereferenceSemantics::Move => {
+                        // Transparent: just access the value (smart pointers, refs)
+                        self.compile_expr(inner)
+                    }
+                    DereferenceSemantics::Copy => {
+                        // Copy: create a shallow copy via object spread
+                        let inner_expr = self.compile_expr(inner);
+                        // Wrap in { ...expr } for object spread
+                        Expr::Object(ObjectLit {
+                            span: DUMMY_SP,
+                            props: vec![PropOrSpread::Spread(swc_ecma_ast::SpreadElement {
+                                dot3_token: DUMMY_SP,
+                                expr: Box::new(inner_expr),
+                            })],
+                        })
+                    }
+                }
             }
             ResolvedExpressionKind::Cast {
                 expression,

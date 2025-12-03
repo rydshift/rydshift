@@ -61,7 +61,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         let id = self.module.symbol_table.add(info);
-        let _ = self.current_scope.define(name, id);
+        let _ = self.define_in_scope(name, id);
     }
 
     pub(crate) fn analyze_item_fn(&mut self, item: &syn::ItemFn) -> ResolvedItem<'id> {
@@ -114,10 +114,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // 4. Register Symbol - check if already pre-declared
         // We'll update param_patterns after analyzing them in the function scope
-        let id = if let Some(existing_id) = self
-            .current_scope
-            .resolve(&name, &self.generic_context_stack)
-        {
+        let id = if let Some(existing_id) = self.resolve_in_scope(&name) {
             existing_id
         } else {
             // Create new symbol (nested function case)
@@ -130,16 +127,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 param_patterns: Vec::new(), // Will be populated after analyzing in function scope
             };
             let id = self.module.symbol_table.add(info);
-            let _ = self.current_scope.define(name.clone(), id);
+            let _ = self.define_in_scope(name.clone(), id);
             id
         };
 
         // 5. Analyze Body
-        self.function_return_type_stack.push(return_type);
-
-        // Scope for function body
-        let mut fn_scope = self.current_scope.new_child();
-        std::mem::swap(&mut self.current_scope, &mut fn_scope);
+        self.enter_function(return_type, item.sig.asyncness.is_some(), item.sig.unsafety.is_some());
+        self.enter_scope(crate::semantic::ScopeKind::Function);
 
         // Bind arguments to scope - analyze each parameter pattern WITH type info
         // Also capture patterns for destructuring codegen
@@ -167,7 +161,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         ty: ResolvedType::Unknown,
                     };
                     let param_id = self.module.symbol_table.add(info);
-                    let _ = self.current_scope.define("self".to_string(), param_id);
+                    let _ = self.define_in_scope("self".to_string(), param_id);
                     param_patterns.push(None);
                     type_idx += 1;
                 }
@@ -185,8 +179,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         let body = self.analyze_block(&item.block);
 
-        std::mem::swap(&mut self.current_scope, &mut fn_scope);
-        self.function_return_type_stack.pop();
+        self.leave_scope();
+        self.leave_function();
 
         self.leave_generic_scope();
 

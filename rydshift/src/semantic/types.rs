@@ -22,6 +22,22 @@ pub enum PrimitiveType {
     BigInt, // Corresponds to i64, u64, i128, u128
 }
 
+/// Represents the semantics of a dereference operation in Rust.
+/// This allows the code generator to emit the correct JavaScript for
+/// different dereference contexts (Copy types, moves, borrows, etc.).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum DereferenceSemantics {
+    /// The dereference is transparent - just access the value.
+    /// Used for smart pointers (Box, Rc, Arc) and refs in non-move context.
+    Transparent,
+    /// The dereference creates a bitwise copy (for Copy types).
+    /// In JS, this means creating a new object: `{ ...self }` for structs.
+    Copy,
+    /// The dereference transfers ownership (move semantics).
+    /// In JS, this is the same as transparent since JS doesn't track ownership.
+    Move,
+}
+
 /// Represents a user-defined named type, such as a struct, enum, or union.
 /// It is "branded" with the `'id` lifetime to ensure it can only be
 /// associated with symbols from its original module.

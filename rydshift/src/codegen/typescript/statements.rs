@@ -181,6 +181,22 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         pattern: &crate::semantic::ResolvedPattern<'id>,
         initializer: Option<&crate::semantic::ResolvedExpression<'id>>,
     ) -> Vec<Stmt> {
+        // Skip compile-time-only declarations (e.g., `let _: AssertParamIsClone<T>;`)
+        // These have no initializer and use wildcard patterns - they're type assertions only
+        if initializer.is_none() {
+            match pattern {
+                ResolvedPattern::Wildcard => {
+                    // Pure wildcard `_` with no initializer - skip entirely
+                    return vec![];
+                }
+                ResolvedPattern::Identifier { name, .. } if name.starts_with('_') => {
+                    // Named wildcard like `_0` with no initializer - skip entirely
+                    return vec![];
+                }
+                _ => {}
+            }
+        }
+
         // Check if initializer is a Try (?) expression - needs special handling
         if let Some(init_expr) = initializer {
             if let ResolvedExpressionKind::Try(inner) = &init_expr.kind {

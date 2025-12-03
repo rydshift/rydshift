@@ -16,7 +16,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let id = self.module.symbol_table.add(info);
 
         // Define in current scope so it can be referenced
-        let _ = self.current_scope.define(name.clone(), id);
+        let _ = self.define_in_scope(name.clone(), id);
 
         ResolvedItem::Const { id, name, value }
     }

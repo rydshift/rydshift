@@ -145,7 +145,10 @@ pub enum ResolvedExpressionKind<'id> {
         expression: Box<ResolvedExpression<'id>>,
         is_mutable: bool,
     },
-    Dereference(Box<ResolvedExpression<'id>>),
+    Dereference {
+        inner: Box<ResolvedExpression<'id>>,
+        semantics: crate::semantic::DereferenceSemantics,
+    },
     Cast {
         expression: Box<ResolvedExpression<'id>>,
         target_type: ResolvedType<'id>,

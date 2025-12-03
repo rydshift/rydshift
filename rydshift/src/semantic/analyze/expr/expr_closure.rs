@@ -44,8 +44,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             };
 
         // 1. Create a new scope for the closure's parameters and body.
-        let mut closure_scope = self.current_scope.new_child();
-        std::mem::swap(&mut self.current_scope, &mut closure_scope);
+        self.enter_scope(crate::semantic::ScopeKind::Closure);
 
         // 2. Analyze the parameters with expected types
         let params: Vec<_> = expr
@@ -84,7 +83,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         // Restore the parent scope.
-        std::mem::swap(&mut self.current_scope, &mut closure_scope);
+        self.leave_scope();
 
         // 5. The resolved type of the expression is a function pointer type.
         // Generate parameter names from patterns

@@ -38,9 +38,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
 
             // Try to resolve as a variable in scope
-            if let Some(id) = self
-                .current_scope
-                .resolve(&name, &self.generic_context_stack)
+            if let Some(id) = self.resolve_in_scope(&name)
                 && let Some(info) = self.module.symbol_table.get(id)
             {
                 let ty = match info {
@@ -64,15 +62,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // Handle Self::method() calls
             let resolved_type_name = if type_name == "Self" {
                 // Get the current self type from the impl context
-                self.current_self_type_name.clone()
+                self.current_self_type_name().map(|s| s.to_string())
             } else {
                 Some(type_name.clone())
             };
 
             // Try to resolve as an enum variant
-            if let Some(type_id) = self
-                .current_scope
-                .resolve(&type_name, &self.generic_context_stack)
+            if let Some(type_id) = self.resolve_in_scope(&type_name)
                 && let Some(SymbolInfo::Enum { name: enum_name, variants, .. }) =
                     self.module.symbol_table.get(type_id)
             {
@@ -113,9 +109,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             if let Some(actual_type_name) = resolved_type_name {
                 // Methods are registered with qualified names like "Calculator::new"
                 let qualified_name = format!("{}::{}", actual_type_name, method_name);
-                if let Some(id) = self
-                    .current_scope
-                    .resolve(&qualified_name, &self.generic_context_stack)
+                if let Some(id) = self.resolve_in_scope(&qualified_name)
                     && let Some(info) = self.module.symbol_table.get(id)
                     && let SymbolInfo::Function { signature, .. } = info
                 {

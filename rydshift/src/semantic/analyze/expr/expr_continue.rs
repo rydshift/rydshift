@@ -33,7 +33,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         expr: &syn::ExprContinue,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
         // 1. Check if we are inside any loop.
-        if self.loop_label_stack.is_empty() {
+        if self.loop_stack.is_empty() {
             eprintln!("Error: `continue` statement outside of a loop.");
         }
 
@@ -42,9 +42,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             let label_name = label.ident.to_string();
             // Search the context stack for a matching label.
             let is_valid_label = self
-                .loop_label_stack
+                .loop_stack
                 .iter()
-                .any(|l| l.as_deref() == Some(&label_name));
+                .any(|l| l.label.as_deref() == Some(&label_name));
             if !is_valid_label {
                 eprintln!("Error: Use of undeclared label `{}`.", label_name);
             }

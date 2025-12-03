@@ -17,7 +17,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         let id = self.module.symbol_table.add(info);
         // We define it in the scope so it can be resolved by other types
-        let _ = self.current_scope.define(name, id);
+        let _ = self.define_in_scope(name, id);
     }
 
     pub(crate) fn analyze_item_struct(&mut self, item: &syn::ItemStruct) -> ResolvedItem<'id> {
@@ -27,7 +27,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // If it doesn't exist (e.g. defined inside a function?), we might need to define it now.
         // But 'visit_file' only runs pre-pass on top-level items.
         // For nested structs, we need to handle them here.
-        let id = if let Some(id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
+        let id = if let Some(id) = self.resolve_in_scope(&name) {
             id
         } else {
             // Create it now (nested struct case)
@@ -39,7 +39,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 implemented_traits: HashMap::new(),
             };
             let id = self.module.symbol_table.add(info);
-            let _ = self.current_scope.define(name.clone(), id);
+            let _ = self.define_in_scope(name.clone(), id);
             id
         };
 

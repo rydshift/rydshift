@@ -27,7 +27,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             .map(|break_expr| Box::new(self.analyze_expr(break_expr)));
 
         // 2. Look up the expected break type from the loop context stack.
-        if let Some(expected_break_type) = self.loop_break_type_stack.last() {
+        let label = expr.label.as_ref().map(|l| l.ident.to_string());
+        if let Some(expected_break_type) = self.find_loop_break_type(label.as_deref()) {
             let actual_break_type = break_value
                 .as_ref()
                 .map_or(ResolvedType::Unit, |v| v.resolved_type.clone());

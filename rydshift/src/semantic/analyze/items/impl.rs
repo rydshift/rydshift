@@ -31,9 +31,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             None
         };
 
-        // 3. Set current_self_type_name for Self:: resolution
-        let previous_self_type = self.current_self_type_name.take();
-        self.current_self_type_name = type_name.clone();
+        // 3. Push a function frame with the self type for Self:: resolution
+        // We use enter_method with a dummy return type since we'll analyze methods individually
+        let has_self_type = type_name.is_some();
+        if let Some(ref ty_name) = type_name {
+            // Create a temporary frame to hold the self type context
+            let mut frame = crate::semantic::FnFrame::new(ResolvedType::Unit, false, false);
+            frame.self_type_name = Some(ty_name.clone());
+            self.fn_stack.push(frame);
+        }
 
         // 4. Analyze Items (Methods)
         let mut resolved_items = Vec::new();
@@ -46,7 +52,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Restore previous self type
-        self.current_self_type_name = previous_self_type;
+        if has_self_type {
+            self.fn_stack.pop();
+        }
 
         ResolvedItem::Impl {
             trait_id,
@@ -125,20 +133,17 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let id = self.module.symbol_table.add(info);
 
         // Register with just the method name
-        let _ = self.current_scope.define(name.clone(), id);
+        let _ = self.define_in_scope(name.clone(), id);
 
         // Also register with qualified name (Type::method) for static method resolution
         if let Some(ty_name) = type_name {
             let qualified_name = format!("{}::{}", ty_name, name);
-            let _ = self.current_scope.define(qualified_name, id);
+            let _ = self.define_in_scope(qualified_name, id);
         }
 
         // Analyze Body
-        self.function_return_type_stack.push(return_type);
-
-        // Create scope for method body
-        let mut fn_scope = self.current_scope.new_child();
-        std::mem::swap(&mut self.current_scope, &mut fn_scope);
+        self.enter_function(return_type, method.sig.asyncness.is_some(), method.sig.unsafety.is_some());
+        self.enter_scope(crate::semantic::ScopeKind::Function);
 
         // Bind arguments to scope
         for input in &method.sig.inputs {
@@ -153,15 +158,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         ty: self_ty.clone(),
                     };
                     let param_id = self.module.symbol_table.add(info);
-                    let _ = self.current_scope.define("self".to_string(), param_id);
+                    let _ = self.define_in_scope("self".to_string(), param_id);
                 }
             }
         }
 
         let body = self.analyze_block(&method.block);
 
-        std::mem::swap(&mut self.current_scope, &mut fn_scope);
-        self.function_return_type_stack.pop();
+        self.leave_scope();
+        self.leave_function();
         self.leave_generic_scope();
 
         ResolvedItem::Function { id, body }

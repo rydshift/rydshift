@@ -39,7 +39,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             .map(|return_expr| Box::new(self.analyze_expr(return_expr)));
 
         // 2. Look up the expected return type from the function context stack.
-        if let Some(expected_return_type) = self.function_return_type_stack.last() {
+        if let Some(expected_return_type) = self.current_return_type() {
             let actual_return_type = return_value
                 .as_ref()
                 .map_or(ResolvedType::Unit, |v| v.resolved_type.clone());

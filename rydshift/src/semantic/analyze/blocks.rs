@@ -10,8 +10,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let mut tail_expression = None;
 
         // Create a new scope for the block
-        let mut block_scope = self.current_scope.new_child();
-        std::mem::swap(&mut self.current_scope, &mut block_scope);
+        self.enter_scope(crate::semantic::ScopeKind::Block);
 
         let stmt_count = block.stmts.len();
         for (idx, stmt) in block.stmts.iter().enumerate() {
@@ -75,14 +74,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
 
-        std::mem::swap(&mut self.current_scope, &mut block_scope);
+        self.leave_scope();
 
         // Backpropagate return type to tail expression variable
         // If the tail expression is a simple variable reference with Unknown type params,
         // and we have an expected return type from the function context, update the variable's type.
         if let Some(tail) = &tail_expression {
             if let ResolvedExpressionKind::Variable(var_id) = &tail.kind {
-                if let Some(expected_return_type) = self.function_return_type_stack.last().cloned() {
+                if let Some(expected_return_type) = self.current_return_type().cloned() {
                     // Check if update is needed first (immutable borrow)
                     let should_update = if let Some(SymbolInfo::Variable { ty, .. }) =
                         self.module.symbol_table.get(*var_id)

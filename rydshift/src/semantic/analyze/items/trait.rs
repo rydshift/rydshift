@@ -87,7 +87,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             method_signatures,
         };
         let id = self.module.symbol_table.add(info);
-        let _ = self.current_scope.define(name, id);
+        let _ = self.define_in_scope(name, id);
 
         // Leave generic scope
         self.leave_generic_scope();
@@ -95,7 +95,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     pub(crate) fn analyze_item_trait(&mut self, item: &syn::ItemTrait) -> ResolvedItem<'id> {
         let name = item.ident.to_string();
-        let id = self.current_scope.resolve(&name, &self.generic_context_stack).unwrap();
+        let id = self.resolve_in_scope(&name).unwrap();
 
         ResolvedItem::Trait { id }
     }

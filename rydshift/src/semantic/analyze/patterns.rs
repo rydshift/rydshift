@@ -27,7 +27,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let id = self.module.symbol_table.add(info);
 
                 // Get potentially renamed output name (handles shadowing)
-                let output_name = self.current_scope.define(name, id);
+                let output_name = self.define_in_scope(name, id);
 
                 // Update the symbol table with the output name
                 if let Some(SymbolInfo::Variable { name: n, .. }) =
@@ -82,7 +82,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let id = self.module.symbol_table.add(info);
 
                 // Get potentially renamed output name (handles shadowing)
-                let output_name = self.current_scope.define(name, id);
+                let output_name = self.define_in_scope(name, id);
 
                 // Update the symbol table with the output name
                 if let Some(SymbolInfo::Variable { name: n, .. }) =
@@ -177,8 +177,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     .map(|s| s.ident.to_string())
                     .unwrap_or_default();
                 let struct_id = self
-                    .current_scope
-                    .resolve(&struct_name, &self.generic_context_stack)
+                    .resolve_in_scope(&struct_name)
                     .unwrap_or(crate::semantic::SymbolId(0)); // placeholder
 
                 let fields: Vec<_> = pat_struct
@@ -228,7 +227,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                     let id = self.module.symbol_table.add(info);
 
                                     // Get potentially renamed output name (handles shadowing)
-                                    let output_name = self.current_scope.define(name, id);
+                                    let output_name = self.define_in_scope(name, id);
 
                                     // Update the symbol table with the output name
                                     if let Some(SymbolInfo::Variable { name: n, .. }) =
@@ -333,7 +332,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         let id = self.module.symbol_table.add(info);
 
                         // Get potentially renamed output name (handles shadowing)
-                        let output_name = self.current_scope.define(name, id);
+                        let output_name = self.define_in_scope(name, id);
 
                         // Update the symbol table with the output name
                         if let Some(SymbolInfo::Variable { name: n, .. }) =
@@ -369,7 +368,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             let variant_name = path.segments[1].ident.to_string();
 
             // Check if the first segment is an enum type
-            if let Some(id) = self.current_scope.resolve(&enum_name, &self.generic_context_stack) {
+            if let Some(id) = self.resolve_in_scope(&enum_name) {
                 if let Some(SymbolInfo::Enum { variants, .. }) = self.module.symbol_table.get(id) {
                     if variants.contains_key(&variant_name) {
                         return Some((enum_name, variant_name));
@@ -412,7 +411,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             let name = path.segments[0].ident.to_string();
 
             // Check if this name resolves to a struct in scope
-            if let Some(id) = self.current_scope.resolve(&name, &self.generic_context_stack) {
+            if let Some(id) = self.resolve_in_scope(&name) {
                 if let Some(SymbolInfo::Struct { name, fields, .. }) =
                     self.module.symbol_table.get(id)
                 {

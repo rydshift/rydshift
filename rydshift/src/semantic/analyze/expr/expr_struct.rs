@@ -35,10 +35,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             let variant_name = expr.path.segments[1].ident.to_string();
 
             // Try to resolve the enum
-            if let Some(enum_id) = self
-                .current_scope
-                .resolve(&enum_name, &self.generic_context_stack)
-            {
+            if let Some(enum_id) = self.resolve_in_scope(&enum_name) {
                 // Extract enum info first to avoid borrow issues
                 let enum_info = if let Some(SymbolInfo::Enum {
                     variants,
@@ -113,7 +110,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             );
         };
 
-        let struct_id = self.current_scope.resolve(&struct_name, &self.generic_context_stack).unwrap_or_else(|| {
+        let struct_id = self.resolve_in_scope(&struct_name).unwrap_or_else(|| {
             eprintln!("Error: Cannot find struct `{}` in this scope.", struct_name);
             SymbolId(usize::MAX)
         });

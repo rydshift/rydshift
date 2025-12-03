@@ -1,5 +1,6 @@
 mod codegen;
 mod expand;
+mod registry;
 mod semantic;
 
 use std::env;
@@ -43,6 +44,7 @@ struct Args {
     expand: Option<bool>, // None = auto, Some(true) = force, Some(false) = disable
     features: Vec<String>,
     manifest_path: Option<String>,
+    use_registry: bool, // Whether to load type registry from rustdoc JSON
 }
 
 fn print_usage(program: &str) {
@@ -53,6 +55,7 @@ fn print_usage(program: &str) {
     eprintln!("  --no-expand        Disable macro expansion, use raw source");
     eprintln!("  --features <F>     Features to pass to cargo expand (comma-separated)");
     eprintln!("  --manifest-path <P> Explicit path to Cargo.toml");
+    eprintln!("  --registry         Load type registry from rustdoc JSON (for external types)");
     eprintln!("  -h, --help         Print help");
     eprintln!();
     eprintln!("Output format is determined by file extension:");
@@ -69,6 +72,7 @@ fn parse_args() -> Result<Args, String> {
     let mut expand = None;
     let mut features = Vec::new();
     let mut manifest_path = None;
+    let mut use_registry = false;
 
     let mut i = 1;
     while i < args.len() {
@@ -84,6 +88,9 @@ fn parse_args() -> Result<Args, String> {
             }
             "--no-expand" => {
                 expand = Some(false);
+            }
+            "--registry" => {
+                use_registry = true;
             }
             "--features" => {
                 i += 1;
@@ -125,6 +132,7 @@ fn parse_args() -> Result<Args, String> {
         expand,
         features,
         manifest_path,
+        use_registry,
     })
 }
 
@@ -175,11 +183,29 @@ fn main() {
         }
     };
 
+    // Load type registry if requested
+    let stdlib_registry = if args.use_registry {
+        match registry::StdlibRegistry::load() {
+            Ok(stdlib) => {
+                eprintln!("Loaded type registry from rustdoc JSON");
+                Some(stdlib)
+            }
+            Err(e) => {
+                eprintln!("Warning: Could not load type registry: {}", e);
+                eprintln!("Continuing without external type information...");
+                None
+            }
+        }
+    } else {
+        None
+    };
+
     // Pipeline: Parse -> Semantic -> Codegen -> Emit
     let output_code = match syn::parse_file(&rust_code) {
         Ok(syntax_tree) => {
             generativity::make_guard!(guard);
-            match crate::semantic::analyze_file(&syntax_tree, guard) {
+            let registry_ref = stdlib_registry.as_ref().map(|s| s.registry());
+            match crate::semantic::analyze_file_with_registry(&syntax_tree, guard, registry_ref) {
                 Ok(module) => match output_format {
                     OutputFormat::TypeScript => {
                         let codegen = crate::codegen::TsCodegen::new(&module);

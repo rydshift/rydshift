@@ -17,21 +17,18 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let label = expr.label.as_ref().map(|l| l.name.ident.to_string());
 
         // Push context: `for` loops cannot break with a value.
-        self.loop_break_type_stack.push(None);
-        self.loop_label_stack.push(label.clone());
+        self.enter_loop(None, label.clone());
 
         let iterator = self.analyze_expr(&expr.expr);
         let item_type = self.resolve_iterator_item_type(&iterator.resolved_type);
 
-        let mut body_scope = self.current_scope.new_child();
-        std::mem::swap(&mut self.current_scope, &mut body_scope);
+        self.enter_scope(crate::semantic::ScopeKind::Loop);
         let pattern = self.analyze_pattern_with_type(&expr.pat, &item_type);
         let block = self.analyze_block(&expr.body);
-        std::mem::swap(&mut self.current_scope, &mut body_scope);
+        self.leave_scope();
 
         // Pop context after analysis.
-        self.loop_label_stack.pop();
-        self.loop_break_type_stack.pop();
+        self.leave_loop();
 
         let kind = ResolvedExpressionKind::For {
             pattern,

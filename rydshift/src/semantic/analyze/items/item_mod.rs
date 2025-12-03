@@ -11,13 +11,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             items: Vec::new(),
         };
         let id = self.module.symbol_table.add(info);
-        let _ = self.current_scope.define(name.clone(), id);
+        let _ = self.define_in_scope(name.clone(), id);
 
         let mut resolved_items = Vec::new();
         if let Some((_, content)) = &item.content {
             // Enter module scope
-            let mut mod_scope = self.current_scope.new_child();
-            std::mem::swap(&mut self.current_scope, &mut mod_scope);
+            self.enter_scope(crate::semantic::ScopeKind::Module);
 
             // First pass: pre-declare all types and functions in the module
             for it in content {
@@ -44,7 +43,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
 
             // Restore outer scope
-            std::mem::swap(&mut self.current_scope, &mut mod_scope);
+            self.leave_scope();
         }
 
         ResolvedItem::Module {

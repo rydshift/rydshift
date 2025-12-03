@@ -63,10 +63,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 }
 
                 // Check if this is an enum variant with arguments (e.g., Option::Some(value))
-                if let Some(enum_id) = self
-                    .current_scope
-                    .resolve(&type_name, &self.generic_context_stack)
-                {
+                if let Some(enum_id) = self.resolve_in_scope(&type_name) {
                     if let Some(SymbolInfo::Enum {
                         name: enum_name,
                         variants,
@@ -117,10 +114,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 }
 
                 // Try to resolve as a type in scope (tuple struct or enum variant)
-                if let Some(id) = self
-                    .current_scope
-                    .resolve(&name, &self.generic_context_stack)
-                {
+                if let Some(id) = self.resolve_in_scope(&name) {
                     // Clone the symbol info to avoid borrow conflicts
                     let symbol_info = self.module.symbol_table.get(id).cloned();
                     match symbol_info {

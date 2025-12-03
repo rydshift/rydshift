@@ -102,7 +102,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         value: &ResolvedExpression<'id>,
     ) -> Option<Expr> {
         // Pattern: Dereference(MethodCall { receiver: MethodCall { ... entry }, method_name: "or_insert" })
-        let ResolvedExpressionKind::Dereference(deref_inner) = &target.kind else {
+        let ResolvedExpressionKind::Dereference { inner: deref_inner, .. } = &target.kind else {
             return None;
         };
 
