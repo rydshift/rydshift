@@ -112,31 +112,24 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Analyze a local (let) statement
     fn analyze_local(&mut self, local: &syn::Local) -> ResolvedStatement<'id> {
-        // Analyze the pattern - this creates the variable in the symbol table
-        // Note: If the pattern has a type annotation (e.g., `let x: i64 = ...`),
-        // the variable is created with that explicit type
-        let pattern = self.analyze_pattern(&local.pat);
+        // IMPORTANT: For correct shadowing semantics, we must analyze the initializer FIRST,
+        // before creating the new variable in scope. In Rust, `let x = x + 1;` means:
+        // 1. Evaluate `x + 1` using the OLD `x`
+        // 2. Create a new binding `x` with the result
 
-        // Get the explicit type annotation from the pattern if present
-        let explicit_type = if let ResolvedPattern::Identifier { id, .. } = &pattern {
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id) {
-                if !matches!(ty, ResolvedType::Unknown) {
-                    Some(ty.clone())
-                } else {
-                    None
-                }
-            } else {
-                None
-            }
-        } else {
-            None
-        };
+        // Extract explicit type annotation from the raw pattern BEFORE creating the variable
+        // This preserves type hints for bidirectional inference (e.g., `let x: i32 = y.into()`)
+        let explicit_type = self.extract_type_annotation_from_pat(&local.pat);
 
-        // Analyze the initializer expression with expected type hint if present
-        // This enables bidirectional type inference for generic methods like .into(), .collect()
+        // Analyze the initializer expression FIRST, while the old binding is still in scope
+        // This enables correct shadowing: `let x = x + 1` references the OLD x on the RHS
         let initializer = local.init.as_ref().map(|init| {
             Box::new(self.analyze_expr_with_expected(&init.expr, explicit_type.as_ref()))
         });
+
+        // NOW analyze the pattern - this creates the NEW variable and adds it to scope
+        // After this point, references to the variable name will resolve to the NEW variable
+        let pattern = self.analyze_pattern(&local.pat);
 
         // Determine the final resolved type:
         // 1. Use explicit type annotation if present (e.g., `let nums: Vec<i64> = ...`)
@@ -206,6 +199,17 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
             // Other patterns (Wildcard, Literal, etc.) don't need type propagation
             _ => {}
+        }
+    }
+
+    /// Extract type annotation from a pattern WITHOUT creating any variables.
+    /// Used to get type hints before analyzing the initializer expression.
+    fn extract_type_annotation_from_pat(&mut self, pat: &syn::Pat) -> Option<ResolvedType<'id>> {
+        match pat {
+            // Typed pattern like `x: i32` - extract the type
+            syn::Pat::Type(pat_type) => Some(self.resolve_type(&pat_type.ty)),
+            // For other patterns, no explicit type annotation
+            _ => None,
         }
     }
 

@@ -72,6 +72,9 @@ impl<'id> SymbolTable<'id> {
 pub struct Scope {
     parent: Option<Box<Scope>>,
     symbols: HashMap<String, SymbolId>,
+    /// Tracks shadow counts for variable names to generate unique output names.
+    /// Key is the original Rust name, value is the next shadow index to use.
+    shadow_counts: HashMap<String, u32>,
 }
 
 impl Scope {
@@ -79,21 +82,43 @@ impl Scope {
         Self {
             parent: None,
             symbols: HashMap::new(),
+            shadow_counts: HashMap::new(),
         }
     }
     fn new_child(&self) -> Scope {
         Self {
             parent: Some(Box::new(self.clone())),
             symbols: HashMap::new(),
+            // Inherit shadow counts so nested scopes continue the numbering sequence
+            shadow_counts: self.shadow_counts.clone(),
         }
     }
-    fn define(&mut self, name: String, id: SymbolId) -> Result<(), ()> {
-        if let std::collections::hash_map::Entry::Vacant(e) = self.symbols.entry(name) {
-            e.insert(id);
-            Ok(())
+    /// Define a symbol in the current scope.
+    /// If the name shadows a previous definition (in this scope or any parent),
+    /// returns a renamed version (e.g., "x__1", "x__2").
+    /// Otherwise returns the original name.
+    fn define(&mut self, name: String, id: SymbolId) -> String {
+        // Check if this name already exists in current scope or any parent scope
+        let is_shadowing = self.symbols.contains_key(&name)
+            || self
+                .parent
+                .as_ref()
+                .map_or(false, |p| p.resolve(&name, &[]).is_some());
+
+        let output_name = if is_shadowing {
+            // Get or initialize the shadow count for this name
+            let count = self.shadow_counts.entry(name.clone()).or_insert(0);
+            *count += 1;
+            // Use $N suffix - $ is valid in JS identifiers and won't be transformed by camelCase
+            format!("{}${}", name, count)
         } else {
-            Err(())
-        }
+            name.clone()
+        };
+
+        // Map original name -> SymbolId (for resolution by original name)
+        self.symbols.insert(name, id);
+
+        output_name
     }
     fn resolve(
         &self,

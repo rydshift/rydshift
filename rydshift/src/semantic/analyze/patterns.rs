@@ -25,19 +25,28 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     ty: type_hint.clone(),
                 };
                 let id = self.module.symbol_table.add(info);
-                let _ = self.current_scope.define(name.clone(), id);
+
+                // Get potentially renamed output name (handles shadowing)
+                let output_name = self.current_scope.define(name, id);
+
+                // Update the symbol table with the output name
+                if let Some(SymbolInfo::Variable { name: n, .. }) =
+                    self.module.symbol_table.get_mut(id)
+                {
+                    *n = output_name.clone();
+                }
 
                 if let Some((_, subpattern)) = &pat_ident.subpat {
                     let subpat = self.analyze_pattern(subpattern);
                     return ResolvedPattern::At {
                         id,
-                        name,
+                        name: output_name,
                         subpattern: Box::new(subpat),
                     };
                 }
 
                 ResolvedPattern::Identifier {
-                    name,
+                    name: output_name,
                     id,
                     is_ref,
                     is_mut,
@@ -65,26 +74,35 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let is_ref = pat_ident.by_ref.is_some();
                 let is_mut = pat_ident.mutability.is_some();
 
-                // Create a new variable in the symbol table
+                // Create a new variable in the symbol table (initially with original name)
                 let info = SymbolInfo::Variable {
                     name: name.clone(),
                     ty: ResolvedType::Unknown,
                 };
                 let id = self.module.symbol_table.add(info);
-                let _ = self.current_scope.define(name.clone(), id);
+
+                // Get potentially renamed output name (handles shadowing)
+                let output_name = self.current_scope.define(name, id);
+
+                // Update the symbol table with the output name
+                if let Some(SymbolInfo::Variable { name: n, .. }) =
+                    self.module.symbol_table.get_mut(id)
+                {
+                    *n = output_name.clone();
+                }
 
                 // Check for subpattern (e.g., `name @ Some(_)`)
                 if let Some((_, subpattern)) = &pat_ident.subpat {
                     let subpat = self.analyze_pattern(subpattern);
                     return ResolvedPattern::At {
                         id,
-                        name,
+                        name: output_name,
                         subpattern: Box::new(subpat),
                     };
                 }
 
                 ResolvedPattern::Identifier {
-                    name,
+                    name: output_name,
                     id,
                     is_ref,
                     is_mut,
@@ -208,7 +226,17 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                         ty: ResolvedType::Unknown,
                                     };
                                     let id = self.module.symbol_table.add(info);
-                                    let _ = self.current_scope.define(name, id);
+
+                                    // Get potentially renamed output name (handles shadowing)
+                                    let output_name = self.current_scope.define(name, id);
+
+                                    // Update the symbol table with the output name
+                                    if let Some(SymbolInfo::Variable { name: n, .. }) =
+                                        self.module.symbol_table.get_mut(id)
+                                    {
+                                        *n = output_name;
+                                    }
+
                                     middle = Some(id);
                                     seen_rest = true;
                                 } else {
@@ -303,10 +331,19 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             ty: resolved_type,
                         };
                         let id = self.module.symbol_table.add(info);
-                        let _ = self.current_scope.define(name.clone(), id);
+
+                        // Get potentially renamed output name (handles shadowing)
+                        let output_name = self.current_scope.define(name, id);
+
+                        // Update the symbol table with the output name
+                        if let Some(SymbolInfo::Variable { name: n, .. }) =
+                            self.module.symbol_table.get_mut(id)
+                        {
+                            *n = output_name.clone();
+                        }
 
                         ResolvedPattern::Identifier {
-                            name,
+                            name: output_name,
                             id,
                             is_ref,
                             is_mut,

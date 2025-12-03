@@ -36,3 +36,4 @@ pub mod test_macros;
 // Advanced features test module
 pub mod advanced_features;
 pub mod giga_complex;
+pub mod shadowing_test;
