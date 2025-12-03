@@ -8,6 +8,19 @@ use wasm_bindgen::prelude::*;
 
 // Re-export the rust2ts test lib functions for testing
 pub use tests::advanced_features;
+pub use tests::closure_types_test;
+pub use tests::console_test;
+pub use tests::mathematical_operations;
+pub use tests::match_expressions;
+pub use tests::option_types;
+pub use tests::parameter_destructuring;
+pub use tests::result_types;
+pub use tests::shadowing_test;
+pub use tests::simple_functions;
+pub use tests::test_macros;
+
+// Dynamic dispatch module for parity testing
+pub mod dispatch;
 
 #[cfg(feature = "console_error_panic_hook")]
 pub use console_error_panic_hook::set_once as set_panic_hook;

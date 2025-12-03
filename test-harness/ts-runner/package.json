@@ -1,12 +1,16 @@
 {
 	"name": "@rydshift/test-harness",
-	"version": "0.1.0",
-	"description": "TypeScript test runner for Rust2TS verification",
+	"version": "0.2.0",
+	"description": "TypeScript test runner for Rydshift Rust-to-JavaScript transpiler verification",
 	"type": "module",
 	"main": "runner.ts",
 	"scripts": {
-		"test": "bun runner.ts",
-		"test:advanced": "bun runner.ts ../../rydshift/outputs/advanced_features.ts",
-		"test:all": "bun run-all.ts"
+		"test": "bun run-all.ts",
+		"test:all": "bun run-all.ts",
+		"test:list": "bun run-all.ts --list",
+		"test:parity": "bun run-parity.ts",
+		"test:module": "bun run-parity.ts",
+		"test:advanced": "bun runner.ts ../../rydshift/outputs/javascript/advanced_features.js",
+		"test:legacy": "bun run-all.ts --legacy"
 	}
 }
