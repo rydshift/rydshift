@@ -34,8 +34,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     name, signature, ..
                 }) = self.module.symbol_table.get(*id)
             {
-                // Escape reserved words
-                let func_name = self.escape_reserved_word(name);
+                // Convert to camelCase and escape reserved words
+                let func_name = self.escape_reserved_word(&name.to_case(Case::Camel));
 
                 let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
 

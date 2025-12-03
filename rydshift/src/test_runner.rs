@@ -38,6 +38,8 @@ struct TestRunnerConfig {
     run_behavioral_tests: bool,
     specific_files: Option<Vec<String>>,
     output_format: OutputFormat,
+    /// None = default (expansion enabled), Some(true) = force expand, Some(false) = no expand
+    expand: Option<bool>,
 }
 
 impl TestRunnerConfig {
@@ -49,6 +51,7 @@ impl TestRunnerConfig {
         let mut run_behavioral_tests = true;
         let mut specific_files = None;
         let mut output_format = OutputFormat::TypeScript; // Default to TypeScript
+        let mut expand = None;
 
         // Parse command line arguments
         for arg in &args[1..] {
@@ -59,6 +62,8 @@ impl TestRunnerConfig {
                 "--no-behavioral" | "--skip-behavioral" => run_behavioral_tests = false,
                 "--js" | "--javascript" => output_format = OutputFormat::JavaScript,
                 "--ts" | "--typescript" => output_format = OutputFormat::TypeScript,
+                "--expand" => expand = Some(true),
+                "--no-expand" => expand = Some(false),
                 "--help" | "-h" => {
                     println!("Usage: test-runner [OPTIONS] [FILES...]");
                     println!();
@@ -66,6 +71,8 @@ impl TestRunnerConfig {
                     println!("  --verbose, -v           Enable verbose output");
                     println!("  --js, --javascript      Output JavaScript with JSDoc (default: TypeScript)");
                     println!("  --ts, --typescript      Output TypeScript with type annotations (default)");
+                    println!("  --expand                Enable macro expansion via cargo expand (default)");
+                    println!("  --no-expand             Disable macro expansion");
                     println!("  --skip-ts, --no-typescript  Skip TypeScript type checking");
                     println!("  --skip-lint, --no-lint  Skip Biome lint checking");
                     println!("  --no-behavioral, --skip-behavioral  Skip behavioral tests (on by default)");
@@ -79,6 +86,7 @@ impl TestRunnerConfig {
                     println!("Examples:");
                     println!("  test-runner                    # Process all files to TypeScript");
                     println!("  test-runner --js               # Process all files to JavaScript");
+                    println!("  test-runner --expand           # Process with macro expansion");
                     println!("  test-runner if_let_patterns.rs # Process specific file");
                     println!("  test-runner -v --skip-ts       # Verbose without TS checking");
                     println!("  test-runner --no-behavioral    # Skip behavioral tests");
@@ -137,6 +145,7 @@ impl TestRunnerConfig {
             run_behavioral_tests,
             specific_files,
             output_format,
+            expand,
         })
     }
 
@@ -388,9 +397,25 @@ impl TestRunner {
         }
 
         // Run the compiler
-        let output = Command::new(&self.config.rydshift_binary)
-            .arg(input_path)
-            .arg(&output_path)
+        let mut cmd = Command::new(&self.config.rydshift_binary);
+
+        // Add expansion flag if specified
+        match self.config.expand {
+            Some(true) => {
+                cmd.arg("--expand");
+            }
+            Some(false) => {
+                cmd.arg("--no-expand");
+            }
+            None => {
+                // Default: expansion enabled to capture full macro capabilities
+                cmd.arg("--expand");
+            }
+        }
+
+        cmd.arg(input_path).arg(&output_path);
+
+        let output = cmd
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .output()?;

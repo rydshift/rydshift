@@ -1,4 +1,5 @@
 mod codegen;
+mod expand;
 mod semantic;
 
 use std::env;
@@ -8,6 +9,8 @@ use std::path::Path;
 use swc_common::sync::Lrc;
 use swc_common::SourceMap;
 use swc_ecma_codegen::{text_writer::JsWriter, Config, Emitter};
+
+use expand::{ExpansionConfig, ExpansionResult};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum OutputFormat {
@@ -33,20 +36,111 @@ impl OutputFormat {
     }
 }
 
-fn main() {
-    let args: Vec<String> = env::args().collect();
+/// Parsed command-line arguments
+struct Args {
+    input_file: String,
+    output_file: String,
+    expand: Option<bool>, // None = auto, Some(true) = force, Some(false) = disable
+    features: Vec<String>,
+    manifest_path: Option<String>,
+}
 
-    if args.len() != 3 {
-        eprintln!("Usage: {} <input.rs> <output.ts|output.js>", args[0]);
-        eprintln!();
-        eprintln!("Output format is determined by file extension:");
-        eprintln!("  .ts  - Generate TypeScript with type annotations");
-        eprintln!("  .js  - Generate JavaScript with JSDoc comments");
-        std::process::exit(1);
+fn print_usage(program: &str) {
+    eprintln!("Usage: {} [OPTIONS] <input.rs> <output.ts|output.js>", program);
+    eprintln!();
+    eprintln!("Options:");
+    eprintln!("  --expand           Enable macro expansion via cargo expand");
+    eprintln!("  --no-expand        Disable macro expansion, use raw source");
+    eprintln!("  --features <F>     Features to pass to cargo expand (comma-separated)");
+    eprintln!("  --manifest-path <P> Explicit path to Cargo.toml");
+    eprintln!("  -h, --help         Print help");
+    eprintln!();
+    eprintln!("Output format is determined by file extension:");
+    eprintln!("  .ts  - Generate TypeScript with type annotations");
+    eprintln!("  .js  - Generate JavaScript with JSDoc comments");
+}
+
+fn parse_args() -> Result<Args, String> {
+    let args: Vec<String> = env::args().collect();
+    let program = &args[0];
+
+    let mut input_file = None;
+    let mut output_file = None;
+    let mut expand = None;
+    let mut features = Vec::new();
+    let mut manifest_path = None;
+
+    let mut i = 1;
+    while i < args.len() {
+        let arg = &args[i];
+
+        match arg.as_str() {
+            "-h" | "--help" => {
+                print_usage(program);
+                std::process::exit(0);
+            }
+            "--expand" => {
+                expand = Some(true);
+            }
+            "--no-expand" => {
+                expand = Some(false);
+            }
+            "--features" => {
+                i += 1;
+                if i >= args.len() {
+                    return Err("--features requires a value".to_string());
+                }
+                features = args[i].split(',').map(|s| s.trim().to_string()).collect();
+            }
+            "--manifest-path" => {
+                i += 1;
+                if i >= args.len() {
+                    return Err("--manifest-path requires a value".to_string());
+                }
+                manifest_path = Some(args[i].clone());
+            }
+            _ if arg.starts_with('-') => {
+                return Err(format!("Unknown option: {}", arg));
+            }
+            _ => {
+                // Positional argument
+                if input_file.is_none() {
+                    input_file = Some(arg.clone());
+                } else if output_file.is_none() {
+                    output_file = Some(arg.clone());
+                } else {
+                    return Err("Too many positional arguments".to_string());
+                }
+            }
+        }
+        i += 1;
     }
 
-    let input_file = &args[1];
-    let output_file = &args[2];
+    let input_file = input_file.ok_or_else(|| "Missing input file".to_string())?;
+    let output_file = output_file.ok_or_else(|| "Missing output file".to_string())?;
+
+    Ok(Args {
+        input_file,
+        output_file,
+        expand,
+        features,
+        manifest_path,
+    })
+}
+
+fn main() {
+    let args = match parse_args() {
+        Ok(args) => args,
+        Err(e) => {
+            eprintln!("Error: {}", e);
+            eprintln!();
+            print_usage(&env::args().next().unwrap_or_default());
+            std::process::exit(1);
+        }
+    };
+
+    let input_file = &args.input_file;
+    let output_file = &args.output_file;
 
     let output_format = match OutputFormat::from_extension(output_file) {
         Some(format) => format,
@@ -59,10 +153,24 @@ fn main() {
         }
     };
 
-    let rust_code = match fs::read_to_string(input_file) {
-        Ok(content) => content,
-        Err(e) => {
-            eprintln!("Error reading input file: {}", e);
+    // Configure macro expansion
+    let expansion_config = ExpansionConfig {
+        enabled: args.expand.unwrap_or(true), // Default to enabled
+        manifest_path: args.manifest_path,
+        features: args.features,
+        ..Default::default()
+    };
+
+    // Get source code (expanded or raw)
+    let input_path = Path::new(input_file);
+    let rust_code = match expand::expand_source(&expansion_config, input_path) {
+        ExpansionResult::Expanded(code) => {
+            eprintln!("Macros expanded via cargo expand");
+            code
+        }
+        ExpansionResult::Raw(code) => code,
+        ExpansionResult::Error(e) => {
+            eprintln!("{}", e);
             std::process::exit(1);
         }
     };

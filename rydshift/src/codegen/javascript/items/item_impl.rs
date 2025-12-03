@@ -31,8 +31,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     name, signature, ..
                 }) = self.module.symbol_table.get(*id)
             {
-                // Escape reserved words
-                let func_name = self.escape_reserved_word(name);
+                // Convert to camelCase and escape reserved words
+                let func_name = self.escape_reserved_word(&name.to_case(Case::Camel));
 
                 // Build JSDoc lines
                 let mut jsdoc_lines = Vec::new();
