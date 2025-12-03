@@ -1,8 +1,8 @@
+use super::TsCodegen;
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr};
-use super::Codegen;
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_block_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {
         // If block has only a tail expression, return it directly
         if block.statements.is_empty()

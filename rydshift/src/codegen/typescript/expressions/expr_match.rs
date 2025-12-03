@@ -1,4 +1,4 @@
-use super::Codegen;
+use super::TsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedMatchArm, ResolvedPattern};
 use std::collections::{HashMap, HashSet};
 use swc_common::{DUMMY_SP, SyntaxContext};
@@ -24,7 +24,7 @@ enum MatchKind {
     Other,
 }
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_match_expr(
         &self,
         scrutinee: &ResolvedExpression<'id>,

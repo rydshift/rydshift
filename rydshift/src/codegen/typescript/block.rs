@@ -1,12 +1,12 @@
 use crate::semantic::ResolvedBlock;
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr, ReturnStmt, Stmt,
 };
 
-use super::Codegen;
+use super::TsCodegen;
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile a block into an SWC BlockStmt
     pub(crate) fn compile_block(&self, block: &ResolvedBlock<'id>) -> BlockStmt {
         BlockStmt {

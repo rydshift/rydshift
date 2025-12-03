@@ -1,9 +1,11 @@
+use super::TsCodegen;
 use crate::semantic::ResolvedExpression;
 use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr, Stmt};
-use super::Codegen;
+use swc_ecma_ast::{
+    ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr, Stmt,
+};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_while_expr(
         &self,
         condition: &ResolvedExpression<'id>,

@@ -1,8 +1,8 @@
-use super::Codegen;
-use crate::codegen::shim_tracker::ShimType;
+use super::TsCodegen;
+use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedType};
 use convert_case::{Case, Casing};
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, CondExpr,
     Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit,
@@ -466,7 +466,7 @@ fn as_const(expr: Expr) -> Expr {
     })
 }
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Generate a namespace-style method call: TypeName.methodName(receiver, ...args)
     fn namespace_method_call(
         &self,
@@ -582,12 +582,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         // 5. Custom methods with complex logic
         if let Some(custom) = CustomMethod::from_str(method_name) {
-            return self.compile_custom_method(
-                custom,
-                receiver,
-                receiver_expr,
-                compiled_args,
-            );
+            return self.compile_custom_method(custom, receiver, receiver_expr, compiled_args);
         }
 
         // Default: convert to camelCase and call
@@ -726,10 +721,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 // For Maps (HashMap, BTreeMap), element type is [K, V] tuple
                 let map_tuple_type: Option<ResolvedType<'id>> = match &receiver.resolved_type {
                     ResolvedType::Generic(generic)
-                        if matches!(
-                            generic.base.name.as_str(),
-                            "HashMap" | "BTreeMap" | "Map"
-                        ) =>
+                        if matches!(generic.base.name.as_str(), "HashMap" | "BTreeMap" | "Map") =>
                     {
                         // Map iteration yields [K, V] tuples
                         let mut params_iter = generic.params.iter();
@@ -774,7 +766,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
                 // Create arrow function: (v, i) => [i, v] as [number, T]
                 let body_expr = if let Some(elem_ty) = element_type {
-                    use crate::codegen::types::TypeCompiler;
+                    use crate::codegen::typescript::types::TypeCompiler;
                     use swc_ecma_ast::{
                         TsAsExpr, TsKeywordType, TsKeywordTypeKind, TsTupleElement, TsTupleType,
                         TsType,
@@ -860,11 +852,19 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     span: DUMMY_SP,
                     params: vec![
                         Pat::Ident(swc_ecma_ast::BindingIdent {
-                            id: Ident::new(InternalVar::TempV.as_str().into(), DUMMY_SP, SyntaxContext::empty()),
+                            id: Ident::new(
+                                InternalVar::TempV.as_str().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
                             type_ann: None,
                         }),
                         Pat::Ident(swc_ecma_ast::BindingIdent {
-                            id: Ident::new(InternalVar::TempI.as_str().into(), DUMMY_SP, SyntaxContext::empty()),
+                            id: Ident::new(
+                                InternalVar::TempI.as_str().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
                             type_ann: None,
                         }),
                     ],
@@ -924,11 +924,19 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     span: DUMMY_SP,
                     params: vec![
                         Pat::Ident(swc_ecma_ast::BindingIdent {
-                            id: Ident::new(InternalVar::TempA.as_str().into(), DUMMY_SP, SyntaxContext::empty()),
+                            id: Ident::new(
+                                InternalVar::TempA.as_str().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
                             type_ann: None,
                         }),
                         Pat::Ident(swc_ecma_ast::BindingIdent {
-                            id: Ident::new(InternalVar::TempB.as_str().into(), DUMMY_SP, SyntaxContext::empty()),
+                            id: Ident::new(
+                                InternalVar::TempB.as_str().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
                             type_ann: None,
                         }),
                     ],
@@ -1011,7 +1019,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     Expr::Member(MemberExpr {
                         span: DUMMY_SP,
                         obj: Box::new(receiver_expr),
-                        prop: MemberProp::Ident(IdentName::new(JsProperty::Length.as_str().into(), DUMMY_SP)),
+                        prop: MemberProp::Ident(IdentName::new(
+                            JsProperty::Length.as_str().into(),
+                            DUMMY_SP,
+                        )),
                     })
                 }
             }
@@ -1038,7 +1049,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         g.base.name.as_str(),
                         "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" | "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
                     )
-                ) || matches!(&receiver.resolved_type, ResolvedType::Slice(_) | ResolvedType::Array { .. });
+                ) || matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Slice(_) | ResolvedType::Array { .. }
+                );
 
                 if is_vec_like {
                     // Vec shim uses .isEmpty() method
@@ -1061,7 +1075,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         left: Box::new(Expr::Member(MemberExpr {
                             span: DUMMY_SP,
                             obj: Box::new(receiver_expr),
-                            prop: MemberProp::Ident(IdentName::new(JsProperty::Length.as_str().into(), DUMMY_SP)),
+                            prop: MemberProp::Ident(IdentName::new(
+                                JsProperty::Length.as_str().into(),
+                                DUMMY_SP,
+                            )),
                         })),
                         right: Box::new(Expr::Lit(Lit::Num(Number {
                             span: DUMMY_SP,
@@ -1100,8 +1117,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             CustomMethod::OkOr if compiled_args.len() == 1 => {
                 // Option<T>.ok_or(err) -> Result<T, E>
                 // receiver !== null ? { ok: true, value: receiver } : { ok: false, error: err }
-                let temp_var =
-                    Ident::new("__opt".into(), DUMMY_SP, SyntaxContext::empty());
+                let temp_var = Ident::new("__opt".into(), DUMMY_SP, SyntaxContext::empty());
 
                 // Store receiver in temp var to avoid double evaluation
                 let var_decl = Stmt::Decl(
@@ -1229,7 +1245,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 // const n = Number(receiver);
                 // return isNaN(n) ? { ok: false, error: "ParseError" } : { ok: true, value: n };
 
-                let temp_var = Ident::new(InternalVar::TempN.as_str().into(), DUMMY_SP, SyntaxContext::empty());
+                let temp_var = Ident::new(
+                    InternalVar::TempN.as_str().into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                );
 
                 // const __n = Number(receiver);
                 let var_decl = Stmt::Decl(
@@ -1394,7 +1414,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }
 
             CustomMethod::MapErr if compiled_args.len() == 1 => {
-                let temp_var = Ident::new(InternalVar::TempRes.as_str().into(), DUMMY_SP, SyntaxContext::empty());
+                let temp_var = Ident::new(
+                    InternalVar::TempRes.as_str().into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                );
 
                 let var_decl = Stmt::Decl(
                     VarDecl {
@@ -1432,7 +1456,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         expr: Box::new(Expr::Member(MemberExpr {
                             span: DUMMY_SP,
                             obj: Box::new(Expr::Ident(temp_var.clone())),
-                            prop: MemberProp::Ident(IdentName::new(JsProperty::Error.as_str().into(), DUMMY_SP)),
+                            prop: MemberProp::Ident(IdentName::new(
+                                JsProperty::Error.as_str().into(),
+                                DUMMY_SP,
+                            )),
                         })),
                     }],
                     type_args: None,
@@ -1476,7 +1503,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         arg: Box::new(Expr::Member(MemberExpr {
                             span: DUMMY_SP,
                             obj: Box::new(Expr::Ident(temp_var.clone())),
-                            prop: MemberProp::Ident(IdentName::new(JsProperty::Ok.as_str().into(), DUMMY_SP)),
+                            prop: MemberProp::Ident(IdentName::new(
+                                JsProperty::Ok.as_str().into(),
+                                DUMMY_SP,
+                            )),
                         })),
                     })),
                     cons: Box::new(Stmt::Return(ReturnStmt {

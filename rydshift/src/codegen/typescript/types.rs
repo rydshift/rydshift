@@ -1,7 +1,7 @@
-use crate::codegen::shim_tracker::{ShimTracker, ShimType};
+use crate::codegen::typescript::shim_tracker::{ShimTracker, ShimType};
 use crate::semantic::{self, GenericParam, GenericParamDef, ResolvedType};
 use std::collections::HashSet;
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{TsArrayType, TsTupleElement, TsTupleType};
 use swc_ecma_ast::{
     TsKeywordType, TsKeywordTypeKind, TsType, TsTypeRef, TsUnionOrIntersectionType, TsUnionType,
@@ -476,7 +476,7 @@ impl<'a> TypeCompiler<'a> {
                 }
                 self.compile_any()
             }
-            // Cow<T> -> T (transparent for codegen purposes)
+            // Cow<T> -> T (transparent for TsCodegen purposes)
             "Cow" => {
                 if let Some(inner) = generic_type
                     .params

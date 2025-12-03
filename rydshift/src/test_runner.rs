@@ -4,17 +4,40 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use walkdir::WalkDir;
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum OutputFormat {
+    TypeScript,
+    JavaScript,
+}
+
+impl OutputFormat {
+    fn extension(&self) -> &'static str {
+        match self {
+            OutputFormat::TypeScript => "ts",
+            OutputFormat::JavaScript => "js",
+        }
+    }
+
+    fn name(&self) -> &'static str {
+        match self {
+            OutputFormat::TypeScript => "TypeScript",
+            OutputFormat::JavaScript => "JavaScript",
+        }
+    }
+}
+
 #[derive(Debug)]
 struct TestRunnerConfig {
     lib_dir: PathBuf,
     outputs_dir: PathBuf,
-    rust2ts_binary: PathBuf,
+    rydshift_binary: PathBuf,
     ts_runner_dir: PathBuf,
     verbose: bool,
     skip_typescript: bool,
     skip_lint: bool,
     run_behavioral_tests: bool,
     specific_files: Option<Vec<String>>,
+    output_format: OutputFormat,
 }
 
 impl TestRunnerConfig {
@@ -25,6 +48,7 @@ impl TestRunnerConfig {
         let mut skip_lint = false;
         let mut run_behavioral_tests = true;
         let mut specific_files = None;
+        let mut output_format = OutputFormat::TypeScript; // Default to TypeScript
 
         // Parse command line arguments
         for arg in &args[1..] {
@@ -33,11 +57,15 @@ impl TestRunnerConfig {
                 "--skip-ts" | "--no-typescript" => skip_typescript = true,
                 "--skip-lint" | "--no-lint" => skip_lint = true,
                 "--no-behavioral" | "--skip-behavioral" => run_behavioral_tests = false,
+                "--js" | "--javascript" => output_format = OutputFormat::JavaScript,
+                "--ts" | "--typescript" => output_format = OutputFormat::TypeScript,
                 "--help" | "-h" => {
                     println!("Usage: test-runner [OPTIONS] [FILES...]");
                     println!();
                     println!("Options:");
                     println!("  --verbose, -v           Enable verbose output");
+                    println!("  --js, --javascript      Output JavaScript with JSDoc (default: TypeScript)");
+                    println!("  --ts, --typescript      Output TypeScript with type annotations (default)");
                     println!("  --skip-ts, --no-typescript  Skip TypeScript type checking");
                     println!("  --skip-lint, --no-lint  Skip Biome lint checking");
                     println!("  --no-behavioral, --skip-behavioral  Skip behavioral tests (on by default)");
@@ -49,7 +77,8 @@ impl TestRunnerConfig {
                     );
                     println!();
                     println!("Examples:");
-                    println!("  test-runner                    # Process all files with behavioral tests");
+                    println!("  test-runner                    # Process all files to TypeScript");
+                    println!("  test-runner --js               # Process all files to JavaScript");
                     println!("  test-runner if_let_patterns.rs # Process specific file");
                     println!("  test-runner -v --skip-ts       # Verbose without TS checking");
                     println!("  test-runner --no-behavioral    # Skip behavioral tests");
@@ -78,31 +107,36 @@ impl TestRunnerConfig {
             println!("Base directory: {}", base_dir.display());
         }
 
-        let lib_dir = base_dir.join("rust2ts").join("src").join("lib");
-        let outputs_dir = base_dir.join("rust2ts").join("outputs");
+        let lib_dir = base_dir.join("rydshift").join("src").join("lib");
+        let outputs_dir = match output_format {
+            OutputFormat::TypeScript => base_dir.join("rydshift").join("outputs").join("typescript"),
+            OutputFormat::JavaScript => base_dir.join("rydshift").join("outputs").join("javascript"),
+        };
         let ts_runner_dir = base_dir.join("test-harness").join("ts-runner");
 
-        // Try multiple possible locations for the rust2ts binary
-        let rust2ts_binary = Self::find_rust2ts_binary(&base_dir)?;
+        // Try multiple possible locations for the rydshift binary
+        let rydshift_binary = Self::find_rydshift_binary(&base_dir)?;
 
         if verbose {
             println!("Lib directory: {}", lib_dir.display());
             println!("Outputs directory: {}", outputs_dir.display());
-            println!("Rust2TS binary: {}", rust2ts_binary.display());
+            println!("Rydshift binary: {}", rydshift_binary.display());
             println!("TS runner directory: {}", ts_runner_dir.display());
+            println!("Output format: {}", output_format.name());
             println!("Run behavioral tests: {}", run_behavioral_tests);
         }
 
         Ok(TestRunnerConfig {
             lib_dir,
             outputs_dir,
-            rust2ts_binary,
+            rydshift_binary,
             ts_runner_dir,
             verbose,
             skip_typescript,
             skip_lint,
             run_behavioral_tests,
             specific_files,
+            output_format,
         })
     }
 
@@ -110,15 +144,15 @@ impl TestRunnerConfig {
         // Try multiple approaches to find the workspace root
         let current_dir = env::current_dir()?;
 
-        // Approach 1: Look for rust2ts directory in current directory
-        if current_dir.join("rust2ts").exists() {
+        // Approach 1: Look for rydshift directory in current directory
+        if current_dir.join("rydshift").exists() {
             return Ok(current_dir);
         }
 
-        // Approach 2: Look for rust2ts directory in parent directories
+        // Approach 2: Look for rydshift directory in parent directories
         let mut dir = current_dir.clone();
         while let Some(parent) = dir.parent() {
-            if parent.join("rust2ts").exists() {
+            if parent.join("rydshift").exists() {
                 return Ok(parent.to_path_buf());
             }
             dir = parent.to_path_buf();
@@ -126,32 +160,34 @@ impl TestRunnerConfig {
 
         // Approach 3: Try relative to the binary location
         if let Ok(exe_path) = env::current_exe()
-            && let Some(exe_dir) = exe_path.parent() {
-                // Go up to target/debug and then to workspace root
-                if let Some(target_dir) = exe_dir.parent()
-                    && let Some(workspace_root) = target_dir.parent()
-                        && workspace_root.join("rust2ts").exists() {
-                            return Ok(workspace_root.to_path_buf());
-                        }
+            && let Some(exe_dir) = exe_path.parent()
+        {
+            // Go up to target/debug and then to workspace root
+            if let Some(target_dir) = exe_dir.parent()
+                && let Some(workspace_root) = target_dir.parent()
+                && workspace_root.join("rydshift").exists()
+            {
+                return Ok(workspace_root.to_path_buf());
             }
+        }
 
-        Err("Could not find workspace root directory containing rust2ts/".into())
+        Err("Could not find workspace root directory containing rydshift/".into())
     }
 
-    fn find_rust2ts_binary(base_dir: &Path) -> Result<PathBuf, Box<dyn std::error::Error>> {
+    fn find_rydshift_binary(base_dir: &Path) -> Result<PathBuf, Box<dyn std::error::Error>> {
         let possible_paths = vec![
-            base_dir.join("target").join("debug").join("rust2ts"),
+            base_dir.join("target").join("debug").join("rydshift"),
             base_dir
-                .join("rust2ts")
+                .join("rydshift")
                 .join("target")
                 .join("debug")
-                .join("rust2ts"),
-            base_dir.join("target").join("release").join("rust2ts"),
+                .join("rydshift"),
+            base_dir.join("target").join("release").join("rydshift"),
             base_dir
-                .join("rust2ts")
+                .join("rydshift")
                 .join("target")
                 .join("release")
-                .join("rust2ts"),
+                .join("rydshift"),
         ];
 
         for path in possible_paths {
@@ -160,7 +196,7 @@ impl TestRunnerConfig {
             }
         }
 
-        Err("Could not find rust2ts binary. Try running 'cargo build' first.".into())
+        Err("Could not find rydshift binary. Try running 'cargo build' first.".into())
     }
 
     fn validate_directories(&self) -> Result<(), Box<dyn std::error::Error>> {
@@ -168,10 +204,10 @@ impl TestRunnerConfig {
             return Err(format!("Lib directory does not exist: {}", self.lib_dir.display()).into());
         }
 
-        if !self.rust2ts_binary.exists() {
+        if !self.rydshift_binary.exists() {
             return Err(format!(
-                "Rust2TS binary does not exist: {}",
-                self.rust2ts_binary.display()
+                "Rydshift binary does not exist: {}",
+                self.rydshift_binary.display()
             )
             .into());
         }
@@ -337,20 +373,22 @@ impl TestRunner {
         input_path: &Path,
     ) -> Result<CompilationResult, Box<dyn std::error::Error>> {
         let base_name = input_path.file_stem().unwrap().to_string_lossy();
-        let output_path = self.config.outputs_dir.join(format!("{}.ts", base_name));
+        let ext = self.config.output_format.extension();
+        let output_path = self.config.outputs_dir.join(format!("{}.{}", base_name, ext));
 
         let mut result = CompilationResult::new(input_path.to_path_buf(), output_path.clone());
 
         if self.config.verbose {
             println!(
-                "Processing: {} → {}",
+                "Processing: {} → {} ({})",
                 input_path.display(),
-                output_path.display()
+                output_path.display(),
+                self.config.output_format.name()
             );
         }
 
         // Run the compiler
-        let output = Command::new(&self.config.rust2ts_binary)
+        let output = Command::new(&self.config.rydshift_binary)
             .arg(input_path)
             .arg(&output_path)
             .stdout(Stdio::piped())

@@ -1,14 +1,14 @@
+use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     BinExpr, BinaryOp, ComputedPropName, Decl, Expr, Ident, IdentName, Lit, MemberExpr, MemberProp,
     Pat, PropName, Stmt, Str,
 };
-use convert_case::{Case, Casing};
 
-use super::Codegen;
+use super::TsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedPattern};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Generate a condition expression for a pattern match
     /// Returns None for patterns that always match (wildcards, catch-all identifiers)
     pub(crate) fn compile_pattern_condition(
@@ -340,11 +340,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
                                 obj: Box::new(Expr::Ident(scrutinee.clone())),
                                 prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
                             })),
-                            right: Box::new(Expr::Lit(swc_ecma_ast::Lit::Num(swc_ecma_ast::Number {
-                                span: DUMMY_SP,
-                                value: offset as f64,
-                                raw: None,
-                            }))),
+                            right: Box::new(Expr::Lit(swc_ecma_ast::Lit::Num(
+                                swc_ecma_ast::Number {
+                                    span: DUMMY_SP,
+                                    value: offset as f64,
+                                    raw: None,
+                                },
+                            ))),
                         })),
                     }),
                 });
@@ -411,7 +413,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
     pub(crate) fn compile_pattern_with_type(
         &self,
         pattern: &ResolvedPattern<'id>,
-        type_compiler: &crate::codegen::types::TypeCompiler,
+        type_compiler: &crate::codegen::typescript::types::TypeCompiler,
     ) -> Pat {
         use crate::semantic::{ResolvedPattern, ResolvedType, SymbolInfo};
 

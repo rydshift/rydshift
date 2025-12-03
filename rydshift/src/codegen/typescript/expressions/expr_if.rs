@@ -1,9 +1,9 @@
+use super::TsCodegen;
 use crate::semantic::ResolvedExpression;
 use swc_common::DUMMY_SP;
 use swc_ecma_ast::{CondExpr, Expr};
-use super::Codegen;
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_if_expr(
         &self,
         condition: &ResolvedExpression<'id>,

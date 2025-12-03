@@ -19,7 +19,7 @@ mod expr_unary;
 mod expr_while;
 mod helpers;
 
-use crate::codegen::types::TypeCompiler;
+use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{
     EnumVariant, EnumVariantKind, JsGlobalConstant, PrimitiveType, ResolvedExpression,
     ResolvedExpressionKind, ResolvedType, SymbolId, SymbolInfo,
@@ -32,10 +32,10 @@ use swc_ecma_ast::{
     Stmt, Str, TsConstAssertion, TsTypeParamInstantiation, UnaryExpr, UnaryOp,
 };
 
-pub(super) use super::Codegen;
+pub(super) use super::TsCodegen;
 use super::shim_tracker::ShimType;
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile a resolved expression into an SWC expression
     pub(crate) fn compile_expr(&self, expr: &ResolvedExpression<'id>) -> Expr {
         match &expr.kind {
@@ -47,7 +47,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     match info {
                         SymbolInfo::Variable { name, .. } => {
                             // Preserve SCREAMING_SNAKE_CASE for constants
-                            let ts_name = if name.chars().all(|c| c.is_uppercase() || c == '_' || c.is_numeric()) {
+                            let ts_name = if name
+                                .chars()
+                                .all(|c| c.is_uppercase() || c == '_' || c.is_numeric())
+                            {
                                 name.clone()
                             } else {
                                 name.to_case(Case::Camel)
@@ -168,7 +171,12 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 struct_id,
                 struct_name,
                 fields,
-            } => self.compile_tuple_struct_literal(*struct_id, struct_name, fields, &expr.resolved_type),
+            } => self.compile_tuple_struct_literal(
+                *struct_id,
+                struct_name,
+                fields,
+                &expr.resolved_type,
+            ),
             ResolvedExpressionKind::EnumVariantLiteral {
                 enum_id,
                 enum_name: _,
@@ -179,7 +187,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 type_name,
                 method_name,
                 args,
-            } => self.compile_std_type_constructor(type_name, method_name, args, &expr.resolved_type),
+            } => {
+                self.compile_std_type_constructor(type_name, method_name, args, &expr.resolved_type)
+            }
             ResolvedExpressionKind::PreludeEnumVariant {
                 enum_name,
                 variant_name,
@@ -189,9 +199,16 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedExpressionKind::JsGlobalConstant(constant) => {
                 self.compile_js_global_constant(*constant)
             }
-            ResolvedExpressionKind::Range { start, end, inclusive } => {
-                self.compile_range_expr(start.as_deref(), end.as_deref(), *inclusive, &expr.resolved_type)
-            }
+            ResolvedExpressionKind::Range {
+                start,
+                end,
+                inclusive,
+            } => self.compile_range_expr(
+                start.as_deref(),
+                end.as_deref(),
+                *inclusive,
+                &expr.resolved_type,
+            ),
         }
     }
 
@@ -520,14 +537,15 @@ impl<'a, 'id> Codegen<'a, 'id> {
         resolved_type: &ResolvedType<'id>,
     ) -> Expr {
         // Get field types from symbol table
-        let field_types: Vec<ResolvedType<'id>> =
-            if let Some(SymbolInfo::Struct { fields: struct_fields, .. }) =
-                self.module.symbol_table.get(struct_id)
-            {
-                struct_fields.iter().map(|(_, ty)| ty.clone()).collect()
-            } else {
-                vec![]
-            };
+        let field_types: Vec<ResolvedType<'id>> = if let Some(SymbolInfo::Struct {
+            fields: struct_fields,
+            ..
+        }) = self.module.symbol_table.get(struct_id)
+        {
+            struct_fields.iter().map(|(_, ty)| ty.clone()).collect()
+        } else {
+            vec![]
+        };
 
         let mut props: Vec<PropOrSpread> = vec![];
 
@@ -727,17 +745,37 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         // Check if the range produces BigInt values
         let is_bigint = match resolved_type {
-            ResolvedType::Slice(elem) | ResolvedType::Array { element_type: elem, .. } => {
-                matches!(elem.as_ref(), ResolvedType::Primitive(PrimitiveType::BigInt))
+            ResolvedType::Slice(elem)
+            | ResolvedType::Array {
+                element_type: elem, ..
+            } => {
+                matches!(
+                    elem.as_ref(),
+                    ResolvedType::Primitive(PrimitiveType::BigInt)
+                )
             }
             ResolvedType::Generic(g) if g.base.name == "Vec" => {
                 g.params.first().map_or(false, |p| {
-                    matches!(p, crate::semantic::GenericParam::Type(ResolvedType::Primitive(PrimitiveType::BigInt)))
+                    matches!(
+                        p,
+                        crate::semantic::GenericParam::Type(ResolvedType::Primitive(
+                            PrimitiveType::BigInt
+                        ))
+                    )
                 })
             }
             _ => {
-                start.map_or(false, |s| matches!(&s.resolved_type, ResolvedType::Primitive(PrimitiveType::BigInt)))
-                    || end.map_or(false, |e| matches!(&e.resolved_type, ResolvedType::Primitive(PrimitiveType::BigInt)))
+                start.map_or(false, |s| {
+                    matches!(
+                        &s.resolved_type,
+                        ResolvedType::Primitive(PrimitiveType::BigInt)
+                    )
+                }) || end.map_or(false, |e| {
+                    matches!(
+                        &e.resolved_type,
+                        ResolvedType::Primitive(PrimitiveType::BigInt)
+                    )
+                })
             }
         };
 
@@ -754,23 +792,21 @@ impl<'a, 'id> Codegen<'a, 'id> {
         };
 
         // Compile start and end expressions
-        let start_expr = start
-            .map(|s| self.compile_expr(s))
-            .unwrap_or_else(|| {
-                if is_bigint {
-                    self.wrap_in_bigint(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 0.0,
-                        raw: None,
-                    })))
-                } else {
-                    Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 0.0,
-                        raw: None,
-                    }))
-                }
-            });
+        let start_expr = start.map(|s| self.compile_expr(s)).unwrap_or_else(|| {
+            if is_bigint {
+                self.wrap_in_bigint(Expr::Lit(Lit::Num(Number {
+                    span: DUMMY_SP,
+                    value: 0.0,
+                    raw: None,
+                })))
+            } else {
+                Expr::Lit(Lit::Num(Number {
+                    span: DUMMY_SP,
+                    value: 0.0,
+                    raw: None,
+                }))
+            }
+        });
         let end_expr = self.compile_expr(end);
 
         // For Vec, use Vec.range() or Vec.rangeBigInt()
@@ -785,9 +821,18 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 "Vec",
                 method_name,
                 vec![
-                    ExprOrSpread { spread: None, expr: Box::new(start_expr) },
-                    ExprOrSpread { spread: None, expr: Box::new(end_expr) },
-                    ExprOrSpread { spread: None, expr: Box::new(inclusive_arg) },
+                    ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(start_expr),
+                    },
+                    ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(end_expr),
+                    },
+                    ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(inclusive_arg),
+                    },
                 ],
                 None,
             );
@@ -831,7 +876,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     span: DUMMY_SP,
                     op: BinaryOp::Add,
                     left: Box::new(diff),
-                    right: Box::new(Expr::Lit(Lit::Num(Number { span: DUMMY_SP, value: 1.0, raw: None }))),
+                    right: Box::new(Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: 1.0,
+                        raw: None,
+                    }))),
                 })
             } else {
                 diff
@@ -847,8 +896,15 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 Expr::Bin(BinExpr {
                     span: DUMMY_SP,
                     op: BinaryOp::Add,
-                    left: Box::new(Expr::Paren(ParenExpr { span: DUMMY_SP, expr: Box::new(diff) })),
-                    right: Box::new(Expr::Lit(Lit::Num(Number { span: DUMMY_SP, value: 1.0, raw: None }))),
+                    left: Box::new(Expr::Paren(ParenExpr {
+                        span: DUMMY_SP,
+                        expr: Box::new(diff),
+                    })),
+                    right: Box::new(Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: 1.0,
+                        raw: None,
+                    }))),
                 })
             } else {
                 diff
@@ -877,7 +933,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
             span: DUMMY_SP,
             callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
                 span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new("Array".into(), DUMMY_SP, SyntaxContext::empty()))),
+                obj: Box::new(Expr::Ident(Ident::new(
+                    "Array".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
                 prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
             }))),
             args: vec![
@@ -887,7 +947,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         span: DUMMY_SP,
                         props: vec![PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
                             swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new("length".into(), DUMMY_SP)),
+                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                    "length".into(),
+                                    DUMMY_SP,
+                                )),
                                 value: Box::new(length_expr),
                             },
                         )))],

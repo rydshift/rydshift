@@ -1,4 +1,4 @@
-use super::Codegen;
+use super::TsCodegen;
 use crate::semantic::{ResolvedAssignOp, ResolvedExpression, ResolvedExpressionKind};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
@@ -6,7 +6,7 @@ use swc_ecma_ast::{
     IdentName, MemberExpr, MemberProp, ParenExpr,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_assign(
         &self,
         target: &ResolvedExpression<'id>,
@@ -62,10 +62,16 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 // Call expressions can't be assignment targets in JS
                 // This typically happens with patterns like *map.entry(k).or_insert(0) += 1
                 // TODO: Implement proper entry API translation
-                eprintln!("Warning: Cannot assign to call expression result. This pattern (e.g., *map.entry(k).or_insert(v) += n) is not yet supported.");
+                eprintln!(
+                    "Warning: Cannot assign to call expression result. This pattern (e.g., *map.entry(k).or_insert(v) += n) is not yet supported."
+                );
                 swc_ecma_ast::AssignTarget::Simple(swc_ecma_ast::SimpleAssignTarget::Ident(
                     swc_ecma_ast::BindingIdent {
-                        id: Ident::new("__unsupported_assign_target".into(), DUMMY_SP, SyntaxContext::empty()),
+                        id: Ident::new(
+                            "__unsupported_assign_target".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ),
                         type_ann: None,
                     },
                 ))
@@ -75,7 +81,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 eprintln!("Warning: Unsupported assignment target expression type.");
                 swc_ecma_ast::AssignTarget::Simple(swc_ecma_ast::SimpleAssignTarget::Ident(
                     swc_ecma_ast::BindingIdent {
-                        id: Ident::new("__unsupported_assign_target".into(), DUMMY_SP, SyntaxContext::empty()),
+                        id: Ident::new(
+                            "__unsupported_assign_target".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ),
                         type_ann: None,
                     },
                 ))

@@ -1,6 +1,6 @@
 //! Statement code generation - translates ResolvedStatement to SWC Stmt
 
-use crate::codegen::types::TypeCompiler;
+use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{
     ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern,
     ResolvedStatement, ResolvedType, SymbolInfo,
@@ -9,14 +9,13 @@ use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     CallExpr, Callee, Decl, Expr, ExprStmt, FnDecl, Function, Ident, IdentName, Lit, MemberExpr,
-    MemberProp, ObjectLit, Param, Pat, PropOrSpread, ReturnStmt, Stmt, TsConstAssertion,
-    TsTypeAnn, TsTypeParam, TsTypeParamDecl, UnaryExpr, UnaryOp, VarDecl, VarDeclKind,
-    VarDeclarator,
+    MemberProp, ObjectLit, Param, Pat, PropOrSpread, ReturnStmt, Stmt, TsConstAssertion, TsTypeAnn,
+    TsTypeParam, TsTypeParamDecl, UnaryExpr, UnaryOp, VarDecl, VarDeclKind, VarDeclarator,
 };
 
-use super::Codegen;
+use super::TsCodegen;
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile a resolved statement into an SWC statement
     pub(crate) fn compile_stmt(&self, stmt: &ResolvedStatement<'id>) -> Vec<Stmt> {
         match stmt {
@@ -198,12 +197,32 @@ impl<'a, 'id> Codegen<'a, 'id> {
         // inferred type from the symbol table instead of the expression's type.
         // This allows type inference from .insert() calls to propagate.
         let init = initializer.map(|e| {
-            if let ResolvedExpressionKind::StdTypeConstructor { type_name, method_name, args } = &e.kind {
-                Box::new(self.compile_std_type_constructor(type_name, method_name, args, &declared_type))
-            } else if let ResolvedExpressionKind::MethodCall { receiver, method_name, .. } = &e.kind {
+            if let ResolvedExpressionKind::StdTypeConstructor {
+                type_name,
+                method_name,
+                args,
+            } = &e.kind
+            {
+                Box::new(self.compile_std_type_constructor(
+                    type_name,
+                    method_name,
+                    args,
+                    &declared_type,
+                ))
+            } else if let ResolvedExpressionKind::MethodCall {
+                receiver,
+                method_name,
+                ..
+            } = &e.kind
+            {
                 // Handle .collect() on range expressions - pass the declared type for BigInt handling
                 if method_name == "collect" {
-                    if let ResolvedExpressionKind::Range { start, end, inclusive } = &receiver.kind {
+                    if let ResolvedExpressionKind::Range {
+                        start,
+                        end,
+                        inclusive,
+                    } = &receiver.kind
+                    {
                         // Compile range with the declared type (e.g., Vec<bigint>)
                         return Box::new(self.compile_range_expr(
                             start.as_deref(),
@@ -552,7 +571,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 props: vec![
                     PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
                         swc_ecma_ast::KeyValueProp {
-                            key: swc_ecma_ast::PropName::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                            key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                "ok".into(),
+                                DUMMY_SP,
+                            )),
                             value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
                                 span: DUMMY_SP,
                                 value: false,
@@ -582,7 +604,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 props: vec![
                     PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
                         swc_ecma_ast::KeyValueProp {
-                            key: swc_ecma_ast::PropName::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                            key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                "ok".into(),
+                                DUMMY_SP,
+                            )),
                             value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
                                 span: DUMMY_SP,
                                 value: true,

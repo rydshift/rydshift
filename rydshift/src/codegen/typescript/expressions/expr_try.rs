@@ -1,4 +1,4 @@
-use super::Codegen;
+use super::TsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedType};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
@@ -6,7 +6,7 @@ use swc_ecma_ast::{
     IdentName, Lit, MemberExpr, MemberProp, ParenExpr, Pat, ReturnStmt, Stmt, UnaryExpr, UnaryOp,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_try_expr(&self, expr: &ResolvedExpression<'id>) -> Expr {
         let operand = self.compile_expr(expr);
 

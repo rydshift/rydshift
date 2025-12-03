@@ -1,9 +1,9 @@
-use crate::codegen::Codegen;
+use super::TsCodegen;
 use convert_case::{Case, Casing};
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, Pat, VarDeclarator};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_const(
         &self,
         name: &str,

@@ -1,14 +1,24 @@
-use crate::codegen::shim_tracker::ShimType;
-use crate::codegen::types::TypeCompiler;
-use crate::semantic::{GenericParam, PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedType, SymbolId, SymbolInfo};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{ArrayLit, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, PropOrSpread, Str, TsTypeParamInstantiation};
-use super::Codegen;
+use super::TsCodegen;
+use crate::codegen::typescript::shim_tracker::ShimType;
+use crate::codegen::typescript::types::TypeCompiler;
+use crate::semantic::{
+    GenericParam, PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
+    ResolvedType, SymbolId, SymbolInfo,
+};
 use convert_case::{Case, Casing};
 use std::collections::HashMap;
+use swc_common::{DUMMY_SP, SyntaxContext};
+use swc_ecma_ast::{
+    ArrayLit, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp,
+    Number, ObjectLit, PropOrSpread, Str, TsTypeParamInstantiation,
+};
 
-impl<'a, 'id> Codegen<'a, 'id> {
-    pub(crate) fn compile_literal(&self, lit: &ResolvedLiteral, ty: Option<&ResolvedType<'id>>) -> Expr {
+impl<'a, 'id> TsCodegen<'a, 'id> {
+    pub(crate) fn compile_literal(
+        &self,
+        lit: &ResolvedLiteral,
+        ty: Option<&ResolvedType<'id>>,
+    ) -> Expr {
         match lit {
             ResolvedLiteral::String(s) => Expr::Lit(Lit::Str(Str {
                 span: DUMMY_SP,
@@ -195,14 +205,16 @@ impl<'a, 'id> Codegen<'a, 'id> {
         resolved_type: &ResolvedType<'id>,
     ) -> Expr {
         // Get field types from symbol table
-        let field_types: HashMap<String, ResolvedType<'id>> =
-            if let Some(SymbolInfo::Struct { fields: struct_fields, .. }) =
-                self.module.symbol_table.get(struct_id)
-            {
-                struct_fields.iter().cloned().collect()
-            } else {
-                HashMap::new()
-            };
+        let field_types: HashMap<String, ResolvedType<'id>> = if let Some(SymbolInfo::Struct {
+            fields: struct_fields,
+            ..
+        }) =
+            self.module.symbol_table.get(struct_id)
+        {
+            struct_fields.iter().cloned().collect()
+        } else {
+            HashMap::new()
+        };
 
         let props: Vec<PropOrSpread> = fields
             .iter()
@@ -214,9 +226,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     .is_some_and(|ty| matches!(ty, ResolvedType::Primitive(PrimitiveType::BigInt)));
 
                 // Check if this field is Vec<T> - if so, compile with Vec context for proper nesting
-                let is_vec_field = field_type.is_some_and(|ty| {
-                    matches!(ty, ResolvedType::Generic(g) if g.base.name == "Vec")
-                });
+                let is_vec_field = field_type.is_some_and(
+                    |ty| matches!(ty, ResolvedType::Generic(g) if g.base.name == "Vec"),
+                );
 
                 let compiled_value = if is_vec_field {
                     // Compile array literal with Vec type context (handles nested Vec<Vec<T>>)
@@ -347,7 +359,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         if let Some(elem_ty) = element_type {
             if matches!(elem_ty, ResolvedType::Tuple(_)) {
-                use crate::codegen::types::TypeCompiler;
+                use crate::codegen::typescript::types::TypeCompiler;
                 use swc_ecma_ast::{TsArrayType, TsAsExpr, TsType};
 
                 let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());

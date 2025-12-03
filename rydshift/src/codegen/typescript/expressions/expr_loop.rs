@@ -1,8 +1,10 @@
+use super::TsCodegen;
 use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, Lit, ParenExpr, Stmt};
-use super::Codegen;
+use swc_ecma_ast::{
+    ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, Lit, ParenExpr, Stmt,
+};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_loop_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {
         // while (true) { ... }
         let stmts = self.compile_block_stmts(block);

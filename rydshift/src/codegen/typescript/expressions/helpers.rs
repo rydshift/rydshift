@@ -1,7 +1,7 @@
-use super::Codegen;
+use super::TsCodegen;
 use crate::semantic::{ResolvedType, SymbolInfo};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Get the user-defined type name from a resolved type (if it's a struct or enum)
     pub(crate) fn get_user_defined_type_name(&self, ty: &ResolvedType<'id>) -> Option<String> {
         match ty {

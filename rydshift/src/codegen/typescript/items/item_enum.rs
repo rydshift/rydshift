@@ -1,13 +1,13 @@
-use crate::codegen::types::TypeCompiler;
-use crate::codegen::Codegen;
+use super::TsCodegen;
+use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{EnumVariant, SymbolInfo};
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsPropertySignature, TsTypeAnn, TsTypeParam,
     TsTypeParamDecl,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_enum(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
@@ -28,7 +28,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         .iter()
                         .map(|g| TsTypeParam {
                             span: DUMMY_SP,
-                            name: Ident::new(g.name.clone().into(), DUMMY_SP, SyntaxContext::empty()),
+                            name: Ident::new(
+                                g.name.clone().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
                             is_in: false,
                             is_out: false,
                             is_const: false,

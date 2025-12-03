@@ -1,14 +1,14 @@
-use crate::codegen::types::TypeCompiler;
-use crate::codegen::Codegen;
+use super::TsCodegen;
+use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{ResolvedItem, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat, TsModuleBlock,
     TsModuleDecl, TsModuleName, TsNamespaceBody, TsTypeAnn,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_impl(
         &self,
         type_id: crate::semantic::SymbolId,

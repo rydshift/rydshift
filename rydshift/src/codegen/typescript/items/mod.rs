@@ -10,13 +10,13 @@ mod item_struct;
 mod item_trait;
 mod item_type_alias;
 
-use crate::codegen::Codegen;
+use super::TsCodegen;
 use crate::semantic::{ResolvedItem, ResolvedPattern};
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{Decl, Ident, ModuleItem, Stmt, VarDecl, VarDeclKind, VarDeclarator};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_item(&self, item: &ResolvedItem<'id>) -> Option<Vec<ModuleItem>> {
         match item {
             ResolvedItem::Function { id, body } => self.generate_function(*id, body),

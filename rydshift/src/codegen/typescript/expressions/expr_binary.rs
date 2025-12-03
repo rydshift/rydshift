@@ -1,16 +1,16 @@
-use super::Codegen;
+use super::TsCodegen;
 use crate::semantic::{
     PrimitiveType, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind, ResolvedType,
     SymbolInfo,
 };
 use convert_case::{Case, Casing};
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     BinExpr, BinaryOp, CallExpr, Callee, CondExpr, Expr, ExprOrSpread, Ident, IdentName, Lit,
     MemberExpr, MemberProp, ParenExpr, Str,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Get the precedence of a binary operator (higher = binds tighter)
     fn op_precedence(op: &ResolvedBinaryOp) -> u8 {
         match op {
@@ -31,7 +31,12 @@ impl<'a, 'id> Codegen<'a, 'id> {
     }
 
     /// Wrap an expression in parentheses if it's a binary operation with lower precedence
-    fn maybe_paren(&self, expr: Expr, child_op: Option<&ResolvedBinaryOp>, parent_op: &ResolvedBinaryOp) -> Expr {
+    fn maybe_paren(
+        &self,
+        expr: Expr,
+        child_op: Option<&ResolvedBinaryOp>,
+        parent_op: &ResolvedBinaryOp,
+    ) -> Expr {
         if let Some(child) = child_op {
             // If child has lower precedence than parent, wrap in parens
             if Self::op_precedence(child) < Self::op_precedence(parent_op) {
@@ -58,7 +63,6 @@ impl<'a, 'id> Codegen<'a, 'id> {
         left: &ResolvedExpression<'id>,
         right: &ResolvedExpression<'id>,
     ) -> Expr {
-
         let is_left_bigint = matches!(
             left.resolved_type,
             ResolvedType::Primitive(PrimitiveType::BigInt)
@@ -319,7 +323,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     span: DUMMY_SP,
                     expr: Box::new(expr),
                     type_ann: Box::new(swc_ecma_ast::TsType::TsKeywordType(
-                        swc_ecma_ast::TsKeywordType { span: DUMMY_SP, kind },
+                        swc_ecma_ast::TsKeywordType {
+                            span: DUMMY_SP,
+                            kind,
+                        },
                     )),
                 })),
             })

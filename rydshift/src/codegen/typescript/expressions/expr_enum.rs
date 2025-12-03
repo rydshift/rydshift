@@ -1,9 +1,9 @@
-use super::Codegen;
+use super::TsCodegen;
 use crate::semantic::ResolvedExpression;
 use swc_common::DUMMY_SP;
 use swc_ecma_ast::{Expr, IdentName, Lit, ObjectLit, PropOrSpread, TsConstAssertion};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile prelude enum variants (Some, None, Ok, Err)
     pub(crate) fn compile_prelude_enum_variant(
         &self,

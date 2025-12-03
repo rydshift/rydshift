@@ -1,4 +1,4 @@
-use crate::codegen::Codegen;
+use super::TsCodegen;
 use crate::semantic::{ResolvedItem, SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
@@ -7,7 +7,7 @@ use swc_ecma_ast::{
     TsModuleName, TsNamespaceBody,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_module(
         &self,
         id: SymbolId,

@@ -131,7 +131,7 @@ impl ShimType {
     }
 }
 
-/// Tracks which types from @mirror/typescript shim library are used during codegen
+/// Tracks which types from @mirror/typescript shim library are used during TsCodegen
 #[derive(Debug, Default)]
 pub struct ShimTracker {
     used_types: RefCell<HashSet<ShimType>>,
@@ -154,7 +154,12 @@ impl ShimTracker {
 
     /// Get all used shim type names for import generation (sorted for deterministic output)
     pub fn get_used_types(&self) -> Vec<&'static str> {
-        let mut types: Vec<_> = self.used_types.borrow().iter().map(|t| t.as_str()).collect();
+        let mut types: Vec<_> = self
+            .used_types
+            .borrow()
+            .iter()
+            .map(|t| t.as_str())
+            .collect();
         types.sort();
         types
     }

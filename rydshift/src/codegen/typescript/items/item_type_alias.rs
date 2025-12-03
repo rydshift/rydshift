@@ -1,12 +1,12 @@
 //! Type alias code generation - generates TypeScript type aliases from Rust type aliases
 
-use crate::codegen::types::TypeCompiler;
-use crate::codegen::Codegen;
+use super::TsCodegen;
+use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{SymbolId, SymbolInfo};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Generate a TypeScript type alias from a Rust type alias
     /// e.g., `type UserId = u128;` -> `export type UserId = bigint;`
     pub(crate) fn generate_type_alias(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {

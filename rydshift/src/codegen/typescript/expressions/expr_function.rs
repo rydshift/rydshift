@@ -1,29 +1,39 @@
+use super::TsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SymbolInfo};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, MemberExpr, MemberProp};
-use super::Codegen;
 use convert_case::{Case, Casing};
+use swc_common::{DUMMY_SP, SyntaxContext};
+use swc_ecma_ast::{
+    CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, MemberExpr, MemberProp,
+};
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_function_call(
         &self,
         function_id: crate::semantic::SymbolId,
         args: &[ResolvedExpression<'id>],
     ) -> Expr {
         // Get function info including parameter types
-        let (func_name, owner_type, param_types) = if let Some(info) = self.module.symbol_table.get(function_id) {
-            match info {
-                SymbolInfo::Function {
-                    name, owner_type, signature, ..
-                } => {
-                    let escaped_name = self.escape_reserved_word(name);
-                    (escaped_name, owner_type.clone(), signature.param_types.clone())
+        let (func_name, owner_type, param_types) =
+            if let Some(info) = self.module.symbol_table.get(function_id) {
+                match info {
+                    SymbolInfo::Function {
+                        name,
+                        owner_type,
+                        signature,
+                        ..
+                    } => {
+                        let escaped_name = self.escape_reserved_word(name);
+                        (
+                            escaped_name,
+                            owner_type.clone(),
+                            signature.param_types.clone(),
+                        )
+                    }
+                    _ => ("unknownFunction".to_string(), None, vec![]),
                 }
-                _ => ("unknownFunction".to_string(), None, vec![]),
-            }
-        } else {
-            ("unknownFunction".to_string(), None, vec![])
-        };
+            } else {
+                ("unknownFunction".to_string(), None, vec![])
+            };
 
         // If the function belongs to a type (impl method), generate Namespace.method()
         let callee = if let Some(type_name) = owner_type {
@@ -88,7 +98,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
             ResolvedType::Generic(g) if g.base.name == "Vec" => true,
             ResolvedType::Reference(r) => {
                 // Check the reference element type
-                if matches!(r.element_type.as_ref(), ResolvedType::Generic(g) if g.base.name == "Vec") {
+                if matches!(r.element_type.as_ref(), ResolvedType::Generic(g) if g.base.name == "Vec")
+                {
                     true
                 } else if let ResolvedExpressionKind::Reference { expression, .. } = &arg.kind {
                     // Even if the type is &[T] due to coercion, check if the inner expression is a Vec
@@ -98,7 +109,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         true
                     } else if let ResolvedExpressionKind::Variable(var_id) = &expression.kind {
                         // Look up the variable's declared type
-                        if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*var_id) {
+                        if let Some(SymbolInfo::Variable { ty, .. }) =
+                            self.module.symbol_table.get(*var_id)
+                        {
                             matches!(ty, ResolvedType::Generic(g) if g.base.name == "Vec")
                         } else {
                             false
@@ -165,9 +178,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
     }
 
     /// Wrap array elements in Slice.from<T>([...])
-    fn wrap_in_slice_from(&self, elements: &[ResolvedExpression<'id>], elem_type: &ResolvedType<'id>) -> Expr {
-        use crate::codegen::shim_tracker::ShimType;
-        use crate::codegen::types::TypeCompiler;
+    fn wrap_in_slice_from(
+        &self,
+        elements: &[ResolvedExpression<'id>],
+        elem_type: &ResolvedType<'id>,
+    ) -> Expr {
+        use crate::codegen::typescript::shim_tracker::ShimType;
+        use crate::codegen::typescript::types::TypeCompiler;
         use swc_ecma_ast::{ArrayLit, TsTypeParamInstantiation};
 
         self.shim_tracker().mark_used(ShimType::Slice);
@@ -175,10 +192,12 @@ impl<'a, 'id> Codegen<'a, 'id> {
         // Compile elements
         let elems: Vec<Option<ExprOrSpread>> = elements
             .iter()
-            .map(|e| Some(ExprOrSpread {
-                spread: None,
-                expr: Box::new(self.compile_expr(e)),
-            }))
+            .map(|e| {
+                Some(ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(e)),
+                })
+            })
             .collect();
 
         let array_expr = Expr::Array(ArrayLit {
@@ -194,7 +213,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
             span: DUMMY_SP,
             callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
                 span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new("Slice".into(), DUMMY_SP, SyntaxContext::empty()))),
+                obj: Box::new(Expr::Ident(Ident::new(
+                    "Slice".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
                 prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
             }))),
             args: vec![ExprOrSpread {

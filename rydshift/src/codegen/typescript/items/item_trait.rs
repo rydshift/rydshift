@@ -1,19 +1,16 @@
-use crate::codegen::types::TypeCompiler;
-use crate::codegen::Codegen;
+use super::TsCodegen;
+use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::SymbolInfo;
 use convert_case::{Case, Casing};
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     BindingIdent, Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsFnParam, TsInterfaceBody,
     TsInterfaceDecl, TsKeywordType, TsKeywordTypeKind, TsMethodSignature, TsPropertySignature,
     TsTypeAnn, TsTypeElement, TsTypeParam, TsTypeParamDecl,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
-    pub(crate) fn generate_trait(
-        &self,
-        id: crate::semantic::SymbolId,
-    ) -> Option<Vec<ModuleItem>> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
+    pub(crate) fn generate_trait(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
             SymbolInfo::Trait {
@@ -34,7 +31,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         .iter()
                         .map(|g| TsTypeParam {
                             span: DUMMY_SP,
-                            name: Ident::new(g.name.clone().into(), DUMMY_SP, SyntaxContext::empty()),
+                            name: Ident::new(
+                                g.name.clone().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
                             is_in: false,
                             is_out: false,
                             is_const: false,
@@ -95,7 +96,11 @@ impl<'a, 'id> Codegen<'a, 'id> {
                                     param_name.to_case(Case::Camel)
                                 };
                                 TsFnParam::Ident(BindingIdent {
-                                    id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                                    id: Ident::new(
+                                        ts_name.into(),
+                                        DUMMY_SP,
+                                        SyntaxContext::empty(),
+                                    ),
                                     type_ann: Some(Box::new(TsTypeAnn {
                                         span: DUMMY_SP,
                                         type_ann: Box::new(type_compiler.compile(param_type)),

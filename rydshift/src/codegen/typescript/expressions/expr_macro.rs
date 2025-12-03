@@ -1,4 +1,5 @@
-use crate::codegen::shim_tracker::ShimType;
+use super::TsCodegen;
+use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
@@ -7,9 +8,8 @@ use swc_ecma_ast::{
     ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr, ReturnStmt,
     Stmt, Str, TsKeywordType, TsKeywordTypeKind, TsType, TsTypeParamInstantiation,
 };
-use super::Codegen;
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_macro_call(
         &self,
         name: &str,
@@ -41,7 +41,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
                 // Infer element type from first arg, or use unknown
                 let elem_ts_type = if let Some(first) = args.first() {
-                    use crate::codegen::types::TypeCompiler;
+                    use crate::codegen::typescript::types::TypeCompiler;
                     let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
                     type_compiler.compile(&first.resolved_type)
                 } else {
@@ -169,7 +169,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
             "assert" | "debug_assert" => {
                 if let Some(first) = args.first() {
                     // optimizing for constant true
-                    if let ResolvedExpressionKind::Literal(ResolvedLiteral::Bool(true)) = first.kind {
+                    if let ResolvedExpressionKind::Literal(ResolvedLiteral::Bool(true)) = first.kind
+                    {
                         return self.undefined_expr();
                     }
 
@@ -246,10 +247,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     let param_ident = Ident::new("__dbg".into(), DUMMY_SP, SyntaxContext::empty());
 
                     // console.log(__v)
-                    let log_call = self.console_call(
-                        "log",
-                        Expr::Ident(param_ident.clone()),
-                    );
+                    let log_call = self.console_call("log", Expr::Ident(param_ident.clone()));
 
                     // Create IIFE: ((__v) => { console.log(__v); return __v; })(expr)
                     Expr::Call(CallExpr {

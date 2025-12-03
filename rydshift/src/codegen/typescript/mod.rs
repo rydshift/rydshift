@@ -9,13 +9,13 @@ pub mod types;
 use crate::semantic as ir;
 use shim_tracker::ShimTracker;
 use std::cell::Cell;
-use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     Ident, ImportDecl, ImportNamedSpecifier, ImportPhase, ImportSpecifier, Module, ModuleDecl,
     ModuleItem, Str,
 };
 
-pub struct Codegen<'a, 'id> {
+pub struct TsCodegen<'a, 'id> {
     pub module: &'a ir::Module<'id>,
     /// Counter for generating unique wildcard names
     wildcard_counter: Cell<u32>,
@@ -23,7 +23,7 @@ pub struct Codegen<'a, 'id> {
     shim_tracker: ShimTracker,
 }
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub fn new(module: &'a ir::Module<'id>) -> Self {
         Self {
             module,

@@ -1,0 +1,329 @@
+pub mod block;
+pub mod expressions;
+pub mod items;
+pub mod pattern;
+pub mod shim_tracker;
+pub mod statements;
+pub mod types;
+
+use crate::semantic as ir;
+use shim_tracker::ShimTracker;
+use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
+use swc_common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
+use swc_common::{BytePos, DUMMY_SP, SyntaxContext};
+use swc_ecma_ast::{
+    ArrowExpr, AssignExpr, AssignOp, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr,
+    Callee, Decl, Expr, ExprOrSpread, ExprStmt, FnDecl, Function, Ident, ImportDecl,
+    ImportNamedSpecifier, ImportPhase, ImportSpecifier, MemberExpr, MemberProp, Module, ModuleDecl,
+    ModuleItem, ObjectLit, ParenExpr, Pat, PropOrSpread, Stmt, Str, VarDecl, VarDeclKind,
+    VarDeclarator,
+};
+
+pub struct JsCodegen<'a, 'id> {
+    pub module: &'a ir::Module<'id>,
+    /// Counter for generating unique wildcard names
+    wildcard_counter: Cell<u32>,
+    /// Tracks which @mirror/typescript shim types are used
+    shim_tracker: ShimTracker,
+    /// Comments to be attached to generated code
+    comments: SingleThreadedComments,
+    /// Counter for generating unique positions for comments
+    comment_pos_counter: Cell<u32>,
+    /// Tracks which namespace variables have been declared (to avoid duplicates)
+    declared_namespaces: RefCell<HashSet<String>>,
+}
+
+impl<'a, 'id> JsCodegen<'a, 'id> {
+    pub fn new(module: &'a ir::Module<'id>) -> Self {
+        Self {
+            module,
+            wildcard_counter: Cell::new(0),
+            shim_tracker: ShimTracker::new(),
+            comments: SingleThreadedComments::default(),
+            comment_pos_counter: Cell::new(1),
+            declared_namespaces: RefCell::new(HashSet::new()),
+        }
+    }
+
+    /// Get a reference to the comments
+    pub fn comments(&self) -> &SingleThreadedComments {
+        &self.comments
+    }
+
+    /// Get a unique byte position for attaching comments
+    pub fn next_comment_pos(&self) -> BytePos {
+        let pos = self.comment_pos_counter.get();
+        self.comment_pos_counter.set(pos + 1);
+        BytePos(pos)
+    }
+
+    /// Attach a JSDoc comment as a leading comment at the given position
+    pub fn attach_jsdoc(&self, pos: BytePos, lines: Vec<String>) {
+        if lines.is_empty() {
+            return;
+        }
+        let content = format!("*\n * {}\n ", lines.join("\n * "));
+        self.comments.add_leading(
+            pos,
+            Comment {
+                kind: CommentKind::Block,
+                span: DUMMY_SP,
+                text: content.into(),
+            },
+        );
+    }
+
+    /// Generate a JSDoc comment string (without attaching)
+    pub fn make_jsdoc(&self, lines: Vec<String>) -> String {
+        if lines.is_empty() {
+            return String::new();
+        }
+        format!("/**\n * {}\n */", lines.join("\n * "))
+    }
+
+    /// Get a reference to the shim tracker
+    pub fn shim_tracker(&self) -> &ShimTracker {
+        &self.shim_tracker
+    }
+
+    /// Escapes TypeScript/JavaScript reserved words
+    pub(crate) fn escape_reserved_word(&self, name: &str) -> String {
+        match name {
+            // Special case: "new" becomes "make" (more idiomatic)
+            "new" => "make".to_string(),
+            // Other keywords get underscore suffix
+            "delete" | "typeof" | "void" | "in" | "instanceof" | "this" | "super" | "class"
+            | "extends" | "const" | "let" | "var" | "function" | "return" | "if" | "else"
+            | "for" | "while" | "do" | "switch" | "case" | "break" | "continue" | "default"
+            | "throw" | "try" | "catch" | "finally" | "with" | "yield" | "async" | "await"
+            | "import" | "export" | "static" | "public" | "private" | "protected"
+            | "implements" | "interface" | "package" | "enum" | "null" | "true" | "false"
+            | "undefined" | "debugger" => {
+                format!("{}_", name)
+            }
+            _ => name.to_string(),
+        }
+    }
+
+    /// Generate a unique wildcard name to avoid redeclaration errors
+    pub(crate) fn unique_wildcard(&self) -> String {
+        let id = self.wildcard_counter.get();
+        self.wildcard_counter.set(id + 1);
+        format!("_{}", id)
+    }
+
+    /// Check if an enum is a "simple" enum (all unit variants)
+    /// Simple enums are compiled to string literal unions in TypeScript
+    pub(crate) fn is_simple_enum(&self, enum_name: &str) -> bool {
+        // Look up the enum in the symbol table
+        for (_, info) in self.module.symbol_table.iter() {
+            if let ir::SymbolInfo::Enum { name, variants, .. } = info {
+                if name == enum_name {
+                    // Check if all variants are unit variants
+                    return variants
+                        .values()
+                        .all(|v| matches!(v, ir::EnumVariant::Unit));
+                }
+            }
+        }
+        // If we can't find the enum, assume it's complex to be safe
+        false
+    }
+
+    pub fn generate(&self) -> Module {
+        let mut body = Vec::new();
+        for item in &self.module.items {
+            if let Some(module_items) = self.generate_item(item) {
+                body.extend(module_items);
+            }
+        }
+
+        // Prepend import statement if any shim types were used
+        if self.shim_tracker.has_any_used() {
+            let import = self.generate_shim_import();
+            body.insert(0, import);
+        }
+
+        Module {
+            span: DUMMY_SP,
+            body,
+            shebang: None,
+        }
+    }
+
+    /// Generate module with JSDoc comments for JavaScript output
+    pub fn generate_with_comments(self) -> (Module, SingleThreadedComments) {
+        let module = self.generate();
+        (module, self.comments)
+    }
+
+    /// Generate a JavaScript namespace using IIFE pattern.
+    ///
+    /// Converts TypeScript-style namespace to JavaScript:
+    /// ```typescript
+    /// namespace TypeName { export function method() { ... } }
+    /// ```
+    /// Becomes:
+    /// ```javascript
+    /// export var TypeName;
+    /// (function(TypeName) { TypeName.method = function() { ... }; })(TypeName || (TypeName = {}));
+    /// ```
+    ///
+    /// For a simpler case with just functions, generates:
+    /// ```javascript
+    /// export var TypeName;
+    /// (function(TypeName) { ... })(TypeName || (TypeName = {}));
+    /// ```
+    pub fn make_js_namespace(
+        &self,
+        name: &str,
+        functions: Vec<(String, Function)>,
+        jsdoc_comment: Option<BytePos>,
+    ) -> Vec<ModuleItem> {
+        use swc_common::Span;
+
+        let mut items = Vec::new();
+        let ns_ident = Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
+
+        // Only emit `var TypeName = {};` if this namespace hasn't been declared yet
+        let already_declared = self.declared_namespaces.borrow().contains(name);
+        if !already_declared {
+            self.declared_namespaces.borrow_mut().insert(name.to_string());
+
+            let span = jsdoc_comment
+                .map(|pos| Span::new(pos, pos))
+                .unwrap_or(DUMMY_SP);
+            let var_decl = ModuleItem::Stmt(Stmt::Decl(Decl::Var(Box::new(VarDecl {
+                span,
+                kind: VarDeclKind::Var,
+                declare: false,
+                decls: vec![VarDeclarator {
+                    span: DUMMY_SP,
+                    name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                        id: ns_ident.clone(),
+                        type_ann: None,
+                    }),
+                    // Initialize directly with {} to avoid use-before-declaration
+                    init: Some(Box::new(Expr::Object(ObjectLit {
+                        span: DUMMY_SP,
+                        props: vec![],
+                    }))),
+                    definite: false,
+                }],
+                ctxt: SyntaxContext::empty(),
+            }))));
+            items.push(var_decl);
+        }
+
+        if functions.is_empty() {
+            return items;
+        }
+
+        // Build IIFE body: TypeName.methodName = function(...) { ... };
+        let mut iife_stmts = Vec::new();
+        for (method_name, func) in functions {
+            // TypeName.methodName = (...) => { ... }
+            let arrow = ArrowExpr {
+                span: func.span,
+                params: func.params.into_iter().map(|p| p.pat).collect(),
+                body: Box::new(BlockStmtOrExpr::BlockStmt(func.body.unwrap_or_default())),
+                is_async: func.is_async,
+                is_generator: func.is_generator,
+                type_params: None,
+                return_type: None,
+                ctxt: SyntaxContext::empty(),
+            };
+            let assign = Stmt::Expr(ExprStmt {
+                span: DUMMY_SP,
+                expr: Box::new(Expr::Assign(AssignExpr {
+                    span: DUMMY_SP,
+                    op: AssignOp::Assign,
+                    left: swc_ecma_ast::AssignTarget::Simple(
+                        swc_ecma_ast::SimpleAssignTarget::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(ns_ident.clone())),
+                            prop: MemberProp::Ident(swc_ecma_ast::IdentName::new(
+                                method_name.into(),
+                                DUMMY_SP,
+                            )),
+                        }),
+                    ),
+                    right: Box::new(Expr::Arrow(arrow)),
+                })),
+            });
+            iife_stmts.push(assign);
+        }
+
+        // ((TypeName) => { ... })(TypeName)
+        let param_ident = Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
+        let iife_arrow = ArrowExpr {
+            span: DUMMY_SP,
+            params: vec![Pat::Ident(swc_ecma_ast::BindingIdent {
+                id: param_ident,
+                type_ann: None,
+            })],
+            body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
+                span: DUMMY_SP,
+                stmts: iife_stmts,
+                ctxt: SyntaxContext::empty(),
+            })),
+            is_async: false,
+            is_generator: false,
+            type_params: None,
+            return_type: None,
+            ctxt: SyntaxContext::empty(),
+        };
+        let iife = Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
+                span: DUMMY_SP,
+                expr: Box::new(Expr::Arrow(iife_arrow)),
+            }))),
+            args: vec![ExprOrSpread {
+                spread: None,
+                // Just pass TypeName (already initialized above)
+                expr: Box::new(Expr::Ident(ns_ident.clone())),
+            }],
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        });
+
+        items.push(ModuleItem::Stmt(Stmt::Expr(ExprStmt {
+            span: DUMMY_SP,
+            expr: Box::new(iife),
+        })));
+
+        items
+    }
+
+    /// Generate import statement for @mirror/typescript shim types
+    fn generate_shim_import(&self) -> ModuleItem {
+        let specifiers: Vec<ImportSpecifier> = self
+            .shim_tracker
+            .get_used_types()
+            .into_iter()
+            .map(|name| {
+                ImportSpecifier::Named(ImportNamedSpecifier {
+                    span: DUMMY_SP,
+                    local: Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    imported: None,
+                    is_type_only: false,
+                })
+            })
+            .collect();
+
+        ModuleItem::ModuleDecl(ModuleDecl::Import(ImportDecl {
+            span: DUMMY_SP,
+            specifiers,
+            src: Box::new(Str {
+                span: DUMMY_SP,
+                value: "@mirror/typescript".into(),
+                raw: None,
+            }),
+            type_only: false,
+            with: None,
+            phase: ImportPhase::Evaluation,
+        }))
+    }
+}

@@ -1,4 +1,4 @@
-use crate::codegen::Codegen;
+use super::TsCodegen;
 use crate::semantic::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
@@ -6,7 +6,7 @@ use swc_ecma_ast::{
     Decl, Ident, ModuleDecl, ModuleItem, TsTypeAnn, VarDecl, VarDeclKind, VarDeclarator,
 };
 
-impl<'a, 'id> Codegen<'a, 'id> {
+impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_static(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
         let symbol = self.module.symbol_table.get(id)?;
 
@@ -20,7 +20,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
             let ts_name = name.to_case(Case::Camel);
 
             // Create type annotation
-            let type_compiler = crate::codegen::types::TypeCompiler::with_shim_tracker(self.shim_tracker());
+            let type_compiler =
+                crate::codegen::typescript::types::TypeCompiler::with_shim_tracker(self.shim_tracker());
             let ts_type = type_compiler.compile(ty);
 
             // Generate: declare const name: Type; for ambient declarations
