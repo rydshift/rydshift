@@ -149,7 +149,9 @@ impl<'a> TypeCompiler<'a> {
             }
             ResolvedType::Never => "never".to_string(),
             ResolvedType::Function(func) => self.compile_function_type(func),
-            ResolvedType::Unknown => "unknown".to_string(),
+            ResolvedType::Unknown => {
+                panic!("Codegen encountered ResolvedType::Unknown - this indicates a type resolution failure in semantic analysis")
+            }
             ResolvedType::QualifiedAssociatedType {
                 generic_name,
                 assoc_type_name,

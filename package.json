@@ -17,8 +17,13 @@
     "test:ts": "cargo run --bin test-runner -- --ts",
     "test:js": "cargo run --bin test-runner -- --js",
     "test:verbose": "cargo run --bin test-runner -- -v",
+    "test:all": "bun scripts/test-all.ts",
+    "test:parity": "bun scripts/test-all.ts --parity-only",
+    "test:codegen": "bun scripts/test-all.ts --codegen-only",
+    "test:full": "bun scripts/test-all.ts",
     "check": "cargo check --package rydshift",
-    "clippy": "cargo clippy --package rydshift"
+    "clippy": "cargo clippy --package rydshift",
+    "build:wasm": "cargo build --package rydshift --target wasm32-unknown-unknown --lib --release"
   },
   "dependencies": {
     "typescript": "^5.9.3"

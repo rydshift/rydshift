@@ -277,11 +277,19 @@ export async function runSingleTest(
 		const expected = parseExpected(testCase.expected);
 		const passed = compareValues(result, expected, testCase.comparison);
 
+		// Properly format values for display (use JSON.stringify for objects)
+		const formatForDisplay = (value: unknown): string => {
+			if (value === null) return "null";
+			if (value === undefined) return "undefined";
+			if (typeof value === "object") return JSON.stringify(value);
+			return String(value);
+		};
+
 		return {
 			name: testCase.name,
 			passed,
-			expected: String(expected),
-			actual: String(result),
+			expected: formatForDisplay(expected),
+			actual: formatForDisplay(result),
 			error: passed ? undefined : generateDiff(result, expected),
 		};
 	} catch (error) {

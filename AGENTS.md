@@ -1,3 +1,7 @@
+# Rydshift
+
+Rydshift is a Rust-to-TypeScript/JavaScript transpiler. It parses Rust source code, performs semantic analysis, and generates equivalent TypeScript or JavaScript code. The project aims for high parity between the original Rust execution and the generated JavaScript/TypeScript behavior.
+
 ---
 description: Use Bun instead of Node.js, npm, pnpm, or vite.
 globs: "*.ts, *.tsx, *.html, *.css, *.js, *.jsx, package.json"
@@ -23,89 +27,63 @@ Default to using Bun instead of Node.js.
 - Prefer `Bun.file` over `node:fs`'s readFile/writeFile
 - Bun.$`ls` instead of execa.
 
-## Testing
 
-Use `bun test` to run tests.
+## Project Structure
 
-```ts#index.test.ts
-import { test, expect } from "bun:test";
+- **`rydshift/`**: The core Rust crate containing the compiler logic.
+    - `src/codegen/`: Code generation logic (using `swc`).
+    - `src/semantic/`: Semantic analysis (type checking, scoping).
+    - `src/lib/`: Contains Rust source files used as test cases for the transpiler.
+    - `src/test_runner.rs`: The custom test runner binary (`test-runner`).
+- **`test-harness/`**: Infrastructure for verifying parity between Rust and generated JS/TS.
+    - `ts-runner/`: TypeScript scripts (run with `bun` or `tsx`) that execute the generated code and compare results against Rust (often running Rust via WASM or native expectation matching).
+- **`sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
+- **`mirror/`**: Contains shared types or code mirrored between Rust and TypeScript environments.
 
-test("hello world", () => {
-  expect(1).toBe(1);
-});
+## Usage
+
+### Building
+To build the core compiler:
+```bash
+cargo build --package rydshift
 ```
 
-## Frontend
+### Compiling Files
+To transpile a Rust file to TypeScript or JavaScript:
+```bash
+cargo run --package rydshift -- <input.rs> <output.ts|output.js>
+```
+The output format is determined by the file extension (`.ts` or `.js`).
 
-Use HTML imports with `Bun.serve()`. Don't use `vite`. HTML imports fully support React, CSS, Tailwind.
+### Testing
+The project uses a custom test runner to verify compilation and execution parity.
 
-Server:
+**Run all tests (compiles test cases in `rydshift/src/lib/` and checks parity):**
+```bash
+cargo run --bin test-runner --
+```
+*Note: This requires `bun` (or `node`/`npm`) to be installed and dependencies in `test-harness/ts-runner` to be available.*
 
-```ts#index.ts
-import index from "./index.html"
+**Test Runner Options:**
+- `--js`: Output JavaScript with JSDoc (default is TypeScript).
+- `--ts`: Output TypeScript (default).
+- `--skip-ts`: Skip TypeScript type checking (faster).
+- `--skip-lint`: Skip Biome linting.
+- `--no-behavioral`: Compile only, do not run the generated code.
+- `--verbose` or `-v`: Enable verbose output.
+- `[FILES...]`: Run specific files (e.g., `cargo run --bin test-runner -- if_let_patterns.rs`).
 
-Bun.serve({
-  routes: {
-    "/": index,
-    "/api/users/:id": {
-      GET: (req) => {
-        return new Response(JSON.stringify({ id: req.params.id }));
-      },
-    },
-  },
-  // optional websocket support
-  websocket: {
-    open: (ws) => {
-      ws.send("Hello, world!");
-    },
-    message: (ws, message) => {
-      ws.send(message);
-    },
-    close: (ws) => {
-      // handle close
-    }
-  },
-  development: {
-    hmr: true,
-    console: true,
-  }
-})
+**Example:**
+```bash
+# Run specific test with verbose output, skipping type checks
+cargo run --bin test-runner -- -v --skip-ts if_let_patterns.rs
 ```
 
-HTML files can import .tsx, .jsx or .js files directly and Bun's bundler will transpile & bundle automatically. `<link>` tags can point to stylesheets and Bun's CSS bundler will bundle.
+## Development Conventions
 
-```html#index.html
-<html>
-  <body>
-    <h1>Hello, world!</h1>
-    <script type="module" src="./frontend.tsx"></script>
-  </body>
-</html>
-```
-
-With the following `frontend.tsx`:
-
-```tsx#frontend.tsx
-import React from "react";
-
-// import .css files directly and it works
-import './index.css';
-
-import { createRoot } from "react-dom/client";
-
-const root = createRoot(document.body);
-
-export default function Frontend() {
-  return <h1>Hello, world!</h1>;
-}
-
-root.render(<Frontend />);
-```
-
-Then, run index.ts
-
-```sh
-bun --hot ./index.ts
-```
-
-For more information, read the Bun API docs in `node_modules/bun-types/docs/**.md`.
+- **JS Runtime:** This project prefers **Bun** over Node.js/npm (see `AGENTS.md`). Use `bun install`, `bun run`, etc.
+- **Formatting/Linting:**
+    - **Rust:** Standard `cargo fmt` and `cargo clippy`.
+    - **JS/TS:** Uses **Biome** (`biome`) for formatting and linting generated code.
+- **Test Cases:** New test cases are added as Rust modules in `rydshift/src/lib/`.
+- **Parity:** The "Gold Standard" is that the generated JS/TS must behave identically to the Rust source.

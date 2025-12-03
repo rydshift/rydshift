@@ -1,277 +1,133 @@
 # Rydshift Parity Test Results
 
-Generated: 2025-12-03T11:31:58.229Z
+Generated: 2025-12-03T13:59:39.941Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
-| Mode | Dual Execution (Rust WASM + JavaScript) |
+| Mode | JavaScript Only |
 | Total Tests | 136 |
-| Passed | 101 ✅ |
-| Failed | 35 ❌ |
-| Skipped | 6 ⏭️ |
-| Pass Rate | 74.3% |
+| Passed | 120 ✅ |
+| Failed | 16 ❌ |
+| Skipped | 13 ⏭️ |
+| Pass Rate | 88.2% |
 
 ## Module Results
 
 | Module | Total | Passed | Failed | Skipped | Status |
 |--------|-------|--------|--------|---------|--------|
 | mathematical_operations | 29 | 29 | 0 | 0 | ✅ Pass |
-| option_types | 15 | 15 | 0 | 0 | ✅ Pass |
-| result_types | 14 | 0 | 14 | 0 | ❌ Fail |
-| match_expressions | 18 | 18 | 0 | 0 | ✅ Pass |
-| shadowing_test | 10 | 10 | 0 | 4 | ✅ Pass |
-| console_test | 8 | 0 | 8 | 0 | ❌ Fail |
-| advanced_features | 20 | 17 | 3 | 1 | ⚠️ Partial |
-| closure_types_test | 3 | 1 | 2 | 1 | ⚠️ Partial |
+| option_types | 15 | 13 | 2 | 0 | ⚠️ Partial |
+| result_types | 14 | 14 | 0 | 7 | ✅ Pass |
+| match_expressions | 18 | 14 | 4 | 0 | ⚠️ Partial |
+| shadowing_test | 10 | 9 | 1 | 4 | ⚠️ Partial |
+| console_test | 8 | 8 | 0 | 0 | ✅ Pass |
+| advanced_features | 20 | 19 | 1 | 1 | ⚠️ Partial |
+| closure_types_test | 3 | 3 | 0 | 1 | ✅ Pass |
 | parameter_destructuring | 5 | 0 | 5 | 0 | ❌ Fail |
-| simple_functions | 10 | 10 | 0 | 0 | ✅ Pass |
-| test_macros | 4 | 1 | 3 | 0 | ⚠️ Partial |
+| simple_functions | 10 | 9 | 1 | 0 | ⚠️ Partial |
+| test_macros | 4 | 2 | 2 | 0 | ⚠️ Partial |
 
 ## Detailed Failure Report
 
-### result_types
+### option_types
 
 <details>
-<summary>14 failed test(s)</summary>
+<summary>2 failed test(s)</summary>
 
-#### ❌ basic_if_let_ok_success
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ basic_if_let_ok_error
+#### ❌ match_option_simple_some
 
 | Field | Value |
 |-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
+| Rust | `Text: hello` |
+| JavaScript | `Text: "hello"` |
+| Error | Expected: Text: hello
+Actual:   Text: "hello" |
 
-#### ❌ basic_if_let_err_error
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ basic_if_let_err_success
+#### ❌ if_let_chain_both
 
 | Field | Value |
 |-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ match_result_simple_ok
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ match_result_simple_err
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_chain_both_ok
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_chain_first_ok
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_chain_first_failed
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_param_destructure_ok
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_param_destructure_err
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_question_mark_both_ok
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_question_mark_first_err
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
-
-#### ❌ result_question_mark_second_err
-
-| Field | Value |
-|-------|-------|
-| Rust | `N/A` |
-| JavaScript | `error: BuildMessage: "\_\_try" has already been declared` |
-| Error | Failed to load JS module: BuildMessage: "\_\_try" has already been declared |
+| Rust | `Both: 10 and world` |
+| JavaScript | `Both: 10 and "world"` |
+| Error | Expected: Both: 10 and world
+Actual:   Both: 10 and "world" |
 
 </details>
 
-### console_test
+### match_expressions
 
 <details>
-<summary>8 failed test(s)</summary>
+<summary>4 failed test(s)</summary>
 
-#### ❌ basic_println
-
-| Field | Value |
-|-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["","Hello, world\!","This is a simple message"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["","Hello, world\!","This is a simple message"\],"stderr":\[\]\} |
-
-#### ❌ println_with_variables
+#### ❌ or_pattern_vowel_a
 
 | Field | Value |
 |-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["Name: Alice","Age: 30","Score: 95\.5","User Alice is 30 years old with score 95\.5"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["Name: Alice","Age: 30","Score: 95\.5","User Alice is 30 years old with score 95\.5"\],"stderr":\[\]\} |
+| Rust | `vowel` |
+| JavaScript | `other` |
+| Error | Expected: vowel
+Actual:   other |
 
-#### ❌ println_with_expressions
-
-| Field | Value |
-|-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["x \+ y = 30","x \* y = 200","Result: y is greater"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["x \+ y = 30","x \* y = 200","Result: y is greater"\],"stderr":\[\]\} |
-
-#### ❌ print_without_newline
+#### ❌ or_pattern_vowel_e
 
 | Field | Value |
 |-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["This is ","printed ","without newlines"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["This is ","printed ","without newlines"\],"stderr":\[\]\} |
+| Rust | `vowel` |
+| JavaScript | `other` |
+| Error | Expected: vowel
+Actual:   other |
 
-#### ❌ eprintln_error_output
-
-| Field | Value |
-|-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\[\],"stderr":\["This is an error message","Error code: 404","Failed to process: user\_data\.json"\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\[\],"stderr":\["This is an error message","Error code: 404","Failed to process: user\_data\.json"\]\} |
-
-#### ❌ complex_formatting
+#### ❌ or_pattern_digit
 
 | Field | Value |
 |-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["User Profile:","  ID: 12345","  Name: Bob","  Active: true","  Balance: $1250\.75"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["User Profile:","  ID: 12345","  Name: Bob","  Active: true","  Balance: $1250\.75"\],"stderr":\[\]\} |
+| Rust | `digit` |
+| JavaScript | `other` |
+| Error | Expected: digit
+Actual:   other |
 
-#### ❌ println_with_structs
-
-| Field | Value |
-|-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["User: Charlie \(25\) \- charlie@example\.com"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["User: Charlie \(25\) \- charlie@example\.com"\],"stderr":\[\]\} |
-
-#### ❌ debug_output
+#### ❌ or_pattern_letter
 
 | Field | Value |
 |-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["Point: 10,20","Maybe value: 42","Result: \[object Object\]"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["Point: 10,20","Maybe value: 42","Result: \[object Object\]"\],"stderr":\[\]\} |
+| Rust | `letter` |
+| JavaScript | `other` |
+| Error | Expected: letter
+Actual:   other |
+
+</details>
+
+### shadowing_test
+
+<details>
+<summary>1 failed test(s)</summary>
+
+#### ❌ multi_shadow
+
+| Field | Value |
+|-------|-------|
+| Rust | `11` |
+| JavaScript | `13` |
+| Error | Expected: 11
+Actual:   13 |
 
 </details>
 
 ### advanced_features
 
 <details>
-<summary>3 failed test(s)</summary>
+<summary>1 failed test(s)</summary>
 
-#### ❌ create_move_message
-
-| Field | Value |
-|-------|-------|
-| Rust | `\{"tag":"Move","x":5,"y":10\}` |
-| JavaScript | `\[object Object\]` |
-| Error | Rust: \{"tag":"Move","x":5,"y":10\} vs JS: \[object Object\] |
-
-#### ❌ create_color_message
+#### ❌ drawable_circle
 
 | Field | Value |
 |-------|-------|
-| Rust | `\{"b":200,"g":150,"r":100,"tag":"ChangeColor"\}` |
-| JavaScript | `\[object Object\]` |
-| Error | Rust: \{"b":200,"g":150,"r":100,"tag":"ChangeColor"\} vs JS: \[object Object\] |
-
-#### ❌ distance_point_2d
-
-| Field | Value |
-|-------|-------|
-| Rust | `0` |
-| JavaScript | `5` |
-| Error | Rust: 0 vs JS: 5 |
-
-</details>
-
-### closure_types_test
-
-<details>
-<summary>2 failed test(s)</summary>
-
-#### ❌ closure_in_iterator
-
-| Field | Value |
-|-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["2,4,6,8,10"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["2,4,6,8,10"\],"stderr":\[\]\} |
-
-#### ❌ filter_closure
-
-| Field | Value |
-|-------|-------|
-| Rust | `null` |
-| JavaScript | `\{"stdout":\["2,4"\],"stderr":\[\]\}` |
-| Error | Rust: null vs JS: \{"stdout":\["2,4"\],"stderr":\[\]\} |
+| Rust | `78\.54` |
+| JavaScript | `78\.53981633974483` |
+| Error | Expected: 78\.54
+Actual:   78\.53981633974483 |
 
 </details>
 
@@ -284,82 +140,90 @@ Generated: 2025-12-03T11:31:58.229Z
 
 | Field | Value |
 |-------|-------|
-| Rust | `0` |
+| Rust | `8` |
 | JavaScript | `error` |
-| Error | Rust: 0 vs JS: error |
+| Error | x$1 is not defined |
 
 #### ❌ struct_params
 
 | Field | Value |
 |-------|-------|
-| Rust | `0` |
+| Rust | `30` |
 | JavaScript | `error` |
-| Error | Rust: 0 vs JS: error |
+| Error | x$2 is not defined |
 
 #### ❌ nested_tuple_params
 
 | Field | Value |
 |-------|-------|
-| Rust | `0` |
+| Rust | `10` |
 | JavaScript | `error` |
-| Error | Rust: 0 vs JS: error |
+| Error | a$1 is not defined |
 
 #### ❌ array_destructuring
 
 | Field | Value |
 |-------|-------|
-| Rust | `0` |
+| Rust | `60` |
 | JavaScript | `error` |
-| Error | Rust: 0 vs JS: error |
+| Error | first$1 is not defined |
 
 #### ❌ multiple_struct_params
 
 | Field | Value |
 |-------|-------|
-| Rust | `0` |
+| Rust | `5` |
 | JavaScript | `error` |
-| Error | Rust: 0 vs JS: error |
+| Error | x2$2 is not defined |
+
+</details>
+
+### simple_functions
+
+<details>
+<summary>1 failed test(s)</summary>
+
+#### ❌ get_user_display_name
+
+| Field | Value |
+|-------|-------|
+| Rust | `John Doe` |
+| JavaScript | `"John" "Doe"` |
+| Error | Expected: John Doe
+Actual:   "John" "Doe" |
 
 </details>
 
 ### test_macros
 
 <details>
-<summary>3 failed test(s)</summary>
-
-#### ❌ test_panic_macros
-
-| Field | Value |
-|-------|-------|
-| Rust | `error: Unreachable code should not be executed \(evaluating 'wasm\.runTestFunction\(ptr0, len0, ptr1, len1, ptr2, len2\)'\)` |
-| JavaScript | `This is a panic message` |
-| Error | Rust: error: Unreachable code should not be executed \(evaluating 'wasm\.runTestFunction\(ptr0, len0, ptr1, len1, ptr2, len2\)'\) vs JS: This is a panic message |
-
-#### ❌ test_assert_macros_passing
-
-| Field | Value |
-|-------|-------|
-| Rust | `error: Unreachable code should not be executed \(evaluating 'wasm\.runTestFunction\(ptr0, len0, ptr1, len1, ptr2, len2\)'\)` |
-| JavaScript | `undefined` |
-| Error | Rust: error: Unreachable code should not be executed \(evaluating 'wasm\.runTestFunction\(ptr0, len0, ptr1, len1, ptr2, len2\)'\) vs JS: undefined |
+<summary>2 failed test(s)</summary>
 
 #### ❌ test_assert_macros_failing
 
 | Field | Value |
 |-------|-------|
-| Rust | `null` |
-| JavaScript | `panic` |
-| Error | Rust: null vs JS: panic |
+| Rust | `panic` |
+| JavaScript | `undefined` |
+| Error | Expected panic but function succeeded |
+
+#### ❌ test_dbg_macros
+
+| Field | Value |
+|-------|-------|
+| Rust | `42` |
+| JavaScript | `84` |
+| Error | Expected: 42
+Actual:   84 |
 
 </details>
 
 ## Passing Modules
 
 - ✅ **mathematical_operations**: 29 tests passed
-- ✅ **option_types**: 15 tests passed
-- ✅ **match_expressions**: 18 tests passed
-- ✅ **shadowing_test**: 6 tests passed (4 skipped)
-- ✅ **simple_functions**: 10 tests passed
+- ✅ **result_types**: 7 tests passed (7 skipped)
+- ✅ **console_test**: 8 tests passed
+- ✅ **closure_types_test**: 2 tests passed (1 skipped)
 
 ---
 

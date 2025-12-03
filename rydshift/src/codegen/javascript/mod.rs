@@ -24,6 +24,8 @@ pub struct JsCodegen<'a, 'id> {
     pub module: &'a ir::Module<'id>,
     /// Counter for generating unique wildcard names
     wildcard_counter: Cell<u32>,
+    /// Counter for generating unique try variable names (for ? operator)
+    try_counter: Cell<u32>,
     /// Tracks which @mirror/typescript shim types are used
     shim_tracker: ShimTracker,
     /// Comments to be attached to generated code
@@ -39,6 +41,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         Self {
             module,
             wildcard_counter: Cell::new(0),
+            try_counter: Cell::new(0),
             shim_tracker: ShimTracker::new(),
             comments: SingleThreadedComments::default(),
             comment_pos_counter: Cell::new(1),
@@ -111,6 +114,13 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         let id = self.wildcard_counter.get();
         self.wildcard_counter.set(id + 1);
         format!("_{}", id)
+    }
+
+    /// Generate a unique try variable name for the ? operator
+    pub(crate) fn unique_try(&self) -> String {
+        let id = self.try_counter.get();
+        self.try_counter.set(id + 1);
+        format!("__try{}", id)
     }
 
     /// Check if an enum is a "simple" enum (all unit variants)

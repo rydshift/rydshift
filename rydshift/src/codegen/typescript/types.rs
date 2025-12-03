@@ -177,7 +177,9 @@ impl<'a> TypeCompiler<'a> {
                 kind: TsKeywordTypeKind::TsNeverKeyword,
             }),
             ResolvedType::Function(func) => self.compile_function_type(func),
-            ResolvedType::Unknown => self.compile_any(),
+            ResolvedType::Unknown => {
+                panic!("Codegen encountered ResolvedType::Unknown - this indicates a type resolution failure in semantic analysis")
+            }
             ResolvedType::QualifiedAssociatedType {
                 generic_name,
                 assoc_type_name,

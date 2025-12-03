@@ -4,14 +4,14 @@
 //! enabling the TypeScript runner to execute Rust functions dynamically.
 
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::panic::{self, AssertUnwindSafe};
 use wasm_bindgen::prelude::*;
 
 // Import all test modules
 use tests::{
-    advanced_features, closure_types_test, console_test, mathematical_operations,
-    match_expressions, option_types, parameter_destructuring, result_types, shadowing_test,
+    advanced_features, closure_types_test, console_test, match_expressions,
+    mathematical_operations, option_types, parameter_destructuring, result_types, shadowing_test,
     simple_functions, test_macros,
 };
 
@@ -96,43 +96,105 @@ pub fn run_test_function(module: &str, function: &str, args_json: &str) -> Strin
 #[wasm_bindgen(js_name = listTestFunctions)]
 pub fn list_test_functions() -> String {
     let functions = vec![
-        ("mathematical_operations", vec![
-            "add", "subtract", "multiply", "divide", "calculate_area", "calculate_perimeter",
-            "is_even", "is_positive", "absolute_value", "max_of_two", "min_of_two",
-            "square", "cube", "calculate_compound_interest", "celsius_to_fahrenheit",
-            "fahrenheit_to_celsius", "calculate_bmi", "calculate_distance", "sum_of_range", "factorial",
-        ]),
-        ("option_types", vec![
-            "test_basic_if_let_some", "test_basic_if_let_none", "test_match_option_simple",
-            "test_match_option_with_guard", "test_nested_option", "test_option_tuple",
-            "test_option_in_if_let_chain", "test_option_parameter_destructuring",
-            "test_multiple_option_match", "test_option_unwrap_or",
-        ]),
-        ("result_types", vec![
-            "test_basic_if_let_ok", "test_basic_if_let_err", "test_match_result_simple",
-            "test_result_chain_if_let", "test_result_parameter_destructuring_ok",
-            "test_result_question_mark_like",
-        ]),
-        ("match_expressions", vec![
-            "test_basic_match", "test_tuple_match", "test_guard_clauses",
-            "test_range_match", "test_or_patterns", "test_nested_match", "test_wildcard_with_binding",
-        ]),
-        ("shadowing_test", vec![
-            "basic_shadow", "type_shadow", "nested_shadow", "closure_shadow",
-            "param_shadow", "loop_shadow", "multi_shadow", "match_shadow",
-        ]),
-        ("advanced_features", vec![
-            "test_bigint_literals", "test_bigint_arithmetic", "get_static_number",
-            "test_point_methods", "test_traffic_light", "test_drawable_rectangle",
-            "test_drawable_circle",
-        ]),
-        ("simple_functions", vec![
-            "add_two_numbers", "calculate_discount_price", "get_user_display_name",
-            "validate_email_format", "convert_temperature_units",
-        ]),
-        ("test_macros", vec![
-            "test_assert_macros", "test_dbg_macros",
-        ]),
+        (
+            "mathematical_operations",
+            vec![
+                "add",
+                "subtract",
+                "multiply",
+                "divide",
+                "calculate_area",
+                "calculate_perimeter",
+                "is_even",
+                "is_positive",
+                "absolute_value",
+                "max_of_two",
+                "min_of_two",
+                "square",
+                "cube",
+                "calculate_compound_interest",
+                "celsius_to_fahrenheit",
+                "fahrenheit_to_celsius",
+                "calculate_bmi",
+                "calculate_distance",
+                "sum_of_range",
+                "factorial",
+            ],
+        ),
+        (
+            "option_types",
+            vec![
+                "test_basic_if_let_some",
+                "test_basic_if_let_none",
+                "test_match_option_simple",
+                "test_match_option_with_guard",
+                "test_nested_option",
+                "test_option_tuple",
+                "test_option_in_if_let_chain",
+                "test_option_parameter_destructuring",
+                "test_multiple_option_match",
+                "test_option_unwrap_or",
+            ],
+        ),
+        (
+            "result_types",
+            vec![
+                "test_basic_if_let_ok",
+                "test_basic_if_let_err",
+                "test_match_result_simple",
+                "test_result_chain_if_let",
+                "test_result_parameter_destructuring_ok",
+                "test_result_question_mark_like",
+            ],
+        ),
+        (
+            "match_expressions",
+            vec![
+                "test_basic_match",
+                "test_tuple_match",
+                "test_guard_clauses",
+                "test_range_match",
+                "test_or_patterns",
+                "test_nested_match",
+                "test_wildcard_with_binding",
+            ],
+        ),
+        (
+            "shadowing_test",
+            vec![
+                "basic_shadow",
+                "type_shadow",
+                "nested_shadow",
+                "closure_shadow",
+                "param_shadow",
+                "loop_shadow",
+                "multi_shadow",
+                "match_shadow",
+            ],
+        ),
+        (
+            "advanced_features",
+            vec![
+                "test_bigint_literals",
+                "test_bigint_arithmetic",
+                "get_static_number",
+                "test_point_methods",
+                "test_traffic_light",
+                "test_drawable_rectangle",
+                "test_drawable_circle",
+            ],
+        ),
+        (
+            "simple_functions",
+            vec![
+                "add_two_numbers",
+                "calculate_discount_price",
+                "get_user_display_name",
+                "validate_email_format",
+                "convert_temperature_units",
+            ],
+        ),
+        ("test_macros", vec!["test_assert_macros", "test_dbg_macros"]),
     ];
 
     serde_json::to_string_pretty(&functions).unwrap_or_default()
@@ -226,7 +288,9 @@ fn dispatch_math(function: &str, args: &[Value]) -> ExecutionResult {
             let p = args.get(0).and_then(|v| v.as_f64()).unwrap_or(0.0);
             let r = args.get(1).and_then(|v| v.as_f64()).unwrap_or(0.0);
             let t = args.get(2).and_then(|v| v.as_f64()).unwrap_or(0.0);
-            ExecutionResult::ok(json!(mathematical_operations::calculate_compound_interest(p, r, t)))
+            ExecutionResult::ok(json!(mathematical_operations::calculate_compound_interest(
+                p, r, t
+            )))
         }
         "celsius_to_fahrenheit" | "celsiusToFahrenheit" => {
             let c = args.get(0).and_then(|v| v.as_f64()).unwrap_or(0.0);
@@ -246,7 +310,9 @@ fn dispatch_math(function: &str, args: &[Value]) -> ExecutionResult {
             let y1 = args.get(1).and_then(|v| v.as_f64()).unwrap_or(0.0);
             let x2 = args.get(2).and_then(|v| v.as_f64()).unwrap_or(0.0);
             let y2 = args.get(3).and_then(|v| v.as_f64()).unwrap_or(0.0);
-            ExecutionResult::ok(json!(mathematical_operations::calculate_distance(x1, y1, x2, y2)))
+            ExecutionResult::ok(json!(mathematical_operations::calculate_distance(
+                x1, y1, x2, y2
+            )))
         }
         "sum_of_range" | "sumOfRange" => {
             let start = args.get(0).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
@@ -257,7 +323,10 @@ fn dispatch_math(function: &str, args: &[Value]) -> ExecutionResult {
             let n = args.get(0).and_then(|v| v.as_u64()).unwrap_or(0) as u32;
             ExecutionResult::ok(json!(mathematical_operations::factorial(n)))
         }
-        _ => ExecutionResult::err(format!("Unknown function in mathematical_operations: {}", function)),
+        _ => ExecutionResult::err(format!(
+            "Unknown function in mathematical_operations: {}",
+            function
+        )),
     }
 }
 
@@ -294,16 +363,22 @@ fn dispatch_option_types(function: &str, args: &[Value]) -> ExecutionResult {
         "test_option_in_if_let_chain" | "testOptionInIfLetChain" => {
             let first = parse_option_i32(args.get(0));
             let second = parse_option_string(args.get(1));
-            ExecutionResult::ok(json!(option_types::test_option_in_if_let_chain(first, second)))
+            ExecutionResult::ok(json!(option_types::test_option_in_if_let_chain(
+                first, second
+            )))
         }
         "test_option_parameter_destructuring" | "testOptionParameterDestructuring" => {
             let opt = parse_option_i32(args.get(0));
-            ExecutionResult::ok(json!(option_types::test_option_parameter_destructuring(opt)))
+            ExecutionResult::ok(json!(option_types::test_option_parameter_destructuring(
+                opt
+            )))
         }
         "test_multiple_option_match" | "testMultipleOptionMatch" => {
             let first = parse_option_i32(args.get(0));
             let second = parse_option_i32(args.get(1));
-            ExecutionResult::ok(json!(option_types::test_multiple_option_match(first, second)))
+            ExecutionResult::ok(json!(option_types::test_multiple_option_match(
+                first, second
+            )))
         }
         "test_option_unwrap_or" | "testOptionUnwrapOr" => {
             let opt = parse_option_i32(args.get(0));
@@ -343,7 +418,9 @@ fn dispatch_result_types(function: &str, args: &[Value]) -> ExecutionResult {
         }
         "test_result_parameter_destructuring_ok" | "testResultParameterDestructuringOk" => {
             let result = parse_result_i32_string(args.get(0));
-            ExecutionResult::ok(json!(result_types::test_result_parameter_destructuring_ok(result)))
+            ExecutionResult::ok(json!(result_types::test_result_parameter_destructuring_ok(
+                result
+            )))
         }
         "test_result_question_mark_like" | "testResultQuestionMarkLike" => {
             let first = parse_result_i32_string(args.get(0));
@@ -382,7 +459,11 @@ fn dispatch_match_expressions(function: &str, args: &[Value]) -> ExecutionResult
                         match_expressions::Color::Rgb(r, g, b)
                     }
                     "Named" => {
-                        let name = obj.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string();
+                        let name = obj
+                            .get("name")
+                            .and_then(|v| v.as_str())
+                            .unwrap_or("")
+                            .to_string();
                         match_expressions::Color::Named { name }
                     }
                     _ => return ExecutionResult::err(format!("Unknown Color variant: {}", tag)),
@@ -412,7 +493,8 @@ fn dispatch_match_expressions(function: &str, args: &[Value]) -> ExecutionResult
             ExecutionResult::ok(json!(match_expressions::test_range_match(v)))
         }
         "test_or_patterns" | "testOrPatterns" => {
-            let c = args.get(0)
+            let c = args
+                .get(0)
                 .and_then(|v| v.as_str())
                 .and_then(|s| s.chars().next())
                 .unwrap_or(' ');
@@ -426,9 +508,14 @@ fn dispatch_match_expressions(function: &str, args: &[Value]) -> ExecutionResult
             let x = args.get(0).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let y = args.get(1).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let z = args.get(2).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
-            ExecutionResult::ok(json!(match_expressions::test_wildcard_with_binding((x, y, z))))
+            ExecutionResult::ok(json!(match_expressions::test_wildcard_with_binding((
+                x, y, z
+            ))))
         }
-        _ => ExecutionResult::err(format!("Unknown function in match_expressions: {}", function)),
+        _ => ExecutionResult::err(format!(
+            "Unknown function in match_expressions: {}",
+            function
+        )),
     }
 }
 
@@ -441,9 +528,7 @@ fn dispatch_shadowing(function: &str, args: &[Value]) -> ExecutionResult {
         "basic_shadow" | "basicShadow" => {
             ExecutionResult::ok(json!(shadowing_test::basic_shadow()))
         }
-        "type_shadow" | "typeShadow" => {
-            ExecutionResult::ok(json!(shadowing_test::type_shadow()))
-        }
+        "type_shadow" | "typeShadow" => ExecutionResult::ok(json!(shadowing_test::type_shadow())),
         "nested_shadow" | "nestedShadow" => {
             ExecutionResult::ok(json!(shadowing_test::nested_shadow()))
         }
@@ -454,9 +539,7 @@ fn dispatch_shadowing(function: &str, args: &[Value]) -> ExecutionResult {
             let x = args.get(0).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             ExecutionResult::ok(json!(shadowing_test::param_shadow(x)))
         }
-        "loop_shadow" | "loopShadow" => {
-            ExecutionResult::ok(json!(shadowing_test::loop_shadow()))
-        }
+        "loop_shadow" | "loopShadow" => ExecutionResult::ok(json!(shadowing_test::loop_shadow())),
         "multi_shadow" | "multiShadow" => {
             ExecutionResult::ok(json!(shadowing_test::multi_shadow()))
         }
@@ -477,9 +560,9 @@ fn dispatch_advanced_features(function: &str, args: &[Value]) -> ExecutionResult
         "test_bigint_literals" | "testBigintLiterals" => {
             ExecutionResult::ok(json!(advanced_features::test_bigint_literals().to_string()))
         }
-        "test_bigint_arithmetic" | "testBigintArithmetic" => {
-            ExecutionResult::ok(json!(advanced_features::test_bigint_arithmetic().to_string()))
-        }
+        "test_bigint_arithmetic" | "testBigintArithmetic" => ExecutionResult::ok(json!(
+            advanced_features::test_bigint_arithmetic().to_string()
+        )),
         "get_static_number" | "getStaticNumber" => {
             ExecutionResult::ok(json!(advanced_features::get_static_number()))
         }
@@ -523,10 +606,10 @@ fn dispatch_advanced_features(function: &str, args: &[Value]) -> ExecutionResult
                 ExecutionResult::err("Invalid Message argument".to_string())
             }
         }
-        "math_utils.add" | "mathUtils.add" | "add" => {
+        "math_utils.add" | "mathUtils.add" | "add" | "math_add" | "mathAdd" => {
             let a = args.get(0).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let b = args.get(1).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
-            ExecutionResult::ok(json!(advanced_features::math_utils::add(a, b)))
+            ExecutionResult::ok(json!(advanced_features::math_utils::math_add(a, b)))
         }
         "math_utils.multiply" | "mathUtils.multiply" | "multiply" => {
             let a = args.get(0).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
@@ -572,10 +655,16 @@ fn dispatch_advanced_features(function: &str, args: &[Value]) -> ExecutionResult
             let p2: advanced_features::Point2D = (x2, y2);
             ExecutionResult::ok(json!(advanced_features::distance_point2d(p1, p2)))
         }
-        "function_with_unsafe_block" | "functionWithUnsafeBlock" | "unsafe_function" | "unsafeFunction" => {
+        "function_with_unsafe_block"
+        | "functionWithUnsafeBlock"
+        | "unsafe_function"
+        | "unsafeFunction" => {
             ExecutionResult::ok(json!(advanced_features::function_with_unsafe_block()))
         }
-        _ => ExecutionResult::err(format!("Unknown function in advanced_features: {}", function)),
+        _ => ExecutionResult::err(format!(
+            "Unknown function in advanced_features: {}",
+            function
+        )),
     }
 }
 
@@ -593,22 +682,39 @@ fn dispatch_simple_functions(function: &str, args: &[Value]) -> ExecutionResult 
         "calculate_discount_price" | "calculateDiscountPrice" => {
             let price = args.get(0).and_then(|v| v.as_f64()).unwrap_or(0.0);
             let rate = args.get(1).and_then(|v| v.as_f64()).unwrap_or(0.0);
-            ExecutionResult::ok(json!(simple_functions::calculate_discount_price(price, rate)))
+            ExecutionResult::ok(json!(simple_functions::calculate_discount_price(
+                price, rate
+            )))
         }
         "get_user_display_name" | "getUserDisplayName" => {
-            let first = args.get(0).and_then(|v| v.as_str()).unwrap_or("").to_string();
-            let last = args.get(1).and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let first = args
+                .get(0)
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let last = args
+                .get(1)
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
             ExecutionResult::ok(json!(simple_functions::get_user_display_name(first, last)))
         }
         "validate_email_format" | "validateEmailFormat" => {
-            let email = args.get(0).and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let email = args
+                .get(0)
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
             ExecutionResult::ok(json!(simple_functions::validate_email_format(email)))
         }
         "convert_temperature_units" | "convertTemperatureUnits" => {
             let celsius = args.get(0).and_then(|v| v.as_f64()).unwrap_or(0.0);
             ExecutionResult::ok(json!(simple_functions::convert_temperature_units(celsius)))
         }
-        _ => ExecutionResult::err(format!("Unknown function in simple_functions: {}", function)),
+        _ => ExecutionResult::err(format!(
+            "Unknown function in simple_functions: {}",
+            function
+        )),
     }
 }
 
@@ -697,7 +803,10 @@ fn dispatch_closure_types(function: &str, _args: &[Value]) -> ExecutionResult {
             closure_types_test::test_filter_closure();
             ExecutionResult::ok(json!(null))
         }
-        _ => ExecutionResult::err(format!("Unknown function in closure_types_test: {}", function)),
+        _ => ExecutionResult::err(format!(
+            "Unknown function in closure_types_test: {}",
+            function
+        )),
     }
 }
 
@@ -723,13 +832,18 @@ fn dispatch_parameter_destructuring(function: &str, args: &[Value]) -> Execution
             let b = args.get(1).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let c = args.get(2).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let d = args.get(3).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
-            ExecutionResult::ok(json!(parameter_destructuring::test_nested_tuple_params(((a, b), (c, d)))))
+            ExecutionResult::ok(json!(parameter_destructuring::test_nested_tuple_params((
+                (a, b),
+                (c, d)
+            ))))
         }
         "test_array_destructuring" | "testArrayDestructuring" => {
             let first = args.get(0).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let second = args.get(1).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let third = args.get(2).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
-            ExecutionResult::ok(json!(parameter_destructuring::test_array_destructuring([first, second, third])))
+            ExecutionResult::ok(json!(parameter_destructuring::test_array_destructuring([
+                first, second, third
+            ])))
         }
         "test_multiple_struct_params" | "testMultipleStructParams" => {
             let x1 = args.get(0).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
@@ -738,9 +852,14 @@ fn dispatch_parameter_destructuring(function: &str, args: &[Value]) -> Execution
             let y2 = args.get(3).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
             let p1 = parameter_destructuring::Point { x: x1, y: y1 };
             let p2 = parameter_destructuring::Point { x: x2, y: y2 };
-            ExecutionResult::ok(json!(parameter_destructuring::test_multiple_struct_params(p1, p2)))
+            ExecutionResult::ok(json!(parameter_destructuring::test_multiple_struct_params(
+                p1, p2
+            )))
         }
-        _ => ExecutionResult::err(format!("Unknown function in parameter_destructuring: {}", function)),
+        _ => ExecutionResult::err(format!(
+            "Unknown function in parameter_destructuring: {}",
+            function
+        )),
     }
 }
 
@@ -777,7 +896,9 @@ fn parse_nested_option_i32(value: Option<&Value>) -> Option<Option<i32>> {
                 if obj.get("inner").map_or(false, |i| i.is_null()) {
                     Some(None)
                 } else {
-                    obj.get("value").and_then(|n| n.as_i64()).map(|n| Some(n as i32))
+                    obj.get("value")
+                        .and_then(|n| n.as_i64())
+                        .map(|n| Some(n as i32))
                 }
             } else {
                 v.as_i64().map(|n| Some(n as i32))
@@ -792,11 +913,24 @@ fn parse_option_tuple(value: Option<&Value>) -> Option<(i32, String)> {
             None
         } else if let Some(arr) = v.as_array() {
             let num = arr.get(0).and_then(|n| n.as_i64()).unwrap_or(0) as i32;
-            let text = arr.get(1).and_then(|s| s.as_str()).unwrap_or("").to_string();
+            let text = arr
+                .get(1)
+                .and_then(|s| s.as_str())
+                .unwrap_or("")
+                .to_string();
             Some((num, text))
         } else if let Some(obj) = v.as_object() {
-            let num = obj.get("0").or(obj.get("num")).and_then(|n| n.as_i64()).unwrap_or(0) as i32;
-            let text = obj.get("1").or(obj.get("text")).and_then(|s| s.as_str()).unwrap_or("").to_string();
+            let num = obj
+                .get("0")
+                .or(obj.get("num"))
+                .and_then(|n| n.as_i64())
+                .unwrap_or(0) as i32;
+            let text = obj
+                .get("1")
+                .or(obj.get("text"))
+                .and_then(|s| s.as_str())
+                .unwrap_or("")
+                .to_string();
             Some((num, text))
         } else {
             None
@@ -827,7 +961,11 @@ fn parse_result_i32_string(value: Option<&Value>) -> Result<i32, String> {
                     .map(|n| Ok(n as i32))
                     .unwrap_or(Err("Invalid ok value".to_string()))
             } else {
-                Err(obj.get("error").and_then(|e| e.as_str()).unwrap_or("Unknown error").to_string())
+                Err(obj
+                    .get("error")
+                    .and_then(|e| e.as_str())
+                    .unwrap_or("Unknown error")
+                    .to_string())
             }
         } else {
             Err("Invalid result format".to_string())
@@ -844,7 +982,11 @@ fn parse_result_string_string(value: Option<&Value>) -> Result<String, String> {
                     .map(|s| Ok(s.to_string()))
                     .unwrap_or(Err("Invalid ok value".to_string()))
             } else {
-                Err(obj.get("error").and_then(|e| e.as_str()).unwrap_or("Unknown error").to_string())
+                Err(obj
+                    .get("error")
+                    .and_then(|e| e.as_str())
+                    .unwrap_or("Unknown error")
+                    .to_string())
             }
         } else {
             Err("Invalid result format".to_string())

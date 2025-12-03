@@ -16,6 +16,9 @@ pub use patterns::*;
 pub use statements::*;
 pub use types::*;
 
+// Re-export the derive macro for convenience
+pub use rydshift_derive::SemanticInfo;
+
 // --- Crates ---
 use generativity::{Guard, Id};
 use std::collections::HashMap;
@@ -451,4 +454,52 @@ pub fn analyze_file<'id>(file: &syn::File, guard: Guard<'id>) -> Result<Module<'
     };
     analyzer.visit_file(file);
     Ok(module)
+}
+
+// --- SemanticInfo Trait ---
+
+/// A trait for gathering semantic information from AST types.
+///
+/// This trait is designed to be derived using the `#[derive(SemanticInfo)]` macro
+/// from the `rydshift_derive` crate. It provides methods for introspecting
+/// semantic IR types at runtime, enabling visitors and analyzers to traverse
+/// the resolved AST.
+///
+/// # Example
+///
+/// ```ignore
+/// use rydshift_derive::SemanticInfo;
+///
+/// #[derive(SemanticInfo)]
+/// pub struct ResolvedExpression<'id> {
+///     pub kind: ResolvedExpressionKind<'id>,
+///     pub resolved_type: ResolvedType<'id>,
+/// }
+/// ```
+pub trait SemanticInfo<'id> {
+    /// Returns the type name of this node (e.g., "ResolvedExpression").
+    fn type_name(&self) -> &'static str;
+
+    /// Returns the field names for this type (for structs) or the current variant (for enums).
+    fn field_names(&self) -> &'static [&'static str];
+
+    /// Collects all `SymbolId` values contained in this node (non-recursive).
+    fn symbol_ids(&self) -> Vec<SymbolId>;
+
+    /// Collects references to all `ResolvedType` values contained in this node (non-recursive).
+    fn resolved_types(&self) -> Vec<&ResolvedType<'id>>;
+
+    /// Collects references to all child `ResolvedExpression` values (non-recursive).
+    fn child_expressions(&self) -> Vec<&ResolvedExpression<'id>>;
+
+    /// Collects references to all child `ResolvedBlock` values (non-recursive).
+    fn child_blocks(&self) -> Vec<&ResolvedBlock<'id>>;
+
+    /// Returns variant names for enums. Default implementation returns empty slice.
+    fn variant_names() -> &'static [&'static str]
+    where
+        Self: Sized,
+    {
+        &[]
+    }
 }

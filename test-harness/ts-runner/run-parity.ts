@@ -160,7 +160,10 @@ function compareResults(
 			try {
 				const rustObj = JSON.parse(rustValue);
 				const jsObj = JSON.parse(jsValue);
-				return JSON.stringify(rustObj) === JSON.stringify(jsObj);
+				// Sort keys for consistent comparison (handles different key ordering)
+				const sortedStringify = (obj: unknown): string =>
+					JSON.stringify(obj, Object.keys(obj as object).sort());
+				return sortedStringify(rustObj) === sortedStringify(jsObj);
 			} catch {
 				return rustValue === jsValue;
 			}

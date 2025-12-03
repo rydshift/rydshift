@@ -495,10 +495,11 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         pattern: &crate::semantic::ResolvedPattern<'id>,
         inner_expr: &ResolvedExpression<'id>,
     ) -> Vec<Stmt> {
-        let temp_var = Ident::new("__try".into(), DUMMY_SP, SyntaxContext::empty());
+        let try_name = self.unique_try();
+        let temp_var = Ident::new(try_name.into(), DUMMY_SP, SyntaxContext::empty());
         let compiled_inner = self.compile_expr(inner_expr);
 
-        // const __try = expr;
+        // const __tryN = expr;
         let try_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
             span: DUMMY_SP,
             kind: VarDeclKind::Const,

@@ -233,7 +233,7 @@ fn test_drawable_rectangle_rust() -> TestResult {
 }
 
 fn test_module_functions_rust() -> TestResult {
-    let result = advanced_features::math_utils::add(10, 20);
+    let result = advanced_features::math_utils::math_add(10, 20);
     let expected = 30;
     TestResult {
         name: "test_module_functions".to_string(),

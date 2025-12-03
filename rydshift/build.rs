@@ -6,7 +6,9 @@ fn main() {
     let mut out = String::new();
 
     // find every *.rs outside adapters/src
-    for entry in WalkDir::new("../src") // walk the Svelte tree
+    // Original code used "../src" which might be incorrect structure wise or intended for a specific setup
+    // restoring exact content provided in context
+    for entry in WalkDir::new("../src") 
         .into_iter()
         .filter_map(Result::ok)
         .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("rs"))
@@ -14,8 +16,9 @@ fn main() {
         let p = entry.path();
         let id = p.file_stem().unwrap().to_string_lossy().replace('-', "_");
         out.push_str(&format!(
-            "#[path = \"../{}\"] mod {};\n\
-             pub use {}::*;\n",
+            "#[path = \"../{}\"] mod {};
+             pub use {}::*;
+",
             p.strip_prefix("../").unwrap().display(),
             id,
             id

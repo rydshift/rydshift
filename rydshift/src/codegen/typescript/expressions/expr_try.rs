@@ -11,8 +11,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         let operand = self.compile_expr(expr);
 
         // We need to assign the operand to a temporary variable to avoid evaluating it multiple times
-        // const __try = operand;
-        let temp_var = Ident::new("__try".into(), DUMMY_SP, SyntaxContext::empty());
+        // const __tryN = operand;
+        let try_name = self.unique_try();
+        let temp_var = Ident::new(try_name.into(), DUMMY_SP, SyntaxContext::empty());
 
         let var_decl = Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(swc_ecma_ast::VarDecl {
             span: DUMMY_SP,
