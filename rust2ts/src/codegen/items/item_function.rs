@@ -1,11 +1,12 @@
+use crate::codegen::shim_tracker::ShimType;
 use crate::codegen::types::TypeCompiler;
 use crate::codegen::Codegen;
-use crate::semantic::SymbolInfo;
+use crate::semantic::{ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_common::{SyntaxContext, DUMMY_SP};
 use swc_ecma_ast::{
-    Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat, TsTypeAnn,
-    TsTypeParam, TsTypeParamDecl,
+    Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat, TsType,
+    TsTypeAnn, TsTypeParam, TsTypeParamDecl, TsTypeParamInstantiation, TsTypeRef,
 };
 
 impl<'a, 'id> Codegen<'a, 'id> {
@@ -27,21 +28,41 @@ impl<'a, 'id> Codegen<'a, 'id> {
             let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
 
             // Use type compiler that substitutes arithmetic generics with primitive union
-            let type_compiler = TypeCompiler::with_generics(generics);
+            // and tracks shim type usage (Vec, Add, etc.)
+            let type_compiler =
+                TypeCompiler::with_generics_and_shim_tracker(generics, self.shim_tracker());
+
+            // Check which generics have Add bounds (these will use delegates instead of substitution)
+            let has_add_bound = |bounds: &[ResolvedType]| -> bool {
+                bounds.iter().any(|b| match b {
+                    ResolvedType::Named(n) => n.name == "Add",
+                    ResolvedType::Generic(g) => g.base.name == "Add",
+                    _ => false,
+                })
+            };
 
             // Generate type parameters, filtering out those with arithmetic bounds
-            // (they get substituted with number | bigint | string instead)
+            // EXCEPT for Add-bounded generics which use runtime delegates
             let type_params = {
                 let params: Vec<TsTypeParam> = generics
                     .iter()
-                    .filter(|g| !TypeCompiler::has_arithmetic_bounds(&g.bounds))
+                    .filter(|g| {
+                        // Keep if it has Add bound (delegate will be used)
+                        // or if it doesn't have arithmetic bounds
+                        has_add_bound(&g.bounds) || !TypeCompiler::has_arithmetic_bounds(&g.bounds)
+                    })
                     .map(|g| TsTypeParam {
                         span: DUMMY_SP,
                         name: Ident::new(g.name.clone().into(), DUMMY_SP, SyntaxContext::empty()),
                         is_in: false,
                         is_out: false,
                         is_const: false,
-                        constraint: type_compiler.compile_trait_bounds(&g.bounds),
+                        // Don't add arithmetic constraints for Add-bounded generics
+                        constraint: if has_add_bound(&g.bounds) {
+                            None
+                        } else {
+                            type_compiler.compile_trait_bounds(&g.bounds)
+                        },
                         default: None,
                     })
                     .collect();
@@ -80,6 +101,57 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 })
                 .collect();
 
+            // Generate additional parameters for trait impl delegates (e.g., Add)
+            let mut all_params = params;
+            for generic in generics {
+                // Check if this generic has an Add bound
+                let has_add_bound = generic.bounds.iter().any(|b| match b {
+                    ResolvedType::Named(n) => n.name == "Add",
+                    ResolvedType::Generic(g) => g.base.name == "Add",
+                    _ => false,
+                });
+
+                if has_add_bound {
+                    // Mark Add as used in shim tracker
+                    self.shim_tracker().mark_used(ShimType::Add);
+
+                    // Create parameter: tImpl: Add<T>
+                    let impl_param_name = format!("{}Impl", generic.name.to_case(Case::Camel));
+                    let add_type = TsType::TsTypeRef(TsTypeRef {
+                        span: DUMMY_SP,
+                        type_name: swc_ecma_ast::TsEntityName::Ident(Ident::new(
+                            "Add".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        )),
+                        type_params: Some(Box::new(TsTypeParamInstantiation {
+                            span: DUMMY_SP,
+                            params: vec![Box::new(TsType::TsTypeRef(TsTypeRef {
+                                span: DUMMY_SP,
+                                type_name: swc_ecma_ast::TsEntityName::Ident(Ident::new(
+                                    generic.name.clone().into(),
+                                    DUMMY_SP,
+                                    SyntaxContext::empty(),
+                                )),
+                                type_params: None,
+                            }))],
+                        })),
+                    });
+
+                    all_params.push(Param {
+                        span: DUMMY_SP,
+                        decorators: Vec::new(),
+                        pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            id: Ident::new(impl_param_name.into(), DUMMY_SP, SyntaxContext::empty()),
+                            type_ann: Some(Box::new(TsTypeAnn {
+                                span: DUMMY_SP,
+                                type_ann: Box::new(add_type),
+                            })),
+                        }),
+                    });
+                }
+            }
+
             let return_type = Some(Box::new(TsTypeAnn {
                 span: DUMMY_SP,
                 type_ann: Box::new(type_compiler.compile(&signature.return_type)),
@@ -100,7 +172,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }
 
             let function = Function {
-                params,
+                params: all_params,
                 decorators: Vec::new(),
                 span: DUMMY_SP,
                 body: Some(body_block),

@@ -148,12 +148,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let mut fn_scope = self.current_scope.new_child();
         std::mem::swap(&mut self.current_scope, &mut fn_scope);
 
-        // Bind arguments to scope - analyze each parameter pattern
+        // Bind arguments to scope - analyze each parameter pattern WITH type info
+        let mut type_idx = 0;
         for input in item.sig.inputs.iter() {
             match input {
                 syn::FnArg::Typed(pat_type) => {
-                    // Analyze the pattern - this registers the variable in the scope
-                    let _ = self.analyze_pattern(&pat_type.pat);
+                    // Get the resolved type for this parameter
+                    let param_type = param_types.get(type_idx).cloned().unwrap_or(ResolvedType::Unknown);
+                    // Analyze the pattern WITH type - this registers the variable with correct type
+                    let _ = self.analyze_pattern_with_type(&pat_type.pat, &param_type);
+                    type_idx += 1;
                 }
                 syn::FnArg::Receiver(_) => {
                     // self parameter - register as "self" variable
@@ -163,6 +167,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     };
                     let param_id = self.module.symbol_table.add(info);
                     let _ = self.current_scope.define("self".to_string(), param_id);
+                    type_idx += 1;
                 }
             }
         }

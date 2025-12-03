@@ -53,7 +53,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 // Regular structs with fields become interfaces
                 let interface_name = name.clone();
                 let ident = Ident::new(interface_name.into(), DUMMY_SP, SyntaxContext::empty());
-                let type_compiler = TypeCompiler::new();
+                let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
 
                 // Generate type parameters from generics with constraints from bounds
                 let type_params = if generics.is_empty() {

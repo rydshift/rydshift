@@ -1,4 +1,5 @@
 use super::Codegen;
+use crate::codegen::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedType};
 use convert_case::{Case, Casing};
 use swc_common::{SyntaxContext, DUMMY_SP};
@@ -181,8 +182,6 @@ impl ErrorTag {
 /// Rust methods that pass through unchanged (no-op in JS)
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PassthroughMethod {
-    Iter,
-    IntoIter,
     Collect,
     Cloned,
     Copied,
@@ -196,8 +195,6 @@ pub enum PassthroughMethod {
 impl PassthroughMethod {
     pub fn from_str(s: &str) -> Option<Self> {
         match s {
-            "iter" => Some(Self::Iter),
-            "into_iter" => Some(Self::IntoIter),
             "collect" => Some(Self::Collect),
             "cloned" => Some(Self::Cloned),
             "copied" => Some(Self::Copied),
@@ -241,15 +238,9 @@ pub enum RenamedMethod {
     Flatten,
     Skip,
     // Collection methods
-    ContainsKey,
     Get,
     Remove,
     Clear,
-    // VecDeque methods
-    PushFront,
-    PushBack,
-    PopFront,
-    PopBack,
 }
 
 impl RenamedMethod {
@@ -279,14 +270,9 @@ impl RenamedMethod {
             "concat" | "chain" => Some(Self::Concat),
             "flatten" => Some(Self::Flatten),
             "skip" => Some(Self::Skip),
-            "contains_key" => Some(Self::ContainsKey),
             "get" => Some(Self::Get),
             "remove" => Some(Self::Remove),
             "clear" => Some(Self::Clear),
-            "push_front" => Some(Self::PushFront),
-            "push_back" => Some(Self::PushBack),
-            "pop_front" => Some(Self::PopFront),
-            "pop_back" => Some(Self::PopBack),
             _ => None,
         }
     }
@@ -303,8 +289,8 @@ impl RenamedMethod {
             Self::Contains => JsMethod::Includes,
             Self::Replace => JsMethod::Replace,
             Self::Split => JsMethod::Split,
-            Self::Push | Self::PushBack => JsMethod::Push,
-            Self::Pop | Self::PopBack => JsMethod::Pop,
+            Self::Push => JsMethod::Push,
+            Self::Pop => JsMethod::Pop,
             Self::Map => JsMethod::Map,
             Self::Filter => JsMethod::Filter,
             Self::Find => JsMethod::Find,
@@ -317,31 +303,22 @@ impl RenamedMethod {
             Self::Concat => JsMethod::Concat,
             Self::Flatten => JsMethod::Flat,
             Self::Skip => JsMethod::Slice,
-            Self::ContainsKey => JsMethod::Has,
             Self::Get => JsMethod::Get,
             Self::Remove => JsMethod::Delete,
             Self::Clear => JsMethod::Clear,
-            Self::PushFront => JsMethod::Unshift,
-            Self::PopFront => JsMethod::Shift,
         }
     }
 
     pub fn takes_args(&self) -> bool {
         !matches!(
             self,
-            Self::Trim
-                | Self::Pop
-                | Self::Reverse
-                | Self::Flatten
-                | Self::Clear
-                | Self::PopFront
-                | Self::PopBack
+            Self::Trim | Self::Pop | Self::Reverse | Self::Flatten | Self::Clear
         )
     }
 
     /// Returns true if this method returns undefined but should return null for Option<T>
     pub fn needs_null_coalesce(&self) -> bool {
-        matches!(self, Self::Find | Self::Get | Self::Pop | Self::PopFront | Self::PopBack)
+        matches!(self, Self::Find | Self::Get | Self::Pop)
     }
 }
 
@@ -438,6 +415,16 @@ pub enum CustomMethod {
     Take,
     Insert,
     Powi,
+    // VecDeque methods
+    PushFront,
+    PushBack,
+    PopFront,
+    PopBack,
+    // Map methods
+    ContainsKey,
+    // Iterator methods
+    Iter,
+    IntoIter,
 }
 
 impl CustomMethod {
@@ -459,6 +446,13 @@ impl CustomMethod {
             "take" => Some(Self::Take),
             "insert" => Some(Self::Insert),
             "powi" | "powf" | "pow" => Some(Self::Powi),
+            "push_front" => Some(Self::PushFront),
+            "push_back" => Some(Self::PushBack),
+            "pop_front" => Some(Self::PopFront),
+            "pop_back" => Some(Self::PopBack),
+            "contains_key" => Some(Self::ContainsKey),
+            "iter" | "iter_mut" => Some(Self::Iter),
+            "into_iter" => Some(Self::IntoIter),
             _ => None,
         }
     }
@@ -786,7 +780,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         TsType,
                     };
 
-                    let type_compiler = TypeCompiler::new();
+                    let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
                     let ts_elem_type = type_compiler.compile(elem_ty);
 
                     let tuple_type = TsType::TsTupleType(TsTupleType {
@@ -979,20 +973,47 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }
 
             CustomMethod::Len => {
-                // Map and Set use .size, arrays use .length
-                let is_map_or_set = matches!(
+                // Check receiver type to determine how to get length
+                // Shim collections and slices (which are typed as Vec<T>) use .len() method
+                let is_shim_collection = matches!(
                     &receiver.resolved_type,
                     ResolvedType::Generic(g) if matches!(
                         g.base.name.as_str(),
-                        "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
+                        "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet" |
+                        "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap"
                     )
                 );
-                let prop_name = if is_map_or_set { "size" } else { JsProperty::Length.as_str() };
-                Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(receiver_expr),
-                    prop: MemberProp::Ident(IdentName::new(prop_name.into(), DUMMY_SP)),
-                })
+                let is_slice_or_array = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Slice(_) | ResolvedType::Array { .. }
+                );
+                let is_ref_to_slice = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Reference(r) if matches!(r.element_type.as_ref(), ResolvedType::Slice(_) | ResolvedType::Array { .. })
+                );
+
+                if is_shim_collection || is_slice_or_array || is_ref_to_slice {
+                    // Shim collections use .len() method
+                    // Slices/arrays are typed as Vec<T> in output, so also use .len()
+                    Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(receiver_expr),
+                            prop: MemberProp::Ident(IdentName::new("len".into(), DUMMY_SP)),
+                        }))),
+                        args: vec![],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    })
+                } else {
+                    // Fallback for unknown types - use .length property
+                    Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(receiver_expr),
+                        prop: MemberProp::Ident(IdentName::new(JsProperty::Length.as_str().into(), DUMMY_SP)),
+                    })
+                }
             }
 
             CustomMethod::IsSome => Expr::Bin(BinExpr {
@@ -1009,20 +1030,47 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
             }),
 
-            CustomMethod::IsEmpty => Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::EqEqEq,
-                left: Box::new(Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(receiver_expr),
-                    prop: MemberProp::Ident(IdentName::new(JsProperty::Length.as_str().into(), DUMMY_SP)),
-                })),
-                right: Box::new(Expr::Lit(Lit::Num(Number {
-                    span: DUMMY_SP,
-                    value: 0.0,
-                    raw: None,
-                }))),
-            }),
+            CustomMethod::IsEmpty => {
+                // Check if this is a Vec-like type that has .isEmpty() method
+                let is_vec_like = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Generic(g) if matches!(
+                        g.base.name.as_str(),
+                        "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" | "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
+                    )
+                ) || matches!(&receiver.resolved_type, ResolvedType::Slice(_) | ResolvedType::Array { .. });
+
+                if is_vec_like {
+                    // Vec shim uses .isEmpty() method
+                    Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(receiver_expr),
+                            prop: MemberProp::Ident(IdentName::new("isEmpty".into(), DUMMY_SP)),
+                        }))),
+                        args: vec![],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    })
+                } else {
+                    // Fallback: .length === 0
+                    Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::EqEqEq,
+                        left: Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(receiver_expr),
+                            prop: MemberProp::Ident(IdentName::new(JsProperty::Length.as_str().into(), DUMMY_SP)),
+                        })),
+                        right: Box::new(Expr::Lit(Lit::Num(Number {
+                            span: DUMMY_SP,
+                            value: 0.0,
+                            raw: None,
+                        }))),
+                    })
+                }
+            }
 
             CustomMethod::Clone => Expr::Call(CallExpr {
                 span: DUMMY_SP,
@@ -1489,30 +1537,53 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 vec![compiled_args[1].clone(), compiled_args[0].clone()],
             ),
 
-            CustomMethod::Take if compiled_args.len() == 1 => self.member_call(
-                receiver_expr,
-                JsMethod::Slice.as_str(),
-                vec![
-                    ExprOrSpread {
+            CustomMethod::Take if compiled_args.len() == 1 => {
+                // .take(n) -> .slice(0, n) - but wrap in Vec.from() to preserve Vec type
+                let slice_call = self.member_call(
+                    receiver_expr,
+                    JsMethod::Slice.as_str(),
+                    vec![
+                        ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(Expr::Lit(Lit::Num(Number {
+                                span: DUMMY_SP,
+                                value: 0.0,
+                                raw: None,
+                            }))),
+                        },
+                        compiled_args[0].clone(),
+                    ],
+                );
+                // Wrap in Vec.from() to maintain Vec<T> return type
+                self.shim_tracker().mark_used(ShimType::Vec);
+                Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(Ident::new(
+                            "Vec".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ))),
+                        prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
+                    }))),
+                    args: vec![ExprOrSpread {
                         spread: None,
-                        expr: Box::new(Expr::Lit(Lit::Num(Number {
-                            span: DUMMY_SP,
-                            value: 0.0,
-                            raw: None,
-                        }))),
-                    },
-                    compiled_args[0].clone(),
-                ],
-            ),
+                        expr: Box::new(slice_call),
+                    }],
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
+                })
+            }
 
             CustomMethod::Insert if compiled_args.len() == 1 => {
-                // For Set: set.insert(value) -> set.add(value)
-                self.member_call(receiver_expr, JsMethod::Add.as_str(), compiled_args)
+                // For Set: set.insert(value) -> set.insert(value) (shim method)
+                self.member_call(receiver_expr, "insert", compiled_args)
             }
 
             CustomMethod::Insert if compiled_args.len() == 2 => {
-                // Map: map.insert(key, value) -> map.set(key, value)
-                self.member_call(receiver_expr, JsMethod::Set.as_str(), compiled_args)
+                // Map: map.insert(key, value) -> map.insert(key, value) (shim method)
+                self.member_call(receiver_expr, "insert", compiled_args)
             }
 
             CustomMethod::Powi if compiled_args.len() == 1 => Expr::Bin(BinExpr {
@@ -1521,6 +1592,62 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 left: Box::new(receiver_expr),
                 right: compiled_args[0].expr.clone(),
             }),
+
+            CustomMethod::PushFront => {
+                // VecDeque: dq.push_front(v) -> dq.pushFront(v) (shim method)
+                self.member_call(receiver_expr, "pushFront", compiled_args)
+            }
+
+            CustomMethod::PushBack => {
+                // VecDeque: dq.push_back(v) -> dq.pushBack(v) (shim method)
+                self.member_call(receiver_expr, "pushBack", compiled_args)
+            }
+
+            CustomMethod::PopFront => {
+                // VecDeque: dq.pop_front() -> dq.popFront() ?? null (shim method)
+                Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::NullishCoalescing,
+                    left: Box::new(self.member_call(receiver_expr, "popFront", vec![])),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                })
+            }
+
+            CustomMethod::PopBack => {
+                // VecDeque: dq.pop_back() -> dq.popBack() ?? null (shim method)
+                Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::NullishCoalescing,
+                    left: Box::new(self.member_call(receiver_expr, "popBack", vec![])),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                })
+            }
+
+            CustomMethod::ContainsKey => {
+                // Map: map.contains_key(k) -> map.containsKey(k) (shim method)
+                self.member_call(receiver_expr, "containsKey", compiled_args)
+            }
+
+            CustomMethod::Iter | CustomMethod::IntoIter => {
+                // For shim collection types (Vec, VecDeque, etc.), call .asSlice() to get
+                // the underlying array so iterator methods like .find(), .map() work
+                let is_shim_collection = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Generic(g) if matches!(
+                        g.base.name.as_str(),
+                        "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap"
+                    )
+                );
+
+                if is_shim_collection {
+                    // vec.iter() -> vec.asSlice()
+                    self.member_call(receiver_expr, "asSlice", vec![])
+                } else {
+                    // For slices/arrays (plain JS arrays) and other types, pass through unchanged
+                    // JS arrays already have .find(), .map(), etc.
+                    receiver_expr
+                }
+            }
 
             // Fallback for unmatched custom methods
             _ => receiver_expr,

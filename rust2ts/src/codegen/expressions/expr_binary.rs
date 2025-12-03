@@ -3,8 +3,12 @@ use crate::semantic::{
     PrimitiveType, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind, ResolvedType,
     SymbolInfo,
 };
+use convert_case::{Case, Casing};
 use swc_common::{SyntaxContext, DUMMY_SP};
-use swc_ecma_ast::{BinExpr, BinaryOp, CondExpr, Expr, Ident, Lit, ParenExpr, Str};
+use swc_ecma_ast::{
+    BinExpr, BinaryOp, CallExpr, Callee, CondExpr, Expr, ExprOrSpread, Ident, IdentName, Lit,
+    MemberExpr, MemberProp, ParenExpr, Str,
+};
 
 impl<'a, 'id> Codegen<'a, 'id> {
     /// Get the precedence of a binary operator (higher = binds tighter)
@@ -75,6 +79,36 @@ impl<'a, 'id> Codegen<'a, 'id> {
             )
         };
 
+        // Helper to get generic parameter name if it has Add bounds
+        // Returns Some(name) if the type is a generic param with Add bound
+        let get_add_bounded_generic_name = |ty: &ResolvedType<'id>| -> Option<String> {
+            if is_concrete_primitive(ty) {
+                return None;
+            }
+            match ty {
+                ResolvedType::Named(named) => {
+                    if let Some(info) = self.module.symbol_table.get(named.id) {
+                        if let SymbolInfo::GenericParam { name, bounds, .. } = info {
+                            let has_add = bounds.iter().any(|bound| {
+                                if let ResolvedType::Named(bound_named) = bound {
+                                    bound_named.name == "Add"
+                                } else if let ResolvedType::Generic(g) = bound {
+                                    g.base.name == "Add"
+                                } else {
+                                    false
+                                }
+                            });
+                            if has_add {
+                                return Some(name.clone());
+                            }
+                        }
+                    }
+                    None
+                }
+                _ => None,
+            }
+        };
+
         // Helper to check if a type is a generic parameter that needs runtime type checking
         // We only want runtime checks for actual generic parameters like T in `fn add<T: Add>(a: T, b: T)`
         // NOT for Unknown types (which just mean the semantic analyzer couldn't resolve the type)
@@ -91,12 +125,14 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     // Check if this is a GenericParam symbol with arithmetic bounds
                     if let Some(info) = self.module.symbol_table.get(named.id) {
                         if let SymbolInfo::GenericParam { bounds, .. } = info {
-                            // Only trigger runtime checks if the generic has arithmetic trait bounds
+                            // Only trigger runtime checks if the generic has NON-Add arithmetic bounds
+                            // Add-bounded generics use delegates
                             return bounds.iter().any(|bound| {
                                 if let ResolvedType::Named(bound_named) = bound {
+                                    // Exclude Add since we use delegates for it
                                     matches!(
                                         bound_named.name.as_str(),
-                                        "Add" | "Sub" | "Mul" | "Div" | "Rem"
+                                        "Sub" | "Mul" | "Div" | "Rem"
                                     )
                                 } else {
                                     false
@@ -110,11 +146,50 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }
         };
 
-        // Only use generic handling if at least one operand is a generic parameter with arithmetic bounds
+        // Check if this is an Add operation on an Add-bounded generic
+        // Rust's `a + b` is syntactic sugar for `Add::add(a, b)`
+        if matches!(op, ResolvedBinaryOp::Add) {
+            // Check either operand for Add-bounded generic
+            if let Some(generic_name) = get_add_bounded_generic_name(&left.resolved_type)
+                .or_else(|| get_add_bounded_generic_name(&right.resolved_type))
+            {
+                // Generate: {generic}Impl.add(left, right)
+                let impl_name = format!("{}Impl", generic_name.to_case(Case::Camel));
+                let left_expr = self.compile_expr(left);
+                let right_expr = self.compile_expr(right);
+
+                return Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(Ident::new(
+                            impl_name.into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ))),
+                        prop: MemberProp::Ident(IdentName::new("add".into(), DUMMY_SP)),
+                    }))),
+                    args: vec![
+                        ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(left_expr),
+                        },
+                        ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(right_expr),
+                        },
+                    ],
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
+                });
+            }
+        }
+
+        // Only use generic handling if at least one operand is a generic parameter with non-Add arithmetic bounds
         let is_generic_op =
             is_generic_param(&left.resolved_type) || is_generic_param(&right.resolved_type);
 
-        // For generic arithmetic ops, generate runtime type checks
+        // For generic arithmetic ops (non-Add), generate runtime type checks
         if is_generic_op {
             return self.compile_generic_binary_op(op, left, right);
         }

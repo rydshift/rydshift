@@ -616,9 +616,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 })
             }
             ResolvedPattern::Wildcard => {
-                // Use underscore for wildcard
+                // Use unique wildcard name to avoid invalid bare `_` identifier
+                let unique_name = self.unique_wildcard();
                 Pat::Ident(swc_ecma_ast::BindingIdent {
-                    id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
+                    id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
                     type_ann: None,
                 })
             }

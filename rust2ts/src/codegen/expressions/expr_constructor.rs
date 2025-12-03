@@ -1,3 +1,4 @@
+use crate::codegen::shim_tracker::ShimType;
 use crate::codegen::types::TypeCompiler;
 use crate::semantic::{GenericParam, GenericType, ResolvedExpression, ResolvedType};
 use swc_common::{DUMMY_SP, SyntaxContext};
@@ -8,7 +9,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
     /// Extract type arguments from a resolved type for use in generic constructors
     fn extract_type_args(&self, resolved_type: &ResolvedType<'id>) -> Option<Box<TsTypeParamInstantiation>> {
         if let ResolvedType::Generic(GenericType { params, .. }) = resolved_type {
-            let type_compiler = TypeCompiler::new();
+            let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
             let types: Vec<Box<swc_ecma_ast::TsType>> = params
                 .iter()
                 .filter_map(|p| {
@@ -39,16 +40,44 @@ impl<'a, 'id> Codegen<'a, 'id> {
         resolved_type: &ResolvedType<'id>,
     ) -> Expr {
     match (type_name, method_name) {
-        // Vec::new() -> []
-        ("Vec", "new") | ("Vec", "default") => Expr::Array(ArrayLit {
-            span: DUMMY_SP,
-            elems: vec![],
-        }),
-        // Vec::with_capacity(n) -> []
-        ("Vec", "with_capacity") => Expr::Array(ArrayLit {
-            span: DUMMY_SP,
-            elems: vec![],
-        }),
+        // Vec::new() -> Vec.new<T>()
+        ("Vec", "new") | ("Vec", "default") => {
+            self.shim_tracker().mark_used(ShimType::Vec);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "Vec".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // Vec::with_capacity(n) -> Vec.new<T>() (capacity is ignored in TS)
+        ("Vec", "with_capacity") => {
+            self.shim_tracker().mark_used(ShimType::Vec);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "Vec".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
         // String::new() -> ""
         ("String", "new") | ("String", "default") => Expr::Lit(Lit::Str(Str {
             span: DUMMY_SP,
@@ -67,21 +96,194 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 }))
             }
         }
-        // HashMap::new(), BTreeMap::new() -> new Map<K, V>()
-        ("HashMap" | "BTreeMap", "new" | "default") => Expr::New(swc_ecma_ast::NewExpr {
-            span: DUMMY_SP,
-            callee: Box::new(Expr::Ident(Ident::new(
-                "Map".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ))),
-            args: Some(vec![]),
-            type_args: self.extract_type_args(resolved_type),
-            ctxt: SyntaxContext::empty(),
-        }),
-        // HashMap::from([...]), BTreeMap::from([...]) -> new Map<K, V>([...])
-        ("HashMap" | "BTreeMap", "from") => {
-            let map_args = if let Some(arg) = args.first() {
+        // HashMap::new() -> HashMap.new<K, V>()
+        ("HashMap", "new" | "default") => {
+            self.shim_tracker().mark_used(ShimType::HashMap);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "HashMap".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // BTreeMap::new() -> BTreeMap.new<K, V>()
+        ("BTreeMap", "new" | "default") => {
+            self.shim_tracker().mark_used(ShimType::BTreeMap);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "BTreeMap".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // HashSet::new() -> HashSet.new<T>()
+        ("HashSet", "new" | "default") => {
+            self.shim_tracker().mark_used(ShimType::HashSet);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "HashSet".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // BTreeSet::new() -> BTreeSet.new<T>()
+        ("BTreeSet", "new" | "default") => {
+            self.shim_tracker().mark_used(ShimType::BTreeSet);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "BTreeSet".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // VecDeque::new() -> VecDeque.new<T>()
+        ("VecDeque", "new" | "default") => {
+            self.shim_tracker().mark_used(ShimType::VecDeque);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "VecDeque".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // LinkedList::new() -> LinkedList.new<T>()
+        ("LinkedList", "new" | "default") => {
+            self.shim_tracker().mark_used(ShimType::LinkedList);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "LinkedList".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // BinaryHeap::new() -> BinaryHeap.new<T>()
+        ("BinaryHeap", "new" | "default") => {
+            self.shim_tracker().mark_used(ShimType::BinaryHeap);
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "BinaryHeap".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("new".into(), DUMMY_SP)),
+                }))),
+                args: vec![],
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // Vec::from(array) -> Vec.from<T>(array)
+        ("Vec", "from") => {
+            self.shim_tracker().mark_used(ShimType::Vec);
+            let from_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
+            } else {
+                vec![]
+            };
+            Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "Vec".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
+                }))),
+                args: from_args,
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // VecDeque::from(array) -> VecDeque.from<T>(array) - but VecDeque doesn't have from, use constructor
+        ("VecDeque", "from") => {
+            self.shim_tracker().mark_used(ShimType::VecDeque);
+            let from_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
+            } else {
+                vec![]
+            };
+            // VecDeque constructor takes an array
+            Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "VecDeque".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(from_args),
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // LinkedList::from(array) -> new LinkedList<T>(array)
+        ("LinkedList", "from") => {
+            self.shim_tracker().mark_used(ShimType::LinkedList);
+            let from_args = if let Some(arg) = args.first() {
                 vec![ExprOrSpread {
                     spread: None,
                     expr: Box::new(self.compile_expr(arg)),
@@ -92,43 +294,129 @@ impl<'a, 'id> Codegen<'a, 'id> {
             Expr::New(swc_ecma_ast::NewExpr {
                 span: DUMMY_SP,
                 callee: Box::new(Expr::Ident(Ident::new(
-                    "Map".into(),
+                    "LinkedList".into(),
                     DUMMY_SP,
                     SyntaxContext::empty(),
                 ))),
-                args: Some(map_args),
+                args: Some(from_args),
                 type_args: self.extract_type_args(resolved_type),
                 ctxt: SyntaxContext::empty(),
             })
         }
-        // HashSet::new(), BTreeSet::new() -> new Set<T>()
-        ("HashSet" | "BTreeSet", "new" | "default") => Expr::New(swc_ecma_ast::NewExpr {
-            span: DUMMY_SP,
-            callee: Box::new(Expr::Ident(Ident::new(
-                "Set".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ))),
-            args: Some(vec![]),
-            type_args: self.extract_type_args(resolved_type),
-            ctxt: SyntaxContext::empty(),
-        }),
-        // VecDeque::new() -> []
-        ("VecDeque" | "LinkedList" | "BinaryHeap", "new" | "default") => Expr::Array(ArrayLit {
-            span: DUMMY_SP,
-            elems: vec![],
-        }),
-        // VecDeque::from(array) -> [...array] or just array if it's already an array literal
-        ("VecDeque" | "LinkedList" | "BinaryHeap" | "Vec", "from") => {
-            if let Some(arg) = args.first() {
-                // Just pass through - the array is already an array
-                self.compile_expr(arg)
+        // BinaryHeap::from(array) -> new BinaryHeap<T>(array)
+        ("BinaryHeap", "from") => {
+            self.shim_tracker().mark_used(ShimType::BinaryHeap);
+            let from_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
             } else {
-                Expr::Array(ArrayLit {
-                    span: DUMMY_SP,
-                    elems: vec![],
-                })
-            }
+                vec![]
+            };
+            Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "BinaryHeap".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(from_args),
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // HashMap::from(entries) -> new HashMap<K, V>(entries)
+        ("HashMap", "from") => {
+            self.shim_tracker().mark_used(ShimType::HashMap);
+            let from_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
+            } else {
+                vec![]
+            };
+            Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "HashMap".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(from_args),
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // BTreeMap::from(entries) -> new BTreeMap<K, V>(entries)
+        ("BTreeMap", "from") => {
+            self.shim_tracker().mark_used(ShimType::BTreeMap);
+            let from_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
+            } else {
+                vec![]
+            };
+            Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "BTreeMap".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(from_args),
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // HashSet::from(values) -> new HashSet<T>(values)
+        ("HashSet", "from") => {
+            self.shim_tracker().mark_used(ShimType::HashSet);
+            let from_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
+            } else {
+                vec![]
+            };
+            Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "HashSet".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(from_args),
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
+        }
+        // BTreeSet::from(values) -> new BTreeSet<T>(values)
+        ("BTreeSet", "from") => {
+            self.shim_tracker().mark_used(ShimType::BTreeSet);
+            let from_args = if let Some(arg) = args.first() {
+                vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(self.compile_expr(arg)),
+                }]
+            } else {
+                vec![]
+            };
+            Expr::New(swc_ecma_ast::NewExpr {
+                span: DUMMY_SP,
+                callee: Box::new(Expr::Ident(Ident::new(
+                    "BTreeSet".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                args: Some(from_args),
+                type_args: self.extract_type_args(resolved_type),
+                ctxt: SyntaxContext::empty(),
+            })
         }
         // Instant::now() -> Date.now()
         ("Instant", "now") => Expr::Call(CallExpr {

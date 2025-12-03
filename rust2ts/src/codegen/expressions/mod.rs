@@ -29,10 +29,11 @@ use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ExprOrSpread,
     Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, PropOrSpread,
-    Stmt, Str, TsConstAssertion, UnaryExpr, UnaryOp,
+    Stmt, Str, TsConstAssertion, TsTypeParamInstantiation, UnaryExpr, UnaryOp,
 };
 
 pub(super) use super::Codegen;
+use super::shim_tracker::ShimType;
 
 impl<'a, 'id> Codegen<'a, 'id> {
     /// Compile a resolved expression into an SWC expression
@@ -258,6 +259,31 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }))),
             args,
             type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
+    }
+
+    /// Generate a static method call like `Vec.range(...)` or `Math.abs(...)`
+    fn static_method_call(
+        &self,
+        class_name: &str,
+        method: &str,
+        args: Vec<ExprOrSpread>,
+        type_args: Option<Box<TsTypeParamInstantiation>>,
+    ) -> Expr {
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(Expr::Ident(Ident::new(
+                    class_name.into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                prop: MemberProp::Ident(IdentName::new(method.into(), DUMMY_SP)),
+            }))),
+            args,
+            type_args,
             ctxt: SyntaxContext::empty(),
         })
     }
@@ -505,14 +531,34 @@ impl<'a, 'id> Codegen<'a, 'id> {
 
         let mut props: Vec<PropOrSpread> = vec![];
 
-        // Add numbered fields, wrapping bigint values with BigInt()
+        // Add numbered fields, wrapping bigint values with BigInt() and Vec fields with Vec.from()
         for (idx, value) in fields.iter().enumerate() {
-            let compiled_value = self.compile_expr(value);
+            // Use the expression's resolved_type first (already substituted), fall back to symbol table
+            let expr_type = &value.resolved_type;
+            let field_type = field_types.get(idx);
 
             // Check if this field should be bigint but the value is a number literal
-            let field_is_bigint = field_types
-                .get(idx)
+            let field_is_bigint = field_type
                 .is_some_and(|ty| matches!(ty, ResolvedType::Primitive(PrimitiveType::BigInt)));
+
+            // Check if the expression type is Vec<T> or Array - if so, compile with Vec context for proper nesting
+            // Note: ResolvedType::Array is compiled to Vec<T> in TypeScript
+            // Use expr_type (which has generics substituted) instead of field_type from symbol table
+            let is_vec_or_array = matches!(expr_type, ResolvedType::Generic(g) if g.base.name == "Vec")
+                || matches!(expr_type, ResolvedType::Array { .. });
+
+            let compiled_value = if is_vec_or_array {
+                // Compile array literal with Vec type context (handles nested Vec<Vec<T>>)
+                if let ResolvedExpressionKind::ArrayLiteral(elements) = &value.kind {
+                    // Convert Array type to a pseudo-Vec type for compile_array_literal
+                    let vec_type = self.array_to_vec_type(expr_type);
+                    self.compile_array_literal(elements, &vec_type)
+                } else {
+                    self.compile_expr(value)
+                }
+            } else {
+                self.compile_expr(value)
+            };
 
             let final_value = if field_is_bigint && !self.is_bigint_expr(&compiled_value) {
                 // Wrap with BigInt()
@@ -552,7 +598,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
         });
 
         // Use type compiler to generate the full type with generics
-        let type_compiler = TypeCompiler::new();
+        let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
         let ts_type = type_compiler.compile(resolved_type);
 
         // Wrap with type assertion: { 0: val } as StructName<T>
@@ -664,9 +710,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
         })
     }
 
-    /// Compile a range expression (e.g., 0..10, 0..=9) to an array
-    /// Generates: Array.from({ length: N }, (_, i) => start + i)
-    /// For BigInt types: Array.from({ length: Number(end - start) + 1 }, (_, i) => BigInt(start) + BigInt(i))
+    /// Compile a range expression (e.g., 0..10, 0..=9)
+    /// For Vec types: Vec.range(start, end, inclusive) or Vec.rangeBigInt(start, end, inclusive)
+    /// For arrays: Array.from({ length: N }, (_, i) => start + i)
     pub(crate) fn compile_range_expr(
         &self,
         start: Option<&ResolvedExpression<'id>>,
@@ -675,6 +721,9 @@ impl<'a, 'id> Codegen<'a, 'id> {
         resolved_type: &ResolvedType<'id>,
     ) -> Expr {
         use crate::semantic::PrimitiveType;
+
+        // Check if target type is Vec
+        let is_vec = matches!(resolved_type, ResolvedType::Generic(g) if g.base.name == "Vec");
 
         // Check if the range produces BigInt values
         let is_bigint = match resolved_type {
@@ -687,36 +736,33 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 })
             }
             _ => {
-                // Also check if start/end are BigInt types
                 start.map_or(false, |s| matches!(&s.resolved_type, ResolvedType::Primitive(PrimitiveType::BigInt)))
                     || end.map_or(false, |e| matches!(&e.resolved_type, ResolvedType::Primitive(PrimitiveType::BigInt)))
             }
         };
 
-        // Default start to 0 if not provided
+        // If no end, return empty array/Vec
+        let Some(end) = end else {
+            if is_vec {
+                self.shim_tracker().mark_used(ShimType::Vec);
+                return self.static_method_call("Vec", "new", vec![], None);
+            }
+            return Expr::Array(swc_ecma_ast::ArrayLit {
+                span: DUMMY_SP,
+                elems: vec![],
+            });
+        };
+
+        // Compile start and end expressions
         let start_expr = start
             .map(|s| self.compile_expr(s))
             .unwrap_or_else(|| {
                 if is_bigint {
-                    // BigInt(0)
-                    Expr::Call(CallExpr {
+                    self.wrap_in_bigint(Expr::Lit(Lit::Num(Number {
                         span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                            "BigInt".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        )))),
-                        args: vec![ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(Expr::Lit(Lit::Num(Number {
-                                span: DUMMY_SP,
-                                value: 0.0,
-                                raw: None,
-                            }))),
-                        }],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
+                        value: 0.0,
+                        raw: None,
+                    })))
                 } else {
                     Expr::Lit(Lit::Num(Number {
                         span: DUMMY_SP,
@@ -725,29 +771,42 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     }))
                 }
             });
-
-        // If no end, return empty array
-        let Some(end) = end else {
-            return Expr::Array(swc_ecma_ast::ArrayLit {
-                span: DUMMY_SP,
-                elems: vec![],
-            });
-        };
-
         let end_expr = self.compile_expr(end);
 
-        // For BigInt, wrap start in BigInt() if it's a literal number
-        let start_for_body = if is_bigint {
-            // Always wrap start in BigInt for BigInt ranges
-            self.wrap_in_bigint(start_expr.clone())
-        } else {
-            start_expr.clone()
-        };
+        // For Vec, use Vec.range() or Vec.rangeBigInt()
+        if is_vec {
+            self.shim_tracker().mark_used(ShimType::Vec);
+            let method_name = if is_bigint { "rangeBigInt" } else { "range" };
+            let inclusive_arg = Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                span: DUMMY_SP,
+                value: inclusive,
+            }));
+            return self.static_method_call(
+                "Vec",
+                method_name,
+                vec![
+                    ExprOrSpread { spread: None, expr: Box::new(start_expr) },
+                    ExprOrSpread { spread: None, expr: Box::new(end_expr) },
+                    ExprOrSpread { spread: None, expr: Box::new(inclusive_arg) },
+                ],
+                None,
+            );
+        }
 
-        // Calculate length: (end - start) for exclusive, (end - start + 1) for inclusive
-        // For BigInt, we need to use Number() to convert for the length
+        // For plain arrays, use Array.from
+        self.compile_array_range(start_expr, end_expr, inclusive, is_bigint)
+    }
+
+    /// Compile a range to Array.from({ length: N }, (_, i) => start + i)
+    fn compile_array_range(
+        &self,
+        start_expr: Expr,
+        end_expr: Expr,
+        inclusive: bool,
+        is_bigint: bool,
+    ) -> Expr {
+        // Calculate length
         let length_expr = if is_bigint {
-            // Number(end - start) + 1 (or just Number(end - start) for exclusive)
             let diff = Expr::Call(CallExpr {
                 span: DUMMY_SP,
                 callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
@@ -772,61 +831,40 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     span: DUMMY_SP,
                     op: BinaryOp::Add,
                     left: Box::new(diff),
-                    right: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 1.0,
-                        raw: None,
-                    }))),
+                    right: Box::new(Expr::Lit(Lit::Num(Number { span: DUMMY_SP, value: 1.0, raw: None }))),
                 })
             } else {
                 diff
             }
-        } else if inclusive {
-            // (end - start + 1)
-            Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::Add,
-                left: Box::new(Expr::Paren(ParenExpr {
-                    span: DUMMY_SP,
-                    expr: Box::new(Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::Sub,
-                        left: Box::new(end_expr),
-                        right: Box::new(start_expr.clone()),
-                    })),
-                })),
-                right: Box::new(Expr::Lit(Lit::Num(Number {
-                    span: DUMMY_SP,
-                    value: 1.0,
-                    raw: None,
-                }))),
-            })
         } else {
-            // (end - start)
-            Expr::Bin(BinExpr {
+            let diff = Expr::Bin(BinExpr {
                 span: DUMMY_SP,
                 op: BinaryOp::Sub,
                 left: Box::new(end_expr),
                 right: Box::new(start_expr.clone()),
-            })
+            });
+            if inclusive {
+                Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::Add,
+                    left: Box::new(Expr::Paren(ParenExpr { span: DUMMY_SP, expr: Box::new(diff) })),
+                    right: Box::new(Expr::Lit(Lit::Num(Number { span: DUMMY_SP, value: 1.0, raw: None }))),
+                })
+            } else {
+                diff
+            }
         };
 
-        // Build the mapper body: start + i (or BigInt(start) + BigInt(i) for BigInt)
-        let index_expr = Expr::Ident(Ident::new(
-            "__i".into(),
-            DUMMY_SP,
-            SyntaxContext::empty(),
-        ));
+        // Build mapper body
+        let index_expr = Expr::Ident(Ident::new("__i".into(), DUMMY_SP, SyntaxContext::empty()));
         let mapper_body = if is_bigint {
-            // BigInt(start) + BigInt(__i)
             Expr::Bin(BinExpr {
                 span: DUMMY_SP,
                 op: BinaryOp::Add,
-                left: Box::new(start_for_body),
+                left: Box::new(self.wrap_in_bigint(start_expr)),
                 right: Box::new(self.wrap_in_bigint(index_expr)),
             })
         } else {
-            // start + __i
             Expr::Bin(BinExpr {
                 span: DUMMY_SP,
                 op: BinaryOp::Add,
@@ -835,36 +873,26 @@ impl<'a, 'id> Codegen<'a, 'id> {
             })
         };
 
-        // Build: Array.from({ length: N }, (_, i) => start + i)
         Expr::Call(CallExpr {
             span: DUMMY_SP,
             callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
                 span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    "Array".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
+                obj: Box::new(Expr::Ident(Ident::new("Array".into(), DUMMY_SP, SyntaxContext::empty()))),
                 prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
             }))),
             args: vec![
-                // { length: N }
                 ExprOrSpread {
                     spread: None,
                     expr: Box::new(Expr::Object(ObjectLit {
                         span: DUMMY_SP,
                         props: vec![PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
                             swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
-                                    "length".into(),
-                                    DUMMY_SP,
-                                )),
+                                key: swc_ecma_ast::PropName::Ident(IdentName::new("length".into(), DUMMY_SP)),
                                 value: Box::new(length_expr),
                             },
                         )))],
                     })),
                 },
-                // (_, i) => start + i (or BigInt version)
                 ExprOrSpread {
                     spread: None,
                     expr: Box::new(Expr::Arrow(ArrowExpr {
@@ -909,5 +937,32 @@ impl<'a, 'id> Codegen<'a, 'id> {
             type_args: None,
             ctxt: SyntaxContext::empty(),
         })
+    }
+
+    /// Convert a ResolvedType::Array to a pseudo-Vec type for compile_array_literal
+    /// This is needed because Array types are compiled to Vec<T> in TypeScript,
+    /// but the semantic analyzer stores them as Array types.
+    fn array_to_vec_type(&self, ty: &ResolvedType<'id>) -> ResolvedType<'id> {
+        use crate::semantic::{GenericParam, GenericType, NamedType};
+
+        match ty {
+            ResolvedType::Array { element_type, .. } => {
+                // Recursively convert nested arrays
+                let inner = self.array_to_vec_type(element_type);
+                ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: "Vec".to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![GenericParam::Type(inner)],
+                })
+            }
+            ResolvedType::Generic(g) if g.base.name == "Vec" => {
+                // Already a Vec, just return as-is
+                ty.clone()
+            }
+            _ => ty.clone(),
+        }
     }
 }

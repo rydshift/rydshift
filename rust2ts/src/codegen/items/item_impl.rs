@@ -25,7 +25,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             return None;
         };
 
-        let type_compiler = TypeCompiler::new();
+        let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
         let mut namespace_items = Vec::new();
 
         for impl_item in items {

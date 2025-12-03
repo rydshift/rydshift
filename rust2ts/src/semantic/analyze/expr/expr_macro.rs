@@ -50,7 +50,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     .first()
                     .map(|a| a.resolved_type.clone())
                     .unwrap_or(ResolvedType::Unknown);
-                ResolvedType::Slice(Box::new(elem_type))
+                // vec![] returns Vec<T>, not a slice
+                use crate::semantic::{GenericParam, GenericType, NamedType, SymbolId};
+                ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: "Vec".to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module.id,
+                    }),
+                    params: vec![GenericParam::Type(elem_type)],
+                })
             }
             "println" | "eprintln" | "print" | "eprint" | "assert" | "assert_eq" | "assert_ne"
             | "debug_assert" | "debug_assert_eq" | "debug_assert_ne" => ResolvedType::Unit,

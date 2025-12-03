@@ -69,7 +69,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     let func_name = name.to_case(Case::Camel);
                     let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
 
-                    let type_compiler = TypeCompiler::with_generics(generics);
+                    let type_compiler =
+                        TypeCompiler::with_generics_and_shim_tracker(generics, self.shim_tracker());
 
                     // Generate type parameters
                     let type_params = {

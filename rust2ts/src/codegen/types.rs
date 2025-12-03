@@ -1,3 +1,4 @@
+use crate::codegen::shim_tracker::{ShimTracker, ShimType};
 use crate::semantic::{self, GenericParam, GenericParamDef, ResolvedType};
 use std::collections::HashSet;
 use swc_common::{SyntaxContext, DUMMY_SP};
@@ -6,18 +7,21 @@ use swc_ecma_ast::{
     TsKeywordType, TsKeywordTypeKind, TsType, TsTypeRef, TsUnionOrIntersectionType, TsUnionType,
 };
 
-pub struct TypeCompiler {
+pub struct TypeCompiler<'a> {
     /// Generic names that should be replaced with `number | bigint | string`
     arithmetic_generics: HashSet<String>,
     /// Associated type names that should be compiled as `this["TypeName"]`
     associated_types: HashSet<String>,
+    /// Optional tracker for shim type usage
+    shim_tracker: Option<&'a ShimTracker>,
 }
 
-impl TypeCompiler {
+impl<'a> TypeCompiler<'a> {
     pub fn new() -> Self {
         Self {
             arithmetic_generics: HashSet::new(),
             associated_types: HashSet::new(),
+            shim_tracker: None,
         }
     }
 
@@ -31,6 +35,7 @@ impl TypeCompiler {
         Self {
             arithmetic_generics,
             associated_types: HashSet::new(),
+            shim_tracker: None,
         }
     }
 
@@ -39,6 +44,75 @@ impl TypeCompiler {
         Self {
             arithmetic_generics: HashSet::new(),
             associated_types: associated_types.iter().cloned().collect(),
+            shim_tracker: None,
+        }
+    }
+
+    /// Create a TypeCompiler with shim tracker for tracking Vec/Add usage
+    pub fn with_shim_tracker(shim_tracker: &'a ShimTracker) -> Self {
+        Self {
+            arithmetic_generics: HashSet::new(),
+            associated_types: HashSet::new(),
+            shim_tracker: Some(shim_tracker),
+        }
+    }
+
+    /// Create a TypeCompiler with generics and shim tracker
+    /// Note: Add-bounded generics are NOT included in arithmetic_generics
+    /// since they use runtime delegates instead of type substitution
+    pub fn with_generics_and_shim_tracker(
+        generics: &[GenericParamDef],
+        shim_tracker: &'a ShimTracker,
+    ) -> Self {
+        let arithmetic_generics: HashSet<String> = generics
+            .iter()
+            // Only substitute generics with NON-Add arithmetic bounds
+            // Add-bounded generics use runtime delegates
+            .filter(|g| {
+                Self::has_non_add_arithmetic_bounds(&g.bounds)
+                    && !Self::has_add_bound(&g.bounds)
+            })
+            .map(|g| g.name.clone())
+            .collect();
+        Self {
+            arithmetic_generics,
+            associated_types: HashSet::new(),
+            shim_tracker: Some(shim_tracker),
+        }
+    }
+
+    /// Check if bounds contain Add trait specifically
+    pub fn has_add_bound(bounds: &[ResolvedType]) -> bool {
+        bounds.iter().any(|bound| match bound {
+            ResolvedType::Named(named) => named.name == "Add",
+            ResolvedType::Generic(generic) => generic.base.name == "Add",
+            _ => false,
+        })
+    }
+
+    /// Check if bounds contain non-Add arithmetic traits (Sub, Mul, Div, Rem, Neg)
+    fn has_non_add_arithmetic_bounds(bounds: &[ResolvedType]) -> bool {
+        bounds.iter().any(|bound| match bound {
+            ResolvedType::Named(named) => {
+                matches!(
+                    named.name.as_str(),
+                    "Sub" | "Mul" | "Div" | "Rem" | "Neg"
+                )
+            }
+            ResolvedType::Generic(generic) => {
+                matches!(
+                    generic.base.name.as_str(),
+                    "Sub" | "Mul" | "Div" | "Rem" | "Neg"
+                )
+            }
+            _ => false,
+        })
+    }
+
+    /// Mark a shim type as used (if tracker is present)
+    fn mark_shim_used(&self, shim_type: ShimType) {
+        if let Some(tracker) = self.shim_tracker {
+            tracker.mark_used(shim_type);
         }
     }
 
@@ -90,14 +164,18 @@ impl TypeCompiler {
             ResolvedType::Tuple(elements) => self.compile_tuple(elements),
             ResolvedType::Unit => self.compile_unit(),
             ResolvedType::Reference(r) => self.compile(&r.element_type),
-            ResolvedType::Array { element_type, .. } => TsType::TsArrayType(TsArrayType {
-                span: DUMMY_SP,
-                elem_type: Box::new(self.compile(element_type)),
-            }),
-            ResolvedType::Slice(element_type) => TsType::TsArrayType(TsArrayType {
-                span: DUMMY_SP,
-                elem_type: Box::new(self.compile(element_type)),
-            }),
+            ResolvedType::Array { element_type, .. } => {
+                // Fixed-size arrays use Vec<T> for consistency
+                self.mark_shim_used(ShimType::Vec);
+                let inner_type = self.compile(element_type);
+                self.make_ts_type_ref("Vec", vec![Box::new(inner_type)])
+            }
+            ResolvedType::Slice(element_type) => {
+                // Slices use Slice<T> - immutable borrowed view
+                self.mark_shim_used(ShimType::Slice);
+                let inner_type = self.compile(element_type);
+                self.make_ts_type_ref("Slice", vec![Box::new(inner_type)])
+            }
             ResolvedType::Never => TsType::TsKeywordType(TsKeywordType {
                 span: DUMMY_SP,
                 kind: TsKeywordTypeKind::TsNeverKeyword,
@@ -226,10 +304,10 @@ impl TypeCompiler {
         })
     }
 
-    fn extract_type<'a, 'b>(&self, param: &'a GenericParam<'b>) -> Option<&'a ResolvedType<'b>> {
+    fn extract_type<'p, 'b>(&self, param: &'p GenericParam<'b>) -> Option<&'p ResolvedType<'b>> {
         match param {
             GenericParam::Type(t) => Some(t),
-            _ => None, 
+            _ => None,
         }
     }
 
@@ -254,18 +332,49 @@ impl TypeCompiler {
                 }
                 self.compile_any()
             }
-            // Vec<T>, VecDeque<T>, LinkedList<T>, BinaryHeap<T> -> T[]
-            "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" => {
+            // Vec<T> -> Vec<T> (shim class)
+            "Vec" => {
+                self.mark_shim_used(ShimType::Vec);
                 if let Some(inner) =
                     generic_type.params.first().and_then(|p| self.extract_type(p))
                 {
                     let inner_type = self.compile(inner);
-                    return TsType::TsArrayType(TsArrayType {
-                        span: DUMMY_SP,
-                        elem_type: Box::new(inner_type),
-                    });
+                    return self.make_ts_type_ref("Vec", vec![Box::new(inner_type)]);
                 }
-                self.compile_any()
+                self.make_ts_type_ref("Vec", vec![Box::new(self.compile_any())])
+            }
+            // VecDeque<T> -> VecDeque<T> (shim class)
+            "VecDeque" => {
+                self.mark_shim_used(ShimType::VecDeque);
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    let inner_type = self.compile(inner);
+                    return self.make_ts_type_ref("VecDeque", vec![Box::new(inner_type)]);
+                }
+                self.make_ts_type_ref("VecDeque", vec![Box::new(self.compile_any())])
+            }
+            // LinkedList<T> -> LinkedList<T> (shim class)
+            "LinkedList" => {
+                self.mark_shim_used(ShimType::LinkedList);
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    let inner_type = self.compile(inner);
+                    return self.make_ts_type_ref("LinkedList", vec![Box::new(inner_type)]);
+                }
+                self.make_ts_type_ref("LinkedList", vec![Box::new(self.compile_any())])
+            }
+            // BinaryHeap<T> -> BinaryHeap<T> (shim class)
+            "BinaryHeap" => {
+                self.mark_shim_used(ShimType::BinaryHeap);
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    let inner_type = self.compile(inner);
+                    return self.make_ts_type_ref("BinaryHeap", vec![Box::new(inner_type)]);
+                }
+                self.make_ts_type_ref("BinaryHeap", vec![Box::new(self.compile_any())])
             }
             // Result<T, E> -> { ok: T } | { err: E } (discriminated union)
             "Result" => {
@@ -298,26 +407,53 @@ impl TypeCompiler {
                 }
                 self.compile_any()
             }
-            // HashMap<K, V>, BTreeMap<K, V> -> Map<K, V>
-            "HashMap" | "BTreeMap" => {
+            // HashMap<K, V> -> HashMap<K, V> (shim class)
+            "HashMap" => {
+                self.mark_shim_used(ShimType::HashMap);
                 let mut params_iter = generic_type.params.iter();
                 let key_type = params_iter.next().and_then(|p| self.extract_type(p));
                 let value_type = params_iter.next().and_then(|p| self.extract_type(p));
 
                 match (key_type, value_type) {
                     (Some(k), Some(v)) => self.make_ts_type_ref(
-                        "Map",
+                        "HashMap",
                         vec![Box::new(self.compile(k)), Box::new(self.compile(v))],
                     ),
                     _ => self.compile_any(),
                 }
             }
-            // HashSet<T>, BTreeSet<T> -> Set<T>
-            "HashSet" | "BTreeSet" => {
+            // BTreeMap<K, V> -> BTreeMap<K, V> (shim class)
+            "BTreeMap" => {
+                self.mark_shim_used(ShimType::BTreeMap);
+                let mut params_iter = generic_type.params.iter();
+                let key_type = params_iter.next().and_then(|p| self.extract_type(p));
+                let value_type = params_iter.next().and_then(|p| self.extract_type(p));
+
+                match (key_type, value_type) {
+                    (Some(k), Some(v)) => self.make_ts_type_ref(
+                        "BTreeMap",
+                        vec![Box::new(self.compile(k)), Box::new(self.compile(v))],
+                    ),
+                    _ => self.compile_any(),
+                }
+            }
+            // HashSet<T> -> HashSet<T> (shim class)
+            "HashSet" => {
+                self.mark_shim_used(ShimType::HashSet);
                 if let Some(inner) =
                     generic_type.params.first().and_then(|p| self.extract_type(p))
                 {
-                    return self.make_ts_type_ref("Set", vec![Box::new(self.compile(inner))]);
+                    return self.make_ts_type_ref("HashSet", vec![Box::new(self.compile(inner))]);
+                }
+                self.compile_any()
+            }
+            // BTreeSet<T> -> BTreeSet<T> (shim class)
+            "BTreeSet" => {
+                self.mark_shim_used(ShimType::BTreeSet);
+                if let Some(inner) =
+                    generic_type.params.first().and_then(|p| self.extract_type(p))
+                {
+                    return self.make_ts_type_ref("BTreeSet", vec![Box::new(self.compile(inner))]);
                 }
                 self.compile_any()
             }

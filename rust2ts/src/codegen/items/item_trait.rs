@@ -48,7 +48,8 @@ impl<'a, 'id> Codegen<'a, 'id> {
                     }))
                 };
 
-                // Generate associated types as readonly properties with type `unknown`
+                // Generate associated types as optional readonly properties with type `unknown`
+                // Optional because implementers (like Vec) may not explicitly declare the type
                 let associated_type_props: Vec<TsTypeElement> = associated_types
                     .iter()
                     .map(|assoc_type_name| {
@@ -61,7 +62,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                                 SyntaxContext::empty(),
                             ))),
                             computed: false,
-                            optional: false,
+                            optional: true,
                             type_ann: Some(Box::new(TsTypeAnn {
                                 span: DUMMY_SP,
                                 type_ann: Box::new(swc_ecma_ast::TsType::TsKeywordType(

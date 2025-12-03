@@ -18,7 +18,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 inherent_methods: _,
                 implemented_traits: _,
             } => {
-                let type_compiler = TypeCompiler::new();
+                let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
 
                 // Generate type parameters from generics with constraints from bounds
                 let type_params = if generics.is_empty() {
@@ -54,7 +54,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
                 if has_data {
                     // Generate discriminated union type
                     // type EnumName = { tag: "Variant1" } | { tag: "Variant2", 0: number } | ...
-                    let type_compiler = TypeCompiler::new();
+                    let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
                     let variant_types: Vec<swc_ecma_ast::TsType> = variants
                         .iter()
                         .map(|(variant_name, variant)| {

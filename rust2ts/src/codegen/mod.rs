@@ -2,17 +2,25 @@ pub mod block;
 pub mod expressions;
 pub mod items;
 pub mod pattern;
+pub mod shim_tracker;
 pub mod statements;
 pub mod types;
 
 use crate::semantic as ir;
+use shim_tracker::ShimTracker;
 use std::cell::Cell;
-use swc_ecma_ast::Module;
+use swc_common::{SyntaxContext, DUMMY_SP};
+use swc_ecma_ast::{
+    Ident, ImportDecl, ImportNamedSpecifier, ImportPhase, ImportSpecifier, Module, ModuleDecl,
+    ModuleItem, Str,
+};
 
 pub struct Codegen<'a, 'id> {
     pub module: &'a ir::Module<'id>,
     /// Counter for generating unique wildcard names
     wildcard_counter: Cell<u32>,
+    /// Tracks which @mirror/typescript shim types are used
+    shim_tracker: ShimTracker,
 }
 
 impl<'a, 'id> Codegen<'a, 'id> {
@@ -20,7 +28,13 @@ impl<'a, 'id> Codegen<'a, 'id> {
         Self {
             module,
             wildcard_counter: Cell::new(0),
+            shim_tracker: ShimTracker::new(),
         }
+    }
+
+    /// Get a reference to the shim tracker
+    pub fn shim_tracker(&self) -> &ShimTracker {
+        &self.shim_tracker
     }
 
     /// Escapes TypeScript/JavaScript reserved words
@@ -75,10 +89,46 @@ impl<'a, 'id> Codegen<'a, 'id> {
             }
         }
 
+        // Prepend import statement if any shim types were used
+        if self.shim_tracker.has_any_used() {
+            let import = self.generate_shim_import();
+            body.insert(0, import);
+        }
+
         Module {
-            span: swc_common::DUMMY_SP,
+            span: DUMMY_SP,
             body,
             shebang: None,
         }
+    }
+
+    /// Generate import statement for @mirror/typescript shim types
+    fn generate_shim_import(&self) -> ModuleItem {
+        let specifiers: Vec<ImportSpecifier> = self
+            .shim_tracker
+            .get_used_types()
+            .into_iter()
+            .map(|name| {
+                ImportSpecifier::Named(ImportNamedSpecifier {
+                    span: DUMMY_SP,
+                    local: Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty()),
+                    imported: None,
+                    is_type_only: false,
+                })
+            })
+            .collect();
+
+        ModuleItem::ModuleDecl(ModuleDecl::Import(ImportDecl {
+            span: DUMMY_SP,
+            specifiers,
+            src: Box::new(Str {
+                span: DUMMY_SP,
+                value: "@mirror/typescript".into(),
+                raw: None,
+            }),
+            type_only: false,
+            with: None,
+            phase: ImportPhase::Evaluation,
+        }))
     }
 }

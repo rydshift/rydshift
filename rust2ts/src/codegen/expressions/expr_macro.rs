@@ -1,10 +1,11 @@
+use crate::codegen::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
     ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr, ReturnStmt,
-    Stmt, Str,
+    Stmt, Str, TsKeywordType, TsKeywordTypeKind, TsType, TsTypeParamInstantiation,
 };
 use super::Codegen;
 
@@ -19,8 +20,10 @@ impl<'a, 'id> Codegen<'a, 'id> {
             // format!("template {}", arg) -> template literal or string concat
             "format" => self.compile_format_macro(format_string, args),
 
-            // vec![a, b, c] -> [a, b, c]
+            // vec![a, b, c] -> Vec.from<T>([a, b, c])
             "vec" => {
+                self.shim_tracker().mark_used(ShimType::Vec);
+
                 let elems: Vec<Option<ExprOrSpread>> = args
                     .iter()
                     .map(|e| {
@@ -30,9 +33,46 @@ impl<'a, 'id> Codegen<'a, 'id> {
                         })
                     })
                     .collect();
-                Expr::Array(ArrayLit {
+
+                let array_expr = Expr::Array(ArrayLit {
                     span: DUMMY_SP,
                     elems,
+                });
+
+                // Infer element type from first arg, or use unknown
+                let elem_ts_type = if let Some(first) = args.first() {
+                    use crate::codegen::types::TypeCompiler;
+                    let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
+                    type_compiler.compile(&first.resolved_type)
+                } else {
+                    // Empty vec - use unknown type
+                    TsType::TsKeywordType(TsKeywordType {
+                        span: DUMMY_SP,
+                        kind: TsKeywordTypeKind::TsUnknownKeyword,
+                    })
+                };
+
+                // Generate: Vec.from<T>([...])
+                Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(Ident::new(
+                            "Vec".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ))),
+                        prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
+                    }))),
+                    args: vec![ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(array_expr),
+                    }],
+                    type_args: Some(Box::new(TsTypeParamInstantiation {
+                        span: DUMMY_SP,
+                        params: vec![Box::new(elem_ts_type)],
+                    })),
+                    ctxt: SyntaxContext::empty(),
                 })
             }
 

@@ -12,7 +12,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
         use crate::codegen::types::TypeCompiler;
 
         // Compile each parameter pattern into a Pat with type annotations
-        let type_compiler = TypeCompiler::new();
+        let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
         let compiled_params: Vec<Pat> = params
             .iter()
             .map(|p| self.compile_pattern_with_type(p, &type_compiler))

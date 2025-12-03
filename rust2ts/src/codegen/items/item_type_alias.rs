@@ -16,7 +16,7 @@ impl<'a, 'id> Codegen<'a, 'id> {
             return None;
         };
 
-        let type_compiler = TypeCompiler::new();
+        let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
         let ts_type = type_compiler.compile(target);
 
         let type_alias = TsTypeAliasDecl {
