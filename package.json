@@ -1,34 +1,33 @@
 {
-  "name": "rydshift",
-  "private": true,
-  "type": "module",
-  "workspaces": [
-    "rydshift",
-    "sveltekit",
-    "mirror/typescript",
-    "test-harness/ts-runner"
-  ],
-  "scripts": {
-    "build": "cargo build --package rydshift",
-    "build:release": "cargo build --package rydshift --release",
-    "compile:ts": "cargo run --package rydshift --",
-    "compile:js": "cargo run --package rydshift --",
-    "test": "cargo run --bin test-runner --",
-    "test:ts": "cargo run --bin test-runner -- --ts",
-    "test:js": "cargo run --bin test-runner -- --js",
-    "test:verbose": "cargo run --bin test-runner -- -v",
-    "test:all": "bun scripts/test-all.ts",
-    "test:parity": "bun scripts/test-all.ts --parity-only",
-    "test:codegen": "bun scripts/test-all.ts --codegen-only",
-    "test:full": "bun scripts/test-all.ts",
-    "check": "cargo check --package rydshift",
-    "clippy": "cargo clippy --package rydshift",
-    "build:wasm": "cargo build --package rydshift --target wasm32-unknown-unknown --lib --release"
-  },
-  "dependencies": {
-    "typescript": "^5.9.3"
-  },
-  "devDependencies": {
-    "@types/bun": "latest"
-  }
+	"name": "rydshift",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"rydshift",
+		"sveltekit",
+		"mirror/typescript",
+		"test-harness/ts-runner"
+	],
+	"scripts": {
+		"build": "cargo build --package rydshift",
+		"build:release": "cargo build --package rydshift --release",
+		"compile:ts": "cargo run --package rydshift --",
+		"compile:js": "cargo run --package rydshift --",
+		"test": "cargo run --bin test-runner --",
+		"test:ts": "cargo run --bin test-runner -- --ts",
+		"test:js": "cargo run --bin test-runner -- --js",
+		"test:verbose": "cargo run --bin test-runner -- -v",
+		"test:all": "bun scripts/test-all.ts",
+		"test:parity": "bun scripts/test-all.ts --parity-only",
+		"test:codegen": "bun scripts/test-all.ts --codegen-only",
+		"test:full": "bun scripts/test-all.ts",
+		"check": "cargo check --package rydshift",
+		"clippy": "cargo clippy --package rydshift"
+	},
+	"dependencies": {
+		"typescript": "^5.9.3"
+	},
+	"devDependencies": {
+		"@types/bun": "latest"
+	}
 }
