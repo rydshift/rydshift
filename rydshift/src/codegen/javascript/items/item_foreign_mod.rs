@@ -23,30 +23,24 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             return None;
         };
 
-        if functions.is_empty() {
-            return None;
-        }
-
         let mut items = Vec::new();
         let type_compiler = TypeCompiler::new();
 
         for (fn_name, fn_id) in functions {
-            if let Some(fn_info) = self.module.symbol_table.get(*fn_id) {
-                if let SymbolInfo::Function {
+            if let Some(SymbolInfo::Function {
+                signature,
+                generics,
+                ..
+            }) = self.module.symbol_table.get(*fn_id)
+            {
+                let stub = self.generate_foreign_stub(
+                    fn_name,
                     signature,
                     generics,
-                    ..
-                } = fn_info
-                {
-                    let stub = self.generate_foreign_stub(
-                        fn_name,
-                        signature,
-                        generics,
-                        abi.as_deref(),
-                        &type_compiler,
-                    );
-                    items.extend(stub);
-                }
+                    abi.as_deref(),
+                    &type_compiler,
+                );
+                items.extend(stub);
             }
         }
 

@@ -98,12 +98,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     }
                 }
             } else {
-                // Not a generic return method, use bottom-up inference
-                self.resolve_method_return_type(&receiver.resolved_type, &method_name)
+                // Not a generic return method, use symbol table lookup
+                let (_, return_type) = self.resolve_method_call(&receiver.resolved_type, &method_name);
+                return_type
             }
         } else {
-            // No expected type, use bottom-up inference
-            self.resolve_method_return_type(&receiver.resolved_type, &method_name)
+            // No expected type, use symbol table lookup
+            let (_, return_type) = self.resolve_method_call(&receiver.resolved_type, &method_name);
+            return_type
         };
 
         (

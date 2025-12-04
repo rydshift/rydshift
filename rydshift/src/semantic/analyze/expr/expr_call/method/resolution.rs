@@ -54,12 +54,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
 
-        // Default case if the method is not found after all searches.
-        eprintln!(
-            "Error: Could not resolve method '{}' on type {:?}.",
-            method_name, receiver_type
-        );
-        (vec![], ResolvedType::Unknown)
+        // Fallback to known stdlib method resolution
+        let return_type = self.resolve_method_return_type(receiver_type, method_name);
+        (vec![], return_type)
     }
 
     /// Searches for an inherent method on a given type by querying the symbol table.
@@ -119,6 +116,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             implemented_traits, ..
         })
         | Some(SymbolInfo::Enum {
+            implemented_traits, ..
+        })
+        | Some(SymbolInfo::Union {
             implemented_traits, ..
         }) = self.module().symbol_table.get(type_symbol_id)
         {
