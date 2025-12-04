@@ -19,6 +19,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // In a real compiler, this would emit a diagnostic error:
             // "await is only allowed inside async functions or blocks"
             self.emit_warning("`.await` used outside of async context - this is invalid in Rust");
+            self.emit_note("the expression will be treated as a direct value access in the generated code");
         }
 
         // Analyze the inner expression (the future)

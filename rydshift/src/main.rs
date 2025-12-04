@@ -1,6 +1,8 @@
 mod codegen;
+mod config;
 mod expand;
 mod registry;
+mod report;
 mod semantic;
 
 use std::env;
@@ -318,6 +320,50 @@ fn main() {
         let registry = stdlib_registry.as_ref().map(|s| s.registry().clone());
 
         let analyzed = semantic::analyze_project(&parsed_modules, guard, registry);
+
+        // Load config for diagnostic and report settings
+        let file_config = config::RydshiftConfig::discover(project_path);
+        let report_config = file_config
+            .as_ref()
+            .map(|c| c.report.clone())
+            .unwrap_or_default();
+        let diagnostic_config = file_config
+            .as_ref()
+            .map(|c| c.diagnostics.clone())
+            .unwrap_or_default();
+
+        // Report diagnostics to stderr
+        if !analyzed.diagnostics.is_empty() {
+            semantic::report_diagnostics(&analyzed.diagnostics);
+
+            // Generate markdown report if enabled
+            if report_config.enabled {
+                let output_dir = Path::new(output_file);
+                let generator = report::ReportGenerator::new(&analyzed.diagnostics, &report_config);
+                match generator.generate(output_dir) {
+                    Ok(report_path) => {
+                        eprintln!("Diagnostics report: {}", report_path.display());
+                    }
+                    Err(e) => {
+                        eprintln!("Warning: Failed to write diagnostics report: {}", e);
+                    }
+                }
+            }
+
+            // Check for errors and fail compilation if any
+            let has_errors = semantic::has_errors(&analyzed.diagnostics);
+            let has_warnings = semantic::has_warnings(&analyzed.diagnostics);
+
+            if has_errors {
+                eprintln!("Compilation failed due to errors");
+                std::process::exit(1);
+            }
+
+            if diagnostic_config.warnings_as_errors && has_warnings {
+                eprintln!("Compilation failed: warnings treated as errors (warnings_as_errors = true)");
+                std::process::exit(1);
+            }
+        }
 
         // Use output_file as the output directory for multi-file output
         let output_dir = Path::new(output_file);

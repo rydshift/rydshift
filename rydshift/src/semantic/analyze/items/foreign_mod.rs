@@ -40,6 +40,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         "Foreign static `{}` is not yet supported and will be skipped",
                         static_item.ident
                     )));
+                    self.diagnostics.emit(Diagnostic::note(
+                        "foreign statics require runtime linking which is not available in JavaScript"
+                    ));
                 }
                 syn::ForeignItem::Type(type_item) => {
                     // Foreign types are not yet supported
@@ -47,6 +50,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         "Foreign type `{}` is not yet supported and will be skipped",
                         type_item.ident
                     )));
+                    self.diagnostics.emit(Diagnostic::note(
+                        "foreign types are opaque and cannot be represented in JavaScript"
+                    ));
                 }
                 _ => {
                     // Other foreign items (macros, verbatim) are skipped

@@ -136,13 +136,6 @@ impl DiagnosticCollector {
         self.diagnostics.push(diagnostic);
     }
 
-    /// Check if any errors have been emitted.
-    pub fn has_errors(&self) -> bool {
-        self.diagnostics
-            .iter()
-            .any(|d| d.severity == Severity::Error)
-    }
-
     /// Check if any diagnostics have been emitted.
     pub fn has_any(&self) -> bool {
         !self.diagnostics.is_empty()
@@ -164,9 +157,12 @@ impl DiagnosticCollector {
             .count()
     }
 
-    /// Get all diagnostics.
-    pub fn diagnostics(&self) -> &[Diagnostic] {
-        &self.diagnostics
+    /// Get the number of notes.
+    pub fn note_count(&self) -> usize {
+        self.diagnostics
+            .iter()
+            .filter(|d| d.severity == Severity::Note)
+            .count()
     }
 
     /// Report all diagnostics to stderr.
@@ -175,10 +171,11 @@ impl DiagnosticCollector {
             eprintln!("{}", diagnostic);
         }
 
-        // Print summary if there are errors or warnings
+        // Print summary if there are errors, warnings, or notes
         let errors = self.error_count();
         let warnings = self.warning_count();
-        if errors > 0 || warnings > 0 {
+        let notes = self.note_count();
+        if errors > 0 || warnings > 0 || notes > 0 {
             let mut parts = Vec::new();
             if errors > 0 {
                 parts.push(format!(
@@ -194,7 +191,14 @@ impl DiagnosticCollector {
                     if warnings == 1 { "" } else { "s" }
                 ));
             }
-            eprintln!("{} generated", parts.join(" and "));
+            if notes > 0 {
+                parts.push(format!(
+                    "{} note{}",
+                    notes,
+                    if notes == 1 { "" } else { "s" }
+                ));
+            }
+            eprintln!("{} generated", parts.join(", "));
         }
     }
 
@@ -207,6 +211,67 @@ impl DiagnosticCollector {
     pub fn merge(&mut self, other: &mut DiagnosticCollector) {
         self.diagnostics.append(&mut other.diagnostics);
     }
+}
+
+/// Report diagnostics to stderr from a slice.
+///
+/// This is a standalone function that can be used when you have
+/// a `Vec<Diagnostic>` or slice without needing a `DiagnosticCollector`.
+pub fn report_diagnostics(diagnostics: &[Diagnostic]) {
+    for diagnostic in diagnostics {
+        eprintln!("{}", diagnostic);
+    }
+
+    // Count by severity
+    let errors = diagnostics
+        .iter()
+        .filter(|d| d.severity == Severity::Error)
+        .count();
+    let warnings = diagnostics
+        .iter()
+        .filter(|d| d.severity == Severity::Warning)
+        .count();
+    let notes = diagnostics
+        .iter()
+        .filter(|d| d.severity == Severity::Note)
+        .count();
+
+    // Print summary if there are any diagnostics
+    if errors > 0 || warnings > 0 || notes > 0 {
+        let mut parts = Vec::new();
+        if errors > 0 {
+            parts.push(format!(
+                "{} error{}",
+                errors,
+                if errors == 1 { "" } else { "s" }
+            ));
+        }
+        if warnings > 0 {
+            parts.push(format!(
+                "{} warning{}",
+                warnings,
+                if warnings == 1 { "" } else { "s" }
+            ));
+        }
+        if notes > 0 {
+            parts.push(format!(
+                "{} note{}",
+                notes,
+                if notes == 1 { "" } else { "s" }
+            ));
+        }
+        eprintln!("{} generated", parts.join(", "));
+    }
+}
+
+/// Check if a slice of diagnostics contains any errors.
+pub fn has_errors(diagnostics: &[Diagnostic]) -> bool {
+    diagnostics.iter().any(|d| d.severity == Severity::Error)
+}
+
+/// Check if a slice of diagnostics contains any warnings.
+pub fn has_warnings(diagnostics: &[Diagnostic]) -> bool {
+    diagnostics.iter().any(|d| d.severity == Severity::Warning)
 }
 
 #[cfg(test)]
@@ -235,6 +300,36 @@ mod tests {
 
         assert_eq!(collector.error_count(), 2);
         assert_eq!(collector.warning_count(), 1);
-        assert!(collector.has_errors());
+
+        // Test standalone has_errors function
+        let diagnostics = collector.take();
+        assert!(has_errors(&diagnostics));
+    }
+
+    #[test]
+    fn test_standalone_functions() {
+        let diagnostics = vec![
+            Diagnostic::error("err1"),
+            Diagnostic::warning("warn1"),
+            Diagnostic::note("note1"),
+        ];
+
+        assert!(has_errors(&diagnostics));
+        assert!(has_warnings(&diagnostics));
+
+        // Test with no errors
+        let warnings_only = vec![Diagnostic::warning("warn1")];
+        assert!(!has_errors(&warnings_only));
+        assert!(has_warnings(&warnings_only));
+
+        // Test with no warnings
+        let errors_only = vec![Diagnostic::error("err1")];
+        assert!(has_errors(&errors_only));
+        assert!(!has_warnings(&errors_only));
+
+        // Test with notes only
+        let notes_only = vec![Diagnostic::note("note1")];
+        assert!(!has_errors(&notes_only));
+        assert!(!has_warnings(&notes_only));
     }
 }

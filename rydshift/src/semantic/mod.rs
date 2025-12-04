@@ -274,6 +274,18 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 .with_scope(scope.kind),
         );
     }
+
+    /// Emit a note diagnostic with current context.
+    /// Notes are used to inform the user about sensible defaults applied by the compiler.
+    pub(super) fn emit_note(&mut self, message: impl Into<String>) {
+        let scope = self.module().scope_tree.get(self.current_scope);
+        self.diagnostics.emit(
+            Diagnostic::note(message)
+                .with_file(self.file_path.clone())
+                .with_module(Some(self.module_path.clone()))
+                .with_scope(scope.kind),
+        );
+    }
 }
 
 // --- Function/Loop context helpers ---
@@ -637,6 +649,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             item => {
                 let description = get_item_description(item);
                 self.emit_warning(format!("unsupported item type: {}", description));
+                self.emit_note("this item will be represented as Unknown and may not compile correctly");
                 ResolvedItem::Unknown { description }
             }
         }
@@ -864,6 +877,8 @@ pub struct AnalyzedProject<'id> {
     /// The project context with module map and global symbols.
     /// All analyzed modules are stored in context.modules.
     pub context: ProjectContext<'id>,
+    /// All diagnostics collected during analysis.
+    pub diagnostics: Vec<Diagnostic>,
 }
 
 /// Analyze an entire project (multiple modules).
@@ -939,13 +954,13 @@ pub fn analyze_project<'id>(
     // Validate imports across all modules
     validate_imports(&project_context, &mut all_diagnostics);
 
-    // Report all diagnostics at the end
-    if all_diagnostics.has_any() {
-        all_diagnostics.report_all();
-    }
+    // Take diagnostics and include them in the result
+    // The caller is responsible for reporting or generating reports
+    let diagnostics = all_diagnostics.take();
 
     AnalyzedProject {
         context: project_context,
+        diagnostics,
     }
 }
 
