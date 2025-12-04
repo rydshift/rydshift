@@ -3,19 +3,18 @@ use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedType};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit,
-    MemberExpr, MemberProp, Number, Str,
+    BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr,
+    MemberProp, Number, Str,
 };
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
-
     /// Compile standard library type constructor
     pub(crate) fn compile_std_type_constructor(
         &self,
         type_name: &str,
         method_name: &str,
         args: &[ResolvedExpression<'id>],
-        resolved_type: &ResolvedType<'id>,
+        #[allow(unused_variables)] resolved_type: &ResolvedType<'id>,
     ) -> Expr {
         match (type_name, method_name) {
             // Vec::new() -> Vec.new<T>()

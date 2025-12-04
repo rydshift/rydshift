@@ -56,7 +56,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Vec".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![GenericParam::Type(elem_type)],
                 })
@@ -149,9 +149,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let mut angle_depth: usize = 0; // Track angle brackets separately
         let mut in_string = false;
         let mut escape_next = false;
-        let mut chars = s.chars().peekable();
+        let chars = s.chars().peekable();
 
-        while let Some(c) = chars.next() {
+        for c in chars {
             if escape_next {
                 current.push(c);
                 escape_next = false;
@@ -188,9 +188,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     current.push(c);
                 }
                 '>' if !in_string => {
-                    if angle_depth > 0 {
-                        angle_depth -= 1;
-                    }
+                    angle_depth = angle_depth.saturating_sub(1);
                     current.push(c);
                 }
                 ',' if depth == 0 && angle_depth == 0 && !in_string => {

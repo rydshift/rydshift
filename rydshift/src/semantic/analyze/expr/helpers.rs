@@ -50,7 +50,7 @@ impl MathConstant {
         }
     }
 
-    pub fn to_js(&self) -> &'static str {
+    pub fn to_js(self) -> &'static str {
         match self {
             Self::Pi => "Math.PI",
             Self::E => "Math.E",
@@ -340,7 +340,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///
     /// For tuple/array expressions, this recursively coerces child elements.
     pub(crate) fn coerce_to_type(
-        &self,
         expr: &mut ResolvedExpression<'id>,
         target: &ResolvedType<'id>,
     ) {
@@ -364,18 +363,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Handle tuple coercion: coerce each element recursively
         if let (ResolvedType::Tuple(src_elems), ResolvedType::Tuple(target_elems)) =
             (&expr.resolved_type, target)
-        {
-            if src_elems.len() == target_elems.len() {
+            && src_elems.len() == target_elems.len() {
                 // Coerce inner elements if this is a TupleLiteral
                 if let ResolvedExpressionKind::TupleLiteral(elements) = &mut expr.kind {
                     for (elem, target_elem_type) in elements.iter_mut().zip(target_elems.iter()) {
-                        self.coerce_to_type(elem, target_elem_type);
+                        Self::coerce_to_type(elem, target_elem_type);
                     }
                 }
                 // Update the expression's type to the target tuple type
                 expr.resolved_type = target.clone();
             }
-        }
     }
 
     /// Determines if a type should be updated based on an expected type.

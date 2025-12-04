@@ -19,7 +19,6 @@ mod expr_unary;
 mod expr_while;
 mod helpers;
 
-use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::{
     EnumVariant, EnumVariantKind, JsGlobalConstant, PrimitiveType, ResolvedExpression,
     ResolvedExpressionKind, ResolvedType, SymbolId, SymbolInfo,
@@ -27,9 +26,9 @@ use crate::semantic::{
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ExprOrSpread,
-    Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, PropOrSpread,
-    Stmt, Str, UnaryExpr, UnaryOp,
+    ArrowExpr, AwaitExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
+    ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr,
+    PropOrSpread, Stmt, Str, UnaryExpr, UnaryOp,
 };
 
 pub(super) use super::JsCodegen;
@@ -226,7 +225,16 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 *inclusive,
                 &expr.resolved_type,
             ),
+            ResolvedExpressionKind::Await(inner) => self.compile_await_expr(inner),
         }
+    }
+
+    /// Compile an await expression: `await <inner>`
+    fn compile_await_expr(&self, inner: &ResolvedExpression<'id>) -> Expr {
+        Expr::Await(AwaitExpr {
+            span: DUMMY_SP,
+            arg: Box::new(self.compile_expr(inner)),
+        })
     }
 
     fn compile_js_global_constant(&self, constant: JsGlobalConstant) -> Expr {
@@ -754,7 +762,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 )
             }
             ResolvedType::Generic(g) if g.base.name == "Vec" => {
-                g.params.first().map_or(false, |p| {
+                g.params.first().is_some_and(|p| {
                     matches!(
                         p,
                         crate::semantic::GenericParam::Type(ResolvedType::Primitive(
@@ -764,12 +772,12 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 })
             }
             _ => {
-                start.map_or(false, |s| {
+                start.is_some_and(|s| {
                     matches!(
                         &s.resolved_type,
                         ResolvedType::Primitive(PrimitiveType::BigInt)
                     )
-                }) || end.map_or(false, |e| {
+                }) || end.is_some_and(|e| {
                     matches!(
                         &e.resolved_type,
                         ResolvedType::Primitive(PrimitiveType::BigInt)

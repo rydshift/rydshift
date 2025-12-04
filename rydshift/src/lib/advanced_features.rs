@@ -254,12 +254,12 @@ pub unsafe fn unsafe_function() -> i32 {
 }
 
 pub fn function_with_unsafe_block() -> i32 {
-    let result = unsafe {
+    
+    unsafe {
         // Unsafe block inside safe function
         let ptr = &42 as *const i32;
         *ptr
-    };
-    result
+    }
 }
 
 // =============================================================================

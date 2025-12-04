@@ -85,7 +85,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         expected_type: Option<&ResolvedType<'id>>,
     ) -> Expr {
         // Check if expected type is a slice type
-        let expects_slice = expected_type.map_or(false, |t| {
+        let expects_slice = expected_type.is_some_and(|t| {
             matches!(t, ResolvedType::Slice(_)) ||
             matches!(t, ResolvedType::Reference(r) if matches!(r.element_type.as_ref(), ResolvedType::Slice(_)))
         });
@@ -158,17 +158,15 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         // If we have array elements and an expected type, wrap appropriately
         if let (Some(elements), Some(expected)) = (array_elements, expected_type) {
             // Check if expected type is Vec<T>
-            if let ResolvedType::Generic(g) = expected {
-                if g.base.name == "Vec" {
+            if let ResolvedType::Generic(g) = expected
+                && g.base.name == "Vec" {
                     return self.compile_array_literal(elements, expected);
                 }
-            }
             // Check if expected type is &[T] (reference to slice)
-            if let ResolvedType::Reference(r) = expected {
-                if let ResolvedType::Slice(elem_type) = r.element_type.as_ref() {
+            if let ResolvedType::Reference(r) = expected
+                && let ResolvedType::Slice(elem_type) = r.element_type.as_ref() {
                     return self.wrap_in_slice_from(elements, elem_type);
                 }
-            }
             // Check if expected type is [T] (slice)
             if let ResolvedType::Slice(elem_type) = expected {
                 return self.wrap_in_slice_from(elements, elem_type);

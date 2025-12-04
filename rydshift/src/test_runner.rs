@@ -38,8 +38,8 @@ fn get_lib_root(manifest_path: &Path) -> Option<PathBuf> {
             in_lib = trimmed == "[lib]";
             continue;
         }
-        if in_lib && trimmed.starts_with("path") {
-            if let Some(eq_pos) = trimmed.find('=') {
+        if in_lib && trimmed.starts_with("path")
+            && let Some(eq_pos) = trimmed.find('=') {
                 let value = trimmed[eq_pos + 1..].trim();
                 let path_str = value
                     .trim_start_matches('"')
@@ -49,7 +49,6 @@ fn get_lib_root(manifest_path: &Path) -> Option<PathBuf> {
                 let lib_path = manifest_dir.join(path_str);
                 return lib_path.parent().map(|p| p.to_path_buf());
             }
-        }
     }
 
     let default_lib = manifest_dir.join("src/lib.rs");
@@ -68,11 +67,10 @@ fn compute_module_path(file_path: &Path, manifest_path: &Path) -> Option<String>
     let relative = file_path.strip_prefix(&lib_root).ok()?;
 
     let file_name = relative.file_name()?.to_str()?;
-    if relative.parent().map_or(true, |p| p.as_os_str().is_empty()) {
-        if file_name == "lib.rs" || file_name == "main.rs" || file_name == "mod.rs" {
+    if relative.parent().is_none_or(|p| p.as_os_str().is_empty())
+        && (file_name == "lib.rs" || file_name == "main.rs" || file_name == "mod.rs") {
             return None;
         }
-    }
 
     let mut parts = Vec::new();
     for component in relative.iter() {
@@ -422,6 +420,7 @@ struct CompilationResult {
     input_path: PathBuf,
     output_path: PathBuf,
     /// Path to the expanded source file (only in debug mode)
+    #[allow(dead_code)]
     expanded_source_path: Option<PathBuf>,
     success: bool,
     error_message: Option<String>,
@@ -433,7 +432,9 @@ struct CompilationResult {
 struct BehavioralTestResult {
     name: String,
     passed: bool,
+    #[allow(dead_code)]
     rust_result: String,
+    #[allow(dead_code)]
     ts_result: String,
     error: Option<String>,
 }
@@ -569,8 +570,8 @@ impl TestRunner {
         }
 
         // If debug mode, get the expanded source
-        if self.config.debug_mode {
-            if let Some(ref expanded_path) = expanded_source_path {
+        if self.config.debug_mode
+            && let Some(ref expanded_path) = expanded_source_path {
                 // Check if expansion is disabled
                 let should_expand = match self.config.expand {
                     Some(false) => false,
@@ -598,7 +599,6 @@ impl TestRunner {
                     fs::copy(input_path, expanded_path)?;
                 }
             }
-        }
 
         // Run the compiler
         let mut cmd = Command::new(&self.config.rydshift_binary);
@@ -832,13 +832,12 @@ impl TestRunner {
                         {
                             p = n;
                         }
-                    } else if part.starts_with("Failed:") {
-                        if let Ok(n) =
+                    } else if part.starts_with("Failed:")
+                        && let Ok(n) =
                             part.trim_start_matches("Failed:").trim().parse::<usize>()
                         {
                             f = n;
                         }
-                    }
                 }
 
                 if t > 0 {
@@ -865,7 +864,6 @@ impl TestRunner {
             if line.starts_with("❌") && !line.contains("Error") {
                 let test_name = line
                     .trim_start_matches("❌")
-                    .trim()
                     .split_whitespace()
                     .next()
                     .unwrap_or("unknown");

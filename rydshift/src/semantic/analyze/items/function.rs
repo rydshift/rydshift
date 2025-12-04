@@ -60,7 +60,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             param_patterns: Vec::new(), // Populated in full analysis
         };
 
-        let id = self.module.symbol_table.add(info);
+        let id = self.module_mut().symbol_table.add(info);
         let _ = self.define_in_scope(name, id);
     }
 
@@ -126,7 +126,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 owner_type: None, // Standalone function, not in an impl block
                 param_patterns: Vec::new(), // Will be populated after analyzing in function scope
             };
-            let id = self.module.symbol_table.add(info);
+            let id = self.module_mut().symbol_table.add(info);
             let _ = self.define_in_scope(name.clone(), id);
             id
         };
@@ -160,7 +160,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         name: "self".to_string(),
                         ty: ResolvedType::Unknown,
                     };
-                    let param_id = self.module.symbol_table.add(info);
+                    let param_id = self.module_mut().symbol_table.add(info);
                     let _ = self.define_in_scope("self".to_string(), param_id);
                     param_patterns.push(None);
                     type_idx += 1;
@@ -172,7 +172,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         if let Some(SymbolInfo::Function {
             param_patterns: existing_patterns,
             ..
-        }) = self.module.symbol_table.get_mut(id)
+        }) = self.module_mut().symbol_table.get_mut(id)
         {
             *existing_patterns = param_patterns;
         }

@@ -4,7 +4,7 @@ use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{GenericParam, GenericType, ResolvedExpression, ResolvedType};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    ArrayLit, BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit,
+    BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit,
     MemberExpr, MemberProp, Number, Str, TsTypeParamInstantiation,
 };
 

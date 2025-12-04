@@ -36,7 +36,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let has_self_type = type_name.is_some();
         if let Some(ref ty_name) = type_name {
             // Create a temporary frame to hold the self type context
-            let mut frame = crate::semantic::FnFrame::new(ResolvedType::Unit, false, false);
+            let mut frame = crate::semantic::FnContext::new(ResolvedType::Unit, false, false);
             frame.self_type_name = Some(ty_name.clone());
             self.fn_stack.push(frame);
         }
@@ -130,7 +130,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             param_patterns,
         };
 
-        let id = self.module.symbol_table.add(info);
+        let id = self.module_mut().symbol_table.add(info);
 
         // Register with just the method name
         let _ = self.define_in_scope(name.clone(), id);
@@ -157,7 +157,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         name: "self".to_string(),
                         ty: self_ty.clone(),
                     };
-                    let param_id = self.module.symbol_table.add(info);
+                    let param_id = self.module_mut().symbol_table.add(info);
                     let _ = self.define_in_scope("self".to_string(), param_id);
                 }
             }

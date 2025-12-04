@@ -3,6 +3,7 @@
 // Include all the expression-specific analyzer modules
 mod expr_array;
 mod expr_assign;
+mod expr_await;
 mod expr_binary;
 mod expr_block;
 mod expr_break;
@@ -86,6 +87,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::Expr::Let(e) => self.analyze_expr_let(e),
             syn::Expr::Macro(e) => self.analyze_expr_macro(e),
             syn::Expr::Try(e) => self.analyze_expr_try(e),
+            syn::Expr::Await(e) => self.analyze_expr_await(e),
             _ => (
                 ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
                 ResolvedType::Unit,

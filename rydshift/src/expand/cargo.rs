@@ -38,19 +38,20 @@ pub fn get_lib_root(manifest_path: &Path) -> Option<PathBuf> {
             continue;
         }
 
-        if in_lib && trimmed.starts_with("path") {
-            if let Some(eq_pos) = trimmed.find('=') {
-                let value = trimmed[eq_pos + 1..].trim();
-                let path_str = value
-                    .trim_start_matches('"')
-                    .trim_start_matches('\'')
-                    .trim_end_matches('"')
-                    .trim_end_matches('\'');
+        if in_lib
+            && trimmed.starts_with("path")
+            && let Some(eq_pos) = trimmed.find('=')
+        {
+            let value = trimmed[eq_pos + 1..].trim();
+            let path_str = value
+                .trim_start_matches('"')
+                .trim_start_matches('\'')
+                .trim_end_matches('"')
+                .trim_end_matches('\'');
 
-                let lib_path = manifest_dir.join(path_str);
-                // Return the parent directory of the lib root file
-                return lib_path.parent().map(|p| p.to_path_buf());
-            }
+            let lib_path = manifest_dir.join(path_str);
+            // Return the parent directory of the lib root file
+            return lib_path.parent().map(|p| p.to_path_buf());
         }
     }
 
@@ -89,10 +90,10 @@ pub fn compute_module_path(file_path: &Path, manifest_path: &Path) -> Option<Str
 
     // Check for root files (lib.rs, main.rs, mod.rs) - expand entire crate
     let file_name = relative.file_name()?.to_str()?;
-    if relative.parent().map_or(true, |p| p.as_os_str().is_empty()) {
-        if file_name == "lib.rs" || file_name == "main.rs" || file_name == "mod.rs" {
-            return None; // Expand entire crate
-        }
+    if relative.parent().is_none_or(|p| p.as_os_str().is_empty())
+        && (file_name == "lib.rs" || file_name == "main.rs" || file_name == "mod.rs")
+    {
+        return None; // Expand entire crate
     }
 
     // Build module path from components
@@ -157,13 +158,12 @@ pub fn get_crate_name(manifest_path: &Path) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use std::path::PathBuf;
 
     #[test]
     fn test_module_path_lib_rs() {
-        let manifest = PathBuf::from("/project/Cargo.toml");
-        let file = PathBuf::from("/project/src/lib.rs");
+        let _manifest = PathBuf::from("/project/Cargo.toml");
+        let _file = PathBuf::from("/project/src/lib.rs");
         // Would need canonicalize to work, so this is more of a doc example
         // assert_eq!(compute_module_path(&file, &manifest), None);
     }

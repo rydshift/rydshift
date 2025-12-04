@@ -3,7 +3,7 @@ use crate::semantic::{ResolvedItem, SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    BlockStmt, Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsModuleBlock, TsModuleDecl,
+    Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsModuleBlock, TsModuleDecl,
     TsModuleName, TsNamespaceBody,
 };
 

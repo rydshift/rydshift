@@ -81,13 +81,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         })
         | Some(SymbolInfo::Enum {
             inherent_methods, ..
-        }) = self.module.symbol_table.get(type_symbol_id)
+        }) = self.module().symbol_table.get(type_symbol_id)
         {
             // Find the method by name in the list of inherent methods.
             if let Some(method_id) = inherent_methods.get(method_name) {
                 // If found, get the method's own symbol info to find its signature.
                 if let Some(SymbolInfo::Function { signature, .. }) =
-                    self.module.symbol_table.get(*method_id)
+                    self.module().symbol_table.get(*method_id)
                 {
                     return Some((
                         signature.param_types.clone(),
@@ -117,13 +117,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         })
         | Some(SymbolInfo::Enum {
             implemented_traits, ..
-        }) = self.module.symbol_table.get(type_symbol_id)
+        }) = self.module().symbol_table.get(type_symbol_id)
         {
             // Iterate over all traits this type implements.
             for &trait_id_key in implemented_traits.keys() {
                 // Look up the trait's definition.
                 if let Some(SymbolInfo::Trait { method_signatures, .. }) =
-                    self.module.symbol_table.get(trait_id_key)
+                    self.module().symbol_table.get(trait_id_key)
                 {
                     // Check if this trait contains the method we're looking for.
                     if let Some(signature) = method_signatures.get(method_name) {

@@ -16,7 +16,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             ty: ty.clone(),
             is_mutable,
         };
-        let id = self.module.symbol_table.add(info);
+        let id = self.module_mut().symbol_table.add(info);
 
         // Define in current scope so it can be referenced
         let _ = self.define_in_scope(name, id);

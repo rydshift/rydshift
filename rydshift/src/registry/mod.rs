@@ -4,8 +4,6 @@
 //! rustdoc JSON output. It serves as a fallback lookup mechanism for the
 //! semantic analyzer when types are not found in the local symbol table.
 
-#![allow(dead_code)]
-
 mod convert;
 mod parser;
 mod query;
@@ -18,7 +16,7 @@ pub use stdlib::StdlibRegistry;
 pub use types::*;
 
 /// The main type registry - stores type information from rustdoc JSON
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct TypeRegistry {
     /// All registered items by their rustdoc ID
     pub(crate) items: HashMap<ItemId, RegistryItem>,

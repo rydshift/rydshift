@@ -200,11 +200,10 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         }
 
         // Check if initializer is a Try (?) expression - needs special handling
-        if let Some(init_expr) = initializer {
-            if let ResolvedExpressionKind::Try(inner) = &init_expr.kind {
+        if let Some(init_expr) = initializer
+            && let ResolvedExpressionKind::Try(inner) = &init_expr.kind {
                 return self.compile_let_with_try(pattern, inner);
             }
-        }
 
         let pat = self.compile_pattern(pattern);
 
@@ -234,8 +233,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             } = &e.kind
             {
                 // Handle .collect() on range expressions - pass the declared type for BigInt handling
-                if method_name == "collect" {
-                    if let ResolvedExpressionKind::Range {
+                if method_name == "collect"
+                    && let ResolvedExpressionKind::Range {
                         start,
                         end,
                         inclusive,
@@ -249,7 +248,6 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             &declared_type,
                         ));
                     }
-                }
                 Box::new(self.compile_expr(e))
             } else {
                 Box::new(self.compile_expr(e))
@@ -259,7 +257,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         // Use `const` for immutable bindings, `let` for mutable
         // Rust: `let x` -> TS: `const x`
         // Rust: `let mut x` -> TS: `let x`
-        let kind = if self.is_pattern_mutable(pattern) {
+        let kind = if Self::is_pattern_mutable(pattern) {
             VarDeclKind::Let
         } else {
             VarDeclKind::Const
@@ -282,11 +280,10 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Get the variable's type from the symbol table based on the pattern.
     /// This is used to get the inferred type for collection constructors.
     fn get_variable_type_from_pattern(&self, pattern: &ResolvedPattern<'id>) -> ResolvedType<'id> {
-        if let ResolvedPattern::Identifier { id, .. } = pattern {
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id) {
+        if let ResolvedPattern::Identifier { id, .. } = pattern
+            && let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id) {
                 return ty.clone();
             }
-        }
         ResolvedType::Unknown
     }
 
@@ -311,11 +308,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             args,
             ..
         } = &inner_expr.kind
-        {
-            if method_name == "map_err" && args.len() == 1 {
+            && method_name == "map_err" && args.len() == 1 {
                 return self.compile_try_with_map_err(pattern, receiver, &args[0]);
             }
-        }
 
         // Default: simple try pattern without map_err
         self.compile_simple_try(pattern, inner_expr)
@@ -344,11 +339,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             method_name,
             ..
         } = &base_expr.kind
-        {
-            if method_name == "parse" {
+            && method_name == "parse" {
                 return self.compile_parse_with_error(pattern, receiver, mapped_error);
             }
-        }
 
         // Default: compile as Result check with mapped error
         self.compile_result_try_with_mapped_error(pattern, base_expr, mapped_error)
@@ -364,7 +357,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     ) -> Vec<Stmt> {
         let compiled_string = self.compile_expr(string_expr);
         let pat = self.compile_pattern(pattern);
-        let kind = if self.is_pattern_mutable(pattern) {
+        let kind = if Self::is_pattern_mutable(pattern) {
             VarDeclKind::Let
         } else {
             VarDeclKind::Const
@@ -481,7 +474,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
         // const x = __res.value;
         let pat = self.compile_pattern(pattern);
-        let kind = if self.is_pattern_mutable(pattern) {
+        let kind = if Self::is_pattern_mutable(pattern) {
             VarDeclKind::Let
         } else {
             VarDeclKind::Const
@@ -555,7 +548,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
         // const x = __try.value;
         let pat = self.compile_pattern(pattern);
-        let kind = if self.is_pattern_mutable(pattern) {
+        let kind = if Self::is_pattern_mutable(pattern) {
             VarDeclKind::Let
         } else {
             VarDeclKind::Const
@@ -646,20 +639,20 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     }
 
     /// Check if a pattern contains any mutable bindings
-    fn is_pattern_mutable(&self, pattern: &crate::semantic::ResolvedPattern<'id>) -> bool {
+    pub(crate) fn is_pattern_mutable(pattern: &crate::semantic::ResolvedPattern<'id>) -> bool {
         match pattern {
             crate::semantic::ResolvedPattern::Identifier { is_mut, .. } => *is_mut,
             crate::semantic::ResolvedPattern::Tuple(patterns) => {
-                patterns.iter().any(|p| self.is_pattern_mutable(p))
+                patterns.iter().any(Self::is_pattern_mutable)
             }
             crate::semantic::ResolvedPattern::Struct { fields, .. } => {
-                fields.iter().any(|(_, p)| self.is_pattern_mutable(p))
+                fields.iter().any(|(_, p)| Self::is_pattern_mutable(p))
             }
             crate::semantic::ResolvedPattern::Or(patterns) => {
-                patterns.iter().any(|p| self.is_pattern_mutable(p))
+                patterns.iter().any(Self::is_pattern_mutable)
             }
             crate::semantic::ResolvedPattern::At { subpattern, .. } => {
-                self.is_pattern_mutable(subpattern)
+                Self::is_pattern_mutable(subpattern)
             }
             _ => false,
         }

@@ -12,14 +12,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Analyzes a field access expression (e.g., `user.name` or `point.0`).
     ///
     /// This function handles the following logic:
-    /// 1.  Recursively analyzes the base expression (the object being accessed).
-    /// 2.  Resolves the type of the base expression.
-    /// 3.  Handles two kinds of field access:
-    ///     a. **Named Field**: For structs with named fields (`user.name`), it looks up
-    ///        the field in the struct's definition in the symbol table to find its type.
-    ///     b. **Tuple Index**: For tuple structs or tuples (`point.0`), it accesses the
-    ///        element by its index to find its type.
-    /// 4.  Constructs the `ResolvedExpressionKind::FieldAccess` IR node.
+    /// 1. Recursively analyzes the base expression (the object being accessed).
+    /// 2. Resolves the type of the base expression.
+    /// 3. Handles two kinds of field access:
+    ///    - **Named Field**: For structs with named fields (`user.name`), it looks up
+    ///      the field in the struct's definition in the symbol table to find its type.
+    ///    - **Tuple Index**: For tuple structs or tuples (`point.0`), it accesses the
+    ///      element by its index to find its type.
+    /// 4. Constructs the `ResolvedExpressionKind::FieldAccess` IR node.
     pub(super) fn analyze_expr_field(
         &mut self,
         expr: &syn::ExprField,
@@ -45,7 +45,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
                 // Look up the struct's definition to find the field's type.
                 let field_type = self
-                    .module
+                    .module()
                     .symbol_table
                     .get(named_type.id)
                     .and_then(|info| match info {

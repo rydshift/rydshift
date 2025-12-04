@@ -6,8 +6,6 @@
 //! Note: Many fields may be unused currently but are part of the complete
 //! type representation for future use.
 
-#![allow(dead_code)]
-
 use std::collections::HashMap;
 
 /// Unique identifier for items (matches rustdoc format)
@@ -169,7 +167,10 @@ pub enum TypeRef {
     Primitive(PrimitiveTypeRef),
 
     /// Named type with optional generic args
-    Named { path: Vec<String>, args: Vec<TypeRef> },
+    Named {
+        path: Vec<String>,
+        args: Vec<TypeRef>,
+    },
 
     /// Generic parameter (e.g., T)
     Generic(String),

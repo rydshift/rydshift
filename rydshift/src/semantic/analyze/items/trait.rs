@@ -32,25 +32,17 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
                 for input in &fn_item.sig.inputs {
                     match input {
-                        syn::FnArg::Receiver(receiver) => {
+                        syn::FnArg::Receiver(_receiver) => {
                             // self, &self, &mut self -> skip for interface
                             // But we might want to include it differently
                             param_names.push("self".to_string());
                             // For TypeScript interface, self becomes the object itself
                             // We'll mark this as a special "Self" type
-                            if receiver.reference.is_some() {
-                                param_types.push(ResolvedType::Named(crate::semantic::NamedType {
-                                    name: "Self".to_string(),
-                                    id: crate::semantic::SymbolId(usize::MAX),
-                                    token: self.module.id,
-                                }));
-                            } else {
-                                param_types.push(ResolvedType::Named(crate::semantic::NamedType {
-                                    name: "Self".to_string(),
-                                    id: crate::semantic::SymbolId(usize::MAX),
-                                    token: self.module.id,
-                                }));
-                            }
+                            param_types.push(ResolvedType::Named(crate::semantic::NamedType {
+                                name: "Self".to_string(),
+                                id: crate::semantic::SymbolId(usize::MAX),
+                                token: self.module().id,
+                            }));
                         }
                         syn::FnArg::Typed(pat_type) => {
                             // Extract parameter name
@@ -86,7 +78,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             associated_types,
             method_signatures,
         };
-        let id = self.module.symbol_table.add(info);
+        let id = self.module_mut().symbol_table.add(info);
         let _ = self.define_in_scope(name, id);
 
         // Leave generic scope

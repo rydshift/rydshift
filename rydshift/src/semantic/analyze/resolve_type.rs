@@ -74,26 +74,25 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 "Self" => {
                     if let Some(self_type_name) = self.current_self_type_name().map(|s| s.to_string()) {
                         // Try to resolve the Self type to the actual named type
-                        if let Some(id) = self.resolve_in_scope(&self_type_name) {
-                            if let Some(info) = self.module.symbol_table.get(id) {
+                        if let Some(id) = self.resolve_in_scope(&self_type_name)
+                            && let Some(info) = self.module().symbol_table.get(id) {
                                 match info {
                                     SymbolInfo::Struct { name, .. }
                                     | SymbolInfo::Enum { name, .. } => {
                                         return ResolvedType::Named(NamedType {
                                             name: name.clone(),
                                             id,
-                                            token: self.module.id,
+                                            token: self.module().id,
                                         });
                                     }
                                     _ => {}
                                 }
                             }
-                        }
                         // Fall back to creating a named type with the self type name
                         return ResolvedType::Named(NamedType {
                             name: self_type_name.clone(),
                             id: crate::semantic::SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
+                            token: self.module().id,
                         });
                     }
                     return ResolvedType::Unknown;
@@ -110,31 +109,27 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             let second_name = second_segment.ident.to_string();
 
             // Check if the first segment is a generic parameter
-            if let Some(id) = self.resolve_in_scope(&first_name) {
-                if let Some(SymbolInfo::GenericParam { bounds, .. }) =
-                    self.module.symbol_table.get(id)
+            if let Some(id) = self.resolve_in_scope(&first_name)
+                && let Some(SymbolInfo::GenericParam { bounds, .. }) =
+                    self.module().symbol_table.get(id)
                 {
                     // Check if any bound has the associated type we're looking for
                     for bound in bounds {
                         if let ResolvedType::Named(named) = bound {
                             // Look up the trait to see if it has this associated type
-                            if let Some(trait_id) = self.resolve_in_scope(&named.name) {
-                                if let Some(SymbolInfo::Trait {
+                            if let Some(trait_id) = self.resolve_in_scope(&named.name)
+                                && let Some(SymbolInfo::Trait {
                                     associated_types, ..
-                                }) = self.module.symbol_table.get(trait_id)
-                                {
-                                    if associated_types.contains(&second_name) {
+                                }) = self.module().symbol_table.get(trait_id)
+                                    && associated_types.contains(&second_name) {
                                         return ResolvedType::QualifiedAssociatedType {
                                             generic_name: first_name,
                                             assoc_type_name: second_name,
                                         };
                                     }
-                                }
-                            }
                         }
                     }
                 }
-            }
         }
 
         // Get the last segment (the actual type name)
@@ -172,7 +167,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Resolve against symbol table
         if let Some(id) = self.resolve_in_scope(&name)
-            && let Some(info) = self.module.symbol_table.get(id)
+            && let Some(info) = self.module().symbol_table.get(id)
         {
             match info {
                 SymbolInfo::Struct { name: struct_name, .. }
@@ -183,7 +178,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     let named_type = NamedType {
                         name: struct_name.clone(),
                         id,
-                        token: self.module.id,
+                        token: self.module().id,
                     };
 
                     // If there are generic arguments, wrap in a GenericType
@@ -207,7 +202,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     return ResolvedType::Named(NamedType {
                         name: param_name.clone(),
                         id,
-                        token: self.module.id,
+                        token: self.module().id,
                     });
                 }
                 _ => return ResolvedType::Unknown,
@@ -215,7 +210,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Query registry for external types (before falling back to placeholder)
-        if self.registry.is_some() {
+        if self.project.registry.is_some() {
             // Build full path for lookup
             let full_path = type_path
                 .path
@@ -244,7 +239,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         ResolvedType::Named(NamedType {
             name: name.clone(),
             id: SymbolId::stdlib_placeholder(),
-            token: self.module.id,
+            token: self.module().id,
         })
     }
 
@@ -293,7 +288,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let base = NamedType {
             name: name.to_string(),
             id: SymbolId::stdlib_placeholder(),
-            token: self.module.id,
+            token: self.module().id,
         };
 
         ResolvedType::Generic(GenericType {
@@ -308,15 +303,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         path: &str,
         generic_args: Vec<GenericParam<'id>>,
     ) -> Option<ResolvedType<'id>> {
-        let registry = self.registry?;
+        // Clone the item to release the borrow on self.project.registry
+        let item = {
+            let registry = self.project.registry.as_ref()?;
+            // Try full path lookup first, then simple name lookup
+            registry.get_by_path(path).or_else(|| {
+                registry.get_by_name(path).into_iter().next()
+            })?.clone()
+        };
 
-        // Try full path lookup first
-        let item = registry.get_by_path(path).or_else(|| {
-            // Try simple name lookup
-            registry.get_by_name(path).into_iter().next()
-        })?;
-
-        Some(self.convert_registry_item_to_type(item, generic_args))
+        Some(self.convert_registry_item_to_type(&item, generic_args))
     }
 
     /// Convert a registry item to ResolvedType
@@ -330,7 +326,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name: s.name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module.id,
+                    token: self.module().id,
                 };
 
                 if generic_args.is_empty() {
@@ -346,7 +342,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name: e.name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module.id,
+                    token: self.module().id,
                 };
 
                 if generic_args.is_empty() {
@@ -362,7 +358,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name: t.name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module.id,
+                    token: self.module().id,
                 };
 
                 if generic_args.is_empty() {
@@ -416,7 +412,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name,
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module.id,
+                    token: self.module().id,
                 };
 
                 if args.is_empty() {
@@ -437,7 +433,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedType::Named(NamedType {
                     name: name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module.id,
+                    token: self.module().id,
                 })
             }
             RegistryTypeRef::Tuple(types) => {
@@ -483,7 +479,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         match name {
             ResolvedName::Symbol(sym) => {
-                if let Some(info) = self.module.symbol_table.get(sym) {
+                if let Some(info) = self.module().symbol_table.get(sym) {
                     match info {
                         SymbolInfo::Struct { name: struct_name, .. }
                         | SymbolInfo::Enum { name: struct_name, .. }
@@ -491,7 +487,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             let named_type = NamedType {
                                 name: struct_name.clone(),
                                 id: sym,
-                                token: self.module.id,
+                                token: self.module().id,
                             };
 
                             if generic_args.is_empty() {
@@ -508,7 +504,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             ResolvedType::Named(NamedType {
                                 name: param_name.clone(),
                                 id: sym,
-                                token: self.module.id,
+                                token: self.module().id,
                             })
                         }
                         _ => ResolvedType::Unknown,
@@ -519,14 +515,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
             ResolvedName::Type(ty) => {
                 // If we have generic args and the type is Named, wrap in Generic
-                if !generic_args.is_empty() {
-                    if let ResolvedType::Named(named) = ty {
+                if !generic_args.is_empty()
+                    && let ResolvedType::Named(named) = ty {
                         return ResolvedType::Generic(GenericType {
                             base: Box::new(named),
                             params: generic_args,
                         });
                     }
-                }
                 ty
             }
             ResolvedName::Module(_) => {

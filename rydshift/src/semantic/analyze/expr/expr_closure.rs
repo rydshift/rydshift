@@ -46,7 +46,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // 1. Create a new scope for the closure's parameters and body.
         self.enter_scope(crate::semantic::ScopeKind::Closure);
 
-        // 2. Analyze the parameters with expected types
+        // 2. Push a FnContext for the closure so return type validation works
+        let closure_return_type = expected_return_type.cloned().unwrap_or(ResolvedType::Unknown);
+        let is_async = expr.asyncness.is_some();
+        self.enter_function(closure_return_type, is_async, false);
+
+        // 3. Analyze the parameters with expected types
         let params: Vec<_> = expr
             .inputs
             .iter()
@@ -66,10 +71,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             .map(|p| self.get_pattern_type(p)) // A helper to extract type from pattern
             .collect();
 
-        // 3. Analyze the closure's body.
+        // 4. Analyze the closure's body.
         let body = self.analyze_expr(&expr.body);
 
-        // 4. Determine the return type.
+        // 5. Determine the return type.
         let return_type = match &expr.output {
             syn::ReturnType::Default => {
                 // Use expected return type if available and body type is Unknown
@@ -82,10 +87,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::ReturnType::Type(_, ty) => self.resolve_type(ty),  // Explicit return type
         };
 
+        // Pop the closure's FnContext
+        self.leave_function();
+
         // Restore the parent scope.
         self.leave_scope();
 
-        // 5. The resolved type of the expression is a function pointer type.
+        // 6. The resolved type of the expression is a function pointer type.
         // Generate parameter names from patterns
         let param_names: Vec<String> = params
             .iter()
@@ -125,7 +133,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         match pattern {
             ResolvedPattern::Identifier { id, .. } => {
                 if let Some(crate::semantic::SymbolInfo::Variable { ty, .. }) =
-                    self.module.symbol_table.get(*id)
+                    self.module().symbol_table.get(*id)
                 {
                     ty.clone()
                 } else {
@@ -141,13 +149,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
             ResolvedPattern::Struct { struct_id, .. } => {
                 if let Some(crate::semantic::SymbolInfo::Struct { name, .. }) =
-                    self.module.symbol_table.get(*struct_id)
+                    self.module().symbol_table.get(*struct_id)
                 {
                     // A full implementation would reconstruct the generic type here.
                     ResolvedType::Named(crate::semantic::NamedType {
                         name: name.clone(),
                         id: *struct_id,
-                        token: self.module.id,
+                        token: self.module().id,
                     })
                 } else {
                     ResolvedType::Unknown
@@ -158,7 +166,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedType::Named(crate::semantic::NamedType {
                     name: struct_name.clone(),
                     id: crate::semantic::SymbolId(0), // placeholder
-                    token: self.module.id,
+                    token: self.module().id,
                 })
             }
             ResolvedPattern::Literal(lit) => match lit {
@@ -197,7 +205,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedType::Named(crate::semantic::NamedType {
                     name: enum_name.clone(),
                     id: crate::semantic::SymbolId(0), // placeholder
-                    token: self.module.id,
+                    token: self.module().id,
                 })
             }
         }

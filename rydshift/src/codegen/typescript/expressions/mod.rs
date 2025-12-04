@@ -27,9 +27,9 @@ use crate::semantic::{
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ExprOrSpread,
-    Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr, PropOrSpread,
-    Stmt, Str, TsConstAssertion, TsTypeParamInstantiation, UnaryExpr, UnaryOp,
+    ArrowExpr, AwaitExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
+    ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr,
+    PropOrSpread, Stmt, Str, TsConstAssertion, TsTypeParamInstantiation, UnaryExpr, UnaryOp,
 };
 
 pub(super) use super::TsCodegen;
@@ -226,6 +226,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 *inclusive,
                 &expr.resolved_type,
             ),
+            ResolvedExpressionKind::Await(inner) => self.compile_await_expr(inner),
         }
     }
 
@@ -250,6 +251,14 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             JsGlobalConstant::MathLn2 => self.math_property("LN2"),
             JsGlobalConstant::MathLn10 => self.math_property("LN10"),
         }
+    }
+
+    /// Compile an await expression: `await <inner>`
+    fn compile_await_expr(&self, inner: &ResolvedExpression<'id>) -> Expr {
+        Expr::Await(AwaitExpr {
+            span: DUMMY_SP,
+            arg: Box::new(self.compile_expr(inner)),
+        })
     }
 
     fn math_property(&self, prop: &str) -> Expr {
@@ -648,11 +657,10 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     fn is_bigint_expr(&self, expr: &Expr) -> bool {
         match expr {
             Expr::Call(call) => {
-                if let Callee::Expr(callee_expr) = &call.callee {
-                    if let Expr::Ident(ident) = callee_expr.as_ref() {
+                if let Callee::Expr(callee_expr) = &call.callee
+                    && let Expr::Ident(ident) = callee_expr.as_ref() {
                         return ident.sym.as_ref() == "BigInt";
                     }
-                }
                 false
             }
             Expr::Lit(Lit::BigInt(_)) => true,
@@ -670,9 +678,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     ) -> Expr {
         // Check if this is a simple enum (all unit variants)
         // If so, unit variants should be string literals, not objects
-        if matches!(variant_kind, EnumVariantKind::Unit) {
-            if let Some(symbol) = self.module.symbol_table.get(enum_id) {
-                if let SymbolInfo::Enum { variants, .. } = symbol {
+        if matches!(variant_kind, EnumVariantKind::Unit)
+            && let Some(symbol) = self.module.symbol_table.get(enum_id)
+                && let SymbolInfo::Enum { variants, .. } = symbol {
                     let is_simple_enum = variants.values().all(|v| matches!(v, EnumVariant::Unit));
                     if is_simple_enum {
                         // Return just the string literal for simple enums
@@ -683,8 +691,6 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         }));
                     }
                 }
-            }
-        }
 
         let mut props: Vec<PropOrSpread> = vec![
             // Add the discriminant tag
@@ -772,7 +778,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 )
             }
             ResolvedType::Generic(g) if g.base.name == "Vec" => {
-                g.params.first().map_or(false, |p| {
+                g.params.first().is_some_and(|p| {
                     matches!(
                         p,
                         crate::semantic::GenericParam::Type(ResolvedType::Primitive(
@@ -782,12 +788,12 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 })
             }
             _ => {
-                start.map_or(false, |s| {
+                start.is_some_and(|s| {
                     matches!(
                         &s.resolved_type,
                         ResolvedType::Primitive(PrimitiveType::BigInt)
                     )
-                }) || end.map_or(false, |e| {
+                }) || end.is_some_and(|e| {
                     matches!(
                         &e.resolved_type,
                         ResolvedType::Primitive(PrimitiveType::BigInt)

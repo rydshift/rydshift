@@ -6,8 +6,6 @@
 //! Note: Many fields are parsed but not directly read. They are used by serde
 //! for deserialization and may be needed for future features.
 
-#![allow(dead_code)]
-
 use serde::Deserialize;
 use std::collections::HashMap;
 use std::path::Path;
@@ -356,7 +354,7 @@ pub enum RawGenericParamKind {
 #[serde(tag = "kind")]
 pub enum RawWherePredicate {
     #[serde(rename = "bound_predicate")]
-    BoundPredicate {
+    Bound {
         #[serde(rename = "type")]
         type_: RawType,
         bounds: Vec<RawGenericBound>,
@@ -364,12 +362,12 @@ pub enum RawWherePredicate {
         generic_params: Vec<RawGenericParam>,
     },
     #[serde(rename = "lifetime_predicate")]
-    LifetimePredicate {
+    Lifetime {
         lifetime: String,
         outlives: Vec<String>,
     },
     #[serde(rename = "eq_predicate")]
-    EqPredicate { lhs: RawType, rhs: RawType },
+    Eq { lhs: RawType, rhs: RawType },
 }
 
 #[derive(Debug, Deserialize)]
@@ -448,13 +446,21 @@ pub enum RawType {
     #[serde(rename = "slice")]
     Slice(Box<RawType>),
     #[serde(rename = "array")]
-    Array { #[serde(rename = "type")] type_: Box<RawType>, len: String },
+    Array {
+        #[serde(rename = "type")]
+        type_: Box<RawType>,
+        len: String,
+    },
     #[serde(rename = "impl_trait")]
     ImplTrait(Vec<RawGenericBound>),
     #[serde(rename = "infer")]
     Infer,
     #[serde(rename = "raw_pointer")]
-    RawPointer { is_mutable: bool, #[serde(rename = "type")] type_: Box<RawType> },
+    RawPointer {
+        is_mutable: bool,
+        #[serde(rename = "type")]
+        type_: Box<RawType>,
+    },
     #[serde(rename = "borrowed_ref")]
     BorrowedRef {
         lifetime: Option<String>,
@@ -471,7 +477,11 @@ pub enum RawType {
         trait_: Option<Box<RawPath>>,
     },
     #[serde(rename = "pat")]
-    Pat { #[serde(rename = "type")] type_: Box<RawType>, __pat_unstable_do_not_use: String },
+    Pat {
+        #[serde(rename = "type")]
+        type_: Box<RawType>,
+        __pat_unstable_do_not_use: String,
+    },
 }
 
 #[derive(Debug, Deserialize)]

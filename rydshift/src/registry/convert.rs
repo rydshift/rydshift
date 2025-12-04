@@ -1,7 +1,5 @@
 //! Conversion from raw rustdoc JSON types to registry types.
 
-#![allow(dead_code)]
-
 use super::parser::*;
 use super::types::*;
 use super::{RegistryError, TypeRegistry};
@@ -46,12 +44,12 @@ impl TypeRegistry {
         }
 
         // Register crate root
-        if let Some(root_item) = json.index.get(&json.root) {
-            if let Some(name) = &root_item.name {
-                registry
-                    .crates
-                    .insert(name.clone(), ItemId(json.root.clone()));
-            }
+        if let Some(root_item) = json.index.get(&json.root)
+            && let Some(name) = &root_item.name
+        {
+            registry
+                .crates
+                .insert(name.clone(), ItemId(json.root.clone()));
         }
 
         // Second pass: build trait implementation index
@@ -62,7 +60,7 @@ impl TypeRegistry {
 
     /// Build the trait implementation index
     fn build_impl_index(&mut self, json: &RustdocJson) {
-        for (_id, raw_item) in &json.index {
+        for raw_item in json.index.values() {
             if let RawItemKind::Impl(impl_raw) = &raw_item.inner {
                 // Only index trait impls (not inherent impls)
                 if let Some(trait_path) = &impl_raw.trait_ {
@@ -104,12 +102,7 @@ fn convert_item(raw: &RawItem, path: &[String], json: &RustdocJson) -> Option<Re
     }
 }
 
-fn convert_struct(
-    raw: &RawItem,
-    s: &RawStruct,
-    path: &[String],
-    json: &RustdocJson,
-) -> StructDef {
+fn convert_struct(raw: &RawItem, s: &RawStruct, path: &[String], json: &RustdocJson) -> StructDef {
     let (kind, fields) = match &s.kind {
         RawStructKind::Unit => (StructKind::Unit, vec![]),
         RawStructKind::Tuple { fields } => {
@@ -331,8 +324,12 @@ fn detect_self_param(inputs: &[(String, RawType)]) -> (bool, SelfKind) {
     for (name, ty) in inputs {
         if name == "self" {
             return match ty {
-                RawType::BorrowedRef { is_mutable: false, .. } => (true, SelfKind::Ref),
-                RawType::BorrowedRef { is_mutable: true, .. } => (true, SelfKind::RefMut),
+                RawType::BorrowedRef {
+                    is_mutable: false, ..
+                } => (true, SelfKind::Ref),
+                RawType::BorrowedRef {
+                    is_mutable: true, ..
+                } => (true, SelfKind::RefMut),
                 RawType::Generic(s) if s == "Self" => (true, SelfKind::Value),
                 _ => (true, SelfKind::Value),
             };
@@ -362,9 +359,9 @@ fn convert_impl(i: &RawImpl, json: &RustdocJson) -> ImplDef {
         .filter_map(|item_id| {
             json.index.get(item_id).and_then(|item| {
                 if let RawItemKind::AssocType(at) = &item.inner {
-                    at.type_.as_ref().map(|ty| {
-                        (item.name.clone().unwrap_or_default(), convert_type(ty))
-                    })
+                    at.type_
+                        .as_ref()
+                        .map(|ty| (item.name.clone().unwrap_or_default(), convert_type(ty)))
                 } else {
                     None
                 }
@@ -440,7 +437,7 @@ fn convert_generic_param(p: &RawGenericParam) -> GenericParamDef {
 
 fn convert_where_predicate(p: &RawWherePredicate) -> Option<WherePredicate> {
     match p {
-        RawWherePredicate::BoundPredicate { type_, bounds, .. } => Some(WherePredicate {
+        RawWherePredicate::Bound { type_, bounds, .. } => Some(WherePredicate {
             ty: convert_type(type_),
             bounds: bounds.iter().filter_map(convert_bound_to_type).collect(),
         }),
@@ -496,7 +493,12 @@ pub fn convert_type(raw: &RawType) -> TypeRef {
             inner: Box::new(convert_type(type_)),
         },
         RawType::FunctionPointer(fp) => TypeRef::FnPointer {
-            inputs: fp.sig.inputs.iter().map(|(_, ty)| convert_type(ty)).collect(),
+            inputs: fp
+                .sig
+                .inputs
+                .iter()
+                .map(|(_, ty)| convert_type(ty))
+                .collect(),
             output: Box::new(
                 fp.sig
                     .output
@@ -525,12 +527,12 @@ pub fn convert_type(raw: &RawType) -> TypeRef {
             ..
         } => TypeRef::QualifiedPath {
             self_ty: Box::new(convert_type(self_type)),
-            trait_: trait_
-                .as_ref()
-                .map(|t| Box::new(TypeRef::Named {
+            trait_: trait_.as_ref().map(|t| {
+                Box::new(TypeRef::Named {
                     path: vec![t.path.clone()],
                     args: convert_generic_args_opt(&t.args),
-                })),
+                })
+            }),
             name: name.clone(),
         },
         RawType::Infer => TypeRef::Infer,
@@ -584,9 +586,7 @@ fn convert_generic_args(args: &RawGenericArgs) -> Vec<TypeRef> {
 }
 
 fn convert_generic_args_opt(args: &Option<RawGenericArgs>) -> Vec<TypeRef> {
-    args.as_ref()
-        .map(convert_generic_args)
-        .unwrap_or_default()
+    args.as_ref().map(convert_generic_args).unwrap_or_default()
 }
 
 /// Extract the path string from a type (for impl indexing)
@@ -603,14 +603,12 @@ fn extract_associated_types(impl_raw: &RawImpl, json: &RustdocJson) -> HashMap<S
     let mut result = HashMap::new();
 
     for item_id in &impl_raw.items {
-        if let Some(item) = json.index.get(item_id) {
-            if let RawItemKind::AssocType(at) = &item.inner {
-                if let Some(ty) = &at.type_ {
-                    if let Some(name) = &item.name {
-                        result.insert(name.clone(), convert_type(ty));
-                    }
-                }
-            }
+        if let Some(item) = json.index.get(item_id)
+            && let RawItemKind::AssocType(at) = &item.inner
+            && let Some(ty) = &at.type_
+            && let Some(name) = &item.name
+        {
+            result.insert(name.clone(), convert_type(ty));
         }
     }
 

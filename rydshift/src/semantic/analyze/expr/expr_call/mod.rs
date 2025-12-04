@@ -68,9 +68,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         name: enum_name,
                         variants,
                         ..
-                    }) = self.module.symbol_table.get(enum_id)
-                {
-                    if let Some(variant) = variants.get(&method_name) {
+                    }) = self.module().symbol_table.get(enum_id)
+                    && let Some(variant) = variants.get(&method_name) {
                         let variant_kind = match variant {
                             EnumVariant::Unit => EnumVariantKind::Unit,
                             EnumVariant::Tuple(_) => EnumVariantKind::Tuple(args),
@@ -83,7 +82,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         let ty = ResolvedType::Named(NamedType {
                             name: enum_name.clone(),
                             id: enum_id,
-                            token: self.module.id,
+                            token: self.module().id,
                         });
 
                         return (
@@ -96,7 +95,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             ty,
                         );
                     }
-                }
             }
 
             // Single-segment path: could be a tuple struct, regular function, or prelude enum variant
@@ -115,7 +113,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // Try to resolve as a type in scope (tuple struct or enum variant)
                 if let Some(id) = self.resolve_in_scope(&name) {
                     // Clone the symbol info to avoid borrow conflicts
-                    let symbol_info = self.module.symbol_table.get(id).cloned();
+                    let symbol_info = self.module().symbol_table.get(id).cloned();
                     match symbol_info {
                         Some(SymbolInfo::Struct {
                             name: struct_name,
@@ -135,7 +133,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                     ResolvedType::Named(NamedType {
                                         name: struct_name.clone(),
                                         id,
-                                        token: self.module.id,
+                                        token: self.module().id,
                                     })
                                 } else {
                                     // Infer generic type parameters from field values
@@ -150,7 +148,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                             if let Some(arg) = args.get(i) {
                                                 // For tuple structs, extract the inner type if wrapped
                                                 // e.g., Box<Cents> -> Cents for Boxed<T>(Box<T>)
-                                                let inferred = self.extract_element_type(&arg.resolved_type);
+                                                let inferred = Self::extract_element_type(&arg.resolved_type);
                                                 GenericParam::Type(inferred)
                                             } else if !g.bounds.is_empty() {
                                                 // If we have bounds, try first bound as fallback
@@ -165,7 +163,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                         base: Box::new(NamedType {
                                             name: struct_name.clone(),
                                             id,
-                                            token: self.module.id,
+                                            token: self.module().id,
                                         }),
                                         params: type_params,
                                     })
@@ -198,7 +196,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                 let ty = ResolvedType::Named(NamedType {
                                     name: enum_name.clone(),
                                     id,
-                                    token: self.module.id,
+                                    token: self.module().id,
                                 });
 
                                 return (
@@ -238,7 +236,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let (function_id, function_type) = match &callee_expr.kind {
             ResolvedExpressionKind::Variable(id) => {
                 if let Some(SymbolInfo::Function { signature, .. }) =
-                    self.module.symbol_table.get(*id)
+                    self.module().symbol_table.get(*id)
                 {
                     (*id, signature.clone())
                 } else {
@@ -317,7 +315,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Option".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![GenericParam::Type(inner_type)],
                 });
@@ -336,7 +334,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Option".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![GenericParam::Type(ResolvedType::Unknown)],
                 });
@@ -361,7 +359,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Result".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![
                         GenericParam::Type(inner_type),
@@ -389,7 +387,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Result".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![
                         GenericParam::Type(ResolvedType::Unknown),
@@ -412,7 +410,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Extract the inner element type from a container type.
     /// For example: Vec<i32> -> i32, Box<String> -> String, [[T; C]; R] -> T
-    fn extract_element_type(&self, ty: &ResolvedType<'id>) -> ResolvedType<'id> {
+    fn extract_element_type(ty: &ResolvedType<'id>) -> ResolvedType<'id> {
         match ty {
             ResolvedType::Generic(generic_ty) => {
                 // For generic types, extract the first type parameter
@@ -421,7 +419,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     .iter()
                     .find_map(|p| {
                         if let GenericParam::Type(inner) = p {
-                            Some(self.extract_element_type(inner))
+                            Some(Self::extract_element_type(inner))
                         } else {
                             None
                         }
@@ -429,10 +427,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     .unwrap_or_else(|| ty.clone())
             }
             ResolvedType::Slice(elem) | ResolvedType::Reference(crate::semantic::ReferenceType { element_type: elem, .. }) => {
-                self.extract_element_type(elem)
+                Self::extract_element_type(elem)
             }
             ResolvedType::Array { element_type, .. } => {
-                self.extract_element_type(element_type)
+                Self::extract_element_type(element_type)
             }
             _ => ty.clone(),
         }
@@ -602,7 +600,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
+                            token: self.module().id,
                         }),
                         params,
                     })
@@ -619,7 +617,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
+                            token: self.module().id,
                         }),
                         params,
                     })
@@ -636,7 +634,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
+                            token: self.module().id,
                         }),
                         params,
                     })
@@ -654,7 +652,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
+                            token: self.module().id,
                         }),
                         params,
                     })

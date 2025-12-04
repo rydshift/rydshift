@@ -10,7 +10,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             name: name.clone(),
             items: Vec::new(),
         };
-        let id = self.module.symbol_table.add(info);
+        let id = self.module_mut().symbol_table.add(info);
         let _ = self.define_in_scope(name.clone(), id);
 
         let mut resolved_items = Vec::new();

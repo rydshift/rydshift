@@ -271,9 +271,7 @@ fn generate_resolved_type_collectors(fields: &Fields) -> TokenStream2 {
 }
 
 fn resolved_type_collector_for_type(accessor: TokenStream2, ty: &Type) -> Option<TokenStream2> {
-    if is_resolved_type(ty) {
-        Some(quote! { types.push(&#accessor); })
-    } else if is_box_of(ty, is_resolved_type) {
+    if is_resolved_type(ty) || is_box_of(ty, is_resolved_type) {
         Some(quote! { types.push(&#accessor); })
     } else if is_option_of(ty, is_resolved_type) {
         Some(quote! {
@@ -312,9 +310,7 @@ fn generate_child_expr_collectors(fields: &Fields) -> TokenStream2 {
 }
 
 fn child_expr_collector_for_type(accessor: TokenStream2, ty: &Type) -> Option<TokenStream2> {
-    if is_resolved_expression(ty) {
-        Some(quote! { exprs.push(&#accessor); })
-    } else if is_box_of(ty, is_resolved_expression) {
+    if is_resolved_expression(ty) || is_box_of(ty, is_resolved_expression) {
         Some(quote! { exprs.push(&#accessor); })
     } else if is_option_box_of(ty, is_resolved_expression) {
         Some(quote! {
@@ -602,68 +598,52 @@ fn is_resolved_block(ty: &Type) -> bool {
 
 fn matches_type_name(ty: &Type, name: &str) -> bool {
     if let Type::Path(TypePath { path, .. }) = ty {
-        path.segments.last().map_or(false, |seg| seg.ident == name)
+        path.segments.last().is_some_and(|seg| seg.ident == name)
     } else {
         false
     }
 }
 
 fn is_box_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
-    if let Type::Path(TypePath { path, .. }) = ty {
-        if let Some(seg) = path.segments.last() {
-            if seg.ident == "Box" {
-                if let PathArguments::AngleBracketed(args) = &seg.arguments {
-                    if let Some(GenericArgument::Type(inner)) = args.args.first() {
+    if let Type::Path(TypePath { path, .. }) = ty
+        && let Some(seg) = path.segments.last()
+            && seg.ident == "Box"
+                && let PathArguments::AngleBracketed(args) = &seg.arguments
+                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
                         return predicate(inner);
                     }
-                }
-            }
-        }
-    }
     false
 }
 
 fn is_option_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
-    if let Type::Path(TypePath { path, .. }) = ty {
-        if let Some(seg) = path.segments.last() {
-            if seg.ident == "Option" {
-                if let PathArguments::AngleBracketed(args) = &seg.arguments {
-                    if let Some(GenericArgument::Type(inner)) = args.args.first() {
+    if let Type::Path(TypePath { path, .. }) = ty
+        && let Some(seg) = path.segments.last()
+            && seg.ident == "Option"
+                && let PathArguments::AngleBracketed(args) = &seg.arguments
+                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
                         return predicate(inner) || is_box_of(inner, predicate);
                     }
-                }
-            }
-        }
-    }
     false
 }
 
 fn is_option_box_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
-    if let Type::Path(TypePath { path, .. }) = ty {
-        if let Some(seg) = path.segments.last() {
-            if seg.ident == "Option" {
-                if let PathArguments::AngleBracketed(args) = &seg.arguments {
-                    if let Some(GenericArgument::Type(inner)) = args.args.first() {
+    if let Type::Path(TypePath { path, .. }) = ty
+        && let Some(seg) = path.segments.last()
+            && seg.ident == "Option"
+                && let PathArguments::AngleBracketed(args) = &seg.arguments
+                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
                         return is_box_of(inner, predicate);
                     }
-                }
-            }
-        }
-    }
     false
 }
 
 fn is_vec_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
-    if let Type::Path(TypePath { path, .. }) = ty {
-        if let Some(seg) = path.segments.last() {
-            if seg.ident == "Vec" {
-                if let PathArguments::AngleBracketed(args) = &seg.arguments {
-                    if let Some(GenericArgument::Type(inner)) = args.args.first() {
+    if let Type::Path(TypePath { path, .. }) = ty
+        && let Some(seg) = path.segments.last()
+            && seg.ident == "Vec"
+                && let PathArguments::AngleBracketed(args) = &seg.arguments
+                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
                         return predicate(inner);
                     }
-                }
-            }
-        }
-    }
     false
 }

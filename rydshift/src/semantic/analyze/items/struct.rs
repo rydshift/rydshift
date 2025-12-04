@@ -15,7 +15,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             implemented_traits: HashMap::new(),
         };
 
-        let id = self.module.symbol_table.add(info);
+        let id = self.module_mut().symbol_table.add(info);
         // We define it in the scope so it can be resolved by other types
         let _ = self.define_in_scope(name, id);
     }
@@ -38,7 +38,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 inherent_methods: HashMap::new(),
                 implemented_traits: HashMap::new(),
             };
-            let id = self.module.symbol_table.add(info);
+            let id = self.module_mut().symbol_table.add(info);
             let _ = self.define_in_scope(name.clone(), id);
             id
         };
@@ -69,7 +69,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             fields,
             generics: stored_generics,
             ..
-        }) = self.module.symbol_table.get_mut(id)
+        }) = self.module_mut().symbol_table.get_mut(id)
         {
             *fields = resolved_fields;
             *stored_generics = generics;

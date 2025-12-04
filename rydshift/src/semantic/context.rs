@@ -5,8 +5,6 @@
 
 use std::collections::HashMap;
 
-use crate::registry::TypeRegistry;
-
 use super::{ModuleId, ResolvedItem, ResolvedType, SymbolId, SymbolTable};
 
 // ============================================================================
@@ -135,7 +133,7 @@ impl ScopeTree {
         &self,
         scope_id: ScopeId,
         name: &str,
-        generic_context: &[HashMap<String, SymbolId>],
+        generic_context: &[&HashMap<String, SymbolId>],
     ) -> Option<SymbolId> {
         // First check scope chain
         if let Some(id) = self.resolve_in_scope(scope_id, name) {
@@ -185,12 +183,12 @@ impl Default for ScopeTree {
 // Context Frames (bundled per-function/per-loop state)
 // ============================================================================
 
-/// Per-function context frame.
+/// Per-function context.
 ///
 /// Bundles all the state that's relevant while analyzing a function body.
-/// Replaces the parallel stacks for return type, async, unsafe, generics, and self type.
+/// Includes return type, async/unsafe flags, generic parameters, and self type.
 #[derive(Debug, Clone)]
-pub struct FnFrame<'id> {
+pub struct FnContext<'id> {
     /// The expected return type of this function.
     pub return_type: ResolvedType<'id>,
     /// Whether this function is async.
@@ -203,8 +201,8 @@ pub struct FnFrame<'id> {
     pub self_type_name: Option<String>,
 }
 
-impl<'id> FnFrame<'id> {
-    /// Create a new function frame.
+impl<'id> FnContext<'id> {
+    /// Create a new function context.
     pub fn new(return_type: ResolvedType<'id>, is_async: bool, is_unsafe: bool) -> Self {
         Self {
             return_type,
@@ -216,19 +214,19 @@ impl<'id> FnFrame<'id> {
     }
 }
 
-/// Per-loop context frame.
+/// Per-loop context.
 ///
 /// Bundles the state relevant while analyzing a loop body.
 #[derive(Debug, Clone)]
-pub struct LoopFrame<'id> {
+pub struct LoopContext<'id> {
     /// The expected type of `break` expressions (None if no typed break yet).
     pub break_type: Option<ResolvedType<'id>>,
     /// The loop label (e.g., 'outer in `'outer: loop { ... }`).
     pub label: Option<String>,
 }
 
-impl<'id> LoopFrame<'id> {
-    /// Create a new loop frame.
+impl<'id> LoopContext<'id> {
+    /// Create a new loop context.
     pub fn new(break_type: Option<ResolvedType<'id>>, label: Option<String>) -> Self {
         Self { break_type, label }
     }
@@ -243,6 +241,9 @@ impl<'id> LoopFrame<'id> {
 /// Contains the scope tree, symbol table, and resolved items for one file.
 /// This is the unified module representation used by both the semantic analyzer
 /// and the code generator.
+///
+/// Note: ModuleContext doesn't implement Default because it requires a ModuleId
+/// which needs a generativity guard. Use ModuleContext::new(id) instead.
 #[derive(Debug)]
 pub struct ModuleContext<'id> {
     /// Unique identifier for this module (for lifetime branding).
@@ -299,9 +300,6 @@ impl<'id> ModuleContext<'id> {
     }
 }
 
-// Note: ModuleContext doesn't implement Default because it requires a ModuleId
-// which needs a generativity guard. Use ModuleContext::new(id) instead.
-
 /// A resolved import from a `use` statement.
 #[derive(Debug, Clone)]
 pub struct ResolvedImport {
@@ -322,28 +320,28 @@ pub struct ResolvedImport {
 /// Global compilation context for multi-file projects.
 ///
 /// This is the top-level context that coordinates analysis across multiple files.
-/// It holds the type registry for external types, a map of all modules, and
-/// global symbols (crate roots, externs).
+/// It holds a map of all modules, global symbols (crate roots, externs), and the
+/// type registry for external type resolution (std, core, external crates).
 #[derive(Debug)]
-pub struct ProjectContext<'a, 'id> {
-    /// Type registry for external types (std/core from rustdoc JSON).
-    pub type_registry: Option<&'a TypeRegistry>,
+pub struct ProjectContext<'id> {
     /// All modules in the project, keyed by their path (e.g., "crate::utils::helpers").
     pub modules: HashMap<String, ModuleContext<'id>>,
     /// Global symbols visible across all modules (crate roots, externs).
     pub global_symbols: HashMap<String, SymbolId>,
     /// Module discovery order (for deterministic iteration).
     pub module_order: Vec<String>,
+    /// Type registry for external type resolution (from rustdoc JSON).
+    pub registry: Option<crate::registry::TypeRegistry>,
 }
 
-impl<'a, 'id> ProjectContext<'a, 'id> {
+impl<'id> ProjectContext<'id> {
     /// Create a new project context.
-    pub fn new(type_registry: Option<&'a TypeRegistry>) -> Self {
+    pub fn new() -> Self {
         Self {
-            type_registry,
             modules: HashMap::new(),
             global_symbols: HashMap::new(),
             module_order: Vec::new(),
+            registry: None,
         }
     }
 
@@ -423,6 +421,12 @@ impl<'a, 'id> ProjectContext<'a, 'id> {
         }
 
         None
+    }
+}
+
+impl<'id> Default for ProjectContext<'id> {
+    fn default() -> Self {
+        Self::new()
     }
 }
 

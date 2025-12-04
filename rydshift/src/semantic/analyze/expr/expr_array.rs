@@ -58,7 +58,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Coerce each element's type to the unified common type.
         // This ensures codegen has correct type info (e.g., Number → BigInt).
         for elem in &mut elements {
-            self.coerce_to_type(elem, &common_element_type);
+            Self::coerce_to_type(elem, &common_element_type);
         }
 
         let resolved_type = ResolvedType::Array {
@@ -97,7 +97,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Try to unify all types with the first one
         let mut unified = first_type.clone();
         for other_type in types {
-            if let Some(merged) = self.try_unify_types(&unified, other_type) {
+            if let Some(merged) = Self::try_unify_types(&unified, other_type) {
                 unified = merged;
             } else {
                 // Types are incompatible
@@ -110,7 +110,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Try to unify two types into a common type.
     /// Returns None if the types are incompatible.
-    fn try_unify_types(&self, a: &ResolvedType<'id>, b: &ResolvedType<'id>) -> Option<ResolvedType<'id>> {
+    fn try_unify_types(a: &ResolvedType<'id>, b: &ResolvedType<'id>) -> Option<ResolvedType<'id>> {
         // Equal types unify trivially
         if a == b {
             return Some(a.clone());
@@ -144,7 +144,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
             let unified_elems: Option<Vec<_>> = a_elems.iter()
                 .zip(b_elems.iter())
-                .map(|(ae, be)| self.try_unify_types(ae, be))
+                .map(|(ae, be)| Self::try_unify_types(ae, be))
                 .collect();
             return unified_elems.map(ResolvedType::Tuple);
         }

@@ -2,8 +2,6 @@
 //!
 //! This module handles loading rustdoc JSON for the Rust standard library (std/core).
 
-#![allow(dead_code)]
-
 use super::parser::RustdocJson;
 use super::{RegistryError, TypeRegistry};
 use std::path::{Path, PathBuf};
@@ -30,10 +28,10 @@ impl StdlibRegistry {
             ];
 
             for path in &json_locations {
-                if path.exists() {
-                    if let Ok(registry) = Self::load_from_path(path) {
-                        return Ok(Self { registry });
-                    }
+                if path.exists()
+                    && let Ok(registry) = Self::load_from_path(path)
+                {
+                    return Ok(Self { registry });
                 }
             }
         }
@@ -225,8 +223,7 @@ mod tests {
     fn test_get_sysroot() {
         // This should work if rustc is installed
         let result = get_sysroot();
-        if result.is_ok() {
-            let sysroot = result.unwrap();
+        if let Ok(sysroot) = result {
             assert!(sysroot.exists());
         }
     }

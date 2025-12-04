@@ -1,6 +1,5 @@
 use super::JsCodegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
-use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::{
     GenericParam, PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
     ResolvedType, SymbolId, SymbolInfo,
@@ -10,7 +9,7 @@ use std::collections::HashMap;
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     ArrayLit, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp,
-    Number, ObjectLit, PropOrSpread, Str, TsTypeParamInstantiation,
+    Number, ObjectLit, PropOrSpread, Str,
 };
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
@@ -144,19 +143,17 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
     /// Check if an expression is already a Vec.from() or similar shim constructor call
     fn is_vec_constructor(&self, expr: &Expr) -> bool {
-        if let Expr::Call(call) = expr {
-            if let Callee::Expr(callee_expr) = &call.callee {
-                if let Expr::Member(member) = callee_expr.as_ref() {
-                    if let Expr::Ident(ident) = member.obj.as_ref() {
-                        // Check for Vec.from, Vec.new, VecDeque.from, etc.
-                        let name = ident.sym.as_ref();
-                        if matches!(name, "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap") {
-                            if let MemberProp::Ident(prop) = &member.prop {
-                                return matches!(prop.sym.as_ref(), "from" | "new");
-                            }
-                        }
-                    }
-                }
+        if let Expr::Call(call) = expr
+            && let Callee::Expr(callee_expr) = &call.callee
+            && let Expr::Member(member) = callee_expr.as_ref()
+            && let Expr::Ident(ident) = member.obj.as_ref()
+        {
+            // Check for Vec.from, Vec.new, VecDeque.from, etc.
+            let name = ident.sym.as_ref();
+            if matches!(name, "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap")
+                && let MemberProp::Ident(prop) = &member.prop
+            {
+                return matches!(prop.sym.as_ref(), "from" | "new");
             }
         }
         false
@@ -196,7 +193,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         &self,
         struct_id: SymbolId,
         fields: &[(String, ResolvedExpression<'id>)],
-        resolved_type: &ResolvedType<'id>,
+        #[allow(unused_variables)] resolved_type: &ResolvedType<'id>,
     ) -> Expr {
         // Get field types from symbol table
         let field_types: HashMap<String, ResolvedType<'id>> = if let Some(SymbolInfo::Struct {

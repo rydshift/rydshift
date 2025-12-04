@@ -342,12 +342,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn is_simple_enum(&self, enum_name: &str) -> bool {
         use crate::semantic::{EnumVariant, SymbolInfo};
 
-        for (_, info) in self.module.symbol_table.iter() {
-            if let SymbolInfo::Enum { name, variants, .. } = info {
-                if name == enum_name {
+        for (_, info) in self.module().symbol_table.iter() {
+            if let SymbolInfo::Enum { name, variants, .. } = info
+                && name == enum_name {
                     return variants.values().all(|v| matches!(v, EnumVariant::Unit));
                 }
-            }
         }
         // If we can't find the enum, assume it's complex to be safe
         false

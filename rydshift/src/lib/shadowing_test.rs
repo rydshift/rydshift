@@ -5,24 +5,24 @@
 pub fn basic_shadow() -> i32 {
     let x = 5;
     let x = x + 10;
-    let x = x * 2;
-    x // Should be 30
+    
+    x * 2 // Should be 30
 }
 
 /// Type-changing shadow (the classic Level 5 challenge)
 pub fn type_shadow() -> i32 {
     let x = "5";
     let x = x.parse::<i32>().unwrap();
-    let x = x + 5;
-    x // Should be 10
+    
+    x + 5 // Should be 10
 }
 
 /// Nested scope shadowing
 pub fn nested_shadow() -> i32 {
     let x = 1;
     let result = {
-        let x = 10;
-        x
+        
+        10
     };
     x + result // Should be 11 (outer x=1, result=10)
 }
@@ -38,8 +38,8 @@ pub fn closure_shadow() -> i32 {
 /// Parameter shadowing
 pub fn param_shadow(x: i32) -> i32 {
     let x = x * 2;
-    let x = x + 1;
-    x
+    
+    x + 1
 }
 
 /// For-loop variable shadowing
@@ -67,8 +67,8 @@ pub fn match_shadow(opt: Option<i32>) -> i32 {
     let x = 100;
     match opt {
         Some(x) => {
-            let x = x + 1;
-            x
+            
+            x + 1
         }
         None => x,
     }

@@ -357,7 +357,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     // Start of placeholder
                     // Read until }
                     let mut placeholder = String::new();
-                    while let Some(pc) = chars.next() {
+                    for pc in chars.by_ref() {
                         if pc == '}' {
                             break;
                         }

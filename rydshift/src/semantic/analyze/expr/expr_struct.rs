@@ -41,7 +41,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     variants,
                     name: stored_enum_name,
                     ..
-                }) = self.module.symbol_table.get(enum_id)
+                }) = self.module().symbol_table.get(enum_id)
                 {
                     if let Some(EnumVariant::Struct(variant_fields)) = variants.get(&variant_name) {
                         Some((stored_enum_name.clone(), variant_fields.clone()))
@@ -80,7 +80,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     let enum_type = ResolvedType::Named(NamedType {
                         name: stored_enum_name.clone(),
                         id: enum_id,
-                        token: self.module.id,
+                        token: self.module().id,
                     });
 
                     return (
@@ -117,14 +117,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // 2. Look up the struct's definition.
         let (struct_fields, struct_type) = if let Some(SymbolInfo::Struct { fields, .. }) =
-            self.module.symbol_table.get(struct_id)
+            self.module().symbol_table.get(struct_id)
         {
             // Create the resolved type for the struct itself.
             let resolved_struct_type = ResolvedType::Named(NamedType {
                 name: struct_name,
                 id: struct_id,
                 // The token would be retrieved from the struct's SymbolInfo
-                token: self.module.id,
+                token: self.module().id,
             });
             (fields.clone(), resolved_struct_type)
         } else {

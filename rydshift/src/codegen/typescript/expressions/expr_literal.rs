@@ -144,21 +144,17 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
 
     /// Check if an expression is already a Vec.from() or similar shim constructor call
     fn is_vec_constructor(&self, expr: &Expr) -> bool {
-        if let Expr::Call(call) = expr {
-            if let Callee::Expr(callee_expr) = &call.callee {
-                if let Expr::Member(member) = callee_expr.as_ref() {
-                    if let Expr::Ident(ident) = member.obj.as_ref() {
+        if let Expr::Call(call) = expr
+            && let Callee::Expr(callee_expr) = &call.callee
+                && let Expr::Member(member) = callee_expr.as_ref()
+                    && let Expr::Ident(ident) = member.obj.as_ref() {
                         // Check for Vec.from, Vec.new, VecDeque.from, etc.
                         let name = ident.sym.as_ref();
-                        if matches!(name, "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap") {
-                            if let MemberProp::Ident(prop) = &member.prop {
+                        if matches!(name, "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap")
+                            && let MemberProp::Ident(prop) = &member.prop {
                                 return matches!(prop.sym.as_ref(), "from" | "new");
                             }
-                        }
                     }
-                }
-            }
-        }
         false
     }
 
@@ -357,8 +353,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             _ => None,
         };
 
-        if let Some(elem_ty) = element_type {
-            if matches!(elem_ty, ResolvedType::Tuple(_)) {
+        if let Some(elem_ty) = element_type
+            && matches!(elem_ty, ResolvedType::Tuple(_)) {
                 use crate::codegen::typescript::types::TypeCompiler;
                 use swc_ecma_ast::{TsArrayType, TsAsExpr, TsType};
 
@@ -376,7 +372,6 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     type_ann: Box::new(array_ts_type),
                 });
             }
-        }
 
         array_expr
     }

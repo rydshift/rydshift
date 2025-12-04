@@ -204,8 +204,8 @@ fn main() {
     let output_code = match syn::parse_file(&rust_code) {
         Ok(syntax_tree) => {
             generativity::make_guard!(guard);
-            let registry_ref = stdlib_registry.as_ref().map(|s| s.registry());
-            match crate::semantic::analyze_file_with_registry(&syntax_tree, guard, registry_ref) {
+            let registry = stdlib_registry.as_ref().map(|s| s.registry().clone());
+            match crate::semantic::analyze_file_with_registry(&syntax_tree, guard, registry) {
                 Ok(module) => match output_format {
                     OutputFormat::TypeScript => {
                         let codegen = crate::codegen::TsCodegen::new(&module);

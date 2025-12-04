@@ -85,7 +85,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         {
             // Check if update is needed first (immutable borrow)
             let should_update = if let Some(SymbolInfo::Variable { ty, .. }) =
-                self.module.symbol_table.get(*var_id)
+                self.module().symbol_table.get(*var_id)
             {
                 self.should_update_type(ty, &expected_return_type)
             } else {
@@ -95,7 +95,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // Then update if needed (mutable borrow)
             if should_update
                 && let Some(SymbolInfo::Variable { ty, .. }) =
-                    self.module.symbol_table.get_mut(*var_id)
+                    self.module_mut().symbol_table.get_mut(*var_id)
             {
                 *ty = expected_return_type;
             }
@@ -158,7 +158,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // Simple identifier - update the variable's type
             (ResolvedPattern::Identifier { id, .. }, ty) => {
                 if let Some(SymbolInfo::Variable { ty: var_ty, .. }) =
-                    self.module.symbol_table.get_mut(*id)
+                    self.module_mut().symbol_table.get_mut(*id)
                     && matches!(var_ty, ResolvedType::Unknown)
                 {
                     *var_ty = ty.clone();
@@ -183,7 +183,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             (ResolvedPattern::At { id, subpattern, .. }, ty) => {
                 // Update the binding variable
                 if let Some(SymbolInfo::Variable { ty: var_ty, .. }) =
-                    self.module.symbol_table.get_mut(*id)
+                    self.module_mut().symbol_table.get_mut(*id)
                     && matches!(var_ty, ResolvedType::Unknown)
                 {
                     *var_ty = ty.clone();
@@ -282,7 +282,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let mut angle_depth: usize = 0; // Track angle brackets separately
         let mut in_string = false;
         let mut escape_next = false;
-        let mut chars = s.chars().peekable();
+        let chars = s.chars().peekable();
 
         for c in chars {
             if escape_next {

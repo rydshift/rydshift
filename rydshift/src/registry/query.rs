@@ -1,9 +1,7 @@
 //! Query API for the type registry.
 
-#![allow(dead_code)]
-
-use super::types::*;
 use super::TypeRegistry;
+use super::types::*;
 
 impl TypeRegistry {
     /// Lookup by fully qualified path (e.g., "std::vec::Vec")
@@ -75,11 +73,11 @@ impl TypeRegistry {
         }
 
         // Get trait methods from implemented traits
-        for ((ty_path, trait_path), _) in &self.trait_impls {
-            if ty_path == type_path {
-                if let Some(RegistryItem::Trait(t)) = self.get_by_path(trait_path) {
-                    methods.extend(t.methods.iter());
-                }
+        for (ty_path, trait_path) in self.trait_impls.keys() {
+            if ty_path == type_path
+                && let Some(RegistryItem::Trait(t)) = self.get_by_path(trait_path)
+            {
+                methods.extend(t.methods.iter());
             }
         }
 
@@ -143,10 +141,10 @@ impl TypeRegistry {
         self.items
             .values()
             .filter_map(|item| {
-                if let RegistryItem::Impl(impl_def) = item {
-                    if self.type_matches_path(&impl_def.self_ty, type_path) {
-                        return Some(impl_def);
-                    }
+                if let RegistryItem::Impl(impl_def) = item
+                    && self.type_matches_path(&impl_def.self_ty, type_path)
+                {
+                    return Some(impl_def);
                 }
                 None
             })
@@ -170,20 +168,17 @@ impl TypeRegistry {
     /// Helper to check if a TypeRef matches a path
     fn type_matches_path(&self, ty: &TypeRef, path: &str) -> bool {
         match ty {
-            TypeRef::Named {
-                path: ty_path,
-                ..
-            } => {
+            TypeRef::Named { path: ty_path, .. } => {
                 // Check full path match
                 let full_path = ty_path.join("::");
                 if full_path == path {
                     return true;
                 }
                 // Check simple name match
-                if let Some(last) = ty_path.last() {
-                    if last == path {
-                        return true;
-                    }
+                if let Some(last) = ty_path.last()
+                    && last == path
+                {
+                    return true;
                 }
                 false
             }

@@ -73,7 +73,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         // Check if this is a user-defined method on a struct/enum
         // If so, we need to use the namespace pattern: TypeName.methodName(self, args)
         // First try with the receiver's type if known
-        if let Some(type_name) = self.get_user_defined_type_name(&receiver.resolved_type)
+        if let Some(type_name) = Self::get_user_defined_type_name(&receiver.resolved_type)
             && self.is_user_defined_method(&type_name, method_name)
         {
             return self.namespace_method_call(

@@ -62,6 +62,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
             // Handle dereferencing (`*`)
             syn::UnOp::Deref(_) => {
+                // Check for unsafe dereference operations
+                // Note: Raw pointers (*const T, *mut T) are not currently supported in the type system,
+                // but this check is here for future use and as a guard against unknown dereferences.
+                if matches!(&operand.resolved_type, ResolvedType::Unknown) && !self.is_unsafe_context() {
+                    // Dereferencing an unknown type outside unsafe context could be invalid
+                    eprintln!(
+                        "Warning: Dereferencing unknown type outside unsafe context"
+                    );
+                }
+
                 // The result type is the inner type of a reference, Box, etc.
                 let resolved_type = self
                     .get_dereferenced_type(&operand.resolved_type)

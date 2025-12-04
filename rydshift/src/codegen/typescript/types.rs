@@ -2,7 +2,7 @@ use crate::codegen::typescript::shim_tracker::{ShimTracker, ShimType};
 use crate::semantic::{self, GenericParam, GenericParamDef, ResolvedType};
 use std::collections::HashSet;
 use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{TsArrayType, TsTupleElement, TsTupleType};
+use swc_ecma_ast::{TsTupleElement, TsTupleType};
 use swc_ecma_ast::{
     TsKeywordType, TsKeywordTypeKind, TsType, TsTypeRef, TsUnionOrIntersectionType, TsUnionType,
 };
@@ -616,6 +616,7 @@ impl<'a> TypeCompiler<'a> {
     }
 
     /// Helper to create a TypeScript type reference with parameters
+    #[allow(clippy::vec_box)] // Required by SWC's TsTypeParamInstantiation type
     fn make_ts_type_ref(&self, name: &str, params: Vec<Box<TsType>>) -> TsType {
         let type_name = swc_ecma_ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
 

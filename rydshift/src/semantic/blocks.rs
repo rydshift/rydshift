@@ -217,6 +217,8 @@ pub enum ResolvedExpressionKind<'id> {
         end: Option<Box<ResolvedExpression<'id>>>,
         inclusive: bool,
     },
+    /// Await expression (e.g., `future.await`)
+    Await(Box<ResolvedExpression<'id>>),
 }
 
 /// Known JavaScript global constants
@@ -231,7 +233,7 @@ pub enum JsGlobalConstant {
 }
 
 impl JsGlobalConstant {
-    pub fn to_js(&self) -> &'static str {
+    pub fn to_js(self) -> &'static str {
         match self {
             Self::MathPi => "Math.PI",
             Self::MathE => "Math.E",

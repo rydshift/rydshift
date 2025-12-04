@@ -91,8 +91,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             }
             match ty {
                 ResolvedType::Named(named) => {
-                    if let Some(info) = self.module.symbol_table.get(named.id) {
-                        if let SymbolInfo::GenericParam { name, bounds, .. } = info {
+                    if let Some(info) = self.module.symbol_table.get(named.id)
+                        && let SymbolInfo::GenericParam { name, bounds, .. } = info {
                             let has_add = bounds.iter().any(|bound| {
                                 if let ResolvedType::Named(bound_named) = bound {
                                     bound_named.name == "Add"
@@ -106,7 +106,6 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                 return Some(name.clone());
                             }
                         }
-                    }
                     None
                 }
                 _ => None,
@@ -127,8 +126,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 // Check if this is a generic parameter
                 ResolvedType::Named(named) => {
                     // Check if this is a GenericParam symbol with arithmetic bounds
-                    if let Some(info) = self.module.symbol_table.get(named.id) {
-                        if let SymbolInfo::GenericParam { bounds, .. } = info {
+                    if let Some(info) = self.module.symbol_table.get(named.id)
+                        && let SymbolInfo::GenericParam { bounds, .. } = info {
                             // Only trigger runtime checks if the generic has NON-Add arithmetic bounds
                             // Add-bounded generics use delegates
                             return bounds.iter().any(|bound| {
@@ -143,7 +142,6 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                 }
                             });
                         }
-                    }
                     false
                 }
                 _ => false,

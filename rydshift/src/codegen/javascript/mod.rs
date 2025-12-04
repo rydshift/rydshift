@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 pub mod block;
 pub mod expressions;
 pub mod items;
@@ -15,11 +13,10 @@ use std::collections::HashSet;
 use swc_common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
 use swc_common::{BytePos, DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    ArrowExpr, AssignExpr, AssignOp, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr,
-    Callee, Decl, Expr, ExprOrSpread, ExprStmt, FnDecl, Function, Ident, ImportDecl,
-    ImportNamedSpecifier, ImportPhase, ImportSpecifier, MemberExpr, MemberProp, Module, ModuleDecl,
-    ModuleItem, ObjectLit, ParenExpr, Pat, PropOrSpread, Stmt, Str, VarDecl, VarDeclKind,
-    VarDeclarator,
+    ArrowExpr, AssignExpr, AssignOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Decl, Expr,
+    ExprOrSpread, ExprStmt, Function, Ident, ImportDecl, ImportNamedSpecifier, ImportPhase,
+    ImportSpecifier, MemberExpr, MemberProp, Module, ModuleDecl, ModuleItem, ObjectLit, ParenExpr,
+    Pat, Stmt, Str, VarDecl, VarDeclKind, VarDeclarator,
 };
 
 pub struct JsCodegen<'a, 'id> {
@@ -130,13 +127,13 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn is_simple_enum(&self, enum_name: &str) -> bool {
         // Look up the enum in the symbol table
         for (_, info) in self.module.symbol_table.iter() {
-            if let ir::SymbolInfo::Enum { name, variants, .. } = info {
-                if name == enum_name {
-                    // Check if all variants are unit variants
-                    return variants
-                        .values()
-                        .all(|v| matches!(v, ir::EnumVariant::Unit));
-                }
+            if let ir::SymbolInfo::Enum { name, variants, .. } = info
+                && name == enum_name
+            {
+                // Check if all variants are unit variants
+                return variants
+                    .values()
+                    .all(|v| matches!(v, ir::EnumVariant::Unit));
             }
         }
         // If we can't find the enum, assume it's complex to be safe
@@ -145,6 +142,13 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
     pub fn generate(&self) -> Module {
         let mut body = Vec::new();
+
+        // Generate import statements from module.imports (use statements)
+        // These are at the top of the file, before other items
+        for import_stmt in self.generate_imports() {
+            body.push(import_stmt);
+        }
+
         for item in &self.module.items {
             if let Some(module_items) = self.generate_item(item) {
                 body.extend(module_items);
@@ -162,6 +166,62 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             body,
             shebang: None,
         }
+    }
+
+    /// Generate import statements from the module's use declarations.
+    ///
+    /// Converts Rust `use` statements to JavaScript imports.
+    /// Only generates imports for external modules (not `crate::` paths).
+    fn generate_imports(&self) -> Vec<ModuleItem> {
+        let mut imports = Vec::new();
+
+        for resolved_import in &self.module.imports {
+            // Skip glob imports and internal crate imports
+            if resolved_import.is_glob {
+                continue;
+            }
+            if resolved_import.path.first().map(|s| s.as_str()) == Some("crate") {
+                continue;
+            }
+
+            // Skip std/core imports since they don't map to JS modules
+            let first = resolved_import.path.first().map(|s| s.as_str());
+            if first == Some("std") || first == Some("core") || first == Some("alloc") {
+                continue;
+            }
+
+            // Generate import path: convert Rust path to JS module path
+            // e.g., ["external", "module", "Item"] -> "external/module"
+            if resolved_import.path.len() >= 2 {
+                let module_path = resolved_import.path[..resolved_import.path.len() - 1].join("/");
+
+                let import = ModuleItem::ModuleDecl(ModuleDecl::Import(ImportDecl {
+                    span: DUMMY_SP,
+                    specifiers: vec![ImportSpecifier::Named(ImportNamedSpecifier {
+                        span: DUMMY_SP,
+                        local: Ident::new(
+                            resolved_import.local_name.clone().into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ),
+                        imported: None, // Same name
+                        is_type_only: false,
+                    })],
+                    src: Box::new(Str {
+                        span: DUMMY_SP,
+                        value: module_path.into(),
+                        raw: None,
+                    }),
+                    type_only: false,
+                    with: None,
+                    phase: ImportPhase::Evaluation,
+                }));
+
+                imports.push(import);
+            }
+        }
+
+        imports
     }
 
     /// Generate module with JSDoc comments for JavaScript output
@@ -201,7 +261,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         // Only emit `var TypeName = {};` if this namespace hasn't been declared yet
         let already_declared = self.declared_namespaces.borrow().contains(name);
         if !already_declared {
-            self.declared_namespaces.borrow_mut().insert(name.to_string());
+            self.declared_namespaces
+                .borrow_mut()
+                .insert(name.to_string());
 
             let span = jsdoc_comment
                 .map(|pos| Span::new(pos, pos))

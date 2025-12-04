@@ -1,12 +1,12 @@
 use convert_case::{Case, Casing};
 use swc_common::{DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
-    BinExpr, BinaryOp, ComputedPropName, Decl, Expr, Ident, IdentName, Lit, MemberExpr, MemberProp,
+    BinExpr, BinaryOp, ComputedPropName, Expr, Ident, IdentName, Lit, MemberExpr, MemberProp,
     Pat, PropName, Stmt, Str,
 };
 
 use super::JsCodegen;
-use crate::semantic::{ResolvedExpression, ResolvedPattern};
+use crate::semantic::ResolvedPattern;
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Generate a condition expression for a pattern match
@@ -16,7 +16,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         pattern: &ResolvedPattern<'id>,
         scrutinee: &Ident,
     ) -> Option<Expr> {
-        use crate::semantic::{EnumVariantPattern, ResolvedPattern, ResolvedType};
+        use crate::semantic::ResolvedPattern;
         match pattern {
             ResolvedPattern::Wildcard => None,          // Always matches
             ResolvedPattern::Identifier { .. } => None, // Always matches (binds to value)
@@ -289,7 +289,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
         // Generate front element bindings
         for (i, pattern) in front.iter().enumerate() {
-            if self.pattern_has_bindings(pattern) {
+            if Self::pattern_has_bindings(pattern) {
                 let name = self.compile_pattern(pattern);
                 let index_expr = Expr::Member(MemberExpr {
                     span: DUMMY_SP,
@@ -323,7 +323,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         // Generate back element bindings (from the end)
         let back_len = back.len();
         for (i, pattern) in back.iter().enumerate() {
-            if self.pattern_has_bindings(pattern) {
+            if Self::pattern_has_bindings(pattern) {
                 let name = self.compile_pattern(pattern);
                 let offset = back_len - i;
                 // __match[__match.length - offset]
@@ -369,22 +369,22 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     }
 
     /// Check if a pattern has any variable bindings that need to be extracted
-    pub(crate) fn pattern_has_bindings(&self, pattern: &ResolvedPattern<'id>) -> bool {
+    pub(crate) fn pattern_has_bindings(pattern: &ResolvedPattern<'id>) -> bool {
         use crate::semantic::{EnumVariantPattern, ResolvedPattern};
         match pattern {
             ResolvedPattern::Identifier { .. } => true,
             ResolvedPattern::Tuple(patterns) => {
-                patterns.iter().any(|p| self.pattern_has_bindings(p))
+                patterns.iter().any(Self::pattern_has_bindings)
             }
             ResolvedPattern::TupleStruct { patterns, .. } => {
-                patterns.iter().any(|p| self.pattern_has_bindings(p))
+                patterns.iter().any(Self::pattern_has_bindings)
             }
             ResolvedPattern::Struct { fields, .. } => {
-                fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
+                fields.iter().any(|(_, p)| Self::pattern_has_bindings(p))
             }
             ResolvedPattern::Wildcard => false,
             ResolvedPattern::Literal(_) => false,
-            ResolvedPattern::Or(patterns) => patterns.iter().any(|p| self.pattern_has_bindings(p)),
+            ResolvedPattern::Or(patterns) => patterns.iter().any(Self::pattern_has_bindings),
             ResolvedPattern::At { .. } => true,
             ResolvedPattern::Range { .. } => false,
             ResolvedPattern::Slice {
@@ -392,19 +392,19 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 middle,
                 back,
             } => {
-                front.iter().any(|p| self.pattern_has_bindings(p))
+                front.iter().any(Self::pattern_has_bindings)
                     || middle.is_some() // middle is a SymbolId, so any value means a binding exists
-                    || back.iter().any(|p| self.pattern_has_bindings(p))
+                    || back.iter().any(Self::pattern_has_bindings)
             }
             ResolvedPattern::EnumVariant {
                 variant_pattern, ..
             } => match variant_pattern {
                 EnumVariantPattern::Unit => false,
                 EnumVariantPattern::Tuple(patterns) => {
-                    patterns.iter().any(|p| self.pattern_has_bindings(p))
+                    patterns.iter().any(Self::pattern_has_bindings)
                 }
                 EnumVariantPattern::Struct(fields) => {
-                    fields.iter().any(|(_, p)| self.pattern_has_bindings(p))
+                    fields.iter().any(|(_, p)| Self::pattern_has_bindings(p))
                 }
             },
         }
@@ -501,7 +501,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             ResolvedPattern::Struct { fields, .. } => {
                 let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
                     .iter()
-                    .filter_map(|(field_name, subpattern)| {
+                    .map(|(field_name, subpattern)| {
                         let ts_field_name = field_name.to_case(Case::Camel);
 
                         // Check if we can use shorthand syntax { x } instead of { x: x }
@@ -516,7 +516,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             };
                             if ts_field_name == binding_ts_name {
                                 // Use shorthand: { x } instead of { x: x }
-                                return Some(swc_ecma_ast::ObjectPatProp::Assign(
+                                return swc_ecma_ast::ObjectPatProp::Assign(
                                     swc_ecma_ast::AssignPatProp {
                                         span: DUMMY_SP,
                                         key: Ident::new(
@@ -527,12 +527,12 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                         .into(),
                                         value: None,
                                     },
-                                ));
+                                );
                             }
                         }
 
                         let value_pat = self.compile_pattern(subpattern);
-                        Some(swc_ecma_ast::ObjectPatProp::KeyValue(
+                        swc_ecma_ast::ObjectPatProp::KeyValue(
                             swc_ecma_ast::KeyValuePatProp {
                                 key: PropName::Ident(swc_ecma_ast::IdentName::new(
                                     ts_field_name.into(),
@@ -540,7 +540,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                 )),
                                 value: Box::new(value_pat),
                             },
-                        ))
+                        )
                     })
                     .collect();
                 Pat::Object(swc_ecma_ast::ObjectPat {
@@ -577,8 +577,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     .collect();
 
                 // Add rest element if there's a middle binding
-                if let Some(rest_id) = middle {
-                    if let Some(crate::semantic::SymbolInfo::Variable { name, .. }) =
+                if let Some(rest_id) = middle
+                    && let Some(crate::semantic::SymbolInfo::Variable { name, .. }) =
                         self.module.symbol_table.get(*rest_id)
                     {
                         let ts_name = if name.starts_with('_') {
@@ -596,7 +596,6 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             type_ann: None,
                         })));
                     }
-                }
 
                 Pat::Array(swc_ecma_ast::ArrayPat {
                     span: DUMMY_SP,

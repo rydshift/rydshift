@@ -23,7 +23,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Option".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![GenericParam::Type(ResolvedType::Unknown)],
                 });
@@ -39,7 +39,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
             // Try to resolve as a variable in scope
             if let Some(id) = self.resolve_in_scope(&name)
-                && let Some(info) = self.module.symbol_table.get(id)
+                && let Some(info) = self.module().symbol_table.get(id)
             {
                 let ty = match info {
                     SymbolInfo::Variable { ty, .. } => ty.clone(),
@@ -70,7 +70,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // Try to resolve as an enum variant
             if let Some(type_id) = self.resolve_in_scope(&type_name)
                 && let Some(SymbolInfo::Enum { name: enum_name, variants, .. }) =
-                    self.module.symbol_table.get(type_id)
+                    self.module().symbol_table.get(type_id)
             {
                 // Check if the second segment is a variant name
                 if let Some(variant) = variants.get(&method_name) {
@@ -78,7 +78,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     let ty = ResolvedType::Named(crate::semantic::NamedType {
                         name: enum_name.clone(),
                         id: type_id,
-                        token: self.module.id,
+                        token: self.module().id,
                     });
 
                     let variant_kind = match variant {
@@ -110,7 +110,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // Methods are registered with qualified names like "Calculator::new"
                 let qualified_name = format!("{}::{}", actual_type_name, method_name);
                 if let Some(id) = self.resolve_in_scope(&qualified_name)
-                    && let Some(info) = self.module.symbol_table.get(id)
+                    && let Some(info) = self.module().symbol_table.get(id)
                     && let SymbolInfo::Function { signature, .. } = info
                 {
                     return (
@@ -135,11 +135,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             // Check for std::f64::consts::PI pattern
             if matches!(third_last.as_deref(), Some("f64" | "f32"))
                 && matches!(second_last.as_deref(), Some("consts"))
-            {
-                if let Some((kind, ty)) = self.try_std_constant("f64", &last_segment) {
+                && let Some((kind, ty)) = self.try_std_constant("f64", &last_segment) {
                     return (kind, ty);
                 }
-            }
         }
 
         // Fallback: couldn't resolve the path

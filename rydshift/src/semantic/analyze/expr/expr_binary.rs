@@ -173,7 +173,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // For named types, we query the symbol table for `impl` blocks.
         if let ResolvedType::Named(named_type) = lhs_type
-            && let Some(symbol_info) = self.module.symbol_table.get(named_type.id) {
+            && let Some(symbol_info) = self.module().symbol_table.get(named_type.id) {
                 let implemented_traits = match symbol_info {
                     SymbolInfo::Struct {
                         implemented_traits, ..
@@ -226,7 +226,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // For named types, we need to look up their trait implementations.
         if let ResolvedType::Named(named_type) = lhs_type
-            && let Some(symbol_info) = self.module.symbol_table.get(named_type.id) {
+            && let Some(symbol_info) = self.module().symbol_table.get(named_type.id) {
                 let implemented_traits = match symbol_info {
                     SymbolInfo::Struct {
                         implemented_traits, ..

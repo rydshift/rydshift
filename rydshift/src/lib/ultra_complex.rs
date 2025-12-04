@@ -1,5 +1,5 @@
 use std::cell::RefCell;
-use std::fmt::{self, Debug, Display};
+use std::fmt::{Debug, Display};
 use std::rc::Rc;
 
 // ---------- 1. Enums + pattern matching + recursion ----------
@@ -212,8 +212,8 @@ async fn async_add(x: i32, y: i32) -> i32 {
 
 async fn async_chain(xs: Vec<i32>) -> i32 {
     let sum1 = async_add(xs.iter().sum(), 10).await;
-    let sum2 = async_add(sum1, xs.len() as i32).await;
-    sum2
+    
+    async_add(sum1, xs.len() as i32).await
 }
 
 // ---------- 8. Macros generating tricky code ----------
@@ -273,7 +273,7 @@ fn parse_and_sum(xs: &[&str]) -> Result<i32, String> {
 
 // Use of `_` in let and turbofish in same function:
 fn inference_fun() {
-    let v = vec![1, 2, 3];
+    let v = [1, 2, 3];
     let _: Vec<_> = v.iter().map(|x| x * 2).collect();
 
     let s = "42";

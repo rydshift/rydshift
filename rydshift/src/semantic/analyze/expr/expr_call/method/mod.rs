@@ -169,7 +169,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Get the variable info to determine the collection type
-        let collection_name = if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(var_id) {
+        let collection_name = if let Some(SymbolInfo::Variable { ty, .. }) = self.module().symbol_table.get(var_id) {
             match ty {
                 ResolvedType::Generic(g) => Some(g.base.name.clone()),
                 ResolvedType::Named(n) => Some(n.name.clone()),
@@ -188,7 +188,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: name.to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![GenericParam::Type(element_type)],
                 }))
@@ -201,7 +201,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: name.to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![
                         GenericParam::Type(key_type),
@@ -216,7 +216,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: name.to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        token: self.module().id,
                     }),
                     params: vec![GenericParam::Type(element_type)],
                 }))
@@ -226,7 +226,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Update the variable's type in the symbol table
         if let Some(new_type) = inferred_type
-            && let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(var_id)
+            && let Some(SymbolInfo::Variable { ty, .. }) = self.module_mut().symbol_table.get_mut(var_id)
         {
             *ty = new_type;
         }
@@ -249,7 +249,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Get current type and check if K needs inference
         let (collection_name, current_params) =
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(var_id)
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module().symbol_table.get(var_id)
                 && let ResolvedType::Generic(g) = ty
                 && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
             {
@@ -278,13 +278,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             base: Box::new(NamedType {
                 name: collection_name,
                 id: SymbolId::stdlib_placeholder(),
-                token: self.module.id,
+                token: self.module().id,
             }),
             params: vec![GenericParam::Type(key_type), v_type],
         });
 
         // Update the symbol table
-        if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(var_id) {
+        if let Some(SymbolInfo::Variable { ty, .. }) = self.module_mut().symbol_table.get_mut(var_id) {
             *ty = new_type;
         }
     }
@@ -337,7 +337,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Get current type and update
         let (collection_name, current_params) =
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(map_var_id)
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module().symbol_table.get(map_var_id)
                 && let ResolvedType::Generic(g) = ty
                 && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
             {
@@ -385,13 +385,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             base: Box::new(NamedType {
                 name: collection_name,
                 id: SymbolId::stdlib_placeholder(),
-                token: self.module.id,
+                token: self.module().id,
             }),
             params: vec![k_param, v_param],
         });
 
         // Update the symbol table
-        if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(map_var_id)
+        if let Some(SymbolInfo::Variable { ty, .. }) = self.module_mut().symbol_table.get_mut(map_var_id)
         {
             *ty = new_type;
         }

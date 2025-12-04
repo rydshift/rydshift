@@ -56,7 +56,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             _ => {}
         }
         if let ResolvedType::Named(named_type) = iter_type
-            && let Some(symbol_info) = self.module.symbol_table.get(named_type.id) {
+            && let Some(symbol_info) = self.module().symbol_table.get(named_type.id) {
                 let implemented_traits = match symbol_info {
                     SymbolInfo::Struct {
                         implemented_traits, ..

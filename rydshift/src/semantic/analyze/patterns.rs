@@ -24,14 +24,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     name: name.clone(),
                     ty: type_hint.clone(),
                 };
-                let id = self.module.symbol_table.add(info);
+                let id = self.module_mut().symbol_table.add(info);
 
                 // Get potentially renamed output name (handles shadowing)
                 let output_name = self.define_in_scope(name, id);
 
                 // Update the symbol table with the output name
                 if let Some(SymbolInfo::Variable { name: n, .. }) =
-                    self.module.symbol_table.get_mut(id)
+                    self.module_mut().symbol_table.get_mut(id)
                 {
                     *n = output_name.clone();
                 }
@@ -79,14 +79,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     name: name.clone(),
                     ty: ResolvedType::Unknown,
                 };
-                let id = self.module.symbol_table.add(info);
+                let id = self.module_mut().symbol_table.add(info);
 
                 // Get potentially renamed output name (handles shadowing)
                 let output_name = self.define_in_scope(name, id);
 
                 // Update the symbol table with the output name
                 if let Some(SymbolInfo::Variable { name: n, .. }) =
-                    self.module.symbol_table.get_mut(id)
+                    self.module_mut().symbol_table.get_mut(id)
                 {
                     *n = output_name.clone();
                 }
@@ -224,14 +224,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                         name: name.clone(),
                                         ty: ResolvedType::Unknown,
                                     };
-                                    let id = self.module.symbol_table.add(info);
+                                    let id = self.module_mut().symbol_table.add(info);
 
                                     // Get potentially renamed output name (handles shadowing)
                                     let output_name = self.define_in_scope(name, id);
 
                                     // Update the symbol table with the output name
                                     if let Some(SymbolInfo::Variable { name: n, .. }) =
-                                        self.module.symbol_table.get_mut(id)
+                                        self.module_mut().symbol_table.get_mut(id)
                                     {
                                         *n = output_name;
                                     }
@@ -329,14 +329,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             name: name.clone(),
                             ty: resolved_type,
                         };
-                        let id = self.module.symbol_table.add(info);
+                        let id = self.module_mut().symbol_table.add(info);
 
                         // Get potentially renamed output name (handles shadowing)
                         let output_name = self.define_in_scope(name, id);
 
                         // Update the symbol table with the output name
                         if let Some(SymbolInfo::Variable { name: n, .. }) =
-                            self.module.symbol_table.get_mut(id)
+                            self.module_mut().symbol_table.get_mut(id)
                         {
                             *n = output_name.clone();
                         }
@@ -368,13 +368,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             let variant_name = path.segments[1].ident.to_string();
 
             // Check if the first segment is an enum type
-            if let Some(id) = self.resolve_in_scope(&enum_name) {
-                if let Some(SymbolInfo::Enum { variants, .. }) = self.module.symbol_table.get(id) {
-                    if variants.contains_key(&variant_name) {
+            if let Some(id) = self.resolve_in_scope(&enum_name)
+                && let Some(SymbolInfo::Enum { variants, .. }) = self.module().symbol_table.get(id)
+                    && variants.contains_key(&variant_name) {
                         return Some((enum_name, variant_name));
                     }
-                }
-            }
         }
 
         // Case 2: Single-segment path like `Some` or `None` (common enum prelude names)
@@ -411,16 +409,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             let name = path.segments[0].ident.to_string();
 
             // Check if this name resolves to a struct in scope
-            if let Some(id) = self.resolve_in_scope(&name) {
-                if let Some(SymbolInfo::Struct { name, fields, .. }) =
-                    self.module.symbol_table.get(id)
+            if let Some(id) = self.resolve_in_scope(&name)
+                && let Some(SymbolInfo::Struct { name, fields, .. }) =
+                    self.module().symbol_table.get(id)
                 {
                     // Check if it's a tuple struct by checking if first field is "0"
                     if fields.first().is_some_and(|(field_name, _)| field_name == "0") {
                         return Some(name.clone());
                     }
                 }
-            }
         }
 
         None

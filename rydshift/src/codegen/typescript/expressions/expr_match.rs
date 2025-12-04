@@ -339,7 +339,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             let pattern_condition = self.compile_pattern_condition(&arm.pattern, &temp_var);
             let mut body_stmts: Vec<Stmt> = vec![];
 
-            if self.pattern_has_bindings(&arm.pattern) {
+            if Self::pattern_has_bindings(&arm.pattern) {
                 if let ResolvedPattern::Slice {
                     front,
                     middle: _,
@@ -467,7 +467,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         // Add destructuring if any arm has bindings
         let first_arm_with_bindings = arms
             .iter()
-            .find(|arm| self.pattern_has_bindings(&arm.pattern));
+            .find(|arm| Self::pattern_has_bindings(&arm.pattern));
         if let Some(arm) = first_arm_with_bindings {
             let pattern = self.compile_pattern(&arm.pattern);
             stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
