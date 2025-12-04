@@ -2,7 +2,9 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Array` variants.
 
-use crate::semantic::{PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{
+    PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
+};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -16,13 +18,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///
     /// # Returns
     /// An `ArrayLiteral` or `Repeat` expression kind and the corresponding `Array` type.
-    pub(super) fn analyze_expr_array(
-        &mut self,
-        expr: &syn::ExprArray,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        self.analyze_expr_array_with_expected(expr, None)
-    }
-
     /// Analyzes an array literal with optional expected type hint.
     /// This enables bidirectional type inference for array elements.
     pub(super) fn analyze_expr_array_with_expected(
@@ -82,7 +77,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Find the first "real" type (ignoring Never and Unknown)
-        let first_real_type = types.iter()
+        let first_real_type = types
+            .iter()
             .find(|t| !matches!(t, ResolvedType::Never | ResolvedType::Unknown));
 
         let Some(first_type) = first_real_type else {
@@ -130,8 +126,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Numeric coercion: Number and BigInt unify to BigInt
         // (In Rust, explicit i64 type propagates to untyped integer literals)
         match (a, b) {
-            (ResolvedType::Primitive(PrimitiveType::Number), ResolvedType::Primitive(PrimitiveType::BigInt))
-            | (ResolvedType::Primitive(PrimitiveType::BigInt), ResolvedType::Primitive(PrimitiveType::Number)) => {
+            (
+                ResolvedType::Primitive(PrimitiveType::Number),
+                ResolvedType::Primitive(PrimitiveType::BigInt),
+            )
+            | (
+                ResolvedType::Primitive(PrimitiveType::BigInt),
+                ResolvedType::Primitive(PrimitiveType::Number),
+            ) => {
                 return Some(ResolvedType::Primitive(PrimitiveType::BigInt));
             }
             _ => {}
@@ -142,7 +144,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             if a_elems.len() != b_elems.len() {
                 return None;
             }
-            let unified_elems: Option<Vec<_>> = a_elems.iter()
+            let unified_elems: Option<Vec<_>> = a_elems
+                .iter()
                 .zip(b_elems.iter())
                 .map(|(ae, be)| Self::try_unify_types(ae, be))
                 .collect();

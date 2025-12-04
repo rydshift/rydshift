@@ -8,8 +8,8 @@ mod resolution;
 
 use super::super::helpers::GenericReturnMethod;
 use crate::semantic::{
-    GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind,
-    ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
+    GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind, ResolvedType,
+    SemanticAnalyzer, SymbolId, SymbolInfo,
 };
 use syn;
 
@@ -22,16 +22,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///     and signature retrieval.
     /// 3.  Performs type checking based on the resolved signature.
     /// 4.  Constructs the final `ResolvedExpressionKind::MethodCall` IR node.
-    pub fn analyze_expr_method_call(
-        &mut self,
-        expr: &syn::ExprMethodCall,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        self.analyze_expr_method_call_with_expected(expr, None)
-    }
-
-    /// Analyzes a method call expression with an optional expected type hint.
-    /// This enables bidirectional type inference for methods with generic return types
-    /// like `.into()`, `.collect()`, `.parse()`, etc.
+    ///
+    ///     Analyzes a method call expression with an optional expected type hint.
+    ///     This enables bidirectional type inference for methods with generic return types
+    ///     like `.into()`, `.collect()`, `.parse()`, etc.
     ///
     /// Type resolution priority:
     /// 1. Turbofish explicit type (highest priority)
@@ -144,7 +138,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Only handle insert/add methods
-        if !matches!(method_name, "insert" | "add" | "push" | "push_back" | "push_front") {
+        if !matches!(
+            method_name,
+            "insert" | "add" | "push" | "push_back" | "push_front"
+        ) {
             return;
         }
 
@@ -159,7 +156,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             ResolvedType::Unknown => true,
             ResolvedType::Generic(g) => {
                 // Check if any type params are Unknown
-                g.params.iter().any(|p| matches!(p, GenericParam::Type(ResolvedType::Unknown)))
+                g.params
+                    .iter()
+                    .any(|p| matches!(p, GenericParam::Type(ResolvedType::Unknown)))
             }
             _ => false,
         };
@@ -169,15 +168,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Get the variable info to determine the collection type
-        let collection_name = if let Some(SymbolInfo::Variable { ty, .. }) = self.module().symbol_table.get(var_id) {
-            match ty {
-                ResolvedType::Generic(g) => Some(g.base.name.clone()),
-                ResolvedType::Named(n) => Some(n.name.clone()),
-                _ => None,
-            }
-        } else {
-            None
-        };
+        let collection_name =
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module().symbol_table.get(var_id) {
+                match ty {
+                    ResolvedType::Generic(g) => Some(g.base.name.clone()),
+                    ResolvedType::Named(n) => Some(n.name.clone()),
+                    _ => None,
+                }
+            } else {
+                None
+            };
 
         // Infer types based on the method and arguments
         let inferred_type = match (collection_name.as_deref(), method_name, args.len()) {
@@ -203,14 +203,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         id: SymbolId::stdlib_placeholder(),
                         token: self.module().id,
                     }),
-                    params: vec![
-                        GenericParam::Type(key_type),
-                        GenericParam::Type(value_type),
-                    ],
+                    params: vec![GenericParam::Type(key_type), GenericParam::Type(value_type)],
                 }))
             }
             // Vec/VecDeque.push(value) -> infer element type
-            (Some(name @ ("Vec" | "VecDeque" | "LinkedList")), "push" | "push_back" | "push_front", 1) => {
+            (
+                Some(name @ ("Vec" | "VecDeque" | "LinkedList")),
+                "push" | "push_back" | "push_front",
+                1,
+            ) => {
                 let element_type = args[0].resolved_type.clone();
                 Some(ResolvedType::Generic(GenericType {
                     base: Box::new(NamedType {
@@ -226,7 +227,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Update the variable's type in the symbol table
         if let Some(new_type) = inferred_type
-            && let Some(SymbolInfo::Variable { ty, .. }) = self.module_mut().symbol_table.get_mut(var_id)
+            && let Some(SymbolInfo::Variable { ty, .. }) =
+                self.module_mut().symbol_table.get_mut(var_id)
         {
             *ty = new_type;
         }
@@ -248,15 +250,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let key_type = key_arg.resolved_type.clone();
 
         // Get current type and check if K needs inference
-        let (collection_name, current_params) =
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module().symbol_table.get(var_id)
-                && let ResolvedType::Generic(g) = ty
-                && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
-            {
-                (g.base.name.clone(), g.params.clone())
-            } else {
-                return;
-            };
+        let (collection_name, current_params) = if let Some(SymbolInfo::Variable { ty, .. }) =
+            self.module().symbol_table.get(var_id)
+            && let ResolvedType::Generic(g) = ty
+            && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
+        {
+            (g.base.name.clone(), g.params.clone())
+        } else {
+            return;
+        };
 
         // Check if K is Unknown
         let k_is_unknown = current_params
@@ -284,7 +286,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         });
 
         // Update the symbol table
-        if let Some(SymbolInfo::Variable { ty, .. }) = self.module_mut().symbol_table.get_mut(var_id) {
+        if let Some(SymbolInfo::Variable { ty, .. }) =
+            self.module_mut().symbol_table.get_mut(var_id)
+        {
             *ty = new_type;
         }
     }
@@ -336,15 +340,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         // Get current type and update
-        let (collection_name, current_params) =
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module().symbol_table.get(map_var_id)
-                && let ResolvedType::Generic(g) = ty
-                && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
-            {
-                (g.base.name.clone(), g.params.clone())
-            } else {
-                return;
-            };
+        let (collection_name, current_params) = if let Some(SymbolInfo::Variable { ty, .. }) =
+            self.module().symbol_table.get(map_var_id)
+            && let ResolvedType::Generic(g) = ty
+            && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
+        {
+            (g.base.name.clone(), g.params.clone())
+        } else {
+            return;
+        };
 
         // Build new params - use key_type if available and K is Unknown, use value_type for V
         let k_param = if let Some(kt) = key_type {
@@ -391,7 +395,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         });
 
         // Update the symbol table
-        if let Some(SymbolInfo::Variable { ty, .. }) = self.module_mut().symbol_table.get_mut(map_var_id)
+        if let Some(SymbolInfo::Variable { ty, .. }) =
+            self.module_mut().symbol_table.get_mut(map_var_id)
         {
             *ty = new_type;
         }

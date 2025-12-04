@@ -15,15 +15,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// 3.  Collects the resolved types of all elements into a `Vec<ResolvedType>`.
     /// 4.  Constructs the final `ResolvedType::Tuple` from the collected element types.
     /// 5.  Constructs the `ResolvedExpressionKind::TupleLiteral` IR node.
-    pub(super) fn analyze_expr_tuple(
-        &mut self,
-        expr: &syn::ExprTuple,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        self.analyze_expr_tuple_with_expected(expr, None)
-    }
-
-    /// Analyzes a tuple literal with optional expected type hint.
-    /// This enables bidirectional type inference for tuple elements.
+    ///     Analyzes a tuple literal with optional expected type hint.
+    ///     This enables bidirectional type inference for tuple elements.
     pub(super) fn analyze_expr_tuple_with_expected(
         &mut self,
         expr: &syn::ExprTuple,

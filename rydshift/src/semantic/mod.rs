@@ -151,11 +151,16 @@ pub enum SymbolInfo<'id> {
     /// Represents a `#[wasm_bindgen]` module. The code within is not translated
     /// but is compiled to WASM and imported by the generated TypeScript.
     WasmBindgenModule {
+        /// Path to the WASM glue module (e.g., "./pkg/module.js")
+        import_path: String,
+        /// Functions exported by this module
         functions: HashMap<String, SymbolId>,
     },
     /// Represents a generic `extern` block for FFI.
     ForeignModule {
-        name: String,
+        /// ABI string (e.g., "C", "system", "Rust")
+        abi: Option<String>,
+        /// Functions declared in the extern block
         functions: HashMap<String, SymbolId>,
     },
     /// Represents an inline module declaration (`mod name { ... }`).
@@ -301,11 +306,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         self.loop_stack.last().map(|l| &l.break_type)
     }
 
-    /// Get the current loop's label (if inside a loop).
-    pub(super) fn current_loop_label(&self) -> Option<&str> {
-        self.loop_stack.last().and_then(|l| l.label.as_deref())
-    }
-
     /// Find the break type for a labeled loop.
     pub(super) fn find_loop_break_type(
         &self,
@@ -344,13 +344,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn define_in_scope(&mut self, name: String, id: SymbolId) -> String {
         let current = self.current_scope;
         self.module_mut().scope_tree.define(current, name, id)
-    }
-
-    /// Get the current generic context (from the innermost function context).
-    fn current_generics(&self) -> &HashMap<String, SymbolId> {
-        static EMPTY: std::sync::LazyLock<HashMap<String, SymbolId>> =
-            std::sync::LazyLock::new(HashMap::new);
-        self.fn_stack.last().map(|f| &f.generics).unwrap_or(&EMPTY)
     }
 
     /// Resolve a name in the current scope (walks parent chain + generic context).
@@ -419,10 +412,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             [single] => self.resolve_ident(single),
             [first, rest @ ..] => {
                 // Try project-level resolution for absolute paths first
-                if first == "crate" || first == "super" || first == "self" {
-                    if let Some(id) = self.project.resolve_path(segments) {
-                        return Some(ResolvedName::Symbol(id));
-                    }
+                if ["crate", "super", "self"].contains(&first.as_str()) {
+                    return self
+                        .project
+                        .resolve_path(segments)
+                        .map(ResolvedName::Symbol);
                 }
 
                 // Fall back to local resolution (resolving first segment, then walking namespaces)
@@ -863,26 +857,6 @@ pub fn analyze_file_with_registry<'id>(
 // Project Analysis (Multi-file)
 // ============================================================================
 
-/// Error type for project analysis.
-#[derive(Debug)]
-pub enum ProjectError {
-    /// Failed to parse a file.
-    ParseError(String),
-    /// Failed to analyze a module.
-    AnalysisError(String),
-}
-
-impl std::fmt::Display for ProjectError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            ProjectError::ParseError(msg) => write!(f, "Parse error: {}", msg),
-            ProjectError::AnalysisError(msg) => write!(f, "Analysis error: {}", msg),
-        }
-    }
-}
-
-impl std::error::Error for ProjectError {}
-
 /// Result of analyzing an entire project.
 ///
 /// Contains all analyzed modules and the project context with cross-module information.
@@ -918,13 +892,13 @@ pub struct AnalyzedProject<'id> {
 /// ];
 ///
 /// generativity::make_guard!(guard);
-/// let project = analyze_project(&modules, guard, None)?;
+/// let project = analyze_project(&modules, guard, None);
 /// ```
 pub fn analyze_project<'id>(
     parsed_modules: &[ParsedModule],
     guard: Guard<'id>,
     registry: Option<crate::registry::TypeRegistry>,
-) -> Result<AnalyzedProject<'id>, ProjectError> {
+) -> AnalyzedProject<'id> {
     let mut project_context = ProjectContext::new();
     project_context.registry = registry;
     let module_id = ModuleId(guard.into());
@@ -970,9 +944,9 @@ pub fn analyze_project<'id>(
         all_diagnostics.report_all();
     }
 
-    Ok(AnalyzedProject {
+    AnalyzedProject {
         context: project_context,
-    })
+    }
 }
 
 /// Get a human-readable description of a syn::Item for diagnostics.

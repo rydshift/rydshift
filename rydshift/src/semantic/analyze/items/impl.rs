@@ -32,13 +32,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         // 3. Push a function frame with the self type for Self:: resolution
-        // We use enter_method with a dummy return type since we'll analyze methods individually
         let has_self_type = type_name.is_some();
         if let Some(ref ty_name) = type_name {
-            // Create a temporary frame to hold the self type context
-            let mut frame = crate::semantic::FnContext::new(ResolvedType::Unit, false, false);
-            frame.self_type_name = Some(ty_name.clone());
-            self.fn_stack.push(frame);
+            self.enter_method(ResolvedType::Unit, false, false, ty_name.clone());
         }
 
         // 4. Enter impl block scope

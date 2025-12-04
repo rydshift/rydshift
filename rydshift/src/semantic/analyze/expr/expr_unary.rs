@@ -65,7 +65,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // Check for unsafe dereference operations
                 // Note: Raw pointers (*const T, *mut T) are not currently supported in the type system,
                 // but this check is here for future use and as a guard against unknown dereferences.
-                if matches!(&operand.resolved_type, ResolvedType::Unknown) && !self.is_unsafe_context() {
+                if matches!(&operand.resolved_type, ResolvedType::Unknown)
+                    && !self.is_unsafe_context()
+                {
                     // Dereferencing an unknown type outside unsafe context could be invalid
                     self.emit_warning("Dereferencing unknown type outside unsafe context");
                 }
@@ -115,24 +117,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             ResolvedType::Primitive(_) => true,
             // Check Named types via symbol table for Copy trait impl
             ResolvedType::Named(named) => {
-                if let Some(info) = self.module().symbol_table.get(named.id) {
-                    match info {
-                        SymbolInfo::Struct {
-                            implemented_traits, ..
-                        }
-                        | SymbolInfo::Enum {
-                            implemented_traits, ..
-                        }
-                        | SymbolInfo::Union {
-                            implemented_traits, ..
-                        } => implemented_traits
-                            .values()
-                            .any(|impl_info| impl_info.trait_name == "Copy"),
-                        _ => false,
-                    }
-                } else {
-                    false // Unknown symbol, assume not Copy
-                }
+                matches!(
+                    self.module().symbol_table.get(named.id),
+                    Some(
+                        SymbolInfo::Struct { implemented_traits, .. }
+                        | SymbolInfo::Enum { implemented_traits, .. }
+                        | SymbolInfo::Union { implemented_traits, .. }
+                    ) if implemented_traits
+                        .values()
+                        .any(|impl_info| impl_info.trait_name == "Copy")
+                )
             }
             // References are Copy (the reference itself, not what it points to)
             ResolvedType::Reference(_) => true,

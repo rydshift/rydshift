@@ -3,11 +3,11 @@
 //! This module contains the implementation for analyzing `syn::Expr::Call` variants.
 mod method;
 
+use crate::semantic::types::GenericParam;
 use crate::semantic::{
     EnumVariant, EnumVariantKind, GenericType, NamedType, ResolvedExpression,
     ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
 };
-use crate::semantic::types::GenericParam;
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -18,15 +18,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// - Tuple struct construction (e.g., `Cents(100)`)
     /// - Enum variant construction (e.g., `Some(value)`, `Message::Move { x, y }`)
     /// - Standard library type constructors (e.g., `Vec::new()`, `String::from()`)
-    pub(super) fn analyze_expr_call(
-        &mut self,
-        expr: &syn::ExprCall,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        self.analyze_expr_call_with_expected(expr, None)
-    }
-
-    /// Analyzes a function call expression with optional expected type hint.
-    /// This enables bidirectional type inference for function arguments.
     pub(super) fn analyze_expr_call_with_expected(
         &mut self,
         expr: &syn::ExprCall,
@@ -46,7 +37,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let turbofish_args = self.extract_generic_args(&path.segments[0].arguments);
 
                 // Determine expected argument types based on expected return type
-                let expected_arg_type = self.infer_constructor_arg_type(&type_name, &method_name, expected);
+                let expected_arg_type =
+                    self.infer_constructor_arg_type(&type_name, &method_name, expected);
 
                 // Analyze arguments with expected type hint
                 let args: Vec<ResolvedExpression<'id>> = expr
@@ -56,9 +48,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     .collect();
 
                 // Check if this is a standard library type constructor
-                if let Some((kind, ty)) =
-                    self.try_std_type_constructor_with_expected(&type_name, &method_name, args.clone(), turbofish_args, expected)
-                {
+                if let Some((kind, ty)) = self.try_std_type_constructor_with_expected(
+                    &type_name,
+                    &method_name,
+                    args.clone(),
+                    turbofish_args,
+                    expected,
+                ) {
                     return (kind, ty);
                 }
 
@@ -69,32 +65,33 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         variants,
                         ..
                     }) = self.module().symbol_table.get(enum_id)
-                    && let Some(variant) = variants.get(&method_name) {
-                        let variant_kind = match variant {
-                            EnumVariant::Unit => EnumVariantKind::Unit,
-                            EnumVariant::Tuple(_) => EnumVariantKind::Tuple(args),
-                            EnumVariant::Struct(_) => {
-                                // This shouldn't happen for call syntax
-                                EnumVariantKind::Unit
-                            }
-                        };
+                    && let Some(variant) = variants.get(&method_name)
+                {
+                    let variant_kind = match variant {
+                        EnumVariant::Unit => EnumVariantKind::Unit,
+                        EnumVariant::Tuple(_) => EnumVariantKind::Tuple(args),
+                        EnumVariant::Struct(_) => {
+                            // This shouldn't happen for call syntax
+                            EnumVariantKind::Unit
+                        }
+                    };
 
-                        let ty = ResolvedType::Named(NamedType {
-                            name: enum_name.clone(),
-                            id: enum_id,
-                            token: self.module().id,
-                        });
+                    let ty = ResolvedType::Named(NamedType {
+                        name: enum_name.clone(),
+                        id: enum_id,
+                        token: self.module().id,
+                    });
 
-                        return (
-                            ResolvedExpressionKind::EnumVariantLiteral {
-                                enum_id,
-                                enum_name: enum_name.clone(),
-                                variant_name: method_name,
-                                variant_kind,
-                            },
-                            ty,
-                        );
-                    }
+                    return (
+                        ResolvedExpressionKind::EnumVariantLiteral {
+                            enum_id,
+                            enum_name: enum_name.clone(),
+                            variant_name: method_name,
+                            variant_kind,
+                        },
+                        ty,
+                    );
+                }
             }
 
             // Single-segment path: could be a tuple struct, regular function, or prelude enum variant
@@ -148,11 +145,17 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                             if let Some(arg) = args.get(i) {
                                                 // For tuple structs, extract the inner type if wrapped
                                                 // e.g., Box<Cents> -> Cents for Boxed<T>(Box<T>)
-                                                let inferred = Self::extract_element_type(&arg.resolved_type);
+                                                let inferred =
+                                                    Self::extract_element_type(&arg.resolved_type);
                                                 GenericParam::Type(inferred)
                                             } else if !g.bounds.is_empty() {
                                                 // If we have bounds, try first bound as fallback
-                                                GenericParam::Type(g.bounds.first().cloned().unwrap_or(ResolvedType::Unknown))
+                                                GenericParam::Type(
+                                                    g.bounds
+                                                        .first()
+                                                        .cloned()
+                                                        .unwrap_or(ResolvedType::Unknown),
+                                                )
                                             } else {
                                                 GenericParam::Type(ResolvedType::Unknown)
                                             }
@@ -426,19 +429,21 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     })
                     .unwrap_or_else(|| ty.clone())
             }
-            ResolvedType::Slice(elem) | ResolvedType::Reference(crate::semantic::ReferenceType { element_type: elem, .. }) => {
-                Self::extract_element_type(elem)
-            }
-            ResolvedType::Array { element_type, .. } => {
-                Self::extract_element_type(element_type)
-            }
+            ResolvedType::Slice(elem)
+            | ResolvedType::Reference(crate::semantic::ReferenceType {
+                element_type: elem, ..
+            }) => Self::extract_element_type(elem),
+            ResolvedType::Array { element_type, .. } => Self::extract_element_type(element_type),
             _ => ty.clone(),
         }
     }
 
     /// Infer Map<K, V> type parameters from an array literal argument.
     /// For HashMap::from([("a", 1), ("b", 2)]), extract K=String, V=Number from the first tuple.
-    fn infer_map_types_from_array(&self, arg: &ResolvedExpression<'id>) -> Option<Vec<GenericParam<'id>>> {
+    fn infer_map_types_from_array(
+        &self,
+        arg: &ResolvedExpression<'id>,
+    ) -> Option<Vec<GenericParam<'id>>> {
         // Check if the argument is an array type with tuple elements
         match &arg.resolved_type {
             ResolvedType::Array { element_type, .. } => {
@@ -586,10 +591,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         g.params.clone()
                     } else if method_name == "from" && !args.is_empty() {
                         self.infer_map_types_from_array(&args[0])
-                            .unwrap_or_else(|| vec![
-                                GenericParam::Type(ResolvedType::Unknown),
-                                GenericParam::Type(ResolvedType::Unknown),
-                            ])
+                            .unwrap_or_else(|| {
+                                vec![
+                                    GenericParam::Type(ResolvedType::Unknown),
+                                    GenericParam::Type(ResolvedType::Unknown),
+                                ]
+                            })
                     } else {
                         vec![
                             GenericParam::Type(ResolvedType::Unknown),

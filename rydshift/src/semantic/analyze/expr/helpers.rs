@@ -26,42 +26,6 @@ impl SmartPointerType {
     }
 }
 
-/// Standard library math constants
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum MathConstant {
-    Pi,
-    E,
-    Tau,
-    Sqrt2,
-    Ln2,
-    Ln10,
-}
-
-impl MathConstant {
-    pub fn from_str(s: &str) -> Option<Self> {
-        match s {
-            "PI" => Some(Self::Pi),
-            "E" => Some(Self::E),
-            "TAU" => Some(Self::Tau),
-            "SQRT_2" => Some(Self::Sqrt2),
-            "LN_2" => Some(Self::Ln2),
-            "LN_10" => Some(Self::Ln10),
-            _ => None,
-        }
-    }
-
-    pub fn to_js(self) -> &'static str {
-        match self {
-            Self::Pi => "Math.PI",
-            Self::E => "Math.E",
-            Self::Tau => "(2 * Math.PI)",
-            Self::Sqrt2 => "Math.SQRT2",
-            Self::Ln2 => "Math.LN2",
-            Self::Ln10 => "Math.LN10",
-        }
-    }
-}
-
 /// Methods with generic return types that require bidirectional type inference.
 /// These methods have return types that cannot be determined from the receiver alone
 /// and require context (type annotation, struct field type, function parameter type) to resolve.
@@ -106,7 +70,10 @@ impl GenericReturnMethod {
 
     /// Returns true if this method should use the expected type as-is
     pub fn uses_expected_directly(&self) -> bool {
-        matches!(self, Self::Into | Self::Default | Self::Parse | Self::Collect | Self::FromIterator)
+        matches!(
+            self,
+            Self::Into | Self::Default | Self::Parse | Self::Collect | Self::FromIterator
+        )
     }
 }
 
@@ -184,8 +151,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             ResolvedType::Generic(generic) => {
                 // Handle Box<T>, Rc<T>, Arc<T>, etc.
                 if SmartPointerType::from_str(&generic.base.name).is_some() {
-                    if let Some(crate::semantic::GenericParam::Type(inner)) =
-                        generic.params.first()
+                    if let Some(crate::semantic::GenericParam::Type(inner)) = generic.params.first()
                     {
                         Some(inner.clone())
                     } else {
@@ -339,10 +305,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// `resolved_type` in place, enabling correct code generation.
     ///
     /// For tuple/array expressions, this recursively coerces child elements.
-    pub(crate) fn coerce_to_type(
-        expr: &mut ResolvedExpression<'id>,
-        target: &ResolvedType<'id>,
-    ) {
+    pub(crate) fn coerce_to_type(expr: &mut ResolvedExpression<'id>, target: &ResolvedType<'id>) {
         // Skip if already matching or target is Unknown/Never
         if expr.resolved_type == *target
             || matches!(target, ResolvedType::Unknown | ResolvedType::Never)
@@ -363,16 +326,17 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Handle tuple coercion: coerce each element recursively
         if let (ResolvedType::Tuple(src_elems), ResolvedType::Tuple(target_elems)) =
             (&expr.resolved_type, target)
-            && src_elems.len() == target_elems.len() {
-                // Coerce inner elements if this is a TupleLiteral
-                if let ResolvedExpressionKind::TupleLiteral(elements) = &mut expr.kind {
-                    for (elem, target_elem_type) in elements.iter_mut().zip(target_elems.iter()) {
-                        Self::coerce_to_type(elem, target_elem_type);
-                    }
+            && src_elems.len() == target_elems.len()
+        {
+            // Coerce inner elements if this is a TupleLiteral
+            if let ResolvedExpressionKind::TupleLiteral(elements) = &mut expr.kind {
+                for (elem, target_elem_type) in elements.iter_mut().zip(target_elems.iter()) {
+                    Self::coerce_to_type(elem, target_elem_type);
                 }
-                // Update the expression's type to the target tuple type
-                expr.resolved_type = target.clone();
             }
+            // Update the expression's type to the target tuple type
+            expr.resolved_type = target.clone();
+        }
     }
 
     /// Determines if a type should be updated based on an expected type.

@@ -317,13 +317,7 @@ fn main() {
         generativity::make_guard!(guard);
         let registry = stdlib_registry.as_ref().map(|s| s.registry().clone());
 
-        let analyzed = match semantic::analyze_project(&parsed_modules, guard, registry) {
-            Ok(project) => project,
-            Err(e) => {
-                eprintln!("Project analysis failed: {}", e);
-                std::process::exit(1);
-            }
-        };
+        let analyzed = semantic::analyze_project(&parsed_modules, guard, registry);
 
         // Use output_file as the output directory for multi-file output
         let output_dir = Path::new(output_file);

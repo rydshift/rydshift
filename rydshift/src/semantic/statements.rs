@@ -65,7 +65,9 @@ pub enum ResolvedItem<'id> {
     /// A `use` declaration.
     Use { id: SymbolId },
     /// A foreign module (`extern "C" { ... }`).
-    ForeignModule,
+    ForeignModule { id: SymbolId },
+    /// A wasm-bindgen annotated module.
+    WasmBindgenModule { id: SymbolId },
     /// An unknown/unsupported item type that couldn't be analyzed.
     /// Contains a description of the item for diagnostic purposes.
     Unknown { description: String },

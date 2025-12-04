@@ -2,9 +2,7 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Closure` variants.
 
-use crate::semantic::{
-    FunctionType, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
-};
+use crate::semantic::{FunctionType, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -20,34 +18,32 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// 5.  Constructing the `ResolvedType::Function` to represent the closure's signature.
     /// 6.  Constructing the `ResolvedExpressionKind::Closure` IR node.
     /// 7.  Analyzing variables captured from the environment.
-    pub(super) fn analyze_expr_closure(
-        &mut self,
-        expr: &syn::ExprClosure,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
-        self.analyze_expr_closure_with_expected(expr, None)
-    }
-
-    /// Analyzes a closure expression with optional expected type hint.
-    /// This enables bidirectional type inference for closure parameters and return type.
+    ///     Analyzes a closure expression with optional expected type hint.
+    ///     This enables bidirectional type inference for closure parameters and return type.
     pub(super) fn analyze_expr_closure_with_expected(
         &mut self,
         expr: &syn::ExprClosure,
         expected: Option<&ResolvedType<'id>>,
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
         // Extract expected parameter types and return type from function type if available
-        let (expected_param_types, expected_return_type): (Option<&[ResolvedType<'id>]>, Option<&ResolvedType<'id>>) =
-            match expected {
-                Some(ResolvedType::Function(func_type)) => {
-                    (Some(func_type.param_types.as_slice()), Some(func_type.return_type.as_ref()))
-                }
-                _ => (None, None),
-            };
+        let (expected_param_types, expected_return_type): (
+            Option<&[ResolvedType<'id>]>,
+            Option<&ResolvedType<'id>>,
+        ) = match expected {
+            Some(ResolvedType::Function(func_type)) => (
+                Some(func_type.param_types.as_slice()),
+                Some(func_type.return_type.as_ref()),
+            ),
+            _ => (None, None),
+        };
 
         // 1. Create a new scope for the closure's parameters and body.
         self.enter_scope(crate::semantic::ScopeKind::Closure);
 
         // 2. Push a FnContext for the closure so return type validation works
-        let closure_return_type = expected_return_type.cloned().unwrap_or(ResolvedType::Unknown);
+        let closure_return_type = expected_return_type
+            .cloned()
+            .unwrap_or(ResolvedType::Unknown);
         let is_async = expr.asyncness.is_some();
         self.enter_function(closure_return_type, is_async, false);
 
@@ -79,12 +75,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::ReturnType::Default => {
                 // Use expected return type if available and body type is Unknown
                 if body.resolved_type == ResolvedType::Unknown {
-                    expected_return_type.cloned().unwrap_or_else(|| body.resolved_type.clone())
+                    expected_return_type
+                        .cloned()
+                        .unwrap_or_else(|| body.resolved_type.clone())
                 } else {
                     body.resolved_type.clone()
                 }
             }
-            syn::ReturnType::Type(_, ty) => self.resolve_type(ty),  // Explicit return type
+            syn::ReturnType::Type(_, ty) => self.resolve_type(ty), // Explicit return type
         };
 
         // Pop the closure's FnContext
@@ -208,19 +206,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     token: self.module().id,
                 })
             }
-        }
-    }
-
-    /// Extracts the primary name from a pattern, if it has one.
-    fn get_pattern_name(
-        &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-    ) -> Option<String> {
-        use crate::semantic::ResolvedPattern;
-        match pattern {
-            ResolvedPattern::Identifier { name, .. } => Some(name.clone()),
-            ResolvedPattern::At { name, .. } => Some(name.clone()),
-            _ => None,
         }
     }
 }
