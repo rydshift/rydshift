@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file focused on Result<T, E> type handling
 use std::result::Result;
 

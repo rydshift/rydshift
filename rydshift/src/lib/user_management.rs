@@ -1,3 +1,4 @@
+#![allow(warnings)]
 pub struct UserAccount {
     pub user_id: u32,
     pub user_name: String,

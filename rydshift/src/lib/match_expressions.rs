@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file for match expression compilation
 pub enum Color {
     Red,

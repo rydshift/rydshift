@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file for console output functionality
 pub fn test_basic_println() {
     println!();

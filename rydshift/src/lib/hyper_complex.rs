@@ -1,3 +1,4 @@
+#![allow(warnings)]
 //! Hyper-Complex Rust file to stress a Rust→TypeScript translator
 //! - primitives, bigints, options, results, tuples
 //! - structs (unit/tuple/named), enums (simple/complex), pattern matching with guards

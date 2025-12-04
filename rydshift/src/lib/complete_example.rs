@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Complete Demo Example - Showcasing All Conversion Features
 // This file demonstrates comprehensive snake_case to camelCase conversion
 // across all supported Rust constructs
@@ -5,7 +6,7 @@
 // Basic functions with snake_case names and parameters
 pub fn calculate_user_score(base_points: i32, bonus_multiplier: f64, time_factor: f64) -> i32 {
     let calculated_bonus = (base_points as f64 * bonus_multiplier * time_factor) as i32;
-    
+
     base_points + calculated_bonus
 }
 

@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test case for assignment operators and complex expressions
 // This file tests the improved expression compilation including:
 // - Assignment operators (+=, -=, *=, /=, %=)

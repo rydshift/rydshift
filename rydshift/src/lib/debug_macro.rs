@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Simple test case to debug macro processing issues
 
 pub struct TestStruct {

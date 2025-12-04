@@ -1,3 +1,5 @@
+#![allow(warnings)]
+
 use super::dom::Element;
 
 #[derive(Debug, Clone)]

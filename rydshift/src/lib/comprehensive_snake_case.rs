@@ -1,5 +1,5 @@
+#![allow(warnings)]
 pub fn calculate_total_price(base_price: f64, tax_rate: f64) -> f64 {
-    
     base_price + (base_price * tax_rate)
 }
 

@@ -1,3 +1,4 @@
+#![allow(warnings)]
 
 use super::dom::{Document, Element, EventTarget};
 use super::events::Event;

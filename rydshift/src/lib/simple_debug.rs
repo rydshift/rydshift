@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Simple debug test to isolate macro parsing issues
 
 pub fn test_single_variable() {

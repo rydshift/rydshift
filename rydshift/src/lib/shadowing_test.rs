@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file for Rust variable shadowing support
 // Tests that the transpiler correctly renames shadowed variables
 
@@ -5,7 +6,7 @@
 pub fn basic_shadow() -> i32 {
     let x = 5;
     let x = x + 10;
-    
+
     x * 2 // Should be 30
 }
 
@@ -13,17 +14,14 @@ pub fn basic_shadow() -> i32 {
 pub fn type_shadow() -> i32 {
     let x = "5";
     let x = x.parse::<i32>().unwrap();
-    
+
     x + 5 // Should be 10
 }
 
 /// Nested scope shadowing
 pub fn nested_shadow() -> i32 {
     let x = 1;
-    let result = {
-        
-        10
-    };
+    let result = { 10 };
     x + result // Should be 11 (outer x=1, result=10)
 }
 
@@ -38,7 +36,7 @@ pub fn closure_shadow() -> i32 {
 /// Parameter shadowing
 pub fn param_shadow(x: i32) -> i32 {
     let x = x * 2;
-    
+
     x + 1
 }
 
@@ -66,10 +64,7 @@ pub fn multi_shadow() -> i32 {
 pub fn match_shadow(opt: Option<i32>) -> i32 {
     let x = 100;
     match opt {
-        Some(x) => {
-            
-            x + 1
-        }
+        Some(x) => x + 1,
         None => x,
     }
 }

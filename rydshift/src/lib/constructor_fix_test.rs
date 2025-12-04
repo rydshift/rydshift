@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file to verify constructor logic, Result types, and method chaining fixes
 pub struct TestClass {
     pub value: i32,

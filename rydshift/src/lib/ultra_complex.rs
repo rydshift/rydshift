@@ -1,3 +1,4 @@
+#![allow(warnings)]
 use std::cell::RefCell;
 use std::fmt::{Debug, Display};
 use std::rc::Rc;
@@ -212,7 +213,7 @@ async fn async_add(x: i32, y: i32) -> i32 {
 
 async fn async_chain(xs: Vec<i32>) -> i32 {
     let sum1 = async_add(xs.iter().sum(), 10).await;
-    
+
     async_add(sum1, xs.len() as i32).await
 }
 

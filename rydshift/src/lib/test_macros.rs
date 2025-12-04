@@ -1,3 +1,4 @@
+#![allow(warnings)]
 pub fn test_panic_macros() {
     panic!("This is a panic message");
 }

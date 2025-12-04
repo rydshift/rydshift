@@ -1,3 +1,4 @@
+#![allow(warnings)]
 
 #[derive(Debug, Clone, Default)]
 pub struct CSSStyleDeclaration {

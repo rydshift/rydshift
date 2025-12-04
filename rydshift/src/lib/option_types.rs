@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file focused on Option<T> type handling
 
 pub fn test_basic_if_let_some(maybe_number: Option<i32>) -> String {

@@ -1,3 +1,4 @@
+#![allow(warnings)]
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
@@ -39,11 +40,7 @@ impl Person {
 }
 
 pub fn process_numbers(numbers: Vec<i32>) -> Vec<i32> {
-    numbers
-        .iter()
-        .filter(|&&x| x > 0)
-        .map(|&x| x * 2)
-        .collect()
+    numbers.iter().filter(|&&x| x > 0).map(|&x| x * 2).collect()
 }
 
 pub fn main() {

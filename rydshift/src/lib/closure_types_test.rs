@@ -1,3 +1,4 @@
+#![allow(warnings)]
 pub fn test_closure_with_explicit_types() -> i32 {
     let add = |x: i32, y: i32| -> i32 { x + y };
     add(1, 2)

@@ -1,3 +1,4 @@
+#![allow(warnings)]
 pub fn test_slice_patterns(arr: &[i32]) -> String {
     match arr {
         [] => "empty".to_string(),

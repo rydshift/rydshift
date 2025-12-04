@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // If you rely on **"loosening restraints"** (Type Erasure), the hardest things to transpile are not the complex generic types (which compile away), but the **runtime behaviors implied by the type system.**
 
 // Here are 5 levels of "Brutal," specifically designed to break a transpiler that simply maps Rust syntax to JavaScript syntax.

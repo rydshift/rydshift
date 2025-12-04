@@ -1,3 +1,5 @@
+#![allow(warnings)]
+
 use super::events::Event;
 
 #[derive(Debug, Clone)]

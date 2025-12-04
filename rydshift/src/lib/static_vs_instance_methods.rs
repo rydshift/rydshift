@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Comprehensive test for static vs instance method handling
 pub struct Calculator {
     pub value: f64,

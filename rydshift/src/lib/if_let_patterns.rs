@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file for if let pattern compilation
 use std::option::Option;
 use std::result::Result;

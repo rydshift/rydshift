@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Basic features test modules
 pub mod console_test;
 pub mod constructor_fix_test;

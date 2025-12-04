@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file to reproduce template literal and format string issues
 
 pub struct TestUser {

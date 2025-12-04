@@ -1,3 +1,4 @@
+#![allow(warnings)]
 // Test file for function parameter destructuring patterns
 
 pub struct Point {
