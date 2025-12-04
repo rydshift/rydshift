@@ -63,39 +63,38 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 }
 
                 // Check if this is an enum variant with arguments (e.g., Option::Some(value))
-                if let Some(enum_id) = self.resolve_in_scope(&type_name) {
-                    if let Some(SymbolInfo::Enum {
+                if let Some(enum_id) = self.resolve_in_scope(&type_name)
+                    && let Some(SymbolInfo::Enum {
                         name: enum_name,
                         variants,
                         ..
                     }) = self.module.symbol_table.get(enum_id)
-                    {
-                        if let Some(variant) = variants.get(&method_name) {
-                            let variant_kind = match variant {
-                                EnumVariant::Unit => EnumVariantKind::Unit,
-                                EnumVariant::Tuple(_) => EnumVariantKind::Tuple(args),
-                                EnumVariant::Struct(_) => {
-                                    // This shouldn't happen for call syntax
-                                    EnumVariantKind::Unit
-                                }
-                            };
+                {
+                    if let Some(variant) = variants.get(&method_name) {
+                        let variant_kind = match variant {
+                            EnumVariant::Unit => EnumVariantKind::Unit,
+                            EnumVariant::Tuple(_) => EnumVariantKind::Tuple(args),
+                            EnumVariant::Struct(_) => {
+                                // This shouldn't happen for call syntax
+                                EnumVariantKind::Unit
+                            }
+                        };
 
-                            let ty = ResolvedType::Named(NamedType {
-                                name: enum_name.clone(),
-                                id: enum_id,
-                                token: self.module.id,
-                            });
+                        let ty = ResolvedType::Named(NamedType {
+                            name: enum_name.clone(),
+                            id: enum_id,
+                            token: self.module.id,
+                        });
 
-                            return (
-                                ResolvedExpressionKind::EnumVariantLiteral {
-                                    enum_id,
-                                    enum_name: enum_name.clone(),
-                                    variant_name: method_name,
-                                    variant_kind,
-                                },
-                                ty,
-                            );
-                        }
+                        return (
+                            ResolvedExpressionKind::EnumVariantLiteral {
+                                enum_id,
+                                enum_name: enum_name.clone(),
+                                variant_name: method_name,
+                                variant_kind,
+                            },
+                            ty,
+                        );
                     }
                 }
             }
@@ -411,155 +410,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
     }
 
-    /// Try to handle standard library type constructors
-    fn try_std_type_constructor(
-        &self,
-        type_name: &str,
-        method_name: &str,
-        args: Vec<ResolvedExpression<'id>>,
-        turbofish_args: Vec<GenericParam<'id>>,
-    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
-        // Check if this is a known std library type constructor
-        let is_std_type = matches!(
-            type_name,
-            "Vec"
-                | "String"
-                | "HashMap"
-                | "HashSet"
-                | "BTreeMap"
-                | "BTreeSet"
-                | "VecDeque"
-                | "LinkedList"
-                | "BinaryHeap"
-                | "Box"
-                | "Rc"
-                | "Arc"
-                | "RefCell"
-                | "Cell"
-                | "Mutex"
-                | "RwLock"
-                | "Instant"
-                | "SystemTime"
-                | "Duration"
-                | "PhantomData"
-                // Primitives
-                | "i8" | "i16" | "i32" | "i64" | "i128" | "isize"
-                | "u8" | "u16" | "u32" | "u64" | "u128" | "usize"
-                | "f32" | "f64" | "bool" | "char"
-        );
-
-        let is_constructor = matches!(
-            method_name,
-            "new" | "from" | "with_capacity" | "default" | "from_iter" | "now" | "UNIX_EPOCH"
-        );
-
-        if is_std_type && is_constructor {
-            let return_type = match type_name {
-                "i64" | "u64" | "i128" | "u128" => {
-                    ResolvedType::Primitive(crate::semantic::PrimitiveType::BigInt)
-                }
-                "i8" | "i16" | "i32" | "u8" | "u16" | "u32" | "usize" | "isize" | "f32" | "f64" => {
-                    ResolvedType::Primitive(crate::semantic::PrimitiveType::Number)
-                }
-                "bool" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Bool),
-                "char" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Char),
-                "String" => ResolvedType::Primitive(crate::semantic::PrimitiveType::String),
-                // Collection types - use turbofish args if present, otherwise infer from arguments
-                "HashMap" | "BTreeMap" => {
-                    let params = if !turbofish_args.is_empty() {
-                        turbofish_args
-                    } else if method_name == "from" && !args.is_empty() {
-                        // Try to infer K, V types from HashMap::from([...]) array argument
-                        // The array should contain tuples like [(k1, v1), (k2, v2), ...]
-                        self.infer_map_types_from_array(&args[0])
-                            .unwrap_or_else(|| vec![
-                                GenericParam::Type(ResolvedType::Unknown),
-                                GenericParam::Type(ResolvedType::Unknown),
-                            ])
-                    } else {
-                        // Use Unknown params - will be inferred from .insert() calls
-                        vec![
-                            GenericParam::Type(ResolvedType::Unknown),
-                            GenericParam::Type(ResolvedType::Unknown),
-                        ]
-                    };
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(NamedType {
-                            name: type_name.to_string(),
-                            id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
-                        }),
-                        params,
-                    })
-                }
-                "HashSet" | "BTreeSet" => {
-                    let params = if !turbofish_args.is_empty() {
-                        turbofish_args
-                    } else {
-                        // Use Unknown param - will be inferred from .insert() calls
-                        vec![GenericParam::Type(ResolvedType::Unknown)]
-                    };
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(NamedType {
-                            name: type_name.to_string(),
-                            id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
-                        }),
-                        params,
-                    })
-                }
-                "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" => {
-                    let params = if !turbofish_args.is_empty() {
-                        turbofish_args
-                    } else {
-                        // Use Unknown param - will be inferred from .push() calls
-                        vec![GenericParam::Type(ResolvedType::Unknown)]
-                    };
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(NamedType {
-                            name: type_name.to_string(),
-                            id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
-                        }),
-                        params,
-                    })
-                }
-                // Smart pointer constructors: Box::new(value), Rc::new(value), Arc::new(value)
-                // Infer the inner type from the argument
-                "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock" => {
-                    let params = if !turbofish_args.is_empty() {
-                        turbofish_args
-                    } else if method_name == "new" && !args.is_empty() {
-                        // Infer inner type from the argument
-                        vec![GenericParam::Type(args[0].resolved_type.clone())]
-                    } else {
-                        vec![GenericParam::Type(ResolvedType::Unknown)]
-                    };
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(NamedType {
-                            name: type_name.to_string(),
-                            id: SymbolId::stdlib_placeholder(),
-                            token: self.module.id,
-                        }),
-                        params,
-                    })
-                }
-                _ => ResolvedType::Unknown,
-            };
-
-            Some((
-                ResolvedExpressionKind::StdTypeConstructor {
-                    type_name: type_name.to_string(),
-                    method_name: method_name.to_string(),
-                    args,
-                },
-                return_type,
-            ))
-        } else {
-            None
-        }
-    }
-
     /// Extract the inner element type from a container type.
     /// For example: Vec<i32> -> i32, Box<String> -> String, [[T; C]; R] -> T
     fn extract_element_type(&self, ty: &ResolvedType<'id>) -> ResolvedType<'id> {
@@ -595,42 +445,39 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         match &arg.resolved_type {
             ResolvedType::Array { element_type, .. } => {
                 // Element type should be a tuple (K, V)
-                if let ResolvedType::Tuple(tuple_elems) = element_type.as_ref() {
-                    if tuple_elems.len() == 2 {
-                        return Some(vec![
-                            GenericParam::Type(tuple_elems[0].clone()),
-                            GenericParam::Type(tuple_elems[1].clone()),
-                        ]);
-                    }
+                if let ResolvedType::Tuple(tuple_elems) = element_type.as_ref()
+                    && tuple_elems.len() == 2
+                {
+                    return Some(vec![
+                        GenericParam::Type(tuple_elems[0].clone()),
+                        GenericParam::Type(tuple_elems[1].clone()),
+                    ]);
                 }
             }
             ResolvedType::Slice(element_type) => {
                 // Element type should be a tuple (K, V)
-                if let ResolvedType::Tuple(tuple_elems) = element_type.as_ref() {
-                    if tuple_elems.len() == 2 {
-                        return Some(vec![
-                            GenericParam::Type(tuple_elems[0].clone()),
-                            GenericParam::Type(tuple_elems[1].clone()),
-                        ]);
-                    }
+                if let ResolvedType::Tuple(tuple_elems) = element_type.as_ref()
+                    && tuple_elems.len() == 2
+                {
+                    return Some(vec![
+                        GenericParam::Type(tuple_elems[0].clone()),
+                        GenericParam::Type(tuple_elems[1].clone()),
+                    ]);
                 }
             }
             _ => {}
         }
 
         // Also check if the expression itself is an ArrayLiteral
-        if let ResolvedExpressionKind::ArrayLiteral(elements) = &arg.kind {
-            if let Some(first_elem) = elements.first() {
-                // Check if it's a tuple
-                if let ResolvedType::Tuple(tuple_elems) = &first_elem.resolved_type {
-                    if tuple_elems.len() == 2 {
-                        return Some(vec![
-                            GenericParam::Type(tuple_elems[0].clone()),
-                            GenericParam::Type(tuple_elems[1].clone()),
-                        ]);
-                    }
-                }
-            }
+        if let ResolvedExpressionKind::ArrayLiteral(elements) = &arg.kind
+            && let Some(first_elem) = elements.first()
+            && let ResolvedType::Tuple(tuple_elems) = &first_elem.resolved_type
+            && tuple_elems.len() == 2
+        {
+            return Some(vec![
+                GenericParam::Type(tuple_elems[0].clone()),
+                GenericParam::Type(tuple_elems[1].clone()),
+            ]);
         }
 
         None
@@ -648,32 +495,30 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let expected = expected?;
 
         // For Map::from(array), expect array of (K, V) tuples
-        if matches!(type_name, "HashMap" | "BTreeMap") && method_name == "from" {
-            if let ResolvedType::Generic(g) = expected {
-                if g.params.len() >= 2 {
-                    if let (Some(GenericParam::Type(k)), Some(GenericParam::Type(v))) =
-                        (g.params.get(0), g.params.get(1))
-                    {
-                        // Expected array element type is (K, V)
-                        return Some(ResolvedType::Array {
-                            element_type: Box::new(ResolvedType::Tuple(vec![k.clone(), v.clone()])),
-                            length: 0, // Length is unknown at this point
-                        });
-                    }
-                }
-            }
+        if matches!(type_name, "HashMap" | "BTreeMap")
+            && method_name == "from"
+            && let ResolvedType::Generic(g) = expected
+            && g.params.len() >= 2
+            && let (Some(GenericParam::Type(k)), Some(GenericParam::Type(v))) =
+                (g.params.first(), g.params.get(1))
+        {
+            // Expected array element type is (K, V)
+            return Some(ResolvedType::Array {
+                element_type: Box::new(ResolvedType::Tuple(vec![k.clone(), v.clone()])),
+                length: 0, // Length is unknown at this point
+            });
         }
 
         // For Set::from(array), expect array of T
-        if matches!(type_name, "HashSet" | "BTreeSet") && method_name == "from" {
-            if let ResolvedType::Generic(g) = expected {
-                if let Some(GenericParam::Type(elem_type)) = g.params.first() {
-                    return Some(ResolvedType::Array {
-                        element_type: Box::new(elem_type.clone()),
-                        length: 0,
-                    });
-                }
-            }
+        if matches!(type_name, "HashSet" | "BTreeSet")
+            && method_name == "from"
+            && let ResolvedType::Generic(g) = expected
+            && let Some(GenericParam::Type(elem_type)) = g.params.first()
+        {
+            return Some(ResolvedType::Array {
+                element_type: Box::new(elem_type.clone()),
+                length: 0,
+            });
         }
 
         None

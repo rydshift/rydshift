@@ -79,27 +79,25 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Backpropagate return type to tail expression variable
         // If the tail expression is a simple variable reference with Unknown type params,
         // and we have an expected return type from the function context, update the variable's type.
-        if let Some(tail) = &tail_expression {
-            if let ResolvedExpressionKind::Variable(var_id) = &tail.kind {
-                if let Some(expected_return_type) = self.current_return_type().cloned() {
-                    // Check if update is needed first (immutable borrow)
-                    let should_update = if let Some(SymbolInfo::Variable { ty, .. }) =
-                        self.module.symbol_table.get(*var_id)
-                    {
-                        self.should_update_type(ty, &expected_return_type)
-                    } else {
-                        false
-                    };
+        if let Some(tail) = &tail_expression
+            && let ResolvedExpressionKind::Variable(var_id) = &tail.kind
+            && let Some(expected_return_type) = self.current_return_type().cloned()
+        {
+            // Check if update is needed first (immutable borrow)
+            let should_update = if let Some(SymbolInfo::Variable { ty, .. }) =
+                self.module.symbol_table.get(*var_id)
+            {
+                self.should_update_type(ty, &expected_return_type)
+            } else {
+                false
+            };
 
-                    // Then update if needed (mutable borrow)
-                    if should_update {
-                        if let Some(SymbolInfo::Variable { ty, .. }) =
-                            self.module.symbol_table.get_mut(*var_id)
-                        {
-                            *ty = expected_return_type;
-                        }
-                    }
-                }
+            // Then update if needed (mutable borrow)
+            if should_update
+                && let Some(SymbolInfo::Variable { ty, .. }) =
+                    self.module.symbol_table.get_mut(*var_id)
+            {
+                *ty = expected_return_type;
             }
         }
 
@@ -161,10 +159,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             (ResolvedPattern::Identifier { id, .. }, ty) => {
                 if let Some(SymbolInfo::Variable { ty: var_ty, .. }) =
                     self.module.symbol_table.get_mut(*id)
+                    && matches!(var_ty, ResolvedType::Unknown)
                 {
-                    if matches!(var_ty, ResolvedType::Unknown) {
-                        *var_ty = ty.clone();
-                    }
+                    *var_ty = ty.clone();
                 }
             }
 
@@ -187,10 +184,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // Update the binding variable
                 if let Some(SymbolInfo::Variable { ty: var_ty, .. }) =
                     self.module.symbol_table.get_mut(*id)
+                    && matches!(var_ty, ResolvedType::Unknown)
                 {
-                    if matches!(var_ty, ResolvedType::Unknown) {
-                        *var_ty = ty.clone();
-                    }
+                    *var_ty = ty.clone();
                 }
                 // Also propagate to subpattern
                 self.propagate_type_to_pattern(subpattern, ty);
@@ -288,7 +284,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let mut escape_next = false;
         let mut chars = s.chars().peekable();
 
-        while let Some(c) = chars.next() {
+        for c in chars {
             if escape_next {
                 current.push(c);
                 escape_next = false;
@@ -325,9 +321,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     current.push(c);
                 }
                 '>' if !in_string => {
-                    if angle_depth > 0 {
-                        angle_depth -= 1;
-                    }
+                    angle_depth = angle_depth.saturating_sub(1);
                     current.push(c);
                 }
                 ',' if depth == 0 && angle_depth == 0 && !in_string => {

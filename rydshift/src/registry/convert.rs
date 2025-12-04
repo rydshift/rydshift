@@ -1,5 +1,7 @@
 //! Conversion from raw rustdoc JSON types to registry types.
 
+#![allow(dead_code)]
+
 use super::parser::*;
 use super::types::*;
 use super::{RegistryError, TypeRegistry};

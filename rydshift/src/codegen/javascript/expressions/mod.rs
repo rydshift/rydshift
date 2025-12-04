@@ -550,7 +550,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         struct_id: SymbolId,
         _struct_name: &str,
         fields: &[ResolvedExpression<'id>],
-        resolved_type: &ResolvedType<'id>,
+        _resolved_type: &ResolvedType<'id>,
     ) -> Expr {
         // Get field types from symbol table
         let field_types: Vec<ResolvedType<'id>> = if let Some(SymbolInfo::Struct {
@@ -637,10 +637,10 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     fn is_bigint_expr(&self, expr: &Expr) -> bool {
         match expr {
             Expr::Call(call) => {
-                if let Callee::Expr(callee_expr) = &call.callee {
-                    if let Expr::Ident(ident) = callee_expr.as_ref() {
-                        return ident.sym.as_ref() == "BigInt";
-                    }
+                if let Callee::Expr(callee_expr) = &call.callee
+                    && let Expr::Ident(ident) = callee_expr.as_ref()
+                {
+                    return ident.sym.as_ref() == "BigInt";
                 }
                 false
             }
@@ -659,20 +659,16 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     ) -> Expr {
         // Check if this is a simple enum (all unit variants)
         // If so, unit variants should be string literals, not objects
-        if matches!(variant_kind, EnumVariantKind::Unit) {
-            if let Some(symbol) = self.module.symbol_table.get(enum_id) {
-                if let SymbolInfo::Enum { variants, .. } = symbol {
-                    let is_simple_enum = variants.values().all(|v| matches!(v, EnumVariant::Unit));
-                    if is_simple_enum {
-                        // Return just the string literal for simple enums
-                        return Expr::Lit(Lit::Str(Str {
-                            span: DUMMY_SP,
-                            value: variant_name.into(),
-                            raw: None,
-                        }));
-                    }
-                }
-            }
+        if matches!(variant_kind, EnumVariantKind::Unit)
+            && let Some(SymbolInfo::Enum { variants, .. }) = self.module.symbol_table.get(enum_id)
+            && variants.values().all(|v| matches!(v, EnumVariant::Unit))
+        {
+            // Return just the string literal for simple enums
+            return Expr::Lit(Lit::Str(Str {
+                span: DUMMY_SP,
+                value: variant_name.into(),
+                raw: None,
+            }));
         }
 
         let mut props: Vec<PropOrSpread> = vec![

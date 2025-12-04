@@ -31,8 +31,8 @@ mod expr_while;
 mod helpers;
 
 use crate::semantic::{
-    PrimitiveType, ResolvedAssignOp, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
-    ResolvedType, SemanticAnalyzer, SymbolInfo,
+    ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
+    ResolvedType, SemanticAnalyzer,
 };
 use syn;
 

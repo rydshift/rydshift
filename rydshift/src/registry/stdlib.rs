@@ -2,6 +2,8 @@
 //!
 //! This module handles loading rustdoc JSON for the Rust standard library (std/core).
 
+#![allow(dead_code)]
+
 use super::parser::RustdocJson;
 use super::{RegistryError, TypeRegistry};
 use std::path::{Path, PathBuf};

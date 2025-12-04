@@ -8,7 +8,7 @@ mod resolution;
 
 use super::super::helpers::GenericReturnMethod;
 use crate::semantic::{
-    FunctionType, GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind,
+    GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind,
     ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
 };
 use syn;
@@ -70,11 +70,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // 3. Bottom-up inference
         let return_type = if !type_args.is_empty() {
             // Turbofish has highest priority
-            if method_name == "collect" {
-                type_args[0].clone()
-            } else {
-                type_args[0].clone()
-            }
+            type_args[0].clone()
         } else if let Some(expected_ty) = expected {
             // Check if this method has a generic return type that should use expected
             if let Some(generic_method) = GenericReturnMethod::from_str(&method_name) {
@@ -173,15 +169,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Get the variable info to determine the collection type
-        let collection_name = if let Some(info) = self.module.symbol_table.get(var_id) {
-            if let SymbolInfo::Variable { ty, .. } = info {
-                match ty {
-                    ResolvedType::Generic(g) => Some(g.base.name.clone()),
-                    ResolvedType::Named(n) => Some(n.name.clone()),
-                    _ => None,
-                }
-            } else {
-                None
+        let collection_name = if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(var_id) {
+            match ty {
+                ResolvedType::Generic(g) => Some(g.base.name.clone()),
+                ResolvedType::Named(n) => Some(n.name.clone()),
+                _ => None,
             }
         } else {
             None
@@ -233,12 +225,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         // Update the variable's type in the symbol table
-        if let Some(new_type) = inferred_type {
-            if let Some(info) = self.module.symbol_table.get_mut(var_id) {
-                if let SymbolInfo::Variable { ty, .. } = info {
-                    *ty = new_type;
-                }
-            }
+        if let Some(new_type) = inferred_type
+            && let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get_mut(var_id)
+        {
+            *ty = new_type;
         }
     }
 
@@ -259,16 +249,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Get current type and check if K needs inference
         let (collection_name, current_params) =
-            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(var_id) {
-                if let ResolvedType::Generic(g) = ty {
-                    if matches!(g.base.name.as_str(), "HashMap" | "BTreeMap") {
-                        (g.base.name.clone(), g.params.clone())
-                    } else {
-                        return;
-                    }
-                } else {
-                    return;
-                }
+            if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(var_id)
+                && let ResolvedType::Generic(g) = ty
+                && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
+            {
+                (g.base.name.clone(), g.params.clone())
             } else {
                 return;
             };
@@ -353,16 +338,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Get current type and update
         let (collection_name, current_params) =
             if let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(map_var_id)
+                && let ResolvedType::Generic(g) = ty
+                && matches!(g.base.name.as_str(), "HashMap" | "BTreeMap")
             {
-                if let ResolvedType::Generic(g) = ty {
-                    if matches!(g.base.name.as_str(), "HashMap" | "BTreeMap") {
-                        (g.base.name.clone(), g.params.clone())
-                    } else {
-                        return;
-                    }
-                } else {
-                    return;
-                }
+                (g.base.name.clone(), g.params.clone())
             } else {
                 return;
             };

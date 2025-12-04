@@ -1,5 +1,5 @@
 use crate::registry::{
-    PrimitiveTypeRef, RegistryItem, TypeRef as RegistryTypeRef, TypeRegistry,
+    PrimitiveTypeRef, RegistryItem, TypeRef as RegistryTypeRef,
 };
 use crate::semantic::{
     GenericParam, GenericType, NamedType, PrimitiveType, ReferenceType, ResolvedType,

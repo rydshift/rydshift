@@ -1,5 +1,5 @@
 use crate::semantic::{
-    FunctionType, GenericParamDef, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolId,
+    FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolId,
     SymbolInfo,
 };
 use syn;

@@ -7,7 +7,7 @@ use std::collections::HashMap;
 
 use crate::registry::TypeRegistry;
 
-use super::{ResolvedType, SymbolId, SymbolInfo, SymbolTable};
+use super::{ModuleId, ResolvedItem, ResolvedType, SymbolId, SymbolTable};
 
 // ============================================================================
 // Scope System (Arena-based)
@@ -241,12 +241,18 @@ impl<'id> LoopFrame<'id> {
 /// Context for a single module/file being analyzed.
 ///
 /// Contains the scope tree, symbol table, and resolved items for one file.
+/// This is the unified module representation used by both the semantic analyzer
+/// and the code generator.
 #[derive(Debug)]
 pub struct ModuleContext<'id> {
+    /// Unique identifier for this module (for lifetime branding).
+    pub id: ModuleId<'id>,
     /// The scope tree for this module.
     pub scope_tree: ScopeTree,
     /// All symbols defined in this module.
     pub symbol_table: SymbolTable<'id>,
+    /// Resolved top-level items (functions, structs, enums, etc.).
+    pub items: Vec<ResolvedItem<'id>>,
     /// Resolved imports (use statements).
     pub imports: Vec<ResolvedImport>,
     /// The module's path from the crate root (e.g., ["crate", "utils", "helpers"]).
@@ -258,11 +264,13 @@ pub struct ModuleContext<'id> {
 }
 
 impl<'id> ModuleContext<'id> {
-    /// Create a new module context.
-    pub fn new() -> Self {
+    /// Create a new module context with the given module ID.
+    pub fn new(id: ModuleId<'id>) -> Self {
         Self {
+            id,
             scope_tree: ScopeTree::new(),
             symbol_table: SymbolTable::new(),
+            items: Vec::new(),
             imports: Vec::new(),
             path: vec!["crate".to_string()],
             name: "crate".to_string(),
@@ -271,7 +279,7 @@ impl<'id> ModuleContext<'id> {
     }
 
     /// Create a new module context with a specific path.
-    pub fn with_path(path: Vec<String>) -> Self {
+    pub fn with_path(id: ModuleId<'id>, path: Vec<String>) -> Self {
         let name = path.last().cloned().unwrap_or_else(|| "crate".to_string());
         let parent_path = if path.len() > 1 {
             Some(path[..path.len() - 1].to_vec())
@@ -279,8 +287,10 @@ impl<'id> ModuleContext<'id> {
             None
         };
         Self {
+            id,
             scope_tree: ScopeTree::new(),
             symbol_table: SymbolTable::new(),
+            items: Vec::new(),
             imports: Vec::new(),
             path,
             name,
@@ -289,11 +299,8 @@ impl<'id> ModuleContext<'id> {
     }
 }
 
-impl<'id> Default for ModuleContext<'id> {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+// Note: ModuleContext doesn't implement Default because it requires a ModuleId
+// which needs a generativity guard. Use ModuleContext::new(id) instead.
 
 /// A resolved import from a `use` statement.
 #[derive(Debug, Clone)]
@@ -341,12 +348,12 @@ impl<'a, 'id> ProjectContext<'a, 'id> {
     }
 
     /// Add a module to the project.
-    pub fn add_module(&mut self, path: Vec<String>) -> &mut ModuleContext<'id> {
+    pub fn add_module(&mut self, id: ModuleId<'id>, path: Vec<String>) -> &mut ModuleContext<'id> {
         let path_str = path.join("::");
         self.module_order.push(path_str.clone());
-        self.modules.entry(path_str.clone()).or_insert_with(|| {
-            ModuleContext::with_path(path)
-        });
+        self.modules
+            .entry(path_str.clone())
+            .or_insert_with(|| ModuleContext::with_path(id, path));
         self.modules.get_mut(&path_str).unwrap()
     }
 
@@ -362,9 +369,9 @@ impl<'a, 'id> ProjectContext<'a, 'id> {
 
     /// Iterate over all modules in discovery order.
     pub fn modules_in_order(&self) -> impl Iterator<Item = (&str, &ModuleContext<'id>)> {
-        self.module_order.iter().filter_map(move |path| {
-            self.modules.get(path).map(|m| (path.as_str(), m))
-        })
+        self.module_order
+            .iter()
+            .filter_map(move |path| self.modules.get(path).map(|m| (path.as_str(), m)))
     }
 
     /// Register a global symbol (e.g., crate root, extern crate).
@@ -387,10 +394,10 @@ impl<'a, 'id> ProjectContext<'a, 'id> {
         }
 
         // Check if it's a global symbol first
-        if path.len() == 1 {
-            if let Some(id) = self.global_symbols.get(&path[0]) {
-                return Some(*id);
-            }
+        if path.len() == 1
+            && let Some(id) = self.global_symbols.get(&path[0])
+        {
+            return Some(*id);
         }
 
         // Try to find the module containing this path

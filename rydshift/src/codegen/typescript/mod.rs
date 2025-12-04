@@ -1,3 +1,5 @@
+#![allow(dead_code)]
+
 pub mod block;
 pub mod expressions;
 pub mod items;

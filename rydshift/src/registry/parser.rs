@@ -2,6 +2,11 @@
 //!
 //! This module defines the raw serde types that match the rustdoc JSON format,
 //! allowing deserialization from JSON files.
+//!
+//! Note: Many fields are parsed but not directly read. They are used by serde
+//! for deserialization and may be needed for future features.
+
+#![allow(dead_code)]
 
 use serde::Deserialize;
 use std::collections::HashMap;

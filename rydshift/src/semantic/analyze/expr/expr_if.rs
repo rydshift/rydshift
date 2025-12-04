@@ -3,7 +3,7 @@
 //! This module contains the implementation for analyzing `syn::Expr::If` variants.
 
 use crate::semantic::{
-    EnumVariantPattern, PrimitiveType, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind,
+    PrimitiveType, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind,
     ResolvedLiteral, ResolvedPattern, ResolvedStatement, ResolvedType, SemanticAnalyzer,
 };
 use syn;

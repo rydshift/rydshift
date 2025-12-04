@@ -1,4 +1,4 @@
-use crate::semantic::{EnumVariant, GenericParamDef, ResolvedItem, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{EnumVariant, ResolvedItem, SemanticAnalyzer, SymbolInfo};
 use std::collections::HashMap;
 use syn;
 

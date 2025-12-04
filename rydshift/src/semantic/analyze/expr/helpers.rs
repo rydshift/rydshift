@@ -1,6 +1,6 @@
 use crate::semantic::{
     GenericParam, JsGlobalConstant, PrimitiveType, ResolvedExpression, ResolvedExpressionKind,
-    ResolvedLiteral, ResolvedType, SemanticAnalyzer,
+    ResolvedType, SemanticAnalyzer,
 };
 
 /// Smart pointer types that can be dereferenced

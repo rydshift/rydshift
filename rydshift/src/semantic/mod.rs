@@ -4,6 +4,8 @@
 //! It defines the `SemanticAnalyzer` struct, which traverses the `syn` AST,
 //! resolves symbols and types, and builds our high-level Intermediate Representation (IR).
 
+#![allow(dead_code)]
+
 // --- Module Structure ---
 pub mod analyze;
 pub mod blocks;
@@ -18,8 +20,6 @@ pub use patterns::*;
 pub use statements::*;
 pub use types::*;
 
-// Re-export the derive macro for convenience
-pub use rydshift_derive::SemanticInfo;
 
 // --- Crates ---
 use generativity::{Guard, Id};
@@ -95,11 +95,9 @@ pub struct GenericParamDef<'id> {
     pub bounds: Vec<ResolvedType<'id>>,
 }
 
-pub struct Module<'id> {
-    pub id: ModuleId<'id>,
-    pub symbol_table: SymbolTable<'id>,
-    pub items: Vec<ResolvedItem<'id>>,
-}
+/// Type alias for backwards compatibility during migration.
+/// New code should use `ModuleContext` directly.
+pub type Module<'id> = ModuleContext<'id>;
 
 /// Represents the detailed information stored for each symbol.
 #[derive(Debug, Clone)]
@@ -187,13 +185,11 @@ pub enum EnumVariant<'id> {
 // --- The Analyzer ---
 
 pub struct SemanticAnalyzer<'a, 'id> {
-    /// The module being analyzed (contains items).
-    pub(super) module: &'a mut Module<'id>,
+    /// The module being analyzed (contains scope_tree, symbol_table, items).
+    pub(super) module: &'a mut ModuleContext<'id>,
 
-    // --- Arena-based scope management ---
-    /// The scope tree for this module.
-    pub(super) scope_tree: ScopeTree,
-    /// Current scope ID (index into scope_tree).
+    // --- Scope tracking (index into module's scope_tree) ---
+    /// Current scope ID (index into module.scope_tree).
     pub(super) current_scope: ScopeId,
 
     // --- Context frames (replace parallel stacks) ---
@@ -209,6 +205,10 @@ pub struct SemanticAnalyzer<'a, 'id> {
 
     /// Optional type registry for external type resolution (from rustdoc JSON).
     pub(super) registry: Option<&'a crate::registry::TypeRegistry>,
+
+    /// Optional project context for cross-module resolution.
+    /// When set, enables resolving paths to other modules in the project.
+    pub(super) project: Option<&'a ProjectContext<'a, 'id>>,
 }
 
 // --- Compatibility helpers for gradual migration ---
@@ -264,13 +264,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Enter a new child scope of the given kind.
     pub(super) fn enter_scope(&mut self, kind: ScopeKind) {
-        let new_scope = self.scope_tree.new_child(self.current_scope, kind);
+        let new_scope = self.module.scope_tree.new_child(self.current_scope, kind);
         self.current_scope = new_scope;
     }
 
     /// Leave the current scope, returning to the parent.
     pub(super) fn leave_scope(&mut self) {
-        if let Some(parent) = self.scope_tree.parent(self.current_scope) {
+        if let Some(parent) = self.module.scope_tree.parent(self.current_scope) {
             self.current_scope = parent;
         }
     }
@@ -278,12 +278,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Define a symbol in the current scope.
     /// Returns the output name (may be renamed for shadowing, e.g., "x$1").
     pub(super) fn define_in_scope(&mut self, name: String, id: SymbolId) -> String {
-        self.scope_tree.define(self.current_scope, name, id)
+        self.module.scope_tree.define(self.current_scope, name, id)
     }
 
     /// Resolve a name in the current scope (walks parent chain + generic context).
     pub(super) fn resolve_in_scope(&self, name: &str) -> Option<SymbolId> {
-        self.scope_tree.resolve(self.current_scope, name, &self.generic_context_stack)
+        self.module.scope_tree.resolve(self.current_scope, name, &self.generic_context_stack)
     }
 
     // --- Unified Name Resolution ---
@@ -294,7 +294,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// 1. Generic context stack (for type parameters like T, U)
     /// 2. Current + parent scopes via scope_tree
     /// 3. Module-local symbols (via imports)
-    /// 4. Other modules / crate root (project context) - TODO
+    /// 4. Other modules / crate root (project context)
     /// 5. Type registry (std/core)
     pub fn resolve_ident(&self, name: &str) -> Option<ResolvedName<'id>> {
         // 1-2. Check scope chain + generic context
@@ -305,16 +305,22 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // 3. Check imports - currently handled by scope (TypeAlias entries)
         // TODO: Add explicit import resolution when imports Vec is populated
 
-        // 4. Other modules / crate root
-        // TODO: Implement when ProjectContext has modules map
+        // 4. Other modules / crate root (via project context)
+        if let Some(project) = self.project {
+            // Try to resolve as a global symbol (crate name, extern crate)
+            if let Some(sym) = project.resolve_global(name) {
+                return Some(ResolvedName::Symbol(sym));
+            }
+            // For multi-segment paths starting with this name, resolve_path handles it
+        }
 
         // 5. Type registry (std/core)
-        if let Some(registry) = self.registry {
-            if let Some(item) = registry.get_by_name(name).into_iter().next() {
-                // Convert registry item to ResolvedType
-                let resolved_type = self.convert_registry_item_to_resolved_name(item);
-                return Some(resolved_type);
-            }
+        if let Some(registry) = self.registry
+            && let Some(item) = registry.get_by_name(name).into_iter().next()
+        {
+            // Convert registry item to ResolvedType
+            let resolved_type = self.convert_registry_item_to_resolved_name(item);
+            return Some(resolved_type);
         }
 
         None
@@ -353,9 +359,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Resolve a name within a module's namespace.
+    ///
+    /// Note: Currently `ModuleId` is just a lifetime brand and doesn't identify
+    /// the module. For cross-module resolution, use `ProjectContext::resolve_path`
+    /// with the full module path instead.
     fn resolve_in_module_namespace(&self, _module_id: ModuleId<'id>, _name: &str) -> Option<ResolvedName<'id>> {
-        // TODO: Implement when ProjectContext has modules map
-        // Will look up the module's exported symbols
+        // ModuleId is a branding token, not a lookup key.
+        // Cross-module resolution requires the module path string.
+        // For now, this returns None. Use ProjectContext::resolve_path for cross-module lookups.
         None
     }
 
@@ -672,7 +683,7 @@ impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
 }
 
 /// The main entry point for the semantic analysis phase.
-pub fn analyze_file<'id>(file: &syn::File, guard: Guard<'id>) -> Result<Module<'id>, ()> {
+pub fn analyze_file<'id>(file: &syn::File, guard: Guard<'id>) -> Result<ModuleContext<'id>, ()> {
     analyze_file_with_registry(file, guard, None)
 }
 
@@ -684,21 +695,17 @@ pub fn analyze_file_with_registry<'id>(
     file: &syn::File,
     guard: Guard<'id>,
     registry: Option<&crate::registry::TypeRegistry>,
-) -> Result<Module<'id>, ()> {
+) -> Result<ModuleContext<'id>, ()> {
     let module_id = ModuleId(guard.into());
-    let mut module = Module {
-        id: module_id,
-        symbol_table: SymbolTable::new(),
-        items: Vec::new(),
-    };
+    let mut module = ModuleContext::new(module_id);
     let mut analyzer = SemanticAnalyzer {
         module: &mut module,
-        scope_tree: ScopeTree::new(),
         current_scope: ScopeId::ROOT,
         fn_stack: Vec::new(),
         loop_stack: Vec::new(),
         generic_context_stack: Vec::new(),
         registry,
+        project: None,
     };
     analyzer.visit_file(file);
     Ok(module)
@@ -733,9 +740,8 @@ impl std::error::Error for ProjectError {}
 /// Contains all analyzed modules and the project context with cross-module information.
 pub struct AnalyzedProject<'a, 'id> {
     /// The project context with module map and global symbols.
+    /// All analyzed modules are stored in context.modules.
     pub context: ProjectContext<'a, 'id>,
-    /// The analyzed modules as `Module` structs (for codegen compatibility).
-    pub modules: HashMap<String, Module<'id>>,
 }
 
 /// Analyze an entire project (multiple modules).
@@ -772,7 +778,6 @@ pub fn analyze_project<'a, 'id>(
     registry: Option<&'a crate::registry::TypeRegistry>,
 ) -> Result<AnalyzedProject<'a, 'id>, ProjectError> {
     let mut project_context = ProjectContext::new(registry);
-    let mut analyzed_modules: HashMap<String, Module<'id>> = HashMap::new();
     let module_id = ModuleId(guard.into());
 
     // Pass 1: Create module entries and collect top-level definitions
@@ -784,46 +789,31 @@ pub fn analyze_project<'a, 'id>(
     for parsed in parsed_modules {
         let path_str = parsed.path.join("::");
 
-        // Create module context entry
-        project_context.add_module(parsed.path.clone());
+        // Create module context entry (with scope_tree, symbol_table, items)
+        project_context.add_module(module_id, parsed.path.clone());
 
-        // Analyze the module
-        let mut module = Module {
-            id: module_id,
-            symbol_table: SymbolTable::new(),
-            items: Vec::new(),
-        };
-
-        // Scope for the analyzer borrow
-        let scope_tree = {
+        // Get mutable reference to the module and analyze it in place
+        // Note: Cross-module resolution during analysis isn't yet supported
+        // because we can't hold both mutable and immutable borrows to project_context.
+        // Cross-module resolution is available after analysis via ProjectContext::resolve_path.
+        if let Some(module) = project_context.get_module_mut(&path_str) {
             let mut analyzer = SemanticAnalyzer {
-                module: &mut module,
-                scope_tree: ScopeTree::new(),
+                module,
                 current_scope: ScopeId::ROOT,
                 fn_stack: Vec::new(),
                 loop_stack: Vec::new(),
                 generic_context_stack: Vec::new(),
                 registry,
+                project: None, // TODO: Enable when we implement cross-module resolution
             };
 
             // Use visit_file which handles both passes internally
             analyzer.visit_file(&parsed.ast);
-
-            // Return the scope tree before the borrow ends
-            std::mem::take(&mut analyzer.scope_tree)
-        };
-
-        // Copy the scope tree to the module context
-        if let Some(ctx) = project_context.get_module_mut(&path_str) {
-            ctx.scope_tree = scope_tree;
         }
-
-        analyzed_modules.insert(path_str, module);
     }
 
     Ok(AnalyzedProject {
         context: project_context,
-        modules: analyzed_modules,
     })
 }
 

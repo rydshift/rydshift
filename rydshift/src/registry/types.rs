@@ -2,6 +2,11 @@
 //!
 //! These types are intentionally lifetime-free since they represent external
 //! type information that doesn't participate in module branding.
+//!
+//! Note: Many fields may be unused currently but are part of the complete
+//! type representation for future use.
+
+#![allow(dead_code)]
 
 use std::collections::HashMap;
 

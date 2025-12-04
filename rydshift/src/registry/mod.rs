@@ -4,6 +4,8 @@
 //! rustdoc JSON output. It serves as a fallback lookup mechanism for the
 //! semantic analyzer when types are not found in the local symbol table.
 
+#![allow(dead_code)]
+
 mod convert;
 mod parser;
 mod query;

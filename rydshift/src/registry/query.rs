@@ -1,5 +1,7 @@
 //! Query API for the type registry.
 
+#![allow(dead_code)]
+
 use super::types::*;
 use super::TypeRegistry;
 
