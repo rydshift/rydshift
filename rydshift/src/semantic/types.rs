@@ -27,14 +27,11 @@ pub enum PrimitiveType {
 /// different dereference contexts (Copy types, moves, borrows, etc.).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DereferenceSemantics {
-    /// The dereference is transparent - just access the value.
-    /// Used for smart pointers (Box, Rc, Arc) and refs in non-move context.
-    Transparent,
     /// The dereference creates a bitwise copy (for Copy types).
     /// In JS, this means creating a new object: `{ ...self }` for structs.
     Copy,
     /// The dereference transfers ownership (move semantics).
-    /// In JS, this is the same as transparent since JS doesn't track ownership.
+    /// In JS, this just accesses the value since JS doesn't track ownership.
     Move,
 }
 

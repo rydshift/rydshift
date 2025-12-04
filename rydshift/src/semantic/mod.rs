@@ -8,12 +8,14 @@
 pub mod analyze;
 pub mod blocks;
 pub mod context;
+pub mod diagnostic;
 pub mod patterns;
 pub mod statements;
 pub mod types;
 
 pub use blocks::*;
 pub use context::*;
+pub use diagnostic::*;
 pub use patterns::*;
 pub use statements::*;
 pub use types::*;
@@ -21,6 +23,7 @@ pub use types::*;
 // --- Crates ---
 use generativity::{Guard, Id};
 use std::collections::HashMap;
+use std::path::PathBuf;
 use syn::visit::Visit;
 
 // --- Core Data Structures ---
@@ -55,8 +58,6 @@ pub enum ResolvedName<'id> {
     Symbol(SymbolId),
     /// A type from the TypeRegistry (std/core/external crates).
     Type(ResolvedType<'id>),
-    /// A module namespace (for path resolution like `foo::bar`).
-    Module(ModuleId<'id>),
 }
 
 #[derive(Debug)]
@@ -168,6 +169,25 @@ pub enum SymbolInfo<'id> {
         ty: ResolvedType<'id>,
         is_mutable: bool,
     },
+    /// Represents an `extern crate` declaration.
+    ExternCrate {
+        name: String,
+        alias: Option<String>,
+    },
+    /// Represents a trait alias (`trait Foo = Bar + Baz;`).
+    TraitAlias {
+        name: String,
+        bounds: Vec<ResolvedType<'id>>,
+        generics: Vec<GenericParamDef<'id>>,
+    },
+    /// Represents a C-style union definition.
+    Union {
+        name: String,
+        fields: Vec<(String, ResolvedType<'id>)>,
+        generics: Vec<GenericParamDef<'id>>,
+        inherent_methods: HashMap<String, SymbolId>,
+        implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
+    },
 }
 
 #[derive(Debug, Clone)]
@@ -201,6 +221,12 @@ pub struct SemanticAnalyzer<'a, 'id> {
 
     /// Stack of loop contexts (break type, label).
     pub(super) loop_stack: Vec<LoopContext<'id>>,
+
+    /// Diagnostic collector for errors and warnings.
+    pub(super) diagnostics: DiagnosticCollector,
+
+    /// Source file path (for error reporting).
+    pub(super) file_path: Option<PathBuf>,
 }
 
 // --- Module access helpers ---
@@ -217,6 +243,31 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         self.project
             .get_module_mut(&self.module_path)
             .expect("current module must exist in project")
+    }
+}
+
+// --- Diagnostic helpers ---
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Emit an error diagnostic with current context.
+    pub(super) fn emit_error(&mut self, message: impl Into<String>) {
+        let scope = self.module().scope_tree.get(self.current_scope);
+        self.diagnostics.emit(
+            Diagnostic::error(message)
+                .with_file(self.file_path.clone())
+                .with_module(Some(self.module_path.clone()))
+                .with_scope(scope.kind),
+        );
+    }
+
+    /// Emit a warning diagnostic with current context.
+    pub(super) fn emit_warning(&mut self, message: impl Into<String>) {
+        let scope = self.module().scope_tree.get(self.current_scope);
+        self.diagnostics.emit(
+            Diagnostic::warning(message)
+                .with_file(self.file_path.clone())
+                .with_module(Some(self.module_path.clone()))
+                .with_scope(scope.kind),
+        );
     }
 }
 
@@ -331,10 +382,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // 3. Check imports Vec for explicit imports
         for import in &self.module().imports {
-            if import.local_name == name && !import.is_glob {
-                if let Some(id) = import.symbol_id {
-                    return Some(ResolvedName::Symbol(id));
-                }
+            if import.local_name == name
+                && !import.is_glob
+                && let Some(id) = import.symbol_id
+            {
+                return Some(ResolvedName::Symbol(id));
             }
         }
 
@@ -359,13 +411,21 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Resolve a path (e.g., `foo::bar::Baz`) using the layered resolution chain.
     ///
     /// For single-segment paths, delegates to `resolve_ident`.
-    /// For multi-segment paths, resolves the first segment and then walks
-    /// through namespaces for subsequent segments.
+    /// For multi-segment paths, first tries project-level resolution for absolute
+    /// paths (crate::, super::, self::), then falls back to local resolution.
     pub fn resolve_path(&self, segments: &[String]) -> Option<ResolvedName<'id>> {
         match segments {
             [] => None,
             [single] => self.resolve_ident(single),
             [first, rest @ ..] => {
+                // Try project-level resolution for absolute paths first
+                if first == "crate" || first == "super" || first == "self" {
+                    if let Some(id) = self.project.resolve_path(segments) {
+                        return Some(ResolvedName::Symbol(id));
+                    }
+                }
+
+                // Fall back to local resolution (resolving first segment, then walking namespaces)
                 let base = self.resolve_ident(first)?;
                 self.resolve_path_from_base(base, rest)
             }
@@ -380,28 +440,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ) -> Option<ResolvedName<'id>> {
         for seg in rest {
             base = match base {
-                ResolvedName::Module(m) => self.resolve_in_module_namespace(m, seg)?,
                 ResolvedName::Symbol(sym) => self.resolve_in_symbol_namespace(sym, seg)?,
                 ResolvedName::Type(ref ty) => self.resolve_in_type_namespace(ty, seg)?,
             };
         }
         Some(base)
-    }
-
-    /// Resolve a name within a module's namespace.
-    ///
-    /// Note: Currently `ModuleId` is just a lifetime brand and doesn't identify
-    /// the module. For cross-module resolution, use `ProjectContext::resolve_path`
-    /// with the full module path instead.
-    fn resolve_in_module_namespace(
-        &self,
-        _module_id: ModuleId<'id>,
-        _name: &str,
-    ) -> Option<ResolvedName<'id>> {
-        // ModuleId is a branding token, not a lookup key.
-        // Cross-module resolution requires the module path string.
-        // For now, this returns None. Use ProjectContext::resolve_path for cross-module lookups.
-        None
     }
 
     /// Resolve a name within a symbol's namespace (e.g., associated items).
@@ -430,6 +473,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         return Some(ResolvedName::Symbol(method_id));
                     }
                 }
+                SymbolInfo::Union {
+                    inherent_methods, ..
+                } => {
+                    if let Some(&method_id) = inherent_methods.get(name) {
+                        return Some(ResolvedName::Symbol(method_id));
+                    }
+                }
                 SymbolInfo::Trait {
                     associated_types,
                     method_signatures,
@@ -453,6 +503,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                 SymbolInfo::Enum { name, .. } => Some(name.as_str()),
                                 SymbolInfo::Trait { name, .. } => Some(name.as_str()),
                                 SymbolInfo::TypeAlias { name, .. } => Some(name.as_str()),
+                                SymbolInfo::Union { name, .. } => Some(name.as_str()),
                                 _ => None,
                             };
                             if item_name == Some(name) {
@@ -585,7 +636,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             syn::Item::ForeignMod(i) => self.analyze_item_foreign_mod(i),
             syn::Item::Mod(i) => self.analyze_item_mod(i),
             syn::Item::Static(i) => self.analyze_item_static(i),
-            _ => ResolvedItem::ForeignModule, // Placeholder for less common items
+            syn::Item::ExternCrate(i) => self.analyze_item_extern_crate(i),
+            syn::Item::TraitAlias(i) => self.analyze_item_trait_alias(i),
+            syn::Item::Union(i) => self.analyze_item_union(i),
+            // Unsupported item types
+            item => {
+                let description = get_item_description(item);
+                self.emit_warning(format!("unsupported item type: {}", description));
+                ResolvedItem::Unknown { description }
+            }
         }
     }
 
@@ -726,7 +785,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 // The main `Visit` implementation for the analyzer.
 impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
     fn visit_file(&mut self, file: &'ast syn::File) {
-        // First pass: Define all top-level types (structs, enums, traits) and functions
+        // First pass: Define all top-level types (structs, enums, traits, unions) and functions
         // so they are known before we analyze function bodies and impls.
         for item in &file.items {
             match item {
@@ -742,6 +801,12 @@ impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
                 syn::Item::Fn(i) => {
                     self.pre_declare_fn(i);
                 }
+                syn::Item::Union(i) => {
+                    self.pre_declare_union(i);
+                }
+                syn::Item::TraitAlias(i) => {
+                    self.pre_declare_trait_alias(i);
+                }
                 _ => {}
             }
         }
@@ -752,11 +817,6 @@ impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
             self.module_mut().items.push(analyzed);
         }
     }
-}
-
-/// The main entry point for the semantic analysis phase.
-pub fn analyze_file<'id>(file: &syn::File, guard: Guard<'id>) -> Result<ModuleContext<'id>, ()> {
-    analyze_file_with_registry(file, guard, None)
 }
 
 /// Entry point for semantic analysis with an optional type registry.
@@ -782,8 +842,15 @@ pub fn analyze_file_with_registry<'id>(
         current_scope: ScopeId::ROOT,
         fn_stack: Vec::new(),
         loop_stack: Vec::new(),
+        diagnostics: DiagnosticCollector::new(),
+        file_path: None, // Single-file mode doesn't have a known path
     };
     analyzer.visit_file(file);
+
+    // Report any diagnostics
+    if analyzer.diagnostics.has_any() {
+        analyzer.diagnostics.report_all();
+    }
 
     // Extract the analyzed module from the project
     Ok(project
@@ -873,6 +940,8 @@ pub fn analyze_project<'id>(
 
     // Pass 2: Analyze each module with full project context available
     // Cross-module resolution is now enabled since we hold &mut ProjectContext
+    let mut all_diagnostics = DiagnosticCollector::new();
+
     for parsed in parsed_modules {
         let path_str = parsed.path.join("::");
 
@@ -882,10 +951,23 @@ pub fn analyze_project<'id>(
             current_scope: ScopeId::ROOT,
             fn_stack: Vec::new(),
             loop_stack: Vec::new(),
+            diagnostics: DiagnosticCollector::new(),
+            file_path: Some(parsed.file_path.clone()),
         };
 
         // Use visit_file which handles both passes internally
         analyzer.visit_file(&parsed.ast);
+
+        // Collect diagnostics from this module
+        all_diagnostics.merge(&mut analyzer.diagnostics);
+    }
+
+    // Validate imports across all modules
+    validate_imports(&project_context, &mut all_diagnostics);
+
+    // Report all diagnostics at the end
+    if all_diagnostics.has_any() {
+        all_diagnostics.report_all();
     }
 
     Ok(AnalyzedProject {
@@ -893,50 +975,51 @@ pub fn analyze_project<'id>(
     })
 }
 
-// --- SemanticInfo Trait ---
+/// Get a human-readable description of a syn::Item for diagnostics.
+fn get_item_description(item: &syn::Item) -> String {
+    match item {
+        syn::Item::Const(i) => format!("const `{}`", i.ident),
+        syn::Item::Enum(i) => format!("enum `{}`", i.ident),
+        syn::Item::ExternCrate(i) => format!("extern crate `{}`", i.ident),
+        syn::Item::Fn(i) => format!("fn `{}`", i.sig.ident),
+        syn::Item::ForeignMod(_) => "extern block".to_string(),
+        syn::Item::Impl(_) => "impl block".to_string(),
+        syn::Item::Macro(i) => i
+            .ident
+            .as_ref()
+            .map(|id| format!("macro `{}`", id))
+            .unwrap_or_else(|| "macro invocation".to_string()),
+        syn::Item::Mod(i) => format!("mod `{}`", i.ident),
+        syn::Item::Static(i) => format!("static `{}`", i.ident),
+        syn::Item::Struct(i) => format!("struct `{}`", i.ident),
+        syn::Item::Trait(i) => format!("trait `{}`", i.ident),
+        syn::Item::TraitAlias(i) => format!("trait alias `{}`", i.ident),
+        syn::Item::Type(i) => format!("type `{}`", i.ident),
+        syn::Item::Union(i) => format!("union `{}`", i.ident),
+        syn::Item::Use(_) => "use declaration".to_string(),
+        syn::Item::Verbatim(_) => "verbatim tokens".to_string(),
+        _ => "unknown item".to_string(),
+    }
+}
 
-/// A trait for gathering semantic information from AST types.
-///
-/// This trait is designed to be derived using the `#[derive(SemanticInfo)]` macro
-/// from the `rydshift_derive` crate. It provides methods for introspecting
-/// semantic IR types at runtime, enabling visitors and analyzers to traverse
-/// the resolved AST.
-///
-/// # Example
-///
-/// ```ignore
-/// use rydshift_derive::SemanticInfo;
-///
-/// #[derive(SemanticInfo)]
-/// pub struct ResolvedExpression<'id> {
-///     pub kind: ResolvedExpressionKind<'id>,
-///     pub resolved_type: ResolvedType<'id>,
-/// }
-/// ```
-pub trait SemanticInfo<'id> {
-    /// Returns the type name of this node (e.g., "ResolvedExpression").
-    fn type_name(&self) -> &'static str;
+/// This checks each module's imports and emits warnings for any that couldn't
+/// be resolved during analysis. Glob imports (`use foo::*`) are skipped since
+/// they require runtime expansion.
+fn validate_imports(project: &ProjectContext<'_>, diagnostics: &mut DiagnosticCollector) {
+    for (_path, module) in project.modules_in_order() {
+        for import in &module.imports {
+            // Skip glob imports - they're handled separately
+            if import.is_glob {
+                continue;
+            }
 
-    /// Returns the field names for this type (for structs) or the current variant (for enums).
-    fn field_names(&self) -> &'static [&'static str];
-
-    /// Collects all `SymbolId` values contained in this node (non-recursive).
-    fn symbol_ids(&self) -> Vec<SymbolId>;
-
-    /// Collects references to all `ResolvedType` values contained in this node (non-recursive).
-    fn resolved_types(&self) -> Vec<&ResolvedType<'id>>;
-
-    /// Collects references to all child `ResolvedExpression` values (non-recursive).
-    fn child_expressions(&self) -> Vec<&ResolvedExpression<'id>>;
-
-    /// Collects references to all child `ResolvedBlock` values (non-recursive).
-    fn child_blocks(&self) -> Vec<&ResolvedBlock<'id>>;
-
-    /// Returns variant names for enums. Default implementation returns empty slice.
-    fn variant_names() -> &'static [&'static str]
-    where
-        Self: Sized,
-    {
-        &[]
+            // Check if the import was resolved
+            if import.symbol_id.is_none() {
+                diagnostics.emit(
+                    Diagnostic::warning(format!("Unresolved import: {}", import.path.join("::")))
+                        .with_module(Some(module.name.clone())),
+                );
+            }
+        }
     }
 }

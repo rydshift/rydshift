@@ -96,13 +96,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
 
             // If we get here, it's not an enum variant we recognize
-            eprintln!("Error: Complex paths for struct literals are not yet supported.");
+            self.emit_error("Complex paths for struct literals are not yet supported");
             return (
                 ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
                 ResolvedType::Unknown,
             );
         } else {
-            eprintln!("Error: Complex paths for struct literals are not yet supported.");
+            self.emit_error("Complex paths for struct literals are not yet supported");
             // Return a placeholder on error.
             return (
                 ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
@@ -111,7 +111,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         };
 
         let struct_id = self.resolve_in_scope(&struct_name).unwrap_or_else(|| {
-            eprintln!("Error: Cannot find struct `{}` in this scope.", struct_name);
+            self.emit_error(format!("Cannot find struct `{}` in this scope.", struct_name));
             SymbolId(usize::MAX)
         });
 
@@ -128,7 +128,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             });
             (fields.clone(), resolved_struct_type)
         } else {
-            eprintln!("Error: `{}` is not a struct.", struct_name);
+            self.emit_error(format!("`{}` is not a struct.", struct_name));
             (vec![], ResolvedType::Unknown)
         };
 
@@ -194,10 +194,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         if base.is_none() {
             for (expected_field, _) in &struct_fields {
                 if !provided_field_names.contains(expected_field) {
-                    eprintln!(
-                        "Error: Field `{}` is missing from struct literal.",
+                    self.emit_error(format!(
+                        "Field `{}` is missing from struct literal.",
                         expected_field
-                    );
+                    ));
                 }
             }
         }

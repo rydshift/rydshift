@@ -48,15 +48,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             if *expected_return_type != actual_return_type
                 && actual_return_type != ResolvedType::Unknown
             {
-                eprintln!(
-                    "Error: Mismatched return type. Function expects `{:?}`, but found `{:?}`.",
+                self.emit_error(format!(
+                    "Mismatched return type. Function expects `{:?}`, but found `{:?}`.",
                     expected_return_type, actual_return_type
-                );
+                ));
             }
         } else {
             // This case would indicate a `return` statement outside of a function,
             // which is a syntax error caught by `rustc` before our analyzer runs.
-            eprintln!("Error: `return` statement outside of a function.");
+            self.emit_error("`return` statement outside of a function");
         }
 
         // 3. The type of a `return` expression itself is always `!`.

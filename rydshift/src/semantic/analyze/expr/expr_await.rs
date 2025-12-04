@@ -18,9 +18,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         if !self.is_async_context() {
             // In a real compiler, this would emit a diagnostic error:
             // "await is only allowed inside async functions or blocks"
-            eprintln!(
-                "Warning: `.await` used outside of async context - this is invalid in Rust"
-            );
+            self.emit_warning("`.await` used outside of async context - this is invalid in Rust");
         }
 
         // Analyze the inner expression (the future)

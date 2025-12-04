@@ -243,7 +243,7 @@ impl<'id> LoopContext<'id> {
 /// and the code generator.
 ///
 /// Note: ModuleContext doesn't implement Default because it requires a ModuleId
-/// which needs a generativity guard. Use ModuleContext::new(id) instead.
+/// which needs a generativity guard. Use ModuleContext::with_path(id, path) instead.
 #[derive(Debug)]
 pub struct ModuleContext<'id> {
     /// Unique identifier for this module (for lifetime branding).
@@ -260,33 +260,12 @@ pub struct ModuleContext<'id> {
     pub path: Vec<String>,
     /// The module's simple name (last segment of path).
     pub name: String,
-    /// Parent module path (None for crate root).
-    pub parent_path: Option<Vec<String>>,
 }
 
 impl<'id> ModuleContext<'id> {
-    /// Create a new module context with the given module ID.
-    pub fn new(id: ModuleId<'id>) -> Self {
-        Self {
-            id,
-            scope_tree: ScopeTree::new(),
-            symbol_table: SymbolTable::new(),
-            items: Vec::new(),
-            imports: Vec::new(),
-            path: vec!["crate".to_string()],
-            name: "crate".to_string(),
-            parent_path: None,
-        }
-    }
-
     /// Create a new module context with a specific path.
     pub fn with_path(id: ModuleId<'id>, path: Vec<String>) -> Self {
         let name = path.last().cloned().unwrap_or_else(|| "crate".to_string());
-        let parent_path = if path.len() > 1 {
-            Some(path[..path.len() - 1].to_vec())
-        } else {
-            None
-        };
         Self {
             id,
             scope_tree: ScopeTree::new(),
@@ -295,7 +274,6 @@ impl<'id> ModuleContext<'id> {
             imports: Vec::new(),
             path,
             name,
-            parent_path,
         }
     }
 }
@@ -445,19 +423,15 @@ pub struct ParsedModule {
     pub ast: syn::File,
     /// The module's path from the crate root (e.g., ["crate", "utils"]).
     pub path: Vec<String>,
-    /// The module's simple name.
-    pub name: String,
 }
 
 impl ParsedModule {
     /// Create a new parsed module.
     pub fn new(file_path: std::path::PathBuf, ast: syn::File, path: Vec<String>) -> Self {
-        let name = path.last().cloned().unwrap_or_else(|| "crate".to_string());
         Self {
             file_path,
             ast,
             path,
-            name,
         }
     }
 }

@@ -81,6 +81,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         })
         | Some(SymbolInfo::Enum {
             inherent_methods, ..
+        })
+        | Some(SymbolInfo::Union {
+            inherent_methods, ..
         }) = self.module().symbol_table.get(type_symbol_id)
         {
             // Find the method by name in the list of inherent methods.

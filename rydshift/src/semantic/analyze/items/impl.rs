@@ -41,25 +41,77 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             self.fn_stack.push(frame);
         }
 
-        // 4. Analyze Items (Methods)
+        // 4. Enter impl block scope
+        self.enter_scope(crate::semantic::ScopeKind::Impl);
+
+        // 5. Analyze Items (Methods) and collect method IDs
         let mut resolved_items = Vec::new();
+        let mut method_ids: Vec<(String, SymbolId)> = Vec::new();
 
         for impl_item in &item.items {
             if let syn::ImplItem::Fn(method) = impl_item {
-                let resolved_method = self.analyze_impl_method(method, &self_ty, type_name.as_deref());
+                let method_name = method.sig.ident.to_string();
+                let resolved_method =
+                    self.analyze_impl_method(method, &self_ty, type_name.as_deref());
+
+                // Extract the method's SymbolId from the resolved item
+                if let ResolvedItem::Function { id, .. } = &resolved_method {
+                    method_ids.push((method_name, *id));
+                }
+
                 resolved_items.push(resolved_method);
             }
         }
+
+        // Leave impl block scope
+        self.leave_scope();
 
         // Restore previous self type
         if has_self_type {
             self.fn_stack.pop();
         }
 
+        // 6. Register methods on the target type's inherent_methods
+        // This allows Type::method resolution to work
+        if trait_id.is_none() {
+            // Inherent impl (not a trait impl)
+            self.register_inherent_methods(type_id, &method_ids);
+        }
+
         ResolvedItem::Impl {
             trait_id,
             type_id,
             items: resolved_items,
+        }
+    }
+
+    /// Register methods as inherent methods on the target type
+    fn register_inherent_methods(&mut self, type_id: SymbolId, methods: &[(String, SymbolId)]) {
+        if let Some(info) = self.module_mut().symbol_table.get_mut(type_id) {
+            match info {
+                SymbolInfo::Struct {
+                    inherent_methods, ..
+                } => {
+                    for (name, id) in methods {
+                        inherent_methods.insert(name.clone(), *id);
+                    }
+                }
+                SymbolInfo::Enum {
+                    inherent_methods, ..
+                } => {
+                    for (name, id) in methods {
+                        inherent_methods.insert(name.clone(), *id);
+                    }
+                }
+                SymbolInfo::Union {
+                    inherent_methods, ..
+                } => {
+                    for (name, id) in methods {
+                        inherent_methods.insert(name.clone(), *id);
+                    }
+                }
+                _ => {}
+            }
         }
     }
 

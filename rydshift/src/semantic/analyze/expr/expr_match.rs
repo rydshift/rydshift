@@ -11,6 +11,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let mut result_type = ResolvedType::Unknown;
 
         for arm in &expr.arms {
+            // Enter match arm scope to isolate pattern bindings
+            self.enter_scope(crate::semantic::ScopeKind::Match);
+
             let pattern = self.analyze_pattern(&arm.pat);
             let guard = arm
                 .guard
@@ -28,6 +31,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 guard,
                 body,
             });
+
+            self.leave_scope();
         }
 
         (

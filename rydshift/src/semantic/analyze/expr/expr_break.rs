@@ -43,24 +43,24 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         && *expected_type != ResolvedType::Unknown
                         && actual_break_type != ResolvedType::Unknown
                     {
-                        eprintln!(
-                            "Error: Mismatched break type. Loop expects `{:?}`, but found `{:?}`.",
+                        self.emit_error(format!(
+                            "Mismatched break type. Loop expects `{:?}`, but found `{:?}`.",
                             expected_type, actual_break_type
-                        );
+                        ));
                     }
                 }
                 // This is a `for` or `while` loop.
                 None => {
                     if break_value.is_some() {
-                        eprintln!(
-                            "Error: `break` with a value is not allowed in this loop type (`for` or `while`)."
+                        self.emit_error(
+                            "`break` with a value is not allowed in this loop type (`for` or `while`)."
                         );
                     }
                 }
             }
         } else {
             // This indicates a `break` outside of any loop.
-            eprintln!("Error: `break` statement outside of a loop.");
+            self.emit_error("`break` statement outside of a loop");
         }
 
         // 4. The type of a `break` expression itself is always `!`.

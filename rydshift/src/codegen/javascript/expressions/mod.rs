@@ -125,8 +125,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             ResolvedExpressionKind::Dereference { inner, semantics } => {
                 use crate::semantic::DereferenceSemantics;
                 match semantics {
-                    DereferenceSemantics::Transparent | DereferenceSemantics::Move => {
-                        // Transparent: just access the value (smart pointers, refs)
+                    DereferenceSemantics::Move => {
+                        // Move: just access the value (JS doesn't track ownership)
                         self.compile_expr(inner)
                     }
                     DereferenceSemantics::Copy => {

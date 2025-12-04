@@ -76,7 +76,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 return self.make_assign_expr(left, right, ResolvedAssignOp::ShrAssign);
             }
             _ => {
-                eprintln!("Error: Unsupported binary operator found.");
+                self.emit_error("Unsupported binary operator found");
                 return (
                     ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
                     ResolvedType::Unknown,
@@ -181,6 +181,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     SymbolInfo::Enum {
                         implemented_traits, ..
                     } => Some(implemented_traits),
+                    SymbolInfo::Union {
+                        implemented_traits, ..
+                    } => Some(implemented_traits),
                     _ => None,
                 };
 
@@ -232,6 +235,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         implemented_traits, ..
                     } => Some(implemented_traits),
                     SymbolInfo::Enum {
+                        implemented_traits, ..
+                    } => Some(implemented_traits),
+                    SymbolInfo::Union {
                         implemented_traits, ..
                     } => Some(implemented_traits),
                     _ => None,

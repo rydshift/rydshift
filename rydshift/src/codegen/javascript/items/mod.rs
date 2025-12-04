@@ -2,13 +2,16 @@
 
 mod item_const;
 mod item_enum;
+mod item_extern_crate;
 mod item_function;
 mod item_impl;
 mod item_module;
 mod item_static;
 mod item_struct;
 mod item_trait;
+mod item_trait_alias;
 mod item_type_alias;
+mod item_union;
 
 use super::JsCodegen;
 use crate::semantic::{ResolvedItem, ResolvedPattern};
@@ -28,7 +31,13 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             ResolvedItem::Static { id } => self.generate_static(*id),
             ResolvedItem::TypeAlias { id } => self.generate_type_alias(*id),
             ResolvedItem::Trait { id } => self.generate_trait(*id),
-            _ => None,
+            ResolvedItem::ExternCrate { id } => self.generate_extern_crate(*id),
+            ResolvedItem::TraitAlias { id } => self.generate_trait_alias(*id),
+            ResolvedItem::Union { id } => self.generate_union(*id),
+            // Items that don't generate code
+            ResolvedItem::Use { .. } | ResolvedItem::ForeignModule | ResolvedItem::Unknown { .. } => {
+                None
+            }
         }
     }
 

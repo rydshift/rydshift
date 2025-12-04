@@ -9,3 +9,6 @@ pub mod r#const;
 pub mod r#use;
 pub mod foreign_mod;
 pub mod r#static;
+pub mod extern_crate;
+pub mod trait_alias;
+pub mod r#union;

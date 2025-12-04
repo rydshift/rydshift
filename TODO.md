@@ -13,3 +13,14 @@
 
   Root cause: Method receiver typing isn't handling &self correctly - it
   should create a Reference type wrapping the Self type.
+
+field parent_path is never read
+  ModuleContext has a derived impl for the trait Debug, but this is intentionally ignored during
+  dead code analysis (rustc dead_code)
+  hint: field in this struct
+  methods resolve_global and resolve_path are never used (rustc dead_code)
+  hint: methods in this implementation
+  methods resolve_global and resolve_path are never used (rustc dead_code)
+  hint: methods in this implementation
+  field name is never read (rustc dead_code)
+  hint: field in this struct

@@ -66,6 +66,9 @@ pub enum ResolvedItem<'id> {
     Use { id: SymbolId },
     /// A foreign module (`extern "C" { ... }`).
     ForeignModule,
+    /// An unknown/unsupported item type that couldn't be analyzed.
+    /// Contains a description of the item for diagnostic purposes.
+    Unknown { description: String },
 }
 
 /// Represents a single, fully resolved statement.

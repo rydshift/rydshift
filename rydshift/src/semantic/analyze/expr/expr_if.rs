@@ -44,10 +44,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             if condition.resolved_type != ResolvedType::Primitive(PrimitiveType::Bool)
                 && condition.resolved_type != ResolvedType::Unknown
             {
-                eprintln!(
-                    "Error: Mismatched types. `if` condition must be a boolean, but found `{:?}`.",
+                self.emit_error(format!(
+                    "Mismatched types. `if` condition must be a boolean, but found `{:?}`.",
                     condition.resolved_type
-                );
+                ));
             }
 
             (condition, None)
@@ -85,10 +85,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         } else {
             // If there's no `else` block, the expression's type is always `()`.
             if then_type != ResolvedType::Unit {
-                eprintln!(
-                    "Error: `if` expression with no `else` must return `()`, but `then` branch returns `{:?}`.",
+                self.emit_error(format!(
+                    "`if` expression with no `else` must return `()`, but `then` branch returns `{:?}`.",
                     then_type
-                );
+                ));
             }
             (None, ResolvedType::Unit)
         };
@@ -119,7 +119,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 }
             }
             _ => {
-                eprintln!("Error: Expected a block or `if` expression for `else` branch.");
+                self.emit_error("Expected a block or `if` expression for `else` branch");
                 ResolvedBlock {
                     statements: vec![],
                     tail_expression: None,

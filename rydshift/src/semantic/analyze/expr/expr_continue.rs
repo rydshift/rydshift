@@ -34,7 +34,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
         // 1. Check if we are inside any loop.
         if self.loop_stack.is_empty() {
-            eprintln!("Error: `continue` statement outside of a loop.");
+            self.emit_error("`continue` statement outside of a loop");
         }
 
         // 2. If a label is present, validate it.
@@ -46,7 +46,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 .iter()
                 .any(|l| l.label.as_deref() == Some(&label_name));
             if !is_valid_label {
-                eprintln!("Error: Use of undeclared label `{}`.", label_name);
+                self.emit_error(format!("Use of undeclared label `{}`.", label_name));
             }
         }
 

@@ -232,19 +232,6 @@ pub enum JsGlobalConstant {
     MathLn10,
 }
 
-impl JsGlobalConstant {
-    pub fn to_js(self) -> &'static str {
-        match self {
-            Self::MathPi => "Math.PI",
-            Self::MathE => "Math.E",
-            Self::MathTau => "(2 * Math.PI)",
-            Self::MathSqrt2 => "Math.SQRT2",
-            Self::MathLn2 => "Math.LN2",
-            Self::MathLn10 => "Math.LN10",
-        }
-    }
-}
-
 /// Represents the kind of enum variant for EnumVariantLiteral
 #[derive(Debug, Clone, PartialEq)]
 pub enum EnumVariantKind<'id> {

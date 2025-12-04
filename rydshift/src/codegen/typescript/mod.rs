@@ -9,7 +9,9 @@ pub mod types;
 use crate::semantic as ir;
 use shim_tracker::ShimTracker;
 use std::cell::Cell;
-use swc_common::{DUMMY_SP, SyntaxContext};
+use std::path::{Path, PathBuf};
+use swc_common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
+use swc_common::{BytePos, DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
     Ident, ImportDecl, ImportNamedSpecifier, ImportPhase, ImportSpecifier, Module, ModuleDecl,
     ModuleItem, Str,
@@ -23,6 +25,10 @@ pub struct TsCodegen<'a, 'id> {
     try_counter: Cell<u32>,
     /// Tracks which @mirror/typescript shim types are used
     shim_tracker: ShimTracker,
+    /// Comments to attach to the output
+    comments: SingleThreadedComments,
+    /// Counter for unique comment positions
+    comment_pos_counter: Cell<u32>,
 }
 
 impl<'a, 'id> TsCodegen<'a, 'id> {
@@ -32,12 +38,41 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             wildcard_counter: Cell::new(0),
             try_counter: Cell::new(0),
             shim_tracker: ShimTracker::new(),
+            comments: SingleThreadedComments::default(),
+            comment_pos_counter: Cell::new(1),
         }
     }
 
     /// Get a reference to the shim tracker
     pub fn shim_tracker(&self) -> &ShimTracker {
         &self.shim_tracker
+    }
+
+    /// Get a reference to the comments
+    pub fn comments(&self) -> &SingleThreadedComments {
+        &self.comments
+    }
+
+    /// Get a unique byte position for attaching comments
+    pub fn next_comment_pos(&self) -> BytePos {
+        let pos = self.comment_pos_counter.get();
+        self.comment_pos_counter.set(pos + 1);
+        BytePos(pos)
+    }
+
+    /// Attach a line comment as a leading comment at the given position
+    pub fn attach_comment(&self, pos: BytePos, text: String) {
+        if text.is_empty() {
+            return;
+        }
+        self.comments.add_leading(
+            pos,
+            Comment {
+                kind: CommentKind::Line,
+                span: DUMMY_SP,
+                text: format!(" {}", text).into(),
+            },
+        );
     }
 
     /// Escapes TypeScript/JavaScript reserved words
@@ -71,6 +106,26 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         let id = self.try_counter.get();
         self.try_counter.set(id + 1);
         format!("__try{}", id)
+    }
+
+    /// Compute the output path for this module based on its module path.
+    ///
+    /// For example:
+    /// - `["crate"]` → `base_dir/index.ts`
+    /// - `["crate", "utils"]` → `base_dir/utils.ts`
+    /// - `["crate", "utils", "helpers"]` → `base_dir/utils/helpers.ts`
+    pub fn output_path(&self, base_dir: &Path) -> PathBuf {
+        let path_segments: Vec<_> = self.module.path.iter().skip(1).collect(); // Skip "crate"
+        if path_segments.is_empty() {
+            base_dir.join("index.ts")
+        } else {
+            let path_str = path_segments
+                .iter()
+                .map(|s| s.as_str())
+                .collect::<Vec<_>>()
+                .join("/");
+            base_dir.join(path_str).with_extension("ts")
+        }
     }
 
     /// Check if an enum is a "simple" enum (all unit variants)

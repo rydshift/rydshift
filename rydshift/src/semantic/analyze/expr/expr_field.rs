@@ -70,7 +70,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let index = if let syn::Member::Unnamed(index) = &expr.member {
                     index.index as usize
                 } else {
-                    eprintln!("Error: Expected a numeric index for a tuple.");
+                    self.emit_error("Expected a numeric index for a tuple");
                     return (
                         ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
                         ResolvedType::Unknown,

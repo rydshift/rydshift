@@ -165,48 +165,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             _ => {}
         }
 
-        // Resolve against symbol table
-        if let Some(id) = self.resolve_in_scope(&name)
-            && let Some(info) = self.module().symbol_table.get(id)
-        {
-            match info {
-                SymbolInfo::Struct { name: struct_name, .. }
-                | SymbolInfo::Enum { name: struct_name, .. }
-                | SymbolInfo::Trait {
-                    name: struct_name, ..
-                } => {
-                    let named_type = NamedType {
-                        name: struct_name.clone(),
-                        id,
-                        token: self.module().id,
-                    };
+        // Use unified resolution (handles imports, cross-module, registry)
+        let segments: Vec<String> = type_path
+            .path
+            .segments
+            .iter()
+            .map(|s| s.ident.to_string())
+            .collect();
 
-                    // If there are generic arguments, wrap in a GenericType
-                    if !generic_args.is_empty() {
-                        return ResolvedType::Generic(GenericType {
-                            base: Box::new(named_type),
-                            params: generic_args,
-                        });
-                    }
-
-                    return ResolvedType::Named(named_type);
-                }
-                SymbolInfo::TypeAlias { target, .. } => {
-                    // Return the target type of the alias
-                    // If generic args are provided, we might need to substitute them (TODO)
-                    // For now, just return the target.
-                    return target.clone();
-                }
-                SymbolInfo::GenericParam { name: param_name, .. } => {
-                    // Return a placeholder named type for generic params
-                    return ResolvedType::Named(NamedType {
-                        name: param_name.clone(),
-                        id,
-                        token: self.module().id,
-                    });
-                }
-                _ => return ResolvedType::Unknown,
-            }
+        if let Some(resolved_name) = self.resolve_path(&segments) {
+            return self.resolved_name_to_type(resolved_name, generic_args);
         }
 
         // Query registry for external types (before falling back to placeholder)
@@ -469,7 +437,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This bridges the unified name resolution system with the type resolution system.
     /// - Symbol → looks up SymbolInfo and converts to appropriate ResolvedType
     /// - Type → returns the type directly
-    /// - Module → returns Unknown (modules aren't types)
     pub(crate) fn resolved_name_to_type(
         &self,
         name: crate::semantic::ResolvedName<'id>,
@@ -524,37 +491,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     }
                 ty
             }
-            ResolvedName::Module(_) => {
-                // Modules aren't types
-                ResolvedType::Unknown
-            }
         }
-    }
-
-    /// Resolve a type path using the unified resolution chain.
-    ///
-    /// This method uses `resolve_path` for the path resolution and then
-    /// converts the result to a ResolvedType.
-    pub(crate) fn resolve_type_path_unified(
-        &mut self,
-        type_path: &syn::TypePath,
-    ) -> Option<ResolvedType<'id>> {
-        // Extract segments
-        let segments: Vec<String> = type_path
-            .path
-            .segments
-            .iter()
-            .map(|s| s.ident.to_string())
-            .collect();
-
-        // Use unified resolution
-        let resolved = self.resolve_path(&segments)?;
-
-        // Extract generic arguments from the last segment
-        let last_segment = type_path.path.segments.last()?;
-        let generic_args = self.extract_generic_args(&last_segment.arguments);
-
-        // Convert to ResolvedType
-        Some(self.resolved_name_to_type(resolved, generic_args))
     }
 }

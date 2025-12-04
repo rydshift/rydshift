@@ -10,6 +10,7 @@ use crate::semantic as ir;
 use shim_tracker::ShimTracker;
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
+use std::path::{Path, PathBuf};
 use swc_common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
 use swc_common::{BytePos, DUMMY_SP, SyntaxContext};
 use swc_ecma_ast::{
@@ -120,6 +121,26 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         let id = self.try_counter.get();
         self.try_counter.set(id + 1);
         format!("__try{}", id)
+    }
+
+    /// Compute the output path for this module based on its module path.
+    ///
+    /// For example:
+    /// - `["crate"]` → `base_dir/index.js`
+    /// - `["crate", "utils"]` → `base_dir/utils.js`
+    /// - `["crate", "utils", "helpers"]` → `base_dir/utils/helpers.js`
+    pub fn output_path(&self, base_dir: &Path) -> PathBuf {
+        let path_segments: Vec<_> = self.module.path.iter().skip(1).collect(); // Skip "crate"
+        if path_segments.is_empty() {
+            base_dir.join("index.js")
+        } else {
+            let path_str = path_segments
+                .iter()
+                .map(|s| s.as_str())
+                .collect::<Vec<_>>()
+                .join("/");
+            base_dir.join(path_str).with_extension("js")
+        }
     }
 
     /// Check if an enum is a "simple" enum (all unit variants)

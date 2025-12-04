@@ -4,7 +4,7 @@
 
 use crate::semantic::{
     DereferenceSemantics, PrimitiveType, ResolvedExpressionKind, ResolvedType, ResolvedUnaryOp,
-    SemanticAnalyzer,
+    SemanticAnalyzer, SymbolInfo,
 };
 use syn;
 
@@ -43,10 +43,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let op = ResolvedUnaryOp::Not;
                 // Type check: `!` only works on booleans.
                 if operand.resolved_type != ResolvedType::Primitive(PrimitiveType::Bool) {
-                    eprintln!(
-                        "Error: Cannot apply logical NOT `!` to non-boolean type {:?}.",
+                    self.emit_error(format!(
+                        "Cannot apply logical NOT `!` to non-boolean type {:?}.",
                         operand.resolved_type
-                    );
+                    ));
                 }
                 // The result type is the `Output` of the `Not` trait, which is always bool.
                 let resolved_type = self.resolve_trait_output_type(
@@ -67,9 +67,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // but this check is here for future use and as a guard against unknown dereferences.
                 if matches!(&operand.resolved_type, ResolvedType::Unknown) && !self.is_unsafe_context() {
                     // Dereferencing an unknown type outside unsafe context could be invalid
-                    eprintln!(
-                        "Warning: Dereferencing unknown type outside unsafe context"
-                    );
+                    self.emit_warning("Dereferencing unknown type outside unsafe context");
                 }
 
                 // The result type is the inner type of a reference, Box, etc.
@@ -83,16 +81,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         ResolvedType::Unknown
                     });
 
-                // Determine the dereference semantics based on the result type
-                // TODO: Check if we're in a Clone impl context to set Copy semantics
-                let semantics = match &resolved_type {
-                    // Primitives are always Copy in Rust
-                    ResolvedType::Primitive(_) => DereferenceSemantics::Transparent,
-                    // Named types (structs, enums) might be Copy - for now default to Copy
-                    // since most derived Clone impls use *self for Copy types
-                    ResolvedType::Named(_) => DereferenceSemantics::Copy,
-                    // For everything else, default to transparent
-                    _ => DereferenceSemantics::Transparent,
+                // Determine the dereference semantics based on whether the type is Copy
+                let semantics = if self.is_copy_type(&resolved_type) {
+                    DereferenceSemantics::Copy
+                } else {
+                    DereferenceSemantics::Move
                 };
 
                 let kind = ResolvedExpressionKind::Dereference {
@@ -103,12 +96,50 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
             // Handle any other unary operators (future-proofing)
             _ => {
-                eprintln!("Error: Unknown unary operator.");
+                self.emit_error("Unknown unary operator");
                 (
                     ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
                     ResolvedType::Unknown,
                 )
             }
+        }
+    }
+
+    /// Check if a type implements the Copy trait.
+    ///
+    /// This is used to determine dereference semantics: Copy types can be
+    /// bitwise copied, while non-Copy types require move semantics.
+    fn is_copy_type(&self, ty: &ResolvedType<'id>) -> bool {
+        match ty {
+            // Primitives are always Copy
+            ResolvedType::Primitive(_) => true,
+            // Check Named types via symbol table for Copy trait impl
+            ResolvedType::Named(named) => {
+                if let Some(info) = self.module().symbol_table.get(named.id) {
+                    match info {
+                        SymbolInfo::Struct {
+                            implemented_traits, ..
+                        }
+                        | SymbolInfo::Enum {
+                            implemented_traits, ..
+                        }
+                        | SymbolInfo::Union {
+                            implemented_traits, ..
+                        } => implemented_traits
+                            .values()
+                            .any(|impl_info| impl_info.trait_name == "Copy"),
+                        _ => false,
+                    }
+                } else {
+                    false // Unknown symbol, assume not Copy
+                }
+            }
+            // References are Copy (the reference itself, not what it points to)
+            ResolvedType::Reference(_) => true,
+            // Unit is Copy
+            ResolvedType::Unit => true,
+            // Everything else: assume not Copy
+            _ => false,
         }
     }
 }

@@ -22,10 +22,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         if condition.resolved_type != ResolvedType::Primitive(PrimitiveType::Bool)
             && condition.resolved_type != ResolvedType::Unknown
         {
-            eprintln!(
-                "Error: Mismatched types. `while` condition must be a boolean, but found `{:?}`.",
+            self.emit_error(format!(
+                "Mismatched types. `while` condition must be a boolean, but found `{:?}`.",
                 condition.resolved_type
-            );
+            ));
         }
 
         let block = self.analyze_block(&expr.body);
