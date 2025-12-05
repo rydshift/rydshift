@@ -1127,11 +1127,13 @@ impl<'a> JsCodegen<'a> {
 
             CustomMethod::Insert if compiled_args.len() == 1 => {
                 // For Set: set.insert(value) -> set.insert(value) (shim method)
+                self.shim_tracker().mark_used(ShimType::HashSet);
                 self.member_call(receiver_expr, "insert", compiled_args)
             }
 
             CustomMethod::Insert if compiled_args.len() == 2 => {
                 // Map: map.insert(key, value) -> map.insert(key, value) (shim method)
+                self.shim_tracker().mark_used(ShimType::HashMap);
                 self.member_call(receiver_expr, "insert", compiled_args)
             }
 
@@ -1144,16 +1146,19 @@ impl<'a> JsCodegen<'a> {
 
             CustomMethod::PushFront => {
                 // VecDeque: dq.push_front(v) -> dq.pushFront(v) (shim method)
+                self.shim_tracker().mark_used(ShimType::VecDeque);
                 self.member_call(receiver_expr, "pushFront", compiled_args)
             }
 
             CustomMethod::PushBack => {
                 // VecDeque: dq.push_back(v) -> dq.pushBack(v) (shim method)
+                self.shim_tracker().mark_used(ShimType::VecDeque);
                 self.member_call(receiver_expr, "pushBack", compiled_args)
             }
 
             CustomMethod::PopFront => {
                 // VecDeque: dq.pop_front() -> dq.popFront() ?? null (shim method)
+                self.shim_tracker().mark_used(ShimType::VecDeque);
                 Expr::Bin(BinExpr {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
@@ -1164,6 +1169,7 @@ impl<'a> JsCodegen<'a> {
 
             CustomMethod::PopBack => {
                 // VecDeque: dq.pop_back() -> dq.popBack() ?? null (shim method)
+                self.shim_tracker().mark_used(ShimType::VecDeque);
                 Expr::Bin(BinExpr {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
@@ -1174,6 +1180,7 @@ impl<'a> JsCodegen<'a> {
 
             CustomMethod::ContainsKey => {
                 // Map: map.contains_key(k) -> map.containsKey(k) (shim method)
+                self.shim_tracker().mark_used(ShimType::HashMap);
                 self.member_call(receiver_expr, "containsKey", compiled_args)
             }
 
@@ -1196,6 +1203,38 @@ impl<'a> JsCodegen<'a> {
                     // JS arrays already have .find(), .map(), etc.
                     receiver_expr
                 }
+            }
+
+            CustomMethod::Contains => {
+                // For HashSet/BTreeSet: mark shim and call contains
+                // For String/slice: use includes
+                let is_set = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Generic(g) if matches!(g.base.name.as_str(), "HashSet" | "BTreeSet")
+                );
+                if is_set {
+                    self.shim_tracker().mark_used(ShimType::HashSet);
+                    self.member_call(receiver_expr, "contains", compiled_args)
+                } else {
+                    // String.contains() or slice contains -> includes
+                    self.member_call(receiver_expr, JsMethod::Includes.as_str(), compiled_args)
+                }
+            }
+
+            CustomMethod::Entry => {
+                // HashMap entry API: map.entry(key) -> map.entry(key)
+                self.shim_tracker().mark_used(ShimType::Entry);
+                self.member_call(receiver_expr, "entry", compiled_args)
+            }
+
+            CustomMethod::OrInsert => {
+                // Entry: entry.or_insert(value) -> entry.orInsert(value)
+                self.member_call(receiver_expr, "orInsert", compiled_args)
+            }
+
+            CustomMethod::OrInsertWith => {
+                // Entry: entry.or_insert_with(fn) -> entry.orInsertWith(fn)
+                self.member_call(receiver_expr, "orInsertWith", compiled_args)
             }
 
             // Fallback for unmatched custom methods

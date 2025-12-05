@@ -192,6 +192,7 @@ impl<'a> TypeCompiler<'a> {
         match generic_type.base.name.as_str() {
             // Option<T> -> T | null
             "Option" => {
+                self.mark_shim_used(ShimType::Option);
                 if let Some(inner) = generic_type
                     .params
                     .first()
@@ -256,6 +257,7 @@ impl<'a> TypeCompiler<'a> {
             }
             // Result<T, E> -> { ok: true, value: T } | { ok: false, error: E }
             "Result" => {
+                self.mark_shim_used(ShimType::Result);
                 let mut params_iter = generic_type.params.iter();
                 let ok_type = params_iter.next().and_then(|p| self.extract_type(p));
                 let err_type = params_iter.next().and_then(|p| self.extract_type(p));

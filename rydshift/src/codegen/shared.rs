@@ -389,7 +389,6 @@ pub enum RenamedMethod {
     TrimEnd,
     StartsWith,
     EndsWith,
-    Contains,
     Replace,
     Split,
     // Array methods
@@ -423,7 +422,6 @@ impl RenamedMethod {
             "trim_end" => Some(Self::TrimEnd),
             "starts_with" => Some(Self::StartsWith),
             "ends_with" => Some(Self::EndsWith),
-            "contains" => Some(Self::Contains),
             "replace" => Some(Self::Replace),
             "split" => Some(Self::Split),
             "push" => Some(Self::Push),
@@ -456,7 +454,6 @@ impl RenamedMethod {
             Self::TrimEnd => JsMethod::TrimEnd,
             Self::StartsWith => JsMethod::StartsWith,
             Self::EndsWith => JsMethod::EndsWith,
-            Self::Contains => JsMethod::Includes,
             Self::Replace => JsMethod::Replace,
             Self::Split => JsMethod::Split,
             Self::Push => JsMethod::Push,
@@ -590,11 +587,16 @@ pub enum CustomMethod {
     PushBack,
     PopFront,
     PopBack,
-    // Map methods
+    // Map/Set methods
     ContainsKey,
+    Contains,
     // Iterator methods
     Iter,
     IntoIter,
+    // Entry API methods
+    Entry,
+    OrInsert,
+    OrInsertWith,
 }
 
 impl CustomMethod {
@@ -621,8 +623,12 @@ impl CustomMethod {
             "pop_front" => Some(Self::PopFront),
             "pop_back" => Some(Self::PopBack),
             "contains_key" => Some(Self::ContainsKey),
+            "contains" => Some(Self::Contains),
             "iter" | "iter_mut" => Some(Self::Iter),
             "into_iter" => Some(Self::IntoIter),
+            "entry" => Some(Self::Entry),
+            "or_insert" => Some(Self::OrInsert),
+            "or_insert_with" => Some(Self::OrInsertWith),
             _ => None,
         }
     }
