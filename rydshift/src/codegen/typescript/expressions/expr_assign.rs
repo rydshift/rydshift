@@ -1,7 +1,7 @@
 use super::TsCodegen;
 use crate::semantic::{ResolvedAssignOp, ResolvedExpression, ResolvedExpressionKind};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     AssignExpr, AssignOp, BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident,
     IdentName, MemberExpr, MemberProp, ParenExpr,
 };
@@ -47,16 +47,16 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         })
     }
     /// Convert an Expr to an AssignTarget for use in assignment expressions
-    fn expr_to_assign_target(&self, expr: Expr) -> swc_ecma_ast::AssignTarget {
+    fn expr_to_assign_target(&self, expr: Expr) -> swc_core::ecma::ast::AssignTarget {
         match expr {
-            Expr::Ident(ident) => swc_ecma_ast::AssignTarget::Simple(
-                swc_ecma_ast::SimpleAssignTarget::Ident(swc_ecma_ast::BindingIdent {
+            Expr::Ident(ident) => swc_core::ecma::ast::AssignTarget::Simple(
+                swc_core::ecma::ast::SimpleAssignTarget::Ident(swc_core::ecma::ast::BindingIdent {
                     id: ident,
                     type_ann: None,
                 }),
             ),
             Expr::Member(member) => {
-                swc_ecma_ast::AssignTarget::Simple(swc_ecma_ast::SimpleAssignTarget::Member(member))
+                swc_core::ecma::ast::AssignTarget::Simple(swc_core::ecma::ast::SimpleAssignTarget::Member(member))
             }
             Expr::Call(_) => {
                 // Call expressions can't be assignment targets in JS
@@ -65,8 +65,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 eprintln!(
                     "Warning: Cannot assign to call expression result. This pattern (e.g., *map.entry(k).or_insert(v) += n) is not yet supported."
                 );
-                swc_ecma_ast::AssignTarget::Simple(swc_ecma_ast::SimpleAssignTarget::Ident(
-                    swc_ecma_ast::BindingIdent {
+                swc_core::ecma::ast::AssignTarget::Simple(swc_core::ecma::ast::SimpleAssignTarget::Ident(
+                    swc_core::ecma::ast::BindingIdent {
                         id: Ident::new(
                             "__unsupported_assign_target".into(),
                             DUMMY_SP,
@@ -79,8 +79,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             _ => {
                 // For other expressions, wrap in a simple ident as fallback
                 eprintln!("Warning: Unsupported assignment target expression type.");
-                swc_ecma_ast::AssignTarget::Simple(swc_ecma_ast::SimpleAssignTarget::Ident(
-                    swc_ecma_ast::BindingIdent {
+                swc_core::ecma::ast::AssignTarget::Simple(swc_core::ecma::ast::SimpleAssignTarget::Ident(
+                    swc_core::ecma::ast::BindingIdent {
                         id: Ident::new(
                             "__unsupported_assign_target".into(),
                             DUMMY_SP,
@@ -144,7 +144,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             self.compile_expr(&or_insert_args[0])
         } else {
             // or_default uses the type's default value - use 0 as fallback
-            Expr::Lit(swc_ecma_ast::Lit::Num(swc_ecma_ast::Number {
+            Expr::Lit(swc_core::ecma::ast::Lit::Num(swc_core::ecma::ast::Number {
                 span: DUMMY_SP,
                 value: 0.0,
                 raw: None,

@@ -1,6 +1,6 @@
 use super::TsCodegen;
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, Lit, ParenExpr, Stmt,
 };
 
@@ -17,9 +17,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     params: vec![],
                     body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
                         span: DUMMY_SP,
-                        stmts: vec![Stmt::While(swc_ecma_ast::WhileStmt {
+                        stmts: vec![Stmt::While(swc_core::ecma::ast::WhileStmt {
                             span: DUMMY_SP,
-                            test: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                            test: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                 span: DUMMY_SP,
                                 value: true,
                             }))),

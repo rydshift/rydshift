@@ -2,8 +2,8 @@ use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{BytePos, DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{BytePos, DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, Ident, ModuleDecl, ModuleItem, VarDecl, VarDeclKind, VarDeclarator,
 };
 
@@ -32,7 +32,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             // In JavaScript, we can't use `declare` - that's TypeScript-specific
             // For statics, we generate an uninitialized variable
             let var_decl = VarDecl {
-                span: swc_common::Span::new(comment_pos, BytePos(comment_pos.0 + 1)),
+                span: swc_core::common::Span::new(comment_pos, BytePos(comment_pos.0 + 1)),
                 kind: if *is_mutable {
                     VarDeclKind::Let
                 } else {
@@ -41,7 +41,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 declare: false,
                 decls: vec![VarDeclarator {
                     span: DUMMY_SP,
-                    name: swc_ecma_ast::Pat::Ident(swc_ecma_ast::BindingIdent {
+                    name: swc_core::ecma::ast::Pat::Ident(swc_core::ecma::ast::BindingIdent {
                         id: Ident::new(js_name.into(), DUMMY_SP, SyntaxContext::empty()),
                         type_ann: None,
                     }),
@@ -57,7 +57,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             };
 
             Some(vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(
-                swc_ecma_ast::ExportDecl {
+                swc_core::ecma::ast::ExportDecl {
                     span: DUMMY_SP,
                     decl: Decl::Var(Box::new(var_decl)),
                 },

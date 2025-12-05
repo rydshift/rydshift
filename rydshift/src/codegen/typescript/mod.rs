@@ -10,9 +10,9 @@ use crate::semantic as ir;
 use shim_tracker::ShimTracker;
 use std::cell::Cell;
 use std::path::{Path, PathBuf};
-use swc_common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
-use swc_common::{BytePos, DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
+use swc_core::common::{BytePos, DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Ident, ImportDecl, ImportNamedSpecifier, ImportPhase, ImportSpecifier, Module, ModuleDecl,
     ModuleItem, Str,
 };

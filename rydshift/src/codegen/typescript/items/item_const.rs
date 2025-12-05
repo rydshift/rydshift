@@ -1,7 +1,7 @@
 use super::TsCodegen;
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, Pat, VarDeclarator};
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, Pat, VarDeclarator};
 
 impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_const(
@@ -16,13 +16,13 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         let const_name = name.to_case(Case::UpperSnake);
 
         // Create const declaration: export const CONST_NAME = value;
-        let var_decl = swc_ecma_ast::VarDecl {
+        let var_decl = swc_core::ecma::ast::VarDecl {
             span: DUMMY_SP,
-            kind: swc_ecma_ast::VarDeclKind::Const,
+            kind: swc_core::ecma::ast::VarDeclKind::Const,
             declare: false,
             decls: vec![VarDeclarator {
                 span: DUMMY_SP,
-                name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                     id: Ident::new(const_name.into(), DUMMY_SP, SyntaxContext::empty()),
                     type_ann: None,
                 }),

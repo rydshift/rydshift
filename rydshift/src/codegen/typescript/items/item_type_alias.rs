@@ -3,8 +3,8 @@
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{SymbolId, SymbolInfo};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl};
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl};
 
 impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Generate a TypeScript type alias from a Rust type alias

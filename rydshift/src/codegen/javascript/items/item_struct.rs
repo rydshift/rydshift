@@ -2,8 +2,8 @@ use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::SymbolInfo;
 use convert_case::{Case, Casing};
-use swc_common::Span;
-use swc_ecma_ast::{EmptyStmt, ModuleItem, Stmt};
+use swc_core::common::Span;
+use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn generate_struct(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {

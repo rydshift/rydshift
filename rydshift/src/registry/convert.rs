@@ -71,7 +71,7 @@ impl TypeRegistry {
                         let impl_info = ImplInfo {
                             trait_name: trait_path_str.clone(),
                             associated_types: extract_associated_types(impl_raw, json),
-                            generic_bindings: HashMap::new(), // TODO: extract generic bindings
+                            generic_param_indices: extract_generic_param_indices(impl_raw),
                         };
 
                         self.trait_impls
@@ -609,6 +609,59 @@ fn extract_associated_types(impl_raw: &RawImpl, json: &RustdocJson) -> HashMap<S
             && let Some(name) = &item.name
         {
             result.insert(name.clone(), convert_type(ty));
+        }
+    }
+
+    result
+}
+
+/// Extract generic parameter indices from an impl block.
+///
+/// For `impl<T> Iterator for Vec<T>`, this returns {"T" => 0}.
+/// For `impl<K, V> IntoIterator for HashMap<K, V>`, this returns {"K" => 0, "V" => 1}.
+///
+/// This maps the impl's generic type parameters to their position in the self type's
+/// generic arguments, enabling proper substitution when resolving method signatures.
+fn extract_generic_param_indices(impl_raw: &RawImpl) -> HashMap<String, usize> {
+    let mut result = HashMap::new();
+
+    // Get the type params from the impl's generics (skip lifetimes and consts)
+    let type_param_names: Vec<&str> = impl_raw
+        .generics
+        .params
+        .iter()
+        .filter_map(|p| {
+            if matches!(p.kind, RawGenericParamKind::Type { .. }) {
+                Some(p.name.as_str())
+            } else {
+                None
+            }
+        })
+        .collect();
+
+    // Extract generic args from the self type (for_)
+    let self_type_args = match &impl_raw.for_ {
+        RawType::ResolvedPath { args, .. } => args.as_ref(),
+        _ => None,
+    };
+
+    if let Some(args) = self_type_args {
+        if let RawGenericArgs::AngleBracketed { args } = args.as_ref() {
+            // Track type argument index (skip lifetimes)
+            let mut type_arg_index = 0;
+            for arg in args {
+                if let RawGenericArg::Type(RawType::Generic(name)) = arg {
+                    // If this generic name is one of our type params, record its index
+                    if type_param_names.contains(&name.as_str()) {
+                        result.insert(name.clone(), type_arg_index);
+                    }
+                    type_arg_index += 1;
+                } else if matches!(arg, RawGenericArg::Type(_)) {
+                    // Non-generic type argument still counts for indexing
+                    type_arg_index += 1;
+                }
+                // Skip lifetimes and consts for indexing purposes
+            }
         }
     }
 

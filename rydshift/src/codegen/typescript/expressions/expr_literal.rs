@@ -7,8 +7,8 @@ use crate::semantic::{
 };
 use convert_case::{Case, Casing};
 use std::collections::HashMap;
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrayLit, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp,
     Number, ObjectLit, PropOrSpread, Str, TsTypeParamInstantiation,
 };
@@ -112,12 +112,12 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     ctxt: SyntaxContext::empty(),
                 })
             }
-            ResolvedLiteral::Bool(b) => Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+            ResolvedLiteral::Bool(b) => Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                 span: DUMMY_SP,
                 value: *b,
             })),
             ResolvedLiteral::Unit => self.undefined_expr(),
-            ResolvedLiteral::Null => Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP })),
+            ResolvedLiteral::Null => Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP })),
         }
     }
 
@@ -257,9 +257,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     compiled_value
                 };
 
-                PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                    swc_ecma_ast::KeyValueProp {
-                        key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                    swc_core::ecma::ast::KeyValueProp {
+                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                             name.to_case(Case::Camel).into(),
                             DUMMY_SP,
                         )),
@@ -279,7 +279,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         let ts_type = type_compiler.compile(resolved_type);
 
         // Wrap with type assertion: { field: val } as StructName
-        Expr::TsAs(swc_ecma_ast::TsAsExpr {
+        Expr::TsAs(swc_core::ecma::ast::TsAsExpr {
             span: DUMMY_SP,
             expr: Box::new(obj_lit),
             type_ann: Box::new(ts_type),
@@ -356,7 +356,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         if let Some(elem_ty) = element_type
             && matches!(elem_ty, ResolvedType::Tuple(_)) {
                 use crate::codegen::typescript::types::TypeCompiler;
-                use swc_ecma_ast::{TsArrayType, TsAsExpr, TsType};
+                use swc_core::ecma::ast::{TsArrayType, TsAsExpr, TsType};
 
                 let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
                 let element_ts_type = type_compiler.compile(elem_ty);

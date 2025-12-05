@@ -3,8 +3,8 @@
 use super::JsCodegen;
 use crate::semantic::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{SyntaxContext, DUMMY_SP};
-use swc_ecma_ast::{
+use swc_core::common::{SyntaxContext, DUMMY_SP};
+use swc_core::ecma::ast::{
     Ident, ImportDecl, ImportNamedSpecifier, ImportPhase, ImportSpecifier, ModuleDecl, ModuleItem,
     Str,
 };
@@ -39,7 +39,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     ImportSpecifier::Named(ImportNamedSpecifier {
                         span: DUMMY_SP,
                         local: Ident::new(js_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        imported: Some(swc_ecma_ast::ModuleExportName::Ident(Ident::new(
+                        imported: Some(swc_core::ecma::ast::ModuleExportName::Ident(Ident::new(
                             fn_name.clone().into(),
                             DUMMY_SP,
                             SyntaxContext::empty(),

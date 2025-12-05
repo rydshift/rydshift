@@ -2,8 +2,8 @@ use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::SymbolInfo;
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     BindingIdent, Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsFnParam, TsInterfaceBody,
     TsInterfaceDecl, TsKeywordType, TsKeywordTypeKind, TsMethodSignature, TsPropertySignature,
     TsTypeAnn, TsTypeElement, TsTypeParam, TsTypeParamDecl,
@@ -57,7 +57,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         TsTypeElement::TsPropertySignature(TsPropertySignature {
                             span: DUMMY_SP,
                             readonly: true,
-                            key: Box::new(swc_ecma_ast::Expr::Ident(Ident::new(
+                            key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
                                 assoc_type_name.clone().into(),
                                 DUMMY_SP,
                                 SyntaxContext::empty(),
@@ -66,7 +66,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                             optional: true,
                             type_ann: Some(Box::new(TsTypeAnn {
                                 span: DUMMY_SP,
-                                type_ann: Box::new(swc_ecma_ast::TsType::TsKeywordType(
+                                type_ann: Box::new(swc_core::ecma::ast::TsType::TsKeywordType(
                                     TsKeywordType {
                                         span: DUMMY_SP,
                                         kind: TsKeywordTypeKind::TsUnknownKeyword,
@@ -117,7 +117,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
 
                         TsTypeElement::TsMethodSignature(TsMethodSignature {
                             span: DUMMY_SP,
-                            key: Box::new(swc_ecma_ast::Expr::Ident(Ident::new(
+                            key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
                                 ts_method_name.into(),
                                 DUMMY_SP,
                                 SyntaxContext::empty(),

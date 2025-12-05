@@ -1,7 +1,7 @@
 use super::TsCodegen;
 use crate::semantic::ResolvedExpression;
-use swc_common::DUMMY_SP;
-use swc_ecma_ast::{CondExpr, Expr};
+use swc_core::common::DUMMY_SP;
+use swc_core::ecma::ast::{CondExpr, Expr};
 
 impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_if_expr(

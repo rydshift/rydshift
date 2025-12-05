@@ -2,8 +2,8 @@ use super::TsCodegen;
 use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{GenericParam, GenericType, ResolvedExpression, ResolvedType};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit,
     MemberExpr, MemberProp, Number, Str, TsTypeParamInstantiation,
 };
@@ -16,7 +16,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     ) -> Option<Box<TsTypeParamInstantiation>> {
         if let ResolvedType::Generic(GenericType { params, .. }) = resolved_type {
             let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
-            let types: Vec<Box<swc_ecma_ast::TsType>> = params
+            let types: Vec<Box<swc_core::ecma::ast::TsType>> = params
                 .iter()
                 .filter_map(|p| {
                     if let GenericParam::Type(t) = p {
@@ -274,7 +274,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     vec![]
                 };
                 // VecDeque constructor takes an array
-                Expr::New(swc_ecma_ast::NewExpr {
+                Expr::New(swc_core::ecma::ast::NewExpr {
                     span: DUMMY_SP,
                     callee: Box::new(Expr::Ident(Ident::new(
                         "VecDeque".into(),
@@ -297,7 +297,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 } else {
                     vec![]
                 };
-                Expr::New(swc_ecma_ast::NewExpr {
+                Expr::New(swc_core::ecma::ast::NewExpr {
                     span: DUMMY_SP,
                     callee: Box::new(Expr::Ident(Ident::new(
                         "LinkedList".into(),
@@ -320,7 +320,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 } else {
                     vec![]
                 };
-                Expr::New(swc_ecma_ast::NewExpr {
+                Expr::New(swc_core::ecma::ast::NewExpr {
                     span: DUMMY_SP,
                     callee: Box::new(Expr::Ident(Ident::new(
                         "BinaryHeap".into(),
@@ -343,7 +343,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 } else {
                     vec![]
                 };
-                Expr::New(swc_ecma_ast::NewExpr {
+                Expr::New(swc_core::ecma::ast::NewExpr {
                     span: DUMMY_SP,
                     callee: Box::new(Expr::Ident(Ident::new(
                         "HashMap".into(),
@@ -366,7 +366,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 } else {
                     vec![]
                 };
-                Expr::New(swc_ecma_ast::NewExpr {
+                Expr::New(swc_core::ecma::ast::NewExpr {
                     span: DUMMY_SP,
                     callee: Box::new(Expr::Ident(Ident::new(
                         "BTreeMap".into(),
@@ -389,7 +389,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 } else {
                     vec![]
                 };
-                Expr::New(swc_ecma_ast::NewExpr {
+                Expr::New(swc_core::ecma::ast::NewExpr {
                     span: DUMMY_SP,
                     callee: Box::new(Expr::Ident(Ident::new(
                         "HashSet".into(),
@@ -412,7 +412,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 } else {
                     vec![]
                 };
-                Expr::New(swc_ecma_ast::NewExpr {
+                Expr::New(swc_core::ecma::ast::NewExpr {
                     span: DUMMY_SP,
                     callee: Box::new(Expr::Ident(Ident::new(
                         "BTreeSet".into(),
@@ -441,7 +441,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 ctxt: SyntaxContext::empty(),
             }),
             // SystemTime::now() -> new Date()
-            ("SystemTime", "now") => Expr::New(swc_ecma_ast::NewExpr {
+            ("SystemTime", "now") => Expr::New(swc_core::ecma::ast::NewExpr {
                 span: DUMMY_SP,
                 callee: Box::new(Expr::Ident(Ident::new(
                     "Date".into(),
@@ -453,7 +453,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 ctxt: SyntaxContext::empty(),
             }),
             // SystemTime::UNIX_EPOCH -> new Date(0)
-            ("SystemTime", "UNIX_EPOCH") => Expr::New(swc_ecma_ast::NewExpr {
+            ("SystemTime", "UNIX_EPOCH") => Expr::New(swc_core::ecma::ast::NewExpr {
                 span: DUMMY_SP,
                 callee: Box::new(Expr::Ident(Ident::new(
                     "Date".into(),

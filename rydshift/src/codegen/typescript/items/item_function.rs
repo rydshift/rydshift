@@ -3,8 +3,8 @@ use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat, TsType,
     TsTypeAnn, TsTypeParam, TsTypeParamDecl, TsTypeParamInstantiation, TsTypeRef,
 };
@@ -95,7 +95,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         Param {
                             span: DUMMY_SP,
                             decorators: Vec::new(),
-                            pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                                 type_ann: Some(Box::new(TsTypeAnn {
                                     span: DUMMY_SP,
@@ -124,7 +124,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         let impl_param_name = format!("{}Impl", generic.name.to_case(Case::Camel));
                         let add_type = TsType::TsTypeRef(TsTypeRef {
                             span: DUMMY_SP,
-                            type_name: swc_ecma_ast::TsEntityName::Ident(Ident::new(
+                            type_name: swc_core::ecma::ast::TsEntityName::Ident(Ident::new(
                                 "Add".into(),
                                 DUMMY_SP,
                                 SyntaxContext::empty(),
@@ -133,7 +133,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                                 span: DUMMY_SP,
                                 params: vec![Box::new(TsType::TsTypeRef(TsTypeRef {
                                     span: DUMMY_SP,
-                                    type_name: swc_ecma_ast::TsEntityName::Ident(Ident::new(
+                                    type_name: swc_core::ecma::ast::TsEntityName::Ident(Ident::new(
                                         generic.name.clone().into(),
                                         DUMMY_SP,
                                         SyntaxContext::empty(),
@@ -146,7 +146,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         all_params.push(Param {
                             span: DUMMY_SP,
                             decorators: Vec::new(),
-                            pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new(
                                     impl_param_name.into(),
                                     DUMMY_SP,

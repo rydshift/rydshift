@@ -3,8 +3,8 @@
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::{SymbolId, SymbolInfo};
-use swc_common::Span;
-use swc_ecma_ast::{EmptyStmt, ModuleItem, Stmt};
+use swc_core::common::Span;
+use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Generate a JSDoc @typedef from a Rust type alias

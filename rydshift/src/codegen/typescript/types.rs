@@ -1,9 +1,9 @@
 use crate::codegen::typescript::shim_tracker::{ShimTracker, ShimType};
 use crate::semantic::{self, GenericParam, GenericParamDef, ResolvedType};
 use std::collections::HashSet;
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{TsTupleElement, TsTupleType};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{TsTupleElement, TsTupleType};
+use swc_core::ecma::ast::{
     TsKeywordType, TsKeywordTypeKind, TsType, TsTypeRef, TsUnionOrIntersectionType, TsUnionType,
 };
 
@@ -193,21 +193,21 @@ impl<'a> TypeCompiler<'a> {
         generic_name: &str,
         assoc_type_name: &str,
     ) -> TsType {
-        TsType::TsIndexedAccessType(swc_ecma_ast::TsIndexedAccessType {
+        TsType::TsIndexedAccessType(swc_core::ecma::ast::TsIndexedAccessType {
             span: DUMMY_SP,
             readonly: false,
             obj_type: Box::new(TsType::TsTypeRef(TsTypeRef {
                 span: DUMMY_SP,
-                type_name: swc_ecma_ast::TsEntityName::Ident(swc_ecma_ast::Ident::new(
+                type_name: swc_core::ecma::ast::TsEntityName::Ident(swc_core::ecma::ast::Ident::new(
                     generic_name.into(),
                     DUMMY_SP,
                     SyntaxContext::empty(),
                 )),
                 type_params: None,
             })),
-            index_type: Box::new(TsType::TsLitType(swc_ecma_ast::TsLitType {
+            index_type: Box::new(TsType::TsLitType(swc_core::ecma::ast::TsLitType {
                 span: DUMMY_SP,
-                lit: swc_ecma_ast::TsLit::Str(swc_ecma_ast::Str {
+                lit: swc_core::ecma::ast::TsLit::Str(swc_core::ecma::ast::Str {
                     span: DUMMY_SP,
                     value: assoc_type_name.into(),
                     raw: None,
@@ -217,20 +217,20 @@ impl<'a> TypeCompiler<'a> {
     }
 
     fn compile_function_type(&self, func: &semantic::FunctionType) -> TsType {
-        use swc_ecma_ast::{TsFnOrConstructorType, TsFnParam, TsFnType};
+        use swc_core::ecma::ast::{TsFnOrConstructorType, TsFnParam, TsFnType};
 
         let params: Vec<TsFnParam> = func
             .param_names
             .iter()
             .zip(func.param_types.iter())
             .map(|(name, ty)| {
-                TsFnParam::Ident(swc_ecma_ast::BindingIdent {
-                    id: swc_ecma_ast::Ident::new(
+                TsFnParam::Ident(swc_core::ecma::ast::BindingIdent {
+                    id: swc_core::ecma::ast::Ident::new(
                         name.clone().into(),
                         DUMMY_SP,
                         SyntaxContext::empty(),
                     ),
-                    type_ann: Some(Box::new(swc_ecma_ast::TsTypeAnn {
+                    type_ann: Some(Box::new(swc_core::ecma::ast::TsTypeAnn {
                         span: DUMMY_SP,
                         type_ann: Box::new(self.compile(ty)),
                     })),
@@ -238,7 +238,7 @@ impl<'a> TypeCompiler<'a> {
             })
             .collect();
 
-        let return_type = Box::new(swc_ecma_ast::TsTypeAnn {
+        let return_type = Box::new(swc_core::ecma::ast::TsTypeAnn {
             span: DUMMY_SP,
             type_ann: Box::new(self.compile(&func.return_type)),
         });
@@ -280,15 +280,15 @@ impl<'a> TypeCompiler<'a> {
 
         // If this is an associated type, compile as `this["TypeName"]`
         if self.associated_types.contains(&named_type.name) {
-            return TsType::TsIndexedAccessType(swc_ecma_ast::TsIndexedAccessType {
+            return TsType::TsIndexedAccessType(swc_core::ecma::ast::TsIndexedAccessType {
                 span: DUMMY_SP,
                 readonly: false,
-                obj_type: Box::new(TsType::TsThisType(swc_ecma_ast::TsThisType {
+                obj_type: Box::new(TsType::TsThisType(swc_core::ecma::ast::TsThisType {
                     span: DUMMY_SP,
                 })),
-                index_type: Box::new(TsType::TsLitType(swc_ecma_ast::TsLitType {
+                index_type: Box::new(TsType::TsLitType(swc_core::ecma::ast::TsLitType {
                     span: DUMMY_SP,
-                    lit: swc_ecma_ast::TsLit::Str(swc_ecma_ast::Str {
+                    lit: swc_core::ecma::ast::TsLit::Str(swc_core::ecma::ast::Str {
                         span: DUMMY_SP,
                         value: named_type.name.clone().into(),
                         raw: None,
@@ -297,14 +297,14 @@ impl<'a> TypeCompiler<'a> {
             });
         }
 
-        let type_name = swc_ecma_ast::Ident::new(
+        let type_name = swc_core::ecma::ast::Ident::new(
             named_type.name.clone().into(),
             DUMMY_SP,
             SyntaxContext::empty(),
         );
         TsType::TsTypeRef(TsTypeRef {
             span: DUMMY_SP,
-            type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
+            type_name: swc_core::ecma::ast::TsEntityName::Ident(type_name),
             type_params: None,
         })
     }
@@ -514,10 +514,10 @@ impl<'a> TypeCompiler<'a> {
             // SystemTime -> Date
             "SystemTime" => {
                 let type_name =
-                    swc_ecma_ast::Ident::new("Date".into(), DUMMY_SP, SyntaxContext::empty());
+                    swc_core::ecma::ast::Ident::new("Date".into(), DUMMY_SP, SyntaxContext::empty());
                 TsType::TsTypeRef(TsTypeRef {
                     span: DUMMY_SP,
-                    type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
+                    type_name: swc_core::ecma::ast::TsEntityName::Ident(type_name),
                     type_params: None,
                 })
             }
@@ -528,7 +528,7 @@ impl<'a> TypeCompiler<'a> {
             }),
             // Default: keep as generic type reference
             _ => {
-                let base_type_name = swc_ecma_ast::Ident::new(
+                let base_type_name = swc_core::ecma::ast::Ident::new(
                     generic_type.base.name.clone().into(),
                     DUMMY_SP,
                     SyntaxContext::empty(),
@@ -543,7 +543,7 @@ impl<'a> TypeCompiler<'a> {
                 let type_params = if params.is_empty() {
                     None
                 } else {
-                    Some(Box::new(swc_ecma_ast::TsTypeParamInstantiation {
+                    Some(Box::new(swc_core::ecma::ast::TsTypeParamInstantiation {
                         span: DUMMY_SP,
                         params,
                     }))
@@ -551,7 +551,7 @@ impl<'a> TypeCompiler<'a> {
 
                 TsType::TsTypeRef(TsTypeRef {
                     span: DUMMY_SP,
-                    type_name: swc_ecma_ast::TsEntityName::Ident(base_type_name),
+                    type_name: swc_core::ecma::ast::TsEntityName::Ident(base_type_name),
                     type_params,
                 })
             }
@@ -560,7 +560,7 @@ impl<'a> TypeCompiler<'a> {
 
     /// Helper to create a Result variant type: { ok: true/false, value/error: T }
     fn make_result_variant(&self, is_ok: bool, inner_type: TsType) -> TsType {
-        use swc_ecma_ast::{TsLit, TsLitType, TsPropertySignature, TsTypeLit};
+        use swc_core::ecma::ast::{TsLit, TsLitType, TsPropertySignature, TsTypeLit};
 
         let (tag_value, field_name) = if is_ok {
             (true, "value")
@@ -571,18 +571,18 @@ impl<'a> TypeCompiler<'a> {
         let ok_prop = TsPropertySignature {
             span: DUMMY_SP,
             readonly: true,
-            key: Box::new(swc_ecma_ast::Expr::Ident(swc_ecma_ast::Ident::new(
+            key: Box::new(swc_core::ecma::ast::Expr::Ident(swc_core::ecma::ast::Ident::new(
                 "ok".into(),
                 DUMMY_SP,
                 SyntaxContext::empty(),
             ))),
             computed: false,
             optional: false,
-            type_ann: Some(Box::new(swc_ecma_ast::TsTypeAnn {
+            type_ann: Some(Box::new(swc_core::ecma::ast::TsTypeAnn {
                 span: DUMMY_SP,
                 type_ann: Box::new(TsType::TsLitType(TsLitType {
                     span: DUMMY_SP,
-                    lit: TsLit::Bool(swc_ecma_ast::Bool {
+                    lit: TsLit::Bool(swc_core::ecma::ast::Bool {
                         span: DUMMY_SP,
                         value: tag_value,
                     }),
@@ -593,14 +593,14 @@ impl<'a> TypeCompiler<'a> {
         let value_prop = TsPropertySignature {
             span: DUMMY_SP,
             readonly: false,
-            key: Box::new(swc_ecma_ast::Expr::Ident(swc_ecma_ast::Ident::new(
+            key: Box::new(swc_core::ecma::ast::Expr::Ident(swc_core::ecma::ast::Ident::new(
                 field_name.into(),
                 DUMMY_SP,
                 SyntaxContext::empty(),
             ))),
             computed: false,
             optional: false,
-            type_ann: Some(Box::new(swc_ecma_ast::TsTypeAnn {
+            type_ann: Some(Box::new(swc_core::ecma::ast::TsTypeAnn {
                 span: DUMMY_SP,
                 type_ann: Box::new(inner_type),
             })),
@@ -609,8 +609,8 @@ impl<'a> TypeCompiler<'a> {
         TsType::TsTypeLit(TsTypeLit {
             span: DUMMY_SP,
             members: vec![
-                swc_ecma_ast::TsTypeElement::TsPropertySignature(ok_prop),
-                swc_ecma_ast::TsTypeElement::TsPropertySignature(value_prop),
+                swc_core::ecma::ast::TsTypeElement::TsPropertySignature(ok_prop),
+                swc_core::ecma::ast::TsTypeElement::TsPropertySignature(value_prop),
             ],
         })
     }
@@ -618,12 +618,12 @@ impl<'a> TypeCompiler<'a> {
     /// Helper to create a TypeScript type reference with parameters
     #[allow(clippy::vec_box)] // Required by SWC's TsTypeParamInstantiation type
     fn make_ts_type_ref(&self, name: &str, params: Vec<Box<TsType>>) -> TsType {
-        let type_name = swc_ecma_ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
+        let type_name = swc_core::ecma::ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
 
         let type_params = if params.is_empty() {
             None
         } else {
-            Some(Box::new(swc_ecma_ast::TsTypeParamInstantiation {
+            Some(Box::new(swc_core::ecma::ast::TsTypeParamInstantiation {
                 span: DUMMY_SP,
                 params,
             }))
@@ -631,7 +631,7 @@ impl<'a> TypeCompiler<'a> {
 
         TsType::TsTypeRef(TsTypeRef {
             span: DUMMY_SP,
-            type_name: swc_ecma_ast::TsEntityName::Ident(type_name),
+            type_name: swc_core::ecma::ast::TsEntityName::Ident(type_name),
             type_params,
         })
     }
@@ -761,7 +761,7 @@ impl<'a> TypeCompiler<'a> {
             if user_traits.len() == 1 {
                 return Some(Box::new(TsType::TsTypeRef(TsTypeRef {
                     span: DUMMY_SP,
-                    type_name: swc_ecma_ast::TsEntityName::Ident(swc_ecma_ast::Ident::new(
+                    type_name: swc_core::ecma::ast::TsEntityName::Ident(swc_core::ecma::ast::Ident::new(
                         user_traits[0].into(),
                         DUMMY_SP,
                         SyntaxContext::empty(),
@@ -775,7 +775,7 @@ impl<'a> TypeCompiler<'a> {
                     .map(|name| {
                         Box::new(TsType::TsTypeRef(TsTypeRef {
                             span: DUMMY_SP,
-                            type_name: swc_ecma_ast::TsEntityName::Ident(swc_ecma_ast::Ident::new(
+                            type_name: swc_core::ecma::ast::TsEntityName::Ident(swc_core::ecma::ast::Ident::new(
                                 (*name).into(),
                                 DUMMY_SP,
                                 SyntaxContext::empty(),
@@ -786,7 +786,7 @@ impl<'a> TypeCompiler<'a> {
                     .collect();
                 return Some(Box::new(TsType::TsUnionOrIntersectionType(
                     TsUnionOrIntersectionType::TsIntersectionType(
-                        swc_ecma_ast::TsIntersectionType {
+                        swc_core::ecma::ast::TsIntersectionType {
                             span: DUMMY_SP,
                             types,
                         },

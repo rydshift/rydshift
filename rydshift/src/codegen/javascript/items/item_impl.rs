@@ -2,8 +2,8 @@ use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::{ResolvedItem, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, Span, SyntaxContext};
-use swc_ecma_ast::{Function, Ident, ModuleItem, Param, Pat};
+use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
+use swc_core::ecma::ast::{Function, Ident, ModuleItem, Param, Pat};
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn generate_impl(
@@ -57,7 +57,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         Param {
                             span: DUMMY_SP,
                             decorators: Vec::new(),
-                            pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                                 type_ann: None,
                             }),

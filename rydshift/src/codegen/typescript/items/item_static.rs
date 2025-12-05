@@ -1,8 +1,8 @@
 use super::TsCodegen;
 use crate::semantic::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, Ident, ModuleDecl, ModuleItem, TsTypeAnn, VarDecl, VarDeclKind, VarDeclarator,
 };
 
@@ -39,7 +39,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 declare: true, // Use ambient declaration
                 decls: vec![VarDeclarator {
                     span: DUMMY_SP,
-                    name: swc_ecma_ast::Pat::Ident(swc_ecma_ast::BindingIdent {
+                    name: swc_core::ecma::ast::Pat::Ident(swc_core::ecma::ast::BindingIdent {
                         id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                         type_ann: Some(Box::new(TsTypeAnn {
                             span: DUMMY_SP,
@@ -53,7 +53,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             };
 
             Some(vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(
-                swc_ecma_ast::ExportDecl {
+                swc_core::ecma::ast::ExportDecl {
                     span: DUMMY_SP,
                     decl: Decl::Var(Box::new(var_decl)),
                 },

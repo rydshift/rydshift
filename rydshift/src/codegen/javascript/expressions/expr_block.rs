@@ -1,6 +1,6 @@
 use super::JsCodegen;
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr};
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr};
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn compile_block_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {

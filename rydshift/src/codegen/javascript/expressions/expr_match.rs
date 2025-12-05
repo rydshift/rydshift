@@ -1,8 +1,8 @@
 use super::JsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedMatchArm, ResolvedPattern};
 use std::collections::{HashMap, HashSet};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, Ident, IdentName, Lit,
     MemberExpr, MemberProp, ParenExpr, Pat, ReturnStmt, Stmt, Str,
 };
@@ -90,7 +90,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         arms: &[ResolvedMatchArm<'id>],
     ) -> Expr {
         let scrutinee_expr = self.compile_expr(scrutinee);
-        let mut cases: Vec<swc_ecma_ast::SwitchCase> = vec![];
+        let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
         let mut default_stmts: Option<Vec<Stmt>> = None;
 
         for arm in arms {
@@ -155,7 +155,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             }
         }
 
-        let mut cases: Vec<swc_ecma_ast::SwitchCase> = vec![];
+        let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
 
         // Process arms in original order to preserve match semantics
         let mut processed_variants: HashSet<String> = HashSet::new();
@@ -226,13 +226,13 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             }
         }
 
-        let mut cases: Vec<swc_ecma_ast::SwitchCase> = vec![];
+        let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
 
         // case true (Ok)
         if !ok_arms.is_empty() {
             let case_stmts = self.compile_variant_case_body(&ok_arms, &temp_var);
             cases.push(self.make_switch_case(
-                Some(Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                Some(Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                     span: DUMMY_SP,
                     value: true,
                 })))),
@@ -244,7 +244,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         if !err_arms.is_empty() {
             let case_stmts = self.compile_variant_case_body(&err_arms, &temp_var);
             cases.push(self.make_switch_case(
-                Some(Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                Some(Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                     span: DUMMY_SP,
                     value: false,
                 })))),
@@ -279,7 +279,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         arms: &[ResolvedMatchArm<'id>],
     ) -> Expr {
         let scrutinee_expr = self.compile_expr(scrutinee);
-        let mut cases: Vec<swc_ecma_ast::SwitchCase> = vec![];
+        let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
         let mut default_stmts: Option<Vec<Stmt>> = None;
 
         for arm in arms {
@@ -317,14 +317,14 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         let scrutinee_expr = self.compile_expr(scrutinee);
         let temp_var = Ident::new("__match".into(), DUMMY_SP, SyntaxContext::empty());
 
-        let mut stmts: Vec<Stmt> = vec![Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
-            swc_ecma_ast::VarDecl {
+        let mut stmts: Vec<Stmt> = vec![Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+            swc_core::ecma::ast::VarDecl {
                 span: DUMMY_SP,
-                kind: swc_ecma_ast::VarDeclKind::Const,
+                kind: swc_core::ecma::ast::VarDeclKind::Const,
                 declare: false,
-                decls: vec![swc_ecma_ast::VarDeclarator {
+                decls: vec![swc_core::ecma::ast::VarDeclarator {
                     span: DUMMY_SP,
-                    name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                    name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                         id: temp_var.clone(),
                         type_ann: None,
                     }),
@@ -355,12 +355,12 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         );
                     } else {
                         let pattern = self.compile_pattern(&arm.pattern);
-                        body_stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
-                            swc_ecma_ast::VarDecl {
+                        body_stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+                            swc_core::ecma::ast::VarDecl {
                                 span: DUMMY_SP,
-                                kind: swc_ecma_ast::VarDeclKind::Const,
+                                kind: swc_core::ecma::ast::VarDeclKind::Const,
                                 declare: false,
-                                decls: vec![swc_ecma_ast::VarDeclarator {
+                                decls: vec![swc_core::ecma::ast::VarDeclarator {
                                     span: DUMMY_SP,
                                     name: pattern,
                                     init: Some(Box::new(Expr::Ident(temp_var.clone()))),
@@ -372,12 +372,12 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     }
                 } else {
                     let pattern = self.compile_pattern(&arm.pattern);
-                    body_stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
-                        swc_ecma_ast::VarDecl {
+                    body_stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+                        swc_core::ecma::ast::VarDecl {
                             span: DUMMY_SP,
-                            kind: swc_ecma_ast::VarDeclKind::Const,
+                            kind: swc_core::ecma::ast::VarDeclKind::Const,
                             declare: false,
-                            decls: vec![swc_ecma_ast::VarDeclarator {
+                            decls: vec![swc_core::ecma::ast::VarDeclarator {
                                 span: DUMMY_SP,
                                 name: pattern,
                                 init: Some(Box::new(Expr::Ident(temp_var.clone()))),
@@ -393,7 +393,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
             if let Some(guard) = &arm.guard {
                 let guard_expr = self.compile_expr(guard);
-                stmts.push(Stmt::If(swc_ecma_ast::IfStmt {
+                stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
                     span: DUMMY_SP,
                     test: Box::new(guard_expr),
                     cons: Box::new(Stmt::Block(BlockStmt {
@@ -414,7 +414,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             }
 
             if let Some(condition) = pattern_condition {
-                stmts.push(Stmt::If(swc_ecma_ast::IfStmt {
+                stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
                     span: DUMMY_SP,
                     test: Box::new(condition),
                     cons: Box::new(Stmt::Block(BlockStmt {
@@ -470,12 +470,12 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             .find(|arm| Self::pattern_has_bindings(&arm.pattern));
         if let Some(arm) = first_arm_with_bindings {
             let pattern = self.compile_pattern(&arm.pattern);
-            stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
-                swc_ecma_ast::VarDecl {
+            stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+                swc_core::ecma::ast::VarDecl {
                     span: DUMMY_SP,
-                    kind: swc_ecma_ast::VarDeclKind::Const,
+                    kind: swc_core::ecma::ast::VarDeclKind::Const,
                     declare: false,
-                    decls: vec![swc_ecma_ast::VarDeclarator {
+                    decls: vec![swc_core::ecma::ast::VarDeclarator {
                         span: DUMMY_SP,
                         name: pattern,
                         init: Some(Box::new(Expr::Ident(temp_var.clone()))),
@@ -493,7 +493,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
             if let Some(guard) = &arm.guard {
                 let guard_expr = self.compile_expr(guard);
-                stmts.push(Stmt::If(swc_ecma_ast::IfStmt {
+                stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
                     span: DUMMY_SP,
                     test: Box::new(guard_expr),
                     cons: Box::new(Stmt::Block(BlockStmt {
@@ -530,8 +530,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         &self,
         test: Option<Box<Expr>>,
         stmts: Vec<Stmt>,
-    ) -> swc_ecma_ast::SwitchCase {
-        swc_ecma_ast::SwitchCase {
+    ) -> swc_core::ecma::ast::SwitchCase {
+        swc_core::ecma::ast::SwitchCase {
             span: DUMMY_SP,
             test,
             cons: vec![Stmt::Block(BlockStmt {
@@ -546,9 +546,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     fn wrap_switch_in_iife(
         &self,
         discriminant: Expr,
-        cases: Vec<swc_ecma_ast::SwitchCase>,
+        cases: Vec<swc_core::ecma::ast::SwitchCase>,
     ) -> Expr {
-        let switch_stmt = Stmt::Switch(swc_ecma_ast::SwitchStmt {
+        let switch_stmt = Stmt::Switch(swc_core::ecma::ast::SwitchStmt {
             span: DUMMY_SP,
             discriminant: Box::new(discriminant),
             cases,
@@ -586,15 +586,15 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         scrutinee: Expr,
         temp_var: Ident,
         discriminant: Expr,
-        cases: Vec<swc_ecma_ast::SwitchCase>,
+        cases: Vec<swc_core::ecma::ast::SwitchCase>,
     ) -> Expr {
-        let var_decl = Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(swc_ecma_ast::VarDecl {
+        let var_decl = Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(swc_core::ecma::ast::VarDecl {
             span: DUMMY_SP,
-            kind: swc_ecma_ast::VarDeclKind::Const,
+            kind: swc_core::ecma::ast::VarDeclKind::Const,
             declare: false,
-            decls: vec![swc_ecma_ast::VarDeclarator {
+            decls: vec![swc_core::ecma::ast::VarDeclarator {
                 span: DUMMY_SP,
-                name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                     id: temp_var,
                     type_ann: None,
                 }),
@@ -604,7 +604,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             ctxt: SyntaxContext::empty(),
         })));
 
-        let switch_stmt = Stmt::Switch(swc_ecma_ast::SwitchStmt {
+        let switch_stmt = Stmt::Switch(swc_core::ecma::ast::SwitchStmt {
             span: DUMMY_SP,
             discriminant: Box::new(discriminant),
             cases,

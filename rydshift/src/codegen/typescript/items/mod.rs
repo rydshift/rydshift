@@ -18,8 +18,8 @@ mod item_wasm_bindgen;
 use super::TsCodegen;
 use crate::semantic::{ResolvedItem, ResolvedPattern};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{Decl, Ident, ModuleItem, Stmt, VarDecl, VarDeclKind, VarDeclarator};
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{Decl, Ident, ModuleItem, Stmt, VarDecl, VarDeclKind, VarDeclarator};
 
 impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn generate_item(&self, item: &ResolvedItem<'id>) -> Option<Vec<ModuleItem>> {
@@ -69,7 +69,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         decls: vec![VarDeclarator {
                             span: DUMMY_SP,
                             name: destructuring_pat,
-                            init: Some(Box::new(swc_ecma_ast::Expr::Ident(Ident::new(
+                            init: Some(Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
                                 ts_param_name.into(),
                                 DUMMY_SP,
                                 SyntaxContext::empty(),

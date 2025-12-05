@@ -5,8 +5,8 @@ use crate::codegen::shared::{
 };
 use crate::semantic::{ResolvedExpression, ResolvedType};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, CondExpr,
     Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit,
     ParenExpr, Pat, PropOrSpread, ReturnStmt, Stmt, Str, UnaryExpr, UnaryOp, VarDecl, VarDeclKind,
@@ -117,7 +117,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
                     left: Box::new(call),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
                 });
             }
             return call;
@@ -369,7 +369,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 let arrow = Expr::Arrow(ArrowExpr {
                     span: DUMMY_SP,
                     params: vec![
-                        Pat::Ident(swc_ecma_ast::BindingIdent {
+                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
                             id: Ident::new(
                                 InternalVar::TempV.as_str().into(),
                                 DUMMY_SP,
@@ -377,7 +377,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             ),
                             type_ann: None,
                         }),
-                        Pat::Ident(swc_ecma_ast::BindingIdent {
+                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
                             id: Ident::new(
                                 InternalVar::TempI.as_str().into(),
                                 DUMMY_SP,
@@ -441,7 +441,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 let reducer = Expr::Arrow(ArrowExpr {
                     span: DUMMY_SP,
                     params: vec![
-                        Pat::Ident(swc_ecma_ast::BindingIdent {
+                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
                             id: Ident::new(
                                 InternalVar::TempA.as_str().into(),
                                 DUMMY_SP,
@@ -449,7 +449,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             ),
                             type_ann: None,
                         }),
-                        Pat::Ident(swc_ecma_ast::BindingIdent {
+                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
                             id: Ident::new(
                                 InternalVar::TempB.as_str().into(),
                                 DUMMY_SP,
@@ -549,14 +549,14 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 span: DUMMY_SP,
                 op: BinaryOp::NotEqEq,
                 left: Box::new(receiver_expr),
-                right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
             }),
 
             CustomMethod::IsNone => Expr::Bin(BinExpr {
                 span: DUMMY_SP,
                 op: BinaryOp::EqEqEq,
                 left: Box::new(receiver_expr),
-                right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
             }),
 
             CustomMethod::IsEmpty => {
@@ -645,7 +645,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         declare: false,
                         decls: vec![VarDeclarator {
                             span: DUMMY_SP,
-                            name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: temp_var.clone(),
                                 type_ann: None,
                             }),
@@ -662,28 +662,28 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     span: DUMMY_SP,
                     op: BinaryOp::NotEqEq,
                     left: Box::new(Expr::Ident(temp_var.clone())),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
                 });
 
                 // { ok: true, value: __opt } as const
                 let ok_result = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Ok.as_str().into(),
                                     DUMMY_SP,
                                 )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                     span: DUMMY_SP,
                                     value: true,
                                 }))),
                             },
                         ))),
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Value.as_str().into(),
                                     DUMMY_SP,
                                 )),
@@ -697,21 +697,21 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 let err_result = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Ok.as_str().into(),
                                     DUMMY_SP,
                                 )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                     span: DUMMY_SP,
                                     value: false,
                                 }))),
                             },
                         ))),
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Error.as_str().into(),
                                     DUMMY_SP,
                                 )),
@@ -777,7 +777,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         declare: false,
                         decls: vec![VarDeclarator {
                             span: DUMMY_SP,
-                            name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: temp_var.clone(),
                                 type_ann: None,
                             }),
@@ -826,21 +826,21 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 let error_res = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Ok.as_str().into(),
                                     DUMMY_SP,
                                 )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                     span: DUMMY_SP,
                                     value: false,
                                 }))),
                             },
                         ))),
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Error.as_str().into(),
                                     DUMMY_SP,
                                 )),
@@ -848,8 +848,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                     // Mock error object
                                     span: DUMMY_SP,
                                     props: vec![PropOrSpread::Prop(Box::new(
-                                        swc_ecma_ast::Prop::KeyValue(swc_ecma_ast::KeyValueProp {
-                                            key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
+                                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                                 JsProperty::Tag.as_str().into(),
                                                 DUMMY_SP,
                                             )),
@@ -870,21 +870,21 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 let ok_res = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Ok.as_str().into(),
                                     DUMMY_SP,
                                 )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                     span: DUMMY_SP,
                                     value: true,
                                 }))),
                             },
                         ))),
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Value.as_str().into(),
                                     DUMMY_SP,
                                 )),
@@ -945,7 +945,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         declare: false,
                         decls: vec![VarDeclarator {
                             span: DUMMY_SP,
-                            name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: temp_var.clone(),
                                 type_ann: None,
                             }),
@@ -988,21 +988,21 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 let error_res = as_const(Expr::Object(ObjectLit {
                     span: DUMMY_SP,
                     props: vec![
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Ok.as_str().into(),
                                     DUMMY_SP,
                                 )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                     span: DUMMY_SP,
                                     value: false,
                                 }))),
                             },
                         ))),
-                        PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     JsProperty::Error.as_str().into(),
                                     DUMMY_SP,
                                 )),
@@ -1013,7 +1013,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 }));
 
                 // if (!__res.ok) return { ok: false, error: op(__res.error) }; return __res;
-                let if_stmt = Stmt::If(swc_ecma_ast::IfStmt {
+                let if_stmt = Stmt::If(swc_core::ecma::ast::IfStmt {
                     span: DUMMY_SP,
                     test: Box::new(Expr::Unary(UnaryExpr {
                         span: DUMMY_SP,
@@ -1157,7 +1157,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
                     left: Box::new(self.member_call(receiver_expr, "popFront", vec![])),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
                 })
             }
 
@@ -1167,7 +1167,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
                     left: Box::new(self.member_call(receiver_expr, "popBack", vec![])),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
                 })
             }
 

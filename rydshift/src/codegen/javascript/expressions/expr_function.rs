@@ -1,8 +1,8 @@
 use super::JsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, MemberExpr, MemberProp,
 };
 
@@ -182,7 +182,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         _elem_type: &ResolvedType<'id>,
     ) -> Expr {
         use crate::codegen::javascript::shim_tracker::ShimType;
-        use swc_ecma_ast::ArrayLit;
+        use swc_core::ecma::ast::ArrayLit;
 
         self.shim_tracker().mark_used(ShimType::Slice);
 

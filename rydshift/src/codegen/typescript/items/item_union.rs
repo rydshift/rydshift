@@ -15,8 +15,8 @@ use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsPropertySignature, TsTypeAnn, TsTypeParam,
     TsTypeParamDecl,
 };
@@ -64,17 +64,17 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         };
 
         // Generate discriminated union: { tag: "field_name"; value: field_type }
-        let variant_types: Vec<swc_ecma_ast::TsType> = fields
+        let variant_types: Vec<swc_core::ecma::ast::TsType> = fields
             .iter()
             .map(|(field_name, field_type)| {
                 let ts_field_name = field_name.to_case(Case::Camel);
 
                 let members = vec![
                     // tag: "field_name"
-                    swc_ecma_ast::TsTypeElement::TsPropertySignature(TsPropertySignature {
+                    swc_core::ecma::ast::TsTypeElement::TsPropertySignature(TsPropertySignature {
                         span: DUMMY_SP,
                         readonly: true,
-                        key: Box::new(swc_ecma_ast::Expr::Ident(Ident::new(
+                        key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
                             "tag".into(),
                             DUMMY_SP,
                             SyntaxContext::empty(),
@@ -83,10 +83,10 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         optional: false,
                         type_ann: Some(Box::new(TsTypeAnn {
                             span: DUMMY_SP,
-                            type_ann: Box::new(swc_ecma_ast::TsType::TsLitType(
-                                swc_ecma_ast::TsLitType {
+                            type_ann: Box::new(swc_core::ecma::ast::TsType::TsLitType(
+                                swc_core::ecma::ast::TsLitType {
                                     span: DUMMY_SP,
-                                    lit: swc_ecma_ast::TsLit::Str(swc_ecma_ast::Str {
+                                    lit: swc_core::ecma::ast::TsLit::Str(swc_core::ecma::ast::Str {
                                         span: DUMMY_SP,
                                         value: ts_field_name.clone().into(),
                                         raw: None,
@@ -96,10 +96,10 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         })),
                     }),
                     // value: field_type
-                    swc_ecma_ast::TsTypeElement::TsPropertySignature(TsPropertySignature {
+                    swc_core::ecma::ast::TsTypeElement::TsPropertySignature(TsPropertySignature {
                         span: DUMMY_SP,
                         readonly: false,
-                        key: Box::new(swc_ecma_ast::Expr::Ident(Ident::new(
+                        key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
                             "value".into(),
                             DUMMY_SP,
                             SyntaxContext::empty(),
@@ -113,7 +113,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     }),
                 ];
 
-                swc_ecma_ast::TsType::TsTypeLit(swc_ecma_ast::TsTypeLit {
+                swc_core::ecma::ast::TsType::TsTypeLit(swc_core::ecma::ast::TsTypeLit {
                     span: DUMMY_SP,
                     members,
                 })
@@ -124,15 +124,15 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         let union_type = if variant_types.len() == 1 {
             variant_types.into_iter().next().unwrap()
         } else {
-            swc_ecma_ast::TsType::TsUnionOrIntersectionType(
-                swc_ecma_ast::TsUnionOrIntersectionType::TsUnionType(swc_ecma_ast::TsUnionType {
+            swc_core::ecma::ast::TsType::TsUnionOrIntersectionType(
+                swc_core::ecma::ast::TsUnionOrIntersectionType::TsUnionType(swc_core::ecma::ast::TsUnionType {
                     span: DUMMY_SP,
                     types: variant_types.into_iter().map(Box::new).collect(),
                 }),
             )
         };
 
-        let type_alias = swc_ecma_ast::TsTypeAliasDecl {
+        let type_alias = swc_core::ecma::ast::TsTypeAliasDecl {
             span: DUMMY_SP,
             declare: false,
             id: Ident::new(name.clone().into(), DUMMY_SP, SyntaxContext::empty()),

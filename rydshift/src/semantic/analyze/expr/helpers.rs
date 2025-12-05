@@ -115,6 +115,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///
     /// For example, if `receiver_type` is `Option<String>`, this returns `{"T" => String}`.
     /// For `HashMap<String, i32>`, this returns `{"K" => String, "V" => i32}`.
+    ///
+    /// This uses heuristic naming conventions. For more accurate bindings when trait
+    /// implementations are involved, use `build_generic_bindings_for_trait` which
+    /// consults the registry's `generic_param_indices`.
     pub(crate) fn build_generic_bindings(
         &self,
         receiver_type: &ResolvedType<'id>,
@@ -145,6 +149,48 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         bindings
+    }
+
+    /// Builds generic bindings using the registry's `generic_param_indices` for a specific trait.
+    ///
+    /// This is more accurate than `build_generic_bindings` because it uses the actual
+    /// generic parameter names from the impl block rather than heuristic naming conventions.
+    ///
+    /// Falls back to `build_generic_bindings` if registry data is not available.
+    pub(crate) fn build_generic_bindings_for_trait(
+        &self,
+        receiver_type: &ResolvedType<'id>,
+        trait_path: &str,
+    ) -> HashMap<String, ResolvedType<'id>> {
+        let type_name = match receiver_type {
+            ResolvedType::Named(n) => &n.name,
+            ResolvedType::Generic(g) => &g.base.name,
+            _ => return self.build_generic_bindings(receiver_type),
+        };
+
+        // Try to get param indices from registry
+        if let Some(registry) = self.project.registry.as_ref() {
+            if let Some(impl_info) = registry.get_trait_impl(type_name, trait_path) {
+                if !impl_info.generic_param_indices.is_empty() {
+                    let mut bindings = HashMap::new();
+
+                    if let ResolvedType::Generic(g) = receiver_type {
+                        for (param_name, &index) in &impl_info.generic_param_indices {
+                            if let Some(GenericParam::Type(ty)) = g.params.get(index) {
+                                bindings.insert(param_name.clone(), ty.clone());
+                            }
+                        }
+                    }
+
+                    if !bindings.is_empty() {
+                        return bindings;
+                    }
+                }
+            }
+        }
+
+        // Fall back to heuristic bindings
+        self.build_generic_bindings(receiver_type)
     }
 
     /// Substitutes generic type parameters in a registry TypeRef with actual types.

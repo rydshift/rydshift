@@ -1,7 +1,7 @@
 use super::TsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedType};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, Ident,
     IdentName, Lit, MemberExpr, MemberProp, ParenExpr, Pat, ReturnStmt, Stmt, UnaryExpr, UnaryOp,
 };
@@ -15,13 +15,13 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         let try_name = self.unique_try();
         let temp_var = Ident::new(try_name.into(), DUMMY_SP, SyntaxContext::empty());
 
-        let var_decl = Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(swc_ecma_ast::VarDecl {
+        let var_decl = Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(swc_core::ecma::ast::VarDecl {
             span: DUMMY_SP,
-            kind: swc_ecma_ast::VarDeclKind::Const,
+            kind: swc_core::ecma::ast::VarDeclKind::Const,
             declare: false,
-            decls: vec![swc_ecma_ast::VarDeclarator {
+            decls: vec![swc_core::ecma::ast::VarDeclarator {
                 span: DUMMY_SP,
-                name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                     id: temp_var.clone(),
                     type_ann: None,
                 }),
@@ -48,7 +48,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             // Result handling: throw on error so IIFE returns only the value type
             // The throw will propagate, matching Rust's early-return semantics
             (
-                Stmt::If(swc_ecma_ast::IfStmt {
+                Stmt::If(swc_core::ecma::ast::IfStmt {
                     span: DUMMY_SP,
                     test: Box::new(Expr::Unary(UnaryExpr {
                         span: DUMMY_SP,
@@ -59,7 +59,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                             prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
                         })),
                     })),
-                    cons: Box::new(Stmt::Throw(swc_ecma_ast::ThrowStmt {
+                    cons: Box::new(Stmt::Throw(swc_core::ecma::ast::ThrowStmt {
                         span: DUMMY_SP,
                         arg: Box::new(Expr::Ident(temp_var.clone())),
                     })),
@@ -74,13 +74,13 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         } else {
             // Option handling (default)
             (
-                Stmt::If(swc_ecma_ast::IfStmt {
+                Stmt::If(swc_core::ecma::ast::IfStmt {
                     span: DUMMY_SP,
                     test: Box::new(Expr::Bin(BinExpr {
                         span: DUMMY_SP,
                         op: BinaryOp::EqEqEq,
                         left: Box::new(Expr::Ident(temp_var.clone())),
-                        right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null {
+                        right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
                             span: DUMMY_SP,
                         }))),
                     })), // Check for null (Option::None)

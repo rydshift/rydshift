@@ -2,7 +2,9 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::ForLoop` variants.
 
-use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{
+    GenericParam, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolInfo,
+};
 use syn;
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -39,9 +41,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Resolves the `Item` associated type for the `IntoIterator` trait.
-    fn resolve_iterator_item_type(&self, iter_type: &ResolvedType<'id>) -> ResolvedType<'id> {
-        use crate::semantic::GenericParam;
-
+    fn resolve_iterator_item_type(&mut self, iter_type: &ResolvedType<'id>) -> ResolvedType<'id> {
         // Handle well-known generic containers
         match iter_type {
             ResolvedType::Generic(g) => {
@@ -113,35 +113,82 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // Try registry lookup for IntoIterator::Item
-        if let Some(registry) = self.project.registry.as_ref() {
-            let type_name = match iter_type {
-                ResolvedType::Named(n) => Some(&n.name),
-                ResolvedType::Generic(g) => Some(&g.base.name),
-                _ => None,
-            };
+        // Clone the necessary data to avoid borrow issues with &mut self
+        let registry_result = self.resolve_iterator_item_from_registry(iter_type);
+        if let Some(item_type) = registry_result {
+            return item_type;
+        }
 
-            if let Some(name) = type_name {
-                // Try various paths for IntoIterator
-                let trait_paths = [
-                    "std::iter::IntoIterator",
-                    "core::iter::IntoIterator",
-                    "IntoIterator",
-                ];
+        ResolvedType::Unknown
+    }
 
-                for trait_path in trait_paths {
-                    if let Some(_item_type_ref) =
-                        registry.resolve_associated_type(name, trait_path, "Item")
-                    {
-                        // Note: We can't convert here without &mut self
-                        // The registry has the info, but we'd need to convert the TypeRef
-                        // For now, return Unknown and let the caller handle it
-                        // TODO: Consider making this method take &mut self
-                        return ResolvedType::Unknown;
-                    }
+    /// Helper to resolve iterator Item type from registry, with proper generic substitution.
+    fn resolve_iterator_item_from_registry(
+        &mut self,
+        iter_type: &ResolvedType<'id>,
+    ) -> Option<ResolvedType<'id>> {
+        use crate::registry::TypeRef as RegistryTypeRef;
+
+        let type_name = match iter_type {
+            ResolvedType::Named(n) => n.name.clone(),
+            ResolvedType::Generic(g) => g.base.name.clone(),
+            _ => return None,
+        };
+
+        // Try various paths for IntoIterator
+        let trait_paths = [
+            "std::iter::IntoIterator",
+            "core::iter::IntoIterator",
+            "IntoIterator",
+        ];
+
+        // First, clone the data we need from the registry to avoid borrow issues
+        let registry_data: Option<(RegistryTypeRef, std::collections::HashMap<String, usize>)> = {
+            let registry = self.project.registry.as_ref()?;
+
+            let mut result = None;
+            for trait_path in trait_paths {
+                if let Some(impl_info) = registry.get_trait_impl(&type_name, trait_path)
+                    && let Some(item_ref) = impl_info.associated_types.get("Item")
+                {
+                    result = Some((item_ref.clone(), impl_info.generic_param_indices.clone()));
+                    break;
+                }
+            }
+            result
+        };
+
+        let (item_type_ref, generic_param_indices) = registry_data?;
+
+        // Build generic bindings from the iterator type using the registry's param indices
+        let bindings = self.build_generic_bindings_from_indices(iter_type, &generic_param_indices);
+
+        // Convert the TypeRef to ResolvedType with proper generic substitution
+        Some(self.substitute_generics_in_type_ref(&item_type_ref, &bindings))
+    }
+
+    /// Build generic bindings using the registry's generic_param_indices.
+    /// This is more accurate than the heuristic-based approach in helpers.rs.
+    fn build_generic_bindings_from_indices(
+        &self,
+        receiver_type: &ResolvedType<'id>,
+        param_indices: &std::collections::HashMap<String, usize>,
+    ) -> std::collections::HashMap<String, ResolvedType<'id>> {
+        let mut bindings = std::collections::HashMap::new();
+
+        if let ResolvedType::Generic(g) = receiver_type {
+            for (param_name, &index) in param_indices {
+                if let Some(GenericParam::Type(ty)) = g.params.get(index) {
+                    bindings.insert(param_name.clone(), ty.clone());
                 }
             }
         }
 
-        ResolvedType::Unknown
+        // Fall back to heuristic bindings if registry didn't provide indices
+        if bindings.is_empty() {
+            return self.build_generic_bindings(receiver_type);
+        }
+
+        bindings
     }
 }

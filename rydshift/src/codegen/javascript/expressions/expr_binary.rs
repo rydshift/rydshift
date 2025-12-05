@@ -4,8 +4,8 @@ use crate::semantic::{
     SymbolInfo,
 };
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     BinExpr, BinaryOp, CallExpr, Callee, CondExpr, Expr, ExprOrSpread, Ident, IdentName, Lit,
     MemberExpr, MemberProp, ParenExpr, Str,
 };
@@ -300,9 +300,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             Expr::Bin(BinExpr {
                 span: DUMMY_SP,
                 op: BinaryOp::EqEqEq,
-                left: Box::new(Expr::Unary(swc_ecma_ast::UnaryExpr {
+                left: Box::new(Expr::Unary(swc_core::ecma::ast::UnaryExpr {
                     span: DUMMY_SP,
-                    op: swc_ecma_ast::UnaryOp::TypeOf,
+                    op: swc_core::ecma::ast::UnaryOp::TypeOf,
                     arg: Box::new(expr),
                 })),
                 right: Box::new(Expr::Lit(Lit::Str(Str {

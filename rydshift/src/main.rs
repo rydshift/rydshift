@@ -9,9 +9,9 @@ use std::env;
 use std::fs;
 use std::io::Write;
 use std::path::Path;
-use swc_common::SourceMap;
-use swc_common::sync::Lrc;
-use swc_ecma_codegen::{Config, Emitter, text_writer::JsWriter};
+use swc_core::common::SourceMap;
+use swc_core::common::sync::Lrc;
+use swc_core::ecma::codegen::{Config, Emitter, text_writer::JsWriter};
 
 use expand::{ExpansionConfig, ExpansionResult};
 

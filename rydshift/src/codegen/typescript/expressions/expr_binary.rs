@@ -4,8 +4,8 @@ use crate::semantic::{
     SymbolInfo,
 };
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     BinExpr, BinaryOp, CallExpr, Callee, CondExpr, Expr, ExprOrSpread, Ident, IdentName, Lit,
     MemberExpr, MemberProp, ParenExpr, Str,
 };
@@ -300,9 +300,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             Expr::Bin(BinExpr {
                 span: DUMMY_SP,
                 op: BinaryOp::EqEqEq,
-                left: Box::new(Expr::Unary(swc_ecma_ast::UnaryExpr {
+                left: Box::new(Expr::Unary(swc_core::ecma::ast::UnaryExpr {
                     span: DUMMY_SP,
-                    op: swc_ecma_ast::UnaryOp::TypeOf,
+                    op: swc_core::ecma::ast::UnaryOp::TypeOf,
                     arg: Box::new(expr),
                 })),
                 right: Box::new(Expr::Lit(Lit::Str(Str {
@@ -314,14 +314,14 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         };
 
         // Helper to cast: (x as Type)
-        let cast_to = |expr: Expr, kind: swc_ecma_ast::TsKeywordTypeKind| -> Expr {
-            Expr::Paren(swc_ecma_ast::ParenExpr {
+        let cast_to = |expr: Expr, kind: swc_core::ecma::ast::TsKeywordTypeKind| -> Expr {
+            Expr::Paren(swc_core::ecma::ast::ParenExpr {
                 span: DUMMY_SP,
-                expr: Box::new(Expr::TsAs(swc_ecma_ast::TsAsExpr {
+                expr: Box::new(Expr::TsAs(swc_core::ecma::ast::TsAsExpr {
                     span: DUMMY_SP,
                     expr: Box::new(expr),
-                    type_ann: Box::new(swc_ecma_ast::TsType::TsKeywordType(
-                        swc_ecma_ast::TsKeywordType {
+                    type_ann: Box::new(swc_core::ecma::ast::TsType::TsKeywordType(
+                        swc_core::ecma::ast::TsKeywordType {
                             span: DUMMY_SP,
                             kind,
                         },
@@ -336,11 +336,11 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             op: binary_op,
             left: Box::new(cast_to(
                 left_expr.clone(),
-                swc_ecma_ast::TsKeywordTypeKind::TsNumberKeyword,
+                swc_core::ecma::ast::TsKeywordTypeKind::TsNumberKeyword,
             )),
             right: Box::new(cast_to(
                 right_expr.clone(),
-                swc_ecma_ast::TsKeywordTypeKind::TsNumberKeyword,
+                swc_core::ecma::ast::TsKeywordTypeKind::TsNumberKeyword,
             )),
         });
 
@@ -353,7 +353,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 left: Box::new(left_expr.clone()),
                 right: Box::new(cast_to(
                     right_expr.clone(),
-                    swc_ecma_ast::TsKeywordTypeKind::TsStringKeyword,
+                    swc_core::ecma::ast::TsKeywordTypeKind::TsStringKeyword,
                 )),
             });
             Expr::Cond(CondExpr {
@@ -373,7 +373,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             left: Box::new(left_expr.clone()),
             right: Box::new(cast_to(
                 right_expr.clone(),
-                swc_ecma_ast::TsKeywordTypeKind::TsBigIntKeyword,
+                swc_core::ecma::ast::TsKeywordTypeKind::TsBigIntKeyword,
             )),
         });
 

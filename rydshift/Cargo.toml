@@ -23,13 +23,16 @@ regex = "1"
 rayon = "1.10"
 bon = "3.7.0"
 proc-macro2 = "1.0.97"
-swc_ecma_ast = "14.0.0"
-swc_common = "14.0.2"
-swc_ecma_codegen = "16.0.0"
-swc_atoms = "7.0.0"
 generativity = "1.1.0"
 futures-executor = "0.3.31"
 toml = "0.8"
+surrealdb = { version = "2.4.0", features = ["kv-rocksdb"] }
+swc_core = { version = "50.0.0", default-features = false, features = [
+  "common",
+  "ecma_ast",
+  "ecma_visit",
+  "ecma_codegen",
+] }
 
 [build-dependencies]
 walkdir = "2.5.0"

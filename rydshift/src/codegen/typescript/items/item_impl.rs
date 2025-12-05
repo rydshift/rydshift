@@ -2,8 +2,8 @@ use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{ResolvedItem, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat, TsModuleBlock,
     TsModuleDecl, TsModuleName, TsNamespaceBody, TsTypeAnn,
 };
@@ -48,7 +48,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         Param {
                             span: DUMMY_SP,
                             decorators: Vec::new(),
-                            pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                                 type_ann: Some(Box::new(TsTypeAnn {
                                     span: DUMMY_SP,

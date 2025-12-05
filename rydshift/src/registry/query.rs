@@ -129,20 +129,6 @@ impl TypeRegistry {
             .collect()
     }
 
-    /// Get all traits implemented by a type
-    pub fn get_implemented_traits(&self, type_path: &str) -> Vec<&str> {
-        self.trait_impls
-            .keys()
-            .filter_map(|(ty, trait_)| {
-                if ty == type_path {
-                    Some(trait_.as_str())
-                } else {
-                    None
-                }
-            })
-            .collect()
-    }
-
     /// Helper to check if a TypeRef matches a path
     fn type_matches_path(&self, ty: &TypeRef, path: &str) -> bool {
         match ty {
@@ -199,11 +185,6 @@ impl TypeRegistry {
     /// Iterate over all items
     pub fn iter(&self) -> impl Iterator<Item = (&ItemId, &RegistryItem)> {
         self.items.iter()
-    }
-
-    /// Get all registered crate names
-    pub fn crate_names(&self) -> Vec<&str> {
-        self.crates.keys().map(|s| s.as_str()).collect()
     }
 }
 

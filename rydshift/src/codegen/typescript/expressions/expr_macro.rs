@@ -2,8 +2,8 @@ use super::TsCodegen;
 use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
     ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr, ReturnStmt,
     Stmt, Str, TsKeywordType, TsKeywordTypeKind, TsType, TsTypeParamInstantiation,
@@ -256,8 +256,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                             span: DUMMY_SP,
                             expr: Box::new(Expr::Arrow(ArrowExpr {
                                 span: DUMMY_SP,
-                                params: vec![swc_ecma_ast::Pat::Ident(
-                                    swc_ecma_ast::BindingIdent {
+                                params: vec![swc_core::ecma::ast::Pat::Ident(
+                                    swc_core::ecma::ast::BindingIdent {
                                         id: param_ident.clone(),
                                         type_ann: None,
                                     },
@@ -365,7 +365,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     }
 
                     // Add the text before this placeholder
-                    quasis.push(swc_ecma_ast::TplElement {
+                    quasis.push(swc_core::ecma::ast::TplElement {
                         span: DUMMY_SP,
                         tail: false,
                         cooked: Some(current_text.clone().into()),
@@ -415,7 +415,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         }
 
         // Add final text
-        quasis.push(swc_ecma_ast::TplElement {
+        quasis.push(swc_core::ecma::ast::TplElement {
             span: DUMMY_SP,
             tail: true,
             cooked: Some(current_text.clone().into()),
@@ -435,7 +435,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             }));
         }
 
-        Expr::Tpl(swc_ecma_ast::Tpl {
+        Expr::Tpl(swc_core::ecma::ast::Tpl {
             span: DUMMY_SP,
             exprs,
             quasis,

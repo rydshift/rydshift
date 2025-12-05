@@ -3,17 +3,17 @@
 //! These types are intentionally lifetime-free since they represent external
 //! type information that doesn't participate in module branding.
 //!
-//! Note: Many fields may be unused currently but are part of the complete
-//! type representation for future use.
+//! All types derive Serialize/Deserialize for SurrealDB storage.
 
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Unique identifier for items (matches rustdoc format)
-#[derive(Debug, Clone, Hash, Eq, PartialEq)]
+#[derive(Debug, Clone, Hash, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ItemId(pub String);
 
 /// A registered item with type information
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum RegistryItem {
     Struct(StructDef),
     Enum(EnumDef),
@@ -26,7 +26,7 @@ pub enum RegistryItem {
 }
 
 /// Struct definition from rustdoc
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StructDef {
     pub name: String,
     pub path: Vec<String>,
@@ -35,14 +35,14 @@ pub struct StructDef {
     pub kind: StructKind,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum StructKind {
     Unit,
     Tuple,
     Plain,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FieldDef {
     pub name: Option<String>,
     pub index: usize,
@@ -50,7 +50,7 @@ pub struct FieldDef {
 }
 
 /// Enum definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EnumDef {
     pub name: String,
     pub path: Vec<String>,
@@ -58,13 +58,13 @@ pub struct EnumDef {
     pub variants: Vec<VariantDef>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VariantDef {
     pub name: String,
     pub kind: VariantKind,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum VariantKind {
     Unit,
     Tuple(Vec<TypeRef>),
@@ -72,7 +72,7 @@ pub enum VariantKind {
 }
 
 /// Trait definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TraitDef {
     pub name: String,
     pub path: Vec<String>,
@@ -82,7 +82,7 @@ pub struct TraitDef {
     pub associated_types: Vec<AssociatedTypeDef>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MethodSig {
     pub name: String,
     pub generics: GenericsDef,
@@ -92,7 +92,7 @@ pub struct MethodSig {
     pub self_kind: SelfKind,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SelfKind {
     Value,
     Ref,
@@ -101,7 +101,7 @@ pub enum SelfKind {
 }
 
 /// Type alias definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TypeAliasDef {
     pub name: String,
     pub path: Vec<String>,
@@ -110,7 +110,7 @@ pub struct TypeAliasDef {
 }
 
 /// Function definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FunctionDef {
     pub name: String,
     pub path: Vec<String>,
@@ -118,7 +118,7 @@ pub struct FunctionDef {
 }
 
 /// Impl block definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ImplDef {
     pub generics: GenericsDef,
     pub self_ty: TypeRef,
@@ -128,7 +128,7 @@ pub struct ImplDef {
 }
 
 /// Module definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ModuleDef {
     pub name: String,
     pub path: Vec<String>,
@@ -136,7 +136,7 @@ pub struct ModuleDef {
 }
 
 /// Constant definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConstantDef {
     pub name: String,
     pub path: Vec<String>,
@@ -145,7 +145,7 @@ pub struct ConstantDef {
 }
 
 /// Associated type definition
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AssociatedTypeDef {
     pub name: String,
     pub bounds: Vec<TypeRef>,
@@ -153,15 +153,18 @@ pub struct AssociatedTypeDef {
 }
 
 /// Impl info for trait implementations lookup
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ImplInfo {
     pub trait_name: String,
     pub associated_types: HashMap<String, TypeRef>,
-    pub generic_bindings: HashMap<String, TypeRef>,
+    /// Maps generic parameter names (e.g., "T") to their index in the self type's generic args.
+    /// For `impl<T> Iterator for Vec<T>`, this would be {"T" => 0}.
+    /// For `impl<K, V> IntoIterator for HashMap<K, V>`, this would be {"K" => 0, "V" => 1}.
+    pub generic_param_indices: HashMap<String, usize>,
 }
 
 /// Reference to a type (lifetime-free)
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum TypeRef {
     /// Primitive types
     Primitive(PrimitiveTypeRef),
@@ -226,7 +229,7 @@ pub enum TypeRef {
     Unknown,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum PrimitiveTypeRef {
     Bool,
     Char,
@@ -248,26 +251,26 @@ pub enum PrimitiveTypeRef {
 }
 
 /// Generics definition
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct GenericsDef {
     pub params: Vec<GenericParamDef>,
     pub where_clauses: Vec<WherePredicate>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GenericParamDef {
     pub name: String,
     pub kind: GenericParamKind,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum GenericParamKind {
     Type { bounds: Vec<TypeRef> },
     Lifetime,
     Const { ty: TypeRef },
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WherePredicate {
     pub ty: TypeRef,
     pub bounds: Vec<TypeRef>,

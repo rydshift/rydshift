@@ -2,8 +2,8 @@ use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::SymbolInfo;
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsInterfaceBody, TsInterfaceDecl,
     TsModuleBlock, TsModuleDecl, TsModuleName, TsNamespaceBody, TsPropertySignature, TsTypeAnn,
     TsTypeElement, TsTypeParam, TsTypeParamDecl,
@@ -86,7 +86,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                         TsTypeElement::TsPropertySignature(TsPropertySignature {
                             span: DUMMY_SP,
                             readonly: false,
-                            key: Box::new(swc_ecma_ast::Expr::Ident(Ident::new(
+                            key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
                                 ts_name.into(),
                                 DUMMY_SP,
                                 SyntaxContext::empty(),

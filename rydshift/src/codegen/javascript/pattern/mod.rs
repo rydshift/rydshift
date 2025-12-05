@@ -1,6 +1,6 @@
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     BinExpr, BinaryOp, ComputedPropName, Expr, Ident, IdentName, Lit, MemberExpr, MemberProp,
     Pat, PropName, Stmt, Str,
 };
@@ -50,7 +50,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             obj: Box::new(Expr::Ident(scrutinee.clone())),
                             prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
                         })),
-                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                        right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
                             span: DUMMY_SP,
                             value: min_len as f64,
                             raw: None,
@@ -66,7 +66,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             obj: Box::new(Expr::Ident(scrutinee.clone())),
                             prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
                         })),
-                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                        right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
                             span: DUMMY_SP,
                             value: front_len as f64,
                             raw: None,
@@ -82,7 +82,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             obj: Box::new(Expr::Ident(scrutinee.clone())),
                             prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
                         })),
-                        right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                        right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
                             span: DUMMY_SP,
                             value: 0.0,
                             raw: None,
@@ -101,7 +101,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         obj: Box::new(Expr::Ident(scrutinee.clone())),
                         prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
                     })),
-                    right: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                    right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
                         span: DUMMY_SP,
                         value: len as f64,
                         raw: None,
@@ -180,7 +180,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             span: DUMMY_SP,
                             op: BinaryOp::NotEqEq,
                             left: Box::new(Expr::Ident(scrutinee.clone())),
-                            right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null {
+                            right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
                                 span: DUMMY_SP,
                             }))),
                         }))
@@ -191,7 +191,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             span: DUMMY_SP,
                             op: BinaryOp::EqEqEq,
                             left: Box::new(Expr::Ident(scrutinee.clone())),
-                            right: Box::new(Expr::Lit(Lit::Null(swc_ecma_ast::Null {
+                            right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
                                 span: DUMMY_SP,
                             }))),
                         }))
@@ -207,7 +207,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                 obj: Box::new(Expr::Ident(scrutinee.clone())),
                                 prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
                             })),
-                            right: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                            right: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                 span: DUMMY_SP,
                                 value: true,
                             }))),
@@ -223,7 +223,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                 obj: Box::new(Expr::Ident(scrutinee.clone())),
                                 prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
                             })),
-                            right: Box::new(Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+                            right: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                                 span: DUMMY_SP,
                                 value: false,
                             }))),
@@ -296,19 +296,19 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     obj: Box::new(Expr::Ident(scrutinee.clone())),
                     prop: MemberProp::Computed(ComputedPropName {
                         span: DUMMY_SP,
-                        expr: Box::new(Expr::Lit(swc_ecma_ast::Lit::Num(swc_ecma_ast::Number {
+                        expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Num(swc_core::ecma::ast::Number {
                             span: DUMMY_SP,
                             value: i as f64,
                             raw: None,
                         }))),
                     }),
                 });
-                stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
-                    swc_ecma_ast::VarDecl {
+                stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+                    swc_core::ecma::ast::VarDecl {
                         span: DUMMY_SP,
-                        kind: swc_ecma_ast::VarDeclKind::Const,
+                        kind: swc_core::ecma::ast::VarDeclKind::Const,
                         declare: false,
-                        decls: vec![swc_ecma_ast::VarDeclarator {
+                        decls: vec![swc_core::ecma::ast::VarDeclarator {
                             span: DUMMY_SP,
                             name,
                             init: Some(Box::new(index_expr)),
@@ -340,8 +340,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                 obj: Box::new(Expr::Ident(scrutinee.clone())),
                                 prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
                             })),
-                            right: Box::new(Expr::Lit(swc_ecma_ast::Lit::Num(
-                                swc_ecma_ast::Number {
+                            right: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Num(
+                                swc_core::ecma::ast::Number {
                                     span: DUMMY_SP,
                                     value: offset as f64,
                                     raw: None,
@@ -350,12 +350,12 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         })),
                     }),
                 });
-                stmts.push(Stmt::Decl(swc_ecma_ast::Decl::Var(Box::new(
-                    swc_ecma_ast::VarDecl {
+                stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+                    swc_core::ecma::ast::VarDecl {
                         span: DUMMY_SP,
-                        kind: swc_ecma_ast::VarDeclKind::Const,
+                        kind: swc_core::ecma::ast::VarDeclKind::Const,
                         declare: false,
-                        decls: vec![swc_ecma_ast::VarDeclarator {
+                        decls: vec![swc_core::ecma::ast::VarDeclarator {
                             span: DUMMY_SP,
                             name,
                             init: Some(Box::new(index_expr)),
@@ -451,7 +451,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 } else {
                     name.to_case(Case::Camel)
                 };
-                Pat::Ident(swc_ecma_ast::BindingIdent {
+                Pat::Ident(swc_core::ecma::ast::BindingIdent {
                     id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                     type_ann: None,
                 })
@@ -461,7 +461,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     .iter()
                     .map(|p| self.compile_pattern(p).into())
                     .collect();
-                Pat::Array(swc_ecma_ast::ArrayPat {
+                Pat::Array(swc_core::ecma::ast::ArrayPat {
                     span: DUMMY_SP,
                     elems: elem_pats,
                     optional: false,
@@ -473,15 +473,15 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 patterns,
             } => {
                 // Tuple struct pattern: Point(x, y) -> { 0: x, 1: y }
-                let props: Vec<swc_ecma_ast::ObjectPatProp> = patterns
+                let props: Vec<swc_core::ecma::ast::ObjectPatProp> = patterns
                     .iter()
                     .enumerate()
                     .map(|(idx, p)| {
                         let inner_pat = self.compile_pattern(p);
-                        swc_ecma_ast::ObjectPatProp::KeyValue(swc_ecma_ast::KeyValuePatProp {
+                        swc_core::ecma::ast::ObjectPatProp::KeyValue(swc_core::ecma::ast::KeyValuePatProp {
                             key: PropName::Computed(ComputedPropName {
                                 span: DUMMY_SP,
-                                expr: Box::new(Expr::Lit(Lit::Num(swc_ecma_ast::Number {
+                                expr: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
                                     span: DUMMY_SP,
                                     value: idx as f64,
                                     raw: None,
@@ -491,7 +491,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         })
                     })
                     .collect();
-                Pat::Object(swc_ecma_ast::ObjectPat {
+                Pat::Object(swc_core::ecma::ast::ObjectPat {
                     span: DUMMY_SP,
                     props,
                     optional: false,
@@ -499,7 +499,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 })
             }
             ResolvedPattern::Struct { fields, .. } => {
-                let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
+                let props: Vec<swc_core::ecma::ast::ObjectPatProp> = fields
                     .iter()
                     .map(|(field_name, subpattern)| {
                         let ts_field_name = field_name.to_case(Case::Camel);
@@ -516,8 +516,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             };
                             if ts_field_name == binding_ts_name {
                                 // Use shorthand: { x } instead of { x: x }
-                                return swc_ecma_ast::ObjectPatProp::Assign(
-                                    swc_ecma_ast::AssignPatProp {
+                                return swc_core::ecma::ast::ObjectPatProp::Assign(
+                                    swc_core::ecma::ast::AssignPatProp {
                                         span: DUMMY_SP,
                                         key: Ident::new(
                                             ts_field_name.into(),
@@ -532,9 +532,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         }
 
                         let value_pat = self.compile_pattern(subpattern);
-                        swc_ecma_ast::ObjectPatProp::KeyValue(
-                            swc_ecma_ast::KeyValuePatProp {
-                                key: PropName::Ident(swc_ecma_ast::IdentName::new(
+                        swc_core::ecma::ast::ObjectPatProp::KeyValue(
+                            swc_core::ecma::ast::KeyValuePatProp {
+                                key: PropName::Ident(swc_core::ecma::ast::IdentName::new(
                                     ts_field_name.into(),
                                     DUMMY_SP,
                                 )),
@@ -543,7 +543,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         )
                     })
                     .collect();
-                Pat::Object(swc_ecma_ast::ObjectPat {
+                Pat::Object(swc_core::ecma::ast::ObjectPat {
                     span: DUMMY_SP,
                     props,
                     optional: false,
@@ -553,7 +553,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             ResolvedPattern::Wildcard => {
                 // Use unique wildcard name to avoid invalid bare `_` identifier
                 let unique_name = self.unique_wildcard();
-                Pat::Ident(swc_ecma_ast::BindingIdent {
+                Pat::Ident(swc_core::ecma::ast::BindingIdent {
                     id: Ident::new(unique_name.into(), DUMMY_SP, SyntaxContext::empty()),
                     type_ann: None,
                 })
@@ -565,7 +565,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 } else {
                     name.to_case(Case::Camel)
                 };
-                Pat::Ident(swc_ecma_ast::BindingIdent {
+                Pat::Ident(swc_core::ecma::ast::BindingIdent {
                     id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                     type_ann: None,
                 })
@@ -586,10 +586,10 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         } else {
                             name.to_case(Case::Camel)
                         };
-                        elem_pats.push(Some(Pat::Rest(swc_ecma_ast::RestPat {
+                        elem_pats.push(Some(Pat::Rest(swc_core::ecma::ast::RestPat {
                             span: DUMMY_SP,
                             dot3_token: DUMMY_SP,
-                            arg: Box::new(Pat::Ident(swc_ecma_ast::BindingIdent {
+                            arg: Box::new(Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                                 type_ann: None,
                             })),
@@ -597,7 +597,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         })));
                     }
 
-                Pat::Array(swc_ecma_ast::ArrayPat {
+                Pat::Array(swc_core::ecma::ast::ArrayPat {
                     span: DUMMY_SP,
                     elems: elem_pats,
                     optional: false,
@@ -613,7 +613,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 match variant_pattern {
                     EnumVariantPattern::Unit => {
                         // Unit variant doesn't need destructuring
-                        Pat::Ident(swc_ecma_ast::BindingIdent {
+                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
                             id: Ident::new(
                                 self.unique_wildcard().into(),
                                 DUMMY_SP,
@@ -634,7 +634,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                     .iter()
                                     .map(|p| Some(self.compile_pattern(p)))
                                     .collect();
-                                Pat::Array(swc_ecma_ast::ArrayPat {
+                                Pat::Array(swc_core::ecma::ast::ArrayPat {
                                     span: DUMMY_SP,
                                     elems: elem_pats,
                                     optional: false,
@@ -650,7 +650,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                     .iter()
                                     .map(|p| Some(self.compile_pattern(p)))
                                     .collect();
-                                Pat::Array(swc_ecma_ast::ArrayPat {
+                                Pat::Array(swc_core::ecma::ast::ArrayPat {
                                     span: DUMMY_SP,
                                     elems: elem_pats,
                                     optional: false,
@@ -660,17 +660,17 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         } else {
                             // User-defined enum tuple variant: { tag, 0: x, 1: y }
                             // Destructure numeric fields directly from the object
-                            let props: Vec<swc_ecma_ast::ObjectPatProp> = patterns
+                            let props: Vec<swc_core::ecma::ast::ObjectPatProp> = patterns
                                 .iter()
                                 .enumerate()
                                 .map(|(idx, p)| {
                                     let inner_pat = self.compile_pattern(p);
-                                    swc_ecma_ast::ObjectPatProp::KeyValue(
-                                        swc_ecma_ast::KeyValuePatProp {
+                                    swc_core::ecma::ast::ObjectPatProp::KeyValue(
+                                        swc_core::ecma::ast::KeyValuePatProp {
                                             key: PropName::Computed(ComputedPropName {
                                                 span: DUMMY_SP,
                                                 expr: Box::new(Expr::Lit(Lit::Num(
-                                                    swc_ecma_ast::Number {
+                                                    swc_core::ecma::ast::Number {
                                                         span: DUMMY_SP,
                                                         value: idx as f64,
                                                         raw: None,
@@ -682,7 +682,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                     )
                                 })
                                 .collect();
-                            Pat::Object(swc_ecma_ast::ObjectPat {
+                            Pat::Object(swc_core::ecma::ast::ObjectPat {
                                 span: DUMMY_SP,
                                 props,
                                 optional: false,
@@ -693,7 +693,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     EnumVariantPattern::Struct(fields) => {
                         // Struct variant: Message::Move { x, y } -> { x, y }
                         // Fields are directly on the variant object, not nested
-                        let props: Vec<swc_ecma_ast::ObjectPatProp> = fields
+                        let props: Vec<swc_core::ecma::ast::ObjectPatProp> = fields
                             .iter()
                             .map(|(field_name, subpattern)| {
                                 let ts_field_name = field_name.to_case(Case::Camel);
@@ -709,8 +709,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                         binding_name.to_case(Case::Camel)
                                     };
                                     if ts_field_name == binding_ts_name {
-                                        return swc_ecma_ast::ObjectPatProp::Assign(
-                                            swc_ecma_ast::AssignPatProp {
+                                        return swc_core::ecma::ast::ObjectPatProp::Assign(
+                                            swc_core::ecma::ast::AssignPatProp {
                                                 span: DUMMY_SP,
                                                 key: Ident::new(
                                                     ts_field_name.into(),
@@ -725,9 +725,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                                 }
 
                                 let value_pat = self.compile_pattern(subpattern);
-                                swc_ecma_ast::ObjectPatProp::KeyValue(
-                                    swc_ecma_ast::KeyValuePatProp {
-                                        key: PropName::Ident(swc_ecma_ast::IdentName::new(
+                                swc_core::ecma::ast::ObjectPatProp::KeyValue(
+                                    swc_core::ecma::ast::KeyValuePatProp {
+                                        key: PropName::Ident(swc_core::ecma::ast::IdentName::new(
                                             ts_field_name.into(),
                                             DUMMY_SP,
                                         )),
@@ -738,7 +738,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                             .collect();
 
                         // Fields are directly on the variant object
-                        Pat::Object(swc_ecma_ast::ObjectPat {
+                        Pat::Object(swc_core::ecma::ast::ObjectPat {
                             span: DUMMY_SP,
                             props,
                             optional: false,
@@ -752,7 +752,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             _ => {
                 // For now, return a wildcard pattern to avoid compilation errors,
                 // but this indicates a potential loss of information for pattern matching
-                Pat::Ident(swc_ecma_ast::BindingIdent {
+                Pat::Ident(swc_core::ecma::ast::BindingIdent {
                     id: Ident::new(
                         self.unique_wildcard().into(),
                         DUMMY_SP,

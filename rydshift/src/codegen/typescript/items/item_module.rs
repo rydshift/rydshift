@@ -1,8 +1,8 @@
 use super::TsCodegen;
 use crate::semantic::{ResolvedItem, SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsModuleBlock, TsModuleDecl,
     TsModuleName, TsNamespaceBody,
 };

@@ -1,7 +1,7 @@
 use super::TsCodegen;
 use crate::semantic::ResolvedExpression;
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr, Stmt,
 };
 
@@ -22,7 +22,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     params: vec![],
                     body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
                         span: DUMMY_SP,
-                        stmts: vec![Stmt::While(swc_ecma_ast::WhileStmt {
+                        stmts: vec![Stmt::While(swc_core::ecma::ast::WhileStmt {
                             span: DUMMY_SP,
                             test: Box::new(cond),
                             body: Box::new(Stmt::Block(BlockStmt {

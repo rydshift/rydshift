@@ -11,9 +11,9 @@ use shim_tracker::ShimTracker;
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
-use swc_common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
-use swc_common::{BytePos, DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
+use swc_core::common::{BytePos, DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrowExpr, AssignExpr, AssignOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Decl, Expr,
     ExprOrSpread, ExprStmt, Function, Ident, ImportDecl, ImportNamedSpecifier, ImportPhase,
     ImportSpecifier, MemberExpr, MemberProp, Module, ModuleDecl, ModuleItem, ObjectLit, ParenExpr,
@@ -274,7 +274,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         functions: Vec<(String, Function)>,
         jsdoc_comment: Option<BytePos>,
     ) -> Vec<ModuleItem> {
-        use swc_common::Span;
+        use swc_core::common::Span;
 
         let mut items = Vec::new();
         let ns_ident = Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
@@ -295,7 +295,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 declare: false,
                 decls: vec![VarDeclarator {
                     span: DUMMY_SP,
-                    name: Pat::Ident(swc_ecma_ast::BindingIdent {
+                    name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                         id: ns_ident.clone(),
                         type_ann: None,
                     }),
@@ -334,11 +334,11 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 expr: Box::new(Expr::Assign(AssignExpr {
                     span: DUMMY_SP,
                     op: AssignOp::Assign,
-                    left: swc_ecma_ast::AssignTarget::Simple(
-                        swc_ecma_ast::SimpleAssignTarget::Member(MemberExpr {
+                    left: swc_core::ecma::ast::AssignTarget::Simple(
+                        swc_core::ecma::ast::SimpleAssignTarget::Member(MemberExpr {
                             span: DUMMY_SP,
                             obj: Box::new(Expr::Ident(ns_ident.clone())),
-                            prop: MemberProp::Ident(swc_ecma_ast::IdentName::new(
+                            prop: MemberProp::Ident(swc_core::ecma::ast::IdentName::new(
                                 method_name.into(),
                                 DUMMY_SP,
                             )),
@@ -354,7 +354,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         let param_ident = Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
         let iife_arrow = ArrowExpr {
             span: DUMMY_SP,
-            params: vec![Pat::Ident(swc_ecma_ast::BindingIdent {
+            params: vec![Pat::Ident(swc_core::ecma::ast::BindingIdent {
                 id: param_ident,
                 type_ann: None,
             })],

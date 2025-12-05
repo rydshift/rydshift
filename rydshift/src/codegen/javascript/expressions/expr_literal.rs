@@ -6,8 +6,8 @@ use crate::semantic::{
 };
 use convert_case::{Case, Casing};
 use std::collections::HashMap;
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrayLit, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp,
     Number, ObjectLit, PropOrSpread, Str,
 };
@@ -111,12 +111,12 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     ctxt: SyntaxContext::empty(),
                 })
             }
-            ResolvedLiteral::Bool(b) => Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+            ResolvedLiteral::Bool(b) => Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                 span: DUMMY_SP,
                 value: *b,
             })),
             ResolvedLiteral::Unit => self.undefined_expr(),
-            ResolvedLiteral::Null => Expr::Lit(Lit::Null(swc_ecma_ast::Null { span: DUMMY_SP })),
+            ResolvedLiteral::Null => Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP })),
         }
     }
 
@@ -252,9 +252,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     compiled_value
                 };
 
-                PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                    swc_ecma_ast::KeyValueProp {
-                        key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                    swc_core::ecma::ast::KeyValueProp {
+                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                             name.to_case(Case::Camel).into(),
                             DUMMY_SP,
                         )),

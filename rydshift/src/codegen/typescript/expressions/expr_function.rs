@@ -1,8 +1,8 @@
 use super::TsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, MemberExpr, MemberProp,
 };
 
@@ -183,7 +183,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     ) -> Expr {
         use crate::codegen::typescript::shim_tracker::ShimType;
         use crate::codegen::typescript::types::TypeCompiler;
-        use swc_ecma_ast::{ArrayLit, TsTypeParamInstantiation};
+        use swc_core::ecma::ast::{ArrayLit, TsTypeParamInstantiation};
 
         self.shim_tracker().mark_used(ShimType::Slice);
 

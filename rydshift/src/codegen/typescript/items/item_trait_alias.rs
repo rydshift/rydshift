@@ -6,8 +6,8 @@
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::semantic::{SymbolId, SymbolInfo};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl, TsTypeParam,
     TsTypeParamDecl,
 };
@@ -54,22 +54,22 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         };
 
         // Compile bounds to TypeScript types
-        let compiled_bounds: Vec<swc_ecma_ast::TsType> =
+        let compiled_bounds: Vec<swc_core::ecma::ast::TsType> =
             bounds.iter().map(|b| type_compiler.compile(b)).collect();
 
         // Create intersection type: Bar & Baz
         let type_ann = if compiled_bounds.is_empty() {
             // Empty trait alias -> unknown
-            swc_ecma_ast::TsType::TsKeywordType(swc_ecma_ast::TsKeywordType {
+            swc_core::ecma::ast::TsType::TsKeywordType(swc_core::ecma::ast::TsKeywordType {
                 span: DUMMY_SP,
-                kind: swc_ecma_ast::TsKeywordTypeKind::TsUnknownKeyword,
+                kind: swc_core::ecma::ast::TsKeywordTypeKind::TsUnknownKeyword,
             })
         } else if compiled_bounds.len() == 1 {
             compiled_bounds.into_iter().next().unwrap()
         } else {
-            swc_ecma_ast::TsType::TsUnionOrIntersectionType(
-                swc_ecma_ast::TsUnionOrIntersectionType::TsIntersectionType(
-                    swc_ecma_ast::TsIntersectionType {
+            swc_core::ecma::ast::TsType::TsUnionOrIntersectionType(
+                swc_core::ecma::ast::TsUnionOrIntersectionType::TsIntersectionType(
+                    swc_core::ecma::ast::TsIntersectionType {
                         span: DUMMY_SP,
                         types: compiled_bounds.into_iter().map(Box::new).collect(),
                     },

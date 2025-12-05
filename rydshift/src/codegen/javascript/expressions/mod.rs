@@ -24,8 +24,8 @@ use crate::semantic::{
     ResolvedExpressionKind, ResolvedType, SymbolId, SymbolInfo,
 };
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrowExpr, AwaitExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
     ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr,
     PropOrSpread, Stmt, Str, UnaryExpr, UnaryOp,
@@ -135,7 +135,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         // Wrap in { ...expr } for object spread
                         Expr::Object(ObjectLit {
                             span: DUMMY_SP,
-                            props: vec![PropOrSpread::Spread(swc_ecma_ast::SpreadElement {
+                            props: vec![PropOrSpread::Spread(swc_core::ecma::ast::SpreadElement {
                                 dot3_token: DUMMY_SP,
                                 expr: Box::new(inner_expr),
                             })],
@@ -534,7 +534,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             Expr::Member(MemberExpr {
                 span: DUMMY_SP,
                 obj: Box::new(base_expr),
-                prop: MemberProp::Computed(swc_ecma_ast::ComputedPropName {
+                prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
                     span: DUMMY_SP,
                     expr: Box::new(Expr::Lit(Lit::Num(Number {
                         span: DUMMY_SP,
@@ -573,7 +573,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             let mut result = Expr::Member(MemberExpr {
                 span: DUMMY_SP,
                 obj: Box::new(base_expr),
-                prop: MemberProp::Computed(swc_ecma_ast::ComputedPropName {
+                prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
                     span: DUMMY_SP,
                     expr: Box::new(Expr::Lit(Lit::Num(Number {
                         span: DUMMY_SP,
@@ -589,7 +589,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 result = Expr::Member(MemberExpr {
                     span: DUMMY_SP,
                     obj: Box::new(result),
-                    prop: MemberProp::Computed(swc_ecma_ast::ComputedPropName {
+                    prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
                         span: DUMMY_SP,
                         expr: Box::new(elem_expr),
                     }),
@@ -604,7 +604,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         Expr::Member(MemberExpr {
             span: DUMMY_SP,
             obj: Box::new(base_expr),
-            prop: MemberProp::Computed(swc_ecma_ast::ComputedPropName {
+            prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
                 span: DUMMY_SP,
                 expr: Box::new(index_expr),
             }),
@@ -623,9 +623,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Note: In expression context, we wrap in an IIFE
     fn throw_error(&self, msg: Expr) -> Expr {
         // (() => { throw new Error(msg); })()
-        let throw_stmt = Stmt::Throw(swc_ecma_ast::ThrowStmt {
+        let throw_stmt = Stmt::Throw(swc_core::ecma::ast::ThrowStmt {
             span: DUMMY_SP,
-            arg: Box::new(Expr::New(swc_ecma_ast::NewExpr {
+            arg: Box::new(Expr::New(swc_core::ecma::ast::NewExpr {
                 span: DUMMY_SP,
                 callee: Box::new(Expr::Ident(Ident::new(
                     "Error".into(),
@@ -669,9 +669,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Compile assert: if (!condition) throw new Error(msg)
     fn compile_assert(&self, condition: Expr, msg: Expr) -> Expr {
         // (() => { if (!condition) throw new Error(msg); })()
-        let throw_stmt = Stmt::Throw(swc_ecma_ast::ThrowStmt {
+        let throw_stmt = Stmt::Throw(swc_core::ecma::ast::ThrowStmt {
             span: DUMMY_SP,
-            arg: Box::new(Expr::New(swc_ecma_ast::NewExpr {
+            arg: Box::new(Expr::New(swc_core::ecma::ast::NewExpr {
                 span: DUMMY_SP,
                 callee: Box::new(Expr::Ident(Ident::new(
                     "Error".into(),
@@ -687,7 +687,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             })),
         });
 
-        let if_stmt = Stmt::If(swc_ecma_ast::IfStmt {
+        let if_stmt = Stmt::If(swc_core::ecma::ast::IfStmt {
             span: DUMMY_SP,
             test: Box::new(Expr::Unary(UnaryExpr {
                 span: DUMMY_SP,
@@ -797,9 +797,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 compiled_value
             };
 
-            props.push(PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                swc_ecma_ast::KeyValueProp {
-                    key: swc_ecma_ast::PropName::Num(Number {
+            props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                swc_core::ecma::ast::KeyValueProp {
+                    key: swc_core::ecma::ast::PropName::Num(Number {
                         span: DUMMY_SP,
                         value: idx as f64,
                         raw: None,
@@ -856,9 +856,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
         let mut props: Vec<PropOrSpread> = vec![
             // Add the discriminant tag
-            PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                swc_ecma_ast::KeyValueProp {
-                    key: swc_ecma_ast::PropName::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+            PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                swc_core::ecma::ast::KeyValueProp {
+                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new("tag".into(), DUMMY_SP)),
                     value: Box::new(Expr::Lit(Lit::Str(Str {
                         span: DUMMY_SP,
                         value: variant_name.into(),
@@ -875,9 +875,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             EnumVariantKind::Tuple(fields) => {
                 // Tuple variant: { tag: "Move", 0: x, 1: y }
                 for (idx, value) in fields.iter().enumerate() {
-                    props.push(PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                        swc_ecma_ast::KeyValueProp {
-                            key: swc_ecma_ast::PropName::Num(Number {
+                    props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                        swc_core::ecma::ast::KeyValueProp {
+                            key: swc_core::ecma::ast::PropName::Num(Number {
                                 span: DUMMY_SP,
                                 value: idx as f64,
                                 raw: None,
@@ -890,9 +890,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
             EnumVariantKind::Struct(fields) => {
                 // Struct variant: { tag: "Move", x: 10, y: 20 }
                 for (name, value) in fields {
-                    props.push(PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                        swc_ecma_ast::KeyValueProp {
-                            key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                    props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                        swc_core::ecma::ast::KeyValueProp {
+                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                 name.to_case(Case::Camel).into(),
                                 DUMMY_SP,
                             )),
@@ -967,7 +967,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 self.shim_tracker().mark_used(ShimType::Vec);
                 return self.static_method_call("Vec", "new", vec![]);
             }
-            return Expr::Array(swc_ecma_ast::ArrayLit {
+            return Expr::Array(swc_core::ecma::ast::ArrayLit {
                 span: DUMMY_SP,
                 elems: vec![],
             });
@@ -995,7 +995,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         if is_vec {
             self.shim_tracker().mark_used(ShimType::Vec);
             let method_name = if is_bigint { "rangeBigInt" } else { "range" };
-            let inclusive_arg = Expr::Lit(Lit::Bool(swc_ecma_ast::Bool {
+            let inclusive_arg = Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                 span: DUMMY_SP,
                 value: inclusive,
             }));
@@ -1126,9 +1126,9 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     spread: None,
                     expr: Box::new(Expr::Object(ObjectLit {
                         span: DUMMY_SP,
-                        props: vec![PropOrSpread::Prop(Box::new(swc_ecma_ast::Prop::KeyValue(
-                            swc_ecma_ast::KeyValueProp {
-                                key: swc_ecma_ast::PropName::Ident(IdentName::new(
+                        props: vec![PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
+                            swc_core::ecma::ast::KeyValueProp {
+                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                     "length".into(),
                                     DUMMY_SP,
                                 )),
@@ -1142,11 +1142,11 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     expr: Box::new(Expr::Arrow(ArrowExpr {
                         span: DUMMY_SP,
                         params: vec![
-                            swc_ecma_ast::Pat::Ident(swc_ecma_ast::BindingIdent {
+                            swc_core::ecma::ast::Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
                                 type_ann: None,
                             }),
-                            swc_ecma_ast::Pat::Ident(swc_ecma_ast::BindingIdent {
+                            swc_core::ecma::ast::Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new("__i".into(), DUMMY_SP, SyntaxContext::empty()),
                                 type_ann: None,
                             }),

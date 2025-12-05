@@ -4,8 +4,8 @@ use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{Span, SyntaxContext, DUMMY_SP};
-use swc_ecma_ast::{
+use swc_core::common::{Span, SyntaxContext, DUMMY_SP};
+use swc_core::ecma::ast::{
     BlockStmt, Decl, Expr, ExportDecl, ExprOrSpread, FnDecl, Function, Ident, ModuleDecl,
     ModuleItem, NewExpr, Param, Pat, Stmt, Str, ThrowStmt,
 };
@@ -103,7 +103,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 Param {
                     span: DUMMY_SP,
                     decorators: Vec::new(),
-                    pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                    pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                         id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                         type_ann: None,
                     }),
@@ -129,7 +129,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 ))),
                 args: Some(vec![ExprOrSpread {
                     spread: None,
-                    expr: Box::new(Expr::Lit(swc_ecma_ast::Lit::Str(Str {
+                    expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Str(Str {
                         span: DUMMY_SP,
                         value: error_msg.into(),
                         raw: None,

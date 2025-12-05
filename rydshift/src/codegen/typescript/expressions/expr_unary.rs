@@ -1,7 +1,7 @@
 use super::TsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedUnaryOp};
-use swc_common::DUMMY_SP;
-use swc_ecma_ast::{Expr, ParenExpr, UnaryExpr, UnaryOp};
+use swc_core::common::DUMMY_SP;
+use swc_core::ecma::ast::{Expr, ParenExpr, UnaryExpr, UnaryOp};
 
 impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_unary_op(

@@ -46,21 +46,6 @@ impl StdlibRegistry {
         TypeRegistry::from_rustdoc(json)
     }
 
-    /// Load from multiple JSON files and merge them
-    pub fn load_from_paths(paths: &[&Path]) -> Result<TypeRegistry, RegistryError> {
-        let mut registry = TypeRegistry::new();
-
-        for path in paths {
-            if path.exists() {
-                let json = RustdocJson::from_file(path)?;
-                let crate_registry = TypeRegistry::from_rustdoc(json)?;
-                registry.merge(crate_registry);
-            }
-        }
-
-        Ok(registry)
-    }
-
     /// Generate stdlib JSON using cargo doc
     fn generate_stdlib_json() -> Result<Self, RegistryError> {
         // Check if nightly toolchain is available
@@ -164,55 +149,6 @@ fn get_sysroot() -> Result<PathBuf, RegistryError> {
 
     let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
     Ok(PathBuf::from(sysroot))
-}
-
-/// Load a crate's rustdoc JSON from a cargo project
-pub fn load_crate_json(
-    crate_name: &str,
-    manifest_path: Option<&Path>,
-) -> Result<TypeRegistry, RegistryError> {
-    // Determine target directory
-    let target_dir = if let Some(manifest) = manifest_path {
-        manifest.parent().unwrap_or(Path::new(".")).join("target")
-    } else {
-        PathBuf::from("target")
-    };
-
-    // Look for JSON in target/doc
-    let json_path = target_dir.join("doc").join(format!("{}.json", crate_name));
-
-    if json_path.exists() {
-        return StdlibRegistry::load_from_path(&json_path);
-    }
-
-    // Try to generate it
-    let mut cmd = Command::new("cargo");
-    cmd.args([
-        "+nightly",
-        "doc",
-        "--output-format",
-        "json",
-        "-Z",
-        "unstable-options",
-        "-p",
-        crate_name,
-    ]);
-
-    if let Some(manifest) = manifest_path {
-        cmd.arg("--manifest-path").arg(manifest);
-    }
-
-    let output = cmd.output()?;
-
-    if !output.status.success() {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        return Err(RegistryError::StdlibGeneration(format!(
-            "cargo doc for {} failed: {}",
-            crate_name, stderr
-        )));
-    }
-
-    StdlibRegistry::load_from_path(&json_path)
 }
 
 #[cfg(test)]

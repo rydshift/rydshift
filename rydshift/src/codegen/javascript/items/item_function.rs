@@ -3,8 +3,8 @@ use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::semantic::{ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_common::{DUMMY_SP, Span, SyntaxContext};
-use swc_ecma_ast::{Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat};
+use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
+use swc_core::ecma::ast::{Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat};
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn generate_function(
@@ -101,7 +101,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         Param {
                             span: DUMMY_SP,
                             decorators: Vec::new(),
-                            pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                                 type_ann: None,
                             }),
@@ -117,7 +117,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                         all_params.push(Param {
                             span: DUMMY_SP,
                             decorators: Vec::new(),
-                            pat: Pat::Ident(swc_ecma_ast::BindingIdent {
+                            pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
                                 id: Ident::new(
                                     impl_param_name.into(),
                                     DUMMY_SP,

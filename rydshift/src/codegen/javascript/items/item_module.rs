@@ -1,6 +1,6 @@
 use super::JsCodegen;
 use crate::semantic::{ResolvedItem, SymbolId, SymbolInfo};
-use swc_ecma_ast::ModuleItem;
+use swc_core::ecma::ast::ModuleItem;
 
 impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn generate_module(

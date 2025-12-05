@@ -1,7 +1,7 @@
 use super::JsCodegen;
 use crate::semantic::ResolvedExpression;
-use swc_common::{DUMMY_SP, SyntaxContext};
-use swc_ecma_ast::{
+use swc_core::common::{DUMMY_SP, SyntaxContext};
+use swc_core::ecma::ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr, Stmt,
 };
 
@@ -26,14 +26,14 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                     params: vec![],
                     body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
                         span: DUMMY_SP,
-                        stmts: vec![Stmt::ForOf(swc_ecma_ast::ForOfStmt {
+                        stmts: vec![Stmt::ForOf(swc_core::ecma::ast::ForOfStmt {
                             span: DUMMY_SP,
                             is_await: false,
-                            left: swc_ecma_ast::ForHead::VarDecl(Box::new(swc_ecma_ast::VarDecl {
+                            left: swc_core::ecma::ast::ForHead::VarDecl(Box::new(swc_core::ecma::ast::VarDecl {
                                 span: DUMMY_SP,
-                                kind: swc_ecma_ast::VarDeclKind::Const,
+                                kind: swc_core::ecma::ast::VarDeclKind::Const,
                                 declare: false,
-                                decls: vec![swc_ecma_ast::VarDeclarator {
+                                decls: vec![swc_core::ecma::ast::VarDeclarator {
                                     span: DUMMY_SP,
                                     name: loop_var_pat,
                                     init: None,
