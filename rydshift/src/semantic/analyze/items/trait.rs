@@ -1,4 +1,5 @@
-use crate::semantic::{FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::ResolvedItem;
 use std::collections::HashMap;
 use syn;
 
@@ -38,9 +39,9 @@ impl<'a> SemanticAnalyzer<'a> {
                             param_names.push("self".to_string());
                             // For TypeScript interface, self becomes the object itself
                             // We'll mark this as a special "Self" type
-                            param_types.push(ResolvedType::Named(crate::semantic::NamedType {
+                            param_types.push(ResolvedType::Named(crate::registry::NamedType {
                                 name: "Self".to_string(),
-                                id: crate::semantic::SymbolId(usize::MAX),
+                                id: crate::registry::SymbolId(usize::MAX),
                                 module: self.module().id,
                             }));
                         }

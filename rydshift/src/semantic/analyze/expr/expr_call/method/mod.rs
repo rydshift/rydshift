@@ -7,10 +7,8 @@
 mod resolution;
 
 use super::super::helpers::GenericReturnMethod;
-use crate::semantic::{
-    GenericParam, GenericType, NamedType, ResolvedExpression, ResolvedExpressionKind, ResolvedType,
-    SemanticAnalyzer, SymbolId, SymbolInfo,
-};
+use crate::registry::{GenericParam, GenericType, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::semantic::{ResolvedExpression, ResolvedExpressionKind};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -181,13 +179,13 @@ impl<'a> SemanticAnalyzer<'a> {
                 None
             };
 
-        // Try to get generic arity from registry for dynamic inference
-        let registry_arity = collection_name.as_ref().and_then(|name| {
-            self.project
-                .registry
-                .as_ref()
-                .and_then(|r| r.get_struct(name))
-                .map(|s| s.generics.params.len())
+        // Try to get generic arity from database for dynamic inference
+        let db_arity = collection_name.as_ref().and_then(|name| {
+            self.resolve_from_db(name).and_then(|s| match s {
+                SymbolInfo::Struct { generics, .. } => Some(generics.len()),
+                SymbolInfo::Enum { generics, .. } => Some(generics.len()),
+                _ => None,
+            })
         });
 
         // Infer types based on the method and arguments
@@ -234,7 +232,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 }))
             }
             // Registry-based inference for other types: if arity matches args, use them
-            (Some(name), _, arg_count) if registry_arity == Some(arg_count) && arg_count > 0 => {
+            (Some(name), _, arg_count) if db_arity == Some(arg_count) && arg_count > 0 => {
                 let params: Vec<GenericParam> = args
                     .iter()
                     .take(arg_count)

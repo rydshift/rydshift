@@ -2,10 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Field` variants.
 
-use crate::semantic::{
-    ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
-    SymbolInfo,
-};
+use crate::registry::{ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::ResolvedExpressionKind;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

@@ -31,10 +31,8 @@ mod expr_unary;
 mod expr_while;
 mod helpers;
 
-use crate::semantic::{
-    ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
-    ResolvedType, SemanticAnalyzer,
-};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

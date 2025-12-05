@@ -1,4 +1,5 @@
-use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
+use crate::registry::{SemanticAnalyzer, SymbolInfo};
+use crate::semantic::ResolvedItem;
 
 impl<'a> SemanticAnalyzer<'a> {
     pub(crate) fn analyze_item_static(&mut self, item: &syn::ItemStatic) -> ResolvedItem {

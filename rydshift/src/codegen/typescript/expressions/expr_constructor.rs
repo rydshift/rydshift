@@ -1,7 +1,8 @@
 use super::TsCodegen;
 use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{GenericParam, GenericType, ResolvedExpression, ResolvedType};
+use crate::registry::{GenericParam, GenericType, ResolvedType};
+use crate::semantic::ResolvedExpression;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
     BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit,

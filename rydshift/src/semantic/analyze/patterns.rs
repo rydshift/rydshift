@@ -1,7 +1,5 @@
-use crate::semantic::{
-    EnumVariantPattern, ResolvedLiteral, ResolvedPattern, ResolvedType, SemanticAnalyzer,
-    SymbolInfo,
-};
+use crate::registry::{ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{EnumVariantPattern, ResolvedLiteral, ResolvedPattern};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -178,7 +176,7 @@ impl<'a> SemanticAnalyzer<'a> {
                     .unwrap_or_default();
                 let struct_id = self
                     .resolve_in_scope(&struct_name)
-                    .unwrap_or(crate::semantic::SymbolId(0)); // placeholder
+                    .unwrap_or(crate::registry::SymbolId(0)); // placeholder
 
                 let fields: Vec<_> = pat_struct
                     .fields

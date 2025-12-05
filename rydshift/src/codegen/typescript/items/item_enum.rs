@@ -1,6 +1,6 @@
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{EnumVariant, SymbolInfo};
+use crate::registry::{EnumVariant, SymbolInfo};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
     Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsPropertySignature, TsTypeAnn, TsTypeParam,
@@ -8,7 +8,7 @@ use swc_core::ecma::ast::{
 };
 
 impl<'a> TsCodegen<'a> {
-    pub(crate) fn generate_enum(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
+    pub(crate) fn generate_enum(&self, id: crate::registry::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
             SymbolInfo::Enum {

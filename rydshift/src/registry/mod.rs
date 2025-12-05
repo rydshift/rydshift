@@ -1,58 +1,19 @@
-//! Rustdoc JSON Type Registry
+//! External Symbol Registry
 //!
 //! This module provides type information for external dependencies by parsing
-//! rustdoc JSON output. It serves as a fallback lookup mechanism for the
-//! semantic analyzer when types are not found in the local symbol table.
+//! rustdoc JSON output and storing symbols in a SurrealDB-backed database.
+//! It serves as the primary lookup mechanism for the semantic analyzer when
+//! types are not found in the local symbol table.
 
 mod convert;
 mod db;
 mod parser;
-mod query;
 mod stdlib;
-mod types;
-
-use std::collections::HashMap;
+mod symbol;
 
 pub use db::RydshiftDb;
 pub use stdlib::StdlibRegistry;
-pub use types::*;
-
-/// The main type registry - stores type information from rustdoc JSON
-#[derive(Debug, Default, Clone)]
-pub struct TypeRegistry {
-    /// All registered items by their rustdoc ID
-    pub(crate) items: HashMap<ItemId, RegistryItem>,
-
-    /// Lookup by fully qualified path (e.g., "std::vec::Vec")
-    pub(crate) by_path: HashMap<String, ItemId>,
-
-    /// Lookup by simple name (e.g., "Vec" -> multiple possibilities)
-    pub(crate) by_simple_name: HashMap<String, Vec<ItemId>>,
-
-    /// Crate name to root module ID
-    pub(crate) crates: HashMap<String, ItemId>,
-
-    /// Trait implementations: (type_path, trait_path) -> impl details
-    pub(crate) trait_impls: HashMap<(String, String), ImplInfo>,
-}
-
-impl TypeRegistry {
-    /// Create a new empty registry
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    /// Merge another registry into this one
-    pub fn merge(&mut self, other: TypeRegistry) {
-        self.items.extend(other.items);
-        self.by_path.extend(other.by_path);
-        for (name, ids) in other.by_simple_name {
-            self.by_simple_name.entry(name).or_default().extend(ids);
-        }
-        self.crates.extend(other.crates);
-        self.trait_impls.extend(other.trait_impls);
-    }
-}
+pub use symbol::*;
 
 /// Registry errors
 #[derive(Debug)]

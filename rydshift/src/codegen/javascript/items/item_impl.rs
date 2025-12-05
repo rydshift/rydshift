@@ -1,6 +1,7 @@
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
-use crate::semantic::{ResolvedItem, SymbolInfo};
+use crate::registry::SymbolInfo;
+use crate::semantic::ResolvedItem;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
 use swc_core::ecma::ast::{Function, Ident, ModuleItem, Param, Pat};
@@ -8,7 +9,7 @@ use swc_core::ecma::ast::{Function, Ident, ModuleItem, Param, Pat};
 impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_impl(
         &self,
-        type_id: crate::semantic::SymbolId,
+        type_id: crate::registry::SymbolId,
         items: &[ResolvedItem],
     ) -> Option<Vec<ModuleItem>> {
         // Generate a namespace with the type name containing all impl methods

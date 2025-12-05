@@ -2,10 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Unary` variants.
 
-use crate::semantic::{
-    DereferenceSemantics, PrimitiveType, ResolvedExpressionKind, ResolvedType, ResolvedUnaryOp,
-    SemanticAnalyzer, SymbolInfo,
-};
+use crate::registry::{DereferenceSemantics, PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{ResolvedExpressionKind, ResolvedUnaryOp};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

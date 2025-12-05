@@ -1,53 +1,77 @@
 //! Standard library registry loading.
 //!
-//! This module handles loading rustdoc JSON for the Rust standard library (std/core).
+//! This module handles loading rustdoc JSON for the Rust standard library (std/core)
+//! and storing it in the database.
 
+use super::convert::from_rustdoc_to_symbols;
+use super::db::RydshiftDb;
 use super::parser::RustdocJson;
-use super::{RegistryError, TypeRegistry};
-use std::path::{Path, PathBuf};
+use super::RegistryError;
+use std::path::PathBuf;
 use std::process::Command;
 
 /// Standard library registry provider
-pub struct StdlibRegistry {
-    registry: TypeRegistry,
-}
+pub struct StdlibRegistry;
 
 impl StdlibRegistry {
-    /// Load std/core rustdoc JSON
+    /// Load standard library symbols directly to the database.
     ///
-    /// This tries multiple strategies:
-    /// 1. Load from sysroot if pre-built JSON exists
-    /// 2. Generate via cargo +nightly doc if needed
-    pub fn load() -> Result<Self, RegistryError> {
+    /// This method loads rustdoc JSON, converts items directly to SymbolInfo,
+    /// and stores them in the SurrealDB database.
+    ///
+    /// The symbols are stored in the "std" table in the database.
+    pub fn load_to_db(db: &RydshiftDb) -> Result<(), RegistryError> {
+        // Load JSON using existing strategies
+        let json = Self::load_json()?;
+
+        // Convert to SymbolInfo
+        let (symbols, impls) = from_rustdoc_to_symbols(&json)?;
+
+        // Clear existing data (in case of rebuild)
+        db.clear_module("std")?;
+
+        // Store all symbols
+        for (path, simple_name, symbol) in &symbols {
+            // Generate a unique ID from the path
+            let id = generate_symbol_id(path);
+            db.store_symbol("std", &id, path, simple_name, symbol)?;
+        }
+
+        // Store all trait implementations
+        for (type_path, trait_path, impl_info) in &impls {
+            db.store_impl("std", type_path, trait_path, impl_info)?;
+        }
+
+        // Store metadata
+        db.store_meta("std", "stdlib-v1", symbols.len())?;
+
+        Ok(())
+    }
+
+    /// Load rustdoc JSON from available sources.
+    fn load_json() -> Result<RustdocJson, RegistryError> {
         // Try loading from sysroot first
         if let Ok(sysroot) = get_sysroot() {
-            // Check common locations for pre-built JSON
             let json_locations = [
                 sysroot.join("share/doc/rust/json/std.json"),
                 sysroot.join("share/doc/rust/json/core.json"),
             ];
 
             for path in &json_locations {
-                if path.exists()
-                    && let Ok(registry) = Self::load_from_path(path)
-                {
-                    return Ok(Self { registry });
+                if path.exists() {
+                    if let Ok(json) = RustdocJson::from_file(path) {
+                        return Ok(json);
+                    }
                 }
             }
         }
 
-        // Try to generate stdlib JSON
-        Self::generate_stdlib_json()
+        // Try generating via cargo doc
+        Self::generate_stdlib_json_file()
     }
 
-    /// Load from a specific JSON file
-    pub fn load_from_path(path: &Path) -> Result<TypeRegistry, RegistryError> {
-        let json = RustdocJson::from_file(path)?;
-        TypeRegistry::from_rustdoc(json)
-    }
-
-    /// Generate stdlib JSON using cargo doc
-    fn generate_stdlib_json() -> Result<Self, RegistryError> {
+    /// Generate stdlib JSON file and return the parsed JSON.
+    fn generate_stdlib_json_file() -> Result<RustdocJson, RegistryError> {
         // Check if nightly toolchain is available
         let nightly_check = Command::new("rustup")
             .args(["run", "nightly", "rustc", "--version"])
@@ -118,23 +142,23 @@ pub use std::*;
             ));
         }
 
-        let registry = Self::load_from_path(&json_path)?;
+        let json = RustdocJson::from_file(&json_path)?;
 
         // Clean up temp directory
         let _ = std::fs::remove_dir_all(&temp_dir);
 
-        Ok(Self { registry })
+        Ok(json)
     }
+}
 
-    /// Get a reference to the registry
-    pub fn registry(&self) -> &TypeRegistry {
-        &self.registry
-    }
+/// Generate a unique symbol ID from a path.
+fn generate_symbol_id(path: &str) -> String {
+    use std::collections::hash_map::DefaultHasher;
+    use std::hash::{Hash, Hasher};
 
-    /// Take ownership of the registry
-    pub fn into_registry(self) -> TypeRegistry {
-        self.registry
-    }
+    let mut hasher = DefaultHasher::new();
+    path.hash(&mut hasher);
+    format!("{:x}", hasher.finish())
 }
 
 /// Get the Rust sysroot path

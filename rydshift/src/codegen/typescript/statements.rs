@@ -1,10 +1,8 @@
 //! Statement code generation - translates ResolvedStatement to SWC Stmt
 
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{
-    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern,
-    ResolvedStatement, ResolvedType, SymbolInfo,
-};
+use crate::registry::{ResolvedType, SymbolInfo};
+use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern, ResolvedStatement};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{

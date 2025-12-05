@@ -1,4 +1,5 @@
-use crate::semantic::{ResolvedItem, SemanticAnalyzer, StructKind, SymbolInfo};
+use crate::registry::{SemanticAnalyzer, StructKind, SymbolInfo};
+use crate::semantic::ResolvedItem;
 use std::collections::HashMap;
 use syn;
 

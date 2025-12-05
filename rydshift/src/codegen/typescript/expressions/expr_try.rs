@@ -1,5 +1,6 @@
 use super::TsCodegen;
-use crate::semantic::{ResolvedExpression, ResolvedType};
+use crate::registry::ResolvedType;
+use crate::semantic::ResolvedExpression;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
     ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, Ident,

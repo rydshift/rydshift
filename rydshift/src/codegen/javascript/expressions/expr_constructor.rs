@@ -1,6 +1,7 @@
 use super::JsCodegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
-use crate::semantic::{ResolvedExpression, ResolvedType};
+use crate::registry::ResolvedType;
+use crate::semantic::ResolvedExpression;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
     BinExpr, BinaryOp, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr,

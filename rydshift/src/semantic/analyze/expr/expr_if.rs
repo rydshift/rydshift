@@ -2,10 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::If` variants.
 
-use crate::semantic::{
-    PrimitiveType, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind,
-    ResolvedLiteral, ResolvedPattern, ResolvedStatement, ResolvedType, SemanticAnalyzer,
-};
+use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern, ResolvedStatement};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -340,7 +338,7 @@ impl<'a> SemanticAnalyzer<'a> {
 
     /// Check if an enum is "simple" (all unit variants)
     fn is_simple_enum(&self, enum_name: &str) -> bool {
-        use crate::semantic::{EnumVariant, SymbolInfo};
+use crate::registry::{EnumVariant, SymbolInfo};
 
         for (_, info) in self.module().symbol_table.iter() {
             if let SymbolInfo::Enum { name, variants, .. } = info

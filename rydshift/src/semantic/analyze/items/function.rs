@@ -1,6 +1,5 @@
-use crate::semantic::{
-    FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolInfo,
-};
+use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::ResolvedItem;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

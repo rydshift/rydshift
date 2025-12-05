@@ -5,7 +5,7 @@
 
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
     Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl, TsTypeParam,

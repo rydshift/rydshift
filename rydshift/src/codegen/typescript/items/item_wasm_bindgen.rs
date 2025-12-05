@@ -1,7 +1,7 @@
 //! WasmBindgen module code generation - generates imports from WASM glue code.
 
 use super::TsCodegen;
-use crate::semantic::{SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_core::common::{SyntaxContext, DUMMY_SP};
 use swc_core::ecma::ast::{

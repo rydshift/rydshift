@@ -4,8 +4,7 @@
 //! which specific function (`impl` method or trait method) is being called based on
 //! the receiver's type.
 
-use crate::registry::MethodSig;
-use crate::semantic::{NamedType, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::registry::{NamedType, ResolvedType, SemanticAnalyzer, SymbolInfo};
 
 impl<'a> SemanticAnalyzer<'a> {
     /// Resolves a method name on a given receiver type to its signature.
@@ -149,9 +148,9 @@ impl<'a> SemanticAnalyzer<'a> {
         None
     }
 
-    /// Searches for a method in the type registry (for stdlib and external types).
+    /// Searches for a method in the database (for stdlib and external types).
     ///
-    /// This function queries the registry for method signatures and handles
+    /// This function queries the database for method signatures and handles
     /// generic type parameter substitution (e.g., `Option<String>.unwrap()` returns `String`).
     ///
     /// # Arguments
@@ -159,65 +158,34 @@ impl<'a> SemanticAnalyzer<'a> {
     /// * `original_receiver` - The original receiver type (for generic bindings)
     /// * `method_name` - The method name to find
     fn find_registry_method(
-        &mut self,
+        &self,
         current_type: &ResolvedType,
         original_receiver: &ResolvedType,
         method_name: &str,
     ) -> Option<(Vec<ResolvedType>, ResolvedType)> {
-        // Get the type path for registry lookup
+        // Get the type path for database lookup
         let type_path = Self::resolved_type_to_registry_path(current_type)?;
 
-        // Try direct method lookup first (most efficient)
-        let method_sig: Option<MethodSig> = {
-            let registry = self.project.registry.as_ref()?;
-            registry.find_method(&type_path, method_name).cloned()
-        };
+        // Try DB lookup (unified storage)
+        if let Some(method_info) = self.find_method_from_db(&type_path, method_name) {
+            // Extract signature from the SymbolInfo::Function variant
+            if let SymbolInfo::Function { signature, .. } = method_info {
+                let bindings = self.build_generic_bindings(original_receiver);
 
-        // If direct lookup found a method, use it
-        if let Some(sig) = method_sig {
-            return self.convert_method_sig_to_types(sig, original_receiver);
-        }
+                // Convert parameter types with generic substitution
+                let param_types: Vec<ResolvedType> = signature
+                    .param_types
+                    .iter()
+                    .map(|ty| self.substitute_generics(ty.clone(), &bindings))
+                    .collect();
 
-        // Fall back to checking all impls for the type
-        // This catches methods from blanket impls or less common trait implementations
-        let method_from_impls: Option<MethodSig> = {
-            let registry = self.project.registry.as_ref()?;
-            registry
-                .get_impls(&type_path)
-                .into_iter()
-                .flat_map(|impl_def| impl_def.methods.iter())
-                .find(|m| m.name == method_name)
-                .cloned()
-        };
+                // Convert return type with generic substitution
+                let return_type = self.substitute_generics(*signature.return_type, &bindings);
 
-        if let Some(sig) = method_from_impls {
-            return self.convert_method_sig_to_types(sig, original_receiver);
+                return Some((param_types, return_type));
+            }
         }
 
         None
-    }
-
-    /// Convert a MethodSig to parameter and return types with generic substitution
-    fn convert_method_sig_to_types(
-        &mut self,
-        method_sig: MethodSig,
-        original_receiver: &ResolvedType,
-    ) -> Option<(Vec<ResolvedType>, ResolvedType)> {
-        // Build generic bindings from the original receiver type
-        // (e.g., for Option<String>, bindings = {"T" => String})
-        let bindings = self.build_generic_bindings(original_receiver);
-
-        // Convert parameter types with generic substitution
-        let param_types: Vec<ResolvedType> = method_sig
-            .inputs
-            .iter()
-            .filter(|(name, _)| name != "self") // Skip self parameter
-            .map(|(_, ty)| self.substitute_generics_in_type_ref(ty, &bindings))
-            .collect();
-
-        // Convert return type with generic substitution
-        let return_type = self.substitute_generics_in_type_ref(&method_sig.output, &bindings);
-
-        Some((param_types, return_type))
     }
 }

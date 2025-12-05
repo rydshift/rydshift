@@ -2,9 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Reference` variants.
 
-use crate::semantic::{
-    ReferenceType, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
-};
+use crate::registry::{ReferenceType, ResolvedType, SemanticAnalyzer};
+use crate::semantic::ResolvedExpressionKind;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

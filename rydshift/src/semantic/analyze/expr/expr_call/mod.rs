@@ -3,11 +3,8 @@
 //! This module contains the implementation for analyzing `syn::Expr::Call` variants.
 mod method;
 
-use crate::semantic::types::GenericParam;
-use crate::semantic::{
-    EnumVariant, EnumVariantKind, GenericType, NamedType, ResolvedExpression,
-    ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
-};
+use crate::registry::{EnumVariant, GenericParam, GenericType, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::semantic::{EnumVariantKind, ResolvedExpression, ResolvedExpressionKind};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -242,20 +239,14 @@ impl<'a> SemanticAnalyzer<'a> {
                     .collect::<Vec<_>>()
                     .join("::");
 
-                // Try registry lookup for standalone functions
-                // Clone the output type to avoid borrow issues
-                let func_output = self
-                    .project
-                    .registry
-                    .as_ref()
-                    .and_then(|r| r.get_function(&full_path))
-                    .map(|f| f.sig.output.clone());
-
-                if let Some(output_type) = func_output {
+                // Try database lookup for standalone functions
+                if let Some(SymbolInfo::Function { signature, .. }) =
+                    self.resolve_from_db_by_path(&full_path)
+                {
                     let args: Vec<ResolvedExpression> =
                         expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
-                    let return_type = self.convert_type_ref_to_resolved(&output_type);
+                    let return_type = *signature.return_type;
 
                     return (
                         ResolvedExpressionKind::StdFunctionCall {
@@ -339,7 +330,7 @@ impl<'a> SemanticAnalyzer<'a> {
         name: &str,
         args: Vec<ResolvedExpression>,
     ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
-        use crate::semantic::{GenericParam, GenericType, SymbolId};
+use crate::registry::{GenericParam, GenericType, SymbolId};
 
         match name {
             "Some" => {
@@ -465,7 +456,7 @@ impl<'a> SemanticAnalyzer<'a> {
                     .unwrap_or_else(|| ty.clone())
             }
             ResolvedType::Slice(elem)
-            | ResolvedType::Reference(crate::semantic::ReferenceType {
+            | ResolvedType::Reference(crate::registry::ReferenceType {
                 element_type: elem, ..
             }) => Self::extract_element_type(elem),
             ResolvedType::Array { element_type, .. } => Self::extract_element_type(element_type),
@@ -571,15 +562,13 @@ impl<'a> SemanticAnalyzer<'a> {
         turbofish_args: Vec<GenericParam>,
         expected: Option<&ResolvedType>,
     ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
-        // Check if this type exists in the registry or is a known primitive
-        let is_registry_type = self
-            .project
-            .registry
-            .as_ref()
-            .map(|r| r.get_struct(type_name).is_some() || r.get_enum(type_name).is_some())
+        // Check if this type exists in the database or is a known primitive
+        let is_db_type = self
+            .resolve_from_db(type_name)
+            .map(|s| matches!(s, SymbolInfo::Struct { .. } | SymbolInfo::Enum { .. }))
             .unwrap_or(false);
 
-        // Fallback: Check hardcoded list for when registry is not available
+        // Fallback: Check hardcoded list for when database is not available
         let is_hardcoded_std_type = matches!(
             type_name,
             "Vec"
@@ -608,34 +597,31 @@ impl<'a> SemanticAnalyzer<'a> {
                 | "f32" | "f64" | "bool" | "char"
         );
 
-        let is_std_type = is_registry_type || is_hardcoded_std_type;
+        let is_std_type = is_db_type || is_hardcoded_std_type;
 
-        // Check if this method is a constructor by querying registry or using fallback list
-        let is_registry_constructor = self
-            .project
-            .registry
-            .as_ref()
-            .map(|r| r.find_method(type_name, method_name).is_some())
-            .unwrap_or(false);
+        // Check if this method is a constructor by querying database or using fallback list
+        let is_db_constructor = self
+            .find_method_from_db(type_name, method_name)
+            .is_some();
 
         let is_hardcoded_constructor = matches!(
             method_name,
             "new" | "from" | "with_capacity" | "default" | "from_iter" | "now" | "UNIX_EPOCH"
         );
 
-        let is_constructor = is_registry_constructor || is_hardcoded_constructor;
+        let is_constructor = is_db_constructor || is_hardcoded_constructor;
 
         if is_std_type && is_constructor {
             let return_type = match type_name {
                 "i64" | "u64" | "i128" | "u128" => {
-                    ResolvedType::Primitive(crate::semantic::PrimitiveType::BigInt)
+                    ResolvedType::Primitive(crate::registry::PrimitiveType::BigInt)
                 }
                 "i8" | "i16" | "i32" | "u8" | "u16" | "u32" | "usize" | "isize" | "f32" | "f64" => {
-                    ResolvedType::Primitive(crate::semantic::PrimitiveType::Number)
+                    ResolvedType::Primitive(crate::registry::PrimitiveType::Number)
                 }
-                "bool" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Bool),
-                "char" => ResolvedType::Primitive(crate::semantic::PrimitiveType::Char),
-                "String" => ResolvedType::Primitive(crate::semantic::PrimitiveType::String),
+                "bool" => ResolvedType::Primitive(crate::registry::PrimitiveType::Bool),
+                "char" => ResolvedType::Primitive(crate::registry::PrimitiveType::Char),
+                "String" => ResolvedType::Primitive(crate::registry::PrimitiveType::String),
                 // Collection types - use expected type, turbofish, or infer from arguments
                 "HashMap" | "BTreeMap" => {
                     // Priority: turbofish > expected > inferred from args

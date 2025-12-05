@@ -2,7 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Try` (the `?` operator).
 
-use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::ResolvedExpressionKind;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -27,7 +28,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 match generic.base.name.as_str() {
                     "Result" => {
                         // Result<T, E> -> T
-                        if let Some(crate::semantic::GenericParam::Type(ok_type)) =
+                        if let Some(crate::registry::GenericParam::Type(ok_type)) =
                             generic.params.first()
                         {
                             ok_type.clone()
@@ -37,7 +38,7 @@ impl<'a> SemanticAnalyzer<'a> {
                     }
                     "Option" => {
                         // Option<T> -> T
-                        if let Some(crate::semantic::GenericParam::Type(some_type)) =
+                        if let Some(crate::registry::GenericParam::Type(some_type)) =
                             generic.params.first()
                         {
                             some_type.clone()

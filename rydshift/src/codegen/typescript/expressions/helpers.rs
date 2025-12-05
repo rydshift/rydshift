@@ -1,5 +1,5 @@
 use super::TsCodegen;
-use crate::semantic::{ResolvedType, SymbolInfo};
+use crate::registry::{ResolvedType, SymbolInfo};
 
 impl<'a> TsCodegen<'a> {
     /// Get the user-defined type name from a resolved type (if it's a struct or enum)

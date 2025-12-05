@@ -578,7 +578,7 @@ impl<'a> JsCodegen<'a> {
 
                 // Add rest element if there's a middle binding
                 if let Some(rest_id) = middle
-                    && let Some(crate::semantic::SymbolInfo::Variable { name, .. }) =
+                    && let Some(crate::registry::SymbolInfo::Variable { name, .. }) =
                         self.module.symbol_table.get(*rest_id)
                     {
                         let ts_name = if name.starts_with('_') {
@@ -724,7 +724,7 @@ impl<'a> JsCodegen<'a> {
                                     }
                                 }
 
-                                let value_pat = self.compile_pattern(subpattern);
+                                let value_pat = self.compile_pattern(&subpattern);
                                 swc_core::ecma::ast::ObjectPatProp::KeyValue(
                                     swc_core::ecma::ast::KeyValuePatProp {
                                         key: PropName::Ident(swc_core::ecma::ast::IdentName::new(

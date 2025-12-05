@@ -1,8 +1,5 @@
-use crate::registry::TypeRef as RegistryTypeRef;
-use crate::semantic::{
-    GenericParam, GenericType, JsGlobalConstant, NamedType, PrimitiveType, ResolvedExpression,
-    ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
-};
+use crate::registry::{GenericParam, GenericType, NamedType, PrimitiveType, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind};
 use std::collections::HashMap;
 
 /// Smart pointer types that can be dereferenced
@@ -151,12 +148,12 @@ impl<'a> SemanticAnalyzer<'a> {
         bindings
     }
 
-    /// Builds generic bindings using the registry's `generic_param_indices` for a specific trait.
+    /// Builds generic bindings using the database's trait implementation data.
     ///
     /// This is more accurate than `build_generic_bindings` because it uses the actual
     /// generic parameter names from the impl block rather than heuristic naming conventions.
     ///
-    /// Falls back to `build_generic_bindings` if registry data is not available.
+    /// Falls back to `build_generic_bindings` if database data is not available.
     pub(crate) fn build_generic_bindings_for_trait(
         &self,
         receiver_type: &ResolvedType,
@@ -168,24 +165,11 @@ impl<'a> SemanticAnalyzer<'a> {
             _ => return self.build_generic_bindings(receiver_type),
         };
 
-        // Try to get param indices from registry
-        if let Some(registry) = self.project.registry.as_ref() {
-            if let Some(impl_info) = registry.get_trait_impl(type_name, trait_path) {
-                if !impl_info.generic_param_indices.is_empty() {
-                    let mut bindings = HashMap::new();
-
-                    if let ResolvedType::Generic(g) = receiver_type {
-                        for (param_name, &index) in &impl_info.generic_param_indices {
-                            if let Some(GenericParam::Type(ty)) = g.params.get(index) {
-                                bindings.insert(param_name.clone(), ty.clone());
-                            }
-                        }
-                    }
-
-                    if !bindings.is_empty() {
-                        return bindings;
-                    }
-                }
+        // Try DB lookup (unified storage)
+        if let Some(impl_info) = self.get_trait_impl_from_db(type_name, trait_path) {
+            // DB-based ImplInfo uses generic_bindings directly
+            if !impl_info.generic_bindings.is_empty() {
+                return impl_info.generic_bindings;
             }
         }
 
@@ -193,73 +177,65 @@ impl<'a> SemanticAnalyzer<'a> {
         self.build_generic_bindings(receiver_type)
     }
 
-    /// Substitutes generic type parameters in a registry TypeRef with actual types.
+    /// Substitutes generic type parameters in a ResolvedType with actual types.
     ///
-    /// When the registry returns a method signature with return type `T` (generic),
-    /// this function replaces it with the actual type from the receiver.
-    pub(crate) fn substitute_generics_in_type_ref(
-        &mut self,
-        type_ref: &RegistryTypeRef,
+    /// This is used when the DB returns a type with generic parameters that need
+    /// to be substituted with actual types from the receiver.
+    pub(crate) fn substitute_generics(
+        &self,
+        ty: ResolvedType,
         bindings: &HashMap<String, ResolvedType>,
     ) -> ResolvedType {
-        match type_ref {
-            // Generic parameter like "T" - substitute with actual type
-            RegistryTypeRef::Generic(name) => bindings
-                .get(name)
-                .cloned()
-                .unwrap_or(ResolvedType::Unknown),
-
-            // Named type with generic args - recursively substitute
-            RegistryTypeRef::Named { path, args } => {
-                let name = path.last().cloned().unwrap_or_default();
-                let named = NamedType {
-                    name: name.clone(),
-                    id: crate::semantic::SymbolId::stdlib_placeholder(),
-                    module: self.module().id,
-                };
-
-                if args.is_empty() {
-                    // Check if it's a single generic param being used as a named type
-                    if let Some(resolved) = bindings.get(&name) {
-                        return resolved.clone();
-                    }
-                    ResolvedType::Named(named)
-                } else {
-                    let converted_args: Vec<GenericParam> = args
-                        .iter()
-                        .map(|a| GenericParam::Type(self.substitute_generics_in_type_ref(a, bindings)))
-                        .collect();
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(named),
-                        params: converted_args,
-                    })
+        match ty {
+            ResolvedType::Named(named) => {
+                // Check if the name is a generic parameter
+                if let Some(resolved) = bindings.get(&named.name) {
+                    return resolved.clone();
                 }
+                ResolvedType::Named(named)
             }
+            ResolvedType::Generic(generic) => {
+                // Substitute in the generic parameters
+                let new_params: Vec<GenericParam> = generic
+                    .params
+                    .into_iter()
+                    .map(|p| match p {
+                        GenericParam::Type(t) => {
+                            GenericParam::Type(self.substitute_generics(t, bindings))
+                        }
+                        GenericParam::Lifetime(l) => GenericParam::Lifetime(l),
+                        GenericParam::Const(c) => GenericParam::Const(c),
+                    })
+                    .collect();
 
-            // Reference - recursively substitute inner type
-            RegistryTypeRef::Ref {
-                inner,
-                mutable,
-                lifetime,
-            } => {
-                let inner_type = self.substitute_generics_in_type_ref(inner, bindings);
-                ResolvedType::Reference(crate::semantic::ReferenceType {
-                    element_type: Box::new(inner_type),
-                    is_mutable: *mutable,
-                    lifetime: lifetime.clone(),
+                ResolvedType::Generic(GenericType {
+                    base: generic.base,
+                    params: new_params,
                 })
             }
-
-            // Tuple - recursively substitute each element
-            RegistryTypeRef::Tuple(types) => ResolvedType::Tuple(
+            ResolvedType::Reference(ref_type) => {
+                let inner = self.substitute_generics(*ref_type.element_type, bindings);
+                ResolvedType::Reference(crate::registry::ReferenceType {
+                    element_type: Box::new(inner),
+                    is_mutable: ref_type.is_mutable,
+                    lifetime: ref_type.lifetime,
+                })
+            }
+            ResolvedType::Tuple(types) => ResolvedType::Tuple(
                 types
-                    .iter()
-                    .map(|t| self.substitute_generics_in_type_ref(t, bindings))
+                    .into_iter()
+                    .map(|t| self.substitute_generics(t, bindings))
                     .collect(),
             ),
-
-            // For other types, fall back to direct conversion without substitution
-            _ => self.convert_type_ref_to_resolved(type_ref),
+            ResolvedType::Array { element_type, length } => ResolvedType::Array {
+                element_type: Box::new(self.substitute_generics(*element_type, bindings)),
+                length,
+            },
+            ResolvedType::Slice(inner) => {
+                ResolvedType::Slice(Box::new(self.substitute_generics(*inner, bindings)))
+            }
+            // Other types don't need substitution
+            other => other,
         }
     }
 
@@ -273,7 +249,7 @@ impl<'a> SemanticAnalyzer<'a> {
             ResolvedType::Generic(generic) => {
                 // Handle Box<T>, Rc<T>, Arc<T>, etc.
                 if SmartPointerType::from_str(&generic.base.name).is_some() {
-                    if let Some(crate::semantic::GenericParam::Type(inner)) = generic.params.first()
+                    if let Some(crate::registry::GenericParam::Type(inner)) = generic.params.first()
                     {
                         Some(inner.clone())
                     } else {
@@ -433,7 +409,7 @@ impl<'a> SemanticAnalyzer<'a> {
     /// Check if a type implements a given trait.
     /// Returns true if the type implements the trait (either via local impls or registry).
     pub(crate) fn type_implements_trait(&self, ty: &ResolvedType, trait_name: &str) -> bool {
-        use crate::semantic::SymbolInfo;
+        use crate::registry::SymbolInfo;
 
         // Get the type path for lookup
         let type_path = match ty {
@@ -472,31 +448,8 @@ impl<'a> SemanticAnalyzer<'a> {
             }
         }
 
-        // Check registry
-        if let Some(registry) = self.project.registry.as_ref() {
-            // Try various path formats for common traits
-            let trait_paths = vec![
-                trait_name.to_string(),
-                format!("std::iter::{}", trait_name),
-                format!("core::iter::{}", trait_name),
-                format!("std::ops::{}", trait_name),
-                format!("core::ops::{}", trait_name),
-                format!("std::cmp::{}", trait_name),
-                format!("core::cmp::{}", trait_name),
-                format!("std::clone::{}", trait_name),
-                format!("core::clone::{}", trait_name),
-                format!("std::fmt::{}", trait_name),
-                format!("core::fmt::{}", trait_name),
-            ];
-
-            for trait_path in trait_paths {
-                if registry.implements_trait(type_path, &trait_path) {
-                    return true;
-                }
-            }
-        }
-
-        false
+        // Check database (unified storage)
+        self.type_implements_trait_in_db(type_path, trait_name)
     }
 
     /// Check if a primitive type implements a trait (hardcoded for common cases)

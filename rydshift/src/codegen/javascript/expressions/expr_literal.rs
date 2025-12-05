@@ -1,9 +1,7 @@
 use super::JsCodegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
-use crate::semantic::{
-    GenericParam, PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral,
-    ResolvedType, SymbolId, SymbolInfo,
-};
+use crate::registry::{GenericParam, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
+use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};
 use std::collections::HashMap;
 use swc_core::common::{DUMMY_SP, SyntaxContext};

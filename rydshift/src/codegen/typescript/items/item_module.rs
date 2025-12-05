@@ -1,5 +1,6 @@
 use super::TsCodegen;
-use crate::semantic::{ResolvedItem, SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
+use crate::semantic::ResolvedItem;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{

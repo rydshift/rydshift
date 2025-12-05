@@ -1,4 +1,5 @@
-use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::ResolvedExpressionKind;
 
 impl<'a> SemanticAnalyzer<'a> {
     pub(super) fn analyze_expr_match(

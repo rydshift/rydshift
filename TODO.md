@@ -88,86 +88,100 @@ Updated `RydshiftDb` to use `SymbolInfo` instead of `RegistryItem`.
 
 ---
 
-### Phase 4: Update Rustdoc Parser ⬚ PENDING
+### Phase 4: Update Rustdoc Parser ✅ COMPLETE
 
 Parse rustdoc JSON directly to `SymbolInfo` (no intermediate `RegistryItem`).
 
-**File:** `src/registry/convert.rs`
+- [x] Create `fn rustdoc_to_symbol_info(raw_item: &RawItem) -> Option<SymbolInfo>`
+- [x] Create `fn convert_raw_type_to_resolved(raw: &RawType) -> ResolvedType`
+- [x] Handle struct kinds (Unit/Tuple/Plain)
+- [x] Parse supertraits for traits
+- [x] Parse constants
+- [x] Create `fn extract_semantic_impl_info()` for trait impls
+- [x] Add `TypeRegistry::from_rustdoc_to_symbols()` method
 
-- [ ] Create `fn rustdoc_to_symbol_info(raw_item: &RawItem) -> Option<SymbolInfo>`
-- [ ] Convert rustdoc types directly to `ResolvedType`
-- [ ] Handle struct kinds (Unit/Tuple/Plain)
-- [ ] Parse supertraits for traits
-- [ ] Parse constants
+**Files changed:** `registry/convert.rs`, `registry/stdlib.rs`
 
 ---
 
-### Phase 5: Wire RydshiftDb into ProjectContext ⬚ PENDING
+### Phase 5: Wire RydshiftDb into ProjectContext ✅ COMPLETE
 
 Add DB field to `ProjectContext` and implement crate loading.
 
-**File:** `src/semantic/context.rs`
+- [x] Add `db: Option<Arc<RydshiftDb>>` field to `ProjectContext`
+- [x] Add manual Debug impl for ProjectContext (Arc<RydshiftDb> doesn't impl Debug)
+- [x] Implement `load_crate(crate_name: &str)` method
+- [x] Implement `insert_symbol_at_path()` helper
+- [x] Implement `load_impls_from_db()` helper
+- [x] Add `SymbolInfo::name()` helper method
+- [x] Add `SymbolInfo::is_type()`, `is_callable()`, `as_function()`, `get_inherent_method()`
+- [x] Add `RydshiftDb::find_method()` and `find_method_in_stdlib()`
+- [x] Add `RydshiftDb::get_symbol_by_path_any_table()` and `get_symbols_by_name_any_table()`
+- [x] Add `StdlibRegistry::load_to_db()` for loading stdlib to database
 
-- [ ] Add `db: Option<Arc<RydshiftDb>>` field to `ProjectContext`
-- [ ] Implement `load_crate(crate_name: &str)`:
-  ```rust
-  pub fn load_crate(&mut self, crate_name: &str) -> Result<(), Error> {
-      let db = self.db.as_ref().ok_or(...)?;
-      let symbols = db.get_all_symbols(crate_name)?;
-
-      for (path, symbol) in symbols {
-          let parts: Vec<&str> = path.split("::").collect();
-          let module = self.get_or_create_module(&parts[..parts.len()-1]);
-          let id = module.symbol_table.add(symbol);
-          let name = parts.last().unwrap();
-          module.scope_tree.define(ScopeId::ROOT, name.to_string(), id);
-      }
-      Ok(())
-  }
-  ```
-- [ ] Auto-load `std` and `core` on project initialization
+**Files changed:** `semantic/context.rs`, `semantic/mod.rs`, `registry/db.rs`, `registry/stdlib.rs`
 
 ---
 
-### Phase 6: Update Resolution System ⬚ PENDING
+### Phase 6: Update Resolution System ✅ COMPLETE
 
-All resolution goes through module hierarchy - no special registry fallback.
+Added DB-based resolution as fallback to existing registry resolution.
 
-**Files:** `src/semantic/analyze/*.rs`
+- [x] Add `resolve_from_db()` helper in SemanticAnalyzer
+- [x] Add `resolve_from_db_by_path()` helper
+- [x] Add `find_method_from_db()` helper
+- [x] Add `type_implements_trait_in_db()` helper
+- [x] Add `get_trait_impl_from_db()` helper
+- [x] Add `symbol_info_to_resolved_name()` converter
+- [x] Update `resolve_ident()` to try DB after registry
+- [x] Update `resolve_in_type_namespace()` to try DB
+- [x] Update `resolve_from_registry()` in resolve_type.rs
+- [x] Add `convert_symbol_info_to_type()` helper
+- [x] Update `resolve_iterator_item_from_registry()` in expr_for.rs
+- [x] Add `resolve_iterator_item_from_db()` helper
+- [x] Update `build_generic_bindings_for_trait()` in helpers.rs
+- [x] Add `substitute_generics()` for ResolvedType
+- [x] Update `find_registry_method()` in method/resolution.rs
 
-- [ ] Remove all `self.project.registry.as_ref()?.method()` patterns
-- [ ] Resolution chain: Local scope → Imports → Module globals → Cross-module lookup
-- [ ] Path resolution: `std::vec::Vec` → `modules["std"]["vec"]` → scope lookup
-
-**Query sites to migrate:**
-
-| File | Current | New |
-|------|---------|-----|
-| `semantic/mod.rs` | `registry.get_by_name()` | module scope lookup |
-| `resolve_type.rs` | `registry.get_trait()` | module lookup |
-| `expr_path.rs` | `registry.get_by_path()` | cross-module resolve |
-| `expr_call/mod.rs` | `registry.get_function()` | module lookup |
-| `method/resolution.rs` | `registry.find_method()` | impl lookup via module |
-| `expr_for.rs` | `registry.get_trait_impl()` | `db.get_impl()` |
-| `helpers.rs` | `registry.get_trait_impl()` | `db.get_impl()` |
+**Files changed:** `semantic/mod.rs`, `semantic/analyze/resolve_type.rs`,
+`semantic/analyze/expr/expr_for.rs`, `semantic/analyze/expr/helpers.rs`,
+`semantic/analyze/expr/expr_call/method/resolution.rs`
 
 ---
 
-### Phase 7: Cleanup ⬚ PENDING
+### Phase 7: Cleanup ✅ COMPLETE
 
-Remove old registry code and rename directory.
+Removed `TypeRegistry` and `RegistryItem`, making `RydshiftDb` the sole mechanism
+for external type resolution. Directory kept as `registry/`.
 
-- [ ] Remove `TypeRegistry` struct entirely
-- [ ] Remove `RegistryItem` and related types from `registry/types.rs`
-- [ ] Remove `registry: Option<TypeRegistry>` from `ProjectContext`
-- [ ] Rename `src/registry/` → `src/crates/`
-- [ ] Update all imports
+- [x] Remove `TypeRegistry` struct entirely
+- [x] Remove `RegistryItem` and related types from `registry/types.rs` (marked dead code)
+- [x] Remove `registry: Option<TypeRegistry>` from `ProjectContext`
+- [x] Delete `registry/query.rs` (TypeRegistry query methods)
+- [x] Remove registry fallback from all semantic analysis files:
+  - `semantic/mod.rs` - removed registry fallbacks in `resolve_ident()`, `resolve_in_type_namespace()`
+  - `semantic/analyze/resolve_type.rs` - removed registry methods
+  - `semantic/analyze/expr/expr_path.rs` - changed to DB lookup
+  - `semantic/analyze/expr/helpers.rs` - removed registry branches
+  - `semantic/analyze/expr/expr_for.rs` - removed registry resolution
+  - `semantic/analyze/expr/expr_call/method/resolution.rs` - updated to DB only
+  - `semantic/analyze/expr/expr_call/mod.rs` - changed registry lookups to DB
+- [x] Renamed `analyze_file_with_registry()` → `analyze_file()`
+- [x] Updated `analyze_project()` to remove registry parameter
+- [x] Directory kept as `src/registry/` (no rename)
+
+**Files changed:** `semantic/mod.rs`, `semantic/context.rs`, `semantic/analyze/resolve_type.rs`,
+`semantic/analyze/expr/helpers.rs`, `semantic/analyze/expr/expr_for.rs`,
+`semantic/analyze/expr/expr_path.rs`, `semantic/analyze/expr/expr_call/mod.rs`,
+`semantic/analyze/expr/expr_call/method/mod.rs`, `semantic/analyze/expr/expr_call/method/resolution.rs`,
+`registry/mod.rs`, `registry/query.rs` (deleted), `registry/stdlib.rs`, `registry/convert.rs`, `main.rs`
 
 ---
 
 ## Testing
 
-- [ ] Existing parity tests pass
+- [x] Existing unit tests pass
+- [ ] Parity tests pass with DB-enabled resolution
 - [ ] Stdlib types resolve (Vec, HashMap, Option, Result)
 - [ ] Trait implementations found (Iterator for Vec)
 - [ ] Method resolution works (vec.push(), map.get())

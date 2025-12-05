@@ -2,10 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Binary` variants.
 
-use crate::semantic::{
-    PrimitiveType, ResolvedAssignOp, ResolvedBinaryOp, ResolvedExpression,
-    ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolInfo,
-};
+use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{ResolvedAssignOp, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

@@ -6,7 +6,7 @@ pub mod shim_tracker;
 pub mod statements;
 pub mod types;
 
-use crate::semantic as ir;
+use crate::semantic;
 use shim_tracker::ShimTracker;
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
@@ -21,7 +21,7 @@ use swc_core::ecma::ast::{
 };
 
 pub struct JsCodegen<'a> {
-    pub module: &'a ir::Module,
+    pub module: &'a semantic::ModuleContext,
     /// Counter for generating unique wildcard names
     wildcard_counter: Cell<u32>,
     /// Counter for generating unique try variable names (for ? operator)
@@ -37,7 +37,7 @@ pub struct JsCodegen<'a> {
 }
 
 impl<'a> JsCodegen<'a> {
-    pub fn new(module: &'a ir::Module) -> Self {
+    pub fn new(module: &'a semantic::ModuleContext) -> Self {
         Self {
             module,
             wildcard_counter: Cell::new(0),
@@ -148,13 +148,13 @@ impl<'a> JsCodegen<'a> {
     pub(crate) fn is_simple_enum(&self, enum_name: &str) -> bool {
         // Look up the enum in the symbol table
         for (_, info) in self.module.symbol_table.iter() {
-            if let ir::SymbolInfo::Enum { name, variants, .. } = info
+            if let crate::registry::SymbolInfo::Enum { name, variants, .. } = info
                 && name == enum_name
             {
                 // Check if all variants are unit variants
                 return variants
                     .values()
-                    .all(|v| matches!(v, ir::EnumVariant::Unit));
+                    .all(|v| matches!(v, crate::registry::EnumVariant::Unit));
             }
         }
         // If we can't find the enum, assume it's complex to be safe

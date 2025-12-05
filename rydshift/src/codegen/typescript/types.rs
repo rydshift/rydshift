@@ -1,5 +1,6 @@
 use crate::codegen::typescript::shim_tracker::{ShimTracker, ShimType};
-use crate::semantic::{self, GenericParam, GenericParamDef, ResolvedType};
+use crate::registry::{GenericParam, GenericParamDef, ResolvedType};
+use crate::semantic;
 use std::collections::HashSet;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{TsTupleElement, TsTupleType};
@@ -216,7 +217,7 @@ impl<'a> TypeCompiler<'a> {
         })
     }
 
-    fn compile_function_type(&self, func: &semantic::FunctionType) -> TsType {
+    fn compile_function_type(&self, func: &crate::registry::FunctionType) -> TsType {
         use swc_core::ecma::ast::{TsFnOrConstructorType, TsFnParam, TsFnType};
 
         let params: Vec<TsFnParam> = func
@@ -258,13 +259,13 @@ impl<'a> TypeCompiler<'a> {
         })
     }
 
-    fn compile_primitive(&self, primitive: &semantic::PrimitiveType) -> TsType {
+    fn compile_primitive(&self, primitive: &crate::registry::PrimitiveType) -> TsType {
         let kind = match primitive {
-            semantic::PrimitiveType::String => TsKeywordTypeKind::TsStringKeyword,
-            semantic::PrimitiveType::Bool => TsKeywordTypeKind::TsBooleanKeyword,
-            semantic::PrimitiveType::Number => TsKeywordTypeKind::TsNumberKeyword,
-            semantic::PrimitiveType::Char => TsKeywordTypeKind::TsStringKeyword,
-            semantic::PrimitiveType::BigInt => TsKeywordTypeKind::TsBigIntKeyword,
+            crate::registry::PrimitiveType::String => TsKeywordTypeKind::TsStringKeyword,
+            crate::registry::PrimitiveType::Bool => TsKeywordTypeKind::TsBooleanKeyword,
+            crate::registry::PrimitiveType::Number => TsKeywordTypeKind::TsNumberKeyword,
+            crate::registry::PrimitiveType::Char => TsKeywordTypeKind::TsStringKeyword,
+            crate::registry::PrimitiveType::BigInt => TsKeywordTypeKind::TsBigIntKeyword,
         };
         TsType::TsKeywordType(TsKeywordType {
             span: DUMMY_SP,
@@ -272,7 +273,7 @@ impl<'a> TypeCompiler<'a> {
         })
     }
 
-    fn compile_named_type(&self, named_type: &semantic::NamedType) -> TsType {
+    fn compile_named_type(&self, named_type: &crate::registry::NamedType) -> TsType {
         // If this is an arithmetic generic, substitute with the primitive union
         if self.arithmetic_generics.contains(&named_type.name) {
             return self.primitive_union();
@@ -316,7 +317,7 @@ impl<'a> TypeCompiler<'a> {
         }
     }
 
-    fn compile_generic_type(&self, generic_type: &semantic::GenericType) -> TsType {
+    fn compile_generic_type(&self, generic_type: &crate::registry::GenericType) -> TsType {
         match generic_type.base.name.as_str() {
             // Option<T> -> T | null
             "Option" => {

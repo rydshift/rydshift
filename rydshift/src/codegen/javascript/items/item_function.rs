@@ -1,7 +1,7 @@
 use super::JsCodegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::codegen::javascript::types::TypeCompiler;
-use crate::semantic::{ResolvedType, SymbolInfo};
+use crate::registry::{ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
 use swc_core::ecma::ast::{Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat};
@@ -9,7 +9,7 @@ use swc_core::ecma::ast::{Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl,
 impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_function(
         &self,
-        id: crate::semantic::SymbolId,
+        id: crate::registry::SymbolId,
         body: &crate::semantic::ResolvedBlock,
     ) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;

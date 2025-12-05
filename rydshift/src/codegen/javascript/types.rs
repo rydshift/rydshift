@@ -1,5 +1,6 @@
 use crate::codegen::javascript::shim_tracker::{ShimTracker, ShimType};
-use crate::semantic::{self, GenericParam, GenericParamDef, ResolvedType};
+use crate::registry::{GenericParam, GenericParamDef, ResolvedType};
+use crate::semantic;
 use std::collections::HashSet;
 
 pub struct TypeCompiler<'a> {
@@ -159,7 +160,7 @@ impl<'a> TypeCompiler<'a> {
         }
     }
 
-    fn compile_function_type(&self, func: &semantic::FunctionType) -> String {
+    fn compile_function_type(&self, func: &crate::registry::FunctionType) -> String {
         let params: Vec<String> = func
             .param_names
             .iter()
@@ -171,17 +172,17 @@ impl<'a> TypeCompiler<'a> {
         format!("function({}): {}", params.join(", "), return_type)
     }
 
-    fn compile_primitive(&self, primitive: &semantic::PrimitiveType) -> String {
+    fn compile_primitive(&self, primitive: &crate::registry::PrimitiveType) -> String {
         match primitive {
-            semantic::PrimitiveType::String => "string".to_string(),
-            semantic::PrimitiveType::Bool => "boolean".to_string(),
-            semantic::PrimitiveType::Number => "number".to_string(),
-            semantic::PrimitiveType::Char => "string".to_string(),
-            semantic::PrimitiveType::BigInt => "bigint".to_string(),
+            crate::registry::PrimitiveType::String => "string".to_string(),
+            crate::registry::PrimitiveType::Bool => "boolean".to_string(),
+            crate::registry::PrimitiveType::Number => "number".to_string(),
+            crate::registry::PrimitiveType::Char => "string".to_string(),
+            crate::registry::PrimitiveType::BigInt => "bigint".to_string(),
         }
     }
 
-    fn compile_named_type(&self, named_type: &semantic::NamedType) -> String {
+    fn compile_named_type(&self, named_type: &crate::registry::NamedType) -> String {
         // If this is an arithmetic generic, substitute with the primitive union
         if self.arithmetic_generics.contains(&named_type.name) {
             return "number | bigint | string".to_string();
@@ -202,7 +203,7 @@ impl<'a> TypeCompiler<'a> {
         }
     }
 
-    fn compile_generic_type(&self, generic_type: &semantic::GenericType) -> String {
+    fn compile_generic_type(&self, generic_type: &crate::registry::GenericType) -> String {
         match generic_type.base.name.as_str() {
             // Option<T> -> T | null
             "Option" => {

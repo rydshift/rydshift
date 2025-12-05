@@ -3,7 +3,8 @@ use crate::codegen::shared::{
     CustomMethod, ErrorTag, InternalVar, JsGlobal, JsMethod, JsProperty, MathMethod,
     PassthroughMethod, RenamedMethod, ShimType, TimeMethod,
 };
-use crate::semantic::{ResolvedExpression, ResolvedType};
+use crate::registry::ResolvedType;
+use crate::semantic::ResolvedExpression;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -281,11 +282,11 @@ impl<'a> TsCodegen<'a> {
                         // Map iteration yields [K, V] tuples
                         let mut params_iter = generic.params.iter();
                         let key_type = params_iter.next().and_then(|p| match p {
-                            crate::semantic::GenericParam::Type(t) => Some(t.clone()),
+                            crate::registry::GenericParam::Type(t) => Some(t.clone()),
                             _ => None,
                         });
                         let value_type = params_iter.next().and_then(|p| match p {
-                            crate::semantic::GenericParam::Type(t) => Some(t.clone()),
+                            crate::registry::GenericParam::Type(t) => Some(t.clone()),
                             _ => None,
                         });
                         match (key_type, value_type) {
@@ -311,7 +312,7 @@ impl<'a> TsCodegen<'a> {
                         ResolvedType::Generic(generic) => {
                             // Assume first param is the element type for Vec, etc.
                             generic.params.first().and_then(|p| match p {
-                                crate::semantic::GenericParam::Type(t) => Some(t),
+                                crate::registry::GenericParam::Type(t) => Some(t),
                                 _ => None,
                             })
                         }

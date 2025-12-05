@@ -1,4 +1,5 @@
-use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
+use crate::registry::{SemanticAnalyzer, SymbolInfo};
+use crate::semantic::ResolvedItem;
 
 impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an `extern crate` declaration.

@@ -1,5 +1,6 @@
 use super::TsCodegen;
-use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SymbolInfo};
+use crate::registry::{ResolvedType, SymbolInfo};
+use crate::semantic::{ResolvedExpression, ResolvedExpressionKind};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -9,7 +10,7 @@ use swc_core::ecma::ast::{
 impl<'a> TsCodegen<'a> {
     pub(crate) fn compile_function_call(
         &self,
-        function_id: crate::semantic::SymbolId,
+        function_id: crate::registry::SymbolId,
         args: &[ResolvedExpression],
     ) -> Expr {
         // Get function info including parameter types

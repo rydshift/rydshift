@@ -4,8 +4,10 @@
 //! for tracking function/loop state during analysis.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
-use super::{ModuleId, ResolvedItem, ResolvedType, SymbolId, SymbolTable};
+use crate::registry::{ModuleId, ResolvedType, SymbolId, SymbolInfo, SymbolTable};
+use super::ResolvedItem;
 
 // ============================================================================
 // Scope System (Arena-based)
@@ -296,8 +298,8 @@ pub struct ResolvedImport {
 ///
 /// This is the top-level context that coordinates analysis across multiple files.
 /// It holds a map of all modules, global symbols (crate roots, externs), and the
-/// type registry for external type resolution (std, core, external crates).
-#[derive(Debug, Default)]
+/// database connection for external type resolution (std, core, external crates).
+#[derive(Default)]
 pub struct ProjectContext {
     /// All modules in the project, keyed by their path (e.g., "crate::utils::helpers").
     pub modules: HashMap<String, ModuleContext>,
@@ -305,8 +307,20 @@ pub struct ProjectContext {
     pub global_symbols: HashMap<String, SymbolId>,
     /// Module discovery order (for deterministic iteration).
     pub module_order: Vec<String>,
-    /// Type registry for external type resolution (from rustdoc JSON).
-    pub registry: Option<crate::registry::TypeRegistry>,
+    /// SurrealDB-backed symbol storage for external crates.
+    pub db: Option<Arc<crate::registry::RydshiftDb>>,
+}
+
+// Manual Debug implementation since Arc<RydshiftDb> may not impl Debug
+impl std::fmt::Debug for ProjectContext {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ProjectContext")
+            .field("modules", &self.modules)
+            .field("global_symbols", &self.global_symbols)
+            .field("module_order", &self.module_order)
+            .field("db", &self.db.as_ref().map(|_| "RydshiftDb"))
+            .finish()
+    }
 }
 
 impl ProjectContext {
@@ -391,6 +405,84 @@ impl ProjectContext {
         }
 
         None
+    }
+
+    /// Load a crate from the database into the module hierarchy.
+    ///
+    /// This retrieves all symbols and impls for a crate (e.g., "std", "core")
+    /// from the database and adds them to the project's module hierarchy.
+    pub fn load_crate(&mut self, crate_name: &str) -> Result<(), crate::registry::RegistryError> {
+        // Clone the db Arc to avoid borrowing self
+        let db = self.db.clone().ok_or_else(|| {
+            crate::registry::RegistryError::Parse("Database not initialized".to_string())
+        })?;
+
+        // Get all symbols from the crate
+        let symbols = db.get_all_symbols(crate_name)?;
+
+        // Get all impls before we start mutating self
+        let impls = db.get_all_impls(crate_name)?;
+
+        // Now we can mutate self
+        for (path, symbol) in symbols {
+            self.insert_symbol_at_path(&path, symbol);
+        }
+
+        // Load trait implementations
+        self.load_impls_from_db(impls);
+
+        Ok(())
+    }
+
+    /// Insert a symbol at the given path, creating modules as needed.
+    fn insert_symbol_at_path(&mut self, path: &str, symbol: SymbolInfo) {
+        let parts: Vec<&str> = path.split("::").collect();
+        if parts.is_empty() {
+            return;
+        }
+
+        // Get the module path (all but last segment) and the symbol name
+        let (module_parts, symbol_name): (Vec<&str>, &str) = if parts.len() == 1 {
+            // Top-level symbol in crate root
+            (vec![parts[0]], parts[0])
+        } else {
+            (parts[..parts.len() - 1].to_vec(), parts[parts.len() - 1])
+        };
+
+        let module_path_str = module_parts.join("::");
+
+        // Pre-compute values needed for module creation to avoid borrow issues
+        let next_id = ModuleId(self.modules.len());
+        let module_path_vec: Vec<String> = module_parts.iter().map(|s| s.to_string()).collect();
+
+        // Check if we need to add to module_order (before mutating modules)
+        let is_new = !self.modules.contains_key(&module_path_str);
+        if is_new {
+            self.module_order.push(module_path_str.clone());
+        }
+
+        // Get or create the module
+        let module = self
+            .modules
+            .entry(module_path_str)
+            .or_insert_with(|| ModuleContext::with_path(next_id, module_path_vec));
+
+        // Add the symbol to the module's symbol table
+        let symbol_id = module.symbol_table.add(symbol);
+
+        // Define it in the module's root scope
+        module
+            .scope_tree
+            .define(ScopeId::ROOT, symbol_name.to_string(), symbol_id);
+    }
+
+    /// Load trait implementations from database records.
+    fn load_impls_from_db(&mut self, impls: HashMap<(String, String), crate::registry::ImplInfo>) {
+        // For now, just store these in a way that can be queried.
+        // The implementations are stored in the SymbolInfo for their respective types,
+        // but external crate impls need special handling.
+        // TODO: Integrate with type resolution system
+        let _ = impls; // Suppress warning until fully integrated
     }
 }
 

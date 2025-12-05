@@ -2,7 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Break` variants.
 
-use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::ResolvedExpressionKind;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

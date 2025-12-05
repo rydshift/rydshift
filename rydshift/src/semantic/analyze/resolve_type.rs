@@ -1,10 +1,4 @@
-use crate::registry::{
-    PrimitiveTypeRef, RegistryItem, TypeRef as RegistryTypeRef,
-};
-use crate::semantic::{
-    GenericParam, GenericType, NamedType, PrimitiveType, ReferenceType, ResolvedType,
-    SemanticAnalyzer, SymbolId, SymbolInfo,
-};
+use crate::registry::{GenericParam, GenericType, NamedType, PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -22,7 +16,7 @@ impl<'a> SemanticAnalyzer<'a> {
             syn::Type::Reference(type_ref) => {
                 let inner = self.resolve_type(&type_ref.elem);
                 // For now, we largely ignore lifetimes in the IR, but we could capture them
-                ResolvedType::Reference(crate::semantic::ReferenceType {
+                ResolvedType::Reference(crate::registry::ReferenceType {
                     element_type: Box::new(inner),
                     is_mutable: type_ref.mutability.is_some(),
                     lifetime: type_ref.lifetime.as_ref().map(|l| l.ident.to_string()),
@@ -91,7 +85,7 @@ impl<'a> SemanticAnalyzer<'a> {
                         // Fall back to creating a named type with the self type name
                         return ResolvedType::Named(NamedType {
                             name: self_type_name.clone(),
-                            id: crate::semantic::SymbolId::stdlib_placeholder(),
+                            id: crate::registry::SymbolId::stdlib_placeholder(),
                             module: self.module().id,
                         });
                     }
@@ -117,7 +111,6 @@ impl<'a> SemanticAnalyzer<'a> {
                     for bound in bounds {
                         if let ResolvedType::Named(named) = bound {
                             // Look up the trait to see if it has this associated type
-                            // First, check local traits
                             if let Some(trait_id) = self.resolve_in_scope(&named.name)
                                 && let Some(SymbolInfo::Trait {
                                     associated_types, ..
@@ -129,21 +122,16 @@ impl<'a> SemanticAnalyzer<'a> {
                                         };
                                     }
 
-                            // Second, check registry for trait definitions
-                            let trait_name = named.name.clone();
-                            let has_assoc_type = self
-                                .project
-                                .registry
-                                .as_ref()
-                                .and_then(|r| r.get_trait(&trait_name))
-                                .map(|t| t.associated_types.iter().any(|at| at.name == second_name))
-                                .unwrap_or(false);
-
-                            if has_assoc_type {
-                                return ResolvedType::QualifiedAssociatedType {
-                                    generic_name: first_name,
-                                    assoc_type_name: second_name,
-                                };
+                            // Check DB for trait definitions
+                            if let Some(SymbolInfo::Trait { associated_types, .. }) =
+                                self.resolve_from_db(&named.name)
+                            {
+                                if associated_types.contains(&second_name) {
+                                    return ResolvedType::QualifiedAssociatedType {
+                                        generic_name: first_name,
+                                        assoc_type_name: second_name,
+                                    };
+                                }
                             }
                         }
                     }
@@ -169,24 +157,21 @@ impl<'a> SemanticAnalyzer<'a> {
             return self.resolved_name_to_type(resolved_name, generic_args.clone());
         }
 
-        // Query registry for external types (prefer authoritative registry data)
-        if self.project.registry.is_some() {
-            // Build full path for lookup
-            let full_path = type_path
-                .path
-                .segments
-                .iter()
-                .map(|s| s.ident.to_string())
-                .collect::<Vec<_>>()
-                .join("::");
+        // Query database for external types
+        let full_path = type_path
+            .path
+            .segments
+            .iter()
+            .map(|s| s.ident.to_string())
+            .collect::<Vec<_>>()
+            .join("::");
 
-            // Try full path first, then simple name
-            if let Some(resolved) = self.resolve_from_registry(&full_path, generic_args.clone()) {
-                return resolved;
-            }
-            if let Some(resolved) = self.resolve_from_registry(&name, generic_args.clone()) {
-                return resolved;
-            }
+        // Try full path first, then simple name
+        if let Some(resolved) = self.resolve_from_registry(&full_path, generic_args.clone()) {
+            return resolved;
+        }
+        if let Some(resolved) = self.resolve_from_registry(&name, generic_args.clone()) {
+            return resolved;
         }
 
         // Fallback: Handle well-known standard library generic types
@@ -284,179 +269,50 @@ impl<'a> SemanticAnalyzer<'a> {
         })
     }
 
-    /// Query registry and convert result to ResolvedType
+    /// Query database and convert result to ResolvedType
     pub(crate) fn resolve_from_registry(
         &mut self,
         path: &str,
         generic_args: Vec<GenericParam>,
     ) -> Option<ResolvedType> {
-        // Try direct type alias lookup first (more efficient)
-        let type_alias_target = {
-            let registry = self.project.registry.as_ref()?;
-            registry.get_type_alias(path).map(|ta| ta.target.clone())
-        };
-
-        if let Some(target) = type_alias_target {
-            return Some(self.convert_type_ref_to_resolved(&target));
+        // Try database (unified storage)
+        if let Some(symbol) = self.resolve_from_db_by_path(path) {
+            return Some(self.convert_symbol_info_to_type(&symbol, generic_args.clone()));
+        }
+        if let Some(symbol) = self.resolve_from_db(path) {
+            return Some(self.convert_symbol_info_to_type(&symbol, generic_args));
         }
 
-        // Clone the item to release the borrow on self.project.registry
-        let item = {
-            let registry = self.project.registry.as_ref()?;
-            // Try full path lookup first, then simple name lookup
-            registry.get_by_path(path).or_else(|| {
-                registry.get_by_name(path).into_iter().next()
-            })?.clone()
-        };
-
-        Some(self.convert_registry_item_to_type(&item, generic_args))
+        None
     }
 
-    /// Convert a registry item to ResolvedType
-    fn convert_registry_item_to_type(
-        &mut self,
-        item: &RegistryItem,
+    /// Convert a SymbolInfo to ResolvedType
+    fn convert_symbol_info_to_type(
+        &self,
+        symbol: &SymbolInfo,
         generic_args: Vec<GenericParam>,
     ) -> ResolvedType {
-        match item {
-            RegistryItem::Struct(s) => {
+        match symbol {
+            SymbolInfo::Struct { name, .. }
+            | SymbolInfo::Enum { name, .. }
+            | SymbolInfo::Trait { name, .. }
+            | SymbolInfo::Union { name, .. } => {
                 let named = NamedType {
-                    name: s.name.clone(),
-                    id: SymbolId::stdlib_placeholder(),
-                    module: self.module().id,
-                };
-
-                if generic_args.is_empty() {
-                    ResolvedType::Named(named)
-                } else {
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(named),
-                        params: generic_args,
-                    })
-                }
-            }
-            RegistryItem::Enum(e) => {
-                let named = NamedType {
-                    name: e.name.clone(),
-                    id: SymbolId::stdlib_placeholder(),
-                    module: self.module().id,
-                };
-
-                if generic_args.is_empty() {
-                    ResolvedType::Named(named)
-                } else {
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(named),
-                        params: generic_args,
-                    })
-                }
-            }
-            RegistryItem::Trait(t) => {
-                let named = NamedType {
-                    name: t.name.clone(),
-                    id: SymbolId::stdlib_placeholder(),
-                    module: self.module().id,
-                };
-
-                if generic_args.is_empty() {
-                    ResolvedType::Named(named)
-                } else {
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(named),
-                        params: generic_args,
-                    })
-                }
-            }
-            RegistryItem::TypeAlias(ta) => {
-                // Resolve to target type
-                self.convert_type_ref_to_resolved(&ta.target)
-            }
-            _ => ResolvedType::Unknown,
-        }
-    }
-
-    /// Convert TypeRef from registry to ResolvedType
-    pub(crate) fn convert_type_ref_to_resolved(
-        &mut self,
-        type_ref: &RegistryTypeRef,
-    ) -> ResolvedType {
-        match type_ref {
-            RegistryTypeRef::Primitive(p) => {
-                ResolvedType::Primitive(match p {
-                    PrimitiveTypeRef::Bool => PrimitiveType::Bool,
-                    PrimitiveTypeRef::Char => PrimitiveType::Char,
-                    PrimitiveTypeRef::Str => PrimitiveType::String,
-                    // Number types (fit in JS number)
-                    PrimitiveTypeRef::U8
-                    | PrimitiveTypeRef::U16
-                    | PrimitiveTypeRef::U32
-                    | PrimitiveTypeRef::Usize
-                    | PrimitiveTypeRef::I8
-                    | PrimitiveTypeRef::I16
-                    | PrimitiveTypeRef::I32
-                    | PrimitiveTypeRef::Isize
-                    | PrimitiveTypeRef::F32
-                    | PrimitiveTypeRef::F64 => PrimitiveType::Number,
-                    // BigInt types
-                    PrimitiveTypeRef::U64
-                    | PrimitiveTypeRef::U128
-                    | PrimitiveTypeRef::I64
-                    | PrimitiveTypeRef::I128 => PrimitiveType::BigInt,
-                })
-            }
-            RegistryTypeRef::Named { path, args } => {
-                let name = path.last().cloned().unwrap_or_default();
-                let named = NamedType {
-                    name,
-                    id: SymbolId::stdlib_placeholder(),
-                    module: self.module().id,
-                };
-
-                if args.is_empty() {
-                    ResolvedType::Named(named)
-                } else {
-                    let converted_args: Vec<GenericParam> = args
-                        .iter()
-                        .map(|a| GenericParam::Type(self.convert_type_ref_to_resolved(a)))
-                        .collect();
-                    ResolvedType::Generic(GenericType {
-                        base: Box::new(named),
-                        params: converted_args,
-                    })
-                }
-            }
-            RegistryTypeRef::Generic(name) => {
-                // Generic parameter - return as a named type placeholder
-                ResolvedType::Named(NamedType {
                     name: name.clone(),
                     id: SymbolId::stdlib_placeholder(),
                     module: self.module().id,
-                })
+                };
+
+                if generic_args.is_empty() {
+                    ResolvedType::Named(named)
+                } else {
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(named),
+                        params: generic_args,
+                    })
+                }
             }
-            RegistryTypeRef::Tuple(types) => {
-                ResolvedType::Tuple(
-                    types
-                        .iter()
-                        .map(|t| self.convert_type_ref_to_resolved(t))
-                        .collect(),
-                )
-            }
-            RegistryTypeRef::Ref {
-                inner, mutable, lifetime,
-            } => ResolvedType::Reference(ReferenceType {
-                element_type: Box::new(self.convert_type_ref_to_resolved(inner)),
-                is_mutable: *mutable,
-                lifetime: lifetime.clone(),
-            }),
-            RegistryTypeRef::Slice(inner) => {
-                ResolvedType::Slice(Box::new(self.convert_type_ref_to_resolved(inner)))
-            }
-            RegistryTypeRef::Array { inner, len } => ResolvedType::Array {
-                element_type: Box::new(self.convert_type_ref_to_resolved(inner)),
-                length: *len,
-            },
-            RegistryTypeRef::Unit => ResolvedType::Unit,
-            RegistryTypeRef::Never => ResolvedType::Never,
+            SymbolInfo::TypeAlias { target, .. } => target.clone(),
             _ => ResolvedType::Unknown,
         }
     }
@@ -464,20 +320,18 @@ impl<'a> SemanticAnalyzer<'a> {
     /// Resolve an associated type for a concrete type implementing a trait.
     /// For example, resolve `<Vec<i32> as IntoIterator>::Item` to `i32`.
     pub(crate) fn resolve_concrete_associated_type(
-        &mut self,
+        &self,
         type_path: &str,
         trait_path: &str,
         assoc_name: &str,
     ) -> Option<ResolvedType> {
-        // Clone the type_ref to avoid borrow issues
-        let type_ref = self
-            .project
-            .registry
-            .as_ref()
-            .and_then(|r| r.resolve_associated_type(type_path, trait_path, assoc_name))
-            .cloned()?;
-
-        Some(self.convert_type_ref_to_resolved(&type_ref))
+        // Get trait impl from database
+        if let Some(impl_info) = self.get_trait_impl_from_db(type_path, trait_path) {
+            if let Some(assoc_type) = impl_info.associated_types.get(assoc_name) {
+                return Some(assoc_type.clone());
+            }
+        }
+        None
     }
 
     /// Convert a ResolvedName to a ResolvedType.
@@ -487,10 +341,10 @@ impl<'a> SemanticAnalyzer<'a> {
     /// - Type → returns the type directly
     pub(crate) fn resolved_name_to_type(
         &self,
-        name: crate::semantic::ResolvedName,
+        name: crate::registry::ResolvedName,
         generic_args: Vec<GenericParam>,
     ) -> ResolvedType {
-        use crate::semantic::ResolvedName;
+        use crate::registry::ResolvedName;
 
         match name {
             ResolvedName::Symbol(sym) => {

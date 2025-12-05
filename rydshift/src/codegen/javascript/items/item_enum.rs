@@ -1,11 +1,11 @@
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
-use crate::semantic::{EnumVariant, SymbolInfo};
+use crate::registry::{EnumVariant, SymbolInfo};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
 impl<'a> JsCodegen<'a> {
-    pub(crate) fn generate_enum(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
+    pub(crate) fn generate_enum(&self, id: crate::registry::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
             SymbolInfo::Enum {

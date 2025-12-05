@@ -1,9 +1,7 @@
 //! Foreign module analysis - handles `extern` blocks and `#[wasm_bindgen]` modules.
 
-use crate::semantic::{
-    diagnostic::Diagnostic, FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolId,
-    SymbolInfo,
-};
+use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::semantic::{diagnostic::Diagnostic, ResolvedItem};
 use std::collections::HashMap;
 use syn;
 

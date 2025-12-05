@@ -2,7 +2,7 @@
 
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_core::common::{SyntaxContext, DUMMY_SP};
 use swc_core::ecma::ast::{
@@ -58,8 +58,8 @@ impl<'a> TsCodegen<'a> {
     fn generate_foreign_stub(
         &self,
         name: &str,
-        signature: &crate::semantic::FunctionType,
-        generics: &[crate::semantic::GenericParamDef],
+        signature: &crate::registry::FunctionType,
+        generics: &[crate::registry::GenericParamDef],
         abi: Option<&str>,
         type_compiler: &TypeCompiler,
     ) -> Vec<ModuleItem> {

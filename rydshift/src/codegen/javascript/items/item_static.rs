@@ -1,6 +1,6 @@
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
-use crate::semantic::{SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_core::common::{BytePos, DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{

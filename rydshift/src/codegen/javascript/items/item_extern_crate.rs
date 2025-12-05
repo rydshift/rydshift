@@ -5,7 +5,7 @@
 //! documenting the external dependency.
 
 use super::JsCodegen;
-use crate::semantic::{SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 

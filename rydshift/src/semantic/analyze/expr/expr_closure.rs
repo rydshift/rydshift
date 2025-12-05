@@ -2,7 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Closure` variants.
 
-use crate::semantic::{FunctionType, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer};
+use crate::semantic::ResolvedExpressionKind;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -127,10 +128,11 @@ impl<'a> SemanticAnalyzer<'a> {
         &self,
         pattern: &crate::semantic::ResolvedPattern,
     ) -> ResolvedType {
-        use crate::semantic::{PrimitiveType, ResolvedPattern, ResolvedType};
+use crate::registry::{PrimitiveType, ResolvedType};
+use crate::semantic::ResolvedPattern;
         match pattern {
             ResolvedPattern::Identifier { id, .. } => {
-                if let Some(crate::semantic::SymbolInfo::Variable { ty, .. }) =
+                if let Some(crate::registry::SymbolInfo::Variable { ty, .. }) =
                     self.module().symbol_table.get(*id)
                 {
                     ty.clone()
@@ -146,11 +148,11 @@ impl<'a> SemanticAnalyzer<'a> {
                 ResolvedType::Tuple(elem_types)
             }
             ResolvedPattern::Struct { struct_id, .. } => {
-                if let Some(crate::semantic::SymbolInfo::Struct { name, .. }) =
+                if let Some(crate::registry::SymbolInfo::Struct { name, .. }) =
                     self.module().symbol_table.get(*struct_id)
                 {
                     // A full implementation would reconstruct the generic type here.
-                    ResolvedType::Named(crate::semantic::NamedType {
+                    ResolvedType::Named(crate::registry::NamedType {
                         name: name.clone(),
                         id: *struct_id,
                         module: self.module().id,
@@ -161,9 +163,9 @@ impl<'a> SemanticAnalyzer<'a> {
             }
             ResolvedPattern::TupleStruct { struct_name, .. } => {
                 // Return a named type for the tuple struct
-                ResolvedType::Named(crate::semantic::NamedType {
+                ResolvedType::Named(crate::registry::NamedType {
                     name: struct_name.clone(),
-                    id: crate::semantic::SymbolId(0), // placeholder
+                    id: crate::registry::SymbolId(0), // placeholder
                     module: self.module().id,
                 })
             }
@@ -200,9 +202,9 @@ impl<'a> SemanticAnalyzer<'a> {
             }
             ResolvedPattern::EnumVariant { enum_name, .. } => {
                 // Return unknown for now - would need to look up the enum type
-                ResolvedType::Named(crate::semantic::NamedType {
+                ResolvedType::Named(crate::registry::NamedType {
                     name: enum_name.clone(),
-                    id: crate::semantic::SymbolId(0), // placeholder
+                    id: crate::registry::SymbolId(0), // placeholder
                     module: self.module().id,
                 })
             }

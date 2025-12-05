@@ -1,8 +1,6 @@
 use super::JsCodegen;
-use crate::semantic::{
-    PrimitiveType, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind, ResolvedType,
-    SymbolInfo,
-};
+use crate::registry::{PrimitiveType, ResolvedType, SymbolInfo};
+use crate::semantic::{ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{

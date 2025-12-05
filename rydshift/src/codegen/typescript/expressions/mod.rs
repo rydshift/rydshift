@@ -20,10 +20,8 @@ mod expr_while;
 mod helpers;
 
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{
-    EnumVariant, EnumVariantKind, JsGlobalConstant, PrimitiveType, ResolvedExpression,
-    ResolvedExpressionKind, ResolvedType, SymbolId, SymbolInfo,
-};
+use crate::registry::{EnumVariant, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
+use crate::semantic::{EnumVariantKind, JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -124,7 +122,7 @@ impl<'a> TsCodegen<'a> {
                 self.compile_expr(expression)
             }
             ResolvedExpressionKind::Dereference { inner, semantics } => {
-                use crate::semantic::DereferenceSemantics;
+                use crate::registry::DereferenceSemantics;
                 match semantics {
                     DereferenceSemantics::Move => {
                         // Move: just access the value (JS doesn't track ownership)
@@ -936,7 +934,7 @@ impl<'a> TsCodegen<'a> {
         inclusive: bool,
         resolved_type: &ResolvedType,
     ) -> Expr {
-        use crate::semantic::PrimitiveType;
+        use crate::registry::PrimitiveType;
 
         // Check if target type is Vec
         let is_vec = matches!(resolved_type, ResolvedType::Generic(g) if g.base.name == "Vec");
@@ -956,7 +954,7 @@ impl<'a> TsCodegen<'a> {
                 g.params.first().is_some_and(|p| {
                     matches!(
                         p,
-                        crate::semantic::GenericParam::Type(ResolvedType::Primitive(
+                        crate::registry::GenericParam::Type(ResolvedType::Primitive(
                             PrimitiveType::BigInt
                         ))
                     )
@@ -1204,7 +1202,7 @@ impl<'a> TsCodegen<'a> {
     /// This is needed because Array types are compiled to Vec<T> in TypeScript,
     /// but the semantic analyzer stores them as Array types.
     fn array_to_vec_type(&self, ty: &ResolvedType) -> ResolvedType {
-        use crate::semantic::{GenericParam, GenericType, NamedType};
+        use crate::registry::{GenericParam, GenericType, NamedType};
 
         match ty {
             ResolvedType::Array { element_type, .. } => {

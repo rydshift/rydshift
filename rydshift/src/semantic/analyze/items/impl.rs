@@ -1,7 +1,5 @@
-use crate::semantic::{
-    FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer, SymbolId,
-    SymbolInfo,
-};
+use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::semantic::ResolvedItem;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -11,14 +9,14 @@ impl<'a> SemanticAnalyzer<'a> {
 
         // Extract the type name for Self resolution and qualified method names
         let type_name = match &self_ty {
-            crate::semantic::ResolvedType::Named(named) => Some(named.name.clone()),
+            crate::registry::ResolvedType::Named(named) => Some(named.name.clone()),
             _ => None,
         };
 
         // We need the SymbolId of the self type to attach methods.
         // This assumes self_ty resolves to a NamedType.
         let type_id = match &self_ty {
-            crate::semantic::ResolvedType::Named(named) => named.id,
+            crate::registry::ResolvedType::Named(named) => named.id,
             _ => SymbolId(usize::MAX), // Error handling needed
         };
 

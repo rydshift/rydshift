@@ -1,7 +1,5 @@
-use crate::semantic::{
-    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern,
-    ResolvedStatement, ResolvedType, PrimitiveType, SemanticAnalyzer, SymbolInfo,
-};
+use crate::registry::{ResolvedType, PrimitiveType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern, ResolvedStatement};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -53,12 +51,12 @@ impl<'a> SemanticAnalyzer<'a> {
                     // Create a macro expression
                     let return_type = match macro_name.as_str() {
                         "println" | "eprintln" | "print" | "eprint" | "assert" | "assert_eq" | "assert_ne"
-                        | "debug_assert" | "debug_assert_eq" | "debug_assert_ne" => crate::semantic::ResolvedType::Unit,
+                        | "debug_assert" | "debug_assert_eq" | "debug_assert_ne" => crate::registry::ResolvedType::Unit,
                         "dbg" => args.first()
                             .map(|a| a.resolved_type.clone())
-                            .unwrap_or(crate::semantic::ResolvedType::Unknown),
-                        "panic" | "unreachable" | "unimplemented" | "todo" => crate::semantic::ResolvedType::Never,
-                        _ => crate::semantic::ResolvedType::Unknown,
+                            .unwrap_or(crate::registry::ResolvedType::Unknown),
+                        "panic" | "unreachable" | "unimplemented" | "todo" => crate::registry::ResolvedType::Never,
+                        _ => crate::registry::ResolvedType::Unknown,
                     };
 
                     let expr = crate::semantic::ResolvedExpression {

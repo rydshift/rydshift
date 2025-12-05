@@ -1,5 +1,5 @@
 use super::JsCodegen;
-use crate::semantic::{ResolvedType, SymbolInfo};
+use crate::registry::{ResolvedType, SymbolInfo};
 
 impl<'a> JsCodegen<'a> {
     /// Get the user-defined type name from a resolved type (if it's a struct or enum)

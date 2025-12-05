@@ -1,7 +1,7 @@
 use super::TsCodegen;
 use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{ResolvedType, SymbolInfo};
+use crate::registry::{ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -12,7 +12,7 @@ use swc_core::ecma::ast::{
 impl<'a> TsCodegen<'a> {
     pub(crate) fn generate_function(
         &self,
-        id: crate::semantic::SymbolId,
+        id: crate::registry::SymbolId,
         body: &crate::semantic::ResolvedBlock,
     ) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;

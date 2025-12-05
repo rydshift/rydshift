@@ -1,4 +1,5 @@
-use crate::semantic::{ResolvedAssignOp, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::{ResolvedAssignOp, ResolvedExpressionKind};
 
 impl<'a> SemanticAnalyzer<'a> {
     pub fn analyze_expr_assign(

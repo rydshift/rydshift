@@ -1,12 +1,12 @@
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
-use crate::semantic::SymbolInfo;
+use crate::registry::SymbolInfo;
 use convert_case::{Case, Casing};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
 impl<'a> JsCodegen<'a> {
-    pub(crate) fn generate_struct(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
+    pub(crate) fn generate_struct(&self, id: crate::registry::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
             SymbolInfo::Struct {

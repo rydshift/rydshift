@@ -2,9 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Array` variants.
 
-use crate::semantic::{
-    PrimitiveType, ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
-};
+use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{ResolvedExpression, ResolvedExpressionKind};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

@@ -2,9 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::ForLoop` variants.
 
-use crate::semantic::{
-    GenericParam, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer, SymbolInfo,
-};
+use crate::registry::{GenericParam, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::ResolvedExpressionKind;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -112,23 +111,16 @@ impl<'a> SemanticAnalyzer<'a> {
             }
         }
 
-        // Try registry lookup for IntoIterator::Item
-        // Clone the necessary data to avoid borrow issues with &mut self
-        let registry_result = self.resolve_iterator_item_from_registry(iter_type);
-        if let Some(item_type) = registry_result {
+        // Try DB lookup for IntoIterator::Item (unified storage)
+        if let Some(item_type) = self.resolve_iterator_item_from_db(iter_type) {
             return item_type;
         }
 
         ResolvedType::Unknown
     }
 
-    /// Helper to resolve iterator Item type from registry, with proper generic substitution.
-    fn resolve_iterator_item_from_registry(
-        &mut self,
-        iter_type: &ResolvedType,
-    ) -> Option<ResolvedType> {
-        use crate::registry::TypeRef as RegistryTypeRef;
-
+    /// Helper to resolve iterator Item type from DB, with proper generic substitution.
+    fn resolve_iterator_item_from_db(&self, iter_type: &ResolvedType) -> Option<ResolvedType> {
         let type_name = match iter_type {
             ResolvedType::Named(n) => n.name.clone(),
             ResolvedType::Generic(g) => g.base.name.clone(),
@@ -142,53 +134,16 @@ impl<'a> SemanticAnalyzer<'a> {
             "IntoIterator",
         ];
 
-        // First, clone the data we need from the registry to avoid borrow issues
-        let registry_data: Option<(RegistryTypeRef, std::collections::HashMap<String, usize>)> = {
-            let registry = self.project.registry.as_ref()?;
-
-            let mut result = None;
-            for trait_path in trait_paths {
-                if let Some(impl_info) = registry.get_trait_impl(&type_name, trait_path)
-                    && let Some(item_ref) = impl_info.associated_types.get("Item")
-                {
-                    result = Some((item_ref.clone(), impl_info.generic_param_indices.clone()));
-                    break;
-                }
-            }
-            result
-        };
-
-        let (item_type_ref, generic_param_indices) = registry_data?;
-
-        // Build generic bindings from the iterator type using the registry's param indices
-        let bindings = self.build_generic_bindings_from_indices(iter_type, &generic_param_indices);
-
-        // Convert the TypeRef to ResolvedType with proper generic substitution
-        Some(self.substitute_generics_in_type_ref(&item_type_ref, &bindings))
-    }
-
-    /// Build generic bindings using the registry's generic_param_indices.
-    /// This is more accurate than the heuristic-based approach in helpers.rs.
-    fn build_generic_bindings_from_indices(
-        &self,
-        receiver_type: &ResolvedType,
-        param_indices: &std::collections::HashMap<String, usize>,
-    ) -> std::collections::HashMap<String, ResolvedType> {
-        let mut bindings = std::collections::HashMap::new();
-
-        if let ResolvedType::Generic(g) = receiver_type {
-            for (param_name, &index) in param_indices {
-                if let Some(GenericParam::Type(ty)) = g.params.get(index) {
-                    bindings.insert(param_name.clone(), ty.clone());
+        for trait_path in trait_paths {
+            if let Some(impl_info) = self.get_trait_impl_from_db(&type_name, trait_path) {
+                if let Some(item_type) = impl_info.associated_types.get("Item") {
+                    // Substitute generics if needed
+                    let bindings = self.build_generic_bindings(iter_type);
+                    return Some(self.substitute_generics(item_type.clone(), &bindings));
                 }
             }
         }
 
-        // Fall back to heuristic bindings if registry didn't provide indices
-        if bindings.is_empty() {
-            return self.build_generic_bindings(receiver_type);
-        }
-
-        bindings
+        None
     }
 }

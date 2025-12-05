@@ -2,7 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Loop` variants.
 
-use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::ResolvedExpressionKind;
 use syn::{
     self,
     visit::{self, Visit},

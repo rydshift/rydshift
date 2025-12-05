@@ -283,22 +283,11 @@ fn main() {
         }
     };
 
-    // Load type registry if requested
-    let stdlib_registry = if args.use_registry {
-        match registry::StdlibRegistry::load() {
-            Ok(stdlib) => {
-                eprintln!("Loaded type registry from rustdoc JSON");
-                Some(stdlib)
-            }
-            Err(e) => {
-                eprintln!("Warning: Could not load type registry: {}", e);
-                eprintln!("Continuing without external type information...");
-                None
-            }
-        }
-    } else {
-        None
-    };
+    // Note: Type registry is now loaded directly via database. The --use-registry flag
+    // is preserved for future database-based stdlib loading.
+    if args.use_registry {
+        eprintln!("Note: --use-registry is currently a no-op. Stdlib is loaded via database when available.");
+    }
 
     // Pipeline: Parse -> Semantic -> Codegen -> Emit
     // For project mode, we write files directly and return None.
@@ -316,9 +305,7 @@ fn main() {
 
         eprintln!("Discovered {} module(s)", parsed_modules.len());
 
-        let registry = stdlib_registry.as_ref().map(|s| s.registry().clone());
-
-        let analyzed = semantic::analyze_project(&parsed_modules, registry);
+        let analyzed = crate::registry::analyze_project(&parsed_modules);
 
         // Load config for diagnostic and report settings
         let file_config = config::RydshiftConfig::discover(project_path);
@@ -450,8 +437,7 @@ fn main() {
         // Single-file mode (existing behavior)
         match syn::parse_file(&rust_code) {
             Ok(syntax_tree) => {
-                let registry = stdlib_registry.as_ref().map(|s| s.registry().clone());
-                match crate::semantic::analyze_file_with_registry(&syntax_tree, registry) {
+                match crate::registry::analyze_file(&syntax_tree) {
                     Ok(module) => Some(match output_format {
                         OutputFormat::TypeScript => {
                             let codegen = crate::codegen::TsCodegen::new(&module);

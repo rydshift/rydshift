@@ -1,6 +1,7 @@
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{ResolvedItem, SymbolInfo};
+use crate::registry::SymbolInfo;
+use crate::semantic::ResolvedItem;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -11,7 +12,7 @@ use swc_core::ecma::ast::{
 impl<'a> TsCodegen<'a> {
     pub(crate) fn generate_impl(
         &self,
-        type_id: crate::semantic::SymbolId,
+        type_id: crate::registry::SymbolId,
         items: &[ResolvedItem],
     ) -> Option<Vec<ModuleItem>> {
         // Generate a namespace with the type name containing all impl methods

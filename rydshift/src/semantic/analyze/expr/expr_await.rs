@@ -2,7 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Await` (the `.await` syntax).
 
-use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::ResolvedExpressionKind;
 
 impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an await expression (`future.await`).
@@ -50,7 +51,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 let base_name = generic.base.name.as_str();
                 if base_name == "Future" || base_name.ends_with("Future") {
                     // Try to extract the Output type parameter
-                    if let Some(crate::semantic::GenericParam::Type(output_type)) =
+                    if let Some(crate::registry::GenericParam::Type(output_type)) =
                         generic.params.first()
                     {
                         return output_type.clone();

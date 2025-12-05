@@ -2,10 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Struct` variants.
 
-use crate::semantic::{
-    EnumVariant, EnumVariantKind, NamedType, ResolvedExpression, ResolvedExpressionKind,
-    ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
-};
+use crate::registry::{EnumVariant, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::semantic::{EnumVariantKind, ResolvedExpression, ResolvedExpressionKind};
 use std::collections::HashSet;
 use syn;
 
@@ -216,7 +214,7 @@ impl<'a> SemanticAnalyzer<'a> {
 // Helper for displaying the type name
 impl std::fmt::Display for ResolvedType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        use crate::semantic::PrimitiveType;
+        use crate::registry::PrimitiveType;
         match self {
             ResolvedType::Named(n) => write!(f, "{}", n.name),
             ResolvedType::Primitive(p) => match p {
@@ -273,12 +271,12 @@ impl std::fmt::Display for ResolvedType {
     }
 }
 
-impl std::fmt::Display for crate::semantic::GenericParam {
+impl std::fmt::Display for crate::registry::GenericParam {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            crate::semantic::GenericParam::Type(t) => write!(f, "{}", t),
-            crate::semantic::GenericParam::Lifetime(l) => write!(f, "'{}", l),
-            crate::semantic::GenericParam::Const(c) => write!(f, "{}", c),
+            crate::registry::GenericParam::Type(t) => write!(f, "{}", t),
+            crate::registry::GenericParam::Lifetime(l) => write!(f, "'{}", l),
+            crate::registry::GenericParam::Const(c) => write!(f, "{}", c),
         }
     }
 }

@@ -4,7 +4,8 @@
 //! appear within a block (like nested functions or structs). These structures
 //! are the building blocks that form the body of a `ResolvedBlock`.
 
-use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedPattern, ResolvedType, SymbolId};
+use crate::registry::{ResolvedType, SymbolId};
+use super::{ResolvedBlock, ResolvedExpression, ResolvedPattern};
 
 /// Represents a single arm of a `match` expression.
 /// e.g., `Message::Quit => "quit".to_string(),`
@@ -35,10 +36,7 @@ pub enum ResolvedItem {
     /// An `extern crate` declaration.
     ExternCrate { id: SymbolId },
     /// A function definition.
-    Function {
-        id: SymbolId,
-        body: ResolvedBlock,
-    },
+    Function { id: SymbolId, body: ResolvedBlock },
     /// A trait implementation block.
     Impl {
         trait_id: Option<SymbolId>,

@@ -1,6 +1,5 @@
-use crate::semantic::{
-    PrimitiveType, ResolvedExpressionKind, ResolvedLiteral, ResolvedType, SemanticAnalyzer,
-};
+use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{ResolvedExpressionKind, ResolvedLiteral};
 
 impl<'a> SemanticAnalyzer<'a> {
     pub fn analyze_expr_lit(

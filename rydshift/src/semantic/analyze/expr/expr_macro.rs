@@ -2,9 +2,8 @@
 //!
 //! This module handles Rust macros like `format!()`, `vec![]`, `println!()`, etc.
 
-use crate::semantic::{
-    PrimitiveType, ResolvedExpressionKind, ResolvedLiteral, ResolvedType, SemanticAnalyzer,
-};
+use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer};
+use crate::semantic::{ResolvedExpressionKind, ResolvedLiteral};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -51,7 +50,7 @@ impl<'a> SemanticAnalyzer<'a> {
                     .map(|a| a.resolved_type.clone())
                     .unwrap_or(ResolvedType::Unknown);
                 // vec![] returns Vec<T>, not a slice
-                use crate::semantic::{GenericParam, GenericType, NamedType, SymbolId};
+use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
                 ResolvedType::Generic(GenericType {
                     base: Box::new(NamedType {
                         name: "Vec".to_string(),

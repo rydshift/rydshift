@@ -2,7 +2,8 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Tuple` variants.
 
-use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
+use crate::registry::{ResolvedType, SemanticAnalyzer};
+use crate::semantic::{ResolvedExpression, ResolvedExpressionKind};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

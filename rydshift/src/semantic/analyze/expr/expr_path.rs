@@ -1,14 +1,12 @@
-use crate::semantic::{
-    EnumVariant, EnumVariantKind, ResolvedExpressionKind, ResolvedLiteral, ResolvedType,
-    SemanticAnalyzer, SymbolInfo,
-};
+use crate::registry::{EnumVariant, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{EnumVariantKind, ResolvedExpressionKind, ResolvedLiteral};
 
 impl<'a> SemanticAnalyzer<'a> {
     pub(super) fn analyze_expr_path(
         &mut self,
         expr: &syn::ExprPath,
     ) -> (ResolvedExpressionKind, ResolvedType) {
-        use crate::semantic::{GenericParam, GenericType, NamedType, SymbolId};
+use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
 
         // Get the path segments
         let path = &expr.path;
@@ -75,7 +73,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 // Check if the second segment is a variant name
                 if let Some(variant) = variants.get(&method_name) {
                     // For enum variants, we return the enum type
-                    let ty = ResolvedType::Named(crate::semantic::NamedType {
+                    let ty = ResolvedType::Named(crate::registry::NamedType {
                         name: enum_name.clone(),
                         id: type_id,
                         module: self.module().id,
@@ -140,7 +138,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 }
         }
 
-        // Try registry lookup for constants (any multi-segment path)
+        // Try database lookup for constants (any multi-segment path)
         if path.segments.len() >= 2 {
             let full_path: String = path
                 .segments
@@ -149,27 +147,12 @@ impl<'a> SemanticAnalyzer<'a> {
                 .collect::<Vec<_>>()
                 .join("::");
 
-            // Check registry for constants - clone the type to avoid borrow issues
-            let const_type = self
-                .project
-                .registry
-                .as_ref()
-                .and_then(|r| r.get_by_path(&full_path))
-                .and_then(|item| {
-                    if let crate::registry::RegistryItem::Constant(const_def) = item {
-                        Some(const_def.ty.clone())
-                    } else {
-                        None
-                    }
-                });
-
-            if let Some(type_ref) = const_type {
-                let return_type = self.convert_type_ref_to_resolved(&type_ref);
+            // Check database for constants
+            if let Some(SymbolInfo::Constant { ty, .. }) = self.resolve_from_db_by_path(&full_path)
+            {
                 return (
-                    ResolvedExpressionKind::StdConstant {
-                        path: full_path,
-                    },
-                    return_type,
+                    ResolvedExpressionKind::StdConstant { path: full_path },
+                    ty,
                 );
             }
         }

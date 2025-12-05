@@ -13,7 +13,7 @@
 
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::{SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{

@@ -5,7 +5,7 @@
 
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
-use crate::semantic::{SymbolId, SymbolInfo};
+use crate::registry::{SymbolId, SymbolInfo};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 

@@ -1,6 +1,6 @@
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::semantic::SymbolInfo;
+use crate::registry::SymbolInfo;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -10,7 +10,7 @@ use swc_core::ecma::ast::{
 };
 
 impl<'a> TsCodegen<'a> {
-    pub(crate) fn generate_trait(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
+    pub(crate) fn generate_trait(&self, id: crate::registry::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
             SymbolInfo::Trait {

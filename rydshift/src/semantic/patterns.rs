@@ -3,7 +3,8 @@
 //! This module defines the IR for patterns, which are used in constructs
 //! like `let` bindings and `match` arms to inspect and deconstruct values.
 
-use crate::semantic::{ResolvedExpression, ResolvedLiteral, SymbolId};
+use crate::registry::SymbolId;
+use super::{ResolvedExpression, ResolvedLiteral};
 
 /// Represents a resolved pattern from a `let` binding or `match` arm.
 ///

@@ -4,9 +4,8 @@
 //! statements, and expressions. These structures are created by the
 //! `SemanticAnalyzer` after it has resolved symbols and types.
 
-use crate::semantic::{
-    ResolvedMatchArm, ResolvedPattern, ResolvedStatement, ResolvedType, SymbolId,
-};
+use crate::registry::{ResolvedType, SymbolId};
+use super::{ResolvedMatchArm, ResolvedPattern, ResolvedStatement};
 
 /// Represents a literal value in the code.
 #[derive(Debug, Clone, PartialEq)]
@@ -147,7 +146,7 @@ pub enum ResolvedExpressionKind {
     },
     Dereference {
         inner: Box<ResolvedExpression>,
-        semantics: crate::semantic::DereferenceSemantics,
+        semantics: crate::registry::DereferenceSemantics,
     },
     Cast {
         expression: Box<ResolvedExpression>,
