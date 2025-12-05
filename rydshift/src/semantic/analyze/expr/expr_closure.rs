@@ -5,7 +5,7 @@
 use crate::semantic::{FunctionType, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a closure expression (e.g., `|a, b| a + b`).
     ///
     /// This is a complex analysis that involves:
@@ -23,12 +23,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_closure_with_expected(
         &mut self,
         expr: &syn::ExprClosure,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        expected: Option<&ResolvedType>,
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // Extract expected parameter types and return type from function type if available
         let (expected_param_types, expected_return_type): (
-            Option<&[ResolvedType<'id>]>,
-            Option<&ResolvedType<'id>>,
+            Option<&[ResolvedType]>,
+            Option<&ResolvedType>,
         ) = match expected {
             Some(ResolvedType::Function(func_type)) => (
                 Some(func_type.param_types.as_slice()),
@@ -125,8 +125,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This is crucial for determining the type of a parameter when destructuring is used.
     fn get_pattern_type(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-    ) -> ResolvedType<'id> {
+        pattern: &crate::semantic::ResolvedPattern,
+    ) -> ResolvedType {
         use crate::semantic::{PrimitiveType, ResolvedPattern, ResolvedType};
         match pattern {
             ResolvedPattern::Identifier { id, .. } => {
@@ -153,7 +153,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     ResolvedType::Named(crate::semantic::NamedType {
                         name: name.clone(),
                         id: *struct_id,
-                        token: self.module().id,
+                        module: self.module().id,
                     })
                 } else {
                     ResolvedType::Unknown
@@ -164,7 +164,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedType::Named(crate::semantic::NamedType {
                     name: struct_name.clone(),
                     id: crate::semantic::SymbolId(0), // placeholder
-                    token: self.module().id,
+                    module: self.module().id,
                 })
             }
             ResolvedPattern::Literal(lit) => match lit {
@@ -203,7 +203,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedType::Named(crate::semantic::NamedType {
                     name: enum_name.clone(),
                     id: crate::semantic::SymbolId(0), // placeholder
-                    token: self.module().id,
+                    module: self.module().id,
                 })
             }
         }

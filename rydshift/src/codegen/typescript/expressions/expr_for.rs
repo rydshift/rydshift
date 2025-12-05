@@ -5,12 +5,12 @@ use swc_core::ecma::ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr, Stmt,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     pub(crate) fn compile_for_expr(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-        iterator: &ResolvedExpression<'id>,
-        block: &crate::semantic::ResolvedBlock<'id>,
+        pattern: &crate::semantic::ResolvedPattern,
+        iterator: &ResolvedExpression,
+        block: &crate::semantic::ResolvedBlock,
     ) -> Expr {
         let iter_expr = self.compile_expr(iterator);
         let stmts = self.compile_block_stmts(block);

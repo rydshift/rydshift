@@ -9,7 +9,7 @@ use swc_core::ecma::ast::{
     TsTypeElement, TsTypeParam, TsTypeParamDecl,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     pub(crate) fn generate_struct(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
@@ -17,8 +17,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 name,
                 fields,
                 generics,
-                inherent_methods: _,
-                implemented_traits: _,
+                ..
             } => {
                 // Unit structs (no fields) become empty namespaces
                 // This allows them to have static methods via impl blocks

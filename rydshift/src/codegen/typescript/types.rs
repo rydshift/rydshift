@@ -309,7 +309,7 @@ impl<'a> TypeCompiler<'a> {
         })
     }
 
-    fn extract_type<'p, 'b>(&self, param: &'p GenericParam<'b>) -> Option<&'p ResolvedType<'b>> {
+    fn extract_type<'p>(&self, param: &'p GenericParam) -> Option<&'p ResolvedType> {
         match param {
             GenericParam::Type(t) => Some(t),
             _ => None,

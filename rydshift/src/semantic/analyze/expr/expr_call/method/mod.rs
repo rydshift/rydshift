@@ -13,7 +13,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a method call expression (`receiver.method(arg1, arg2)`).
     ///
     /// This function now orchestrates the method call analysis:
@@ -34,18 +34,18 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub fn analyze_expr_method_call_with_expected(
         &mut self,
         expr: &syn::ExprMethodCall,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        expected: Option<&ResolvedType>,
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let receiver = Box::new(self.analyze_expr(&expr.receiver));
         let method_name = expr.method.to_string();
-        let args: Vec<ResolvedExpression<'id>> =
+        let args: Vec<ResolvedExpression> =
             expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
         // Try to infer collection type parameters from method calls
         self.try_infer_collection_type(&receiver, &method_name, &args);
 
         // Resolve type arguments if present (turbofish has highest priority)
-        let type_args: Vec<ResolvedType<'id>> = if let Some(turbofish) = &expr.turbofish {
+        let type_args: Vec<ResolvedType> = if let Some(turbofish) = &expr.turbofish {
             turbofish
                 .args
                 .iter()
@@ -123,9 +123,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This updates the variable's type in the symbol table if we can infer the types.
     fn try_infer_collection_type(
         &mut self,
-        receiver: &ResolvedExpression<'id>,
+        receiver: &ResolvedExpression,
         method_name: &str,
-        args: &[ResolvedExpression<'id>],
+        args: &[ResolvedExpression],
     ) {
         // Handle .entry() method for HashMap/BTreeMap - infers K from key argument
         if method_name == "entry" && args.len() == 1 {
@@ -199,7 +199,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: name.to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![GenericParam::Type(element_type)],
                 }))
@@ -212,7 +212,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: name.to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![GenericParam::Type(key_type), GenericParam::Type(value_type)],
                 }))
@@ -228,14 +228,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: name.to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![GenericParam::Type(element_type)],
                 }))
             }
             // Registry-based inference for other types: if arity matches args, use them
             (Some(name), _, arg_count) if registry_arity == Some(arg_count) && arg_count > 0 => {
-                let params: Vec<GenericParam<'id>> = args
+                let params: Vec<GenericParam> = args
                     .iter()
                     .take(arg_count)
                     .map(|a| GenericParam::Type(a.resolved_type.clone()))
@@ -244,7 +244,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: name.to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params,
                 }))
@@ -265,8 +265,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Example: map.entry("hello") -> infers K = String
     fn try_infer_map_key_from_entry(
         &mut self,
-        receiver: &ResolvedExpression<'id>,
-        key_arg: &ResolvedExpression<'id>,
+        receiver: &ResolvedExpression,
+        key_arg: &ResolvedExpression,
     ) {
         // Get the variable ID from the receiver
         let var_id = match &receiver.kind {
@@ -307,7 +307,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             base: Box::new(NamedType {
                 name: collection_name,
                 id: SymbolId::stdlib_placeholder(),
-                token: self.module().id,
+                module: self.module().id,
             }),
             params: vec![GenericParam::Type(key_type), v_type],
         });
@@ -324,8 +324,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Example: map.entry(k).or_insert(0) -> infers V = usize
     fn try_infer_map_value_from_or_insert(
         &mut self,
-        receiver: &ResolvedExpression<'id>,
-        args: &[ResolvedExpression<'id>],
+        receiver: &ResolvedExpression,
+        args: &[ResolvedExpression],
         method_name: &str,
     ) {
         // The receiver should be the result of .entry(key)
@@ -416,7 +416,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             base: Box::new(NamedType {
                 name: collection_name,
                 id: SymbolId::stdlib_placeholder(),
-                token: self.module().id,
+                module: self.module().id,
             }),
             params: vec![k_param, v_param],
         });

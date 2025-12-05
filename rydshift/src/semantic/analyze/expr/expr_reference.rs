@@ -7,7 +7,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a reference expression (e.g., `&x` or `&mut y`).
     ///
     /// This function handles the following logic:
@@ -18,7 +18,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_reference(
         &mut self,
         expr: &syn::ExprReference,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Analyze the inner expression.
         let inner_expression = self.analyze_expr(&expr.expr);
 

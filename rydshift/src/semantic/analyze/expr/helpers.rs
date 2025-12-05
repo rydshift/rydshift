@@ -80,12 +80,12 @@ impl GenericReturnMethod {
 }
 
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Converts a ResolvedType to a path string suitable for registry lookup.
     ///
     /// For primitives, returns the Rust primitive name (e.g., "i32", "bool").
     /// For named/generic types, returns the type name (e.g., "Vec", "Option").
-    pub(crate) fn resolved_type_to_registry_path(ty: &ResolvedType<'id>) -> Option<String> {
+    pub(crate) fn resolved_type_to_registry_path(ty: &ResolvedType) -> Option<String> {
         match ty {
             ResolvedType::Named(n) => Some(n.name.clone()),
             ResolvedType::Generic(g) => Some(g.base.name.clone()),
@@ -121,8 +121,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// consults the registry's `generic_param_indices`.
     pub(crate) fn build_generic_bindings(
         &self,
-        receiver_type: &ResolvedType<'id>,
-    ) -> HashMap<String, ResolvedType<'id>> {
+        receiver_type: &ResolvedType,
+    ) -> HashMap<String, ResolvedType> {
         let mut bindings = HashMap::new();
 
         if let ResolvedType::Generic(g) = receiver_type {
@@ -159,9 +159,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Falls back to `build_generic_bindings` if registry data is not available.
     pub(crate) fn build_generic_bindings_for_trait(
         &self,
-        receiver_type: &ResolvedType<'id>,
+        receiver_type: &ResolvedType,
         trait_path: &str,
-    ) -> HashMap<String, ResolvedType<'id>> {
+    ) -> HashMap<String, ResolvedType> {
         let type_name = match receiver_type {
             ResolvedType::Named(n) => &n.name,
             ResolvedType::Generic(g) => &g.base.name,
@@ -200,8 +200,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn substitute_generics_in_type_ref(
         &mut self,
         type_ref: &RegistryTypeRef,
-        bindings: &HashMap<String, ResolvedType<'id>>,
-    ) -> ResolvedType<'id> {
+        bindings: &HashMap<String, ResolvedType>,
+    ) -> ResolvedType {
         match type_ref {
             // Generic parameter like "T" - substitute with actual type
             RegistryTypeRef::Generic(name) => bindings
@@ -215,7 +215,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name: name.clone(),
                     id: crate::semantic::SymbolId::stdlib_placeholder(),
-                    token: self.module().id,
+                    module: self.module().id,
                 };
 
                 if args.is_empty() {
@@ -225,7 +225,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     }
                     ResolvedType::Named(named)
                 } else {
-                    let converted_args: Vec<GenericParam<'id>> = args
+                    let converted_args: Vec<GenericParam> = args
                         .iter()
                         .map(|a| GenericParam::Type(self.substitute_generics_in_type_ref(a, bindings)))
                         .collect();
@@ -266,8 +266,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Gets the inner type of a reference type (dereference)
     pub(crate) fn get_dereferenced_type(
         &self,
-        ty: &ResolvedType<'id>,
-    ) -> Option<ResolvedType<'id>> {
+        ty: &ResolvedType,
+    ) -> Option<ResolvedType> {
         match ty {
             ResolvedType::Reference(ref_type) => Some((*ref_type.element_type).clone()),
             ResolvedType::Generic(generic) => {
@@ -290,8 +290,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Unifies types from a vector of types (for match arms, loop breaks, etc.)
     pub(crate) fn unify_branch_types_for_vec(
         &self,
-        types: Vec<ResolvedType<'id>>,
-    ) -> Option<ResolvedType<'id>> {
+        types: Vec<ResolvedType>,
+    ) -> Option<ResolvedType> {
         if types.is_empty() {
             return None;
         }
@@ -306,9 +306,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Unifies two types, finding a common type between them
     pub(crate) fn unify_two_types(
         &self,
-        a: &ResolvedType<'id>,
-        b: &ResolvedType<'id>,
-    ) -> ResolvedType<'id> {
+        a: &ResolvedType,
+        b: &ResolvedType,
+    ) -> ResolvedType {
         if a == b {
             return a.clone();
         }
@@ -329,7 +329,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &self,
         type_name: &str,
         const_name: &str,
-    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+    ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
         // SystemTime::UNIX_EPOCH
         if type_name == "SystemTime" && const_name == "UNIX_EPOCH" {
             return Some((
@@ -369,7 +369,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// `resolved_type` in place, enabling correct code generation.
     ///
     /// For tuple/array expressions, this recursively coerces child elements.
-    pub(crate) fn coerce_to_type(expr: &mut ResolvedExpression<'id>, target: &ResolvedType<'id>) {
+    pub(crate) fn coerce_to_type(expr: &mut ResolvedExpression, target: &ResolvedType) {
         // Skip if already matching or target is Unknown/Never
         if expr.resolved_type == *target
             || matches!(target, ResolvedType::Unknown | ResolvedType::Never)
@@ -407,8 +407,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Returns true if the current type has Unknown parameters that the expected type could resolve.
     pub(crate) fn should_update_type(
         &self,
-        current: &ResolvedType<'id>,
-        expected: &ResolvedType<'id>,
+        current: &ResolvedType,
+        expected: &ResolvedType,
     ) -> bool {
         match (current, expected) {
             // Direct Unknown should be updated
@@ -432,7 +432,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Check if a type implements a given trait.
     /// Returns true if the type implements the trait (either via local impls or registry).
-    pub(crate) fn type_implements_trait(&self, ty: &ResolvedType<'id>, trait_name: &str) -> bool {
+    pub(crate) fn type_implements_trait(&self, ty: &ResolvedType, trait_name: &str) -> bool {
         use crate::semantic::SymbolInfo;
 
         // Get the type path for lookup
@@ -500,7 +500,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Check if a primitive type implements a trait (hardcoded for common cases)
-    fn primitive_implements_trait(&self, ty: &ResolvedType<'id>, trait_name: &str) -> bool {
+    fn primitive_implements_trait(&self, ty: &ResolvedType, trait_name: &str) -> bool {
         match trait_name {
             // All primitives implement these
             "Copy" | "Clone" | "Debug" | "PartialEq" | "Eq" | "Hash" => true,

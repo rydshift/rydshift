@@ -3,11 +3,11 @@ use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, Pat, VarDeclarator};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_const(
         &self,
         name: &str,
-        value: &crate::semantic::ResolvedExpression<'id>,
+        value: &crate::semantic::ResolvedExpression,
     ) -> Option<Vec<ModuleItem>> {
         // Generate the value expression
         let value_expr = self.compile_expr(value);

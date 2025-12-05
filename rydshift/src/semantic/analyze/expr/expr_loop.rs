@@ -8,7 +8,7 @@ use syn::{
     visit::{self, Visit},
 };
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an infinite `loop` expression, managing the break and label contexts.
     ///
     /// This function is now fully self-contained and responsible for:
@@ -19,7 +19,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_loop(
         &mut self,
         expr: &syn::ExprLoop,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Infer the break type and get the label.
         let label = expr.label.as_ref().map(|l| l.name.ident.to_string());
         let inferred_break_type = self.infer_loop_break_type(&expr.body, label.as_deref());
@@ -46,7 +46,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         block: &syn::Block,
         loop_label: Option<&str>,
-    ) -> Option<ResolvedType<'id>> {
+    ) -> Option<ResolvedType> {
         let mut visitor = BreakFinderVisitor {
             analyzer: self,
             break_types: Vec::new(),
@@ -66,13 +66,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 }
 
 /// A dedicated AST visitor to find all `break` expressions that target a specific loop.
-struct BreakFinderVisitor<'a, 'b, 'id> {
-    analyzer: &'a mut SemanticAnalyzer<'b, 'id>,
-    break_types: Vec<ResolvedType<'id>>,
+struct BreakFinderVisitor<'a, 'b> {
+    analyzer: &'a mut SemanticAnalyzer<'b>,
+    break_types: Vec<ResolvedType>,
     target_label: Option<&'a str>,
 }
 
-impl<'ast, 'a, 'b, 'id> Visit<'ast> for BreakFinderVisitor<'a, 'b, 'id> {
+impl<'ast, 'a, 'b> Visit<'ast> for BreakFinderVisitor<'a, 'b> {
     fn visit_expr_break(&mut self, break_expr: &'ast syn::ExprBreak) {
         let break_label = break_expr.label.as_ref().map(|l| l.ident.to_string());
         if self.target_label == break_label.as_deref()

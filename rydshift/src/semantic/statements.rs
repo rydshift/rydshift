@@ -9,26 +9,26 @@ use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedPattern, Resolv
 /// Represents a single arm of a `match` expression.
 /// e.g., `Message::Quit => "quit".to_string(),`
 #[derive(Debug, Clone, PartialEq)]
-pub struct ResolvedMatchArm<'id> {
+pub struct ResolvedMatchArm {
     /// The pattern to match against, e.g., `Message::Quit`.
-    pub pattern: ResolvedPattern<'id>,
+    pub pattern: ResolvedPattern,
     /// An optional guard condition, e.g., `if x == 0`.
-    pub guard: Option<Box<ResolvedExpression<'id>>>,
+    pub guard: Option<Box<ResolvedExpression>>,
     /// The expression to execute if the pattern and guard match.
-    pub body: Box<ResolvedExpression<'id>>,
+    pub body: Box<ResolvedExpression>,
 }
 
 /// Represents an item that can be declared within a function or block.
 /// This enum is exhaustive, covering all major item types in Rust.
 #[derive(Debug, Clone, PartialEq)]
-pub enum ResolvedItem<'id> {
+pub enum ResolvedItem {
     /// A `const` item.
     Const {
         id: SymbolId,
         /// The name of the const
         name: String,
         /// The value expression
-        value: crate::semantic::ResolvedExpression<'id>,
+        value: crate::semantic::ResolvedExpression,
     },
     /// An `enum` definition.
     Enum { id: SymbolId },
@@ -37,18 +37,18 @@ pub enum ResolvedItem<'id> {
     /// A function definition.
     Function {
         id: SymbolId,
-        body: ResolvedBlock<'id>,
+        body: ResolvedBlock,
     },
     /// A trait implementation block.
     Impl {
         trait_id: Option<SymbolId>,
         type_id: SymbolId,
-        items: Vec<ResolvedItem<'id>>,
+        items: Vec<ResolvedItem>,
     },
     /// A module declaration (`mod`).
     Module {
         id: SymbolId,
-        items: Vec<ResolvedItem<'id>>,
+        items: Vec<ResolvedItem>,
     },
     /// A `static` item.
     Static { id: SymbolId },
@@ -74,19 +74,16 @@ pub enum ResolvedItem<'id> {
 }
 
 /// Represents a single, fully resolved statement.
-///
-/// The `'id` lifetime parameter ensures that all types and expressions
-/// within this statement are branded and belong to the same source module.
 #[derive(Debug, Clone, PartialEq)]
-pub enum ResolvedStatement<'id> {
+pub enum ResolvedStatement {
     /// A `let` binding, e.g., `let x: i32 = 5;`.
     Let {
-        pattern: ResolvedPattern<'id>,
-        resolved_type: ResolvedType<'id>,
-        initializer: Option<Box<ResolvedExpression<'id>>>,
+        pattern: ResolvedPattern,
+        resolved_type: ResolvedType,
+        initializer: Option<Box<ResolvedExpression>>,
     },
     /// An expression used in a statement context (e.g., followed by a semicolon).
-    Expression(Box<ResolvedExpression<'id>>),
+    Expression(Box<ResolvedExpression>),
     /// An item declaration within a block.
-    Item(ResolvedItem<'id>),
+    Item(ResolvedItem),
 }

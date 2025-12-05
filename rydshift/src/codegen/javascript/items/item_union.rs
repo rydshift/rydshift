@@ -18,7 +18,7 @@ use convert_case::{Case, Casing};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     /// Generate JSDoc @typedef for union.
     ///
     /// Converts Rust union to a JSDoc discriminated union type

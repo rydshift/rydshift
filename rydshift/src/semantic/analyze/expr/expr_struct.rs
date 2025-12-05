@@ -9,7 +9,7 @@ use crate::semantic::{
 use std::collections::HashSet;
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a struct literal expression (e.g., `User { id: 1, name: "A" }`).
     ///
     /// This function handles the following logic:
@@ -25,7 +25,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_struct(
         &mut self,
         expr: &syn::ExprStruct,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Try to resolve the path - could be a simple struct name or an enum variant path
         let struct_name = if let Some(ident) = expr.path.get_ident() {
             ident.to_string()
@@ -54,7 +54,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
                 if let Some((stored_enum_name, variant_fields)) = enum_info {
                     // Analyze the fields (no longer borrowing from symbol table)
-                    let fields: Vec<(String, ResolvedExpression<'id>)> = expr
+                    let fields: Vec<(String, ResolvedExpression)> = expr
                         .fields
                         .iter()
                         .map(|field| {
@@ -80,7 +80,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     let enum_type = ResolvedType::Named(NamedType {
                         name: stored_enum_name.clone(),
                         id: enum_id,
-                        token: self.module().id,
+                        module: self.module().id,
                     });
 
                     return (
@@ -124,7 +124,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 name: struct_name,
                 id: struct_id,
                 // The token would be retrieved from the struct's SymbolInfo
-                token: self.module().id,
+                module: self.module().id,
             });
             (fields.clone(), resolved_struct_type)
         } else {
@@ -134,7 +134,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // 3. Analyze each provided field with expected type hints.
         let mut provided_field_names = HashSet::new();
-        let fields: Vec<(String, ResolvedExpression<'id>)> = expr
+        let fields: Vec<(String, ResolvedExpression)> = expr
             .fields
             .iter()
             .map(|field| {
@@ -214,7 +214,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 }
 
 // Helper for displaying the type name
-impl std::fmt::Display for ResolvedType<'_> {
+impl std::fmt::Display for ResolvedType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         use crate::semantic::PrimitiveType;
         match self {
@@ -273,7 +273,7 @@ impl std::fmt::Display for ResolvedType<'_> {
     }
 }
 
-impl std::fmt::Display for crate::semantic::GenericParam<'_> {
+impl std::fmt::Display for crate::semantic::GenericParam {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             crate::semantic::GenericParam::Type(t) => write!(f, "{}", t),

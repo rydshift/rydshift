@@ -5,7 +5,7 @@
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a tuple literal expression (e.g., `(1, true, "hello")`).
     ///
     /// This function handles the following logic:
@@ -20,16 +20,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_tuple_with_expected(
         &mut self,
         expr: &syn::ExprTuple,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        expected: Option<&ResolvedType>,
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // Extract expected element types from the tuple type if available
-        let expected_element_types: Option<&[ResolvedType<'id>]> = match expected {
+        let expected_element_types: Option<&[ResolvedType]> = match expected {
             Some(ResolvedType::Tuple(elems)) => Some(elems.as_slice()),
             _ => None,
         };
 
         // Analyze each element with its expected type if available
-        let elements: Vec<ResolvedExpression<'id>> = expr
+        let elements: Vec<ResolvedExpression> = expr
             .elems
             .iter()
             .enumerate()
@@ -40,7 +40,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             .collect();
 
         // Collect the resolved types of the elements.
-        let element_types: Vec<ResolvedType<'id>> =
+        let element_types: Vec<ResolvedType> =
             elements.iter().map(|e| e.resolved_type.clone()).collect();
 
         // The resolved type of the expression is a tuple of the element types.

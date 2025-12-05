@@ -5,7 +5,7 @@
 use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a `break` expression.
     ///
     /// This function handles the following logic:
@@ -19,7 +19,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_break(
         &mut self,
         expr: &syn::ExprBreak,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Analyze the inner expression, if it exists.
         let break_value = expr
             .expr

@@ -8,16 +8,16 @@ use syn;
 // To enable context-aware analysis, the `SemanticAnalyzer` struct in `mod.rs`
 // would be updated to include a stack for tracking the current function's context.
 //
-// pub struct SemanticAnalyzer<'a, 'id> {
+// pub struct SemanticAnalyzer<'a> {
 //     ...,
 //     // This stack would hold the return type of the function currently being analyzed.
-//     function_return_type_stack: Vec<ResolvedType<'id>>,
+//     function_return_type_stack: Vec<ResolvedType>,
 // }
 //
 // When `analyze_item_fn` begins analyzing a function, it would push the function's
 // return type onto this stack. When it finishes, it would pop it off.
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a `return` expression.
     ///
     /// This function handles the following logic:
@@ -31,7 +31,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_return(
         &mut self,
         expr: &syn::ExprReturn,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Analyze the inner expression, if it exists.
         let return_value = expr
             .expr

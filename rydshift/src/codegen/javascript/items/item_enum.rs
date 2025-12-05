@@ -4,7 +4,7 @@ use crate::semantic::{EnumVariant, SymbolInfo};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_enum(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {

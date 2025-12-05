@@ -4,8 +4,8 @@ use swc_core::ecma::ast::{
     ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, Lit, ParenExpr, Stmt,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
-    pub(crate) fn compile_loop_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {
+impl<'a> TsCodegen<'a> {
+    pub(crate) fn compile_loop_expr(&self, block: &crate::semantic::ResolvedBlock) -> Expr {
         // while (true) { ... }
         let stmts = self.compile_block_stmts(block);
         Expr::Call(CallExpr {

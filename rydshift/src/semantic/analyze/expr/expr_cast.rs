@@ -7,7 +7,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a type cast expression (e.g., `value as NewType`).
     ///
     /// This function handles the following logic:
@@ -21,7 +21,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_cast(
         &mut self,
         expr: &syn::ExprCast,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Analyze the inner expression.
         let inner_expression = self.analyze_expr(&expr.expr);
 
@@ -42,7 +42,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Validates if a cast from a source type to a target type is legal,
     /// implementing Rust's core casting rules relevant to a TypeScript target.
-    fn validate_cast(&self, source_type: &ResolvedType<'id>, target_type: &ResolvedType<'id>) {
+    fn validate_cast(&self, source_type: &ResolvedType, target_type: &ResolvedType) {
         let is_source_numeric = matches!(
             source_type,
             ResolvedType::Primitive(PrimitiveType::Number | PrimitiveType::BigInt)

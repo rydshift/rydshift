@@ -7,7 +7,7 @@ use crate::semantic::{
 use std::collections::HashMap;
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyze a foreign module (`extern "ABI" { ... }` block).
     ///
     /// This handles two cases:
@@ -16,7 +16,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn analyze_item_foreign_mod(
         &mut self,
         item: &syn::ItemForeignMod,
-    ) -> ResolvedItem<'id> {
+    ) -> ResolvedItem {
         // Check for #[wasm_bindgen] attribute
         let is_wasm_bindgen = item.attrs.iter().any(|attr| {
             attr.path().is_ident("wasm_bindgen")

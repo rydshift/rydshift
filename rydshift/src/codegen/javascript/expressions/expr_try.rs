@@ -6,8 +6,8 @@ use swc_core::ecma::ast::{
     IdentName, Lit, MemberExpr, MemberProp, ParenExpr, Pat, ReturnStmt, Stmt, UnaryExpr, UnaryOp,
 };
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
-    pub(crate) fn compile_try_expr(&self, expr: &ResolvedExpression<'id>) -> Expr {
+impl<'a> JsCodegen<'a> {
+    pub(crate) fn compile_try_expr(&self, expr: &ResolvedExpression) -> Expr {
         let operand = self.compile_expr(expr);
 
         // We need to assign the operand to a temporary variable to avoid evaluating it multiple times

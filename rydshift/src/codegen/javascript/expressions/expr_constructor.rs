@@ -7,14 +7,14 @@ use swc_core::ecma::ast::{
     MemberProp, Number, Str,
 };
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     /// Compile standard library type constructor
     pub(crate) fn compile_std_type_constructor(
         &self,
         type_name: &str,
         method_name: &str,
-        args: &[ResolvedExpression<'id>],
-        #[allow(unused_variables)] resolved_type: &ResolvedType<'id>,
+        args: &[ResolvedExpression],
+        #[allow(unused_variables)] resolved_type: &ResolvedType,
     ) -> Expr {
         match (type_name, method_name) {
             // Vec::new() -> Vec.new<T>()

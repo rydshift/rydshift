@@ -7,7 +7,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an index expression (e.g., `my_array[i]`).
     ///
     /// This function handles the following logic:
@@ -21,7 +21,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_index(
         &mut self,
         expr: &syn::ExprIndex,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. & 2. Analyze the base and index expressions.
         let base = self.analyze_expr(&expr.expr);
         let index = self.analyze_expr(&expr.index);

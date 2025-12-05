@@ -6,11 +6,11 @@ use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
 use swc_core::ecma::ast::{Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_function(
         &self,
         id: crate::semantic::SymbolId,
-        body: &crate::semantic::ResolvedBlock<'id>,
+        body: &crate::semantic::ResolvedBlock,
     ) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {

@@ -9,7 +9,7 @@ use crate::semantic::{SymbolId, SymbolInfo};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate TypeScript for extern crate.
     ///
     /// Generates a comment documenting the external crate dependency.

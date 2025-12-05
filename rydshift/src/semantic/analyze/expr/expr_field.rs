@@ -8,7 +8,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a field access expression (e.g., `user.name` or `point.0`).
     ///
     /// This function handles the following logic:
@@ -23,7 +23,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_field(
         &mut self,
         expr: &syn::ExprField,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Analyze the base expression.
         let base = self.analyze_expr(&expr.base);
 

@@ -1,14 +1,22 @@
-use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{ResolvedItem, SemanticAnalyzer, StructKind, SymbolInfo};
 use std::collections::HashMap;
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub(crate) fn pre_declare_struct(&mut self, item: &syn::ItemStruct) {
         let name = item.ident.to_string();
+
+        // Determine struct kind
+        let kind = match &item.fields {
+            syn::Fields::Unit => StructKind::Unit,
+            syn::Fields::Named(_) => StructKind::Plain,
+            syn::Fields::Unnamed(_) => StructKind::Tuple,
+        };
 
         // Pre-declare with empty generics - bounds will be populated in analyze_item_struct
         let info = SymbolInfo::Struct {
             name: name.clone(),
+            kind,
             fields: Vec::new(),
             generics: Vec::new(),
             inherent_methods: HashMap::new(),
@@ -20,7 +28,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let _ = self.define_in_scope(name, id);
     }
 
-    pub(crate) fn analyze_item_struct(&mut self, item: &syn::ItemStruct) -> ResolvedItem<'id> {
+    pub(crate) fn analyze_item_struct(&mut self, item: &syn::ItemStruct) -> ResolvedItem {
         let name = item.ident.to_string();
 
         // 1. Resolve ID (should exist from pre-pass)
@@ -31,8 +39,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             id
         } else {
             // Create it now (nested struct case)
+            // Determine struct kind
+            let kind = match &item.fields {
+                syn::Fields::Unit => StructKind::Unit,
+                syn::Fields::Named(_) => StructKind::Plain,
+                syn::Fields::Unnamed(_) => StructKind::Tuple,
+            };
             let info = SymbolInfo::Struct {
                 name: name.clone(),
+                kind,
                 fields: Vec::new(),
                 generics: Vec::new(),
                 inherent_methods: HashMap::new(),

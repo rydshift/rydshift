@@ -7,12 +7,12 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a `while` loop expression, managing the break and label contexts.
     pub(super) fn analyze_expr_while(
         &mut self,
         expr: &syn::ExprWhile,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let label = expr.label.as_ref().map(|l| l.name.ident.to_string());
 
         // Push context: `while` loops cannot break with a value.

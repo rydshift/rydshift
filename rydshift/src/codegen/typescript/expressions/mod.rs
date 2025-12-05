@@ -35,9 +35,9 @@ use swc_core::ecma::ast::{
 pub(super) use super::TsCodegen;
 use super::shim_tracker::ShimType;
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Compile a resolved expression into an SWC expression
-    pub(crate) fn compile_expr(&self, expr: &ResolvedExpression<'id>) -> Expr {
+    pub(crate) fn compile_expr(&self, expr: &ResolvedExpression) -> Expr {
         match &expr.kind {
             ResolvedExpressionKind::Literal(lit) => {
                 self.compile_literal(lit, Some(&expr.resolved_type))
@@ -238,7 +238,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     fn compile_std_function_call(
         &self,
         path: &str,
-        args: &[ResolvedExpression<'id>],
+        args: &[ResolvedExpression],
     ) -> Expr {
         let compiled_args: Vec<ExprOrSpread> = args
             .iter()
@@ -429,7 +429,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Compile an await expression: `await <inner>`
-    fn compile_await_expr(&self, inner: &ResolvedExpression<'id>) -> Expr {
+    fn compile_await_expr(&self, inner: &ResolvedExpression) -> Expr {
         Expr::Await(AwaitExpr {
             span: DUMMY_SP,
             arg: Box::new(self.compile_expr(inner)),
@@ -527,7 +527,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         })
     }
 
-    fn compile_field_access(&self, base: &ResolvedExpression<'id>, field_name: &str) -> Expr {
+    fn compile_field_access(&self, base: &ResolvedExpression, field_name: &str) -> Expr {
         let base_expr = self.compile_expr(base);
 
         // Check if field_name is a numeric index (tuple access like .0, .1)
@@ -560,8 +560,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
 
     fn compile_index_access(
         &self,
-        base: &ResolvedExpression<'id>,
-        index: &ResolvedExpression<'id>,
+        base: &ResolvedExpression,
+        index: &ResolvedExpression,
     ) -> Expr {
         use crate::semantic::ResolvedExpressionKind;
 
@@ -734,11 +734,11 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         &self,
         struct_id: SymbolId,
         _struct_name: &str,
-        fields: &[ResolvedExpression<'id>],
-        resolved_type: &ResolvedType<'id>,
+        fields: &[ResolvedExpression],
+        resolved_type: &ResolvedType,
     ) -> Expr {
         // Get field types from symbol table
-        let field_types: Vec<ResolvedType<'id>> = if let Some(SymbolInfo::Struct {
+        let field_types: Vec<ResolvedType> = if let Some(SymbolInfo::Struct {
             fields: struct_fields,
             ..
         }) = self.module.symbol_table.get(struct_id)
@@ -849,7 +849,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         &self,
         enum_id: SymbolId,
         variant_name: &str,
-        variant_kind: &EnumVariantKind<'id>,
+        variant_kind: &EnumVariantKind,
     ) -> Expr {
         // Check if this is a simple enum (all unit variants)
         // If so, unit variants should be string literals, not objects
@@ -931,10 +931,10 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// For arrays: Array.from({ length: N }, (_, i) => start + i)
     pub(crate) fn compile_range_expr(
         &self,
-        start: Option<&ResolvedExpression<'id>>,
-        end: Option<&ResolvedExpression<'id>>,
+        start: Option<&ResolvedExpression>,
+        end: Option<&ResolvedExpression>,
         inclusive: bool,
-        resolved_type: &ResolvedType<'id>,
+        resolved_type: &ResolvedType,
     ) -> Expr {
         use crate::semantic::PrimitiveType;
 
@@ -1203,7 +1203,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Convert a ResolvedType::Array to a pseudo-Vec type for compile_array_literal
     /// This is needed because Array types are compiled to Vec<T> in TypeScript,
     /// but the semantic analyzer stores them as Array types.
-    fn array_to_vec_type(&self, ty: &ResolvedType<'id>) -> ResolvedType<'id> {
+    fn array_to_vec_type(&self, ty: &ResolvedType) -> ResolvedType {
         use crate::semantic::{GenericParam, GenericType, NamedType};
 
         match ty {
@@ -1214,7 +1214,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Vec".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module.id,
+                        module: self.module.id,
                     }),
                     params: vec![GenericParam::Type(inner)],
                 })

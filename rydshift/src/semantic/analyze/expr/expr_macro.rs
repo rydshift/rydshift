@@ -7,7 +7,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a macro invocation expression.
     ///
     /// Supported macros:
@@ -24,7 +24,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_macro(
         &mut self,
         expr: &syn::ExprMacro,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let macro_name = expr
             .mac
             .path
@@ -56,7 +56,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Vec".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![GenericParam::Type(elem_type)],
                 })
@@ -87,7 +87,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         tokens_str: &str,
         macro_name: &str,
-    ) -> (Option<String>, Vec<crate::semantic::ResolvedExpression<'id>>) {
+    ) -> (Option<String>, Vec<crate::semantic::ResolvedExpression>) {
         let tokens_str = tokens_str.trim();
 
         // For format-like macros, the first argument is a format string

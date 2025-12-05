@@ -1,7 +1,7 @@
 use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
-    pub(crate) fn analyze_item_static(&mut self, item: &syn::ItemStatic) -> ResolvedItem<'id> {
+impl<'a> SemanticAnalyzer<'a> {
+    pub(crate) fn analyze_item_static(&mut self, item: &syn::ItemStatic) -> ResolvedItem {
         let name = item.ident.to_string();
 
         // Check if static is mutable

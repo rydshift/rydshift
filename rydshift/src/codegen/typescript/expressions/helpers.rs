@@ -1,9 +1,9 @@
 use super::TsCodegen;
 use crate::semantic::{ResolvedType, SymbolInfo};
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Get the user-defined type name from a resolved type (if it's a struct or enum)
-    pub(crate) fn get_user_defined_type_name(ty: &ResolvedType<'id>) -> Option<String> {
+    pub(crate) fn get_user_defined_type_name(ty: &ResolvedType) -> Option<String> {
         match ty {
             ResolvedType::Named(named) => Some(named.name.clone()),
             ResolvedType::Reference(ref_ty) => {

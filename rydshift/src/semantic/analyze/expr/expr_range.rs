@@ -1,10 +1,10 @@
 use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub fn analyze_expr_range(
         &mut self,
         expr: &syn::ExprRange,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let start = expr.start.as_ref().map(|e| Box::new(self.analyze_expr(e)));
         let end = expr.end.as_ref().map(|e| Box::new(self.analyze_expr(e)));
 

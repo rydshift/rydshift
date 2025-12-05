@@ -5,7 +5,7 @@ use convert_case::{Case, Casing};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_trait(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
@@ -14,6 +14,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 generics,
                 associated_types,
                 method_signatures,
+                ..
             } => {
                 let type_compiler = TypeCompiler::with_associated_types(associated_types);
 

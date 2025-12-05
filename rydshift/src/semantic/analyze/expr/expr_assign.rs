@@ -1,10 +1,10 @@
 use crate::semantic::{ResolvedAssignOp, ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub fn analyze_expr_assign(
         &mut self,
         expr: &syn::ExprAssign,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let target = self.analyze_expr(&expr.left);
         let value = self.analyze_expr(&expr.right);
 

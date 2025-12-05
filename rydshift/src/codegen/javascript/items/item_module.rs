@@ -2,11 +2,11 @@ use super::JsCodegen;
 use crate::semantic::{ResolvedItem, SymbolId, SymbolInfo};
 use swc_core::ecma::ast::ModuleItem;
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_module(
         &self,
         id: SymbolId,
-        items: &[ResolvedItem<'id>],
+        items: &[ResolvedItem],
     ) -> Option<Vec<ModuleItem>> {
         let symbol = self.module.symbol_table.get(id)?;
 

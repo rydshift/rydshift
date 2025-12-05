@@ -1,6 +1,6 @@
 use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an `extern crate` declaration.
     ///
     /// Note: `extern crate` is mostly obsolete with Rust 2018 edition since
@@ -9,7 +9,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn analyze_item_extern_crate(
         &mut self,
         item: &syn::ItemExternCrate,
-    ) -> ResolvedItem<'id> {
+    ) -> ResolvedItem {
         let name = item.ident.to_string();
         let alias = item.rename.as_ref().map(|(_, ident)| ident.to_string());
 

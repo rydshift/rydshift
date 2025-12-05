@@ -10,7 +10,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a function call expression (`my_func(a, b)`).
     ///
     /// This function handles:
@@ -21,8 +21,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_call_with_expected(
         &mut self,
         expr: &syn::ExprCall,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        expected: Option<&ResolvedType>,
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // First, check if this is a path expression (most common case)
         if let syn::Expr::Path(path_expr) = &*expr.func {
             let path = &path_expr.path;
@@ -41,7 +41,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     self.infer_constructor_arg_type(&type_name, &method_name, expected);
 
                 // Analyze arguments with expected type hint
-                let args: Vec<ResolvedExpression<'id>> = expr
+                let args: Vec<ResolvedExpression> = expr
                     .args
                     .iter()
                     .map(|arg| self.analyze_expr_with_expected(arg, expected_arg_type.as_ref()))
@@ -79,7 +79,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     let ty = ResolvedType::Named(NamedType {
                         name: enum_name.clone(),
                         id: enum_id,
-                        token: self.module().id,
+                        module: self.module().id,
                     });
 
                     return (
@@ -99,7 +99,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let name = path.segments[0].ident.to_string();
 
                 // Analyze arguments (without expected type hint for these cases)
-                let args: Vec<ResolvedExpression<'id>> =
+                let args: Vec<ResolvedExpression> =
                     expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
                 // Check for well-known prelude enum variants (Some, None, Ok, Err)
@@ -130,13 +130,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                     ResolvedType::Named(NamedType {
                                         name: struct_name.clone(),
                                         id,
-                                        token: self.module().id,
+                                        module: self.module().id,
                                     })
                                 } else {
                                     // Infer generic type parameters from field values
                                     // For tuple structs, we need to extract the inner type
                                     // e.g., Boxed<T>(Box<T>) with arg Box<Cents> -> T = Cents
-                                    let type_params: Vec<GenericParam<'id>> = generics
+                                    let type_params: Vec<GenericParam> = generics
                                         .iter()
                                         .enumerate()
                                         .map(|(i, g)| {
@@ -166,7 +166,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                         base: Box::new(NamedType {
                                             name: struct_name.clone(),
                                             id,
-                                            token: self.module().id,
+                                            module: self.module().id,
                                         }),
                                         params: type_params,
                                     })
@@ -199,7 +199,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                 let ty = ResolvedType::Named(NamedType {
                                     name: enum_name.clone(),
                                     id,
-                                    token: self.module().id,
+                                    module: self.module().id,
                                 });
 
                                 return (
@@ -252,7 +252,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     .map(|f| f.sig.output.clone());
 
                 if let Some(output_type) = func_output {
-                    let args: Vec<ResolvedExpression<'id>> =
+                    let args: Vec<ResolvedExpression> =
                         expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
                     let return_type = self.convert_type_ref_to_resolved(&output_type);
@@ -296,7 +296,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         };
 
-        let args: Vec<ResolvedExpression<'id>> =
+        let args: Vec<ResolvedExpression> =
             expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
         let type_args = if let syn::Expr::Path(p) = &*expr.func {
@@ -317,7 +317,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Extract type arguments from a path (e.g., `collect::<Vec<_>>()`)
-    fn extract_type_args_from_path(&mut self, path: &syn::Path) -> Vec<ResolvedType<'id>> {
+    fn extract_type_args_from_path(&mut self, path: &syn::Path) -> Vec<ResolvedType> {
         path.segments
             .last()
             .map_or(vec![], |segment| match &segment.arguments {
@@ -337,8 +337,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn try_prelude_enum_variant(
         &self,
         name: &str,
-        args: Vec<ResolvedExpression<'id>>,
-    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+        args: Vec<ResolvedExpression>,
+    ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
         use crate::semantic::{GenericParam, GenericType, SymbolId};
 
         match name {
@@ -353,7 +353,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Option".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![GenericParam::Type(inner_type)],
                 });
@@ -372,7 +372,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Option".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![GenericParam::Type(ResolvedType::Unknown)],
                 });
@@ -397,7 +397,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Result".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![
                         GenericParam::Type(inner_type),
@@ -425,7 +425,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Result".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![
                         GenericParam::Type(ResolvedType::Unknown),
@@ -448,7 +448,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Extract the inner element type from a container type.
     /// For example: Vec<i32> -> i32, Box<String> -> String, [[T; C]; R] -> T
-    fn extract_element_type(ty: &ResolvedType<'id>) -> ResolvedType<'id> {
+    fn extract_element_type(ty: &ResolvedType) -> ResolvedType {
         match ty {
             ResolvedType::Generic(generic_ty) => {
                 // For generic types, extract the first type parameter
@@ -477,8 +477,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// For HashMap::from([("a", 1), ("b", 2)]), extract K=String, V=Number from the first tuple.
     fn infer_map_types_from_array(
         &self,
-        arg: &ResolvedExpression<'id>,
-    ) -> Option<Vec<GenericParam<'id>>> {
+        arg: &ResolvedExpression,
+    ) -> Option<Vec<GenericParam>> {
         // Check if the argument is an array type with tuple elements
         match &arg.resolved_type {
             ResolvedType::Array { element_type, .. } => {
@@ -528,8 +528,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &self,
         type_name: &str,
         method_name: &str,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> Option<ResolvedType<'id>> {
+        expected: Option<&ResolvedType>,
+    ) -> Option<ResolvedType> {
         let expected = expected?;
 
         // For Map::from(array), expect array of (K, V) tuples
@@ -567,10 +567,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &self,
         type_name: &str,
         method_name: &str,
-        args: Vec<ResolvedExpression<'id>>,
-        turbofish_args: Vec<GenericParam<'id>>,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
+        args: Vec<ResolvedExpression>,
+        turbofish_args: Vec<GenericParam>,
+        expected: Option<&ResolvedType>,
+    ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
         // Check if this type exists in the registry or is a known primitive
         let is_registry_type = self
             .project
@@ -662,7 +662,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module().id,
+                            module: self.module().id,
                         }),
                         params,
                     })
@@ -679,7 +679,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module().id,
+                            module: self.module().id,
                         }),
                         params,
                     })
@@ -696,7 +696,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module().id,
+                            module: self.module().id,
                         }),
                         params,
                     })
@@ -714,7 +714,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         base: Box::new(NamedType {
                             name: type_name.to_string(),
                             id: SymbolId::stdlib_placeholder(),
-                            token: self.module().id,
+                            module: self.module().id,
                         }),
                         params,
                     })

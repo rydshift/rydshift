@@ -8,12 +8,12 @@ use swc_core::ecma::ast::{
 use super::TsCodegen;
 use crate::semantic::ResolvedPattern;
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate a condition expression for a pattern match
     /// Returns None for patterns that always match (wildcards, catch-all identifiers)
     pub(crate) fn compile_pattern_condition(
         &self,
-        pattern: &ResolvedPattern<'id>,
+        pattern: &ResolvedPattern,
         scrutinee: &Ident,
     ) -> Option<Expr> {
         use crate::semantic::ResolvedPattern;
@@ -277,8 +277,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_slice_pattern_bindings(
         &self,
         stmts: &mut Vec<Stmt>,
-        front: &[ResolvedPattern<'id>],
-        back: &[ResolvedPattern<'id>],
+        front: &[ResolvedPattern],
+        back: &[ResolvedPattern],
         scrutinee: &Ident,
     ) {
         // For [first, second, .., second_last, last]:
@@ -369,7 +369,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Check if a pattern has any variable bindings that need to be extracted
-    pub(crate) fn pattern_has_bindings(pattern: &ResolvedPattern<'id>) -> bool {
+    pub(crate) fn pattern_has_bindings(pattern: &ResolvedPattern) -> bool {
         use crate::semantic::{EnumVariantPattern, ResolvedPattern};
         match pattern {
             ResolvedPattern::Identifier { .. } => true,
@@ -410,7 +410,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile a pattern with type annotation for closure parameters
     pub(crate) fn compile_pattern_with_type(
         &self,
-        pattern: &ResolvedPattern<'id>,
+        pattern: &ResolvedPattern,
         type_compiler: &crate::codegen::typescript::types::TypeCompiler,
     ) -> Pat {
         use crate::semantic::{ResolvedPattern, ResolvedType, SymbolInfo};
@@ -475,7 +475,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// cannot or should not be destructured (e.g., literals, ranges)
     pub(crate) fn pattern_to_destructuring_pat(
         &self,
-        pattern: &ResolvedPattern<'id>,
+        pattern: &ResolvedPattern,
     ) -> Option<Pat> {
         match pattern {
             // Patterns that can be destructured
@@ -495,7 +495,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Converts a ResolvedPattern to a TypeScript destructuring pattern (Pat)
-    pub(crate) fn compile_pattern(&self, pattern: &ResolvedPattern<'id>) -> Pat {
+    pub(crate) fn compile_pattern(&self, pattern: &ResolvedPattern) -> Pat {
         match pattern {
             ResolvedPattern::Identifier { name, .. } => {
                 let ts_name = if name.starts_with('_') {

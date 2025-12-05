@@ -1,7 +1,7 @@
 use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
 use std::collections::HashMap;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Pre-declares a union so it can be referenced before its full definition.
     pub(crate) fn pre_declare_union(&mut self, item: &syn::ItemUnion) {
         let name = item.ident.to_string();
@@ -23,7 +23,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///
     /// Rust unions are C-style unions where all fields share the same memory location.
     /// Only one field can be meaningfully accessed at a time.
-    pub(crate) fn analyze_item_union(&mut self, item: &syn::ItemUnion) -> ResolvedItem<'id> {
+    pub(crate) fn analyze_item_union(&mut self, item: &syn::ItemUnion) -> ResolvedItem {
         let name = item.ident.to_string();
 
         // Resolve ID from pre-pass, or create if nested

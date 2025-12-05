@@ -7,7 +7,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an array literal expression (e.g., `[1, 2, 3]` or `[0; 10]`).
     ///
     /// This function handles both forms of array literals:
@@ -23,17 +23,17 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_array_with_expected(
         &mut self,
         expr: &syn::ExprArray,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+        expected: Option<&ResolvedType>,
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // Extract expected element type from array/slice type if available
-        let expected_element_type: Option<&ResolvedType<'id>> = match expected {
+        let expected_element_type: Option<&ResolvedType> = match expected {
             Some(ResolvedType::Array { element_type, .. }) => Some(element_type.as_ref()),
             Some(ResolvedType::Slice(element_type)) => Some(element_type.as_ref()),
             _ => None,
         };
 
         // Analyze each element with the expected element type
-        let mut elements: Vec<ResolvedExpression<'id>> = expr
+        let mut elements: Vec<ResolvedExpression> = expr
             .elems
             .iter()
             .map(|elem_expr| self.analyze_expr_with_expected(elem_expr, expected_element_type))
@@ -41,7 +41,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
         // Unify the types of all elements to find the common type.
         // If we have an expected element type, prefer that for unification.
-        let element_types: Vec<ResolvedType<'id>> =
+        let element_types: Vec<ResolvedType> =
             elements.iter().map(|e| e.resolved_type.clone()).collect();
         let common_element_type = if let Some(expected_elem) = expected_element_type {
             // Use expected type as the unified type
@@ -71,7 +71,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///
     /// For numeric types, if any element is explicitly BigInt (e.g., from `1i64`),
     /// all Number types are coerced to BigInt.
-    fn unify_element_types(&self, types: &[ResolvedType<'id>]) -> ResolvedType<'id> {
+    fn unify_element_types(&self, types: &[ResolvedType]) -> ResolvedType {
         if types.is_empty() {
             return ResolvedType::Unknown;
         }
@@ -106,7 +106,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Try to unify two types into a common type.
     /// Returns None if the types are incompatible.
-    fn try_unify_types(a: &ResolvedType<'id>, b: &ResolvedType<'id>) -> Option<ResolvedType<'id>> {
+    fn try_unify_types(a: &ResolvedType, b: &ResolvedType) -> Option<ResolvedType> {
         // Equal types unify trivially
         if a == b {
             return Some(a.clone());

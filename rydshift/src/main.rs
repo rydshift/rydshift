@@ -316,10 +316,9 @@ fn main() {
 
         eprintln!("Discovered {} module(s)", parsed_modules.len());
 
-        generativity::make_guard!(guard);
         let registry = stdlib_registry.as_ref().map(|s| s.registry().clone());
 
-        let analyzed = semantic::analyze_project(&parsed_modules, guard, registry);
+        let analyzed = semantic::analyze_project(&parsed_modules, registry);
 
         // Load config for diagnostic and report settings
         let file_config = config::RydshiftConfig::discover(project_path);
@@ -451,9 +450,8 @@ fn main() {
         // Single-file mode (existing behavior)
         match syn::parse_file(&rust_code) {
             Ok(syntax_tree) => {
-                generativity::make_guard!(guard);
                 let registry = stdlib_registry.as_ref().map(|s| s.registry().clone());
-                match crate::semantic::analyze_file_with_registry(&syntax_tree, guard, registry) {
+                match crate::semantic::analyze_file_with_registry(&syntax_tree, registry) {
                     Ok(module) => Some(match output_format {
                         OutputFormat::TypeScript => {
                             let codegen = crate::codegen::TsCodegen::new(&module);

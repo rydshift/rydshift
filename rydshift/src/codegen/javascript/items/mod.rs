@@ -21,8 +21,8 @@ use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{Decl, Ident, ModuleItem, Stmt, VarDecl, VarDeclKind, VarDeclarator};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
-    pub(crate) fn generate_item(&self, item: &ResolvedItem<'id>) -> Option<Vec<ModuleItem>> {
+impl<'a> JsCodegen<'a> {
+    pub(crate) fn generate_item(&self, item: &ResolvedItem) -> Option<Vec<ModuleItem>> {
         match item {
             ResolvedItem::Function { id, body } => self.generate_function(*id, body),
             ResolvedItem::Struct { id } => self.generate_struct(*id),
@@ -47,7 +47,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn generate_destructuring_statements(
         &self,
         param_names: &[String],
-        param_patterns: &[Option<ResolvedPattern<'id>>],
+        param_patterns: &[Option<ResolvedPattern>],
     ) -> Vec<Stmt> {
         let mut stmts = Vec::new();
 

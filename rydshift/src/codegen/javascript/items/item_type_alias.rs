@@ -6,7 +6,7 @@ use crate::semantic::{SymbolId, SymbolInfo};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     /// Generate a JSDoc @typedef from a Rust type alias
     /// e.g., `type UserId = u128;` -> `/** @typedef {bigint} UserId */`
     pub(crate) fn generate_type_alias(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {

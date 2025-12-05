@@ -17,8 +17,8 @@ use swc_core::ecma::ast::{
     ModuleItem, Str,
 };
 
-pub struct TsCodegen<'a, 'id> {
-    pub module: &'a ir::Module<'id>,
+pub struct TsCodegen<'a> {
+    pub module: &'a ir::Module,
     /// Counter for generating unique wildcard names
     wildcard_counter: Cell<u32>,
     /// Counter for generating unique try variable names (for ? operator)
@@ -31,8 +31,8 @@ pub struct TsCodegen<'a, 'id> {
     comment_pos_counter: Cell<u32>,
 }
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
-    pub fn new(module: &'a ir::Module<'id>) -> Self {
+impl<'a> TsCodegen<'a> {
+    pub fn new(module: &'a ir::Module) -> Self {
         Self {
             module,
             wildcard_counter: Cell::new(0),

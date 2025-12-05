@@ -7,11 +7,11 @@ use swc_core::ecma::ast::{
     TsModuleName, TsNamespaceBody,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     pub(crate) fn generate_module(
         &self,
         id: SymbolId,
-        items: &[ResolvedItem<'id>],
+        items: &[ResolvedItem],
     ) -> Option<Vec<ModuleItem>> {
         let symbol = self.module.symbol_table.get(id)?;
 

@@ -4,7 +4,7 @@
 
 use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an await expression (`future.await`).
     ///
     /// The `.await` operator awaits a `Future` and yields its output value.
@@ -13,7 +13,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_await(
         &mut self,
         expr: &syn::ExprAwait,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // Validate that we're in an async context
         if !self.is_async_context() {
             // In a real compiler, this would emit a diagnostic error:
@@ -43,7 +43,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// - `Future<Output=T>` -> T
     /// - `impl Future<Output=T>` -> T
     /// - Unknown futures -> Unknown
-    fn unwrap_future_type(&self, ty: &ResolvedType<'id>) -> ResolvedType<'id> {
+    fn unwrap_future_type(&self, ty: &ResolvedType) -> ResolvedType {
         match ty {
             // Handle Generic types like Future<Output=T>
             ResolvedType::Generic(generic) => {

@@ -1,8 +1,8 @@
 use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
-    pub(crate) fn analyze_item_mod(&mut self, item: &syn::ItemMod) -> ResolvedItem<'id> {
+impl<'a> SemanticAnalyzer<'a> {
+    pub(crate) fn analyze_item_mod(&mut self, item: &syn::ItemMod) -> ResolvedItem {
         let name = item.ident.to_string();
 
         // Register module symbol with proper SymbolInfo::Module

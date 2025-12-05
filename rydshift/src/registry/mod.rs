@@ -5,6 +5,7 @@
 //! semantic analyzer when types are not found in the local symbol table.
 
 mod convert;
+mod db;
 mod parser;
 mod query;
 mod stdlib;
@@ -12,6 +13,7 @@ mod types;
 
 use std::collections::HashMap;
 
+pub use db::RydshiftDb;
 pub use stdlib::StdlibRegistry;
 pub use types::*;
 

@@ -8,7 +8,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a unary expression (`-x`, `!y`, `*z`).
     ///
     /// This function handles the following logic:
@@ -19,7 +19,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_unary(
         &mut self,
         expr: &syn::ExprUnary,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let operand = self.analyze_expr(&expr.expr);
 
         match expr.op {
@@ -111,7 +111,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     ///
     /// This is used to determine dereference semantics: Copy types can be
     /// bitwise copied, while non-Copy types require move semantics.
-    fn is_copy_type(&self, ty: &ResolvedType<'id>) -> bool {
+    fn is_copy_type(&self, ty: &ResolvedType) -> bool {
         match ty {
             // Primitives are always Copy
             ResolvedType::Primitive(_) => true,

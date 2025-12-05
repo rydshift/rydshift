@@ -4,14 +4,14 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyze a pattern with a known type hint.
     /// This is used for for-loop patterns where we know the iterator item type.
     pub(crate) fn analyze_pattern_with_type(
         &mut self,
         pat: &syn::Pat,
-        type_hint: &ResolvedType<'id>,
-    ) -> ResolvedPattern<'id> {
+        type_hint: &ResolvedType,
+    ) -> ResolvedPattern {
         match (pat, type_hint) {
             // Simple identifier pattern with known type
             (syn::Pat::Ident(pat_ident), _) if !matches!(type_hint, ResolvedType::Unknown) => {
@@ -67,7 +67,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
     }
 
-    pub(crate) fn analyze_pattern(&mut self, pat: &syn::Pat) -> ResolvedPattern<'id> {
+    pub(crate) fn analyze_pattern(&mut self, pat: &syn::Pat) -> ResolvedPattern {
         match pat {
             syn::Pat::Ident(pat_ident) => {
                 let name = pat_ident.ident.to_string();

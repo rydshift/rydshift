@@ -7,8 +7,8 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
-    pub(crate) fn resolve_type(&mut self, ty: &syn::Type) -> ResolvedType<'id> {
+impl<'a> SemanticAnalyzer<'a> {
+    pub(crate) fn resolve_type(&mut self, ty: &syn::Type) -> ResolvedType {
         match ty {
             syn::Type::Path(type_path) => self.resolve_type_path(type_path),
             syn::Type::Tuple(tuple) => {
@@ -56,7 +56,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
     }
 
-    fn resolve_type_path(&mut self, type_path: &syn::TypePath) -> ResolvedType<'id> {
+    fn resolve_type_path(&mut self, type_path: &syn::TypePath) -> ResolvedType {
         // Handle primitives and special types (only for simple identifiers without generics)
         if let Some(ident) = type_path.path.get_ident() {
             let name = ident.to_string();
@@ -82,7 +82,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                         return ResolvedType::Named(NamedType {
                                             name: name.clone(),
                                             id,
-                                            token: self.module().id,
+                                            module: self.module().id,
                                         });
                                     }
                                     _ => {}
@@ -92,7 +92,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         return ResolvedType::Named(NamedType {
                             name: self_type_name.clone(),
                             id: crate::semantic::SymbolId::stdlib_placeholder(),
-                            token: self.module().id,
+                            module: self.module().id,
                         });
                     }
                     return ResolvedType::Unknown;
@@ -226,7 +226,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         ResolvedType::Named(NamedType {
             name: name.clone(),
             id: SymbolId::stdlib_placeholder(),
-            token: self.module().id,
+            module: self.module().id,
         })
     }
 
@@ -234,7 +234,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn extract_generic_args(
         &mut self,
         arguments: &syn::PathArguments,
-    ) -> Vec<GenericParam<'id>> {
+    ) -> Vec<GenericParam> {
         match arguments {
             syn::PathArguments::AngleBracketed(args) => {
                 args.args
@@ -270,12 +270,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn make_generic_type(
         &mut self,
         name: &str,
-        params: Vec<GenericParam<'id>>,
-    ) -> ResolvedType<'id> {
+        params: Vec<GenericParam>,
+    ) -> ResolvedType {
         let base = NamedType {
             name: name.to_string(),
             id: SymbolId::stdlib_placeholder(),
-            token: self.module().id,
+            module: self.module().id,
         };
 
         ResolvedType::Generic(GenericType {
@@ -288,8 +288,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn resolve_from_registry(
         &mut self,
         path: &str,
-        generic_args: Vec<GenericParam<'id>>,
-    ) -> Option<ResolvedType<'id>> {
+        generic_args: Vec<GenericParam>,
+    ) -> Option<ResolvedType> {
         // Try direct type alias lookup first (more efficient)
         let type_alias_target = {
             let registry = self.project.registry.as_ref()?;
@@ -316,14 +316,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn convert_registry_item_to_type(
         &mut self,
         item: &RegistryItem,
-        generic_args: Vec<GenericParam<'id>>,
-    ) -> ResolvedType<'id> {
+        generic_args: Vec<GenericParam>,
+    ) -> ResolvedType {
         match item {
             RegistryItem::Struct(s) => {
                 let named = NamedType {
                     name: s.name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module().id,
+                    module: self.module().id,
                 };
 
                 if generic_args.is_empty() {
@@ -339,7 +339,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name: e.name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module().id,
+                    module: self.module().id,
                 };
 
                 if generic_args.is_empty() {
@@ -355,7 +355,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name: t.name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module().id,
+                    module: self.module().id,
                 };
 
                 if generic_args.is_empty() {
@@ -379,7 +379,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn convert_type_ref_to_resolved(
         &mut self,
         type_ref: &RegistryTypeRef,
-    ) -> ResolvedType<'id> {
+    ) -> ResolvedType {
         match type_ref {
             RegistryTypeRef::Primitive(p) => {
                 ResolvedType::Primitive(match p {
@@ -409,13 +409,13 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 let named = NamedType {
                     name,
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module().id,
+                    module: self.module().id,
                 };
 
                 if args.is_empty() {
                     ResolvedType::Named(named)
                 } else {
-                    let converted_args: Vec<GenericParam<'id>> = args
+                    let converted_args: Vec<GenericParam> = args
                         .iter()
                         .map(|a| GenericParam::Type(self.convert_type_ref_to_resolved(a)))
                         .collect();
@@ -430,7 +430,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 ResolvedType::Named(NamedType {
                     name: name.clone(),
                     id: SymbolId::stdlib_placeholder(),
-                    token: self.module().id,
+                    module: self.module().id,
                 })
             }
             RegistryTypeRef::Tuple(types) => {
@@ -468,7 +468,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         type_path: &str,
         trait_path: &str,
         assoc_name: &str,
-    ) -> Option<ResolvedType<'id>> {
+    ) -> Option<ResolvedType> {
         // Clone the type_ref to avoid borrow issues
         let type_ref = self
             .project
@@ -487,9 +487,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// - Type → returns the type directly
     pub(crate) fn resolved_name_to_type(
         &self,
-        name: crate::semantic::ResolvedName<'id>,
-        generic_args: Vec<GenericParam<'id>>,
-    ) -> ResolvedType<'id> {
+        name: crate::semantic::ResolvedName,
+        generic_args: Vec<GenericParam>,
+    ) -> ResolvedType {
         use crate::semantic::ResolvedName;
 
         match name {
@@ -502,7 +502,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             let named_type = NamedType {
                                 name: struct_name.clone(),
                                 id: sym,
-                                token: self.module().id,
+                                module: self.module().id,
                             };
 
                             if generic_args.is_empty() {
@@ -519,7 +519,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             ResolvedType::Named(NamedType {
                                 name: param_name.clone(),
                                 id: sym,
-                                token: self.module().id,
+                                module: self.module().id,
                             })
                         }
                         _ => ResolvedType::Unknown,

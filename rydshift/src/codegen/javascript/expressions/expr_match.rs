@@ -24,11 +24,11 @@ enum MatchKind {
     Other,
 }
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn compile_match_expr(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        arms: &[ResolvedMatchArm<'id>],
+        scrutinee: &ResolvedExpression,
+        arms: &[ResolvedMatchArm],
     ) -> Expr {
         // Determine match type and compile appropriately
         let match_kind = self.determine_match_kind(arms);
@@ -44,7 +44,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     }
 
     /// Determine what kind of match this is for optimal code generation
-    fn determine_match_kind(&self, arms: &[ResolvedMatchArm<'id>]) -> MatchKind {
+    fn determine_match_kind(&self, arms: &[ResolvedMatchArm]) -> MatchKind {
         // Check first arm to determine pattern type
         if let Some(first_arm) = arms.first() {
             match &first_arm.pattern {
@@ -69,7 +69,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     }
 
     /// Check if all arms match simple (unit) enum variants
-    fn is_simple_enum_match(&self, arms: &[ResolvedMatchArm<'id>]) -> bool {
+    fn is_simple_enum_match(&self, arms: &[ResolvedMatchArm]) -> bool {
         arms.iter().all(|arm| {
             matches!(
                 &arm.pattern,
@@ -86,8 +86,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// switch (value) { case "Variant1": ...; case "Variant2": ...; }
     fn compile_match_as_switch_simple(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        arms: &[ResolvedMatchArm<'id>],
+        scrutinee: &ResolvedExpression,
+        arms: &[ResolvedMatchArm],
     ) -> Expr {
         let scrutinee_expr = self.compile_expr(scrutinee);
         let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
@@ -130,15 +130,15 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// switch (value.tag) { case "Variant1": { const {...} = value; ...; } }
     fn compile_match_as_switch_tag(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        arms: &[ResolvedMatchArm<'id>],
+        scrutinee: &ResolvedExpression,
+        arms: &[ResolvedMatchArm],
     ) -> Expr {
         let scrutinee_expr = self.compile_expr(scrutinee);
         let temp_var = Ident::new("__match".into(), DUMMY_SP, SyntaxContext::empty());
 
         // Group arms by variant name
-        let mut variant_arms: HashMap<String, Vec<&ResolvedMatchArm<'id>>> = HashMap::new();
-        let mut wildcard_arm: Option<&ResolvedMatchArm<'id>> = None;
+        let mut variant_arms: HashMap<String, Vec<&ResolvedMatchArm>> = HashMap::new();
+        let mut wildcard_arm: Option<&ResolvedMatchArm> = None;
 
         for arm in arms {
             match &arm.pattern {
@@ -207,14 +207,14 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// switch (value.ok) { case true: ...; case false: ...; }
     fn compile_match_as_switch_result(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        arms: &[ResolvedMatchArm<'id>],
+        scrutinee: &ResolvedExpression,
+        arms: &[ResolvedMatchArm],
     ) -> Expr {
         let scrutinee_expr = self.compile_expr(scrutinee);
         let temp_var = Ident::new("__match".into(), DUMMY_SP, SyntaxContext::empty());
 
-        let mut ok_arms: Vec<&ResolvedMatchArm<'id>> = vec![];
-        let mut err_arms: Vec<&ResolvedMatchArm<'id>> = vec![];
+        let mut ok_arms: Vec<&ResolvedMatchArm> = vec![];
+        let mut err_arms: Vec<&ResolvedMatchArm> = vec![];
 
         for arm in arms {
             if let ResolvedPattern::EnumVariant { variant_name, .. } = &arm.pattern {
@@ -265,8 +265,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Compile match for Option as if-else (Some/None with null checks)
     fn compile_match_as_switch_option(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        arms: &[ResolvedMatchArm<'id>],
+        scrutinee: &ResolvedExpression,
+        arms: &[ResolvedMatchArm],
     ) -> Expr {
         // Option is represented as T | null, so we use if-else with null checks
         self.compile_match_as_if_chain(scrutinee, arms)
@@ -275,8 +275,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Compile match as switch for literal values
     fn compile_match_as_switch_literal(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        arms: &[ResolvedMatchArm<'id>],
+        scrutinee: &ResolvedExpression,
+        arms: &[ResolvedMatchArm],
     ) -> Expr {
         let scrutinee_expr = self.compile_expr(scrutinee);
         let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
@@ -311,8 +311,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Fallback: compile match as if-else chain for complex patterns
     fn compile_match_as_if_chain(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        arms: &[ResolvedMatchArm<'id>],
+        scrutinee: &ResolvedExpression,
+        arms: &[ResolvedMatchArm],
     ) -> Expr {
         let scrutinee_expr = self.compile_expr(scrutinee);
         let temp_var = Ident::new("__match".into(), DUMMY_SP, SyntaxContext::empty());
@@ -459,7 +459,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Compile the body of a switch case for a variant with potentially multiple arms
     fn compile_variant_case_body(
         &self,
-        arms: &[&ResolvedMatchArm<'id>],
+        arms: &[&ResolvedMatchArm],
         temp_var: &Ident,
     ) -> Vec<Stmt> {
         let mut stmts: Vec<Stmt> = vec![];

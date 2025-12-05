@@ -6,9 +6,9 @@ use swc_core::ecma::ast::{
 
 use super::TsCodegen;
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Compile a block into an SWC BlockStmt
-    pub(crate) fn compile_block(&self, block: &ResolvedBlock<'id>) -> BlockStmt {
+    pub(crate) fn compile_block(&self, block: &ResolvedBlock) -> BlockStmt {
         BlockStmt {
             span: DUMMY_SP,
             stmts: self.compile_block_stmts(block),
@@ -16,7 +16,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         }
     }
 
-    pub(crate) fn compile_block_value(&self, block: &ResolvedBlock<'id>) -> Expr {
+    pub(crate) fn compile_block_value(&self, block: &ResolvedBlock) -> Expr {
         // If the block has statements, wrap in an IIFE to execute them
         if !block.statements.is_empty() {
             // Build IIFE: (() => { statements...; return tail; })()

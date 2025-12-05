@@ -7,7 +7,7 @@
 use crate::registry::MethodSig;
 use crate::semantic::{NamedType, ResolvedType, SemanticAnalyzer, SymbolInfo};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Resolves a method name on a given receiver type to its signature.
     ///
     /// This function implements Rust's method resolution order:
@@ -24,9 +24,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Returns an empty signature if the method cannot be found.
     pub(super) fn resolve_method_call(
         &mut self,
-        receiver_type: &ResolvedType<'id>,
+        receiver_type: &ResolvedType,
         method_name: &str,
-    ) -> (Vec<ResolvedType<'id>>, ResolvedType<'id>) {
+    ) -> (Vec<ResolvedType>, ResolvedType) {
         let mut current_type = receiver_type.clone();
         let mut depth = 0;
         const MAX_DEREF_DEPTH: usize = 16; // Prevent infinite loops
@@ -71,9 +71,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This function looks for `impl Type { ... }` blocks that were previously analyzed.
     fn find_inherent_method(
         &self,
-        ty: &ResolvedType<'id>,
+        ty: &ResolvedType,
         method_name: &str,
-    ) -> Option<(Vec<ResolvedType<'id>>, ResolvedType<'id>)> {
+    ) -> Option<(Vec<ResolvedType>, ResolvedType)> {
         let type_symbol_id = match ty {
             ResolvedType::Named(NamedType { id, .. }) => *id,
             // A full implementation would handle generics, primitives, etc.
@@ -111,9 +111,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This function queries the symbol table for `impl Trait for Type` blocks.
     fn find_trait_method(
         &self,
-        ty: &ResolvedType<'id>,
+        ty: &ResolvedType,
         method_name: &str,
-    ) -> Option<(Vec<ResolvedType<'id>>, ResolvedType<'id>)> {
+    ) -> Option<(Vec<ResolvedType>, ResolvedType)> {
         let type_symbol_id = match ty {
             ResolvedType::Named(NamedType { id, .. }) => *id,
             _ => return None,
@@ -160,10 +160,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// * `method_name` - The method name to find
     fn find_registry_method(
         &mut self,
-        current_type: &ResolvedType<'id>,
-        original_receiver: &ResolvedType<'id>,
+        current_type: &ResolvedType,
+        original_receiver: &ResolvedType,
         method_name: &str,
-    ) -> Option<(Vec<ResolvedType<'id>>, ResolvedType<'id>)> {
+    ) -> Option<(Vec<ResolvedType>, ResolvedType)> {
         // Get the type path for registry lookup
         let type_path = Self::resolved_type_to_registry_path(current_type)?;
 
@@ -201,14 +201,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn convert_method_sig_to_types(
         &mut self,
         method_sig: MethodSig,
-        original_receiver: &ResolvedType<'id>,
-    ) -> Option<(Vec<ResolvedType<'id>>, ResolvedType<'id>)> {
+        original_receiver: &ResolvedType,
+    ) -> Option<(Vec<ResolvedType>, ResolvedType)> {
         // Build generic bindings from the original receiver type
         // (e.g., for Option<String>, bindings = {"T" => String})
         let bindings = self.build_generic_bindings(original_receiver);
 
         // Convert parameter types with generic substitution
-        let param_types: Vec<ResolvedType<'id>> = method_sig
+        let param_types: Vec<ResolvedType> = method_sig
             .inputs
             .iter()
             .filter(|(name, _)| name != "self") // Skip self parameter

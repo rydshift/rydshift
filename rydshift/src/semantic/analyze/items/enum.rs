@@ -2,7 +2,7 @@ use crate::semantic::{EnumVariant, ResolvedItem, SemanticAnalyzer, SymbolInfo};
 use std::collections::HashMap;
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub(crate) fn pre_declare_enum(&mut self, item: &syn::ItemEnum) {
         let name = item.ident.to_string();
 
@@ -19,7 +19,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let _ = self.define_in_scope(name, id);
     }
 
-    pub(crate) fn analyze_item_enum(&mut self, item: &syn::ItemEnum) -> ResolvedItem<'id> {
+    pub(crate) fn analyze_item_enum(&mut self, item: &syn::ItemEnum) -> ResolvedItem {
         let name = item.ident.to_string();
 
         let id = if let Some(id) = self.resolve_in_scope(&name) {

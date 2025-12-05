@@ -3,11 +3,11 @@ use crate::semantic::{
     SemanticAnalyzer, SymbolInfo,
 };
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub(super) fn analyze_expr_path(
         &mut self,
         expr: &syn::ExprPath,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         use crate::semantic::{GenericParam, GenericType, NamedType, SymbolId};
 
         // Get the path segments
@@ -23,7 +23,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     base: Box::new(NamedType {
                         name: "Option".to_string(),
                         id: SymbolId::stdlib_placeholder(),
-                        token: self.module().id,
+                        module: self.module().id,
                     }),
                     params: vec![GenericParam::Type(ResolvedType::Unknown)],
                 });
@@ -78,7 +78,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     let ty = ResolvedType::Named(crate::semantic::NamedType {
                         name: enum_name.clone(),
                         id: type_id,
-                        token: self.module().id,
+                        module: self.module().id,
                     });
 
                     let variant_kind = match variant {

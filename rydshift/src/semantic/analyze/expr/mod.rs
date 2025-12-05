@@ -37,9 +37,9 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Backward-compatible entry point - delegates with None expected type.
-    pub(super) fn analyze_expr(&mut self, expr: &syn::Expr) -> ResolvedExpression<'id> {
+    pub(super) fn analyze_expr(&mut self, expr: &syn::Expr) -> ResolvedExpression {
         self.analyze_expr_with_expected(expr, None)
     }
 
@@ -52,8 +52,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn analyze_expr_with_expected(
         &mut self,
         expr: &syn::Expr,
-        expected: Option<&ResolvedType<'id>>,
-    ) -> ResolvedExpression<'id> {
+        expected: Option<&ResolvedType>,
+    ) -> ResolvedExpression {
         let (kind, resolved_type) = match expr {
             // Expressions that benefit from expected type hints
             syn::Expr::MethodCall(e) => self.analyze_expr_method_call_with_expected(e, expected),

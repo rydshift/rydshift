@@ -10,7 +10,7 @@ use swc_core::ecma::ast::{
     MemberExpr, MemberProp, ParenExpr, Str,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Get the precedence of a binary operator (higher = binds tighter)
     fn op_precedence(op: &ResolvedBinaryOp) -> u8 {
         match op {
@@ -50,7 +50,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Extract the operator from a resolved expression if it's a binary op
-    fn get_binary_op<'b>(expr: &'b ResolvedExpression<'id>) -> Option<&'b ResolvedBinaryOp> {
+    fn get_binary_op<'b>(expr: &'b ResolvedExpression) -> Option<&'b ResolvedBinaryOp> {
         match &expr.kind {
             ResolvedExpressionKind::BinaryOp { op, .. } => Some(op),
             _ => None,
@@ -60,8 +60,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     pub(crate) fn compile_binary_op(
         &self,
         op: &ResolvedBinaryOp,
-        left: &ResolvedExpression<'id>,
-        right: &ResolvedExpression<'id>,
+        left: &ResolvedExpression,
+        right: &ResolvedExpression,
     ) -> Expr {
         let is_left_bigint = matches!(
             left.resolved_type,
@@ -73,7 +73,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         );
 
         // Helper to check if a type is a known concrete primitive (number, bigint, string, bool)
-        let is_concrete_primitive = |ty: &ResolvedType<'id>| -> bool {
+        let is_concrete_primitive = |ty: &ResolvedType| -> bool {
             matches!(
                 ty,
                 ResolvedType::Primitive(PrimitiveType::Number)
@@ -85,7 +85,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
 
         // Helper to get generic parameter name if it has Add bounds
         // Returns Some(name) if the type is a generic param with Add bound
-        let get_add_bounded_generic_name = |ty: &ResolvedType<'id>| -> Option<String> {
+        let get_add_bounded_generic_name = |ty: &ResolvedType| -> Option<String> {
             if is_concrete_primitive(ty) {
                 return None;
             }
@@ -115,7 +115,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         // Helper to check if a type is a generic parameter that needs runtime type checking
         // We only want runtime checks for actual generic parameters like T in `fn add<T: Add>(a: T, b: T)`
         // NOT for Unknown types (which just mean the semantic analyzer couldn't resolve the type)
-        let is_generic_param = |ty: &ResolvedType<'id>| -> bool {
+        let is_generic_param = |ty: &ResolvedType| -> bool {
             // If it's a concrete primitive, definitely not generic
             if is_concrete_primitive(ty) {
                 return false;
@@ -262,8 +262,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     fn compile_generic_binary_op(
         &self,
         op: &ResolvedBinaryOp,
-        left: &ResolvedExpression<'id>,
-        right: &ResolvedExpression<'id>,
+        left: &ResolvedExpression,
+        right: &ResolvedExpression,
     ) -> Expr {
         let left_expr = self.compile_expr(left);
         let right_expr = self.compile_expr(right);

@@ -20,8 +20,8 @@ use swc_core::ecma::ast::{
     Pat, Stmt, Str, VarDecl, VarDeclKind, VarDeclarator,
 };
 
-pub struct JsCodegen<'a, 'id> {
-    pub module: &'a ir::Module<'id>,
+pub struct JsCodegen<'a> {
+    pub module: &'a ir::Module,
     /// Counter for generating unique wildcard names
     wildcard_counter: Cell<u32>,
     /// Counter for generating unique try variable names (for ? operator)
@@ -36,8 +36,8 @@ pub struct JsCodegen<'a, 'id> {
     declared_namespaces: RefCell<HashSet<String>>,
 }
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
-    pub fn new(module: &'a ir::Module<'id>) -> Self {
+impl<'a> JsCodegen<'a> {
+    pub fn new(module: &'a ir::Module) -> Self {
         Self {
             module,
             wildcard_counter: Cell::new(0),

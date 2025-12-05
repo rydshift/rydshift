@@ -8,11 +8,11 @@ use swc_core::ecma::ast::{
     MemberExpr, MemberProp, Number, Str, TsTypeParamInstantiation,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Extract type arguments from a resolved type for use in generic constructors
     fn extract_type_args(
         &self,
-        resolved_type: &ResolvedType<'id>,
+        resolved_type: &ResolvedType,
     ) -> Option<Box<TsTypeParamInstantiation>> {
         if let ResolvedType::Generic(GenericType { params, .. }) = resolved_type {
             let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
@@ -42,8 +42,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
         &self,
         type_name: &str,
         method_name: &str,
-        args: &[ResolvedExpression<'id>],
-        resolved_type: &ResolvedType<'id>,
+        args: &[ResolvedExpression],
+        resolved_type: &ResolvedType,
     ) -> Expr {
         match (type_name, method_name) {
             // Vec::new() -> Vec.new<T>()

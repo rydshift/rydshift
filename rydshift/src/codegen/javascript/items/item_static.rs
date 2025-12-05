@@ -7,7 +7,7 @@ use swc_core::ecma::ast::{
     Decl, Ident, ModuleDecl, ModuleItem, VarDecl, VarDeclKind, VarDeclarator,
 };
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_static(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
         let symbol = self.module.symbol_table.get(id)?;
 

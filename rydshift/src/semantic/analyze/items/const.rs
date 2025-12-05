@@ -1,8 +1,8 @@
 use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
-    pub(crate) fn analyze_item_const(&mut self, item: &syn::ItemConst) -> ResolvedItem<'id> {
+impl<'a> SemanticAnalyzer<'a> {
+    pub(crate) fn analyze_item_const(&mut self, item: &syn::ItemConst) -> ResolvedItem {
         let name = item.ident.to_string();
 
         // Resolve the type

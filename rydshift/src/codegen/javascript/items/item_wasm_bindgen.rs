@@ -9,7 +9,7 @@ use swc_core::ecma::ast::{
     Str,
 };
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     /// Generate JavaScript imports for a wasm-bindgen module.
     ///
     /// Creates import statements from the WASM glue code:

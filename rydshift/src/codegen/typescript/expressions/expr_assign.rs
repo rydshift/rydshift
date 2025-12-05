@@ -6,12 +6,12 @@ use swc_core::ecma::ast::{
     IdentName, MemberExpr, MemberProp, ParenExpr,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     pub(crate) fn compile_assign(
         &self,
-        target: &ResolvedExpression<'id>,
+        target: &ResolvedExpression,
         op: &ResolvedAssignOp,
-        value: &ResolvedExpression<'id>,
+        value: &ResolvedExpression,
     ) -> Expr {
         // Check for entry API pattern: *map.entry(key).or_insert(default) op= value
         if let Some(entry_expr) = self.try_compile_entry_api_assign(target, op, value) {
@@ -97,9 +97,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Transforms to: map.set(key, (map.get(key) ?? default) op value)
     fn try_compile_entry_api_assign(
         &self,
-        target: &ResolvedExpression<'id>,
+        target: &ResolvedExpression,
         op: &ResolvedAssignOp,
-        value: &ResolvedExpression<'id>,
+        value: &ResolvedExpression,
     ) -> Option<Expr> {
         // Pattern: Dereference(MethodCall { receiver: MethodCall { ... entry }, method_name: "or_insert" })
         let ResolvedExpressionKind::Dereference { inner: deref_inner, .. } = &target.kind else {

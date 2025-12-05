@@ -4,8 +4,8 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
-    pub(crate) fn analyze_block(&mut self, block: &syn::Block) -> ResolvedBlock<'id> {
+impl<'a> SemanticAnalyzer<'a> {
+    pub(crate) fn analyze_block(&mut self, block: &syn::Block) -> ResolvedBlock {
         let mut statements = Vec::new();
         let mut tail_expression = None;
 
@@ -108,7 +108,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Analyze a local (let) statement
-    fn analyze_local(&mut self, local: &syn::Local) -> ResolvedStatement<'id> {
+    fn analyze_local(&mut self, local: &syn::Local) -> ResolvedStatement {
         // IMPORTANT: For correct shadowing semantics, we must analyze the initializer FIRST,
         // before creating the new variable in scope. In Rust, `let x = x + 1;` means:
         // 1. Evaluate `x + 1` using the OLD `x`
@@ -151,8 +151,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This handles tuple destructuring by matching element types to pattern elements.
     fn propagate_type_to_pattern(
         &mut self,
-        pattern: &ResolvedPattern<'id>,
-        resolved_type: &ResolvedType<'id>,
+        pattern: &ResolvedPattern,
+        resolved_type: &ResolvedType,
     ) {
         match (pattern, resolved_type) {
             // Simple identifier - update the variable's type
@@ -199,7 +199,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// Extract type annotation from a pattern WITHOUT creating any variables.
     /// Used to get type hints before analyzing the initializer expression.
-    fn extract_type_annotation_from_pat(&mut self, pat: &syn::Pat) -> Option<ResolvedType<'id>> {
+    fn extract_type_annotation_from_pat(&mut self, pat: &syn::Pat) -> Option<ResolvedType> {
         match pat {
             // Typed pattern like `x: i32` - extract the type
             syn::Pat::Type(pat_type) => Some(self.resolve_type(&pat_type.ty)),
@@ -214,7 +214,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         &mut self,
         tokens_str: &str,
         macro_name: &str,
-    ) -> (Option<String>, Vec<ResolvedExpression<'id>>) {
+    ) -> (Option<String>, Vec<ResolvedExpression>) {
         let tokens_str = tokens_str.trim();
 
         // For format-like macros, the first argument is a format string

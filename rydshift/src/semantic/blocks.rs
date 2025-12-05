@@ -52,115 +52,115 @@ pub enum ResolvedUnaryOp {
 
 /// Represents a block of code, like `{ ... }`.
 #[derive(Debug, Clone, PartialEq)]
-pub struct ResolvedBlock<'id> {
+pub struct ResolvedBlock {
     /// The list of statements within the block.
-    pub statements: Vec<ResolvedStatement<'id>>,
+    pub statements: Vec<ResolvedStatement>,
     /// The optional final expression that the block evaluates to.
     /// If `None`, the block's value is the unit type `()`.
-    pub tail_expression: Option<Box<ResolvedExpression<'id>>>,
+    pub tail_expression: Option<Box<ResolvedExpression>>,
 }
 
 /// Represents a fully resolved expression.
 /// All identifiers have been resolved to `SymbolId`s, and the expression
 /// has an associated `ResolvedType`.
 #[derive(Debug, Clone, PartialEq)]
-pub struct ResolvedExpression<'id> {
+pub struct ResolvedExpression {
     /// The kind of expression.
-    pub kind: ResolvedExpressionKind<'id>,
+    pub kind: ResolvedExpressionKind,
     /// The resolved type of the value this expression produces.
-    pub resolved_type: ResolvedType<'id>,
+    pub resolved_type: ResolvedType,
 }
 
 /// The different kinds of expressions that can exist.
 #[derive(Debug, Clone, PartialEq)]
-pub enum ResolvedExpressionKind<'id> {
+pub enum ResolvedExpressionKind {
     Literal(ResolvedLiteral),
     Variable(SymbolId),
     FunctionCall {
         function_id: SymbolId,
-        args: Vec<ResolvedExpression<'id>>,
-        type_args: Vec<ResolvedType<'id>>,
+        args: Vec<ResolvedExpression>,
+        type_args: Vec<ResolvedType>,
     },
     MethodCall {
-        receiver: Box<ResolvedExpression<'id>>,
+        receiver: Box<ResolvedExpression>,
         method_name: String,
-        args: Vec<ResolvedExpression<'id>>,
-        type_args: Vec<ResolvedType<'id>>,
+        args: Vec<ResolvedExpression>,
+        type_args: Vec<ResolvedType>,
     },
     BinaryOp {
         op: ResolvedBinaryOp,
-        left: Box<ResolvedExpression<'id>>,
-        right: Box<ResolvedExpression<'id>>,
+        left: Box<ResolvedExpression>,
+        right: Box<ResolvedExpression>,
     },
     UnaryOp {
         op: ResolvedUnaryOp,
-        operand: Box<ResolvedExpression<'id>>,
+        operand: Box<ResolvedExpression>,
     },
     StructLiteral {
         struct_id: SymbolId,
-        fields: Vec<(String, ResolvedExpression<'id>)>,
-        base: Option<Box<ResolvedExpression<'id>>>, // For `..base` syntax
+        fields: Vec<(String, ResolvedExpression)>,
+        base: Option<Box<ResolvedExpression>>, // For `..base` syntax
     },
-    TupleLiteral(Vec<ResolvedExpression<'id>>),
-    ArrayLiteral(Vec<ResolvedExpression<'id>>),
+    TupleLiteral(Vec<ResolvedExpression>),
+    ArrayLiteral(Vec<ResolvedExpression>),
     FieldAccess {
-        base: Box<ResolvedExpression<'id>>,
+        base: Box<ResolvedExpression>,
         field: String,
     },
     IndexAccess {
-        base: Box<ResolvedExpression<'id>>,
-        index: Box<ResolvedExpression<'id>>,
+        base: Box<ResolvedExpression>,
+        index: Box<ResolvedExpression>,
     },
     If {
-        condition: Box<ResolvedExpression<'id>>,
-        then_block: ResolvedBlock<'id>,
-        else_block: Option<ResolvedBlock<'id>>,
+        condition: Box<ResolvedExpression>,
+        then_block: ResolvedBlock,
+        else_block: Option<ResolvedBlock>,
     },
     Match {
-        expression: Box<ResolvedExpression<'id>>,
-        arms: Vec<ResolvedMatchArm<'id>>,
+        expression: Box<ResolvedExpression>,
+        arms: Vec<ResolvedMatchArm>,
     },
     Loop {
-        block: ResolvedBlock<'id>,
+        block: ResolvedBlock,
         label: Option<String>,
     },
     While {
-        condition: Box<ResolvedExpression<'id>>,
-        block: ResolvedBlock<'id>,
+        condition: Box<ResolvedExpression>,
+        block: ResolvedBlock,
         label: Option<String>,
     },
     For {
-        pattern: ResolvedPattern<'id>,
-        iterator: Box<ResolvedExpression<'id>>,
-        block: ResolvedBlock<'id>,
+        pattern: ResolvedPattern,
+        iterator: Box<ResolvedExpression>,
+        block: ResolvedBlock,
         label: Option<String>,
     },
     Closure {
-        params: Vec<ResolvedPattern<'id>>,
-        body: Box<ResolvedExpression<'id>>,
-        return_type: ResolvedType<'id>,
+        params: Vec<ResolvedPattern>,
+        body: Box<ResolvedExpression>,
+        return_type: ResolvedType,
     },
-    Block(ResolvedBlock<'id>),
+    Block(ResolvedBlock),
     Reference {
-        expression: Box<ResolvedExpression<'id>>,
+        expression: Box<ResolvedExpression>,
         is_mutable: bool,
     },
     Dereference {
-        inner: Box<ResolvedExpression<'id>>,
+        inner: Box<ResolvedExpression>,
         semantics: crate::semantic::DereferenceSemantics,
     },
     Cast {
-        expression: Box<ResolvedExpression<'id>>,
-        target_type: ResolvedType<'id>,
+        expression: Box<ResolvedExpression>,
+        target_type: ResolvedType,
     },
-    Return(Option<Box<ResolvedExpression<'id>>>),
-    Break(Option<Box<ResolvedExpression<'id>>>),
+    Return(Option<Box<ResolvedExpression>>),
+    Break(Option<Box<ResolvedExpression>>),
     Continue,
     /// Assignment expression (e.g., `x = 5`, `x += 1`)
     Assign {
-        target: Box<ResolvedExpression<'id>>,
+        target: Box<ResolvedExpression>,
         op: ResolvedAssignOp,
-        value: Box<ResolvedExpression<'id>>,
+        value: Box<ResolvedExpression>,
     },
     /// Macro call (e.g., `format!()`, `vec![]`, `println!()`)
     MacroCall {
@@ -168,7 +168,7 @@ pub enum ResolvedExpressionKind<'id> {
         /// For format-like macros: the format string
         format_string: Option<String>,
         /// The arguments to the macro
-        args: Vec<ResolvedExpression<'id>>,
+        args: Vec<ResolvedExpression>,
     },
     /// Tuple struct construction (e.g., `Cents(100)`, `Point(1.0, 2.0)`)
     TupleStructLiteral {
@@ -176,7 +176,7 @@ pub enum ResolvedExpressionKind<'id> {
         /// The name of the struct (for codegen)
         struct_name: String,
         /// The tuple fields in order
-        fields: Vec<ResolvedExpression<'id>>,
+        fields: Vec<ResolvedExpression>,
     },
     /// Enum variant construction (e.g., `Message::Move { x, y }`, `Option::Some(value)`)
     EnumVariantLiteral {
@@ -186,7 +186,7 @@ pub enum ResolvedExpressionKind<'id> {
         /// The name of the variant (e.g., "Move", "Some")
         variant_name: String,
         /// The variant kind with fields
-        variant_kind: EnumVariantKind<'id>,
+        variant_kind: EnumVariantKind,
     },
     /// Standard library type constructor (e.g., `Vec::new()`, `String::from()`)
     StdTypeConstructor {
@@ -195,7 +195,7 @@ pub enum ResolvedExpressionKind<'id> {
         /// The constructor method (e.g., "new", "from", "with_capacity")
         method_name: String,
         /// Arguments to the constructor
-        args: Vec<ResolvedExpression<'id>>,
+        args: Vec<ResolvedExpression>,
     },
     /// Prelude enum variant construction (e.g., `Some(value)`, `None`, `Ok(value)`, `Err(error)`)
     /// These are special because they're not explicitly imported but always available
@@ -205,26 +205,26 @@ pub enum ResolvedExpressionKind<'id> {
         /// The variant name (e.g., "Some", "None", "Ok", "Err")
         variant_name: String,
         /// Arguments for tuple variants (empty for unit variants like None)
-        args: Vec<ResolvedExpression<'id>>,
+        args: Vec<ResolvedExpression>,
     },
     /// Try expression `?` operator
-    Try(Box<ResolvedExpression<'id>>),
+    Try(Box<ResolvedExpression>),
     /// Global JavaScript constant (e.g., `Math.PI`, `Math.E`)
     JsGlobalConstant(JsGlobalConstant),
     /// Range expression (e.g., `0..10`, `0..=9`)
     Range {
-        start: Option<Box<ResolvedExpression<'id>>>,
-        end: Option<Box<ResolvedExpression<'id>>>,
+        start: Option<Box<ResolvedExpression>>,
+        end: Option<Box<ResolvedExpression>>,
         inclusive: bool,
     },
     /// Await expression (e.g., `future.await`)
-    Await(Box<ResolvedExpression<'id>>),
+    Await(Box<ResolvedExpression>),
     /// Standalone function call from stdlib/external crate (e.g., `std::mem::drop()`, `std::cmp::max()`)
     StdFunctionCall {
         /// Full path to the function (e.g., "std::mem::drop")
         path: String,
         /// Arguments to the function
-        args: Vec<ResolvedExpression<'id>>,
+        args: Vec<ResolvedExpression>,
     },
     /// Standard library constant (e.g., `std::f64::consts::PI`, `i32::MAX`)
     StdConstant {
@@ -246,13 +246,13 @@ pub enum JsGlobalConstant {
 
 /// Represents the kind of enum variant for EnumVariantLiteral
 #[derive(Debug, Clone, PartialEq)]
-pub enum EnumVariantKind<'id> {
+pub enum EnumVariantKind {
     /// Unit variant (e.g., `None`, `Quit`)
     Unit,
     /// Tuple variant (e.g., `Some(value)`, `Move(x, y)`)
-    Tuple(Vec<ResolvedExpression<'id>>),
+    Tuple(Vec<ResolvedExpression>),
     /// Struct variant (e.g., `Move { x, y }`)
-    Struct(Vec<(String, ResolvedExpression<'id>)>),
+    Struct(Vec<(String, ResolvedExpression)>),
 }
 
 /// Assignment operators for compound assignment expressions

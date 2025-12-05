@@ -1,10 +1,10 @@
 use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub(super) fn analyze_expr_match(
         &mut self,
         expr: &syn::ExprMatch,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let scrutinee = self.analyze_expr(&expr.expr);
 
         let mut arms = Vec::new();

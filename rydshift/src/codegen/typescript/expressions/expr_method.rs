@@ -21,7 +21,7 @@ fn as_const(expr: Expr) -> Expr {
     })
 }
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate a namespace-style method call: TypeName.methodName(receiver, ...args)
     fn namespace_method_call(
         &self,
@@ -59,9 +59,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
     pub(crate) fn compile_method_call(
         &self,
-        receiver: &ResolvedExpression<'id>,
+        receiver: &ResolvedExpression,
         method_name: &str,
-        args: &[ResolvedExpression<'id>],
+        args: &[ResolvedExpression],
     ) -> Expr {
         let receiver_expr = self.compile_expr(receiver);
         let compiled_args: Vec<ExprOrSpread> = args
@@ -266,7 +266,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     fn compile_custom_method(
         &self,
         method: CustomMethod,
-        receiver: &ResolvedExpression<'id>,
+        receiver: &ResolvedExpression,
         receiver_expr: Expr,
         compiled_args: Vec<ExprOrSpread>,
     ) -> Expr {
@@ -274,7 +274,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
             CustomMethod::Enumerate => {
                 // Determine element type T from receiver
                 // For Maps (HashMap, BTreeMap), element type is [K, V] tuple
-                let map_tuple_type: Option<ResolvedType<'id>> = match &receiver.resolved_type {
+                let map_tuple_type: Option<ResolvedType> = match &receiver.resolved_type {
                     ResolvedType::Generic(generic)
                         if matches!(generic.base.name.as_str(), "HashMap" | "BTreeMap" | "Map") =>
                     {
@@ -296,7 +296,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                     _ => None,
                 };
 
-                let element_type: Option<&ResolvedType<'id>> = if map_tuple_type.is_some() {
+                let element_type: Option<&ResolvedType> = if map_tuple_type.is_some() {
                     map_tuple_type.as_ref()
                 } else {
                     match &receiver.resolved_type {

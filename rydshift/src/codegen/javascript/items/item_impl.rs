@@ -5,11 +5,11 @@ use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
 use swc_core::ecma::ast::{Function, Ident, ModuleItem, Param, Pat};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_impl(
         &self,
         type_id: crate::semantic::SymbolId,
-        items: &[ResolvedItem<'id>],
+        items: &[ResolvedItem],
     ) -> Option<Vec<ModuleItem>> {
         // Generate a namespace with the type name containing all impl methods
         let type_name = if let Some(info) = self.module.symbol_table.get(type_id) {

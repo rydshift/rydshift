@@ -6,11 +6,11 @@ use swc_core::ecma::ast::{
     CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, MemberExpr, MemberProp,
 };
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn compile_function_call(
         &self,
         function_id: crate::semantic::SymbolId,
-        args: &[ResolvedExpression<'id>],
+        args: &[ResolvedExpression],
     ) -> Expr {
         // Get function info including parameter types
         let (func_name, owner_type, param_types) =
@@ -81,8 +81,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Compile an argument, wrapping array literals in Vec.from() or Slice.from() as needed
     fn compile_arg_with_expected_type(
         &self,
-        arg: &ResolvedExpression<'id>,
-        expected_type: Option<&ResolvedType<'id>>,
+        arg: &ResolvedExpression,
+        expected_type: Option<&ResolvedType>,
     ) -> Expr {
         // Check if expected type is a slice type
         let expects_slice = expected_type.is_some_and(|t| {
@@ -178,8 +178,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     /// Wrap array elements in Slice.from([...])
     fn wrap_in_slice_from(
         &self,
-        elements: &[ResolvedExpression<'id>],
-        _elem_type: &ResolvedType<'id>,
+        elements: &[ResolvedExpression],
+        _elem_type: &ResolvedType,
     ) -> Expr {
         use crate::codegen::javascript::shim_tracker::ShimType;
         use swc_core::ecma::ast::ArrayLit;

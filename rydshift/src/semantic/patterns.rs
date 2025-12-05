@@ -11,7 +11,7 @@ use crate::semantic::{ResolvedExpression, ResolvedLiteral, SymbolId};
 /// captures the structure of these bindings after they have been fully
 /// resolved by the semantic analyzer.
 #[derive(Debug, Clone, PartialEq)]
-pub enum ResolvedPattern<'id> {
+pub enum ResolvedPattern {
     /// A simple identifier pattern, which binds a value to a single variable.
     /// Example: `let x = 5;`, where `x` is the identifier pattern.
     Identifier {
@@ -28,7 +28,7 @@ pub enum ResolvedPattern<'id> {
 
     /// A tuple pattern, used for destructuring tuples.
     /// Example: `let (a, b) = (1, 2);`
-    Tuple(Vec<ResolvedPattern<'id>>),
+    Tuple(Vec<ResolvedPattern>),
 
     /// A tuple struct pattern, used for destructuring tuple structs.
     /// Example: `let Point(x, y) = point;`
@@ -36,7 +36,7 @@ pub enum ResolvedPattern<'id> {
         /// The name of the struct type being destructured.
         struct_name: String,
         /// The patterns for each tuple field.
-        patterns: Vec<ResolvedPattern<'id>>,
+        patterns: Vec<ResolvedPattern>,
     },
 
     /// A struct pattern, used for destructuring structs.
@@ -46,7 +46,7 @@ pub enum ResolvedPattern<'id> {
         struct_id: SymbolId,
         /// A list of fields to destructure. Each tuple contains the
         /// field's name and the pattern to apply to its value.
-        fields: Vec<(String, ResolvedPattern<'id>)>,
+        fields: Vec<(String, ResolvedPattern)>,
         /// If `true`, allows non-exhaustiveness (`..`).
         has_rest: bool,
     },
@@ -63,25 +63,25 @@ pub enum ResolvedPattern<'id> {
     At {
         id: SymbolId,
         name: String,
-        subpattern: Box<ResolvedPattern<'id>>,
+        subpattern: Box<ResolvedPattern>,
     },
 
     /// A range pattern, e.g., `'a'..='z'` or `1..5`.
     Range {
-        start: Box<ResolvedExpression<'id>>,
-        end: Box<ResolvedExpression<'id>>,
+        start: Box<ResolvedExpression>,
+        end: Box<ResolvedExpression>,
         inclusive: bool, // `..=` vs `..`
     },
 
     /// An or-pattern, e.g., `Some(1) | Some(2)`.
-    Or(Vec<ResolvedPattern<'id>>),
+    Or(Vec<ResolvedPattern>),
 
     /// A slice pattern, e.g., `[first, .., last]`.
     Slice {
-        front: Vec<ResolvedPattern<'id>>,
+        front: Vec<ResolvedPattern>,
         /// The optional `..` part, which can bind the rest of the slice to a name.
         middle: Option<SymbolId>,
-        back: Vec<ResolvedPattern<'id>>,
+        back: Vec<ResolvedPattern>,
     },
 
     /// An enum variant pattern, e.g., `Some(x)`, `None`, `Message::Move { x, y }`.
@@ -91,17 +91,17 @@ pub enum ResolvedPattern<'id> {
         /// The variant name (e.g., "Some", "None", "Move")
         variant_name: String,
         /// The kind of variant pattern
-        variant_pattern: EnumVariantPattern<'id>,
+        variant_pattern: EnumVariantPattern,
     },
 }
 
 /// Represents the pattern inside an enum variant match
 #[derive(Debug, Clone, PartialEq)]
-pub enum EnumVariantPattern<'id> {
+pub enum EnumVariantPattern {
     /// Unit variant: `None`, `Quit`
     Unit,
     /// Tuple variant: `Some(x)`, `Move(x, y)`
-    Tuple(Vec<ResolvedPattern<'id>>),
+    Tuple(Vec<ResolvedPattern>),
     /// Struct variant: `Move { x, y }`
-    Struct(Vec<(String, ResolvedPattern<'id>)>),
+    Struct(Vec<(String, ResolvedPattern)>),
 }

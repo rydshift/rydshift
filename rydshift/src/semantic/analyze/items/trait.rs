@@ -2,7 +2,7 @@ use crate::semantic::{FunctionType, ResolvedItem, ResolvedType, SemanticAnalyzer
 use std::collections::HashMap;
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub(crate) fn pre_declare_trait(&mut self, item: &syn::ItemTrait) {
         let name = item.ident.to_string();
 
@@ -41,7 +41,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                             param_types.push(ResolvedType::Named(crate::semantic::NamedType {
                                 name: "Self".to_string(),
                                 id: crate::semantic::SymbolId(usize::MAX),
-                                token: self.module().id,
+                                module: self.module().id,
                             }));
                         }
                         syn::FnArg::Typed(pat_type) => {
@@ -72,9 +72,11 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
 
+        // TODO: Parse actual supertraits from item.supertraits
         let info = SymbolInfo::Trait {
             name: name.clone(),
             generics,
+            supertraits: Vec::new(),
             associated_types,
             method_signatures,
         };
@@ -85,7 +87,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         self.leave_generic_scope();
     }
 
-    pub(crate) fn analyze_item_trait(&mut self, item: &syn::ItemTrait) -> ResolvedItem<'id> {
+    pub(crate) fn analyze_item_trait(&mut self, item: &syn::ItemTrait) -> ResolvedItem {
         let name = item.ident.to_string();
         let id = self.resolve_in_scope(&name).unwrap();
 

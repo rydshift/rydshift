@@ -9,12 +9,12 @@ use swc_core::ecma::ast::{
     Stmt, Str,
 };
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn compile_macro_call(
         &self,
         name: &str,
         format_string: Option<&str>,
-        args: &[ResolvedExpression<'id>],
+        args: &[ResolvedExpression],
     ) -> Expr {
         match name {
             // format!("template {}", arg) -> template literal or string concat
@@ -287,7 +287,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     fn compile_format_macro(
         &self,
         format_string: Option<&str>,
-        args: &[ResolvedExpression<'id>],
+        args: &[ResolvedExpression],
     ) -> Expr {
         if let Some(fmt) = format_string {
             self.compile_format_string(fmt, args)
@@ -320,7 +320,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     }
 
     /// Compile a format string with arguments to a template literal
-    fn compile_format_string(&self, fmt: &str, args: &[ResolvedExpression<'id>]) -> Expr {
+    fn compile_format_string(&self, fmt: &str, args: &[ResolvedExpression]) -> Expr {
         // Parse format string and build template literal
         // Format: "text {} more {} end" with args [a, b]
         // Result: `text ${a} more ${b} end`

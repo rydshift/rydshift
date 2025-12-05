@@ -1,6 +1,6 @@
 use crate::semantic::{ResolvedItem, SemanticAnalyzer, SymbolInfo};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Pre-declares a trait alias so it can be used in bounds before its full definition.
     pub(crate) fn pre_declare_trait_alias(&mut self, item: &syn::ItemTraitAlias) {
         let name = item.ident.to_string();
@@ -23,7 +23,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn analyze_item_trait_alias(
         &mut self,
         item: &syn::ItemTraitAlias,
-    ) -> ResolvedItem<'id> {
+    ) -> ResolvedItem {
         let name = item.ident.to_string();
 
         // Resolve ID from pre-pass, or create if nested

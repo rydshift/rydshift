@@ -3,11 +3,11 @@ use crate::semantic::ResolvedExpression;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{ArrowExpr, BlockStmtOrExpr, Expr, ParenExpr, Pat};
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     pub(crate) fn compile_closure(
         &self,
-        params: &[crate::semantic::ResolvedPattern<'id>],
-        body: &ResolvedExpression<'id>,
+        params: &[crate::semantic::ResolvedPattern],
+        body: &ResolvedExpression,
     ) -> Expr {
         use crate::codegen::typescript::types::TypeCompiler;
 

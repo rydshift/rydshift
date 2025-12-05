@@ -9,7 +9,7 @@ use swc_core::ecma::ast::{
     Str,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate TypeScript imports for a wasm-bindgen module.
     ///
     /// Creates import statements from the WASM glue code:

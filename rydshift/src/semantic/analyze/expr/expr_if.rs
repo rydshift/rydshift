@@ -8,7 +8,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes an `if` or `if-else` expression.
     ///
     /// This function handles the following logic:
@@ -21,7 +21,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_if(
         &mut self,
         expr: &syn::ExprIf,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // Check if this is an if-let pattern (e.g., `if let Some(x) = value`)
         let (condition, if_let_binding) = if let syn::Expr::Let(let_expr) = &*expr.cond {
             // This is an if-let pattern
@@ -104,7 +104,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 
     /// A helper to analyze an expression that is expected to be a block,
     /// which is the case for `else` branches.
-    fn analyze_block_from_expr(&mut self, expr: &syn::Expr) -> ResolvedBlock<'id> {
+    fn analyze_block_from_expr(&mut self, expr: &syn::Expr) -> ResolvedBlock {
         match expr {
             syn::Expr::Block(expr_block) => self.analyze_block(&expr_block.block),
             // An `else if` is just a nested `if` expression. We wrap it in a block.
@@ -132,9 +132,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This is a core part of type inference.
     fn unify_branch_types(
         &self,
-        then_type: &ResolvedType<'id>,
-        else_type: &ResolvedType<'id>,
-    ) -> ResolvedType<'id> {
+        then_type: &ResolvedType,
+        else_type: &ResolvedType,
+    ) -> ResolvedType {
         // If the types are identical, that's the common type.
         if then_type == else_type {
             return then_type.clone();
@@ -174,9 +174,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// - Other patterns -> scrutinee !== null (fallback for Option-like unwrapping)
     fn generate_if_let_condition(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
-        pattern: &ResolvedPattern<'id>,
-    ) -> ResolvedExpression<'id> {
+        scrutinee: &ResolvedExpression,
+        pattern: &ResolvedPattern,
+    ) -> ResolvedExpression {
         match pattern {
             // Handle Option::Some(x) -> scrutinee !== null
             ResolvedPattern::EnumVariant {
@@ -251,9 +251,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Creates a null check expression: scrutinee !== null or scrutinee === null
     fn make_null_check(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
+        scrutinee: &ResolvedExpression,
         is_eq: bool,
-    ) -> ResolvedExpression<'id> {
+    ) -> ResolvedExpression {
         let op = if is_eq {
             crate::semantic::ResolvedBinaryOp::Eq
         } else {
@@ -276,9 +276,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Creates a Result check expression: scrutinee.ok === true or scrutinee.ok === false
     fn make_result_check(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
+        scrutinee: &ResolvedExpression,
         is_ok: bool,
-    ) -> ResolvedExpression<'id> {
+    ) -> ResolvedExpression {
         // scrutinee.ok
         let field_access = ResolvedExpression {
             kind: ResolvedExpressionKind::FieldAccess {
@@ -305,10 +305,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Creates an enum tag check: scrutinee.tag === "VariantName" or scrutinee === "VariantName"
     fn make_enum_tag_check(
         &self,
-        scrutinee: &ResolvedExpression<'id>,
+        scrutinee: &ResolvedExpression,
         variant_name: &str,
         is_simple_enum: bool,
-    ) -> ResolvedExpression<'id> {
+    ) -> ResolvedExpression {
         let left = if is_simple_enum {
             // Simple enum: scrutinee === "VariantName"
             scrutinee.clone()

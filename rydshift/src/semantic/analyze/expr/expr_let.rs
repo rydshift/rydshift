@@ -3,11 +3,11 @@ use crate::semantic::{
     SemanticAnalyzer,
 };
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub fn analyze_expr_let(
         &mut self,
         expr: &syn::ExprLet,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // `if let Some(x) = value` patterns
         // The expression being matched
         let scrutinee = self.analyze_expr(&expr.expr);

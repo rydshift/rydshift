@@ -12,7 +12,7 @@ use swc_core::ecma::ast::{
     TsTypeParamDecl,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate TypeScript for trait alias.
     ///
     /// Converts Rust trait alias `trait Foo = Bar + Baz;` to TypeScript

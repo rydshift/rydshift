@@ -9,7 +9,7 @@ use crate::semantic::{SymbolId, SymbolInfo};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     /// Generate JSDoc @typedef for trait alias.
     ///
     /// Converts Rust trait alias `trait Foo = Bar + Baz;` to JSDoc

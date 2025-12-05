@@ -5,7 +5,7 @@ use convert_case::{Case, Casing};
 use swc_core::common::Span;
 use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_struct(&self, id: crate::semantic::SymbolId) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {
@@ -13,8 +13,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
                 name,
                 fields,
                 generics,
-                inherent_methods: _,
-                implemented_traits: _,
+                ..
             } => {
                 // Unit structs (no fields) - just emit empty statement
                 // impl blocks will create the namespace if needed

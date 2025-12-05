@@ -3,11 +3,11 @@ use crate::semantic::{ResolvedExpression, ResolvedUnaryOp};
 use swc_core::common::DUMMY_SP;
 use swc_core::ecma::ast::{Expr, ParenExpr, UnaryExpr, UnaryOp};
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn compile_unary_op(
         &self,
         op: &ResolvedUnaryOp,
-        operand: &ResolvedExpression<'id>,
+        operand: &ResolvedExpression,
     ) -> Expr {
         // Wrap operand in parentheses
         let operand_expr = Box::new(Expr::Paren(ParenExpr {

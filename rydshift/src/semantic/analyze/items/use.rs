@@ -4,8 +4,8 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
-    pub(crate) fn analyze_item_use(&mut self, item: &syn::ItemUse) -> ResolvedItem<'id> {
+impl<'a> SemanticAnalyzer<'a> {
+    pub(crate) fn analyze_item_use(&mut self, item: &syn::ItemUse) -> ResolvedItem {
         // Start with an empty path; build it as we recurse
         let mut path = Vec::new();
         self.register_use_tree(&item.tree, &mut path);
@@ -55,7 +55,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let target = ResolvedType::Named(NamedType {
             name: original_name.to_string(),
             id: SymbolId::stdlib_placeholder(),
-            token: self.module().id,
+            module: self.module().id,
         });
 
         let info = SymbolInfo::TypeAlias {

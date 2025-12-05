@@ -8,7 +8,7 @@ use syn;
 // To enable context-aware analysis, the `SemanticAnalyzer` struct in `mod.rs`
 // would be updated to include a stack for tracking loop labels.
 //
-// pub struct SemanticAnalyzer<'a, 'id> {
+// pub struct SemanticAnalyzer<'a> {
 //     ...,
 //     // This stack would hold the label of the loop currently being analyzed.
 //     loop_label_stack: Vec<Option<String>>,
@@ -17,7 +17,7 @@ use syn;
 // When analyzing a loop, its label (`Some(String)` or `None`) would be pushed
 // onto this stack and popped when the analysis is complete.
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a `continue` expression.
     ///
     /// This function handles the following logic:
@@ -31,7 +31,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_continue(
         &mut self,
         expr: &syn::ExprContinue,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // 1. Check if we are inside any loop.
         if self.loop_stack.is_empty() {
             self.emit_error("`continue` statement outside of a loop");

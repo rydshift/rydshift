@@ -12,11 +12,11 @@ use swc_core::ecma::ast::{
     Number, ObjectLit, PropOrSpread, Str,
 };
 
-impl<'a, 'id> JsCodegen<'a, 'id> {
+impl<'a> JsCodegen<'a> {
     pub(crate) fn compile_literal(
         &self,
         lit: &ResolvedLiteral,
-        ty: Option<&ResolvedType<'id>>,
+        ty: Option<&ResolvedType>,
     ) -> Expr {
         match lit {
             ResolvedLiteral::String(s) => Expr::Lit(Lit::Str(Str {
@@ -121,7 +121,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     }
 
     /// Check if a ResolvedType is Vec and return the element type if so
-    fn get_vec_element_type<'b>(&self, ty: &'b ResolvedType<'id>) -> Option<&'b ResolvedType<'id>> {
+    fn get_vec_element_type<'b>(&self, ty: &'b ResolvedType) -> Option<&'b ResolvedType> {
         match ty {
             ResolvedType::Generic(generic) => {
                 if generic.base.name == "Vec" {
@@ -160,7 +160,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     }
 
     /// Wrap an array expression with Vec.from(arr)
-    fn wrap_with_vec_from(&self, array_expr: Expr, _element_type: &ResolvedType<'id>) -> Expr {
+    fn wrap_with_vec_from(&self, array_expr: Expr, _element_type: &ResolvedType) -> Expr {
         // Don't double-wrap if already a Vec constructor
         if self.is_vec_constructor(&array_expr) {
             return array_expr;
@@ -192,11 +192,11 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
     pub(crate) fn compile_struct_literal(
         &self,
         struct_id: SymbolId,
-        fields: &[(String, ResolvedExpression<'id>)],
-        #[allow(unused_variables)] resolved_type: &ResolvedType<'id>,
+        fields: &[(String, ResolvedExpression)],
+        #[allow(unused_variables)] resolved_type: &ResolvedType,
     ) -> Expr {
         // Get field types from symbol table
-        let field_types: HashMap<String, ResolvedType<'id>> = if let Some(SymbolInfo::Struct {
+        let field_types: HashMap<String, ResolvedType> = if let Some(SymbolInfo::Struct {
             fields: struct_fields,
             ..
         }) =
@@ -271,7 +271,7 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
         })
     }
 
-    pub(crate) fn compile_tuple_literal(&self, elements: &[ResolvedExpression<'id>]) -> Expr {
+    pub(crate) fn compile_tuple_literal(&self, elements: &[ResolvedExpression]) -> Expr {
         let elems: Vec<Option<ExprOrSpread>> = elements
             .iter()
             .map(|e| {
@@ -290,8 +290,8 @@ impl<'a, 'id> JsCodegen<'a, 'id> {
 
     pub(crate) fn compile_array_literal(
         &self,
-        elements: &[ResolvedExpression<'id>],
-        array_type: &ResolvedType<'id>,
+        elements: &[ResolvedExpression],
+        array_type: &ResolvedType,
     ) -> Expr {
         // Get element type if this is a Vec (for nested Vec handling)
         let vec_elem_type = self.get_vec_element_type(array_type);

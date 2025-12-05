@@ -21,17 +21,19 @@ pub use statements::*;
 pub use types::*;
 
 // --- Crates ---
-use generativity::{Guard, Id};
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use syn::visit::Visit;
 
 // --- Core Data Structures ---
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct ModuleId<'id>(pub Id<'id>);
+/// Unique identifier for a module in the project.
+/// This is a simple index into `ProjectContext.modules`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub struct ModuleId(pub usize);
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct SymbolId(pub usize);
 
 impl SymbolId {
@@ -53,100 +55,128 @@ impl SymbolId {
 /// This is the unified type for what any identifier or path resolves to,
 /// enabling a single resolution entry point for the semantic analyzer.
 #[derive(Debug, Clone)]
-pub enum ResolvedName<'id> {
+pub enum ResolvedName {
     /// A symbol in the current module's scope or symbol table.
     Symbol(SymbolId),
     /// A type from the TypeRegistry (std/core/external crates).
-    Type(ResolvedType<'id>),
+    Type(ResolvedType),
 }
 
-#[derive(Debug)]
-pub struct SymbolTable<'id> {
-    symbols: HashMap<SymbolId, SymbolInfo<'id>>,
+#[derive(Debug, Default)]
+pub struct SymbolTable {
+    symbols: HashMap<SymbolId, SymbolInfo>,
     next_id: usize,
 }
 
-impl<'id> SymbolTable<'id> {
+impl SymbolTable {
     pub fn new() -> Self {
-        Self {
-            symbols: HashMap::new(),
-            next_id: 0,
-        }
+        Self::default()
     }
-    pub fn add(&mut self, symbol_info: SymbolInfo<'id>) -> SymbolId {
+    pub fn add(&mut self, symbol_info: SymbolInfo) -> SymbolId {
         let id = SymbolId(self.next_id);
         self.next_id += 1;
         self.symbols.insert(id, symbol_info);
         id
     }
-    pub fn get(&self, id: SymbolId) -> Option<&SymbolInfo<'id>> {
+    pub fn get(&self, id: SymbolId) -> Option<&SymbolInfo> {
         self.symbols.get(&id)
     }
-    pub fn get_mut(&mut self, id: SymbolId) -> Option<&mut SymbolInfo<'id>> {
+    pub fn get_mut(&mut self, id: SymbolId) -> Option<&mut SymbolInfo> {
         self.symbols.get_mut(&id)
     }
     /// Iterate over all symbols in the table
-    pub fn iter(&self) -> impl Iterator<Item = (&SymbolId, &SymbolInfo<'id>)> {
+    pub fn iter(&self) -> impl Iterator<Item = (&SymbolId, &SymbolInfo)> {
         self.symbols.iter()
     }
 }
 
 /// A generic parameter definition with its name and trait bounds.
-#[derive(Debug, Clone)]
-pub struct GenericParamDef<'id> {
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GenericParamDef {
     pub name: String,
-    pub bounds: Vec<ResolvedType<'id>>,
+    pub bounds: Vec<ResolvedType>,
 }
 
 /// Type alias for backwards compatibility during migration.
 /// New code should use `ModuleContext` directly.
-pub type Module<'id> = ModuleContext<'id>;
+pub type Module = ModuleContext;
+
+/// The kind of struct (unit, tuple, or named fields).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StructKind {
+    /// Unit struct: `struct Foo;`
+    Unit,
+    /// Tuple struct: `struct Foo(i32, String);`
+    Tuple,
+    /// Named fields struct: `struct Foo { x: i32 }`
+    Plain,
+}
+
+impl Default for StructKind {
+    fn default() -> Self {
+        StructKind::Plain
+    }
+}
 
 /// Represents the detailed information stored for each symbol.
-#[derive(Debug, Clone)]
-pub enum SymbolInfo<'id> {
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum SymbolInfo {
     Variable {
         name: String,
-        ty: ResolvedType<'id>,
+        ty: ResolvedType,
     },
     Function {
         name: String,
-        signature: FunctionType<'id>,
-        generics: Vec<GenericParamDef<'id>>,
+        signature: FunctionType,
+        generics: Vec<GenericParamDef>,
         /// The name of the type this function belongs to (for impl methods)
         owner_type: Option<String>,
         /// Destructuring patterns for each parameter. If None, the parameter is a simple identifier.
-        param_patterns: Vec<Option<ResolvedPattern<'id>>>,
+        #[serde(skip)]
+        param_patterns: Vec<Option<ResolvedPattern>>,
     },
     Struct {
         name: String,
-        fields: Vec<(String, ResolvedType<'id>)>,
-        generics: Vec<GenericParamDef<'id>>,
+        /// The kind of struct (unit, tuple, or named fields)
+        #[serde(default)]
+        kind: StructKind,
+        fields: Vec<(String, ResolvedType)>,
+        generics: Vec<GenericParamDef>,
         inherent_methods: HashMap<String, SymbolId>,
-        implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
+        implemented_traits: HashMap<SymbolId, ImplInfo>,
     },
     Enum {
         name: String,
-        variants: HashMap<String, EnumVariant<'id>>,
-        generics: Vec<GenericParamDef<'id>>,
+        variants: HashMap<String, EnumVariant>,
+        generics: Vec<GenericParamDef>,
         inherent_methods: HashMap<String, SymbolId>,
-        implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
+        implemented_traits: HashMap<SymbolId, ImplInfo>,
     },
     Trait {
         name: String,
-        generics: Vec<GenericParamDef<'id>>,
+        generics: Vec<GenericParamDef>,
+        /// Supertraits this trait extends (e.g., `trait Foo: Bar + Baz`)
+        #[serde(default)]
+        supertraits: Vec<ResolvedType>,
         /// Associated types declared in the trait (e.g., `type Item;`)
         associated_types: Vec<String>,
         /// Method signatures (name -> signature)
-        method_signatures: HashMap<String, FunctionType<'id>>,
+        method_signatures: HashMap<String, FunctionType>,
     },
     TypeAlias {
         name: String,
-        target: ResolvedType<'id>,
+        target: ResolvedType,
     },
     GenericParam {
         name: String,
-        bounds: Vec<ResolvedType<'id>>,
+        bounds: Vec<ResolvedType>,
+    },
+    /// Represents a constant (`const NAME: Type = value`).
+    Constant {
+        name: String,
+        ty: ResolvedType,
+        /// The constant's value as a string representation (if available)
+        value: Option<String>,
     },
     /// Represents a `#[wasm_bindgen]` module. The code within is not translated
     /// but is compiled to WASM and imported by the generated TypeScript.
@@ -171,7 +201,7 @@ pub enum SymbolInfo<'id> {
     /// Represents a static variable (`static NAME: Type = value`).
     Static {
         name: String,
-        ty: ResolvedType<'id>,
+        ty: ResolvedType,
         is_mutable: bool,
     },
     /// Represents an `extern crate` declaration.
@@ -182,38 +212,38 @@ pub enum SymbolInfo<'id> {
     /// Represents a trait alias (`trait Foo = Bar + Baz;`).
     TraitAlias {
         name: String,
-        bounds: Vec<ResolvedType<'id>>,
-        generics: Vec<GenericParamDef<'id>>,
+        bounds: Vec<ResolvedType>,
+        generics: Vec<GenericParamDef>,
     },
     /// Represents a C-style union definition.
     Union {
         name: String,
-        fields: Vec<(String, ResolvedType<'id>)>,
-        generics: Vec<GenericParamDef<'id>>,
+        fields: Vec<(String, ResolvedType)>,
+        generics: Vec<GenericParamDef>,
         inherent_methods: HashMap<String, SymbolId>,
-        implemented_traits: HashMap<SymbolId, ImplInfo<'id>>,
+        implemented_traits: HashMap<SymbolId, ImplInfo>,
     },
 }
 
-#[derive(Debug, Clone)]
-pub struct ImplInfo<'id> {
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ImplInfo {
     pub trait_name: String,
-    pub generic_bindings: HashMap<String, ResolvedType<'id>>,
-    pub associated_types: HashMap<String, ResolvedType<'id>>,
+    pub generic_bindings: HashMap<String, ResolvedType>,
+    pub associated_types: HashMap<String, ResolvedType>,
 }
 
-#[derive(Debug, Clone)]
-pub enum EnumVariant<'id> {
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum EnumVariant {
     Unit,
-    Tuple(Vec<ResolvedType<'id>>),
-    Struct(Vec<(String, ResolvedType<'id>)>),
+    Tuple(Vec<ResolvedType>),
+    Struct(Vec<(String, ResolvedType)>),
 }
 
 // --- The Analyzer ---
 
-pub struct SemanticAnalyzer<'a, 'id> {
+pub struct SemanticAnalyzer<'a> {
     /// The project context (contains all modules and the type registry).
-    pub(super) project: &'a mut ProjectContext<'id>,
+    pub(super) project: &'a mut ProjectContext,
 
     /// The path of the module currently being analyzed (e.g., "crate::utils::helpers").
     pub(super) module_path: String,
@@ -222,10 +252,10 @@ pub struct SemanticAnalyzer<'a, 'id> {
     pub(super) current_scope: ScopeId,
 
     /// Stack of function contexts (return type, async, unsafe, generics, self type).
-    pub(super) fn_stack: Vec<FnContext<'id>>,
+    pub(super) fn_stack: Vec<FnContext>,
 
     /// Stack of loop contexts (break type, label).
-    pub(super) loop_stack: Vec<LoopContext<'id>>,
+    pub(super) loop_stack: Vec<LoopContext>,
 
     /// Diagnostic collector for errors and warnings.
     pub(super) diagnostics: DiagnosticCollector,
@@ -235,16 +265,16 @@ pub struct SemanticAnalyzer<'a, 'id> {
 }
 
 // --- Module access helpers ---
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Get an immutable reference to the current module.
-    pub(super) fn module(&self) -> &ModuleContext<'id> {
+    pub(super) fn module(&self) -> &ModuleContext {
         self.project
             .get_module(&self.module_path)
             .expect("current module must exist in project")
     }
 
     /// Get a mutable reference to the current module.
-    pub(super) fn module_mut(&mut self) -> &mut ModuleContext<'id> {
+    pub(super) fn module_mut(&mut self) -> &mut ModuleContext {
         self.project
             .get_module_mut(&self.module_path)
             .expect("current module must exist in project")
@@ -252,7 +282,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 }
 
 // --- Diagnostic helpers ---
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Emit an error diagnostic with current context.
     pub(super) fn emit_error(&mut self, message: impl Into<String>) {
         let scope = self.module().scope_tree.get(self.current_scope);
@@ -289,9 +319,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 }
 
 // --- Function/Loop context helpers ---
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Get the current function's return type (if inside a function).
-    pub(super) fn current_return_type(&self) -> Option<&ResolvedType<'id>> {
+    pub(super) fn current_return_type(&self) -> Option<&ResolvedType> {
         self.fn_stack.last().map(|f| &f.return_type)
     }
 
@@ -314,7 +344,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Get the current loop's break type (if inside a loop).
-    pub(super) fn current_loop_break_type(&self) -> Option<&Option<ResolvedType<'id>>> {
+    pub(super) fn current_loop_break_type(&self) -> Option<&Option<ResolvedType>> {
         self.loop_stack.last().map(|l| &l.break_type)
     }
 
@@ -322,7 +352,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn find_loop_break_type(
         &self,
         label: Option<&str>,
-    ) -> Option<&Option<ResolvedType<'id>>> {
+    ) -> Option<&Option<ResolvedType>> {
         match label {
             Some(target_label) => self
                 .loop_stack
@@ -379,7 +409,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// 3. Module-local symbols (via imports)
     /// 4. Other modules / crate root (project context)
     /// 5. Type registry (std/core)
-    pub fn resolve_ident(&self, name: &str) -> Option<ResolvedName<'id>> {
+    pub fn resolve_ident(&self, name: &str) -> Option<ResolvedName> {
         // 1-2. Check generic context + scope chain
         if let Some(sym) = self.resolve_in_scope(name) {
             return Some(ResolvedName::Symbol(sym));
@@ -418,7 +448,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// For single-segment paths, delegates to `resolve_ident`.
     /// For multi-segment paths, first tries project-level resolution for absolute
     /// paths (crate::, super::, self::), then falls back to local resolution.
-    pub fn resolve_path(&self, segments: &[String]) -> Option<ResolvedName<'id>> {
+    pub fn resolve_path(&self, segments: &[String]) -> Option<ResolvedName> {
         match segments {
             [] => None,
             [single] => self.resolve_ident(single),
@@ -441,9 +471,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Continue resolving a path from an already-resolved base.
     fn resolve_path_from_base(
         &self,
-        mut base: ResolvedName<'id>,
+        mut base: ResolvedName,
         rest: &[String],
-    ) -> Option<ResolvedName<'id>> {
+    ) -> Option<ResolvedName> {
         for seg in rest {
             base = match base {
                 ResolvedName::Symbol(sym) => self.resolve_in_symbol_namespace(sym, seg)?,
@@ -454,7 +484,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Resolve a name within a symbol's namespace (e.g., associated items).
-    fn resolve_in_symbol_namespace(&self, sym: SymbolId, name: &str) -> Option<ResolvedName<'id>> {
+    fn resolve_in_symbol_namespace(&self, sym: SymbolId, name: &str) -> Option<ResolvedName> {
         // Handle associated items: MyType::method, MyTrait::Assoc
         let module = self.module();
         if let Some(info) = module.symbol_table.get(sym) {
@@ -527,9 +557,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Resolve a name within a type's namespace (for registry types).
     fn resolve_in_type_namespace(
         &self,
-        ty: &ResolvedType<'id>,
+        ty: &ResolvedType,
         name: &str,
-    ) -> Option<ResolvedName<'id>> {
+    ) -> Option<ResolvedName> {
         // For types from the registry, look up associated items
         if let Some(registry) = self.project.registry.as_ref() {
             let type_name = match ty {
@@ -557,24 +587,24 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn convert_registry_item_to_resolved_name(
         &self,
         item: &crate::registry::RegistryItem,
-    ) -> ResolvedName<'id> {
+    ) -> ResolvedName {
         use crate::registry::RegistryItem;
 
         let named_type = match item {
             RegistryItem::Struct(s) => NamedType {
                 name: s.name.clone(),
                 id: SymbolId::stdlib_placeholder(),
-                token: self.module().id,
+                module: self.module().id,
             },
             RegistryItem::Enum(e) => NamedType {
                 name: e.name.clone(),
                 id: SymbolId::stdlib_placeholder(),
-                token: self.module().id,
+                module: self.module().id,
             },
             RegistryItem::Trait(t) => NamedType {
                 name: t.name.clone(),
                 id: SymbolId::stdlib_placeholder(),
-                token: self.module().id,
+                module: self.module().id,
             },
             _ => {
                 return ResolvedName::Type(ResolvedType::Unknown);
@@ -589,7 +619,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Enter a function context.
     pub(super) fn enter_function(
         &mut self,
-        return_type: ResolvedType<'id>,
+        return_type: ResolvedType,
         is_async: bool,
         is_unsafe: bool,
     ) {
@@ -600,7 +630,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Enter a function context with self type (for impl methods).
     pub(super) fn enter_method(
         &mut self,
-        return_type: ResolvedType<'id>,
+        return_type: ResolvedType,
         is_async: bool,
         is_unsafe: bool,
         self_type_name: String,
@@ -620,7 +650,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Enter a loop context.
     pub(super) fn enter_loop(
         &mut self,
-        break_type: Option<ResolvedType<'id>>,
+        break_type: Option<ResolvedType>,
         label: Option<String>,
     ) {
         self.loop_stack.push(LoopContext::new(break_type, label));
@@ -632,10 +662,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 }
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     // This is the new, central dispatcher for analyzing items.
     // It will call dedicated helpers from the `src/semantic/analyze/items/` directory.
-    fn analyze_item(&mut self, item: &syn::Item) -> ResolvedItem<'id> {
+    fn analyze_item(&mut self, item: &syn::Item) -> ResolvedItem {
         match item {
             syn::Item::Fn(i) => self.analyze_item_fn(i),
             syn::Item::Struct(i) => self.analyze_item_struct(i),
@@ -684,7 +714,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         // 2. Collect bounds to resolve (to avoid borrow checker issues)
-        let mut updates: Vec<(SymbolId, Vec<ResolvedType<'id>>)> = Vec::new();
+        let mut updates: Vec<(SymbolId, Vec<ResolvedType>)> = Vec::new();
 
         // From inline bounds: <T: Add>
         for param in &generics.params {
@@ -762,7 +792,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(crate) fn collect_generic_params(
         &self,
         generics: &syn::Generics,
-    ) -> Vec<GenericParamDef<'id>> {
+    ) -> Vec<GenericParamDef> {
         let current_generics = match self.fn_stack.last() {
             Some(fn_ctx) => &fn_ctx.generics,
             None => return Vec::new(),
@@ -796,7 +826,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
 }
 
 // The main `Visit` implementation for the analyzer.
-impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
+impl<'ast> Visit<'ast> for SemanticAnalyzer<'_> {
     fn visit_file(&mut self, file: &'ast syn::File) {
         // First pass: Define all top-level types (structs, enums, traits, unions) and functions
         // so they are known before we analyze function bodies and impls.
@@ -836,12 +866,11 @@ impl<'ast, 'id> Visit<'ast> for SemanticAnalyzer<'_, 'id> {
 ///
 /// The registry provides type information for external dependencies (including std/core)
 /// parsed from rustdoc JSON output.
-pub fn analyze_file_with_registry<'id>(
+pub fn analyze_file_with_registry(
     file: &syn::File,
-    guard: Guard<'id>,
     registry: Option<crate::registry::TypeRegistry>,
-) -> Result<ModuleContext<'id>, ()> {
-    let module_id = ModuleId(guard.into());
+) -> Result<ModuleContext, ()> {
+    let module_id = ModuleId::default();
     let module_path = "crate".to_string();
 
     // Create a project context with a single module and the registry
@@ -879,10 +908,10 @@ pub fn analyze_file_with_registry<'id>(
 /// Result of analyzing an entire project.
 ///
 /// Contains all analyzed modules and the project context with cross-module information.
-pub struct AnalyzedProject<'id> {
+pub struct AnalyzedProject {
     /// The project context with module map and global symbols.
     /// All analyzed modules are stored in context.modules.
-    pub context: ProjectContext<'id>,
+    pub context: ProjectContext,
     /// All diagnostics collected during analysis.
     pub diagnostics: Vec<Diagnostic>,
 }
@@ -897,7 +926,6 @@ pub struct AnalyzedProject<'id> {
 ///
 /// # Arguments
 /// * `parsed_modules` - Pre-parsed modules (use `ParsedModule::new()` to create)
-/// * `guard` - Generativity guard for the lifetime marker
 /// * `registry` - Optional type registry for external types (std/core)
 ///
 /// # Example
@@ -912,17 +940,15 @@ pub struct AnalyzedProject<'id> {
 ///     ),
 /// ];
 ///
-/// generativity::make_guard!(guard);
-/// let project = analyze_project(&modules, guard, None);
+/// let project = analyze_project(&modules, None);
 /// ```
-pub fn analyze_project<'id>(
+pub fn analyze_project(
     parsed_modules: &[ParsedModule],
-    guard: Guard<'id>,
     registry: Option<crate::registry::TypeRegistry>,
-) -> AnalyzedProject<'id> {
+) -> AnalyzedProject {
     let mut project_context = ProjectContext::new();
     project_context.registry = registry;
-    let module_id = ModuleId(guard.into());
+    let module_id = ModuleId::default();
 
     // Register "crate" as a global symbol for cross-module resolution
     // This is a placeholder symbol that enables `crate::` path resolution
@@ -1000,7 +1026,7 @@ fn get_item_description(item: &syn::Item) -> String {
 /// This checks each module's imports and emits warnings for any that couldn't
 /// be resolved during analysis. Glob imports (`use foo::*`) are skipped since
 /// they require runtime expansion.
-fn validate_imports(project: &ProjectContext<'_>, diagnostics: &mut DiagnosticCollector) {
+fn validate_imports(project: &ProjectContext, diagnostics: &mut DiagnosticCollector) {
     for (_path, module) in project.modules_in_order() {
         for import in &module.imports {
             // Skip glob imports - they're handled separately

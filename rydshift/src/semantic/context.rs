@@ -188,9 +188,9 @@ impl Default for ScopeTree {
 /// Bundles all the state that's relevant while analyzing a function body.
 /// Includes return type, async/unsafe flags, generic parameters, and self type.
 #[derive(Debug, Clone)]
-pub struct FnContext<'id> {
+pub struct FnContext {
     /// The expected return type of this function.
-    pub return_type: ResolvedType<'id>,
+    pub return_type: ResolvedType,
     /// Whether this function is async.
     pub is_async: bool,
     /// Whether this function is in an unsafe block/fn.
@@ -201,9 +201,9 @@ pub struct FnContext<'id> {
     pub self_type_name: Option<String>,
 }
 
-impl<'id> FnContext<'id> {
+impl FnContext {
     /// Create a new function context.
-    pub fn new(return_type: ResolvedType<'id>, is_async: bool, is_unsafe: bool) -> Self {
+    pub fn new(return_type: ResolvedType, is_async: bool, is_unsafe: bool) -> Self {
         Self {
             return_type,
             is_async,
@@ -218,16 +218,16 @@ impl<'id> FnContext<'id> {
 ///
 /// Bundles the state relevant while analyzing a loop body.
 #[derive(Debug, Clone)]
-pub struct LoopContext<'id> {
+pub struct LoopContext {
     /// The expected type of `break` expressions (None if no typed break yet).
-    pub break_type: Option<ResolvedType<'id>>,
+    pub break_type: Option<ResolvedType>,
     /// The loop label (e.g., 'outer in `'outer: loop { ... }`).
     pub label: Option<String>,
 }
 
-impl<'id> LoopContext<'id> {
+impl LoopContext {
     /// Create a new loop context.
-    pub fn new(break_type: Option<ResolvedType<'id>>, label: Option<String>) -> Self {
+    pub fn new(break_type: Option<ResolvedType>, label: Option<String>) -> Self {
         Self { break_type, label }
     }
 }
@@ -241,19 +241,16 @@ impl<'id> LoopContext<'id> {
 /// Contains the scope tree, symbol table, and resolved items for one file.
 /// This is the unified module representation used by both the semantic analyzer
 /// and the code generator.
-///
-/// Note: ModuleContext doesn't implement Default because it requires a ModuleId
-/// which needs a generativity guard. Use ModuleContext::with_path(id, path) instead.
 #[derive(Debug)]
-pub struct ModuleContext<'id> {
-    /// Unique identifier for this module (for lifetime branding).
-    pub id: ModuleId<'id>,
+pub struct ModuleContext {
+    /// Unique identifier for this module.
+    pub id: ModuleId,
     /// The scope tree for this module.
     pub scope_tree: ScopeTree,
     /// All symbols defined in this module.
-    pub symbol_table: SymbolTable<'id>,
+    pub symbol_table: SymbolTable,
     /// Resolved top-level items (functions, structs, enums, etc.).
-    pub items: Vec<ResolvedItem<'id>>,
+    pub items: Vec<ResolvedItem>,
     /// Resolved imports (use statements).
     pub imports: Vec<ResolvedImport>,
     /// The module's path from the crate root (e.g., ["crate", "utils", "helpers"]).
@@ -262,9 +259,9 @@ pub struct ModuleContext<'id> {
     pub name: String,
 }
 
-impl<'id> ModuleContext<'id> {
+impl ModuleContext {
     /// Create a new module context with a specific path.
-    pub fn with_path(id: ModuleId<'id>, path: Vec<String>) -> Self {
+    pub fn with_path(id: ModuleId, path: Vec<String>) -> Self {
         let name = path.last().cloned().unwrap_or_else(|| "crate".to_string());
         Self {
             id,
@@ -300,10 +297,10 @@ pub struct ResolvedImport {
 /// This is the top-level context that coordinates analysis across multiple files.
 /// It holds a map of all modules, global symbols (crate roots, externs), and the
 /// type registry for external type resolution (std, core, external crates).
-#[derive(Debug)]
-pub struct ProjectContext<'id> {
+#[derive(Debug, Default)]
+pub struct ProjectContext {
     /// All modules in the project, keyed by their path (e.g., "crate::utils::helpers").
-    pub modules: HashMap<String, ModuleContext<'id>>,
+    pub modules: HashMap<String, ModuleContext>,
     /// Global symbols visible across all modules (crate roots, externs).
     pub global_symbols: HashMap<String, SymbolId>,
     /// Module discovery order (for deterministic iteration).
@@ -312,19 +309,14 @@ pub struct ProjectContext<'id> {
     pub registry: Option<crate::registry::TypeRegistry>,
 }
 
-impl<'id> ProjectContext<'id> {
+impl ProjectContext {
     /// Create a new project context.
     pub fn new() -> Self {
-        Self {
-            modules: HashMap::new(),
-            global_symbols: HashMap::new(),
-            module_order: Vec::new(),
-            registry: None,
-        }
+        Self::default()
     }
 
     /// Add a module to the project.
-    pub fn add_module(&mut self, id: ModuleId<'id>, path: Vec<String>) -> &mut ModuleContext<'id> {
+    pub fn add_module(&mut self, id: ModuleId, path: Vec<String>) -> &mut ModuleContext {
         let path_str = path.join("::");
         self.module_order.push(path_str.clone());
         self.modules
@@ -334,17 +326,17 @@ impl<'id> ProjectContext<'id> {
     }
 
     /// Get a module by its path.
-    pub fn get_module(&self, path: &str) -> Option<&ModuleContext<'id>> {
+    pub fn get_module(&self, path: &str) -> Option<&ModuleContext> {
         self.modules.get(path)
     }
 
     /// Get a mutable module by its path.
-    pub fn get_module_mut(&mut self, path: &str) -> Option<&mut ModuleContext<'id>> {
+    pub fn get_module_mut(&mut self, path: &str) -> Option<&mut ModuleContext> {
         self.modules.get_mut(path)
     }
 
     /// Iterate over all modules in discovery order.
-    pub fn modules_in_order(&self) -> impl Iterator<Item = (&str, &ModuleContext<'id>)> {
+    pub fn modules_in_order(&self) -> impl Iterator<Item = (&str, &ModuleContext)> {
         self.module_order
             .iter()
             .filter_map(move |path| self.modules.get(path).map(|m| (path.as_str(), m)))
@@ -399,12 +391,6 @@ impl<'id> ProjectContext<'id> {
         }
 
         None
-    }
-}
-
-impl<'id> Default for ProjectContext<'id> {
-    fn default() -> Self {
-        Self::new()
     }
 }
 

@@ -4,8 +4,8 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
-    pub(crate) fn analyze_item_impl(&mut self, item: &syn::ItemImpl) -> ResolvedItem<'id> {
+impl<'a> SemanticAnalyzer<'a> {
+    pub(crate) fn analyze_item_impl(&mut self, item: &syn::ItemImpl) -> ResolvedItem {
         // 1. Resolve Self Type
         let self_ty = self.resolve_type(&item.self_ty);
 
@@ -115,9 +115,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn analyze_impl_method(
         &mut self,
         method: &syn::ImplItemFn,
-        self_ty: &ResolvedType<'id>,
+        self_ty: &ResolvedType,
         type_name: Option<&str>,
-    ) -> ResolvedItem<'id> {
+    ) -> ResolvedItem {
         let name = method.sig.ident.to_string();
 
         // Enter generic scope for method generics (collects bounds)

@@ -5,7 +5,7 @@
 use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a try expression (`expr?`).
     ///
     /// The `?` operator unwraps `Result` or `Option` values, propagating errors/None.
@@ -15,7 +15,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_try(
         &mut self,
         expr: &syn::ExprTry,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let operand = self.analyze_expr(&expr.expr);
 
         // Determine the result type based on the operand's type.

@@ -3,13 +3,13 @@ use crate::semantic::ResolvedExpression;
 use swc_core::common::DUMMY_SP;
 use swc_core::ecma::ast::{Expr, IdentName, Lit, ObjectLit, PropOrSpread, TsConstAssertion};
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Compile prelude enum variants (Some, None, Ok, Err)
     pub(crate) fn compile_prelude_enum_variant(
         &self,
         enum_name: &str,
         variant_name: &str,
-        args: &[ResolvedExpression<'id>],
+        args: &[ResolvedExpression],
     ) -> Expr {
         match (enum_name, variant_name) {
             // Some(value) -> value (in TS, we use T | null for Option<T>)

@@ -8,11 +8,11 @@ use swc_core::ecma::ast::{
     TsModuleDecl, TsModuleName, TsNamespaceBody, TsTypeAnn,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     pub(crate) fn generate_impl(
         &self,
         type_id: crate::semantic::SymbolId,
-        items: &[ResolvedItem<'id>],
+        items: &[ResolvedItem],
     ) -> Option<Vec<ModuleItem>> {
         // Generate a namespace with the type name containing all impl methods
         let type_name = if let Some(info) = self.module.symbol_table.get(type_id) {

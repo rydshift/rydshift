@@ -5,15 +5,16 @@
 //! the raw `syn` AST, it produces these `ResolvedType` structures.
 //!
 //! These types are "resolved," meaning they are unambiguous and contain all the
-//! necessary semantic information (like unique IDs and module branding) needed
+//! necessary semantic information (like unique IDs and module references) needed
 //! for the final code generation phase.
 
 use crate::semantic::{ModuleId, SymbolId};
+use serde::{Deserialize, Serialize};
 
 /// Represents a primitive type that has a direct mapping to TypeScript.
 /// We differentiate between number and bigint to handle JavaScript's
 /// limitations with large integers.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum PrimitiveType {
     String,
     Char,
@@ -25,7 +26,7 @@ pub enum PrimitiveType {
 /// Represents the semantics of a dereference operation in Rust.
 /// This allows the code generator to emit the correct JavaScript for
 /// different dereference contexts (Copy types, moves, borrows, etc.).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum DereferenceSemantics {
     /// The dereference creates a bitwise copy (for Copy types).
     /// In JS, this means creating a new object: `{ ...self }` for structs.
@@ -36,31 +37,29 @@ pub enum DereferenceSemantics {
 }
 
 /// Represents a user-defined named type, such as a struct, enum, or union.
-/// It is "branded" with the `'id` lifetime to ensure it can only be
-/// associated with symbols from its original module.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct NamedType<'id> {
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct NamedType {
     /// The name of the type (e.g., "User", "Message").
     pub name: String,
     /// The unique ID linking to this type's definition in the symbol table.
     pub id: SymbolId,
-    /// The unique, branded token of the module where this type was defined.
-    pub token: ModuleId<'id>,
+    /// The module where this type was defined.
+    pub module: ModuleId,
 }
 
 /// Represents a generic type, like `Vec<T>` or `Option<T>`.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct GenericType<'id> {
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct GenericType {
     /// The base named type (e.g., `Vec`, `Option`, `Matrix`).
-    pub base: Box<NamedType<'id>>,
+    pub base: Box<NamedType>,
     /// The list of generic lifetime, type, and const parameters.
-    pub params: Vec<GenericParam<'id>>,
+    pub params: Vec<GenericParam>,
 }
 
 /// Represents a single generic parameter.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum GenericParam<'id> {
-    Type(ResolvedType<'id>),
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum GenericParam {
+    Type(ResolvedType),
     // Lifetimes are erased during compilation to TypeScript, but we
     // might need to track them for correctness checks.
     Lifetime(String),
@@ -70,10 +69,10 @@ pub enum GenericParam<'id> {
 }
 
 /// Represents a reference type, like `&str` or `&mut User`.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct ReferenceType<'id> {
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct ReferenceType {
     /// The type being referred to.
-    pub element_type: Box<ResolvedType<'id>>,
+    pub element_type: Box<ResolvedType>,
     /// Whether the reference is mutable (`&mut`).
     pub is_mutable: bool,
     // The lifetime is tracked for analysis but erased at codegen.
@@ -81,29 +80,29 @@ pub struct ReferenceType<'id> {
 }
 
 /// Represents a function pointer type, e.g., `fn(i32) -> bool`.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct FunctionType<'id> {
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct FunctionType {
     pub param_names: Vec<String>,
-    pub param_types: Vec<ResolvedType<'id>>,
-    pub return_type: Box<ResolvedType<'id>>,
+    pub param_types: Vec<ResolvedType>,
+    pub return_type: Box<ResolvedType>,
 }
 
 /// The core enum representing a fully resolved type in our IR.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum ResolvedType<'id> {
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum ResolvedType {
     Primitive(PrimitiveType),
-    Named(NamedType<'id>),
-    Generic(GenericType<'id>),
-    Tuple(Vec<ResolvedType<'id>>),
-    Reference(ReferenceType<'id>),
-    Function(FunctionType<'id>),
+    Named(NamedType),
+    Generic(GenericType),
+    Tuple(Vec<ResolvedType>),
+    Reference(ReferenceType),
+    Function(FunctionType),
     /// A fixed-size array, e.g., `[i32; 10]`.
     Array {
-        element_type: Box<ResolvedType<'id>>,
+        element_type: Box<ResolvedType>,
         length: usize,
     },
     /// A dynamically-sized slice, e.g., `&[i32]`.
-    Slice(Box<ResolvedType<'id>>),
+    Slice(Box<ResolvedType>),
     /// The unit type `()`, which maps to `void`.
     Unit,
     /// The never type `!`, which indicates a function that never returns.

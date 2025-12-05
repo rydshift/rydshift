@@ -2,11 +2,11 @@ use crate::semantic::{
     PrimitiveType, ResolvedExpressionKind, ResolvedLiteral, ResolvedType, SemanticAnalyzer,
 };
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub fn analyze_expr_lit(
         &mut self,
         lit: &syn::Lit,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let (resolved_lit, resolved_type) = match lit {
             syn::Lit::Str(s) => (
                 ResolvedLiteral::String(s.value()),

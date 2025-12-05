@@ -1,10 +1,10 @@
 use crate::semantic::{ResolvedExpressionKind, ResolvedType, SemanticAnalyzer};
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     pub(super) fn analyze_expr_block(
         &mut self,
         expr: &syn::ExprBlock,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let block = self.analyze_block(&expr.block);
         let ty = block
             .tail_expression

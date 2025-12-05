@@ -21,7 +21,7 @@ use swc_core::ecma::ast::{
     TsTypeParamDecl,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate TypeScript for union.
     ///
     /// Converts Rust union to a TypeScript discriminated union type

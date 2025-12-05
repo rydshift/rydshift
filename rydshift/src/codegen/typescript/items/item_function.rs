@@ -9,11 +9,11 @@ use swc_core::ecma::ast::{
     TsTypeAnn, TsTypeParam, TsTypeParamDecl, TsTypeParamInstantiation, TsTypeRef,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     pub(crate) fn generate_function(
         &self,
         id: crate::semantic::SymbolId,
-        body: &crate::semantic::ResolvedBlock<'id>,
+        body: &crate::semantic::ResolvedBlock,
     ) -> Option<Vec<ModuleItem>> {
         let info = self.module.symbol_table.get(id)?;
         match info {

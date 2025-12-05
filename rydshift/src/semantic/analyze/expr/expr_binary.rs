@@ -8,7 +8,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a binary expression (`a + b`, `x == y`, etc.).
     ///
     /// This function handles the following logic:
@@ -20,7 +20,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     pub(super) fn analyze_expr_binary(
         &mut self,
         expr: &syn::ExprBinary,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let left = self.analyze_expr(&expr.left);
         let right = self.analyze_expr(&expr.right);
 
@@ -101,9 +101,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     fn resolve_binary_op_type(
         &self,
         op: &ResolvedBinaryOp,
-        lhs_type: &ResolvedType<'id>,
-        rhs_type: &ResolvedType<'id>,
-    ) -> ResolvedType<'id> {
+        lhs_type: &ResolvedType,
+        rhs_type: &ResolvedType,
+    ) -> ResolvedType {
         match op {
             // Comparison operators check for `PartialEq` or `PartialOrd` and always result in `bool`.
             ResolvedBinaryOp::Eq | ResolvedBinaryOp::Ne => {
@@ -161,8 +161,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Checks if a type implements a specific trait for another type by querying the symbol table.
     fn types_implement_trait(
         &self,
-        lhs_type: &ResolvedType<'id>,
-        rhs_type: &ResolvedType<'id>,
+        lhs_type: &ResolvedType,
+        rhs_type: &ResolvedType,
         trait_name: &str,
     ) -> bool {
         // Primitives implement standard traits for themselves.
@@ -217,10 +217,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// block and extracts the associated `Output` type.
     pub(crate) fn resolve_trait_output_type(
         &self,
-        lhs_type: &ResolvedType<'id>,
-        rhs_type: &ResolvedType<'id>,
+        lhs_type: &ResolvedType,
+        rhs_type: &ResolvedType,
         trait_name: &str,
-    ) -> ResolvedType<'id> {
+    ) -> ResolvedType {
         // Handle primitive types first, as their operator behavior is built-in.
         if let ResolvedType::Primitive(_) = lhs_type
             && *lhs_type == *rhs_type {
@@ -263,10 +263,10 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Helper to create an assignment expression
     fn make_assign_expr(
         &self,
-        target: ResolvedExpression<'id>,
-        value: ResolvedExpression<'id>,
+        target: ResolvedExpression,
+        value: ResolvedExpression,
         op: ResolvedAssignOp,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         // Assignment expressions have unit type
         let kind = ResolvedExpressionKind::Assign {
             target: Box::new(target),

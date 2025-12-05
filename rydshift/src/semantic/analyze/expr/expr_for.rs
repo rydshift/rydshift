@@ -7,12 +7,12 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Analyzes a `for` loop expression, managing the break and label contexts.
     pub(super) fn analyze_expr_for(
         &mut self,
         expr: &syn::ExprForLoop,
-    ) -> (ResolvedExpressionKind<'id>, ResolvedType<'id>) {
+    ) -> (ResolvedExpressionKind, ResolvedType) {
         let label = expr.label.as_ref().map(|l| l.name.ident.to_string());
 
         // Push context: `for` loops cannot break with a value.
@@ -41,7 +41,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     }
 
     /// Resolves the `Item` associated type for the `IntoIterator` trait.
-    fn resolve_iterator_item_type(&mut self, iter_type: &ResolvedType<'id>) -> ResolvedType<'id> {
+    fn resolve_iterator_item_type(&mut self, iter_type: &ResolvedType) -> ResolvedType {
         // Handle well-known generic containers
         match iter_type {
             ResolvedType::Generic(g) => {
@@ -125,8 +125,8 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// Helper to resolve iterator Item type from registry, with proper generic substitution.
     fn resolve_iterator_item_from_registry(
         &mut self,
-        iter_type: &ResolvedType<'id>,
-    ) -> Option<ResolvedType<'id>> {
+        iter_type: &ResolvedType,
+    ) -> Option<ResolvedType> {
         use crate::registry::TypeRef as RegistryTypeRef;
 
         let type_name = match iter_type {
@@ -171,9 +171,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
     /// This is more accurate than the heuristic-based approach in helpers.rs.
     fn build_generic_bindings_from_indices(
         &self,
-        receiver_type: &ResolvedType<'id>,
+        receiver_type: &ResolvedType,
         param_indices: &std::collections::HashMap<String, usize>,
-    ) -> std::collections::HashMap<String, ResolvedType<'id>> {
+    ) -> std::collections::HashMap<String, ResolvedType> {
         let mut bindings = std::collections::HashMap::new();
 
         if let ResolvedType::Generic(g) = receiver_type {

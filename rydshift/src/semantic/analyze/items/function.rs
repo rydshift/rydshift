@@ -3,7 +3,7 @@ use crate::semantic::{
 };
 use syn;
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+impl<'a> SemanticAnalyzer<'a> {
     /// Pre-declare a function so it can be referenced before its full analysis.
     /// This enables forward references to functions defined later in the file.
     pub(crate) fn pre_declare_fn(&mut self, item: &syn::ItemFn) {
@@ -64,7 +64,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         let _ = self.define_in_scope(name, id);
     }
 
-    pub(crate) fn analyze_item_fn(&mut self, item: &syn::ItemFn) -> ResolvedItem<'id> {
+    pub(crate) fn analyze_item_fn(&mut self, item: &syn::ItemFn) -> ResolvedItem {
         let name = item.sig.ident.to_string();
 
         // 1. Enter Generic Scope - this allows T, U, etc. to be resolved

@@ -15,9 +15,9 @@ use swc_core::ecma::ast::{
 
 use super::TsCodegen;
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Compile a resolved statement into an SWC statement
-    pub(crate) fn compile_stmt(&self, stmt: &ResolvedStatement<'id>) -> Vec<Stmt> {
+    pub(crate) fn compile_stmt(&self, stmt: &ResolvedStatement) -> Vec<Stmt> {
         match stmt {
             ResolvedStatement::Let {
                 pattern,
@@ -54,7 +54,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Compile a local item (e.g., local function) as a statement
-    fn compile_local_item(&self, item: &ResolvedItem<'id>) -> Vec<Stmt> {
+    fn compile_local_item(&self, item: &ResolvedItem) -> Vec<Stmt> {
         match item {
             ResolvedItem::Function { id, body } => {
                 if let Some(SymbolInfo::Function {
@@ -178,8 +178,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
 
     fn compile_let_stmt(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-        initializer: Option<&crate::semantic::ResolvedExpression<'id>>,
+        pattern: &crate::semantic::ResolvedPattern,
+        initializer: Option<&crate::semantic::ResolvedExpression>,
     ) -> Vec<Stmt> {
         // Skip compile-time-only declarations (e.g., `let _: AssertParamIsClone<T>;`)
         // These have no initializer and use wildcard patterns - they're type assertions only
@@ -278,7 +278,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
 
     /// Get the variable's type from the symbol table based on the pattern.
     /// This is used to get the inferred type for collection constructors.
-    fn get_variable_type_from_pattern(&self, pattern: &ResolvedPattern<'id>) -> ResolvedType<'id> {
+    fn get_variable_type_from_pattern(&self, pattern: &ResolvedPattern) -> ResolvedType {
         if let ResolvedPattern::Identifier { id, .. } = pattern
             && let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id)
         {
@@ -298,8 +298,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// ```
     fn compile_let_with_try(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-        inner_expr: &ResolvedExpression<'id>,
+        pattern: &crate::semantic::ResolvedPattern,
+        inner_expr: &ResolvedExpression,
     ) -> Vec<Stmt> {
         // Check for map_err pattern: expr.map_err(closure)?
         if let ResolvedExpressionKind::MethodCall {
@@ -322,9 +322,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Generates flattened if-return code
     fn compile_try_with_map_err(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-        base_expr: &ResolvedExpression<'id>,
-        error_closure: &ResolvedExpression<'id>,
+        pattern: &crate::semantic::ResolvedPattern,
+        base_expr: &ResolvedExpression,
+        error_closure: &ResolvedExpression,
     ) -> Vec<Stmt> {
         // Extract the closure body (the mapped error expression)
         let mapped_error = if let ResolvedExpressionKind::Closure { body, .. } = &error_closure.kind
@@ -354,8 +354,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Generates: const n = Number(s); if (Number.isNaN(n)) { return error; }
     fn compile_parse_with_error(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-        string_expr: &ResolvedExpression<'id>,
+        pattern: &crate::semantic::ResolvedPattern,
+        string_expr: &ResolvedExpression,
         mapped_error: Expr,
     ) -> Vec<Stmt> {
         let compiled_string = self.compile_expr(string_expr);
@@ -431,8 +431,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile a generic Result try with mapped error
     fn compile_result_try_with_mapped_error(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-        base_expr: &ResolvedExpression<'id>,
+        pattern: &crate::semantic::ResolvedPattern,
+        base_expr: &ResolvedExpression,
         mapped_error: Expr,
     ) -> Vec<Stmt> {
         let temp_var = Ident::new("__res".into(), DUMMY_SP, SyntaxContext::empty());
@@ -506,8 +506,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile simple try without map_err
     fn compile_simple_try(
         &self,
-        pattern: &crate::semantic::ResolvedPattern<'id>,
-        inner_expr: &ResolvedExpression<'id>,
+        pattern: &crate::semantic::ResolvedPattern,
+        inner_expr: &ResolvedExpression,
     ) -> Vec<Stmt> {
         let try_name = self.unique_try();
         let temp_var = Ident::new(try_name.into(), DUMMY_SP, SyntaxContext::empty());
@@ -644,7 +644,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Extract identifier from pattern (for simple identifier patterns)
-    fn pattern_to_ident(&self, pattern: &crate::semantic::ResolvedPattern<'id>) -> Ident {
+    fn pattern_to_ident(&self, pattern: &crate::semantic::ResolvedPattern) -> Ident {
         match pattern {
             crate::semantic::ResolvedPattern::Identifier { name, .. } => {
                 Ident::new(name.clone().into(), DUMMY_SP, SyntaxContext::empty())
@@ -654,7 +654,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Check if a pattern contains any mutable bindings
-    pub(crate) fn is_pattern_mutable(pattern: &crate::semantic::ResolvedPattern<'id>) -> bool {
+    pub(crate) fn is_pattern_mutable(pattern: &crate::semantic::ResolvedPattern) -> bool {
         match pattern {
             crate::semantic::ResolvedPattern::Identifier { is_mut, .. } => *is_mut,
             crate::semantic::ResolvedPattern::Tuple(patterns) => {
@@ -676,9 +676,9 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     /// Compile an if expression as a statement (for early returns, etc.)
     fn compile_if_stmt(
         &self,
-        condition: &crate::semantic::ResolvedExpression<'id>,
-        then_block: &ResolvedBlock<'id>,
-        else_block: Option<&ResolvedBlock<'id>>,
+        condition: &crate::semantic::ResolvedExpression,
+        then_block: &ResolvedBlock,
+        else_block: Option<&ResolvedBlock>,
     ) -> Vec<Stmt> {
         let test = Box::new(self.compile_expr(condition));
         let cons_stmts = self.compile_block_stmts(then_block);
@@ -706,7 +706,7 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     }
 
     /// Compile a block's statements into a vector of SWC statements
-    pub(crate) fn compile_block_stmts(&self, block: &ResolvedBlock<'id>) -> Vec<Stmt> {
+    pub(crate) fn compile_block_stmts(&self, block: &ResolvedBlock) -> Vec<Stmt> {
         let mut stmts: Vec<Stmt> = block
             .statements
             .iter()

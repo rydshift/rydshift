@@ -10,7 +10,7 @@ use swc_core::ecma::ast::{
     ModuleItem, NewExpr, Param, Pat, Stmt, Str, ThrowStmt, TsTypeAnn, TsTypeParam, TsTypeParamDecl,
 };
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate TypeScript for a foreign module (extern block).
     ///
     /// Creates stub functions that throw "not implemented" errors,
@@ -58,8 +58,8 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
     fn generate_foreign_stub(
         &self,
         name: &str,
-        signature: &crate::semantic::FunctionType<'id>,
-        generics: &[crate::semantic::GenericParamDef<'id>],
+        signature: &crate::semantic::FunctionType,
+        generics: &[crate::semantic::GenericParamDef],
         abi: Option<&str>,
         type_compiler: &TypeCompiler,
     ) -> Vec<ModuleItem> {

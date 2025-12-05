@@ -2,8 +2,8 @@ use super::TsCodegen;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr};
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
-    pub(crate) fn compile_block_expr(&self, block: &crate::semantic::ResolvedBlock<'id>) -> Expr {
+impl<'a> TsCodegen<'a> {
+    pub(crate) fn compile_block_expr(&self, block: &crate::semantic::ResolvedBlock) -> Expr {
         // If block has only a tail expression, return it directly
         if block.statements.is_empty()
             && let Some(tail) = &block.tail_expression

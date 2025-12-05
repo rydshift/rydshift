@@ -6,7 +6,7 @@ use crate::semantic::{SymbolId, SymbolInfo};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl};
 
-impl<'a, 'id> TsCodegen<'a, 'id> {
+impl<'a> TsCodegen<'a> {
     /// Generate a TypeScript type alias from a Rust type alias
     /// e.g., `type UserId = u128;` -> `export type UserId = bigint;`
     pub(crate) fn generate_type_alias(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
