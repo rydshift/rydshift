@@ -1,6 +1,6 @@
 # Rydshift Parity Test Results
 
-Generated: 2025-12-03T21:41:09.780Z
+Generated: 2025-12-05T23:31:28.990Z
 
 ## Summary
 
@@ -8,10 +8,10 @@ Generated: 2025-12-03T21:41:09.780Z
 |--------|-------|
 | Mode | JavaScript Only |
 | Total Tests | 136 |
-| Passed | 112 ✅ |
-| Failed | 24 ❌ |
-| Skipped | 13 ⏭️ |
-| Pass Rate | 82.4% |
+| Passed | 95 ✅ |
+| Failed | 41 ❌ |
+| Skipped | 11 ⏭️ |
+| Pass Rate | 69.9% |
 
 ## Module Results
 
@@ -23,8 +23,8 @@ Generated: 2025-12-03T21:41:09.780Z
 | match_expressions | 18 | 16 | 2 | 0 | ⚠️ Partial |
 | shadowing_test | 10 | 10 | 0 | 4 | ✅ Pass |
 | console_test | 8 | 0 | 8 | 0 | ❌ Fail |
-| advanced_features | 20 | 16 | 4 | 1 | ⚠️ Partial |
-| closure_types_test | 3 | 1 | 2 | 1 | ⚠️ Partial |
+| advanced_features | 20 | 0 | 20 | 0 | ❌ Fail |
+| closure_types_test | 3 | 0 | 3 | 0 | ❌ Fail |
 | parameter_destructuring | 5 | 5 | 0 | 0 | ✅ Pass |
 | simple_functions | 10 | 9 | 1 | 0 | ⚠️ Partial |
 | test_macros | 4 | 2 | 2 | 0 | ⚠️ Partial |
@@ -182,65 +182,198 @@ Actual:   undefined |
 ### advanced_features
 
 <details>
-<summary>4 failed test(s)</summary>
+<summary>20 failed test(s)</summary>
+
+#### ❌ bigint_literals
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ bigint_arithmetic
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ get_static_number
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
 
 #### ❌ point_methods
 
 | Field | Value |
 |-------|-------|
-| Rust | `5` |
-| JavaScript | `error` |
-| Error | Point\.distance\_from\_origin is not a function\. \(In 'Point\.distance\_from\_origin\(p\)', 'Point\.distance\_from\_origin' is undefined\) |
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ traffic_light_duration
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ drawable_rectangle
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ drawable_circle
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ process_message_quit
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
 
 #### ❌ process_message_move
 
 | Field | Value |
 |-------|-------|
-| Rust | `Move to \(10, 20\)` |
-| JavaScript | `undefined` |
-| Error | Expected: Move to \(10, 20\)
-Actual:   undefined |
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
 
 #### ❌ process_message_write
 
 | Field | Value |
 |-------|-------|
-| Rust | `Write: Hello World` |
-| JavaScript | `undefined` |
-| Error | Expected: Write: Hello World
-Actual:   undefined |
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
 
 #### ❌ process_message_color
 
 | Field | Value |
 |-------|-------|
-| Rust | `Color: rgb\(255, 128, 64\)` |
-| JavaScript | `undefined` |
-| Error | Expected: Color: rgb\(255, 128, 64\)
-Actual:   undefined |
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ create_move_message
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ create_color_message
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ convert_km_to_miles
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ distance_point_2d
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ module_add
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ module_multiply
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ module_is_even_true
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ module_is_even_false
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
+
+#### ❌ unsafe_function
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js"` |
+| Error | Failed to load JS module: 2 errors building "/Users/jakoblochinski/Softworks/GitHub/rydshift/rydshift/outputs/javascript/advanced\_features/output\.js" |
 
 </details>
 
 ### closure_types_test
 
 <details>
-<summary>2 failed test(s)</summary>
+<summary>3 failed test(s)</summary>
+
+#### ❌ closure_with_explicit_types
+
+| Field | Value |
+|-------|-------|
+| Rust | `N/A` |
+| JavaScript | `error: BuildMessage: Unexpected \.\.\.` |
+| Error | Failed to load JS module: BuildMessage: Unexpected \.\.\. |
 
 #### ❌ closure_in_iterator
 
 | Field | Value |
 |-------|-------|
-| Rust | `undefined` |
-| JavaScript | `error` |
-| Error | undefined is not an object \(evaluating '\(void 0\)\.map'\) |
+| Rust | `N/A` |
+| JavaScript | `error: BuildMessage: Unexpected \.\.\.` |
+| Error | Failed to load JS module: BuildMessage: Unexpected \.\.\. |
 
 #### ❌ filter_closure
 
 | Field | Value |
 |-------|-------|
-| Rust | `undefined` |
-| JavaScript | `error` |
-| Error | undefined is not an object \(evaluating '\(void 0\)\.filter'\) |
+| Rust | `N/A` |
+| JavaScript | `error: BuildMessage: Unexpected \.\.\.` |
+| Error | Failed to load JS module: BuildMessage: Unexpected \.\.\. |
 
 </details>
 

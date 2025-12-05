@@ -13,7 +13,21 @@
 
 use super::RegistryError;
 use crate::registry::{ImplInfo, SymbolInfo};
-use futures_executor::block_on;
+use std::sync::OnceLock;
+use tokio::runtime::Runtime;
+
+/// Get or create a shared tokio runtime for blocking on async operations
+fn get_runtime() -> &'static Runtime {
+    static RUNTIME: OnceLock<Runtime> = OnceLock::new();
+    RUNTIME.get_or_init(|| {
+        Runtime::new().expect("Failed to create tokio runtime")
+    })
+}
+
+/// Block on an async operation using the shared tokio runtime
+fn block_on<F: std::future::Future>(f: F) -> F::Output {
+    get_runtime().block_on(f)
+}
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};

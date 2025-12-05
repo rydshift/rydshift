@@ -79,8 +79,8 @@ export function getModuleNames(): string[] {
 }
 
 /**
- * JavaScript output path for a module.
+ * JavaScript output path for a module (debug mode structure).
  */
 export function getJsOutputPath(moduleName: string): string {
-	return `../../rydshift/outputs/javascript/${moduleName}.js`;
+	return `../../rydshift/outputs/javascript/${moduleName}/output.js`;
 }
