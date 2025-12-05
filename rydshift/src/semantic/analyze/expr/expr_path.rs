@@ -140,6 +140,40 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 }
         }
 
+        // Try registry lookup for constants (any multi-segment path)
+        if path.segments.len() >= 2 {
+            let full_path: String = path
+                .segments
+                .iter()
+                .map(|s| s.ident.to_string())
+                .collect::<Vec<_>>()
+                .join("::");
+
+            // Check registry for constants - clone the type to avoid borrow issues
+            let const_type = self
+                .project
+                .registry
+                .as_ref()
+                .and_then(|r| r.get_by_path(&full_path))
+                .and_then(|item| {
+                    if let crate::registry::RegistryItem::Constant(const_def) = item {
+                        Some(const_def.ty.clone())
+                    } else {
+                        None
+                    }
+                });
+
+            if let Some(type_ref) = const_type {
+                let return_type = self.convert_type_ref_to_resolved(&type_ref);
+                return (
+                    ResolvedExpressionKind::StdConstant {
+                        path: full_path,
+                    },
+                    return_type,
+                );
+            }
+        }
+
         // Fallback: couldn't resolve the path
         (
             ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),

@@ -227,7 +227,182 @@ impl<'a, 'id> TsCodegen<'a, 'id> {
                 &expr.resolved_type,
             ),
             ResolvedExpressionKind::Await(inner) => self.compile_await_expr(inner),
+            ResolvedExpressionKind::StdFunctionCall { path, args } => {
+                self.compile_std_function_call(path, args)
+            }
+            ResolvedExpressionKind::StdConstant { path } => self.compile_std_constant(path),
         }
+    }
+
+    /// Compile a standalone function call from stdlib/external crate (e.g., std::mem::drop)
+    fn compile_std_function_call(
+        &self,
+        path: &str,
+        args: &[ResolvedExpression<'id>],
+    ) -> Expr {
+        let compiled_args: Vec<ExprOrSpread> = args
+            .iter()
+            .map(|arg| ExprOrSpread {
+                spread: None,
+                expr: Box::new(self.compile_expr(arg)),
+            })
+            .collect();
+
+        // Handle common stdlib functions with JavaScript equivalents
+        match path {
+            // std::mem functions
+            "std::mem::drop" => {
+                // drop() is a no-op in JavaScript - just evaluate the expression
+                if let Some(arg) = compiled_args.into_iter().next() {
+                    *arg.expr
+                } else {
+                    self.undefined_expr()
+                }
+            }
+            "std::mem::swap" => {
+                // swap(&mut a, &mut b) -> [a, b] = [b, a] (requires IIFE for expression context)
+                // For now, just compile as undefined (swap is typically used as statement)
+                self.undefined_expr()
+            }
+            "std::mem::take" | "std::mem::replace" => {
+                // take/replace need IIFE - just return the first arg for now
+                if let Some(arg) = compiled_args.into_iter().next() {
+                    *arg.expr
+                } else {
+                    self.undefined_expr()
+                }
+            }
+
+            // std::cmp functions
+            "std::cmp::max" | "core::cmp::max" => {
+                self.static_method_call("Math", "max", compiled_args, None)
+            }
+            "std::cmp::min" | "core::cmp::min" => {
+                self.static_method_call("Math", "min", compiled_args, None)
+            }
+
+            // std::convert functions
+            "std::convert::identity" | "core::convert::identity" => {
+                if let Some(arg) = compiled_args.into_iter().next() {
+                    *arg.expr
+                } else {
+                    self.undefined_expr()
+                }
+            }
+
+            // Default: generate a qualified call (may need import handling)
+            _ => {
+                // Convert path to JavaScript identifier (e.g., std::mem::drop -> std_mem_drop)
+                // For now, just use the last segment
+                let func_name = path.split("::").last().unwrap_or(path);
+                Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
+                        func_name.to_case(Case::Camel).into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    )))),
+                    args: compiled_args,
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
+                })
+            }
+        }
+    }
+
+    /// Compile a stdlib constant (e.g., std::f64::consts::PI)
+    fn compile_std_constant(&self, path: &str) -> Expr {
+        match path {
+            // Math constants
+            "std::f64::consts::PI" | "core::f64::consts::PI" | "f64::consts::PI" => {
+                self.math_property("PI")
+            }
+            "std::f64::consts::E" | "core::f64::consts::E" | "f64::consts::E" => {
+                self.math_property("E")
+            }
+            "std::f64::consts::TAU" | "core::f64::consts::TAU" | "f64::consts::TAU" => {
+                // TAU = 2 * PI
+                Expr::Bin(BinExpr {
+                    span: DUMMY_SP,
+                    op: BinaryOp::Mul,
+                    left: Box::new(Expr::Lit(Lit::Num(Number {
+                        span: DUMMY_SP,
+                        value: 2.0,
+                        raw: None,
+                    }))),
+                    right: Box::new(self.math_property("PI")),
+                })
+            }
+            "std::f64::consts::SQRT_2" | "core::f64::consts::SQRT_2" | "f64::consts::SQRT_2" => {
+                self.math_property("SQRT2")
+            }
+            "std::f64::consts::LN_2" | "core::f64::consts::LN_2" | "f64::consts::LN_2" => {
+                self.math_property("LN2")
+            }
+            "std::f64::consts::LN_10" | "core::f64::consts::LN_10" | "f64::consts::LN_10" => {
+                self.math_property("LN10")
+            }
+
+            // Integer max/min values
+            "i8::MAX" | "std::i8::MAX" => self.number_literal(i8::MAX as f64),
+            "i8::MIN" | "std::i8::MIN" => self.number_literal(i8::MIN as f64),
+            "i16::MAX" | "std::i16::MAX" => self.number_literal(i16::MAX as f64),
+            "i16::MIN" | "std::i16::MIN" => self.number_literal(i16::MIN as f64),
+            "i32::MAX" | "std::i32::MAX" => self.number_literal(i32::MAX as f64),
+            "i32::MIN" | "std::i32::MIN" => self.number_literal(i32::MIN as f64),
+            "u8::MAX" | "std::u8::MAX" => self.number_literal(u8::MAX as f64),
+            "u16::MAX" | "std::u16::MAX" => self.number_literal(u16::MAX as f64),
+            "u32::MAX" | "std::u32::MAX" => self.number_literal(u32::MAX as f64),
+            "usize::MAX" | "std::usize::MAX" => {
+                // Use Number.MAX_SAFE_INTEGER for usize
+                Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "Number".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("MAX_SAFE_INTEGER".into(), DUMMY_SP)),
+                })
+            }
+
+            // Float special values
+            "f64::INFINITY" | "std::f64::INFINITY" => Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(Expr::Ident(Ident::new(
+                    "Number".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                prop: MemberProp::Ident(IdentName::new("POSITIVE_INFINITY".into(), DUMMY_SP)),
+            }),
+            "f64::NEG_INFINITY" | "std::f64::NEG_INFINITY" => Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(Expr::Ident(Ident::new(
+                    "Number".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                prop: MemberProp::Ident(IdentName::new("NEGATIVE_INFINITY".into(), DUMMY_SP)),
+            }),
+            "f64::NAN" | "std::f64::NAN" => Expr::Ident(Ident::new(
+                "NaN".into(),
+                DUMMY_SP,
+                SyntaxContext::empty(),
+            )),
+
+            // Default: use undefined
+            _ => self.undefined_expr(),
+        }
+    }
+
+    /// Create a number literal expression
+    fn number_literal(&self, value: f64) -> Expr {
+        Expr::Lit(Lit::Num(Number {
+            span: DUMMY_SP,
+            value,
+            raw: None,
+        }))
     }
 
     fn compile_js_global_constant(&self, constant: JsGlobalConstant) -> Expr {

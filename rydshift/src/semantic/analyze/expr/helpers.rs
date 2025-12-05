@@ -383,4 +383,105 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             _ => false,
         }
     }
+
+    /// Check if a type implements a given trait.
+    /// Returns true if the type implements the trait (either via local impls or registry).
+    pub(crate) fn type_implements_trait(&self, ty: &ResolvedType<'id>, trait_name: &str) -> bool {
+        use crate::semantic::SymbolInfo;
+
+        // Get the type path for lookup
+        let type_path = match ty {
+            ResolvedType::Named(n) => &n.name,
+            ResolvedType::Generic(g) => &g.base.name,
+            ResolvedType::Primitive(_) => {
+                // Primitives implement common traits
+                return self.primitive_implements_trait(ty, trait_name);
+            }
+            _ => return false,
+        };
+
+        // Check local symbol table first
+        if let Some(id) = self.resolve_in_scope(type_path)
+            && let Some(info) = self.module().symbol_table.get(id)
+        {
+            let implemented_traits = match info {
+                SymbolInfo::Struct {
+                    implemented_traits, ..
+                } => Some(implemented_traits),
+                SymbolInfo::Enum {
+                    implemented_traits, ..
+                } => Some(implemented_traits),
+                SymbolInfo::Union {
+                    implemented_traits, ..
+                } => Some(implemented_traits),
+                _ => None,
+            };
+
+            if let Some(traits) = implemented_traits {
+                for impl_info in traits.values() {
+                    if impl_info.trait_name == trait_name {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        // Check registry
+        if let Some(registry) = self.project.registry.as_ref() {
+            // Try various path formats for common traits
+            let trait_paths = vec![
+                trait_name.to_string(),
+                format!("std::iter::{}", trait_name),
+                format!("core::iter::{}", trait_name),
+                format!("std::ops::{}", trait_name),
+                format!("core::ops::{}", trait_name),
+                format!("std::cmp::{}", trait_name),
+                format!("core::cmp::{}", trait_name),
+                format!("std::clone::{}", trait_name),
+                format!("core::clone::{}", trait_name),
+                format!("std::fmt::{}", trait_name),
+                format!("core::fmt::{}", trait_name),
+            ];
+
+            for trait_path in trait_paths {
+                if registry.implements_trait(type_path, &trait_path) {
+                    return true;
+                }
+            }
+        }
+
+        false
+    }
+
+    /// Check if a primitive type implements a trait (hardcoded for common cases)
+    fn primitive_implements_trait(&self, ty: &ResolvedType<'id>, trait_name: &str) -> bool {
+        match trait_name {
+            // All primitives implement these
+            "Copy" | "Clone" | "Debug" | "PartialEq" | "Eq" | "Hash" => true,
+            // Numeric traits
+            "Add" | "Sub" | "Mul" | "Div" | "Rem" => {
+                matches!(
+                    ty,
+                    ResolvedType::Primitive(PrimitiveType::Number | PrimitiveType::BigInt)
+                )
+            }
+            "Neg" => {
+                matches!(
+                    ty,
+                    ResolvedType::Primitive(PrimitiveType::Number | PrimitiveType::BigInt)
+                )
+            }
+            "Not" => matches!(ty, ResolvedType::Primitive(PrimitiveType::Bool)),
+            "PartialOrd" | "Ord" => {
+                matches!(
+                    ty,
+                    ResolvedType::Primitive(
+                        PrimitiveType::Number | PrimitiveType::BigInt | PrimitiveType::String
+                    )
+                )
+            }
+            "Default" => true, // All primitives have defaults
+            _ => false,
+        }
+    }
 }

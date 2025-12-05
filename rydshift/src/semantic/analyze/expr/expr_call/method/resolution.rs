@@ -167,12 +167,42 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Get the type path for registry lookup
         let type_path = Self::resolved_type_to_registry_path(current_type)?;
 
-        // Clone the method signature to release the borrow on registry
-        let method_sig: MethodSig = {
+        // Try direct method lookup first (most efficient)
+        let method_sig: Option<MethodSig> = {
             let registry = self.project.registry.as_ref()?;
-            registry.find_method(&type_path, method_name)?.clone()
+            registry.find_method(&type_path, method_name).cloned()
         };
 
+        // If direct lookup found a method, use it
+        if let Some(sig) = method_sig {
+            return self.convert_method_sig_to_types(sig, original_receiver);
+        }
+
+        // Fall back to checking all impls for the type
+        // This catches methods from blanket impls or less common trait implementations
+        let method_from_impls: Option<MethodSig> = {
+            let registry = self.project.registry.as_ref()?;
+            registry
+                .get_impls(&type_path)
+                .into_iter()
+                .flat_map(|impl_def| impl_def.methods.iter())
+                .find(|m| m.name == method_name)
+                .cloned()
+        };
+
+        if let Some(sig) = method_from_impls {
+            return self.convert_method_sig_to_types(sig, original_receiver);
+        }
+
+        None
+    }
+
+    /// Convert a MethodSig to parameter and return types with generic substitution
+    fn convert_method_sig_to_types(
+        &mut self,
+        method_sig: MethodSig,
+        original_receiver: &ResolvedType<'id>,
+    ) -> Option<(Vec<ResolvedType<'id>>, ResolvedType<'id>)> {
         // Build generic bindings from the original receiver type
         // (e.g., for Option<String>, bindings = {"T" => String})
         let bindings = self.build_generic_bindings(original_receiver);

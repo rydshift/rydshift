@@ -117,6 +117,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     for bound in bounds {
                         if let ResolvedType::Named(named) = bound {
                             // Look up the trait to see if it has this associated type
+                            // First, check local traits
                             if let Some(trait_id) = self.resolve_in_scope(&named.name)
                                 && let Some(SymbolInfo::Trait {
                                     associated_types, ..
@@ -127,6 +128,23 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                                             assoc_type_name: second_name,
                                         };
                                     }
+
+                            // Second, check registry for trait definitions
+                            let trait_name = named.name.clone();
+                            let has_assoc_type = self
+                                .project
+                                .registry
+                                .as_ref()
+                                .and_then(|r| r.get_trait(&trait_name))
+                                .map(|t| t.associated_types.iter().any(|at| at.name == second_name))
+                                .unwrap_or(false);
+
+                            if has_assoc_type {
+                                return ResolvedType::QualifiedAssociatedType {
+                                    generic_name: first_name,
+                                    assoc_type_name: second_name,
+                                };
+                            }
                         }
                     }
                 }
@@ -272,6 +290,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         path: &str,
         generic_args: Vec<GenericParam<'id>>,
     ) -> Option<ResolvedType<'id>> {
+        // Try direct type alias lookup first (more efficient)
+        let type_alias_target = {
+            let registry = self.project.registry.as_ref()?;
+            registry.get_type_alias(path).map(|ta| ta.target.clone())
+        };
+
+        if let Some(target) = type_alias_target {
+            return Some(self.convert_type_ref_to_resolved(&target));
+        }
+
         // Clone the item to release the borrow on self.project.registry
         let item = {
             let registry = self.project.registry.as_ref()?;
@@ -431,6 +459,25 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             RegistryTypeRef::Never => ResolvedType::Never,
             _ => ResolvedType::Unknown,
         }
+    }
+
+    /// Resolve an associated type for a concrete type implementing a trait.
+    /// For example, resolve `<Vec<i32> as IntoIterator>::Item` to `i32`.
+    pub(crate) fn resolve_concrete_associated_type(
+        &mut self,
+        type_path: &str,
+        trait_path: &str,
+        assoc_name: &str,
+    ) -> Option<ResolvedType<'id>> {
+        // Clone the type_ref to avoid borrow issues
+        let type_ref = self
+            .project
+            .registry
+            .as_ref()
+            .and_then(|r| r.resolve_associated_type(type_path, trait_path, assoc_name))
+            .cloned()?;
+
+        Some(self.convert_type_ref_to_resolved(&type_ref))
     }
 
     /// Convert a ResolvedName to a ResolvedType.

@@ -231,6 +231,41 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                     }
                 }
             }
+
+            // Check for multi-segment paths that could be stdlib/external functions
+            // (e.g., std::mem::drop, std::cmp::max, std::io::stdin)
+            if path.segments.len() >= 2 {
+                let full_path: String = path
+                    .segments
+                    .iter()
+                    .map(|s| s.ident.to_string())
+                    .collect::<Vec<_>>()
+                    .join("::");
+
+                // Try registry lookup for standalone functions
+                // Clone the output type to avoid borrow issues
+                let func_output = self
+                    .project
+                    .registry
+                    .as_ref()
+                    .and_then(|r| r.get_function(&full_path))
+                    .map(|f| f.sig.output.clone());
+
+                if let Some(output_type) = func_output {
+                    let args: Vec<ResolvedExpression<'id>> =
+                        expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
+
+                    let return_type = self.convert_type_ref_to_resolved(&output_type);
+
+                    return (
+                        ResolvedExpressionKind::StdFunctionCall {
+                            path: full_path,
+                            args,
+                        },
+                        return_type,
+                    );
+                }
+            }
         }
 
         // Fallback: analyze as a regular function call

@@ -219,6 +219,18 @@ pub enum ResolvedExpressionKind<'id> {
     },
     /// Await expression (e.g., `future.await`)
     Await(Box<ResolvedExpression<'id>>),
+    /// Standalone function call from stdlib/external crate (e.g., `std::mem::drop()`, `std::cmp::max()`)
+    StdFunctionCall {
+        /// Full path to the function (e.g., "std::mem::drop")
+        path: String,
+        /// Arguments to the function
+        args: Vec<ResolvedExpression<'id>>,
+    },
+    /// Standard library constant (e.g., `std::f64::consts::PI`, `i32::MAX`)
+    StdConstant {
+        /// Full path to the constant
+        path: String,
+    },
 }
 
 /// Known JavaScript global constants

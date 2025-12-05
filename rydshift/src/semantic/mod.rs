@@ -543,6 +543,12 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 // Return as a type since we can't create a proper SymbolId for registry items
                 return Some(ResolvedName::Type(ty.clone()));
             }
+
+            // Try to find a nested module (e.g., std::collections::HashMap -> std::collections)
+            let module_path = format!("{}::{}", type_name, name);
+            if let Some(item) = registry.get_by_path(&module_path) {
+                return Some(self.convert_registry_item_to_resolved_name(item));
+            }
         }
         None
     }

@@ -91,28 +91,6 @@ impl TypeRegistry {
             .find(|m| m.name == method_name)
     }
 
-    /// Find a method by simple type name (tries multiple matches)
-    pub fn find_method_by_name(&self, type_name: &str, method_name: &str) -> Option<&MethodSig> {
-        // First try direct path lookup
-        if let Some(method) = self.find_method(type_name, method_name) {
-            return Some(method);
-        }
-
-        // Try looking up by simple name and checking each match
-        for item in self.get_by_name(type_name) {
-            let type_path = match item {
-                RegistryItem::Struct(s) => s.path.join("::"),
-                RegistryItem::Enum(e) => e.path.join("::"),
-                _ => continue,
-            };
-            if let Some(method) = self.find_method(&type_path, method_name) {
-                return Some(method);
-            }
-        }
-
-        None
-    }
-
     /// Check if a type implements a trait
     pub fn implements_trait(&self, type_path: &str, trait_path: &str) -> bool {
         self.trait_impls
