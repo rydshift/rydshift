@@ -6,6 +6,10 @@
 //! Note: Many fields are parsed but not directly read. They are used by serde
 //! for deserialization and may be needed for future features.
 
+// Allow dead code - these structs/fields are used by serde for deserialization
+// even if we don't directly access all fields in our code
+#![allow(dead_code)]
+
 use serde::Deserialize;
 use std::collections::HashMap;
 use std::path::Path;
@@ -31,17 +35,39 @@ pub struct RustdocJson {
     pub format_version: u32,
 }
 
+/// Minimum supported rustdoc JSON format version
+const MIN_FORMAT_VERSION: u32 = 28;
+/// Maximum supported rustdoc JSON format version
+const MAX_FORMAT_VERSION: u32 = 40;
+
 impl RustdocJson {
     /// Load rustdoc JSON from a file
     pub fn from_file(path: &Path) -> Result<Self, RegistryError> {
         let file = std::fs::File::open(path)?;
         let reader = std::io::BufReader::new(file);
-        serde_json::from_reader(reader).map_err(|e| RegistryError::Parse(e.to_string()))
+        let json: Self =
+            serde_json::from_reader(reader).map_err(|e| RegistryError::Parse(e.to_string()))?;
+        json.validate_format()?;
+        Ok(json)
     }
 
     /// Parse rustdoc JSON from a string
     pub fn from_str(json: &str) -> Result<Self, RegistryError> {
-        serde_json::from_str(json).map_err(|e| RegistryError::Parse(e.to_string()))
+        let parsed: Self =
+            serde_json::from_str(json).map_err(|e| RegistryError::Parse(e.to_string()))?;
+        parsed.validate_format()?;
+        Ok(parsed)
+    }
+
+    /// Validate the format version is within supported range
+    fn validate_format(&self) -> Result<(), RegistryError> {
+        if self.format_version < MIN_FORMAT_VERSION || self.format_version > MAX_FORMAT_VERSION {
+            return Err(RegistryError::InvalidFormat {
+                expected: MAX_FORMAT_VERSION,
+                found: self.format_version,
+            });
+        }
+        Ok(())
     }
 }
 

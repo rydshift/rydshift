@@ -1,4 +1,4 @@
-use crate::registry::{GenericParam, GenericType, NamedType, PrimitiveType, ResolvedType, SemanticAnalyzer};
+use crate::registry::{GenericParam, GenericType, PrimitiveType, ResolvedType, SemanticAnalyzer};
 use crate::semantic::{JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind};
 use std::collections::HashMap;
 
@@ -75,7 +75,6 @@ impl GenericReturnMethod {
         )
     }
 }
-
 
 impl<'a> SemanticAnalyzer<'a> {
     /// Converts a ResolvedType to a path string suitable for registry lookup.
@@ -182,7 +181,6 @@ impl<'a> SemanticAnalyzer<'a> {
     /// This is used when the DB returns a type with generic parameters that need
     /// to be substituted with actual types from the receiver.
     pub(crate) fn substitute_generics(
-        &self,
         ty: ResolvedType,
         bindings: &HashMap<String, ResolvedType>,
     ) -> ResolvedType {
@@ -201,7 +199,7 @@ impl<'a> SemanticAnalyzer<'a> {
                     .into_iter()
                     .map(|p| match p {
                         GenericParam::Type(t) => {
-                            GenericParam::Type(self.substitute_generics(t, bindings))
+                            GenericParam::Type(Self::substitute_generics(t, bindings))
                         }
                         GenericParam::Lifetime(l) => GenericParam::Lifetime(l),
                         GenericParam::Const(c) => GenericParam::Const(c),
@@ -214,7 +212,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 })
             }
             ResolvedType::Reference(ref_type) => {
-                let inner = self.substitute_generics(*ref_type.element_type, bindings);
+                let inner = Self::substitute_generics(*ref_type.element_type, bindings);
                 ResolvedType::Reference(crate::registry::ReferenceType {
                     element_type: Box::new(inner),
                     is_mutable: ref_type.is_mutable,
@@ -224,15 +222,18 @@ impl<'a> SemanticAnalyzer<'a> {
             ResolvedType::Tuple(types) => ResolvedType::Tuple(
                 types
                     .into_iter()
-                    .map(|t| self.substitute_generics(t, bindings))
+                    .map(|t| Self::substitute_generics(t, bindings))
                     .collect(),
             ),
-            ResolvedType::Array { element_type, length } => ResolvedType::Array {
-                element_type: Box::new(self.substitute_generics(*element_type, bindings)),
+            ResolvedType::Array {
+                element_type,
+                length,
+            } => ResolvedType::Array {
+                element_type: Box::new(Self::substitute_generics(*element_type, bindings)),
                 length,
             },
             ResolvedType::Slice(inner) => {
-                ResolvedType::Slice(Box::new(self.substitute_generics(*inner, bindings)))
+                ResolvedType::Slice(Box::new(Self::substitute_generics(*inner, bindings)))
             }
             // Other types don't need substitution
             other => other,
@@ -240,10 +241,7 @@ impl<'a> SemanticAnalyzer<'a> {
     }
 
     /// Gets the inner type of a reference type (dereference)
-    pub(crate) fn get_dereferenced_type(
-        &self,
-        ty: &ResolvedType,
-    ) -> Option<ResolvedType> {
+    pub(crate) fn get_dereferenced_type(&self, ty: &ResolvedType) -> Option<ResolvedType> {
         match ty {
             ResolvedType::Reference(ref_type) => Some((*ref_type.element_type).clone()),
             ResolvedType::Generic(generic) => {
@@ -280,11 +278,7 @@ impl<'a> SemanticAnalyzer<'a> {
     }
 
     /// Unifies two types, finding a common type between them
-    pub(crate) fn unify_two_types(
-        &self,
-        a: &ResolvedType,
-        b: &ResolvedType,
-    ) -> ResolvedType {
+    pub(crate) fn unify_two_types(&self, a: &ResolvedType, b: &ResolvedType) -> ResolvedType {
         if a == b {
             return a.clone();
         }

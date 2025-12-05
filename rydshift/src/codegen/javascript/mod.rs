@@ -49,11 +49,6 @@ impl<'a> JsCodegen<'a> {
         }
     }
 
-    /// Get a reference to the comments
-    pub fn comments(&self) -> &SingleThreadedComments {
-        &self.comments
-    }
-
     /// Get a unique byte position for attaching comments
     pub fn next_comment_pos(&self) -> BytePos {
         let pos = self.comment_pos_counter.get();
@@ -75,14 +70,6 @@ impl<'a> JsCodegen<'a> {
                 text: content.into(),
             },
         );
-    }
-
-    /// Generate a JSDoc comment string (without attaching)
-    pub fn make_jsdoc(&self, lines: Vec<String>) -> String {
-        if lines.is_empty() {
-            return String::new();
-        }
-        format!("/**\n * {}\n */", lines.join("\n * "))
     }
 
     /// Get a reference to the shim tracker

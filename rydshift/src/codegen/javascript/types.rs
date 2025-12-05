@@ -1,6 +1,5 @@
 use crate::codegen::javascript::shim_tracker::{ShimTracker, ShimType};
 use crate::registry::{GenericParam, GenericParamDef, ResolvedType};
-use crate::semantic;
 use std::collections::HashSet;
 
 pub struct TypeCompiler<'a> {
@@ -16,20 +15,6 @@ impl<'a> TypeCompiler<'a> {
     pub fn new() -> Self {
         Self {
             arithmetic_generics: HashSet::new(),
-            associated_types: HashSet::new(),
-            shim_tracker: None,
-        }
-    }
-
-    /// Create a TypeCompiler that substitutes arithmetic-bounded generics with the primitive union
-    pub fn with_generics(generics: &[GenericParamDef]) -> Self {
-        let arithmetic_generics: HashSet<String> = generics
-            .iter()
-            .filter(|g| Self::has_arithmetic_bounds(&g.bounds))
-            .map(|g| g.name.clone())
-            .collect();
-        Self {
-            arithmetic_generics,
             associated_types: HashSet::new(),
             shim_tracker: None,
         }

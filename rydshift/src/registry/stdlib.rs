@@ -13,6 +13,9 @@ use std::process::Command;
 /// Standard library registry provider
 pub struct StdlibRegistry;
 
+/// Cache version string for stdlib - increment when format changes
+const STDLIB_CACHE_VERSION: &str = "stdlib-v2";
+
 impl StdlibRegistry {
     /// Load standard library symbols directly to the database.
     ///
@@ -21,6 +24,12 @@ impl StdlibRegistry {
     ///
     /// The symbols are stored in the "std" table in the database.
     pub fn load_to_db(db: &RydshiftDb) -> Result<(), RegistryError> {
+        // Check if rebuild is needed
+        if !db.module_needs_rebuild("std", STDLIB_CACHE_VERSION)? {
+            // Cache is up to date
+            return Ok(());
+        }
+
         // Load JSON using existing strategies
         let json = Self::load_json()?;
 
@@ -42,8 +51,8 @@ impl StdlibRegistry {
             db.store_impl("std", type_path, trait_path, impl_info)?;
         }
 
-        // Store metadata
-        db.store_meta("std", "stdlib-v1", symbols.len())?;
+        // Store metadata with version for cache invalidation
+        db.store_meta("std", STDLIB_CACHE_VERSION, symbols.len())?;
 
         Ok(())
     }
@@ -58,11 +67,10 @@ impl StdlibRegistry {
             ];
 
             for path in &json_locations {
-                if path.exists() {
-                    if let Ok(json) = RustdocJson::from_file(path) {
+                if path.exists()
+                    && let Ok(json) = RustdocJson::from_file(path) {
                         return Ok(json);
                     }
-                }
             }
         }
 

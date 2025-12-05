@@ -125,14 +125,12 @@ impl<'a> SemanticAnalyzer<'a> {
                             // Check DB for trait definitions
                             if let Some(SymbolInfo::Trait { associated_types, .. }) =
                                 self.resolve_from_db(&named.name)
-                            {
-                                if associated_types.contains(&second_name) {
+                                && associated_types.contains(&second_name) {
                                     return ResolvedType::QualifiedAssociatedType {
                                         generic_name: first_name,
                                         assoc_type_name: second_name,
                                     };
                                 }
-                            }
                         }
                     }
                 }
@@ -277,10 +275,16 @@ impl<'a> SemanticAnalyzer<'a> {
     ) -> Option<ResolvedType> {
         // Try database (unified storage)
         if let Some(symbol) = self.resolve_from_db_by_path(path) {
-            return Some(self.convert_symbol_info_to_type(&symbol, generic_args.clone()));
+            // Validate this is actually a type using is_type()
+            if symbol.is_type() {
+                return Some(self.convert_symbol_info_to_type(&symbol, generic_args.clone()));
+            }
         }
         if let Some(symbol) = self.resolve_from_db(path) {
-            return Some(self.convert_symbol_info_to_type(&symbol, generic_args));
+            // Validate this is actually a type using is_type()
+            if symbol.is_type() {
+                return Some(self.convert_symbol_info_to_type(&symbol, generic_args));
+            }
         }
 
         None
@@ -326,11 +330,10 @@ impl<'a> SemanticAnalyzer<'a> {
         assoc_name: &str,
     ) -> Option<ResolvedType> {
         // Get trait impl from database
-        if let Some(impl_info) = self.get_trait_impl_from_db(type_path, trait_path) {
-            if let Some(assoc_type) = impl_info.associated_types.get(assoc_name) {
+        if let Some(impl_info) = self.get_trait_impl_from_db(type_path, trait_path)
+            && let Some(assoc_type) = impl_info.associated_types.get(assoc_name) {
                 return Some(assoc_type.clone());
             }
-        }
         None
     }
 

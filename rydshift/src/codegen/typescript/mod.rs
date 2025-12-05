@@ -48,11 +48,6 @@ impl<'a> TsCodegen<'a> {
         &self.shim_tracker
     }
 
-    /// Get a reference to the comments
-    pub fn comments(&self) -> &SingleThreadedComments {
-        &self.comments
-    }
-
     /// Get a unique byte position for attaching comments
     pub fn next_comment_pos(&self) -> BytePos {
         let pos = self.comment_pos_counter.get();

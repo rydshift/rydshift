@@ -609,7 +609,7 @@ impl<'a> TsCodegen<'a> {
     }
 
     /// Create { ok: true, value: expr } as const
-    fn make_ok_result(&self, value_expr: Expr) -> Expr {
+    pub(crate) fn make_ok_result(&self, value_expr: Expr) -> Expr {
         Expr::TsConstAssertion(TsConstAssertion {
             span: DUMMY_SP,
             expr: Box::new(Expr::Object(ObjectLit {

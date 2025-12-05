@@ -18,8 +18,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use surrealdb::engine::local::{Db, RocksDb};
 use surrealdb::Surreal;
+use surrealdb::engine::local::{Db, RocksDb};
 
 /// Central SurrealDB client for rydshift
 pub struct RydshiftDb {
@@ -123,16 +123,30 @@ impl RydshiftDb {
     pub fn module_needs_rebuild(&self, table: &str, new_hash: &str) -> Result<bool, RegistryError> {
         let table_owned = table.to_string();
         let record: Option<ModuleRecord> = block_on(async {
-            self.db
-                .select((&table_owned, "meta"))
-                .await
-                .map_err(|e| RegistryError::Parse(format!("Failed to read metadata: {}", e)))
+            self.db.select((&table_owned, "meta")).await.map_err(|e| {
+                RegistryError::Parse(format!(
+                    "Failed to read metadata for project '{}': {}",
+                    self.project_name, e
+                ))
+            })
         })?;
 
         match record {
             Some(ModuleRecord::Meta { source_hash, .. }) => Ok(source_hash != new_hash),
             _ => Ok(true),
         }
+    }
+
+    /// Check if a module table needs rebuild based on source file contents.
+    /// This is a convenience method that combines hash_file with module_needs_rebuild.
+    #[allow(dead_code)] // Public API for external use
+    pub fn module_needs_rebuild_from_file(
+        &self,
+        table: &str,
+        source_path: &Path,
+    ) -> Result<bool, RegistryError> {
+        let current_hash = hash_file(source_path)?;
+        self.module_needs_rebuild(table, &current_hash)
     }
 
     /// Clear all records from a module table
@@ -165,6 +179,7 @@ impl RydshiftDb {
 
         let table_owned = table.to_string();
         let record_id = format!("symbol:{}", id);
+        let project = self.project_name().to_string();
 
         block_on(async {
             let _: Option<ModuleRecord> = self
@@ -172,7 +187,12 @@ impl RydshiftDb {
                 .create((&table_owned, &record_id))
                 .content(record)
                 .await
-                .map_err(|e| RegistryError::Parse(format!("Failed to store symbol: {}", e)))?;
+                .map_err(|e| {
+                    RegistryError::Parse(format!(
+                        "Failed to store symbol '{}' in project '{}': {}",
+                        path, project, e
+                    ))
+                })?;
             Ok(())
         })
     }
@@ -237,7 +257,12 @@ impl RydshiftDb {
     }
 
     /// Get a symbol by its ID from a module table
-    pub fn get_symbol_by_id(&self, table: &str, id: &str) -> Result<Option<SymbolInfo>, RegistryError> {
+    #[allow(dead_code)] // Public API for external use
+    pub fn get_symbol_by_id(
+        &self,
+        table: &str,
+        id: &str,
+    ) -> Result<Option<SymbolInfo>, RegistryError> {
         let table_owned = table.to_string();
         let record_id = format!("symbol:{}", id);
 
@@ -255,7 +280,11 @@ impl RydshiftDb {
     }
 
     /// Get a symbol by path from a module table
-    pub fn get_symbol_by_path(&self, table: &str, path: &str) -> Result<Option<SymbolInfo>, RegistryError> {
+    pub fn get_symbol_by_path(
+        &self,
+        table: &str,
+        path: &str,
+    ) -> Result<Option<SymbolInfo>, RegistryError> {
         let table_owned = table.to_string();
         let path_owned = path.to_string();
 
@@ -277,7 +306,11 @@ impl RydshiftDb {
     }
 
     /// Get symbols by simple name from a module table
-    pub fn get_symbols_by_name(&self, table: &str, name: &str) -> Result<Vec<SymbolInfo>, RegistryError> {
+    pub fn get_symbols_by_name(
+        &self,
+        table: &str,
+        name: &str,
+    ) -> Result<Vec<SymbolInfo>, RegistryError> {
         let table_owned = table.to_string();
         let name_owned = name.to_string();
 
@@ -395,7 +428,10 @@ impl RydshiftDb {
     }
 
     /// Get all trait implementations from a module table
-    pub fn get_all_impls(&self, table: &str) -> Result<HashMap<(String, String), ImplInfo>, RegistryError> {
+    pub fn get_all_impls(
+        &self,
+        table: &str,
+    ) -> Result<HashMap<(String, String), ImplInfo>, RegistryError> {
         let table_owned = table.to_string();
 
         let records: Vec<ModuleRecord> = block_on(async {
@@ -435,10 +471,10 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get count: {}", e)))
         })?;
 
-        if let Some(first) = count.first() {
-            if let Some(c) = first.get("count") {
-                return Ok(c.as_u64().unwrap_or(0) as usize);
-            }
+        if let Some(first) = count.first()
+            && let Some(c) = first.get("count")
+        {
+            return Ok(c.as_u64().unwrap_or(0) as usize);
         }
         Ok(0)
     }
@@ -448,9 +484,10 @@ impl RydshiftDb {
         Ok(self.symbol_count(table)? == 0)
     }
 
-    /// Find a method on a type by looking at the type's inherent methods.
+    /// Find a method on a type by path lookup or trait resolution.
     ///
-    /// This queries for the type by path and checks its inherent_methods field.
+    /// First tries direct path lookup (e.g., `std::vec::Vec::push`),
+    /// then falls back to checking trait implementations for the method.
     /// Returns the method's SymbolInfo if found.
     pub fn find_method(
         &self,
@@ -458,40 +495,32 @@ impl RydshiftDb {
         type_path: &str,
         method_name: &str,
     ) -> Result<Option<SymbolInfo>, RegistryError> {
-        // First, get the type symbol
-        let type_symbol = self.get_symbol_by_path(table, type_path)?;
-
-        if let Some(symbol) = type_symbol {
-            // Check inherent methods based on symbol type
-            match &symbol {
-                SymbolInfo::Struct {
-                    inherent_methods, ..
-                }
-                | SymbolInfo::Enum {
-                    inherent_methods, ..
-                }
-                | SymbolInfo::Union {
-                    inherent_methods, ..
-                } => {
-                    if inherent_methods.contains_key(method_name) {
-                        // The inherent_methods map contains SymbolIds, not the actual symbols.
-                        // We need to look up the method symbol separately.
-                        // For now, return the type symbol itself to indicate method exists.
-                        // TODO: Store method symbols with their full signatures
-                        return Ok(Some(symbol));
-                    }
-                }
-                _ => {}
-            }
+        // First, try direct path lookup: type_path::method_name
+        let method_path = format!("{}::{}", type_path, method_name);
+        if let Some(method) = self.get_symbol_by_path(table, &method_path)?
+            && matches!(method, SymbolInfo::Function { .. })
+        {
+            return Ok(Some(method));
         }
 
-        // Also check for methods in trait implementations
+        // Check trait implementations for this type and look up method in trait
         let impls = self.get_impls_for_type(table, type_path)?;
-        for (_trait_path, impl_info) in impls {
-            // The ImplInfo doesn't directly contain method info,
-            // but we could look up the trait and check its methods.
-            // For now, just note that we found impls.
-            let _ = impl_info;
+        for (trait_path, _impl_info) in impls {
+            // Look up the trait to find the method signature
+            if let Some(SymbolInfo::Trait {
+                method_signatures, ..
+            }) = self.get_symbol_by_path(table, &trait_path)?
+                && let Some(sig) = method_signatures.get(method_name)
+            {
+                // Construct a Function symbol from the trait method signature
+                return Ok(Some(SymbolInfo::Function {
+                    name: method_name.to_string(),
+                    signature: sig.clone(),
+                    generics: vec![],
+                    owner_type: Some(type_path.to_string()),
+                    param_patterns: vec![],
+                }));
+            }
         }
 
         Ok(None)
@@ -512,6 +541,7 @@ impl RydshiftDb {
     }
 
     /// Get a symbol by path, searching in multiple tables.
+    #[allow(dead_code)] // Public API for external use
     pub fn get_symbol_by_path_any_table(
         &self,
         path: &str,
@@ -526,6 +556,7 @@ impl RydshiftDb {
     }
 
     /// Get symbols by name, searching in multiple tables.
+    #[allow(dead_code)] // Public API for external use
     pub fn get_symbols_by_name_any_table(
         &self,
         name: &str,
@@ -540,6 +571,7 @@ impl RydshiftDb {
 }
 
 /// Calculate a hash for a file's contents
+#[allow(dead_code)] // Used by module_needs_rebuild_from_file
 pub fn hash_file(path: &Path) -> Result<String, RegistryError> {
     use std::collections::hash_map::DefaultHasher;
     use std::hash::{Hash, Hasher};
@@ -557,7 +589,7 @@ pub fn hash_file(path: &Path) -> Result<String, RegistryError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::registry::{ResolvedType, StructKind};
+    use crate::registry::StructKind;
 
     #[test]
     fn test_project_name_derivation() {
@@ -585,8 +617,14 @@ mod tests {
             implemented_traits: HashMap::new(),
         };
 
-        db.store_symbol("stdlib", "test_id", "test::TestStruct", "TestStruct", &symbol)
-            .expect("Failed to store symbol");
+        db.store_symbol(
+            "stdlib",
+            "test_id",
+            "test::TestStruct",
+            "TestStruct",
+            &symbol,
+        )
+        .expect("Failed to store symbol");
 
         // Retrieve by path
         let retrieved = db

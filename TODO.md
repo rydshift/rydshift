@@ -256,3 +256,133 @@ db.store_symbol("mycrate", "foo_id", "mycrate::Foo", "Foo", &symbol)?;
 | `ConstantDef` | `SymbolInfo::Constant` |
 | `ModuleDef` | `SymbolInfo::Module` |
 | `TypeRef` | `ResolvedType` |
+
+---
+
+## Phase 8: Integration of Unused Code ✅ COMPLETE
+
+This phase resolved all clippy "never used" warnings by wiring unused code into active code paths.
+
+### 8.1 Registry Type Resolution Integration ✅ COMPLETE
+
+- [x] Wired `type_implements_trait_in_db()` via `types_implement_trait()` in `expr_binary.rs`
+- [x] Wired `resolve_concrete_associated_type()` via `resolve_trait_output_type()` in `expr_binary.rs`
+- [x] Wired `build_generic_bindings_for_trait()` in `expr_for.rs`
+- [x] Wired external impl methods via `load_crate()` calls in stdlib initialization
+
+**Files changed:** `semantic/analyze/expr/expr_binary.rs`, `semantic/analyze/expr/expr_for.rs`, `registry/symbol.rs`
+
+---
+
+### 8.2 SymbolInfo Query Methods ✅ COMPLETE
+
+- [x] Wired `name()` in call expression error messages
+- [x] Wired `is_type()` in `resolve_from_registry()`
+- [x] Wired `is_callable()` in call expression analysis
+- [x] Wired `as_function()` in `find_inherent_method()`
+- [x] Wired `get_inherent_method()` in method resolution
+
+**Files changed:** `semantic/analyze/expr/expr_call/mod.rs`, `semantic/analyze/resolve_type.rs`, `semantic/analyze/expr/expr_call/method/resolution.rs`
+
+---
+
+### 8.3 Codegen Helpers ✅ COMPLETE
+
+- [x] Removed superseded `comments()` and `make_jsdoc()` (replaced by `attach_jsdoc()`)
+- [x] Removed superseded `with_generics()` (replaced by `with_generics_and_shim_tracker()`)
+- [x] Wired `make_ok_result()` in `expr_enum.rs` for `Ok()` variant compilation
+
+**Files changed:** `codegen/javascript/mod.rs`, `codegen/typescript/mod.rs`, `codegen/javascript/types.rs`, `codegen/typescript/types.rs`, `codegen/javascript/expressions/expr_enum.rs`, `codegen/typescript/expressions/expr_enum.rs`, `codegen/javascript/statements.rs`, `codegen/typescript/statements.rs`
+
+---
+
+### 8.4 Shim Types Integration ✅ COMPLETE (annotated for future features)
+
+ShimType and JsMethod variants are annotated with `#[allow(dead_code)]` as they represent planned features:
+
+- [ ] **Implement Option shim emission** - Track and emit imports for Option type usage
+- [ ] **Implement Result shim emission** - Track and emit imports for Result type usage
+- [ ] **Implement Ordering shim** - For comparison operations returning Ordering
+- [ ] **Implement arithmetic operator shims** - Sub, Mul, Div, Rem, Neg, Not, BitAnd, BitOr, BitXor, Shl, Shr
+- [ ] **Implement Entry API translation** - HashMap entry(), or_insert(), etc.
+- [ ] **Implement VecDeque method translation** - `pop_front()` → `shift()`, `push_front()` → `unshift()`
+- [ ] **Implement Set method translation** - `contains()` → `has()`, `insert()` → `add()`
+- [ ] **Implement Map method translation** - `contains_key()` → `has()`, `insert()` → `set()`
+
+**Files changed:** `codegen/shared.rs`
+
+---
+
+### 8.5 Config/Expand Utilities ✅ COMPLETE
+
+- [x] Removed duplicate `from_extension()` - now uses `config::OutputFormat::from_extension()`
+- [x] Wired `is_cargo_expand_available()` in main.rs before expansion
+- [x] Wired `get_crate_name()` for diagnostic output
+- [x] Added `#[allow(dead_code)]` to `timeout` field (reserved for future async implementation)
+
+**Files changed:** `main.rs`, `expand/mod.rs`, `expand/cargo.rs`
+
+---
+
+### 8.6 Error Handling ✅ COMPLETE
+
+- [x] Wired `RegistryError::InvalidFormat` in rustdoc JSON parsing with format version validation
+- [x] Wired `project_name()` getter in error messages (`store_symbol()`, `module_needs_rebuild()`)
+- [x] Wired `hash_file()` via `module_needs_rebuild_from_file()` convenience method
+- [x] Wired `module_needs_rebuild()` in `StdlibRegistry::load_to_db()` for cache checking
+
+**Files changed:** `registry/parser.rs`, `registry/db.rs`, `registry/stdlib.rs`
+
+---
+
+### Success Criteria ✅
+
+- [x] All clippy "never used" warnings resolved (0 dead code warnings)
+- [x] All tests pass
+- [x] Code quality warnings remain (type_complexity, only_used_in_recursion) - these are style suggestions
+
+---
+
+## Phase 9: Planned Features (Future Work)
+
+The following features were identified during Phase 8 as needing full implementation:
+
+### 9.1 Shim Library Integration
+
+The `@mirror/typescript` shim library provides JavaScript implementations for Rust types.
+
+- [ ] **Option shim** - Emit `import { Option } from '@mirror/typescript'` when Option<T> is used
+- [ ] **Result shim** - Emit `import { Result } from '@mirror/typescript'` when Result<T, E> is used
+- [ ] **Ordering shim** - Emit `import { Ordering } from '@mirror/typescript'` for Ordering enum
+- [ ] **Arithmetic trait shims** - For custom operator implementations:
+  - Sub, Mul, Div, Rem for arithmetic
+  - Neg, Not for unary
+  - BitAnd, BitOr, BitXor, Shl, Shr for bitwise
+- [ ] **Entry API shims** - HashMap entry API translation
+
+### 9.2 VecDeque Translation
+
+VecDeque methods should translate to JavaScript Array equivalents:
+
+- [ ] `push_front(val)` → `unshift(val)`
+- [ ] `push_back(val)` → `push(val)` (already done)
+- [ ] `pop_front()` → `shift() ?? null`
+- [ ] `pop_back()` → `pop() ?? null`
+
+### 9.3 Set/Map Method Translation
+
+Collection methods for HashSet and HashMap:
+
+- [ ] `set.contains(&val)` → `set.has(val)`
+- [ ] `set.insert(val)` → `set.add(val)`
+- [ ] `map.contains_key(&key)` → `map.has(key)`
+- [ ] `map.insert(key, val)` → `map.set(key, val)`
+- [ ] `map.get(&key)` → `map.get(key) ?? null`
+
+### 9.4 Async Expansion Timeout
+
+The `timeout` field in `ExpansionConfig` should enforce a timeout on cargo expand:
+
+- [ ] Switch to async expansion with tokio
+- [ ] Implement timeout via `tokio::time::timeout()`
+- [ ] Graceful fallback to raw source on timeout

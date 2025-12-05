@@ -80,30 +80,19 @@ impl<'a> SemanticAnalyzer<'a> {
         };
 
         // Look up the type's information in the symbol table.
-        if let Some(SymbolInfo::Struct {
-            inherent_methods, ..
-        })
-        | Some(SymbolInfo::Enum {
-            inherent_methods, ..
-        })
-        | Some(SymbolInfo::Union {
-            inherent_methods, ..
-        }) = self.module().symbol_table.get(type_symbol_id)
-        {
-            // Find the method by name in the list of inherent methods.
-            if let Some(method_id) = inherent_methods.get(method_name) {
-                // If found, get the method's own symbol info to find its signature.
-                if let Some(SymbolInfo::Function { signature, .. }) =
-                    self.module().symbol_table.get(*method_id)
-                {
-                    return Some((
-                        signature.param_types.clone(),
-                        *signature.return_type.clone(),
-                    ));
-                }
-            }
-        }
-        None
+        let symbol_info = self.module().symbol_table.get(type_symbol_id)?;
+
+        // Use get_inherent_method helper to find the method ID
+        let method_id = symbol_info.get_inherent_method(method_name)?;
+
+        // Get the method's symbol info and extract its signature using as_function
+        let method_info = self.module().symbol_table.get(method_id)?;
+        let signature = method_info.as_function()?;
+
+        Some((
+            signature.param_types.clone(),
+            *signature.return_type.clone(),
+        ))
     }
 
     /// Searches for a method from a trait implemented by the type.
@@ -132,8 +121,9 @@ impl<'a> SemanticAnalyzer<'a> {
             // Iterate over all traits this type implements.
             for &trait_id_key in implemented_traits.keys() {
                 // Look up the trait's definition.
-                if let Some(SymbolInfo::Trait { method_signatures, .. }) =
-                    self.module().symbol_table.get(trait_id_key)
+                if let Some(SymbolInfo::Trait {
+                    method_signatures, ..
+                }) = self.module().symbol_table.get(trait_id_key)
                 {
                     // Check if this trait contains the method we're looking for.
                     if let Some(signature) = method_signatures.get(method_name) {
@@ -167,25 +157,22 @@ impl<'a> SemanticAnalyzer<'a> {
         let type_path = Self::resolved_type_to_registry_path(current_type)?;
 
         // Try DB lookup (unified storage)
-        if let Some(method_info) = self.find_method_from_db(&type_path, method_name) {
-            // Extract signature from the SymbolInfo::Function variant
-            if let SymbolInfo::Function { signature, .. } = method_info {
-                let bindings = self.build_generic_bindings(original_receiver);
+        let method_info = self.find_method_from_db(&type_path, method_name)?;
 
-                // Convert parameter types with generic substitution
-                let param_types: Vec<ResolvedType> = signature
-                    .param_types
-                    .iter()
-                    .map(|ty| self.substitute_generics(ty.clone(), &bindings))
-                    .collect();
+        // Extract signature using as_function helper
+        let signature = method_info.as_function()?;
+        let bindings = self.build_generic_bindings(original_receiver);
 
-                // Convert return type with generic substitution
-                let return_type = self.substitute_generics(*signature.return_type, &bindings);
+        // Convert parameter types with generic substitution
+        let param_types: Vec<ResolvedType> = signature
+            .param_types
+            .iter()
+            .map(|ty| Self::substitute_generics(ty.clone(), &bindings))
+            .collect();
 
-                return Some((param_types, return_type));
-            }
-        }
+        // Convert return type with generic substitution
+        let return_type = Self::substitute_generics(*signature.return_type.clone(), &bindings);
 
-        None
+        Some((param_types, return_type))
     }
 }

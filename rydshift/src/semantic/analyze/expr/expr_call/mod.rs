@@ -264,10 +264,26 @@ impl<'a> SemanticAnalyzer<'a> {
 
         let (function_id, function_type) = match &callee_expr.kind {
             ResolvedExpressionKind::Variable(id) => {
-                if let Some(SymbolInfo::Function { signature, .. }) =
-                    self.module().symbol_table.get(*id)
-                {
-                    (*id, signature.clone())
+                if let Some(info) = self.module().symbol_table.get(*id) {
+                    // Use is_callable() to check if symbol can be called
+                    if !info.is_callable() {
+                        let symbol_name = info.name().unwrap_or("<unknown>");
+                        eprintln!("Error: `{}` is not callable.", symbol_name);
+                        return (
+                            ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
+                            ResolvedType::Unknown,
+                        );
+                    }
+                    // Extract function signature
+                    if let SymbolInfo::Function { signature, .. } = info {
+                        (*id, signature.clone())
+                    } else {
+                        // Shouldn't reach here since is_callable() passed
+                        return (
+                            ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
+                            ResolvedType::Unknown,
+                        );
+                    }
                 } else {
                     eprintln!("Error: Called object is not a function.");
                     return (

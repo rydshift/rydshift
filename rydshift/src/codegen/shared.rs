@@ -4,7 +4,11 @@ use std::cell::RefCell;
 use std::collections::HashSet;
 
 /// Types from the @mirror/typescript shim library
+///
+/// Note: Many variants are planned features for full shim library support.
+/// See TODO.md for implementation status.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[allow(dead_code)] // Variants are used incrementally as features are implemented
 pub enum ShimType {
     // Collections
     Vec,
@@ -16,11 +20,11 @@ pub enum ShimType {
     HashSet,
     BTreeMap,
     BTreeSet,
-    // Core types
+    // Core types (planned: emit Option/Result shims)
     Option,
     Result,
     Ordering,
-    // Operator traits
+    // Operator traits (planned: arithmetic operator shims)
     Add,
     Sub,
     Mul,
@@ -33,7 +37,7 @@ pub enum ShimType {
     BitXor,
     Shl,
     Shr,
-    // Other traits
+    // Other traits (planned: trait shims)
     Clone,
     Debug,
     Display,
@@ -43,7 +47,7 @@ pub enum ShimType {
     Ord,
     Hash,
     Hasher,
-    // Entry API
+    // Entry API (planned: HashMap entry API translation)
     Entry,
     OccupiedEntry,
     VacantEntry,
@@ -91,6 +95,9 @@ impl ShimType {
         }
     }
 
+    /// Convert a Rust type name to its corresponding ShimType.
+    /// Used for tracking shim imports during type compilation.
+    #[allow(dead_code)] // Will be wired into TypeCompiler when shim emission is implemented
     pub fn from_rust_type_name(name: &str) -> Option<Self> {
         match name {
             "Vec" => Some(Self::Vec),
@@ -168,7 +175,13 @@ impl ShimTracker {
 }
 
 /// JavaScript method names used in generated code
+///
+/// Note: Some variants (Shift, Unshift, Has, Set, Add) are for planned features:
+/// - VecDeque translation (shift/unshift)
+/// - Set/Map method translation (has/set/add)
+///   See TODO.md for implementation status.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[allow(dead_code)] // Variants are used incrementally as features are implemented
 pub enum JsMethod {
     // String methods
     ToLowerCase,

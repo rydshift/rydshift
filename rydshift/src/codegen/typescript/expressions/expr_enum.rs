@@ -29,37 +29,7 @@ impl<'a> TsCodegen<'a> {
                 } else {
                     self.undefined_expr()
                 };
-                let props = vec![
-                    PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
-                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                "ok".into(),
-                                DUMMY_SP,
-                            )),
-                            value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                span: DUMMY_SP,
-                                value: true,
-                            }))),
-                        },
-                    ))),
-                    PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
-                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                "value".into(),
-                                DUMMY_SP,
-                            )),
-                            value: Box::new(value_expr),
-                        },
-                    ))),
-                ];
-                // Use as const to preserve literal types for ok: true
-                Expr::TsConstAssertion(TsConstAssertion {
-                    span: DUMMY_SP,
-                    expr: Box::new(Expr::Object(ObjectLit {
-                        span: DUMMY_SP,
-                        props,
-                    })),
-                })
+                self.make_ok_result(value_expr)
             }
             // Err(error) -> ({ ok: false, error: error } as const)
             ("Result", "Err") => {

@@ -135,12 +135,12 @@ impl<'a> SemanticAnalyzer<'a> {
         ];
 
         for trait_path in trait_paths {
-            if let Some(impl_info) = self.get_trait_impl_from_db(&type_name, trait_path) {
-                if let Some(item_type) = impl_info.associated_types.get("Item") {
-                    // Substitute generics if needed
-                    let bindings = self.build_generic_bindings(iter_type);
-                    return Some(self.substitute_generics(item_type.clone(), &bindings));
-                }
+            if let Some(impl_info) = self.get_trait_impl_from_db(&type_name, trait_path)
+                && let Some(item_type) = impl_info.associated_types.get("Item")
+            {
+                // Substitute generics if needed using trait-aware bindings
+                let bindings = self.build_generic_bindings_for_trait(iter_type, trait_path);
+                return Some(Self::substitute_generics(item_type.clone(), &bindings));
             }
         }
 

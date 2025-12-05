@@ -1,6 +1,7 @@
-mod cargo;
+pub mod cargo;
 mod error;
 
+pub use cargo::get_crate_name;
 pub use error::ExpansionError;
 
 use std::fs;
@@ -23,7 +24,8 @@ pub struct ExpansionConfig {
     /// Use release profile for expansion
     pub release: bool,
 
-    /// Timeout for cargo expand command
+    /// Timeout for cargo expand command (reserved for future async implementation)
+    #[allow(dead_code)]
     pub timeout: Duration,
 }
 

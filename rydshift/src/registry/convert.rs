@@ -3,8 +3,8 @@
 //! This module handles converting rustdoc JSON directly to SymbolInfo for
 //! storage in the SurrealDB-backed symbol database.
 
-use super::parser::*;
 use super::RegistryError;
+use super::parser::*;
 use super::{
     EnumVariant as SemanticEnumVariant, FunctionType as SemanticFunctionType,
     GenericParam as SemanticGenericParam, GenericParamDef as SemanticGenericParamDef,
@@ -15,6 +15,12 @@ use super::{
 };
 use std::collections::HashMap;
 
+/// A symbol entry: (full_path, simple_name, SymbolInfo)
+pub type SymbolEntry = (String, String, SymbolInfo);
+
+/// A trait impl entry: (type_path, trait_path, ImplInfo)
+pub type ImplEntry = (String, String, SemanticImplInfo);
+
 /// Convert rustdoc JSON directly to SymbolInfo and ImplInfo collections.
 ///
 /// This function produces data ready for storage in the SurrealDB-backed symbol database.
@@ -24,13 +30,7 @@ use std::collections::HashMap;
 /// - Vec of (type_path, trait_path, SemanticImplInfo) for all trait implementations
 pub fn from_rustdoc_to_symbols(
     json: &RustdocJson,
-) -> Result<
-    (
-        Vec<(String, String, SymbolInfo)>,
-        Vec<(String, String, SemanticImplInfo)>,
-    ),
-    RegistryError,
-> {
+) -> Result<(Vec<SymbolEntry>, Vec<ImplEntry>), RegistryError> {
     let module_id = ModuleId::default(); // Standard library module ID
     let mut symbols = Vec::new();
     let mut impls = Vec::new();
@@ -53,8 +53,17 @@ pub fn from_rustdoc_to_symbols(
             }
         }
 
-        // Extract trait implementations
+        // Extract trait implementations and methods from impl blocks
         if let RawItemKind::Impl(impl_raw) = &raw_item.inner {
+            // Get the type path for method storage
+            if let Some(type_path) = convert_type_to_path(&impl_raw.for_) {
+                // Extract methods from this impl block (both inherent and trait impls)
+                let method_symbols =
+                    extract_methods_from_impl(impl_raw, &type_path, json, module_id);
+                symbols.extend(method_symbols);
+            }
+
+            // Also extract trait impl info for trait impls
             if let Some((type_path, trait_path, impl_info)) =
                 extract_semantic_impl_info(impl_raw, json, module_id)
             {
@@ -64,6 +73,40 @@ pub fn from_rustdoc_to_symbols(
     }
 
     Ok((symbols, impls))
+}
+
+/// Extract method symbols from an impl block.
+///
+/// Creates SymbolInfo::Function entries with full paths like `std::vec::Vec::push`.
+fn extract_methods_from_impl(
+    impl_raw: &RawImpl,
+    type_path: &str,
+    json: &RustdocJson,
+    module_id: ModuleId,
+) -> Vec<SymbolEntry> {
+    let mut methods = Vec::new();
+
+    for item_id in &impl_raw.items {
+        if let Some(item) = json.index.get(item_id)
+            && let RawItemKind::Function(f) | RawItemKind::Method(f) = &item.inner
+            && let Some(method_name) = &item.name
+        {
+            // Create full path like std::vec::Vec::push
+            let full_path = format!("{}::{}", type_path, method_name);
+
+            let symbol = SymbolInfo::Function {
+                name: method_name.clone(),
+                signature: convert_raw_function_to_semantic_type(f, module_id),
+                generics: convert_raw_generics_to_semantic_param_defs(&f.generics, module_id),
+                owner_type: Some(type_path.to_string()),
+                param_patterns: vec![],
+            };
+
+            methods.push((full_path, method_name.clone(), symbol));
+        }
+    }
+
+    methods
 }
 
 /// Extract the path from a RawType (for impl type paths).
@@ -154,12 +197,8 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
         },
 
         RawType::FunctionPointer(fp) => {
-            let param_names: Vec<String> = fp
-                .sig
-                .inputs
-                .iter()
-                .map(|(name, _)| name.clone())
-                .collect();
+            let param_names: Vec<String> =
+                fp.sig.inputs.iter().map(|(name, _)| name.clone()).collect();
             let param_types: Vec<ResolvedType> = fp
                 .sig
                 .inputs
@@ -437,7 +476,9 @@ fn convert_enum_to_symbol_info(
                                     field_id.as_ref().and_then(|id| {
                                         json.index.get(id).and_then(|f| {
                                             if let RawItemKind::StructField(raw_ty) = &f.inner {
-                                                Some(convert_raw_type_to_resolved(raw_ty, module_id))
+                                                Some(convert_raw_type_to_resolved(
+                                                    raw_ty, module_id,
+                                                ))
                                             } else {
                                                 None
                                             }
@@ -705,33 +746,33 @@ fn build_generic_bindings_from_impl(
         _ => None,
     };
 
-    if let Some(args) = self_type_args {
-        if let RawGenericArgs::AngleBracketed { args } = args.as_ref() {
-            let mut type_arg_index = 0;
-            for arg in args {
-                if let RawGenericArg::Type(RawType::Generic(name)) = arg {
-                    if type_param_names.contains(&name.as_str()) {
-                        // Map the generic param to a placeholder type
-                        bindings.insert(
-                            name.clone(),
-                            ResolvedType::Named(SemanticNamedType {
-                                name: name.clone(),
-                                id: SymbolId::stdlib_placeholder(),
-                                module: module_id,
-                            }),
-                        );
-                    }
-                    type_arg_index += 1;
-                } else if let RawGenericArg::Type(ty) = arg {
-                    // Concrete type argument - convert it
-                    if let Some(param_name) = type_param_names.get(type_arg_index) {
-                        bindings.insert(
-                            (*param_name).to_string(),
-                            convert_raw_type_to_resolved(ty, module_id),
-                        );
-                    }
-                    type_arg_index += 1;
+    if let Some(args) = self_type_args
+        && let RawGenericArgs::AngleBracketed { args } = args.as_ref()
+    {
+        let mut type_arg_index = 0;
+        for arg in args {
+            if let RawGenericArg::Type(RawType::Generic(name)) = arg {
+                if type_param_names.contains(&name.as_str()) {
+                    // Map the generic param to a placeholder type
+                    bindings.insert(
+                        name.clone(),
+                        ResolvedType::Named(SemanticNamedType {
+                            name: name.clone(),
+                            id: SymbolId::stdlib_placeholder(),
+                            module: module_id,
+                        }),
+                    );
                 }
+                type_arg_index += 1;
+            } else if let RawGenericArg::Type(ty) = arg {
+                // Concrete type argument - convert it
+                if let Some(param_name) = type_param_names.get(type_arg_index) {
+                    bindings.insert(
+                        (*param_name).to_string(),
+                        convert_raw_type_to_resolved(ty, module_id),
+                    );
+                }
+                type_arg_index += 1;
             }
         }
     }

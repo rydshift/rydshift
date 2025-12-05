@@ -48,7 +48,7 @@ impl<'a> TsCodegen<'a> {
     }
 
     /// Extract the operator from a resolved expression if it's a binary op
-    fn get_binary_op<'b>(expr: &'b ResolvedExpression) -> Option<&'b ResolvedBinaryOp> {
+    fn get_binary_op(expr: &ResolvedExpression) -> Option<&ResolvedBinaryOp> {
         match &expr.kind {
             ResolvedExpressionKind::BinaryOp { op, .. } => Some(op),
             _ => None,

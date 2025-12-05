@@ -15,22 +15,10 @@ use swc_core::ecma::codegen::{Config, Emitter, text_writer::JsWriter};
 
 use expand::{ExpansionConfig, ExpansionResult};
 
-#[derive(Debug, Clone, Copy, PartialEq)]
-enum OutputFormat {
-    TypeScript,
-    JavaScript,
-}
+// Use OutputFormat from config module
+use config::OutputFormat;
 
 impl OutputFormat {
-    fn from_extension(path: &str) -> Option<Self> {
-        let path = Path::new(path);
-        match path.extension().and_then(|e| e.to_str()) {
-            Some("ts") => Some(OutputFormat::TypeScript),
-            Some("js") => Some(OutputFormat::JavaScript),
-            _ => None,
-        }
-    }
-
     fn name(&self) -> &'static str {
         match self {
             OutputFormat::TypeScript => "TypeScript",
@@ -261,9 +249,16 @@ fn main() {
         }
     };
 
+    // Check if cargo-expand is available when expansion is requested
+    let expand_enabled = args.expand.unwrap_or(true);
+    if expand_enabled && !expand::is_cargo_expand_available() {
+        eprintln!("Note: cargo-expand is not installed. Expansion disabled.");
+        eprintln!("  To enable expansion: cargo install cargo-expand");
+    }
+
     // Configure macro expansion
     let expansion_config = ExpansionConfig {
-        enabled: args.expand.unwrap_or(true), // Default to enabled
+        enabled: expand_enabled && expand::is_cargo_expand_available(),
         manifest_path: args.manifest_path,
         features: args.features,
         ..Default::default()
@@ -271,9 +266,18 @@ fn main() {
 
     // Get source code (expanded or raw)
     let input_path = Path::new(input_file);
+
+    // Get crate name for diagnostic output
+    let crate_name = expand::cargo::find_cargo_manifest(input_path)
+        .and_then(|m| expand::get_crate_name(&m));
+
     let rust_code = match expand::expand_source(&expansion_config, input_path) {
         ExpansionResult::Expanded(code) => {
-            eprintln!("Macros expanded via cargo expand");
+            if let Some(ref name) = crate_name {
+                eprintln!("Macros expanded via cargo expand (crate: {})", name);
+            } else {
+                eprintln!("Macros expanded via cargo expand");
+            }
             code
         }
         ExpansionResult::Raw(code) => code,

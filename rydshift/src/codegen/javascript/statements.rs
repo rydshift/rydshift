@@ -600,7 +600,7 @@ impl<'a> JsCodegen<'a> {
     }
 
     /// Create { ok: true, value: expr }
-    fn make_ok_result(&self, value_expr: Expr) -> Expr {
+    pub(crate) fn make_ok_result(&self, value_expr: Expr) -> Expr {
         Expr::Object(ObjectLit {
             span: DUMMY_SP,
             props: vec![

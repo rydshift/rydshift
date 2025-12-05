@@ -790,7 +790,7 @@ use crate::semantic::{ResolvedPattern};
                                     }
                                 }
 
-                                let value_pat = self.compile_pattern(&subpattern);
+                                let value_pat = self.compile_pattern(subpattern);
                                 swc_core::ecma::ast::ObjectPatProp::KeyValue(
                                     swc_core::ecma::ast::KeyValuePatProp {
                                         key: PropName::Ident(swc_core::ecma::ast::IdentName::new(

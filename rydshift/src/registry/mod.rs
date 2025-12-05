@@ -12,7 +12,6 @@ mod stdlib;
 mod symbol;
 
 pub use db::RydshiftDb;
-pub use stdlib::StdlibRegistry;
 pub use symbol::*;
 
 /// Registry errors

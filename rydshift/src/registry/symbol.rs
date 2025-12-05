@@ -478,11 +478,10 @@ impl<'a> SemanticAnalyzer<'a> {
     pub(crate) fn resolve_from_db(&self, name: &str) -> Option<SymbolInfo> {
         let db = self.project.db.as_ref()?;
         for table in &["std", "core"] {
-            if let Ok(symbols) = db.get_symbols_by_name(table, name) {
-                if let Some(symbol) = symbols.into_iter().next() {
+            if let Ok(symbols) = db.get_symbols_by_name(table, name)
+                && let Some(symbol) = symbols.into_iter().next() {
                     return Some(symbol);
                 }
-            }
         }
         None
     }
@@ -511,25 +510,27 @@ impl<'a> SemanticAnalyzer<'a> {
         None
     }
 
-    /// Check if a type implements a trait using the database.
+    /// Check if a type implements a trait using external_impls cache and database.
     pub(crate) fn type_implements_trait_in_db(&self, type_path: &str, trait_path: &str) -> bool {
+        // First check external_impls cache (loaded from DB)
+        for expanded_path in expand_trait_paths(trait_path) {
+            if self
+                .project
+                .external_type_implements_trait(type_path, &expanded_path)
+            {
+                return true;
+            }
+        }
+
+        // Fall back to direct DB query
         let db = match self.project.db.as_ref() {
             Some(db) => db,
             None => return false,
         };
 
-        // Try multiple trait path formats
-        let trait_paths = [
-            trait_path.to_string(),
-            format!("std::iter::{}", trait_path),
-            format!("core::iter::{}", trait_path),
-            format!("std::ops::{}", trait_path),
-            format!("core::ops::{}", trait_path),
-        ];
-
         for table in &["std", "core"] {
-            for path in &trait_paths {
-                if let Ok(true) = db.implements_trait(table, type_path, path) {
+            for expanded_path in expand_trait_paths(trait_path) {
+                if let Ok(true) = db.implements_trait(table, type_path, &expanded_path) {
                     return true;
                 }
             }
@@ -538,26 +539,25 @@ impl<'a> SemanticAnalyzer<'a> {
         false
     }
 
-    /// Get trait implementation info from the database.
+    /// Get trait implementation info from external_impls cache or database.
     pub(crate) fn get_trait_impl_from_db(
         &self,
         type_path: &str,
         trait_path: &str,
     ) -> Option<ImplInfo> {
+        // First check external_impls cache (loaded from DB)
+        for expanded_path in expand_trait_paths(trait_path) {
+            if let Some(impl_info) = self.project.get_external_impl(type_path, &expanded_path) {
+                return Some(impl_info.clone());
+            }
+        }
+
+        // Fall back to direct DB query
         let db = self.project.db.as_ref()?;
 
-        // Try multiple trait path formats
-        let trait_paths = [
-            trait_path.to_string(),
-            format!("std::iter::{}", trait_path),
-            format!("core::iter::{}", trait_path),
-            format!("std::ops::{}", trait_path),
-            format!("core::ops::{}", trait_path),
-        ];
-
         for table in &["std", "core"] {
-            for path in &trait_paths {
-                if let Ok(Some(impl_info)) = db.get_impl(table, type_path, path) {
+            for expanded_path in expand_trait_paths(trait_path) {
+                if let Ok(Some(impl_info)) = db.get_impl(table, type_path, &expanded_path) {
                     return Some(impl_info);
                 }
             }
@@ -1111,6 +1111,9 @@ pub fn analyze_file(file: &syn::File) -> Result<ModuleContext, ()> {
     let mut project = ProjectContext::new();
     project.add_module(module_id, vec!["crate".to_string()]);
 
+    // Initialize database and load stdlib (best-effort, don't fail if unavailable)
+    initialize_stdlib_db(&mut project);
+
     let mut analyzer = SemanticAnalyzer {
         project: &mut project,
         module_path: module_path.clone(),
@@ -1183,6 +1186,9 @@ pub fn analyze_project(parsed_modules: &[ParsedModule]) -> AnalyzedProject {
     // Register "crate" as a global symbol for cross-module resolution
     // This is a placeholder symbol that enables `crate::` path resolution
     project_context.register_global("crate".to_string(), SymbolId::crate_root());
+
+    // Initialize database and load stdlib (best-effort, don't fail if unavailable)
+    initialize_stdlib_db(&mut project_context);
 
     // Pass 1: Create all module entries first
     for parsed in parsed_modules {
@@ -1272,5 +1278,64 @@ fn validate_imports(project: &ProjectContext, diagnostics: &mut DiagnosticCollec
                 );
             }
         }
+    }
+}
+
+/// Expand a trait path to multiple possible fully-qualified paths.
+///
+/// Given a simple trait name like "Iterator", returns variations with
+/// common standard library module prefixes (std::iter, core::iter, etc.).
+fn expand_trait_paths(trait_path: &str) -> Vec<String> {
+    vec![
+        trait_path.to_string(),
+        format!("std::iter::{}", trait_path),
+        format!("core::iter::{}", trait_path),
+        format!("std::ops::{}", trait_path),
+        format!("core::ops::{}", trait_path),
+    ]
+}
+
+/// Initialize the stdlib database for a project context.
+///
+/// This opens the database and loads standard library symbols.
+/// Failures are logged but don't prevent compilation (best-effort).
+fn initialize_stdlib_db(project: &mut ProjectContext) {
+    use super::db::RydshiftDb;
+    use super::stdlib::StdlibRegistry;
+    use std::sync::Arc;
+
+    // Use a default project path for the database
+    let project_path = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));
+
+    // Open the database
+    let db = match RydshiftDb::open_default(&project_path) {
+        Ok(db) => db,
+        Err(e) => {
+            eprintln!("Note: Could not open registry database: {}", e);
+            return;
+        }
+    };
+
+    // Check if stdlib is already loaded (avoid reloading on every compilation)
+    let needs_load = db.is_empty("std").unwrap_or(true);
+
+    if needs_load {
+        // Load stdlib into database
+        if let Err(e) = StdlibRegistry::load_to_db(&db) {
+            eprintln!("Note: Could not load stdlib registry: {}", e);
+            // Continue without stdlib - basic type resolution will still work
+        }
+    }
+
+    // Set the database on project context
+    project.db = Some(Arc::new(db));
+
+    // Load stdlib impls into the external_impls cache for faster lookups
+    // This populates the in-memory cache from the database
+    if let Err(e) = project.load_crate("std") {
+        eprintln!("Note: Could not load std crate cache: {}", e);
+    }
+    if let Err(e) = project.load_crate("core") {
+        eprintln!("Note: Could not load core crate cache: {}", e);
     }
 }

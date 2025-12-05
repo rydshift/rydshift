@@ -156,7 +156,8 @@ impl<'a> SemanticAnalyzer<'a> {
         }
     }
 
-    /// Checks if a type implements a specific trait for another type by querying the symbol table.
+    /// Checks if a type implements a specific trait for another type.
+    /// Uses the unified `type_implements_trait` helper which includes DB fallback.
     fn types_implement_trait(
         &self,
         lhs_type: &ResolvedType,
@@ -169,61 +170,33 @@ impl<'a> SemanticAnalyzer<'a> {
                 return true;
             }
 
-        // For named types, we query the symbol table for `impl` blocks.
-        if let ResolvedType::Named(named_type) = lhs_type
-            && let Some(symbol_info) = self.module().symbol_table.get(named_type.id) {
-                let implemented_traits = match symbol_info {
-                    SymbolInfo::Struct {
-                        implemented_traits, ..
-                    } => Some(implemented_traits),
-                    SymbolInfo::Enum {
-                        implemented_traits, ..
-                    } => Some(implemented_traits),
-                    SymbolInfo::Union {
-                        implemented_traits, ..
-                    } => Some(implemented_traits),
-                    _ => None,
-                };
-
-                if let Some(traits) = implemented_traits {
-                    // Find the implementation of the trait we're looking for.
-                    for impl_info in traits.values() {
-                        if impl_info.trait_name == trait_name {
-                            // Found an implementation of the trait. Now, check if the
-                            // generic parameter for the RHS of the operation matches.
-                            // For operator traits, this is typically the first generic parameter.
-                            if let Some(expected_rhs_type) = impl_info.generic_bindings.get("Rhs") {
-                                if *expected_rhs_type == *rhs_type {
-                                    return true; // The types match, so the trait is implemented.
-                                }
-                            } else {
-                                // If the trait has no generic parameter (like `Clone`),
-                                // just finding the impl is enough.
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
-
-        // If no implementation is found, return false.
-        false
+        // Use the unified trait checking which includes local symbol table and DB fallback
+        self.type_implements_trait(lhs_type, trait_name)
     }
 
     /// Resolves the `Output` associated type for an operator trait.
     /// This function queries the symbol table for the relevant `impl Trait for Type`
     /// block and extracts the associated `Output` type.
+    /// Falls back to database lookup for stdlib types.
     pub(crate) fn resolve_trait_output_type(
         &self,
         lhs_type: &ResolvedType,
-        rhs_type: &ResolvedType,
+        _rhs_type: &ResolvedType,
         trait_name: &str,
     ) -> ResolvedType {
         // Handle primitive types first, as their operator behavior is built-in.
-        if let ResolvedType::Primitive(_) = lhs_type
-            && *lhs_type == *rhs_type {
+        if let ResolvedType::Primitive(_) = lhs_type {
+            return lhs_type.clone();
+        }
+
+        // Get the type path for lookup
+        let type_path = match lhs_type {
+            ResolvedType::Named(n) => &n.name,
+            ResolvedType::Generic(g) => &g.base.name,
+            _ => {
                 return lhs_type.clone();
             }
+        };
 
         // For named types, we need to look up their trait implementations.
         if let ResolvedType::Named(named_type) = lhs_type
@@ -251,10 +224,11 @@ impl<'a> SemanticAnalyzer<'a> {
                 }
             }
 
-        eprintln!(
-            "Warning: Could not resolve trait `{}` for type `{:?}`. Defaulting to LHS type.",
-            trait_name, lhs_type
-        );
+        // Try database fallback for stdlib types
+        if let Some(output_type) = self.resolve_concrete_associated_type(type_path, trait_name, "Output") {
+            return output_type;
+        }
+
         lhs_type.clone()
     }
 

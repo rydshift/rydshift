@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use crate::registry::{ModuleId, ResolvedType, SymbolId, SymbolInfo, SymbolTable};
+use crate::registry::{ImplInfo, ModuleId, ResolvedType, SymbolId, SymbolInfo, SymbolTable};
 use super::ResolvedItem;
 
 // ============================================================================
@@ -309,6 +309,8 @@ pub struct ProjectContext {
     pub module_order: Vec<String>,
     /// SurrealDB-backed symbol storage for external crates.
     pub db: Option<Arc<crate::registry::RydshiftDb>>,
+    /// External trait implementations from database, keyed by (type_path, trait_path).
+    pub external_impls: HashMap<(String, String), ImplInfo>,
 }
 
 // Manual Debug implementation since Arc<RydshiftDb> may not impl Debug
@@ -319,6 +321,7 @@ impl std::fmt::Debug for ProjectContext {
             .field("global_symbols", &self.global_symbols)
             .field("module_order", &self.module_order)
             .field("db", &self.db.as_ref().map(|_| "RydshiftDb"))
+            .field("external_impls", &self.external_impls.len())
             .finish()
     }
 }
@@ -477,12 +480,30 @@ impl ProjectContext {
     }
 
     /// Load trait implementations from database records.
-    fn load_impls_from_db(&mut self, impls: HashMap<(String, String), crate::registry::ImplInfo>) {
-        // For now, just store these in a way that can be queried.
-        // The implementations are stored in the SymbolInfo for their respective types,
-        // but external crate impls need special handling.
-        // TODO: Integrate with type resolution system
-        let _ = impls; // Suppress warning until fully integrated
+    fn load_impls_from_db(&mut self, impls: HashMap<(String, String), ImplInfo>) {
+        self.external_impls.extend(impls);
+    }
+
+    /// Check if an external type implements a trait.
+    pub fn external_type_implements_trait(&self, type_path: &str, trait_path: &str) -> bool {
+        self.external_impls
+            .contains_key(&(type_path.to_string(), trait_path.to_string()))
+    }
+
+    /// Get external trait implementation info.
+    pub fn get_external_impl(&self, type_path: &str, trait_path: &str) -> Option<&ImplInfo> {
+        self.external_impls
+            .get(&(type_path.to_string(), trait_path.to_string()))
+    }
+
+    /// Get all external implementations for a type.
+    #[allow(dead_code)] // Public API for external use
+    pub fn get_external_impls_for_type(&self, type_path: &str) -> Vec<(&String, &ImplInfo)> {
+        self.external_impls
+            .iter()
+            .filter(|((tp, _), _)| tp == type_path)
+            .map(|((_, trait_path), impl_info)| (trait_path, impl_info))
+            .collect()
     }
 }
 
