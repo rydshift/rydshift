@@ -597,6 +597,9 @@ pub enum CustomMethod {
     Entry,
     OrInsert,
     OrInsertWith,
+    // Comparison methods
+    Cmp,
+    PartialCmp,
 }
 
 impl CustomMethod {
@@ -629,6 +632,8 @@ impl CustomMethod {
             "entry" => Some(Self::Entry),
             "or_insert" => Some(Self::OrInsert),
             "or_insert_with" => Some(Self::OrInsertWith),
+            "cmp" => Some(Self::Cmp),
+            "partial_cmp" => Some(Self::PartialCmp),
             _ => None,
         }
     }

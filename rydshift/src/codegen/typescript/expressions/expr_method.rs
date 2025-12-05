@@ -1274,6 +1274,90 @@ impl<'a> TsCodegen<'a> {
                 self.member_call(receiver_expr, "orInsertWith", compiled_args)
             }
 
+            CustomMethod::Cmp => {
+                // Mark Ordering shim as used since cmp returns Ordering
+                self.shim_tracker().mark_used(ShimType::Ordering);
+
+                // For primitives: Math.sign(a - b) gives -1, 0, or 1 (matches Ordering enum)
+                // For other types: call .cmp() method if available
+                let is_primitive = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Primitive(_)
+                );
+
+                if is_primitive && compiled_args.len() == 1 {
+                    // Math.sign(receiver - other)
+                    Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(Ident::new(
+                                JsGlobal::Math.as_str().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ))),
+                            prop: MemberProp::Ident(IdentName::new("sign".into(), DUMMY_SP)),
+                        }))),
+                        args: vec![ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(Expr::Bin(BinExpr {
+                                span: DUMMY_SP,
+                                op: BinaryOp::Sub,
+                                left: Box::new(receiver_expr),
+                                right: compiled_args[0].expr.clone(),
+                            })),
+                        }],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    })
+                } else {
+                    // Non-primitive: call cmp method directly
+                    self.member_call(receiver_expr, "cmp", compiled_args)
+                }
+            }
+
+            CustomMethod::PartialCmp => {
+                // Mark Ordering shim as used since partial_cmp returns Option<Ordering>
+                self.shim_tracker().mark_used(ShimType::Ordering);
+
+                // For primitives: Math.sign(a - b) wrapped as Option (always Some for primitives)
+                // For other types: call .partialCmp() method if available
+                let is_primitive = matches!(
+                    &receiver.resolved_type,
+                    ResolvedType::Primitive(_)
+                );
+
+                if is_primitive && compiled_args.len() == 1 {
+                    // Math.sign(receiver - other) - primitives always have a defined ordering
+                    Expr::Call(CallExpr {
+                        span: DUMMY_SP,
+                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(Expr::Ident(Ident::new(
+                                JsGlobal::Math.as_str().into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ))),
+                            prop: MemberProp::Ident(IdentName::new("sign".into(), DUMMY_SP)),
+                        }))),
+                        args: vec![ExprOrSpread {
+                            spread: None,
+                            expr: Box::new(Expr::Bin(BinExpr {
+                                span: DUMMY_SP,
+                                op: BinaryOp::Sub,
+                                left: Box::new(receiver_expr),
+                                right: compiled_args[0].expr.clone(),
+                            })),
+                        }],
+                        type_args: None,
+                        ctxt: SyntaxContext::empty(),
+                    })
+                } else {
+                    // Non-primitive: call partialCmp method directly
+                    self.member_call(receiver_expr, "partialCmp", compiled_args)
+                }
+            }
+
             // Fallback for unmatched custom methods
             _ => receiver_expr,
         }

@@ -1,4 +1,5 @@
 use super::TsCodegen;
+use crate::codegen::shared::ShimType;
 use crate::registry::{PrimitiveType, ResolvedType, SymbolInfo};
 use crate::semantic::{ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind};
 use convert_case::{Case, Casing};
@@ -81,9 +82,9 @@ impl<'a> TsCodegen<'a> {
             )
         };
 
-        // Helper to get generic parameter name if it has Add bounds
-        // Returns Some(name) if the type is a generic param with Add bound
-        let get_add_bounded_generic_name = |ty: &ResolvedType| -> Option<String> {
+        // Helper to get generic parameter name if it has a specific trait bound
+        // Returns Some(name) if the type is a generic param with the specified bound
+        let get_trait_bounded_generic_name = |ty: &ResolvedType, trait_name: &str| -> Option<String> {
             if is_concrete_primitive(ty) {
                 return None;
             }
@@ -91,22 +92,39 @@ impl<'a> TsCodegen<'a> {
                 ResolvedType::Named(named) => {
                     if let Some(info) = self.module.symbol_table.get(named.id)
                         && let SymbolInfo::GenericParam { name, bounds, .. } = info {
-                            let has_add = bounds.iter().any(|bound| {
+                            let has_trait = bounds.iter().any(|bound| {
                                 if let ResolvedType::Named(bound_named) = bound {
-                                    bound_named.name == "Add"
+                                    bound_named.name == trait_name
                                 } else if let ResolvedType::Generic(g) = bound {
-                                    g.base.name == "Add"
+                                    g.base.name == trait_name
                                 } else {
                                     false
                                 }
                             });
-                            if has_add {
+                            if has_trait {
                                 return Some(name.clone());
                             }
                         }
                     None
                 }
                 _ => None,
+            }
+        };
+
+        // Helper to get the trait name and method name for a binary operator
+        let get_op_trait_info = |op: &ResolvedBinaryOp| -> Option<(&'static str, &'static str, ShimType)> {
+            match op {
+                ResolvedBinaryOp::Add => Some(("Add", "add", ShimType::Add)),
+                ResolvedBinaryOp::Sub => Some(("Sub", "sub", ShimType::Sub)),
+                ResolvedBinaryOp::Mul => Some(("Mul", "mul", ShimType::Mul)),
+                ResolvedBinaryOp::Div => Some(("Div", "div", ShimType::Div)),
+                ResolvedBinaryOp::Rem => Some(("Rem", "rem", ShimType::Rem)),
+                ResolvedBinaryOp::BitAnd => Some(("BitAnd", "bitAnd", ShimType::BitAnd)),
+                ResolvedBinaryOp::BitOr => Some(("BitOr", "bitOr", ShimType::BitOr)),
+                ResolvedBinaryOp::BitXor => Some(("BitXor", "bitXor", ShimType::BitXor)),
+                ResolvedBinaryOp::Shl => Some(("Shl", "shl", ShimType::Shl)),
+                ResolvedBinaryOp::Shr => Some(("Shr", "shr", ShimType::Shr)),
+                _ => None, // Comparison and logical ops don't have trait shims
             }
         };
 
@@ -146,14 +164,17 @@ impl<'a> TsCodegen<'a> {
             }
         };
 
-        // Check if this is an Add operation on an Add-bounded generic
-        // Rust's `a + b` is syntactic sugar for `Add::add(a, b)`
-        if matches!(op, ResolvedBinaryOp::Add) {
-            // Check either operand for Add-bounded generic
-            if let Some(generic_name) = get_add_bounded_generic_name(&left.resolved_type)
-                .or_else(|| get_add_bounded_generic_name(&right.resolved_type))
+        // Check if this operation uses a trait-bounded generic
+        // Rust's `a + b` is syntactic sugar for `Add::add(a, b)`, etc.
+        if let Some((trait_name, method_name, shim_type)) = get_op_trait_info(op) {
+            // Check either operand for the trait-bounded generic
+            if let Some(generic_name) = get_trait_bounded_generic_name(&left.resolved_type, trait_name)
+                .or_else(|| get_trait_bounded_generic_name(&right.resolved_type, trait_name))
             {
-                // Generate: {generic}Impl.add(left, right)
+                // Mark the shim type as used
+                self.shim_tracker().mark_used(shim_type);
+
+                // Generate: {generic}Impl.{method}(left, right)
                 let impl_name = format!("{}Impl", generic_name.to_case(Case::Camel));
                 let left_expr = self.compile_expr(left);
                 let right_expr = self.compile_expr(right);
@@ -167,7 +188,7 @@ impl<'a> TsCodegen<'a> {
                             DUMMY_SP,
                             SyntaxContext::empty(),
                         ))),
-                        prop: MemberProp::Ident(IdentName::new("add".into(), DUMMY_SP)),
+                        prop: MemberProp::Ident(IdentName::new(method_name.into(), DUMMY_SP)),
                     }))),
                     args: vec![
                         ExprOrSpread {

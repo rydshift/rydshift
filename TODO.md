@@ -296,18 +296,19 @@ This phase resolved all clippy "never used" warnings by wiring unused code into 
 
 ---
 
-### 8.4 Shim Types Integration ✅ COMPLETE (annotated for future features)
+### 8.4 Shim Types Integration ✅ COMPLETE
 
-ShimType and JsMethod variants are annotated with `#[allow(dead_code)]` as they represent planned features:
+ShimType and JsMethod variants are now used for shim tracking:
 
-- [ ] **Implement Option shim emission** - Track and emit imports for Option type usage
-- [ ] **Implement Result shim emission** - Track and emit imports for Result type usage
-- [ ] **Implement Ordering shim** - For comparison operations returning Ordering
-- [ ] **Implement arithmetic operator shims** - Sub, Mul, Div, Rem, Neg, Not, BitAnd, BitOr, BitXor, Shl, Shr
-- [ ] **Implement Entry API translation** - HashMap entry(), or_insert(), etc.
-- [ ] **Implement VecDeque method translation** - `pop_front()` → `shift()`, `push_front()` → `unshift()`
-- [ ] **Implement Set method translation** - `contains()` → `has()`, `insert()` → `add()`
-- [ ] **Implement Map method translation** - `contains_key()` → `has()`, `insert()` → `set()`
+- [x] **Option shim emission** - Track and emit imports for Option type usage (Phase 9.1)
+- [x] **Result shim emission** - Track and emit imports for Result type usage (Phase 9.1)
+- [x] **Ordering shim** - For comparison operations returning Ordering (Phase 10.1)
+- [x] **Arithmetic operator shims** - Add, Sub, Mul, Div, Rem, BitAnd, BitOr, BitXor, Shl, Shr (Phase 10.2)
+- [x] **Entry API translation** - HashMap entry(), or_insert(), etc. (Phase 9.1)
+- [x] **VecDeque method translation** - `push_front()` → `pushFront()`, etc. (Phase 9.2)
+- [x] **Set method translation** - `contains()` for sets, `insert()` for sets (Phase 9.3)
+- [x] **Map method translation** - `contains_key()` → `containsKey()`, `insert()` (Phase 9.3)
+- [ ] **Unary operator shims** - Neg, Not (future work)
 
 **Files changed:** `codegen/shared.rs`
 
@@ -353,11 +354,11 @@ The `@mirror/typescript` shim library provides JavaScript implementations for Ru
 
 - [x] **Option shim** - Mark Option shim used when Option<T> type is compiled
 - [x] **Result shim** - Mark Result shim used when Result<T, E> type is compiled
-- [ ] **Ordering shim** - Emit `import { Ordering } from '@mirror/typescript'` for Ordering enum (deferred - needs .cmp() method detection)
-- [ ] **Arithmetic trait shims** - For custom operator implementations (deferred - requires complex binary expression handling):
-  - Sub, Mul, Div, Rem for arithmetic
-  - Neg, Not for unary
+- [x] **Ordering shim** - Mark Ordering shim used when .cmp() method is called (implemented in Phase 10.1)
+- [x] **Arithmetic trait shims** - For custom operator implementations (implemented in Phase 10.2):
+  - Add, Sub, Mul, Div, Rem for arithmetic
   - BitAnd, BitOr, BitXor, Shl, Shr for bitwise
+  - [ ] Neg, Not for unary (future work)
 - [x] **Entry API shims** - HashMap entry API translation (entry, or_insert, or_insert_with)
 
 **Files changed:** `codegen/shared.rs`, `codegen/javascript/types.rs`, `codegen/typescript/types.rs`,
@@ -398,17 +399,26 @@ The `timeout` field in `ExpansionConfig` now enforces a timeout on cargo expand:
 
 ---
 
-## Phase 10: Future Work
+## Phase 10: Ordering and Arithmetic Trait Shims ✅ COMPLETE
 
-The following features were identified during Phase 9 as needing full implementation:
+Implemented Ordering shim for comparison operations and arithmetic trait shims for custom operators.
 
-### 10.1 Ordering Shim
+### 10.1 Ordering Shim ✅ COMPLETE
 
-- [ ] Detect `.cmp()` method calls and mark Ordering shim as used
-- [ ] Generate proper Ordering enum comparisons
+- [x] Added `Cmp` and `PartialCmp` to `CustomMethod` enum
+- [x] Detect `.cmp()` method calls and mark Ordering shim as used
+- [x] Generate `Math.sign(a - b)` for primitive type comparisons
+- [x] Generate `.cmp(other)` method calls for custom types
 
-### 10.2 Arithmetic Trait Shims
+**Files changed:** `codegen/shared.rs`, `codegen/javascript/expressions/expr_method.rs`, `codegen/typescript/expressions/expr_method.rs`
 
-- [ ] Detect custom types implementing Add, Sub, Mul, etc.
-- [ ] Generate method calls instead of native operators for these types
-- [ ] Mark appropriate shim types
+### 10.2 Arithmetic Trait Shims ✅ COMPLETE
+
+- [x] Generalized `get_add_bounded_generic_name` → `get_trait_bounded_generic_name` for any trait
+- [x] Added `get_op_trait_info` helper mapping operators to (trait_name, method_name, ShimType)
+- [x] Extended delegate pattern to handle all arithmetic/bitwise operators:
+  - Add, Sub, Mul, Div, Rem (arithmetic)
+  - BitAnd, BitOr, BitXor, Shl, Shr (bitwise)
+- [x] Mark appropriate shim types when delegates are used
+
+**Files changed:** `codegen/javascript/expressions/expr_binary.rs`, `codegen/typescript/expressions/expr_binary.rs`
