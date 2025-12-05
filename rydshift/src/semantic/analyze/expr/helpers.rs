@@ -1,7 +1,9 @@
+use crate::registry::TypeRef as RegistryTypeRef;
 use crate::semantic::{
-    GenericParam, JsGlobalConstant, PrimitiveType, ResolvedExpression, ResolvedExpressionKind,
-    ResolvedType, SemanticAnalyzer,
+    GenericParam, GenericType, JsGlobalConstant, NamedType, PrimitiveType, ResolvedExpression,
+    ResolvedExpressionKind, ResolvedType, SemanticAnalyzer,
 };
+use std::collections::HashMap;
 
 /// Smart pointer types that can be dereferenced
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -77,70 +79,144 @@ impl GenericReturnMethod {
     }
 }
 
-/// Common method names with known return type patterns
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum KnownMethod {
-    // Methods that return the same type
-    ToString,
-    Clone,
-    // Methods that return number
-    Len,
-    // Methods that return bool
-    IsEmpty,
-    Contains,
-    StartsWith,
-    EndsWith,
-    // Methods that return unit
-    Push,
-    Pop,
-    Clear,
-    Insert,
-    Remove,
-    // Iterator methods
-    Iter,
-    IntoIter,
-    IterMut,
-    Map,
-    Filter,
-    FilterMap,
-    Collect,
-    // Option/Result methods
-    Unwrap,
-    UnwrapOr,
-    Expect,
-}
 
-impl KnownMethod {
-    pub fn from_str(s: &str) -> Option<Self> {
-        match s {
-            "to_string" => Some(Self::ToString),
-            "clone" => Some(Self::Clone),
-            "len" => Some(Self::Len),
-            "is_empty" => Some(Self::IsEmpty),
-            "contains" => Some(Self::Contains),
-            "starts_with" => Some(Self::StartsWith),
-            "ends_with" => Some(Self::EndsWith),
-            "push" => Some(Self::Push),
-            "pop" => Some(Self::Pop),
-            "clear" => Some(Self::Clear),
-            "insert" => Some(Self::Insert),
-            "remove" => Some(Self::Remove),
-            "iter" => Some(Self::Iter),
-            "into_iter" => Some(Self::IntoIter),
-            "iter_mut" => Some(Self::IterMut),
-            "map" => Some(Self::Map),
-            "filter" => Some(Self::Filter),
-            "filter_map" => Some(Self::FilterMap),
-            "collect" => Some(Self::Collect),
-            "unwrap" => Some(Self::Unwrap),
-            "unwrap_or" => Some(Self::UnwrapOr),
-            "expect" => Some(Self::Expect),
+impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Converts a ResolvedType to a path string suitable for registry lookup.
+    ///
+    /// For primitives, returns the Rust primitive name (e.g., "i32", "bool").
+    /// For named/generic types, returns the type name (e.g., "Vec", "Option").
+    pub(crate) fn resolved_type_to_registry_path(ty: &ResolvedType<'id>) -> Option<String> {
+        match ty {
+            ResolvedType::Named(n) => Some(n.name.clone()),
+            ResolvedType::Generic(g) => Some(g.base.name.clone()),
+            ResolvedType::Primitive(p) => Some(Self::primitive_to_registry_path(p)),
+            ResolvedType::Reference(r) => Self::resolved_type_to_registry_path(&r.element_type),
             _ => None,
         }
     }
-}
 
-impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
+    /// Maps a semantic PrimitiveType to a Rust primitive type name for registry lookup.
+    fn primitive_to_registry_path(p: &PrimitiveType) -> String {
+        // We use the most common Rust primitive for each semantic type
+        match p {
+            PrimitiveType::String => "str".to_string(),
+            PrimitiveType::Char => "char".to_string(),
+            PrimitiveType::Bool => "bool".to_string(),
+            // For Number, use i32 as the canonical lookup type
+            // Registry has methods on i32, u32, f64, etc. - most are identical
+            PrimitiveType::Number => "i32".to_string(),
+            // For BigInt, use i64 as the canonical lookup type
+            PrimitiveType::BigInt => "i64".to_string(),
+        }
+    }
+
+    /// Builds a mapping from generic parameter names (like "T", "K", "V") to actual types
+    /// based on the receiver type's generic arguments.
+    ///
+    /// For example, if `receiver_type` is `Option<String>`, this returns `{"T" => String}`.
+    /// For `HashMap<String, i32>`, this returns `{"K" => String, "V" => i32}`.
+    pub(crate) fn build_generic_bindings(
+        &self,
+        receiver_type: &ResolvedType<'id>,
+    ) -> HashMap<String, ResolvedType<'id>> {
+        let mut bindings = HashMap::new();
+
+        if let ResolvedType::Generic(g) = receiver_type {
+            // Common generic parameter naming conventions
+            let param_names = match g.base.name.as_str() {
+                "Option" | "Box" | "Rc" | "Arc" | "RefCell" | "Cell" | "Mutex" | "RwLock"
+                | "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" | "HashSet" | "BTreeSet" => {
+                    vec!["T"]
+                }
+                "HashMap" | "BTreeMap" => vec!["K", "V"],
+                "Result" => vec!["T", "E"],
+                _ => {
+                    // Fall back to T, U, V, ... for unknown types
+                    let letters: Vec<&str> = vec!["T", "U", "V", "W", "X", "Y", "Z"];
+                    letters.into_iter().take(g.params.len()).collect()
+                }
+            };
+
+            for (i, param_name) in param_names.iter().enumerate() {
+                if let Some(GenericParam::Type(ty)) = g.params.get(i) {
+                    bindings.insert(param_name.to_string(), ty.clone());
+                }
+            }
+        }
+
+        bindings
+    }
+
+    /// Substitutes generic type parameters in a registry TypeRef with actual types.
+    ///
+    /// When the registry returns a method signature with return type `T` (generic),
+    /// this function replaces it with the actual type from the receiver.
+    pub(crate) fn substitute_generics_in_type_ref(
+        &mut self,
+        type_ref: &RegistryTypeRef,
+        bindings: &HashMap<String, ResolvedType<'id>>,
+    ) -> ResolvedType<'id> {
+        match type_ref {
+            // Generic parameter like "T" - substitute with actual type
+            RegistryTypeRef::Generic(name) => bindings
+                .get(name)
+                .cloned()
+                .unwrap_or(ResolvedType::Unknown),
+
+            // Named type with generic args - recursively substitute
+            RegistryTypeRef::Named { path, args } => {
+                let name = path.last().cloned().unwrap_or_default();
+                let named = NamedType {
+                    name: name.clone(),
+                    id: crate::semantic::SymbolId::stdlib_placeholder(),
+                    token: self.module().id,
+                };
+
+                if args.is_empty() {
+                    // Check if it's a single generic param being used as a named type
+                    if let Some(resolved) = bindings.get(&name) {
+                        return resolved.clone();
+                    }
+                    ResolvedType::Named(named)
+                } else {
+                    let converted_args: Vec<GenericParam<'id>> = args
+                        .iter()
+                        .map(|a| GenericParam::Type(self.substitute_generics_in_type_ref(a, bindings)))
+                        .collect();
+                    ResolvedType::Generic(GenericType {
+                        base: Box::new(named),
+                        params: converted_args,
+                    })
+                }
+            }
+
+            // Reference - recursively substitute inner type
+            RegistryTypeRef::Ref {
+                inner,
+                mutable,
+                lifetime,
+            } => {
+                let inner_type = self.substitute_generics_in_type_ref(inner, bindings);
+                ResolvedType::Reference(crate::semantic::ReferenceType {
+                    element_type: Box::new(inner_type),
+                    is_mutable: *mutable,
+                    lifetime: lifetime.clone(),
+                })
+            }
+
+            // Tuple - recursively substitute each element
+            RegistryTypeRef::Tuple(types) => ResolvedType::Tuple(
+                types
+                    .iter()
+                    .map(|t| self.substitute_generics_in_type_ref(t, bindings))
+                    .collect(),
+            ),
+
+            // For other types, fall back to direct conversion without substitution
+            _ => self.convert_type_ref_to_resolved(type_ref),
+        }
+    }
+
     /// Gets the inner type of a reference type (dereference)
     pub(crate) fn get_dereferenced_type(
         &self,
@@ -240,64 +316,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         }
 
         None
-    }
-
-    pub fn resolve_method_return_type(
-        &self,
-        receiver_type: &ResolvedType<'id>,
-        method_name: &str,
-    ) -> ResolvedType<'id> {
-        let Some(method) = KnownMethod::from_str(method_name) else {
-            return ResolvedType::Unknown;
-        };
-
-        match method {
-            // to_string() always returns String
-            KnownMethod::ToString => ResolvedType::Primitive(PrimitiveType::String),
-
-            // clone() returns the same type
-            KnownMethod::Clone => receiver_type.clone(),
-
-            // Methods that return number
-            KnownMethod::Len => ResolvedType::Primitive(PrimitiveType::Number),
-
-            // Methods that return bool
-            KnownMethod::IsEmpty
-            | KnownMethod::Contains
-            | KnownMethod::StartsWith
-            | KnownMethod::EndsWith => ResolvedType::Primitive(PrimitiveType::Bool),
-
-            // Methods that return unit
-            KnownMethod::Push
-            | KnownMethod::Pop
-            | KnownMethod::Clear
-            | KnownMethod::Insert
-            | KnownMethod::Remove => ResolvedType::Unit,
-
-            // Iterator methods that preserve type
-            KnownMethod::Iter
-            | KnownMethod::IntoIter
-            | KnownMethod::IterMut
-            | KnownMethod::Map
-            | KnownMethod::Filter
-            | KnownMethod::FilterMap => receiver_type.clone(),
-
-            // Collect returns the receiver type (passthrough for iterator chains)
-            // The actual type will be determined by type annotations or turbofish
-            KnownMethod::Collect => receiver_type.clone(),
-
-            // Option/Result unwrap methods
-            KnownMethod::Unwrap | KnownMethod::UnwrapOr | KnownMethod::Expect => {
-                // For Option<T>, return T
-                if let ResolvedType::Generic(g) = receiver_type
-                    && g.base.name == "Option"
-                    && let Some(crate::semantic::GenericParam::Type(inner)) = g.params.first()
-                {
-                    return inner.clone();
-                }
-                ResolvedType::Unknown
-            }
-        }
     }
 
     /// Coerces an expression's type to match a target type when they are compatible

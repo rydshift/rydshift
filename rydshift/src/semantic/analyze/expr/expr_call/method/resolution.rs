@@ -4,6 +4,7 @@
 //! which specific function (`impl` method or trait method) is being called based on
 //! the receiver's type.
 
+use crate::registry::MethodSig;
 use crate::semantic::{NamedType, ResolvedType, SemanticAnalyzer, SymbolInfo};
 
 impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
@@ -41,7 +42,14 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 return signature;
             }
 
-            // Step 3: Attempt to auto-dereference the type for the next iteration.
+            // Step 3: Check registry for stdlib/external methods.
+            if let Some(signature) =
+                self.find_registry_method(&current_type, receiver_type, method_name)
+            {
+                return signature;
+            }
+
+            // Step 4: Attempt to auto-dereference the type for the next iteration.
             if let Some(derefed_type) = self.get_dereferenced_type(&current_type) {
                 current_type = derefed_type;
                 depth += 1;
@@ -54,9 +62,9 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
 
-        // Fallback to known stdlib method resolution
-        let return_type = self.resolve_method_return_type(receiver_type, method_name);
-        (vec![], return_type)
+        // No method found - return Unknown
+        // The registry lookup should handle most stdlib methods now
+        (vec![], ResolvedType::Unknown)
     }
 
     /// Searches for an inherent method on a given type by querying the symbol table.
@@ -139,5 +147,47 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             }
         }
         None
+    }
+
+    /// Searches for a method in the type registry (for stdlib and external types).
+    ///
+    /// This function queries the registry for method signatures and handles
+    /// generic type parameter substitution (e.g., `Option<String>.unwrap()` returns `String`).
+    ///
+    /// # Arguments
+    /// * `current_type` - The type being searched (may be dereferenced from original)
+    /// * `original_receiver` - The original receiver type (for generic bindings)
+    /// * `method_name` - The method name to find
+    fn find_registry_method(
+        &mut self,
+        current_type: &ResolvedType<'id>,
+        original_receiver: &ResolvedType<'id>,
+        method_name: &str,
+    ) -> Option<(Vec<ResolvedType<'id>>, ResolvedType<'id>)> {
+        // Get the type path for registry lookup
+        let type_path = Self::resolved_type_to_registry_path(current_type)?;
+
+        // Clone the method signature to release the borrow on registry
+        let method_sig: MethodSig = {
+            let registry = self.project.registry.as_ref()?;
+            registry.find_method(&type_path, method_name)?.clone()
+        };
+
+        // Build generic bindings from the original receiver type
+        // (e.g., for Option<String>, bindings = {"T" => String})
+        let bindings = self.build_generic_bindings(original_receiver);
+
+        // Convert parameter types with generic substitution
+        let param_types: Vec<ResolvedType<'id>> = method_sig
+            .inputs
+            .iter()
+            .filter(|(name, _)| name != "self") // Skip self parameter
+            .map(|(_, ty)| self.substitute_generics_in_type_ref(ty, &bindings))
+            .collect();
+
+        // Convert return type with generic substitution
+        let return_type = self.substitute_generics_in_type_ref(&method_sig.output, &bindings);
+
+        Some((param_types, return_type))
     }
 }

@@ -536,8 +536,16 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         turbofish_args: Vec<GenericParam<'id>>,
         expected: Option<&ResolvedType<'id>>,
     ) -> Option<(ResolvedExpressionKind<'id>, ResolvedType<'id>)> {
-        // Check if this is a known std library type constructor
-        let is_std_type = matches!(
+        // Check if this type exists in the registry or is a known primitive
+        let is_registry_type = self
+            .project
+            .registry
+            .as_ref()
+            .map(|r| r.get_struct(type_name).is_some() || r.get_enum(type_name).is_some())
+            .unwrap_or(false);
+
+        // Fallback: Check hardcoded list for when registry is not available
+        let is_hardcoded_std_type = matches!(
             type_name,
             "Vec"
                 | "String"
@@ -565,10 +573,22 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 | "f32" | "f64" | "bool" | "char"
         );
 
-        let is_constructor = matches!(
+        let is_std_type = is_registry_type || is_hardcoded_std_type;
+
+        // Check if this method is a constructor by querying registry or using fallback list
+        let is_registry_constructor = self
+            .project
+            .registry
+            .as_ref()
+            .map(|r| r.find_method(type_name, method_name).is_some())
+            .unwrap_or(false);
+
+        let is_hardcoded_constructor = matches!(
             method_name,
             "new" | "from" | "with_capacity" | "default" | "from_iter" | "now" | "UNIX_EPOCH"
         );
+
+        let is_constructor = is_registry_constructor || is_hardcoded_constructor;
 
         if is_std_type && is_constructor {
             let return_type = match type_name {

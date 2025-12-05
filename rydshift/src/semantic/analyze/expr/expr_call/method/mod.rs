@@ -139,7 +139,7 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             return;
         }
 
-        // Only handle insert/add methods
+        // Only handle insert/add methods (hardcoded list - registry lookup happens later)
         if !matches!(
             method_name,
             "insert" | "add" | "push" | "push_back" | "push_front"
@@ -180,6 +180,15 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
             } else {
                 None
             };
+
+        // Try to get generic arity from registry for dynamic inference
+        let registry_arity = collection_name.as_ref().and_then(|name| {
+            self.project
+                .registry
+                .as_ref()
+                .and_then(|r| r.get_struct(name))
+                .map(|s| s.generics.params.len())
+        });
 
         // Infer types based on the method and arguments
         let inferred_type = match (collection_name.as_deref(), method_name, args.len()) {
@@ -222,6 +231,22 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                         token: self.module().id,
                     }),
                     params: vec![GenericParam::Type(element_type)],
+                }))
+            }
+            // Registry-based inference for other types: if arity matches args, use them
+            (Some(name), _, arg_count) if registry_arity == Some(arg_count) && arg_count > 0 => {
+                let params: Vec<GenericParam<'id>> = args
+                    .iter()
+                    .take(arg_count)
+                    .map(|a| GenericParam::Type(a.resolved_type.clone()))
+                    .collect();
+                Some(ResolvedType::Generic(GenericType {
+                    base: Box::new(NamedType {
+                        name: name.to_string(),
+                        id: SymbolId::stdlib_placeholder(),
+                        token: self.module().id,
+                    }),
+                    params,
                 }))
             }
             _ => None,

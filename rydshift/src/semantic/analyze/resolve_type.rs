@@ -139,7 +139,40 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
         // Check for generic arguments
         let generic_args = self.extract_generic_args(&last_segment.arguments);
 
-        // Handle well-known standard library generic types
+        // Use unified resolution (handles imports, cross-module, registry)
+        let segments: Vec<String> = type_path
+            .path
+            .segments
+            .iter()
+            .map(|s| s.ident.to_string())
+            .collect();
+
+        if let Some(resolved_name) = self.resolve_path(&segments) {
+            return self.resolved_name_to_type(resolved_name, generic_args.clone());
+        }
+
+        // Query registry for external types (prefer authoritative registry data)
+        if self.project.registry.is_some() {
+            // Build full path for lookup
+            let full_path = type_path
+                .path
+                .segments
+                .iter()
+                .map(|s| s.ident.to_string())
+                .collect::<Vec<_>>()
+                .join("::");
+
+            // Try full path first, then simple name
+            if let Some(resolved) = self.resolve_from_registry(&full_path, generic_args.clone()) {
+                return resolved;
+            }
+            if let Some(resolved) = self.resolve_from_registry(&name, generic_args.clone()) {
+                return resolved;
+            }
+        }
+
+        // Fallback: Handle well-known standard library generic types
+        // This handles cases where registry is not available
         match name.as_str() {
             "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" => {
                 return self.make_generic_type(&name, generic_args);
@@ -163,38 +196,6 @@ impl<'a, 'id> SemanticAnalyzer<'a, 'id> {
                 return self.make_generic_type("Cow", generic_args);
             }
             _ => {}
-        }
-
-        // Use unified resolution (handles imports, cross-module, registry)
-        let segments: Vec<String> = type_path
-            .path
-            .segments
-            .iter()
-            .map(|s| s.ident.to_string())
-            .collect();
-
-        if let Some(resolved_name) = self.resolve_path(&segments) {
-            return self.resolved_name_to_type(resolved_name, generic_args);
-        }
-
-        // Query registry for external types (before falling back to placeholder)
-        if self.project.registry.is_some() {
-            // Build full path for lookup
-            let full_path = type_path
-                .path
-                .segments
-                .iter()
-                .map(|s| s.ident.to_string())
-                .collect::<Vec<_>>()
-                .join("::");
-
-            // Try full path first, then simple name
-            if let Some(resolved) = self.resolve_from_registry(&full_path, generic_args.clone()) {
-                return resolved;
-            }
-            if let Some(resolved) = self.resolve_from_registry(&name, generic_args.clone()) {
-                return resolved;
-            }
         }
 
         // If not in scope but has generic args, treat as an external generic type
