@@ -6,12 +6,8 @@
 use super::RegistryError;
 use super::parser::*;
 use super::{
-    EnumVariant as SemanticEnumVariant, FunctionType as SemanticFunctionType,
-    GenericParam as SemanticGenericParam, GenericParamDef as SemanticGenericParamDef,
-    GenericType as SemanticGenericType, ImplInfo as SemanticImplInfo, ModuleId,
-    NamedType as SemanticNamedType, PrimitiveType as SemanticPrimitiveType,
-    ReferenceType as SemanticReferenceType, ResolvedType, StructKind as SemanticStructKind,
-    SymbolId, SymbolInfo,
+    EnumVariant, FunctionType, GenericParam, GenericParamDef, GenericType, ImplInfo, ModuleId,
+    NamedType, PrimitiveType, ReferenceType, ResolvedType, StructKind, SymbolId, SymbolInfo,
 };
 use std::collections::HashMap;
 
@@ -19,7 +15,7 @@ use std::collections::HashMap;
 pub type SymbolEntry = (String, String, SymbolInfo);
 
 /// A trait impl entry: (type_path, trait_path, ImplInfo)
-pub type ImplEntry = (String, String, SemanticImplInfo);
+pub type ImplEntry = (String, String, ImplInfo);
 
 /// Convert rustdoc JSON directly to SymbolInfo and ImplInfo collections.
 ///
@@ -27,7 +23,7 @@ pub type ImplEntry = (String, String, SemanticImplInfo);
 ///
 /// Returns:
 /// - Vec of (full_path, simple_name, SymbolInfo) for all symbols
-/// - Vec of (type_path, trait_path, SemanticImplInfo) for all trait implementations
+/// - Vec of (type_path, trait_path, ImplInfo) for all trait implementations
 pub fn from_rustdoc_to_symbols(
     json: &RustdocJson,
 ) -> Result<(Vec<SymbolEntry>, Vec<ImplEntry>), RegistryError> {
@@ -54,7 +50,7 @@ pub fn from_rustdoc_to_symbols(
         }
 
         // Extract trait implementations and methods from impl blocks
-        if let RawItemKind::Impl(impl_raw) = &raw_item.inner {
+        if let Some(impl_raw) = raw_item.inner.as_impl() {
             // Get the type path for method storage
             if let Some(type_path) = convert_type_to_path(&impl_raw.for_) {
                 // Extract methods from this impl block (both inherent and trait impls)
@@ -88,7 +84,7 @@ fn extract_methods_from_impl(
 
     for item_id in &impl_raw.items {
         if let Some(item) = json.index.get(item_id)
-            && let RawItemKind::Function(f) | RawItemKind::Method(f) = &item.inner
+            && let Some(f) = item.inner.as_function()
             && let Some(method_name) = &item.name
         {
             // Create full path like std::vec::Vec::push
@@ -132,7 +128,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
         RawType::Primitive(name) => convert_raw_primitive_to_resolved(name),
 
         RawType::ResolvedPath { path, args, .. } => {
-            let named = SemanticNamedType {
+            let named = NamedType {
                 name: path.clone(),
                 id: SymbolId::stdlib_placeholder(),
                 module: module_id,
@@ -144,7 +140,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
                     if params.is_empty() {
                         ResolvedType::Named(named)
                     } else {
-                        ResolvedType::Generic(SemanticGenericType {
+                        ResolvedType::Generic(GenericType {
                             base: Box::new(named),
                             params,
                         })
@@ -157,7 +153,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
         RawType::Generic(name) => {
             // Generic type parameter (e.g., T, U) - represent as a named type
             // with a placeholder ID. The actual binding will be resolved at call site.
-            ResolvedType::Named(SemanticNamedType {
+            ResolvedType::Named(NamedType {
                 name: name.clone(),
                 id: SymbolId::stdlib_placeholder(),
                 module: module_id,
@@ -181,7 +177,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
             lifetime,
             is_mutable,
             type_,
-        } => ResolvedType::Reference(SemanticReferenceType {
+        } => ResolvedType::Reference(ReferenceType {
             element_type: Box::new(convert_raw_type_to_resolved(type_, module_id)),
             is_mutable: *is_mutable,
             lifetime: lifetime.clone(),
@@ -212,7 +208,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
                 .map(|t| convert_raw_type_to_resolved(t, module_id))
                 .unwrap_or(ResolvedType::Unit);
 
-            ResolvedType::Function(SemanticFunctionType {
+            ResolvedType::Function(FunctionType {
                 param_names,
                 param_types,
                 return_type: Box::new(return_type),
@@ -221,7 +217,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
 
         RawType::RawPointer { type_, .. } => {
             // Raw pointers are treated as references in our IR (we don't distinguish)
-            ResolvedType::Reference(SemanticReferenceType {
+            ResolvedType::Reference(ReferenceType {
                 element_type: Box::new(convert_raw_type_to_resolved(type_, module_id)),
                 is_mutable: true, // Assume mutable for raw pointers
                 lifetime: None,
@@ -231,7 +227,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
         RawType::DynTrait { traits, .. } => {
             // For dyn traits, use the first trait as the main type
             if let Some(first) = traits.first() {
-                let named = SemanticNamedType {
+                let named = NamedType {
                     name: format!("dyn {}", first.trait_.path),
                     id: SymbolId::stdlib_placeholder(),
                     module: module_id,
@@ -245,7 +241,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
         RawType::ImplTrait(bounds) => {
             // For impl traits, use the first bound as the main type
             if let Some(RawGenericBound::TraitBound { trait_, .. }) = bounds.first() {
-                let named = SemanticNamedType {
+                let named = NamedType {
                     name: format!("impl {}", trait_.path),
                     id: SymbolId::stdlib_placeholder(),
                     module: module_id,
@@ -281,47 +277,47 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
 /// Convert a primitive type name to ResolvedType::Primitive.
 fn convert_raw_primitive_to_resolved(name: &str) -> ResolvedType {
     let prim = match name {
-        "bool" => SemanticPrimitiveType::Bool,
-        "char" => SemanticPrimitiveType::Char,
-        "str" => SemanticPrimitiveType::String,
+        "bool" => PrimitiveType::Bool,
+        "char" => PrimitiveType::Char,
+        "str" => PrimitiveType::String,
         // Integer types map to Number (JS) or BigInt (for large integers)
         "u8" | "u16" | "u32" | "i8" | "i16" | "i32" | "usize" | "isize" | "f32" | "f64" => {
-            SemanticPrimitiveType::Number
+            PrimitiveType::Number
         }
-        "u64" | "u128" | "i64" | "i128" => SemanticPrimitiveType::BigInt,
+        "u64" | "u128" | "i64" | "i128" => PrimitiveType::BigInt,
         _ => return ResolvedType::Unknown,
     };
     ResolvedType::Primitive(prim)
 }
 
-/// Convert RawGenericArgs to Vec<SemanticGenericParam>.
+/// Convert RawGenericArgs to Vec<GenericParam>.
 fn convert_raw_generic_args_to_semantic_params(
     args: &RawGenericArgs,
     module_id: ModuleId,
-) -> Vec<SemanticGenericParam> {
+) -> Vec<GenericParam> {
     match args {
         RawGenericArgs::AngleBracketed { args } => args
             .iter()
             .filter_map(|arg| match arg {
-                RawGenericArg::Type(ty) => Some(SemanticGenericParam::Type(
-                    convert_raw_type_to_resolved(ty, module_id),
-                )),
-                RawGenericArg::Lifetime(lt) => Some(SemanticGenericParam::Lifetime(lt.clone())),
+                RawGenericArg::Type(ty) => Some(GenericParam::Type(convert_raw_type_to_resolved(
+                    ty, module_id,
+                ))),
+                RawGenericArg::Lifetime(lt) => Some(GenericParam::Lifetime(lt.clone())),
                 RawGenericArg::Const(c) => c
                     .value
                     .as_ref()
-                    .and_then(|v| v.parse::<u64>().ok().map(SemanticGenericParam::Const)),
+                    .and_then(|v| v.parse::<u64>().ok().map(GenericParam::Const)),
                 RawGenericArg::Infer => None,
             })
             .collect(),
         RawGenericArgs::Parenthesized { inputs, output } => {
             // For Fn traits - collect input types, output is separate
-            let mut params: Vec<SemanticGenericParam> = inputs
+            let mut params: Vec<GenericParam> = inputs
                 .iter()
-                .map(|t| SemanticGenericParam::Type(convert_raw_type_to_resolved(t, module_id)))
+                .map(|t| GenericParam::Type(convert_raw_type_to_resolved(t, module_id)))
                 .collect();
             if let Some(out) = output {
-                params.push(SemanticGenericParam::Type(convert_raw_type_to_resolved(
+                params.push(GenericParam::Type(convert_raw_type_to_resolved(
                     out, module_id,
                 )));
             }
@@ -330,11 +326,11 @@ fn convert_raw_generic_args_to_semantic_params(
     }
 }
 
-/// Convert RawGenerics to Vec<SemanticGenericParamDef> for SymbolInfo.
+/// Convert RawGenerics to Vec<GenericParamDef> for SymbolInfo.
 pub fn convert_raw_generics_to_semantic_param_defs(
     generics: &RawGenerics,
     module_id: ModuleId,
-) -> Vec<SemanticGenericParamDef> {
+) -> Vec<GenericParamDef> {
     generics
         .params
         .iter()
@@ -344,7 +340,7 @@ pub fn convert_raw_generics_to_semantic_param_defs(
                     .iter()
                     .filter_map(|b| match b {
                         RawGenericBound::TraitBound { trait_, .. } => {
-                            Some(ResolvedType::Named(SemanticNamedType {
+                            Some(ResolvedType::Named(NamedType {
                                 name: trait_.path.clone(),
                                 id: SymbolId::stdlib_placeholder(),
                                 module: module_id,
@@ -353,7 +349,7 @@ pub fn convert_raw_generics_to_semantic_param_defs(
                         _ => None,
                     })
                     .collect();
-                Some(SemanticGenericParamDef {
+                Some(GenericParamDef {
                     name: p.name.clone(),
                     bounds: resolved_bounds,
                 })
@@ -379,20 +375,23 @@ pub fn rustdoc_to_symbol_info(
     json: &RustdocJson,
     module_id: ModuleId,
 ) -> Option<SymbolInfo> {
-    match &raw.inner {
-        RawItemKind::Struct(s) => Some(convert_struct_to_symbol_info(raw, s, json, module_id)),
-        RawItemKind::Enum(e) => Some(convert_enum_to_symbol_info(raw, e, json, module_id)),
-        RawItemKind::Trait(t) => Some(convert_trait_to_symbol_info(raw, t, path, json, module_id)),
-        RawItemKind::Function(f) | RawItemKind::Method(f) => {
-            Some(convert_function_to_symbol_info(raw, f, module_id))
-        }
-        RawItemKind::Constant(c) => Some(convert_constant_to_symbol_info(raw, c, module_id)),
-        RawItemKind::TypeAlias(ta) => Some(convert_type_alias_to_symbol_info(raw, ta, module_id)),
-        RawItemKind::Module(_) => {
-            // Modules are represented as part of the path hierarchy, not as symbols
-            None
-        }
-        _ => None,
+    if let Some(s) = raw.inner.as_struct() {
+        Some(convert_struct_to_symbol_info(raw, s, json, module_id))
+    } else if let Some(e) = raw.inner.as_enum() {
+        Some(convert_enum_to_symbol_info(raw, e, json, module_id))
+    } else if let Some(t) = raw.inner.as_trait() {
+        Some(convert_trait_to_symbol_info(raw, t, path, json, module_id))
+    } else if let Some(f) = raw.inner.as_function() {
+        Some(convert_function_to_symbol_info(raw, f, module_id))
+    } else if let Some(c) = raw.inner.as_constant() {
+        Some(convert_constant_to_symbol_info(raw, c, module_id))
+    } else if let Some(ta) = raw.inner.as_type_alias() {
+        Some(convert_type_alias_to_symbol_info(raw, ta, module_id))
+    } else if raw.inner.as_module().is_some() {
+        // Modules are represented as part of the path hierarchy, not as symbols
+        None
+    } else {
+        None
     }
 }
 
@@ -404,7 +403,7 @@ fn convert_struct_to_symbol_info(
     module_id: ModuleId,
 ) -> SymbolInfo {
     let (kind, fields) = match &s.kind {
-        RawStructKind::Unit => (SemanticStructKind::Unit, vec![]),
+        RawStructKind::Unit => (StructKind::Unit, vec![]),
         RawStructKind::Tuple { fields } => {
             let field_defs: Vec<(String, ResolvedType)> = fields
                 .iter()
@@ -412,7 +411,7 @@ fn convert_struct_to_symbol_info(
                 .filter_map(|(idx, field_id)| {
                     field_id.as_ref().and_then(|id| {
                         json.index.get(id).map(|item| {
-                            let ty = if let RawItemKind::StructField(raw_ty) = &item.inner {
+                            let ty = if let Some(raw_ty) = item.inner.as_struct_field() {
                                 convert_raw_type_to_resolved(raw_ty, module_id)
                             } else {
                                 ResolvedType::Unknown
@@ -422,14 +421,14 @@ fn convert_struct_to_symbol_info(
                     })
                 })
                 .collect();
-            (SemanticStructKind::Tuple, field_defs)
+            (StructKind::Tuple, field_defs)
         }
         RawStructKind::Plain { fields } => {
             let field_defs: Vec<(String, ResolvedType)> = fields
                 .iter()
                 .filter_map(|field_id| {
                     json.index.get(field_id).map(|item| {
-                        let ty = if let RawItemKind::StructField(raw_ty) = &item.inner {
+                        let ty = if let Some(raw_ty) = item.inner.as_struct_field() {
                             convert_raw_type_to_resolved(raw_ty, module_id)
                         } else {
                             ResolvedType::Unknown
@@ -439,7 +438,7 @@ fn convert_struct_to_symbol_info(
                     })
                 })
                 .collect();
-            (SemanticStructKind::Plain, field_defs)
+            (StructKind::Plain, field_defs)
         }
     };
 
@@ -460,41 +459,36 @@ fn convert_enum_to_symbol_info(
     json: &RustdocJson,
     module_id: ModuleId,
 ) -> SymbolInfo {
-    let variants: HashMap<String, SemanticEnumVariant> = e
+    let variants: HashMap<String, EnumVariant> = e
         .variants
         .iter()
         .filter_map(|variant_id| {
             json.index.get(variant_id).map(|item| {
                 let name = item.name.clone().unwrap_or_default();
-                let variant = if let RawItemKind::Variant(v) = &item.inner {
+                let variant = if let Some(v) = item.inner.as_variant() {
                     match v {
-                        RawVariant::Plain => SemanticEnumVariant::Unit,
+                        RawVariant::Plain => EnumVariant::Unit,
                         RawVariant::Tuple { fields } => {
                             let types: Vec<ResolvedType> = fields
                                 .iter()
                                 .filter_map(|field_id| {
                                     field_id.as_ref().and_then(|id| {
                                         json.index.get(id).and_then(|f| {
-                                            if let RawItemKind::StructField(raw_ty) = &f.inner {
-                                                Some(convert_raw_type_to_resolved(
-                                                    raw_ty, module_id,
-                                                ))
-                                            } else {
-                                                None
-                                            }
+                                            f.inner.as_struct_field().map(|raw_ty| {
+                                                convert_raw_type_to_resolved(raw_ty, module_id)
+                                            })
                                         })
                                     })
                                 })
                                 .collect();
-                            SemanticEnumVariant::Tuple(types)
+                            EnumVariant::Tuple(types)
                         }
                         RawVariant::Struct { fields } => {
                             let field_defs: Vec<(String, ResolvedType)> = fields
                                 .iter()
                                 .filter_map(|field_id| {
                                     json.index.get(field_id).map(|f| {
-                                        let ty = if let RawItemKind::StructField(raw_ty) = &f.inner
-                                        {
+                                        let ty = if let Some(raw_ty) = f.inner.as_struct_field() {
                                             convert_raw_type_to_resolved(raw_ty, module_id)
                                         } else {
                                             ResolvedType::Unknown
@@ -503,11 +497,11 @@ fn convert_enum_to_symbol_info(
                                     })
                                 })
                                 .collect();
-                            SemanticEnumVariant::Struct(field_defs)
+                            EnumVariant::Struct(field_defs)
                         }
                     }
                 } else {
-                    SemanticEnumVariant::Unit
+                    EnumVariant::Unit
                 };
                 (name, variant)
             })
@@ -537,7 +531,7 @@ fn convert_trait_to_symbol_info(
         .iter()
         .filter_map(|bound| {
             if let RawGenericBound::TraitBound { trait_, .. } = bound {
-                Some(ResolvedType::Named(SemanticNamedType {
+                Some(ResolvedType::Named(NamedType {
                     name: trait_.path.clone(),
                     id: SymbolId::stdlib_placeholder(),
                     module: module_id,
@@ -554,7 +548,7 @@ fn convert_trait_to_symbol_info(
         .iter()
         .filter_map(|item_id| {
             json.index.get(item_id).and_then(|item| {
-                if matches!(&item.inner, RawItemKind::AssocType(_)) {
+                if item.inner.is_assoc_type() {
                     item.name.clone()
                 } else {
                     None
@@ -564,12 +558,12 @@ fn convert_trait_to_symbol_info(
         .collect();
 
     // Extract method signatures
-    let method_signatures: HashMap<String, SemanticFunctionType> = t
+    let method_signatures: HashMap<String, FunctionType> = t
         .items
         .iter()
         .filter_map(|item_id| {
             json.index.get(item_id).and_then(|item| {
-                if let RawItemKind::Function(f) | RawItemKind::Method(f) = &item.inner {
+                if let Some(f) = item.inner.as_function() {
                     let name = item.name.clone()?;
                     let sig = convert_raw_function_to_semantic_type(f, module_id);
                     Some((name, sig))
@@ -629,11 +623,8 @@ fn convert_type_alias_to_symbol_info(
     }
 }
 
-/// Convert a RawFunction signature to SemanticFunctionType.
-fn convert_raw_function_to_semantic_type(
-    f: &RawFunction,
-    module_id: ModuleId,
-) -> SemanticFunctionType {
+/// Convert a RawFunction signature to FunctionType.
+fn convert_raw_function_to_semantic_type(f: &RawFunction, module_id: ModuleId) -> FunctionType {
     let param_names: Vec<String> = f
         .sig
         .inputs
@@ -657,7 +648,7 @@ fn convert_raw_function_to_semantic_type(
         .map(|t| convert_raw_type_to_resolved(t, module_id))
         .unwrap_or(ResolvedType::Unit);
 
-    SemanticFunctionType {
+    FunctionType {
         param_names,
         param_types,
         return_type: Box::new(return_type),
@@ -668,7 +659,7 @@ fn convert_raw_function_to_semantic_type(
 // Phase 4.3: Extract ImplInfo for semantic module
 // ============================================================================
 
-/// Extract SemanticImplInfo from a RawImpl for trait implementations.
+/// Extract ImplInfo from a RawImpl for trait implementations.
 ///
 /// Returns (type_path, trait_path, impl_info) if this is a trait impl,
 /// or None for inherent impls.
@@ -676,7 +667,7 @@ pub fn extract_semantic_impl_info(
     impl_raw: &RawImpl,
     json: &RustdocJson,
     module_id: ModuleId,
-) -> Option<(String, String, SemanticImplInfo)> {
+) -> Option<(String, String, ImplInfo)> {
     // Only trait impls, not inherent impls
     let trait_ref = impl_raw.trait_.as_ref()?;
     let type_path = convert_type_to_path(&impl_raw.for_)?;
@@ -692,7 +683,7 @@ pub fn extract_semantic_impl_info(
         .iter()
         .filter_map(|item_id| {
             json.index.get(item_id).and_then(|item| {
-                if let RawItemKind::AssocType(at) = &item.inner {
+                if let Some(at) = item.inner.as_assoc_type() {
                     let ty = at.type_.as_ref()?;
                     Some((
                         item.name.clone()?,
@@ -708,7 +699,7 @@ pub fn extract_semantic_impl_info(
     Some((
         type_path,
         trait_path.clone(),
-        SemanticImplInfo {
+        ImplInfo {
             trait_name: trait_path,
             generic_bindings,
             associated_types,
@@ -756,7 +747,7 @@ fn build_generic_bindings_from_impl(
                     // Map the generic param to a placeholder type
                     bindings.insert(
                         name.clone(),
-                        ResolvedType::Named(SemanticNamedType {
+                        ResolvedType::Named(NamedType {
                             name: name.clone(),
                             id: SymbolId::stdlib_placeholder(),
                             module: module_id,

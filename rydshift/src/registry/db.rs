@@ -136,7 +136,7 @@ impl RydshiftDb {
     /// Check if a module table needs rebuild based on hash
     pub fn module_needs_rebuild(&self, table: &str, new_hash: &str) -> Result<bool, RegistryError> {
         let table_owned = table.to_string();
-        let record: Option<ModuleRecord> = block_on(async {
+        let record: Option<serde_json::Value> = block_on(async {
             self.db.select((&table_owned, "meta")).await.map_err(|e| {
                 RegistryError::Parse(format!(
                     "Failed to read metadata for project '{}': {}",
@@ -146,8 +146,15 @@ impl RydshiftDb {
         })?;
 
         match record {
-            Some(ModuleRecord::Meta { source_hash, .. }) => Ok(source_hash != new_hash),
-            _ => Ok(true),
+            Some(value) => {
+                let record: ModuleRecord = serde_json::from_value(value)
+                    .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
+                match record {
+                    ModuleRecord::Meta { source_hash, .. } => Ok(source_hash != new_hash),
+                    _ => Ok(true),
+                }
+            }
+            None => Ok(true),
         }
     }
 
@@ -167,7 +174,8 @@ impl RydshiftDb {
     pub fn clear_module(&self, table: &str) -> Result<(), RegistryError> {
         let table_owned = table.to_string();
         block_on(async {
-            let _: Vec<ModuleRecord> = self
+            // We don't need to parse the results, just delete everything
+            let _: Vec<surrealdb::Value> = self
                 .db
                 .delete(&table_owned)
                 .await
@@ -191,15 +199,19 @@ impl RydshiftDb {
             symbol: symbol.clone(),
         };
 
+        // Serialize to JSON first to avoid SurrealDB's issues with tagged enums
+        let json_value = serde_json::to_value(&record)
+            .map_err(|e| RegistryError::Parse(format!("Serialization error: {}", e)))?;
+
         let table_owned = table.to_string();
         let record_id = format!("symbol:{}", id);
         let project = self.project_name().to_string();
 
         block_on(async {
-            let _: Option<ModuleRecord> = self
+            let _: Option<serde_json::Value> = self
                 .db
                 .create((&table_owned, &record_id))
-                .content(record)
+                .content(json_value)
                 .await
                 .map_err(|e| {
                     RegistryError::Parse(format!(
@@ -225,6 +237,10 @@ impl RydshiftDb {
             impl_info: impl_info.clone(),
         };
 
+        // Serialize to JSON first to avoid SurrealDB's issues with tagged enums
+        let json_value = serde_json::to_value(&record)
+            .map_err(|e| RegistryError::Parse(format!("Serialization error: {}", e)))?;
+
         let table_owned = table.to_string();
         // Escape colons in paths for record ID
         let record_id = format!(
@@ -234,10 +250,10 @@ impl RydshiftDb {
         );
 
         block_on(async {
-            let _: Option<ModuleRecord> = self
+            let _: Option<serde_json::Value> = self
                 .db
                 .create((&table_owned, &record_id))
-                .content(record)
+                .content(json_value)
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to store impl: {}", e)))?;
             Ok(())
@@ -257,13 +273,17 @@ impl RydshiftDb {
             item_count,
         };
 
+        // Serialize to JSON first to avoid SurrealDB's issues with tagged enums
+        let json_value = serde_json::to_value(&record)
+            .map_err(|e| RegistryError::Parse(format!("Serialization error: {}", e)))?;
+
         let table_owned = table.to_string();
 
         block_on(async {
-            let _: Option<ModuleRecord> = self
+            let _: Option<serde_json::Value> = self
                 .db
                 .create((&table_owned, "meta"))
-                .content(record)
+                .content(json_value)
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to store metadata: {}", e)))?;
             Ok(())
@@ -280,7 +300,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let record_id = format!("symbol:{}", id);
 
-        let record: Option<ModuleRecord> = block_on(async {
+        let record: Option<serde_json::Value> = block_on(async {
             self.db
                 .select((&table_owned, &record_id))
                 .await
@@ -288,8 +308,15 @@ impl RydshiftDb {
         })?;
 
         match record {
-            Some(ModuleRecord::Symbol { symbol, .. }) => Ok(Some(symbol)),
-            _ => Ok(None),
+            Some(value) => {
+                let record: ModuleRecord = serde_json::from_value(value)
+                    .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
+                match record {
+                    ModuleRecord::Symbol { symbol, .. } => Ok(Some(symbol)),
+                    _ => Ok(None),
+                }
+            }
+            None => Ok(None),
         }
     }
 
@@ -302,7 +329,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let path_owned = path.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<serde_json::Value> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Symbol' AND path = $path LIMIT 1")
                 .bind(("table", table_owned))
@@ -313,10 +340,15 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get result: {}", e)))
         })?;
 
-        match records.into_iter().next() {
-            Some(ModuleRecord::Symbol { symbol, .. }) => Ok(Some(symbol)),
-            _ => Ok(None),
+        if let Some(value) = records.into_iter().next() {
+            let record: ModuleRecord = serde_json::from_value(value)
+                .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
+            match record {
+                ModuleRecord::Symbol { symbol, .. } => return Ok(Some(symbol)),
+                _ => {}
+            }
         }
+        Ok(None)
     }
 
     /// Get symbols by simple name from a module table
@@ -328,7 +360,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let name_owned = name.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<serde_json::Value> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Symbol' AND simple_name = $name")
                 .bind(("table", table_owned))
@@ -339,13 +371,15 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get result: {}", e)))
         })?;
 
-        Ok(records
-            .into_iter()
-            .filter_map(|r| match r {
-                ModuleRecord::Symbol { symbol, .. } => Some(symbol),
-                _ => None,
-            })
-            .collect())
+        let mut results = Vec::new();
+        for value in records {
+            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
+                if let ModuleRecord::Symbol { symbol, .. } = record {
+                    results.push(symbol);
+                }
+            }
+        }
+        Ok(results)
     }
 
     /// Get a trait implementation from a module table
@@ -362,7 +396,7 @@ impl RydshiftDb {
             trait_path.replace("::", "_")
         );
 
-        let record: Option<ModuleRecord> = block_on(async {
+        let record: Option<serde_json::Value> = block_on(async {
             self.db
                 .select((&table_owned, &record_id))
                 .await
@@ -370,8 +404,15 @@ impl RydshiftDb {
         })?;
 
         match record {
-            Some(ModuleRecord::Impl { impl_info, .. }) => Ok(Some(impl_info)),
-            _ => Ok(None),
+            Some(value) => {
+                let record: ModuleRecord = serde_json::from_value(value)
+                    .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
+                match record {
+                    ModuleRecord::Impl { impl_info, .. } => Ok(Some(impl_info)),
+                    _ => Ok(None),
+                }
+            }
+            None => Ok(None),
         }
     }
 
@@ -394,7 +435,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let type_path_owned = type_path.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<serde_json::Value> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Impl' AND type_path = $type_path")
                 .bind(("table", table_owned))
@@ -405,24 +446,27 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get result: {}", e)))
         })?;
 
-        Ok(records
-            .into_iter()
-            .filter_map(|r| match r {
-                ModuleRecord::Impl {
+        let mut results = Vec::new();
+        for value in records {
+            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
+                if let ModuleRecord::Impl {
                     trait_path,
                     impl_info,
                     ..
-                } => Some((trait_path, impl_info)),
-                _ => None,
-            })
-            .collect())
+                } = record
+                {
+                    results.push((trait_path, impl_info));
+                }
+            }
+        }
+        Ok(results)
     }
 
     /// Get all symbols from a module table
     pub fn get_all_symbols(&self, table: &str) -> Result<Vec<(String, SymbolInfo)>, RegistryError> {
         let table_owned = table.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<serde_json::Value> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Symbol'")
                 .bind(("table", table_owned))
@@ -432,13 +476,15 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get symbols: {}", e)))
         })?;
 
-        Ok(records
-            .into_iter()
-            .filter_map(|r| match r {
-                ModuleRecord::Symbol { path, symbol, .. } => Some((path, symbol)),
-                _ => None,
-            })
-            .collect())
+        let mut results = Vec::new();
+        for value in records {
+            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
+                if let ModuleRecord::Symbol { path, symbol, .. } = record {
+                    results.push((path, symbol));
+                }
+            }
+        }
+        Ok(results)
     }
 
     /// Get all trait implementations from a module table
@@ -448,7 +494,7 @@ impl RydshiftDb {
     ) -> Result<HashMap<(String, String), ImplInfo>, RegistryError> {
         let table_owned = table.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<serde_json::Value> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Impl'")
                 .bind(("table", table_owned))
@@ -458,17 +504,20 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get impls: {}", e)))
         })?;
 
-        Ok(records
-            .into_iter()
-            .filter_map(|r| match r {
-                ModuleRecord::Impl {
+        let mut results = HashMap::new();
+        for value in records {
+            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
+                if let ModuleRecord::Impl {
                     type_path,
                     trait_path,
                     impl_info,
-                } => Some(((type_path, trait_path), impl_info)),
-                _ => None,
-            })
-            .collect())
+                } = record
+                {
+                    results.insert((type_path, trait_path), impl_info);
+                }
+            }
+        }
+        Ok(results)
     }
 
     /// Get symbol count for a module table

@@ -120,16 +120,10 @@ pub use std::*;
 "#,
         )?;
 
-        // Run cargo +nightly doc --output-format json
+        // Run cargo +nightly doc with JSON output format via RUSTDOCFLAGS
         let output = Command::new("cargo")
-            .args([
-                "+nightly",
-                "doc",
-                "--output-format",
-                "json",
-                "-Z",
-                "unstable-options",
-            ])
+            .args(["+nightly", "doc"])
+            .env("RUSTDOCFLAGS", "-Z unstable-options --output-format json")
             .current_dir(&temp_dir)
             .output()?;
 
