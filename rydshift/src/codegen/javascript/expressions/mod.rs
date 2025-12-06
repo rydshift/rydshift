@@ -20,7 +20,9 @@ mod expr_while;
 mod helpers;
 
 use crate::registry::{EnumVariant, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
-use crate::semantic::{EnumVariantKind, JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind};
+use crate::semantic::{
+    EnumVariantKind, JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind,
+};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -128,16 +130,23 @@ impl<'a> JsCodegen<'a> {
                         self.compile_expr(inner)
                     }
                     DereferenceSemantics::Copy => {
-                        // Copy: create a shallow copy via object spread
-                        let inner_expr = self.compile_expr(inner);
-                        // Wrap in { ...expr } for object spread
-                        Expr::Object(ObjectLit {
-                            span: DUMMY_SP,
-                            props: vec![PropOrSpread::Spread(swc_core::ecma::ast::SpreadElement {
-                                dot3_token: DUMMY_SP,
-                                expr: Box::new(inner_expr),
-                            })],
-                        })
+                        // For primitives and references, just return the value directly
+                        // Object spread only makes sense for complex types like structs
+                        if Self::is_primitive_or_reference(&inner.resolved_type) {
+                            self.compile_expr(inner)
+                        } else {
+                            // Copy: create a shallow copy via object spread for complex types
+                            let inner_expr = self.compile_expr(inner);
+                            Expr::Object(ObjectLit {
+                                span: DUMMY_SP,
+                                props: vec![PropOrSpread::Spread(
+                                    swc_core::ecma::ast::SpreadElement {
+                                        dot3_token: DUMMY_SP,
+                                        expr: Box::new(inner_expr),
+                                    },
+                                )],
+                            })
+                        }
                     }
                 }
             }
@@ -232,11 +241,7 @@ impl<'a> JsCodegen<'a> {
     }
 
     /// Compile a standalone function call from stdlib/external crate (e.g., std::mem::drop)
-    fn compile_std_function_call(
-        &self,
-        path: &str,
-        args: &[ResolvedExpression],
-    ) -> Expr {
+    fn compile_std_function_call(&self, path: &str, args: &[ResolvedExpression]) -> Expr {
         let compiled_args: Vec<ExprOrSpread> = args
             .iter()
             .map(|arg| ExprOrSpread {
@@ -382,11 +387,9 @@ impl<'a> JsCodegen<'a> {
                 ))),
                 prop: MemberProp::Ident(IdentName::new("NEGATIVE_INFINITY".into(), DUMMY_SP)),
             }),
-            "f64::NAN" | "std::f64::NAN" => Expr::Ident(Ident::new(
-                "NaN".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            )),
+            "f64::NAN" | "std::f64::NAN" => {
+                Expr::Ident(Ident::new("NaN".into(), DUMMY_SP, SyntaxContext::empty()))
+            }
 
             // Default: use undefined
             _ => self.undefined_expr(),
@@ -479,12 +482,7 @@ impl<'a> JsCodegen<'a> {
     }
 
     /// Generate a static method call like `Vec.range(...)` or `Math.abs(...)`
-    fn static_method_call(
-        &self,
-        class_name: &str,
-        method: &str,
-        args: Vec<ExprOrSpread>,
-    ) -> Expr {
+    fn static_method_call(&self, class_name: &str, method: &str, args: Vec<ExprOrSpread>) -> Expr {
         Expr::Call(CallExpr {
             span: DUMMY_SP,
             callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
@@ -554,11 +552,7 @@ impl<'a> JsCodegen<'a> {
         }
     }
 
-    fn compile_index_access(
-        &self,
-        base: &ResolvedExpression,
-        index: &ResolvedExpression,
-    ) -> Expr {
+    fn compile_index_access(&self, base: &ResolvedExpression, index: &ResolvedExpression) -> Expr {
         use crate::semantic::ResolvedExpressionKind;
 
         let base_expr = self.compile_expr(base);
@@ -795,16 +789,16 @@ impl<'a> JsCodegen<'a> {
                 compiled_value
             };
 
-            props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                swc_core::ecma::ast::KeyValueProp {
+            props.push(PropOrSpread::Prop(Box::new(
+                swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
                     key: swc_core::ecma::ast::PropName::Num(Number {
                         span: DUMMY_SP,
                         value: idx as f64,
                         raw: None,
                     }),
                     value: Box::new(final_value),
-                },
-            ))));
+                }),
+            )));
         }
 
         // Return the object literal without type assertion (JSDoc provides type info)
@@ -856,7 +850,10 @@ impl<'a> JsCodegen<'a> {
             // Add the discriminant tag
             PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
                 swc_core::ecma::ast::KeyValueProp {
-                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
+                        "tag".into(),
+                        DUMMY_SP,
+                    )),
                     value: Box::new(Expr::Lit(Lit::Str(Str {
                         span: DUMMY_SP,
                         value: variant_name.into(),
@@ -873,30 +870,30 @@ impl<'a> JsCodegen<'a> {
             EnumVariantKind::Tuple(fields) => {
                 // Tuple variant: { tag: "Move", 0: x, 1: y }
                 for (idx, value) in fields.iter().enumerate() {
-                    props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
+                    props.push(PropOrSpread::Prop(Box::new(
+                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
                             key: swc_core::ecma::ast::PropName::Num(Number {
                                 span: DUMMY_SP,
                                 value: idx as f64,
                                 raw: None,
                             }),
                             value: Box::new(self.compile_expr(value)),
-                        },
-                    ))));
+                        }),
+                    )));
                 }
             }
             EnumVariantKind::Struct(fields) => {
                 // Struct variant: { tag: "Move", x: 10, y: 20 }
                 for (name, value) in fields {
-                    props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
+                    props.push(PropOrSpread::Prop(Box::new(
+                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
                             key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                 name.to_case(Case::Camel).into(),
                                 DUMMY_SP,
                             )),
                             value: Box::new(self.compile_expr(value)),
-                        },
-                    ))));
+                        }),
+                    )));
                 }
             }
         }
@@ -934,16 +931,14 @@ impl<'a> JsCodegen<'a> {
                     ResolvedType::Primitive(PrimitiveType::BigInt)
                 )
             }
-            ResolvedType::Generic(g) if g.base.name == "Vec" => {
-                g.params.first().is_some_and(|p| {
-                    matches!(
-                        p,
-                        crate::registry::GenericParam::Type(ResolvedType::Primitive(
-                            PrimitiveType::BigInt
-                        ))
-                    )
-                })
-            }
+            ResolvedType::Generic(g) if g.base.name == "Vec" => g.params.first().is_some_and(|p| {
+                matches!(
+                    p,
+                    crate::registry::GenericParam::Type(ResolvedType::Primitive(
+                        PrimitiveType::BigInt
+                    ))
+                )
+            }),
             _ => {
                 start.is_some_and(|s| {
                     matches!(
@@ -1124,15 +1119,17 @@ impl<'a> JsCodegen<'a> {
                     spread: None,
                     expr: Box::new(Expr::Object(ObjectLit {
                         span: DUMMY_SP,
-                        props: vec![PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    "length".into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(length_expr),
-                            },
-                        )))],
+                        props: vec![PropOrSpread::Prop(Box::new(
+                            swc_core::ecma::ast::Prop::KeyValue(
+                                swc_core::ecma::ast::KeyValueProp {
+                                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
+                                        "length".into(),
+                                        DUMMY_SP,
+                                    )),
+                                    value: Box::new(length_expr),
+                                },
+                            ),
+                        ))],
                     })),
                 },
                 ExprOrSpread {

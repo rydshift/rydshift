@@ -357,9 +357,19 @@ impl<'a> JsCodegen<'a> {
                     });
                     current_text.clear();
 
-                    // Add the expression
-                    // Check if placeholder has a name (e.g., {name} or {0})
-                    let expr = if placeholder.is_empty() || placeholder.starts_with(':') {
+                    // Parse the placeholder: could be "", "0", "name", ":?", "0:?", "0:.2", etc.
+                    // Split on ':' to separate argument specifier from format specifier
+                    let (arg_spec, format_spec) = if let Some(colon_pos) = placeholder.find(':') {
+                        (
+                            &placeholder[..colon_pos],
+                            Some(&placeholder[colon_pos + 1..]),
+                        )
+                    } else {
+                        (placeholder.as_str(), None)
+                    };
+
+                    // Get the base expression from the argument
+                    let base_expr = if arg_spec.is_empty() {
                         // Positional: {} or {:?}
                         if arg_idx < args.len() {
                             let e = self.compile_expr(&args[arg_idx]);
@@ -368,8 +378,8 @@ impl<'a> JsCodegen<'a> {
                         } else {
                             self.undefined_expr()
                         }
-                    } else if let Ok(idx) = placeholder.parse::<usize>() {
-                        // Numbered: {0}, {1}
+                    } else if let Ok(idx) = arg_spec.parse::<usize>() {
+                        // Numbered: {0}, {1}, {0:?}, {0:.2}
                         if idx < args.len() {
                             self.compile_expr(&args[idx])
                         } else {
@@ -378,11 +388,14 @@ impl<'a> JsCodegen<'a> {
                     } else {
                         // Named placeholder - just use as variable name
                         Expr::Ident(Ident::new(
-                            placeholder.to_case(Case::Camel).into(),
+                            arg_spec.to_case(Case::Camel).into(),
                             DUMMY_SP,
                             SyntaxContext::empty(),
                         ))
                     };
+
+                    // Apply format specifier transformations
+                    let expr = self.apply_format_specifier(base_expr, format_spec);
                     exprs.push(Box::new(expr));
                 }
             } else if c == '}' {
@@ -424,6 +437,63 @@ impl<'a> JsCodegen<'a> {
             exprs,
             quasis,
         })
+    }
+
+    /// Apply format specifier transformations to an expression
+    /// e.g., {:?} -> JSON.stringify(expr), {:.2} -> expr.toFixed(2)
+    fn apply_format_specifier(&self, expr: Expr, format_spec: Option<&str>) -> Expr {
+        let Some(spec) = format_spec else {
+            return expr;
+        };
+
+        match spec {
+            // Debug format {:?} or {:#?} -> JSON.stringify(expr)
+            "?" | "#?" => Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "JSON".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("stringify".into(), DUMMY_SP)),
+                }))),
+                args: vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(expr),
+                }],
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            }),
+
+            // Precision format {:.N} -> expr.toFixed(N)
+            s if s.starts_with('.') => {
+                let precision = s[1..].parse::<u32>().unwrap_or(2);
+                Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(expr),
+                        prop: MemberProp::Ident(IdentName::new("toFixed".into(), DUMMY_SP)),
+                    }))),
+                    args: vec![ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
+                            span: DUMMY_SP,
+                            value: precision as f64,
+                            raw: None,
+                        }))),
+                    }],
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
+                })
+            }
+
+            // For other format specifiers, just return the expression as-is
+            // This handles cases like {:x} (hex), {:b} (binary), etc.
+            _ => expr,
+        }
     }
     /// Create a console.xxx(arg) call
     fn console_call(&self, method: &str, arg: Expr) -> Expr {

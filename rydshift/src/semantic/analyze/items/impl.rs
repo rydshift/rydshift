@@ -174,6 +174,7 @@ impl<'a> SemanticAnalyzer<'a> {
             generics,
             owner_type: type_name.map(|s| s.to_string()),
             param_patterns,
+            is_async: method.sig.asyncness.is_some(),
         };
 
         let id = self.module_mut().symbol_table.add(info);

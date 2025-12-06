@@ -29,7 +29,7 @@ impl<'a> JsCodegen<'a> {
         receiver: Expr,
         mut args: Vec<ExprOrSpread>,
     ) -> Expr {
-        let ts_method_name = self.escape_reserved_word(&method_name.to_case(Case::Snake));
+        let ts_method_name = self.escape_reserved_word(&method_name.to_case(Case::Camel));
 
         // Prepend receiver as first argument (self)
         args.insert(

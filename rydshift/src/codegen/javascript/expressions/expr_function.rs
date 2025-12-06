@@ -23,7 +23,8 @@ impl<'a> JsCodegen<'a> {
                         signature,
                         ..
                     } => {
-                        let escaped_name = self.escape_reserved_word(name);
+                        // Convert to camelCase then escape reserved words
+                        let escaped_name = self.escape_reserved_word(&name.to_case(Case::Camel));
                         (
                             escaped_name,
                             owner_type.clone(),

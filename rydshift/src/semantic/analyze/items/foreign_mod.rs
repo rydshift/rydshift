@@ -131,6 +131,7 @@ impl<'a> SemanticAnalyzer<'a> {
             generics,
             owner_type: None,
             param_patterns: Vec::new(), // Foreign functions don't have pattern destructuring
+            is_async: fn_item.sig.asyncness.is_some(),
         };
 
         let id = self.module_mut().symbol_table.add(info);

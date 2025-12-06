@@ -20,6 +20,7 @@ impl<'a> JsCodegen<'a> {
                 generics,
                 owner_type: _,
                 param_patterns,
+                is_async,
             } => {
                 let func_name = name.to_case(Case::Camel);
                 let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
@@ -153,7 +154,7 @@ impl<'a> JsCodegen<'a> {
                     span: Span::new(comment_pos, comment_pos),
                     body: Some(body_block),
                     is_generator: false,
-                    is_async: false,
+                    is_async: *is_async,
                     type_params: None,
                     return_type: None,
                     ctxt: SyntaxContext::empty(),

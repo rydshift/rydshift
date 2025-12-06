@@ -224,6 +224,9 @@ pub enum SymbolInfo {
         /// Destructuring patterns for each parameter. If None, the parameter is a simple identifier.
         #[serde(skip)]
         param_patterns: Vec<Option<ResolvedPattern>>,
+        /// Whether this is an async function
+        #[serde(default)]
+        is_async: bool,
     },
     Struct {
         name: String,

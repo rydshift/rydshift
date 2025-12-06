@@ -57,6 +57,7 @@ impl<'a> SemanticAnalyzer<'a> {
             generics,
             owner_type: None,
             param_patterns: Vec::new(), // Populated in full analysis
+            is_async: item.sig.asyncness.is_some(),
         };
 
         let id = self.module_mut().symbol_table.add(info);
@@ -124,6 +125,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 generics,
                 owner_type: None, // Standalone function, not in an impl block
                 param_patterns: Vec::new(), // Will be populated after analyzing in function scope
+                is_async: item.sig.asyncness.is_some(),
             };
             let id = self.module_mut().symbol_table.add(info);
             let _ = self.define_in_scope(name.clone(), id);

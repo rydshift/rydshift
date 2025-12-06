@@ -96,6 +96,7 @@ fn extract_methods_from_impl(
                 generics: convert_raw_generics_to_semantic_param_defs(&f.generics, module_id),
                 owner_type: Some(type_path.to_string()),
                 param_patterns: vec![],
+                is_async: false, // Rustdoc JSON doesn't track async
             };
 
             methods.push((full_path, method_name.clone(), symbol));
@@ -595,6 +596,7 @@ fn convert_function_to_symbol_info(
         generics: convert_raw_generics_to_semantic_param_defs(&f.generics, module_id),
         owner_type: None, // Will be set when processing impl blocks
         param_patterns: vec![],
+        is_async: false, // Rustdoc JSON doesn't track async
     }
 }
 

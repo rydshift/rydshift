@@ -3,7 +3,10 @@
 //! This module contains the implementation for analyzing `syn::Expr::Call` variants.
 mod method;
 
-use crate::registry::{EnumVariant, GenericParam, GenericType, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::registry::{
+    EnumVariant, GenericParam, GenericType, NamedType, PrimitiveType, ResolvedType,
+    SemanticAnalyzer, SymbolId, SymbolInfo,
+};
 use crate::semantic::{EnumVariantKind, ResolvedExpression, ResolvedExpressionKind};
 use syn;
 
@@ -15,12 +18,18 @@ impl<'a> SemanticAnalyzer<'a> {
     /// - Tuple struct construction (e.g., `Cents(100)`)
     /// - Enum variant construction (e.g., `Some(value)`, `Message::Move { x, y }`)
     /// - Standard library type constructors (e.g., `Vec::new()`, `String::from()`)
+    /// - Expanded macro forms (e.g., `::std::io::_print(format_args!(...))`)
     pub(super) fn analyze_expr_call_with_expected(
         &mut self,
         expr: &syn::ExprCall,
         expected: Option<&ResolvedType>,
     ) -> (ResolvedExpressionKind, ResolvedType) {
-        // First, check if this is a path expression (most common case)
+        // First, check for expanded macro forms (println!, format!, etc.)
+        if let Some(result) = self.try_expanded_macro_form(expr) {
+            return result;
+        }
+
+        // Next, check if this is a path expression (most common case)
         if let syn::Expr::Path(path_expr) = &*expr.func {
             let path = &path_expr.path;
 
@@ -88,6 +97,40 @@ impl<'a> SemanticAnalyzer<'a> {
                         },
                         ty,
                     );
+                }
+
+                // Check if this is a user-defined struct impl method (e.g., Point::new)
+                if let Some(struct_id) = self.resolve_in_scope(&type_name)
+                    && let Some(SymbolInfo::Struct { .. }) =
+                        self.module().symbol_table.get(struct_id)
+                {
+                    // Look for a function with this name that belongs to this type
+                    if let Some(func_id) = self.find_impl_method(&type_name, &method_name) {
+                        // Clone the return type before any mutable borrows
+                        let return_type =
+                            self.module()
+                                .symbol_table
+                                .get(func_id)
+                                .and_then(|info| match info {
+                                    SymbolInfo::Function { signature, .. } => {
+                                        Some((*signature.return_type).clone())
+                                    }
+                                    _ => None,
+                                });
+
+                        if let Some(return_type) = return_type {
+                            let type_args = self.extract_type_args_from_path(path);
+
+                            return (
+                                ResolvedExpressionKind::FunctionCall {
+                                    function_id: func_id,
+                                    args,
+                                    type_args,
+                                },
+                                return_type,
+                            );
+                        }
+                    }
                 }
             }
 
@@ -346,7 +389,7 @@ impl<'a> SemanticAnalyzer<'a> {
         name: &str,
         args: Vec<ResolvedExpression>,
     ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
-use crate::registry::{GenericParam, GenericType, SymbolId};
+        use crate::registry::{GenericParam, GenericType, SymbolId};
 
         match name {
             "Some" => {
@@ -482,10 +525,7 @@ use crate::registry::{GenericParam, GenericType, SymbolId};
 
     /// Infer Map<K, V> type parameters from an array literal argument.
     /// For HashMap::from([("a", 1), ("b", 2)]), extract K=String, V=Number from the first tuple.
-    fn infer_map_types_from_array(
-        &self,
-        arg: &ResolvedExpression,
-    ) -> Option<Vec<GenericParam>> {
+    fn infer_map_types_from_array(&self, arg: &ResolvedExpression) -> Option<Vec<GenericParam>> {
         // Check if the argument is an array type with tuple elements
         match &arg.resolved_type {
             ResolvedType::Array { element_type, .. } => {
@@ -616,9 +656,7 @@ use crate::registry::{GenericParam, GenericType, SymbolId};
         let is_std_type = is_db_type || is_hardcoded_std_type;
 
         // Check if this method is a constructor by querying database or using fallback list
-        let is_db_constructor = self
-            .find_method_from_db(type_name, method_name)
-            .is_some();
+        let is_db_constructor = self.find_method_from_db(type_name, method_name).is_some();
 
         let is_hardcoded_constructor = matches!(
             method_name,
@@ -735,5 +773,283 @@ use crate::registry::{GenericParam, GenericType, SymbolId};
         } else {
             None
         }
+    }
+
+    /// Try to recognize expanded macro forms and convert them to MacroCall expressions.
+    ///
+    /// After `cargo expand`, macros like `println!`, `format!`, etc. are expanded to:
+    /// - `println!("Hello {}", x)` -> `{ ::std::io::_print(format_args!("Hello {}\n", x)); }`
+    /// - `eprintln!("Error")` -> `{ ::std::io::_eprint(format_args!("Error\n")); }`
+    /// - `format!("Value: {}", v)` -> `::alloc::fmt::format(format_args!("Value: {}", v))`
+    fn try_expanded_macro_form(
+        &mut self,
+        expr: &syn::ExprCall,
+    ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
+        // Check if the callee is a path expression
+        let syn::Expr::Path(path_expr) = &*expr.func else {
+            return None;
+        };
+
+        let path = &path_expr.path;
+        let full_path: String = path
+            .segments
+            .iter()
+            .map(|s| s.ident.to_string())
+            .collect::<Vec<_>>()
+            .join("::");
+
+        // Determine which macro this expanded from
+        let macro_name = match full_path.as_str() {
+            "std::io::_print" | "::std::io::_print" => "println",
+            "std::io::_eprint" | "::std::io::_eprint" => "eprintln",
+            "alloc::fmt::format" | "::alloc::fmt::format" => "format",
+            // Handle ::alloc::__export::must_use wrapper - look inside for the real call
+            "alloc::__export::must_use" | "::alloc::__export::must_use" => {
+                return self.try_must_use_wrapper(expr);
+            }
+            // Panic macros
+            "core::panicking::panic" | "::core::panicking::panic" => {
+                return self.try_panic_simple(expr);
+            }
+            "core::panicking::panic_fmt" | "::core::panicking::panic_fmt" => "panic",
+            _ => return None,
+        };
+
+        // The argument should be a format_args!() macro call
+        let format_args_expr = expr.args.first()?;
+
+        // Extract format string and arguments from format_args! macro
+        let (mut format_string, args) = self.extract_format_args(format_args_expr)?;
+
+        // For println!/eprintln!, strip trailing \n since console.log adds its own newline
+        if matches!(macro_name, "println" | "eprintln") {
+            format_string = format_string.trim_end_matches('\n').to_string();
+        }
+
+        // Determine return type
+        let return_type = match macro_name {
+            "format" => ResolvedType::Primitive(PrimitiveType::String),
+            "panic" => ResolvedType::Never, // panic! never returns
+            _ => ResolvedType::Unit,        // println, eprintln return ()
+        };
+
+        Some((
+            ResolvedExpressionKind::MacroCall {
+                name: macro_name.to_string(),
+                format_string: Some(format_string),
+                args,
+            },
+            return_type,
+        ))
+    }
+
+    /// Extract the format string and arguments from a format_args! macro expression.
+    fn extract_format_args(
+        &mut self,
+        expr: &syn::Expr,
+    ) -> Option<(String, Vec<ResolvedExpression>)> {
+        // format_args! appears as a Macro expression after expansion
+        let syn::Expr::Macro(macro_expr) = expr else {
+            return None;
+        };
+
+        let macro_name = macro_expr
+            .mac
+            .path
+            .segments
+            .last()
+            .map(|s| s.ident.to_string())?;
+
+        if macro_name != "format_args" {
+            return None;
+        }
+
+        // Parse the tokens of format_args!
+        let tokens_str = macro_expr.mac.tokens.to_string();
+        let tokens_str = tokens_str.trim();
+
+        if tokens_str.is_empty() {
+            return Some((String::new(), Vec::new()));
+        }
+
+        // Split by commas (being careful about nested structures)
+        let parts = self.split_format_args_tokens(tokens_str);
+
+        let mut format_string = String::new();
+        let mut args = Vec::new();
+        let mut start_idx = 0;
+
+        // First part should be the format string
+        if !parts.is_empty() {
+            let first = parts[0].trim();
+            if first.starts_with('"') || first.starts_with("r#") || first.starts_with("r\"") {
+                format_string = self.extract_string_literal_content(first);
+                start_idx = 1;
+            }
+        }
+
+        // Parse remaining arguments as expressions
+        for part in parts.iter().skip(start_idx) {
+            let part = part.trim();
+            if part.is_empty() {
+                continue;
+            }
+
+            // Try to parse as a syn expression
+            if let Ok(parsed_expr) = syn::parse_str::<syn::Expr>(part) {
+                args.push(self.analyze_expr(&parsed_expr));
+            }
+        }
+
+        Some((format_string, args))
+    }
+
+    /// Split format_args! tokens by commas, respecting nested structures
+    fn split_format_args_tokens(&self, s: &str) -> Vec<String> {
+        let mut parts = Vec::new();
+        let mut current = String::new();
+        let mut depth: usize = 0;
+        let mut in_string = false;
+        let mut escape_next = false;
+
+        for c in s.chars() {
+            if escape_next {
+                current.push(c);
+                escape_next = false;
+                continue;
+            }
+
+            match c {
+                '\\' if in_string => {
+                    current.push(c);
+                    escape_next = true;
+                }
+                '"' => {
+                    in_string = !in_string;
+                    current.push(c);
+                }
+                '(' | '[' | '{' | '<' if !in_string => {
+                    depth += 1;
+                    current.push(c);
+                }
+                ')' | ']' | '}' | '>' if !in_string => {
+                    depth = depth.saturating_sub(1);
+                    current.push(c);
+                }
+                ',' if depth == 0 && !in_string => {
+                    parts.push(current.trim().to_string());
+                    current = String::new();
+                }
+                _ => {
+                    current.push(c);
+                }
+            }
+        }
+
+        if !current.trim().is_empty() {
+            parts.push(current.trim().to_string());
+        }
+
+        parts
+    }
+
+    /// Extract content from a Rust string literal
+    fn extract_string_literal_content(&self, s: &str) -> String {
+        let s = s.trim();
+        if s.starts_with("r#\"") && s.ends_with("\"#") {
+            // Raw string: r#"content"#
+            s[3..s.len() - 2].to_string()
+        } else if s.starts_with("r\"") && s.ends_with('"') {
+            // Raw string: r"content"
+            s[2..s.len() - 1].to_string()
+        } else if s.starts_with('"') && s.ends_with('"') {
+            // Regular string: "content"
+            let content = &s[1..s.len() - 1];
+            content
+                .replace("\\n", "\n")
+                .replace("\\t", "\t")
+                .replace("\\r", "\r")
+                .replace("\\\"", "\"")
+                .replace("\\\\", "\\")
+        } else {
+            s.to_string()
+        }
+    }
+
+    /// Handle ::core::panicking::panic("message") - simple panic with a string literal
+    fn try_panic_simple(
+        &mut self,
+        expr: &syn::ExprCall,
+    ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
+        // Get the first argument which should be a string literal
+        let arg = expr.args.first()?;
+
+        let message = if let syn::Expr::Lit(lit_expr) = arg {
+            if let syn::Lit::Str(lit_str) = &lit_expr.lit {
+                lit_str.value()
+            } else {
+                "panic".to_string()
+            }
+        } else {
+            "panic".to_string()
+        };
+
+        Some((
+            ResolvedExpressionKind::MacroCall {
+                name: "panic".to_string(),
+                format_string: Some(message),
+                args: vec![],
+            },
+            ResolvedType::Never,
+        ))
+    }
+
+    /// Handle ::alloc::__export::must_use wrapper which wraps format! calls
+    /// must_use({ ::alloc::fmt::format(...) }) -> unwrap and process the inner call
+    fn try_must_use_wrapper(
+        &mut self,
+        expr: &syn::ExprCall,
+    ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
+        // Get the first argument which should be a block containing the format call
+        let arg = expr.args.first()?;
+
+        // It should be a block expression
+        let syn::Expr::Block(block_expr) = arg else {
+            return None;
+        };
+
+        // Get the last expression in the block (the return value)
+        let inner_expr = block_expr.block.stmts.last()?;
+
+        // It should be an expression statement without semicolon
+        let syn::Stmt::Expr(inner_call, None) = inner_expr else {
+            return None;
+        };
+
+        // It should be a Call expression
+        let syn::Expr::Call(inner_call) = inner_call else {
+            return None;
+        };
+
+        // Try to process it as an expanded macro form
+        self.try_expanded_macro_form(inner_call)
+    }
+
+    /// Find an impl method by type name and method name.
+    /// Searches the symbol table for a function with matching owner_type and name.
+    fn find_impl_method(&self, type_name: &str, method_name: &str) -> Option<SymbolId> {
+        for (id, info) in self.module().symbol_table.iter() {
+            if let SymbolInfo::Function {
+                name,
+                owner_type: Some(owner),
+                ..
+            } = info
+                && owner == type_name
+                && name == method_name
+            {
+                return Some(*id);
+            }
+        }
+        None
     }
 }

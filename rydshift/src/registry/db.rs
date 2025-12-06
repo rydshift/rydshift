@@ -343,11 +343,9 @@ impl RydshiftDb {
         if let Some(value) = records.into_iter().next() {
             let record: ModuleRecord = serde_json::from_value(value)
                 .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
-            match record {
-                ModuleRecord::Symbol { symbol, .. } => return Ok(Some(symbol)),
-                _ => {}
-            }
-        }
+                            if let ModuleRecord::Symbol { symbol, .. } = record {
+                                return Ok(Some(symbol));
+                            }        }
         Ok(None)
     }
 
@@ -373,10 +371,8 @@ impl RydshiftDb {
 
         let mut results = Vec::new();
         for value in records {
-            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
-                if let ModuleRecord::Symbol { symbol, .. } = record {
-                    results.push(symbol);
-                }
+            if let Ok(ModuleRecord::Symbol { symbol, .. }) = serde_json::from_value::<ModuleRecord>(value) {
+                results.push(symbol);
             }
         }
         Ok(results)
@@ -448,15 +444,13 @@ impl RydshiftDb {
 
         let mut results = Vec::new();
         for value in records {
-            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
-                if let ModuleRecord::Impl {
-                    trait_path,
-                    impl_info,
-                    ..
-                } = record
-                {
-                    results.push((trait_path, impl_info));
-                }
+            if let Ok(ModuleRecord::Impl {
+                trait_path,
+                impl_info,
+                ..
+            }) = serde_json::from_value::<ModuleRecord>(value)
+            {
+                results.push((trait_path, impl_info));
             }
         }
         Ok(results)
@@ -478,10 +472,8 @@ impl RydshiftDb {
 
         let mut results = Vec::new();
         for value in records {
-            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
-                if let ModuleRecord::Symbol { path, symbol, .. } = record {
-                    results.push((path, symbol));
-                }
+            if let Ok(ModuleRecord::Symbol { path, symbol, .. }) = serde_json::from_value::<ModuleRecord>(value) {
+                results.push((path, symbol));
             }
         }
         Ok(results)
@@ -506,15 +498,13 @@ impl RydshiftDb {
 
         let mut results = HashMap::new();
         for value in records {
-            if let Ok(record) = serde_json::from_value::<ModuleRecord>(value) {
-                if let ModuleRecord::Impl {
-                    type_path,
-                    trait_path,
-                    impl_info,
-                } = record
-                {
-                    results.insert((type_path, trait_path), impl_info);
-                }
+            if let Ok(ModuleRecord::Impl {
+                type_path,
+                trait_path,
+                impl_info,
+            }) = serde_json::from_value::<ModuleRecord>(value)
+            {
+                results.insert((type_path, trait_path), impl_info);
             }
         }
         Ok(results)
@@ -582,6 +572,7 @@ impl RydshiftDb {
                     generics: vec![],
                     owner_type: Some(type_path.to_string()),
                     param_patterns: vec![],
+                    is_async: false, // Trait methods loaded from DB don't track async
                 }));
             }
         }
