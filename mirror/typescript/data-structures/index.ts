@@ -1,11 +1,11 @@
-export * from "./mutex"
-export * from "./slice"
-export * from "./vec"
-export * from "./vec-deque"
-export * from "./binary-heap"
-export * from "./b-tree"
-export * from "./hash"
-export * from "./linked-list"
+export * from "./mutex.js"
+export * from "./slice.js"
+export * from "./vec.js"
+export * from "./vec-deque.js"
+export * from "./binary-heap.js"
+export * from "./b-tree.js"
+export * from "./hash.js"
+export * from "./linked-list.js"
 
 
 export type Entry<K, V> = OccupiedEntry<K, V> | VacantEntry<K, V>;

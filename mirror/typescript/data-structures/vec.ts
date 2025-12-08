@@ -1,4 +1,4 @@
-import { Slice } from "./slice";
+import { Slice } from "./slice.js";
 
 export class Vec<T> extends Array<T> {
 	/** Associated type for Container trait */

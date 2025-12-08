@@ -1,4 +1,4 @@
-import { Vec } from "./vec";
+import { Vec } from "./vec.js";
 
 /**
  * Immutable slice - borrowed view into contiguous memory.

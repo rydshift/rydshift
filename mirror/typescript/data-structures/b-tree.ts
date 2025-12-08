@@ -1,6 +1,4 @@
-import { Entry } from ".";
-import { OccupiedEntry } from ".";
-import { VacantEntry } from ".";
+import { Entry, OccupiedEntry, VacantEntry } from "./index.js";
 
 export class BTreeMap<K, V> {
 	private inner: Map<K, V>;

@@ -1,4 +1,4 @@
-import { Option } from "../data-structures";
+import { Option } from "../data-structures/index.js";
 
 export enum Ordering {
 	Less = -1,
