@@ -534,3 +534,754 @@ impl ParsedModule {
         }
     }
 }
+
+// ============================================================================
+// Tests
+// ============================================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::registry::{PrimitiveType, ResolvedType, SymbolId};
+
+    // ------------------------------------------------------------------------
+    // ScopeId Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_scope_id_root_constant() {
+        assert_eq!(ScopeId::ROOT, ScopeId(0));
+    }
+
+    #[test]
+    fn test_scope_id_equality() {
+        let id1 = ScopeId(5);
+        let id2 = ScopeId(5);
+        let id3 = ScopeId(10);
+        assert_eq!(id1, id2);
+        assert_ne!(id1, id3);
+    }
+
+    #[test]
+    fn test_scope_id_hash() {
+        use std::collections::HashSet;
+        let mut set = HashSet::new();
+        set.insert(ScopeId(1));
+        set.insert(ScopeId(2));
+        set.insert(ScopeId(1)); // duplicate
+        assert_eq!(set.len(), 2);
+    }
+
+    #[test]
+    fn test_scope_id_copy() {
+        let id1 = ScopeId(42);
+        let id2 = id1; // Copy, not move
+        assert_eq!(id1, id2);
+    }
+
+    // ------------------------------------------------------------------------
+    // ScopeKind Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_scope_kind_module() {
+        let kind = ScopeKind::Module;
+        assert_eq!(kind, ScopeKind::Module);
+    }
+
+    #[test]
+    fn test_scope_kind_function() {
+        let kind = ScopeKind::Function;
+        assert_eq!(kind, ScopeKind::Function);
+    }
+
+    #[test]
+    fn test_scope_kind_block() {
+        let kind = ScopeKind::Block;
+        assert_eq!(kind, ScopeKind::Block);
+    }
+
+    #[test]
+    fn test_scope_kind_loop() {
+        let kind = ScopeKind::Loop;
+        assert_eq!(kind, ScopeKind::Loop);
+    }
+
+    #[test]
+    fn test_scope_kind_impl() {
+        let kind = ScopeKind::Impl;
+        assert_eq!(kind, ScopeKind::Impl);
+    }
+
+    #[test]
+    fn test_scope_kind_match() {
+        let kind = ScopeKind::Match;
+        assert_eq!(kind, ScopeKind::Match);
+    }
+
+    #[test]
+    fn test_scope_kind_closure() {
+        let kind = ScopeKind::Closure;
+        assert_eq!(kind, ScopeKind::Closure);
+    }
+
+    #[test]
+    fn test_scope_kind_copy() {
+        let kind1 = ScopeKind::Function;
+        let kind2 = kind1; // Copy
+        assert_eq!(kind1, kind2);
+    }
+
+    // ------------------------------------------------------------------------
+    // Scope Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_scope_new_without_parent() {
+        let scope = Scope::new(None, ScopeKind::Module);
+        assert!(scope.parent.is_none());
+        assert!(scope.symbols.is_empty());
+        assert!(scope.shadow_counts.is_empty());
+        assert_eq!(scope.kind, ScopeKind::Module);
+    }
+
+    #[test]
+    fn test_scope_new_with_parent() {
+        let scope = Scope::new(Some(ScopeId(0)), ScopeKind::Function);
+        assert_eq!(scope.parent, Some(ScopeId(0)));
+        assert_eq!(scope.kind, ScopeKind::Function);
+    }
+
+    // ------------------------------------------------------------------------
+    // ScopeTree Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_scope_tree_new_has_root() {
+        let tree = ScopeTree::new();
+        let root = tree.get(ScopeId::ROOT);
+        assert!(root.parent.is_none());
+        assert_eq!(root.kind, ScopeKind::Module);
+    }
+
+    #[test]
+    fn test_scope_tree_default_equals_new() {
+        let tree1 = ScopeTree::new();
+        let tree2 = ScopeTree::default();
+        // Both should have exactly one scope (root)
+        assert_eq!(tree1.scopes.len(), tree2.scopes.len());
+    }
+
+    #[test]
+    fn test_scope_tree_new_child_creates_scope() {
+        let mut tree = ScopeTree::new();
+        let child_id = tree.new_child(ScopeId::ROOT, ScopeKind::Function);
+        assert_eq!(child_id, ScopeId(1));
+        let child = tree.get(child_id);
+        assert_eq!(child.parent, Some(ScopeId::ROOT));
+        assert_eq!(child.kind, ScopeKind::Function);
+    }
+
+    #[test]
+    fn test_scope_tree_new_child_inherits_shadow_counts() {
+        let mut tree = ScopeTree::new();
+        // Define a variable in root, incrementing shadow count
+        tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(1));
+        tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(2)); // shadow
+
+        // Create child - should inherit shadow counts
+        let child_id = tree.new_child(ScopeId::ROOT, ScopeKind::Block);
+        let child = tree.get(child_id);
+        assert_eq!(child.shadow_counts.get("x"), Some(&1));
+    }
+
+    #[test]
+    fn test_scope_tree_define_no_shadowing() {
+        let mut tree = ScopeTree::new();
+        let output = tree.define(ScopeId::ROOT, "foo".to_string(), SymbolId(1));
+        assert_eq!(output, "foo");
+    }
+
+    #[test]
+    fn test_scope_tree_define_with_shadowing_same_scope() {
+        let mut tree = ScopeTree::new();
+        let out1 = tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(1));
+        let out2 = tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(2));
+        assert_eq!(out1, "x");
+        assert_eq!(out2, "x$1");
+    }
+
+    #[test]
+    fn test_scope_tree_define_multiple_shadows() {
+        let mut tree = ScopeTree::new();
+        let out1 = tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(1));
+        let out2 = tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(2));
+        let out3 = tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(3));
+        let out4 = tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(4));
+        assert_eq!(out1, "x");
+        assert_eq!(out2, "x$1");
+        assert_eq!(out3, "x$2");
+        assert_eq!(out4, "x$3");
+    }
+
+    #[test]
+    fn test_scope_tree_define_shadowing_from_parent() {
+        let mut tree = ScopeTree::new();
+        tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(1));
+        let child_id = tree.new_child(ScopeId::ROOT, ScopeKind::Block);
+        // "x" in child shadows parent's "x"
+        let output = tree.define(child_id, "x".to_string(), SymbolId(2));
+        assert_eq!(output, "x$1");
+    }
+
+    #[test]
+    fn test_scope_tree_define_continues_shadow_count_in_child() {
+        let mut tree = ScopeTree::new();
+        tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(1));
+        tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(2)); // x$1 in parent
+        let child_id = tree.new_child(ScopeId::ROOT, ScopeKind::Block);
+        // Child inherits shadow_count of 1, so next shadow is x$2
+        let output = tree.define(child_id, "x".to_string(), SymbolId(3));
+        assert_eq!(output, "x$2");
+    }
+
+    #[test]
+    fn test_scope_tree_resolve_in_current_scope() {
+        let mut tree = ScopeTree::new();
+        tree.define(ScopeId::ROOT, "foo".to_string(), SymbolId(42));
+        let result = tree.resolve_in_scope(ScopeId::ROOT, "foo");
+        assert_eq!(result, Some(SymbolId(42)));
+    }
+
+    #[test]
+    fn test_scope_tree_resolve_in_parent_scope() {
+        let mut tree = ScopeTree::new();
+        tree.define(ScopeId::ROOT, "parent_var".to_string(), SymbolId(10));
+        let child_id = tree.new_child(ScopeId::ROOT, ScopeKind::Function);
+        let result = tree.resolve_in_scope(child_id, "parent_var");
+        assert_eq!(result, Some(SymbolId(10)));
+    }
+
+    #[test]
+    fn test_scope_tree_resolve_not_found() {
+        let tree = ScopeTree::new();
+        let result = tree.resolve_in_scope(ScopeId::ROOT, "nonexistent");
+        assert!(result.is_none());
+    }
+
+    #[test]
+    fn test_scope_tree_resolve_shadowed_in_child() {
+        let mut tree = ScopeTree::new();
+        tree.define(ScopeId::ROOT, "x".to_string(), SymbolId(1));
+        let child_id = tree.new_child(ScopeId::ROOT, ScopeKind::Block);
+        tree.define(child_id, "x".to_string(), SymbolId(2));
+        // Resolve in child should find child's x
+        let result = tree.resolve_in_scope(child_id, "x");
+        assert_eq!(result, Some(SymbolId(2)));
+        // Resolve in parent should find parent's x
+        let result_parent = tree.resolve_in_scope(ScopeId::ROOT, "x");
+        assert_eq!(result_parent, Some(SymbolId(1)));
+    }
+
+    #[test]
+    fn test_scope_tree_resolve_with_generic_context() {
+        let mut tree = ScopeTree::new();
+        tree.define(ScopeId::ROOT, "foo".to_string(), SymbolId(1));
+
+        let mut generic_map = HashMap::new();
+        generic_map.insert("T".to_string(), SymbolId(100));
+        let generic_context = vec![&generic_map];
+
+        // Regular variable found first
+        let result = tree.resolve(ScopeId::ROOT, "foo", &generic_context);
+        assert_eq!(result, Some(SymbolId(1)));
+
+        // Generic found in context
+        let result_t = tree.resolve(ScopeId::ROOT, "T", &generic_context);
+        assert_eq!(result_t, Some(SymbolId(100)));
+
+        // Not found at all
+        let result_none = tree.resolve(ScopeId::ROOT, "missing", &generic_context);
+        assert!(result_none.is_none());
+    }
+
+    #[test]
+    fn test_scope_tree_resolve_generic_context_priority() {
+        let mut tree = ScopeTree::new();
+        // Define "T" as a regular symbol
+        tree.define(ScopeId::ROOT, "T".to_string(), SymbolId(1));
+
+        let mut generic_map = HashMap::new();
+        generic_map.insert("T".to_string(), SymbolId(100));
+        let generic_context = vec![&generic_map];
+
+        // Scope chain takes priority over generic context
+        let result = tree.resolve(ScopeId::ROOT, "T", &generic_context);
+        assert_eq!(result, Some(SymbolId(1)));
+    }
+
+    #[test]
+    fn test_scope_tree_resolve_nested_generic_context() {
+        let tree = ScopeTree::new();
+
+        let mut outer_generics = HashMap::new();
+        outer_generics.insert("T".to_string(), SymbolId(10));
+
+        let mut inner_generics = HashMap::new();
+        inner_generics.insert("U".to_string(), SymbolId(20));
+
+        // Inner context should be checked first (last in vec = most recent)
+        let context = vec![&outer_generics, &inner_generics];
+
+        let result_u = tree.resolve(ScopeId::ROOT, "U", &context);
+        assert_eq!(result_u, Some(SymbolId(20)));
+
+        let result_t = tree.resolve(ScopeId::ROOT, "T", &context);
+        assert_eq!(result_t, Some(SymbolId(10)));
+    }
+
+    #[test]
+    fn test_scope_tree_parent() {
+        let mut tree = ScopeTree::new();
+        let child_id = tree.new_child(ScopeId::ROOT, ScopeKind::Function);
+        let grandchild_id = tree.new_child(child_id, ScopeKind::Block);
+
+        assert!(tree.parent(ScopeId::ROOT).is_none());
+        assert_eq!(tree.parent(child_id), Some(ScopeId::ROOT));
+        assert_eq!(tree.parent(grandchild_id), Some(child_id));
+    }
+
+    #[test]
+    fn test_scope_tree_get_mut() {
+        let mut tree = ScopeTree::new();
+        tree.get_mut(ScopeId::ROOT)
+            .symbols
+            .insert("direct".to_string(), SymbolId(99));
+        assert_eq!(tree.get(ScopeId::ROOT).symbols.get("direct"), Some(&SymbolId(99)));
+    }
+
+    #[test]
+    fn test_scope_tree_deeply_nested_scopes() {
+        let mut tree = ScopeTree::new();
+        let mut current = ScopeId::ROOT;
+        for i in 0..10 {
+            current = tree.new_child(current, ScopeKind::Block);
+            tree.define(current, format!("var_{}", i), SymbolId(i));
+        }
+
+        // Should be able to resolve all parent variables from deepest scope
+        for i in 0..10 {
+            let result = tree.resolve_in_scope(current, &format!("var_{}", i));
+            assert_eq!(result, Some(SymbolId(i)));
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // FnContext Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_fn_context_new_basic() {
+        let ctx = FnContext::new(ResolvedType::Unit, false, false);
+        assert_eq!(ctx.return_type, ResolvedType::Unit);
+        assert!(!ctx.is_async);
+        assert!(!ctx.is_unsafe);
+        assert!(ctx.generics.is_empty());
+        assert!(ctx.self_type_name.is_none());
+    }
+
+    #[test]
+    fn test_fn_context_new_async() {
+        let ctx = FnContext::new(ResolvedType::Primitive(PrimitiveType::String), true, false);
+        assert!(ctx.is_async);
+        assert!(!ctx.is_unsafe);
+    }
+
+    #[test]
+    fn test_fn_context_new_unsafe() {
+        let ctx = FnContext::new(ResolvedType::Primitive(PrimitiveType::Number), false, true);
+        assert!(!ctx.is_async);
+        assert!(ctx.is_unsafe);
+    }
+
+    #[test]
+    fn test_fn_context_generics() {
+        let mut ctx = FnContext::new(ResolvedType::Unit, false, false);
+        ctx.generics.insert("T".to_string(), SymbolId(1));
+        ctx.generics.insert("U".to_string(), SymbolId(2));
+        assert_eq!(ctx.generics.len(), 2);
+        assert_eq!(ctx.generics.get("T"), Some(&SymbolId(1)));
+    }
+
+    #[test]
+    fn test_fn_context_self_type() {
+        let mut ctx = FnContext::new(ResolvedType::Unit, false, false);
+        ctx.self_type_name = Some("Calculator".to_string());
+        assert_eq!(ctx.self_type_name, Some("Calculator".to_string()));
+    }
+
+    // ------------------------------------------------------------------------
+    // LoopContext Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_loop_context_new_basic() {
+        let ctx = LoopContext::new(None, None);
+        assert!(ctx.break_type.is_none());
+        assert!(ctx.label.is_none());
+    }
+
+    #[test]
+    fn test_loop_context_with_break_type() {
+        let ctx = LoopContext::new(
+            Some(ResolvedType::Primitive(PrimitiveType::Number)),
+            None,
+        );
+        assert!(ctx.break_type.is_some());
+        assert_eq!(
+            ctx.break_type,
+            Some(ResolvedType::Primitive(PrimitiveType::Number))
+        );
+    }
+
+    #[test]
+    fn test_loop_context_with_label() {
+        let ctx = LoopContext::new(None, Some("outer".to_string()));
+        assert!(ctx.break_type.is_none());
+        assert_eq!(ctx.label, Some("outer".to_string()));
+    }
+
+    #[test]
+    fn test_loop_context_with_both() {
+        let ctx = LoopContext::new(
+            Some(ResolvedType::Primitive(PrimitiveType::Bool)),
+            Some("my_loop".to_string()),
+        );
+        assert_eq!(
+            ctx.break_type,
+            Some(ResolvedType::Primitive(PrimitiveType::Bool))
+        );
+        assert_eq!(ctx.label, Some("my_loop".to_string()));
+    }
+
+    // ------------------------------------------------------------------------
+    // ModuleContext Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_module_context_with_path_crate_root() {
+        let ctx = ModuleContext::with_path(ModuleId(0), vec!["crate".to_string()]);
+        assert_eq!(ctx.id, ModuleId(0));
+        assert_eq!(ctx.name, "crate");
+        assert_eq!(ctx.path, vec!["crate".to_string()]);
+        assert!(ctx.items.is_empty());
+        assert!(ctx.imports.is_empty());
+    }
+
+    #[test]
+    fn test_module_context_with_path_nested() {
+        let path = vec![
+            "crate".to_string(),
+            "utils".to_string(),
+            "helpers".to_string(),
+        ];
+        let ctx = ModuleContext::with_path(ModuleId(5), path.clone());
+        assert_eq!(ctx.id, ModuleId(5));
+        assert_eq!(ctx.name, "helpers");
+        assert_eq!(ctx.path, path);
+    }
+
+    #[test]
+    fn test_module_context_with_path_empty() {
+        let ctx = ModuleContext::with_path(ModuleId(0), vec![]);
+        assert_eq!(ctx.name, "crate");
+    }
+
+    #[test]
+    fn test_module_context_scope_tree_initialized() {
+        let ctx = ModuleContext::with_path(ModuleId(0), vec!["crate".to_string()]);
+        // Should have a root scope
+        let root = ctx.scope_tree.get(ScopeId::ROOT);
+        assert!(root.parent.is_none());
+        assert_eq!(root.kind, ScopeKind::Module);
+    }
+
+    // ------------------------------------------------------------------------
+    // ResolvedImport Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_resolved_import_simple() {
+        let import = ResolvedImport {
+            local_name: "HashMap".to_string(),
+            path: vec![
+                "std".to_string(),
+                "collections".to_string(),
+                "HashMap".to_string(),
+            ],
+            symbol_id: Some(SymbolId(42)),
+            is_glob: false,
+        };
+        assert_eq!(import.local_name, "HashMap");
+        assert!(!import.is_glob);
+        assert_eq!(import.symbol_id, Some(SymbolId(42)));
+    }
+
+    #[test]
+    fn test_resolved_import_glob() {
+        let import = ResolvedImport {
+            local_name: "*".to_string(),
+            path: vec!["std".to_string(), "prelude".to_string()],
+            symbol_id: None,
+            is_glob: true,
+        };
+        assert!(import.is_glob);
+        assert!(import.symbol_id.is_none());
+    }
+
+    #[test]
+    fn test_resolved_import_aliased() {
+        let import = ResolvedImport {
+            local_name: "Map".to_string(),
+            path: vec![
+                "std".to_string(),
+                "collections".to_string(),
+                "HashMap".to_string(),
+            ],
+            symbol_id: Some(SymbolId(10)),
+            is_glob: false,
+        };
+        assert_eq!(import.local_name, "Map");
+        // Path still shows original
+        assert_eq!(import.path.last(), Some(&"HashMap".to_string()));
+    }
+
+    // ------------------------------------------------------------------------
+    // ProjectContext Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_project_context_new() {
+        let ctx = ProjectContext::new();
+        assert!(ctx.modules.is_empty());
+        assert!(ctx.global_symbols.is_empty());
+        assert!(ctx.module_order.is_empty());
+        assert!(ctx.db.is_none());
+    }
+
+    #[test]
+    fn test_project_context_default() {
+        let ctx = ProjectContext::default();
+        assert!(ctx.modules.is_empty());
+    }
+
+    #[test]
+    fn test_project_context_add_module() {
+        let mut ctx = ProjectContext::new();
+        let path = vec!["crate".to_string(), "utils".to_string()];
+        let module = ctx.add_module(ModuleId(0), path.clone());
+        assert_eq!(module.path, path);
+        assert_eq!(ctx.module_order.len(), 1);
+        assert_eq!(ctx.module_order[0], "crate::utils");
+    }
+
+    #[test]
+    fn test_project_context_add_module_duplicate_path() {
+        let mut ctx = ProjectContext::new();
+        let path = vec!["crate".to_string()];
+        ctx.add_module(ModuleId(0), path.clone());
+        ctx.add_module(ModuleId(1), path.clone()); // Same path
+        // Should not duplicate in module_order
+        assert_eq!(ctx.modules.len(), 1);
+    }
+
+    #[test]
+    fn test_project_context_get_module() {
+        let mut ctx = ProjectContext::new();
+        ctx.add_module(ModuleId(0), vec!["crate".to_string(), "foo".to_string()]);
+
+        let found = ctx.get_module("crate::foo");
+        assert!(found.is_some());
+        assert_eq!(found.unwrap().name, "foo");
+
+        let not_found = ctx.get_module("crate::bar");
+        assert!(not_found.is_none());
+    }
+
+    #[test]
+    fn test_project_context_get_module_mut() {
+        let mut ctx = ProjectContext::new();
+        ctx.add_module(ModuleId(0), vec!["crate".to_string()]);
+
+        let module = ctx.get_module_mut("crate").unwrap();
+        // Just verify we can mutate by adding to imports
+        module.imports.push(ResolvedImport {
+            local_name: "Test".to_string(),
+            path: vec!["test".to_string()],
+            symbol_id: None,
+            is_glob: false,
+        });
+        assert_eq!(ctx.get_module("crate").unwrap().imports.len(), 1);
+    }
+
+    #[test]
+    fn test_project_context_register_and_resolve_global() {
+        let mut ctx = ProjectContext::new();
+        ctx.register_global("my_crate".to_string(), SymbolId(100));
+
+        let result = ctx.resolve_global("my_crate");
+        assert_eq!(result, Some(SymbolId(100)));
+
+        let none = ctx.resolve_global("other_crate");
+        assert!(none.is_none());
+    }
+
+    #[test]
+    fn test_project_context_modules_in_order() {
+        let mut ctx = ProjectContext::new();
+        ctx.add_module(ModuleId(0), vec!["crate".to_string()]);
+        ctx.add_module(ModuleId(1), vec!["crate".to_string(), "aaa".to_string()]);
+        ctx.add_module(ModuleId(2), vec!["crate".to_string(), "bbb".to_string()]);
+
+        let order: Vec<_> = ctx.modules_in_order().map(|(p, _)| p).collect();
+        assert_eq!(order, vec!["crate", "crate::aaa", "crate::bbb"]);
+    }
+
+    #[test]
+    fn test_project_context_resolve_path_global() {
+        let mut ctx = ProjectContext::new();
+        ctx.register_global("std".to_string(), SymbolId(1));
+
+        let result = ctx.resolve_path(&["std".to_string()]);
+        assert_eq!(result, Some(SymbolId(1)));
+    }
+
+    #[test]
+    fn test_project_context_resolve_path_in_module() {
+        let mut ctx = ProjectContext::new();
+        let module = ctx.add_module(ModuleId(0), vec!["crate".to_string(), "utils".to_string()]);
+        module.scope_tree.define(ScopeId::ROOT, "Helper".to_string(), SymbolId(42));
+
+        let result = ctx.resolve_path(&[
+            "crate".to_string(),
+            "utils".to_string(),
+            "Helper".to_string(),
+        ]);
+        assert_eq!(result, Some(SymbolId(42)));
+    }
+
+    #[test]
+    fn test_project_context_resolve_path_empty() {
+        let ctx = ProjectContext::new();
+        let result = ctx.resolve_path(&[]);
+        assert!(result.is_none());
+    }
+
+    #[test]
+    fn test_project_context_resolve_path_module_only() {
+        let mut ctx = ProjectContext::new();
+        ctx.add_module(ModuleId(0), vec!["crate".to_string()]);
+        // Path is exactly the module - returns None (modules aren't symbols)
+        let result = ctx.resolve_path(&["crate".to_string()]);
+        assert!(result.is_none());
+    }
+
+    #[test]
+    fn test_project_context_external_impls() {
+        let mut ctx = ProjectContext::new();
+        let impl_info = ImplInfo {
+            trait_name: "std::fmt::Display".to_string(),
+            generic_bindings: HashMap::new(),
+            associated_types: HashMap::new(),
+        };
+        ctx.external_impls.insert(
+            ("std::string::String".to_string(), "std::fmt::Display".to_string()),
+            impl_info,
+        );
+
+        assert!(ctx.external_type_implements_trait("std::string::String", "std::fmt::Display"));
+        assert!(!ctx.external_type_implements_trait("std::string::String", "std::io::Read"));
+    }
+
+    #[test]
+    fn test_project_context_get_external_impl() {
+        let mut ctx = ProjectContext::new();
+        let mut associated_types = HashMap::new();
+        associated_types.insert("Output".to_string(), ResolvedType::Unit);
+        let impl_info = ImplInfo {
+            trait_name: "MyTrait".to_string(),
+            generic_bindings: HashMap::new(),
+            associated_types,
+        };
+        ctx.external_impls.insert(
+            ("MyType".to_string(), "MyTrait".to_string()),
+            impl_info,
+        );
+
+        let found = ctx.get_external_impl("MyType", "MyTrait");
+        assert!(found.is_some());
+        assert!(found.unwrap().associated_types.contains_key("Output"));
+
+        let not_found = ctx.get_external_impl("OtherType", "MyTrait");
+        assert!(not_found.is_none());
+    }
+
+    #[test]
+    fn test_project_context_get_external_impls_for_type() {
+        let mut ctx = ProjectContext::new();
+        ctx.external_impls.insert(
+            ("Vec".to_string(), "Clone".to_string()),
+            ImplInfo {
+                trait_name: "Clone".to_string(),
+                generic_bindings: HashMap::new(),
+                associated_types: HashMap::new(),
+            },
+        );
+        ctx.external_impls.insert(
+            ("Vec".to_string(), "Debug".to_string()),
+            ImplInfo {
+                trait_name: "Debug".to_string(),
+                generic_bindings: HashMap::new(),
+                associated_types: HashMap::new(),
+            },
+        );
+        ctx.external_impls.insert(
+            ("String".to_string(), "Clone".to_string()),
+            ImplInfo {
+                trait_name: "Clone".to_string(),
+                generic_bindings: HashMap::new(),
+                associated_types: HashMap::new(),
+            },
+        );
+
+        let vec_impls = ctx.get_external_impls_for_type("Vec");
+        assert_eq!(vec_impls.len(), 2);
+
+        let string_impls = ctx.get_external_impls_for_type("String");
+        assert_eq!(string_impls.len(), 1);
+    }
+
+    #[test]
+    fn test_project_context_debug_impl() {
+        let ctx = ProjectContext::new();
+        // Should not panic
+        let debug_str = format!("{:?}", ctx);
+        assert!(debug_str.contains("ProjectContext"));
+    }
+
+    // ------------------------------------------------------------------------
+    // ParsedModule Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_parsed_module_new() {
+        use std::path::PathBuf;
+        let file_path = PathBuf::from("/src/lib.rs");
+        let ast = syn::parse_str::<syn::File>("fn main() {}").unwrap();
+        let path = vec!["crate".to_string()];
+
+        let module = ParsedModule::new(file_path.clone(), ast, path.clone());
+        assert_eq!(module.file_path, file_path);
+        assert_eq!(module.path, path);
+    }
+}

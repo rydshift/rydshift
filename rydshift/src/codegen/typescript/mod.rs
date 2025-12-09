@@ -255,3 +255,335 @@ impl<'a> TsCodegen<'a> {
         }))
     }
 }
+
+// =============================================================================
+// Unit Tests
+// =============================================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::registry::{ModuleId, SymbolTable};
+    use crate::semantic::{ModuleContext, ScopeTree};
+    use std::path::Path;
+
+    /// Helper to create a minimal ModuleContext for testing
+    fn make_test_module(path: Vec<String>) -> ModuleContext {
+        ModuleContext {
+            id: ModuleId(0),
+            name: path.last().cloned().unwrap_or_else(|| "test".to_string()),
+            path,
+            items: vec![],
+            imports: vec![],
+            symbol_table: SymbolTable::new(),
+            scope_tree: ScopeTree::new(),
+        }
+    }
+
+    // =========================================================================
+    // escape_reserved_word tests
+    // =========================================================================
+
+    #[test]
+    fn test_escape_reserved_word_new_to_make() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+        assert_eq!(codegen.escape_reserved_word("new"), "make");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_keywords() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        // Test various reserved keywords
+        assert_eq!(codegen.escape_reserved_word("delete"), "delete_");
+        assert_eq!(codegen.escape_reserved_word("typeof"), "typeof_");
+        assert_eq!(codegen.escape_reserved_word("void"), "void_");
+        assert_eq!(codegen.escape_reserved_word("in"), "in_");
+        assert_eq!(codegen.escape_reserved_word("instanceof"), "instanceof_");
+        assert_eq!(codegen.escape_reserved_word("this"), "this_");
+        assert_eq!(codegen.escape_reserved_word("super"), "super_");
+        assert_eq!(codegen.escape_reserved_word("class"), "class_");
+        assert_eq!(codegen.escape_reserved_word("extends"), "extends_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_var_declarations() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("const"), "const_");
+        assert_eq!(codegen.escape_reserved_word("let"), "let_");
+        assert_eq!(codegen.escape_reserved_word("var"), "var_");
+        assert_eq!(codegen.escape_reserved_word("function"), "function_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_control_flow() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("return"), "return_");
+        assert_eq!(codegen.escape_reserved_word("if"), "if_");
+        assert_eq!(codegen.escape_reserved_word("else"), "else_");
+        assert_eq!(codegen.escape_reserved_word("for"), "for_");
+        assert_eq!(codegen.escape_reserved_word("while"), "while_");
+        assert_eq!(codegen.escape_reserved_word("do"), "do_");
+        assert_eq!(codegen.escape_reserved_word("switch"), "switch_");
+        assert_eq!(codegen.escape_reserved_word("case"), "case_");
+        assert_eq!(codegen.escape_reserved_word("break"), "break_");
+        assert_eq!(codegen.escape_reserved_word("continue"), "continue_");
+        assert_eq!(codegen.escape_reserved_word("default"), "default_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_exception_handling() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("throw"), "throw_");
+        assert_eq!(codegen.escape_reserved_word("try"), "try_");
+        assert_eq!(codegen.escape_reserved_word("catch"), "catch_");
+        assert_eq!(codegen.escape_reserved_word("finally"), "finally_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_async_await() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("async"), "async_");
+        assert_eq!(codegen.escape_reserved_word("await"), "await_");
+        assert_eq!(codegen.escape_reserved_word("yield"), "yield_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_module_keywords() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("import"), "import_");
+        assert_eq!(codegen.escape_reserved_word("export"), "export_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_class_modifiers() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("static"), "static_");
+        assert_eq!(codegen.escape_reserved_word("public"), "public_");
+        assert_eq!(codegen.escape_reserved_word("private"), "private_");
+        assert_eq!(codegen.escape_reserved_word("protected"), "protected_");
+        assert_eq!(codegen.escape_reserved_word("implements"), "implements_");
+        assert_eq!(codegen.escape_reserved_word("interface"), "interface_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_literals() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("null"), "null_");
+        assert_eq!(codegen.escape_reserved_word("true"), "true_");
+        assert_eq!(codegen.escape_reserved_word("false"), "false_");
+        assert_eq!(codegen.escape_reserved_word("undefined"), "undefined_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_other() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.escape_reserved_word("enum"), "enum_");
+        assert_eq!(codegen.escape_reserved_word("package"), "package_");
+        assert_eq!(codegen.escape_reserved_word("debugger"), "debugger_");
+        assert_eq!(codegen.escape_reserved_word("with"), "with_");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_non_reserved() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        // Regular words should pass through unchanged
+        assert_eq!(codegen.escape_reserved_word("foo"), "foo");
+        assert_eq!(codegen.escape_reserved_word("bar"), "bar");
+        assert_eq!(codegen.escape_reserved_word("myFunction"), "myFunction");
+        assert_eq!(codegen.escape_reserved_word("_private"), "_private");
+        assert_eq!(codegen.escape_reserved_word("$special"), "$special");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_case_sensitive() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        // Uppercase versions are not reserved
+        assert_eq!(codegen.escape_reserved_word("New"), "New");
+        assert_eq!(codegen.escape_reserved_word("Delete"), "Delete");
+        assert_eq!(codegen.escape_reserved_word("Class"), "Class");
+        assert_eq!(codegen.escape_reserved_word("Function"), "Function");
+    }
+
+    #[test]
+    fn test_escape_reserved_word_similar_but_not_reserved() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        // Words that look similar but aren't reserved
+        assert_eq!(codegen.escape_reserved_word("new_value"), "new_value");
+        assert_eq!(codegen.escape_reserved_word("delete_item"), "delete_item");
+        assert_eq!(codegen.escape_reserved_word("returning"), "returning");
+    }
+
+    // =========================================================================
+    // unique_wildcard tests
+    // =========================================================================
+
+    #[test]
+    fn test_unique_wildcard_sequential() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.unique_wildcard(), "_0");
+        assert_eq!(codegen.unique_wildcard(), "_1");
+        assert_eq!(codegen.unique_wildcard(), "_2");
+        assert_eq!(codegen.unique_wildcard(), "_3");
+    }
+
+    #[test]
+    fn test_unique_wildcard_fresh_codegen() {
+        // Each TsCodegen instance starts from 0
+        let module = make_test_module(vec!["crate".to_string()]);
+
+        let codegen1 = TsCodegen::new(&module);
+        assert_eq!(codegen1.unique_wildcard(), "_0");
+        assert_eq!(codegen1.unique_wildcard(), "_1");
+
+        let codegen2 = TsCodegen::new(&module);
+        assert_eq!(codegen2.unique_wildcard(), "_0"); // Starts fresh
+    }
+
+    // =========================================================================
+    // unique_try tests
+    // =========================================================================
+
+    #[test]
+    fn test_unique_try_sequential() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.unique_try(), "__try0");
+        assert_eq!(codegen.unique_try(), "__try1");
+        assert_eq!(codegen.unique_try(), "__try2");
+        assert_eq!(codegen.unique_try(), "__try3");
+    }
+
+    #[test]
+    fn test_unique_try_independent_from_wildcard() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        // Both counters are independent
+        assert_eq!(codegen.unique_wildcard(), "_0");
+        assert_eq!(codegen.unique_try(), "__try0");
+        assert_eq!(codegen.unique_wildcard(), "_1");
+        assert_eq!(codegen.unique_try(), "__try1");
+        assert_eq!(codegen.unique_wildcard(), "_2");
+        assert_eq!(codegen.unique_try(), "__try2");
+    }
+
+    // =========================================================================
+    // output_path tests
+    // =========================================================================
+
+    #[test]
+    fn test_output_path_crate_root() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+        let base = Path::new("/out");
+
+        assert_eq!(codegen.output_path(base), PathBuf::from("/out/index.ts"));
+    }
+
+    #[test]
+    fn test_output_path_single_module() {
+        let module = make_test_module(vec!["crate".to_string(), "utils".to_string()]);
+        let codegen = TsCodegen::new(&module);
+        let base = Path::new("/out");
+
+        assert_eq!(codegen.output_path(base), PathBuf::from("/out/utils.ts"));
+    }
+
+    #[test]
+    fn test_output_path_nested_module() {
+        let module = make_test_module(vec![
+            "crate".to_string(),
+            "utils".to_string(),
+            "helpers".to_string(),
+        ]);
+        let codegen = TsCodegen::new(&module);
+        let base = Path::new("/out");
+
+        assert_eq!(
+            codegen.output_path(base),
+            PathBuf::from("/out/utils/helpers.ts")
+        );
+    }
+
+    #[test]
+    fn test_output_path_deep_nesting() {
+        let module = make_test_module(vec![
+            "crate".to_string(),
+            "a".to_string(),
+            "b".to_string(),
+            "c".to_string(),
+            "d".to_string(),
+        ]);
+        let codegen = TsCodegen::new(&module);
+        let base = Path::new("/project/dist");
+
+        assert_eq!(
+            codegen.output_path(base),
+            PathBuf::from("/project/dist/a/b/c/d.ts")
+        );
+    }
+
+    #[test]
+    fn test_output_path_relative_base() {
+        let module = make_test_module(vec!["crate".to_string(), "foo".to_string()]);
+        let codegen = TsCodegen::new(&module);
+        let base = Path::new("./output");
+
+        assert_eq!(codegen.output_path(base), PathBuf::from("./output/foo.ts"));
+    }
+
+    // =========================================================================
+    // next_comment_pos tests
+    // =========================================================================
+
+    #[test]
+    fn test_next_comment_pos_increments() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        assert_eq!(codegen.next_comment_pos(), BytePos(1));
+        assert_eq!(codegen.next_comment_pos(), BytePos(2));
+        assert_eq!(codegen.next_comment_pos(), BytePos(3));
+    }
+
+    // =========================================================================
+    // shim_tracker tests
+    // =========================================================================
+
+    #[test]
+    fn test_shim_tracker_access() {
+        let module = make_test_module(vec!["crate".to_string()]);
+        let codegen = TsCodegen::new(&module);
+
+        // Should start empty
+        assert!(!codegen.shim_tracker().has_any_used());
+    }
+}

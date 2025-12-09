@@ -783,3 +783,574 @@ pub struct RawFunctionHeader {
     pub is_async: bool,
     pub abi: String,
 }
+
+// ============================================================================
+// Tests
+// ============================================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // ------------------------------------------------------------------------
+    // ID Deserialization Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_deserialize_id_string() {
+        let json = r#""abc123""#;
+        let id: String = serde_json::from_str(json).unwrap();
+        assert_eq!(id, "abc123");
+    }
+
+    #[test]
+    fn test_deserialize_id_integer() {
+        // This tests the deserialize_id function via a struct
+        #[derive(Deserialize)]
+        struct TestId {
+            #[serde(deserialize_with = "deserialize_id")]
+            id: String,
+        }
+        let json = r#"{"id": 12345}"#;
+        let result: TestId = serde_json::from_str(json).unwrap();
+        assert_eq!(result.id, "12345");
+    }
+
+    #[test]
+    fn test_deserialize_id_string_value() {
+        #[derive(Deserialize)]
+        struct TestId {
+            #[serde(deserialize_with = "deserialize_id")]
+            id: String,
+        }
+        let json = r#"{"id": "item:42"}"#;
+        let result: TestId = serde_json::from_str(json).unwrap();
+        assert_eq!(result.id, "item:42");
+    }
+
+    #[test]
+    fn test_deserialize_id_vec_mixed() {
+        #[derive(Deserialize)]
+        struct TestIds {
+            #[serde(deserialize_with = "deserialize_id_vec")]
+            ids: Vec<String>,
+        }
+        let json = r#"{"ids": [1, "two", 3, "four"]}"#;
+        let result: TestIds = serde_json::from_str(json).unwrap();
+        assert_eq!(result.ids, vec!["1", "two", "3", "four"]);
+    }
+
+    #[test]
+    fn test_deserialize_id_vec_empty() {
+        #[derive(Deserialize)]
+        struct TestIds {
+            #[serde(deserialize_with = "deserialize_id_vec")]
+            ids: Vec<String>,
+        }
+        let json = r#"{"ids": []}"#;
+        let result: TestIds = serde_json::from_str(json).unwrap();
+        assert!(result.ids.is_empty());
+    }
+
+    #[test]
+    fn test_deserialize_optional_id_null() {
+        #[derive(Deserialize)]
+        struct TestId {
+            #[serde(deserialize_with = "deserialize_optional_id")]
+            id: Option<String>,
+        }
+        let json = r#"{"id": null}"#;
+        let result: TestId = serde_json::from_str(json).unwrap();
+        assert!(result.id.is_none());
+    }
+
+    #[test]
+    fn test_deserialize_optional_id_present() {
+        #[derive(Deserialize)]
+        struct TestId {
+            #[serde(deserialize_with = "deserialize_optional_id")]
+            id: Option<String>,
+        }
+        let json = r#"{"id": 42}"#;
+        let result: TestId = serde_json::from_str(json).unwrap();
+        assert_eq!(result.id, Some("42".to_string()));
+    }
+
+    #[test]
+    fn test_deserialize_optional_id_vec_mixed() {
+        #[derive(Deserialize)]
+        struct TestIds {
+            #[serde(deserialize_with = "deserialize_optional_id_vec")]
+            ids: Vec<Option<String>>,
+        }
+        let json = r#"{"ids": [1, null, "three", null]}"#;
+        let result: TestIds = serde_json::from_str(json).unwrap();
+        assert_eq!(
+            result.ids,
+            vec![Some("1".to_string()), None, Some("three".to_string()), None]
+        );
+    }
+
+    // ------------------------------------------------------------------------
+    // RawItemKind Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_raw_item_kind_name_module() {
+        let kind = RawItemKind {
+            module: Some(RawModule { is_crate: true, items: vec![] }),
+            struct_: None,
+            struct_field: None,
+            enum_: None,
+            variant: None,
+            trait_: None,
+            function: None,
+            method: None,
+            impl_: None,
+            type_alias: None,
+            constant: None,
+            static_: None,
+            use_: None,
+            macro_: None,
+            assoc_type: None,
+            assoc_const: None,
+        };
+        assert_eq!(kind.kind_name(), "module");
+        assert!(kind.as_module().is_some());
+    }
+
+    #[test]
+    fn test_raw_item_kind_name_function() {
+        let kind = RawItemKind {
+            module: None,
+            struct_: None,
+            struct_field: None,
+            enum_: None,
+            variant: None,
+            trait_: None,
+            function: Some(RawFunction {
+                sig: RawFunctionSignature {
+                    inputs: vec![],
+                    output: None,
+                    is_c_variadic: false,
+                },
+                generics: RawGenerics::default(),
+                has_body: true,
+            }),
+            method: None,
+            impl_: None,
+            type_alias: None,
+            constant: None,
+            static_: None,
+            use_: None,
+            macro_: None,
+            assoc_type: None,
+            assoc_const: None,
+        };
+        assert_eq!(kind.kind_name(), "function");
+        assert!(kind.as_function().is_some());
+    }
+
+    #[test]
+    fn test_raw_item_kind_as_function_prefers_function_over_method() {
+        // When both are present, function takes priority
+        let kind = RawItemKind {
+            module: None,
+            struct_: None,
+            struct_field: None,
+            enum_: None,
+            variant: None,
+            trait_: None,
+            function: Some(RawFunction {
+                sig: RawFunctionSignature {
+                    inputs: vec![],
+                    output: None,
+                    is_c_variadic: false,
+                },
+                generics: RawGenerics::default(),
+                has_body: true,
+            }),
+            method: Some(RawFunction {
+                sig: RawFunctionSignature {
+                    inputs: vec![],
+                    output: None,
+                    is_c_variadic: false,
+                },
+                generics: RawGenerics::default(),
+                has_body: false,
+            }),
+            impl_: None,
+            type_alias: None,
+            constant: None,
+            static_: None,
+            use_: None,
+            macro_: None,
+            assoc_type: None,
+            assoc_const: None,
+        };
+        // as_function returns function first
+        assert!(kind.as_function().unwrap().has_body);
+    }
+
+    #[test]
+    fn test_raw_item_kind_name_other() {
+        let kind = RawItemKind {
+            module: None,
+            struct_: None,
+            struct_field: None,
+            enum_: None,
+            variant: None,
+            trait_: None,
+            function: None,
+            method: None,
+            impl_: None,
+            type_alias: None,
+            constant: None,
+            static_: None,
+            use_: None,
+            macro_: None,
+            assoc_type: None,
+            assoc_const: None,
+        };
+        assert_eq!(kind.kind_name(), "other");
+    }
+
+    // ------------------------------------------------------------------------
+    // RustdocJson Parsing Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_rustdoc_json_minimal_valid() {
+        let json = r#"{
+            "root": "0",
+            "crate_version": "0.1.0",
+            "includes_private": false,
+            "index": {},
+            "paths": {},
+            "format_version": 32
+        }"#;
+        let result = RustdocJson::from_str(json);
+        assert!(result.is_ok());
+        let doc = result.unwrap();
+        assert_eq!(doc.root, "0");
+        assert_eq!(doc.crate_version, Some("0.1.0".to_string()));
+        assert_eq!(doc.format_version, 32);
+    }
+
+    #[test]
+    fn test_rustdoc_json_root_as_integer() {
+        let json = r#"{
+            "root": 42,
+            "crate_version": null,
+            "includes_private": true,
+            "index": {},
+            "paths": {},
+            "format_version": 35
+        }"#;
+        let result = RustdocJson::from_str(json);
+        assert!(result.is_ok());
+        let doc = result.unwrap();
+        assert_eq!(doc.root, "42");
+    }
+
+    #[test]
+    fn test_rustdoc_json_format_version_too_old() {
+        let json = r#"{
+            "root": "0",
+            "crate_version": null,
+            "includes_private": false,
+            "index": {},
+            "paths": {},
+            "format_version": 20
+        }"#;
+        let result = RustdocJson::from_str(json);
+        assert!(result.is_err());
+        if let Err(RegistryError::InvalidFormat { expected, found }) = result {
+            assert_eq!(found, 20);
+            assert_eq!(expected, MAX_FORMAT_VERSION);
+        } else {
+            panic!("Expected InvalidFormat error");
+        }
+    }
+
+    #[test]
+    fn test_rustdoc_json_format_version_too_new() {
+        let json = r#"{
+            "root": "0",
+            "crate_version": null,
+            "includes_private": false,
+            "index": {},
+            "paths": {},
+            "format_version": 100
+        }"#;
+        let result = RustdocJson::from_str(json);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_rustdoc_json_format_version_zero_valid() {
+        // Version 0 means missing (newer format), should be valid
+        let json = r#"{
+            "root": "0",
+            "crate_version": null,
+            "includes_private": false,
+            "index": {},
+            "paths": {}
+        }"#;
+        let result = RustdocJson::from_str(json);
+        assert!(result.is_ok());
+        assert_eq!(result.unwrap().format_version, 0);
+    }
+
+    #[test]
+    fn test_rustdoc_json_with_external_crates() {
+        let json = r#"{
+            "root": "0",
+            "crate_version": null,
+            "includes_private": false,
+            "index": {},
+            "paths": {},
+            "external_crates": {
+                "1": {"name": "std", "html_root_url": "https://doc.rust-lang.org/stable/"},
+                "2": {"name": "core", "html_root_url": null}
+            },
+            "format_version": 32
+        }"#;
+        let result = RustdocJson::from_str(json);
+        assert!(result.is_ok());
+        let doc = result.unwrap();
+        assert_eq!(doc.external_crates.len(), 2);
+        assert_eq!(doc.external_crates.get("1").unwrap().name, "std");
+    }
+
+    // ------------------------------------------------------------------------
+    // RawVisibility Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_visibility_simple_public() {
+        let json = r#""public""#;
+        let vis: RawVisibility = serde_json::from_str(json).unwrap();
+        if let RawVisibility::Simple(s) = vis {
+            assert_eq!(s, "public");
+        } else {
+            panic!("Expected Simple visibility");
+        }
+    }
+
+    #[test]
+    fn test_visibility_restricted() {
+        let json = r#"{"restricted": {"parent": "0", "path": "crate::foo"}}"#;
+        let vis: RawVisibility = serde_json::from_str(json).unwrap();
+        if let RawVisibility::Restricted { restricted } = vis {
+            assert_eq!(restricted.parent, "0");
+            assert_eq!(restricted.path, "crate::foo");
+        } else {
+            panic!("Expected Restricted visibility");
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // RawType Tests
+    // Note: RawType uses tagged enum with newtype variants, which serde handles
+    // in a specific way. These tests use real rustdoc JSON format.
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_raw_type_resolved_path() {
+        // ResolvedPath is a struct variant with named fields
+        let json = r#"{
+            "kind": "resolved_path",
+            "path": "std::vec::Vec",
+            "id": "0:123",
+            "args": null
+        }"#;
+        let ty: RawType = serde_json::from_str(json).unwrap();
+        if let RawType::ResolvedPath { path, id, args } = ty {
+            assert_eq!(path, "std::vec::Vec");
+            assert_eq!(id, "0:123");
+            assert!(args.is_none());
+        } else {
+            panic!("Expected ResolvedPath type");
+        }
+    }
+
+    #[test]
+    fn test_raw_type_infer() {
+        let json = r#"{"kind": "infer"}"#;
+        let ty: RawType = serde_json::from_str(json).unwrap();
+        assert!(matches!(ty, RawType::Infer));
+    }
+
+    #[test]
+    fn test_raw_type_raw_pointer() {
+        let json = r#"{
+            "kind": "raw_pointer",
+            "is_mutable": true,
+            "type": {"kind": "infer"}
+        }"#;
+        let ty: RawType = serde_json::from_str(json).unwrap();
+        if let RawType::RawPointer { is_mutable, type_ } = ty {
+            assert!(is_mutable);
+            assert!(matches!(*type_, RawType::Infer));
+        } else {
+            panic!("Expected RawPointer type");
+        }
+    }
+
+    #[test]
+    fn test_raw_type_array() {
+        let json = r#"{
+            "kind": "array",
+            "type": {"kind": "infer"},
+            "len": "10"
+        }"#;
+        let ty: RawType = serde_json::from_str(json).unwrap();
+        if let RawType::Array { type_, len } = ty {
+            assert!(matches!(*type_, RawType::Infer));
+            assert_eq!(len, "10");
+        } else {
+            panic!("Expected Array type");
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // RawStructKind Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_raw_struct_kind_unit() {
+        let json = r#"{"kind": "unit"}"#;
+        let kind: RawStructKind = serde_json::from_str(json).unwrap();
+        assert!(matches!(kind, RawStructKind::Unit));
+    }
+
+    #[test]
+    fn test_raw_struct_kind_tuple() {
+        let json = r#"{"kind": "tuple", "fields": [1, null, "3"]}"#;
+        let kind: RawStructKind = serde_json::from_str(json).unwrap();
+        if let RawStructKind::Tuple { fields } = kind {
+            assert_eq!(fields.len(), 3);
+            assert_eq!(fields[0], Some("1".to_string()));
+            assert_eq!(fields[1], None);
+            assert_eq!(fields[2], Some("3".to_string()));
+        } else {
+            panic!("Expected Tuple struct kind");
+        }
+    }
+
+    #[test]
+    fn test_raw_struct_kind_plain() {
+        let json = r#"{"kind": "plain", "fields": ["1", "2"]}"#;
+        let kind: RawStructKind = serde_json::from_str(json).unwrap();
+        if let RawStructKind::Plain { fields } = kind {
+            assert_eq!(fields, vec!["1", "2"]);
+        } else {
+            panic!("Expected Plain struct kind");
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // RawVariant Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_raw_variant_plain() {
+        let json = r#"{"kind": "plain"}"#;
+        let variant: RawVariant = serde_json::from_str(json).unwrap();
+        assert!(matches!(variant, RawVariant::Plain));
+    }
+
+    #[test]
+    fn test_raw_variant_tuple() {
+        let json = r#"{"kind": "tuple", "fields": [1, null]}"#;
+        let variant: RawVariant = serde_json::from_str(json).unwrap();
+        if let RawVariant::Tuple { fields } = variant {
+            assert_eq!(fields.len(), 2);
+        } else {
+            panic!("Expected Tuple variant");
+        }
+    }
+
+    #[test]
+    fn test_raw_variant_struct() {
+        let json = r#"{"kind": "struct", "fields": ["1", "2"]}"#;
+        let variant: RawVariant = serde_json::from_str(json).unwrap();
+        if let RawVariant::Struct { fields } = variant {
+            assert_eq!(fields, vec!["1", "2"]);
+        } else {
+            panic!("Expected Struct variant");
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // RawGenericParamKind Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_raw_generic_param_lifetime() {
+        let json = r#"{"kind": "lifetime", "outlives": ["'b", "'c"]}"#;
+        let param: RawGenericParamKind = serde_json::from_str(json).unwrap();
+        if let RawGenericParamKind::Lifetime { outlives } = param {
+            assert_eq!(outlives, vec!["'b", "'c"]);
+        } else {
+            panic!("Expected Lifetime param");
+        }
+    }
+
+    #[test]
+    fn test_raw_generic_param_type() {
+        let json = r#"{"kind": "type", "bounds": [], "default": null}"#;
+        let param: RawGenericParamKind = serde_json::from_str(json).unwrap();
+        if let RawGenericParamKind::Type { bounds, default } = param {
+            assert!(bounds.is_empty());
+            assert!(default.is_none());
+        } else {
+            panic!("Expected Type param");
+        }
+    }
+
+    #[test]
+    fn test_raw_generic_param_const() {
+        // Const param with an infer type (simpler than primitive for testing)
+        let json = r#"{
+            "kind": "const",
+            "type": {"kind": "infer"},
+            "default": "42"
+        }"#;
+        let param: RawGenericParamKind = serde_json::from_str(json).unwrap();
+        if let RawGenericParamKind::Const { type_, default } = param {
+            assert!(matches!(type_, RawType::Infer));
+            assert_eq!(default, Some("42".to_string()));
+        } else {
+            panic!("Expected Const param");
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // ItemPath Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_item_path_parsing() {
+        let json = r#"{
+            "crate_id": 0,
+            "path": ["std", "collections", "HashMap"],
+            "kind": "struct"
+        }"#;
+        let path: ItemPath = serde_json::from_str(json).unwrap();
+        assert_eq!(path.crate_id, 0);
+        assert_eq!(path.path, vec!["std", "collections", "HashMap"]);
+        assert_eq!(path.kind, "struct");
+    }
+
+    // ------------------------------------------------------------------------
+    // Format Version Constants Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_format_version_constants() {
+        assert!(MIN_FORMAT_VERSION < MAX_FORMAT_VERSION);
+        assert!(MIN_FORMAT_VERSION > 0);
+    }
+}

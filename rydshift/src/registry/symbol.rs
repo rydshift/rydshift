@@ -1342,3 +1342,810 @@ fn initialize_stdlib_db(project: &mut ProjectContext) {
         eprintln!("Note: Could not load core crate cache: {}", e);
     }
 }
+
+// =============================================================================
+// Unit Tests
+// =============================================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // =========================================================================
+    // SymbolId tests
+    // =========================================================================
+
+    #[test]
+    fn test_symbol_id_stdlib_placeholder() {
+        assert_eq!(SymbolId::stdlib_placeholder(), SymbolId(usize::MAX));
+    }
+
+    #[test]
+    fn test_symbol_id_crate_root() {
+        assert_eq!(SymbolId::crate_root(), SymbolId(usize::MAX - 1));
+    }
+
+    #[test]
+    fn test_symbol_id_placeholder_distinct() {
+        // stdlib_placeholder and crate_root should be different
+        assert_ne!(SymbolId::stdlib_placeholder(), SymbolId::crate_root());
+    }
+
+    #[test]
+    fn test_symbol_id_equality() {
+        assert_eq!(SymbolId(42), SymbolId(42));
+        assert_ne!(SymbolId(1), SymbolId(2));
+    }
+
+    #[test]
+    fn test_symbol_id_hash() {
+        use std::collections::HashSet;
+        let mut set = HashSet::new();
+        set.insert(SymbolId(1));
+        set.insert(SymbolId(1)); // duplicate
+        set.insert(SymbolId(2));
+        assert_eq!(set.len(), 2);
+    }
+
+    #[test]
+    fn test_symbol_id_copy() {
+        let id = SymbolId(5);
+        let id2 = id; // Copy
+        assert_eq!(id, id2);
+    }
+
+    // =========================================================================
+    // ModuleId tests
+    // =========================================================================
+
+    #[test]
+    fn test_module_id_default() {
+        assert_eq!(ModuleId::default(), ModuleId(0));
+    }
+
+    #[test]
+    fn test_module_id_equality() {
+        assert_eq!(ModuleId(1), ModuleId(1));
+        assert_ne!(ModuleId(1), ModuleId(2));
+    }
+
+    // =========================================================================
+    // PrimitiveType tests
+    // =========================================================================
+
+    #[test]
+    fn test_primitive_type_equality() {
+        assert_eq!(PrimitiveType::String, PrimitiveType::String);
+        assert_eq!(PrimitiveType::Char, PrimitiveType::Char);
+        assert_eq!(PrimitiveType::Bool, PrimitiveType::Bool);
+        assert_eq!(PrimitiveType::Number, PrimitiveType::Number);
+        assert_eq!(PrimitiveType::BigInt, PrimitiveType::BigInt);
+    }
+
+    #[test]
+    fn test_primitive_type_inequality() {
+        assert_ne!(PrimitiveType::String, PrimitiveType::Number);
+        assert_ne!(PrimitiveType::Number, PrimitiveType::BigInt);
+    }
+
+    #[test]
+    fn test_primitive_type_serialization() {
+        let prim = PrimitiveType::Number;
+        let json = serde_json::to_string(&prim).unwrap();
+        let deserialized: PrimitiveType = serde_json::from_str(&json).unwrap();
+        assert_eq!(prim, deserialized);
+    }
+
+    // =========================================================================
+    // ResolvedType tests
+    // =========================================================================
+
+    #[test]
+    fn test_resolved_type_primitive() {
+        let ty = ResolvedType::Primitive(PrimitiveType::String);
+        assert!(matches!(ty, ResolvedType::Primitive(PrimitiveType::String)));
+    }
+
+    #[test]
+    fn test_resolved_type_unit() {
+        let ty = ResolvedType::Unit;
+        assert!(matches!(ty, ResolvedType::Unit));
+    }
+
+    #[test]
+    fn test_resolved_type_never() {
+        let ty = ResolvedType::Never;
+        assert!(matches!(ty, ResolvedType::Never));
+    }
+
+    #[test]
+    fn test_resolved_type_unknown() {
+        let ty = ResolvedType::Unknown;
+        assert!(matches!(ty, ResolvedType::Unknown));
+    }
+
+    #[test]
+    fn test_resolved_type_tuple_empty() {
+        let ty = ResolvedType::Tuple(vec![]);
+        assert!(matches!(ty, ResolvedType::Tuple(v) if v.is_empty()));
+    }
+
+    #[test]
+    fn test_resolved_type_tuple_multiple() {
+        let ty = ResolvedType::Tuple(vec![
+            ResolvedType::Primitive(PrimitiveType::Number),
+            ResolvedType::Primitive(PrimitiveType::String),
+        ]);
+        if let ResolvedType::Tuple(elements) = ty {
+            assert_eq!(elements.len(), 2);
+        } else {
+            panic!("Expected Tuple");
+        }
+    }
+
+    #[test]
+    fn test_resolved_type_array() {
+        let ty = ResolvedType::Array {
+            element_type: Box::new(ResolvedType::Primitive(PrimitiveType::Number)),
+            length: 10,
+        };
+        if let ResolvedType::Array { length, .. } = ty {
+            assert_eq!(length, 10);
+        } else {
+            panic!("Expected Array");
+        }
+    }
+
+    #[test]
+    fn test_resolved_type_slice() {
+        let ty = ResolvedType::Slice(Box::new(ResolvedType::Primitive(PrimitiveType::Number)));
+        assert!(matches!(ty, ResolvedType::Slice(_)));
+    }
+
+    #[test]
+    fn test_resolved_type_reference_immutable() {
+        let ty = ResolvedType::Reference(ReferenceType {
+            element_type: Box::new(ResolvedType::Primitive(PrimitiveType::String)),
+            is_mutable: false,
+            lifetime: None,
+        });
+        if let ResolvedType::Reference(ref_ty) = ty {
+            assert!(!ref_ty.is_mutable);
+            assert!(ref_ty.lifetime.is_none());
+        } else {
+            panic!("Expected Reference");
+        }
+    }
+
+    #[test]
+    fn test_resolved_type_reference_mutable() {
+        let ty = ResolvedType::Reference(ReferenceType {
+            element_type: Box::new(ResolvedType::Primitive(PrimitiveType::String)),
+            is_mutable: true,
+            lifetime: Some("'a".to_string()),
+        });
+        if let ResolvedType::Reference(ref_ty) = ty {
+            assert!(ref_ty.is_mutable);
+            assert_eq!(ref_ty.lifetime, Some("'a".to_string()));
+        } else {
+            panic!("Expected Reference");
+        }
+    }
+
+    #[test]
+    fn test_resolved_type_qualified_associated_type() {
+        let ty = ResolvedType::QualifiedAssociatedType {
+            generic_name: "C".to_string(),
+            assoc_type_name: "Item".to_string(),
+        };
+        if let ResolvedType::QualifiedAssociatedType {
+            generic_name,
+            assoc_type_name,
+        } = ty
+        {
+            assert_eq!(generic_name, "C");
+            assert_eq!(assoc_type_name, "Item");
+        } else {
+            panic!("Expected QualifiedAssociatedType");
+        }
+    }
+
+    #[test]
+    fn test_resolved_type_serialization_roundtrip() {
+        let types = vec![
+            ResolvedType::Unit,
+            ResolvedType::Never,
+            ResolvedType::Unknown,
+            ResolvedType::Primitive(PrimitiveType::Number),
+            ResolvedType::Primitive(PrimitiveType::BigInt),
+            ResolvedType::Tuple(vec![
+                ResolvedType::Primitive(PrimitiveType::Bool),
+                ResolvedType::Primitive(PrimitiveType::String),
+            ]),
+        ];
+
+        for ty in types {
+            let json = serde_json::to_string(&ty).unwrap();
+            let deserialized: ResolvedType = serde_json::from_str(&json).unwrap();
+            assert_eq!(ty, deserialized);
+        }
+    }
+
+    // =========================================================================
+    // NamedType tests
+    // =========================================================================
+
+    #[test]
+    fn test_named_type_creation() {
+        let named = NamedType {
+            name: "User".to_string(),
+            id: SymbolId(0),
+            module: ModuleId(0),
+        };
+        assert_eq!(named.name, "User");
+    }
+
+    #[test]
+    fn test_named_type_equality() {
+        let a = NamedType {
+            name: "User".to_string(),
+            id: SymbolId(0),
+            module: ModuleId(0),
+        };
+        let b = NamedType {
+            name: "User".to_string(),
+            id: SymbolId(0),
+            module: ModuleId(0),
+        };
+        assert_eq!(a, b);
+    }
+
+    #[test]
+    fn test_named_type_inequality_different_name() {
+        let a = NamedType {
+            name: "User".to_string(),
+            id: SymbolId(0),
+            module: ModuleId(0),
+        };
+        let b = NamedType {
+            name: "Admin".to_string(),
+            id: SymbolId(0),
+            module: ModuleId(0),
+        };
+        assert_ne!(a, b);
+    }
+
+    // =========================================================================
+    // GenericType tests
+    // =========================================================================
+
+    #[test]
+    fn test_generic_type_single_param() {
+        let generic_ty = GenericType {
+            base: Box::new(NamedType {
+                name: "Vec".to_string(),
+                id: SymbolId(0),
+                module: ModuleId(0),
+            }),
+            params: vec![GenericParam::Type(ResolvedType::Primitive(
+                PrimitiveType::Number,
+            ))],
+        };
+        assert_eq!(generic_ty.params.len(), 1);
+    }
+
+    #[test]
+    fn test_generic_type_multiple_params() {
+        let generic_ty = GenericType {
+            base: Box::new(NamedType {
+                name: "HashMap".to_string(),
+                id: SymbolId(0),
+                module: ModuleId(0),
+            }),
+            params: vec![
+                GenericParam::Type(ResolvedType::Primitive(PrimitiveType::String)),
+                GenericParam::Type(ResolvedType::Primitive(PrimitiveType::Number)),
+            ],
+        };
+        assert_eq!(generic_ty.params.len(), 2);
+    }
+
+    // =========================================================================
+    // GenericParam tests
+    // =========================================================================
+
+    #[test]
+    fn test_generic_param_type() {
+        let param = GenericParam::Type(ResolvedType::Primitive(PrimitiveType::Number));
+        assert!(matches!(param, GenericParam::Type(_)));
+    }
+
+    #[test]
+    fn test_generic_param_lifetime() {
+        let param = GenericParam::Lifetime("'a".to_string());
+        if let GenericParam::Lifetime(lt) = param {
+            assert_eq!(lt, "'a");
+        } else {
+            panic!("Expected Lifetime");
+        }
+    }
+
+    #[test]
+    fn test_generic_param_const() {
+        let param = GenericParam::Const(42);
+        if let GenericParam::Const(val) = param {
+            assert_eq!(val, 42);
+        } else {
+            panic!("Expected Const");
+        }
+    }
+
+    // =========================================================================
+    // FunctionType tests
+    // =========================================================================
+
+    #[test]
+    fn test_function_type_no_params() {
+        let func = FunctionType {
+            param_names: vec![],
+            param_types: vec![],
+            return_type: Box::new(ResolvedType::Unit),
+        };
+        assert!(func.param_names.is_empty());
+        assert!(func.param_types.is_empty());
+    }
+
+    #[test]
+    fn test_function_type_with_params() {
+        let func = FunctionType {
+            param_names: vec!["a".to_string(), "b".to_string()],
+            param_types: vec![
+                ResolvedType::Primitive(PrimitiveType::Number),
+                ResolvedType::Primitive(PrimitiveType::String),
+            ],
+            return_type: Box::new(ResolvedType::Primitive(PrimitiveType::Bool)),
+        };
+        assert_eq!(func.param_names.len(), 2);
+        assert_eq!(func.param_types.len(), 2);
+    }
+
+    // =========================================================================
+    // SymbolTable tests
+    // =========================================================================
+
+    #[test]
+    fn test_symbol_table_new() {
+        let table = SymbolTable::new();
+        // No symbols initially
+        assert_eq!(table.iter().count(), 0);
+    }
+
+    #[test]
+    fn test_symbol_table_add_and_get() {
+        let mut table = SymbolTable::new();
+        let symbol = SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Primitive(PrimitiveType::Number),
+        };
+        let id = table.add(symbol);
+        assert!(table.get(id).is_some());
+    }
+
+    #[test]
+    fn test_symbol_table_increments_id() {
+        let mut table = SymbolTable::new();
+        let id1 = table.add(SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        });
+        let id2 = table.add(SymbolInfo::Variable {
+            name: "y".to_string(),
+            ty: ResolvedType::Unit,
+        });
+        assert_eq!(id1, SymbolId(0));
+        assert_eq!(id2, SymbolId(1));
+    }
+
+    #[test]
+    fn test_symbol_table_get_nonexistent() {
+        let table = SymbolTable::new();
+        assert!(table.get(SymbolId(999)).is_none());
+    }
+
+    #[test]
+    fn test_symbol_table_get_mut() {
+        let mut table = SymbolTable::new();
+        let id = table.add(SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        });
+        // Can get mutable reference
+        assert!(table.get_mut(id).is_some());
+    }
+
+    #[test]
+    fn test_symbol_table_iter() {
+        let mut table = SymbolTable::new();
+        table.add(SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        });
+        table.add(SymbolInfo::Variable {
+            name: "y".to_string(),
+            ty: ResolvedType::Unit,
+        });
+        assert_eq!(table.iter().count(), 2);
+    }
+
+    // =========================================================================
+    // SymbolInfo tests
+    // =========================================================================
+
+    #[test]
+    fn test_symbol_info_name_variable() {
+        let info = SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        };
+        assert_eq!(info.name(), Some("x"));
+    }
+
+    #[test]
+    fn test_symbol_info_name_function() {
+        let info = SymbolInfo::Function {
+            name: "foo".to_string(),
+            signature: FunctionType {
+                param_names: vec![],
+                param_types: vec![],
+                return_type: Box::new(ResolvedType::Unit),
+            },
+            generics: vec![],
+            owner_type: None,
+            param_patterns: vec![],
+            is_async: false,
+        };
+        assert_eq!(info.name(), Some("foo"));
+    }
+
+    #[test]
+    fn test_symbol_info_name_struct() {
+        let info = SymbolInfo::Struct {
+            name: "MyStruct".to_string(),
+            kind: StructKind::Plain,
+            fields: vec![],
+            generics: vec![],
+            inherent_methods: HashMap::new(),
+            implemented_traits: HashMap::new(),
+        };
+        assert_eq!(info.name(), Some("MyStruct"));
+    }
+
+    #[test]
+    fn test_symbol_info_name_enum() {
+        let info = SymbolInfo::Enum {
+            name: "MyEnum".to_string(),
+            variants: HashMap::new(),
+            generics: vec![],
+            inherent_methods: HashMap::new(),
+            implemented_traits: HashMap::new(),
+        };
+        assert_eq!(info.name(), Some("MyEnum"));
+    }
+
+    #[test]
+    fn test_symbol_info_name_wasm_module_none() {
+        let info = SymbolInfo::WasmBindgenModule {
+            import_path: "./pkg/mod.js".to_string(),
+            functions: HashMap::new(),
+        };
+        assert_eq!(info.name(), None);
+    }
+
+    #[test]
+    fn test_symbol_info_name_foreign_module_none() {
+        let info = SymbolInfo::ForeignModule {
+            abi: Some("C".to_string()),
+            functions: HashMap::new(),
+        };
+        assert_eq!(info.name(), None);
+    }
+
+    #[test]
+    fn test_symbol_info_is_type_struct() {
+        let info = SymbolInfo::Struct {
+            name: "Test".to_string(),
+            kind: StructKind::Plain,
+            fields: vec![],
+            generics: vec![],
+            inherent_methods: HashMap::new(),
+            implemented_traits: HashMap::new(),
+        };
+        assert!(info.is_type());
+    }
+
+    #[test]
+    fn test_symbol_info_is_type_enum() {
+        let info = SymbolInfo::Enum {
+            name: "Test".to_string(),
+            variants: HashMap::new(),
+            generics: vec![],
+            inherent_methods: HashMap::new(),
+            implemented_traits: HashMap::new(),
+        };
+        assert!(info.is_type());
+    }
+
+    #[test]
+    fn test_symbol_info_is_type_trait() {
+        let info = SymbolInfo::Trait {
+            name: "Test".to_string(),
+            generics: vec![],
+            supertraits: vec![],
+            associated_types: vec![],
+            method_signatures: HashMap::new(),
+        };
+        assert!(info.is_type());
+    }
+
+    #[test]
+    fn test_symbol_info_is_type_function_false() {
+        let info = SymbolInfo::Function {
+            name: "foo".to_string(),
+            signature: FunctionType {
+                param_names: vec![],
+                param_types: vec![],
+                return_type: Box::new(ResolvedType::Unit),
+            },
+            generics: vec![],
+            owner_type: None,
+            param_patterns: vec![],
+            is_async: false,
+        };
+        assert!(!info.is_type());
+    }
+
+    #[test]
+    fn test_symbol_info_is_type_variable_false() {
+        let info = SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        };
+        assert!(!info.is_type());
+    }
+
+    #[test]
+    fn test_symbol_info_is_callable_function() {
+        let info = SymbolInfo::Function {
+            name: "foo".to_string(),
+            signature: FunctionType {
+                param_names: vec![],
+                param_types: vec![],
+                return_type: Box::new(ResolvedType::Unit),
+            },
+            generics: vec![],
+            owner_type: None,
+            param_patterns: vec![],
+            is_async: false,
+        };
+        assert!(info.is_callable());
+    }
+
+    #[test]
+    fn test_symbol_info_is_callable_variable_false() {
+        let info = SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        };
+        assert!(!info.is_callable());
+    }
+
+    #[test]
+    fn test_symbol_info_as_function_success() {
+        let sig = FunctionType {
+            param_names: vec!["a".to_string()],
+            param_types: vec![ResolvedType::Primitive(PrimitiveType::Number)],
+            return_type: Box::new(ResolvedType::Unit),
+        };
+        let info = SymbolInfo::Function {
+            name: "foo".to_string(),
+            signature: sig.clone(),
+            generics: vec![],
+            owner_type: None,
+            param_patterns: vec![],
+            is_async: false,
+        };
+        assert!(info.as_function().is_some());
+        assert_eq!(info.as_function().unwrap().param_names, vec!["a"]);
+    }
+
+    #[test]
+    fn test_symbol_info_as_function_non_function() {
+        let info = SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        };
+        assert!(info.as_function().is_none());
+    }
+
+    #[test]
+    fn test_symbol_info_get_inherent_method_struct() {
+        let mut methods = HashMap::new();
+        methods.insert("process".to_string(), SymbolId(42));
+
+        let info = SymbolInfo::Struct {
+            name: "Test".to_string(),
+            kind: StructKind::Plain,
+            fields: vec![],
+            generics: vec![],
+            inherent_methods: methods,
+            implemented_traits: HashMap::new(),
+        };
+
+        assert_eq!(info.get_inherent_method("process"), Some(SymbolId(42)));
+        assert_eq!(info.get_inherent_method("nonexistent"), None);
+    }
+
+    #[test]
+    fn test_symbol_info_get_inherent_method_enum() {
+        let mut methods = HashMap::new();
+        methods.insert("variant_count".to_string(), SymbolId(99));
+
+        let info = SymbolInfo::Enum {
+            name: "Test".to_string(),
+            variants: HashMap::new(),
+            generics: vec![],
+            inherent_methods: methods,
+            implemented_traits: HashMap::new(),
+        };
+
+        assert_eq!(info.get_inherent_method("variant_count"), Some(SymbolId(99)));
+    }
+
+    #[test]
+    fn test_symbol_info_get_inherent_method_variable_none() {
+        let info = SymbolInfo::Variable {
+            name: "x".to_string(),
+            ty: ResolvedType::Unit,
+        };
+        assert_eq!(info.get_inherent_method("anything"), None);
+    }
+
+    // =========================================================================
+    // StructKind tests
+    // =========================================================================
+
+    #[test]
+    fn test_struct_kind_default() {
+        assert_eq!(StructKind::default(), StructKind::Plain);
+    }
+
+    #[test]
+    fn test_struct_kind_equality() {
+        assert_eq!(StructKind::Unit, StructKind::Unit);
+        assert_eq!(StructKind::Tuple, StructKind::Tuple);
+        assert_eq!(StructKind::Plain, StructKind::Plain);
+        assert_ne!(StructKind::Unit, StructKind::Tuple);
+    }
+
+    // =========================================================================
+    // EnumVariant tests
+    // =========================================================================
+
+    #[test]
+    fn test_enum_variant_unit() {
+        let variant = EnumVariant::Unit;
+        assert!(matches!(variant, EnumVariant::Unit));
+    }
+
+    #[test]
+    fn test_enum_variant_tuple() {
+        let variant = EnumVariant::Tuple(vec![
+            ResolvedType::Primitive(PrimitiveType::Number),
+            ResolvedType::Primitive(PrimitiveType::String),
+        ]);
+        if let EnumVariant::Tuple(fields) = variant {
+            assert_eq!(fields.len(), 2);
+        } else {
+            panic!("Expected Tuple");
+        }
+    }
+
+    #[test]
+    fn test_enum_variant_struct() {
+        let variant = EnumVariant::Struct(vec![
+            ("x".to_string(), ResolvedType::Primitive(PrimitiveType::Number)),
+            ("y".to_string(), ResolvedType::Primitive(PrimitiveType::Number)),
+        ]);
+        if let EnumVariant::Struct(fields) = variant {
+            assert_eq!(fields.len(), 2);
+            assert_eq!(fields[0].0, "x");
+        } else {
+            panic!("Expected Struct");
+        }
+    }
+
+    // =========================================================================
+    // DereferenceSemantics tests
+    // =========================================================================
+
+    #[test]
+    fn test_dereference_semantics() {
+        assert_eq!(DereferenceSemantics::Copy, DereferenceSemantics::Copy);
+        assert_eq!(DereferenceSemantics::Move, DereferenceSemantics::Move);
+        assert_ne!(DereferenceSemantics::Copy, DereferenceSemantics::Move);
+    }
+
+    // =========================================================================
+    // ImplInfo tests
+    // =========================================================================
+
+    #[test]
+    fn test_impl_info_creation() {
+        let impl_info = ImplInfo {
+            trait_name: "Iterator".to_string(),
+            generic_bindings: HashMap::new(),
+            associated_types: HashMap::new(),
+        };
+        assert_eq!(impl_info.trait_name, "Iterator");
+    }
+
+    #[test]
+    fn test_impl_info_with_associated_types() {
+        let mut assoc_types = HashMap::new();
+        assoc_types.insert(
+            "Item".to_string(),
+            ResolvedType::Primitive(PrimitiveType::Number),
+        );
+
+        let impl_info = ImplInfo {
+            trait_name: "Iterator".to_string(),
+            generic_bindings: HashMap::new(),
+            associated_types: assoc_types,
+        };
+
+        assert!(impl_info.associated_types.contains_key("Item"));
+    }
+
+    // =========================================================================
+    // ResolvedName tests
+    // =========================================================================
+
+    #[test]
+    fn test_resolved_name_symbol() {
+        let resolved = ResolvedName::Symbol(SymbolId(42));
+        assert!(matches!(resolved, ResolvedName::Symbol(SymbolId(42))));
+    }
+
+    #[test]
+    fn test_resolved_name_type() {
+        let resolved = ResolvedName::Type(ResolvedType::Primitive(PrimitiveType::String));
+        assert!(matches!(resolved, ResolvedName::Type(_)));
+    }
+
+    // =========================================================================
+    // GenericParamDef tests
+    // =========================================================================
+
+    #[test]
+    fn test_generic_param_def_no_bounds() {
+        let def = GenericParamDef {
+            name: "T".to_string(),
+            bounds: vec![],
+        };
+        assert_eq!(def.name, "T");
+        assert!(def.bounds.is_empty());
+    }
+
+    #[test]
+    fn test_generic_param_def_with_bounds() {
+        let def = GenericParamDef {
+            name: "T".to_string(),
+            bounds: vec![ResolvedType::Named(NamedType {
+                name: "Clone".to_string(),
+                id: SymbolId(0),
+                module: ModuleId(0),
+            })],
+        };
+        assert_eq!(def.bounds.len(), 1);
+    }
+}

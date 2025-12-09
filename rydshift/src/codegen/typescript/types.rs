@@ -788,3 +788,475 @@ impl<'a> TypeCompiler<'a> {
         None
     }
 }
+
+// ============================================================================
+// Tests
+// ============================================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::registry::{
+        FunctionType, GenericParam, GenericType, NamedType, PrimitiveType, ReferenceType,
+        SymbolId,
+    };
+
+    // Helper to create a NamedType
+    fn make_named(name: &str) -> ResolvedType {
+        ResolvedType::Named(NamedType {
+            name: name.to_string(),
+            id: SymbolId::stdlib_placeholder(),
+            module: crate::registry::ModuleId(0),
+        })
+    }
+
+    // Helper to create a GenericType
+    fn make_generic(name: &str, params: Vec<ResolvedType>) -> ResolvedType {
+        ResolvedType::Generic(GenericType {
+            base: Box::new(NamedType {
+                name: name.to_string(),
+                id: SymbolId::stdlib_placeholder(),
+                module: crate::registry::ModuleId(0),
+            }),
+            params: params.into_iter().map(GenericParam::Type).collect(),
+        })
+    }
+
+    // Helper to check if a TsType is a keyword type
+    fn is_keyword_type(ts_type: &TsType, expected_kind: TsKeywordTypeKind) -> bool {
+        matches!(ts_type, TsType::TsKeywordType(kw) if kw.kind == expected_kind)
+    }
+
+    // Helper to check if a TsType is a type reference with a specific name
+    fn is_type_ref(ts_type: &TsType, expected_name: &str) -> bool {
+        if let TsType::TsTypeRef(type_ref) = ts_type {
+            if let swc_core::ecma::ast::TsEntityName::Ident(ident) = &type_ref.type_name {
+                return ident.sym.as_ref() == expected_name;
+            }
+        }
+        false
+    }
+
+    // Helper to check if a TsType is a union type with n members
+    fn is_union_type(ts_type: &TsType, expected_count: usize) -> bool {
+        matches!(
+            ts_type,
+            TsType::TsUnionOrIntersectionType(TsUnionOrIntersectionType::TsUnionType(union))
+            if union.types.len() == expected_count
+        )
+    }
+
+    // ------------------------------------------------------------------------
+    // Constructor Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_type_compiler_new() {
+        let compiler = TypeCompiler::new();
+        assert!(compiler.arithmetic_generics.is_empty());
+        assert!(compiler.associated_types.is_empty());
+        assert!(compiler.shim_tracker.is_none());
+    }
+
+    #[test]
+    fn test_type_compiler_with_associated_types() {
+        let compiler = TypeCompiler::with_associated_types(&["Item".to_string(), "Output".to_string()]);
+        assert!(compiler.associated_types.contains("Item"));
+        assert!(compiler.associated_types.contains("Output"));
+        assert!(!compiler.associated_types.contains("Other"));
+    }
+
+    #[test]
+    fn test_type_compiler_with_shim_tracker() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        assert!(compiler.shim_tracker.is_some());
+    }
+
+    // ------------------------------------------------------------------------
+    // Bound Detection Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_has_add_bound_true() {
+        let bounds = vec![make_named("Add")];
+        assert!(TypeCompiler::has_add_bound(&bounds));
+    }
+
+    #[test]
+    fn test_has_add_bound_false() {
+        let bounds = vec![make_named("Clone"), make_named("Debug")];
+        assert!(!TypeCompiler::has_add_bound(&bounds));
+    }
+
+    #[test]
+    fn test_has_add_bound_generic() {
+        let bounds = vec![make_generic("Add", vec![make_named("T")])];
+        assert!(TypeCompiler::has_add_bound(&bounds));
+    }
+
+    #[test]
+    fn test_has_arithmetic_bounds_all() {
+        // Test all arithmetic traits
+        for trait_name in ["Add", "Sub", "Mul", "Div", "Rem", "Neg"] {
+            let bounds = vec![make_named(trait_name)];
+            assert!(
+                TypeCompiler::has_arithmetic_bounds(&bounds),
+                "{} should be recognized as arithmetic bound",
+                trait_name
+            );
+        }
+    }
+
+    #[test]
+    fn test_has_arithmetic_bounds_false() {
+        let bounds = vec![make_named("Clone"), make_named("Copy")];
+        assert!(!TypeCompiler::has_arithmetic_bounds(&bounds));
+    }
+
+    #[test]
+    fn test_has_arithmetic_bounds_empty() {
+        let bounds: Vec<ResolvedType> = vec![];
+        assert!(!TypeCompiler::has_arithmetic_bounds(&bounds));
+    }
+
+    // ------------------------------------------------------------------------
+    // Primitive Type Compilation Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_primitive_string() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Primitive(PrimitiveType::String));
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsStringKeyword));
+    }
+
+    #[test]
+    fn test_compile_primitive_bool() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Primitive(PrimitiveType::Bool));
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsBooleanKeyword));
+    }
+
+    #[test]
+    fn test_compile_primitive_number() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Primitive(PrimitiveType::Number));
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsNumberKeyword));
+    }
+
+    #[test]
+    fn test_compile_primitive_char() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Primitive(PrimitiveType::Char));
+        // Char compiles to string in TypeScript
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsStringKeyword));
+    }
+
+    #[test]
+    fn test_compile_primitive_bigint() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Primitive(PrimitiveType::BigInt));
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsBigIntKeyword));
+    }
+
+    // ------------------------------------------------------------------------
+    // Special Type Compilation Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_unit() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Unit);
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsUndefinedKeyword));
+    }
+
+    #[test]
+    fn test_compile_never() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Never);
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsNeverKeyword));
+    }
+
+    #[test]
+    fn test_compile_tuple_empty() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Tuple(vec![]));
+        if let TsType::TsTupleType(tuple) = result {
+            assert!(tuple.elem_types.is_empty());
+        } else {
+            panic!("Expected TsTupleType");
+        }
+    }
+
+    #[test]
+    fn test_compile_tuple_with_elements() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Tuple(vec![
+            ResolvedType::Primitive(PrimitiveType::Number),
+            ResolvedType::Primitive(PrimitiveType::String),
+        ]));
+        if let TsType::TsTupleType(tuple) = result {
+            assert_eq!(tuple.elem_types.len(), 2);
+        } else {
+            panic!("Expected TsTupleType");
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // Named Type Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_named_type_simple() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&make_named("MyStruct"));
+        assert!(is_type_ref(&result, "MyStruct"));
+    }
+
+    #[test]
+    fn test_compile_named_type_associated_type() {
+        let compiler = TypeCompiler::with_associated_types(&["Item".to_string()]);
+        let result = compiler.compile(&make_named("Item"));
+        // Should compile to this["Item"]
+        assert!(matches!(result, TsType::TsIndexedAccessType(_)));
+    }
+
+    // ------------------------------------------------------------------------
+    // Generic Type Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_option_some() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        let inner = ResolvedType::Primitive(PrimitiveType::Number);
+        let result = compiler.compile(&make_generic("Option", vec![inner]));
+        // Option<T> compiles to T | null (union of 2)
+        assert!(is_union_type(&result, 2));
+        assert!(tracker.get_used_types().contains(&"Option"));
+    }
+
+    #[test]
+    fn test_compile_vec() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        let inner = ResolvedType::Primitive(PrimitiveType::Number);
+        let result = compiler.compile(&make_generic("Vec", vec![inner]));
+        assert!(is_type_ref(&result, "Vec"));
+        assert!(tracker.get_used_types().contains(&"Vec"));
+    }
+
+    #[test]
+    fn test_compile_hashmap() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        let key = ResolvedType::Primitive(PrimitiveType::String);
+        let value = ResolvedType::Primitive(PrimitiveType::Number);
+        let result = compiler.compile(&make_generic("HashMap", vec![key, value]));
+        assert!(is_type_ref(&result, "HashMap"));
+        assert!(tracker.get_used_types().contains(&"HashMap"));
+    }
+
+    #[test]
+    fn test_compile_hashset() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        let inner = ResolvedType::Primitive(PrimitiveType::String);
+        let result = compiler.compile(&make_generic("HashSet", vec![inner]));
+        assert!(is_type_ref(&result, "HashSet"));
+        assert!(tracker.get_used_types().contains(&"HashSet"));
+    }
+
+    #[test]
+    fn test_compile_result() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        let ok = ResolvedType::Primitive(PrimitiveType::Number);
+        let err = ResolvedType::Primitive(PrimitiveType::String);
+        let result = compiler.compile(&make_generic("Result", vec![ok, err]));
+        // Result<T, E> compiles to discriminated union
+        assert!(is_union_type(&result, 2));
+        assert!(tracker.get_used_types().contains(&"Result"));
+    }
+
+    #[test]
+    fn test_compile_box_transparent() {
+        let compiler = TypeCompiler::new();
+        let inner = ResolvedType::Primitive(PrimitiveType::Number);
+        let result = compiler.compile(&make_generic("Box", vec![inner]));
+        // Box<T> is transparent, compiles to T
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsNumberKeyword));
+    }
+
+    #[test]
+    fn test_compile_rc_transparent() {
+        let compiler = TypeCompiler::new();
+        let inner = ResolvedType::Primitive(PrimitiveType::String);
+        let result = compiler.compile(&make_generic("Rc", vec![inner]));
+        // Rc<T> is transparent
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsStringKeyword));
+    }
+
+    #[test]
+    fn test_compile_arc_transparent() {
+        let compiler = TypeCompiler::new();
+        let inner = make_named("MyStruct");
+        let result = compiler.compile(&make_generic("Arc", vec![inner]));
+        // Arc<T> is transparent
+        assert!(is_type_ref(&result, "MyStruct"));
+    }
+
+    #[test]
+    fn test_compile_cow_transparent() {
+        let compiler = TypeCompiler::new();
+        let inner = ResolvedType::Primitive(PrimitiveType::String);
+        let result = compiler.compile(&make_generic("Cow", vec![inner]));
+        // Cow<T> is transparent
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsStringKeyword));
+    }
+
+    #[test]
+    fn test_compile_phantom_data() {
+        let compiler = TypeCompiler::new();
+        let inner = ResolvedType::Primitive(PrimitiveType::Number);
+        let result = compiler.compile(&make_generic("PhantomData", vec![inner]));
+        // PhantomData<T> extracts the inner type
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsNumberKeyword));
+    }
+
+    // ------------------------------------------------------------------------
+    // Reference Type Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_reference_transparent() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Reference(ReferenceType {
+            element_type: Box::new(ResolvedType::Primitive(PrimitiveType::Number)),
+            is_mutable: false,
+            lifetime: None,
+        }));
+        // References are transparent
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsNumberKeyword));
+    }
+
+    #[test]
+    fn test_compile_mutable_reference_transparent() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::Reference(ReferenceType {
+            element_type: Box::new(ResolvedType::Primitive(PrimitiveType::String)),
+            is_mutable: true,
+            lifetime: Some("a".to_string()),
+        }));
+        // Mutable references are also transparent
+        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsStringKeyword));
+    }
+
+    // ------------------------------------------------------------------------
+    // Array and Slice Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_array() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        let result = compiler.compile(&ResolvedType::Array {
+            element_type: Box::new(ResolvedType::Primitive(PrimitiveType::Number)),
+            length: 10,
+        });
+        // Arrays use Vec<T>
+        assert!(is_type_ref(&result, "Vec"));
+        assert!(tracker.get_used_types().contains(&"Vec"));
+    }
+
+    #[test]
+    fn test_compile_slice() {
+        let tracker = ShimTracker::new();
+        let compiler = TypeCompiler::with_shim_tracker(&tracker);
+        let result = compiler.compile(&ResolvedType::Slice(Box::new(ResolvedType::Primitive(
+            PrimitiveType::Number,
+        ))));
+        // Slices use Slice<T>
+        assert!(is_type_ref(&result, "Slice"));
+        assert!(tracker.get_used_types().contains(&"Slice"));
+    }
+
+    // ------------------------------------------------------------------------
+    // Function Type Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_function_type() {
+        let compiler = TypeCompiler::new();
+        let func = FunctionType {
+            param_names: vec!["x".to_string()],
+            param_types: vec![ResolvedType::Primitive(PrimitiveType::Number)],
+            return_type: Box::new(ResolvedType::Primitive(PrimitiveType::String)),
+        };
+        let result = compiler.compile(&ResolvedType::Function(func));
+        assert!(matches!(
+            result,
+            TsType::TsFnOrConstructorType(swc_core::ecma::ast::TsFnOrConstructorType::TsFnType(_))
+        ));
+    }
+
+    // ------------------------------------------------------------------------
+    // Trait Bound Compilation Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_trait_bounds_arithmetic() {
+        let compiler = TypeCompiler::new();
+        let bounds = vec![make_named("Add"), make_named("Sub")];
+        let result = compiler.compile_trait_bounds(&bounds);
+        assert!(result.is_some());
+        // Should be number | bigint | string
+        if let Some(boxed) = result {
+            assert!(is_union_type(&boxed, 3));
+        }
+    }
+
+    #[test]
+    fn test_compile_trait_bounds_standard_library() {
+        let compiler = TypeCompiler::new();
+        let bounds = vec![make_named("Clone"), make_named("Debug")];
+        let result = compiler.compile_trait_bounds(&bounds);
+        // Standard library traits don't have TS equivalents
+        assert!(result.is_none());
+    }
+
+    #[test]
+    fn test_compile_trait_bounds_user_defined() {
+        let compiler = TypeCompiler::new();
+        let bounds = vec![make_named("MyTrait")];
+        let result = compiler.compile_trait_bounds(&bounds);
+        assert!(result.is_some());
+        if let Some(boxed) = result {
+            assert!(is_type_ref(&boxed, "MyTrait"));
+        }
+    }
+
+    #[test]
+    fn test_compile_trait_bounds_empty() {
+        let compiler = TypeCompiler::new();
+        let bounds: Vec<ResolvedType> = vec![];
+        let result = compiler.compile_trait_bounds(&bounds);
+        assert!(result.is_none());
+    }
+
+    // ------------------------------------------------------------------------
+    // Qualified Associated Type Tests
+    // ------------------------------------------------------------------------
+
+    #[test]
+    fn test_compile_qualified_associated_type() {
+        let compiler = TypeCompiler::new();
+        let result = compiler.compile(&ResolvedType::QualifiedAssociatedType {
+            generic_name: "C".to_string(),
+            assoc_type_name: "Item".to_string(),
+        });
+        // Should be C["Item"]
+        assert!(matches!(result, TsType::TsIndexedAccessType(_)));
+    }
+}
