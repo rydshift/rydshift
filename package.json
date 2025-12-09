@@ -22,6 +22,12 @@
 		"test:parity": "bun scripts/test-all.ts --parity-only",
 		"test:codegen": "bun scripts/test-all.ts --codegen-only",
 		"test:full": "bun scripts/test-all.ts",
+		"test:playground:sveltekit": "npm run test -w playground/sveltekit",
+		"test:playground:sveltekit:e2e": "npm run test:e2e -w playground/sveltekit",
+		"test:playground:vanilla": "npm run test -w playground/vanilla",
+		"test:playground:vanilla:e2e": "npm run test:e2e -w playground/vanilla",
+		"test:playgrounds": "npm run test:playground:sveltekit && npm run test:playground:vanilla",
+		"test:playgrounds:e2e": "npm run test:playground:sveltekit:e2e && npm run test:playground:vanilla:e2e",
 		"check": "cargo check --package rydshift",
 		"clippy": "cargo clippy --package rydshift"
 	},
