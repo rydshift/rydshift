@@ -108,8 +108,23 @@ impl<'a> SemanticAnalyzer<'a> {
             );
         };
 
-        let struct_id = self.resolve_in_scope(&struct_name).unwrap_or_else(|| {
-            self.emit_error(format!("Cannot find struct `{}` in this scope.", struct_name));
+        // Handle Self type - resolve to the current impl's type
+        let actual_struct_name = if struct_name == "Self" {
+            if let Some(self_type_name) = self.current_self_type_name() {
+                self_type_name.to_string()
+            } else {
+                self.emit_error("Cannot use `Self` outside of an impl block.".to_string());
+                return (
+                    ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
+                    ResolvedType::Unknown,
+                );
+            }
+        } else {
+            struct_name.clone()
+        };
+
+        let struct_id = self.resolve_in_scope(&actual_struct_name).unwrap_or_else(|| {
+            self.emit_error(format!("Cannot find struct `{}` in this scope.", actual_struct_name));
             SymbolId(usize::MAX)
         });
 
@@ -119,14 +134,14 @@ impl<'a> SemanticAnalyzer<'a> {
         {
             // Create the resolved type for the struct itself.
             let resolved_struct_type = ResolvedType::Named(NamedType {
-                name: struct_name,
+                name: actual_struct_name.clone(),
                 id: struct_id,
                 // The token would be retrieved from the struct's SymbolInfo
                 module: self.module().id,
             });
             (fields.clone(), resolved_struct_type)
         } else {
-            self.emit_error(format!("`{}` is not a struct.", struct_name));
+            self.emit_error(format!("`{}` is not a struct.", actual_struct_name));
             (vec![], ResolvedType::Unknown)
         };
 

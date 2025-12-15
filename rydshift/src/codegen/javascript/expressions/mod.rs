@@ -237,6 +237,11 @@ impl<'a> JsCodegen<'a> {
                 self.compile_std_function_call(path, args)
             }
             ResolvedExpressionKind::StdConstant { path } => self.compile_std_constant(path),
+            ResolvedExpressionKind::WebApiCall {
+                global_name,
+                method_name,
+                args,
+            } => self.compile_web_api_call(global_name, method_name, args),
         }
     }
 
@@ -310,6 +315,44 @@ impl<'a> JsCodegen<'a> {
                 })
             }
         }
+    }
+
+    /// Compile a Web API call from the mirror library.
+    /// Converts Rust snake_case module calls to JavaScript global method calls.
+    /// e.g., `document::get_element_by_id("x")` -> `document.getElementById("x")`
+    fn compile_web_api_call(
+        &self,
+        global_name: &str,
+        method_name: &str,
+        args: &[ResolvedExpression],
+    ) -> Expr {
+        let compiled_args: Vec<ExprOrSpread> = args
+            .iter()
+            .map(|arg| ExprOrSpread {
+                spread: None,
+                expr: Box::new(self.compile_expr(arg)),
+            })
+            .collect();
+
+        // Convert snake_case method name to camelCase
+        let js_method_name = method_name.to_case(Case::Camel);
+
+        // Create: global.method(args)
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                span: DUMMY_SP,
+                obj: Box::new(Expr::Ident(Ident::new(
+                    global_name.into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ))),
+                prop: MemberProp::Ident(IdentName::new(js_method_name.into(), DUMMY_SP)),
+            }))),
+            args: compiled_args,
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
     }
 
     /// Compile a stdlib constant (e.g., std::f64::consts::PI)

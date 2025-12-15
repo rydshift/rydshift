@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Rydshift Vanilla Playground</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				font-family: system-ui, -apple-system, sans-serif;
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 2rem;
+				background: #f5f5f5;
+			}
+			h1 {
+				color: #333;
+			}
+			.card {
+				background: white;
+				border-radius: 8px;
+				padding: 1.5rem;
+				margin-bottom: 1rem;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			}
+			.card h2 {
+				margin-top: 0;
+				color: #444;
+			}
+			.result {
+				background: #f0f0f0;
+				padding: 0.5rem 1rem;
+				border-radius: 4px;
+				font-family: monospace;
+				margin: 0.5rem 0;
+			}
+			button {
+				background: #4a90d9;
+				color: white;
+				border: none;
+				padding: 0.5rem 1rem;
+				border-radius: 4px;
+				cursor: pointer;
+				margin-right: 0.5rem;
+				margin-bottom: 0.5rem;
+			}
+			button:hover {
+				background: #357abd;
+			}
+			input {
+				padding: 0.5rem;
+				border: 1px solid #ccc;
+				border-radius: 4px;
+				margin-right: 0.5rem;
+			}
+			.success {
+				color: #2e7d32;
+			}
+			.error {
+				color: #c62828;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Rydshift Vanilla Playground</h1>
+		<p>Testing transpiled Rust code running in the browser.</p>
+
+		<div class="card">
+			<h2>User Struct</h2>
+			<div>
+				<input type="text" id="user-name" placeholder="Name" value="Alice" />
+				<input
+					type="text"
+					id="user-email"
+					placeholder="Email"
+					value="alice@example.com"
+				/>
+				<button id="create-user">Create User</button>
+				<button id="toggle-active">Toggle Active</button>
+			</div>
+			<div class="result" id="user-result">No user created yet</div>
+		</div>
+
+		<div class="card">
+			<h2>Counter</h2>
+			<div>
+				<button id="counter-increment">Increment</button>
+				<button id="counter-decrement">Decrement</button>
+				<button id="counter-add-5">Add 5</button>
+				<button id="counter-reset">Reset</button>
+			</div>
+			<div class="result" id="counter-result">Counter: 0</div>
+		</div>
+
+		<div class="card">
+			<h2>Math Functions</h2>
+			<div>
+				<input type="number" id="num-a" placeholder="A" value="5" />
+				<input type="number" id="num-b" placeholder="B" value="3" />
+				<button id="calc-add">Add</button>
+				<button id="calc-multiply">Multiply</button>
+			</div>
+			<div class="result" id="math-result">Result: -</div>
+			<div style="margin-top: 1rem">
+				<input type="number" id="factorial-input" placeholder="n" value="5" />
+				<button id="calc-factorial">Factorial</button>
+				<button id="check-even">Is Even?</button>
+			</div>
+			<div class="result" id="factorial-result">Result: -</div>
+		</div>
+
+		<div class="card">
+			<h2>Greet Function</h2>
+			<div>
+				<input
+					type="text"
+					id="greet-name"
+					placeholder="Name"
+					value="World"
+				/>
+				<button id="greet-btn">Greet</button>
+			</div>
+			<div class="result" id="greet-result">-</div>
+		</div>
+
+		<div class="card">
+			<h2>Test Results</h2>
+			<div id="test-results">Running tests...</div>
+		</div>
+
+		<script type="module" src="./app.js"></script>
+	</body>
+</html>

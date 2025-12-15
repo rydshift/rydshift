@@ -191,6 +191,21 @@ impl<'a> TsCodegen<'a> {
                 continue;
             }
 
+            // Skip web API imports from mirror library - these are JS globals
+            // e.g., mirror::web_api::document, mirror::web_api::console, etc.
+            if first == Some("mirror") {
+                // Check if this is a web API global (document, window, console, etc.)
+                let is_web_api_global = resolved_import.path.len() >= 3
+                    && resolved_import.path.get(1).map(|s| s.as_str()) == Some("web_api")
+                    && matches!(
+                        resolved_import.path.get(2).map(|s| s.as_str()),
+                        Some("document" | "window" | "console" | "local_storage" | "session_storage")
+                    );
+                if is_web_api_global {
+                    continue;
+                }
+            }
+
             // Generate import path: convert Rust path to JS module path
             // e.g., ["external", "module", "Item"] -> "external/module"
             if resolved_import.path.len() >= 2 {

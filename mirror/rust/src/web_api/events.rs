@@ -34,7 +34,7 @@ impl Event {
 pub struct UIEvent {
     pub event: Event,
     pub detail: i64,
-    pub view: Option<super::window::Window>,
+    pub view: Option<super::window_types::Window>,
 }
 
 #[derive(Debug, Clone)]

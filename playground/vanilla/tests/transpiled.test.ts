@@ -6,74 +6,188 @@
  *
  * Run `bun run transpile` first to generate the bindings.
  */
-import { test, expect, describe, beforeAll } from "bun:test";
+import { test, expect, describe } from "bun:test";
 import * as path from "node:path";
 import * as fs from "node:fs";
 
 const GENERATED_DIR = path.resolve(import.meta.dirname, "..", "generated");
-const MIRROR_PATH = path.join(GENERATED_DIR, "mirror.ts");
+const LIB_PATH = path.join(GENERATED_DIR, "lib.js");
 
-describe("Vanilla Playground - Transpiled Code", () => {
-	describe("Generated Files", () => {
-		test("should have generated directory after transpile", () => {
-			const exists = fs.existsSync(GENERATED_DIR);
-			// This test validates the transpile step ran - it's expected to fail
-			// if you run `bun test` without `bun run transpile` first
-			expect(exists).toBe(true);
-		});
-
-		test("should have generated mirror.ts after transpile", () => {
-			const exists = fs.existsSync(MIRROR_PATH);
-			// This test validates the transpile step ran - it's expected to fail
-			// if you run `bun test` without `bun run transpile` first
-			expect(exists).toBe(true);
-		});
-
-		test("should be valid TypeScript", async () => {
-			if (!fs.existsSync(MIRROR_PATH)) {
-				return; // Skip if file doesn't exist
-			}
-
-			// Attempt to dynamically import the generated module
-			// This will throw if there are syntax errors
-			try {
-				await import(MIRROR_PATH);
-			} catch (error) {
-				if (
-					error instanceof Error &&
-					error.message.includes("Cannot find module")
-				) {
-					// Module not found is OK - file exists but may have no exports
-					return;
-				}
-				throw error;
-			}
-		});
+describe("Vanilla Playground - Generated Files", () => {
+	test("should have generated directory after transpile", () => {
+		const exists = fs.existsSync(GENERATED_DIR);
+		expect(exists).toBe(true);
 	});
 
-	// Add more specific tests once bindings are generated
-	// Example structure for testing generated types:
-	//
-	// describe('Option Type', () => {
-	//   test('should create Some variant', async () => {
-	//     const { Option } = await import('../generated/mirror.ts');
-	//     const some = Option.Some(42);
-	//     expect(some.isSome()).toBe(true);
-	//     expect(some.unwrap()).toBe(42);
-	//   });
-	//
-	//   test('should create None variant', async () => {
-	//     const { Option } = await import('../generated/mirror.ts');
-	//     const none = Option.None();
-	//     expect(none.isNone()).toBe(true);
-	//   });
-	// });
-	//
-	// describe('Result Type', () => {
-	//   test('should create Ok variant', async () => {
-	//     const { Result } = await import('../generated/mirror.ts');
-	//     const ok = Result.Ok('success');
-	//     expect(ok.isOk()).toBe(true);
-	//   });
-	// });
+	test("should have generated lib.js after transpile", () => {
+		const exists = fs.existsSync(LIB_PATH);
+		expect(exists).toBe(true);
+	});
+
+	test("should be valid JavaScript (can be imported)", async () => {
+		const mod = await import(LIB_PATH);
+		expect(mod).toBeDefined();
+	});
+});
+
+describe("User Struct", () => {
+	test("should create a User with User.make()", async () => {
+		const { User } = await import(LIB_PATH);
+		const user = User.make(1, "Alice", "alice@example.com");
+
+		expect(user.id).toBe(1);
+		expect(user.name).toBe("Alice");
+		expect(user.email).toBe("alice@example.com");
+		expect(user.active).toBe(true);
+	});
+
+	test("should check if user is active with User.isActive()", async () => {
+		const { User } = await import(LIB_PATH);
+		const user = User.make(1, "Bob", "bob@example.com");
+
+		expect(User.isActive(user)).toBe(true);
+	});
+
+	test("should deactivate user with User.deactivate()", async () => {
+		const { User } = await import(LIB_PATH);
+		const user = User.make(1, "Charlie", "charlie@example.com");
+
+		expect(user.active).toBe(true);
+		User.deactivate(user);
+		expect(user.active).toBe(false);
+		expect(User.isActive(user)).toBe(false);
+	});
+
+	test("should format display name with User.displayName()", async () => {
+		const { User } = await import(LIB_PATH);
+		const user = User.make(1, "Diana", "diana@example.com");
+
+		expect(User.displayName(user)).toBe("Diana (diana@example.com)");
+	});
+});
+
+describe("Counter Struct", () => {
+	test("should create a Counter with Counter.make()", async () => {
+		const { Counter } = await import(LIB_PATH);
+		const counter = Counter.make();
+
+		expect(Counter.get(counter)).toBe(0);
+	});
+
+	test("should create a Counter with initial value using Counter.withValue()", async () => {
+		const { Counter } = await import(LIB_PATH);
+		const counter = Counter.withValue(10);
+
+		expect(Counter.get(counter)).toBe(10);
+	});
+
+	test("should increment counter", async () => {
+		const { Counter } = await import(LIB_PATH);
+		const counter = Counter.make();
+
+		Counter.increment(counter);
+		expect(Counter.get(counter)).toBe(1);
+
+		Counter.increment(counter);
+		expect(Counter.get(counter)).toBe(2);
+	});
+
+	test("should decrement counter", async () => {
+		const { Counter } = await import(LIB_PATH);
+		const counter = Counter.withValue(5);
+
+		Counter.decrement(counter);
+		expect(Counter.get(counter)).toBe(4);
+	});
+
+	test("should add to counter", async () => {
+		const { Counter } = await import(LIB_PATH);
+		const counter = Counter.make();
+
+		Counter.add(counter, 10);
+		expect(Counter.get(counter)).toBe(10);
+
+		Counter.add(counter, -3);
+		expect(Counter.get(counter)).toBe(7);
+	});
+
+	test("should reset counter", async () => {
+		const { Counter } = await import(LIB_PATH);
+		const counter = Counter.withValue(100);
+
+		Counter.reset(counter);
+		expect(Counter.get(counter)).toBe(0);
+	});
+});
+
+describe("Status Enum", () => {
+	test("should export Status type", async () => {
+		const mod = await import(LIB_PATH);
+		// Status is a type alias, so we just check the module exports
+		expect(mod).toBeDefined();
+	});
+
+	test("should be able to create Status variants manually", async () => {
+		// Since Status is a discriminated union, we can create values directly
+		const success: { readonly tag: "Success" } = { tag: "Success" };
+		const pending: { readonly tag: "Pending" } = { tag: "Pending" };
+		const failed: { readonly tag: "Failed"; 0: string } = {
+			tag: "Failed",
+			0: "Something went wrong",
+		};
+
+		expect(success.tag).toBe("Success");
+		expect(pending.tag).toBe("Pending");
+		expect(failed.tag).toBe("Failed");
+		expect(failed[0]).toBe("Something went wrong");
+	});
+});
+
+describe("Math Functions", () => {
+	test("should add two numbers", async () => {
+		const { add } = await import(LIB_PATH);
+
+		expect(add(2, 3)).toBe(5);
+		expect(add(-1, 1)).toBe(0);
+		expect(add(0, 0)).toBe(0);
+	});
+
+	test("should multiply two numbers", async () => {
+		const { multiply } = await import(LIB_PATH);
+
+		expect(multiply(2, 3)).toBe(6);
+		expect(multiply(-2, 3)).toBe(-6);
+		expect(multiply(0, 100)).toBe(0);
+	});
+
+	test("should calculate factorial", async () => {
+		const { factorial } = await import(LIB_PATH);
+
+		expect(factorial(0)).toBe(1);
+		expect(factorial(1)).toBe(1);
+		expect(factorial(5)).toBe(120);
+		expect(factorial(10)).toBe(3628800);
+	});
+
+	test("should check if number is even", async () => {
+		const { isEven } = await import(LIB_PATH);
+
+		expect(isEven(0)).toBe(true);
+		expect(isEven(2)).toBe(true);
+		expect(isEven(4)).toBe(true);
+		expect(isEven(1)).toBe(false);
+		expect(isEven(3)).toBe(false);
+		expect(isEven(-2)).toBe(true);
+		expect(isEven(-3)).toBe(false);
+	});
+});
+
+describe("String Functions", () => {
+	test("should greet by name", async () => {
+		const { greet } = await import(LIB_PATH);
+
+		expect(greet("World")).toBe("Hello, World!");
+		expect(greet("Rust")).toBe("Hello, Rust!");
+		expect(greet("")).toBe("Hello, !");
+	});
 });

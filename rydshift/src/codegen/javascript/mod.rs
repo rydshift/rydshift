@@ -198,6 +198,21 @@ impl<'a> JsCodegen<'a> {
                 continue;
             }
 
+            // Skip web API imports from mirror library - these are JS globals
+            // e.g., mirror::web_api::document, mirror::web_api::console, etc.
+            if first == Some("mirror") {
+                // Check if this is a web API global (document, window, console, etc.)
+                let is_web_api_global = resolved_import.path.len() >= 3
+                    && resolved_import.path.get(1).map(|s| s.as_str()) == Some("web_api")
+                    && matches!(
+                        resolved_import.path.get(2).map(|s| s.as_str()),
+                        Some("document" | "window" | "console" | "local_storage" | "session_storage")
+                    );
+                if is_web_api_global {
+                    continue;
+                }
+            }
+
             // Generate import path: convert Rust path to JS module path
             // e.g., ["external", "module", "Item"] -> "external/module"
             if resolved_import.path.len() >= 2 {
@@ -375,6 +390,27 @@ impl<'a> JsCodegen<'a> {
             span: DUMMY_SP,
             expr: Box::new(iife),
         })));
+
+        // Add export { TypeName } for ES modules - only if not already exported
+        // (multiple impl blocks for the same type should only export once)
+        if !already_declared {
+            items.push(ModuleItem::ModuleDecl(ModuleDecl::ExportNamed(
+                swc_core::ecma::ast::NamedExport {
+                    span: DUMMY_SP,
+                    specifiers: vec![swc_core::ecma::ast::ExportSpecifier::Named(
+                        swc_core::ecma::ast::ExportNamedSpecifier {
+                            span: DUMMY_SP,
+                            orig: swc_core::ecma::ast::ModuleExportName::Ident(ns_ident.clone()),
+                            exported: None,
+                            is_type_only: false,
+                        },
+                    )],
+                    src: None,
+                    type_only: false,
+                    with: None,
+                },
+            )));
+        }
 
         items
     }

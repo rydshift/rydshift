@@ -188,8 +188,12 @@ impl<'a> SemanticAnalyzer<'a> {
             let _ = self.define_in_scope(qualified_name, id);
         }
 
-        // Analyze Body
-        self.enter_function(return_type, method.sig.asyncness.is_some(), method.sig.unsafety.is_some());
+        // Analyze Body - use enter_method to preserve self type for Self resolution
+        if let Some(ty_name) = type_name {
+            self.enter_method(return_type, method.sig.asyncness.is_some(), method.sig.unsafety.is_some(), ty_name.to_string());
+        } else {
+            self.enter_function(return_type, method.sig.asyncness.is_some(), method.sig.unsafety.is_some());
+        }
         self.enter_scope(crate::semantic::ScopeKind::Function);
 
         // Bind arguments to scope

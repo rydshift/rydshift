@@ -33,6 +33,30 @@ impl<'a> SemanticAnalyzer<'a> {
         if let syn::Expr::Path(path_expr) = &*expr.func {
             let path = &path_expr.path;
 
+            // Check for web API calls (document::, window::, console::, etc.)
+            // These should be transpiled to direct JavaScript global calls
+            if path.segments.len() == 2 {
+                let first_segment = path.segments[0].ident.to_string();
+
+                // Check if this is a known web API global
+                if let Some((global_name, return_type)) =
+                    Self::try_web_api_global(&first_segment, &path.segments[1].ident.to_string())
+                {
+                    let method_name = path.segments[1].ident.to_string();
+                    let args: Vec<ResolvedExpression> =
+                        expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
+
+                    return (
+                        ResolvedExpressionKind::WebApiCall {
+                            global_name,
+                            method_name,
+                            args,
+                        },
+                        return_type,
+                    );
+                }
+            }
+
             // Check for std library type constructors BEFORE analyzing args
             // so we can pass expected types to the arguments
             if path.segments.len() == 2 {
@@ -1051,5 +1075,89 @@ impl<'a> SemanticAnalyzer<'a> {
             }
         }
         None
+    }
+
+    /// Check if a module name corresponds to a JavaScript Web API global.
+    /// Returns the JavaScript global name and the expected return type if matched.
+    ///
+    /// Supports:
+    /// - `document` -> `document` (DOM methods)
+    /// - `window` -> `window` (window methods)
+    /// - `console` -> `console` (console methods)
+    /// - `local_storage` -> `localStorage` (Web Storage API)
+    /// - `session_storage` -> `sessionStorage` (Web Storage API)
+    fn try_web_api_global(module_name: &str, method_name: &str) -> Option<(String, ResolvedType)> {
+        // Map Rust module names to JavaScript global names
+        let global_name = match module_name {
+            "document" => "document",
+            "window" => "window",
+            "console" => "console",
+            "local_storage" => "localStorage",
+            "session_storage" => "sessionStorage",
+            _ => return None,
+        };
+
+        // Determine return type based on the method
+        let return_type = match (module_name, method_name) {
+            // Document methods
+            ("document", "get_element_by_id") => {
+                // Returns Option<Element>, but for now we'll use Unknown
+                // since we don't have full DOM type support
+                ResolvedType::Unknown
+            }
+            ("document", "query_selector") => ResolvedType::Unknown,
+            ("document", "query_selector_all") => ResolvedType::Unknown,
+            ("document", "create_element") => ResolvedType::Unknown,
+            ("document", "create_text_node") => ResolvedType::Unknown,
+            ("document", "get_elements_by_tag_name") => ResolvedType::Unknown,
+            ("document", "get_elements_by_class_name") => ResolvedType::Unknown,
+
+            // Window methods
+            ("window", "alert") => ResolvedType::Unit,
+            ("window", "confirm") => ResolvedType::Primitive(PrimitiveType::Bool),
+            ("window", "prompt") => ResolvedType::Unknown, // Option<String>
+            ("window", "set_timeout") => ResolvedType::Primitive(PrimitiveType::Number),
+            ("window", "clear_timeout") => ResolvedType::Unit,
+            ("window", "set_interval") => ResolvedType::Primitive(PrimitiveType::Number),
+            ("window", "clear_interval") => ResolvedType::Unit,
+            ("window", "request_animation_frame") => ResolvedType::Primitive(PrimitiveType::Number),
+            ("window", "cancel_animation_frame") => ResolvedType::Unit,
+            ("window", "scroll_to") => ResolvedType::Unit,
+            ("window", "scroll_by") => ResolvedType::Unit,
+            ("window", "inner_width") => ResolvedType::Primitive(PrimitiveType::Number),
+            ("window", "inner_height") => ResolvedType::Primitive(PrimitiveType::Number),
+
+            // Console methods
+            ("console", "log") => ResolvedType::Unit,
+            ("console", "error") => ResolvedType::Unit,
+            ("console", "warn") => ResolvedType::Unit,
+            ("console", "info") => ResolvedType::Unit,
+            ("console", "debug") => ResolvedType::Unit,
+            ("console", "trace") => ResolvedType::Unit,
+            ("console", "clear") => ResolvedType::Unit,
+            ("console", "count") => ResolvedType::Unit,
+            ("console", "count_reset") => ResolvedType::Unit,
+            ("console", "group") => ResolvedType::Unit,
+            ("console", "group_collapsed") => ResolvedType::Unit,
+            ("console", "group_end") => ResolvedType::Unit,
+            ("console", "time") => ResolvedType::Unit,
+            ("console", "time_end") => ResolvedType::Unit,
+            ("console", "time_log") => ResolvedType::Unit,
+
+            // LocalStorage/SessionStorage methods
+            ("local_storage" | "session_storage", "get_item") => ResolvedType::Unknown, // Option<String>
+            ("local_storage" | "session_storage", "set_item") => ResolvedType::Unit,
+            ("local_storage" | "session_storage", "remove_item") => ResolvedType::Unit,
+            ("local_storage" | "session_storage", "clear") => ResolvedType::Unit,
+            ("local_storage" | "session_storage", "key") => ResolvedType::Unknown, // Option<String>
+            ("local_storage" | "session_storage", "length") => {
+                ResolvedType::Primitive(PrimitiveType::Number)
+            }
+
+            // Default: assume it's a valid method but with unknown return type
+            _ => ResolvedType::Unknown,
+        };
+
+        Some((global_name.to_string(), return_type))
     }
 }

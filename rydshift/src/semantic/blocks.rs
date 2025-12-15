@@ -230,6 +230,16 @@ pub enum ResolvedExpressionKind {
         /// Full path to the constant
         path: String,
     },
+    /// Web API call from mirror library (e.g., `document::get_element_by_id()`, `window::alert()`)
+    /// These transpile to direct JavaScript global calls (e.g., `document.getElementById()`)
+    WebApiCall {
+        /// The global object name (e.g., "document", "window", "console")
+        global_name: String,
+        /// The method name in snake_case (will be converted to camelCase)
+        method_name: String,
+        /// Arguments to the method
+        args: Vec<ResolvedExpression>,
+    },
 }
 
 /// Known JavaScript global constants
