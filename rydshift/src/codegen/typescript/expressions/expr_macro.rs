@@ -4,9 +4,9 @@ use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLitera
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
-    ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
-    ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr, ReturnStmt,
-    Stmt, Str, TsKeywordType, TsKeywordTypeKind, TsType, TsTypeParamInstantiation,
+    ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, CondExpr,
+    Expr, ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr,
+    ReturnStmt, Stmt, Str, TsKeywordType, TsKeywordTypeKind, TsType, TsTypeParamInstantiation,
 };
 
 impl<'a> TsCodegen<'a> {
@@ -374,8 +374,24 @@ impl<'a> TsCodegen<'a> {
                     current_text.clear();
 
                     // Add the expression
-                    // Check if placeholder has a name (e.g., {name} or {0})
-                    let expr = if placeholder.is_empty() || placeholder.starts_with(':') {
+                    // Parse placeholder: could be "", "0", ":?", "0:?", "name", "name:?", etc.
+                    // Split on ':' to separate index/name from format specifier
+                    let (index_or_name, format_spec) = if let Some(colon_pos) =
+                        placeholder.find(':')
+                    {
+                        (
+                            &placeholder[..colon_pos],
+                            Some(&placeholder[colon_pos + 1..]),
+                        )
+                    } else {
+                        (placeholder.as_str(), None)
+                    };
+
+                    // Check if it's a debug format specifier
+                    let is_debug_format = format_spec.is_some_and(|s| s.contains('?'));
+
+                    // Get the base expression
+                    let base_expr = if index_or_name.is_empty() {
                         // Positional: {} or {:?}
                         if arg_idx < args.len() {
                             let e = self.compile_expr(&args[arg_idx]);
@@ -384,8 +400,8 @@ impl<'a> TsCodegen<'a> {
                         } else {
                             self.undefined_expr()
                         }
-                    } else if let Ok(idx) = placeholder.parse::<usize>() {
-                        // Numbered: {0}, {1}
+                    } else if let Ok(idx) = index_or_name.parse::<usize>() {
+                        // Numbered: {0}, {1}, {0:?}
                         if idx < args.len() {
                             self.compile_expr(&args[idx])
                         } else {
@@ -394,11 +410,19 @@ impl<'a> TsCodegen<'a> {
                     } else {
                         // Named placeholder - just use as variable name
                         Expr::Ident(Ident::new(
-                            placeholder.to_case(Case::Camel).into(),
+                            index_or_name.to_case(Case::Camel).into(),
                             DUMMY_SP,
                             SyntaxContext::empty(),
                         ))
                     };
+
+                    // Wrap in debug format if needed
+                    let expr = if is_debug_format {
+                        self.wrap_in_debug_format(base_expr)
+                    } else {
+                        base_expr
+                    };
+
                     exprs.push(Box::new(expr));
                 }
             } else if c == '}' {
@@ -460,6 +484,54 @@ impl<'a> TsCodegen<'a> {
             }],
             type_args: None,
             ctxt: SyntaxContext::empty(),
+        })
+    }
+
+    /// Wrap an expression in debug format for {:?} specifier.
+    /// For arrays/Vec: generates expr.join(",") to match Rust's comma-separated format.
+    /// For other types: just returns the expression (relies on JS template literal coercion).
+    fn wrap_in_debug_format(&self, expr: Expr) -> Expr {
+        // Generate: Array.isArray(expr) ? expr.join(",") : expr
+        // This handles both arrays and non-arrays correctly
+        Expr::Cond(CondExpr {
+            span: DUMMY_SP,
+            test: Box::new(Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(Ident::new(
+                        "Array".into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ))),
+                    prop: MemberProp::Ident(IdentName::new("isArray".into(), DUMMY_SP)),
+                }))),
+                args: vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(expr.clone()),
+                }],
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            })),
+            cons: Box::new(Expr::Call(CallExpr {
+                span: DUMMY_SP,
+                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(expr.clone()),
+                    prop: MemberProp::Ident(IdentName::new("join".into(), DUMMY_SP)),
+                }))),
+                args: vec![ExprOrSpread {
+                    spread: None,
+                    expr: Box::new(Expr::Lit(Lit::Str(Str {
+                        span: DUMMY_SP,
+                        value: ",".into(),
+                        raw: None,
+                    }))),
+                }],
+                type_args: None,
+                ctxt: SyntaxContext::empty(),
+            })),
+            alt: Box::new(expr),
         })
     }
 }

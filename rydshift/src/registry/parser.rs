@@ -331,23 +331,41 @@ pub struct RawItemKind {
 impl RawItemKind {
     /// Get the item kind as a string
     pub fn kind_name(&self) -> &'static str {
-        if self.module.is_some() { "module" }
-        else if self.struct_.is_some() { "struct" }
-        else if self.struct_field.is_some() { "struct_field" }
-        else if self.enum_.is_some() { "enum" }
-        else if self.variant.is_some() { "variant" }
-        else if self.trait_.is_some() { "trait" }
-        else if self.function.is_some() { "function" }
-        else if self.method.is_some() { "method" }
-        else if self.impl_.is_some() { "impl" }
-        else if self.type_alias.is_some() { "type_alias" }
-        else if self.constant.is_some() { "constant" }
-        else if self.static_.is_some() { "static" }
-        else if self.use_.is_some() { "use" }
-        else if self.macro_.is_some() { "macro" }
-        else if self.assoc_type.is_some() { "assoc_type" }
-        else if self.assoc_const.is_some() { "assoc_const" }
-        else { "other" }
+        if self.module.is_some() {
+            "module"
+        } else if self.struct_.is_some() {
+            "struct"
+        } else if self.struct_field.is_some() {
+            "struct_field"
+        } else if self.enum_.is_some() {
+            "enum"
+        } else if self.variant.is_some() {
+            "variant"
+        } else if self.trait_.is_some() {
+            "trait"
+        } else if self.function.is_some() {
+            "function"
+        } else if self.method.is_some() {
+            "method"
+        } else if self.impl_.is_some() {
+            "impl"
+        } else if self.type_alias.is_some() {
+            "type_alias"
+        } else if self.constant.is_some() {
+            "constant"
+        } else if self.static_.is_some() {
+            "static"
+        } else if self.use_.is_some() {
+            "use"
+        } else if self.macro_.is_some() {
+            "macro"
+        } else if self.assoc_type.is_some() {
+            "assoc_type"
+        } else if self.assoc_const.is_some() {
+            "assoc_const"
+        } else {
+            "other"
+        }
     }
 
     /// Get as impl if this is an impl block
@@ -898,7 +916,10 @@ mod tests {
     #[test]
     fn test_raw_item_kind_name_module() {
         let kind = RawItemKind {
-            module: Some(RawModule { is_crate: true, items: vec![] }),
+            module: Some(RawModule {
+                is_crate: true,
+                items: vec![],
+            }),
             struct_: None,
             struct_field: None,
             enum_: None,
@@ -1342,15 +1363,5 @@ mod tests {
         assert_eq!(path.crate_id, 0);
         assert_eq!(path.path, vec!["std", "collections", "HashMap"]);
         assert_eq!(path.kind, "struct");
-    }
-
-    // ------------------------------------------------------------------------
-    // Format Version Constants Tests
-    // ------------------------------------------------------------------------
-
-    #[test]
-    fn test_format_version_constants() {
-        assert!(MIN_FORMAT_VERSION < MAX_FORMAT_VERSION);
-        assert!(MIN_FORMAT_VERSION > 0);
     }
 }

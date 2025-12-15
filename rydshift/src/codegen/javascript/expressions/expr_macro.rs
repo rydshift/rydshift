@@ -4,9 +4,9 @@ use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLitera
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
-    ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
-    ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr, ReturnStmt,
-    Stmt, Str,
+    ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, CondExpr,
+    Expr, ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr,
+    ReturnStmt, Stmt, Str,
 };
 
 impl<'a> JsCodegen<'a> {
@@ -447,24 +447,48 @@ impl<'a> JsCodegen<'a> {
         };
 
         match spec {
-            // Debug format {:?} or {:#?} -> JSON.stringify(expr)
-            "?" | "#?" => Expr::Call(CallExpr {
+            // Debug format {:?} or {:#?} -> Array.isArray(expr) ? expr.join(",") : expr
+            // This matches Rust's debug format for arrays (comma-separated without brackets)
+            // and falls back to default JS coercion for other types
+            "?" | "#?" => Expr::Cond(CondExpr {
                 span: DUMMY_SP,
-                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                test: Box::new(Expr::Call(CallExpr {
                     span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(Ident::new(
-                        "JSON".into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    ))),
-                    prop: MemberProp::Ident(IdentName::new("stringify".into(), DUMMY_SP)),
-                }))),
-                args: vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(expr),
-                }],
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
+                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(Expr::Ident(Ident::new(
+                            "Array".into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ))),
+                        prop: MemberProp::Ident(IdentName::new("isArray".into(), DUMMY_SP)),
+                    }))),
+                    args: vec![ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(expr.clone()),
+                    }],
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
+                })),
+                cons: Box::new(Expr::Call(CallExpr {
+                    span: DUMMY_SP,
+                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
+                        span: DUMMY_SP,
+                        obj: Box::new(expr.clone()),
+                        prop: MemberProp::Ident(IdentName::new("join".into(), DUMMY_SP)),
+                    }))),
+                    args: vec![ExprOrSpread {
+                        spread: None,
+                        expr: Box::new(Expr::Lit(Lit::Str(Str {
+                            span: DUMMY_SP,
+                            value: ",".into(),
+                            raw: None,
+                        }))),
+                    }],
+                    type_args: None,
+                    ctxt: SyntaxContext::empty(),
+                })),
+                alt: Box::new(expr),
             }),
 
             // Precision format {:.N} -> expr.toFixed(N)

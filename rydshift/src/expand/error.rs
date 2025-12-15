@@ -25,9 +25,6 @@ pub enum ExpansionError {
 
     /// Invalid UTF-8 in cargo expand output
     InvalidUtf8(FromUtf8Error),
-
-    /// Expansion timed out
-    Timeout,
 }
 
 impl fmt::Display for ExpansionError {
@@ -67,13 +64,6 @@ impl fmt::Display for ExpansionError {
             }
             ExpansionError::InvalidUtf8(e) => {
                 write!(f, "Error: Invalid UTF-8 in cargo expand output: {}", e)
-            }
-            ExpansionError::Timeout => {
-                write!(
-                    f,
-                    "Error: cargo expand timed out.\n\
-                     The macro expansion process took too long and was terminated."
-                )
             }
         }
     }

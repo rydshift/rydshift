@@ -2,10 +2,10 @@ use crate::codegen::typescript::shim_tracker::{ShimTracker, ShimType};
 use crate::registry::{GenericParam, GenericParamDef, ResolvedType};
 use std::collections::HashSet;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{TsTupleElement, TsTupleType};
 use swc_core::ecma::ast::{
     TsKeywordType, TsKeywordTypeKind, TsType, TsTypeRef, TsUnionOrIntersectionType, TsUnionType,
 };
+use swc_core::ecma::ast::{TsTupleElement, TsTupleType};
 
 pub struct TypeCompiler<'a> {
     /// Generic names that should be replaced with `number | bigint | string`
@@ -164,7 +164,9 @@ impl<'a> TypeCompiler<'a> {
             }),
             ResolvedType::Function(func) => self.compile_function_type(func),
             ResolvedType::Unknown => {
-                panic!("Codegen encountered ResolvedType::Unknown - this indicates a type resolution failure in semantic analysis")
+                panic!(
+                    "Codegen encountered ResolvedType::Unknown - this indicates a type resolution failure in semantic analysis"
+                )
             }
             ResolvedType::QualifiedAssociatedType {
                 generic_name,
@@ -184,11 +186,13 @@ impl<'a> TypeCompiler<'a> {
             readonly: false,
             obj_type: Box::new(TsType::TsTypeRef(TsTypeRef {
                 span: DUMMY_SP,
-                type_name: swc_core::ecma::ast::TsEntityName::Ident(swc_core::ecma::ast::Ident::new(
-                    generic_name.into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                )),
+                type_name: swc_core::ecma::ast::TsEntityName::Ident(
+                    swc_core::ecma::ast::Ident::new(
+                        generic_name.into(),
+                        DUMMY_SP,
+                        SyntaxContext::empty(),
+                    ),
+                ),
                 type_params: None,
             })),
             index_type: Box::new(TsType::TsLitType(swc_core::ecma::ast::TsLitType {
@@ -501,8 +505,11 @@ impl<'a> TypeCompiler<'a> {
             }),
             // SystemTime -> Date
             "SystemTime" => {
-                let type_name =
-                    swc_core::ecma::ast::Ident::new("Date".into(), DUMMY_SP, SyntaxContext::empty());
+                let type_name = swc_core::ecma::ast::Ident::new(
+                    "Date".into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                );
                 TsType::TsTypeRef(TsTypeRef {
                     span: DUMMY_SP,
                     type_name: swc_core::ecma::ast::TsEntityName::Ident(type_name),
@@ -559,11 +566,9 @@ impl<'a> TypeCompiler<'a> {
         let ok_prop = TsPropertySignature {
             span: DUMMY_SP,
             readonly: true,
-            key: Box::new(swc_core::ecma::ast::Expr::Ident(swc_core::ecma::ast::Ident::new(
-                "ok".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ))),
+            key: Box::new(swc_core::ecma::ast::Expr::Ident(
+                swc_core::ecma::ast::Ident::new("ok".into(), DUMMY_SP, SyntaxContext::empty()),
+            )),
             computed: false,
             optional: false,
             type_ann: Some(Box::new(swc_core::ecma::ast::TsTypeAnn {
@@ -581,11 +586,13 @@ impl<'a> TypeCompiler<'a> {
         let value_prop = TsPropertySignature {
             span: DUMMY_SP,
             readonly: false,
-            key: Box::new(swc_core::ecma::ast::Expr::Ident(swc_core::ecma::ast::Ident::new(
-                field_name.into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ))),
+            key: Box::new(swc_core::ecma::ast::Expr::Ident(
+                swc_core::ecma::ast::Ident::new(
+                    field_name.into(),
+                    DUMMY_SP,
+                    SyntaxContext::empty(),
+                ),
+            )),
             computed: false,
             optional: false,
             type_ann: Some(Box::new(swc_core::ecma::ast::TsTypeAnn {
@@ -606,7 +613,8 @@ impl<'a> TypeCompiler<'a> {
     /// Helper to create a TypeScript type reference with parameters
     #[allow(clippy::vec_box)] // Required by SWC's TsTypeParamInstantiation type
     fn make_ts_type_ref(&self, name: &str, params: Vec<Box<TsType>>) -> TsType {
-        let type_name = swc_core::ecma::ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
+        let type_name =
+            swc_core::ecma::ast::Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
 
         let type_params = if params.is_empty() {
             None
@@ -749,11 +757,13 @@ impl<'a> TypeCompiler<'a> {
             if user_traits.len() == 1 {
                 return Some(Box::new(TsType::TsTypeRef(TsTypeRef {
                     span: DUMMY_SP,
-                    type_name: swc_core::ecma::ast::TsEntityName::Ident(swc_core::ecma::ast::Ident::new(
-                        user_traits[0].into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    )),
+                    type_name: swc_core::ecma::ast::TsEntityName::Ident(
+                        swc_core::ecma::ast::Ident::new(
+                            user_traits[0].into(),
+                            DUMMY_SP,
+                            SyntaxContext::empty(),
+                        ),
+                    ),
                     type_params: None,
                 })));
             } else {
@@ -763,11 +773,13 @@ impl<'a> TypeCompiler<'a> {
                     .map(|name| {
                         Box::new(TsType::TsTypeRef(TsTypeRef {
                             span: DUMMY_SP,
-                            type_name: swc_core::ecma::ast::TsEntityName::Ident(swc_core::ecma::ast::Ident::new(
-                                (*name).into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            )),
+                            type_name: swc_core::ecma::ast::TsEntityName::Ident(
+                                swc_core::ecma::ast::Ident::new(
+                                    (*name).into(),
+                                    DUMMY_SP,
+                                    SyntaxContext::empty(),
+                                ),
+                            ),
                             type_params: None,
                         }))
                     })
@@ -797,8 +809,7 @@ impl<'a> TypeCompiler<'a> {
 mod tests {
     use super::*;
     use crate::registry::{
-        FunctionType, GenericParam, GenericType, NamedType, PrimitiveType, ReferenceType,
-        SymbolId,
+        FunctionType, GenericParam, GenericType, NamedType, PrimitiveType, ReferenceType, SymbolId,
     };
 
     // Helper to create a NamedType
@@ -829,11 +840,12 @@ mod tests {
 
     // Helper to check if a TsType is a type reference with a specific name
     fn is_type_ref(ts_type: &TsType, expected_name: &str) -> bool {
-        if let TsType::TsTypeRef(type_ref) = ts_type {
-            if let swc_core::ecma::ast::TsEntityName::Ident(ident) = &type_ref.type_name {
-                return ident.sym.as_ref() == expected_name;
-            }
+        if let TsType::TsTypeRef(type_ref) = ts_type
+            && let swc_core::ecma::ast::TsEntityName::Ident(ident) = &type_ref.type_name
+        {
+            return ident.sym.as_ref() == expected_name;
         }
+
         false
     }
 
@@ -860,7 +872,8 @@ mod tests {
 
     #[test]
     fn test_type_compiler_with_associated_types() {
-        let compiler = TypeCompiler::with_associated_types(&["Item".to_string(), "Output".to_string()]);
+        let compiler =
+            TypeCompiler::with_associated_types(&["Item".to_string(), "Output".to_string()]);
         assert!(compiler.associated_types.contains("Item"));
         assert!(compiler.associated_types.contains("Output"));
         assert!(!compiler.associated_types.contains("Other"));
@@ -935,7 +948,10 @@ mod tests {
     fn test_compile_primitive_bool() {
         let compiler = TypeCompiler::new();
         let result = compiler.compile(&ResolvedType::Primitive(PrimitiveType::Bool));
-        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsBooleanKeyword));
+        assert!(is_keyword_type(
+            &result,
+            TsKeywordTypeKind::TsBooleanKeyword
+        ));
     }
 
     #[test]
@@ -968,7 +984,10 @@ mod tests {
     fn test_compile_unit() {
         let compiler = TypeCompiler::new();
         let result = compiler.compile(&ResolvedType::Unit);
-        assert!(is_keyword_type(&result, TsKeywordTypeKind::TsUndefinedKeyword));
+        assert!(is_keyword_type(
+            &result,
+            TsKeywordTypeKind::TsUndefinedKeyword
+        ));
     }
 
     #[test]

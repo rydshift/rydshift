@@ -56,10 +56,14 @@ impl<'a> SemanticAnalyzer<'a> {
 
         // If this is an if-let, inject the destructuring statement at the start of then_block
         if let Some((scrutinee, pattern)) = if_let_binding {
+            // For Result types, we need to extract .value or .error from the scrutinee
+            // For Option types, the scrutinee is already the unwrapped value (T | null)
+            let (initializer, init_type) = self.get_if_let_initializer(&scrutinee, &pattern);
+
             let let_stmt = ResolvedStatement::Let {
                 pattern,
-                resolved_type: scrutinee.resolved_type.clone(),
-                initializer: Some(Box::new(scrutinee)),
+                resolved_type: init_type,
+                initializer: Some(Box::new(initializer)),
             };
             then_block.statements.insert(0, let_stmt);
         }
@@ -348,5 +352,94 @@ use crate::registry::{EnumVariant, SymbolInfo};
         }
         // If we can't find the enum, assume it's complex to be safe
         false
+    }
+
+    /// Get the appropriate initializer expression for an if-let binding.
+    /// For Result::Ok(x), returns scrutinee.value
+    /// For Result::Err(e), returns scrutinee.error
+    /// For Option::Some(x), returns scrutinee (Option is represented as T | null)
+    /// For other patterns, returns scrutinee unchanged
+    fn get_if_let_initializer(
+        &self,
+        scrutinee: &ResolvedExpression,
+        pattern: &ResolvedPattern,
+    ) -> (ResolvedExpression, ResolvedType) {
+        match pattern {
+            // Result::Ok(x) -> scrutinee.value
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } if enum_name == "Result" && variant_name == "Ok" => {
+                // Try to get inner type from scrutinee's Result<T, E> type
+                let inner_type = self.extract_result_ok_type(&scrutinee.resolved_type);
+
+                let field_access = ResolvedExpression {
+                    kind: ResolvedExpressionKind::FieldAccess {
+                        base: Box::new(scrutinee.clone()),
+                        field: "value".to_string(),
+                    },
+                    resolved_type: inner_type.clone(),
+                };
+                (field_access, inner_type)
+            }
+
+            // Result::Err(e) -> scrutinee.error
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } if enum_name == "Result" && variant_name == "Err" => {
+                // Try to get inner type from scrutinee's Result<T, E> type
+                let inner_type = self.extract_result_err_type(&scrutinee.resolved_type);
+
+                let field_access = ResolvedExpression {
+                    kind: ResolvedExpressionKind::FieldAccess {
+                        base: Box::new(scrutinee.clone()),
+                        field: "error".to_string(),
+                    },
+                    resolved_type: inner_type.clone(),
+                };
+                (field_access, inner_type)
+            }
+
+            // Option::Some(x) -> scrutinee (Option is T | null, so scrutinee is already the value)
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                ..
+            } if enum_name == "Option" && variant_name == "Some" => {
+                (scrutinee.clone(), scrutinee.resolved_type.clone())
+            }
+
+            // For all other patterns, return scrutinee unchanged
+            _ => (scrutinee.clone(), scrutinee.resolved_type.clone()),
+        }
+    }
+
+    /// Extract the Ok type (T) from Result<T, E>
+    fn extract_result_ok_type(&self, ty: &ResolvedType) -> ResolvedType {
+        use crate::registry::{GenericParam, GenericType};
+        if let ResolvedType::Generic(GenericType { base, params }) = ty
+            && base.name == "Result"
+            && !params.is_empty()
+            && let GenericParam::Type(inner) = &params[0]
+        {
+            return inner.clone();
+        }
+        ResolvedType::Unknown
+    }
+
+    /// Extract the Err type (E) from Result<T, E>
+    fn extract_result_err_type(&self, ty: &ResolvedType) -> ResolvedType {
+        use crate::registry::{GenericParam, GenericType};
+        if let ResolvedType::Generic(GenericType { base, params }) = ty
+            && base.name == "Result"
+            && params.len() >= 2
+            && let GenericParam::Type(inner) = &params[1]
+        {
+            return inner.clone();
+        }
+        ResolvedType::Unknown
     }
 }
