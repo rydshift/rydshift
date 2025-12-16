@@ -419,6 +419,65 @@ export function optionMatch<T, U>(opt: Option<T>, { onSome, onNone }: { onSome: 
 }
 
 /**
+ * Creates an Option from a nullable value.
+ * Returns `Some` if the value is not `null` or `undefined`, otherwise returns `None`.
+ * @template T The type of the value
+ * @param value The potentially nullable value
+ * @returns Some with the value if present, None otherwise
+ *
+ * @example
+ * ```ts
+ * fromNullable(42);        // some(42)
+ * fromNullable(null);      // none()
+ * fromNullable(undefined); // none()
+ * ```
+ */
+export function fromNullable<T>(value: T | null | undefined): Option<NonNullable<T>> {
+	return value != null ? some(value as NonNullable<T>) : none();
+}
+
+/**
+ * Executes a function and wraps the result in an Option.
+ * Returns `Some` with the result if the function succeeds, `None` if it throws.
+ * @template T The return type of the function
+ * @param fn The function to execute
+ * @returns Some with the result on success, None on error
+ *
+ * @example
+ * ```ts
+ * optionFromThrowable(() => JSON.parse('{"a":1}')); // some({a: 1})
+ * optionFromThrowable(() => JSON.parse('invalid')); // none()
+ * ```
+ */
+export function optionFromThrowable<T>(fn: () => T): Option<T> {
+	try {
+		return some(fn());
+	} catch {
+		return none();
+	}
+}
+
+/**
+ * Executes an async function and wraps the result in an Option.
+ * Returns `Some` with the result if the promise resolves, `None` if it rejects.
+ * @template T The resolved type of the promise
+ * @param fn The async function to execute
+ * @returns Promise resolving to Some with the result on success, None on error
+ *
+ * @example
+ * ```ts
+ * await optionFromThrowableAsync(() => fetch('/api').then(r => r.json())); // some(data) or none()
+ * ```
+ */
+export async function optionFromThrowableAsync<T>(fn: () => Promise<T>): Promise<Option<T>> {
+	try {
+		return some(await fn());
+	} catch {
+		return none();
+	}
+}
+
+/**
  * Grouped export of all Option functions for convenient access.
  *
  * @example
@@ -458,6 +517,9 @@ export const Option = {
 	flatten: optionFlatten,
 	transpose: optionTranspose,
 	match: optionMatch,
+	fromNullable,
+	fromThrowable: optionFromThrowable,
+	fromThrowableAsync: optionFromThrowableAsync,
 };
 
 /**
@@ -854,6 +916,71 @@ export function resultMatch<T, E, U>(res: Result<T, E>, { onOk, onErr }: { onOk:
 }
 
 /**
+ * Executes a function and wraps the result in a Result.
+ * Returns `Ok` with the result if the function succeeds, `Err` with the caught error if it throws.
+ * @template T The return type of the function
+ * @template E The error type (defaults to Error)
+ * @param fn The function to execute
+ * @returns Ok with the result on success, Err with the error on failure
+ *
+ * @example
+ * ```ts
+ * resultFromThrowable(() => JSON.parse('{"a":1}')); // ok({a: 1})
+ * resultFromThrowable(() => JSON.parse('invalid')); // err(SyntaxError: ...)
+ * ```
+ */
+export function resultFromThrowable<T, E = Error>(fn: () => T): Result<T, E> {
+	try {
+		return ok(fn());
+	} catch (e) {
+		return error(e as E);
+	}
+}
+
+/**
+ * Executes an async function and wraps the result in a Result.
+ * Returns `Ok` with the result if the promise resolves, `Err` with the error if it rejects.
+ * @template T The resolved type of the promise
+ * @template E The error type (defaults to Error)
+ * @param fn The async function to execute
+ * @returns Promise resolving to Ok with the result on success, Err with the error on failure
+ *
+ * @example
+ * ```ts
+ * await resultFromThrowableAsync(() => fetch('/api').then(r => r.json())); // ok(data) or err(error)
+ * ```
+ */
+export async function resultFromThrowableAsync<T, E = Error>(fn: () => Promise<T>): Promise<Result<T, E>> {
+	try {
+		return ok(await fn());
+	} catch (e) {
+		return error(e as E);
+	}
+}
+
+/**
+ * Converts a Promise into a Result.
+ * Returns `Ok` with the resolved value, or `Err` with the rejection reason.
+ * @template T The resolved type of the promise
+ * @template E The error type (defaults to Error)
+ * @param promise The promise to convert
+ * @returns Promise resolving to Ok with the value on resolve, Err with the error on reject
+ *
+ * @example
+ * ```ts
+ * await fromPromise(fetch('/api').then(r => r.json())); // ok(data) or err(error)
+ * await fromPromise(Promise.reject(new Error('fail'))); // err(Error: fail)
+ * ```
+ */
+export async function fromPromise<T, E = Error>(promise: Promise<T>): Promise<Result<T, E>> {
+	try {
+		return ok(await promise);
+	} catch (e) {
+		return error(e as E);
+	}
+}
+
+/**
  * Grouped export of all Result functions for convenient access.
  *
  * @example
@@ -893,6 +1020,9 @@ export const Result = {
 	flatten: resultFlatten,
 	transpose: resultTranspose,
 	match: resultMatch,
+	fromThrowable: resultFromThrowable,
+	fromThrowableAsync: resultFromThrowableAsync,
+	fromPromise,
 };
 
 /**
