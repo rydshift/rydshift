@@ -1,5 +1,7 @@
 //! Expression code generation - translates ResolvedExpression to SWC AST
 
+use crate::codegen::Codegen;
+
 mod expr_assign;
 mod expr_binary;
 mod expr_block;
@@ -34,211 +36,8 @@ pub(super) use super::TsCodegen;
 use super::shim_tracker::ShimType;
 
 impl<'a> TsCodegen<'a> {
-    /// Compile a resolved expression into an SWC expression
-    pub(crate) fn compile_expr(&self, expr: &ResolvedExpression) -> Expr {
-        match &expr.kind {
-            ResolvedExpressionKind::Literal(lit) => {
-                self.compile_literal(lit, Some(&expr.resolved_type))
-            }
-            ResolvedExpressionKind::Variable(id) => {
-                if let Some(info) = self.module.symbol_table.get(*id) {
-                    match info {
-                        SymbolInfo::Variable { name, .. } => {
-                            // Preserve SCREAMING_SNAKE_CASE for constants
-                            let ts_name = if name
-                                .chars()
-                                .all(|c| c.is_uppercase() || c == '_' || c.is_numeric())
-                            {
-                                name.clone()
-                            } else {
-                                name.to_case(Case::Camel)
-                            };
-                            Expr::Ident(Ident::new(
-                                ts_name.into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))
-                        }
-                        SymbolInfo::Function { name, .. } => Expr::Ident(Ident::new(
-                            name.to_case(Case::Camel).into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        )),
-                        _ => self.undefined_expr(),
-                    }
-                } else {
-                    self.undefined_expr()
-                }
-            }
-            ResolvedExpressionKind::BinaryOp { op, left, right } => {
-                self.compile_binary_op(op, left, right)
-            }
-            ResolvedExpressionKind::UnaryOp { op, operand } => self.compile_unary_op(op, operand),
-            ResolvedExpressionKind::FunctionCall {
-                function_id,
-                args,
-                type_args: _,
-            } => self.compile_function_call(*function_id, args),
-            ResolvedExpressionKind::MethodCall {
-                receiver,
-                method_name,
-                args,
-                type_args: _,
-            } => self.compile_method_call(receiver, method_name, args),
-            ResolvedExpressionKind::FieldAccess { base, field } => {
-                self.compile_field_access(base, field)
-            }
-            ResolvedExpressionKind::IndexAccess { base, index } => {
-                self.compile_index_access(base, index)
-            }
-            ResolvedExpressionKind::If {
-                condition,
-                then_block,
-                else_block,
-            } => self.compile_if_expr(condition, then_block, else_block.as_ref()),
-            ResolvedExpressionKind::Match { expression, arms } => {
-                self.compile_match_expr(expression, arms)
-            }
-            ResolvedExpressionKind::Block(block) => self.compile_block_expr(block),
-            ResolvedExpressionKind::StructLiteral {
-                struct_id,
-                fields,
-                base: _,
-            } => self.compile_struct_literal(*struct_id, fields, &expr.resolved_type),
-            ResolvedExpressionKind::TupleLiteral(elements) => self.compile_tuple_literal(elements),
-            ResolvedExpressionKind::ArrayLiteral(elements) => {
-                self.compile_array_literal(elements, &expr.resolved_type)
-            }
-            ResolvedExpressionKind::Closure {
-                params,
-                body,
-                return_type: _,
-            } => {
-                // For closures, we create an arrow function with parameters
-                self.compile_closure(params, body)
-            }
-            ResolvedExpressionKind::Reference { expression, .. } => {
-                // References are transparent in TypeScript
-                self.compile_expr(expression)
-            }
-            ResolvedExpressionKind::Dereference { inner, semantics } => {
-                use crate::registry::DereferenceSemantics;
-                match semantics {
-                    DereferenceSemantics::Move => {
-                        // Move: just access the value (JS doesn't track ownership)
-                        self.compile_expr(inner)
-                    }
-                    DereferenceSemantics::Copy => {
-                        // Copy: create a shallow copy via object spread
-                        let inner_expr = self.compile_expr(inner);
-                        // Wrap in { ...expr } for object spread
-                        Expr::Object(ObjectLit {
-                            span: DUMMY_SP,
-                            props: vec![PropOrSpread::Spread(swc_core::ecma::ast::SpreadElement {
-                                dot3_token: DUMMY_SP,
-                                expr: Box::new(inner_expr),
-                            })],
-                        })
-                    }
-                }
-            }
-            ResolvedExpressionKind::Cast {
-                expression,
-                target_type: _,
-            } => {
-                // Type casts - for now just pass through
-                self.compile_expr(expression)
-            }
-            ResolvedExpressionKind::Return(expr) => {
-                if let Some(ret_expr) = expr {
-                    // Create an IIFE that returns
-
-                    self.compile_expr(ret_expr) // For expression position, we just return the value
-                } else {
-                    self.undefined_expr()
-                }
-            }
-            ResolvedExpressionKind::Break(_) | ResolvedExpressionKind::Continue => {
-                // These are control flow and will be handled at statement level
-                self.undefined_expr()
-            }
-            ResolvedExpressionKind::Loop { block, label: _ } => self.compile_loop_expr(block),
-            ResolvedExpressionKind::While {
-                condition,
-                block,
-                label: _,
-            } => self.compile_while_expr(condition, block),
-            ResolvedExpressionKind::For {
-                pattern,
-                iterator,
-                block,
-                label: _,
-            } => self.compile_for_expr(pattern, iterator, block),
-            ResolvedExpressionKind::Assign { target, op, value } => {
-                self.compile_assign(target, op, value)
-            }
-            ResolvedExpressionKind::MacroCall {
-                name,
-                format_string,
-                args,
-            } => self.compile_macro_call(name, format_string.as_deref(), args),
-            ResolvedExpressionKind::TupleStructLiteral {
-                struct_id,
-                struct_name,
-                fields,
-            } => self.compile_tuple_struct_literal(
-                *struct_id,
-                struct_name,
-                fields,
-                &expr.resolved_type,
-            ),
-            ResolvedExpressionKind::EnumVariantLiteral {
-                enum_id,
-                enum_name: _,
-                variant_name,
-                variant_kind,
-            } => self.compile_enum_variant_literal(*enum_id, variant_name, variant_kind),
-            ResolvedExpressionKind::StdTypeConstructor {
-                type_name,
-                method_name,
-                args,
-            } => {
-                self.compile_std_type_constructor(type_name, method_name, args, &expr.resolved_type)
-            }
-            ResolvedExpressionKind::PreludeEnumVariant {
-                enum_name,
-                variant_name,
-                args,
-            } => self.compile_prelude_enum_variant(enum_name, variant_name, args),
-            ResolvedExpressionKind::Try(expr) => self.compile_try_expr(expr),
-            ResolvedExpressionKind::JsGlobalConstant(constant) => {
-                self.compile_js_global_constant(*constant)
-            }
-            ResolvedExpressionKind::Range {
-                start,
-                end,
-                inclusive,
-            } => self.compile_range_expr(
-                start.as_deref(),
-                end.as_deref(),
-                *inclusive,
-                &expr.resolved_type,
-            ),
-            ResolvedExpressionKind::Await(inner) => self.compile_await_expr(inner),
-            ResolvedExpressionKind::StdFunctionCall { path, args } => {
-                self.compile_std_function_call(path, args)
-            }
-            ResolvedExpressionKind::StdConstant { path } => self.compile_std_constant(path),
-            ResolvedExpressionKind::WebApiCall {
-                global_name,
-                method_name,
-                args,
-            } => self.compile_web_api_call(global_name, method_name, args),
-        }
-    }
-
     /// Compile a standalone function call from stdlib/external crate (e.g., std::mem::drop)
-    fn compile_std_function_call(
+    pub(crate) fn compile_std_function_call(
         &self,
         path: &str,
         args: &[ResolvedExpression],
@@ -316,7 +115,7 @@ impl<'a> TsCodegen<'a> {
     /// Compile a Web API call from the mirror library.
     /// Converts Rust snake_case module calls to JavaScript global method calls.
     /// e.g., `document::get_element_by_id("x")` -> `document.getElementById("x")`
-    fn compile_web_api_call(
+    pub(crate) fn compile_web_api_call(
         &self,
         global_name: &str,
         method_name: &str,
@@ -352,7 +151,7 @@ impl<'a> TsCodegen<'a> {
     }
 
     /// Compile a stdlib constant (e.g., std::f64::consts::PI)
-    fn compile_std_constant(&self, path: &str) -> Expr {
+    pub(crate) fn compile_std_constant(&self, path: &str) -> Expr {
         match path {
             // Math constants
             "std::f64::consts::PI" | "core::f64::consts::PI" | "f64::consts::PI" => {
@@ -446,7 +245,7 @@ impl<'a> TsCodegen<'a> {
         }))
     }
 
-    fn compile_js_global_constant(&self, constant: JsGlobalConstant) -> Expr {
+    pub(crate) fn compile_js_global_constant(&self, constant: JsGlobalConstant) -> Expr {
         match constant {
             JsGlobalConstant::MathPi => self.math_property("PI"),
             JsGlobalConstant::MathE => self.math_property("E"),
@@ -568,7 +367,7 @@ impl<'a> TsCodegen<'a> {
         })
     }
 
-    fn compile_field_access(&self, base: &ResolvedExpression, field_name: &str) -> Expr {
+    pub(crate) fn compile_field_access(&self, base: &ResolvedExpression, field_name: &str) -> Expr {
         let base_expr = self.compile_expr(base);
 
         // Check if field_name is a numeric index (tuple access like .0, .1)
@@ -599,7 +398,7 @@ impl<'a> TsCodegen<'a> {
         }
     }
 
-    fn compile_index_access(
+    pub(crate) fn compile_index_access(
         &self,
         base: &ResolvedExpression,
         index: &ResolvedExpression,
@@ -771,7 +570,7 @@ impl<'a> TsCodegen<'a> {
     }
 
     /// Compile tuple struct literal: Cents(100) -> { 0: 100 } as Cents
-    fn compile_tuple_struct_literal(
+    pub(crate) fn compile_tuple_struct_literal(
         &self,
         struct_id: SymbolId,
         _struct_name: &str,
@@ -886,7 +685,7 @@ impl<'a> TsCodegen<'a> {
 
     /// Compile enum variant literal: Message::Move { x, y } -> { tag: "Move", x, y }
     /// For simple enums (all unit variants): TrafficLight::Red -> "Red"
-    fn compile_enum_variant_literal(
+    pub(crate) fn compile_enum_variant_literal(
         &self,
         enum_id: SymbolId,
         variant_name: &str,

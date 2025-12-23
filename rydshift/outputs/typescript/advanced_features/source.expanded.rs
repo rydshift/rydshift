@@ -1,0 +1,263 @@
+pub mod advanced_features {
+    #![allow(warnings)]
+    //! Advanced Rust Features Test Module
+    //!
+    //! This module tests various advanced Rust features including:
+    //! - Module declarations (mod)
+    //! - Static variables
+    //! - Unsafe blocks and functions
+    //! - Enum struct variant patterns
+    //! - BigInt literals (i64, u64, i128, u128)
+    //! - Inherent methods on structs and enums
+    //! - Trait definitions with methods
+    pub fn test_bigint_literals() -> i64 {
+        let big_i64: i64 = 9007199254740993i64;
+        let big_u64: u64 = 18446744073709551615u64;
+        let big_i128: i128 = 170141183460469231731687303715884105727i128;
+        let big_u128: u128 = 340282366920938463463374607431768211455u128;
+        big_i64
+    }
+    pub fn test_bigint_arithmetic() -> i64 {
+        let a: i64 = 1000000000000i64;
+        let b: i64 = 2000000000000i64;
+        a + b
+    }
+    static STATIC_NUMBER: i32 = 42;
+    static STATIC_STRING: &str = "Hello, World!";
+    static mut MUTABLE_STATIC: i32 = 0;
+    pub fn get_static_number() -> i32 {
+        STATIC_NUMBER
+    }
+    pub fn get_static_string() -> &'static str {
+        STATIC_STRING
+    }
+    pub enum Message {
+        Quit,
+        Move { x: i32, y: i32 },
+        Write(String),
+        ChangeColor { r: u8, g: u8, b: u8 },
+    }
+    pub fn process_message(msg: Message) -> String {
+        match msg {
+            Message::Quit => "Quit message".to_string(),
+            Message::Move { x, y } => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(format_args!("Move to ({0}, {1})", x, y))
+                })
+            }
+            Message::Write(text) => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(format_args!("Write: {0}", text))
+                })
+            }
+            Message::ChangeColor { r, g, b } => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(
+                        format_args!("Color: rgb({0}, {1}, {2})", r, g, b),
+                    )
+                })
+            }
+        }
+    }
+    pub fn create_move_message(x: i32, y: i32) -> Message {
+        Message::Move { x, y }
+    }
+    pub fn create_color_message(r: u8, g: u8, b: u8) -> Message {
+        Message::ChangeColor { r, g, b }
+    }
+    pub struct Point {
+        pub x: f64,
+        pub y: f64,
+    }
+    impl Point {
+        pub fn new(x: f64, y: f64) -> Self {
+            Point { x, y }
+        }
+        pub fn origin() -> Self {
+            Point { x: 0.0, y: 0.0 }
+        }
+        pub fn distance_from_origin(&self) -> f64 {
+            (self.x * self.x + self.y * self.y).sqrt()
+        }
+        pub fn translate(&mut self, dx: f64, dy: f64) {
+            self.x += dx;
+            self.y += dy;
+        }
+    }
+    pub fn test_point_methods() -> f64 {
+        let p = Point::new(3.0, 4.0);
+        p.distance_from_origin()
+    }
+    pub enum TrafficLight {
+        Red,
+        Yellow,
+        Green,
+    }
+    impl TrafficLight {
+        pub fn duration(&self) -> i32 {
+            match self {
+                TrafficLight::Red => 60,
+                TrafficLight::Yellow => 5,
+                TrafficLight::Green => 45,
+            }
+        }
+        pub fn next(&self) -> TrafficLight {
+            match self {
+                TrafficLight::Red => TrafficLight::Green,
+                TrafficLight::Yellow => TrafficLight::Red,
+                TrafficLight::Green => TrafficLight::Yellow,
+            }
+        }
+        pub fn is_stop(&self) -> bool {
+            match self {
+                TrafficLight::Red | TrafficLight::Yellow => true,
+                TrafficLight::Green => false,
+            }
+        }
+    }
+    pub fn test_traffic_light() -> i32 {
+        let light = TrafficLight::Red;
+        light.duration()
+    }
+    pub trait Drawable {
+        fn draw(&self) -> String;
+        fn area(&self) -> f64;
+        fn name(&self) -> String {
+            "Unnamed".to_string()
+        }
+    }
+    pub struct Rectangle {
+        pub width: f64,
+        pub height: f64,
+    }
+    impl Drawable for Rectangle {
+        fn draw(&self) -> String {
+            ::alloc::__export::must_use({
+                ::alloc::fmt::format(
+                    format_args!("Drawing rectangle {0}x{1}", self.width, self.height),
+                )
+            })
+        }
+        fn area(&self) -> f64 {
+            self.width * self.height
+        }
+        fn name(&self) -> String {
+            "Rectangle".to_string()
+        }
+    }
+    pub struct Circle {
+        pub radius: f64,
+    }
+    impl Drawable for Circle {
+        fn draw(&self) -> String {
+            ::alloc::__export::must_use({
+                ::alloc::fmt::format(
+                    format_args!("Drawing circle with radius {0}", self.radius),
+                )
+            })
+        }
+        fn area(&self) -> f64 {
+            std::f64::consts::PI * self.radius * self.radius
+        }
+    }
+    pub fn test_drawable_rectangle() -> f64 {
+        let rect = Rectangle {
+            width: 10.0,
+            height: 5.0,
+        };
+        rect.area()
+    }
+    pub fn test_drawable_circle() -> f64 {
+        let circle = Circle { radius: 5.0 };
+        circle.area()
+    }
+    pub type Kilometers = f64;
+    pub type Miles = f64;
+    pub type Point2D = (f64, f64);
+    pub type ResultString = Result<String, String>;
+    pub fn convert_km_to_miles(km: Kilometers) -> Miles {
+        km * 0.621371
+    }
+    pub fn distance_point2d(p1: Point2D, p2: Point2D) -> f64 {
+        let dx = p2.0 - p1.0;
+        let dy = p2.1 - p1.1;
+        (dx * dx + dy * dy).sqrt()
+    }
+    pub mod math_utils {
+        pub fn add(a: i32, b: i32) -> i32 {
+            a + b
+        }
+        pub fn multiply(a: i32, b: i32) -> i32 {
+            a * b
+        }
+        pub fn is_even(n: i32) -> bool {
+            n % 2 == 0
+        }
+    }
+    pub fn test_module_functions() -> i32 {
+        math_utils::add(10, 20)
+    }
+    pub unsafe fn unsafe_function() -> i32 {
+        42
+    }
+    pub fn function_with_unsafe_block() -> i32 {
+        unsafe {
+            let ptr = &42 as *const i32;
+            *ptr
+        }
+    }
+    pub enum Event {
+        Click { x: i32, y: i32, button: String },
+        KeyPress { key: String, modifiers: Vec<String> },
+        Scroll { delta_x: f64, delta_y: f64 },
+        Custom { name: String, data: String },
+    }
+    pub fn describe_event(event: Event) -> String {
+        match event {
+            Event::Click { x, y, button } => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(
+                        format_args!("Click at ({0}, {1}) with {2} button", x, y, button),
+                    )
+                })
+            }
+            Event::KeyPress { key, modifiers } if modifiers.is_empty() => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(format_args!("Key press: {0}", key))
+                })
+            }
+            Event::KeyPress { key, modifiers } => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(
+                        format_args!(
+                            "Key press: {0} with modifiers: {1:?}",
+                            key,
+                            modifiers,
+                        ),
+                    )
+                })
+            }
+            Event::Scroll { delta_x, delta_y } => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(
+                        format_args!("Scroll by ({0}, {1})", delta_x, delta_y),
+                    )
+                })
+            }
+            Event::Custom { name, data } => {
+                ::alloc::__export::must_use({
+                    ::alloc::fmt::format(
+                        format_args!("Custom event \'{0}\': {1}", name, data),
+                    )
+                })
+            }
+        }
+    }
+    pub async fn async_fetch_data() -> String {
+        "fetched data".to_string()
+    }
+    pub async fn async_process() -> i32 {
+        let data = async_fetch_data().await;
+        data.len() as i32
+    }
+}

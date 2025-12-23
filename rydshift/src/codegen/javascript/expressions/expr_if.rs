@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::JsCodegen;
 use crate::semantic::ResolvedExpression;
 use swc_core::common::DUMMY_SP;

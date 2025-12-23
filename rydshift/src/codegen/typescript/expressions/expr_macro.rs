@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::TsCodegen;
 use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};

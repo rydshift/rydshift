@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::TsCodegen;
 use crate::codegen::shared::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedMatchArm, ResolvedPattern};

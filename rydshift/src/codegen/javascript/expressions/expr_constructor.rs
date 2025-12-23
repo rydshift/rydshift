@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::JsCodegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::registry::ResolvedType;

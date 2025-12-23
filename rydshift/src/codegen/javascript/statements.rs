@@ -1,4 +1,5 @@
 //! Statement code generation - translates ResolvedStatement to SWC Stmt
+use crate::codegen::Codegen;
 
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::registry::{ResolvedType, SymbolInfo};

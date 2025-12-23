@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::TsCodegen;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};

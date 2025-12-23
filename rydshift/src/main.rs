@@ -5,6 +5,7 @@ mod registry;
 mod report;
 mod semantic;
 
+use codegen::Codegen;
 use std::env;
 use std::fs;
 use std::io::Write;

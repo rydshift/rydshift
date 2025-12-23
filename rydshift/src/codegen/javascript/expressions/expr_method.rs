@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::JsCodegen;
 use crate::codegen::shared::{
     CustomMethod, ErrorTag, InternalVar, JsGlobal, JsMethod, JsProperty, MathMethod,

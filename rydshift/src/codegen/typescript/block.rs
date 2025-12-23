@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use crate::semantic::ResolvedBlock;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{

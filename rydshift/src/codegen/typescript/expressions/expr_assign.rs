@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::TsCodegen;
 use crate::semantic::{ResolvedAssignOp, ResolvedExpression, ResolvedExpressionKind};
 use swc_core::common::{DUMMY_SP, SyntaxContext};

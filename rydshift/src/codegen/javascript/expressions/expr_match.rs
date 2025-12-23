@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::JsCodegen;
 use crate::semantic::{ResolvedExpression, ResolvedMatchArm, ResolvedPattern};
 use std::collections::{HashMap, HashSet};

@@ -1,3 +1,4 @@
+use crate::codegen::Codegen;
 use super::JsCodegen;
 use crate::registry::{ResolvedType, SymbolInfo};
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind};
