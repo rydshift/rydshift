@@ -38,6 +38,11 @@ impl<'a> SemanticAnalyzer<'a> {
         // 4. Enter impl block scope
         self.enter_scope(crate::semantic::ScopeKind::Impl);
 
+        // Register "Self" as a symbol alias in the impl scope
+        if type_id.0 != usize::MAX {
+            let _ = self.define_in_scope("Self".to_string(), type_id);
+        }
+
         // 5. Analyze Items (Methods) and collect method IDs
         let mut resolved_items = Vec::new();
         let mut method_ids: Vec<(String, SymbolId)> = Vec::new();
