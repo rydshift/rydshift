@@ -5,6 +5,8 @@
 
 use super::RegistryError;
 use super::parser::*;
+#[allow(unused_imports)]
+use super::parser::{RawVariantKind, RawStructKind};
 use super::{
     EnumVariant, FunctionType, GenericParam, GenericParamDef, GenericType, ImplInfo, ModuleId,
     NamedType, PrimitiveType, ReferenceType, ResolvedType, StructKind, SymbolId, SymbolInfo,
@@ -17,19 +19,23 @@ pub type SymbolEntry = (String, String, SymbolInfo);
 /// A trait impl entry: (type_path, trait_path, ImplInfo)
 pub type ImplEntry = (String, String, ImplInfo);
 
-/// Convert rustdoc JSON directly to SymbolInfo and ImplInfo collections.
-///
-/// This function produces data ready for storage in the SurrealDB-backed symbol database.
+/// A blanket impl entry: (impl_trait, bound_trait)
+/// e.g. impl<T: Display> ToString for T → ("ToString", "Display")
+pub type BlanketImplEntry = (String, String);
+
+/// Convert rustdoc JSON directly to SymbolInfo, ImplInfo, and BlanketImpl collections.
 ///
 /// Returns:
 /// - Vec of (full_path, simple_name, SymbolInfo) for all symbols
 /// - Vec of (type_path, trait_path, ImplInfo) for all trait implementations
+/// - Vec of (impl_trait, bound_trait) for all blanket implementations
 pub fn from_rustdoc_to_symbols(
     json: &RustdocJson,
-) -> Result<(Vec<SymbolEntry>, Vec<ImplEntry>), RegistryError> {
+) -> Result<(Vec<SymbolEntry>, Vec<ImplEntry>, Vec<BlanketImplEntry>), RegistryError> {
     let module_id = ModuleId::default(); // Standard library module ID
     let mut symbols = Vec::new();
     let mut impls = Vec::new();
+    let mut blanket_impls = Vec::new();
 
     // First pass: convert all items to SymbolInfo
     for (id, raw_item) in &json.index {
@@ -65,10 +71,19 @@ pub fn from_rustdoc_to_symbols(
             {
                 impls.push((type_path, trait_path, impl_info));
             }
+
+            // Extract blanket impls: impl<T: Bound> Trait for T
+            if impl_raw.blanket_impl.is_some() {
+                if let Some(trait_ref) = &impl_raw.trait_ {
+                    for bound in extract_blanket_bounds(&impl_raw.generics) {
+                        blanket_impls.push((trait_ref.path.clone(), bound));
+                    }
+                }
+            }
         }
     }
 
-    Ok((symbols, impls))
+    Ok((symbols, impls, blanket_impls))
 }
 
 /// Extract method symbols from an impl block.
@@ -404,8 +419,8 @@ fn convert_struct_to_symbol_info(
     module_id: ModuleId,
 ) -> SymbolInfo {
     let (kind, fields) = match &s.kind {
-        RawStructKind::Unit => (StructKind::Unit, vec![]),
-        RawStructKind::Tuple { fields } => {
+        RawStructKind::Unit(_) => (StructKind::Unit, vec![]),
+        RawStructKind::Tuple { tuple: fields } => {
             let field_defs: Vec<(String, ResolvedType)> = fields
                 .iter()
                 .enumerate()
@@ -424,7 +439,8 @@ fn convert_struct_to_symbol_info(
                 .collect();
             (StructKind::Tuple, field_defs)
         }
-        RawStructKind::Plain { fields } => {
+        RawStructKind::Plain { plain } => {
+            let fields = &plain.fields;
             let field_defs: Vec<(String, ResolvedType)> = fields
                 .iter()
                 .filter_map(|field_id| {
@@ -467,9 +483,9 @@ fn convert_enum_to_symbol_info(
             json.index.get(variant_id).map(|item| {
                 let name = item.name.clone().unwrap_or_default();
                 let variant = if let Some(v) = item.inner.as_variant() {
-                    match v {
-                        RawVariant::Plain => EnumVariant::Unit,
-                        RawVariant::Tuple { fields } => {
+                    match &v.kind {
+                        RawVariantKind::Plain(_) => EnumVariant::Unit,
+                        RawVariantKind::Tuple { tuple: fields } => {
                             let types: Vec<ResolvedType> = fields
                                 .iter()
                                 .filter_map(|field_id| {
@@ -484,7 +500,7 @@ fn convert_enum_to_symbol_info(
                                 .collect();
                             EnumVariant::Tuple(types)
                         }
-                        RawVariant::Struct { fields } => {
+                        RawVariantKind::Struct { fields } => {
                             let field_defs: Vec<(String, ResolvedType)> = fields
                                 .iter()
                                 .filter_map(|field_id| {
@@ -771,4 +787,24 @@ fn build_generic_bindings_from_impl(
     }
 
     bindings
+}
+
+/// Extract bound trait paths from a blanket impl's generics.
+/// For `impl<T: Display + Debug> Trait for T`, returns ["Display_path", "Debug_path"].
+fn extract_blanket_bounds(generics: &RawGenerics) -> Vec<String> {
+    let mut bounds = Vec::new();
+    for param in &generics.params {
+        if let RawGenericParamKind::Type {
+            bounds: type_bounds,
+            ..
+        } = &param.kind
+        {
+            for bound in type_bounds {
+                if let RawGenericBound::TraitBound { trait_, .. } = bound {
+                    bounds.push(trait_.path.clone());
+                }
+            }
+        }
+    }
+    bounds
 }

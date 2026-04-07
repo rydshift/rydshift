@@ -29,11 +29,17 @@ fn block_on<F: std::future::Future>(f: F) -> F::Output {
     get_runtime().block_on(f)
 }
 use serde::{Deserialize, Serialize};
+use surrealdb_types::SurrealValue;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use surrealdb::Surreal;
 use surrealdb::engine::local::{Db, RocksDb};
+
+#[derive(Debug, SurrealValue)]
+struct CountResult {
+    count: usize,
+}
 
 /// Central SurrealDB client for rydshift
 pub struct RydshiftDb {
@@ -42,7 +48,7 @@ pub struct RydshiftDb {
 }
 
 /// Record types stored in module tables
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, SurrealValue)]
 #[serde(tag = "kind")]
 pub enum ModuleRecord {
     /// A symbol definition (struct, enum, function, trait, etc.)
@@ -56,6 +62,24 @@ pub enum ModuleRecord {
         type_path: String,
         trait_path: String,
         impl_info: ImplInfo,
+    },
+    /// A blanket impl: "any type implementing `bound_trait` gets `impl_trait`'s methods".
+    /// e.g. `impl<T: Display> ToString for T` → bound=Display, impl_trait=ToString
+    BlanketImpl {
+        /// The trait that gets implemented (e.g. "ToString", "core::fmt::ToString")
+        impl_trait: String,
+        /// The bound trait required (e.g. "Display", "core::fmt::Display")
+        bound_trait: String,
+    },
+    /// A re-export pointing to a symbol in another crate's table.
+    /// e.g. `std::option::Option` → record link to `core` table.
+    Reexport {
+        path: String,
+        simple_name: String,
+        /// The source table (e.g. "core")
+        source_table: String,
+        /// The symbol ID in the source table
+        source_id: String,
     },
     /// Table metadata for cache invalidation
     Meta {
@@ -133,26 +157,26 @@ impl RydshiftDb {
     // Generic module operations (works for any table: stdlib, local modules, etc.)
     // ========================================================================
 
-    /// Check if a module table needs rebuild based on hash
+    /// Check if a module table needs rebuild based on hash.
+    /// Returns Ok(true) if the table needs to be rebuilt (including when stale/corrupt data is found).
     pub fn module_needs_rebuild(&self, table: &str, new_hash: &str) -> Result<bool, RegistryError> {
         let table_owned = table.to_string();
-        let record: Option<serde_json::Value> = block_on(async {
-            self.db.select((&table_owned, "meta")).await.map_err(|e| {
-                RegistryError::Parse(format!(
-                    "Failed to read metadata for project '{}': {}",
-                    self.project_name, e
-                ))
-            })
-        })?;
+        let record: Option<ModuleRecord> = match block_on(async {
+            self.db.select((&table_owned, "meta")).await
+        }) {
+            Ok(r) => r,
+            Err(_) => {
+                // Stale or incompatible data (e.g. SurrealDB version upgrade) — force rebuild
+                let _ = self.clear_module(table);
+                return Ok(true);
+            }
+        };
 
         match record {
-            Some(value) => {
-                let record: ModuleRecord = serde_json::from_value(value)
-                    .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
-                match record {
-                    ModuleRecord::Meta { source_hash, .. } => Ok(source_hash != new_hash),
-                    _ => Ok(true),
-                }
+            Some(ModuleRecord::Meta { source_hash, .. }) => Ok(source_hash != new_hash),
+            Some(_) => {
+                let _ = self.clear_module(table);
+                Ok(true)
             }
             None => Ok(true),
         }
@@ -174,12 +198,8 @@ impl RydshiftDb {
     pub fn clear_module(&self, table: &str) -> Result<(), RegistryError> {
         let table_owned = table.to_string();
         block_on(async {
-            // We don't need to parse the results, just delete everything
-            let _: Vec<surrealdb::Value> = self
-                .db
-                .delete(&table_owned)
-                .await
-                .map_err(|e| RegistryError::Parse(format!("Failed to clear table: {}", e)))?;
+            // Delete all records; ignore errors (table may not exist yet)
+            let _: Result<Vec<surrealdb_types::Value>, _> = self.db.delete(&table_owned).await;
             Ok(())
         })
     }
@@ -199,19 +219,15 @@ impl RydshiftDb {
             symbol: symbol.clone(),
         };
 
-        // Serialize to JSON first to avoid SurrealDB's issues with tagged enums
-        let json_value = serde_json::to_value(&record)
-            .map_err(|e| RegistryError::Parse(format!("Serialization error: {}", e)))?;
-
         let table_owned = table.to_string();
         let record_id = format!("symbol:{}", id);
         let project = self.project_name().to_string();
 
         block_on(async {
-            let _: Option<serde_json::Value> = self
+            let _: Option<ModuleRecord> = self
                 .db
-                .create((&table_owned, &record_id))
-                .content(json_value)
+                .create((&table_owned, record_id.as_str()))
+                .content(record)
                 .await
                 .map_err(|e| {
                     RegistryError::Parse(format!(
@@ -237,12 +253,7 @@ impl RydshiftDb {
             impl_info: impl_info.clone(),
         };
 
-        // Serialize to JSON first to avoid SurrealDB's issues with tagged enums
-        let json_value = serde_json::to_value(&record)
-            .map_err(|e| RegistryError::Parse(format!("Serialization error: {}", e)))?;
-
         let table_owned = table.to_string();
-        // Escape colons in paths for record ID
         let record_id = format!(
             "impl:{}:{}",
             type_path.replace("::", "_"),
@@ -250,10 +261,10 @@ impl RydshiftDb {
         );
 
         block_on(async {
-            let _: Option<serde_json::Value> = self
+            let _: Option<ModuleRecord> = self
                 .db
-                .create((&table_owned, &record_id))
-                .content(json_value)
+                .create((&table_owned, record_id.as_str()))
+                .content(record)
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to store impl: {}", e)))?;
             Ok(())
@@ -273,24 +284,100 @@ impl RydshiftDb {
             item_count,
         };
 
-        // Serialize to JSON first to avoid SurrealDB's issues with tagged enums
-        let json_value = serde_json::to_value(&record)
-            .map_err(|e| RegistryError::Parse(format!("Serialization error: {}", e)))?;
-
         let table_owned = table.to_string();
 
         block_on(async {
-            let _: Option<serde_json::Value> = self
+            let _: Option<ModuleRecord> = self
                 .db
                 .create((&table_owned, "meta"))
-                .content(json_value)
+                .content(record)
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to store metadata: {}", e)))?;
             Ok(())
         })
     }
 
-    /// Get a symbol by its ID from a module table
+    /// Store a re-export record that links to a symbol in another crate's table.
+    pub fn store_reexport(
+        &self,
+        table: &str,
+        path: &str,
+        simple_name: &str,
+        source_table: &str,
+        source_id: &str,
+    ) -> Result<(), RegistryError> {
+        let record = ModuleRecord::Reexport {
+            path: path.to_string(),
+            simple_name: simple_name.to_string(),
+            source_table: source_table.to_string(),
+            source_id: source_id.to_string(),
+        };
+
+        let table_owned = table.to_string();
+        let record_id = format!("reexport:{}", generate_record_id(path));
+
+        block_on(async {
+            let _: Option<ModuleRecord> = self
+                .db
+                .create((&table_owned, record_id.as_str()))
+                .content(record)
+                .await
+                .map_err(|e| RegistryError::Parse(format!("Failed to store reexport: {}", e)))?;
+            Ok(())
+        })
+    }
+
+    /// Store a blanket impl record.
+    pub fn store_blanket_impl(
+        &self,
+        table: &str,
+        impl_trait: &str,
+        bound_trait: &str,
+    ) -> Result<(), RegistryError> {
+        let record = ModuleRecord::BlanketImpl {
+            impl_trait: impl_trait.to_string(),
+            bound_trait: bound_trait.to_string(),
+        };
+
+        let table_owned = table.to_string();
+        let record_id = format!("blanket:{}:{}", generate_record_id(impl_trait), generate_record_id(bound_trait));
+
+        block_on(async {
+            let _: Option<ModuleRecord> = self
+                .db
+                .create((&table_owned, record_id.as_str()))
+                .content(record)
+                .await
+                .map_err(|e| RegistryError::Parse(format!("Failed to store blanket impl: {}", e)))?;
+            Ok(())
+        })
+    }
+
+    /// Get all blanket impls from a table.
+    pub fn get_blanket_impls(&self, table: &str) -> Result<Vec<(String, String)>, RegistryError> {
+        let table_owned = table.to_string();
+
+        let records: Vec<ModuleRecord> = block_on(async {
+            self.db
+                .query("SELECT * FROM type::table($table) WHERE kind = 'BlanketImpl'")
+                .bind(("table", table_owned))
+                .await
+                .map_err(|e| RegistryError::Parse(format!("Query error: {}", e)))?
+                .take(0)
+                .map_err(|e| RegistryError::Parse(format!("Failed to get blanket impls: {}", e)))
+        })?;
+
+        let mut results = Vec::new();
+        for record in records {
+            if let ModuleRecord::BlanketImpl { impl_trait, bound_trait } = record {
+                results.push((impl_trait, bound_trait));
+            }
+        }
+        Ok(results)
+    }
+
+    /// Get a symbol by its ID from a module table.
+    /// Follows reexport links to resolve the actual symbol.
     #[allow(dead_code)] // Public API for external use
     pub fn get_symbol_by_id(
         &self,
@@ -300,27 +387,25 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let record_id = format!("symbol:{}", id);
 
-        let record: Option<serde_json::Value> = block_on(async {
+        let record: Option<ModuleRecord> = block_on(async {
             self.db
-                .select((&table_owned, &record_id))
+                .select((&table_owned, record_id.as_str()))
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to get symbol: {}", e)))
         })?;
 
         match record {
-            Some(value) => {
-                let record: ModuleRecord = serde_json::from_value(value)
-                    .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
-                match record {
-                    ModuleRecord::Symbol { symbol, .. } => Ok(Some(symbol)),
-                    _ => Ok(None),
-                }
+            Some(ModuleRecord::Symbol { symbol, .. }) => Ok(Some(symbol)),
+            Some(ModuleRecord::Reexport { source_table, source_id, .. }) => {
+                // Follow the link to the source table
+                self.get_symbol_by_id(&source_table, &source_id)
             }
-            None => Ok(None),
+            _ => Ok(None),
         }
     }
 
-    /// Get a symbol by path from a module table
+    /// Get a symbol by path from a module table.
+    /// Also checks reexports and follows links to the source table.
     pub fn get_symbol_by_path(
         &self,
         table: &str,
@@ -329,9 +414,9 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let path_owned = path.to_string();
 
-        let records: Vec<serde_json::Value> = block_on(async {
+        let records: Vec<ModuleRecord> = block_on(async {
             self.db
-                .query("SELECT * FROM type::table($table) WHERE kind = 'Symbol' AND path = $path LIMIT 1")
+                .query("SELECT * FROM type::table($table) WHERE (kind = 'Symbol' OR kind = 'Reexport') AND path = $path LIMIT 1")
                 .bind(("table", table_owned))
                 .bind(("path", path_owned))
                 .await
@@ -340,12 +425,15 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get result: {}", e)))
         })?;
 
-        if let Some(value) = records.into_iter().next() {
-            let record: ModuleRecord = serde_json::from_value(value)
-                .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
-                            if let ModuleRecord::Symbol { symbol, .. } = record {
-                                return Ok(Some(symbol));
-                            }        }
+        for record in records {
+            match record {
+                ModuleRecord::Symbol { symbol, .. } => return Ok(Some(symbol)),
+                ModuleRecord::Reexport { source_table, source_id, .. } => {
+                    return self.get_symbol_by_id(&source_table, &source_id);
+                }
+                _ => {}
+            }
+        }
         Ok(None)
     }
 
@@ -358,9 +446,9 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let name_owned = name.to_string();
 
-        let records: Vec<serde_json::Value> = block_on(async {
+        let records: Vec<ModuleRecord> = block_on(async {
             self.db
-                .query("SELECT * FROM type::table($table) WHERE kind = 'Symbol' AND simple_name = $name")
+                .query("SELECT * FROM type::table($table) WHERE (kind = 'Symbol' OR kind = 'Reexport') AND simple_name = $name")
                 .bind(("table", table_owned))
                 .bind(("name", name_owned))
                 .await
@@ -370,9 +458,15 @@ impl RydshiftDb {
         })?;
 
         let mut results = Vec::new();
-        for value in records {
-            if let Ok(ModuleRecord::Symbol { symbol, .. }) = serde_json::from_value::<ModuleRecord>(value) {
-                results.push(symbol);
+        for record in records {
+            match record {
+                ModuleRecord::Symbol { symbol, .. } => results.push(symbol),
+                ModuleRecord::Reexport { source_table, source_id, .. } => {
+                    if let Ok(Some(symbol)) = self.get_symbol_by_id(&source_table, &source_id) {
+                        results.push(symbol);
+                    }
+                }
+                _ => {}
             }
         }
         Ok(results)
@@ -392,23 +486,16 @@ impl RydshiftDb {
             trait_path.replace("::", "_")
         );
 
-        let record: Option<serde_json::Value> = block_on(async {
+        let record: Option<ModuleRecord> = block_on(async {
             self.db
-                .select((&table_owned, &record_id))
+                .select((&table_owned, record_id.as_str()))
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to get impl: {}", e)))
         })?;
 
         match record {
-            Some(value) => {
-                let record: ModuleRecord = serde_json::from_value(value)
-                    .map_err(|e| RegistryError::Parse(format!("Deserialization error: {}", e)))?;
-                match record {
-                    ModuleRecord::Impl { impl_info, .. } => Ok(Some(impl_info)),
-                    _ => Ok(None),
-                }
-            }
-            None => Ok(None),
+            Some(ModuleRecord::Impl { impl_info, .. }) => Ok(Some(impl_info)),
+            _ => Ok(None),
         }
     }
 
@@ -431,7 +518,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let type_path_owned = type_path.to_string();
 
-        let records: Vec<serde_json::Value> = block_on(async {
+        let records: Vec<ModuleRecord> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Impl' AND type_path = $type_path")
                 .bind(("table", table_owned))
@@ -443,12 +530,12 @@ impl RydshiftDb {
         })?;
 
         let mut results = Vec::new();
-        for value in records {
-            if let Ok(ModuleRecord::Impl {
+        for record in records {
+            if let ModuleRecord::Impl {
                 trait_path,
                 impl_info,
                 ..
-            }) = serde_json::from_value::<ModuleRecord>(value)
+            } = record
             {
                 results.push((trait_path, impl_info));
             }
@@ -460,7 +547,7 @@ impl RydshiftDb {
     pub fn get_all_symbols(&self, table: &str) -> Result<Vec<(String, SymbolInfo)>, RegistryError> {
         let table_owned = table.to_string();
 
-        let records: Vec<serde_json::Value> = block_on(async {
+        let records: Vec<ModuleRecord> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Symbol'")
                 .bind(("table", table_owned))
@@ -471,8 +558,8 @@ impl RydshiftDb {
         })?;
 
         let mut results = Vec::new();
-        for value in records {
-            if let Ok(ModuleRecord::Symbol { path, symbol, .. }) = serde_json::from_value::<ModuleRecord>(value) {
+        for record in records {
+            if let ModuleRecord::Symbol { path, symbol, .. } = record {
                 results.push((path, symbol));
             }
         }
@@ -486,7 +573,7 @@ impl RydshiftDb {
     ) -> Result<HashMap<(String, String), ImplInfo>, RegistryError> {
         let table_owned = table.to_string();
 
-        let records: Vec<serde_json::Value> = block_on(async {
+        let records: Vec<ModuleRecord> = block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Impl'")
                 .bind(("table", table_owned))
@@ -497,12 +584,12 @@ impl RydshiftDb {
         })?;
 
         let mut results = HashMap::new();
-        for value in records {
-            if let Ok(ModuleRecord::Impl {
+        for record in records {
+            if let ModuleRecord::Impl {
                 type_path,
                 trait_path,
                 impl_info,
-            }) = serde_json::from_value::<ModuleRecord>(value)
+            } = record
             {
                 results.insert((type_path, trait_path), impl_info);
             }
@@ -514,27 +601,34 @@ impl RydshiftDb {
     pub fn symbol_count(&self, table: &str) -> Result<usize, RegistryError> {
         let table_owned = table.to_string();
 
-        let count: Vec<serde_json::Value> = block_on(async {
+        // Use Resource to get native Value since serde_json::Value doesn't work with SurrealDB 3.0
+        let mut result = block_on(async {
             self.db
                 .query("SELECT count() FROM type::table($table) WHERE kind = 'Symbol' GROUP ALL")
                 .bind(("table", table_owned))
                 .await
-                .map_err(|e| RegistryError::Parse(format!("Query error: {}", e)))?
-                .take(0)
-                .map_err(|e| RegistryError::Parse(format!("Failed to get count: {}", e)))
+                .map_err(|e| RegistryError::Parse(format!("Query error: {}", e)))
         })?;
 
-        if let Some(first) = count.first()
-            && let Some(c) = first.get("count")
-        {
-            return Ok(c.as_u64().unwrap_or(0) as usize);
-        }
-        Ok(0)
+        // Extract count from the query response
+        let count: Option<CountResult> = result
+            .take(0)
+            .map_err(|e| RegistryError::Parse(format!("Failed to get count: {}", e)))?;
+
+        Ok(count.map(|c| c.count).unwrap_or(0))
     }
 
-    /// Check if a module table is empty
+    /// Check if a module table is empty.
+    /// Returns true if the table is empty or if the query fails (stale data).
     pub fn is_empty(&self, table: &str) -> Result<bool, RegistryError> {
-        Ok(self.symbol_count(table)? == 0)
+        match self.symbol_count(table) {
+            Ok(count) => Ok(count == 0),
+            Err(_) => {
+                // Stale or incompatible data — treat as empty so it gets rebuilt
+                let _ = self.clear_module(table);
+                Ok(true)
+            }
+        }
     }
 
     /// Find a method on a type by path lookup or trait resolution.
@@ -556,27 +650,54 @@ impl RydshiftDb {
             return Ok(Some(method));
         }
 
-        // Check trait implementations for this type and look up method in trait
+        // Check concrete trait implementations for this type
         let impls = self.get_impls_for_type(table, type_path)?;
-        for (trait_path, _impl_info) in impls {
-            // Look up the trait to find the method signature
-            if let Some(SymbolInfo::Trait {
-                method_signatures, ..
-            }) = self.get_symbol_by_path(table, &trait_path)?
-                && let Some(sig) = method_signatures.get(method_name)
-            {
-                // Construct a Function symbol from the trait method signature
-                return Ok(Some(SymbolInfo::Function {
-                    name: method_name.to_string(),
-                    signature: sig.clone(),
-                    generics: vec![],
-                    owner_type: Some(type_path.to_string()),
-                    param_patterns: vec![],
-                    is_async: false, // Trait methods loaded from DB don't track async
-                }));
+        for (trait_path, _impl_info) in &impls {
+            if let Some(sym) = self.find_method_in_trait(table, type_path, trait_path, method_name)? {
+                return Ok(Some(sym));
             }
         }
 
+        // Check blanket impls: if this type implements a bound trait,
+        // it gets the blanket trait's methods too.
+        let blankets = self.get_blanket_impls(table)?;
+        let impl_traits: Vec<String> = impls.iter().map(|(tp, _)| tp.clone()).collect();
+        for (impl_trait, bound_trait) in &blankets {
+            // Check if this type has a concrete impl of the bound trait
+            let has_bound = impl_traits.iter().any(|t| t == bound_trait || t.ends_with(&format!("::{bound_trait}")))
+                || self.implements_trait(table, type_path, bound_trait).unwrap_or(false);
+            if has_bound {
+                if let Some(sym) = self.find_method_in_trait(table, type_path, impl_trait, method_name)? {
+                    return Ok(Some(sym));
+                }
+            }
+        }
+
+        Ok(None)
+    }
+
+    /// Look up a method in a trait's method_signatures.
+    fn find_method_in_trait(
+        &self,
+        table: &str,
+        type_path: &str,
+        trait_path: &str,
+        method_name: &str,
+    ) -> Result<Option<SymbolInfo>, RegistryError> {
+        if let Some(SymbolInfo::Trait {
+            method_signatures, ..
+        }) = self.get_symbol_by_path(table, trait_path)?
+            && let Some(sig) = method_signatures.get(method_name)
+        {
+            return Ok(Some(SymbolInfo::Function {
+                name: method_name.to_string(),
+                signature: sig.clone(),
+                generics: vec![],
+                owner_type: Some(type_path.to_string()),
+                param_patterns: vec![],
+                is_async: false,
+            }));
+        }
         Ok(None)
     }
 
@@ -626,6 +747,14 @@ impl RydshiftDb {
 
 /// Calculate a hash for a file's contents
 #[allow(dead_code)] // Used by module_needs_rebuild_from_file
+fn generate_record_id(path: &str) -> String {
+    use std::collections::hash_map::DefaultHasher;
+    use std::hash::{Hash, Hasher};
+    let mut hasher = DefaultHasher::new();
+    path.hash(&mut hasher);
+    format!("{:x}", hasher.finish())
+}
+
 pub fn hash_file(path: &Path) -> Result<String, RegistryError> {
     use std::collections::hash_map::DefaultHasher;
     use std::hash::{Hash, Hasher};

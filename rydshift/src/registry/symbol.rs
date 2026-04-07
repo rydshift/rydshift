@@ -1,5 +1,6 @@
 // --- Crates ---
 use serde::{Deserialize, Serialize};
+use surrealdb_types::{SurrealValue, Value, Kind, kind, Error as SurrealError};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use syn::visit::Visit;
@@ -11,10 +12,10 @@ use crate::semantic::{Diagnostic, DiagnosticCollector, FnContext, LoopContext, M
 
 /// Unique identifier for a module in the project.
 /// This is a simple index into `ProjectContext.modules`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize, SurrealValue)]
 pub struct ModuleId(pub usize);
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub struct SymbolId(pub usize);
 
 impl SymbolId {
@@ -38,7 +39,7 @@ impl SymbolId {
 /// Represents a primitive type that has a direct mapping to TypeScript.
 /// We differentiate between number and bigint to handle JavaScript's
 /// limitations with large integers.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub enum PrimitiveType {
     String,
     Char,
@@ -50,7 +51,7 @@ pub enum PrimitiveType {
 /// Represents the semantics of a dereference operation in Rust.
 /// This allows the code generator to emit the correct JavaScript for
 /// different dereference contexts (Copy types, moves, borrows, etc.).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub enum DereferenceSemantics {
     /// The dereference creates a bitwise copy (for Copy types).
     /// In JS, this means creating a new object: `{ ...self }` for structs.
@@ -61,7 +62,7 @@ pub enum DereferenceSemantics {
 }
 
 /// Represents a user-defined named type, such as a struct, enum, or union.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub struct NamedType {
     /// The name of the type (e.g., "User", "Message").
     pub name: String,
@@ -72,7 +73,7 @@ pub struct NamedType {
 }
 
 /// Represents a generic type, like `Vec<T>` or `Option<T>`.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub struct GenericType {
     /// The base named type (e.g., `Vec`, `Option`, `Matrix`).
     pub base: Box<NamedType>,
@@ -81,7 +82,7 @@ pub struct GenericType {
 }
 
 /// Represents a single generic parameter.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub enum GenericParam {
     Type(ResolvedType),
     // Lifetimes are erased during compilation to TypeScript, but we
@@ -93,7 +94,7 @@ pub enum GenericParam {
 }
 
 /// Represents a reference type, like `&str` or `&mut User`.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub struct ReferenceType {
     /// The type being referred to.
     pub element_type: Box<ResolvedType>,
@@ -104,7 +105,7 @@ pub struct ReferenceType {
 }
 
 /// Represents a function pointer type, e.g., `fn(i32) -> bool`.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub struct FunctionType {
     pub param_names: Vec<String>,
     pub param_types: Vec<ResolvedType>,
@@ -112,7 +113,7 @@ pub struct FunctionType {
 }
 
 /// The core enum representing a fully resolved type in our IR.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
 pub enum ResolvedType {
     Primitive(PrimitiveType),
     Named(NamedType),
@@ -190,14 +191,14 @@ impl SymbolTable {
 }
 
 /// A generic parameter definition with its name and trait bounds.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, SurrealValue)]
 pub struct GenericParamDef {
     pub name: String,
     pub bounds: Vec<ResolvedType>,
 }
 
 /// The kind of struct (unit, tuple, or named fields).
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, SurrealValue)]
 pub enum StructKind {
     /// Unit struct: `struct Foo;`
     Unit,
@@ -382,14 +383,36 @@ impl SymbolInfo {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+/// Manual SurrealValue impl for SymbolInfo because:
+/// - `param_patterns` must be skipped (not stored in DB)
+/// - `implemented_traits` uses `HashMap<SymbolId, ImplInfo>` (SurrealValue only supports String keys)
+impl SurrealValue for SymbolInfo {
+    fn kind_of() -> Kind {
+        kind!(any)
+    }
+
+    fn into_value(self) -> Value {
+        // Store as a JSON string — SymbolInfo is a complex 15-variant enum with
+        // #[serde(skip)] fields and HashMap<SymbolId, _> keys that SurrealValue can't derive.
+        let json_str = serde_json::to_string(&self).unwrap_or_default();
+        json_str.into_value()
+    }
+
+    fn from_value(value: Value) -> Result<Self, SurrealError> {
+        let json_str = String::from_value(value)?;
+        serde_json::from_str(&json_str)
+            .map_err(|e| SurrealError::serialization(format!("SymbolInfo: {e}"), None))
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, SurrealValue)]
 pub struct ImplInfo {
     pub trait_name: String,
     pub generic_bindings: HashMap<String, ResolvedType>,
     pub associated_types: HashMap<String, ResolvedType>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, SurrealValue)]
 pub enum EnumVariant {
     Unit,
     Tuple(Vec<ResolvedType>),

@@ -62,7 +62,6 @@ impl<'a> SemanticAnalyzer<'a> {
         }
 
         // No method found - return Unknown
-        // The registry lookup should handle most stdlib methods now
         (vec![], ResolvedType::Unknown)
     }
 

@@ -263,9 +263,18 @@ pub struct RawItem {
     pub docs: Option<String>,
     /// Attributes
     #[serde(default)]
-    pub attrs: Vec<String>,
+    pub attrs: Vec<RawAttribute>,
     /// Item-specific data
     pub inner: RawItemKind,
+}
+
+/// Item attribute — can be a plain string or a tagged object.
+/// We don't use attribute data, so we accept any shape.
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+pub enum RawAttribute {
+    String(String),
+    Object(HashMap<String, serde_json::Value>),
 }
 
 /// Source span
@@ -446,21 +455,40 @@ pub struct RawStruct {
     pub impls: Vec<String>,
 }
 
+/// Struct kind — in rustdoc JSON v57: `"unit"` is a string,
+/// `{"tuple": [...]}` and `{"plain": {...}}` are externally tagged objects.
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
+#[serde(untagged)]
 pub enum RawStructKind {
-    #[serde(rename = "unit")]
-    Unit,
-    #[serde(rename = "tuple")]
+    /// Unit struct: `"unit"`
+    Unit(RawStructKindUnit),
+    /// Tuple struct: `{"tuple": [id, id, ...]}`
     Tuple {
         #[serde(deserialize_with = "deserialize_optional_id_vec")]
-        fields: Vec<Option<String>>,
+        tuple: Vec<Option<String>>,
     },
-    #[serde(rename = "plain")]
+    /// Plain struct: `{"plain": {"fields": [...], ...}}`
     Plain {
-        #[serde(deserialize_with = "deserialize_id_vec")]
-        fields: Vec<String>,
+        plain: RawStructPlainFields,
     },
+}
+
+/// Helper for deserializing `"unit"` string
+#[derive(Debug, Deserialize)]
+#[serde(try_from = "String")]
+pub struct RawStructKindUnit;
+
+impl TryFrom<String> for RawStructKindUnit {
+    type Error = String;
+    fn try_from(s: String) -> Result<Self, Self::Error> {
+        if s == "unit" { Ok(Self) } else { Err(format!("expected 'unit', got '{s}'")) }
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RawStructPlainFields {
+    #[serde(deserialize_with = "deserialize_id_vec")]
+    pub fields: Vec<String>,
 }
 
 /// Enum item
@@ -473,22 +501,44 @@ pub struct RawEnum {
     pub impls: Vec<String>,
 }
 
-/// Enum variant
+/// Enum variant — wraps `kind` (mixed format) and optional `discriminant`
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
-pub enum RawVariant {
-    #[serde(rename = "plain")]
-    Plain,
-    #[serde(rename = "tuple")]
+pub struct RawVariant {
+    pub kind: RawVariantKind,
+    #[serde(default)]
+    pub discriminant: Option<RawDiscriminant>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RawDiscriminant {
+    pub expr: String,
+    pub value: String,
+}
+
+/// Variant kind: `"plain"` is a string, `{"tuple": [...]}` and `{"struct": {...}}` are objects
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+pub enum RawVariantKind {
+    Plain(RawVariantKindPlain),
     Tuple {
         #[serde(deserialize_with = "deserialize_optional_id_vec")]
-        fields: Vec<Option<String>>,
+        tuple: Vec<Option<String>>,
     },
-    #[serde(rename = "struct")]
     Struct {
-        #[serde(deserialize_with = "deserialize_id_vec")]
+        #[serde(rename = "struct", deserialize_with = "deserialize_id_vec")]
         fields: Vec<String>,
     },
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(try_from = "String")]
+pub struct RawVariantKindPlain;
+
+impl TryFrom<String> for RawVariantKindPlain {
+    type Error = String;
+    fn try_from(s: String) -> Result<Self, Self::Error> {
+        if s == "plain" { Ok(Self) } else { Err(format!("expected 'plain', got '{s}'")) }
+    }
 }
 
 /// Trait item
@@ -538,7 +588,10 @@ pub struct RawImpl {
     pub for_: RawType,
     #[serde(default, deserialize_with = "deserialize_id_vec")]
     pub items: Vec<String>,
-    pub negative: bool,
+    #[serde(alias = "negative")]
+    pub is_negative: bool,
+    #[serde(default)]
+    pub is_synthetic: bool,
     #[serde(default)]
     pub blanket_impl: Option<RawType>,
 }
@@ -586,11 +639,10 @@ pub struct RawUse {
     pub is_glob: bool,
 }
 
-/// Macro
+/// Macro — in rustdoc JSON v57 this is a plain string containing the macro definition
 #[derive(Debug, Deserialize)]
-pub struct RawMacro {
-    pub macro_: String,
-}
+#[serde(transparent)]
+pub struct RawMacro(pub String);
 
 /// Associated type
 #[derive(Debug, Deserialize)]
@@ -625,8 +677,8 @@ pub struct RawGenericParam {
     pub kind: RawGenericParamKind,
 }
 
+/// Generic param kind — the real rustdoc JSON uses `{"lifetime": {...}}` externally tagged
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
 pub enum RawGenericParamKind {
     #[serde(rename = "lifetime")]
     Lifetime { outlives: Vec<String> },
@@ -645,7 +697,6 @@ pub enum RawGenericParamKind {
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
 pub enum RawWherePredicate {
     #[serde(rename = "bound_predicate")]
     Bound {
@@ -665,7 +716,6 @@ pub enum RawWherePredicate {
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
 pub enum RawGenericBound {
     #[serde(rename = "trait_bound")]
     TraitBound {
@@ -685,12 +735,12 @@ pub enum RawGenericBound {
 #[derive(Debug, Deserialize)]
 pub struct RawPath {
     pub path: String,
+    #[serde(deserialize_with = "deserialize_id")]
     pub id: String,
     pub args: Option<RawGenericArgs>,
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
 pub enum RawGenericArgs {
     #[serde(rename = "angle_bracketed")]
     AngleBracketed { args: Vec<RawGenericArg> },
@@ -702,7 +752,6 @@ pub enum RawGenericArgs {
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
 pub enum RawGenericArg {
     #[serde(rename = "lifetime")]
     Lifetime(String),
@@ -716,11 +765,11 @@ pub enum RawGenericArg {
 
 /// Type representation in rustdoc JSON
 #[derive(Debug, Deserialize)]
-#[serde(tag = "kind")]
 pub enum RawType {
     #[serde(rename = "resolved_path")]
     ResolvedPath {
         path: String,
+        #[serde(deserialize_with = "deserialize_id")]
         id: String,
         args: Option<Box<RawGenericArgs>>,
     },
@@ -765,7 +814,7 @@ pub enum RawType {
     #[serde(rename = "qualified_path")]
     QualifiedPath {
         name: String,
-        args: Box<RawGenericArgs>,
+        args: Option<Box<RawGenericArgs>>,
         self_type: Box<RawType>,
         #[serde(rename = "trait")]
         trait_: Option<Box<RawPath>>,
