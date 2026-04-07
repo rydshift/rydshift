@@ -113,6 +113,7 @@ impl<'a> TypeCompiler<'a> {
     }
 
     /// Compile a ResolvedType to a JSDoc type string
+    #[track_caller]
     pub fn compile(&self, resolved_type: &ResolvedType) -> String {
         match resolved_type {
             ResolvedType::Primitive(primitive) => self.compile_primitive(primitive),
@@ -136,7 +137,11 @@ impl<'a> TypeCompiler<'a> {
             ResolvedType::Never => "never".to_string(),
             ResolvedType::Function(func) => self.compile_function_type(func),
             ResolvedType::Unknown => {
-                panic!("Codegen encountered ResolvedType::Unknown - this indicates a type resolution failure in semantic analysis")
+                let caller = std::panic::Location::caller();
+                panic!(
+                    "Codegen encountered ResolvedType::Unknown at {caller} — a type was not resolved during semantic analysis. \
+                     Run with RUST_BACKTRACE=1 to see the full call stack."
+                )
             }
             ResolvedType::QualifiedAssociatedType {
                 generic_name,

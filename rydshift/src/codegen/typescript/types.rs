@@ -138,6 +138,7 @@ impl<'a> TypeCompiler<'a> {
         }))
     }
 
+    #[track_caller]
     pub fn compile(&self, resolved_type: &ResolvedType) -> TsType {
         match resolved_type {
             ResolvedType::Primitive(primitive) => self.compile_primitive(primitive),
@@ -164,8 +165,10 @@ impl<'a> TypeCompiler<'a> {
             }),
             ResolvedType::Function(func) => self.compile_function_type(func),
             ResolvedType::Unknown => {
+                let caller = std::panic::Location::caller();
                 panic!(
-                    "Codegen encountered ResolvedType::Unknown - this indicates a type resolution failure in semantic analysis"
+                    "Codegen encountered ResolvedType::Unknown at {caller} — a type was not resolved during semantic analysis. \
+                     Run with RUST_BACKTRACE=1 to see the full call stack."
                 )
             }
             ResolvedType::QualifiedAssociatedType {
