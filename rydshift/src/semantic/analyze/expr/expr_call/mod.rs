@@ -167,7 +167,12 @@ impl<'a> SemanticAnalyzer<'a> {
                     expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
                 // Check for well-known prelude enum variants (Some, None, Ok, Err)
-                if let Some((kind, ty)) = self.try_prelude_enum_variant(&name, args.clone()) {
+                // Use expected type or function return type to infer missing generic params
+                let expected_for_prelude = expected
+                    .or_else(|| {
+                        self.fn_stack.last().map(|f| &f.return_type)
+                    });
+                if let Some((kind, ty)) = self.try_prelude_enum_variant(&name, args.clone(), expected_for_prelude) {
                     return (kind, ty);
                 }
 
@@ -407,28 +412,50 @@ impl<'a> SemanticAnalyzer<'a> {
             })
     }
 
-    /// Try to handle prelude enum variants (Some, None, Ok, Err)
+    /// Try to handle prelude enum variants (Some, None, Ok, Err).
+    /// Uses `expected` (from context or function return type) to fill in unknown generic params.
     fn try_prelude_enum_variant(
         &self,
         name: &str,
         args: Vec<ResolvedExpression>,
+        expected: Option<&ResolvedType>,
     ) -> Option<(ResolvedExpressionKind, ResolvedType)> {
         use crate::registry::{GenericParam, GenericType, SymbolId};
 
+        // Helper: extract generic params from an expected type matching a given name
+        let expected_params = |type_name: &str| -> Option<&Vec<GenericParam>> {
+            if let Some(ResolvedType::Generic(g)) = expected {
+                if g.base.name == type_name {
+                    return Some(&g.params);
+                }
+            }
+            None
+        };
+
+        // Helper: extract the Nth type param, or Unknown
+        let nth_type_param = |params: Option<&Vec<GenericParam>>, n: usize| -> ResolvedType {
+            params
+                .and_then(|p| p.get(n))
+                .and_then(|p| if let GenericParam::Type(t) = p { Some(t.clone()) } else { None })
+                .unwrap_or(ResolvedType::Unknown)
+        };
+
+        let module_id = self.module().id;
+        let make_named = |name: &str| NamedType {
+            name: name.to_string(),
+            id: SymbolId::stdlib_placeholder(),
+            module: module_id,
+        };
+
         match name {
             "Some" => {
-                // Some(value) - infer type from the argument
                 let inner_type = args
                     .first()
                     .map(|arg| arg.resolved_type.clone())
-                    .unwrap_or(ResolvedType::Unknown);
+                    .unwrap_or_else(|| nth_type_param(expected_params("Option"), 0));
 
                 let option_type = ResolvedType::Generic(GenericType {
-                    base: Box::new(NamedType {
-                        name: "Option".to_string(),
-                        id: SymbolId::stdlib_placeholder(),
-                        module: self.module().id,
-                    }),
+                    base: Box::new(make_named("Option")),
                     params: vec![GenericParam::Type(inner_type)],
                 });
 
@@ -442,13 +469,12 @@ impl<'a> SemanticAnalyzer<'a> {
                 ))
             }
             "None" => {
+                // Use expected Option<T> to infer T, otherwise Unknown
+                let inner_type = nth_type_param(expected_params("Option"), 0);
+
                 let option_type = ResolvedType::Generic(GenericType {
-                    base: Box::new(NamedType {
-                        name: "Option".to_string(),
-                        id: SymbolId::stdlib_placeholder(),
-                        module: self.module().id,
-                    }),
-                    params: vec![GenericParam::Type(ResolvedType::Unknown)],
+                    base: Box::new(make_named("Option")),
+                    params: vec![GenericParam::Type(inner_type)],
                 });
 
                 Some((
@@ -461,21 +487,18 @@ impl<'a> SemanticAnalyzer<'a> {
                 ))
             }
             "Ok" => {
-                // Ok(value) - infer type from the argument
-                let inner_type = args
+                let ok_type = args
                     .first()
                     .map(|arg| arg.resolved_type.clone())
-                    .unwrap_or(ResolvedType::Unknown);
+                    .unwrap_or_else(|| nth_type_param(expected_params("Result"), 0));
+                // Infer E from expected Result<T, E>
+                let err_type = nth_type_param(expected_params("Result"), 1);
 
                 let result_type = ResolvedType::Generic(GenericType {
-                    base: Box::new(NamedType {
-                        name: "Result".to_string(),
-                        id: SymbolId::stdlib_placeholder(),
-                        module: self.module().id,
-                    }),
+                    base: Box::new(make_named("Result")),
                     params: vec![
-                        GenericParam::Type(inner_type),
-                        GenericParam::Type(ResolvedType::Unknown),
+                        GenericParam::Type(ok_type),
+                        GenericParam::Type(err_type),
                     ],
                 });
 
@@ -489,21 +512,18 @@ impl<'a> SemanticAnalyzer<'a> {
                 ))
             }
             "Err" => {
-                // Err(error) - infer type from the argument
-                let inner_type = args
+                let err_type = args
                     .first()
                     .map(|arg| arg.resolved_type.clone())
-                    .unwrap_or(ResolvedType::Unknown);
+                    .unwrap_or_else(|| nth_type_param(expected_params("Result"), 1));
+                // Infer T from expected Result<T, E>
+                let ok_type = nth_type_param(expected_params("Result"), 0);
 
                 let result_type = ResolvedType::Generic(GenericType {
-                    base: Box::new(NamedType {
-                        name: "Result".to_string(),
-                        id: SymbolId::stdlib_placeholder(),
-                        module: self.module().id,
-                    }),
+                    base: Box::new(make_named("Result")),
                     params: vec![
-                        GenericParam::Type(ResolvedType::Unknown),
-                        GenericParam::Type(inner_type),
+                        GenericParam::Type(ok_type),
+                        GenericParam::Type(err_type),
                     ],
                 });
 
