@@ -1,9 +1,23 @@
 /target
-
-/rust2ts/node_modules
-
 node_modules
-#package.json
 package-lock.json
-# pixi environments
 .pixi
+.env
+.DS_Store
+._*
+
+# Build artifacts
+*.rmeta
+*.d
+*.bin
+*.rlib
+CACHEDIR.TAG
+.cargo-lock
+.rustc_info.json
+
+# Playground build artifacts
+playground/vanilla/rust/target/
+playground/sveltekit/playwright-report/
+
+# Lock files managed by package managers
+bun.lock
