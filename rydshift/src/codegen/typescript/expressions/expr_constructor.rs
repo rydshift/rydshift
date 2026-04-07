@@ -22,6 +22,9 @@ impl<'a> TsCodegen<'a> {
                 .iter()
                 .filter_map(|p| {
                     if let GenericParam::Type(t) = p {
+                        if *t == ResolvedType::Unknown {
+                            return None;
+                        }
                         Some(Box::new(type_compiler.compile(t)))
                     } else {
                         None

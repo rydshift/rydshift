@@ -41,12 +41,14 @@ impl<'a> TsCodegen<'a> {
                 });
 
                 // Infer element type from first arg, or use unknown
-                let elem_ts_type = if let Some(first) = args.first() {
+                let elem_ts_type = if let Some(first) = args.first()
+                    && first.resolved_type != crate::registry::ResolvedType::Unknown
+                {
                     use crate::codegen::typescript::types::TypeCompiler;
                     let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
                     type_compiler.compile(&first.resolved_type)
                 } else {
-                    // Empty vec - use unknown type
+                    // Empty vec or unresolved type - use unknown type
                     TsType::TsKeywordType(TsKeywordType {
                         span: DUMMY_SP,
                         kind: TsKeywordTypeKind::TsUnknownKeyword,
