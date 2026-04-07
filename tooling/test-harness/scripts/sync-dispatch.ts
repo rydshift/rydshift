@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 
-const LIB_DIR = join(import.meta.dir, "../../rydshift/src/lib");
+const LIB_DIR = join(import.meta.dir, "../../../rydshift/src/lib");
 const DISPATCH_PATH = join(import.meta.dir, "../src/dispatch.rs");
 const LIB_RS_PATH = join(import.meta.dir, "../src/lib.rs");
 

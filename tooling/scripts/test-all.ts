@@ -19,8 +19,9 @@
 import { $ } from "bun";
 import * as path from "node:path";
 
-const ROOT_DIR = path.resolve(import.meta.dirname, "..");
-const TS_RUNNER_DIR = path.join(ROOT_DIR, "test-harness/ts-runner");
+const TOOLING_DIR = path.resolve(import.meta.dirname, "..");
+const ROOT_DIR = path.resolve(TOOLING_DIR, "..");
+const TS_RUNNER_DIR = path.join(TOOLING_DIR, "test-harness/ts-runner");
 
 interface Config {
 	generateJs: boolean;

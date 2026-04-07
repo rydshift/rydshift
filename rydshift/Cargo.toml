@@ -15,8 +15,8 @@ mirror = { path = "../mirror/rust" }
 rydshift_derive = { path = "../rydshift_derive" }
 syn = { version = "2.0.104", features = ["full", "visit"] }
 quote = "1.0.40"
-convert_case = "0.8.0"
-dirs = "5.0"
+convert_case = "0.11.0"
+dirs = "6.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 walkdir = "2.5.0"
@@ -27,15 +27,16 @@ proc-macro2 = "1.0.97"
 generativity = "1.1.0"
 futures-executor = "0.3.31"
 tokio = { version = "1", features = ["process", "time", "rt", "rt-multi-thread"] }
-toml = "0.8"
-surrealdb = { version = "2.4.0", features = ["kv-rocksdb"] }
-swc_core = { version = "50.0.0", default-features = false, features = [
+toml = "1.1.2"
+surrealdb = { version = "3.0", features = ["kv-rocksdb"] }
+surrealdb-types = "3.0"
+swc_core = { version = "62.0.0", default-features = false, features = [
   "common",
   "ecma_ast",
   "ecma_visit",
   "ecma_codegen",
 ] }
-surrealdb-core = "2.4.0"
+surrealdb-core = "3.0"
 
 [build-dependencies]
 walkdir = "2.5.0"
@@ -43,6 +44,3 @@ syn = { version = "2.0.104", features = ["full", "visit"] }
 quote = "1.0.40"
 proc-macro2 = "1.0.97"
 
-[[bin]]
-name = "test-runner"
-path = "src/test_runner.rs"

@@ -516,7 +516,7 @@ export function compareResults(
 // Main entry point - only runs when executed directly
 async function main(): Promise<void> {
 	const args = process.argv.slice(2);
-	const modulePath = args[0] || "../../rydshift/outputs/advanced_features.js";
+	const modulePath = args[0] || "../../../rydshift/outputs/advanced_features.js";
 
 	console.log("Rydshift Test Harness - TypeScript Runner");
 	console.log(`Testing module: ${modulePath}`);

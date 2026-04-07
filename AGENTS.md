@@ -34,9 +34,11 @@ Default to using Bun instead of Node.js.
     - `src/codegen/`: Code generation logic (using `swc`).
     - `src/semantic/`: Semantic analysis (type checking, scoping).
     - `src/lib/`: Contains Rust source files used as test cases for the transpiler.
+- **`tooling/`**: Test runner, scripts, and test infrastructure.
     - `src/test_runner.rs`: The custom test runner binary (`test-runner`).
-- **`test-harness/`**: Infrastructure for verifying parity between Rust and generated JS/TS.
-    - `ts-runner/`: TypeScript scripts (run with `bun` or `tsx`) that execute the generated code and compare results against Rust (often running Rust via WASM or native expectation matching).
+    - `test-harness/`: Infrastructure for verifying parity between Rust and generated JS/TS.
+    - `test-harness/ts-runner/`: TypeScript scripts (run with `bun` or `tsx`) that execute the generated code and compare results against Rust.
+    - `scripts/`: Unified test scripts (e.g., `test-all.ts`).
 - **`sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
 - **`mirror/`**: Contains shared types or code mirrored between Rust and TypeScript environments.
 
@@ -62,7 +64,7 @@ The project uses a custom test runner to verify compilation and execution parity
 ```bash
 cargo run --bin test-runner --
 ```
-*Note: This requires `bun` (or `node`/`npm`) to be installed and dependencies in `test-harness/ts-runner` to be available.*
+*Note: This requires `bun` (or `node`/`npm`) to be installed and dependencies in `tooling/test-harness/ts-runner` to be available.*
 
 **Test Runner Options:**
 - `--js`: Output JavaScript with JSDoc (default is TypeScript).

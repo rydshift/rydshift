@@ -307,7 +307,7 @@ rydshift/
 │   ├── rust/                # Rust stubs for JS APIs
 │   └── typescript/          # @mirror/typescript npm package
 │
-└── test-harness/            # Parity testing infrastructure
+└── tooling/                 # Test runner, scripts, and parity testing infrastructure
 ```
 
 ## Runtime Library (@mirror/typescript)

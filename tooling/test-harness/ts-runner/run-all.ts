@@ -17,7 +17,7 @@ import {
 } from "../test-cases/index";
 
 // Path relative to test-harness/ts-runner directory
-const OUTPUTS_DIR = "../../rydshift/outputs/javascript";
+const OUTPUTS_DIR = "../../../rydshift/outputs/javascript";
 
 interface FileSummary {
 	file: string;
