@@ -20,6 +20,9 @@ pub mod hyper_complex {
     type UserId = u128;
     pub struct Cents(pub u64);
     #[automatically_derived]
+    #[doc(hidden)]
+    unsafe impl ::core::clone::TrivialClone for Cents {}
+    #[automatically_derived]
     impl ::core::clone::Clone for Cents {
         #[inline]
         fn clone(&self) -> Cents {

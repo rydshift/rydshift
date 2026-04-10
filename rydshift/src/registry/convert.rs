@@ -111,7 +111,7 @@ fn extract_methods_from_impl(
                 generics: convert_raw_generics_to_semantic_param_defs(&f.generics, module_id),
                 owner_type: Some(type_path.to_string()),
                 param_patterns: vec![],
-                is_async: false, // Rustdoc JSON doesn't track async
+                is_async: f.header.as_ref().map_or(false, |h| h.is_async),
             };
 
             methods.push((full_path, method_name.clone(), symbol));
@@ -501,7 +501,7 @@ fn convert_enum_to_symbol_info(
                             EnumVariant::Tuple(types)
                         }
                         RawVariantKind::Struct { fields } => {
-                            let field_defs: Vec<(String, ResolvedType)> = fields
+                            let field_defs: Vec<(String, ResolvedType)> = fields.fields
                                 .iter()
                                 .filter_map(|field_id| {
                                     json.index.get(field_id).map(|f| {
@@ -612,7 +612,7 @@ fn convert_function_to_symbol_info(
         generics: convert_raw_generics_to_semantic_param_defs(&f.generics, module_id),
         owner_type: None, // Will be set when processing impl blocks
         param_patterns: vec![],
-        is_async: false, // Rustdoc JSON doesn't track async
+        is_async: f.header.as_ref().map_or(false, |h| h.is_async),
     }
 }
 

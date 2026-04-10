@@ -295,6 +295,7 @@ pub enum RawVisibility {
 
 #[derive(Debug, Deserialize)]
 pub struct RestrictedVisibility {
+    #[serde(deserialize_with = "deserialize_id")]
     pub parent: String,
     pub path: String,
 }
@@ -335,6 +336,14 @@ pub struct RawItemKind {
     pub assoc_type: Option<RawAssocType>,
     #[serde(default)]
     pub assoc_const: Option<RawAssocConst>,
+    #[serde(default)]
+    pub primitive: Option<RawPrimitive>,
+    #[serde(default, rename = "union")]
+    pub union_: Option<RawUnion>,
+    #[serde(default)]
+    pub proc_macro: Option<RawProcMacro>,
+    #[serde(default)]
+    pub trait_alias: Option<RawTraitAlias>,
 }
 
 impl RawItemKind {
@@ -372,6 +381,14 @@ impl RawItemKind {
             "assoc_type"
         } else if self.assoc_const.is_some() {
             "assoc_const"
+        } else if self.primitive.is_some() {
+            "primitive"
+        } else if self.union_.is_some() {
+            "union"
+        } else if self.proc_macro.is_some() {
+            "proc_macro"
+        } else if self.trait_alias.is_some() {
+            "trait_alias"
         } else {
             "other"
         }
@@ -436,6 +453,16 @@ impl RawItemKind {
     pub fn is_assoc_type(&self) -> bool {
         self.assoc_type.is_some()
     }
+
+    /// Get as union
+    pub fn as_union(&self) -> Option<&RawUnion> {
+        self.union_.as_ref()
+    }
+
+    /// Get as primitive
+    pub fn as_primitive(&self) -> Option<&RawPrimitive> {
+        self.primitive.as_ref()
+    }
 }
 
 /// Module item
@@ -489,6 +516,8 @@ impl TryFrom<String> for RawStructKindUnit {
 pub struct RawStructPlainFields {
     #[serde(deserialize_with = "deserialize_id_vec")]
     pub fields: Vec<String>,
+    #[serde(default)]
+    pub has_stripped_fields: bool,
 }
 
 /// Enum item
@@ -525,8 +554,8 @@ pub enum RawVariantKind {
         tuple: Vec<Option<String>>,
     },
     Struct {
-        #[serde(rename = "struct", deserialize_with = "deserialize_id_vec")]
-        fields: Vec<String>,
+        #[serde(rename = "struct")]
+        fields: RawStructPlainFields,
     },
 }
 
@@ -547,7 +576,7 @@ pub struct RawTrait {
     pub is_auto: bool,
     pub is_unsafe: bool,
     #[serde(default)]
-    pub is_object_safe: bool,
+    pub is_dyn_compatible: bool,
     pub generics: RawGenerics,
     #[serde(default)]
     pub bounds: Vec<RawGenericBound>,
@@ -564,6 +593,8 @@ pub struct RawFunction {
     pub generics: RawGenerics,
     #[serde(default)]
     pub has_body: bool,
+    #[serde(default)]
+    pub header: Option<RawFunctionHeader>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -660,6 +691,42 @@ pub struct RawAssocConst {
     #[serde(rename = "type")]
     pub type_: RawType,
     pub value: Option<String>,
+}
+
+/// Primitive type item (e.g. `reference`, `bool`, `i32`)
+#[derive(Debug, Deserialize)]
+pub struct RawPrimitive {
+    pub name: String,
+    #[serde(default, deserialize_with = "deserialize_id_vec")]
+    pub impls: Vec<String>,
+}
+
+/// Union item (e.g. `MaybeUninit`)
+#[derive(Debug, Deserialize)]
+pub struct RawUnion {
+    pub generics: RawGenerics,
+    #[serde(default)]
+    pub has_stripped_fields: bool,
+    #[serde(default, deserialize_with = "deserialize_id_vec")]
+    pub fields: Vec<String>,
+    #[serde(default, deserialize_with = "deserialize_id_vec")]
+    pub impls: Vec<String>,
+}
+
+/// Procedural macro item
+#[derive(Debug, Deserialize)]
+pub struct RawProcMacro {
+    pub kind: String,
+    #[serde(default)]
+    pub helpers: Vec<String>,
+}
+
+/// Trait alias item
+#[derive(Debug, Deserialize)]
+pub struct RawTraitAlias {
+    pub generics: RawGenerics,
+    #[serde(default)]
+    pub params: Vec<RawGenericBound>,
 }
 
 /// Generics definition
@@ -848,7 +915,15 @@ pub struct RawFunctionHeader {
     pub is_unsafe: bool,
     pub is_const: bool,
     pub is_async: bool,
-    pub abi: String,
+    pub abi: RawAbi,
+}
+
+/// ABI representation — can be a simple string ("Rust") or a tagged object ({"C": {"unwind": false}})
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+pub enum RawAbi {
+    Simple(String),
+    Tagged(HashMap<String, serde_json::Value>),
 }
 
 // ============================================================================
@@ -962,13 +1037,9 @@ mod tests {
     // RawItemKind Tests
     // ------------------------------------------------------------------------
 
-    #[test]
-    fn test_raw_item_kind_name_module() {
-        let kind = RawItemKind {
-            module: Some(RawModule {
-                is_crate: true,
-                items: vec![],
-            }),
+    fn empty_item_kind() -> RawItemKind {
+        RawItemKind {
+            module: None,
             struct_: None,
             struct_field: None,
             enum_: None,
@@ -984,104 +1055,58 @@ mod tests {
             macro_: None,
             assoc_type: None,
             assoc_const: None,
-        };
+            primitive: None,
+            union_: None,
+            proc_macro: None,
+            trait_alias: None,
+        }
+    }
+
+    fn test_function() -> RawFunction {
+        RawFunction {
+            sig: RawFunctionSignature {
+                inputs: vec![],
+                output: None,
+                is_c_variadic: false,
+            },
+            generics: RawGenerics::default(),
+            has_body: true,
+            header: None,
+        }
+    }
+
+    #[test]
+    fn test_raw_item_kind_name_module() {
+        let mut kind = empty_item_kind();
+        kind.module = Some(RawModule {
+            is_crate: true,
+            items: vec![],
+        });
         assert_eq!(kind.kind_name(), "module");
         assert!(kind.as_module().is_some());
     }
 
     #[test]
     fn test_raw_item_kind_name_function() {
-        let kind = RawItemKind {
-            module: None,
-            struct_: None,
-            struct_field: None,
-            enum_: None,
-            variant: None,
-            trait_: None,
-            function: Some(RawFunction {
-                sig: RawFunctionSignature {
-                    inputs: vec![],
-                    output: None,
-                    is_c_variadic: false,
-                },
-                generics: RawGenerics::default(),
-                has_body: true,
-            }),
-            method: None,
-            impl_: None,
-            type_alias: None,
-            constant: None,
-            static_: None,
-            use_: None,
-            macro_: None,
-            assoc_type: None,
-            assoc_const: None,
-        };
+        let mut kind = empty_item_kind();
+        kind.function = Some(test_function());
         assert_eq!(kind.kind_name(), "function");
         assert!(kind.as_function().is_some());
     }
 
     #[test]
     fn test_raw_item_kind_as_function_prefers_function_over_method() {
-        // When both are present, function takes priority
-        let kind = RawItemKind {
-            module: None,
-            struct_: None,
-            struct_field: None,
-            enum_: None,
-            variant: None,
-            trait_: None,
-            function: Some(RawFunction {
-                sig: RawFunctionSignature {
-                    inputs: vec![],
-                    output: None,
-                    is_c_variadic: false,
-                },
-                generics: RawGenerics::default(),
-                has_body: true,
-            }),
-            method: Some(RawFunction {
-                sig: RawFunctionSignature {
-                    inputs: vec![],
-                    output: None,
-                    is_c_variadic: false,
-                },
-                generics: RawGenerics::default(),
-                has_body: false,
-            }),
-            impl_: None,
-            type_alias: None,
-            constant: None,
-            static_: None,
-            use_: None,
-            macro_: None,
-            assoc_type: None,
-            assoc_const: None,
-        };
-        // as_function returns function first
+        let mut kind = empty_item_kind();
+        kind.function = Some(test_function());
+        let mut method = test_function();
+        method.has_body = false;
+        kind.method = Some(method);
         assert!(kind.as_function().unwrap().has_body);
     }
 
     #[test]
     fn test_raw_item_kind_name_other() {
-        let kind = RawItemKind {
-            module: None,
-            struct_: None,
-            struct_field: None,
-            enum_: None,
-            variant: None,
-            trait_: None,
-            function: None,
-            method: None,
-            impl_: None,
-            type_alias: None,
-            constant: None,
-            static_: None,
-            use_: None,
-            macro_: None,
-            assoc_type: None,
-            assoc_const: None,
-        };
+        let kind = empty_item_kind();
         assert_eq!(kind.kind_name(), "other");
     }
 
@@ -1222,19 +1247,14 @@ mod tests {
 
     // ------------------------------------------------------------------------
     // RawType Tests
-    // Note: RawType uses tagged enum with newtype variants, which serde handles
-    // in a specific way. These tests use real rustdoc JSON format.
+    // RawType uses serde's default externally-tagged format:
+    //   {"resolved_path": {"path": ..., "id": ..., "args": ...}}
+    //   "infer"  (unit variant as bare string)
     // ------------------------------------------------------------------------
 
     #[test]
     fn test_raw_type_resolved_path() {
-        // ResolvedPath is a struct variant with named fields
-        let json = r#"{
-            "kind": "resolved_path",
-            "path": "std::vec::Vec",
-            "id": "0:123",
-            "args": null
-        }"#;
+        let json = r#"{"resolved_path": {"path": "std::vec::Vec", "id": "0:123", "args": null}}"#;
         let ty: RawType = serde_json::from_str(json).unwrap();
         if let RawType::ResolvedPath { path, id, args } = ty {
             assert_eq!(path, "std::vec::Vec");
@@ -1247,18 +1267,14 @@ mod tests {
 
     #[test]
     fn test_raw_type_infer() {
-        let json = r#"{"kind": "infer"}"#;
+        let json = r#""infer""#;
         let ty: RawType = serde_json::from_str(json).unwrap();
         assert!(matches!(ty, RawType::Infer));
     }
 
     #[test]
     fn test_raw_type_raw_pointer() {
-        let json = r#"{
-            "kind": "raw_pointer",
-            "is_mutable": true,
-            "type": {"kind": "infer"}
-        }"#;
+        let json = r#"{"raw_pointer": {"is_mutable": true, "type": "infer"}}"#;
         let ty: RawType = serde_json::from_str(json).unwrap();
         if let RawType::RawPointer { is_mutable, type_ } = ty {
             assert!(is_mutable);
@@ -1270,11 +1286,7 @@ mod tests {
 
     #[test]
     fn test_raw_type_array() {
-        let json = r#"{
-            "kind": "array",
-            "type": {"kind": "infer"},
-            "len": "10"
-        }"#;
+        let json = r#"{"array": {"type": "infer", "len": "10"}}"#;
         let ty: RawType = serde_json::from_str(json).unwrap();
         if let RawType::Array { type_, len } = ty {
             assert!(matches!(*type_, RawType::Infer));
@@ -1286,24 +1298,25 @@ mod tests {
 
     // ------------------------------------------------------------------------
     // RawStructKind Tests
+    // v57 format: "unit" (bare string), {"tuple": [...]}, {"plain": {"fields": [...], ...}}
     // ------------------------------------------------------------------------
 
     #[test]
     fn test_raw_struct_kind_unit() {
-        let json = r#"{"kind": "unit"}"#;
+        let json = r#""unit""#;
         let kind: RawStructKind = serde_json::from_str(json).unwrap();
-        assert!(matches!(kind, RawStructKind::Unit));
+        assert!(matches!(kind, RawStructKind::Unit(_)));
     }
 
     #[test]
     fn test_raw_struct_kind_tuple() {
-        let json = r#"{"kind": "tuple", "fields": [1, null, "3"]}"#;
+        let json = r#"{"tuple": [1, null, "3"]}"#;
         let kind: RawStructKind = serde_json::from_str(json).unwrap();
-        if let RawStructKind::Tuple { fields } = kind {
-            assert_eq!(fields.len(), 3);
-            assert_eq!(fields[0], Some("1".to_string()));
-            assert_eq!(fields[1], None);
-            assert_eq!(fields[2], Some("3".to_string()));
+        if let RawStructKind::Tuple { tuple } = kind {
+            assert_eq!(tuple.len(), 3);
+            assert_eq!(tuple[0], Some("1".to_string()));
+            assert_eq!(tuple[1], None);
+            assert_eq!(tuple[2], Some("3".to_string()));
         } else {
             panic!("Expected Tuple struct kind");
         }
@@ -1311,10 +1324,11 @@ mod tests {
 
     #[test]
     fn test_raw_struct_kind_plain() {
-        let json = r#"{"kind": "plain", "fields": ["1", "2"]}"#;
+        let json = r#"{"plain": {"fields": ["1", "2"], "has_stripped_fields": false}}"#;
         let kind: RawStructKind = serde_json::from_str(json).unwrap();
-        if let RawStructKind::Plain { fields } = kind {
-            assert_eq!(fields, vec!["1", "2"]);
+        if let RawStructKind::Plain { plain } = kind {
+            assert_eq!(plain.fields, vec!["1", "2"]);
+            assert!(!plain.has_stripped_fields);
         } else {
             panic!("Expected Plain struct kind");
         }
@@ -1322,44 +1336,56 @@ mod tests {
 
     // ------------------------------------------------------------------------
     // RawVariant Tests
+    // RawVariant is a struct with `kind: RawVariantKind` and optional `discriminant`
+    // v57 format: kind is "plain" (string), {"tuple": [...]}, or {"struct": {"fields": [...]}}
     // ------------------------------------------------------------------------
 
     #[test]
     fn test_raw_variant_plain() {
         let json = r#"{"kind": "plain"}"#;
         let variant: RawVariant = serde_json::from_str(json).unwrap();
-        assert!(matches!(variant, RawVariant::Plain));
+        assert!(matches!(variant.kind, RawVariantKind::Plain(_)));
+        assert!(variant.discriminant.is_none());
+    }
+
+    #[test]
+    fn test_raw_variant_plain_with_discriminant() {
+        let json = r#"{"kind": "plain", "discriminant": {"expr": "42", "value": "42"}}"#;
+        let variant: RawVariant = serde_json::from_str(json).unwrap();
+        assert!(matches!(variant.kind, RawVariantKind::Plain(_)));
+        assert_eq!(variant.discriminant.as_ref().unwrap().value, "42");
     }
 
     #[test]
     fn test_raw_variant_tuple() {
-        let json = r#"{"kind": "tuple", "fields": [1, null]}"#;
+        let json = r#"{"kind": {"tuple": [1, null]}}"#;
         let variant: RawVariant = serde_json::from_str(json).unwrap();
-        if let RawVariant::Tuple { fields } = variant {
-            assert_eq!(fields.len(), 2);
+        if let RawVariantKind::Tuple { tuple } = variant.kind {
+            assert_eq!(tuple.len(), 2);
         } else {
-            panic!("Expected Tuple variant");
+            panic!("Expected Tuple variant kind");
         }
     }
 
     #[test]
     fn test_raw_variant_struct() {
-        let json = r#"{"kind": "struct", "fields": ["1", "2"]}"#;
+        let json = r#"{"kind": {"struct": {"fields": ["1", "2"], "has_stripped_fields": false}}}"#;
         let variant: RawVariant = serde_json::from_str(json).unwrap();
-        if let RawVariant::Struct { fields } = variant {
-            assert_eq!(fields, vec!["1", "2"]);
+        if let RawVariantKind::Struct { fields } = variant.kind {
+            assert_eq!(fields.fields, vec!["1", "2"]);
         } else {
-            panic!("Expected Struct variant");
+            panic!("Expected Struct variant kind");
         }
     }
 
     // ------------------------------------------------------------------------
     // RawGenericParamKind Tests
+    // v57 format: externally tagged — {"lifetime": {...}}, {"type": {...}}, {"const": {...}}
     // ------------------------------------------------------------------------
 
     #[test]
     fn test_raw_generic_param_lifetime() {
-        let json = r#"{"kind": "lifetime", "outlives": ["'b", "'c"]}"#;
+        let json = r#"{"lifetime": {"outlives": ["'b", "'c"]}}"#;
         let param: RawGenericParamKind = serde_json::from_str(json).unwrap();
         if let RawGenericParamKind::Lifetime { outlives } = param {
             assert_eq!(outlives, vec!["'b", "'c"]);
@@ -1370,7 +1396,7 @@ mod tests {
 
     #[test]
     fn test_raw_generic_param_type() {
-        let json = r#"{"kind": "type", "bounds": [], "default": null}"#;
+        let json = r#"{"type": {"bounds": [], "default": null}}"#;
         let param: RawGenericParamKind = serde_json::from_str(json).unwrap();
         if let RawGenericParamKind::Type { bounds, default } = param {
             assert!(bounds.is_empty());
@@ -1382,12 +1408,7 @@ mod tests {
 
     #[test]
     fn test_raw_generic_param_const() {
-        // Const param with an infer type (simpler than primitive for testing)
-        let json = r#"{
-            "kind": "const",
-            "type": {"kind": "infer"},
-            "default": "42"
-        }"#;
+        let json = r#"{"const": {"type": "infer", "default": "42"}}"#;
         let param: RawGenericParamKind = serde_json::from_str(json).unwrap();
         if let RawGenericParamKind::Const { type_, default } = param {
             assert!(matches!(type_, RawType::Infer));
@@ -1412,5 +1433,66 @@ mod tests {
         assert_eq!(path.crate_id, 0);
         assert_eq!(path.path, vec!["std", "collections", "HashMap"]);
         assert_eq!(path.kind, "struct");
+    }
+
+    // ------------------------------------------------------------------------
+    // Integration Test — real core.json
+    // ------------------------------------------------------------------------
+
+    #[test]
+    #[ignore] // Run with: cargo test -- --ignored test_parse_real_core_json
+    fn test_parse_real_core_json() {
+        use std::process::Command;
+        let output = Command::new("rustup")
+            .args(["run", "nightly", "rustc", "--print", "sysroot"])
+            .output()
+            .expect("Failed to get nightly sysroot");
+        if !output.status.success() {
+            eprintln!("nightly toolchain not available, skipping");
+            return;
+        }
+        let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        let json_path = std::path::Path::new(&sysroot).join("share/doc/rust/json/core.json");
+        if !json_path.exists() {
+            eprintln!("core.json not found at {:?}, skipping", json_path);
+            return;
+        }
+        let result = RustdocJson::from_file(&json_path);
+        match result {
+            Ok(doc) => {
+                assert!(
+                    doc.index.len() > 40000,
+                    "Expected >40K items, got {}",
+                    doc.index.len()
+                );
+                eprintln!("Parsed core.json: {} items", doc.index.len());
+            }
+            Err(e) => panic!("Failed to parse core.json: {}", e),
+        }
+    }
+
+    #[test]
+    #[ignore]
+    fn test_parse_real_std_json() {
+        use std::process::Command;
+        let output = Command::new("rustup")
+            .args(["run", "nightly", "rustc", "--print", "sysroot"])
+            .output()
+            .expect("Failed to get nightly sysroot");
+        if !output.status.success() {
+            return;
+        }
+        let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        let json_path = std::path::Path::new(&sysroot).join("share/doc/rust/json/std.json");
+        if !json_path.exists() {
+            return;
+        }
+        let result = RustdocJson::from_file(&json_path);
+        match result {
+            Ok(doc) => {
+                eprintln!("Parsed std.json: {} items", doc.index.len());
+            }
+            Err(e) => panic!("Failed to parse std.json: {}", e),
+        }
     }
 }

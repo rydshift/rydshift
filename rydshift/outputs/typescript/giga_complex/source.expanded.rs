@@ -20,6 +20,9 @@ pub mod giga_complex {
         }
     }
     #[automatically_derived]
+    #[doc(hidden)]
+    unsafe impl ::core::clone::TrivialClone for Vector2 {}
+    #[automatically_derived]
     impl ::core::clone::Clone for Vector2 {
         #[inline]
         fn clone(&self) -> Vector2 {

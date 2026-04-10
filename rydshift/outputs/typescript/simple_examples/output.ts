@@ -8,7 +8,7 @@ export namespace simpleExamples {
 		age: number;
 		email: string | null;
 	}
-	export type Color = "Green" | "Blue" | "Red";
+	export type Color = "Blue" | "Red" | "Green";
 	export type Message =
 		| {
 				readonly tag: "Write";

@@ -14,7 +14,7 @@ export namespace assignmentOperations {
 		remainingLives /= 2;
 		totalScore %= 100;
 		totalScore += bonusPoints * 2 + incrementAmount;
-		multiplierRate *= counterValue / 10.0;
+		MultiplierRate *= counterValue / 10.0;
 		const _unused_bonus = bonusPoints - (remainingLives + 1) * 2;
 		return totalScore;
 	}

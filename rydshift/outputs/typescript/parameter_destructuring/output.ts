@@ -19,12 +19,6 @@ export namespace parameterDestructuring {
 				name: string;
 		  }
 		| {
-				readonly tag: "Blue";
-		  }
-		| {
-				readonly tag: "Red";
-		  }
-		| {
 				readonly tag: "Green";
 		  }
 		| {
@@ -32,6 +26,12 @@ export namespace parameterDestructuring {
 				0: number;
 				1: number;
 				2: number;
+		  }
+		| {
+				readonly tag: "Blue";
+		  }
+		| {
+				readonly tag: "Red";
 		  };
 	export function testTupleParams(arg0: [number, number]): number {
 		const [x, y] = arg0;

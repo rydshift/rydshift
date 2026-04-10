@@ -66,20 +66,30 @@ E.g. `Ok(42)` in a `-> Result<i32, String>` function produces `Result<i32, Strin
 
 `vec![]` macro codegen and generic constructor codegen skip type annotations when inner type is `Unknown` — prevents codegen panic while keeping the panic for top-level Unknown types.
 
+### 9. Rustdoc JSON Parser — Full v57 Compatibility
+**Files:** `rydshift/src/registry/parser.rs`, `rydshift/src/registry/convert.rs`
+
+Parser now fully parses real `core.json` (52498 items) and `std.json` from nightly's `rust-docs-json`:
+- `RawVariantKind::Struct` — changed from flat `Vec<String>` to `RawStructPlainFields` struct (v57 uses `{"struct": {"fields": [...], "has_stripped_fields": bool}}`)
+- `RawStructPlainFields` — added `has_stripped_fields` field
+- `RawTrait` — renamed `is_object_safe` to `is_dyn_compatible` (v57 field name change)
+- `RawFunction` — added `header: Option<RawFunctionHeader>` for const/unsafe/async info
+- `RawFunctionHeader.abi` — changed from `String` to `RawAbi` enum (v57 uses both `"Rust"` and `{"C": {"unwind": false}}`)
+- `RestrictedVisibility.parent` — added `deserialize_id` for integer IDs
+- `RawItemKind` — added `primitive`, `union_`, `proc_macro`, `trait_alias` fields with corresponding structs
+- convert.rs — uses `header.is_async` instead of hardcoded `false`; updated variant struct field access
+- Fixed all 35 unit tests for v57 externally-tagged format
+- Added integration tests that parse real `core.json` and `std.json`
+
 ## In Progress
 
-### Rustdoc JSON Parser Compatibility
-The parser is being fixed incrementally for format v57. Each parse error reveals the next format mismatch. Current status: parses ~85K columns into `core.json` before hitting the next issue. Each fix gets further.
-
 ### Blanket Impl Method Resolution
-Infrastructure is in place (stored in DB, checked during `find_method`), but depends on the parser fully loading the real rustdoc JSON to have concrete trait impls to match against.
+Infrastructure is in place (stored in DB, checked during `find_method`). Parser now fully loads real rustdoc JSON. Next step: verify blanket impls are correctly extracted and stored, and that `find_method` resolves trait methods.
 
 ## Remaining Issues
 
 ### Method Resolution for Trait Methods
-Methods like `.to_string()` (from `ToString` via blanket impl `impl<T: Display> ToString for T`) don't resolve because:
-1. The real rustdoc JSON isn't fully parsing yet (parser compatibility fixes in progress)
-2. Once it parses, blanket impls need the type to have a concrete impl of the bound trait in the DB
+Methods like `.to_string()` (from `ToString` via blanket impl `impl<T: Display> ToString for T`) may now work with the parser fix. Needs testing to verify the full chain: parser → conversion → DB storage → method lookup.
 
 ### Struct Field Access on Unknown Types
 `Struct '{unknown}' has no field named 'id'` — downstream of type resolution. Should reduce as registry and Self resolution improve.

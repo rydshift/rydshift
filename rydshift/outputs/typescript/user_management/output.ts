@@ -29,12 +29,12 @@ export namespace userManagement {
 		marketingEmails: boolean;
 	}
 	export type AccountType =
-		| "PremiumUser"
+		| "GuestUser"
 		| "AdminUser"
 		| "FreeUser"
-		| "GuestUser";
-	export type ThemeType = "DarkMode" | "SystemDefault" | "LightMode";
-	export type PrivacyLevel = "PublicProfile" | "FriendsOnly" | "PrivateProfile";
+		| "PremiumUser";
+	export type ThemeType = "SystemDefault" | "DarkMode" | "LightMode";
+	export type PrivacyLevel = "FriendsOnly" | "PublicProfile" | "PrivateProfile";
 	export type UserAction =
 		| {
 				readonly tag: "ChangePassword";
@@ -43,9 +43,8 @@ export namespace userManagement {
 				new_password: string;
 		  }
 		| {
-				readonly tag: "UpdateProfile";
-				user_id: number;
-				new_data: UserAccount;
+				readonly tag: "CreateAccount";
+				user_data: UserAccount;
 		  }
 		| {
 				readonly tag: "DeactivateAccount";
@@ -53,13 +52,14 @@ export namespace userManagement {
 				reason: string;
 		  }
 		| {
+				readonly tag: "UpdateProfile";
+				user_id: number;
+				new_data: UserAccount;
+		  }
+		| {
 				readonly tag: "LoginAttempt";
 				email_address: string;
 				password_hash: string;
-		  }
-		| {
-				readonly tag: "CreateAccount";
-				user_data: UserAccount;
 		  };
 	export namespace UserAccount {
 		export function createNewUser(

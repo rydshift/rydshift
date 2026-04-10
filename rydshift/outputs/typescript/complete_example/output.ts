@@ -72,15 +72,15 @@ export namespace completeExample {
 		errorMessage: string | null;
 	}
 	export type AccountType =
-		| "BasicUser"
-		| "BusinessUser"
 		| "AdminUser"
-		| "PremiumUser";
+		| "PremiumUser"
+		| "BasicUser"
+		| "BusinessUser";
 	export type SubscriptionStatus =
-		| "ActiveSubscription"
 		| "ExpiredSubscription"
 		| "CancelledSubscription"
-		| "PendingPayment";
+		| "PendingPayment"
+		| "ActiveSubscription";
 	export type PaymentMethod =
 		| {
 				readonly tag: "DigitalWallet";
@@ -106,16 +106,16 @@ export namespace completeExample {
 				payment_amount: number;
 		  }
 		| {
-				readonly tag: "AccountUpgrade";
-				user_id: number;
-				new_account_type: AccountType;
-				upgrade_time: string;
-		  }
-		| {
 				readonly tag: "SecurityAlert";
 				user_id: number;
 				alert_type: string;
 				alert_message: string;
+		  }
+		| {
+				readonly tag: "AccountUpgrade";
+				user_id: number;
+				new_account_type: AccountType;
+				upgrade_time: string;
 		  }
 		| {
 				readonly tag: "UserRegistration";

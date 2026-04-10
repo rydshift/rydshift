@@ -23,9 +23,11 @@ export namespace advancedFeatures {
 	}
 	export type Message =
 		| {
-				readonly tag: "Move";
-				x: number;
-				y: number;
+				readonly tag: "Write";
+				0: string;
+		  }
+		| {
+				readonly tag: "Quit";
 		  }
 		| {
 				readonly tag: "ChangeColor";
@@ -34,11 +36,9 @@ export namespace advancedFeatures {
 				b: number;
 		  }
 		| {
-				readonly tag: "Quit";
-		  }
-		| {
-				readonly tag: "Write";
-				0: string;
+				readonly tag: "Move";
+				x: number;
+				y: number;
 		  };
 	export function processMessage(msg: Message): string {
 		return match(msg, {
@@ -92,7 +92,7 @@ export namespace advancedFeatures {
 		const p = Point.make(3.0, 4.0);
 		return Point.distance_from_origin(p);
 	}
-	export type TrafficLight = "Green" | "Yellow" | "Red";
+	export type TrafficLight = "Green" | "Red" | "Yellow";
 	export namespace TrafficLight {
 		export function duration(self: TrafficLight): number {
 			return (() => {
@@ -142,8 +142,8 @@ export namespace advancedFeatures {
 	}
 	export interface Drawable {
 		name(): string;
-		area(): number;
 		draw(): string;
+		area(): number;
 	}
 	export interface Rectangle {
 		width: number;
@@ -226,9 +226,9 @@ export namespace advancedFeatures {
 	}
 	export type Event =
 		| {
-				readonly tag: "Scroll";
-				delta_x: number;
-				delta_y: number;
+				readonly tag: "KeyPress";
+				key: string;
+				modifiers: Vec<string>;
 		  }
 		| {
 				readonly tag: "Custom";
@@ -236,15 +236,15 @@ export namespace advancedFeatures {
 				data: string;
 		  }
 		| {
-				readonly tag: "KeyPress";
-				key: string;
-				modifiers: Vec<string>;
-		  }
-		| {
 				readonly tag: "Click";
 				x: number;
 				y: number;
 				button: string;
+		  }
+		| {
+				readonly tag: "Scroll";
+				delta_x: number;
+				delta_y: number;
 		  };
 	export function describeEvent(event: Event): string {
 		return match(event, {

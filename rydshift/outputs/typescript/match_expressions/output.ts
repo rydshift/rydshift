@@ -2,23 +2,23 @@ import { Option, Result, match } from "@mirror/typescript";
 export namespace matchExpressions {
 	export type Color =
 		| {
-				readonly tag: "Rgb";
-				0: number;
-				1: number;
-				2: number;
+				readonly tag: "Named";
+				name: string;
 		  }
 		| {
 				readonly tag: "Blue";
-		  }
-		| {
-				readonly tag: "Named";
-				name: string;
 		  }
 		| {
 				readonly tag: "Red";
 		  }
 		| {
 				readonly tag: "Green";
+		  }
+		| {
+				readonly tag: "Rgb";
+				0: number;
+				1: number;
+				2: number;
 		  };
 	export interface Point {
 		x: number;

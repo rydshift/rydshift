@@ -2,13 +2,13 @@ import { Option, Result, Vec } from "@mirror/typescript";
 export namespace ifLetPatterns {
 	export type Color =
 		| {
+				readonly tag: "Green";
+		  }
+		| {
 				readonly tag: "Rgb";
 				0: number;
 				1: number;
 				2: number;
-		  }
-		| {
-				readonly tag: "Blue";
 		  }
 		| {
 				readonly tag: "Red";
@@ -18,7 +18,7 @@ export namespace ifLetPatterns {
 				name: string;
 		  }
 		| {
-				readonly tag: "Green";
+				readonly tag: "Blue";
 		  };
 	export interface Point {
 		x: number;
