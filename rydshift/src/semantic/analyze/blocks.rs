@@ -1,5 +1,8 @@
-use crate::registry::{ResolvedType, PrimitiveType, SemanticAnalyzer, SymbolInfo};
-use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern, ResolvedStatement};
+use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::semantic::{
+    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern,
+    ResolvedStatement,
+};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -40,22 +43,32 @@ impl<'a> SemanticAnalyzer<'a> {
                 }
                 syn::Stmt::Macro(stmt_macro) => {
                     // Analyze macro statements (like panic!(), println!(), etc.)
-                    let macro_name = stmt_macro.mac.path.segments.last()
+                    let macro_name = stmt_macro
+                        .mac
+                        .path
+                        .segments
+                        .last()
                         .map(|s| s.ident.to_string())
                         .unwrap_or_default();
 
                     // Parse macro tokens similar to expr_macro
                     let tokens_str = stmt_macro.mac.tokens.to_string();
-                    let (format_string, args) = self.parse_macro_args_for_stmt(&tokens_str, &macro_name);
+                    let (format_string, args) =
+                        self.parse_macro_args_for_stmt(&tokens_str, &macro_name);
 
                     // Create a macro expression
                     let return_type = match macro_name.as_str() {
-                        "println" | "eprintln" | "print" | "eprint" | "assert" | "assert_eq" | "assert_ne"
-                        | "debug_assert" | "debug_assert_eq" | "debug_assert_ne" => crate::registry::ResolvedType::Unit,
-                        "dbg" => args.first()
+                        "println" | "eprintln" | "print" | "eprint" | "assert" | "assert_eq"
+                        | "assert_ne" | "debug_assert" | "debug_assert_eq" | "debug_assert_ne" => {
+                            crate::registry::ResolvedType::Unit
+                        }
+                        "dbg" => args
+                            .first()
                             .map(|a| a.resolved_type.clone())
                             .unwrap_or(crate::registry::ResolvedType::Unknown),
-                        "panic" | "unreachable" | "unimplemented" | "todo" => crate::registry::ResolvedType::Never,
+                        "panic" | "unreachable" | "unimplemented" | "todo" => {
+                            crate::registry::ResolvedType::Never
+                        }
                         _ => crate::registry::ResolvedType::Unknown,
                     };
 
@@ -219,14 +232,7 @@ impl<'a> SemanticAnalyzer<'a> {
         // Note: assert is NOT a format macro - its first arg is a condition expression
         let is_format_macro = matches!(
             macro_name,
-            "format"
-                | "println"
-                | "eprintln"
-                | "print"
-                | "eprint"
-                | "panic"
-                | "write"
-                | "writeln"
+            "format" | "println" | "eprintln" | "print" | "eprint" | "panic" | "write" | "writeln"
         );
 
         if tokens_str.is_empty() {
@@ -263,7 +269,9 @@ impl<'a> SemanticAnalyzer<'a> {
             } else {
                 // Fallback: create a literal expression for the string
                 args.push(ResolvedExpression {
-                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::String(part.to_string())),
+                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::String(
+                        part.to_string(),
+                    )),
                     resolved_type: ResolvedType::Primitive(PrimitiveType::String),
                 });
             }

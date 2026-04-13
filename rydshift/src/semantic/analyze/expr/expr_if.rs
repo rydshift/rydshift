@@ -3,7 +3,10 @@
 //! This module contains the implementation for analyzing `syn::Expr::If` variants.
 
 use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer};
-use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern, ResolvedStatement};
+use crate::semantic::{
+    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral, ResolvedPattern,
+    ResolvedStatement,
+};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -26,8 +29,10 @@ impl<'a> SemanticAnalyzer<'a> {
             // Analyze the scrutinee (the expression being matched)
             let scrutinee = self.analyze_expr(&let_expr.expr);
 
-            // Analyze the pattern to extract bindings
-            let pattern = self.analyze_pattern(&let_expr.pat);
+            // Analyze the pattern with the scrutinee type so prelude variants
+            // (Ok/Err/Some) bind their inner generic params correctly.
+            let pattern =
+                self.analyze_pattern_with_type(&let_expr.pat, &scrutinee.resolved_type);
 
             // Generate the condition based on the pattern type
             let condition = self.generate_if_let_condition(&scrutinee, &pattern);
@@ -236,14 +241,10 @@ impl<'a> SemanticAnalyzer<'a> {
             }
 
             // Handle tuple patterns - for Option<(T, U)>, check !== null
-            ResolvedPattern::Tuple(_) => {
-                self.make_null_check(scrutinee, false)
-            }
+            ResolvedPattern::Tuple(_) => self.make_null_check(scrutinee, false),
 
             // Handle identifier patterns - for Option<T>, check !== null
-            ResolvedPattern::Identifier { .. } => {
-                self.make_null_check(scrutinee, false)
-            }
+            ResolvedPattern::Identifier { .. } => self.make_null_check(scrutinee, false),
 
             // Default fallback: !== null (most common case for if-let with Option)
             _ => self.make_null_check(scrutinee, false),
@@ -251,11 +252,7 @@ impl<'a> SemanticAnalyzer<'a> {
     }
 
     /// Creates a null check expression: scrutinee !== null or scrutinee === null
-    fn make_null_check(
-        &self,
-        scrutinee: &ResolvedExpression,
-        is_eq: bool,
-    ) -> ResolvedExpression {
+    fn make_null_check(&self, scrutinee: &ResolvedExpression, is_eq: bool) -> ResolvedExpression {
         let op = if is_eq {
             crate::semantic::ResolvedBinaryOp::Eq
         } else {
@@ -276,11 +273,7 @@ impl<'a> SemanticAnalyzer<'a> {
     }
 
     /// Creates a Result check expression: scrutinee.ok === true or scrutinee.ok === false
-    fn make_result_check(
-        &self,
-        scrutinee: &ResolvedExpression,
-        is_ok: bool,
-    ) -> ResolvedExpression {
+    fn make_result_check(&self, scrutinee: &ResolvedExpression, is_ok: bool) -> ResolvedExpression {
         // scrutinee.ok
         let field_access = ResolvedExpression {
             kind: ResolvedExpressionKind::FieldAccess {
@@ -342,13 +335,14 @@ impl<'a> SemanticAnalyzer<'a> {
 
     /// Check if an enum is "simple" (all unit variants)
     fn is_simple_enum(&self, enum_name: &str) -> bool {
-use crate::registry::{EnumVariant, SymbolInfo};
+        use crate::registry::{EnumVariant, SymbolInfo};
 
         for (_, info) in self.module().symbol_table.iter() {
             if let SymbolInfo::Enum { name, variants, .. } = info
-                && name == enum_name {
-                    return variants.values().all(|v| matches!(v, EnumVariant::Unit));
-                }
+                && name == enum_name
+            {
+                return variants.values().all(|v| matches!(v, EnumVariant::Unit));
+            }
         }
         // If we can't find the enum, assume it's complex to be safe
         false

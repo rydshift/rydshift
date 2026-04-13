@@ -13,15 +13,13 @@
 
 use super::RegistryError;
 use crate::registry::{ImplInfo, SymbolInfo};
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 use tokio::runtime::Runtime;
 
 /// Get or create a shared tokio runtime for blocking on async operations
 fn get_runtime() -> &'static Runtime {
     static RUNTIME: OnceLock<Runtime> = OnceLock::new();
-    RUNTIME.get_or_init(|| {
-        Runtime::new().expect("Failed to create tokio runtime")
-    })
+    RUNTIME.get_or_init(|| Runtime::new().expect("Failed to create tokio runtime"))
 }
 
 /// Block on an async operation using the shared tokio runtime
@@ -29,22 +27,43 @@ fn block_on<F: std::future::Future>(f: F) -> F::Output {
     get_runtime().block_on(f)
 }
 use serde::{Deserialize, Serialize};
-use surrealdb_types::SurrealValue;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use surrealdb::Surreal;
 use surrealdb::engine::local::{Db, RocksDb};
+use surrealdb_types::SurrealValue;
 
 #[derive(Debug, SurrealValue)]
 struct CountResult {
     count: usize,
 }
 
+/// In-memory caches for hot read paths.
+///
+/// Stdlib data never changes after the registry is loaded, so per-process
+/// memoization turns hundreds of SurrealDB queries per method-resolution call
+/// into one upfront query. Without this, large source files take 10+ minutes
+/// to compile.
+#[derive(Default)]
+struct ReadCache {
+    /// (table, type_path) → impls list
+    impls_for_type: HashMap<(String, String), Vec<(String, ImplInfo)>>,
+    /// table → blanket impls
+    blanket_impls: HashMap<String, Vec<(String, String)>>,
+    /// (table, path) → symbol (None means "looked up, not found")
+    symbol_by_path: HashMap<(String, String), Option<SymbolInfo>>,
+    /// (table, simple_name) → matching symbols
+    symbols_by_name: HashMap<(String, String), Vec<SymbolInfo>>,
+    /// (table, type_path, method_name) → method symbol (None means "not found")
+    find_method: HashMap<(String, String, String), Option<SymbolInfo>>,
+}
+
 /// Central SurrealDB client for rydshift
 pub struct RydshiftDb {
     db: Arc<Surreal<Db>>,
     project_name: String,
+    cache: Mutex<ReadCache>,
 }
 
 /// Record types stored in module tables
@@ -120,9 +139,36 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to use namespace/db: {}", e)))
         })?;
 
+        // Define indexes on stdlib tables so name/path/type lookups don't
+        // table-scan 50K+ symbol records. The cost dominated semantic analysis
+        // before this — every method call did O(N) scans.
+        for table in ["std", "core"] {
+            for stmt in [
+                format!(
+                    "DEFINE INDEX IF NOT EXISTS {tbl}_simple_name ON TABLE {tbl} FIELDS simple_name;",
+                    tbl = table
+                ),
+                format!(
+                    "DEFINE INDEX IF NOT EXISTS {tbl}_path ON TABLE {tbl} FIELDS path;",
+                    tbl = table
+                ),
+                format!(
+                    "DEFINE INDEX IF NOT EXISTS {tbl}_type_path ON TABLE {tbl} FIELDS type_path;",
+                    tbl = table
+                ),
+                format!(
+                    "DEFINE INDEX IF NOT EXISTS {tbl}_kind ON TABLE {tbl} FIELDS kind;",
+                    tbl = table
+                ),
+            ] {
+                let _ = block_on(async { db.query(stmt).await });
+            }
+        }
+
         Ok(Self {
             db: Arc::new(db),
             project_name,
+            cache: Mutex::new(ReadCache::default()),
         })
     }
 
@@ -161,16 +207,15 @@ impl RydshiftDb {
     /// Returns Ok(true) if the table needs to be rebuilt (including when stale/corrupt data is found).
     pub fn module_needs_rebuild(&self, table: &str, new_hash: &str) -> Result<bool, RegistryError> {
         let table_owned = table.to_string();
-        let record: Option<ModuleRecord> = match block_on(async {
-            self.db.select((&table_owned, "meta")).await
-        }) {
-            Ok(r) => r,
-            Err(_) => {
-                // Stale or incompatible data (e.g. SurrealDB version upgrade) — force rebuild
-                let _ = self.clear_module(table);
-                return Ok(true);
-            }
-        };
+        let record: Option<ModuleRecord> =
+            match block_on(async { self.db.select((&table_owned, "meta")).await }) {
+                Ok(r) => r,
+                Err(_) => {
+                    // Stale or incompatible data (e.g. SurrealDB version upgrade) — force rebuild
+                    let _ = self.clear_module(table);
+                    return Ok(true);
+                }
+            };
 
         match record {
             Some(ModuleRecord::Meta { source_hash, .. }) => Ok(source_hash != new_hash),
@@ -197,6 +242,15 @@ impl RydshiftDb {
     /// Clear all records from a module table
     pub fn clear_module(&self, table: &str) -> Result<(), RegistryError> {
         let table_owned = table.to_string();
+        // Drop any cached reads for this table — they're now stale.
+        {
+            let mut cache = self.cache.lock().unwrap();
+            cache.blanket_impls.remove(table);
+            cache.impls_for_type.retain(|(t, _), _| t != table);
+            cache.symbol_by_path.retain(|(t, _), _| t != table);
+            cache.symbols_by_name.retain(|(t, _), _| t != table);
+            cache.find_method.retain(|(t, _, _), _| t != table);
+        }
         block_on(async {
             // Delete all records; ignore errors (table may not exist yet)
             let _: Result<Vec<surrealdb_types::Value>, _> = self.db.delete(&table_owned).await;
@@ -223,10 +277,13 @@ impl RydshiftDb {
         let record_id = format!("symbol:{}", id);
         let project = self.project_name().to_string();
 
+        // Upsert: stdlib types (e.g. `i128::shr_assign`) can come from many
+        // overloaded impls that hash to the same record ID. Last write wins —
+        // they're functionally equivalent for the registry's purposes.
         block_on(async {
             let _: Option<ModuleRecord> = self
                 .db
-                .create((&table_owned, record_id.as_str()))
+                .upsert((&table_owned, record_id.as_str()))
                 .content(record)
                 .await
                 .map_err(|e| {
@@ -263,7 +320,7 @@ impl RydshiftDb {
         block_on(async {
             let _: Option<ModuleRecord> = self
                 .db
-                .create((&table_owned, record_id.as_str()))
+                .upsert((&table_owned, record_id.as_str()))
                 .content(record)
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to store impl: {}", e)))?;
@@ -289,7 +346,7 @@ impl RydshiftDb {
         block_on(async {
             let _: Option<ModuleRecord> = self
                 .db
-                .create((&table_owned, "meta"))
+                .upsert((&table_owned, "meta"))
                 .content(record)
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to store metadata: {}", e)))?;
@@ -319,7 +376,7 @@ impl RydshiftDb {
         block_on(async {
             let _: Option<ModuleRecord> = self
                 .db
-                .create((&table_owned, record_id.as_str()))
+                .upsert((&table_owned, record_id.as_str()))
                 .content(record)
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to store reexport: {}", e)))?;
@@ -340,21 +397,38 @@ impl RydshiftDb {
         };
 
         let table_owned = table.to_string();
-        let record_id = format!("blanket:{}:{}", generate_record_id(impl_trait), generate_record_id(bound_trait));
+        let record_id = format!(
+            "blanket:{}:{}",
+            generate_record_id(impl_trait),
+            generate_record_id(bound_trait)
+        );
 
         block_on(async {
             let _: Option<ModuleRecord> = self
                 .db
-                .create((&table_owned, record_id.as_str()))
+                .upsert((&table_owned, record_id.as_str()))
                 .content(record)
                 .await
-                .map_err(|e| RegistryError::Parse(format!("Failed to store blanket impl: {}", e)))?;
+                .map_err(|e| {
+                    RegistryError::Parse(format!("Failed to store blanket impl: {}", e))
+                })?;
             Ok(())
         })
     }
 
     /// Get all blanket impls from a table.
     pub fn get_blanket_impls(&self, table: &str) -> Result<Vec<(String, String)>, RegistryError> {
+        if let Some(cached) = self
+            .cache
+            .lock()
+            .unwrap()
+            .blanket_impls
+            .get(table)
+            .cloned()
+        {
+            return Ok(cached);
+        }
+
         let table_owned = table.to_string();
 
         let records: Vec<ModuleRecord> = block_on(async {
@@ -369,10 +443,19 @@ impl RydshiftDb {
 
         let mut results = Vec::new();
         for record in records {
-            if let ModuleRecord::BlanketImpl { impl_trait, bound_trait } = record {
+            if let ModuleRecord::BlanketImpl {
+                impl_trait,
+                bound_trait,
+            } = record
+            {
                 results.push((impl_trait, bound_trait));
             }
         }
+        self.cache
+            .lock()
+            .unwrap()
+            .blanket_impls
+            .insert(table.to_string(), results.clone());
         Ok(results)
     }
 
@@ -396,7 +479,11 @@ impl RydshiftDb {
 
         match record {
             Some(ModuleRecord::Symbol { symbol, .. }) => Ok(Some(symbol)),
-            Some(ModuleRecord::Reexport { source_table, source_id, .. }) => {
+            Some(ModuleRecord::Reexport {
+                source_table,
+                source_id,
+                ..
+            }) => {
                 // Follow the link to the source table
                 self.get_symbol_by_id(&source_table, &source_id)
             }
@@ -411,6 +498,18 @@ impl RydshiftDb {
         table: &str,
         path: &str,
     ) -> Result<Option<SymbolInfo>, RegistryError> {
+        let cache_key = (table.to_string(), path.to_string());
+        if let Some(cached) = self
+            .cache
+            .lock()
+            .unwrap()
+            .symbol_by_path
+            .get(&cache_key)
+            .cloned()
+        {
+            return Ok(cached);
+        }
+
         let table_owned = table.to_string();
         let path_owned = path.to_string();
 
@@ -425,16 +524,30 @@ impl RydshiftDb {
                 .map_err(|e| RegistryError::Parse(format!("Failed to get result: {}", e)))
         })?;
 
+        let mut result = None;
         for record in records {
             match record {
-                ModuleRecord::Symbol { symbol, .. } => return Ok(Some(symbol)),
-                ModuleRecord::Reexport { source_table, source_id, .. } => {
-                    return self.get_symbol_by_id(&source_table, &source_id);
+                ModuleRecord::Symbol { symbol, .. } => {
+                    result = Some(symbol);
+                    break;
+                }
+                ModuleRecord::Reexport {
+                    source_table,
+                    source_id,
+                    ..
+                } => {
+                    result = self.get_symbol_by_id(&source_table, &source_id)?;
+                    break;
                 }
                 _ => {}
             }
         }
-        Ok(None)
+        self.cache
+            .lock()
+            .unwrap()
+            .symbol_by_path
+            .insert(cache_key, result.clone());
+        Ok(result)
     }
 
     /// Get symbols by simple name from a module table
@@ -443,6 +556,18 @@ impl RydshiftDb {
         table: &str,
         name: &str,
     ) -> Result<Vec<SymbolInfo>, RegistryError> {
+        let cache_key = (table.to_string(), name.to_string());
+        if let Some(cached) = self
+            .cache
+            .lock()
+            .unwrap()
+            .symbols_by_name
+            .get(&cache_key)
+            .cloned()
+        {
+            return Ok(cached);
+        }
+
         let table_owned = table.to_string();
         let name_owned = name.to_string();
 
@@ -461,7 +586,11 @@ impl RydshiftDb {
         for record in records {
             match record {
                 ModuleRecord::Symbol { symbol, .. } => results.push(symbol),
-                ModuleRecord::Reexport { source_table, source_id, .. } => {
+                ModuleRecord::Reexport {
+                    source_table,
+                    source_id,
+                    ..
+                } => {
                     if let Ok(Some(symbol)) = self.get_symbol_by_id(&source_table, &source_id) {
                         results.push(symbol);
                     }
@@ -469,6 +598,11 @@ impl RydshiftDb {
                 _ => {}
             }
         }
+        self.cache
+            .lock()
+            .unwrap()
+            .symbols_by_name
+            .insert(cache_key, results.clone());
         Ok(results)
     }
 
@@ -515,6 +649,18 @@ impl RydshiftDb {
         table: &str,
         type_path: &str,
     ) -> Result<Vec<(String, ImplInfo)>, RegistryError> {
+        let cache_key = (table.to_string(), type_path.to_string());
+        if let Some(cached) = self
+            .cache
+            .lock()
+            .unwrap()
+            .impls_for_type
+            .get(&cache_key)
+            .cloned()
+        {
+            return Ok(cached);
+        }
+
         let table_owned = table.to_string();
         let type_path_owned = type_path.to_string();
 
@@ -540,6 +686,11 @@ impl RydshiftDb {
                 results.push((trait_path, impl_info));
             }
         }
+        self.cache
+            .lock()
+            .unwrap()
+            .impls_for_type
+            .insert(cache_key, results.clone());
         Ok(results)
     }
 
@@ -642,6 +793,36 @@ impl RydshiftDb {
         type_path: &str,
         method_name: &str,
     ) -> Result<Option<SymbolInfo>, RegistryError> {
+        let cache_key = (
+            table.to_string(),
+            type_path.to_string(),
+            method_name.to_string(),
+        );
+        if let Some(cached) = self
+            .cache
+            .lock()
+            .unwrap()
+            .find_method
+            .get(&cache_key)
+            .cloned()
+        {
+            return Ok(cached);
+        }
+        let result = self.find_method_uncached(table, type_path, method_name)?;
+        self.cache
+            .lock()
+            .unwrap()
+            .find_method
+            .insert(cache_key, result.clone());
+        Ok(result)
+    }
+
+    fn find_method_uncached(
+        &self,
+        table: &str,
+        type_path: &str,
+        method_name: &str,
+    ) -> Result<Option<SymbolInfo>, RegistryError> {
         // First, try direct path lookup: type_path::method_name
         let method_path = format!("{}::{}", type_path, method_name);
         if let Some(method) = self.get_symbol_by_path(table, &method_path)?
@@ -653,23 +834,31 @@ impl RydshiftDb {
         // Check concrete trait implementations for this type
         let impls = self.get_impls_for_type(table, type_path)?;
         for (trait_path, _impl_info) in &impls {
-            if let Some(sym) = self.find_method_in_trait(table, type_path, trait_path, method_name)? {
+            if let Some(sym) =
+                self.find_method_in_trait(table, type_path, trait_path, method_name)?
+            {
                 return Ok(Some(sym));
             }
         }
 
         // Check blanket impls: if this type implements a bound trait,
         // it gets the blanket trait's methods too.
+        // Real rustdoc uses simple trait names (e.g. "Display", "ToString")
+        // in both impl traits and blanket bounds, so we match by simple name.
         let blankets = self.get_blanket_impls(table)?;
-        let impl_traits: Vec<String> = impls.iter().map(|(tp, _)| tp.clone()).collect();
+        let impl_trait_simples: Vec<&str> =
+            impls.iter().map(|(tp, _)| trait_simple_name(tp)).collect();
         for (impl_trait, bound_trait) in &blankets {
-            // Check if this type has a concrete impl of the bound trait
-            let has_bound = impl_traits.iter().any(|t| t == bound_trait || t.ends_with(&format!("::{bound_trait}")))
-                || self.implements_trait(table, type_path, bound_trait).unwrap_or(false);
-            if has_bound {
-                if let Some(sym) = self.find_method_in_trait(table, type_path, impl_trait, method_name)? {
-                    return Ok(Some(sym));
-                }
+            let bound_simple = trait_simple_name(bound_trait);
+            let has_bound = impl_trait_simples.iter().any(|t| *t == bound_simple)
+                || self
+                    .implements_trait(table, type_path, bound_trait)
+                    .unwrap_or(false);
+            if has_bound
+                && let Some(sym) =
+                    self.find_method_in_trait(table, type_path, impl_trait, method_name)?
+            {
+                return Ok(Some(sym));
             }
         }
 
@@ -743,6 +932,15 @@ impl RydshiftDb {
         }
         Ok(results)
     }
+}
+
+/// Return the trailing path segment of a `::`-separated trait path.
+///
+/// Rustdoc emits trait paths as the source-level name (e.g. `Display` rather
+/// than `core::fmt::Display`), so simple-name comparison is the lingua franca
+/// for matching impls and blanket bounds across both core and std tables.
+fn trait_simple_name(path: &str) -> &str {
+    path.rsplit("::").next().unwrap_or(path)
 }
 
 /// Calculate a hash for a file's contents

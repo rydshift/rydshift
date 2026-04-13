@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::semantic::ResolvedExpression;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -30,18 +30,20 @@ impl<'a> JsCodegen<'a> {
                         stmts: vec![Stmt::ForOf(swc_core::ecma::ast::ForOfStmt {
                             span: DUMMY_SP,
                             is_await: false,
-                            left: swc_core::ecma::ast::ForHead::VarDecl(Box::new(swc_core::ecma::ast::VarDecl {
-                                span: DUMMY_SP,
-                                kind: swc_core::ecma::ast::VarDeclKind::Const,
-                                declare: false,
-                                decls: vec![swc_core::ecma::ast::VarDeclarator {
+                            left: swc_core::ecma::ast::ForHead::VarDecl(Box::new(
+                                swc_core::ecma::ast::VarDecl {
                                     span: DUMMY_SP,
-                                    name: loop_var_pat,
-                                    init: None,
-                                    definite: false,
-                                }],
-                                ctxt: SyntaxContext::empty(),
-                            })),
+                                    kind: swc_core::ecma::ast::VarDeclKind::Const,
+                                    declare: false,
+                                    decls: vec![swc_core::ecma::ast::VarDeclarator {
+                                        span: DUMMY_SP,
+                                        name: loop_var_pat,
+                                        init: None,
+                                        definite: false,
+                                    }],
+                                    ctxt: SyntaxContext::empty(),
+                                },
+                            )),
                             right: Box::new(iter_expr),
                             body: Box::new(Stmt::Block(BlockStmt {
                                 span: DUMMY_SP,

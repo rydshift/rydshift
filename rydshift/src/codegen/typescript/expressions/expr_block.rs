@@ -1,7 +1,9 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr};
+use swc_core::ecma::ast::{
+    ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ParenExpr,
+};
 
 impl<'a> TsCodegen<'a> {
     pub(crate) fn compile_block_expr(&self, block: &crate::semantic::ResolvedBlock) -> Expr {

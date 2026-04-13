@@ -8,9 +8,9 @@ use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_core::common::{SyntaxContext, DUMMY_SP};
+use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
-    BlockStmt, CallExpr, Callee, Decl, Expr, ExportDecl, ExprOrSpread, FnDecl, Function, Ident,
+    BlockStmt, CallExpr, Callee, Decl, ExportDecl, Expr, ExprOrSpread, FnDecl, Function, Ident,
     IdentName, MemberExpr, MemberProp, ModuleDecl, ModuleItem, NewExpr, Param, Pat, ReturnStmt,
     Stmt, Str, ThrowStmt, TsTypeAnn, TsTypeParam, TsTypeParamDecl,
 };
@@ -26,8 +26,7 @@ impl<'a> TsCodegen<'a> {
     pub(crate) fn generate_foreign_module(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
         let symbol = self.module.symbol_table.get(id)?;
 
-        let SymbolInfo::ForeignModule { abi, functions } = symbol
-        else {
+        let SymbolInfo::ForeignModule { abi, functions } = symbol else {
             return None;
         };
 
@@ -61,11 +60,7 @@ impl<'a> TsCodegen<'a> {
             }
         }
 
-        if items.is_empty() {
-            None
-        } else {
-            Some(items)
-        }
+        if items.is_empty() { None } else { Some(items) }
     }
 
     /// Generate a TypeScript passthrough function for `extern "JavaScript"` blocks.

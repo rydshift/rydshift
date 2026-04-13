@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use crate::semantic::ResolvedExpression;
 use swc_core::common::DUMMY_SP;
 use swc_core::ecma::ast::{Expr, IdentName, Lit, ObjectLit, PropOrSpread, TsConstAssertion};
@@ -22,7 +22,9 @@ impl<'a> TsCodegen<'a> {
                 }
             }
             // None -> null
-            ("Option", "None") => Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP })),
+            ("Option", "None") => {
+                Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))
+            }
             // Ok(value) -> ({ ok: true, value: value } as const)
             ("Result", "Ok") => {
                 let value_expr = if let Some(arg) = args.first() {

@@ -69,27 +69,31 @@ impl<'a> TsCodegen<'a> {
                                     TsPropertySignature {
                                         span: DUMMY_SP,
                                         readonly: true,
-                                        key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
-                                            "tag".into(),
-                                            DUMMY_SP,
-                                            SyntaxContext::empty(),
-                                        ))),
+                                        key: Box::new(swc_core::ecma::ast::Expr::Ident(
+                                            Ident::new(
+                                                "tag".into(),
+                                                DUMMY_SP,
+                                                SyntaxContext::empty(),
+                                            ),
+                                        )),
                                         computed: false,
                                         optional: false,
                                         type_ann: Some(Box::new(TsTypeAnn {
                                             span: DUMMY_SP,
-                                            type_ann: Box::new(swc_core::ecma::ast::TsType::TsLitType(
-                                                swc_core::ecma::ast::TsLitType {
-                                                    span: DUMMY_SP,
-                                                    lit: swc_core::ecma::ast::TsLit::Str(
-                                                        swc_core::ecma::ast::Str {
-                                                            span: DUMMY_SP,
-                                                            value: variant_name.clone().into(),
-                                                            raw: None,
-                                                        },
-                                                    ),
-                                                },
-                                            )),
+                                            type_ann: Box::new(
+                                                swc_core::ecma::ast::TsType::TsLitType(
+                                                    swc_core::ecma::ast::TsLitType {
+                                                        span: DUMMY_SP,
+                                                        lit: swc_core::ecma::ast::TsLit::Str(
+                                                            swc_core::ecma::ast::Str {
+                                                                span: DUMMY_SP,
+                                                                value: variant_name.clone().into(),
+                                                                raw: None,
+                                                            },
+                                                        ),
+                                                    },
+                                                ),
+                                            ),
                                         })),
                                     },
                                 ),
@@ -134,13 +138,15 @@ impl<'a> TsCodegen<'a> {
                                                 TsPropertySignature {
                                                     span: DUMMY_SP,
                                                     readonly: false,
-                                                    key: Box::new(swc_core::ecma::ast::Expr::Ident(
-                                                        Ident::new(
-                                                            field_name.clone().into(),
-                                                            DUMMY_SP,
-                                                            SyntaxContext::empty(),
+                                                    key: Box::new(
+                                                        swc_core::ecma::ast::Expr::Ident(
+                                                            Ident::new(
+                                                                field_name.clone().into(),
+                                                                DUMMY_SP,
+                                                                SyntaxContext::empty(),
+                                                            ),
                                                         ),
-                                                    )),
+                                                    ),
                                                     computed: false,
                                                     optional: false,
                                                     type_ann: Some(Box::new(TsTypeAnn {

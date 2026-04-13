@@ -178,7 +178,9 @@ impl<'a> TsCodegen<'a> {
                     && resolved_import.path.get(1).map(|s| s.as_str()) == Some("web_api")
                     && matches!(
                         resolved_import.path.get(2).map(|s| s.as_str()),
-                        Some("document" | "window" | "console" | "local_storage" | "session_storage")
+                        Some(
+                            "document" | "window" | "console" | "local_storage" | "session_storage"
+                        )
                     );
                 if is_web_api_global {
                     continue;
@@ -345,7 +347,11 @@ impl<'a> Codegen for TsCodegen<'a> {
         TsCodegen::generate_static(self, id)
     }
 
-    fn generate_module_item(&self, id: SymbolId, items: &[ResolvedItem]) -> Option<Vec<ModuleItem>> {
+    fn generate_module_item(
+        &self,
+        id: SymbolId,
+        items: &[ResolvedItem],
+    ) -> Option<Vec<ModuleItem>> {
         TsCodegen::generate_module(self, id, items)
     }
 
@@ -386,7 +392,11 @@ impl<'a> Codegen for TsCodegen<'a> {
                             } else {
                                 name.to_case(Case::Camel)
                             };
-                            Expr::Ident(Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()))
+                            Expr::Ident(Ident::new(
+                                ts_name.into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ))
                         }
                         SymbolInfo::Function { name, .. } => Expr::Ident(Ident::new(
                             name.to_case(Case::Camel).into(),
@@ -408,6 +418,9 @@ impl<'a> Codegen for TsCodegen<'a> {
                 args,
                 type_args: _,
             } => self.compile_function_call(*function_id, args),
+            ResolvedExpressionKind::DynamicCall { callee, args } => {
+                self.compile_dynamic_call(callee, args)
+            }
             ResolvedExpressionKind::MethodCall {
                 receiver,
                 method_name,
@@ -495,7 +508,12 @@ impl<'a> Codegen for TsCodegen<'a> {
                 struct_id,
                 struct_name,
                 fields,
-            } => self.compile_tuple_struct_literal(*struct_id, struct_name, fields, &expr.resolved_type),
+            } => self.compile_tuple_struct_literal(
+                *struct_id,
+                struct_name,
+                fields,
+                &expr.resolved_type,
+            ),
             ResolvedExpressionKind::EnumVariantLiteral {
                 enum_id,
                 enum_name: _,
@@ -506,7 +524,9 @@ impl<'a> Codegen for TsCodegen<'a> {
                 type_name,
                 method_name,
                 args,
-            } => self.compile_std_type_constructor(type_name, method_name, args, &expr.resolved_type),
+            } => {
+                self.compile_std_type_constructor(type_name, method_name, args, &expr.resolved_type)
+            }
             ResolvedExpressionKind::PreludeEnumVariant {
                 enum_name,
                 variant_name,
@@ -520,7 +540,12 @@ impl<'a> Codegen for TsCodegen<'a> {
                 start,
                 end,
                 inclusive,
-            } => self.compile_range_expr(start.as_deref(), end.as_deref(), *inclusive, &expr.resolved_type),
+            } => self.compile_range_expr(
+                start.as_deref(),
+                end.as_deref(),
+                *inclusive,
+                &expr.resolved_type,
+            ),
             ResolvedExpressionKind::Await(inner) => Expr::Await(AwaitExpr {
                 span: DUMMY_SP,
                 arg: Box::new(self.compile_expr(inner)),

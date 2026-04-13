@@ -76,13 +76,14 @@ impl<'a> SemanticAnalyzer<'a> {
 
         // Rule: Pointer casts are not applicable to the TypeScript target and are disallowed.
         if let ResolvedType::Reference(_) = source_type
-            && let ResolvedType::Reference(_) = target_type {
-                eprintln!(
-                    "Error: Casting between reference types is not a valid `as` cast: {:?} to {:?}.",
-                    source_type, target_type
-                );
-                return;
-            }
+            && let ResolvedType::Reference(_) = target_type
+        {
+            eprintln!(
+                "Error: Casting between reference types is not a valid `as` cast: {:?} to {:?}.",
+                source_type, target_type
+            );
+            return;
+        }
 
         // If none of the above rules match, the cast is invalid.
         eprintln!(

@@ -134,11 +134,13 @@ impl<'a> TsCodegen<'a> {
                                 span: DUMMY_SP,
                                 params: vec![Box::new(TsType::TsTypeRef(TsTypeRef {
                                     span: DUMMY_SP,
-                                    type_name: swc_core::ecma::ast::TsEntityName::Ident(Ident::new(
-                                        generic.name.clone().into(),
-                                        DUMMY_SP,
-                                        SyntaxContext::empty(),
-                                    )),
+                                    type_name: swc_core::ecma::ast::TsEntityName::Ident(
+                                        Ident::new(
+                                            generic.name.clone().into(),
+                                            DUMMY_SP,
+                                            SyntaxContext::empty(),
+                                        ),
+                                    ),
                                     type_params: None,
                                 }))],
                             })),

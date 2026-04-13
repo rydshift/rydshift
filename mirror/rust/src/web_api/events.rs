@@ -1,4 +1,3 @@
-
 use super::dom::EventTarget;
 
 #[derive(Debug, Clone)]

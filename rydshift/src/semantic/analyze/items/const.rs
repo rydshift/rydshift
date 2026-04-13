@@ -13,7 +13,10 @@ impl<'a> SemanticAnalyzer<'a> {
         let value = self.analyze_expr(&item.expr);
 
         // Register in symbol table
-        let info = SymbolInfo::Variable { name: name.clone(), ty };
+        let info = SymbolInfo::Variable {
+            name: name.clone(),
+            ty,
+        };
         let id = self.module_mut().symbol_table.add(info);
 
         // Define in current scope so it can be referenced

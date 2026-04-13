@@ -77,10 +77,11 @@ impl<'ast, 'a, 'b> Visit<'ast> for BreakFinderVisitor<'a, 'b> {
     fn visit_expr_break(&mut self, break_expr: &'ast syn::ExprBreak) {
         let break_label = break_expr.label.as_ref().map(|l| l.ident.to_string());
         if self.target_label == break_label.as_deref()
-            && let Some(value_expr) = &break_expr.expr {
-                let resolved_value = self.analyzer.analyze_expr(value_expr);
-                self.break_types.push(resolved_value.resolved_type);
-            }
+            && let Some(value_expr) = &break_expr.expr
+        {
+            let resolved_value = self.analyzer.analyze_expr(value_expr);
+            self.break_types.push(resolved_value.resolved_type);
+        }
     }
 
     // Stop the visitor from descending into nested loops.

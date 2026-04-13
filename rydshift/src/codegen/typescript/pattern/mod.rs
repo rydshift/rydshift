@@ -17,260 +17,343 @@ impl<'a> TsCodegen<'a> {
         pattern: &ResolvedPattern,
         scrutinee: &Ident,
     ) -> Option<Expr> {
-        use crate::semantic::ResolvedPattern;
+        self.compile_pattern_condition_for_expr(pattern, Expr::Ident(scrutinee.clone()))
+    }
+
+    fn compile_pattern_condition_for_expr(
+        &self,
+        pattern: &ResolvedPattern,
+        scrutinee: Expr,
+    ) -> Option<Expr> {
+        use crate::semantic::{EnumVariantPattern, ResolvedPattern};
+
         match pattern {
-            ResolvedPattern::Wildcard => None,          // Always matches
-            ResolvedPattern::Identifier { .. } => None, // Always matches (binds to value)
+            ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => None,
+            ResolvedPattern::At { subpattern, .. } => {
+                self.compile_pattern_condition_for_expr(subpattern, scrutinee)
+            }
             ResolvedPattern::Literal(lit) => {
-                // Compare scrutinee === literal
-                let lit_expr = self.compile_literal(lit, None);
-                Some(Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::EqEqEq,
-                    left: Box::new(Expr::Ident(scrutinee.clone())),
-                    right: Box::new(lit_expr),
-                }))
+                Some(self.eq_expr(scrutinee, self.compile_literal(lit, None)))
+            }
+            ResolvedPattern::Tuple(patterns) => {
+                let mut conditions = vec![self.eq_expr(
+                    self.length_expr(scrutinee.clone()),
+                    self.number_expr(patterns.len()),
+                )];
+
+                for (idx, subpattern) in patterns.iter().enumerate() {
+                    if let Some(condition) = self.compile_pattern_condition_for_expr(
+                        subpattern,
+                        self.index_expr(scrutinee.clone(), idx),
+                    ) {
+                        conditions.push(condition);
+                    }
+                }
+
+                self.combine_conditions(BinaryOp::LogicalAnd, conditions)
+            }
+            ResolvedPattern::TupleStruct { patterns, .. } => {
+                let conditions: Vec<_> = patterns
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(idx, subpattern)| {
+                        self.compile_pattern_condition_for_expr(
+                            subpattern,
+                            self.index_expr(scrutinee.clone(), idx),
+                        )
+                    })
+                    .collect();
+                self.combine_conditions(BinaryOp::LogicalAnd, conditions)
+            }
+            ResolvedPattern::Struct { fields, .. } => {
+                let conditions: Vec<_> = fields
+                    .iter()
+                    .filter_map(|(field_name, subpattern)| {
+                        self.compile_pattern_condition_for_expr(
+                            subpattern,
+                            self.field_expr(scrutinee.clone(), field_name),
+                        )
+                    })
+                    .collect();
+                self.combine_conditions(BinaryOp::LogicalAnd, conditions)
             }
             ResolvedPattern::Slice {
                 front,
                 middle,
                 back,
             } => {
-                // Generate length condition for slice patterns
                 let front_len = front.len();
                 let back_len = back.len();
                 let min_len = front_len + back_len;
 
-                if middle.is_some() || (front_len > 0 && back_len > 0) {
-                    // [first, rest @ ..] or [first, .., last] - min length check
-                    Some(Expr::Bin(BinExpr {
+                let mut conditions = vec![if middle.is_some() || (front_len > 0 && back_len > 0) {
+                    Expr::Bin(BinExpr {
                         span: DUMMY_SP,
                         op: BinaryOp::GtEq,
-                        left: Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(scrutinee.clone())),
-                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
-                        })),
-                        right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
-                            span: DUMMY_SP,
-                            value: min_len as f64,
-                            raw: None,
-                        }))),
-                    }))
-                } else if front_len > 0 {
-                    // [a, b, c] - exact length check
-                    Some(Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::EqEqEq,
-                        left: Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(scrutinee.clone())),
-                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
-                        })),
-                        right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
-                            span: DUMMY_SP,
-                            value: front_len as f64,
-                            raw: None,
-                        }))),
-                    }))
+                        left: Box::new(self.length_expr(scrutinee.clone())),
+                        right: Box::new(self.number_expr(min_len)),
+                    })
                 } else {
-                    // [] - empty array check
-                    Some(Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::EqEqEq,
-                        left: Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(scrutinee.clone())),
-                            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
-                        })),
-                        right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
-                            span: DUMMY_SP,
-                            value: 0.0,
-                            raw: None,
-                        }))),
-                    }))
+                    self.eq_expr(
+                        self.length_expr(scrutinee.clone()),
+                        self.number_expr(front_len),
+                    )
+                }];
+
+                for (idx, subpattern) in front.iter().enumerate() {
+                    if let Some(condition) = self.compile_pattern_condition_for_expr(
+                        subpattern,
+                        self.index_expr(scrutinee.clone(), idx),
+                    ) {
+                        conditions.push(condition);
+                    }
                 }
-            }
-            ResolvedPattern::Tuple(patterns) => {
-                // Tuple with specific length
-                let len = patterns.len();
-                Some(Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::EqEqEq,
-                    left: Box::new(Expr::Member(MemberExpr {
+
+                for (idx, subpattern) in back.iter().enumerate() {
+                    let offset = back_len - idx;
+                    let index = Expr::Bin(BinExpr {
                         span: DUMMY_SP,
-                        obj: Box::new(Expr::Ident(scrutinee.clone())),
-                        prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
-                    })),
-                    right: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
-                        span: DUMMY_SP,
-                        value: len as f64,
-                        raw: None,
-                    }))),
-                }))
-            }
-            ResolvedPattern::TupleStruct { .. } => {
-                // Tuple structs are type-checked statically, no runtime condition needed
-                None
+                        op: BinaryOp::Sub,
+                        left: Box::new(self.length_expr(scrutinee.clone())),
+                        right: Box::new(self.number_expr(offset)),
+                    });
+
+                    if let Some(condition) = self.compile_pattern_condition_for_expr(
+                        subpattern,
+                        Expr::Member(MemberExpr {
+                            span: DUMMY_SP,
+                            obj: Box::new(scrutinee.clone()),
+                            prop: MemberProp::Computed(ComputedPropName {
+                                span: DUMMY_SP,
+                                expr: Box::new(index),
+                            }),
+                        }),
+                    ) {
+                        conditions.push(condition);
+                    }
+                }
+
+                self.combine_conditions(BinaryOp::LogicalAnd, conditions)
             }
             ResolvedPattern::Or(patterns) => {
-                // Any of the patterns matches
-                let conditions: Vec<_> = patterns
-                    .iter()
-                    .filter_map(|p| self.compile_pattern_condition(p, scrutinee))
-                    .collect();
-                if conditions.is_empty() {
-                    None
-                } else {
-                    Some(
-                        conditions
-                            .into_iter()
-                            .reduce(|acc, cond| {
-                                Expr::Bin(BinExpr {
-                                    span: DUMMY_SP,
-                                    op: BinaryOp::LogicalOr,
-                                    left: Box::new(acc),
-                                    right: Box::new(cond),
-                                })
-                            })
-                            .unwrap(),
-                    )
+                let mut conditions = Vec::new();
+                for subpattern in patterns {
+                    let Some(condition) =
+                        self.compile_pattern_condition_for_expr(subpattern, scrutinee.clone())
+                    else {
+                        return None;
+                    };
+                    conditions.push(condition);
                 }
+                self.combine_conditions(BinaryOp::LogicalOr, conditions)
             }
             ResolvedPattern::Range {
                 start,
                 end,
                 inclusive,
             } => {
-                // scrutinee >= start && scrutinee <= end (or < for exclusive)
-                let start_expr = self.compile_expr(start);
-                let end_expr = self.compile_expr(end);
                 let end_op = if *inclusive {
                     BinaryOp::LtEq
                 } else {
                     BinaryOp::Lt
                 };
+
                 Some(Expr::Bin(BinExpr {
                     span: DUMMY_SP,
                     op: BinaryOp::LogicalAnd,
                     left: Box::new(Expr::Bin(BinExpr {
                         span: DUMMY_SP,
                         op: BinaryOp::GtEq,
-                        left: Box::new(Expr::Ident(scrutinee.clone())),
-                        right: Box::new(start_expr),
+                        left: Box::new(scrutinee.clone()),
+                        right: Box::new(self.compile_expr(start)),
                     })),
                     right: Box::new(Expr::Bin(BinExpr {
                         span: DUMMY_SP,
                         op: end_op,
-                        left: Box::new(Expr::Ident(scrutinee.clone())),
-                        right: Box::new(end_expr),
+                        left: Box::new(scrutinee),
+                        right: Box::new(self.compile_expr(end)),
                     })),
                 }))
             }
             ResolvedPattern::EnumVariant {
                 enum_name,
                 variant_name,
-                variant_pattern: _,
-            } => {
-                // Handle Option and Result specially since they have different representations
-                match (enum_name.as_str(), variant_name.as_str()) {
-                    // Option<T> is represented as T | null
-                    ("Option", "Some") => {
-                        // __match !== null
-                        Some(Expr::Bin(BinExpr {
+                variant_pattern,
+            } => match (enum_name.as_str(), variant_name.as_str(), variant_pattern) {
+                ("Option", "Some", EnumVariantPattern::Tuple(patterns)) => {
+                    let mut conditions = vec![Expr::Bin(BinExpr {
+                        span: DUMMY_SP,
+                        op: BinaryOp::NotEqEq,
+                        left: Box::new(scrutinee.clone()),
+                        right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
                             span: DUMMY_SP,
-                            op: BinaryOp::NotEqEq,
-                            left: Box::new(Expr::Ident(scrutinee.clone())),
-                            right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                                span: DUMMY_SP,
-                            }))),
-                        }))
-                    }
-                    ("Option", "None") => {
-                        // __match === null
-                        Some(Expr::Bin(BinExpr {
-                            span: DUMMY_SP,
-                            op: BinaryOp::EqEqEq,
-                            left: Box::new(Expr::Ident(scrutinee.clone())),
-                            right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                                span: DUMMY_SP,
-                            }))),
-                        }))
-                    }
-                    // Result<T, E> is represented as { ok: true, value: T } | { ok: false, error: E }
-                    ("Result", "Ok") => {
-                        // __match.ok === true
-                        Some(Expr::Bin(BinExpr {
-                            span: DUMMY_SP,
-                            op: BinaryOp::EqEqEq,
-                            left: Box::new(Expr::Member(MemberExpr {
-                                span: DUMMY_SP,
-                                obj: Box::new(Expr::Ident(scrutinee.clone())),
-                                prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
-                            })),
-                            right: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                span: DUMMY_SP,
-                                value: true,
-                            }))),
-                        }))
-                    }
-                    ("Result", "Err") => {
-                        // __match.ok === false
-                        Some(Expr::Bin(BinExpr {
-                            span: DUMMY_SP,
-                            op: BinaryOp::EqEqEq,
-                            left: Box::new(Expr::Member(MemberExpr {
-                                span: DUMMY_SP,
-                                obj: Box::new(Expr::Ident(scrutinee.clone())),
-                                prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
-                            })),
-                            right: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                span: DUMMY_SP,
-                                value: false,
-                            }))),
-                        }))
-                    }
-                    // For user-defined enums, check if it's a simple enum (all unit variants)
-                    // Simple enums: __match === "VariantName"
-                    // Complex enums: __match.tag === "VariantName"
-                    _ => {
-                        // Try to determine if this is a simple enum
-                        let is_simple_enum = self.is_simple_enum(enum_name);
+                        }))),
+                    })];
 
-                        if is_simple_enum {
-                            // Simple enum - direct comparison
-                            Some(Expr::Bin(BinExpr {
+                    if let Some(pattern) = patterns.first()
+                        && let Some(condition) =
+                            self.compile_pattern_condition_for_expr(pattern, scrutinee.clone())
+                    {
+                        conditions.push(condition);
+                    }
+
+                    self.combine_conditions(BinaryOp::LogicalAnd, conditions)
+                }
+                ("Option", "None", _) => Some(self.eq_expr(
+                    scrutinee,
+                    Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP })),
+                )),
+                ("Result", "Ok", EnumVariantPattern::Tuple(patterns)) => {
+                    let mut conditions = vec![self.eq_expr(
+                        self.field_expr(scrutinee.clone(), "ok"),
+                        Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
+                            span: DUMMY_SP,
+                            value: true,
+                        })),
+                    )];
+
+                    if let Some(pattern) = patterns.first()
+                        && let Some(condition) = self.compile_pattern_condition_for_expr(
+                            pattern,
+                            self.field_expr(scrutinee.clone(), "value"),
+                        )
+                    {
+                        conditions.push(condition);
+                    }
+
+                    self.combine_conditions(BinaryOp::LogicalAnd, conditions)
+                }
+                ("Result", "Err", EnumVariantPattern::Tuple(patterns)) => {
+                    let mut conditions = vec![self.eq_expr(
+                        self.field_expr(scrutinee.clone(), "ok"),
+                        Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
+                            span: DUMMY_SP,
+                            value: false,
+                        })),
+                    )];
+
+                    if let Some(pattern) = patterns.first()
+                        && let Some(condition) = self.compile_pattern_condition_for_expr(
+                            pattern,
+                            self.field_expr(scrutinee.clone(), "error"),
+                        )
+                    {
+                        conditions.push(condition);
+                    }
+
+                    self.combine_conditions(BinaryOp::LogicalAnd, conditions)
+                }
+                _ => {
+                    let tag_condition = if self.is_simple_enum(enum_name) {
+                        self.eq_expr(
+                            scrutinee.clone(),
+                            Expr::Lit(Lit::Str(Str {
                                 span: DUMMY_SP,
-                                op: BinaryOp::EqEqEq,
-                                left: Box::new(Expr::Ident(scrutinee.clone())),
-                                right: Box::new(Expr::Lit(Lit::Str(Str {
-                                    span: DUMMY_SP,
-                                    value: variant_name.clone().into(),
-                                    raw: None,
-                                }))),
-                            }))
-                        } else {
-                            // Complex enum - check .tag property
-                            Some(Expr::Bin(BinExpr {
+                                value: variant_name.clone().into(),
+                                raw: None,
+                            })),
+                        )
+                    } else {
+                        self.eq_expr(
+                            self.field_expr(scrutinee.clone(), "tag"),
+                            Expr::Lit(Lit::Str(Str {
                                 span: DUMMY_SP,
-                                op: BinaryOp::EqEqEq,
-                                left: Box::new(Expr::Member(MemberExpr {
-                                    span: DUMMY_SP,
-                                    obj: Box::new(Expr::Ident(scrutinee.clone())),
-                                    prop: MemberProp::Ident(IdentName::new("tag".into(), DUMMY_SP)),
-                                })),
-                                right: Box::new(Expr::Lit(Lit::Str(Str {
-                                    span: DUMMY_SP,
-                                    value: variant_name.clone().into(),
-                                    raw: None,
-                                }))),
-                            }))
+                                value: variant_name.clone().into(),
+                                raw: None,
+                            })),
+                        )
+                    };
+
+                    let mut conditions = vec![tag_condition];
+
+                    match variant_pattern {
+                        EnumVariantPattern::Unit => {}
+                        EnumVariantPattern::Tuple(patterns) => {
+                            for (idx, subpattern) in patterns.iter().enumerate() {
+                                if let Some(condition) = self.compile_pattern_condition_for_expr(
+                                    subpattern,
+                                    self.index_expr(scrutinee.clone(), idx),
+                                ) {
+                                    conditions.push(condition);
+                                }
+                            }
+                        }
+                        EnumVariantPattern::Struct(fields) => {
+                            for (field_name, subpattern) in fields {
+                                if let Some(condition) = self.compile_pattern_condition_for_expr(
+                                    subpattern,
+                                    self.field_expr(scrutinee.clone(), field_name),
+                                ) {
+                                    conditions.push(condition);
+                                }
+                            }
                         }
                     }
+
+                    self.combine_conditions(BinaryOp::LogicalAnd, conditions)
                 }
-            }
-            _ => None, // Struct patterns and others - treat as always matching for now
+            },
         }
+    }
+
+    fn combine_conditions(&self, op: BinaryOp, conditions: Vec<Expr>) -> Option<Expr> {
+        let mut iter = conditions.into_iter();
+        let first = iter.next()?;
+        Some(iter.fold(first, |left, right| {
+            Expr::Bin(BinExpr {
+                span: DUMMY_SP,
+                op,
+                left: Box::new(left),
+                right: Box::new(right),
+            })
+        }))
+    }
+
+    fn eq_expr(&self, left: Expr, right: Expr) -> Expr {
+        Expr::Bin(BinExpr {
+            span: DUMMY_SP,
+            op: BinaryOp::EqEqEq,
+            left: Box::new(left),
+            right: Box::new(right),
+        })
+    }
+
+    fn number_expr(&self, value: usize) -> Expr {
+        Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
+            span: DUMMY_SP,
+            value: value as f64,
+            raw: None,
+        }))
+    }
+
+    fn length_expr(&self, target: Expr) -> Expr {
+        Expr::Member(MemberExpr {
+            span: DUMMY_SP,
+            obj: Box::new(target),
+            prop: MemberProp::Ident(IdentName::new("length".into(), DUMMY_SP)),
+        })
+    }
+
+    fn index_expr(&self, target: Expr, idx: usize) -> Expr {
+        Expr::Member(MemberExpr {
+            span: DUMMY_SP,
+            obj: Box::new(target),
+            prop: MemberProp::Computed(ComputedPropName {
+                span: DUMMY_SP,
+                expr: Box::new(self.number_expr(idx)),
+            }),
+        })
+    }
+
+    fn field_expr(&self, target: Expr, field_name: &str) -> Expr {
+        Expr::Member(MemberExpr {
+            span: DUMMY_SP,
+            obj: Box::new(target),
+            prop: MemberProp::Ident(IdentName::new(
+                field_name.to_case(Case::Camel).into(),
+                DUMMY_SP,
+            )),
+        })
     }
 
     /// Generate bindings for slice patterns like [first, .., last]
@@ -297,11 +380,13 @@ impl<'a> TsCodegen<'a> {
                     obj: Box::new(Expr::Ident(scrutinee.clone())),
                     prop: MemberProp::Computed(ComputedPropName {
                         span: DUMMY_SP,
-                        expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Num(swc_core::ecma::ast::Number {
-                            span: DUMMY_SP,
-                            value: i as f64,
-                            raw: None,
-                        }))),
+                        expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Num(
+                            swc_core::ecma::ast::Number {
+                                span: DUMMY_SP,
+                                value: i as f64,
+                                raw: None,
+                            },
+                        ))),
                     }),
                 });
                 stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
@@ -415,7 +500,7 @@ impl<'a> TsCodegen<'a> {
         type_compiler: &crate::codegen::typescript::types::TypeCompiler,
     ) -> Pat {
         use crate::registry::{ResolvedType, SymbolInfo};
-use crate::semantic::{ResolvedPattern};
+        use crate::semantic::ResolvedPattern;
 
         match pattern {
             ResolvedPattern::Identifier { name, id, .. } => {
@@ -475,10 +560,7 @@ use crate::semantic::{ResolvedPattern};
     }
     /// Convert a pattern to a destructuring Pat, returning None if the pattern
     /// cannot or should not be destructured (e.g., literals, ranges)
-    pub(crate) fn pattern_to_destructuring_pat(
-        &self,
-        pattern: &ResolvedPattern,
-    ) -> Option<Pat> {
+    pub(crate) fn pattern_to_destructuring_pat(&self, pattern: &ResolvedPattern) -> Option<Pat> {
         match pattern {
             // Patterns that can be destructured
             ResolvedPattern::Identifier { .. }
@@ -532,17 +614,21 @@ use crate::semantic::{ResolvedPattern};
                     .enumerate()
                     .map(|(idx, p)| {
                         let inner_pat = self.compile_pattern(p);
-                        swc_core::ecma::ast::ObjectPatProp::KeyValue(swc_core::ecma::ast::KeyValuePatProp {
-                            key: PropName::Computed(ComputedPropName {
-                                span: DUMMY_SP,
-                                expr: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
+                        swc_core::ecma::ast::ObjectPatProp::KeyValue(
+                            swc_core::ecma::ast::KeyValuePatProp {
+                                key: PropName::Computed(ComputedPropName {
                                     span: DUMMY_SP,
-                                    value: idx as f64,
-                                    raw: None,
-                                }))),
-                            }),
-                            value: Box::new(inner_pat),
-                        })
+                                    expr: Box::new(Expr::Lit(Lit::Num(
+                                        swc_core::ecma::ast::Number {
+                                            span: DUMMY_SP,
+                                            value: idx as f64,
+                                            raw: None,
+                                        },
+                                    ))),
+                                }),
+                                value: Box::new(inner_pat),
+                            },
+                        )
                     })
                     .collect();
                 Pat::Object(swc_core::ecma::ast::ObjectPat {

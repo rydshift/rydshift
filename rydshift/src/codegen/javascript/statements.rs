@@ -3,13 +3,16 @@ use crate::codegen::Codegen;
 
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::registry::{ResolvedType, SymbolInfo};
-use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern, ResolvedStatement};
+use crate::semantic::{
+    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern,
+    ResolvedStatement,
+};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
 use swc_core::ecma::ast::{
     CallExpr, Callee, Decl, Expr, ExprStmt, FnDecl, Function, Ident, IdentName, Lit, MemberExpr,
-    MemberProp, ObjectLit, Param, Pat, PropOrSpread, ReturnStmt, Stmt, UnaryExpr, UnaryOp,
-    VarDecl, VarDeclKind, VarDeclarator,
+    MemberProp, ObjectLit, Param, Pat, PropOrSpread, ReturnStmt, Stmt, UnaryExpr, UnaryOp, VarDecl,
+    VarDeclKind, VarDeclarator,
 };
 
 use super::JsCodegen;
@@ -200,9 +203,10 @@ impl<'a> JsCodegen<'a> {
 
         // Check if initializer is a Try (?) expression - needs special handling
         if let Some(init_expr) = initializer
-            && let ResolvedExpressionKind::Try(inner) = &init_expr.kind {
-                return self.compile_let_with_try(pattern, inner);
-            }
+            && let ResolvedExpressionKind::Try(inner) = &init_expr.kind
+        {
+            return self.compile_let_with_try(pattern, inner);
+        }
 
         let pat = self.compile_pattern(pattern);
 
@@ -238,15 +242,15 @@ impl<'a> JsCodegen<'a> {
                         end,
                         inclusive,
                     } = &receiver.kind
-                    {
-                        // Compile range with the declared type (e.g., Vec<bigint>)
-                        return Box::new(self.compile_range_expr(
-                            start.as_deref(),
-                            end.as_deref(),
-                            *inclusive,
-                            &declared_type,
-                        ));
-                    }
+                {
+                    // Compile range with the declared type (e.g., Vec<bigint>)
+                    return Box::new(self.compile_range_expr(
+                        start.as_deref(),
+                        end.as_deref(),
+                        *inclusive,
+                        &declared_type,
+                    ));
+                }
                 Box::new(self.compile_expr(e))
             } else {
                 Box::new(self.compile_expr(e))
@@ -280,9 +284,10 @@ impl<'a> JsCodegen<'a> {
     /// This is used to get the inferred type for collection constructors.
     fn get_variable_type_from_pattern(&self, pattern: &ResolvedPattern) -> ResolvedType {
         if let ResolvedPattern::Identifier { id, .. } = pattern
-            && let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id) {
-                return ty.clone();
-            }
+            && let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id)
+        {
+            return ty.clone();
+        }
         ResolvedType::Unknown
     }
 
@@ -307,9 +312,11 @@ impl<'a> JsCodegen<'a> {
             args,
             ..
         } = &inner_expr.kind
-            && method_name == "map_err" && args.len() == 1 {
-                return self.compile_try_with_map_err(pattern, receiver, &args[0]);
-            }
+            && method_name == "map_err"
+            && args.len() == 1
+        {
+            return self.compile_try_with_map_err(pattern, receiver, &args[0]);
+        }
 
         // Default: simple try pattern without map_err
         self.compile_simple_try(pattern, inner_expr)
@@ -338,9 +345,10 @@ impl<'a> JsCodegen<'a> {
             method_name,
             ..
         } = &base_expr.kind
-            && method_name == "parse" {
-                return self.compile_parse_with_error(pattern, receiver, mapped_error);
-            }
+            && method_name == "parse"
+        {
+            return self.compile_parse_with_error(pattern, receiver, mapped_error);
+        }
 
         // Default: compile as Result check with mapped error
         self.compile_result_try_with_mapped_error(pattern, base_expr, mapped_error)
@@ -580,7 +588,10 @@ impl<'a> JsCodegen<'a> {
             props: vec![
                 PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
                     swc_core::ecma::ast::KeyValueProp {
-                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
+                            "ok".into(),
+                            DUMMY_SP,
+                        )),
                         value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                             span: DUMMY_SP,
                             value: false,
@@ -607,7 +618,10 @@ impl<'a> JsCodegen<'a> {
             props: vec![
                 PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
                     swc_core::ecma::ast::KeyValueProp {
-                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new("ok".into(), DUMMY_SP)),
+                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
+                            "ok".into(),
+                            DUMMY_SP,
+                        )),
                         value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
                             span: DUMMY_SP,
                             value: true,

@@ -7,6 +7,7 @@ impl<'a> SemanticAnalyzer<'a> {
         expr: &syn::ExprMatch,
     ) -> (ResolvedExpressionKind, ResolvedType) {
         let scrutinee = self.analyze_expr(&expr.expr);
+        let scrutinee_type = scrutinee.resolved_type.clone();
 
         let mut arms = Vec::new();
         let mut result_type = ResolvedType::Unknown;
@@ -15,7 +16,9 @@ impl<'a> SemanticAnalyzer<'a> {
             // Enter match arm scope to isolate pattern bindings
             self.enter_scope(crate::semantic::ScopeKind::Match);
 
-            let pattern = self.analyze_pattern(&arm.pat);
+            // Pass the scrutinee type so prelude variants like `Ok(n)`/`Some(x)`
+            // bind their inner generic param (e.g. `n: i32` from `Result<i32,_>`).
+            let pattern = self.analyze_pattern_with_type(&arm.pat, &scrutinee_type);
             let guard = arm
                 .guard
                 .as_ref()

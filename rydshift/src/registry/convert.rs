@@ -6,7 +6,7 @@
 use super::RegistryError;
 use super::parser::*;
 #[allow(unused_imports)]
-use super::parser::{RawVariantKind, RawStructKind};
+use super::parser::{RawStructKind, RawVariantKind};
 use super::{
     EnumVariant, FunctionType, GenericParam, GenericParamDef, GenericType, ImplInfo, ModuleId,
     NamedType, PrimitiveType, ReferenceType, ResolvedType, StructKind, SymbolId, SymbolInfo,
@@ -501,7 +501,8 @@ fn convert_enum_to_symbol_info(
                             EnumVariant::Tuple(types)
                         }
                         RawVariantKind::Struct { fields } => {
-                            let field_defs: Vec<(String, ResolvedType)> = fields.fields
+                            let field_defs: Vec<(String, ResolvedType)> = fields
+                                .fields
                                 .iter()
                                 .filter_map(|field_id| {
                                     json.index.get(field_id).map(|f| {
@@ -790,21 +791,102 @@ fn build_generic_bindings_from_impl(
 }
 
 /// Extract bound trait paths from a blanket impl's generics.
-/// For `impl<T: Display + Debug> Trait for T`, returns ["Display_path", "Debug_path"].
+///
+/// For `impl<T: Display + Debug> Trait for T`, returns `["Display", "Debug"]`.
+/// In real rustdoc JSON (v57+), bounds are usually emitted as `where_predicates`
+/// (e.g. `where T: Display`) rather than inline on the type param, so we read
+/// from both locations.
 fn extract_blanket_bounds(generics: &RawGenerics) -> Vec<String> {
     let mut bounds = Vec::new();
+
+    // Inline bounds on type params: `impl<T: Display> ...`
     for param in &generics.params {
         if let RawGenericParamKind::Type {
             bounds: type_bounds,
             ..
         } = &param.kind
         {
-            for bound in type_bounds {
-                if let RawGenericBound::TraitBound { trait_, .. } = bound {
-                    bounds.push(trait_.path.clone());
-                }
-            }
+            collect_trait_bounds(type_bounds, &mut bounds);
         }
     }
+
+    // Where-clause bounds: `impl<T> ... where T: Display`
+    // Real rustdoc emits blanket bounds here for nearly all real-world cases.
+    for predicate in &generics.where_predicates {
+        if let RawWherePredicate::Bound {
+            type_: RawType::Generic(_),
+            bounds: pred_bounds,
+            ..
+        } = predicate
+        {
+            collect_trait_bounds(pred_bounds, &mut bounds);
+        }
+    }
+
     bounds
+}
+
+fn collect_trait_bounds(bounds: &[RawGenericBound], out: &mut Vec<String>) {
+    for bound in bounds {
+        if let RawGenericBound::TraitBound { trait_, modifier, .. } = bound {
+            // Skip `?Sized` and other "maybe" bounds — they aren't real
+            // trait obligations and would never expose methods.
+            if modifier == "maybe" {
+                continue;
+            }
+            out.push(trait_.path.clone());
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Real rustdoc JSON (v57+) emits blanket bounds in `where_predicates`,
+    /// not on the type param itself. Verifies that we read both locations
+    /// so the synthesized `impl<T: Display> ToString for T` shows up.
+    #[test]
+    #[ignore = "requires rust-docs-json nightly component"]
+    fn test_blanket_bounds_extracted_from_real_std() {
+        use std::process::Command;
+
+        let output = Command::new("rustup")
+            .args(["run", "nightly", "rustc", "--print", "sysroot"])
+            .output()
+            .expect("rustup not available");
+        if !output.status.success() {
+            eprintln!("nightly toolchain not available, skipping");
+            return;
+        }
+        let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        let json_path =
+            std::path::Path::new(&sysroot).join("share/doc/rust/json/std.json");
+        if !json_path.exists() {
+            eprintln!("std.json not found, skipping");
+            return;
+        }
+
+        let json = RustdocJson::from_file(&json_path).expect("parse std.json");
+        let (_symbols, _impls, blanket_impls) =
+            from_rustdoc_to_symbols(&json).expect("convert std.json");
+
+        assert!(
+            !blanket_impls.is_empty(),
+            "expected blanket impls from std.json, got 0"
+        );
+
+        // ToString must have a Display bound — this is the canonical case.
+        let to_string_display = blanket_impls
+            .iter()
+            .any(|(impl_t, bound_t)| impl_t == "ToString" && bound_t == "Display");
+        assert!(
+            to_string_display,
+            "expected (ToString, Display) blanket impl, got: {:?}",
+            blanket_impls
+                .iter()
+                .filter(|(t, _)| t == "ToString")
+                .collect::<Vec<_>>()
+        );
+    }
 }

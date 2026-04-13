@@ -39,7 +39,6 @@ impl<'a> SemanticAnalyzer<'a> {
         // Parse arguments from the token stream
         let (format_string, args) = self.parse_macro_args(&tokens_str, &macro_name);
 
-
         // Determine return type based on macro
         let return_type = match macro_name.as_str() {
             "format" => ResolvedType::Primitive(PrimitiveType::String),
@@ -50,7 +49,7 @@ impl<'a> SemanticAnalyzer<'a> {
                     .map(|a| a.resolved_type.clone())
                     .unwrap_or(ResolvedType::Unknown);
                 // vec![] returns Vec<T>, not a slice
-use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
+                use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
                 ResolvedType::Generic(GenericType {
                     base: Box::new(NamedType {
                         name: "Vec".to_string(),
@@ -131,7 +130,9 @@ use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
             } else {
                 // Fallback: create a literal expression for the string
                 args.push(crate::semantic::ResolvedExpression {
-                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::String(part.to_string())),
+                    kind: ResolvedExpressionKind::Literal(ResolvedLiteral::String(
+                        part.to_string(),
+                    )),
                     resolved_type: ResolvedType::Primitive(PrimitiveType::String),
                 });
             }

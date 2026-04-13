@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};

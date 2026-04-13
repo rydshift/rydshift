@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, Pat, VarDeclarator};

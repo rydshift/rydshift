@@ -3,7 +3,10 @@
 use crate::codegen::Codegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::{ResolvedType, SymbolInfo};
-use crate::semantic::{ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern, ResolvedStatement};
+use crate::semantic::{
+    ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern,
+    ResolvedStatement,
+};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -679,6 +682,18 @@ impl<'a> TsCodegen<'a> {
         then_block: &ResolvedBlock,
         else_block: Option<&ResolvedBlock>,
     ) -> Vec<Stmt> {
+        if let ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Bool(value)) =
+            &condition.kind
+        {
+            return if *value {
+                self.compile_block_stmts(then_block)
+            } else if let Some(else_b) = else_block {
+                self.compile_block_stmts(else_b)
+            } else {
+                vec![]
+            };
+        }
+
         let test = Box::new(self.compile_expr(condition));
         let cons_stmts = self.compile_block_stmts(then_block);
         let cons = Box::new(Stmt::Block(swc_core::ecma::ast::BlockStmt {

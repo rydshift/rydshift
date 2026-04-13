@@ -1,4 +1,7 @@
-use crate::registry::{GenericParam, GenericType, NamedType, PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::registry::{
+    GenericParam, GenericType, NamedType, PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolId,
+    SymbolInfo,
+};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -59,29 +62,31 @@ impl<'a> SemanticAnalyzer<'a> {
                 "char" => return ResolvedType::Primitive(PrimitiveType::Char),
                 "str" | "String" => return ResolvedType::Primitive(PrimitiveType::String),
                 "u8" | "u16" | "u32" | "usize" | "i8" | "i16" | "i32" | "isize" | "f32" | "f64" => {
-                    return ResolvedType::Primitive(PrimitiveType::Number)
+                    return ResolvedType::Primitive(PrimitiveType::Number);
                 }
                 "u64" | "u128" | "i64" | "i128" => {
-                    return ResolvedType::Primitive(PrimitiveType::BigInt)
+                    return ResolvedType::Primitive(PrimitiveType::BigInt);
                 }
                 // Handle Self type - resolve to the current self type in impl context
                 "Self" => {
-                    if let Some(self_type_name) = self.current_self_type_name().map(|s| s.to_string()) {
+                    if let Some(self_type_name) =
+                        self.current_self_type_name().map(|s| s.to_string())
+                    {
                         // Try to resolve the Self type to the actual named type
                         if let Some(id) = self.resolve_in_scope(&self_type_name)
-                            && let Some(info) = self.module().symbol_table.get(id) {
-                                match info {
-                                    SymbolInfo::Struct { name, .. }
-                                    | SymbolInfo::Enum { name, .. } => {
-                                        return ResolvedType::Named(NamedType {
-                                            name: name.clone(),
-                                            id,
-                                            module: self.module().id,
-                                        });
-                                    }
-                                    _ => {}
+                            && let Some(info) = self.module().symbol_table.get(id)
+                        {
+                            match info {
+                                SymbolInfo::Struct { name, .. } | SymbolInfo::Enum { name, .. } => {
+                                    return ResolvedType::Named(NamedType {
+                                        name: name.clone(),
+                                        id,
+                                        module: self.module().id,
+                                    });
                                 }
+                                _ => {}
                             }
+                        }
                         // Fall back to creating a named type with the self type name
                         return ResolvedType::Named(NamedType {
                             name: self_type_name.clone(),
@@ -106,34 +111,37 @@ impl<'a> SemanticAnalyzer<'a> {
             if let Some(id) = self.resolve_in_scope(&first_name)
                 && let Some(SymbolInfo::GenericParam { bounds, .. }) =
                     self.module().symbol_table.get(id)
-                {
-                    // Check if any bound has the associated type we're looking for
-                    for bound in bounds {
-                        if let ResolvedType::Named(named) = bound {
-                            // Look up the trait to see if it has this associated type
-                            if let Some(trait_id) = self.resolve_in_scope(&named.name)
-                                && let Some(SymbolInfo::Trait {
-                                    associated_types, ..
-                                }) = self.module().symbol_table.get(trait_id)
-                                    && associated_types.contains(&second_name) {
-                                        return ResolvedType::QualifiedAssociatedType {
-                                            generic_name: first_name,
-                                            assoc_type_name: second_name,
-                                        };
-                                    }
+            {
+                // Check if any bound has the associated type we're looking for
+                for bound in bounds {
+                    if let ResolvedType::Named(named) = bound {
+                        // Look up the trait to see if it has this associated type
+                        if let Some(trait_id) = self.resolve_in_scope(&named.name)
+                            && let Some(SymbolInfo::Trait {
+                                associated_types, ..
+                            }) = self.module().symbol_table.get(trait_id)
+                            && associated_types.contains(&second_name)
+                        {
+                            return ResolvedType::QualifiedAssociatedType {
+                                generic_name: first_name,
+                                assoc_type_name: second_name,
+                            };
+                        }
 
-                            // Check DB for trait definitions
-                            if let Some(SymbolInfo::Trait { associated_types, .. }) =
-                                self.resolve_from_db(&named.name)
-                                && associated_types.contains(&second_name) {
-                                    return ResolvedType::QualifiedAssociatedType {
-                                        generic_name: first_name,
-                                        assoc_type_name: second_name,
-                                    };
-                                }
+                        // Check DB for trait definitions
+                        if let Some(SymbolInfo::Trait {
+                            associated_types, ..
+                        }) = self.resolve_from_db(&named.name)
+                            && associated_types.contains(&second_name)
+                        {
+                            return ResolvedType::QualifiedAssociatedType {
+                                generic_name: first_name,
+                                assoc_type_name: second_name,
+                            };
                         }
                     }
                 }
+            }
         }
 
         // Get the last segment (the actual type name)
@@ -250,11 +258,7 @@ impl<'a> SemanticAnalyzer<'a> {
     }
 
     /// Create a GenericType for well-known standard library types
-    fn make_generic_type(
-        &mut self,
-        name: &str,
-        params: Vec<GenericParam>,
-    ) -> ResolvedType {
+    fn make_generic_type(&mut self, name: &str, params: Vec<GenericParam>) -> ResolvedType {
         let base = NamedType {
             name: name.to_string(),
             id: SymbolId::stdlib_placeholder(),
@@ -331,9 +335,10 @@ impl<'a> SemanticAnalyzer<'a> {
     ) -> Option<ResolvedType> {
         // Get trait impl from database
         if let Some(impl_info) = self.get_trait_impl_from_db(type_path, trait_path)
-            && let Some(assoc_type) = impl_info.associated_types.get(assoc_name) {
-                return Some(assoc_type.clone());
-            }
+            && let Some(assoc_type) = impl_info.associated_types.get(assoc_name)
+        {
+            return Some(assoc_type.clone());
+        }
         None
     }
 
@@ -353,9 +358,15 @@ impl<'a> SemanticAnalyzer<'a> {
             ResolvedName::Symbol(sym) => {
                 if let Some(info) = self.module().symbol_table.get(sym) {
                     match info {
-                        SymbolInfo::Struct { name: struct_name, .. }
-                        | SymbolInfo::Enum { name: struct_name, .. }
-                        | SymbolInfo::Trait { name: struct_name, .. } => {
+                        SymbolInfo::Struct {
+                            name: struct_name, ..
+                        }
+                        | SymbolInfo::Enum {
+                            name: struct_name, ..
+                        }
+                        | SymbolInfo::Trait {
+                            name: struct_name, ..
+                        } => {
                             let named_type = NamedType {
                                 name: struct_name.clone(),
                                 id: sym,
@@ -372,13 +383,13 @@ impl<'a> SemanticAnalyzer<'a> {
                             }
                         }
                         SymbolInfo::TypeAlias { target, .. } => target.clone(),
-                        SymbolInfo::GenericParam { name: param_name, .. } => {
-                            ResolvedType::Named(NamedType {
-                                name: param_name.clone(),
-                                id: sym,
-                                module: self.module().id,
-                            })
-                        }
+                        SymbolInfo::GenericParam {
+                            name: param_name, ..
+                        } => ResolvedType::Named(NamedType {
+                            name: param_name.clone(),
+                            id: sym,
+                            module: self.module().id,
+                        }),
                         _ => ResolvedType::Unknown,
                     }
                 } else {
@@ -388,12 +399,13 @@ impl<'a> SemanticAnalyzer<'a> {
             ResolvedName::Type(ty) => {
                 // If we have generic args and the type is Named, wrap in Generic
                 if !generic_args.is_empty()
-                    && let ResolvedType::Named(named) = ty {
-                        return ResolvedType::Generic(GenericType {
-                            base: Box::new(named),
-                            params: generic_args,
-                        });
-                    }
+                    && let ResolvedType::Named(named) = ty
+                {
+                    return ResolvedType::Generic(GenericType {
+                        base: Box::new(named),
+                        params: generic_args,
+                    });
+                }
                 ty
             }
         }

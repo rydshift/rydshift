@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::semantic::ResolvedExpression;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{ArrowExpr, BlockStmtOrExpr, Expr, ParenExpr, Pat};

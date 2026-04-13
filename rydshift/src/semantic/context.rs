@@ -6,8 +6,8 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use crate::registry::{ImplInfo, ModuleId, ResolvedType, SymbolId, SymbolInfo, SymbolTable};
 use super::ResolvedItem;
+use crate::registry::{ImplInfo, ModuleId, ResolvedType, SymbolId, SymbolInfo, SymbolTable};
 
 // ============================================================================
 // Scope System (Arena-based)
@@ -857,7 +857,10 @@ mod tests {
         tree.get_mut(ScopeId::ROOT)
             .symbols
             .insert("direct".to_string(), SymbolId(99));
-        assert_eq!(tree.get(ScopeId::ROOT).symbols.get("direct"), Some(&SymbolId(99)));
+        assert_eq!(
+            tree.get(ScopeId::ROOT).symbols.get("direct"),
+            Some(&SymbolId(99))
+        );
     }
 
     #[test]
@@ -933,10 +936,7 @@ mod tests {
 
     #[test]
     fn test_loop_context_with_break_type() {
-        let ctx = LoopContext::new(
-            Some(ResolvedType::Primitive(PrimitiveType::Number)),
-            None,
-        );
+        let ctx = LoopContext::new(Some(ResolvedType::Primitive(PrimitiveType::Number)), None);
         assert!(ctx.break_type.is_some());
         assert_eq!(
             ctx.break_type,
@@ -1160,7 +1160,9 @@ mod tests {
     fn test_project_context_resolve_path_in_module() {
         let mut ctx = ProjectContext::new();
         let module = ctx.add_module(ModuleId(0), vec!["crate".to_string(), "utils".to_string()]);
-        module.scope_tree.define(ScopeId::ROOT, "Helper".to_string(), SymbolId(42));
+        module
+            .scope_tree
+            .define(ScopeId::ROOT, "Helper".to_string(), SymbolId(42));
 
         let result = ctx.resolve_path(&[
             "crate".to_string(),
@@ -1195,7 +1197,10 @@ mod tests {
             associated_types: HashMap::new(),
         };
         ctx.external_impls.insert(
-            ("std::string::String".to_string(), "std::fmt::Display".to_string()),
+            (
+                "std::string::String".to_string(),
+                "std::fmt::Display".to_string(),
+            ),
             impl_info,
         );
 
@@ -1213,10 +1218,8 @@ mod tests {
             generic_bindings: HashMap::new(),
             associated_types,
         };
-        ctx.external_impls.insert(
-            ("MyType".to_string(), "MyTrait".to_string()),
-            impl_info,
-        );
+        ctx.external_impls
+            .insert(("MyType".to_string(), "MyTrait".to_string()), impl_info);
 
         let found = ctx.get_external_impl("MyType", "MyTrait");
         assert!(found.is_some());

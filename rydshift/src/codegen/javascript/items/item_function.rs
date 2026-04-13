@@ -4,7 +4,9 @@ use crate::codegen::javascript::types::TypeCompiler;
 use crate::registry::{ResolvedType, SymbolInfo};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
-use swc_core::ecma::ast::{Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat};
+use swc_core::ecma::ast::{
+    Decl, ExportDecl, FnDecl, Function, Ident, ModuleDecl, ModuleItem, Param, Pat,
+};
 
 impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_function(

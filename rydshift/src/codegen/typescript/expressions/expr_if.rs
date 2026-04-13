@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use crate::semantic::ResolvedExpression;
 use swc_core::common::DUMMY_SP;
 use swc_core::ecma::ast::{CondExpr, Expr};

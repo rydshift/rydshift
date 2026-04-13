@@ -38,7 +38,11 @@ use super::shim_tracker::ShimType;
 
 impl<'a> JsCodegen<'a> {
     /// Compile a standalone function call from stdlib/external crate (e.g., std::mem::drop)
-    pub(crate) fn compile_std_function_call(&self, path: &str, args: &[ResolvedExpression]) -> Expr {
+    pub(crate) fn compile_std_function_call(
+        &self,
+        path: &str,
+        args: &[ResolvedExpression],
+    ) -> Expr {
         let compiled_args: Vec<ExprOrSpread> = args
             .iter()
             .map(|arg| ExprOrSpread {
@@ -387,7 +391,11 @@ impl<'a> JsCodegen<'a> {
         }
     }
 
-    pub(crate) fn compile_index_access(&self, base: &ResolvedExpression, index: &ResolvedExpression) -> Expr {
+    pub(crate) fn compile_index_access(
+        &self,
+        base: &ResolvedExpression,
+        index: &ResolvedExpression,
+    ) -> Expr {
         use crate::semantic::ResolvedExpressionKind;
 
         let base_expr = self.compile_expr(base);

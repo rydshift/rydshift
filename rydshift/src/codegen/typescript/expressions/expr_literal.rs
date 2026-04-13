@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::{GenericParam, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
@@ -13,11 +13,7 @@ use swc_core::ecma::ast::{
 };
 
 impl<'a> TsCodegen<'a> {
-    pub(crate) fn compile_literal(
-        &self,
-        lit: &ResolvedLiteral,
-        ty: Option<&ResolvedType>,
-    ) -> Expr {
+    pub(crate) fn compile_literal(&self, lit: &ResolvedLiteral, ty: Option<&ResolvedType>) -> Expr {
         match lit {
             ResolvedLiteral::String(s) => Expr::Lit(Lit::Str(Str {
                 span: DUMMY_SP,
@@ -116,7 +112,9 @@ impl<'a> TsCodegen<'a> {
                 value: *b,
             })),
             ResolvedLiteral::Unit => self.undefined_expr(),
-            ResolvedLiteral::Null => Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP })),
+            ResolvedLiteral::Null => {
+                Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))
+            }
         }
     }
 
@@ -145,15 +143,17 @@ impl<'a> TsCodegen<'a> {
     fn is_vec_constructor(&self, expr: &Expr) -> bool {
         if let Expr::Call(call) = expr
             && let Callee::Expr(callee_expr) = &call.callee
-                && let Expr::Member(member) = callee_expr.as_ref()
-                    && let Expr::Ident(ident) = member.obj.as_ref() {
-                        // Check for Vec.from, Vec.new, VecDeque.from, etc.
-                        let name = ident.sym.as_ref();
-                        if matches!(name, "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap")
-                            && let MemberProp::Ident(prop) = &member.prop {
-                                return matches!(prop.sym.as_ref(), "from" | "new");
-                            }
-                    }
+            && let Expr::Member(member) = callee_expr.as_ref()
+            && let Expr::Ident(ident) = member.obj.as_ref()
+        {
+            // Check for Vec.from, Vec.new, VecDeque.from, etc.
+            let name = ident.sym.as_ref();
+            if matches!(name, "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap")
+                && let MemberProp::Ident(prop) = &member.prop
+            {
+                return matches!(prop.sym.as_ref(), "from" | "new");
+            }
+        }
         false
     }
 
@@ -353,24 +353,25 @@ impl<'a> TsCodegen<'a> {
         };
 
         if let Some(elem_ty) = element_type
-            && matches!(elem_ty, ResolvedType::Tuple(_)) {
-                use crate::codegen::typescript::types::TypeCompiler;
-                use swc_core::ecma::ast::{TsArrayType, TsAsExpr, TsType};
+            && matches!(elem_ty, ResolvedType::Tuple(_))
+        {
+            use crate::codegen::typescript::types::TypeCompiler;
+            use swc_core::ecma::ast::{TsArrayType, TsAsExpr, TsType};
 
-                let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
-                let element_ts_type = type_compiler.compile(elem_ty);
+            let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
+            let element_ts_type = type_compiler.compile(elem_ty);
 
-                let array_ts_type = TsType::TsArrayType(TsArrayType {
-                    span: DUMMY_SP,
-                    elem_type: Box::new(element_ts_type),
-                });
+            let array_ts_type = TsType::TsArrayType(TsArrayType {
+                span: DUMMY_SP,
+                elem_type: Box::new(element_ts_type),
+            });
 
-                return Expr::TsAs(TsAsExpr {
-                    span: DUMMY_SP,
-                    expr: Box::new(array_expr),
-                    type_ann: Box::new(array_ts_type),
-                });
-            }
+            return Expr::TsAs(TsAsExpr {
+                span: DUMMY_SP,
+                expr: Box::new(array_expr),
+                type_ann: Box::new(array_ts_type),
+            });
+        }
 
         array_expr
     }

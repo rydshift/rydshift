@@ -2,7 +2,9 @@
 //!
 //! This module contains the implementation for analyzing `syn::Expr::Struct` variants.
 
-use crate::registry::{EnumVariant, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::registry::{
+    EnumVariant, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
+};
 use crate::semantic::{EnumVariantKind, ResolvedExpression, ResolvedExpressionKind};
 use std::collections::HashSet;
 use syn;
@@ -123,10 +125,15 @@ impl<'a> SemanticAnalyzer<'a> {
             struct_name.clone()
         };
 
-        let struct_id = self.resolve_in_scope(&actual_struct_name).unwrap_or_else(|| {
-            self.emit_error(format!("Cannot find struct `{}` in this scope.", actual_struct_name));
-            SymbolId(usize::MAX)
-        });
+        let struct_id = self
+            .resolve_in_scope(&actual_struct_name)
+            .unwrap_or_else(|| {
+                self.emit_error(format!(
+                    "Cannot find struct `{}` in this scope.",
+                    actual_struct_name
+                ));
+                SymbolId(usize::MAX)
+            });
 
         // 2. Look up the struct's definition.
         let (struct_fields, struct_type) = if let Some(SymbolInfo::Struct { fields, .. }) =
@@ -179,8 +186,7 @@ impl<'a> SemanticAnalyzer<'a> {
                 } else {
                     eprintln!(
                         "Error: Struct `{}` has no field named `{}`.",
-                        struct_type,
-                        field_name
+                        struct_type, field_name
                     );
                 }
 

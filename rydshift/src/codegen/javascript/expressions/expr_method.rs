@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::codegen::shared::{
     CustomMethod, ErrorTag, InternalVar, JsGlobal, JsMethod, JsProperty, MathMethod,
     PassthroughMethod, RenamedMethod, ShimType, TimeMethod,
@@ -119,7 +119,9 @@ impl<'a> JsCodegen<'a> {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
                     left: Box::new(call),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
+                        span: DUMMY_SP,
+                    }))),
                 });
             }
             return call;
@@ -551,14 +553,18 @@ impl<'a> JsCodegen<'a> {
                 span: DUMMY_SP,
                 op: BinaryOp::NotEqEq,
                 left: Box::new(receiver_expr),
-                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
+                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
+                    span: DUMMY_SP,
+                }))),
             }),
 
             CustomMethod::IsNone => Expr::Bin(BinExpr {
                 span: DUMMY_SP,
                 op: BinaryOp::EqEqEq,
                 left: Box::new(receiver_expr),
-                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
+                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
+                    span: DUMMY_SP,
+                }))),
             }),
 
             CustomMethod::IsEmpty => {
@@ -664,7 +670,9 @@ impl<'a> JsCodegen<'a> {
                     span: DUMMY_SP,
                     op: BinaryOp::NotEqEq,
                     left: Box::new(Expr::Ident(temp_var.clone())),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
+                        span: DUMMY_SP,
+                    }))),
                 });
 
                 // { ok: true, value: __opt } as const
@@ -850,17 +858,21 @@ impl<'a> JsCodegen<'a> {
                                     // Mock error object
                                     span: DUMMY_SP,
                                     props: vec![PropOrSpread::Prop(Box::new(
-                                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
-                                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                                JsProperty::Tag.as_str().into(),
-                                                DUMMY_SP,
-                                            )),
-                                            value: Box::new(Expr::Lit(Lit::Str(Str {
-                                                span: DUMMY_SP,
-                                                value: ErrorTag::ParseIntError.as_str().into(),
-                                                raw: None,
-                                            }))),
-                                        }),
+                                        swc_core::ecma::ast::Prop::KeyValue(
+                                            swc_core::ecma::ast::KeyValueProp {
+                                                key: swc_core::ecma::ast::PropName::Ident(
+                                                    IdentName::new(
+                                                        JsProperty::Tag.as_str().into(),
+                                                        DUMMY_SP,
+                                                    ),
+                                                ),
+                                                value: Box::new(Expr::Lit(Lit::Str(Str {
+                                                    span: DUMMY_SP,
+                                                    value: ErrorTag::ParseIntError.as_str().into(),
+                                                    raw: None,
+                                                }))),
+                                            },
+                                        ),
                                     ))],
                                 })),
                             },
@@ -1164,7 +1176,9 @@ impl<'a> JsCodegen<'a> {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
                     left: Box::new(self.member_call(receiver_expr, "popFront", vec![])),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
+                        span: DUMMY_SP,
+                    }))),
                 })
             }
 
@@ -1175,7 +1189,9 @@ impl<'a> JsCodegen<'a> {
                     span: DUMMY_SP,
                     op: BinaryOp::NullishCoalescing,
                     left: Box::new(self.member_call(receiver_expr, "popBack", vec![])),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))),
+                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
+                        span: DUMMY_SP,
+                    }))),
                 })
             }
 
@@ -1244,10 +1260,7 @@ impl<'a> JsCodegen<'a> {
 
                 // For primitives: Math.sign(a - b) gives -1, 0, or 1 (matches Ordering enum)
                 // For other types: call .cmp() method if available
-                let is_primitive = matches!(
-                    &receiver.resolved_type,
-                    ResolvedType::Primitive(_)
-                );
+                let is_primitive = matches!(&receiver.resolved_type, ResolvedType::Primitive(_));
 
                 if is_primitive && compiled_args.len() == 1 {
                     // Math.sign(receiver - other)
@@ -1286,10 +1299,7 @@ impl<'a> JsCodegen<'a> {
 
                 // For primitives: Math.sign(a - b) wrapped as Option (always Some for primitives)
                 // For other types: call .partialCmp() method if available
-                let is_primitive = matches!(
-                    &receiver.resolved_type,
-                    ResolvedType::Primitive(_)
-                );
+                let is_primitive = matches!(&receiver.resolved_type, ResolvedType::Primitive(_));
 
                 if is_primitive && compiled_args.len() == 1 {
                     // Math.sign(receiver - other) - primitives always have a defined ordering

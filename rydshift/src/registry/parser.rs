@@ -495,9 +495,7 @@ pub enum RawStructKind {
         tuple: Vec<Option<String>>,
     },
     /// Plain struct: `{"plain": {"fields": [...], ...}}`
-    Plain {
-        plain: RawStructPlainFields,
-    },
+    Plain { plain: RawStructPlainFields },
 }
 
 /// Helper for deserializing `"unit"` string
@@ -508,7 +506,11 @@ pub struct RawStructKindUnit;
 impl TryFrom<String> for RawStructKindUnit {
     type Error = String;
     fn try_from(s: String) -> Result<Self, Self::Error> {
-        if s == "unit" { Ok(Self) } else { Err(format!("expected 'unit', got '{s}'")) }
+        if s == "unit" {
+            Ok(Self)
+        } else {
+            Err(format!("expected 'unit', got '{s}'"))
+        }
     }
 }
 
@@ -566,7 +568,11 @@ pub struct RawVariantKindPlain;
 impl TryFrom<String> for RawVariantKindPlain {
     type Error = String;
     fn try_from(s: String) -> Result<Self, Self::Error> {
-        if s == "plain" { Ok(Self) } else { Err(format!("expected 'plain', got '{s}'")) }
+        if s == "plain" {
+            Ok(Self)
+        } else {
+            Err(format!("expected 'plain', got '{s}'"))
+        }
     }
 }
 

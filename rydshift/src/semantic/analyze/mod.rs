@@ -1,5 +1,5 @@
+mod blocks;
 mod expr;
 mod items;
-mod resolve_type;
-mod blocks;
 mod patterns;
+mod resolve_type;

@@ -1,5 +1,5 @@
 use crate::registry::{NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
-use crate::semantic::{context::ResolvedImport, ResolvedItem};
+use crate::semantic::{ResolvedItem, context::ResolvedImport};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {

@@ -1,7 +1,8 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use crate::codegen::shared::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedMatchArm, ResolvedPattern};
+use convert_case::{Case, Casing};
 use std::collections::HashSet;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -44,7 +45,11 @@ impl<'a> TsCodegen<'a> {
 
             // Complex enums and Result: use match() utility for cleaner output
             MatchKind::ComplexEnum | MatchKind::Result => {
-                self.compile_match_as_utility_call(scrutinee, arms)
+                if self.should_use_match_utility(arms) {
+                    self.compile_match_as_utility_call(scrutinee, arms)
+                } else {
+                    self.compile_match_as_if_chain(scrutinee, arms)
+                }
             }
 
             // Option uses T | null representation, needs if-else chain
@@ -92,6 +97,45 @@ impl<'a> TsCodegen<'a> {
                     | ResolvedPattern::Identifier { .. }
             )
         })
+    }
+
+    fn should_use_match_utility(&self, arms: &[ResolvedMatchArm]) -> bool {
+        !arms
+            .iter()
+            .any(|arm| arm.guard.is_some() || !self.pattern_is_destructure_only(&arm.pattern))
+    }
+
+    fn pattern_is_destructure_only(&self, pattern: &ResolvedPattern) -> bool {
+        use crate::semantic::{EnumVariantPattern, ResolvedPattern};
+
+        match pattern {
+            ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => true,
+            ResolvedPattern::Tuple(patterns) => patterns
+                .iter()
+                .all(|pattern| self.pattern_is_destructure_only(pattern)),
+            ResolvedPattern::TupleStruct { patterns, .. } => patterns
+                .iter()
+                .all(|pattern| self.pattern_is_destructure_only(pattern)),
+            ResolvedPattern::Struct { fields, .. } => fields
+                .iter()
+                .all(|(_, pattern)| self.pattern_is_destructure_only(pattern)),
+            ResolvedPattern::EnumVariant {
+                variant_pattern, ..
+            } => match variant_pattern {
+                EnumVariantPattern::Unit => true,
+                EnumVariantPattern::Tuple(patterns) => patterns
+                    .iter()
+                    .all(|pattern| self.pattern_is_destructure_only(pattern)),
+                EnumVariantPattern::Struct(fields) => fields
+                    .iter()
+                    .all(|(_, pattern)| self.pattern_is_destructure_only(pattern)),
+            },
+            ResolvedPattern::At { .. }
+            | ResolvedPattern::Literal(_)
+            | ResolvedPattern::Or(_)
+            | ResolvedPattern::Range { .. }
+            | ResolvedPattern::Slice { .. } => false,
+        }
     }
 
     /// Compile match as switch statement for simple enums (unit variants only)
@@ -220,64 +264,15 @@ impl<'a> TsCodegen<'a> {
                             &temp_var,
                         );
                     } else {
-                        let pattern = self.compile_pattern(&arm.pattern);
-                        body_stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
-                            swc_core::ecma::ast::VarDecl {
-                                span: DUMMY_SP,
-                                kind: swc_core::ecma::ast::VarDeclKind::Const,
-                                declare: false,
-                                decls: vec![swc_core::ecma::ast::VarDeclarator {
-                                    span: DUMMY_SP,
-                                    name: pattern,
-                                    init: Some(Box::new(Expr::Ident(temp_var.clone()))),
-                                    definite: false,
-                                }],
-                                ctxt: SyntaxContext::empty(),
-                            },
-                        ))));
+                        self.append_pattern_binding(&mut body_stmts, &arm.pattern, &temp_var);
                     }
                 } else {
-                    let pattern = self.compile_pattern(&arm.pattern);
-                    body_stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
-                        swc_core::ecma::ast::VarDecl {
-                            span: DUMMY_SP,
-                            kind: swc_core::ecma::ast::VarDeclKind::Const,
-                            declare: false,
-                            decls: vec![swc_core::ecma::ast::VarDeclarator {
-                                span: DUMMY_SP,
-                                name: pattern,
-                                init: Some(Box::new(Expr::Ident(temp_var.clone()))),
-                                definite: false,
-                            }],
-                            ctxt: SyntaxContext::empty(),
-                        },
-                    ))));
+                    self.append_pattern_binding(&mut body_stmts, &arm.pattern, &temp_var);
                 }
             }
 
             let body_expr = self.compile_expr(&arm.body);
-
-            if let Some(guard) = &arm.guard {
-                let guard_expr = self.compile_expr(guard);
-                stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
-                    span: DUMMY_SP,
-                    test: Box::new(guard_expr),
-                    cons: Box::new(Stmt::Block(BlockStmt {
-                        span: DUMMY_SP,
-                        stmts: vec![Stmt::Return(ReturnStmt {
-                            span: DUMMY_SP,
-                            arg: Some(Box::new(body_expr)),
-                        })],
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                    alt: None,
-                }));
-            } else {
-                body_stmts.push(Stmt::Return(ReturnStmt {
-                    span: DUMMY_SP,
-                    arg: Some(Box::new(body_expr)),
-                }));
-            }
+            self.finish_arm_body(&mut body_stmts, arm.guard.as_deref(), body_expr);
 
             if let Some(condition) = pattern_condition {
                 stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
@@ -291,10 +286,10 @@ impl<'a> TsCodegen<'a> {
                     alt: None,
                 }));
             } else {
-                // No condition means the pattern always matches (wildcard/fallthrough)
-                // Add statements directly without wrapping in unnecessary block
                 stmts.extend(body_stmts);
-                break;
+                if arm.guard.is_none() {
+                    break;
+                }
             }
         }
 
@@ -321,6 +316,99 @@ impl<'a> TsCodegen<'a> {
             type_args: None,
             ctxt: SyntaxContext::empty(),
         })
+    }
+
+    fn append_pattern_binding(
+        &self,
+        stmts: &mut Vec<Stmt>,
+        pattern: &ResolvedPattern,
+        temp_var: &Ident,
+    ) {
+        let compiled_pattern = self.compile_pattern(pattern);
+        stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+            swc_core::ecma::ast::VarDecl {
+                span: DUMMY_SP,
+                kind: swc_core::ecma::ast::VarDeclKind::Const,
+                declare: false,
+                decls: vec![swc_core::ecma::ast::VarDeclarator {
+                    span: DUMMY_SP,
+                    name: compiled_pattern,
+                    init: Some(Box::new(self.binding_source_expr(pattern, temp_var))),
+                    definite: false,
+                }],
+                ctxt: SyntaxContext::empty(),
+            },
+        ))));
+    }
+
+    fn binding_source_expr(&self, pattern: &ResolvedPattern, temp_var: &Ident) -> Expr {
+        use crate::semantic::EnumVariantPattern;
+
+        match pattern {
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                variant_pattern: EnumVariantPattern::Tuple(patterns),
+            } if enum_name == "Option" && variant_name == "Some" && patterns.len() == 1 => {
+                Expr::Ident(temp_var.clone())
+            }
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                variant_pattern: EnumVariantPattern::Tuple(patterns),
+            } if enum_name == "Result" && variant_name == "Ok" && patterns.len() == 1 => {
+                Expr::Member(swc_core::ecma::ast::MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(temp_var.clone())),
+                    prop: swc_core::ecma::ast::MemberProp::Ident(IdentName::new(
+                        "value".into(),
+                        DUMMY_SP,
+                    )),
+                })
+            }
+            ResolvedPattern::EnumVariant {
+                enum_name,
+                variant_name,
+                variant_pattern: EnumVariantPattern::Tuple(patterns),
+            } if enum_name == "Result" && variant_name == "Err" && patterns.len() == 1 => {
+                Expr::Member(swc_core::ecma::ast::MemberExpr {
+                    span: DUMMY_SP,
+                    obj: Box::new(Expr::Ident(temp_var.clone())),
+                    prop: swc_core::ecma::ast::MemberProp::Ident(IdentName::new(
+                        "error".into(),
+                        DUMMY_SP,
+                    )),
+                })
+            }
+            _ => Expr::Ident(temp_var.clone()),
+        }
+    }
+
+    fn finish_arm_body(
+        &self,
+        body_stmts: &mut Vec<Stmt>,
+        guard: Option<&ResolvedExpression>,
+        body_expr: Expr,
+    ) {
+        let return_stmt = Stmt::Return(ReturnStmt {
+            span: DUMMY_SP,
+            arg: Some(Box::new(body_expr)),
+        });
+
+        if let Some(guard) = guard {
+            body_stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
+                span: DUMMY_SP,
+                test: Box::new(self.compile_expr(guard)),
+                cons: Box::new(Stmt::Block(BlockStmt {
+                    span: DUMMY_SP,
+                    stmts: vec![return_stmt],
+                    ctxt: SyntaxContext::empty(),
+                })),
+                alt: None,
+            }));
+        } else {
+            body_stmts.push(return_stmt);
+        }
     }
 
     /// Create a SwitchCase with statements wrapped in a block.
@@ -439,8 +527,11 @@ impl<'a> TsCodegen<'a> {
                     }
                     processed_variants.insert(variant_name.clone());
 
-                    let handler =
-                        self.build_variant_handler(variant_pattern, &arm.body, arm.guard.as_deref());
+                    let handler = self.build_variant_handler(
+                        variant_pattern,
+                        &arm.body,
+                        arm.guard.as_deref(),
+                    );
                     (variant_name.clone(), handler)
                 }
                 ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => {
@@ -554,28 +645,20 @@ impl<'a> TsCodegen<'a> {
 
     /// Build object destructuring pattern for tuple: { 0: a, 1: b }
     fn build_tuple_destructure_pattern_from_patterns(&self, patterns: &[ResolvedPattern]) -> Pat {
-        use swc_core::ecma::ast::{BindingIdent, KeyValuePatProp, ObjectPat, ObjectPatProp};
+        use swc_core::ecma::ast::{KeyValuePatProp, ObjectPat, ObjectPatProp};
 
         let props: Vec<ObjectPatProp> = patterns
             .iter()
             .enumerate()
-            .filter_map(|(idx, pattern)| {
-                // Extract binding name from the pattern
-                if let ResolvedPattern::Identifier { name, .. } = pattern {
-                    Some(ObjectPatProp::KeyValue(KeyValuePatProp {
-                        key: PropName::Num(swc_core::ecma::ast::Number {
-                            span: DUMMY_SP,
-                            value: idx as f64,
-                            raw: None,
-                        }),
-                        value: Box::new(Pat::Ident(BindingIdent {
-                            id: Ident::new(name.clone().into(), DUMMY_SP, SyntaxContext::empty()),
-                            type_ann: None,
-                        })),
-                    }))
-                } else {
-                    None
-                }
+            .map(|(idx, pattern)| {
+                ObjectPatProp::KeyValue(KeyValuePatProp {
+                    key: PropName::Num(swc_core::ecma::ast::Number {
+                        span: DUMMY_SP,
+                        value: idx as f64,
+                        raw: None,
+                    }),
+                    value: Box::new(self.compile_pattern(pattern)),
+                })
             })
             .collect();
 
@@ -592,25 +675,36 @@ impl<'a> TsCodegen<'a> {
         &self,
         fields: &[(String, ResolvedPattern)],
     ) -> Pat {
-        use swc_core::ecma::ast::{AssignPatProp, BindingIdent, ObjectPat, ObjectPatProp};
+        use swc_core::ecma::ast::{
+            AssignPatProp, BindingIdent, KeyValuePatProp, ObjectPat, ObjectPatProp,
+        };
 
         let props: Vec<ObjectPatProp> = fields
             .iter()
             .map(|(field_name, pattern)| {
-                // Extract binding name from the pattern, defaulting to field name
-                let var_name = if let ResolvedPattern::Identifier { name, .. } = pattern {
-                    name.clone()
-                } else {
-                    field_name.clone()
-                };
+                let ts_field_name = field_name.to_case(Case::Camel);
 
-                ObjectPatProp::Assign(AssignPatProp {
-                    span: DUMMY_SP,
-                    key: BindingIdent {
-                        id: Ident::new(var_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        type_ann: None,
-                    },
-                    value: None,
+                if let ResolvedPattern::Identifier { name, .. } = pattern {
+                    let binding_name = name.to_case(Case::Camel);
+                    if binding_name == ts_field_name {
+                        return ObjectPatProp::Assign(AssignPatProp {
+                            span: DUMMY_SP,
+                            key: BindingIdent {
+                                id: Ident::new(
+                                    binding_name.into(),
+                                    DUMMY_SP,
+                                    SyntaxContext::empty(),
+                                ),
+                                type_ann: None,
+                            },
+                            value: None,
+                        });
+                    }
+                }
+
+                ObjectPatProp::KeyValue(KeyValuePatProp {
+                    key: PropName::Ident(IdentName::new(ts_field_name.into(), DUMMY_SP)),
+                    value: Box::new(self.compile_pattern(pattern)),
                 })
             })
             .collect();

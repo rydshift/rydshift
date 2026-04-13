@@ -8,7 +8,7 @@ fn main() {
     // find every *.rs outside adapters/src
     // Original code used "../src" which might be incorrect structure wise or intended for a specific setup
     // restoring exact content provided in context
-    for entry in WalkDir::new("../src") 
+    for entry in WalkDir::new("../src")
         .into_iter()
         .filter_map(Result::ok)
         .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("rs"))

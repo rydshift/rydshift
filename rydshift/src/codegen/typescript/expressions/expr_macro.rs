@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use crate::codegen::typescript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};
@@ -379,16 +379,15 @@ impl<'a> TsCodegen<'a> {
                     // Add the expression
                     // Parse placeholder: could be "", "0", ":?", "0:?", "name", "name:?", etc.
                     // Split on ':' to separate index/name from format specifier
-                    let (index_or_name, format_spec) = if let Some(colon_pos) =
-                        placeholder.find(':')
-                    {
-                        (
-                            &placeholder[..colon_pos],
-                            Some(&placeholder[colon_pos + 1..]),
-                        )
-                    } else {
-                        (placeholder.as_str(), None)
-                    };
+                    let (index_or_name, format_spec) =
+                        if let Some(colon_pos) = placeholder.find(':') {
+                            (
+                                &placeholder[..colon_pos],
+                                Some(&placeholder[colon_pos + 1..]),
+                            )
+                        } else {
+                            (placeholder.as_str(), None)
+                        };
 
                     // Check if it's a debug format specifier
                     let is_debug_format = format_spec.is_some_and(|s| s.contains('?'));

@@ -86,11 +86,13 @@ impl<'a> TsCodegen<'a> {
                             type_ann: Box::new(swc_core::ecma::ast::TsType::TsLitType(
                                 swc_core::ecma::ast::TsLitType {
                                     span: DUMMY_SP,
-                                    lit: swc_core::ecma::ast::TsLit::Str(swc_core::ecma::ast::Str {
-                                        span: DUMMY_SP,
-                                        value: ts_field_name.clone().into(),
-                                        raw: None,
-                                    }),
+                                    lit: swc_core::ecma::ast::TsLit::Str(
+                                        swc_core::ecma::ast::Str {
+                                            span: DUMMY_SP,
+                                            value: ts_field_name.clone().into(),
+                                            raw: None,
+                                        },
+                                    ),
                                 },
                             )),
                         })),
@@ -125,10 +127,12 @@ impl<'a> TsCodegen<'a> {
             variant_types.into_iter().next().unwrap()
         } else {
             swc_core::ecma::ast::TsType::TsUnionOrIntersectionType(
-                swc_core::ecma::ast::TsUnionOrIntersectionType::TsUnionType(swc_core::ecma::ast::TsUnionType {
-                    span: DUMMY_SP,
-                    types: variant_types.into_iter().map(Box::new).collect(),
-                }),
+                swc_core::ecma::ast::TsUnionOrIntersectionType::TsUnionType(
+                    swc_core::ecma::ast::TsUnionType {
+                        span: DUMMY_SP,
+                        types: variant_types.into_iter().map(Box::new).collect(),
+                    },
+                ),
             )
         };
 

@@ -7,7 +7,9 @@
 mod resolution;
 
 use super::super::helpers::GenericReturnMethod;
-use crate::registry::{GenericParam, GenericType, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
+use crate::registry::{
+    GenericParam, GenericType, NamedType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo,
+};
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind};
 use syn;
 
@@ -97,7 +99,8 @@ impl<'a> SemanticAnalyzer<'a> {
                 }
             } else {
                 // Not a generic return method, use symbol table lookup
-                let (_, return_type) = self.resolve_method_call(&receiver.resolved_type, &method_name);
+                let (_, return_type) =
+                    self.resolve_method_call(&receiver.resolved_type, &method_name);
                 return_type
             }
         } else {

@@ -5,10 +5,10 @@
 
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
-use quote::{quote, format_ident};
+use quote::{format_ident, quote};
 use syn::{
-    parse_macro_input, Data, DeriveInput, Fields, GenericParam, Ident, Type,
-    TypePath, PathArguments, GenericArgument,
+    Data, DeriveInput, Fields, GenericArgument, GenericParam, Ident, PathArguments, Type, TypePath,
+    parse_macro_input,
 };
 
 /// Derives the `SemanticInfo` trait for structs and enums.
@@ -193,7 +193,9 @@ fn impl_semantic_info_enum(input: &DeriveInput, data: &syn::DataEnum) -> TokenSt
 fn generate_field_info(fields: &Fields) -> TokenStream2 {
     match fields {
         Fields::Named(named) => {
-            let names: Vec<_> = named.named.iter()
+            let names: Vec<_> = named
+                .named
+                .iter()
                 .filter_map(|f| f.ident.as_ref().map(|i| i.to_string()))
                 .collect();
             quote! { &[#(#names),*] }
@@ -210,14 +212,18 @@ fn generate_field_info(fields: &Fields) -> TokenStream2 {
 
 fn generate_symbol_id_collectors(fields: &Fields) -> TokenStream2 {
     let collectors: Vec<TokenStream2> = match fields {
-        Fields::Named(named) => named.named.iter()
+        Fields::Named(named) => named
+            .named
+            .iter()
             .filter_map(|f| {
                 let field_name = f.ident.as_ref()?;
                 let ty = &f.ty;
                 symbol_id_collector_for_type(quote!(self.#field_name), ty)
             })
             .collect(),
-        Fields::Unnamed(unnamed) => unnamed.unnamed.iter()
+        Fields::Unnamed(unnamed) => unnamed
+            .unnamed
+            .iter()
             .enumerate()
             .filter_map(|(i, f)| {
                 let idx = syn::Index::from(i);
@@ -249,14 +255,18 @@ fn symbol_id_collector_for_type(accessor: TokenStream2, ty: &Type) -> Option<Tok
 
 fn generate_resolved_type_collectors(fields: &Fields) -> TokenStream2 {
     let collectors: Vec<TokenStream2> = match fields {
-        Fields::Named(named) => named.named.iter()
+        Fields::Named(named) => named
+            .named
+            .iter()
             .filter_map(|f| {
                 let field_name = f.ident.as_ref()?;
                 let ty = &f.ty;
                 resolved_type_collector_for_type(quote!(self.#field_name), ty)
             })
             .collect(),
-        Fields::Unnamed(unnamed) => unnamed.unnamed.iter()
+        Fields::Unnamed(unnamed) => unnamed
+            .unnamed
+            .iter()
             .enumerate()
             .filter_map(|(i, f)| {
                 let idx = syn::Index::from(i);
@@ -288,14 +298,18 @@ fn resolved_type_collector_for_type(accessor: TokenStream2, ty: &Type) -> Option
 
 fn generate_child_expr_collectors(fields: &Fields) -> TokenStream2 {
     let collectors: Vec<TokenStream2> = match fields {
-        Fields::Named(named) => named.named.iter()
+        Fields::Named(named) => named
+            .named
+            .iter()
             .filter_map(|f| {
                 let field_name = f.ident.as_ref()?;
                 let ty = &f.ty;
                 child_expr_collector_for_type(quote!(self.#field_name), ty)
             })
             .collect(),
-        Fields::Unnamed(unnamed) => unnamed.unnamed.iter()
+        Fields::Unnamed(unnamed) => unnamed
+            .unnamed
+            .iter()
             .enumerate()
             .filter_map(|(i, f)| {
                 let idx = syn::Index::from(i);
@@ -327,14 +341,18 @@ fn child_expr_collector_for_type(accessor: TokenStream2, ty: &Type) -> Option<To
 
 fn generate_child_block_collectors(fields: &Fields) -> TokenStream2 {
     let collectors: Vec<TokenStream2> = match fields {
-        Fields::Named(named) => named.named.iter()
+        Fields::Named(named) => named
+            .named
+            .iter()
             .filter_map(|f| {
                 let field_name = f.ident.as_ref()?;
                 let ty = &f.ty;
                 child_block_collector_for_type(quote!(self.#field_name), ty)
             })
             .collect(),
-        Fields::Unnamed(unnamed) => unnamed.unnamed.iter()
+        Fields::Unnamed(unnamed) => unnamed
+            .unnamed
+            .iter()
             .enumerate()
             .filter_map(|(i, f)| {
                 let idx = syn::Index::from(i);
@@ -364,216 +382,264 @@ fn child_block_collector_for_type(accessor: TokenStream2, ty: &Type) -> Option<T
 
 // --- Enum arm generators ---
 
-fn generate_enum_type_name_arms(enum_name: &Ident, variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>) -> TokenStream2 {
-    let arms: Vec<_> = variants.iter().map(|v| {
-        let variant_name = &v.ident;
-        let variant_string = format!("{}::{}", enum_name, variant_name);
-        let pattern = match &v.fields {
-            Fields::Named(_) => quote! { #enum_name::#variant_name { .. } },
-            Fields::Unnamed(_) => quote! { #enum_name::#variant_name(..) },
-            Fields::Unit => quote! { #enum_name::#variant_name },
-        };
-        quote! { #pattern => #variant_string, }
-    }).collect();
+fn generate_enum_type_name_arms(
+    enum_name: &Ident,
+    variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>,
+) -> TokenStream2 {
+    let arms: Vec<_> = variants
+        .iter()
+        .map(|v| {
+            let variant_name = &v.ident;
+            let variant_string = format!("{}::{}", enum_name, variant_name);
+            let pattern = match &v.fields {
+                Fields::Named(_) => quote! { #enum_name::#variant_name { .. } },
+                Fields::Unnamed(_) => quote! { #enum_name::#variant_name(..) },
+                Fields::Unit => quote! { #enum_name::#variant_name },
+            };
+            quote! { #pattern => #variant_string, }
+        })
+        .collect();
 
     quote! { #(#arms)* }
 }
 
-fn generate_enum_field_names_arms(enum_name: &Ident, variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>) -> TokenStream2 {
-    let arms: Vec<_> = variants.iter().map(|v| {
-        let variant_name = &v.ident;
-        let field_info = generate_field_info(&v.fields);
-        let pattern = match &v.fields {
-            Fields::Named(_) => quote! { #enum_name::#variant_name { .. } },
-            Fields::Unnamed(_) => quote! { #enum_name::#variant_name(..) },
-            Fields::Unit => quote! { #enum_name::#variant_name },
-        };
-        quote! { #pattern => #field_info, }
-    }).collect();
+fn generate_enum_field_names_arms(
+    enum_name: &Ident,
+    variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>,
+) -> TokenStream2 {
+    let arms: Vec<_> = variants
+        .iter()
+        .map(|v| {
+            let variant_name = &v.ident;
+            let field_info = generate_field_info(&v.fields);
+            let pattern = match &v.fields {
+                Fields::Named(_) => quote! { #enum_name::#variant_name { .. } },
+                Fields::Unnamed(_) => quote! { #enum_name::#variant_name(..) },
+                Fields::Unit => quote! { #enum_name::#variant_name },
+            };
+            quote! { #pattern => #field_info, }
+        })
+        .collect();
 
     quote! { #(#arms)* }
 }
 
-fn generate_enum_symbol_ids_arms(enum_name: &Ident, variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>) -> TokenStream2 {
-    let arms: Vec<_> = variants.iter().map(|v| {
-        let variant_name = &v.ident;
-        let (pattern, collectors) = match &v.fields {
-            Fields::Named(named) => {
-                let field_names: Vec<_> = named.named.iter()
-                    .filter_map(|f| f.ident.as_ref())
-                    .collect();
-                let collectors: Vec<_> = named.named.iter()
-                    .filter_map(|f| {
-                        let field_name = f.ident.as_ref()?;
-                        symbol_id_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name { #(#field_names),* } },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unnamed(unnamed) => {
-                let field_names: Vec<_> = (0..unnamed.unnamed.len())
-                    .map(|i| format_ident!("f{}", i))
-                    .collect();
-                let collectors: Vec<_> = unnamed.unnamed.iter()
-                    .enumerate()
-                    .filter_map(|(i, f)| {
-                        let field_name = format_ident!("f{}", i);
-                        symbol_id_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name(#(#field_names),*) },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unit => (
-                quote! { #enum_name::#variant_name },
-                quote! {}
-            ),
-        };
-        quote! { #pattern => { #collectors } }
-    }).collect();
+fn generate_enum_symbol_ids_arms(
+    enum_name: &Ident,
+    variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>,
+) -> TokenStream2 {
+    let arms: Vec<_> = variants
+        .iter()
+        .map(|v| {
+            let variant_name = &v.ident;
+            let (pattern, collectors) = match &v.fields {
+                Fields::Named(named) => {
+                    let field_names: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| f.ident.as_ref())
+                        .collect();
+                    let collectors: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| {
+                            let field_name = f.ident.as_ref()?;
+                            symbol_id_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name { #(#field_names),* } },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unnamed(unnamed) => {
+                    let field_names: Vec<_> = (0..unnamed.unnamed.len())
+                        .map(|i| format_ident!("f{}", i))
+                        .collect();
+                    let collectors: Vec<_> = unnamed
+                        .unnamed
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, f)| {
+                            let field_name = format_ident!("f{}", i);
+                            symbol_id_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name(#(#field_names),*) },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unit => (quote! { #enum_name::#variant_name }, quote! {}),
+            };
+            quote! { #pattern => { #collectors } }
+        })
+        .collect();
 
     quote! { #(#arms)* }
 }
 
-fn generate_enum_resolved_types_arms(enum_name: &Ident, variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>) -> TokenStream2 {
-    let arms: Vec<_> = variants.iter().map(|v| {
-        let variant_name = &v.ident;
-        let (pattern, collectors) = match &v.fields {
-            Fields::Named(named) => {
-                let field_names: Vec<_> = named.named.iter()
-                    .filter_map(|f| f.ident.as_ref())
-                    .collect();
-                let collectors: Vec<_> = named.named.iter()
-                    .filter_map(|f| {
-                        let field_name = f.ident.as_ref()?;
-                        resolved_type_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name { #(#field_names),* } },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unnamed(unnamed) => {
-                let field_names: Vec<_> = (0..unnamed.unnamed.len())
-                    .map(|i| format_ident!("f{}", i))
-                    .collect();
-                let collectors: Vec<_> = unnamed.unnamed.iter()
-                    .enumerate()
-                    .filter_map(|(i, f)| {
-                        let field_name = format_ident!("f{}", i);
-                        resolved_type_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name(#(#field_names),*) },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unit => (
-                quote! { #enum_name::#variant_name },
-                quote! {}
-            ),
-        };
-        quote! { #pattern => { #collectors } }
-    }).collect();
+fn generate_enum_resolved_types_arms(
+    enum_name: &Ident,
+    variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>,
+) -> TokenStream2 {
+    let arms: Vec<_> = variants
+        .iter()
+        .map(|v| {
+            let variant_name = &v.ident;
+            let (pattern, collectors) = match &v.fields {
+                Fields::Named(named) => {
+                    let field_names: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| f.ident.as_ref())
+                        .collect();
+                    let collectors: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| {
+                            let field_name = f.ident.as_ref()?;
+                            resolved_type_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name { #(#field_names),* } },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unnamed(unnamed) => {
+                    let field_names: Vec<_> = (0..unnamed.unnamed.len())
+                        .map(|i| format_ident!("f{}", i))
+                        .collect();
+                    let collectors: Vec<_> = unnamed
+                        .unnamed
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, f)| {
+                            let field_name = format_ident!("f{}", i);
+                            resolved_type_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name(#(#field_names),*) },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unit => (quote! { #enum_name::#variant_name }, quote! {}),
+            };
+            quote! { #pattern => { #collectors } }
+        })
+        .collect();
 
     quote! { #(#arms)* }
 }
 
-fn generate_enum_child_exprs_arms(enum_name: &Ident, variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>) -> TokenStream2 {
-    let arms: Vec<_> = variants.iter().map(|v| {
-        let variant_name = &v.ident;
-        let (pattern, collectors) = match &v.fields {
-            Fields::Named(named) => {
-                let field_names: Vec<_> = named.named.iter()
-                    .filter_map(|f| f.ident.as_ref())
-                    .collect();
-                let collectors: Vec<_> = named.named.iter()
-                    .filter_map(|f| {
-                        let field_name = f.ident.as_ref()?;
-                        child_expr_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name { #(#field_names),* } },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unnamed(unnamed) => {
-                let field_names: Vec<_> = (0..unnamed.unnamed.len())
-                    .map(|i| format_ident!("f{}", i))
-                    .collect();
-                let collectors: Vec<_> = unnamed.unnamed.iter()
-                    .enumerate()
-                    .filter_map(|(i, f)| {
-                        let field_name = format_ident!("f{}", i);
-                        child_expr_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name(#(#field_names),*) },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unit => (
-                quote! { #enum_name::#variant_name },
-                quote! {}
-            ),
-        };
-        quote! { #pattern => { #collectors } }
-    }).collect();
+fn generate_enum_child_exprs_arms(
+    enum_name: &Ident,
+    variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>,
+) -> TokenStream2 {
+    let arms: Vec<_> = variants
+        .iter()
+        .map(|v| {
+            let variant_name = &v.ident;
+            let (pattern, collectors) = match &v.fields {
+                Fields::Named(named) => {
+                    let field_names: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| f.ident.as_ref())
+                        .collect();
+                    let collectors: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| {
+                            let field_name = f.ident.as_ref()?;
+                            child_expr_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name { #(#field_names),* } },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unnamed(unnamed) => {
+                    let field_names: Vec<_> = (0..unnamed.unnamed.len())
+                        .map(|i| format_ident!("f{}", i))
+                        .collect();
+                    let collectors: Vec<_> = unnamed
+                        .unnamed
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, f)| {
+                            let field_name = format_ident!("f{}", i);
+                            child_expr_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name(#(#field_names),*) },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unit => (quote! { #enum_name::#variant_name }, quote! {}),
+            };
+            quote! { #pattern => { #collectors } }
+        })
+        .collect();
 
     quote! { #(#arms)* }
 }
 
-fn generate_enum_child_blocks_arms(enum_name: &Ident, variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>) -> TokenStream2 {
-    let arms: Vec<_> = variants.iter().map(|v| {
-        let variant_name = &v.ident;
-        let (pattern, collectors) = match &v.fields {
-            Fields::Named(named) => {
-                let field_names: Vec<_> = named.named.iter()
-                    .filter_map(|f| f.ident.as_ref())
-                    .collect();
-                let collectors: Vec<_> = named.named.iter()
-                    .filter_map(|f| {
-                        let field_name = f.ident.as_ref()?;
-                        child_block_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name { #(#field_names),* } },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unnamed(unnamed) => {
-                let field_names: Vec<_> = (0..unnamed.unnamed.len())
-                    .map(|i| format_ident!("f{}", i))
-                    .collect();
-                let collectors: Vec<_> = unnamed.unnamed.iter()
-                    .enumerate()
-                    .filter_map(|(i, f)| {
-                        let field_name = format_ident!("f{}", i);
-                        child_block_collector_for_type(quote!(#field_name), &f.ty)
-                    })
-                    .collect();
-                (
-                    quote! { #enum_name::#variant_name(#(#field_names),*) },
-                    quote! { #(#collectors)* }
-                )
-            }
-            Fields::Unit => (
-                quote! { #enum_name::#variant_name },
-                quote! {}
-            ),
-        };
-        quote! { #pattern => { #collectors } }
-    }).collect();
+fn generate_enum_child_blocks_arms(
+    enum_name: &Ident,
+    variants: &syn::punctuated::Punctuated<syn::Variant, syn::token::Comma>,
+) -> TokenStream2 {
+    let arms: Vec<_> = variants
+        .iter()
+        .map(|v| {
+            let variant_name = &v.ident;
+            let (pattern, collectors) = match &v.fields {
+                Fields::Named(named) => {
+                    let field_names: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| f.ident.as_ref())
+                        .collect();
+                    let collectors: Vec<_> = named
+                        .named
+                        .iter()
+                        .filter_map(|f| {
+                            let field_name = f.ident.as_ref()?;
+                            child_block_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name { #(#field_names),* } },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unnamed(unnamed) => {
+                    let field_names: Vec<_> = (0..unnamed.unnamed.len())
+                        .map(|i| format_ident!("f{}", i))
+                        .collect();
+                    let collectors: Vec<_> = unnamed
+                        .unnamed
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, f)| {
+                            let field_name = format_ident!("f{}", i);
+                            child_block_collector_for_type(quote!(#field_name), &f.ty)
+                        })
+                        .collect();
+                    (
+                        quote! { #enum_name::#variant_name(#(#field_names),*) },
+                        quote! { #(#collectors)* },
+                    )
+                }
+                Fields::Unit => (quote! { #enum_name::#variant_name }, quote! {}),
+            };
+            quote! { #pattern => { #collectors } }
+        })
+        .collect();
 
     quote! { #(#arms)* }
 }
@@ -607,43 +673,47 @@ fn matches_type_name(ty: &Type, name: &str) -> bool {
 fn is_box_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
     if let Type::Path(TypePath { path, .. }) = ty
         && let Some(seg) = path.segments.last()
-            && seg.ident == "Box"
-                && let PathArguments::AngleBracketed(args) = &seg.arguments
-                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
-                        return predicate(inner);
-                    }
+        && seg.ident == "Box"
+        && let PathArguments::AngleBracketed(args) = &seg.arguments
+        && let Some(GenericArgument::Type(inner)) = args.args.first()
+    {
+        return predicate(inner);
+    }
     false
 }
 
 fn is_option_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
     if let Type::Path(TypePath { path, .. }) = ty
         && let Some(seg) = path.segments.last()
-            && seg.ident == "Option"
-                && let PathArguments::AngleBracketed(args) = &seg.arguments
-                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
-                        return predicate(inner) || is_box_of(inner, predicate);
-                    }
+        && seg.ident == "Option"
+        && let PathArguments::AngleBracketed(args) = &seg.arguments
+        && let Some(GenericArgument::Type(inner)) = args.args.first()
+    {
+        return predicate(inner) || is_box_of(inner, predicate);
+    }
     false
 }
 
 fn is_option_box_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
     if let Type::Path(TypePath { path, .. }) = ty
         && let Some(seg) = path.segments.last()
-            && seg.ident == "Option"
-                && let PathArguments::AngleBracketed(args) = &seg.arguments
-                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
-                        return is_box_of(inner, predicate);
-                    }
+        && seg.ident == "Option"
+        && let PathArguments::AngleBracketed(args) = &seg.arguments
+        && let Some(GenericArgument::Type(inner)) = args.args.first()
+    {
+        return is_box_of(inner, predicate);
+    }
     false
 }
 
 fn is_vec_of(ty: &Type, predicate: fn(&Type) -> bool) -> bool {
     if let Type::Path(TypePath { path, .. }) = ty
         && let Some(seg) = path.segments.last()
-            && seg.ident == "Vec"
-                && let PathArguments::AngleBracketed(args) = &seg.arguments
-                    && let Some(GenericArgument::Type(inner)) = args.args.first() {
-                        return predicate(inner);
-                    }
+        && seg.ident == "Vec"
+        && let PathArguments::AngleBracketed(args) = &seg.arguments
+        && let Some(GenericArgument::Type(inner)) = args.args.first()
+    {
+        return predicate(inner);
+    }
     false
 }

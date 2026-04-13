@@ -4,8 +4,8 @@
 //! appear within a block (like nested functions or structs). These structures
 //! are the building blocks that form the body of a `ResolvedBlock`.
 
-use crate::registry::{ResolvedType, SymbolId};
 use super::{ResolvedBlock, ResolvedExpression, ResolvedPattern};
+use crate::registry::{ResolvedType, SymbolId};
 
 /// Represents a single arm of a `match` expression.
 /// e.g., `Message::Quit => "quit".to_string(),`

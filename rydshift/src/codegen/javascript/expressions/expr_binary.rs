@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::codegen::shared::ShimType;
 use crate::registry::{PrimitiveType, ResolvedType, SymbolInfo};
 use crate::semantic::{ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind};
@@ -85,14 +85,16 @@ impl<'a> JsCodegen<'a> {
 
         // Helper to get generic parameter name if it has a specific trait bound
         // Returns Some(name) if the type is a generic param with the specified bound
-        let get_trait_bounded_generic_name = |ty: &ResolvedType, trait_name: &str| -> Option<String> {
-            if is_concrete_primitive(ty) {
-                return None;
-            }
-            match ty {
-                ResolvedType::Named(named) => {
-                    if let Some(info) = self.module.symbol_table.get(named.id)
-                        && let SymbolInfo::GenericParam { name, bounds, .. } = info {
+        let get_trait_bounded_generic_name =
+            |ty: &ResolvedType, trait_name: &str| -> Option<String> {
+                if is_concrete_primitive(ty) {
+                    return None;
+                }
+                match ty {
+                    ResolvedType::Named(named) => {
+                        if let Some(info) = self.module.symbol_table.get(named.id)
+                            && let SymbolInfo::GenericParam { name, bounds, .. } = info
+                        {
                             let has_trait = bounds.iter().any(|bound| {
                                 if let ResolvedType::Named(bound_named) = bound {
                                     bound_named.name == trait_name
@@ -106,28 +108,29 @@ impl<'a> JsCodegen<'a> {
                                 return Some(name.clone());
                             }
                         }
-                    None
+                        None
+                    }
+                    _ => None,
                 }
-                _ => None,
-            }
-        };
+            };
 
         // Helper to get the trait name and method name for a binary operator
-        let get_op_trait_info = |op: &ResolvedBinaryOp| -> Option<(&'static str, &'static str, ShimType)> {
-            match op {
-                ResolvedBinaryOp::Add => Some(("Add", "add", ShimType::Add)),
-                ResolvedBinaryOp::Sub => Some(("Sub", "sub", ShimType::Sub)),
-                ResolvedBinaryOp::Mul => Some(("Mul", "mul", ShimType::Mul)),
-                ResolvedBinaryOp::Div => Some(("Div", "div", ShimType::Div)),
-                ResolvedBinaryOp::Rem => Some(("Rem", "rem", ShimType::Rem)),
-                ResolvedBinaryOp::BitAnd => Some(("BitAnd", "bitAnd", ShimType::BitAnd)),
-                ResolvedBinaryOp::BitOr => Some(("BitOr", "bitOr", ShimType::BitOr)),
-                ResolvedBinaryOp::BitXor => Some(("BitXor", "bitXor", ShimType::BitXor)),
-                ResolvedBinaryOp::Shl => Some(("Shl", "shl", ShimType::Shl)),
-                ResolvedBinaryOp::Shr => Some(("Shr", "shr", ShimType::Shr)),
-                _ => None, // Comparison and logical ops don't have trait shims
-            }
-        };
+        let get_op_trait_info =
+            |op: &ResolvedBinaryOp| -> Option<(&'static str, &'static str, ShimType)> {
+                match op {
+                    ResolvedBinaryOp::Add => Some(("Add", "add", ShimType::Add)),
+                    ResolvedBinaryOp::Sub => Some(("Sub", "sub", ShimType::Sub)),
+                    ResolvedBinaryOp::Mul => Some(("Mul", "mul", ShimType::Mul)),
+                    ResolvedBinaryOp::Div => Some(("Div", "div", ShimType::Div)),
+                    ResolvedBinaryOp::Rem => Some(("Rem", "rem", ShimType::Rem)),
+                    ResolvedBinaryOp::BitAnd => Some(("BitAnd", "bitAnd", ShimType::BitAnd)),
+                    ResolvedBinaryOp::BitOr => Some(("BitOr", "bitOr", ShimType::BitOr)),
+                    ResolvedBinaryOp::BitXor => Some(("BitXor", "bitXor", ShimType::BitXor)),
+                    ResolvedBinaryOp::Shl => Some(("Shl", "shl", ShimType::Shl)),
+                    ResolvedBinaryOp::Shr => Some(("Shr", "shr", ShimType::Shr)),
+                    _ => None, // Comparison and logical ops don't have trait shims
+                }
+            };
 
         // Helper to check if a type is a generic parameter that needs runtime type checking
         // We only want runtime checks for actual generic parameters like T in `fn add<T: Add>(a: T, b: T)`
@@ -144,21 +147,19 @@ impl<'a> JsCodegen<'a> {
                 ResolvedType::Named(named) => {
                     // Check if this is a GenericParam symbol with arithmetic bounds
                     if let Some(info) = self.module.symbol_table.get(named.id)
-                        && let SymbolInfo::GenericParam { bounds, .. } = info {
-                            // Only trigger runtime checks if the generic has NON-Add arithmetic bounds
-                            // Add-bounded generics use delegates
-                            return bounds.iter().any(|bound| {
-                                if let ResolvedType::Named(bound_named) = bound {
-                                    // Exclude Add since we use delegates for it
-                                    matches!(
-                                        bound_named.name.as_str(),
-                                        "Sub" | "Mul" | "Div" | "Rem"
-                                    )
-                                } else {
-                                    false
-                                }
-                            });
-                        }
+                        && let SymbolInfo::GenericParam { bounds, .. } = info
+                    {
+                        // Only trigger runtime checks if the generic has NON-Add arithmetic bounds
+                        // Add-bounded generics use delegates
+                        return bounds.iter().any(|bound| {
+                            if let ResolvedType::Named(bound_named) = bound {
+                                // Exclude Add since we use delegates for it
+                                matches!(bound_named.name.as_str(), "Sub" | "Mul" | "Div" | "Rem")
+                            } else {
+                                false
+                            }
+                        });
+                    }
                     false
                 }
                 _ => false,
@@ -169,8 +170,9 @@ impl<'a> JsCodegen<'a> {
         // Rust's `a + b` is syntactic sugar for `Add::add(a, b)`, etc.
         if let Some((trait_name, method_name, shim_type)) = get_op_trait_info(op) {
             // Check either operand for the trait-bounded generic
-            if let Some(generic_name) = get_trait_bounded_generic_name(&left.resolved_type, trait_name)
-                .or_else(|| get_trait_bounded_generic_name(&right.resolved_type, trait_name))
+            if let Some(generic_name) =
+                get_trait_bounded_generic_name(&left.resolved_type, trait_name)
+                    .or_else(|| get_trait_bounded_generic_name(&right.resolved_type, trait_name))
             {
                 // Mark the shim type as used
                 self.shim_tracker().mark_used(shim_type);

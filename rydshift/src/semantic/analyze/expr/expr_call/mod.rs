@@ -168,11 +168,11 @@ impl<'a> SemanticAnalyzer<'a> {
 
                 // Check for well-known prelude enum variants (Some, None, Ok, Err)
                 // Use expected type or function return type to infer missing generic params
-                let expected_for_prelude = expected
-                    .or_else(|| {
-                        self.fn_stack.last().map(|f| &f.return_type)
-                    });
-                if let Some((kind, ty)) = self.try_prelude_enum_variant(&name, args.clone(), expected_for_prelude) {
+                let expected_for_prelude =
+                    expected.or_else(|| self.fn_stack.last().map(|f| &f.return_type));
+                if let Some((kind, ty)) =
+                    self.try_prelude_enum_variant(&name, args.clone(), expected_for_prelude)
+                {
                     return (kind, ty);
                 }
 
@@ -333,66 +333,74 @@ impl<'a> SemanticAnalyzer<'a> {
 
         // Fallback: analyze as a regular function call
         let callee_expr = self.analyze_expr(&expr.func);
+        let args: Vec<ResolvedExpression> =
+            expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
 
-        let (function_id, function_type) = match &callee_expr.kind {
-            ResolvedExpressionKind::Variable(id) => {
-                if let Some(info) = self.module().symbol_table.get(*id) {
-                    // Use is_callable() to check if symbol can be called
-                    if !info.is_callable() {
-                        let symbol_name = info.name().unwrap_or("<unknown>");
-                        eprintln!("Error: `{}` is not callable.", symbol_name);
-                        return (
-                            ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
-                            ResolvedType::Unknown,
-                        );
-                    }
-                    // Extract function signature
-                    if let SymbolInfo::Function { signature, .. } = info {
-                        (*id, signature.clone())
-                    } else {
-                        // Shouldn't reach here since is_callable() passed
-                        return (
-                            ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
-                            ResolvedType::Unknown,
-                        );
-                    }
-                } else {
-                    eprintln!("Error: Called object is not a function.");
-                    return (
-                        ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
-                        ResolvedType::Unknown,
-                    );
-                }
-            }
-            _ => {
-                eprintln!(
-                    "Error: Calling complex expressions (like closures) is not yet supported."
-                );
+        // Fast path: identifier callees that resolve to a known SymbolId.
+        // We keep emitting `FunctionCall { function_id, .. }` for these so
+        // existing codegen / lookups continue to work unchanged.
+        if let ResolvedExpressionKind::Variable(id) = &callee_expr.kind
+            && let Some(info) = self.module().symbol_table.get(*id)
+        {
+            if !info.is_callable() {
+                let symbol_name = info.name().unwrap_or("<unknown>");
+                eprintln!("Error: `{}` is not callable.", symbol_name);
                 return (
                     ResolvedExpressionKind::Literal(crate::semantic::ResolvedLiteral::Unit),
                     ResolvedType::Unknown,
                 );
             }
+            let signature = match info {
+                SymbolInfo::Function { signature, .. } => Some(signature.clone()),
+                SymbolInfo::Variable {
+                    ty: ResolvedType::Function(signature),
+                    ..
+                } => Some(signature.clone()),
+                _ => None,
+            };
+            if let Some(signature) = signature {
+                let type_args = if let syn::Expr::Path(p) = &*expr.func {
+                    self.extract_type_args_from_path(&p.path)
+                } else {
+                    vec![]
+                };
+                let return_type = *signature.return_type;
+                return (
+                    ResolvedExpressionKind::FunctionCall {
+                        function_id: *id,
+                        args,
+                        type_args,
+                    },
+                    return_type,
+                );
+            }
+        }
+
+        // General path: any expression whose resolved type is `Function(..)`
+        // can be invoked. This covers closure variables, field accesses,
+        // method-call results, parenthesised closures, etc.
+        let return_type = match &callee_expr.resolved_type {
+            ResolvedType::Function(sig) => (*sig.return_type).clone(),
+            // Unknown callee — emit the call anyway with Unknown return so
+            // semantic analysis continues. This matches the codegen guards
+            // for Unknown leaves elsewhere.
+            ResolvedType::Unknown => ResolvedType::Unknown,
+            other => {
+                eprintln!(
+                    "Error: Cannot call expression of type `{:?}` — not a function.",
+                    other
+                );
+                ResolvedType::Unknown
+            }
         };
 
-        let args: Vec<ResolvedExpression> =
-            expr.args.iter().map(|arg| self.analyze_expr(arg)).collect();
-
-        let type_args = if let syn::Expr::Path(p) = &*expr.func {
-            self.extract_type_args_from_path(&p.path)
-        } else {
-            vec![]
-        };
-
-        let kind = ResolvedExpressionKind::FunctionCall {
-            function_id,
-            args,
-            type_args,
-        };
-
-        let return_type = *function_type.return_type;
-
-        (kind, return_type)
+        (
+            ResolvedExpressionKind::DynamicCall {
+                callee: Box::new(callee_expr),
+                args,
+            },
+            return_type,
+        )
     }
 
     /// Extract type arguments from a path (e.g., `collect::<Vec<_>>()`)
@@ -436,7 +444,13 @@ impl<'a> SemanticAnalyzer<'a> {
         let nth_type_param = |params: Option<&Vec<GenericParam>>, n: usize| -> ResolvedType {
             params
                 .and_then(|p| p.get(n))
-                .and_then(|p| if let GenericParam::Type(t) = p { Some(t.clone()) } else { None })
+                .and_then(|p| {
+                    if let GenericParam::Type(t) = p {
+                        Some(t.clone())
+                    } else {
+                        None
+                    }
+                })
                 .unwrap_or(ResolvedType::Unknown)
         };
 
@@ -496,10 +510,7 @@ impl<'a> SemanticAnalyzer<'a> {
 
                 let result_type = ResolvedType::Generic(GenericType {
                     base: Box::new(make_named("Result")),
-                    params: vec![
-                        GenericParam::Type(ok_type),
-                        GenericParam::Type(err_type),
-                    ],
+                    params: vec![GenericParam::Type(ok_type), GenericParam::Type(err_type)],
                 });
 
                 Some((
@@ -521,10 +532,7 @@ impl<'a> SemanticAnalyzer<'a> {
 
                 let result_type = ResolvedType::Generic(GenericType {
                     base: Box::new(make_named("Result")),
-                    params: vec![
-                        GenericParam::Type(ok_type),
-                        GenericParam::Type(err_type),
-                    ],
+                    params: vec![GenericParam::Type(ok_type), GenericParam::Type(err_type)],
                 });
 
                 Some((

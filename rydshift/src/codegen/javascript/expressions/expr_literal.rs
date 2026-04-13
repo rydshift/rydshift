@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::registry::{GenericParam, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
@@ -12,11 +12,7 @@ use swc_core::ecma::ast::{
 };
 
 impl<'a> JsCodegen<'a> {
-    pub(crate) fn compile_literal(
-        &self,
-        lit: &ResolvedLiteral,
-        ty: Option<&ResolvedType>,
-    ) -> Expr {
+    pub(crate) fn compile_literal(&self, lit: &ResolvedLiteral, ty: Option<&ResolvedType>) -> Expr {
         match lit {
             ResolvedLiteral::String(s) => Expr::Lit(Lit::Str(Str {
                 span: DUMMY_SP,
@@ -115,7 +111,9 @@ impl<'a> JsCodegen<'a> {
                 value: *b,
             })),
             ResolvedLiteral::Unit => self.undefined_expr(),
-            ResolvedLiteral::Null => Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP })),
+            ResolvedLiteral::Null => {
+                Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))
+            }
         }
     }
 

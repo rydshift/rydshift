@@ -119,7 +119,10 @@ impl<'a> ReportGenerator<'a> {
         // Group diagnostics by file path
         let mut by_file: HashMap<Option<&PathBuf>, Vec<&Diagnostic>> = HashMap::new();
         for diag in &non_notes {
-            by_file.entry(diag.file_path.as_ref()).or_default().push(diag);
+            by_file
+                .entry(diag.file_path.as_ref())
+                .or_default()
+                .push(diag);
         }
 
         // Sort file paths for consistent output

@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::registry::{ResolvedType, SymbolInfo};
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind};
 use convert_case::{Case, Casing};
@@ -81,8 +81,41 @@ impl<'a> JsCodegen<'a> {
         })
     }
 
+    /// Compile a call where the callee is an arbitrary expression of function
+    /// type — a closure variable, a returned closure, a struct field holding a
+    /// function, `(|x| x + 1)(5)`, etc. The callee is compiled as a normal
+    /// expression and invoked directly: `<callee>(args...)`.
+    pub(crate) fn compile_dynamic_call(
+        &self,
+        callee: &ResolvedExpression,
+        args: &[ResolvedExpression],
+    ) -> Expr {
+        let param_types: Vec<ResolvedType> = match &callee.resolved_type {
+            ResolvedType::Function(sig) => sig.param_types.clone(),
+            _ => vec![],
+        };
+
+        let compiled_callee = self.compile_expr(callee);
+        let compiled_args: Vec<ExprOrSpread> = args
+            .iter()
+            .enumerate()
+            .map(|(i, arg)| ExprOrSpread {
+                spread: None,
+                expr: Box::new(self.compile_arg_with_expected_type(arg, param_types.get(i))),
+            })
+            .collect();
+
+        Expr::Call(CallExpr {
+            span: DUMMY_SP,
+            callee: Callee::Expr(Box::new(compiled_callee)),
+            args: compiled_args,
+            type_args: None,
+            ctxt: SyntaxContext::empty(),
+        })
+    }
+
     /// Compile an argument, wrapping array literals in Vec.from() or Slice.from() as needed
-    fn compile_arg_with_expected_type(
+    pub(crate) fn compile_arg_with_expected_type(
         &self,
         arg: &ResolvedExpression,
         expected_type: Option<&ResolvedType>,
@@ -162,14 +195,16 @@ impl<'a> JsCodegen<'a> {
         if let (Some(elements), Some(expected)) = (array_elements, expected_type) {
             // Check if expected type is Vec<T>
             if let ResolvedType::Generic(g) = expected
-                && g.base.name == "Vec" {
-                    return self.compile_array_literal(elements, expected);
-                }
+                && g.base.name == "Vec"
+            {
+                return self.compile_array_literal(elements, expected);
+            }
             // Check if expected type is &[T] (reference to slice)
             if let ResolvedType::Reference(r) = expected
-                && let ResolvedType::Slice(elem_type) = r.element_type.as_ref() {
-                    return self.wrap_in_slice_from(elements, elem_type);
-                }
+                && let ResolvedType::Slice(elem_type) = r.element_type.as_ref()
+            {
+                return self.wrap_in_slice_from(elements, elem_type);
+            }
             // Check if expected type is [T] (slice)
             if let ResolvedType::Slice(elem_type) = expected {
                 return self.wrap_in_slice_from(elements, elem_type);

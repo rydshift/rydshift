@@ -8,8 +8,7 @@ use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::{SymbolId, SymbolInfo};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
-    Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl, TsTypeParam,
-    TsTypeParamDecl,
+    Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsTypeAliasDecl, TsTypeParam, TsTypeParamDecl,
 };
 
 impl<'a> TsCodegen<'a> {

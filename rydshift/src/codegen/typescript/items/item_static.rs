@@ -20,8 +20,9 @@ impl<'a> TsCodegen<'a> {
             let ts_name = name.to_case(Case::Camel);
 
             // Create type annotation
-            let type_compiler =
-                crate::codegen::typescript::types::TypeCompiler::with_shim_tracker(self.shim_tracker());
+            let type_compiler = crate::codegen::typescript::types::TypeCompiler::with_shim_tracker(
+                self.shim_tracker(),
+            );
             let ts_type = type_compiler.compile(ty);
 
             // Generate: declare const name: Type; for ambient declarations

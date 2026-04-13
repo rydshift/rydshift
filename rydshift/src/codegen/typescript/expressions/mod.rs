@@ -23,7 +23,9 @@ mod helpers;
 
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::{EnumVariant, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
-use crate::semantic::{EnumVariantKind, JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind};
+use crate::semantic::{
+    EnumVariantKind, JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind,
+};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -225,11 +227,9 @@ impl<'a> TsCodegen<'a> {
                 ))),
                 prop: MemberProp::Ident(IdentName::new("NEGATIVE_INFINITY".into(), DUMMY_SP)),
             }),
-            "f64::NAN" | "std::f64::NAN" => Expr::Ident(Ident::new(
-                "NaN".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            )),
+            "f64::NAN" | "std::f64::NAN" => {
+                Expr::Ident(Ident::new("NaN".into(), DUMMY_SP, SyntaxContext::empty()))
+            }
 
             // Default: use undefined
             _ => self.undefined_expr(),
@@ -639,16 +639,16 @@ impl<'a> TsCodegen<'a> {
                 compiled_value
             };
 
-            props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                swc_core::ecma::ast::KeyValueProp {
+            props.push(PropOrSpread::Prop(Box::new(
+                swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
                     key: swc_core::ecma::ast::PropName::Num(Number {
                         span: DUMMY_SP,
                         value: idx as f64,
                         raw: None,
                     }),
                     value: Box::new(final_value),
-                },
-            ))));
+                }),
+            )));
         }
 
         let obj_lit = Expr::Object(ObjectLit {
@@ -673,9 +673,10 @@ impl<'a> TsCodegen<'a> {
         match expr {
             Expr::Call(call) => {
                 if let Callee::Expr(callee_expr) = &call.callee
-                    && let Expr::Ident(ident) = callee_expr.as_ref() {
-                        return ident.sym.as_ref() == "BigInt";
-                    }
+                    && let Expr::Ident(ident) = callee_expr.as_ref()
+                {
+                    return ident.sym.as_ref() == "BigInt";
+                }
                 false
             }
             Expr::Lit(Lit::BigInt(_)) => true,
@@ -695,23 +696,27 @@ impl<'a> TsCodegen<'a> {
         // If so, unit variants should be string literals, not objects
         if matches!(variant_kind, EnumVariantKind::Unit)
             && let Some(symbol) = self.module.symbol_table.get(enum_id)
-                && let SymbolInfo::Enum { variants, .. } = symbol {
-                    let is_simple_enum = variants.values().all(|v| matches!(v, EnumVariant::Unit));
-                    if is_simple_enum {
-                        // Return just the string literal for simple enums
-                        return Expr::Lit(Lit::Str(Str {
-                            span: DUMMY_SP,
-                            value: variant_name.into(),
-                            raw: None,
-                        }));
-                    }
-                }
+            && let SymbolInfo::Enum { variants, .. } = symbol
+        {
+            let is_simple_enum = variants.values().all(|v| matches!(v, EnumVariant::Unit));
+            if is_simple_enum {
+                // Return just the string literal for simple enums
+                return Expr::Lit(Lit::Str(Str {
+                    span: DUMMY_SP,
+                    value: variant_name.into(),
+                    raw: None,
+                }));
+            }
+        }
 
         let mut props: Vec<PropOrSpread> = vec![
             // Add the discriminant tag
             PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
                 swc_core::ecma::ast::KeyValueProp {
-                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new("tag".into(), DUMMY_SP)),
+                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
+                        "tag".into(),
+                        DUMMY_SP,
+                    )),
                     value: Box::new(Expr::Lit(Lit::Str(Str {
                         span: DUMMY_SP,
                         value: variant_name.into(),
@@ -728,30 +733,30 @@ impl<'a> TsCodegen<'a> {
             EnumVariantKind::Tuple(fields) => {
                 // Tuple variant: { tag: "Move", 0: x, 1: y }
                 for (idx, value) in fields.iter().enumerate() {
-                    props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
+                    props.push(PropOrSpread::Prop(Box::new(
+                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
                             key: swc_core::ecma::ast::PropName::Num(Number {
                                 span: DUMMY_SP,
                                 value: idx as f64,
                                 raw: None,
                             }),
                             value: Box::new(self.compile_expr(value)),
-                        },
-                    ))));
+                        }),
+                    )));
                 }
             }
             EnumVariantKind::Struct(fields) => {
                 // Struct variant: { tag: "Move", x: 10, y: 20 }
                 for (name, value) in fields {
-                    props.push(PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
+                    props.push(PropOrSpread::Prop(Box::new(
+                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
                             key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
                                 name.to_case(Case::Camel).into(),
                                 DUMMY_SP,
                             )),
                             value: Box::new(self.compile_expr(value)),
-                        },
-                    ))));
+                        }),
+                    )));
                 }
             }
         }
@@ -792,16 +797,14 @@ impl<'a> TsCodegen<'a> {
                     ResolvedType::Primitive(PrimitiveType::BigInt)
                 )
             }
-            ResolvedType::Generic(g) if g.base.name == "Vec" => {
-                g.params.first().is_some_and(|p| {
-                    matches!(
-                        p,
-                        crate::registry::GenericParam::Type(ResolvedType::Primitive(
-                            PrimitiveType::BigInt
-                        ))
-                    )
-                })
-            }
+            ResolvedType::Generic(g) if g.base.name == "Vec" => g.params.first().is_some_and(|p| {
+                matches!(
+                    p,
+                    crate::registry::GenericParam::Type(ResolvedType::Primitive(
+                        PrimitiveType::BigInt
+                    ))
+                )
+            }),
             _ => {
                 start.is_some_and(|s| {
                     matches!(
@@ -983,15 +986,17 @@ impl<'a> TsCodegen<'a> {
                     spread: None,
                     expr: Box::new(Expr::Object(ObjectLit {
                         span: DUMMY_SP,
-                        props: vec![PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    "length".into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(length_expr),
-                            },
-                        )))],
+                        props: vec![PropOrSpread::Prop(Box::new(
+                            swc_core::ecma::ast::Prop::KeyValue(
+                                swc_core::ecma::ast::KeyValueProp {
+                                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
+                                        "length".into(),
+                                        DUMMY_SP,
+                                    )),
+                                    value: Box::new(length_expr),
+                                },
+                            ),
+                        ))],
                     })),
                 },
                 ExprOrSpread {

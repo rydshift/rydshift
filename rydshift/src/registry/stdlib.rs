@@ -5,10 +5,10 @@
 //! Re-exports (e.g. `std::option::Option` → `core::option::Option`) are stored
 //! as record links to avoid duplication.
 
+use super::RegistryError;
 use super::convert::from_rustdoc_to_symbols;
 use super::db::RydshiftDb;
 use super::parser::RustdocJson;
-use super::RegistryError;
 use std::path::PathBuf;
 use std::process::Command;
 
@@ -76,7 +76,8 @@ impl StdlibRegistry {
                         format!("{}::{}", table, alias)
                     };
                     let source_id = generate_symbol_id(source);
-                    let _ = db.store_reexport(table, &reexport_path, alias, source_crate, &source_id);
+                    let _ =
+                        db.store_reexport(table, &reexport_path, alias, source_crate, &source_id);
                 }
             }
         }
@@ -133,7 +134,13 @@ impl StdlibRegistry {
     /// Try to install rust-docs-json component on nightly.
     fn install_rust_docs_json() -> Result<(), RegistryError> {
         let output = Command::new("rustup")
-            .args(["component", "add", "rust-docs-json", "--toolchain", "nightly"])
+            .args([
+                "component",
+                "add",
+                "rust-docs-json",
+                "--toolchain",
+                "nightly",
+            ])
             .output()?;
 
         if output.status.success() {
@@ -144,7 +151,6 @@ impl StdlibRegistry {
             ))
         }
     }
-
 }
 
 /// Generate a unique symbol ID from a path.

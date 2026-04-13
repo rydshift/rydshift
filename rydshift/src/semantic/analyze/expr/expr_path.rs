@@ -6,7 +6,7 @@ impl<'a> SemanticAnalyzer<'a> {
         &mut self,
         expr: &syn::ExprPath,
     ) -> (ResolvedExpressionKind, ResolvedType) {
-use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
+        use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
 
         // Get the path segments
         let path = &expr.path;
@@ -67,8 +67,11 @@ use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
 
             // Try to resolve as an enum variant
             if let Some(type_id) = self.resolve_in_scope(&type_name)
-                && let Some(SymbolInfo::Enum { name: enum_name, variants, .. }) =
-                    self.module().symbol_table.get(type_id)
+                && let Some(SymbolInfo::Enum {
+                    name: enum_name,
+                    variants,
+                    ..
+                }) = self.module().symbol_table.get(type_id)
             {
                 // Check if the second segment is a variant name
                 if let Some(variant) = variants.get(&method_name) {
@@ -127,15 +130,22 @@ use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
         // Handle longer stdlib paths like std::f64::consts::PI
         if path.segments.len() >= 3 {
             let last_segment = path.segments.last().unwrap().ident.to_string();
-            let second_last = path.segments.get(path.segments.len() - 2).map(|s| s.ident.to_string());
-            let third_last = path.segments.get(path.segments.len() - 3).map(|s| s.ident.to_string());
+            let second_last = path
+                .segments
+                .get(path.segments.len() - 2)
+                .map(|s| s.ident.to_string());
+            let third_last = path
+                .segments
+                .get(path.segments.len() - 3)
+                .map(|s| s.ident.to_string());
 
             // Check for std::f64::consts::PI pattern
             if matches!(third_last.as_deref(), Some("f64" | "f32"))
                 && matches!(second_last.as_deref(), Some("consts"))
-                && let Some((kind, ty)) = self.try_std_constant("f64", &last_segment) {
-                    return (kind, ty);
-                }
+                && let Some((kind, ty)) = self.try_std_constant("f64", &last_segment)
+            {
+                return (kind, ty);
+            }
         }
 
         // Try database lookup for constants (any multi-segment path)
@@ -150,10 +160,7 @@ use crate::registry::{GenericParam, GenericType, NamedType, SymbolId};
             // Check database for constants
             if let Some(SymbolInfo::Constant { ty, .. }) = self.resolve_from_db_by_path(&full_path)
             {
-                return (
-                    ResolvedExpressionKind::StdConstant { path: full_path },
-                    ty,
-                );
+                return (ResolvedExpressionKind::StdConstant { path: full_path }, ty);
             }
         }
 

@@ -3,7 +3,7 @@
 use super::TsCodegen;
 use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_core::common::{SyntaxContext, DUMMY_SP};
+use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
     Ident, ImportDecl, ImportNamedSpecifier, ImportPhase, ImportSpecifier, ModuleDecl, ModuleItem,
     Str,

@@ -81,13 +81,14 @@ impl<'a> SemanticAnalyzer<'a> {
                     let ty = self.resolve_type(&pat_type.ty);
                     param_types.push(ty);
                     // Extract parameter name from pattern
-                    let (param_name, is_complex) = if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
-                        // Simple identifier - no destructuring needed
-                        (pat_ident.ident.to_string(), false)
-                    } else {
-                        // Complex pattern - will be analyzed in function scope
-                        (format!("arg{}", param_names.len()), true)
-                    };
+                    let (param_name, is_complex) =
+                        if let syn::Pat::Ident(pat_ident) = &*pat_type.pat {
+                            // Simple identifier - no destructuring needed
+                            (pat_ident.ident.to_string(), false)
+                        } else {
+                            // Complex pattern - will be analyzed in function scope
+                            (format!("arg{}", param_names.len()), true)
+                        };
                     param_names.push(param_name);
                     has_complex_pattern.push(is_complex);
                 }
@@ -133,7 +134,11 @@ impl<'a> SemanticAnalyzer<'a> {
         };
 
         // 5. Analyze Body
-        self.enter_function(return_type, item.sig.asyncness.is_some(), item.sig.unsafety.is_some());
+        self.enter_function(
+            return_type,
+            item.sig.asyncness.is_some(),
+            item.sig.unsafety.is_some(),
+        );
         self.enter_scope(crate::semantic::ScopeKind::Function);
 
         // Bind arguments to scope - analyze each parameter pattern WITH type info
@@ -144,7 +149,10 @@ impl<'a> SemanticAnalyzer<'a> {
             match input {
                 syn::FnArg::Typed(pat_type) => {
                     // Get the resolved type for this parameter
-                    let param_type = param_types.get(type_idx).cloned().unwrap_or(ResolvedType::Unknown);
+                    let param_type = param_types
+                        .get(type_idx)
+                        .cloned()
+                        .unwrap_or(ResolvedType::Unknown);
                     // Analyze the pattern WITH type - this registers the variable with correct type
                     let pattern = self.analyze_pattern_with_type(&pat_type.pat, &param_type);
                     // Only store complex patterns (not simple identifiers)

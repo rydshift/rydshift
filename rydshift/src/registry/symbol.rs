@@ -1,18 +1,23 @@
 // --- Crates ---
 use serde::{Deserialize, Serialize};
-use surrealdb_types::{SurrealValue, Value, Kind, kind, Error as SurrealError};
 use std::collections::HashMap;
 use std::path::PathBuf;
+use surrealdb_types::{Error as SurrealError, Kind, SurrealValue, Value, kind};
 use syn::visit::Visit;
 
 // Import context types from semantic module
-use crate::semantic::{Diagnostic, DiagnosticCollector, FnContext, LoopContext, ModuleContext, ParsedModule, ProjectContext, ResolvedItem, ResolvedPattern, ScopeId, ScopeKind};
+use crate::semantic::{
+    Diagnostic, DiagnosticCollector, FnContext, LoopContext, ModuleContext, ParsedModule,
+    ProjectContext, ResolvedItem, ResolvedPattern, ScopeId, ScopeKind,
+};
 
 // --- Core Data Structures ---
 
 /// Unique identifier for a module in the project.
 /// This is a simple index into `ProjectContext.modules`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize, SurrealValue)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize, SurrealValue,
+)]
 pub struct ModuleId(pub usize);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, SurrealValue)]
@@ -21,14 +26,18 @@ pub struct SymbolId(pub usize);
 impl SymbolId {
     /// Creates a placeholder SymbolId for standard library types.
     /// These are not registered in the symbol table.
+    ///
+    /// Uses `i64::MAX` (not `usize::MAX`) so the value round-trips through
+    /// SurrealDB, which stores integers as `i64`. `usize::MAX` would overflow
+    /// and come back as `-1`, breaking deserialization.
     pub const fn stdlib_placeholder() -> Self {
-        Self(usize::MAX)
+        Self(i64::MAX as usize)
     }
 
     /// Creates a placeholder SymbolId for the crate root.
     /// Used for `crate::` path resolution in cross-module lookups.
     pub const fn crate_root() -> Self {
-        Self(usize::MAX - 1)
+        Self(i64::MAX as usize - 1)
     }
 }
 
@@ -356,6 +365,13 @@ impl SymbolInfo {
     /// Check if this symbol is a callable (function or method).
     pub fn is_callable(&self) -> bool {
         matches!(self, SymbolInfo::Function { .. })
+            || matches!(
+                self,
+                SymbolInfo::Variable {
+                    ty: ResolvedType::Function(_),
+                    ..
+                }
+            )
     }
 
     /// Get the function signature if this is a function.
@@ -505,9 +521,10 @@ impl<'a> SemanticAnalyzer<'a> {
         let db = self.project.db.as_ref()?;
         for table in &["std", "core"] {
             if let Ok(symbols) = db.get_symbols_by_name(table, name)
-                && let Some(symbol) = symbols.into_iter().next() {
-                    return Some(symbol);
-                }
+                && let Some(symbol) = symbols.into_iter().next()
+            {
+                return Some(symbol);
+            }
         }
         None
     }
@@ -1092,6 +1109,7 @@ impl<'a> SemanticAnalyzer<'a> {
 // The main `Visit` implementation for the analyzer.
 impl<'ast> Visit<'ast> for SemanticAnalyzer<'_> {
     fn visit_file(&mut self, file: &'ast syn::File) {
+        let trace = std::env::var("RYDSHIFT_TRACE").is_ok();
         // First pass: Define all top-level types (structs, enums, traits, unions) and functions
         // so they are known before we analyze function bodies and impls.
         for item in &file.items {
@@ -1119,10 +1137,64 @@ impl<'ast> Visit<'ast> for SemanticAnalyzer<'_> {
         }
 
         // Second pass: Analyze all items in detail.
-        for item in &file.items {
+        for (idx, item) in file.items.iter().enumerate() {
+            let item_start = std::time::Instant::now();
             let analyzed = self.analyze_item(item);
             self.module_mut().items.push(analyzed);
+            if trace {
+                let elapsed = item_start.elapsed();
+                if elapsed.as_millis() > 50 {
+                    eprintln!(
+                        "[trace]     item[{}] {}: {:?}",
+                        idx,
+                        item_kind_label(item),
+                        elapsed
+                    );
+                }
+            }
         }
+    }
+}
+
+fn item_kind_label(item: &syn::Item) -> String {
+    match item {
+        syn::Item::Const(i) => format!("const {}", i.ident),
+        syn::Item::Enum(i) => format!("enum {}", i.ident),
+        syn::Item::ExternCrate(i) => format!("extern crate {}", i.ident),
+        syn::Item::Fn(i) => format!("fn {}", i.sig.ident),
+        syn::Item::ForeignMod(_) => "extern".into(),
+        syn::Item::Impl(i) => {
+            let target = match &*i.self_ty {
+                syn::Type::Path(p) => p
+                    .path
+                    .segments
+                    .last()
+                    .map(|s| s.ident.to_string())
+                    .unwrap_or_default(),
+                _ => "?".into(),
+            };
+            if let Some((_, trait_path, _)) = &i.trait_ {
+                let tname = trait_path
+                    .segments
+                    .last()
+                    .map(|s| s.ident.to_string())
+                    .unwrap_or_default();
+                format!("impl {} for {}", tname, target)
+            } else {
+                format!("impl {}", target)
+            }
+        }
+        syn::Item::Macro(_) => "macro".into(),
+        syn::Item::Mod(i) => format!("mod {}", i.ident),
+        syn::Item::Static(i) => format!("static {}", i.ident),
+        syn::Item::Struct(i) => format!("struct {}", i.ident),
+        syn::Item::Trait(i) => format!("trait {}", i.ident),
+        syn::Item::TraitAlias(i) => format!("trait alias {}", i.ident),
+        syn::Item::Type(i) => format!("type {}", i.ident),
+        syn::Item::Union(i) => format!("union {}", i.ident),
+        syn::Item::Use(_) => "use".into(),
+        syn::Item::Verbatim(_) => "verbatim".into(),
+        _ => "<unknown>".into(),
     }
 }
 
@@ -1130,6 +1202,7 @@ impl<'ast> Visit<'ast> for SemanticAnalyzer<'_> {
 ///
 /// External type information (std/core) is resolved via the database if available.
 pub fn analyze_file(file: &syn::File) -> Result<ModuleContext, ()> {
+    let trace = std::env::var("RYDSHIFT_TRACE").is_ok();
     let module_id = ModuleId::default();
     let module_path = "crate".to_string();
 
@@ -1138,7 +1211,14 @@ pub fn analyze_file(file: &syn::File) -> Result<ModuleContext, ()> {
     project.add_module(module_id, vec!["crate".to_string()]);
 
     // Initialize database and load stdlib (best-effort, don't fail if unavailable)
+    let stdlib_start = std::time::Instant::now();
     initialize_stdlib_db(&mut project);
+    if trace {
+        eprintln!(
+            "[trace]   stdlib_init: {:?}",
+            stdlib_start.elapsed()
+        );
+    }
 
     let mut analyzer = SemanticAnalyzer {
         project: &mut project,
@@ -1149,7 +1229,11 @@ pub fn analyze_file(file: &syn::File) -> Result<ModuleContext, ()> {
         diagnostics: DiagnosticCollector::new(),
         file_path: None, // Single-file mode doesn't have a known path
     };
+    let visit_start = std::time::Instant::now();
     analyzer.visit_file(file);
+    if trace {
+        eprintln!("[trace]   visit_file: {:?}", visit_start.elapsed());
+    }
 
     // Report any diagnostics
     if analyzer.diagnostics.has_any() {
@@ -1353,17 +1437,12 @@ fn initialize_stdlib_db(project: &mut ProjectContext) {
         }
     }
 
-    // Set the database on project context
+    // Set the database on project context.
+    // Note: we deliberately do *not* preload all stdlib symbols into memory.
+    // `load_crate` would deserialize 50K+ symbols on every invocation, which
+    // dominated wall time. The on-demand DB query path is memoized in
+    // `RydshiftDb::cache`, so callers pay only for what they actually look up.
     project.db = Some(Arc::new(db));
-
-    // Load stdlib impls into the external_impls cache for faster lookups
-    // This populates the in-memory cache from the database
-    if let Err(e) = project.load_crate("std") {
-        eprintln!("Note: Could not load std crate cache: {}", e);
-    }
-    if let Err(e) = project.load_crate("core") {
-        eprintln!("Note: Could not load core crate cache: {}", e);
-    }
 }
 
 // =============================================================================
@@ -1380,12 +1459,12 @@ mod tests {
 
     #[test]
     fn test_symbol_id_stdlib_placeholder() {
-        assert_eq!(SymbolId::stdlib_placeholder(), SymbolId(usize::MAX));
+        assert_eq!(SymbolId::stdlib_placeholder(), SymbolId(i64::MAX as usize));
     }
 
     #[test]
     fn test_symbol_id_crate_root() {
-        assert_eq!(SymbolId::crate_root(), SymbolId(usize::MAX - 1));
+        assert_eq!(SymbolId::crate_root(), SymbolId(i64::MAX as usize - 1));
     }
 
     #[test]
@@ -2021,7 +2100,10 @@ mod tests {
             implemented_traits: HashMap::new(),
         };
 
-        assert_eq!(info.get_inherent_method("variant_count"), Some(SymbolId(99)));
+        assert_eq!(
+            info.get_inherent_method("variant_count"),
+            Some(SymbolId(99))
+        );
     }
 
     #[test]
@@ -2076,8 +2158,14 @@ mod tests {
     #[test]
     fn test_enum_variant_struct() {
         let variant = EnumVariant::Struct(vec![
-            ("x".to_string(), ResolvedType::Primitive(PrimitiveType::Number)),
-            ("y".to_string(), ResolvedType::Primitive(PrimitiveType::Number)),
+            (
+                "x".to_string(),
+                ResolvedType::Primitive(PrimitiveType::Number),
+            ),
+            (
+                "y".to_string(),
+                ResolvedType::Primitive(PrimitiveType::Number),
+            ),
         ]);
         if let EnumVariant::Struct(fields) = variant {
             assert_eq!(fields.len(), 2);

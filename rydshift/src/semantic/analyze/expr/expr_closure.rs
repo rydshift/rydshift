@@ -124,12 +124,9 @@ impl<'a> SemanticAnalyzer<'a> {
 
     /// Recursively extracts the full resolved type from a pattern.
     /// This is crucial for determining the type of a parameter when destructuring is used.
-    fn get_pattern_type(
-        &self,
-        pattern: &crate::semantic::ResolvedPattern,
-    ) -> ResolvedType {
-use crate::registry::{PrimitiveType, ResolvedType};
-use crate::semantic::ResolvedPattern;
+    fn get_pattern_type(&self, pattern: &crate::semantic::ResolvedPattern) -> ResolvedType {
+        use crate::registry::{PrimitiveType, ResolvedType};
+        use crate::semantic::ResolvedPattern;
         match pattern {
             ResolvedPattern::Identifier { id, .. } => {
                 if let Some(crate::registry::SymbolInfo::Variable { ty, .. }) =

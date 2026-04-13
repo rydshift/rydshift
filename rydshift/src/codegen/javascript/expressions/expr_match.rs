@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::semantic::{ResolvedExpression, ResolvedMatchArm, ResolvedPattern};
 use std::collections::{HashMap, HashSet};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
@@ -458,11 +458,7 @@ impl<'a> JsCodegen<'a> {
         })
     }
     /// Compile the body of a switch case for a variant with potentially multiple arms
-    fn compile_variant_case_body(
-        &self,
-        arms: &[&ResolvedMatchArm],
-        temp_var: &Ident,
-    ) -> Vec<Stmt> {
+    fn compile_variant_case_body(&self, arms: &[&ResolvedMatchArm], temp_var: &Ident) -> Vec<Stmt> {
         let mut stmts: Vec<Stmt> = vec![];
 
         // Add destructuring if any arm has bindings
@@ -589,21 +585,23 @@ impl<'a> JsCodegen<'a> {
         discriminant: Expr,
         cases: Vec<swc_core::ecma::ast::SwitchCase>,
     ) -> Expr {
-        let var_decl = Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(swc_core::ecma::ast::VarDecl {
-            span: DUMMY_SP,
-            kind: swc_core::ecma::ast::VarDeclKind::Const,
-            declare: false,
-            decls: vec![swc_core::ecma::ast::VarDeclarator {
+        let var_decl = Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+            swc_core::ecma::ast::VarDecl {
                 span: DUMMY_SP,
-                name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                    id: temp_var,
-                    type_ann: None,
-                }),
-                init: Some(Box::new(scrutinee)),
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })));
+                kind: swc_core::ecma::ast::VarDeclKind::Const,
+                declare: false,
+                decls: vec![swc_core::ecma::ast::VarDeclarator {
+                    span: DUMMY_SP,
+                    name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
+                        id: temp_var,
+                        type_ann: None,
+                    }),
+                    init: Some(Box::new(scrutinee)),
+                    definite: false,
+                }],
+                ctxt: SyntaxContext::empty(),
+            },
+        )));
 
         let switch_stmt = Stmt::Switch(swc_core::ecma::ast::SwitchStmt {
             span: DUMMY_SP,

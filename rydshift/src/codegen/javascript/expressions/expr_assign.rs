@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::JsCodegen;
+use crate::codegen::Codegen;
 use crate::semantic::{ResolvedAssignOp, ResolvedExpression, ResolvedExpressionKind};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
@@ -56,9 +56,9 @@ impl<'a> JsCodegen<'a> {
                     type_ann: None,
                 }),
             ),
-            Expr::Member(member) => {
-                swc_core::ecma::ast::AssignTarget::Simple(swc_core::ecma::ast::SimpleAssignTarget::Member(member))
-            }
+            Expr::Member(member) => swc_core::ecma::ast::AssignTarget::Simple(
+                swc_core::ecma::ast::SimpleAssignTarget::Member(member),
+            ),
             Expr::Call(_) => {
                 // Call expressions can't be assignment targets in JS
                 // This typically happens with patterns like *map.entry(k).or_insert(0) += 1
@@ -66,30 +66,34 @@ impl<'a> JsCodegen<'a> {
                 eprintln!(
                     "Warning: Cannot assign to call expression result. This pattern (e.g., *map.entry(k).or_insert(v) += n) is not yet supported."
                 );
-                swc_core::ecma::ast::AssignTarget::Simple(swc_core::ecma::ast::SimpleAssignTarget::Ident(
-                    swc_core::ecma::ast::BindingIdent {
-                        id: Ident::new(
-                            "__unsupported_assign_target".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ),
-                        type_ann: None,
-                    },
-                ))
+                swc_core::ecma::ast::AssignTarget::Simple(
+                    swc_core::ecma::ast::SimpleAssignTarget::Ident(
+                        swc_core::ecma::ast::BindingIdent {
+                            id: Ident::new(
+                                "__unsupported_assign_target".into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
+                            type_ann: None,
+                        },
+                    ),
+                )
             }
             _ => {
                 // For other expressions, wrap in a simple ident as fallback
                 eprintln!("Warning: Unsupported assignment target expression type.");
-                swc_core::ecma::ast::AssignTarget::Simple(swc_core::ecma::ast::SimpleAssignTarget::Ident(
-                    swc_core::ecma::ast::BindingIdent {
-                        id: Ident::new(
-                            "__unsupported_assign_target".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ),
-                        type_ann: None,
-                    },
-                ))
+                swc_core::ecma::ast::AssignTarget::Simple(
+                    swc_core::ecma::ast::SimpleAssignTarget::Ident(
+                        swc_core::ecma::ast::BindingIdent {
+                            id: Ident::new(
+                                "__unsupported_assign_target".into(),
+                                DUMMY_SP,
+                                SyntaxContext::empty(),
+                            ),
+                            type_ann: None,
+                        },
+                    ),
+                )
             }
         }
     }
@@ -103,7 +107,10 @@ impl<'a> JsCodegen<'a> {
         value: &ResolvedExpression,
     ) -> Option<Expr> {
         // Pattern: Dereference(MethodCall { receiver: MethodCall { ... entry }, method_name: "or_insert" })
-        let ResolvedExpressionKind::Dereference { inner: deref_inner, .. } = &target.kind else {
+        let ResolvedExpressionKind::Dereference {
+            inner: deref_inner, ..
+        } = &target.kind
+        else {
             return None;
         };
 

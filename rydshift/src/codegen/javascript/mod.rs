@@ -184,7 +184,9 @@ impl<'a> JsCodegen<'a> {
                     && resolved_import.path.get(1).map(|s| s.as_str()) == Some("web_api")
                     && matches!(
                         resolved_import.path.get(2).map(|s| s.as_str()),
-                        Some("document" | "window" | "console" | "local_storage" | "session_storage")
+                        Some(
+                            "document" | "window" | "console" | "local_storage" | "session_storage"
+                        )
                     );
                 if is_web_api_global {
                     continue;
@@ -519,7 +521,11 @@ impl<'a> Codegen for JsCodegen<'a> {
         JsCodegen::generate_static(self, id)
     }
 
-    fn generate_module_item(&self, id: SymbolId, items: &[ResolvedItem]) -> Option<Vec<ModuleItem>> {
+    fn generate_module_item(
+        &self,
+        id: SymbolId,
+        items: &[ResolvedItem],
+    ) -> Option<Vec<ModuleItem>> {
         JsCodegen::generate_module(self, id, items)
     }
 
@@ -587,6 +593,9 @@ impl<'a> Codegen for JsCodegen<'a> {
                 args,
                 type_args: _,
             } => self.compile_function_call(*function_id, args),
+            ResolvedExpressionKind::DynamicCall { callee, args } => {
+                self.compile_dynamic_call(callee, args)
+            }
             ResolvedExpressionKind::MethodCall {
                 receiver,
                 method_name,

@@ -3,7 +3,9 @@
 //! This module contains the implementation for analyzing `syn::Expr::Binary` variants.
 
 use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer, SymbolInfo};
-use crate::semantic::{ResolvedAssignOp, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind};
+use crate::semantic::{
+    ResolvedAssignOp, ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind,
+};
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -166,9 +168,10 @@ impl<'a> SemanticAnalyzer<'a> {
     ) -> bool {
         // Primitives implement standard traits for themselves.
         if let ResolvedType::Primitive(_) = lhs_type
-            && lhs_type == rhs_type {
-                return true;
-            }
+            && lhs_type == rhs_type
+        {
+            return true;
+        }
 
         // Use the unified trait checking which includes local symbol table and DB fallback
         self.type_implements_trait(lhs_type, trait_name)
@@ -200,32 +203,36 @@ impl<'a> SemanticAnalyzer<'a> {
 
         // For named types, we need to look up their trait implementations.
         if let ResolvedType::Named(named_type) = lhs_type
-            && let Some(symbol_info) = self.module().symbol_table.get(named_type.id) {
-                let implemented_traits = match symbol_info {
-                    SymbolInfo::Struct {
-                        implemented_traits, ..
-                    } => Some(implemented_traits),
-                    SymbolInfo::Enum {
-                        implemented_traits, ..
-                    } => Some(implemented_traits),
-                    SymbolInfo::Union {
-                        implemented_traits, ..
-                    } => Some(implemented_traits),
-                    _ => None,
-                };
+            && let Some(symbol_info) = self.module().symbol_table.get(named_type.id)
+        {
+            let implemented_traits = match symbol_info {
+                SymbolInfo::Struct {
+                    implemented_traits, ..
+                } => Some(implemented_traits),
+                SymbolInfo::Enum {
+                    implemented_traits, ..
+                } => Some(implemented_traits),
+                SymbolInfo::Union {
+                    implemented_traits, ..
+                } => Some(implemented_traits),
+                _ => None,
+            };
 
-                if let Some(traits) = implemented_traits {
-                    for impl_info in traits.values() {
-                        if impl_info.trait_name == trait_name
-                            && let Some(output_type) = impl_info.associated_types.get("Output") {
-                                return output_type.clone();
-                            }
+            if let Some(traits) = implemented_traits {
+                for impl_info in traits.values() {
+                    if impl_info.trait_name == trait_name
+                        && let Some(output_type) = impl_info.associated_types.get("Output")
+                    {
+                        return output_type.clone();
                     }
                 }
             }
+        }
 
         // Try database fallback for stdlib types
-        if let Some(output_type) = self.resolve_concrete_associated_type(type_path, trait_name, "Output") {
+        if let Some(output_type) =
+            self.resolve_concrete_associated_type(type_path, trait_name, "Output")
+        {
             return output_type;
         }
 

@@ -2,8 +2,8 @@ use crate::codegen::Codegen;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
-    BinExpr, BinaryOp, ComputedPropName, Expr, Ident, IdentName, Lit, MemberExpr, MemberProp,
-    Pat, PropName, Stmt, Str,
+    BinExpr, BinaryOp, ComputedPropName, Expr, Ident, IdentName, Lit, MemberExpr, MemberProp, Pat,
+    PropName, Stmt, Str,
 };
 
 use super::JsCodegen;
@@ -297,11 +297,13 @@ impl<'a> JsCodegen<'a> {
                     obj: Box::new(Expr::Ident(scrutinee.clone())),
                     prop: MemberProp::Computed(ComputedPropName {
                         span: DUMMY_SP,
-                        expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Num(swc_core::ecma::ast::Number {
-                            span: DUMMY_SP,
-                            value: i as f64,
-                            raw: None,
-                        }))),
+                        expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Num(
+                            swc_core::ecma::ast::Number {
+                                span: DUMMY_SP,
+                                value: i as f64,
+                                raw: None,
+                            },
+                        ))),
                     }),
                 });
                 stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
@@ -374,9 +376,7 @@ impl<'a> JsCodegen<'a> {
         use crate::semantic::{EnumVariantPattern, ResolvedPattern};
         match pattern {
             ResolvedPattern::Identifier { .. } => true,
-            ResolvedPattern::Tuple(patterns) => {
-                patterns.iter().any(Self::pattern_has_bindings)
-            }
+            ResolvedPattern::Tuple(patterns) => patterns.iter().any(Self::pattern_has_bindings),
             ResolvedPattern::TupleStruct { patterns, .. } => {
                 patterns.iter().any(Self::pattern_has_bindings)
             }
@@ -422,10 +422,7 @@ impl<'a> JsCodegen<'a> {
     }
     /// Convert a pattern to a destructuring Pat, returning None if the pattern
     /// cannot or should not be destructured (e.g., literals, ranges)
-    pub(crate) fn pattern_to_destructuring_pat(
-        &self,
-        pattern: &ResolvedPattern,
-    ) -> Option<Pat> {
+    pub(crate) fn pattern_to_destructuring_pat(&self, pattern: &ResolvedPattern) -> Option<Pat> {
         match pattern {
             // Patterns that can be destructured
             ResolvedPattern::Identifier { .. }
@@ -479,17 +476,21 @@ impl<'a> JsCodegen<'a> {
                     .enumerate()
                     .map(|(idx, p)| {
                         let inner_pat = self.compile_pattern(p);
-                        swc_core::ecma::ast::ObjectPatProp::KeyValue(swc_core::ecma::ast::KeyValuePatProp {
-                            key: PropName::Computed(ComputedPropName {
-                                span: DUMMY_SP,
-                                expr: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
+                        swc_core::ecma::ast::ObjectPatProp::KeyValue(
+                            swc_core::ecma::ast::KeyValuePatProp {
+                                key: PropName::Computed(ComputedPropName {
                                     span: DUMMY_SP,
-                                    value: idx as f64,
-                                    raw: None,
-                                }))),
-                            }),
-                            value: Box::new(inner_pat),
-                        })
+                                    expr: Box::new(Expr::Lit(Lit::Num(
+                                        swc_core::ecma::ast::Number {
+                                            span: DUMMY_SP,
+                                            value: idx as f64,
+                                            raw: None,
+                                        },
+                                    ))),
+                                }),
+                                value: Box::new(inner_pat),
+                            },
+                        )
                     })
                     .collect();
                 Pat::Object(swc_core::ecma::ast::ObjectPat {
@@ -581,22 +582,22 @@ impl<'a> JsCodegen<'a> {
                 if let Some(rest_id) = middle
                     && let Some(crate::registry::SymbolInfo::Variable { name, .. }) =
                         self.module.symbol_table.get(*rest_id)
-                    {
-                        let ts_name = if name.starts_with('_') {
-                            name.clone()
-                        } else {
-                            name.to_case(Case::Camel)
-                        };
-                        elem_pats.push(Some(Pat::Rest(swc_core::ecma::ast::RestPat {
-                            span: DUMMY_SP,
-                            dot3_token: DUMMY_SP,
-                            arg: Box::new(Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                                type_ann: None,
-                            })),
+                {
+                    let ts_name = if name.starts_with('_') {
+                        name.clone()
+                    } else {
+                        name.to_case(Case::Camel)
+                    };
+                    elem_pats.push(Some(Pat::Rest(swc_core::ecma::ast::RestPat {
+                        span: DUMMY_SP,
+                        dot3_token: DUMMY_SP,
+                        arg: Box::new(Pat::Ident(swc_core::ecma::ast::BindingIdent {
+                            id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
                             type_ann: None,
-                        })));
-                    }
+                        })),
+                        type_ann: None,
+                    })));
+                }
 
                 Pat::Array(swc_core::ecma::ast::ArrayPat {
                     span: DUMMY_SP,

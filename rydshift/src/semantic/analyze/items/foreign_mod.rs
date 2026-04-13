@@ -1,7 +1,7 @@
 //! Foreign module analysis - handles `extern` blocks and `#[wasm_bindgen]` modules.
 
 use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
-use crate::semantic::{diagnostic::Diagnostic, ResolvedItem};
+use crate::semantic::{ResolvedItem, diagnostic::Diagnostic};
 use std::collections::HashMap;
 use syn;
 
@@ -11,14 +11,12 @@ impl<'a> SemanticAnalyzer<'a> {
     /// This handles two cases:
     /// 1. `#[wasm_bindgen]` attributed blocks - generates imports from WASM glue
     /// 2. Regular `extern` blocks - generates FFI stub functions
-    pub(crate) fn analyze_item_foreign_mod(
-        &mut self,
-        item: &syn::ItemForeignMod,
-    ) -> ResolvedItem {
+    pub(crate) fn analyze_item_foreign_mod(&mut self, item: &syn::ItemForeignMod) -> ResolvedItem {
         // Check for #[wasm_bindgen] attribute
-        let is_wasm_bindgen = item.attrs.iter().any(|attr| {
-            attr.path().is_ident("wasm_bindgen")
-        });
+        let is_wasm_bindgen = item
+            .attrs
+            .iter()
+            .any(|attr| attr.path().is_ident("wasm_bindgen"));
 
         // Extract ABI string (e.g., "C", "system", etc.)
         let abi = item.abi.name.as_ref().map(|lit_str| lit_str.value());
@@ -49,7 +47,7 @@ impl<'a> SemanticAnalyzer<'a> {
                         type_item.ident
                     )));
                     self.diagnostics.emit(Diagnostic::note(
-                        "foreign types are opaque and cannot be represented in JavaScript"
+                        "foreign types are opaque and cannot be represented in JavaScript",
                     ));
                 }
                 _ => {
@@ -150,11 +148,9 @@ impl<'a> SemanticAnalyzer<'a> {
                 // Try to parse the attribute arguments
                 if let syn::Meta::List(meta_list) = &attr.meta {
                     // Parse the tokens inside the attribute
-                    if let Ok(nested) =
-                        meta_list.parse_args_with(
-                            syn::punctuated::Punctuated::<syn::Meta, syn::Token![,]>::parse_terminated,
-                        )
-                    {
+                    if let Ok(nested) = meta_list.parse_args_with(
+                        syn::punctuated::Punctuated::<syn::Meta, syn::Token![,]>::parse_terminated,
+                    ) {
                         for meta in nested {
                             if let syn::Meta::NameValue(nv) = meta
                                 && nv.path.is_ident("module")
@@ -172,5 +168,4 @@ impl<'a> SemanticAnalyzer<'a> {
         // Default path if not specified
         "./pkg/module.js".to_string()
     }
-
 }

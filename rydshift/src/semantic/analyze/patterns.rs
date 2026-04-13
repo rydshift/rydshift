@@ -1,4 +1,4 @@
-use crate::registry::{ResolvedType, SemanticAnalyzer, SymbolInfo};
+use crate::registry::{GenericParam, ResolvedType, SemanticAnalyzer, SymbolInfo};
 use crate::semantic::{EnumVariantPattern, ResolvedLiteral, ResolvedPattern};
 use syn;
 
@@ -55,10 +55,42 @@ impl<'a> SemanticAnalyzer<'a> {
                 let patterns: Vec<_> = pat_tuple
                     .elems
                     .iter()
-                    .zip(element_types.iter().chain(std::iter::repeat(&ResolvedType::Unknown)))
+                    .zip(
+                        element_types
+                            .iter()
+                            .chain(std::iter::repeat(&ResolvedType::Unknown)),
+                    )
                     .map(|(p, ty)| self.analyze_pattern_with_type(p, ty))
                     .collect();
                 ResolvedPattern::Tuple(patterns)
+            }
+            // Tuple-struct pattern matched against an enum value:
+            //   `Ok(n)` against `Result<i32, E>` → bind n: i32
+            //   `Some(x)` against `Option<T>`     → bind x: T
+            //   `Err(e)` against `Result<T, E>`  → bind e: E
+            (syn::Pat::TupleStruct(pat_ts), _) => {
+                if let Some((enum_name, variant_name)) =
+                    self.resolve_enum_variant_path(&pat_ts.path)
+                    && let Some(field_types) =
+                        prelude_variant_field_types(&enum_name, &variant_name, type_hint)
+                {
+                    let patterns: Vec<_> = pat_ts
+                        .elems
+                        .iter()
+                        .zip(
+                            field_types
+                                .iter()
+                                .chain(std::iter::repeat(&ResolvedType::Unknown)),
+                        )
+                        .map(|(p, ty)| self.analyze_pattern_with_type(p, ty))
+                        .collect();
+                    return ResolvedPattern::EnumVariant {
+                        enum_name,
+                        variant_name,
+                        variant_pattern: EnumVariantPattern::Tuple(patterns),
+                    };
+                }
+                self.analyze_pattern(pat)
             }
             // Fallback to regular analysis
             _ => self.analyze_pattern(pat),
@@ -107,7 +139,9 @@ impl<'a> SemanticAnalyzer<'a> {
                 }
             }
             syn::Pat::Tuple(pat_tuple) => {
-                let patterns: Vec<_> = pat_tuple.elems.iter()
+                let patterns: Vec<_> = pat_tuple
+                    .elems
+                    .iter()
                     .map(|p| self.analyze_pattern(p))
                     .collect();
                 ResolvedPattern::Tuple(patterns)
@@ -121,26 +155,44 @@ impl<'a> SemanticAnalyzer<'a> {
                 ResolvedPattern::Wildcard
             }
             syn::Pat::Or(pat_or) => {
-                let patterns: Vec<_> = pat_or.cases.iter()
+                let patterns: Vec<_> = pat_or
+                    .cases
+                    .iter()
                     .map(|p| self.analyze_pattern(p))
                     .collect();
                 ResolvedPattern::Or(patterns)
             }
             syn::Pat::Range(pat_range) => {
-                let start = pat_range.start.as_ref()
+                let start = pat_range
+                    .start
+                    .as_ref()
                     .map(|e| Box::new(self.analyze_expr(e)))
-                    .unwrap_or_else(|| Box::new(crate::semantic::ResolvedExpression {
-                        kind: crate::semantic::ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
-                        resolved_type: ResolvedType::Unknown,
-                    }));
-                let end = pat_range.end.as_ref()
+                    .unwrap_or_else(|| {
+                        Box::new(crate::semantic::ResolvedExpression {
+                            kind: crate::semantic::ResolvedExpressionKind::Literal(
+                                ResolvedLiteral::Unit,
+                            ),
+                            resolved_type: ResolvedType::Unknown,
+                        })
+                    });
+                let end = pat_range
+                    .end
+                    .as_ref()
                     .map(|e| Box::new(self.analyze_expr(e)))
-                    .unwrap_or_else(|| Box::new(crate::semantic::ResolvedExpression {
-                        kind: crate::semantic::ResolvedExpressionKind::Literal(ResolvedLiteral::Unit),
-                        resolved_type: ResolvedType::Unknown,
-                    }));
+                    .unwrap_or_else(|| {
+                        Box::new(crate::semantic::ResolvedExpression {
+                            kind: crate::semantic::ResolvedExpressionKind::Literal(
+                                ResolvedLiteral::Unit,
+                            ),
+                            resolved_type: ResolvedType::Unknown,
+                        })
+                    });
                 let inclusive = matches!(pat_range.limits, syn::RangeLimits::Closed(_));
-                ResolvedPattern::Range { start, end, inclusive }
+                ResolvedPattern::Range {
+                    start,
+                    end,
+                    inclusive,
+                }
             }
             syn::Pat::Struct(pat_struct) => {
                 // First, try to resolve as an enum struct variant (like Message::Move { x, y })
@@ -258,7 +310,11 @@ impl<'a> SemanticAnalyzer<'a> {
                     }
                 }
 
-                ResolvedPattern::Slice { front, middle, back }
+                ResolvedPattern::Slice {
+                    front,
+                    middle,
+                    back,
+                }
             }
             syn::Pat::TupleStruct(pat_ts) => {
                 // This could be an enum tuple variant like Some(x) or a tuple struct
@@ -368,9 +424,10 @@ impl<'a> SemanticAnalyzer<'a> {
             // Check if the first segment is an enum type
             if let Some(id) = self.resolve_in_scope(&enum_name)
                 && let Some(SymbolInfo::Enum { variants, .. }) = self.module().symbol_table.get(id)
-                    && variants.contains_key(&variant_name) {
-                        return Some((enum_name, variant_name));
-                    }
+                && variants.contains_key(&variant_name)
+            {
+                return Some((enum_name, variant_name));
+            }
         }
 
         // Case 2: Single-segment path like `Some` or `None` (common enum prelude names)
@@ -410,14 +467,50 @@ impl<'a> SemanticAnalyzer<'a> {
             if let Some(id) = self.resolve_in_scope(&name)
                 && let Some(SymbolInfo::Struct { name, fields, .. }) =
                     self.module().symbol_table.get(id)
+            {
+                // Check if it's a tuple struct by checking if first field is "0"
+                if fields
+                    .first()
+                    .is_some_and(|(field_name, _)| field_name == "0")
                 {
-                    // Check if it's a tuple struct by checking if first field is "0"
-                    if fields.first().is_some_and(|(field_name, _)| field_name == "0") {
-                        return Some(name.clone());
-                    }
+                    return Some(name.clone());
                 }
+            }
         }
 
         None
+    }
+}
+
+/// For a prelude enum variant pattern like `Ok(n)` matched against a known
+/// enum type like `Result<i32, String>`, return the field types the variant
+/// will bind. For `Ok` → `[i32]`, for `Err` → `[String]`, for `Some` → `[T]`.
+///
+/// Returns `None` for non-prelude enums or when the type hint doesn't match.
+fn prelude_variant_field_types(
+    enum_name: &str,
+    variant_name: &str,
+    type_hint: &ResolvedType,
+) -> Option<Vec<ResolvedType>> {
+    let ResolvedType::Generic(generic) = type_hint else {
+        return None;
+    };
+    if generic.base.name != enum_name {
+        return None;
+    }
+
+    let type_param = |idx: usize| -> Option<ResolvedType> {
+        match generic.params.get(idx)? {
+            GenericParam::Type(t) => Some(t.clone()),
+            _ => None,
+        }
+    };
+
+    match (enum_name, variant_name) {
+        ("Result", "Ok") => Some(vec![type_param(0)?]),
+        ("Result", "Err") => Some(vec![type_param(1)?]),
+        ("Option", "Some") => Some(vec![type_param(0)?]),
+        ("Option", "None") => Some(vec![]),
+        _ => None,
     }
 }

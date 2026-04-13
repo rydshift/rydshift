@@ -726,20 +726,50 @@ mod tests {
     #[test]
     fn test_shim_type_from_rust_type_name_collections() {
         assert_eq!(ShimType::from_rust_type_name("Vec"), Some(ShimType::Vec));
-        assert_eq!(ShimType::from_rust_type_name("VecDeque"), Some(ShimType::VecDeque));
-        assert_eq!(ShimType::from_rust_type_name("LinkedList"), Some(ShimType::LinkedList));
-        assert_eq!(ShimType::from_rust_type_name("BinaryHeap"), Some(ShimType::BinaryHeap));
-        assert_eq!(ShimType::from_rust_type_name("HashMap"), Some(ShimType::HashMap));
-        assert_eq!(ShimType::from_rust_type_name("HashSet"), Some(ShimType::HashSet));
-        assert_eq!(ShimType::from_rust_type_name("BTreeMap"), Some(ShimType::BTreeMap));
-        assert_eq!(ShimType::from_rust_type_name("BTreeSet"), Some(ShimType::BTreeSet));
+        assert_eq!(
+            ShimType::from_rust_type_name("VecDeque"),
+            Some(ShimType::VecDeque)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("LinkedList"),
+            Some(ShimType::LinkedList)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("BinaryHeap"),
+            Some(ShimType::BinaryHeap)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("HashMap"),
+            Some(ShimType::HashMap)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("HashSet"),
+            Some(ShimType::HashSet)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("BTreeMap"),
+            Some(ShimType::BTreeMap)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("BTreeSet"),
+            Some(ShimType::BTreeSet)
+        );
     }
 
     #[test]
     fn test_shim_type_from_rust_type_name_core_types() {
-        assert_eq!(ShimType::from_rust_type_name("Option"), Some(ShimType::Option));
-        assert_eq!(ShimType::from_rust_type_name("Result"), Some(ShimType::Result));
-        assert_eq!(ShimType::from_rust_type_name("Ordering"), Some(ShimType::Ordering));
+        assert_eq!(
+            ShimType::from_rust_type_name("Option"),
+            Some(ShimType::Option)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("Result"),
+            Some(ShimType::Result)
+        );
+        assert_eq!(
+            ShimType::from_rust_type_name("Ordering"),
+            Some(ShimType::Ordering)
+        );
     }
 
     #[test]
@@ -921,14 +951,38 @@ mod tests {
 
     #[test]
     fn test_passthrough_method_from_str() {
-        assert_eq!(PassthroughMethod::from_str("collect"), Some(PassthroughMethod::Collect));
-        assert_eq!(PassthroughMethod::from_str("cloned"), Some(PassthroughMethod::Cloned));
-        assert_eq!(PassthroughMethod::from_str("copied"), Some(PassthroughMethod::Copied));
-        assert_eq!(PassthroughMethod::from_str("to_string"), Some(PassthroughMethod::ToString));
-        assert_eq!(PassthroughMethod::from_str("into"), Some(PassthroughMethod::Into));
-        assert_eq!(PassthroughMethod::from_str("from"), Some(PassthroughMethod::From));
-        assert_eq!(PassthroughMethod::from_str("unwrap"), Some(PassthroughMethod::Unwrap));
-        assert_eq!(PassthroughMethod::from_str("as_millis"), Some(PassthroughMethod::AsMillis));
+        assert_eq!(
+            PassthroughMethod::from_str("collect"),
+            Some(PassthroughMethod::Collect)
+        );
+        assert_eq!(
+            PassthroughMethod::from_str("cloned"),
+            Some(PassthroughMethod::Cloned)
+        );
+        assert_eq!(
+            PassthroughMethod::from_str("copied"),
+            Some(PassthroughMethod::Copied)
+        );
+        assert_eq!(
+            PassthroughMethod::from_str("to_string"),
+            Some(PassthroughMethod::ToString)
+        );
+        assert_eq!(
+            PassthroughMethod::from_str("into"),
+            Some(PassthroughMethod::Into)
+        );
+        assert_eq!(
+            PassthroughMethod::from_str("from"),
+            Some(PassthroughMethod::From)
+        );
+        assert_eq!(
+            PassthroughMethod::from_str("unwrap"),
+            Some(PassthroughMethod::Unwrap)
+        );
+        assert_eq!(
+            PassthroughMethod::from_str("as_millis"),
+            Some(PassthroughMethod::AsMillis)
+        );
     }
 
     #[test]
@@ -944,14 +998,35 @@ mod tests {
 
     #[test]
     fn test_renamed_method_from_str_string_methods() {
-        assert_eq!(RenamedMethod::from_str("to_lowercase"), Some(RenamedMethod::ToLowercase));
-        assert_eq!(RenamedMethod::from_str("to_uppercase"), Some(RenamedMethod::ToUppercase));
+        assert_eq!(
+            RenamedMethod::from_str("to_lowercase"),
+            Some(RenamedMethod::ToLowercase)
+        );
+        assert_eq!(
+            RenamedMethod::from_str("to_uppercase"),
+            Some(RenamedMethod::ToUppercase)
+        );
         assert_eq!(RenamedMethod::from_str("trim"), Some(RenamedMethod::Trim));
-        assert_eq!(RenamedMethod::from_str("trim_start"), Some(RenamedMethod::TrimStart));
-        assert_eq!(RenamedMethod::from_str("trim_end"), Some(RenamedMethod::TrimEnd));
-        assert_eq!(RenamedMethod::from_str("starts_with"), Some(RenamedMethod::StartsWith));
-        assert_eq!(RenamedMethod::from_str("ends_with"), Some(RenamedMethod::EndsWith));
-        assert_eq!(RenamedMethod::from_str("replace"), Some(RenamedMethod::Replace));
+        assert_eq!(
+            RenamedMethod::from_str("trim_start"),
+            Some(RenamedMethod::TrimStart)
+        );
+        assert_eq!(
+            RenamedMethod::from_str("trim_end"),
+            Some(RenamedMethod::TrimEnd)
+        );
+        assert_eq!(
+            RenamedMethod::from_str("starts_with"),
+            Some(RenamedMethod::StartsWith)
+        );
+        assert_eq!(
+            RenamedMethod::from_str("ends_with"),
+            Some(RenamedMethod::EndsWith)
+        );
+        assert_eq!(
+            RenamedMethod::from_str("replace"),
+            Some(RenamedMethod::Replace)
+        );
         assert_eq!(RenamedMethod::from_str("split"), Some(RenamedMethod::Split));
     }
 
@@ -960,29 +1035,53 @@ mod tests {
         assert_eq!(RenamedMethod::from_str("push"), Some(RenamedMethod::Push));
         assert_eq!(RenamedMethod::from_str("pop"), Some(RenamedMethod::Pop));
         assert_eq!(RenamedMethod::from_str("map"), Some(RenamedMethod::Map));
-        assert_eq!(RenamedMethod::from_str("filter"), Some(RenamedMethod::Filter));
+        assert_eq!(
+            RenamedMethod::from_str("filter"),
+            Some(RenamedMethod::Filter)
+        );
         assert_eq!(RenamedMethod::from_str("find"), Some(RenamedMethod::Find));
-        assert_eq!(RenamedMethod::from_str("for_each"), Some(RenamedMethod::ForEach));
+        assert_eq!(
+            RenamedMethod::from_str("for_each"),
+            Some(RenamedMethod::ForEach)
+        );
         assert_eq!(RenamedMethod::from_str("any"), Some(RenamedMethod::Any));
         assert_eq!(RenamedMethod::from_str("all"), Some(RenamedMethod::All));
-        assert_eq!(RenamedMethod::from_str("reverse"), Some(RenamedMethod::Reverse));
+        assert_eq!(
+            RenamedMethod::from_str("reverse"),
+            Some(RenamedMethod::Reverse)
+        );
         assert_eq!(RenamedMethod::from_str("sort"), Some(RenamedMethod::Sort));
         assert_eq!(RenamedMethod::from_str("join"), Some(RenamedMethod::Join));
-        assert_eq!(RenamedMethod::from_str("flatten"), Some(RenamedMethod::Flatten));
+        assert_eq!(
+            RenamedMethod::from_str("flatten"),
+            Some(RenamedMethod::Flatten)
+        );
         assert_eq!(RenamedMethod::from_str("skip"), Some(RenamedMethod::Skip));
     }
 
     #[test]
     fn test_renamed_method_from_str_concat_chain_alias() {
         // Both "concat" and "chain" map to Concat
-        assert_eq!(RenamedMethod::from_str("concat"), Some(RenamedMethod::Concat));
-        assert_eq!(RenamedMethod::from_str("chain"), Some(RenamedMethod::Concat));
+        assert_eq!(
+            RenamedMethod::from_str("concat"),
+            Some(RenamedMethod::Concat)
+        );
+        assert_eq!(
+            RenamedMethod::from_str("chain"),
+            Some(RenamedMethod::Concat)
+        );
     }
 
     #[test]
     fn test_renamed_method_js_method_mapping() {
-        assert_eq!(RenamedMethod::ToLowercase.js_method(), JsMethod::ToLowerCase);
-        assert_eq!(RenamedMethod::ToUppercase.js_method(), JsMethod::ToUpperCase);
+        assert_eq!(
+            RenamedMethod::ToLowercase.js_method(),
+            JsMethod::ToLowerCase
+        );
+        assert_eq!(
+            RenamedMethod::ToUppercase.js_method(),
+            JsMethod::ToUpperCase
+        );
         assert_eq!(RenamedMethod::Any.js_method(), JsMethod::Some);
         assert_eq!(RenamedMethod::All.js_method(), JsMethod::Every);
         assert_eq!(RenamedMethod::Flatten.js_method(), JsMethod::Flat);
@@ -1065,10 +1164,16 @@ mod tests {
 
     #[test]
     fn test_time_method_from_str() {
-        assert_eq!(TimeMethod::from_str("duration_since"), Some(TimeMethod::DurationSince));
+        assert_eq!(
+            TimeMethod::from_str("duration_since"),
+            Some(TimeMethod::DurationSince)
+        );
         assert_eq!(TimeMethod::from_str("elapsed"), Some(TimeMethod::Elapsed));
         assert_eq!(TimeMethod::from_str("as_secs"), Some(TimeMethod::AsSecs));
-        assert_eq!(TimeMethod::from_str("as_micros"), Some(TimeMethod::AsMicros));
+        assert_eq!(
+            TimeMethod::from_str("as_micros"),
+            Some(TimeMethod::AsMicros)
+        );
         assert_eq!(TimeMethod::from_str("as_nanos"), Some(TimeMethod::AsNanos));
     }
 
@@ -1084,14 +1189,29 @@ mod tests {
 
     #[test]
     fn test_custom_method_from_str_common() {
-        assert_eq!(CustomMethod::from_str("enumerate"), Some(CustomMethod::Enumerate));
+        assert_eq!(
+            CustomMethod::from_str("enumerate"),
+            Some(CustomMethod::Enumerate)
+        );
         assert_eq!(CustomMethod::from_str("sum"), Some(CustomMethod::Sum));
         assert_eq!(CustomMethod::from_str("len"), Some(CustomMethod::Len));
-        assert_eq!(CustomMethod::from_str("is_empty"), Some(CustomMethod::IsEmpty));
-        assert_eq!(CustomMethod::from_str("is_some"), Some(CustomMethod::IsSome));
-        assert_eq!(CustomMethod::from_str("is_none"), Some(CustomMethod::IsNone));
+        assert_eq!(
+            CustomMethod::from_str("is_empty"),
+            Some(CustomMethod::IsEmpty)
+        );
+        assert_eq!(
+            CustomMethod::from_str("is_some"),
+            Some(CustomMethod::IsSome)
+        );
+        assert_eq!(
+            CustomMethod::from_str("is_none"),
+            Some(CustomMethod::IsNone)
+        );
         assert_eq!(CustomMethod::from_str("clone"), Some(CustomMethod::Clone));
-        assert_eq!(CustomMethod::from_str("unwrap_or"), Some(CustomMethod::UnwrapOr));
+        assert_eq!(
+            CustomMethod::from_str("unwrap_or"),
+            Some(CustomMethod::UnwrapOr)
+        );
         assert_eq!(CustomMethod::from_str("ok_or"), Some(CustomMethod::OkOr));
         assert_eq!(CustomMethod::from_str("parse"), Some(CustomMethod::Parse));
     }
@@ -1109,28 +1229,55 @@ mod tests {
         // Both iter and iter_mut map to Iter
         assert_eq!(CustomMethod::from_str("iter"), Some(CustomMethod::Iter));
         assert_eq!(CustomMethod::from_str("iter_mut"), Some(CustomMethod::Iter));
-        assert_eq!(CustomMethod::from_str("into_iter"), Some(CustomMethod::IntoIter));
+        assert_eq!(
+            CustomMethod::from_str("into_iter"),
+            Some(CustomMethod::IntoIter)
+        );
     }
 
     #[test]
     fn test_custom_method_from_str_vecdeque_methods() {
-        assert_eq!(CustomMethod::from_str("push_front"), Some(CustomMethod::PushFront));
-        assert_eq!(CustomMethod::from_str("push_back"), Some(CustomMethod::PushBack));
-        assert_eq!(CustomMethod::from_str("pop_front"), Some(CustomMethod::PopFront));
-        assert_eq!(CustomMethod::from_str("pop_back"), Some(CustomMethod::PopBack));
+        assert_eq!(
+            CustomMethod::from_str("push_front"),
+            Some(CustomMethod::PushFront)
+        );
+        assert_eq!(
+            CustomMethod::from_str("push_back"),
+            Some(CustomMethod::PushBack)
+        );
+        assert_eq!(
+            CustomMethod::from_str("pop_front"),
+            Some(CustomMethod::PopFront)
+        );
+        assert_eq!(
+            CustomMethod::from_str("pop_back"),
+            Some(CustomMethod::PopBack)
+        );
     }
 
     #[test]
     fn test_custom_method_from_str_map_set_methods() {
-        assert_eq!(CustomMethod::from_str("contains_key"), Some(CustomMethod::ContainsKey));
-        assert_eq!(CustomMethod::from_str("contains"), Some(CustomMethod::Contains));
+        assert_eq!(
+            CustomMethod::from_str("contains_key"),
+            Some(CustomMethod::ContainsKey)
+        );
+        assert_eq!(
+            CustomMethod::from_str("contains"),
+            Some(CustomMethod::Contains)
+        );
     }
 
     #[test]
     fn test_custom_method_from_str_entry_api() {
         assert_eq!(CustomMethod::from_str("entry"), Some(CustomMethod::Entry));
-        assert_eq!(CustomMethod::from_str("or_insert"), Some(CustomMethod::OrInsert));
-        assert_eq!(CustomMethod::from_str("or_insert_with"), Some(CustomMethod::OrInsertWith));
+        assert_eq!(
+            CustomMethod::from_str("or_insert"),
+            Some(CustomMethod::OrInsert)
+        );
+        assert_eq!(
+            CustomMethod::from_str("or_insert_with"),
+            Some(CustomMethod::OrInsertWith)
+        );
     }
 
     #[test]

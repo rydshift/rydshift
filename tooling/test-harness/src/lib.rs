@@ -9,29 +9,29 @@ use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
 
 // Re-export the rust2ts test lib functions for testing
+pub use tests::advanced_features;
+pub use tests::assignment_operations;
+pub use tests::closure_types_test;
+pub use tests::complete_example;
+pub use tests::comprehensive_snake_case;
 pub use tests::console_test;
 pub use tests::constructor_fix_test;
-pub use tests::mathematical_operations;
-pub use tests::simple_examples;
-pub use tests::static_vs_instance_methods;
-pub use tests::assignment_operations;
-pub use tests::comprehensive_snake_case;
 pub use tests::debug_macro;
-pub use tests::simple_debug;
-pub use tests::simple_functions;
-pub use tests::template_literal_issues;
 pub use tests::if_let_patterns;
 pub use tests::match_expressions;
+pub use tests::mathematical_operations;
 pub use tests::option_types;
 pub use tests::parameter_destructuring;
 pub use tests::result_types;
-pub use tests::complete_example;
-pub use tests::closure_types_test;
+pub use tests::shadowing_test;
+pub use tests::simple_debug;
+pub use tests::simple_examples;
+pub use tests::simple_functions;
 pub use tests::simple_macro_test;
 pub use tests::slice_pattern_test;
+pub use tests::static_vs_instance_methods;
+pub use tests::template_literal_issues;
 pub use tests::test_macros;
-pub use tests::advanced_features;
-pub use tests::shadowing_test;
 
 // Dynamic dispatch module for parity testing
 pub mod dispatch;

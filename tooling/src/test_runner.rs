@@ -38,17 +38,19 @@ fn get_lib_root(manifest_path: &Path) -> Option<PathBuf> {
             in_lib = trimmed == "[lib]";
             continue;
         }
-        if in_lib && trimmed.starts_with("path")
-            && let Some(eq_pos) = trimmed.find('=') {
-                let value = trimmed[eq_pos + 1..].trim();
-                let path_str = value
-                    .trim_start_matches('"')
-                    .trim_start_matches('\'')
-                    .trim_end_matches('"')
-                    .trim_end_matches('\'');
-                let lib_path = manifest_dir.join(path_str);
-                return lib_path.parent().map(|p| p.to_path_buf());
-            }
+        if in_lib
+            && trimmed.starts_with("path")
+            && let Some(eq_pos) = trimmed.find('=')
+        {
+            let value = trimmed[eq_pos + 1..].trim();
+            let path_str = value
+                .trim_start_matches('"')
+                .trim_start_matches('\'')
+                .trim_end_matches('"')
+                .trim_end_matches('\'');
+            let lib_path = manifest_dir.join(path_str);
+            return lib_path.parent().map(|p| p.to_path_buf());
+        }
     }
 
     let default_lib = manifest_dir.join("src/lib.rs");
@@ -68,9 +70,10 @@ fn compute_module_path(file_path: &Path, manifest_path: &Path) -> Option<String>
 
     let file_name = relative.file_name()?.to_str()?;
     if relative.parent().is_none_or(|p| p.as_os_str().is_empty())
-        && (file_name == "lib.rs" || file_name == "main.rs" || file_name == "mod.rs") {
-            return None;
-        }
+        && (file_name == "lib.rs" || file_name == "main.rs" || file_name == "mod.rs")
+    {
+        return None;
+    }
 
     let mut parts = Vec::new();
     for component in relative.iter() {
@@ -94,8 +97,8 @@ fn compute_module_path(file_path: &Path, manifest_path: &Path) -> Option<String>
 
 /// Expand macros in a Rust source file using cargo expand
 fn expand_source(input_path: &Path) -> Result<String, String> {
-    let manifest_path = find_cargo_manifest(input_path)
-        .ok_or_else(|| "No Cargo.toml found".to_string())?;
+    let manifest_path =
+        find_cargo_manifest(input_path).ok_or_else(|| "No Cargo.toml found".to_string())?;
 
     let module_path = compute_module_path(input_path, &manifest_path);
 
@@ -206,15 +209,25 @@ impl TestRunnerConfig {
                     println!();
                     println!("Options:");
                     println!("  --verbose, -v           Enable verbose output");
-                    println!("  --js, --javascript      Output JavaScript with JSDoc (default: TypeScript)");
-                    println!("  --ts, --typescript      Output TypeScript with type annotations (default)");
-                    println!("  --expand                Enable macro expansion via cargo expand (default)");
+                    println!(
+                        "  --js, --javascript      Output JavaScript with JSDoc (default: TypeScript)"
+                    );
+                    println!(
+                        "  --ts, --typescript      Output TypeScript with type annotations (default)"
+                    );
+                    println!(
+                        "  --expand                Enable macro expansion via cargo expand (default)"
+                    );
                     println!("  --no-expand             Disable macro expansion");
-                    println!("  --debug                 Debug mode: output to dir with generated code + expanded source (default)");
+                    println!(
+                        "  --debug                 Debug mode: output to dir with generated code + expanded source (default)"
+                    );
                     println!("  --no-debug              Flat mode: output single file per input");
                     println!("  --skip-ts, --no-typescript  Skip TypeScript type checking");
                     println!("  --skip-lint, --no-lint  Skip Biome lint checking");
-                    println!("  --no-behavioral, --skip-behavioral  Skip behavioral tests (on by default)");
+                    println!(
+                        "  --no-behavioral, --skip-behavioral  Skip behavioral tests (on by default)"
+                    );
                     println!("  --help, -h              Show this help message");
                     println!();
                     println!("Arguments:");
@@ -229,7 +242,9 @@ impl TestRunnerConfig {
                     println!();
                     println!("Examples:");
                     println!("  test-runner                    # Process all files (debug mode)");
-                    println!("  test-runner --no-debug         # Flat output (single file per input)");
+                    println!(
+                        "  test-runner --no-debug         # Flat output (single file per input)"
+                    );
                     println!("  test-runner --js               # Process all files to JavaScript");
                     println!("  test-runner if_let_patterns.rs # Process specific file");
                     println!("  test-runner -v --skip-ts       # Verbose without TS checking");
@@ -261,8 +276,12 @@ impl TestRunnerConfig {
 
         let lib_dir = base_dir.join("rydshift").join("src").join("lib");
         let outputs_dir = match output_format {
-            OutputFormat::TypeScript => base_dir.join("rydshift").join("outputs").join("typescript"),
-            OutputFormat::JavaScript => base_dir.join("rydshift").join("outputs").join("javascript"),
+            OutputFormat::TypeScript => {
+                base_dir.join("rydshift").join("outputs").join("typescript")
+            }
+            OutputFormat::JavaScript => {
+                base_dir.join("rydshift").join("outputs").join("javascript")
+            }
         };
         let ts_runner_dir = base_dir.join("test-harness").join("ts-runner");
 
@@ -448,7 +467,11 @@ struct BehavioralTestSuite {
 }
 
 impl CompilationResult {
-    fn new(input_path: PathBuf, output_path: PathBuf, expanded_source_path: Option<PathBuf>) -> Self {
+    fn new(
+        input_path: PathBuf,
+        output_path: PathBuf,
+        expanded_source_path: Option<PathBuf>,
+    ) -> Self {
         Self {
             input_path,
             output_path,
@@ -513,11 +536,7 @@ impl TestRunner {
                 Ok(suite) => {
                     self.print_behavioral_results(&suite);
                     if suite.failed > 0 {
-                        return Err(format!(
-                            "{} behavioral tests failed",
-                            suite.failed
-                        )
-                        .into());
+                        return Err(format!("{} behavioral tests failed", suite.failed).into());
                     }
                 }
                 Err(e) => {
@@ -547,7 +566,10 @@ impl TestRunner {
             (output, Some(expanded))
         } else {
             // Flat mode: single file per input
-            let output = self.config.outputs_dir.join(format!("{}.{}", base_name, ext));
+            let output = self
+                .config
+                .outputs_dir
+                .join(format!("{}.{}", base_name, ext));
             (output, None)
         };
 
@@ -571,34 +593,35 @@ impl TestRunner {
 
         // If debug mode, get the expanded source
         if self.config.debug_mode
-            && let Some(ref expanded_path) = expanded_source_path {
-                // Check if expansion is disabled
-                let should_expand = match self.config.expand {
-                    Some(false) => false,
-                    _ => true, // Default or explicit --expand
-                };
+            && let Some(ref expanded_path) = expanded_source_path
+        {
+            // Check if expansion is disabled
+            let should_expand = match self.config.expand {
+                Some(false) => false,
+                _ => true, // Default or explicit --expand
+            };
 
-                if should_expand {
-                    match expand_source(input_path) {
-                        Ok(expanded) => {
-                            fs::write(expanded_path, expanded)?;
-                            if self.config.verbose {
-                                println!("  Expanded source written to {}", expanded_path.display());
-                            }
-                        }
-                        Err(e) => {
-                            // Expansion failed - just copy the original source
-                            if self.config.verbose {
-                                println!("  Note: Expansion failed ({}), copying original source", e);
-                            }
-                            fs::copy(input_path, expanded_path)?;
+            if should_expand {
+                match expand_source(input_path) {
+                    Ok(expanded) => {
+                        fs::write(expanded_path, expanded)?;
+                        if self.config.verbose {
+                            println!("  Expanded source written to {}", expanded_path.display());
                         }
                     }
-                } else {
-                    // Expansion disabled - just copy the original source
-                    fs::copy(input_path, expanded_path)?;
+                    Err(e) => {
+                        // Expansion failed - just copy the original source
+                        if self.config.verbose {
+                            println!("  Note: Expansion failed ({}), copying original source", e);
+                        }
+                        fs::copy(input_path, expanded_path)?;
+                    }
                 }
+            } else {
+                // Expansion disabled - just copy the original source
+                fs::copy(input_path, expanded_path)?;
             }
+        }
 
         // Run the compiler
         let mut cmd = Command::new(&self.config.rydshift_binary);
@@ -619,10 +642,7 @@ impl TestRunner {
 
         cmd.arg(input_path).arg(&output_path);
 
-        let output = cmd
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .output()?;
+        let output = cmd.stdout(Stdio::piped()).stderr(Stdio::piped()).output()?;
 
         if output.status.success() {
             // Format the output file with biome first
@@ -701,7 +721,10 @@ impl TestRunner {
             Err(e) => {
                 // tsc not available
                 if self.config.verbose {
-                    println!("  Note: tsc not available ({}), skipping TypeScript check", e);
+                    println!(
+                        "  Note: tsc not available ({}), skipping TypeScript check",
+                        e
+                    );
                 }
             }
         }
@@ -721,10 +744,7 @@ impl TestRunner {
         // Ignore errors - biome might not be available
     }
 
-    fn check_biome_lint(
-        &self,
-        ts_file: &Path,
-    ) -> Result<Vec<String>, Box<dyn std::error::Error>> {
+    fn check_biome_lint(&self, ts_file: &Path) -> Result<Vec<String>, Box<dyn std::error::Error>> {
         let mut errors = Vec::new();
 
         // Run biome lint only (not format check since we already formatted)
@@ -821,23 +841,18 @@ impl TestRunner {
                 for part in line.split('|') {
                     let part = part.trim();
                     if part.starts_with("Total:") {
-                        if let Ok(n) =
-                            part.trim_start_matches("Total:").trim().parse::<usize>()
-                        {
+                        if let Ok(n) = part.trim_start_matches("Total:").trim().parse::<usize>() {
                             t = n;
                         }
                     } else if part.starts_with("Passed:") {
-                        if let Ok(n) =
-                            part.trim_start_matches("Passed:").trim().parse::<usize>()
-                        {
+                        if let Ok(n) = part.trim_start_matches("Passed:").trim().parse::<usize>() {
                             p = n;
                         }
                     } else if part.starts_with("Failed:")
-                        && let Ok(n) =
-                            part.trim_start_matches("Failed:").trim().parse::<usize>()
-                        {
-                            f = n;
-                        }
+                        && let Ok(n) = part.trim_start_matches("Failed:").trim().parse::<usize>()
+                    {
+                        f = n;
+                    }
                 }
 
                 if t > 0 {
@@ -914,7 +929,11 @@ impl TestRunner {
             if result.passed {
                 println!("✅ {}", result.name);
             } else {
-                println!("❌ {}: {}", result.name, result.error.as_deref().unwrap_or("failed"));
+                println!(
+                    "❌ {}: {}",
+                    result.name,
+                    result.error.as_deref().unwrap_or("failed")
+                );
             }
         }
 
@@ -938,7 +957,9 @@ impl TestRunner {
                 success_count += 1;
                 if self.config.debug_mode {
                     // In debug mode, show the directory path
-                    let dir_name = result.output_path.parent()
+                    let dir_name = result
+                        .output_path
+                        .parent()
                         .and_then(|p| p.file_name())
                         .map(|n| n.to_string_lossy())
                         .unwrap_or_default();
@@ -953,7 +974,9 @@ impl TestRunner {
             } else {
                 error_count += 1;
                 if self.config.debug_mode {
-                    let dir_name = result.output_path.parent()
+                    let dir_name = result
+                        .output_path
+                        .parent()
                         .and_then(|p| p.file_name())
                         .map(|n| n.to_string_lossy())
                         .unwrap_or_default();
@@ -1003,7 +1026,10 @@ impl TestRunner {
             println!("\nOutput Structure (debug mode):");
             println!("  {}/", self.config.outputs_dir.display());
             println!("    └── <file_name>/");
-            println!("        ├── output.{}", self.config.output_format.extension());
+            println!(
+                "        ├── output.{}",
+                self.config.output_format.extension()
+            );
             println!("        └── source.expanded.rs");
         }
 

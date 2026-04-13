@@ -1,5 +1,5 @@
-use crate::codegen::Codegen;
 use super::TsCodegen;
+use crate::codegen::Codegen;
 use crate::registry::ResolvedType;
 use crate::semantic::ResolvedExpression;
 use swc_core::common::{DUMMY_SP, SyntaxContext};
@@ -17,21 +17,23 @@ impl<'a> TsCodegen<'a> {
         let try_name = self.unique_try();
         let temp_var = Ident::new(try_name.into(), DUMMY_SP, SyntaxContext::empty());
 
-        let var_decl = Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(swc_core::ecma::ast::VarDecl {
-            span: DUMMY_SP,
-            kind: swc_core::ecma::ast::VarDeclKind::Const,
-            declare: false,
-            decls: vec![swc_core::ecma::ast::VarDeclarator {
+        let var_decl = Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
+            swc_core::ecma::ast::VarDecl {
                 span: DUMMY_SP,
-                name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                    id: temp_var.clone(),
-                    type_ann: None,
-                }),
-                init: Some(Box::new(operand)),
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })));
+                kind: swc_core::ecma::ast::VarDeclKind::Const,
+                declare: false,
+                decls: vec![swc_core::ecma::ast::VarDeclarator {
+                    span: DUMMY_SP,
+                    name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
+                        id: temp_var.clone(),
+                        type_ann: None,
+                    }),
+                    init: Some(Box::new(operand)),
+                    definite: false,
+                }],
+                ctxt: SyntaxContext::empty(),
+            },
+        )));
 
         // Determine check logic based on type
         // For Result: if (!__try.ok) return __try; return __try.value;

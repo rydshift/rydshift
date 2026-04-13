@@ -4,8 +4,8 @@
 //! statements, and expressions. These structures are created by the
 //! `SemanticAnalyzer` after it has resolved symbols and types.
 
-use crate::registry::{ResolvedType, SymbolId};
 use super::{ResolvedMatchArm, ResolvedPattern, ResolvedStatement};
+use crate::registry::{ResolvedType, SymbolId};
 
 /// Represents a literal value in the code.
 #[derive(Debug, Clone, PartialEq)]
@@ -79,6 +79,13 @@ pub enum ResolvedExpressionKind {
         function_id: SymbolId,
         args: Vec<ResolvedExpression>,
         type_args: Vec<ResolvedType>,
+    },
+    /// Call an arbitrary callable expression — closure variable, returned
+    /// closure, field of a struct, etc. The callee's resolved type carries
+    /// the signature; the return type is on the surrounding ResolvedExpression.
+    DynamicCall {
+        callee: Box<ResolvedExpression>,
+        args: Vec<ResolvedExpression>,
     },
     MethodCall {
         receiver: Box<ResolvedExpression>,

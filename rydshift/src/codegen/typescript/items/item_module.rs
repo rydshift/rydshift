@@ -4,8 +4,8 @@ use crate::semantic::ResolvedItem;
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
-    Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsModuleBlock, TsModuleDecl,
-    TsModuleName, TsNamespaceBody,
+    Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsModuleBlock, TsModuleDecl, TsModuleName,
+    TsNamespaceBody,
 };
 
 impl<'a> TsCodegen<'a> {

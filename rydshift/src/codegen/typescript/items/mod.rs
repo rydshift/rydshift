@@ -39,7 +39,7 @@ impl<'a> TsCodegen<'a> {
             ResolvedItem::ForeignModule { id } => self.generate_foreign_module(*id),
             ResolvedItem::WasmBindgenModule { id } => self.generate_wasm_bindgen_module(*id),
             // Items that don't generate code
-            ResolvedItem::Use { .. } | ResolvedItem::Unknown { .. } => None
+            ResolvedItem::Use { .. } | ResolvedItem::Unknown { .. } => None,
         }
     }
 

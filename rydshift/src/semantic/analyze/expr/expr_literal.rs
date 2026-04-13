@@ -2,10 +2,7 @@ use crate::registry::{PrimitiveType, ResolvedType, SemanticAnalyzer};
 use crate::semantic::{ResolvedExpressionKind, ResolvedLiteral};
 
 impl<'a> SemanticAnalyzer<'a> {
-    pub fn analyze_expr_lit(
-        &mut self,
-        lit: &syn::Lit,
-    ) -> (ResolvedExpressionKind, ResolvedType) {
+    pub fn analyze_expr_lit(&mut self, lit: &syn::Lit) -> (ResolvedExpressionKind, ResolvedType) {
         let (resolved_lit, resolved_type) = match lit {
             syn::Lit::Str(s) => (
                 ResolvedLiteral::String(s.value()),

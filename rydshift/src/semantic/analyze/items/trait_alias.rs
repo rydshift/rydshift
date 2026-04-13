@@ -21,10 +21,7 @@ impl<'a> SemanticAnalyzer<'a> {
     ///
     /// Rust: `trait Foo = Bar + Baz;`
     /// This creates a new trait name that is equivalent to implementing multiple traits.
-    pub(crate) fn analyze_item_trait_alias(
-        &mut self,
-        item: &syn::ItemTraitAlias,
-    ) -> ResolvedItem {
+    pub(crate) fn analyze_item_trait_alias(&mut self, item: &syn::ItemTraitAlias) -> ResolvedItem {
         let name = item.ident.to_string();
 
         // Resolve ID from pre-pass, or create if nested
