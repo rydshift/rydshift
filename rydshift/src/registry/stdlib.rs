@@ -127,11 +127,12 @@ impl StdlibRegistry {
         }
 
         Err(RegistryError::StdlibGeneration(format!(
-            "Could not find {filename}. Install with: rustup component add rust-docs-json --toolchain nightly"
+            "Could not find {filename}. Install with: rustup component add rust-docs-json --toolchain {}",
+            active_toolchain()
         )))
     }
 
-    /// Try to install rust-docs-json component on nightly.
+    /// Try to install rust-docs-json component on the active toolchain.
     fn install_rust_docs_json() -> Result<(), RegistryError> {
         let output = Command::new("rustup")
             .args([
@@ -139,7 +140,7 @@ impl StdlibRegistry {
                 "add",
                 "rust-docs-json",
                 "--toolchain",
-                "nightly",
+                &active_toolchain(),
             ])
             .output()?;
 
@@ -163,10 +164,31 @@ fn generate_symbol_id(path: &str) -> String {
     format!("{:x}", hasher.finish())
 }
 
-/// Get the nightly Rust sysroot path
+/// The toolchain rustdoc JSON is read from.
+///
+/// Resolves whatever `rust-toolchain.toml` pins rather than hardcoding
+/// `nightly`: a bare `nightly` can name a different, stale install than the
+/// one the project builds with, so the registry would silently read the wrong
+/// `core.json` (or none at all).
+pub(crate) fn active_toolchain() -> String {
+    Command::new("rustup")
+        .args(["show", "active-toolchain"])
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .and_then(|o| {
+            String::from_utf8_lossy(&o.stdout)
+                .split_whitespace()
+                .next()
+                .map(str::to_string)
+        })
+        .unwrap_or_else(|| "nightly".to_string())
+}
+
+/// Get the sysroot of the active (pinned) toolchain
 fn get_nightly_sysroot() -> Result<PathBuf, RegistryError> {
     let output = Command::new("rustup")
-        .args(["run", "nightly", "rustc", "--print", "sysroot"])
+        .args(["run", &active_toolchain(), "rustc", "--print", "sysroot"])
         .output()?;
 
     if !output.status.success() {

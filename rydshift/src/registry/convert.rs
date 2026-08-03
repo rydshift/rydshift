@@ -852,7 +852,7 @@ mod tests {
         use std::process::Command;
 
         let output = Command::new("rustup")
-            .args(["run", "nightly", "rustc", "--print", "sysroot"])
+            .args(["run", &crate::registry::stdlib::active_toolchain(), "rustc", "--print", "sysroot"])
             .output()
             .expect("rustup not available");
         if !output.status.success() {

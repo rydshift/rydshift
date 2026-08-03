@@ -265,7 +265,23 @@ pub struct RawItem {
     #[serde(default)]
     pub attrs: Vec<RawAttribute>,
     /// Item-specific data
+    #[serde(deserialize_with = "deserialize_item_kind")]
     pub inner: RawItemKind,
+}
+
+/// Unit-like item kinds (`extern_type`, …) carry no payload, so rustdoc emits
+/// them as a bare string rather than `{"kind": {...}}`. Map those to an empty
+/// kind instead of failing the whole file — one unknown variant otherwise
+/// discards the entire stdlib registry.
+fn deserialize_item_kind<'de, D>(deserializer: D) -> Result<RawItemKind, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    use serde::de::Error;
+    match serde_json::Value::deserialize(deserializer)? {
+        serde_json::Value::String(_) => Ok(RawItemKind::default()),
+        other => serde_json::from_value(other).map_err(D::Error::custom),
+    }
 }
 
 /// Item attribute — can be a plain string or a tagged object.
@@ -302,7 +318,7 @@ pub struct RestrictedVisibility {
 
 /// Item kind with inner data
 /// New rustdoc format uses {"function": {...}} instead of {"kind": "function", "inner": {...}}
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default, Deserialize)]
 pub struct RawItemKind {
     #[serde(default)]
     pub module: Option<RawModule>,
@@ -1450,7 +1466,7 @@ mod tests {
     fn test_parse_real_core_json() {
         use std::process::Command;
         let output = Command::new("rustup")
-            .args(["run", "nightly", "rustc", "--print", "sysroot"])
+            .args(["run", &crate::registry::stdlib::active_toolchain(), "rustc", "--print", "sysroot"])
             .output()
             .expect("Failed to get nightly sysroot");
         if !output.status.success() {
@@ -1482,7 +1498,7 @@ mod tests {
     fn test_parse_real_std_json() {
         use std::process::Command;
         let output = Command::new("rustup")
-            .args(["run", "nightly", "rustc", "--print", "sysroot"])
+            .args(["run", &crate::registry::stdlib::active_toolchain(), "rustc", "--print", "sysroot"])
             .output()
             .expect("Failed to get nightly sysroot");
         if !output.status.success() {
