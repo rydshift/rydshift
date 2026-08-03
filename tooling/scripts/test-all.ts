@@ -1,4 +1,4 @@
-#!/usr/bin/env bun
+#!/usr/bin/env -S deno run -A
 /**
  * Unified test script for rydshift
  *
@@ -8,20 +8,43 @@
  * 3. Runs parity tests comparing expected vs JS output
  *
  * Usage:
- *   bun scripts/test-all.ts              # Run all steps
- *   bun scripts/test-all.ts --js-only        # Only generate JS
- *   bun scripts/test-all.ts --ts-only        # Only generate TS
- *   bun scripts/test-all.ts --parity-only    # Only run parity tests (skip codegen)
- *   bun scripts/test-all.ts --codegen-only   # Only run codegen (skip parity)
- *   bun scripts/test-all.ts --help           # Show help
+ *   deno run -A tooling/scripts/test-all.ts                  # Run all steps
+ *   deno run -A tooling/scripts/test-all.ts --js-only        # Only generate JS
+ *   deno run -A tooling/scripts/test-all.ts --ts-only        # Only generate TS
+ *   deno run -A tooling/scripts/test-all.ts --parity-only    # Only run parity tests (skip codegen)
+ *   deno run -A tooling/scripts/test-all.ts --codegen-only   # Only run codegen (skip parity)
+ *   deno run -A tooling/scripts/test-all.ts --help           # Show help
  */
 
-import { $ } from "bun";
 import * as path from "node:path";
 
-const TOOLING_DIR = path.resolve(import.meta.dirname, "..");
+// `!`: dirname is only undefined for remote modules; this always runs from disk.
+const TOOLING_DIR = path.resolve(import.meta.dirname!, "..");
 const ROOT_DIR = path.resolve(TOOLING_DIR, "..");
 const TS_RUNNER_DIR = path.join(TOOLING_DIR, "test-harness/ts-runner");
+
+interface RunResult {
+	exitCode: number;
+	stdout: string;
+	stderr: string;
+}
+
+// Replaces bun's `$` shell. Captures output so callers decide what to print.
+async function run(cmd: string, args: string[], cwd: string): Promise<RunResult> {
+	const { code, stdout, stderr } = await new Deno.Command(cmd, {
+		args,
+		cwd,
+		stdout: "piped",
+		stderr: "piped",
+	}).output();
+
+	const decoder = new TextDecoder();
+	return {
+		exitCode: code,
+		stdout: decoder.decode(stdout),
+		stderr: decoder.decode(stderr),
+	};
+}
 
 interface Config {
 	generateJs: boolean;
@@ -31,14 +54,14 @@ interface Config {
 }
 
 function parseArgs(): Config {
-	const args = process.argv.slice(2);
+	const args = Deno.args;
 
 	if (args.includes("--help") || args.includes("-h")) {
 		console.log(`
 Rydshift Unified Test Script
 
 Usage:
-  bun scripts/test-all.ts [OPTIONS]
+  deno run -A tooling/scripts/test-all.ts [OPTIONS]
 
 Options:
   --js-only         Only generate JavaScript (no TypeScript, no parity)
@@ -49,11 +72,11 @@ Options:
   --help, -h        Show this help message
 
 Examples:
-  bun scripts/test-all.ts                    # Full test suite
-  bun scripts/test-all.ts --js-only          # Quick JS generation test
-  bun scripts/test-all.ts --parity-only      # Just run parity tests
+  deno run -A tooling/scripts/test-all.ts                 # Full test suite
+  deno run -A tooling/scripts/test-all.ts --js-only       # Quick JS generation test
+  deno run -A tooling/scripts/test-all.ts --parity-only   # Just run parity tests
 `);
-		process.exit(0);
+		Deno.exit(0);
 	}
 
 	const config: Config = {
@@ -104,15 +127,19 @@ async function generateCode(format: "js" | "ts", verbose: boolean): Promise<bool
 
 	try {
 		// First ensure cargo is built
-		await $`cargo build --package rydshift`.cwd(ROOT_DIR).quiet();
+		await run("cargo", ["build", "--package", "rydshift"], ROOT_DIR);
 
 		// Run the test runner which generates code (skip behavioral tests since we run parity separately)
-		const result = await $`cargo run --bin test-runner -- ${flag} --skip-behavioral`.cwd(ROOT_DIR).nothrow();
+		const result = await run(
+			"cargo",
+			["run", "--bin", "test-runner", "--", flag, "--skip-behavioral"],
+			ROOT_DIR,
+		);
 
 		if (verbose || result.exitCode !== 0) {
-			console.log(result.stdout.toString());
-			if (result.stderr.toString()) {
-				console.error(result.stderr.toString());
+			console.log(result.stdout);
+			if (result.stderr) {
+				console.error(result.stderr);
 			}
 		}
 
@@ -134,12 +161,16 @@ async function runParityTests(verbose: boolean): Promise<boolean> {
 
 	try {
 		// Run parity tests in JS-only mode (no WASM required)
-		const result = await $`bun run-parity.ts --js-only`.cwd(TS_RUNNER_DIR).nothrow();
+		const result = await run(
+			Deno.execPath(),
+			["run", "-A", "run-parity.ts", "--js-only"],
+			TS_RUNNER_DIR,
+		);
 
-		console.log(result.stdout.toString());
+		console.log(result.stdout);
 
-		if (result.stderr.toString()) {
-			console.error(result.stderr.toString());
+		if (result.stderr) {
+			console.error(result.stderr);
 		}
 
 		return result.exitCode === 0;
@@ -186,7 +217,7 @@ async function main(): Promise<void> {
 
 	if (steps.length === 0) {
 		console.log("\nNo steps to run. Use --help for usage information.");
-		process.exit(0);
+		Deno.exit(0);
 	}
 
 	let passed = 0;
@@ -215,14 +246,14 @@ async function main(): Promise<void> {
 
 	if (failed > 0) {
 		console.log("\nSome steps failed. Check the output above for details.");
-		process.exit(1);
+		Deno.exit(1);
 	}
 
 	console.log("\nAll steps completed successfully!");
-	process.exit(0);
+	Deno.exit(0);
 }
 
 main().catch((error) => {
 	console.error("Fatal error:", error);
-	process.exit(1);
+	Deno.exit(1);
 });

@@ -39,7 +39,7 @@ When semantic analysis fails to resolve types, codegen panics instead of gracefu
 
 ## Test Summary
 
-- **Unit tests:** 20 passing (bun test)
+- **Unit tests:** 20 passing (deno test)
 - **E2E tests:** 20 passing (playwright)
 
 Tests cover:

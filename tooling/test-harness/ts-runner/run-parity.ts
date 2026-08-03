@@ -535,10 +535,10 @@ function showHelp(): void {
 Rydshift Parity Test Runner
 
 Usage:
-  bun run-parity.ts              Run all parity tests
-  bun run-parity.ts <module>     Run tests for specific module
-  bun run-parity.ts --list       List all modules and test counts
-  bun run-parity.ts --help       Show this help
+  deno run -A run-parity.ts              Run all parity tests
+  deno run -A run-parity.ts <module>     Run tests for specific module
+  deno run -A run-parity.ts --list       List all modules and test counts
+  deno run -A run-parity.ts --help       Show this help
 
 Options:
   -l, --list       List available modules

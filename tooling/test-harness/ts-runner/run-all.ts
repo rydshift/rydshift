@@ -429,10 +429,10 @@ function showHelp(): void {
 Rydshift Test Harness - Comprehensive Test Runner
 
 Usage:
-  bun run-all.ts                Run all tests using registry
-  bun run-all.ts --legacy       Scan outputs directory (legacy mode)
-  bun run-all.ts --list         List all modules and test counts
-  bun run-all.ts --help         Show this help
+  deno run -A run-all.ts                Run all tests using registry
+  deno run -A run-all.ts --legacy       Scan outputs directory (legacy mode)
+  deno run -A run-all.ts --list         List all modules and test counts
+  deno run -A run-all.ts --help         Show this help
 
 Options:
   --legacy      Run in legacy mode (scan directory)

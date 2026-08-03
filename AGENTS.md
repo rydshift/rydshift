@@ -3,29 +3,25 @@
 Rydshift is a Rust-to-TypeScript/JavaScript transpiler. It parses Rust source code, performs semantic analysis, and generates equivalent TypeScript or JavaScript code. The project aims for high parity between the original Rust execution and the generated JavaScript/TypeScript behavior.
 
 ---
-description: Use Bun instead of Node.js, npm, pnpm, or vite.
+description: Use Deno instead of Node.js, npm, pnpm, or vite.
 globs: "*.ts, *.tsx, *.html, *.css, *.js, *.jsx, package.json"
 alwaysApply: false
 ---
 
-Default to using Bun instead of Node.js.
+Default to using Deno instead of Node.js.
 
-- Use `bun <file>` instead of `node <file>` or `ts-node <file>`
-- Use `bun test` instead of `jest` or `vitest`
-- Use `bun build <file.html|file.ts|file.css>` instead of `webpack` or `esbuild`
-- Use `bun install` instead of `npm install` or `yarn install` or `pnpm install`
-- Use `bun run <script>` instead of `npm run <script>` or `yarn run <script>` or `pnpm run <script>`
-- Bun automatically loads .env, so don't use dotenv.
+- Use `deno run -A <file>` instead of `node <file>` or `ts-node <file>`
+- Use `deno test -A` instead of `jest` or `vitest`
+- Use `deno install` instead of `npm install` or `yarn install` or `pnpm install`
+- Use `deno task <script>` instead of `npm run <script>`
+- Deno is provided by the pixi env; run tooling through `pixi run`.
 
 ## APIs
 
-- `Bun.serve()` supports WebSockets, HTTPS, and routes. Don't use `express`.
-- `bun:sqlite` for SQLite. Don't use `better-sqlite3`.
-- `Bun.redis` for Redis. Don't use `ioredis`.
-- `Bun.sql` for Postgres. Don't use `pg` or `postgres.js`.
+- Use `Deno.serve()` for HTTP. Don't use `express`.
 - `WebSocket` is built-in. Don't use `ws`.
-- Prefer `Bun.file` over `node:fs`'s readFile/writeFile
-- Bun.$`ls` instead of execa.
+- Prefer `Deno.readTextFile` / `Deno.writeTextFile` over `node:fs`
+- `new Deno.Command()` instead of execa.
 
 
 ## Project Structure
@@ -37,7 +33,7 @@ Default to using Bun instead of Node.js.
 - **`tooling/`**: Test runner, scripts, and test infrastructure.
     - `src/test_runner.rs`: The custom test runner binary (`test-runner`).
     - `test-harness/`: Infrastructure for verifying parity between Rust and generated JS/TS.
-    - `test-harness/ts-runner/`: TypeScript scripts (run with `bun` or `tsx`) that execute the generated code and compare results against Rust.
+    - `test-harness/ts-runner/`: TypeScript scripts (run with `deno run -A`) that execute the generated code and compare results against Rust.
     - `scripts/`: Unified test scripts (e.g., `test-all.ts`).
 - **`sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
 - **`mirror/`**: Contains shared types or code mirrored between Rust and TypeScript environments.
@@ -64,7 +60,7 @@ The project uses a custom test runner to verify compilation and execution parity
 ```bash
 cargo run --bin test-runner --
 ```
-*Note: This requires `bun` (or `node`/`npm`) to be installed and dependencies in `tooling/test-harness/ts-runner` to be available.*
+*Note: This requires `deno` (provided by the pixi env) and dependencies in `tooling/test-harness/ts-runner` to be available.*
 
 **Test Runner Options:**
 - `--js`: Output JavaScript with JSDoc (default is TypeScript).
@@ -83,7 +79,7 @@ cargo run --bin test-runner -- -v --skip-ts if_let_patterns.rs
 
 ## Development Conventions
 
-- **JS Runtime:** This project prefers **Bun** over Node.js/npm (see `AGENTS.md`). Use `bun install`, `bun run`, etc.
+- **JS Runtime:** This project prefers **Deno** over Node.js/npm. Use `deno install`, `deno run -A`, etc.
 - **Formatting/Linting:**
     - **Rust:** Standard `cargo fmt` and `cargo clippy`.
     - **JS/TS:** Uses **Biome** (`biome`) for formatting and linting generated code.

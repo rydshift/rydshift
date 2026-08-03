@@ -5,12 +5,12 @@
 	"type": "module",
 	"main": "runner.ts",
 	"scripts": {
-		"test": "bun run-all.ts",
-		"test:all": "bun run-all.ts",
-		"test:list": "bun run-all.ts --list",
-		"test:parity": "bun run-parity.ts",
-		"test:module": "bun run-parity.ts",
-		"test:advanced": "bun runner.ts ../../../rydshift/outputs/javascript/advanced_features.js",
-		"test:legacy": "bun run-all.ts --legacy"
+		"test": "deno run -A run-all.ts",
+		"test:all": "deno run -A run-all.ts",
+		"test:list": "deno run -A run-all.ts --list",
+		"test:parity": "deno run -A run-parity.ts",
+		"test:module": "deno run -A run-parity.ts",
+		"test:advanced": "deno run -A runner.ts ../../../rydshift/outputs/javascript/advanced_features.js",
+		"test:legacy": "deno run -A run-all.ts --legacy"
 	}
 }

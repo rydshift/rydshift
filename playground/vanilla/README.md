@@ -3,13 +3,13 @@
 To install dependencies:
 
 ```bash
-bun install
+deno install
 ```
 
 To run:
 
 ```bash
-bun run index.ts
+deno run -A index.ts
 ```
 
-This project was created using `bun init` in bun v1.3.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+This project runs on [Deno](https://deno.com), provided by the pixi env at the repo root.

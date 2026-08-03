@@ -7,7 +7,7 @@
 		"playground/sveltekit",
 		"playground/vanilla",
 		"mirror/typescript",
-		"test-harness/ts-runner"
+		"tooling/test-harness/ts-runner"
 	],
 	"scripts": {
 		"build": "cargo build --package rydshift",
@@ -18,10 +18,10 @@
 		"test:ts": "cargo run --bin test-runner -- --ts",
 		"test:js": "cargo run --bin test-runner -- --js",
 		"test:verbose": "cargo run --bin test-runner -- -v",
-		"test:all": "bun scripts/test-all.ts",
-		"test:parity": "bun scripts/test-all.ts --parity-only",
-		"test:codegen": "bun scripts/test-all.ts --codegen-only",
-		"test:full": "bun scripts/test-all.ts",
+		"test:all": "deno run -A tooling/scripts/test-all.ts",
+		"test:parity": "deno run -A tooling/scripts/test-all.ts --parity-only",
+		"test:codegen": "deno run -A tooling/scripts/test-all.ts --codegen-only",
+		"test:full": "deno run -A tooling/scripts/test-all.ts",
 		"test:playground:sveltekit": "npm run test -w playground/sveltekit",
 		"test:playground:sveltekit:e2e": "npm run test:e2e -w playground/sveltekit",
 		"test:playground:vanilla": "npm run test -w playground/vanilla",
@@ -35,6 +35,6 @@
 		"typescript": "^5.9.3"
 	},
 	"devDependencies": {
-		"@types/bun": "latest"
+		"@types/node": "^24.0.0"
 	}
 }

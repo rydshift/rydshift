@@ -4,13 +4,14 @@
  * These tests verify that the Rust-to-TypeScript transpiler
  * generates correct, usable TypeScript code.
  *
- * Run `bun run transpile` first to generate the bindings.
+ * Run `deno task transpile` first to generate the bindings.
  */
-import { test, expect, describe } from "bun:test";
+import { describe, it as test } from "@std/testing/bdd";
+import { expect } from "@std/expect";
 import * as path from "node:path";
 import * as fs from "node:fs";
 
-const GENERATED_DIR = path.resolve(import.meta.dirname, "..", "generated");
+const GENERATED_DIR = path.resolve(import.meta.dirname!, "..", "generated");
 const LIB_PATH = path.join(GENERATED_DIR, "lib.js");
 
 describe("Vanilla Playground - Generated Files", () => {

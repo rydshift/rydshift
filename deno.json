@@ -1,0 +1,12 @@
+{
+	"//": "ts-runner imports relative modules without extensions; sloppy-imports lets deno resolve them.",
+	"unstable": ["sloppy-imports"],
+	"nodeModulesDir": "auto",
+	"imports": {
+		"@std/expect": "jsr:@std/expect@^1",
+		"@std/testing/bdd": "jsr:@std/testing@^1/bdd"
+	},
+	"compilerOptions": {
+		"lib": ["deno.ns", "deno.window", "esnext"]
+	}
+}

@@ -1,4 +1,4 @@
-#!/usr/bin/env bun
+#!/usr/bin/env -S deno run -A
 /**
  * Test Syncer Script
  *
@@ -12,7 +12,7 @@
  * - Destructuring patterns in parameters
  * - Private types
  *
- * Usage: bun test-harness/scripts/sync-dispatch.ts
+ * Usage: deno run -A tooling/test-harness/scripts/sync-dispatch.ts
  */
 
 import { readFileSync, writeFileSync } from "fs";
