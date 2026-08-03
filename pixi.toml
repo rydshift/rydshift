@@ -1,8 +1,12 @@
 [workspace]
 authors = ["rymskip <17lochinskij@protonmail.com>"]
-channels = ["conda-forge"]
+channels = [
+    "conda-forge",
+    "https://prefix.dev/brads-forge",
+    "https://prefix.dev/github-releases",
+]
 name = "rydshift"
-platforms = ["osx-64"]
+platforms = ["osx-64", "linux-64"]
 version = "0.1.0"
 
 [tasks]
@@ -12,3 +16,37 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "test:ts" = { cmd = "./target/debug/test-runner --check-ts", depends-on = ["build"] }
 
 [dependencies]
+# Toolchain pinned in rust-toolchain.toml. Also called at runtime by
+# registry/{stdlib,convert,parser}.rs to locate rustdoc JSON. brads-forge:
+# not on conda-forge.
+rustup = "*"
+# `npx` (test_runner.rs) and `npm` (test-harness/run-tests.sh).
+nodejs = ">=24"
+# Runs tooling/scripts/test-all.ts. From github-releases: conda-forge lags
+# upstream and its build lacks `deno upgrade`.
+deno = { version = "*", channel = "https://prefix.dev/github-releases" }
+# test_runner.rs formats/lints generated TS with it.
+biome = ">=2.5"
+# test_runner.rs typechecks generated TS with it. 5.9.x matches package.json.
+typescript = ">=5.9,<6"
+# Builds tooling/test-harness (test-harness/run-tests.sh).
+wasm-pack = ">=0.15"
+# surrealdb's kv-rocksdb pulls C and C++ sources (rocksdb, lz4, zstd, bzip2).
+# Both halves must come from one toolchain: with only a C compiler on PATH, C++
+# fell through to /usr/bin/g++, which emits glibc 2.38+ `__isoc23_*` calls that
+# conda's older sysroot libc can't resolve at link.
+c-compiler = "*"
+cxx-compiler = "*"
+
+[activation.env]
+# Share toolchains with the global rustup install instead of re-downloading
+# per project.
+RUSTUP_HOME = "$HOME/.pixi/envs/rustup/.rustup"
+# Otherwise pixi points it at $CONDA_PREFIX/.cargo and `cargo install` drops a
+# per-env copy of each binary that shadows the global one and goes stale.
+CARGO_HOME = "$HOME/.cargo"
+
+# `.cargo/config.toml` passes `-fuse-ld=mold` on linux; this puts it on PATH.
+# macOS uses Apple's ld-prime and needs nothing.
+[target.linux-64.dependencies]
+mold = ">=2.40"

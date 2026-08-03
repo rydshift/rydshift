@@ -1,0 +1,18 @@
+[toolchain]
+# Nightly is required by `-Zcodegen-backend` (see .cargo/config.toml).
+channel = "nightly-2026-06-03"
+# Without the cranelift component, `codegen-backend = "cranelift"` fails at
+# backend load, not at config parse.
+# rust-docs-json supplies core.json/std.json for the stdlib registry
+# (rydshift/src/registry/stdlib.rs); without it the transpiler runs without
+# stdlib type info.
+components = [
+	"rust-src",
+	"rustfmt",
+	"clippy",
+	"rustc-codegen-cranelift-preview",
+	"rust-docs-json",
+]
+# tooling/test-harness is built by wasm-pack.
+targets = ["wasm32-unknown-unknown"]
+profile = "default"

@@ -1,3 +1,33 @@
 [workspace]
 members = ["mirror/rust", "rydshift", "rydshift_derive", "tooling", "tooling/test-harness"]
 resolver = "3"
+
+# Faster dev compiles; release stays on LLVM. Gated by [unstable] in
+# .cargo/config.toml.
+[profile.dev]
+codegen-backend = "cranelift"
+
+# AWS LC crypto + rustls stack: Cranelift mis-emits the extern-C call sites
+# referencing the build.rs-built `libaws_lc_0_*_crypto.a` static archive, so
+# the final link can't resolve `aws_lc_0_*_*` symbols.
+[profile.dev.package.aws-lc-sys]
+codegen-backend = "llvm"
+
+[profile.dev.package.aws-lc-rs]
+codegen-backend = "llvm"
+
+[profile.dev.package.rustls]
+codegen-backend = "llvm"
+
+[profile.dev.package.ring]
+codegen-backend = "llvm"
+
+# jsonwebtoken's monomorphizations of aws-lc-rs surface the unresolved symbols
+# in binaries; route through LLVM so its rmeta carries the link-lib references
+# cargo needs to emit `-l aws_lc_*`.
+[profile.dev.package.jsonwebtoken]
+codegen-backend = "llvm"
+
+# The binary that links the above.
+[profile.dev.package.rydshift]
+codegen-backend = "llvm"

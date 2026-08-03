@@ -1,0 +1,16 @@
+# mold is multi-threaded and much faster than GNU ld on dev relinks. `cc`
+# forwards `-fuse-ld=mold` and finds mold on PATH via the pixi dep.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
+# `-ld_new` selects Apple's rewritten linker (ld-prime, Xcode 15+).
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-ld_new"]
+
+# Enables the `codegen-backend` profile key used by [profile.dev] in Cargo.toml.
+# Nightly-only. Crates cranelift can't compile correctly are forced back to LLVM
+# per-package in Cargo.toml's [profile.dev.package.*] — currently the aws-lc /
+# rustls stack. wasm is unaffected: wasm-pack builds release, and only dev
+# switches backend.
+[unstable]
+codegen-backend = true
