@@ -6,7 +6,7 @@ use std::collections::HashSet;
 /// Types from the @mirror/typescript shim library
 ///
 /// Note: Many variants are planned features for full shim library support.
-/// See TODO.md for implementation status.
+/// See the GitLab issue tracker for implementation status.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[allow(dead_code)] // Variants are used incrementally as features are implemented
 pub enum ShimType {
@@ -195,7 +195,7 @@ impl ShimTracker {
 /// Note: Some variants (Shift, Unshift, Has, Set, Add) are for planned features:
 /// - VecDeque translation (shift/unshift)
 /// - Set/Map method translation (has/set/add)
-///   See TODO.md for implementation status.
+///   See the GitLab issue tracker for implementation status.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[allow(dead_code)] // Variants are used incrementally as features are implemented
 pub enum JsMethod {
