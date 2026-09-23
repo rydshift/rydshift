@@ -138,12 +138,9 @@ impl<'a> TsCodegen<'a> {
             ResolvedPattern::Or(patterns) => {
                 let mut conditions = Vec::new();
                 for subpattern in patterns {
-                    let Some(condition) =
-                        self.compile_pattern_condition_for_expr(subpattern, scrutinee.clone())
-                    else {
-                        return None;
-                    };
-                    conditions.push(condition);
+                    conditions.push(
+                        self.compile_pattern_condition_for_expr(subpattern, scrutinee.clone())?,
+                    );
                 }
                 self.combine_conditions(BinaryOp::LogicalOr, conditions)
             }

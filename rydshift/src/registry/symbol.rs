@@ -410,7 +410,8 @@ impl SurrealValue for SymbolInfo {
     fn into_value(self) -> Value {
         // Store as a JSON string — SymbolInfo is a complex 15-variant enum with
         // #[serde(skip)] fields and HashMap<SymbolId, _> keys that SurrealValue can't derive.
-        let json_str = serde_json::to_string(&self).unwrap_or_default();
+        let json_str = serde_json::to_string(&self)
+            .expect("SymbolInfo map keys are strings or integer ids, so JSON encoding cannot fail");
         json_str.into_value()
     }
 
@@ -514,13 +515,20 @@ impl<'a> SemanticAnalyzer<'a> {
     }
 }
 
+/// A failed registry read degrades to "not found" so analysis can continue; the cause is logged.
+fn registry_read<T>(result: Result<T, super::RegistryError>) -> Option<T> {
+    result
+        .map_err(|error| eprintln!("Note: registry lookup failed: {error}"))
+        .ok()
+}
+
 // --- DB-based resolution helpers ---
 impl<'a> SemanticAnalyzer<'a> {
     /// Resolve a symbol by name from the database (std/core tables).
     pub(crate) fn resolve_from_db(&self, name: &str) -> Option<SymbolInfo> {
         let db = self.project.db.as_ref()?;
         for table in &["std", "core"] {
-            if let Ok(symbols) = db.get_symbols_by_name(table, name)
+            if let Some(symbols) = registry_read(db.get_symbols_by_name(table, name))
                 && let Some(symbol) = symbols.into_iter().next()
             {
                 return Some(symbol);
@@ -533,7 +541,7 @@ impl<'a> SemanticAnalyzer<'a> {
     pub(crate) fn resolve_from_db_by_path(&self, path: &str) -> Option<SymbolInfo> {
         let db = self.project.db.as_ref()?;
         for table in &["std", "core"] {
-            if let Ok(Some(symbol)) = db.get_symbol_by_path(table, path) {
+            if let Some(Some(symbol)) = registry_read(db.get_symbol_by_path(table, path)) {
                 return Some(symbol);
             }
         }
@@ -547,25 +555,11 @@ impl<'a> SemanticAnalyzer<'a> {
         method_name: &str,
     ) -> Option<SymbolInfo> {
         let db = self.project.db.as_ref()?;
-        if let Ok(Some(symbol)) = db.find_method_in_stdlib(type_path, method_name) {
-            return Some(symbol);
-        }
-        None
+        registry_read(db.find_method_in_stdlib(type_path, method_name)).flatten()
     }
 
-    /// Check if a type implements a trait using external_impls cache and database.
+    /// Check if a type implements a trait using the registry database.
     pub(crate) fn type_implements_trait_in_db(&self, type_path: &str, trait_path: &str) -> bool {
-        // First check external_impls cache (loaded from DB)
-        for expanded_path in expand_trait_paths(trait_path) {
-            if self
-                .project
-                .external_type_implements_trait(type_path, &expanded_path)
-            {
-                return true;
-            }
-        }
-
-        // Fall back to direct DB query
         let db = match self.project.db.as_ref() {
             Some(db) => db,
             None => return false,
@@ -573,7 +567,9 @@ impl<'a> SemanticAnalyzer<'a> {
 
         for table in &["std", "core"] {
             for expanded_path in expand_trait_paths(trait_path) {
-                if let Ok(true) = db.implements_trait(table, type_path, &expanded_path) {
+                if registry_read(db.implements_trait(table, type_path, &expanded_path))
+                    == Some(true)
+                {
                     return true;
                 }
             }
@@ -582,25 +578,19 @@ impl<'a> SemanticAnalyzer<'a> {
         false
     }
 
-    /// Get trait implementation info from external_impls cache or database.
+    /// Get trait implementation info from the registry database.
     pub(crate) fn get_trait_impl_from_db(
         &self,
         type_path: &str,
         trait_path: &str,
     ) -> Option<ImplInfo> {
-        // First check external_impls cache (loaded from DB)
-        for expanded_path in expand_trait_paths(trait_path) {
-            if let Some(impl_info) = self.project.get_external_impl(type_path, &expanded_path) {
-                return Some(impl_info.clone());
-            }
-        }
-
-        // Fall back to direct DB query
         let db = self.project.db.as_ref()?;
 
         for table in &["std", "core"] {
             for expanded_path in expand_trait_paths(trait_path) {
-                if let Ok(Some(impl_info)) = db.get_impl(table, type_path, &expanded_path) {
+                if let Some(Some(impl_info)) =
+                    registry_read(db.get_impl(table, type_path, &expanded_path))
+                {
                     return Some(impl_info);
                 }
             }
@@ -1214,10 +1204,7 @@ pub fn analyze_file(file: &syn::File) -> Result<ModuleContext, ()> {
     let stdlib_start = std::time::Instant::now();
     initialize_stdlib_db(&mut project);
     if trace {
-        eprintln!(
-            "[trace]   stdlib_init: {:?}",
-            stdlib_start.elapsed()
-        );
+        eprintln!("[trace]   stdlib_init: {:?}", stdlib_start.elapsed());
     }
 
     let mut analyzer = SemanticAnalyzer {
@@ -1426,22 +1413,14 @@ fn initialize_stdlib_db(project: &mut ProjectContext) {
         }
     };
 
-    // Check if stdlib is already loaded (avoid reloading on every compilation)
-    let needs_load = db.is_empty("std").unwrap_or(true);
-
-    if needs_load {
-        // Load stdlib into database
-        if let Err(e) = StdlibRegistry::load_to_db(&db) {
-            eprintln!("Note: Could not load stdlib registry: {}", e);
-            // Continue without stdlib - basic type resolution will still work
-        }
+    // Reloads only when the cached tables were built from different rustdoc JSON.
+    // Compilation continues without stdlib types on failure; basic resolution still works.
+    if let Err(error) = StdlibRegistry::load_to_db(&db) {
+        eprintln!("Note: Could not load stdlib registry: {error}");
     }
 
-    // Set the database on project context.
-    // Note: we deliberately do *not* preload all stdlib symbols into memory.
-    // `load_crate` would deserialize 50K+ symbols on every invocation, which
-    // dominated wall time. The on-demand DB query path is memoized in
-    // `RydshiftDb::cache`, so callers pay only for what they actually look up.
+    // Stdlib symbols are not preloaded into memory: the on-demand DB query path is
+    // memoized in `RydshiftDb::cache`, so callers pay only for what they look up.
     project.db = Some(Arc::new(db));
 }
 

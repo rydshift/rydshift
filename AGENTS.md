@@ -50,10 +50,7 @@ To build the core compiler:
 cargo build --package rydshift
 ```
 
-Stdlib type resolution reads rustdoc JSON for `core` and `std` from the nightly `rust-docs-json` component. The compiler tries to install it if missing; to install it manually:
-```bash
-rustup component add rust-docs-json --toolchain nightly
-```
+`rust-toolchain.toml` pins the nightly and its `rust-docs-json` component, which rustup installs on the first build. Stdlib type resolution reads `core.json` and `std.json` from that component; `build.rs` bakes the directory into the binary and `RYDSHIFT_RUSTDOC_JSON_DIR` overrides it at runtime. The rustdoc JSON format tracks the nightly, so bumping the pin can require parser changes in `rydshift/src/registry/parser.rs`.
 
 ### Compiling Files
 To transpile a Rust file to TypeScript or JavaScript:

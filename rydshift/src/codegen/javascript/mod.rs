@@ -7,11 +7,8 @@ pub mod statements;
 pub mod types;
 
 use crate::codegen::Codegen;
-use crate::registry::{DereferenceSemantics, ResolvedType, SymbolId, SymbolInfo};
-use crate::semantic::{
-    self, ModuleContext, ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem,
-    ResolvedPattern, ResolvedStatement,
-};
+use crate::registry::{DereferenceSemantics, SymbolInfo};
+use crate::semantic::{self, ResolvedExpression, ResolvedExpressionKind};
 use convert_case::{Case, Casing};
 use shim_tracker::ShimTracker;
 use std::cell::{Cell, RefCell};
@@ -432,15 +429,7 @@ impl<'a> JsCodegen<'a> {
 
 impl<'a> Codegen for JsCodegen<'a> {
     type Output = Module;
-    type ItemOutput = Vec<ModuleItem>;
     type ExprOutput = Expr;
-    type TypeOutput = String; // JS uses JSDoc comments, not inline types
-    type PatternOutput = Pat;
-    type BlockOutput = BlockStmt;
-
-    fn module(&self) -> &ModuleContext {
-        self.module
-    }
 
     fn generate(&self) -> Module {
         let mut body = Vec::new();
@@ -467,86 +456,6 @@ impl<'a> Codegen for JsCodegen<'a> {
             body,
             shebang: None,
         }
-    }
-
-    fn generate_item(&self, item: &ResolvedItem) -> Option<Vec<ModuleItem>> {
-        match item {
-            ResolvedItem::Function { id, body } => self.generate_function(*id, body),
-            ResolvedItem::Struct { id } => self.generate_struct(*id),
-            ResolvedItem::Enum { id } => self.generate_enum(*id),
-            ResolvedItem::Impl { type_id, items, .. } => self.generate_impl(*type_id, items),
-            ResolvedItem::Const { name, value, .. } => self.generate_const(name, value),
-            ResolvedItem::Module { id, items } => self.generate_module_item(*id, items),
-            ResolvedItem::Static { id } => self.generate_static(*id),
-            ResolvedItem::TypeAlias { id } => self.generate_type_alias(*id),
-            ResolvedItem::Trait { id } => self.generate_trait(*id),
-            ResolvedItem::ExternCrate { id } => self.generate_extern_crate(*id),
-            ResolvedItem::TraitAlias { id } => self.generate_trait_alias(*id),
-            ResolvedItem::Union { id } => self.generate_union(*id),
-            ResolvedItem::ForeignModule { id } => self.generate_foreign_module(*id),
-            ResolvedItem::WasmBindgenModule { id } => self.generate_wasm_bindgen_module(*id),
-            ResolvedItem::Use { .. } | ResolvedItem::Unknown { .. } => None,
-        }
-    }
-
-    fn generate_function(&self, id: SymbolId, body: &ResolvedBlock) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_function(self, id, body)
-    }
-
-    fn generate_struct(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_struct(self, id)
-    }
-
-    fn generate_enum(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_enum(self, id)
-    }
-
-    fn generate_impl(&self, type_id: SymbolId, items: &[ResolvedItem]) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_impl(self, type_id, items)
-    }
-
-    fn generate_trait(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_trait(self, id)
-    }
-
-    fn generate_const(&self, name: &str, value: &ResolvedExpression) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_const(self, name, value)
-    }
-
-    fn generate_type_alias(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_type_alias(self, id)
-    }
-
-    fn generate_static(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_static(self, id)
-    }
-
-    fn generate_module_item(
-        &self,
-        id: SymbolId,
-        items: &[ResolvedItem],
-    ) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_module(self, id, items)
-    }
-
-    fn generate_extern_crate(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_extern_crate(self, id)
-    }
-
-    fn generate_trait_alias(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_trait_alias(self, id)
-    }
-
-    fn generate_union(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_union(self, id)
-    }
-
-    fn generate_foreign_module(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_foreign_module(self, id)
-    }
-
-    fn generate_wasm_bindgen_module(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        JsCodegen::generate_wasm_bindgen_module(self, id)
     }
 
     fn compile_expr(&self, expr: &ResolvedExpression) -> Expr {
@@ -753,27 +662,6 @@ impl<'a> Codegen for JsCodegen<'a> {
                 method_name,
                 args,
             } => self.compile_web_api_call(global_name, method_name, args),
-        }
-    }
-
-    fn compile_type(&self, _ty: &ResolvedType) -> String {
-        // JavaScript doesn't have inline types - uses JSDoc comments instead
-        String::new()
-    }
-
-    fn compile_pattern(&self, pattern: &ResolvedPattern) -> Pat {
-        JsCodegen::compile_pattern(self, pattern)
-    }
-
-    fn compile_block(&self, block: &ResolvedBlock) -> BlockStmt {
-        JsCodegen::compile_block(self, block)
-    }
-
-    fn compile_statement(&self, stmt: &ResolvedStatement) -> BlockStmt {
-        BlockStmt {
-            span: DUMMY_SP,
-            stmts: self.compile_stmt(stmt),
-            ctxt: SyntaxContext::empty(),
         }
     }
 }

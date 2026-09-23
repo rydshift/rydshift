@@ -13,14 +13,9 @@ impl<'a> JsCodegen<'a> {
         items: &[ResolvedItem],
     ) -> Option<Vec<ModuleItem>> {
         // Generate a namespace with the type name containing all impl methods
-        let type_name = if let Some(info) = self.module.symbol_table.get(type_id) {
-            match info {
-                SymbolInfo::Struct { name, .. } => name.clone(),
-                SymbolInfo::Enum { name, .. } => name.clone(),
-                _ => return None,
-            }
-        } else {
-            return None;
+        let type_name = match self.module.symbol_table.get(type_id)? {
+            SymbolInfo::Struct { name, .. } | SymbolInfo::Enum { name, .. } => name.clone(),
+            _ => return None,
         };
 
         let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());

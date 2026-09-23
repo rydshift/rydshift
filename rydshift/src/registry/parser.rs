@@ -188,7 +188,7 @@ where
 /// Minimum supported rustdoc JSON format version
 const MIN_FORMAT_VERSION: u32 = 28;
 /// Maximum supported rustdoc JSON format version
-const MAX_FORMAT_VERSION: u32 = 60;
+const MAX_FORMAT_VERSION: u32 = 61;
 
 impl RustdocJson {
     /// Load rustdoc JSON from a file
@@ -265,7 +265,40 @@ pub struct RawItem {
     #[serde(default)]
     pub attrs: Vec<RawAttribute>,
     /// Item-specific data
+    #[serde(deserialize_with = "deserialize_item_kind")]
     pub inner: RawItemKind,
+}
+
+/// Deserialize an item's `inner`: an object keyed by kind, or a bare string for a
+/// unit kind. `extern_type` (an opaque `extern { type T; }`) has no members to register.
+fn deserialize_item_kind<'de, D>(deserializer: D) -> Result<RawItemKind, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    use serde::de::{self, MapAccess, Visitor};
+
+    struct ItemKindVisitor;
+
+    impl<'de> Visitor<'de> for ItemKindVisitor {
+        type Value = RawItemKind;
+
+        fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+            formatter.write_str("an item kind object or a unit item kind string")
+        }
+
+        fn visit_str<E: de::Error>(self, kind: &str) -> Result<Self::Value, E> {
+            match kind {
+                "extern_type" => Ok(RawItemKind::default()),
+                _ => Err(E::custom(format!("unsupported unit item kind `{kind}`"))),
+            }
+        }
+
+        fn visit_map<M: MapAccess<'de>>(self, map: M) -> Result<Self::Value, M::Error> {
+            RawItemKind::deserialize(de::value::MapAccessDeserializer::new(map))
+        }
+    }
+
+    deserializer.deserialize_any(ItemKindVisitor)
 }
 
 /// Item attribute — can be a plain string or a tagged object.
@@ -302,7 +335,7 @@ pub struct RestrictedVisibility {
 
 /// Item kind with inner data
 /// New rustdoc format uses {"function": {...}} instead of {"kind": "function", "inner": {...}}
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default, Deserialize)]
 pub struct RawItemKind {
     #[serde(default)]
     pub module: Option<RawModule>,
@@ -1043,31 +1076,6 @@ mod tests {
     // RawItemKind Tests
     // ------------------------------------------------------------------------
 
-    fn empty_item_kind() -> RawItemKind {
-        RawItemKind {
-            module: None,
-            struct_: None,
-            struct_field: None,
-            enum_: None,
-            variant: None,
-            trait_: None,
-            function: None,
-            method: None,
-            impl_: None,
-            type_alias: None,
-            constant: None,
-            static_: None,
-            use_: None,
-            macro_: None,
-            assoc_type: None,
-            assoc_const: None,
-            primitive: None,
-            union_: None,
-            proc_macro: None,
-            trait_alias: None,
-        }
-    }
-
     fn test_function() -> RawFunction {
         RawFunction {
             sig: RawFunctionSignature {
@@ -1083,37 +1091,71 @@ mod tests {
 
     #[test]
     fn test_raw_item_kind_name_module() {
-        let mut kind = empty_item_kind();
-        kind.module = Some(RawModule {
-            is_crate: true,
-            items: vec![],
-        });
+        let kind = RawItemKind {
+            module: Some(RawModule {
+                is_crate: true,
+                items: vec![],
+            }),
+            ..RawItemKind::default()
+        };
         assert_eq!(kind.kind_name(), "module");
         assert!(kind.as_module().is_some());
     }
 
     #[test]
     fn test_raw_item_kind_name_function() {
-        let mut kind = empty_item_kind();
-        kind.function = Some(test_function());
+        let kind = RawItemKind {
+            function: Some(test_function()),
+            ..RawItemKind::default()
+        };
         assert_eq!(kind.kind_name(), "function");
         assert!(kind.as_function().is_some());
     }
 
     #[test]
     fn test_raw_item_kind_as_function_prefers_function_over_method() {
-        let mut kind = empty_item_kind();
-        kind.function = Some(test_function());
-        let mut method = test_function();
-        method.has_body = false;
-        kind.method = Some(method);
+        let method = RawFunction {
+            has_body: false,
+            ..test_function()
+        };
+        let kind = RawItemKind {
+            function: Some(test_function()),
+            method: Some(method),
+            ..RawItemKind::default()
+        };
         assert!(kind.as_function().unwrap().has_body);
     }
 
     #[test]
     fn test_raw_item_kind_name_other() {
-        let kind = empty_item_kind();
+        let kind = RawItemKind::default();
         assert_eq!(kind.kind_name(), "other");
+    }
+
+    fn raw_item_with_inner(inner: &str) -> String {
+        format!(
+            r#"{{"id": 1, "crate_id": 0, "name": "T", "span": null, "visibility": "public",
+                "docs": null, "inner": {inner}}}"#
+        )
+    }
+
+    #[test]
+    fn test_raw_item_extern_type_unit_kind() {
+        let item: RawItem = serde_json::from_str(&raw_item_with_inner(r#""extern_type""#))
+            .expect("extern_type parses");
+        assert_eq!(item.inner.kind_name(), "other");
+    }
+
+    #[test]
+    fn test_raw_item_unknown_unit_kind_rejected() {
+        let error = serde_json::from_str::<RawItem>(&raw_item_with_inner(r#""mystery""#))
+            .expect_err("unknown unit kind must fail");
+        assert!(
+            error
+                .to_string()
+                .contains("unsupported unit item kind `mystery`"),
+            "unexpected error: {error}"
+        );
     }
 
     // ------------------------------------------------------------------------
@@ -1446,59 +1488,22 @@ mod tests {
     // ------------------------------------------------------------------------
 
     #[test]
-    #[ignore] // Run with: cargo test -- --ignored test_parse_real_core_json
     fn test_parse_real_core_json() {
-        use std::process::Command;
-        let output = Command::new("rustup")
-            .args(["run", "nightly", "rustc", "--print", "sysroot"])
-            .output()
-            .expect("Failed to get nightly sysroot");
-        if !output.status.success() {
-            eprintln!("nightly toolchain not available, skipping");
-            return;
-        }
-        let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
-        let json_path = std::path::Path::new(&sysroot).join("share/doc/rust/json/core.json");
-        if !json_path.exists() {
-            eprintln!("core.json not found at {:?}, skipping", json_path);
-            return;
-        }
-        let result = RustdocJson::from_file(&json_path);
-        match result {
-            Ok(doc) => {
-                assert!(
-                    doc.index.len() > 40000,
-                    "Expected >40K items, got {}",
-                    doc.index.len()
-                );
-                eprintln!("Parsed core.json: {} items", doc.index.len());
-            }
-            Err(e) => panic!("Failed to parse core.json: {}", e),
-        }
+        let json_path = crate::registry::stdlib::rustdoc_json_dir().join("core.json");
+        let doc = RustdocJson::from_file(&json_path)
+            .unwrap_or_else(|error| panic!("Failed to parse {}: {error}", json_path.display()));
+        assert!(
+            doc.index.len() > 40000,
+            "Expected >40K items, got {}",
+            doc.index.len()
+        );
     }
 
     #[test]
-    #[ignore]
     fn test_parse_real_std_json() {
-        use std::process::Command;
-        let output = Command::new("rustup")
-            .args(["run", "nightly", "rustc", "--print", "sysroot"])
-            .output()
-            .expect("Failed to get nightly sysroot");
-        if !output.status.success() {
-            return;
-        }
-        let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
-        let json_path = std::path::Path::new(&sysroot).join("share/doc/rust/json/std.json");
-        if !json_path.exists() {
-            return;
-        }
-        let result = RustdocJson::from_file(&json_path);
-        match result {
-            Ok(doc) => {
-                eprintln!("Parsed std.json: {} items", doc.index.len());
-            }
-            Err(e) => panic!("Failed to parse std.json: {}", e),
-        }
+        let json_path = crate::registry::stdlib::rustdoc_json_dir().join("std.json");
+        let doc = RustdocJson::from_file(&json_path)
+            .unwrap_or_else(|error| panic!("Failed to parse {}: {error}", json_path.display()));
+        assert!(!doc.index.is_empty(), "Expected std.json items, got 0");
     }
 }

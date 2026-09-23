@@ -4,20 +4,11 @@ use std::path::{Path, PathBuf};
 /// Find Cargo.toml by walking up from the given file path
 pub fn find_cargo_manifest(file_path: &Path) -> Option<PathBuf> {
     let file_path = file_path.canonicalize().ok()?;
-
-    let mut current = file_path.parent()?;
-
-    loop {
-        let manifest = current.join("Cargo.toml");
-        if manifest.exists() {
-            return Some(manifest);
-        }
-
-        match current.parent() {
-            Some(parent) => current = parent,
-            None => return None,
-        }
-    }
+    file_path
+        .ancestors()
+        .skip(1)
+        .map(|dir| dir.join("Cargo.toml"))
+        .find(|manifest| manifest.exists())
 }
 
 /// Get the library root path from Cargo.toml
