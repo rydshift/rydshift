@@ -39,7 +39,7 @@ Default to using Bun instead of Node.js.
     - `test-harness/`: Infrastructure for verifying parity between Rust and generated JS/TS.
     - `test-harness/ts-runner/`: TypeScript scripts (run with `bun` or `tsx`) that execute the generated code and compare results against Rust.
     - `scripts/`: Unified test scripts (e.g., `test-all.ts`).
-- **`sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
+- **`playground/sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
 - **`mirror/`**: Contains shared types or code mirrored between Rust and TypeScript environments.
 
 ## Usage
@@ -48,6 +48,11 @@ Default to using Bun instead of Node.js.
 To build the core compiler:
 ```bash
 cargo build --package rydshift
+```
+
+Stdlib type resolution reads rustdoc JSON for `core` and `std` from the nightly `rust-docs-json` component. The compiler tries to install it if missing; to install it manually:
+```bash
+rustup component add rust-docs-json --toolchain nightly
 ```
 
 ### Compiling Files
