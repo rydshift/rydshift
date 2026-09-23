@@ -453,65 +453,65 @@ fn main() {
                 }
                 let analyze_start = std::time::Instant::now();
                 match crate::registry::analyze_file(&syntax_tree) {
-                Ok(module) => {
-                    if trace {
-                        eprintln!("[trace] analyze: {:?}", analyze_start.elapsed());
-                    }
-                    let codegen_start = std::time::Instant::now();
-                    let result = Some(match output_format {
-                    OutputFormat::TypeScript => {
-                        let codegen = crate::codegen::TsCodegen::new(&module);
-                        let swc_module = codegen.generate();
-
-                        let cm: Lrc<SourceMap> = Default::default();
-                        let mut buf = vec![];
-                        {
-                            let mut emitter = Emitter {
-                                cfg: Config::default(),
-                                cm: cm.clone(),
-                                comments: None,
-                                wr: JsWriter::new(cm, "\n", &mut buf, None),
-                            };
-
-                            if let Err(e) = emitter.emit_module(&swc_module) {
-                                eprintln!("Emission error: {}", e);
-                                std::process::exit(1);
-                            }
+                    Ok(module) => {
+                        if trace {
+                            eprintln!("[trace] analyze: {:?}", analyze_start.elapsed());
                         }
-                        String::from_utf8(buf).expect("Invalid UTF-8")
-                    }
-                    OutputFormat::JavaScript => {
-                        let codegen = crate::codegen::JsCodegen::new(&module);
-                        let (swc_module, comments) = codegen.generate_with_comments();
+                        let codegen_start = std::time::Instant::now();
+                        let result = Some(match output_format {
+                            OutputFormat::TypeScript => {
+                                let codegen = crate::codegen::TsCodegen::new(&module);
+                                let swc_module = codegen.generate();
 
-                        let cm: Lrc<SourceMap> = Default::default();
-                        let mut buf = vec![];
-                        {
-                            let mut emitter = Emitter {
-                                cfg: Config::default(),
-                                cm: cm.clone(),
-                                comments: Some(&comments),
-                                wr: JsWriter::new(cm, "\n", &mut buf, None),
-                            };
+                                let cm: Lrc<SourceMap> = Default::default();
+                                let mut buf = vec![];
+                                {
+                                    let mut emitter = Emitter {
+                                        cfg: Config::default(),
+                                        cm: cm.clone(),
+                                        comments: None,
+                                        wr: JsWriter::new(cm, "\n", &mut buf, None),
+                                    };
 
-                            if let Err(e) = emitter.emit_module(&swc_module) {
-                                eprintln!("Emission error: {}", e);
-                                std::process::exit(1);
+                                    if let Err(e) = emitter.emit_module(&swc_module) {
+                                        eprintln!("Emission error: {}", e);
+                                        std::process::exit(1);
+                                    }
+                                }
+                                String::from_utf8(buf).expect("Invalid UTF-8")
                             }
+                            OutputFormat::JavaScript => {
+                                let codegen = crate::codegen::JsCodegen::new(&module);
+                                let (swc_module, comments) = codegen.generate_with_comments();
+
+                                let cm: Lrc<SourceMap> = Default::default();
+                                let mut buf = vec![];
+                                {
+                                    let mut emitter = Emitter {
+                                        cfg: Config::default(),
+                                        cm: cm.clone(),
+                                        comments: Some(&comments),
+                                        wr: JsWriter::new(cm, "\n", &mut buf, None),
+                                    };
+
+                                    if let Err(e) = emitter.emit_module(&swc_module) {
+                                        eprintln!("Emission error: {}", e);
+                                        std::process::exit(1);
+                                    }
+                                }
+                                String::from_utf8(buf).expect("Invalid UTF-8")
+                            }
+                        });
+                        if trace {
+                            eprintln!("[trace] codegen+emit: {:?}", codegen_start.elapsed());
                         }
-                        String::from_utf8(buf).expect("Invalid UTF-8")
+                        result
                     }
-                });
-                if trace {
-                    eprintln!("[trace] codegen+emit: {:?}", codegen_start.elapsed());
+                    Err(_) => {
+                        eprintln!("Semantic analysis failed");
+                        std::process::exit(1);
+                    }
                 }
-                result
-                }
-                Err(_) => {
-                    eprintln!("Semantic analysis failed");
-                    std::process::exit(1);
-                }
-            }
             }
             Err(e) => {
                 eprintln!("Parse error: {}", e);
