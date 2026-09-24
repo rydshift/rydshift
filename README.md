@@ -1,342 +1,227 @@
 # rydshift
 
-A Rust-to-TypeScript/JavaScript transpiler that leverages the Rust compiler's type system for accurate, idiomatic output.
+A Rust-to-TypeScript and JavaScript transpiler. rydshift parses Rust, resolves it
+with a semantic analyzer backed by the standard library's rustdoc JSON, and emits
+readable TypeScript with types or JavaScript with JSDoc.
 
-## Overview
+The goal is behavioral parity with the Rust source, with every point where Rust
+and JavaScript semantics diverge exposed as a configurable translation decision.
+The design, the decision catalog and the roadmap are in
+[docs/whitepaper.md](docs/whitepaper.md).
 
-rydshift transpiles Rust code to TypeScript or JavaScript while preserving type information, handling complex patterns like enums, traits, and generics. Unlike simple source-to-source translators, rydshift uses `rustdoc JSON` and `cargo expand` to access the full type system, including resolved generics, trait implementations, and macro expansions.
+> **Status: early and experimental.** Many constructs translate incorrectly today.
+> The open issues track each known gap, and the whitepaper's status section
+> summarizes what is implemented.
 
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                            cargo rydshift                                    │
-│                         (cargo subcommand)                                   │
-└─────────────────────────────────────────────────────────────────────────────┘
-        │                       │                       │
-        ▼                       ▼                       ▼
-┌───────────────┐    ┌───────────────────┐    ┌──────────────────┐
-│ cargo metadata │    │ cargo doc         │    │ cargo expand     │
-│               │    │ --output-format   │    │                  │
-│ → Dependency  │    │ json              │    │ → Macro-expanded │
-│   graph       │    │                   │    │   source code    │
-│               │    │ → Full type       │    │                  │
-│               │    │   registry        │    │                  │
-└───────────────┘    └───────────────────┘    └──────────────────┘
-        │                       │                       │
-        └───────────────────────┼───────────────────────┘
-                                ▼
-              ┌─────────────────────────────────┐
-              │         Type Registry           │
-              │  • All types from all deps      │
-              │  • Method signatures            │
-              │  • Trait implementations        │
-              │  • Generic bounds               │
-              │  • User annotations             │
-              └─────────────────────────────────┘
-                                │
-                                ▼
-              ┌─────────────────────────────────┐
-              │       Semantic Analyzer         │
-              │  • Symbol resolution            │
-              │  • Type inference               │
-              │  • Trait method resolution      │
-              └─────────────────────────────────┘
-                                │
-                                ▼
-              ┌─────────────────────────────────┐
-              │         Code Generator          │
-              │  • TypeScript with types        │
-              │  • JavaScript with JSDoc        │
-              │  • WASM bindings                │
-              └─────────────────────────────────┘
-```
-
-## Dependency Handling
-
-rydshift can handle external crate dependencies in three ways, configurable per-dependency:
-
-### Configuration
-
-```toml
-# rydshift.toml
-[package]
-name = "my-app"
-output = "typescript"  # or "javascript"
-
-[dependencies]
-# Transpile the crate to JS/TS (full source transformation)
-nalgebra = { mode = "transpile" }
-
-# Compile to WASM and generate bindings (for performance-critical code)
-image = { mode = "wasm" }
-
-# Generate type stubs only (user provides JS implementation)
-serde_json = { mode = "stub" }
-```
-
-### Modes
-
-| Mode | Output | Use Case |
-|------|--------|----------|
-| `transpile` | Full JS/TS code | Pure Rust crates, algorithms, data structures |
-| `wasm` | .wasm + JS bindings | Performance-critical, unsafe, or complex crates |
-| `stub` | .d.ts type definitions | When a JS equivalent exists (e.g., serde_json → JSON.parse) |
-
-### Output Structure
-
-Transpiled dependencies are placed in a `rydshift_modules/` folder (similar to `node_modules/`):
-
-```
-dist/
-├── index.ts                        # Your crate's entry point
-├── lib/                            # Your crate's modules
-│   ├── math.ts
-│   └── utils.ts
-│
-├── rydshift_modules/               # Transpiled dependencies
-│   ├── nalgebra/
-│   │   ├── index.ts
-│   │   ├── vector.ts
-│   │   └── matrix.ts
-│   │
-│   ├── serde/
-│   │   └── index.d.ts              # Stub mode: types only
-│   │
-│   └── @wasm/                      # WASM dependencies
-│       ├── image/
-│       │   ├── image.wasm
-│       │   ├── image.js            # Generated bindings
-│       │   └── image.d.ts          # TypeScript definitions
-│       └── regex/
-│           ├── regex.wasm
-│           └── regex.js
-│
-└── package.json                    # Generated with dependencies
-```
-
-Imports in the transpiled code reference these modules:
-
-```typescript
-// In dist/index.ts
-import { Vector3, Matrix4 } from "./rydshift_modules/nalgebra";
-import { processImage } from "./rydshift_modules/@wasm/image";
-import type { Serializer } from "./rydshift_modules/serde";
-```
-
-This structure:
-- Keeps your code separate from dependencies
-- Works with standard bundlers (Vite, webpack, esbuild)
-- Makes it easy to inspect transpiled dependency code
-- Provides a clear home for WASM binaries
-
-## User Annotations
-
-Use proc macro attributes to control transpilation behavior:
+## Example
 
 ```rust
-use rydshift::prelude::*;
-
-#[rydshift::constructor]
-pub fn new(x: i32, y: i32) -> Self {
-    Self { x, y }
+pub struct Rect {
+    pub width: f64,
+    pub height: f64,
 }
 
-#[rydshift::rename("createElement")]
-pub fn create_element(&self) -> Element {
-    // Output will use createElement instead of createElement
-}
-
-#[rydshift::skip]
-pub fn rust_only(&self) {
-    // This method won't appear in JS/TS output
-}
-
-#[rydshift::wasm]
-pub fn heavy_computation(&self, data: &[f64]) -> Vec<f64> {
-    // Keep as WASM, generate bindings
-}
-
-#[rydshift::js_equivalent("Math.sqrt")]
-pub fn sqrt(x: f64) -> f64 {
-    x.sqrt()
-}
-```
-
-## Type System Mapping
-
-### Primitives
-
-| Rust | TypeScript | JavaScript |
-|------|------------|------------|
-| `bool` | `boolean` | `boolean` |
-| `i8, i16, i32, u8, u16, u32, f32, f64` | `number` | `number` |
-| `i64, u64, i128, u128` | `bigint` | `bigint` |
-| `char, &str, String` | `string` | `string` |
-| `()` | `void` | `undefined` |
-
-### Collections
-
-| Rust | TypeScript/JavaScript |
-|------|----------------------|
-| `Vec<T>` | `Vec<T>` (from @mirror/typescript) |
-| `HashMap<K, V>` | `HashMap<K, V>` |
-| `HashSet<T>` | `HashSet<T>` |
-| `Option<T>` | `T \| null` |
-| `Result<T, E>` | `{ ok: true, value: T } \| { ok: false, error: E }` |
-
-### Enums
-
-```rust
-// Rust
-enum Message {
-    Quit,
-    Move { x: i32, y: i32 },
-    Write(String),
-}
-```
-
-```typescript
-// TypeScript
-type Message =
-    | { tag: "Quit" }
-    | { tag: "Move", x: number, y: number }
-    | { tag: "Write", 0: string };
-```
-
-### Traits
-
-Traits are transpiled to TypeScript interfaces. Implementations become namespace methods:
-
-```rust
-// Rust
-trait Summarize {
-    fn summary(&self) -> String;
-}
-
-impl Summarize for Article {
-    fn summary(&self) -> String {
-        format!("{}: {}", self.title, self.preview)
+impl Rect {
+    pub fn area(&self) -> f64 {
+        self.width * self.height
     }
 }
-```
 
-```typescript
-// TypeScript
-interface Summarize {
-    summary(): string;
+pub enum Shape {
+    Circle(f64),
+    Square(f64),
 }
 
-namespace Article {
-    export function summary(self: Article): string {
-        return `${self.title}: ${self.preview}`;
+pub fn describe(shape: Shape) -> String {
+    match shape {
+        Shape::Circle(radius) => format!("circle r={}", radius),
+        Shape::Square(side) => format!("square s={}", side),
     }
 }
+
+pub fn parse_width(input: &str) -> Result<f64, String> {
+    let width = input.parse::<f64>().map_err(|_| "not a number".to_string())?;
+    Ok(width)
+}
 ```
+
+compiles to:
+
+```typescript
+import { Result, match } from "@rydshift/mirror";
+export interface Rect {
+    width: number;
+    height: number;
+}
+export namespace Rect {
+    export function area(self: Rect): number {
+        return self.width * self.height;
+    }
+}
+export type Shape = {
+    readonly tag: "Circle";
+    0: number;
+} | {
+    readonly tag: "Square";
+    0: number;
+};
+export function describe(shape: Shape): string {
+    return match(shape, {
+        Circle: ({ 0: radius })=>`circle r=${radius}`,
+        Square: ({ 0: side })=>`square s=${side}`
+    });
+}
+export function parseWidth(input: string): {
+    readonly ok: true;
+    value: number;
+} | {
+    readonly ok: false;
+    error: string;
+} {
+    const width = Number(input);
+    if (Number.isNaN(width)) return {
+        ok: false,
+        error: "not a number"
+    } as const;
+    return {
+        ok: true,
+        value: width
+    } as const;
+}
+```
+
+This output also shows two open defects: the unused `Result` import (#9), and
+`Number(input)`, which accepts inputs such as `""` that Rust's `parse` rejects (#3).
+
+## What works today
+
+- **Items:** functions, structs with named fields, enums with unit, tuple and struct
+  variants, `impl` blocks (as a namespace of functions taking `self`), traits (as
+  interfaces), constants, type aliases.
+- **Expressions:** arithmetic and logic, closures, method calls resolved against
+  the standard library, `format!` family macros (as template literals), `vec!`.
+- **Pattern matching:** `match`, `if let`, destructuring in `let` and `for`.
+- **Types:** primitives, `Option<T>` as `T | null`, `Result<T, E>` as a tagged
+  object, generics on functions and types, references erased.
+- **Standard library knowledge:** types, methods and trait implementations of
+  `core` and `std`, read from the rustdoc JSON of the pinned toolchain.
+- **Macro expansion** through `cargo expand`, so derives and declarative macros
+  are analyzed as the Rust compiler sees them.
+- **Output:** TypeScript with type annotations, or JavaScript with JSDoc.
+
+Known gaps are tracked as issues. The most significant: loops, blocks and `match`
+in expression position are lowered to IIFEs, which breaks `return`, `break` and
+`continue` inside them (#2); all integer types collapse to `number` without
+overflow or integer division (#7); structs are shared by reference rather than
+copied (#8); and unsupported constructs can be emitted as `undefined` instead of
+failing (#10).
+
+## Requirements
+
+- [rustup](https://rustup.rs). `rust-toolchain.toml` pins the nightly toolchain
+  with its `rust-docs-json`, `clippy` and `rustfmt` components, and rustup installs
+  them on the first build.
+- [cargo-expand](https://github.com/dtolnay/cargo-expand) (optional) for macro
+  expansion: `cargo install cargo-expand`. Without it, sources are analyzed
+  unexpanded.
+- [pixi](https://pixi.sh) to run the project's tasks.
+- [Biome](https://biomejs.dev) for the test runner's format and lint checks.
 
 ## Usage
 
-### As a Cargo Subcommand
+Build:
 
 ```bash
-# Install
-cargo install cargo-rydshift
-
-# Transpile current project
-cargo rydshift
-
-# Transpile to JavaScript instead of TypeScript
-cargo rydshift --js
-
-# Transpile specific crate in workspace
-cargo rydshift -p my-crate
-
-# Output to specific directory
-cargo rydshift --out-dir ./dist
+pixi run build
 ```
 
-### As a Library
-
-```rust
-use rydshift::{Transpiler, Config};
-
-let config = Config::builder()
-    .output_format(OutputFormat::TypeScript)
-    .dependency_mode("nalgebra", DependencyMode::Transpile)
-    .build();
-
-let transpiler = Transpiler::new(config)?;
-let output = transpiler.transpile_crate("./my-crate")?;
-```
-
-### Standalone CLI (Single File)
+Compile a single file. The output format follows the output extension:
 
 ```bash
-# For quick single-file transpilation (no dependency resolution)
-rydshift input.rs output.ts
-rydshift --no-expand input.rs output.js
+./target/debug/rydshift input.rs output.ts   # TypeScript with types
+./target/debug/rydshift input.rs output.js   # JavaScript with JSDoc
 ```
 
-## Project Structure
+Options:
 
+| Option | Effect |
+|---|---|
+| `--expand` / `--no-expand` | Force macro expansion on or off |
+| `--features <F,...>` | Features passed to `cargo expand` |
+| `--manifest-path <PATH>` | Cargo.toml to expand against, instead of discovering it |
+| `--project <DIR>` | Compile every module of a crate, one output file per module. Cross-module references are not resolved yet (#15) |
+
+Set `RYDSHIFT_TRACE=1` to print per-phase timings.
+
+### Standard library registry
+
+Standard library types come from `core.json` and `std.json` in the pinned
+toolchain's `rust-docs-json` component. The build records that directory in the
+binary, and `RYDSHIFT_RUSTDOC_JSON_DIR` overrides it at runtime. The first run
+builds a cache in an embedded SurrealKV database under the user cache directory
+(`~/Library/Caches/rydshift/db` on macOS). The cache rebuilds automatically when
+the toolchain pin changes.
+
+### Configuration
+
+`rydshift.toml` is discovered from the input file's directory (or the `--project`
+directory) upwards. Unknown keys are an error, and relative paths resolve against
+the file's directory.
+
+```toml
+[expansion]
+enabled = true              # command-line flags override these values
+features = ["serde"]
+release = false
+manifest_path = "Cargo.toml"
+
+[report]                    # --project mode only
+enabled = true
+path = "reports/rydshift-report.md"
+
+[diagnostics]               # --project mode only
+warnings_as_errors = false
 ```
-rydshift/
-├── cargo-rydshift/          # Cargo subcommand (main entry point)
-│   └── src/
-│       ├── main.rs          # CLI parsing, orchestration
-│       ├── metadata.rs      # cargo metadata parsing
-│       ├── rustdoc.rs       # rustdoc JSON parsing
-│       └── registry.rs      # Type registry from rustdoc
-│
-├── rydshift/                 # Core transpiler library
-│   └── src/
-│       ├── semantic/        # Semantic analysis
-│       │   ├── mod.rs       # Symbol table, scopes
-│       │   ├── types.rs     # ResolvedType definitions
-│       │   └── analyze/     # Expression/statement analysis
-│       ├── codegen/         # Code generation
-│       │   ├── typescript/  # TypeScript output
-│       │   └── javascript/  # JavaScript + JSDoc output
-│       └── expand/          # cargo expand integration
-│
-├── rydshift_derive/          # Proc macro annotations
-│   └── src/
-│       └── lib.rs           # #[constructor], #[skip], etc.
-│
-├── mirror/                   # Runtime library
-│   ├── rust/                # Rust stubs for JS APIs
-│   └── typescript/          # @mirror/typescript npm package
-│
-└── tooling/                 # Test runner, scripts, and parity testing infrastructure
-```
 
-## Runtime Library (@mirror/typescript)
+Translation decisions (the `[translation]` table described in the whitepaper) are
+not implemented yet.
 
-The transpiled code depends on `@mirror/typescript` for Rust standard library equivalents:
+## Runtime library
+
+Generated code imports helpers such as `match` from `@rydshift/mirror`, the
+TypeScript package in `mirror/typescript`. It is not published yet, and its
+`Option` and `Result` classes do not yet match the representation the compiler
+emits (#18).
+
+## Testing
 
 ```bash
-npm install @mirror/typescript
+pixi run test          # compile every fixture, then format and lint the output
+pixi run test:verbose
+cargo test --workspace # unit tests, including the registry against the real rustdoc JSON
 ```
 
-Provides:
-- `Vec<T>`, `HashMap<K,V>`, `HashSet<T>`, `VecDeque<T>`
-- `Option<T>`, `Result<T,E>` utilities
-- `Clone`, `Debug`, `Display` trait helpers
-- `Ordering` enum for comparisons
+The runner compiles each fixture in `rydshift/src/lib/` into
+`rydshift/outputs/typescript/`, formats and lints it with Biome, and reports
+failures. Currently 21 of 27 fixtures pass. The behavioral comparison against
+`rustc` does not run yet (#19).
 
-## Roadmap
+## Project structure
 
-- [x] Basic transpilation (functions, structs, enums)
-- [x] Pattern matching and destructuring
-- [x] Trait definitions and implementations
-- [x] Macro expansion via `cargo expand`
-- [ ] Rustdoc JSON type registry
-- [ ] Cargo subcommand (`cargo rydshift`)
-- [ ] User annotation proc macros
-- [ ] WASM mode for dependencies
-- [ ] Stub mode with JS mapping
-- [ ] Async/await transpilation
-- [ ] Workspace support
+```
+rydshift/            core compiler
+  src/config/        rydshift.toml
+  src/expand/        cargo expand integration
+  src/semantic/      scopes, name resolution, type inference, patterns
+  src/registry/      stdlib registry: rustdoc JSON parsing, SurrealKV cache
+  src/codegen/       TypeScript and JavaScript backends (swc)
+  src/lib/           test fixtures
+rydshift_derive/     attribute macros (not yet read by the compiler)
+mirror/              runtime: rust/ declares JavaScript and web APIs, typescript/ is @rydshift/mirror
+tooling/             test runner and parity test harness
+playground/          SvelteKit and vanilla JavaScript demos
+docs/                whitepaper and design notes
+```
 
 ## License
 
