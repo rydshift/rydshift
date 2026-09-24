@@ -1202,7 +1202,7 @@ pub fn analyze_file(file: &syn::File) -> Result<ModuleContext, ()> {
 
     // Initialize database and load stdlib (best-effort, don't fail if unavailable)
     let stdlib_start = std::time::Instant::now();
-    initialize_stdlib_db(&mut project);
+    initialize_stdlib_db(&mut project, trace);
     if trace {
         eprintln!("[trace]   stdlib_init: {:?}", stdlib_start.elapsed());
     }
@@ -1226,6 +1226,7 @@ pub fn analyze_file(file: &syn::File) -> Result<ModuleContext, ()> {
     if analyzer.diagnostics.has_any() {
         analyzer.diagnostics.report_all();
     }
+    close_stdlib_db(&mut project);
 
     // Extract the analyzed module from the project
     Ok(project
@@ -1285,7 +1286,10 @@ pub fn analyze_project(parsed_modules: &[ParsedModule]) -> AnalyzedProject {
     project_context.register_global("crate".to_string(), SymbolId::crate_root());
 
     // Initialize database and load stdlib (best-effort, don't fail if unavailable)
-    initialize_stdlib_db(&mut project_context);
+    initialize_stdlib_db(
+        &mut project_context,
+        std::env::var("RYDSHIFT_TRACE").is_ok(),
+    );
 
     // Pass 1: Create all module entries first
     for parsed in parsed_modules {
@@ -1318,6 +1322,7 @@ pub fn analyze_project(parsed_modules: &[ParsedModule]) -> AnalyzedProject {
 
     // Validate imports across all modules
     validate_imports(&project_context, &mut all_diagnostics);
+    close_stdlib_db(&mut project_context);
 
     // Take diagnostics and include them in the result
     // The caller is responsible for reporting or generating reports
@@ -1396,15 +1401,14 @@ fn expand_trait_paths(trait_path: &str) -> Vec<String> {
 ///
 /// This opens the database and loads standard library symbols.
 /// Failures are logged but don't prevent compilation (best-effort).
-fn initialize_stdlib_db(project: &mut ProjectContext) {
+fn initialize_stdlib_db(project: &mut ProjectContext, trace: bool) {
     use super::db::RydshiftDb;
     use super::stdlib::StdlibRegistry;
-    use std::sync::Arc;
 
     // Use a default project path for the database
     let project_path = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));
 
-    // Open the database
+    let open_start = std::time::Instant::now();
     let db = match RydshiftDb::open_default(&project_path) {
         Ok(db) => db,
         Err(e) => {
@@ -1413,15 +1417,33 @@ fn initialize_stdlib_db(project: &mut ProjectContext) {
         }
     };
 
+    if trace {
+        eprintln!("[trace]     db_open: {:?}", open_start.elapsed());
+    }
+
     // Reloads only when the cached tables were built from different rustdoc JSON.
     // Compilation continues without stdlib types on failure; basic resolution still works.
+    let load_start = std::time::Instant::now();
     if let Err(error) = StdlibRegistry::load_to_db(&db) {
         eprintln!("Note: Could not load stdlib registry: {error}");
+    }
+    if trace {
+        eprintln!("[trace]     stdlib_load: {:?}", load_start.elapsed());
     }
 
     // Stdlib symbols are not preloaded into memory: the on-demand DB query path is
     // memoized in `RydshiftDb::cache`, so callers pay only for what they look up.
-    project.db = Some(Arc::new(db));
+    project.db = Some(db);
+}
+
+/// Close the registry once analysis is done so SurrealKV flushes its memtable;
+/// otherwise every run replays the whole write-ahead log on open.
+fn close_stdlib_db(project: &mut ProjectContext) {
+    if let Some(db) = project.db.take()
+        && let Err(error) = db.close()
+    {
+        eprintln!("Note: Could not close registry database: {error}");
+    }
 }
 
 // =============================================================================

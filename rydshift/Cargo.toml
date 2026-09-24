@@ -23,7 +23,7 @@ proc-macro2 = "1.0.97"
 futures-executor = "0.3.31"
 tokio = { version = "1", features = ["process", "time", "rt", "rt-multi-thread"] }
 toml = "1.1.2"
-surrealdb = { version = "3.0", features = ["kv-rocksdb"] }
+surrealdb = { version = "3.0", default-features = false, features = ["kv-surrealkv"] }
 surrealdb-types = "3.0"
 swc_core = { version = "62.0.0", default-features = false, features = [
   "common",
@@ -31,5 +31,4 @@ swc_core = { version = "62.0.0", default-features = false, features = [
   "ecma_visit",
   "ecma_codegen",
 ] }
-surrealdb-core = "3.0"
 

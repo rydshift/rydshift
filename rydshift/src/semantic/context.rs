@@ -4,7 +4,6 @@
 //! for tracking function/loop state during analysis.
 
 use std::collections::HashMap;
-use std::sync::Arc;
 
 use super::ResolvedItem;
 use crate::registry::{ModuleId, ResolvedType, SymbolId, SymbolTable};
@@ -308,10 +307,10 @@ pub struct ProjectContext {
     /// Module discovery order (for deterministic iteration).
     pub module_order: Vec<String>,
     /// SurrealDB-backed symbol storage for external crates.
-    pub db: Option<Arc<crate::registry::RydshiftDb>>,
+    pub db: Option<crate::registry::RydshiftDb>,
 }
 
-// Manual Debug implementation since Arc<RydshiftDb> may not impl Debug
+// Manual Debug implementation since RydshiftDb does not impl Debug
 impl std::fmt::Debug for ProjectContext {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("ProjectContext")

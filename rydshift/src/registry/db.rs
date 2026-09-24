@@ -15,29 +15,22 @@
 
 use super::RegistryError;
 use crate::registry::{ImplInfo, SymbolInfo};
-use std::sync::{Mutex, OnceLock};
-use tokio::runtime::Runtime;
-
-/// Get or create a shared tokio runtime for blocking on async operations
-fn get_runtime() -> &'static Runtime {
-    static RUNTIME: OnceLock<Runtime> = OnceLock::new();
-    RUNTIME.get_or_init(|| Runtime::new().expect("Failed to create tokio runtime"))
-}
-
-/// Block on an async operation using the shared tokio runtime
-fn block_on<F: std::future::Future>(f: F) -> F::Output {
-    get_runtime().block_on(f)
-}
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
 use surrealdb::Surreal;
-use surrealdb::engine::local::{Db, RocksDb};
+use surrealdb::engine::local::{Db, SurrealKv};
+use tokio::runtime::Runtime;
 // `Value` is referenced unqualified by the `SurrealValue` derive's tagged-enum code.
 use surrealdb_types::{RecordId, SurrealValue, Value};
 
 /// Records per INSERT statement when replacing a module table.
 const BULK_INSERT_CHUNK: usize = 1000;
+
+/// Upper bound on waiting for the store to flush and release its lock in `RydshiftDb::close`.
+const CLOSE_TIMEOUT: Duration = Duration::from_secs(30);
+const CLOSE_POLL_INTERVAL: Duration = Duration::from_millis(5);
 
 /// In-memory caches for hot read paths.
 ///
@@ -61,7 +54,11 @@ struct ReadCache {
 
 /// Central SurrealDB client for rydshift
 pub struct RydshiftDb {
-    db: Arc<Surreal<Db>>,
+    /// Owned so the engine's background tasks stop with this database, not at process exit.
+    runtime: Runtime,
+    db: Surreal<Db>,
+    /// SurrealKV directory; its `LOCK` file is held until the store has closed.
+    path: PathBuf,
     cache: Mutex<ReadCache>,
 }
 
@@ -165,13 +162,14 @@ impl RydshiftDb {
 
         let project_name = Self::project_name_from_path(project_path);
 
-        let db: Surreal<Db> = block_on(async {
-            Surreal::new::<RocksDb>(db_path.to_string_lossy().as_ref())
+        let runtime = Runtime::new()?;
+        let db: Surreal<Db> = runtime.block_on(async {
+            Surreal::new::<SurrealKv>(db_path.to_string_lossy().as_ref())
                 .await
                 .map_err(|e| RegistryError::Parse(format!("Failed to open SurrealDB: {}", e)))
         })?;
 
-        block_on(async {
+        runtime.block_on(async {
             db.use_ns("rydshift")
                 .use_db(&project_name)
                 .await
@@ -187,7 +185,7 @@ impl RydshiftDb {
                 })
             })
             .collect();
-        block_on(async {
+        runtime.block_on(async {
             db.query(index_statements)
                 .await
                 .map_err(|error| {
@@ -198,9 +196,34 @@ impl RydshiftDb {
         })?;
 
         Ok(Self {
-            db: Arc::new(db),
+            runtime,
+            db,
+            path: db_path.to_path_buf(),
             cache: Mutex::new(ReadCache::default()),
         })
+    }
+
+    /// Close the database. The SDK has no close call: dropping the last handle ends its
+    /// router task, which shuts the store down in the background. SurrealKV flushes its
+    /// memtable and releases its `LOCK` file last, so once that lock can be taken the next
+    /// open reads sstables instead of replaying the whole write-ahead log.
+    pub fn close(self) -> Result<(), RegistryError> {
+        let lock_file = std::fs::File::open(self.path.join("LOCK"))?;
+        drop(self.db);
+        let deadline = Instant::now() + CLOSE_TIMEOUT;
+        loop {
+            match lock_file.try_lock() {
+                Ok(()) => return Ok(()),
+                Err(std::fs::TryLockError::WouldBlock) => {}
+                Err(std::fs::TryLockError::Error(error)) => return Err(error.into()),
+            }
+            if Instant::now() >= deadline {
+                return Err(RegistryError::Parse(format!(
+                    "database still shutting down after {CLOSE_TIMEOUT:?}"
+                )));
+            }
+            std::thread::sleep(CLOSE_POLL_INTERVAL);
+        }
     }
 
     /// Open with the default db path
@@ -233,16 +256,18 @@ impl RydshiftDb {
     /// Returns Ok(true) if the table needs to be rebuilt (including when stale/corrupt data is found).
     pub fn module_needs_rebuild(&self, table: &str, new_hash: &str) -> Result<bool, RegistryError> {
         let table_owned = table.to_string();
-        let record: Option<ModuleRecord> =
-            match block_on(async { self.db.select((&table_owned, "meta")).await }) {
-                Ok(record) => record,
-                Err(error) => {
-                    // Unreadable meta means stale data from an older schema: rebuild rather than fail.
-                    eprintln!("Note: rebuilding registry table `{table}`: {error}");
-                    self.clear_module(table)?;
-                    return Ok(true);
-                }
-            };
+        let record: Option<ModuleRecord> = match self
+            .runtime
+            .block_on(async { self.db.select((&table_owned, "meta")).await })
+        {
+            Ok(record) => record,
+            Err(error) => {
+                // Unreadable meta means stale data from an older schema: rebuild rather than fail.
+                eprintln!("Note: rebuilding registry table `{table}`: {error}");
+                self.clear_module(table)?;
+                return Ok(true);
+            }
+        };
 
         match record {
             Some(ModuleRecord::Meta { source_hash, .. }) => Ok(source_hash != new_hash),
@@ -266,7 +291,7 @@ impl RydshiftDb {
             cache.symbols_by_name.retain(|(t, _), _| t != table);
             cache.find_method.retain(|(t, _, _), _| t != table);
         }
-        block_on(async {
+        self.runtime.block_on(async {
             self.db
                 .query("DELETE type::table($table) RETURN NONE")
                 .bind(("table", table_owned))
@@ -333,7 +358,7 @@ impl RydshiftDb {
     /// Insert records into a table in one statement, surfacing statement errors.
     fn insert_records(&self, table: &str, records: Vec<StoredRecord>) -> Result<(), RegistryError> {
         let table_owned = table.to_string();
-        block_on(async {
+        self.runtime.block_on(async {
             self.db
                 .query("INSERT INTO $table $records RETURN NONE")
                 .bind(("table", table_owned))
@@ -358,7 +383,7 @@ impl RydshiftDb {
 
         let table_owned = table.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<ModuleRecord> = self.runtime.block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'BlanketImpl'")
                 .bind(("table", table_owned))
@@ -396,7 +421,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let record_id = symbol_record_key(id);
 
-        let record: Option<ModuleRecord> = block_on(async {
+        let record: Option<ModuleRecord> = self.runtime.block_on(async {
             self.db
                 .select((&table_owned, record_id.as_str()))
                 .await
@@ -439,7 +464,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let path_owned = path.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<ModuleRecord> = self.runtime.block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE (kind = 'Symbol' OR kind = 'Reexport') AND path = $path LIMIT 1")
                 .bind(("table", table_owned))
@@ -497,7 +522,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let name_owned = name.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<ModuleRecord> = self.runtime.block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE (kind = 'Symbol' OR kind = 'Reexport') AND simple_name = $name")
                 .bind(("table", table_owned))
@@ -546,7 +571,7 @@ impl RydshiftDb {
             trait_path.replace("::", "_")
         );
 
-        let record: Option<ModuleRecord> = block_on(async {
+        let record: Option<ModuleRecord> = self.runtime.block_on(async {
             self.db
                 .select((&table_owned, record_id.as_str()))
                 .await
@@ -590,7 +615,7 @@ impl RydshiftDb {
         let table_owned = table.to_string();
         let type_path_owned = type_path.to_string();
 
-        let records: Vec<ModuleRecord> = block_on(async {
+        let records: Vec<ModuleRecord> = self.runtime.block_on(async {
             self.db
                 .query("SELECT * FROM type::table($table) WHERE kind = 'Impl' AND type_path = $type_path")
                 .bind(("table", table_owned))
@@ -783,8 +808,6 @@ mod tests {
     fn test_db_operations() {
         let temp_dir = std::env::temp_dir().join("rydshift-test-db");
         let project_dir = std::env::temp_dir().join("test-project");
-        // The embedded engine shuts down asynchronously after drop, so the previous
-        // run's directory is cleared here rather than at the end of the test.
         remove_test_db(&temp_dir);
 
         let db = RydshiftDb::open(&temp_dir, &project_dir).expect("Failed to open database");
@@ -855,5 +878,17 @@ mod tests {
         );
         assert!(!db.module_needs_rebuild("core", "core-hash").expect("meta"));
         assert!(db.module_needs_rebuild("core", "other-hash").expect("meta"));
+
+        db.close().expect("Failed to close database");
+        let reopened = RydshiftDb::open(&temp_dir, &project_dir).expect("Failed to reopen");
+        assert!(
+            reopened
+                .get_symbol_by_path("core", "test::TestStruct")
+                .expect("Failed to query")
+                .is_some(),
+            "records must survive close and reopen"
+        );
+        reopened.close().expect("Failed to close reopened database");
+        remove_test_db(&temp_dir);
     }
 }
