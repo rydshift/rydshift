@@ -1,3 +1,8 @@
 [workspace]
 members = ["mirror/rust", "rydshift", "rydshift_derive", "tooling", "tooling/test-harness"]
 resolver = "3"
+
+# Embedded SurrealDB is unusably slow unoptimized: building the stdlib tables
+# took minutes in a dev build.
+[profile.dev.package."*"]
+opt-level = 3
