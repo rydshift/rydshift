@@ -726,15 +726,21 @@ impl TestRunner {
     }
 
     fn format_with_biome(&self, ts_file: &Path) {
-        // Run biome format to fix formatting issues
-        let _ = Command::new("biome")
+        // Not fatal: the lint step that follows still reports the output's problems.
+        match Command::new("biome")
             .arg("format")
             .arg("--write")
             .arg(ts_file)
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .output();
-        // Ignore errors - biome might not be available
+            .output()
+        {
+            Ok(output) if output.status.success() => {}
+            Ok(output) => eprintln!(
+                "biome format failed for {}: {}",
+                ts_file.display(),
+                String::from_utf8_lossy(&output.stderr).trim()
+            ),
+            Err(error) => eprintln!("biome format could not run: {error}"),
+        }
     }
 
     fn check_biome_lint(&self, ts_file: &Path) -> Result<Vec<String>, Box<dyn std::error::Error>> {
