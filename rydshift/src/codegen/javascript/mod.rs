@@ -29,7 +29,7 @@ pub struct JsCodegen<'a> {
     wildcard_counter: Cell<u32>,
     /// Counter for generating unique try variable names (for ? operator)
     try_counter: Cell<u32>,
-    /// Tracks which @mirror/typescript shim types are used
+    /// Tracks which runtime library types are used
     shim_tracker: ShimTracker,
     /// Comments to be attached to generated code
     comments: SingleThreadedComments,
@@ -392,7 +392,7 @@ impl<'a> JsCodegen<'a> {
         items
     }
 
-    /// Generate import statement for @mirror/typescript shim types
+    /// Generate the import statement for used runtime library types
     fn generate_shim_import(&self) -> ModuleItem {
         let specifiers: Vec<ImportSpecifier> = self
             .shim_tracker
@@ -413,7 +413,7 @@ impl<'a> JsCodegen<'a> {
             specifiers,
             src: Box::new(Str {
                 span: DUMMY_SP,
-                value: "@mirror/typescript".into(),
+                value: crate::codegen::shared::RUNTIME_MODULE.into(),
                 raw: None,
             }),
             type_only: false,
