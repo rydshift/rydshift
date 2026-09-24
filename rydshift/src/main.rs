@@ -6,15 +6,14 @@ mod report;
 mod semantic;
 
 use codegen::Codegen;
+use codegen::emit::emit_module;
 use std::env;
 use std::fs;
 use std::io::Write;
-use std::path::Path;
-use swc_core::common::SourceMap;
-use swc_core::common::sync::Lrc;
-use swc_core::ecma::codegen::{Config, Emitter, text_writer::JsWriter};
+use std::path::{Path, PathBuf};
 
-use expand::{ExpansionConfig, ExpansionResult};
+use config::ExpansionConfig;
+use expand::ExpansionResult;
 
 // Use OutputFormat from config module
 use config::OutputFormat;
@@ -34,8 +33,7 @@ struct Args {
     output_file: String,
     expand: Option<bool>, // None = auto, Some(true) = force, Some(false) = disable
     features: Vec<String>,
-    manifest_path: Option<String>,
-    use_registry: bool,          // Whether to load type registry from rustdoc JSON
+    manifest_path: Option<PathBuf>,
     project_dir: Option<String>, // --project <dir> for multi-file mode
 }
 
@@ -50,7 +48,6 @@ fn print_usage(program: &str) {
     eprintln!("  --no-expand        Disable macro expansion, use raw source");
     eprintln!("  --features <F>     Features to pass to cargo expand (comma-separated)");
     eprintln!("  --manifest-path <P> Explicit path to Cargo.toml");
-    eprintln!("  --registry         Load type registry from rustdoc JSON (for external types)");
     eprintln!("  --project <DIR>    Compile entire project (multi-file mode)");
     eprintln!("  -h, --help         Print help");
     eprintln!();
@@ -68,7 +65,6 @@ fn parse_args() -> Result<Args, String> {
     let mut expand = None;
     let mut features = Vec::new();
     let mut manifest_path = None;
-    let mut use_registry = false;
     let mut project_dir = None;
 
     let mut i = 1;
@@ -85,9 +81,6 @@ fn parse_args() -> Result<Args, String> {
             }
             "--no-expand" => {
                 expand = Some(false);
-            }
-            "--registry" => {
-                use_registry = true;
             }
             "--project" => {
                 i += 1;
@@ -108,7 +101,7 @@ fn parse_args() -> Result<Args, String> {
                 if i >= args.len() {
                     return Err("--manifest-path requires a value".to_string());
                 }
-                manifest_path = Some(args[i].clone());
+                manifest_path = Some(PathBuf::from(&args[i]));
             }
             _ if arg.starts_with('-') => {
                 return Err(format!("Unknown option: {}", arg));
@@ -136,7 +129,6 @@ fn parse_args() -> Result<Args, String> {
         expand,
         features,
         manifest_path,
-        use_registry,
         project_dir,
     })
 }
@@ -250,8 +242,21 @@ fn main() {
         }
     };
 
+    // rydshift.toml is discovered from the project directory, or the input file
+    let config_root = args
+        .project_dir
+        .as_deref()
+        .map_or(Path::new(input_file), Path::new);
+    let file_config = match config::RydshiftConfig::discover(config_root) {
+        Ok(file_config) => file_config.unwrap_or_default(),
+        Err(error) => {
+            eprintln!("Error: {error}");
+            std::process::exit(1);
+        }
+    };
+
     // Check if cargo-expand is available when expansion is requested
-    let expand_enabled = args.expand.unwrap_or(true);
+    let expand_enabled = args.expand.unwrap_or(file_config.expansion.enabled);
     if expand_enabled && !expand::is_cargo_expand_available() {
         eprintln!("Note: cargo-expand is not installed. Expansion disabled.");
         eprintln!("  To enable expansion: cargo install cargo-expand");
@@ -260,9 +265,15 @@ fn main() {
     // Configure macro expansion
     let expansion_config = ExpansionConfig {
         enabled: expand_enabled && expand::is_cargo_expand_available(),
-        manifest_path: args.manifest_path,
-        features: args.features,
-        ..Default::default()
+        manifest_path: args
+            .manifest_path
+            .or_else(|| file_config.expansion.manifest_path.clone()),
+        features: if args.features.is_empty() {
+            file_config.expansion.features.clone()
+        } else {
+            args.features
+        },
+        release: file_config.expansion.release,
     };
 
     // Get source code (expanded or raw)
@@ -288,14 +299,6 @@ fn main() {
         }
     };
 
-    // Note: Type registry is now loaded directly via database. The --use-registry flag
-    // is preserved for future database-based stdlib loading.
-    if args.use_registry {
-        eprintln!(
-            "Note: --use-registry is currently a no-op. Stdlib is loaded via database when available."
-        );
-    }
-
     // Pipeline: Parse -> Semantic -> Codegen -> Emit
     // For project mode, we write files directly and return None.
     // For single-file mode, we return Some(output_code).
@@ -314,16 +317,8 @@ fn main() {
 
         let analyzed = crate::registry::analyze_project(&parsed_modules);
 
-        // Load config for diagnostic and report settings
-        let file_config = config::RydshiftConfig::discover(project_path);
-        let report_config = file_config
-            .as_ref()
-            .map(|c| c.report.clone())
-            .unwrap_or_default();
-        let diagnostic_config = file_config
-            .as_ref()
-            .map(|c| c.diagnostics.clone())
-            .unwrap_or_default();
+        let report_config = &file_config.report;
+        let diagnostic_config = &file_config.diagnostics;
 
         // Report diagnostics to stderr
         if !analyzed.diagnostics.is_empty() {
@@ -332,7 +327,7 @@ fn main() {
             // Generate markdown report if enabled
             if report_config.enabled {
                 let output_dir = Path::new(output_file);
-                let generator = report::ReportGenerator::new(&analyzed.diagnostics, &report_config);
+                let generator = report::ReportGenerator::new(&analyzed.diagnostics, report_config);
                 match generator.generate(output_dir) {
                     Ok(report_path) => {
                         eprintln!("Diagnostics report: {}", report_path.display());
@@ -370,46 +365,25 @@ fn main() {
                 OutputFormat::TypeScript => {
                     let codegen = crate::codegen::TsCodegen::new(module);
                     let out_path = codegen.output_path(output_dir);
-                    let swc_module = codegen.generate();
-
-                    let cm: Lrc<SourceMap> = Default::default();
-                    let mut buf = vec![];
-                    {
-                        let mut emitter = Emitter {
-                            cfg: Config::default(),
-                            cm: cm.clone(),
-                            comments: None,
-                            wr: JsWriter::new(cm, "\n", &mut buf, None),
-                        };
-
-                        if let Err(e) = emitter.emit_module(&swc_module) {
-                            eprintln!("Emission error for {}: {}", out_path.display(), e);
+                    match emit_module(codegen.generate(), None) {
+                        Ok(code) => (code, out_path),
+                        Err(error) => {
+                            eprintln!("Emission error for {}: {error}", out_path.display());
                             std::process::exit(1);
                         }
                     }
-                    (String::from_utf8(buf).expect("Invalid UTF-8"), out_path)
                 }
                 OutputFormat::JavaScript => {
                     let codegen = crate::codegen::JsCodegen::new(module);
                     let out_path = codegen.output_path(output_dir);
                     let (swc_module, comments) = codegen.generate_with_comments();
-
-                    let cm: Lrc<SourceMap> = Default::default();
-                    let mut buf = vec![];
-                    {
-                        let mut emitter = Emitter {
-                            cfg: Config::default(),
-                            cm: cm.clone(),
-                            comments: Some(&comments),
-                            wr: JsWriter::new(cm, "\n", &mut buf, None),
-                        };
-
-                        if let Err(e) = emitter.emit_module(&swc_module) {
-                            eprintln!("Emission error for {}: {}", out_path.display(), e);
+                    match emit_module(swc_module, Some(&comments)) {
+                        Ok(code) => (code, out_path),
+                        Err(error) => {
+                            eprintln!("Emission error for {}: {error}", out_path.display());
                             std::process::exit(1);
                         }
                     }
-                    (String::from_utf8(buf).expect("Invalid UTF-8"), out_path)
                 }
             };
 
@@ -458,50 +432,25 @@ fn main() {
                             eprintln!("[trace] analyze: {:?}", analyze_start.elapsed());
                         }
                         let codegen_start = std::time::Instant::now();
-                        let result = Some(match output_format {
-                            OutputFormat::TypeScript => {
-                                let codegen = crate::codegen::TsCodegen::new(&module);
-                                let swc_module = codegen.generate();
-
-                                let cm: Lrc<SourceMap> = Default::default();
-                                let mut buf = vec![];
-                                {
-                                    let mut emitter = Emitter {
-                                        cfg: Config::default(),
-                                        cm: cm.clone(),
-                                        comments: None,
-                                        wr: JsWriter::new(cm, "\n", &mut buf, None),
-                                    };
-
-                                    if let Err(e) = emitter.emit_module(&swc_module) {
-                                        eprintln!("Emission error: {}", e);
-                                        std::process::exit(1);
-                                    }
-                                }
-                                String::from_utf8(buf).expect("Invalid UTF-8")
-                            }
+                        let emitted = match output_format {
+                            OutputFormat::TypeScript => emit_module(
+                                crate::codegen::TsCodegen::new(&module).generate(),
+                                None,
+                            ),
                             OutputFormat::JavaScript => {
-                                let codegen = crate::codegen::JsCodegen::new(&module);
-                                let (swc_module, comments) = codegen.generate_with_comments();
-
-                                let cm: Lrc<SourceMap> = Default::default();
-                                let mut buf = vec![];
-                                {
-                                    let mut emitter = Emitter {
-                                        cfg: Config::default(),
-                                        cm: cm.clone(),
-                                        comments: Some(&comments),
-                                        wr: JsWriter::new(cm, "\n", &mut buf, None),
-                                    };
-
-                                    if let Err(e) = emitter.emit_module(&swc_module) {
-                                        eprintln!("Emission error: {}", e);
-                                        std::process::exit(1);
-                                    }
-                                }
-                                String::from_utf8(buf).expect("Invalid UTF-8")
+                                let (swc_module, comments) =
+                                    crate::codegen::JsCodegen::new(&module)
+                                        .generate_with_comments();
+                                emit_module(swc_module, Some(&comments))
                             }
-                        });
+                        };
+                        let result = match emitted {
+                            Ok(code) => Some(code),
+                            Err(error) => {
+                                eprintln!("Emission error: {error}");
+                                std::process::exit(1);
+                            }
+                        };
                         if trace {
                             eprintln!("[trace] codegen+emit: {:?}", codegen_start.elapsed());
                         }

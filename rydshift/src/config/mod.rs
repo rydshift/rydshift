@@ -9,11 +9,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Complete rydshift configuration loaded from `rydshift.toml`.
+///
+/// Unknown keys are rejected so a misspelled or unsupported setting fails loudly
+/// instead of silently falling back to its default.
 #[derive(Debug, Clone, Default, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct RydshiftConfig {
-    /// Output configuration.
-    pub output: OutputConfig,
     /// Report configuration.
     pub report: ReportConfig,
     /// Macro expansion configuration.
@@ -22,28 +23,8 @@ pub struct RydshiftConfig {
     pub diagnostics: DiagnosticConfig,
 }
 
-/// Output format and path configuration.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(default)]
-pub struct OutputConfig {
-    /// Output format: "typescript" or "javascript".
-    pub format: OutputFormat,
-    /// Output file or directory path.
-    pub path: Option<PathBuf>,
-}
-
-impl Default for OutputConfig {
-    fn default() -> Self {
-        Self {
-            format: OutputFormat::TypeScript,
-            path: None,
-        }
-    }
-}
-
-/// Supported output formats.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "lowercase")]
+/// Supported output formats, chosen by the output file's extension.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OutputFormat {
     TypeScript,
     JavaScript,
@@ -64,7 +45,7 @@ impl OutputFormat {
 
 /// Diagnostics report configuration.
 #[derive(Debug, Clone, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct ReportConfig {
     /// Whether to generate the diagnostics report.
     pub enabled: bool,
@@ -82,9 +63,9 @@ impl Default for ReportConfig {
     }
 }
 
-/// Macro expansion configuration.
+/// Macro expansion configuration. CLI flags override these values.
 #[derive(Debug, Clone, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct ExpansionConfig {
     /// Whether macro expansion is enabled.
     pub enabled: bool,
@@ -108,71 +89,74 @@ impl Default for ExpansionConfig {
 }
 
 /// Diagnostic output configuration.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(default)]
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
 pub struct DiagnosticConfig {
-    /// Verbosity level: "quiet", "normal", or "verbose".
-    pub verbosity: Verbosity,
     /// Treat warnings as errors.
     pub warnings_as_errors: bool,
 }
 
-impl Default for DiagnosticConfig {
-    fn default() -> Self {
-        Self {
-            verbosity: Verbosity::Normal,
-            warnings_as_errors: false,
-        }
+/// A `rydshift.toml` that exists but cannot be read or parsed.
+#[derive(Debug)]
+pub struct ConfigError {
+    path: PathBuf,
+    message: String,
+}
+
+impl std::fmt::Display for ConfigError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "invalid {}: {}", self.path.display(), self.message)
     }
 }
 
-/// Verbosity levels for diagnostic output.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Verbosity {
-    /// Suppress all but error output.
-    Quiet,
-    /// Default verbosity.
-    #[default]
-    Normal,
-    /// Extra verbose output.
-    Verbose,
-}
+impl std::error::Error for ConfigError {}
 
 impl RydshiftConfig {
     /// Load configuration from `rydshift.toml` in the given directory.
-    /// Returns `None` if the file doesn't exist.
-    pub fn load(dir: &Path) -> Option<Self> {
+    /// Returns `Ok(None)` if the file doesn't exist.
+    pub fn load(dir: &Path) -> Result<Option<Self>, ConfigError> {
         let config_path = dir.join("rydshift.toml");
         if !config_path.exists() {
-            return None;
+            return Ok(None);
         }
+        let config_error = |message: String| ConfigError {
+            path: config_path.clone(),
+            message,
+        };
+        let content =
+            fs::read_to_string(&config_path).map_err(|error| config_error(error.to_string()))?;
+        let mut config: Self =
+            toml::from_str(&content).map_err(|error| config_error(error.to_string()))?;
+        config.resolve_paths(dir);
+        Ok(Some(config))
+    }
 
-        let content = fs::read_to_string(&config_path).ok()?;
-        match toml::from_str(&content) {
-            Ok(config) => Some(config),
-            Err(e) => {
-                eprintln!("Warning: Failed to parse rydshift.toml: {}", e);
-                None
+    /// Resolve relative paths against the directory holding `rydshift.toml`.
+    fn resolve_paths(&mut self, dir: &Path) {
+        for path in [&mut self.report.path, &mut self.expansion.manifest_path]
+            .into_iter()
+            .flatten()
+        {
+            if path.is_relative() {
+                *path = dir.join(&*path);
             }
         }
     }
 
     /// Load configuration, searching up the directory tree from `start`.
     /// Returns the first `rydshift.toml` found.
-    pub fn discover(start: &Path) -> Option<Self> {
-        let mut current = if start.is_file() {
-            start.parent()?
+    pub fn discover(start: &Path) -> Result<Option<Self>, ConfigError> {
+        let start_dir = if start.is_file() {
+            start.parent().unwrap_or(start)
         } else {
             start
         };
-
-        loop {
-            if let Some(config) = Self::load(current) {
-                return Some(config);
+        for dir in start_dir.ancestors() {
+            if let Some(config) = Self::load(dir)? {
+                return Ok(Some(config));
             }
-            current = current.parent()?;
         }
+        Ok(None)
     }
 }
 
@@ -183,31 +167,26 @@ mod tests {
     #[test]
     fn test_default_config() {
         let config = RydshiftConfig::default();
-        assert!(matches!(config.output.format, OutputFormat::TypeScript));
         assert!(config.report.enabled);
         assert!(config.expansion.enabled);
-        assert!(matches!(config.diagnostics.verbosity, Verbosity::Normal));
+        assert!(!config.diagnostics.warnings_as_errors);
     }
 
     #[test]
     fn test_parse_minimal_config() {
         let toml = r#"
-[output]
-format = "javascript"
+[report]
+enabled = false
 "#;
         let config: RydshiftConfig = toml::from_str(toml).unwrap();
-        assert!(matches!(config.output.format, OutputFormat::JavaScript));
+        assert!(!config.report.enabled);
         // Other fields should be defaults
-        assert!(config.report.enabled);
+        assert!(config.expansion.enabled);
     }
 
     #[test]
     fn test_parse_full_config() {
         let toml = r#"
-[output]
-format = "typescript"
-path = "dist/"
-
 [report]
 enabled = true
 path = "reports/compilation.md"
@@ -218,12 +197,9 @@ features = ["feature1", "feature2"]
 release = true
 
 [diagnostics]
-verbosity = "verbose"
 warnings_as_errors = true
 "#;
         let config: RydshiftConfig = toml::from_str(toml).unwrap();
-        assert!(matches!(config.output.format, OutputFormat::TypeScript));
-        assert_eq!(config.output.path, Some(PathBuf::from("dist/")));
         assert!(config.report.enabled);
         assert_eq!(
             config.report.path,
@@ -232,8 +208,45 @@ warnings_as_errors = true
         assert!(!config.expansion.enabled);
         assert_eq!(config.expansion.features, vec!["feature1", "feature2"]);
         assert!(config.expansion.release);
-        assert!(matches!(config.diagnostics.verbosity, Verbosity::Verbose));
         assert!(config.diagnostics.warnings_as_errors);
+    }
+
+    #[test]
+    fn test_unknown_key_is_rejected() {
+        let toml = r#"
+[expansion]
+enable = false
+"#;
+        assert!(toml::from_str::<RydshiftConfig>(toml).is_err());
+    }
+
+    #[test]
+    fn test_relative_paths_resolve_against_config_dir() {
+        let dir = std::env::temp_dir().join("rydshift-config-relative");
+        fs::create_dir_all(&dir).expect("create temp dir");
+        fs::write(
+            dir.join("rydshift.toml"),
+            "[expansion]\nmanifest_path = \"crate/Cargo.toml\"\n",
+        )
+        .expect("write config");
+        let config = RydshiftConfig::load(&dir)
+            .expect("config loads")
+            .expect("config exists");
+        assert_eq!(
+            config.expansion.manifest_path,
+            Some(dir.join("crate/Cargo.toml"))
+        );
+        fs::remove_dir_all(&dir).expect("remove temp dir");
+    }
+
+    #[test]
+    fn test_malformed_config_is_an_error() {
+        let dir = std::env::temp_dir().join("rydshift-config-malformed");
+        fs::create_dir_all(&dir).expect("create temp dir");
+        fs::write(dir.join("rydshift.toml"), "[output\nformat = 1").expect("write config");
+        let error = RydshiftConfig::load(&dir).expect_err("malformed config must not load");
+        assert!(error.to_string().contains("rydshift.toml"), "{error}");
+        fs::remove_dir_all(&dir).expect("remove temp dir");
     }
 
     #[test]

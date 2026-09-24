@@ -4,36 +4,10 @@ mod error;
 pub use cargo::get_crate_name;
 pub use error::ExpansionError;
 
+use crate::config::ExpansionConfig;
 use std::fs;
 use std::path::Path;
 use std::process::Command;
-
-/// Configuration for macro expansion
-#[derive(Debug, Clone)]
-pub struct ExpansionConfig {
-    /// Whether expansion is enabled
-    pub enabled: bool,
-
-    /// Explicit path to Cargo.toml (auto-detected if None)
-    pub manifest_path: Option<String>,
-
-    /// Features to enable during expansion
-    pub features: Vec<String>,
-
-    /// Use release profile for expansion
-    pub release: bool,
-}
-
-impl Default for ExpansionConfig {
-    fn default() -> Self {
-        Self {
-            enabled: true,
-            manifest_path: None,
-            features: Vec::new(),
-            release: false,
-        }
-    }
-}
 
 /// Result of attempting macro expansion
 pub enum ExpansionResult {
@@ -62,7 +36,7 @@ pub fn expand_source(config: &ExpansionConfig, input_path: &Path) -> ExpansionRe
 
     // Find Cargo.toml
     let manifest_path = match &config.manifest_path {
-        Some(path) => std::path::PathBuf::from(path),
+        Some(path) => path.clone(),
         None => match cargo::find_cargo_manifest(input_path) {
             Some(path) => path,
             None => return ExpansionResult::Error(ExpansionError::ManifestNotFound),

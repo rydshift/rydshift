@@ -2,61 +2,15 @@ use super::JsCodegen;
 use crate::codegen::Codegen;
 use crate::codegen::shared::ShimType;
 use crate::registry::{PrimitiveType, ResolvedType, SymbolInfo};
-use crate::semantic::{ResolvedBinaryOp, ResolvedExpression, ResolvedExpressionKind};
+use crate::semantic::{ResolvedBinaryOp, ResolvedExpression};
 use convert_case::{Case, Casing};
 use swc_core::common::{DUMMY_SP, SyntaxContext};
 use swc_core::ecma::ast::{
     BinExpr, BinaryOp, CallExpr, Callee, CondExpr, Expr, ExprOrSpread, Ident, IdentName, Lit,
-    MemberExpr, MemberProp, ParenExpr, Str,
+    MemberExpr, MemberProp, Str,
 };
 
 impl<'a> JsCodegen<'a> {
-    /// Get the precedence of a binary operator (higher = binds tighter)
-    fn op_precedence(op: &ResolvedBinaryOp) -> u8 {
-        match op {
-            ResolvedBinaryOp::Or => 1,
-            ResolvedBinaryOp::And => 2,
-            ResolvedBinaryOp::BitOr => 3,
-            ResolvedBinaryOp::BitXor => 4,
-            ResolvedBinaryOp::BitAnd => 5,
-            ResolvedBinaryOp::Eq | ResolvedBinaryOp::Ne => 6,
-            ResolvedBinaryOp::Lt
-            | ResolvedBinaryOp::Le
-            | ResolvedBinaryOp::Gt
-            | ResolvedBinaryOp::Ge => 7,
-            ResolvedBinaryOp::Shl | ResolvedBinaryOp::Shr => 8,
-            ResolvedBinaryOp::Add | ResolvedBinaryOp::Sub => 9,
-            ResolvedBinaryOp::Mul | ResolvedBinaryOp::Div | ResolvedBinaryOp::Rem => 10,
-        }
-    }
-
-    /// Wrap an expression in parentheses if it's a binary operation with lower precedence
-    fn maybe_paren(
-        &self,
-        expr: Expr,
-        child_op: Option<&ResolvedBinaryOp>,
-        parent_op: &ResolvedBinaryOp,
-    ) -> Expr {
-        if let Some(child) = child_op {
-            // If child has lower precedence than parent, wrap in parens
-            if Self::op_precedence(child) < Self::op_precedence(parent_op) {
-                return Expr::Paren(ParenExpr {
-                    span: DUMMY_SP,
-                    expr: Box::new(expr),
-                });
-            }
-        }
-        expr
-    }
-
-    /// Extract the operator from a resolved expression if it's a binary op
-    fn get_binary_op(expr: &ResolvedExpression) -> Option<&ResolvedBinaryOp> {
-        match &expr.kind {
-            ResolvedExpressionKind::BinaryOp { op, .. } => Some(op),
-            _ => None,
-        }
-    }
-
     pub(crate) fn compile_binary_op(
         &self,
         op: &ResolvedBinaryOp,
@@ -218,32 +172,20 @@ impl<'a> JsCodegen<'a> {
             return self.compile_generic_binary_op(op, left, right);
         }
 
-        // Get the child operators for precedence checking
-        let left_child_op = Self::get_binary_op(left);
-        let right_child_op = Self::get_binary_op(right);
-
         let (left_expr, right_expr) = if is_left_bigint && !is_right_bigint {
             (
-                Box::new(self.maybe_paren(self.compile_expr(left), left_child_op, op)),
-                Box::new(self.convert_to_bigint(self.maybe_paren(
-                    self.compile_expr(right),
-                    right_child_op,
-                    op,
-                ))),
+                Box::new(self.compile_expr(left)),
+                Box::new(self.convert_to_bigint(self.compile_expr(right))),
             )
         } else if !is_left_bigint && is_right_bigint {
             (
-                Box::new(self.convert_to_bigint(self.maybe_paren(
-                    self.compile_expr(left),
-                    left_child_op,
-                    op,
-                ))),
-                Box::new(self.maybe_paren(self.compile_expr(right), right_child_op, op)),
+                Box::new(self.convert_to_bigint(self.compile_expr(left))),
+                Box::new(self.compile_expr(right)),
             )
         } else {
             (
-                Box::new(self.maybe_paren(self.compile_expr(left), left_child_op, op)),
-                Box::new(self.maybe_paren(self.compile_expr(right), right_child_op, op)),
+                Box::new(self.compile_expr(left)),
+                Box::new(self.compile_expr(right)),
             )
         };
 
