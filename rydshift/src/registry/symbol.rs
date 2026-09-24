@@ -1,4 +1,5 @@
 // --- Crates ---
+use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -250,7 +251,8 @@ pub enum SymbolInfo {
     },
     Enum {
         name: String,
-        variants: HashMap<String, EnumVariant>,
+        /// In declaration order, which fixes discriminants and derived ordering.
+        variants: IndexMap<String, EnumVariant>,
         generics: Vec<GenericParamDef>,
         inherent_methods: HashMap<String, SymbolId>,
         implemented_traits: HashMap<SymbolId, ImplInfo>,
@@ -1927,7 +1929,7 @@ mod tests {
     fn test_symbol_info_name_enum() {
         let info = SymbolInfo::Enum {
             name: "MyEnum".to_string(),
-            variants: HashMap::new(),
+            variants: IndexMap::new(),
             generics: vec![],
             inherent_methods: HashMap::new(),
             implemented_traits: HashMap::new(),
@@ -1970,7 +1972,7 @@ mod tests {
     fn test_symbol_info_is_type_enum() {
         let info = SymbolInfo::Enum {
             name: "Test".to_string(),
-            variants: HashMap::new(),
+            variants: IndexMap::new(),
             generics: vec![],
             inherent_methods: HashMap::new(),
             implemented_traits: HashMap::new(),
@@ -2095,7 +2097,7 @@ mod tests {
 
         let info = SymbolInfo::Enum {
             name: "Test".to_string(),
-            variants: HashMap::new(),
+            variants: IndexMap::new(),
             generics: vec![],
             inherent_methods: methods,
             implemented_traits: HashMap::new(),

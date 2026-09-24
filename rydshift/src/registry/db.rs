@@ -13,7 +13,7 @@
 //! - `reexport:{id}` - Re-exports linking to another crate's table
 //! - `meta` - Table metadata (hash, timestamp)
 
-use super::RegistryError;
+use super::{RegistryError, simple_path_name};
 use crate::registry::{ImplInfo, SymbolInfo};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -709,10 +709,12 @@ impl RydshiftDb {
         // Real rustdoc uses simple trait names (e.g. "Display", "ToString")
         // in both impl traits and blanket bounds, so we match by simple name.
         let blankets = self.get_blanket_impls(table)?;
-        let impl_trait_simples: Vec<&str> =
-            impls.iter().map(|(tp, _)| trait_simple_name(tp)).collect();
+        let impl_trait_simples: Vec<&str> = impls
+            .iter()
+            .map(|(trait_path, _)| simple_path_name(trait_path))
+            .collect();
         for (impl_trait, bound_trait) in &blankets {
-            let bound_simple = trait_simple_name(bound_trait);
+            let bound_simple = simple_path_name(bound_trait);
             let has_bound = impl_trait_simples.contains(&bound_simple)
                 || self.implements_trait(table, type_path, bound_trait)?;
             if has_bound
@@ -764,15 +766,6 @@ impl RydshiftDb {
         }
         Ok(None)
     }
-}
-
-/// Return the trailing path segment of a `::`-separated trait path.
-///
-/// Rustdoc emits trait paths as the source-level name (e.g. `Display` rather
-/// than `core::fmt::Display`), so simple-name comparison is the lingua franca
-/// for matching impls and blanket bounds across both core and std tables.
-fn trait_simple_name(path: &str) -> &str {
-    path.rsplit("::").next().unwrap_or(path)
 }
 
 /// Derive a stable record ID from a symbol path.

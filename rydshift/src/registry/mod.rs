@@ -14,6 +14,14 @@ mod symbol;
 pub use db::RydshiftDb;
 pub use symbol::*;
 
+/// Return the trailing segment of a `::`-separated path.
+///
+/// Rustdoc writes paths as they appear in source (`result::Result`, `Display`), while
+/// the rest of the compiler identifies types and traits by their simple name.
+pub(crate) fn simple_path_name(path: &str) -> &str {
+    path.rsplit("::").next().unwrap_or(path)
+}
+
 /// Registry errors
 #[derive(Debug)]
 pub enum RegistryError {

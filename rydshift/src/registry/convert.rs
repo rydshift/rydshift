@@ -3,12 +3,13 @@
 //! This module handles converting rustdoc JSON directly to SymbolInfo for
 //! storage in the SurrealDB-backed symbol database.
 
-use super::RegistryError;
 use super::parser::*;
 use super::{
     EnumVariant, FunctionType, GenericParam, GenericParamDef, GenericType, ImplInfo, ModuleId,
     NamedType, PrimitiveType, ReferenceType, ResolvedType, StructKind, SymbolId, SymbolInfo,
 };
+use super::{RegistryError, simple_path_name};
+use indexmap::IndexMap;
 use std::collections::HashMap;
 
 /// A symbol entry: (full_path, simple_name, SymbolInfo)
@@ -150,7 +151,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
 
         RawType::ResolvedPath { path, args, .. } => {
             let named = NamedType {
-                name: path.clone(),
+                name: simple_path_name(path).to_string(),
                 id: SymbolId::stdlib_placeholder(),
                 module: module_id,
             };
@@ -481,7 +482,7 @@ fn convert_enum_to_symbol_info(
     json: &RustdocJson,
     module_id: ModuleId,
 ) -> SymbolInfo {
-    let variants: HashMap<String, EnumVariant> = e
+    let variants: IndexMap<String, EnumVariant> = e
         .variants
         .iter()
         .filter_map(|variant_id| {
@@ -850,6 +851,18 @@ fn collect_trait_bounds(bounds: &[RawGenericBound], out: &mut Vec<String>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_resolved_path_uses_simple_name() {
+        let raw: RawType = serde_json::from_str(
+            r#"{"resolved_path": {"path": "result::Result", "id": 1, "args": null}}"#,
+        )
+        .expect("resolved path parses");
+        match convert_raw_type_to_resolved(&raw, ModuleId::default()) {
+            ResolvedType::Named(named) => assert_eq!(named.name, "Result"),
+            other => panic!("expected a named type, got {other:?}"),
+        }
+    }
 
     /// Real rustdoc JSON (v57+) emits blanket bounds in `where_predicates`,
     /// not on the type param itself. Verifies that we read both locations

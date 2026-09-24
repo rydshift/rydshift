@@ -16,7 +16,7 @@ use std::time::UNIX_EPOCH;
 pub struct StdlibRegistry;
 
 /// Cache version string for stdlib - increment when format changes
-const STDLIB_CACHE_VERSION: &str = "stdlib-v3";
+const STDLIB_CACHE_VERSION: &str = "stdlib-v5";
 
 /// Directory holding `core.json` and `std.json`: the `rust-docs-json` component of the
 /// toolchain rydshift was built with, unless `RYDSHIFT_RUSTDOC_JSON_DIR` overrides it.
