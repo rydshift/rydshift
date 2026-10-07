@@ -582,7 +582,7 @@ fn convert_trait_to_symbol_info(
         .collect();
 
     // Extract method signatures
-    let method_signatures: HashMap<String, FunctionType> = t
+    let method_signatures: IndexMap<String, FunctionType> = t
         .items
         .iter()
         .filter_map(|item_id| {
@@ -838,7 +838,7 @@ fn collect_trait_bounds(bounds: &[RawGenericBound], out: &mut Vec<String>) {
             trait_, modifier, ..
         } = bound
         {
-            // Skip `?Sized` and other "maybe" bounds — they aren't real
+            // Skip `?Sized` and other "maybe" bounds: they aren't real
             // trait obligations and would never expose methods.
             if modifier == "maybe" {
                 continue;
@@ -881,7 +881,7 @@ mod tests {
             "expected blanket impls from std.json, got 0"
         );
 
-        // ToString must have a Display bound — this is the canonical case.
+        // ToString must have a Display bound; this is the canonical case.
         let to_string_display = blanket_impls
             .iter()
             .any(|(impl_trait, bound_trait)| impl_trait == "ToString" && bound_trait == "Display");

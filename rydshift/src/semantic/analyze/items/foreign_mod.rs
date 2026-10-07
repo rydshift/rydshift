@@ -2,7 +2,7 @@
 
 use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer, SymbolId, SymbolInfo};
 use crate::semantic::{ResolvedItem, diagnostic::Diagnostic};
-use std::collections::HashMap;
+use indexmap::IndexMap;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -22,7 +22,7 @@ impl<'a> SemanticAnalyzer<'a> {
         let abi = item.abi.name.as_ref().map(|lit_str| lit_str.value());
 
         // Analyze each foreign item and collect functions
-        let mut functions: HashMap<String, SymbolId> = HashMap::new();
+        let mut functions: IndexMap<String, SymbolId> = IndexMap::new();
 
         for foreign_item in &item.items {
             match foreign_item {

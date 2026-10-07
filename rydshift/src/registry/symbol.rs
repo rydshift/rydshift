@@ -266,7 +266,7 @@ pub enum SymbolInfo {
         /// Associated types declared in the trait (e.g., `type Item;`)
         associated_types: Vec<String>,
         /// Method signatures (name -> signature)
-        method_signatures: HashMap<String, FunctionType>,
+        method_signatures: IndexMap<String, FunctionType>,
     },
     TypeAlias {
         name: String,
@@ -289,14 +289,14 @@ pub enum SymbolInfo {
         /// Path to the WASM glue module (e.g., "./pkg/module.js")
         import_path: String,
         /// Functions exported by this module
-        functions: HashMap<String, SymbolId>,
+        functions: IndexMap<String, SymbolId>,
     },
     /// Represents a generic `extern` block for FFI.
     ForeignModule {
         /// ABI string (e.g., "C", "system", "Rust")
         abi: Option<String>,
         /// Functions declared in the extern block
-        functions: HashMap<String, SymbolId>,
+        functions: IndexMap<String, SymbolId>,
     },
     /// Represents an inline module declaration (`mod name { ... }`).
     Module {
@@ -410,7 +410,7 @@ impl SurrealValue for SymbolInfo {
     }
 
     fn into_value(self) -> Value {
-        // Store as a JSON string — SymbolInfo is a complex 15-variant enum with
+        // Store as a JSON string: SymbolInfo is a complex 15-variant enum with
         // #[serde(skip)] fields and HashMap<SymbolId, _> keys that SurrealValue can't derive.
         let json_str = serde_json::to_string(&self)
             .expect("SymbolInfo map keys are strings or integer ids, so JSON encoding cannot fail");
@@ -1941,7 +1941,7 @@ mod tests {
     fn test_symbol_info_name_wasm_module_none() {
         let info = SymbolInfo::WasmBindgenModule {
             import_path: "./pkg/mod.js".to_string(),
-            functions: HashMap::new(),
+            functions: IndexMap::new(),
         };
         assert_eq!(info.name(), None);
     }
@@ -1950,7 +1950,7 @@ mod tests {
     fn test_symbol_info_name_foreign_module_none() {
         let info = SymbolInfo::ForeignModule {
             abi: Some("C".to_string()),
-            functions: HashMap::new(),
+            functions: IndexMap::new(),
         };
         assert_eq!(info.name(), None);
     }
@@ -1987,7 +1987,7 @@ mod tests {
             generics: vec![],
             supertraits: vec![],
             associated_types: vec![],
-            method_signatures: HashMap::new(),
+            method_signatures: IndexMap::new(),
         };
         assert!(info.is_type());
     }

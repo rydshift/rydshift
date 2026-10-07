@@ -1,6 +1,6 @@
 use crate::registry::{FunctionType, ResolvedType, SemanticAnalyzer, SymbolInfo};
 use crate::semantic::ResolvedItem;
-use std::collections::HashMap;
+use indexmap::IndexMap;
 use syn;
 
 impl<'a> SemanticAnalyzer<'a> {
@@ -22,7 +22,7 @@ impl<'a> SemanticAnalyzer<'a> {
         }
 
         // Parse method signatures
-        let mut method_signatures = HashMap::new();
+        let mut method_signatures = IndexMap::new();
         for trait_item in &item.items {
             if let syn::TraitItem::Fn(fn_item) = trait_item {
                 let method_name = fn_item.sig.ident.to_string();
