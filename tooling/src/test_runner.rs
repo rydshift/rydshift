@@ -276,7 +276,10 @@ impl TestRunnerConfig {
                 base_dir.join("rydshift").join("outputs").join("javascript")
             }
         };
-        let ts_runner_dir = base_dir.join("test-harness").join("ts-runner");
+        let ts_runner_dir = base_dir
+            .join("tooling")
+            .join("test-harness")
+            .join("ts-runner");
 
         // Try multiple possible locations for the rydshift binary
         let rydshift_binary = Self::find_rydshift_binary(&base_dir)?;
@@ -518,8 +521,10 @@ impl TestRunner {
             return Err(format!("{} files failed to compile", failed_count).into());
         }
 
-        // Run behavioral tests if enabled
-        if self.config.run_behavioral_tests {
+        // The behavioral suite imports the JavaScript outputs, so it only exercises a JS run.
+        if self.config.run_behavioral_tests
+            && matches!(self.config.output_format, OutputFormat::JavaScript)
+        {
             println!("\n");
             println!("{}", "=".repeat(50));
             println!("Running Behavioral Tests");
@@ -532,8 +537,8 @@ impl TestRunner {
                         return Err(format!("{} behavioral tests failed", suite.failed).into());
                     }
                 }
-                Err(e) => {
-                    println!("⚠️  Behavioral tests skipped: {}", e);
+                Err(error) => {
+                    return Err(format!("behavioral tests could not run: {error}").into());
                 }
             }
         }
@@ -688,7 +693,7 @@ impl TestRunner {
             .arg("--skipLibCheck")
             .arg("--strict")
             .arg("--target")
-            .arg("ES2020")
+            .arg("ES2022")
             .arg("--moduleResolution")
             .arg("node")
             .arg(ts_file)
@@ -794,9 +799,9 @@ impl TestRunner {
             .into());
         }
 
-        // Run the TypeScript test runner via npx tsx
-        let output = Command::new("npx")
-            .arg("tsx")
+        let output = Command::new("deno")
+            .arg("run")
+            .arg("-A")
             .arg("run-all.ts")
             .current_dir(&self.config.ts_runner_dir)
             .stdout(Stdio::piped())

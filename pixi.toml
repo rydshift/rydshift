@@ -13,7 +13,7 @@ version = "0.1.0"
 build = "cargo build"
 test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build"] }
-"test:ts" = { cmd = "./target/debug/test-runner --check-ts", depends-on = ["build"] }
+"test:js" = { cmd = "./target/debug/test-runner --js", depends-on = ["build"] }
 
 [dependencies]
 # Toolchain pinned in rust-toolchain.toml. Also called at runtime by
