@@ -1,11 +1,12 @@
 [toolchain]
-# Nightly is required by `-Zcodegen-backend` (see .cargo/config.toml).
-channel = "nightly-2026-06-03"
+# Nightly is required by `-Zcodegen-backend` (see .cargo/config.toml). The
+# rustdoc JSON format tracks the nightly, so bumping this can require parser
+# changes in rydshift/src/registry/parser.rs.
+channel = "nightly-2026-09-22"
 # Without the cranelift component, `codegen-backend = "cranelift"` fails at
 # backend load, not at config parse.
-# rust-docs-json supplies core.json/std.json for the stdlib registry
-# (rydshift/src/registry/stdlib.rs); without it the transpiler runs without
-# stdlib type info.
+# rust-docs-json supplies core.json/std.json for the stdlib registry; build.rs
+# bakes its directory into the binary.
 components = [
 	"rust-src",
 	"rustfmt",

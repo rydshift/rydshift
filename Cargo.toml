@@ -7,16 +7,13 @@ resolver = "3"
 [profile.dev]
 codegen-backend = "cranelift"
 
-# AWS LC crypto + rustls stack: Cranelift mis-emits the extern-C call sites
+# AWS LC crypto stack: Cranelift mis-emits the extern-C call sites
 # referencing the build.rs-built `libaws_lc_0_*_crypto.a` static archive, so
 # the final link can't resolve `aws_lc_0_*_*` symbols.
 [profile.dev.package.aws-lc-sys]
 codegen-backend = "llvm"
 
 [profile.dev.package.aws-lc-rs]
-codegen-backend = "llvm"
-
-[profile.dev.package.rustls]
 codegen-backend = "llvm"
 
 [profile.dev.package.ring]
@@ -31,3 +28,8 @@ codegen-backend = "llvm"
 # The binary that links the above.
 [profile.dev.package.rydshift]
 codegen-backend = "llvm"
+
+# Embedded SurrealDB is unusably slow unoptimized: building the stdlib tables
+# took minutes in a dev build.
+[profile.dev.package."*"]
+opt-level = 3

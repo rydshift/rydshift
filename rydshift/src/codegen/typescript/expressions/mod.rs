@@ -269,7 +269,7 @@ impl<'a> TsCodegen<'a> {
     }
 
     /// Compile an await expression: `await <inner>`
-    fn compile_await_expr(&self, inner: &ResolvedExpression) -> Expr {
+    pub(crate) fn compile_await_expr(&self, inner: &ResolvedExpression) -> Expr {
         Expr::Await(AwaitExpr {
             span: DUMMY_SP,
             arg: Box::new(self.compile_expr(inner)),

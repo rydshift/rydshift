@@ -12,18 +12,11 @@ use walkdir::WalkDir;
 /// Find Cargo.toml by walking up from the given file path
 fn find_cargo_manifest(file_path: &Path) -> Option<PathBuf> {
     let file_path = file_path.canonicalize().ok()?;
-    let mut current = file_path.parent()?;
-
-    loop {
-        let manifest = current.join("Cargo.toml");
-        if manifest.exists() {
-            return Some(manifest);
-        }
-        match current.parent() {
-            Some(parent) => current = parent,
-            None => return None,
-        }
-    }
+    file_path
+        .ancestors()
+        .skip(1)
+        .map(|dir| dir.join("Cargo.toml"))
+        .find(|manifest| manifest.exists())
 }
 
 /// Get the library root path from Cargo.toml
@@ -733,15 +726,21 @@ impl TestRunner {
     }
 
     fn format_with_biome(&self, ts_file: &Path) {
-        // Run biome format to fix formatting issues
-        let _ = Command::new("biome")
+        // Not fatal: the lint step that follows still reports the output's problems.
+        match Command::new("biome")
             .arg("format")
             .arg("--write")
             .arg(ts_file)
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .output();
-        // Ignore errors - biome might not be available
+            .output()
+        {
+            Ok(output) if output.status.success() => {}
+            Ok(output) => eprintln!(
+                "biome format failed for {}: {}",
+                ts_file.display(),
+                String::from_utf8_lossy(&output.stderr).trim()
+            ),
+            Err(error) => eprintln!("biome format could not run: {error}"),
+        }
     }
 
     fn check_biome_lint(&self, ts_file: &Path) -> Result<Vec<String>, Box<dyn std::error::Error>> {

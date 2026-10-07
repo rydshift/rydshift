@@ -4,10 +4,9 @@
 //! for tracking function/loop state during analysis.
 
 use std::collections::HashMap;
-use std::sync::Arc;
 
 use super::ResolvedItem;
-use crate::registry::{ImplInfo, ModuleId, ResolvedType, SymbolId, SymbolInfo, SymbolTable};
+use crate::registry::{ModuleId, ResolvedType, SymbolId, SymbolTable};
 
 // ============================================================================
 // Scope System (Arena-based)
@@ -308,12 +307,10 @@ pub struct ProjectContext {
     /// Module discovery order (for deterministic iteration).
     pub module_order: Vec<String>,
     /// SurrealDB-backed symbol storage for external crates.
-    pub db: Option<Arc<crate::registry::RydshiftDb>>,
-    /// External trait implementations from database, keyed by (type_path, trait_path).
-    pub external_impls: HashMap<(String, String), ImplInfo>,
+    pub db: Option<crate::registry::RydshiftDb>,
 }
 
-// Manual Debug implementation since Arc<RydshiftDb> may not impl Debug
+// Manual Debug implementation since RydshiftDb does not impl Debug
 impl std::fmt::Debug for ProjectContext {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("ProjectContext")
@@ -321,7 +318,6 @@ impl std::fmt::Debug for ProjectContext {
             .field("global_symbols", &self.global_symbols)
             .field("module_order", &self.module_order)
             .field("db", &self.db.as_ref().map(|_| "RydshiftDb"))
-            .field("external_impls", &self.external_impls.len())
             .finish()
     }
 }
@@ -408,102 +404,6 @@ impl ProjectContext {
         }
 
         None
-    }
-
-    /// Load a crate from the database into the module hierarchy.
-    ///
-    /// This retrieves all symbols and impls for a crate (e.g., "std", "core")
-    /// from the database and adds them to the project's module hierarchy.
-    pub fn load_crate(&mut self, crate_name: &str) -> Result<(), crate::registry::RegistryError> {
-        // Clone the db Arc to avoid borrowing self
-        let db = self.db.clone().ok_or_else(|| {
-            crate::registry::RegistryError::Parse("Database not initialized".to_string())
-        })?;
-
-        // Get all symbols from the crate
-        let symbols = db.get_all_symbols(crate_name)?;
-
-        // Get all impls before we start mutating self
-        let impls = db.get_all_impls(crate_name)?;
-
-        // Now we can mutate self
-        for (path, symbol) in symbols {
-            self.insert_symbol_at_path(&path, symbol);
-        }
-
-        // Load trait implementations
-        self.load_impls_from_db(impls);
-
-        Ok(())
-    }
-
-    /// Insert a symbol at the given path, creating modules as needed.
-    fn insert_symbol_at_path(&mut self, path: &str, symbol: SymbolInfo) {
-        let parts: Vec<&str> = path.split("::").collect();
-        if parts.is_empty() {
-            return;
-        }
-
-        // Get the module path (all but last segment) and the symbol name
-        let (module_parts, symbol_name): (Vec<&str>, &str) = if parts.len() == 1 {
-            // Top-level symbol in crate root
-            (vec![parts[0]], parts[0])
-        } else {
-            (parts[..parts.len() - 1].to_vec(), parts[parts.len() - 1])
-        };
-
-        let module_path_str = module_parts.join("::");
-
-        // Pre-compute values needed for module creation to avoid borrow issues
-        let next_id = ModuleId(self.modules.len());
-        let module_path_vec: Vec<String> = module_parts.iter().map(|s| s.to_string()).collect();
-
-        // Check if we need to add to module_order (before mutating modules)
-        let is_new = !self.modules.contains_key(&module_path_str);
-        if is_new {
-            self.module_order.push(module_path_str.clone());
-        }
-
-        // Get or create the module
-        let module = self
-            .modules
-            .entry(module_path_str)
-            .or_insert_with(|| ModuleContext::with_path(next_id, module_path_vec));
-
-        // Add the symbol to the module's symbol table
-        let symbol_id = module.symbol_table.add(symbol);
-
-        // Define it in the module's root scope
-        module
-            .scope_tree
-            .define(ScopeId::ROOT, symbol_name.to_string(), symbol_id);
-    }
-
-    /// Load trait implementations from database records.
-    fn load_impls_from_db(&mut self, impls: HashMap<(String, String), ImplInfo>) {
-        self.external_impls.extend(impls);
-    }
-
-    /// Check if an external type implements a trait.
-    pub fn external_type_implements_trait(&self, type_path: &str, trait_path: &str) -> bool {
-        self.external_impls
-            .contains_key(&(type_path.to_string(), trait_path.to_string()))
-    }
-
-    /// Get external trait implementation info.
-    pub fn get_external_impl(&self, type_path: &str, trait_path: &str) -> Option<&ImplInfo> {
-        self.external_impls
-            .get(&(type_path.to_string(), trait_path.to_string()))
-    }
-
-    /// Get all external implementations for a type.
-    #[allow(dead_code)] // Public API for external use
-    pub fn get_external_impls_for_type(&self, type_path: &str) -> Vec<(&String, &ImplInfo)> {
-        self.external_impls
-            .iter()
-            .filter(|((tp, _), _)| tp == type_path)
-            .map(|((_, trait_path), impl_info)| (trait_path, impl_info))
-            .collect()
     }
 }
 
@@ -1186,82 +1086,6 @@ mod tests {
         // Path is exactly the module - returns None (modules aren't symbols)
         let result = ctx.resolve_path(&["crate".to_string()]);
         assert!(result.is_none());
-    }
-
-    #[test]
-    fn test_project_context_external_impls() {
-        let mut ctx = ProjectContext::new();
-        let impl_info = ImplInfo {
-            trait_name: "std::fmt::Display".to_string(),
-            generic_bindings: HashMap::new(),
-            associated_types: HashMap::new(),
-        };
-        ctx.external_impls.insert(
-            (
-                "std::string::String".to_string(),
-                "std::fmt::Display".to_string(),
-            ),
-            impl_info,
-        );
-
-        assert!(ctx.external_type_implements_trait("std::string::String", "std::fmt::Display"));
-        assert!(!ctx.external_type_implements_trait("std::string::String", "std::io::Read"));
-    }
-
-    #[test]
-    fn test_project_context_get_external_impl() {
-        let mut ctx = ProjectContext::new();
-        let mut associated_types = HashMap::new();
-        associated_types.insert("Output".to_string(), ResolvedType::Unit);
-        let impl_info = ImplInfo {
-            trait_name: "MyTrait".to_string(),
-            generic_bindings: HashMap::new(),
-            associated_types,
-        };
-        ctx.external_impls
-            .insert(("MyType".to_string(), "MyTrait".to_string()), impl_info);
-
-        let found = ctx.get_external_impl("MyType", "MyTrait");
-        assert!(found.is_some());
-        assert!(found.unwrap().associated_types.contains_key("Output"));
-
-        let not_found = ctx.get_external_impl("OtherType", "MyTrait");
-        assert!(not_found.is_none());
-    }
-
-    #[test]
-    fn test_project_context_get_external_impls_for_type() {
-        let mut ctx = ProjectContext::new();
-        ctx.external_impls.insert(
-            ("Vec".to_string(), "Clone".to_string()),
-            ImplInfo {
-                trait_name: "Clone".to_string(),
-                generic_bindings: HashMap::new(),
-                associated_types: HashMap::new(),
-            },
-        );
-        ctx.external_impls.insert(
-            ("Vec".to_string(), "Debug".to_string()),
-            ImplInfo {
-                trait_name: "Debug".to_string(),
-                generic_bindings: HashMap::new(),
-                associated_types: HashMap::new(),
-            },
-        );
-        ctx.external_impls.insert(
-            ("String".to_string(), "Clone".to_string()),
-            ImplInfo {
-                trait_name: "Clone".to_string(),
-                generic_bindings: HashMap::new(),
-                associated_types: HashMap::new(),
-            },
-        );
-
-        let vec_impls = ctx.get_external_impls_for_type("Vec");
-        assert_eq!(vec_impls.len(), 2);
-
-        let string_impls = ctx.get_external_impls_for_type("String");
-        assert_eq!(string_impls.len(), 1);
     }
 
     #[test]

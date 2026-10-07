@@ -3,14 +3,13 @@
 //! This module handles converting rustdoc JSON directly to SymbolInfo for
 //! storage in the SurrealDB-backed symbol database.
 
-use super::RegistryError;
 use super::parser::*;
-#[allow(unused_imports)]
-use super::parser::{RawStructKind, RawVariantKind};
 use super::{
     EnumVariant, FunctionType, GenericParam, GenericParamDef, GenericType, ImplInfo, ModuleId,
     NamedType, PrimitiveType, ReferenceType, ResolvedType, StructKind, SymbolId, SymbolInfo,
 };
+use super::{RegistryError, simple_path_name};
+use indexmap::IndexMap;
 use std::collections::HashMap;
 
 /// A symbol entry: (full_path, simple_name, SymbolInfo)
@@ -23,15 +22,18 @@ pub type ImplEntry = (String, String, ImplInfo);
 /// e.g. impl<T: Display> ToString for T → ("ToString", "Display")
 pub type BlanketImplEntry = (String, String);
 
+/// Symbols and implementations converted from one crate's rustdoc JSON.
+pub struct ConvertedCrate {
+    /// (full_path, simple_name, SymbolInfo) for all symbols
+    pub symbols: Vec<SymbolEntry>,
+    /// (type_path, trait_path, ImplInfo) for all trait implementations
+    pub impls: Vec<ImplEntry>,
+    /// (impl_trait, bound_trait) for all blanket implementations
+    pub blanket_impls: Vec<BlanketImplEntry>,
+}
+
 /// Convert rustdoc JSON directly to SymbolInfo, ImplInfo, and BlanketImpl collections.
-///
-/// Returns:
-/// - Vec of (full_path, simple_name, SymbolInfo) for all symbols
-/// - Vec of (type_path, trait_path, ImplInfo) for all trait implementations
-/// - Vec of (impl_trait, bound_trait) for all blanket implementations
-pub fn from_rustdoc_to_symbols(
-    json: &RustdocJson,
-) -> Result<(Vec<SymbolEntry>, Vec<ImplEntry>, Vec<BlanketImplEntry>), RegistryError> {
+pub fn from_rustdoc_to_symbols(json: &RustdocJson) -> Result<ConvertedCrate, RegistryError> {
     let module_id = ModuleId::default(); // Standard library module ID
     let mut symbols = Vec::new();
     let mut impls = Vec::new();
@@ -73,17 +75,21 @@ pub fn from_rustdoc_to_symbols(
             }
 
             // Extract blanket impls: impl<T: Bound> Trait for T
-            if impl_raw.blanket_impl.is_some() {
-                if let Some(trait_ref) = &impl_raw.trait_ {
-                    for bound in extract_blanket_bounds(&impl_raw.generics) {
-                        blanket_impls.push((trait_ref.path.clone(), bound));
-                    }
+            if impl_raw.blanket_impl.is_some()
+                && let Some(trait_ref) = &impl_raw.trait_
+            {
+                for bound in extract_blanket_bounds(&impl_raw.generics) {
+                    blanket_impls.push((trait_ref.path.clone(), bound));
                 }
             }
         }
     }
 
-    Ok((symbols, impls, blanket_impls))
+    Ok(ConvertedCrate {
+        symbols,
+        impls,
+        blanket_impls,
+    })
 }
 
 /// Extract method symbols from an impl block.
@@ -111,7 +117,7 @@ fn extract_methods_from_impl(
                 generics: convert_raw_generics_to_semantic_param_defs(&f.generics, module_id),
                 owner_type: Some(type_path.to_string()),
                 param_patterns: vec![],
-                is_async: f.header.as_ref().map_or(false, |h| h.is_async),
+                is_async: f.header.as_ref().is_some_and(|header| header.is_async),
             };
 
             methods.push((full_path, method_name.clone(), symbol));
@@ -145,7 +151,7 @@ pub fn convert_raw_type_to_resolved(raw: &RawType, module_id: ModuleId) -> Resol
 
         RawType::ResolvedPath { path, args, .. } => {
             let named = NamedType {
-                name: path.clone(),
+                name: simple_path_name(path).to_string(),
                 id: SymbolId::stdlib_placeholder(),
                 module: module_id,
             };
@@ -476,7 +482,7 @@ fn convert_enum_to_symbol_info(
     json: &RustdocJson,
     module_id: ModuleId,
 ) -> SymbolInfo {
-    let variants: HashMap<String, EnumVariant> = e
+    let variants: IndexMap<String, EnumVariant> = e
         .variants
         .iter()
         .filter_map(|variant_id| {
@@ -613,7 +619,7 @@ fn convert_function_to_symbol_info(
         generics: convert_raw_generics_to_semantic_param_defs(&f.generics, module_id),
         owner_type: None, // Will be set when processing impl blocks
         param_patterns: vec![],
-        is_async: f.header.as_ref().map_or(false, |h| h.is_async),
+        is_async: f.header.as_ref().is_some_and(|header| header.is_async),
     }
 }
 
@@ -828,7 +834,10 @@ fn extract_blanket_bounds(generics: &RawGenerics) -> Vec<String> {
 
 fn collect_trait_bounds(bounds: &[RawGenericBound], out: &mut Vec<String>) {
     for bound in bounds {
-        if let RawGenericBound::TraitBound { trait_, modifier, .. } = bound {
+        if let RawGenericBound::TraitBound {
+            trait_, modifier, ..
+        } = bound
+        {
             // Skip `?Sized` and other "maybe" bounds — they aren't real
             // trait obligations and would never expose methods.
             if modifier == "maybe" {
@@ -843,33 +852,29 @@ fn collect_trait_bounds(bounds: &[RawGenericBound], out: &mut Vec<String>) {
 mod tests {
     use super::*;
 
+    #[test]
+    fn test_resolved_path_uses_simple_name() {
+        let raw: RawType = serde_json::from_str(
+            r#"{"resolved_path": {"path": "result::Result", "id": 1, "args": null}}"#,
+        )
+        .expect("resolved path parses");
+        match convert_raw_type_to_resolved(&raw, ModuleId::default()) {
+            ResolvedType::Named(named) => assert_eq!(named.name, "Result"),
+            other => panic!("expected a named type, got {other:?}"),
+        }
+    }
+
     /// Real rustdoc JSON (v57+) emits blanket bounds in `where_predicates`,
     /// not on the type param itself. Verifies that we read both locations
     /// so the synthesized `impl<T: Display> ToString for T` shows up.
     #[test]
-    #[ignore = "requires rust-docs-json nightly component"]
     fn test_blanket_bounds_extracted_from_real_std() {
-        use std::process::Command;
-
-        let output = Command::new("rustup")
-            .args(["run", &crate::registry::stdlib::active_toolchain(), "rustc", "--print", "sysroot"])
-            .output()
-            .expect("rustup not available");
-        if !output.status.success() {
-            eprintln!("nightly toolchain not available, skipping");
-            return;
-        }
-        let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
-        let json_path =
-            std::path::Path::new(&sysroot).join("share/doc/rust/json/std.json");
-        if !json_path.exists() {
-            eprintln!("std.json not found, skipping");
-            return;
-        }
-
-        let json = RustdocJson::from_file(&json_path).expect("parse std.json");
-        let (_symbols, _impls, blanket_impls) =
-            from_rustdoc_to_symbols(&json).expect("convert std.json");
+        let json_path = crate::registry::stdlib::rustdoc_json_dir().join("std.json");
+        let json = RustdocJson::from_file(&json_path)
+            .unwrap_or_else(|error| panic!("Failed to parse {}: {error}", json_path.display()));
+        let blanket_impls = from_rustdoc_to_symbols(&json)
+            .expect("convert std.json")
+            .blanket_impls;
 
         assert!(
             !blanket_impls.is_empty(),
@@ -879,13 +884,13 @@ mod tests {
         // ToString must have a Display bound — this is the canonical case.
         let to_string_display = blanket_impls
             .iter()
-            .any(|(impl_t, bound_t)| impl_t == "ToString" && bound_t == "Display");
+            .any(|(impl_trait, bound_trait)| impl_trait == "ToString" && bound_trait == "Display");
         assert!(
             to_string_display,
             "expected (ToString, Display) blanket impl, got: {:?}",
             blanket_impls
                 .iter()
-                .filter(|(t, _)| t == "ToString")
+                .filter(|(impl_trait, _)| impl_trait == "ToString")
                 .collect::<Vec<_>>()
         );
     }

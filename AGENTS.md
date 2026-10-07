@@ -35,7 +35,7 @@ Default to using Deno instead of Node.js.
     - `test-harness/`: Infrastructure for verifying parity between Rust and generated JS/TS.
     - `test-harness/ts-runner/`: TypeScript scripts (run with `deno run -A`) that execute the generated code and compare results against Rust.
     - `scripts/`: Unified test scripts (e.g., `test-all.ts`).
-- **`sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
+- **`playground/sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
 - **`mirror/`**: Contains shared types or code mirrored between Rust and TypeScript environments.
 
 ## Usage
@@ -45,6 +45,8 @@ To build the core compiler:
 ```bash
 cargo build --package rydshift
 ```
+
+`rust-toolchain.toml` pins the nightly and its `rust-docs-json` component, which rustup installs on the first build. Stdlib type resolution reads `core.json` and `std.json` from that component; `build.rs` bakes the directory into the binary and `RYDSHIFT_RUSTDOC_JSON_DIR` overrides it at runtime. The rustdoc JSON format tracks the nightly, so bumping the pin can require parser changes in `rydshift/src/registry/parser.rs`.
 
 ### Compiling Files
 To transpile a Rust file to TypeScript or JavaScript:

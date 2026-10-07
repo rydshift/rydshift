@@ -1,3 +1,4 @@
+pub mod emit;
 mod javascript;
 pub mod shared;
 pub mod traits;

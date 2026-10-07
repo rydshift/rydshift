@@ -11,7 +11,7 @@ impl<'a> JsCodegen<'a> {
     ) -> Option<Vec<ModuleItem>> {
         let symbol = self.module.symbol_table.get(id)?;
 
-        if let SymbolInfo::Module { name: _, .. } = symbol {
+        if let SymbolInfo::Module { .. } = symbol {
             // For JavaScript output, flatten module items to top level
             // (JavaScript doesn't have native module nesting like TypeScript namespaces)
             let mut body_items: Vec<ModuleItem> = Vec::new();

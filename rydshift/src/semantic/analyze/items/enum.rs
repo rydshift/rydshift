@@ -1,5 +1,6 @@
 use crate::registry::{EnumVariant, SemanticAnalyzer, SymbolInfo};
 use crate::semantic::ResolvedItem;
+use indexmap::IndexMap;
 use std::collections::HashMap;
 use syn;
 
@@ -10,7 +11,7 @@ impl<'a> SemanticAnalyzer<'a> {
         // Pre-declare with empty generics - bounds will be populated in analyze_item_enum
         let info = SymbolInfo::Enum {
             name: name.clone(),
-            variants: HashMap::new(),
+            variants: IndexMap::new(),
             generics: Vec::new(),
             inherent_methods: HashMap::new(),
             implemented_traits: HashMap::new(),
@@ -28,7 +29,7 @@ impl<'a> SemanticAnalyzer<'a> {
         } else {
             let info = SymbolInfo::Enum {
                 name: name.clone(),
-                variants: HashMap::new(),
+                variants: IndexMap::new(),
                 generics: Vec::new(),
                 inherent_methods: HashMap::new(),
                 implemented_traits: HashMap::new(),
@@ -44,7 +45,7 @@ impl<'a> SemanticAnalyzer<'a> {
         // Collect generic parameters with bounds
         let generics = self.collect_generic_params(&item.generics);
 
-        let mut resolved_variants = HashMap::new();
+        let mut resolved_variants = IndexMap::new();
         for variant in &item.variants {
             let v_name = variant.ident.to_string();
             let v_data = match &variant.fields {

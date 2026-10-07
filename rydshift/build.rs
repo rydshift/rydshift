@@ -1,30 +1,23 @@
-use std::{env, fs, path::Path};
-use walkdir::WalkDir;
+use std::{env, path::PathBuf, process::Command};
 
+/// Bakes the building toolchain's rustdoc JSON directory into the binary, so the
+/// stdlib registry reads the `rust-docs-json` component pinned in `rust-toolchain.toml`.
 fn main() {
-    let out_dir = env::var("OUT_DIR").unwrap();
-    let mut out = String::new();
+    let rustc = env::var("RUSTC").expect("cargo sets RUSTC for build scripts");
+    let output = Command::new(&rustc)
+        .args(["--print", "sysroot"])
+        .output()
+        .unwrap_or_else(|error| panic!("failed to run `{rustc} --print sysroot`: {error}"));
+    assert!(
+        output.status.success(),
+        "`{rustc} --print sysroot` failed: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
 
-    // find every *.rs outside adapters/src
-    // Original code used "../src" which might be incorrect structure wise or intended for a specific setup
-    // restoring exact content provided in context
-    for entry in WalkDir::new("../src")
-        .into_iter()
-        .filter_map(Result::ok)
-        .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("rs"))
-    {
-        let p = entry.path();
-        let id = p.file_stem().unwrap().to_string_lossy().replace('-', "_");
-        out.push_str(&format!(
-            "#[path = \"../{}\"] mod {};
-             pub use {}::*;
-",
-            p.strip_prefix("../").unwrap().display(),
-            id,
-            id
-        ));
-        println!("cargo:rerun-if-changed={}", p.display());
-    }
-
-    fs::write(Path::new(&out_dir).join("all.rs"), out).unwrap();
+    let sysroot = PathBuf::from(String::from_utf8_lossy(&output.stdout).trim());
+    println!(
+        "cargo:rustc-env=RYDSHIFT_RUSTDOC_JSON_DIR={}",
+        sysroot.join("share/doc/rust/json").display()
+    );
+    println!("cargo:rerun-if-changed=build.rs");
 }

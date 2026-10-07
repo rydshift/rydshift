@@ -31,8 +31,7 @@ impl<'a> SemanticAnalyzer<'a> {
 
             // Analyze the pattern with the scrutinee type so prelude variants
             // (Ok/Err/Some) bind their inner generic params correctly.
-            let pattern =
-                self.analyze_pattern_with_type(&let_expr.pat, &scrutinee.resolved_type);
+            let pattern = self.analyze_pattern_with_type(&let_expr.pat, &scrutinee.resolved_type);
 
             // Generate the condition based on the pattern type
             let condition = self.generate_if_let_condition(&scrutinee, &pattern);

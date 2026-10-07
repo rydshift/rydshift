@@ -3,12 +3,11 @@
 use std::cell::RefCell;
 use std::collections::HashSet;
 
-/// Types from the @mirror/typescript shim library
-///
-/// Note: Many variants are planned features for full shim library support.
-/// See the GitLab issue tracker for implementation status.
+/// Module specifier of the runtime library generated code imports from.
+pub const RUNTIME_MODULE: &str = "@rydshift/mirror";
+
+/// Types from the runtime library (`RUNTIME_MODULE`)
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[allow(dead_code)] // Variants are used incrementally as features are implemented
 pub enum ShimType {
     // Collections
     Vec,
@@ -156,7 +155,7 @@ impl ShimType {
     }
 }
 
-/// Tracks which types from @mirror/typescript shim library are used during codegen
+/// Tracks which runtime library types are used during codegen
 #[derive(Debug, Default)]
 pub struct ShimTracker {
     used_types: RefCell<HashSet<ShimType>>,
@@ -195,7 +194,7 @@ impl ShimTracker {
 /// Note: Some variants (Shift, Unshift, Has, Set, Add) are for planned features:
 /// - VecDeque translation (shift/unshift)
 /// - Set/Map method translation (has/set/add)
-///   See the GitLab issue tracker for implementation status.
+///   See TODO.md for implementation status.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[allow(dead_code)] // Variants are used incrementally as features are implemented
 pub enum JsMethod {

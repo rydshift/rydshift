@@ -432,10 +432,10 @@ impl<'a> SemanticAnalyzer<'a> {
 
         // Helper: extract generic params from an expected type matching a given name
         let expected_params = |type_name: &str| -> Option<&Vec<GenericParam>> {
-            if let Some(ResolvedType::Generic(g)) = expected {
-                if g.base.name == type_name {
-                    return Some(&g.params);
-                }
+            if let Some(ResolvedType::Generic(generic)) = expected
+                && generic.base.name == type_name
+            {
+                return Some(&generic.params);
             }
             None
         };
