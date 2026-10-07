@@ -1,36 +1,23 @@
-//! Trait alias code generation - generates JSDoc @typedef for Rust trait aliases
-//!
-//! Rust: `trait Foo = Bar + Baz;`
-//! JavaScript: `/** @typedef {Bar & Baz} Foo */`
+//! Trait alias code generation for JSDoc.
 
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::registry::{SymbolId, SymbolInfo};
-use swc_core::common::Span;
-use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
+use oxc_allocator::ArenaVec;
+use oxc_ast::ast::Statement;
 
 impl<'a> JsCodegen<'a> {
-    /// Generate JSDoc @typedef for trait alias.
-    ///
-    /// Converts Rust trait alias `trait Foo = Bar + Baz;` to JSDoc
-    /// intersection type `/** @typedef {Bar & Baz} Foo */`.
-    pub(crate) fn generate_trait_alias(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        let symbol = self.module.symbol_table.get(id)?;
-
+    pub(crate) fn generate_trait_alias(&self, id: SymbolId) -> Option<ArenaVec<'a, Statement<'a>>> {
         let SymbolInfo::TraitAlias {
             name,
             bounds,
             generics,
-        } = symbol
+        } = self.module.symbol_table.get(id)?
         else {
             return None;
         };
-
         let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
-
         let mut jsdoc_lines = Vec::new();
-
-        // @template lines for generics
         for generic in generics {
             if let Some(constraint) = type_compiler.compile_trait_bounds(&generic.bounds) {
                 jsdoc_lines.push(format!("@template {{{}}} {}", constraint, generic.name));
@@ -38,23 +25,20 @@ impl<'a> JsCodegen<'a> {
                 jsdoc_lines.push(format!("@template {}", generic.name));
             }
         }
-
-        // Compile bounds to intersection type string
-        let bound_strs: Vec<String> = bounds.iter().map(|b| type_compiler.compile(b)).collect();
-
-        let type_str = if bound_strs.is_empty() {
+        let bound_types: Vec<String> = bounds
+            .iter()
+            .map(|bound| type_compiler.compile(bound))
+            .collect();
+        let type_string = if bound_types.is_empty() {
             "unknown".to_string()
         } else {
-            bound_strs.join(" & ")
+            bound_types.join(" & ")
         };
-
-        jsdoc_lines.push(format!("@typedef {{{}}} {}", type_str, name));
-
-        let comment_pos = self.next_comment_pos();
-        self.attach_jsdoc(comment_pos, jsdoc_lines);
-
-        Some(vec![ModuleItem::Stmt(Stmt::Empty(EmptyStmt {
-            span: Span::new(comment_pos, comment_pos),
-        }))])
+        jsdoc_lines.push(format!("@typedef {{{}}} {}", type_string, name));
+        let span = self.jsdoc(&jsdoc_lines);
+        Some(ArenaVec::from_array_in(
+            [Statement::new_empty_statement(span, self)],
+            self,
+        ))
     }
 }

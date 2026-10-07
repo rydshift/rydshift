@@ -1,29 +1,25 @@
 use super::TsCodegen;
 use crate::codegen::Codegen;
-use crate::semantic::ResolvedExpression;
-use swc_core::common::DUMMY_SP;
-use swc_core::ecma::ast::{CondExpr, Expr};
+use crate::semantic::{ResolvedBlock, ResolvedExpression};
+use oxc_ast::ast::Expression;
+use oxc_span::SPAN;
 
 impl<'a> TsCodegen<'a> {
     pub(crate) fn compile_if_expr(
         &self,
         condition: &ResolvedExpression,
-        then_block: &crate::semantic::ResolvedBlock,
-        else_block: Option<&crate::semantic::ResolvedBlock>,
-    ) -> Expr {
-        let cond = Box::new(self.compile_expr(condition));
-        let cons = Box::new(self.compile_block_value(then_block));
-        let alt = if let Some(else_b) = else_block {
-            Box::new(self.compile_block_value(else_b))
-        } else {
-            Box::new(self.undefined_expr())
-        };
-
-        Expr::Cond(CondExpr {
-            span: DUMMY_SP,
-            test: cond,
-            cons,
-            alt,
-        })
+        then_block: &ResolvedBlock,
+        else_block: Option<&ResolvedBlock>,
+    ) -> Expression<'a> {
+        Expression::new_conditional_expression(
+            SPAN,
+            self.compile_expr(condition),
+            self.compile_block_value(then_block),
+            else_block.map_or_else(
+                || self.undefined_expr(),
+                |else_block| self.compile_block_value(else_block),
+            ),
+            self,
+        )
     }
 }

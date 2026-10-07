@@ -3,12 +3,13 @@ use crate::codegen::Codegen;
 use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, CondExpr,
-    Expr, ExprOrSpread, ExprStmt, Ident, IdentName, Lit, MemberExpr, MemberProp, ParenExpr,
-    ReturnStmt, Stmt, Str,
+use oxc_allocator::{ArenaVec, CloneIn, GetAllocator};
+use oxc_ast::ast::{
+    Argument, ArrayExpressionElement, ArrowFunctionBody, BinaryOperator, BindingPattern,
+    Expression, FormalParameter, FormalParameterKind, FormalParameters, Ident, IdentifierName,
+    NumberBase, Statement, Str, TemplateElement, TemplateElementValue,
 };
+use oxc_span::SPAN;
 
 impl<'a> JsCodegen<'a> {
     pub(crate) fn compile_macro_call(
@@ -16,529 +17,388 @@ impl<'a> JsCodegen<'a> {
         name: &str,
         format_string: Option<&str>,
         args: &[ResolvedExpression],
-    ) -> Expr {
+    ) -> Expression<'a> {
         match name {
-            // format!("template {}", arg) -> template literal or string concat
             "format" => self.compile_format_macro(format_string, args),
-
-            // vec![a, b, c] -> Vec.from([a, b, c])
             "vec" => {
                 self.shim_tracker().mark_used(ShimType::Vec);
-
-                let elems: Vec<Option<ExprOrSpread>> = args
-                    .iter()
-                    .map(|e| {
-                        Some(ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(self.compile_expr(e)),
-                        })
-                    })
-                    .collect();
-
-                let array_expr = Expr::Array(ArrayLit {
-                    span: DUMMY_SP,
-                    elems,
-                });
-
-                // Generate: Vec.from([...]) - no type annotations in JavaScript
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(Expr::Ident(Ident::new(
-                            "Vec".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                        prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
-                    }))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(array_expr),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
+                let array = Expression::new_array_expression(
+                    SPAN,
+                    ArenaVec::from_iter_in(
+                        args.iter()
+                            .map(|arg| ArrayExpressionElement::from(self.compile_expr(arg))),
+                        self,
+                    ),
+                    self,
+                );
+                Expression::new_call_expression(
+                    SPAN,
+                    Expression::new_static_member_expression(
+                        SPAN,
+                        Expression::new_identifier(SPAN, "Vec", self),
+                        IdentifierName::new(SPAN, "from", self),
+                        false,
+                        self,
+                    ),
+                    None,
+                    [Argument::from(array)],
+                    false,
+                    self,
+                )
             }
-
-            // println!("template {}", arg) -> console.log(template)
             "println" | "print" => {
-                let log_arg = if let Some(fmt) = format_string {
-                    self.compile_format_string(fmt, args)
-                } else if let Some(first) = args.first() {
-                    self.compile_expr(first)
-                } else {
-                    Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "".into(),
-                        raw: None,
-                    }))
-                };
-                self.console_call("log", log_arg)
+                let argument = self.macro_message(format_string, args, "");
+                self.console_call("log", argument)
             }
-
-            // eprintln!("template {}", arg) -> console.error(template)
             "eprintln" | "eprint" => {
-                let log_arg = if let Some(fmt) = format_string {
-                    self.compile_format_string(fmt, args)
-                } else if let Some(first) = args.first() {
-                    self.compile_expr(first)
-                } else {
-                    Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "".into(),
-                        raw: None,
-                    }))
-                };
-                self.console_call("error", log_arg)
+                let argument = self.macro_message(format_string, args, "");
+                self.console_call("error", argument)
             }
-
-            // panic!("message") -> throw new Error("message")
-            "panic" => {
-                let msg = if let Some(fmt) = format_string {
-                    self.compile_format_string(fmt, args)
-                } else {
-                    Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "panic!".into(),
-                        raw: None,
-                    }))
-                };
-                self.throw_error(msg)
-            }
-
-            // unreachable!() -> throw new Error("unreachable")
-            "unreachable" => {
-                let msg = if let Some(fmt) = format_string {
-                    self.compile_format_string(fmt, args)
-                } else {
-                    Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "unreachable code reached".into(),
-                        raw: None,
-                    }))
-                };
-                self.throw_error(msg)
-            }
-
-            // todo!() -> throw new Error("not yet implemented")
+            "panic" => self.throw_error(self.macro_message(format_string, args, "panic!")),
+            "unreachable" => self.throw_error(self.macro_message(
+                format_string,
+                args,
+                "unreachable code reached",
+            )),
             "todo" => {
-                let msg = if let Some(fmt) = format_string {
-                    self.compile_format_string(fmt, args)
-                } else {
-                    Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "not yet implemented".into(),
-                        raw: None,
-                    }))
-                };
-                self.throw_error(msg)
+                self.throw_error(self.macro_message(format_string, args, "not yet implemented"))
             }
-
-            // unimplemented!() -> throw new Error("not implemented")
             "unimplemented" => {
-                let msg = if let Some(fmt) = format_string {
-                    self.compile_format_string(fmt, args)
-                } else {
-                    Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "not implemented".into(),
-                        raw: None,
-                    }))
-                };
-                self.throw_error(msg)
+                self.throw_error(self.macro_message(format_string, args, "not implemented"))
             }
-
-            // assert!(condition) -> if (!condition) throw new Error("assertion failed")
-            // assert!(condition, "message") -> if (!condition) throw new Error("message")
             "assert" | "debug_assert" => {
-                if let Some(first) = args.first() {
-                    // optimizing for constant true
-                    if let ResolvedExpressionKind::Literal(ResolvedLiteral::Bool(true)) = first.kind
-                    {
-                        return self.undefined_expr();
-                    }
-
-                    let condition = self.compile_expr(first);
-                    // Check if there's a second argument (the message)
-                    let msg = if let Some(msg_arg) = args.get(1) {
-                        // Use the second argument as the message
-                        self.compile_expr(msg_arg)
-                    } else {
-                        // Default message
-                        Expr::Lit(Lit::Str(Str {
-                            span: DUMMY_SP,
-                            value: "assertion failed".into(),
-                            raw: None,
-                        }))
-                    };
-                    self.compile_assert(condition, msg)
-                } else {
-                    self.undefined_expr()
+                let Some(condition_arg) = args.first() else {
+                    return self.undefined_expr();
+                };
+                if matches!(
+                    &condition_arg.kind,
+                    ResolvedExpressionKind::Literal(ResolvedLiteral::Bool(true))
+                ) {
+                    return self.undefined_expr();
                 }
+                let message = args.get(1).map_or_else(
+                    || Expression::new_string_literal(SPAN, "assertion failed", None, self),
+                    |message_arg| self.compile_expr(message_arg),
+                );
+                self.compile_assert(self.compile_expr(condition_arg), message)
             }
-
-            // assert_eq!(a, b) -> if (a !== b) throw new Error("assertion failed: a != b")
             "assert_eq" | "debug_assert_eq" => {
-                if args.len() >= 2 {
-                    let left = self.compile_expr(&args[0]);
-                    let right = self.compile_expr(&args[1]);
-                    let condition = Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::EqEqEq,
-                        left: Box::new(left),
-                        right: Box::new(right),
-                    });
-                    let msg = Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "assertion failed: values are not equal".into(),
-                        raw: None,
-                    }));
-                    self.compile_assert(condition, msg)
-                } else {
-                    self.undefined_expr()
-                }
+                let (Some(left_arg), Some(right_arg)) = (args.first(), args.get(1)) else {
+                    return self.undefined_expr();
+                };
+                self.compile_assert(
+                    Expression::new_binary_expression(
+                        SPAN,
+                        self.compile_expr(left_arg),
+                        BinaryOperator::StrictEquality,
+                        self.compile_expr(right_arg),
+                        self,
+                    ),
+                    Expression::new_string_literal(
+                        SPAN,
+                        "assertion failed: values are not equal",
+                        None,
+                        self,
+                    ),
+                )
             }
-
-            // assert_ne!(a, b) -> if (a === b) throw new Error("assertion failed: a == b")
             "assert_ne" | "debug_assert_ne" => {
-                if args.len() >= 2 {
-                    let left = self.compile_expr(&args[0]);
-                    let right = self.compile_expr(&args[1]);
-                    let condition = Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::NotEqEq,
-                        left: Box::new(left),
-                        right: Box::new(right),
-                    });
-                    let msg = Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "assertion failed: values are equal".into(),
-                        raw: None,
-                    }));
-                    self.compile_assert(condition, msg)
-                } else {
-                    self.undefined_expr()
-                }
+                let (Some(left_arg), Some(right_arg)) = (args.first(), args.get(1)) else {
+                    return self.undefined_expr();
+                };
+                self.compile_assert(
+                    Expression::new_binary_expression(
+                        SPAN,
+                        self.compile_expr(left_arg),
+                        BinaryOperator::StrictInequality,
+                        self.compile_expr(right_arg),
+                        self,
+                    ),
+                    Expression::new_string_literal(
+                        SPAN,
+                        "assertion failed: values are equal",
+                        None,
+                        self,
+                    ),
+                )
             }
-
-            // dbg!(expr) -> ((__v) => { console.log(__v); return __v; })(expr)
-            // Evaluates expr once, logs the value, returns the value
             "dbg" => {
-                if let Some(first) = args.first() {
-                    let expr = self.compile_expr(first);
-
-                    // Create parameter: __v
-                    let param_ident = Ident::new("__dbg".into(), DUMMY_SP, SyntaxContext::empty());
-
-                    // console.log(__v)
-                    let log_call = self.console_call("log", Expr::Ident(param_ident.clone()));
-
-                    // Create IIFE: ((__v) => { console.log(__v); return __v; })(expr)
-                    Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                            span: DUMMY_SP,
-                            expr: Box::new(Expr::Arrow(ArrowExpr {
-                                span: DUMMY_SP,
-                                params: vec![swc_core::ecma::ast::Pat::Ident(
-                                    swc_core::ecma::ast::BindingIdent {
-                                        id: param_ident.clone(),
-                                        type_ann: None,
-                                    },
-                                )],
-                                body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                                    span: DUMMY_SP,
-                                    stmts: vec![
-                                        Stmt::Expr(ExprStmt {
-                                            span: DUMMY_SP,
-                                            expr: Box::new(log_call),
-                                        }),
-                                        Stmt::Return(ReturnStmt {
-                                            span: DUMMY_SP,
-                                            arg: Some(Box::new(Expr::Ident(param_ident))),
-                                        }),
-                                    ],
-                                    ctxt: SyntaxContext::empty(),
-                                })),
-                                is_async: false,
-                                is_generator: false,
-                                type_params: None,
-                                return_type: None,
-                                ctxt: SyntaxContext::empty(),
-                            })),
-                        }))),
-                        args: vec![ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(expr),
-                        }],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
-                } else {
-                    self.undefined_expr()
-                }
+                let Some(arg) = args.first() else {
+                    return self.undefined_expr();
+                };
+                let parameter_name = Ident::from_str_in("__dbg", self);
+                let parameter = FormalParameter::new(
+                    SPAN,
+                    [],
+                    BindingPattern::new_binding_identifier(SPAN, parameter_name, self),
+                    None,
+                    None,
+                    false,
+                    None,
+                    false,
+                    false,
+                    self,
+                );
+                let arrow = Expression::new_arrow_function_expression(
+                    SPAN,
+                    false,
+                    None,
+                    FormalParameters::boxed(
+                        SPAN,
+                        FormalParameterKind::ArrowFormalParameters,
+                        [parameter],
+                        None,
+                        self,
+                    ),
+                    None,
+                    ArrowFunctionBody::new_function_body(
+                        SPAN,
+                        [],
+                        [
+                            Statement::new_expression_statement(
+                                SPAN,
+                                self.console_call(
+                                    "log",
+                                    Expression::new_identifier(SPAN, parameter_name, self),
+                                ),
+                                self,
+                            ),
+                            Statement::new_return_statement(
+                                SPAN,
+                                Some(Expression::new_identifier(SPAN, parameter_name, self)),
+                                self,
+                            ),
+                        ],
+                        self,
+                    ),
+                    self,
+                );
+                Expression::new_call_expression(
+                    SPAN,
+                    arrow,
+                    None,
+                    [Argument::from(self.compile_expr(arg))],
+                    false,
+                    self,
+                )
             }
-            // Unknown macro - return undefined
             _ => self.undefined_expr(),
         }
     }
 
-    /// Compile format!() macro to a template literal
+    fn macro_message(
+        &self,
+        format_string: Option<&str>,
+        args: &[ResolvedExpression],
+        fallback: &str,
+    ) -> Expression<'a> {
+        if let Some(format) = format_string {
+            self.compile_format_string(format, args)
+        } else if fallback.is_empty() {
+            args.first().map_or_else(
+                || Expression::new_string_literal(SPAN, "", None, self),
+                |arg| self.compile_expr(arg),
+            )
+        } else {
+            Expression::new_string_literal(SPAN, Str::from_str_in(fallback, self), None, self)
+        }
+    }
+
     fn compile_format_macro(
         &self,
         format_string: Option<&str>,
         args: &[ResolvedExpression],
-    ) -> Expr {
-        if let Some(fmt) = format_string {
-            self.compile_format_string(fmt, args)
-        } else {
-            // No format string - just concatenate args
-            if args.is_empty() {
-                Expr::Lit(Lit::Str(Str {
-                    span: DUMMY_SP,
-                    value: "".into(),
-                    raw: None,
-                }))
-            } else if args.len() == 1 {
-                self.compile_expr(&args[0])
-            } else {
-                // Join with empty string
-                let compiled_args: Vec<Expr> = args.iter().map(|a| self.compile_expr(a)).collect();
-                compiled_args
-                    .into_iter()
-                    .reduce(|acc, arg| {
-                        Expr::Bin(BinExpr {
-                            span: DUMMY_SP,
-                            op: BinaryOp::Add,
-                            left: Box::new(acc),
-                            right: Box::new(arg),
-                        })
-                    })
-                    .unwrap_or_else(|| self.undefined_expr())
-            }
+    ) -> Expression<'a> {
+        if let Some(format) = format_string {
+            return self.compile_format_string(format, args);
         }
+        let Some(first) = args.first() else {
+            return Expression::new_string_literal(SPAN, "", None, self);
+        };
+        let mut result = self.compile_expr(first);
+        for arg in args.iter().skip(1) {
+            result = Expression::new_binary_expression(
+                SPAN,
+                result,
+                BinaryOperator::Addition,
+                self.compile_expr(arg),
+                self,
+            );
+        }
+        result
     }
 
-    /// Compile a format string with arguments to a template literal
-    fn compile_format_string(&self, fmt: &str, args: &[ResolvedExpression]) -> Expr {
-        // Parse format string and build template literal
-        // Format: "text {} more {} end" with args [a, b]
-        // Result: `text ${a} more ${b} end`
-
+    fn compile_format_string(&self, format: &str, args: &[ResolvedExpression]) -> Expression<'a> {
         let mut quasis = Vec::new();
-        let mut exprs = Vec::new();
+        let mut expressions = Vec::new();
         let mut current_text = String::new();
-        let mut chars = fmt.chars().peekable();
-        let mut arg_idx = 0;
+        let mut chars = format.chars().peekable();
+        let mut argument_index = 0;
 
-        while let Some(c) = chars.next() {
-            if c == '{' {
+        while let Some(character) = chars.next() {
+            if character == '{' {
                 if chars.peek() == Some(&'{') {
-                    // Escaped {{ -> {
                     chars.next();
                     current_text.push('{');
-                } else {
-                    // Start of placeholder
-                    // Read until }
-                    let mut placeholder = String::new();
-                    for pc in chars.by_ref() {
-                        if pc == '}' {
-                            break;
-                        }
-                        placeholder.push(pc);
+                    continue;
+                }
+                let mut placeholder = String::new();
+                for placeholder_character in chars.by_ref() {
+                    if placeholder_character == '}' {
+                        break;
                     }
+                    placeholder.push(placeholder_character);
+                }
+                quasis.push(self.template_element(&current_text, false));
+                current_text.clear();
 
-                    // Add the text before this placeholder
-                    quasis.push(swc_core::ecma::ast::TplElement {
-                        span: DUMMY_SP,
-                        tail: false,
-                        cooked: Some(current_text.clone().into()),
-                        raw: current_text.clone().into(),
+                let (argument_specifier, format_specifier) = placeholder
+                    .split_once(':')
+                    .map_or((placeholder.as_str(), None), |(argument, specifier)| {
+                        (argument, Some(specifier))
                     });
-                    current_text.clear();
-
-                    // Parse the placeholder: could be "", "0", "name", ":?", "0:?", "0:.2", etc.
-                    // Split on ':' to separate argument specifier from format specifier
-                    let (arg_spec, format_spec) = if let Some(colon_pos) = placeholder.find(':') {
-                        (
-                            &placeholder[..colon_pos],
-                            Some(&placeholder[colon_pos + 1..]),
-                        )
-                    } else {
-                        (placeholder.as_str(), None)
-                    };
-
-                    // Get the base expression from the argument
-                    let base_expr = if arg_spec.is_empty() {
-                        // Positional: {} or {:?}
-                        if arg_idx < args.len() {
-                            let e = self.compile_expr(&args[arg_idx]);
-                            arg_idx += 1;
-                            e
-                        } else {
-                            self.undefined_expr()
-                        }
-                    } else if let Ok(idx) = arg_spec.parse::<usize>() {
-                        // Numbered: {0}, {1}, {0:?}, {0:.2}
-                        if idx < args.len() {
-                            self.compile_expr(&args[idx])
-                        } else {
-                            self.undefined_expr()
-                        }
-                    } else {
-                        // Named placeholder - just use as variable name
-                        Expr::Ident(Ident::new(
-                            arg_spec.to_case(Case::Camel).into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))
-                    };
-
-                    // Apply format specifier transformations
-                    let expr = self.apply_format_specifier(base_expr, format_spec);
-                    exprs.push(Box::new(expr));
-                }
-            } else if c == '}' {
-                if chars.peek() == Some(&'}') {
-                    // Escaped }} -> }
-                    chars.next();
-                    current_text.push('}');
+                let base_expression = if argument_specifier.is_empty() {
+                    let expression = args
+                        .get(argument_index)
+                        .map_or_else(|| self.undefined_expr(), |arg| self.compile_expr(arg));
+                    argument_index += 1;
+                    expression
+                } else if let Ok(index) = argument_specifier.parse::<usize>() {
+                    args.get(index)
+                        .map_or_else(|| self.undefined_expr(), |arg| self.compile_expr(arg))
                 } else {
-                    current_text.push(c);
-                }
+                    Expression::new_identifier(
+                        SPAN,
+                        Ident::from_str_in(&argument_specifier.to_case(Case::Camel), self),
+                        self,
+                    )
+                };
+                expressions.push(self.apply_format_specifier(base_expression, format_specifier));
+            } else if character == '}' && chars.peek() == Some(&'}') {
+                chars.next();
+                current_text.push('}');
             } else {
-                current_text.push(c);
+                current_text.push(character);
             }
         }
+        quasis.push(self.template_element(&current_text, true));
 
-        // Add final text
-        quasis.push(swc_core::ecma::ast::TplElement {
-            span: DUMMY_SP,
-            tail: true,
-            cooked: Some(current_text.clone().into()),
-            raw: current_text.into(),
-        });
-
-        // If no expressions, just return a string literal
-        if exprs.is_empty() {
-            let text = quasis
-                .first()
-                .map(|q| q.raw.to_string())
-                .unwrap_or_default();
-            return Expr::Lit(Lit::Str(Str {
-                span: DUMMY_SP,
-                value: text.into(),
-                raw: None,
-            }));
+        if expressions.is_empty() {
+            return Expression::new_string_literal(
+                SPAN,
+                Str::from_str_in(&current_text, self),
+                None,
+                self,
+            );
         }
-
-        Expr::Tpl(swc_core::ecma::ast::Tpl {
-            span: DUMMY_SP,
-            exprs,
-            quasis,
-        })
+        Expression::new_template_literal(
+            SPAN,
+            ArenaVec::from_iter_in(quasis, self),
+            ArenaVec::from_iter_in(expressions, self),
+            self,
+        )
     }
 
-    /// Apply format specifier transformations to an expression
-    /// e.g., {:?} -> JSON.stringify(expr), {:.2} -> expr.toFixed(2)
-    fn apply_format_specifier(&self, expr: Expr, format_spec: Option<&str>) -> Expr {
-        let Some(spec) = format_spec else {
-            return expr;
+    fn template_element(&self, text: &str, tail: bool) -> TemplateElement<'a> {
+        let value = Str::from_str_in(text, self);
+        TemplateElement::new(
+            SPAN,
+            TemplateElementValue {
+                raw: value,
+                cooked: Some(value),
+            },
+            tail,
+            self,
+        )
+    }
+
+    fn apply_format_specifier(
+        &self,
+        expression: Expression<'a>,
+        format_specifier: Option<&str>,
+    ) -> Expression<'a> {
+        let Some(specifier) = format_specifier else {
+            return expression;
         };
-
-        match spec {
-            // Debug format {:?} or {:#?} -> Array.isArray(expr) ? expr.join(",") : expr
-            // This matches Rust's debug format for arrays (comma-separated without brackets)
-            // and falls back to default JS coercion for other types
-            "?" | "#?" => Expr::Cond(CondExpr {
-                span: DUMMY_SP,
-                test: Box::new(Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(Expr::Ident(Ident::new(
-                            "Array".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                        prop: MemberProp::Ident(IdentName::new("isArray".into(), DUMMY_SP)),
-                    }))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(expr.clone()),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })),
-                cons: Box::new(Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(expr.clone()),
-                        prop: MemberProp::Ident(IdentName::new("join".into(), DUMMY_SP)),
-                    }))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(Expr::Lit(Lit::Str(Str {
-                            span: DUMMY_SP,
-                            value: ",".into(),
-                            raw: None,
-                        }))),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })),
-                alt: Box::new(expr),
-            }),
-
-            // Precision format {:.N} -> expr.toFixed(N)
-            s if s.starts_with('.') => {
-                let precision = s[1..].parse::<u32>().unwrap_or(2);
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(expr),
-                        prop: MemberProp::Ident(IdentName::new("toFixed".into(), DUMMY_SP)),
-                    }))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(Expr::Lit(Lit::Num(swc_core::ecma::ast::Number {
-                            span: DUMMY_SP,
-                            value: precision as f64,
-                            raw: None,
-                        }))),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
+        match specifier {
+            "?" | "#?" => Expression::new_conditional_expression(
+                SPAN,
+                Expression::new_call_expression(
+                    SPAN,
+                    Expression::new_static_member_expression(
+                        SPAN,
+                        Expression::new_identifier(SPAN, "Array", self),
+                        IdentifierName::new(SPAN, "isArray", self),
+                        false,
+                        self,
+                    ),
+                    None,
+                    [Argument::from(expression.clone_in(self.allocator()))],
+                    false,
+                    self,
+                ),
+                Expression::new_call_expression(
+                    SPAN,
+                    Expression::new_static_member_expression(
+                        SPAN,
+                        expression.clone_in(self.allocator()),
+                        IdentifierName::new(SPAN, "join", self),
+                        false,
+                        self,
+                    ),
+                    None,
+                    [Argument::from(Expression::new_string_literal(
+                        SPAN, ",", None, self,
+                    ))],
+                    false,
+                    self,
+                ),
+                expression,
+                self,
+            ),
+            _ => {
+                let Some(precision_text) = specifier.strip_prefix('.') else {
+                    return expression;
+                };
+                let precision = precision_text.parse::<u32>().unwrap_or(2);
+                Expression::new_call_expression(
+                    SPAN,
+                    Expression::new_static_member_expression(
+                        SPAN,
+                        expression,
+                        IdentifierName::new(SPAN, "toFixed", self),
+                        false,
+                        self,
+                    ),
+                    None,
+                    [Argument::from(Expression::new_numeric_literal(
+                        SPAN,
+                        f64::from(precision),
+                        None,
+                        NumberBase::Decimal,
+                        self,
+                    ))],
+                    false,
+                    self,
+                )
             }
-
-            // For other format specifiers, just return the expression as-is
-            // This handles cases like {:x} (hex), {:b} (binary), etc.
-            _ => expr,
         }
     }
-    /// Create a console.xxx(arg) call
-    fn console_call(&self, method: &str, arg: Expr) -> Expr {
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    "console".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new(method.into(), DUMMY_SP)),
-            }))),
-            args: vec![ExprOrSpread {
-                spread: None,
-                expr: Box::new(arg),
-            }],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+
+    fn console_call(&self, method: &str, arg: Expression<'a>) -> Expression<'a> {
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "console", self),
+                IdentifierName::new(SPAN, Ident::from_str_in(method, self), self),
+                false,
+                self,
+            ),
+            None,
+            [Argument::from(arg)],
+            false,
+            self,
+        )
     }
 }

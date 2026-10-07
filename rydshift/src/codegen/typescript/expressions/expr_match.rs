@@ -1,30 +1,25 @@
 use super::TsCodegen;
 use crate::codegen::Codegen;
-use crate::codegen::shared::ShimType;
+use crate::codegen::shared::{ShimType, index_number};
 use crate::semantic::{ResolvedExpression, ResolvedMatchArm, ResolvedPattern};
 use convert_case::{Case, Casing};
-use std::collections::HashSet;
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    ArrowExpr, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName,
-    KeyValueProp, Lit, ObjectLit, ParenExpr, Pat, Prop, PropName, PropOrSpread, ReturnStmt, Stmt,
-    Str,
+use oxc_allocator::Vec as ArenaVec;
+use oxc_ast::ast::{
+    Argument, ArrowFunctionBody, BindingPattern, BindingProperty, Expression, FormalParameter,
+    FormalParameterKind, FormalParameters, Ident, IdentifierName, NumberBase, ObjectPropertyKind,
+    PropertyKey, PropertyKind, Statement, Str, SwitchCase, VariableDeclarationKind,
+    VariableDeclarator,
 };
+use oxc_span::SPAN;
+use std::collections::HashSet;
 
-/// Classification of match expression types for optimal code generation
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum MatchKind {
-    /// Simple enum with all unit variants - switch on value directly
     SimpleEnum,
-    /// Complex enum with data variants - switch on .tag
     ComplexEnum,
-    /// Result type - switch on .ok (true/false)
     Result,
-    /// Option type - use if-else with null checks
     Option,
-    /// Literal values - switch on the value
     Literal,
-    /// Other patterns - use if-else chain
     Other,
 }
 
@@ -33,59 +28,39 @@ impl<'a> TsCodegen<'a> {
         &self,
         scrutinee: &ResolvedExpression,
         arms: &[ResolvedMatchArm],
-    ) -> Expr {
-        // Determine match type and compile appropriately
-        let match_kind = self.determine_match_kind(arms);
-
-        // Use hybrid strategy: utility for complex patterns, inline for simple ones
-        match match_kind {
-            // Simple patterns: inline switch is optimal
+    ) -> Expression<'a> {
+        match self.determine_match_kind(arms) {
             MatchKind::SimpleEnum => self.compile_match_as_switch_simple(scrutinee, arms),
             MatchKind::Literal => self.compile_match_as_switch_literal(scrutinee, arms),
-
-            // Complex enums and Result: use match() utility for cleaner output
-            MatchKind::ComplexEnum | MatchKind::Result => {
-                if self.should_use_match_utility(arms) {
-                    self.compile_match_as_utility_call(scrutinee, arms)
-                } else {
-                    self.compile_match_as_if_chain(scrutinee, arms)
-                }
+            MatchKind::ComplexEnum | MatchKind::Result if self.should_use_match_utility(arms) => {
+                self.compile_match_as_utility_call(scrutinee, arms)
             }
-
-            // Option uses T | null representation, needs if-else chain
-            MatchKind::Option => self.compile_match_as_if_chain(scrutinee, arms),
-
-            // Fallback: if-chain for patterns with guards or complex conditions
-            MatchKind::Other => self.compile_match_as_if_chain(scrutinee, arms),
+            MatchKind::ComplexEnum | MatchKind::Result | MatchKind::Option | MatchKind::Other => {
+                self.compile_match_as_if_chain(scrutinee, arms)
+            }
         }
     }
 
-    /// Determine what kind of match this is for optimal code generation
     fn determine_match_kind(&self, arms: &[ResolvedMatchArm]) -> MatchKind {
-        // Check first arm to determine pattern type
-        if let Some(first_arm) = arms.first() {
-            match &first_arm.pattern {
-                ResolvedPattern::EnumVariant { enum_name, .. } => {
-                    if enum_name == "Option" {
-                        return MatchKind::Option;
-                    }
-                    if enum_name == "Result" {
-                        return MatchKind::Result;
-                    }
-                    // Check if this enum is simple (all unit variants)
-                    if self.is_simple_enum_match(arms) {
-                        return MatchKind::SimpleEnum;
-                    }
-                    return MatchKind::ComplexEnum;
-                }
-                ResolvedPattern::Literal(_) => return MatchKind::Literal,
-                _ => {}
+        let Some(first_arm) = arms.first() else {
+            return MatchKind::Other;
+        };
+        match &first_arm.pattern {
+            ResolvedPattern::EnumVariant { enum_name, .. } if enum_name == "Option" => {
+                MatchKind::Option
             }
+            ResolvedPattern::EnumVariant { enum_name, .. } if enum_name == "Result" => {
+                MatchKind::Result
+            }
+            ResolvedPattern::EnumVariant { .. } if self.is_simple_enum_match(arms) => {
+                MatchKind::SimpleEnum
+            }
+            ResolvedPattern::EnumVariant { .. } => MatchKind::ComplexEnum,
+            ResolvedPattern::Literal(_) => MatchKind::Literal,
+            _ => MatchKind::Other,
         }
-        MatchKind::Other
     }
 
-    /// Check if all arms match simple (unit) enum variants
     fn is_simple_enum_match(&self, arms: &[ResolvedMatchArm]) -> bool {
         arms.iter().all(|arm| {
             matches!(
@@ -106,16 +81,15 @@ impl<'a> TsCodegen<'a> {
     }
 
     fn pattern_is_destructure_only(&self, pattern: &ResolvedPattern) -> bool {
-        use crate::semantic::{EnumVariantPattern, ResolvedPattern};
+        use crate::semantic::EnumVariantPattern;
 
         match pattern {
             ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => true,
-            ResolvedPattern::Tuple(patterns) => patterns
-                .iter()
-                .all(|pattern| self.pattern_is_destructure_only(pattern)),
-            ResolvedPattern::TupleStruct { patterns, .. } => patterns
-                .iter()
-                .all(|pattern| self.pattern_is_destructure_only(pattern)),
+            ResolvedPattern::Tuple(patterns) | ResolvedPattern::TupleStruct { patterns, .. } => {
+                patterns
+                    .iter()
+                    .all(|pattern| self.pattern_is_destructure_only(pattern))
+            }
             ResolvedPattern::Struct { fields, .. } => fields
                 .iter()
                 .all(|(_, pattern)| self.pattern_is_destructure_only(pattern)),
@@ -138,210 +112,185 @@ impl<'a> TsCodegen<'a> {
         }
     }
 
-    /// Compile match as switch statement for simple enums (unit variants only)
-    /// switch (value) { case "Variant1": ...; case "Variant2": ...; }
     fn compile_match_as_switch_simple(
         &self,
         scrutinee: &ResolvedExpression,
         arms: &[ResolvedMatchArm],
-    ) -> Expr {
-        let scrutinee_expr = self.compile_expr(scrutinee);
-        let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
-        let mut default_stmts: Option<Vec<Stmt>> = None;
-
+    ) -> Expression<'a> {
+        let mut cases = ArenaVec::new_in(self);
+        let mut default_statements = None;
         for arm in arms {
-            let body_expr = self.compile_expr(&arm.body);
-            let body_stmts = vec![Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(body_expr)),
-            })];
-
+            let body = ArenaVec::from_iter_in(
+                [Statement::new_return_statement(
+                    SPAN,
+                    Some(self.compile_expr(&arm.body)),
+                    self,
+                )],
+                self,
+            );
             match &arm.pattern {
                 ResolvedPattern::EnumVariant { variant_name, .. } => {
                     cases.push(self.make_switch_case(
-                        Some(Box::new(Expr::Lit(Lit::Str(Str {
-                            span: DUMMY_SP,
-                            value: variant_name.clone().into(),
-                            raw: None,
-                        })))),
-                        body_stmts,
+                        Some(Expression::new_string_literal(
+                            SPAN,
+                            Str::from_str_in(variant_name, self),
+                            None,
+                            self,
+                        )),
+                        body,
                     ));
                 }
                 ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => {
-                    default_stmts = Some(body_stmts);
+                    default_statements = Some(body);
                 }
                 _ => {}
             }
         }
-
-        // Add default case if present
-        if let Some(stmts) = default_stmts {
-            cases.push(self.make_switch_case(None, stmts));
+        if let Some(statements) = default_statements {
+            cases.push(self.make_switch_case(None, statements));
         }
-
-        self.wrap_switch_in_iife(scrutinee_expr, cases)
+        self.wrap_switch_in_iife(self.compile_expr(scrutinee), cases)
     }
 
-    /// Compile match as switch for literal values
     fn compile_match_as_switch_literal(
         &self,
         scrutinee: &ResolvedExpression,
         arms: &[ResolvedMatchArm],
-    ) -> Expr {
-        let scrutinee_expr = self.compile_expr(scrutinee);
-        let mut cases: Vec<swc_core::ecma::ast::SwitchCase> = vec![];
-        let mut default_stmts: Option<Vec<Stmt>> = None;
-
+    ) -> Expression<'a> {
+        let mut cases = ArenaVec::new_in(self);
+        let mut default_statements = None;
         for arm in arms {
-            let body_expr = self.compile_expr(&arm.body);
-            let body_stmts = vec![Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(body_expr)),
-            })];
-
+            let body = ArenaVec::from_iter_in(
+                [Statement::new_return_statement(
+                    SPAN,
+                    Some(self.compile_expr(&arm.body)),
+                    self,
+                )],
+                self,
+            );
             match &arm.pattern {
-                ResolvedPattern::Literal(lit) => {
-                    let lit_expr = self.compile_literal(lit, None);
-                    cases.push(self.make_switch_case(Some(Box::new(lit_expr)), body_stmts));
-                }
+                ResolvedPattern::Literal(literal) => cases
+                    .push(self.make_switch_case(Some(self.compile_literal(literal, None)), body)),
                 ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => {
-                    default_stmts = Some(body_stmts);
+                    default_statements = Some(body);
                 }
                 _ => {}
             }
         }
-
-        if let Some(stmts) = default_stmts {
-            cases.push(self.make_switch_case(None, stmts));
+        if let Some(statements) = default_statements {
+            cases.push(self.make_switch_case(None, statements));
         }
-
-        self.wrap_switch_in_iife(scrutinee_expr, cases)
+        self.wrap_switch_in_iife(self.compile_expr(scrutinee), cases)
     }
 
-    /// Fallback: compile match as if-else chain for complex patterns
     fn compile_match_as_if_chain(
         &self,
         scrutinee: &ResolvedExpression,
         arms: &[ResolvedMatchArm],
-    ) -> Expr {
-        let scrutinee_expr = self.compile_expr(scrutinee);
-        let temp_var = Ident::new("__match".into(), DUMMY_SP, SyntaxContext::empty());
-
-        let mut stmts: Vec<Stmt> = vec![Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
-            swc_core::ecma::ast::VarDecl {
-                span: DUMMY_SP,
-                kind: swc_core::ecma::ast::VarDeclKind::Const,
-                declare: false,
-                decls: vec![swc_core::ecma::ast::VarDeclarator {
-                    span: DUMMY_SP,
-                    name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                        id: temp_var.clone(),
-                        type_ann: None,
-                    }),
-                    init: Some(Box::new(scrutinee_expr)),
-                    definite: false,
-                }],
-                ctxt: SyntaxContext::empty(),
-            },
-        )))];
+    ) -> Expression<'a> {
+        let temporary = Ident::from_str_in("__match", self);
+        let mut statements = ArenaVec::from_iter_in(
+            [Statement::new_variable_declaration(
+                SPAN,
+                VariableDeclarationKind::Const,
+                [VariableDeclarator::new(
+                    SPAN,
+                    BindingPattern::new_binding_identifier(SPAN, temporary, self),
+                    None,
+                    Some(self.compile_expr(scrutinee)),
+                    false,
+                    self,
+                )],
+                false,
+                self,
+            )],
+            self,
+        );
 
         for arm in arms {
-            let pattern_condition = self.compile_pattern_condition(&arm.pattern, &temp_var);
-            let mut body_stmts: Vec<Stmt> = vec![];
-
+            let condition = self.compile_pattern_condition(&arm.pattern, &temporary);
+            let mut body = ArenaVec::new_in(self);
             if Self::pattern_has_bindings(&arm.pattern) {
-                if let ResolvedPattern::Slice {
-                    front,
-                    middle: _,
-                    back,
-                } = &arm.pattern
+                if let ResolvedPattern::Slice { front, back, .. } = &arm.pattern
+                    && !back.is_empty()
                 {
-                    if !back.is_empty() {
-                        self.compile_slice_pattern_bindings(
-                            &mut body_stmts,
-                            front,
-                            back,
-                            &temp_var,
-                        );
-                    } else {
-                        self.append_pattern_binding(&mut body_stmts, &arm.pattern, &temp_var);
-                    }
+                    self.compile_slice_pattern_bindings(&mut body, front, back, &temporary);
                 } else {
-                    self.append_pattern_binding(&mut body_stmts, &arm.pattern, &temp_var);
+                    self.append_pattern_binding(&mut body, &arm.pattern, &temporary);
                 }
             }
-
-            let body_expr = self.compile_expr(&arm.body);
-            self.finish_arm_body(&mut body_stmts, arm.guard.as_deref(), body_expr);
-
-            if let Some(condition) = pattern_condition {
-                stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
-                    span: DUMMY_SP,
-                    test: Box::new(condition),
-                    cons: Box::new(Stmt::Block(BlockStmt {
-                        span: DUMMY_SP,
-                        stmts: body_stmts,
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                    alt: None,
-                }));
+            self.finish_arm_body(
+                &mut body,
+                arm.guard.as_deref(),
+                self.compile_expr(&arm.body),
+            );
+            if let Some(condition) = condition {
+                statements.push(Statement::new_if_statement(
+                    SPAN,
+                    condition,
+                    Statement::new_block_statement(SPAN, body, self),
+                    None,
+                    self,
+                ));
             } else {
-                stmts.extend(body_stmts);
+                statements.extend(body);
                 if arm.guard.is_none() {
                     break;
                 }
             }
         }
 
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                span: DUMMY_SP,
-                expr: Box::new(Expr::Arrow(ArrowExpr {
-                    span: DUMMY_SP,
-                    params: vec![],
-                    body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                        span: DUMMY_SP,
-                        stmts,
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                    is_async: false,
-                    is_generator: false,
-                    type_params: None,
-                    return_type: None,
-                    ctxt: SyntaxContext::empty(),
-                })),
-            }))),
-            args: vec![],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_arrow_function_expression(
+                SPAN,
+                false,
+                None,
+                FormalParameters::boxed(
+                    SPAN,
+                    FormalParameterKind::ArrowFormalParameters,
+                    [],
+                    None,
+                    self,
+                ),
+                None,
+                ArrowFunctionBody::new_function_body(SPAN, [], statements, self),
+                self,
+            ),
+            None,
+            [],
+            false,
+            self,
+        )
     }
 
     fn append_pattern_binding(
         &self,
-        stmts: &mut Vec<Stmt>,
+        statements: &mut ArenaVec<'a, Statement<'a>>,
         pattern: &ResolvedPattern,
-        temp_var: &Ident,
+        temporary: &Ident<'a>,
     ) {
-        let compiled_pattern = self.compile_pattern(pattern);
-        stmts.push(Stmt::Decl(swc_core::ecma::ast::Decl::Var(Box::new(
-            swc_core::ecma::ast::VarDecl {
-                span: DUMMY_SP,
-                kind: swc_core::ecma::ast::VarDeclKind::Const,
-                declare: false,
-                decls: vec![swc_core::ecma::ast::VarDeclarator {
-                    span: DUMMY_SP,
-                    name: compiled_pattern,
-                    init: Some(Box::new(self.binding_source_expr(pattern, temp_var))),
-                    definite: false,
-                }],
-                ctxt: SyntaxContext::empty(),
-            },
-        ))));
+        statements.push(Statement::new_variable_declaration(
+            SPAN,
+            VariableDeclarationKind::Const,
+            [VariableDeclarator::new(
+                SPAN,
+                self.compile_pattern(pattern),
+                None,
+                Some(self.binding_source_expr(pattern, temporary)),
+                false,
+                self,
+            )],
+            false,
+            self,
+        ));
     }
 
-    fn binding_source_expr(&self, pattern: &ResolvedPattern, temp_var: &Ident) -> Expr {
+    fn binding_source_expr(
+        &self,
+        pattern: &ResolvedPattern,
+        temporary: &Ident<'a>,
+    ) -> Expression<'a> {
         use crate::semantic::EnumVariantPattern;
 
         match pattern {
@@ -350,382 +299,307 @@ impl<'a> TsCodegen<'a> {
                 variant_name,
                 variant_pattern: EnumVariantPattern::Tuple(patterns),
             } if enum_name == "Option" && variant_name == "Some" && patterns.len() == 1 => {
-                Expr::Ident(temp_var.clone())
+                Expression::new_identifier(SPAN, *temporary, self)
             }
             ResolvedPattern::EnumVariant {
                 enum_name,
                 variant_name,
                 variant_pattern: EnumVariantPattern::Tuple(patterns),
             } if enum_name == "Result" && variant_name == "Ok" && patterns.len() == 1 => {
-                Expr::Member(swc_core::ecma::ast::MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(temp_var.clone())),
-                    prop: swc_core::ecma::ast::MemberProp::Ident(IdentName::new(
-                        "value".into(),
-                        DUMMY_SP,
-                    )),
-                })
+                Expression::new_static_member_expression(
+                    SPAN,
+                    Expression::new_identifier(SPAN, *temporary, self),
+                    IdentifierName::new(SPAN, "value", self),
+                    false,
+                    self,
+                )
             }
             ResolvedPattern::EnumVariant {
                 enum_name,
                 variant_name,
                 variant_pattern: EnumVariantPattern::Tuple(patterns),
             } if enum_name == "Result" && variant_name == "Err" && patterns.len() == 1 => {
-                Expr::Member(swc_core::ecma::ast::MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(temp_var.clone())),
-                    prop: swc_core::ecma::ast::MemberProp::Ident(IdentName::new(
-                        "error".into(),
-                        DUMMY_SP,
-                    )),
-                })
+                Expression::new_static_member_expression(
+                    SPAN,
+                    Expression::new_identifier(SPAN, *temporary, self),
+                    IdentifierName::new(SPAN, "error", self),
+                    false,
+                    self,
+                )
             }
-            _ => Expr::Ident(temp_var.clone()),
+            _ => Expression::new_identifier(SPAN, *temporary, self),
         }
     }
 
     fn finish_arm_body(
         &self,
-        body_stmts: &mut Vec<Stmt>,
+        statements: &mut ArenaVec<'a, Statement<'a>>,
         guard: Option<&ResolvedExpression>,
-        body_expr: Expr,
+        body: Expression<'a>,
     ) {
-        let return_stmt = Stmt::Return(ReturnStmt {
-            span: DUMMY_SP,
-            arg: Some(Box::new(body_expr)),
-        });
-
+        let return_statement = Statement::new_return_statement(SPAN, Some(body), self);
         if let Some(guard) = guard {
-            body_stmts.push(Stmt::If(swc_core::ecma::ast::IfStmt {
-                span: DUMMY_SP,
-                test: Box::new(self.compile_expr(guard)),
-                cons: Box::new(Stmt::Block(BlockStmt {
-                    span: DUMMY_SP,
-                    stmts: vec![return_stmt],
-                    ctxt: SyntaxContext::empty(),
-                })),
-                alt: None,
-            }));
+            statements.push(Statement::new_if_statement(
+                SPAN,
+                self.compile_expr(guard),
+                Statement::new_block_statement(SPAN, [return_statement], self),
+                None,
+                self,
+            ));
         } else {
-            body_stmts.push(return_stmt);
+            statements.push(return_statement);
         }
     }
 
-    /// Create a SwitchCase with statements wrapped in a block.
-    /// This is required by JavaScript/TypeScript when case bodies contain variable declarations.
     fn make_switch_case(
         &self,
-        test: Option<Box<Expr>>,
-        stmts: Vec<Stmt>,
-    ) -> swc_core::ecma::ast::SwitchCase {
-        swc_core::ecma::ast::SwitchCase {
-            span: DUMMY_SP,
+        test: Option<Expression<'a>>,
+        body: ArenaVec<'a, Statement<'a>>,
+    ) -> SwitchCase<'a> {
+        SwitchCase::new(
+            SPAN,
             test,
-            cons: vec![Stmt::Block(BlockStmt {
-                span: DUMMY_SP,
-                stmts,
-                ctxt: SyntaxContext::empty(),
-            })],
-        }
+            [Statement::new_block_statement(SPAN, body, self)],
+            self,
+        )
     }
 
-    /// Wrap switch in IIFE: (() => { switch(expr) { ... } })()
     fn wrap_switch_in_iife(
         &self,
-        discriminant: Expr,
-        cases: Vec<swc_core::ecma::ast::SwitchCase>,
-    ) -> Expr {
-        let switch_stmt = Stmt::Switch(swc_core::ecma::ast::SwitchStmt {
-            span: DUMMY_SP,
-            discriminant: Box::new(discriminant),
-            cases,
-        });
-
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                span: DUMMY_SP,
-                expr: Box::new(Expr::Arrow(ArrowExpr {
-                    span: DUMMY_SP,
-                    params: vec![],
-                    body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                        span: DUMMY_SP,
-                        stmts: vec![switch_stmt],
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                    is_async: false,
-                    is_generator: false,
-                    type_params: None,
-                    return_type: None,
-                    ctxt: SyntaxContext::empty(),
-                })),
-            }))),
-            args: vec![],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+        discriminant: Expression<'a>,
+        cases: ArenaVec<'a, SwitchCase<'a>>,
+    ) -> Expression<'a> {
+        let switch_statement = Statement::new_switch_statement(SPAN, discriminant, cases, self);
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_arrow_function_expression(
+                SPAN,
+                false,
+                None,
+                FormalParameters::boxed(
+                    SPAN,
+                    FormalParameterKind::ArrowFormalParameters,
+                    [],
+                    None,
+                    self,
+                ),
+                None,
+                ArrowFunctionBody::new_function_body(SPAN, [], [switch_statement], self),
+                self,
+            ),
+            None,
+            [],
+            false,
+            self,
+        )
     }
 
-    // =========================================================================
-    // match() Utility-based Code Generation
-    // =========================================================================
-
-    /// Compile match as a call to the match() utility function.
-    /// Generates: match(scrutinee, { Variant1: (v) => ..., Variant2: ({ x, y }) => ... })
     fn compile_match_as_utility_call(
         &self,
         scrutinee: &ResolvedExpression,
         arms: &[ResolvedMatchArm],
-    ) -> Expr {
-        // Mark match utility as used
-        self.shim_tracker.mark_used(ShimType::Match);
-
-        let scrutinee_expr = self.compile_expr(scrutinee);
-
-        // Build handlers object: { Variant1: () => ..., Variant2: ({ x }) => ..., _: () => ... }
-        let handlers = self.build_match_handlers(arms);
-
-        // Generate: match(scrutinee, handlers)
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                "match".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            )))),
-            args: vec![
-                ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(scrutinee_expr),
-                },
-                ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(handlers),
-                },
+    ) -> Expression<'a> {
+        self.shim_tracker().mark_used(ShimType::Match);
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_identifier(SPAN, "match", self),
+            None,
+            [
+                Argument::from(self.compile_expr(scrutinee)),
+                Argument::from(self.build_match_handlers(arms)),
             ],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+            false,
+            self,
+        )
     }
 
-    /// Build the handlers object for match() utility
-    /// { Variant1: () => expr1, Variant2: ({ x, y }) => expr2, _: () => defaultExpr }
-    fn build_match_handlers(&self, arms: &[ResolvedMatchArm]) -> Expr {
-        let mut props: Vec<PropOrSpread> = vec![];
-        let mut processed_variants: HashSet<String> = HashSet::new();
-
+    fn build_match_handlers(&self, arms: &[ResolvedMatchArm]) -> Expression<'a> {
+        let mut properties = ArenaVec::new_in(self);
+        let mut processed_variants = HashSet::new();
         for arm in arms {
-            let (handler_name, handler_fn) = match &arm.pattern {
+            let (handler_name, handler) = match &arm.pattern {
                 ResolvedPattern::EnumVariant {
                     variant_name,
                     variant_pattern,
                     ..
                 } => {
-                    // Skip duplicate variants (first match wins)
-                    if processed_variants.contains(variant_name) {
+                    if !processed_variants.insert(variant_name.clone()) {
                         continue;
                     }
-                    processed_variants.insert(variant_name.clone());
-
-                    let handler = self.build_variant_handler(
-                        variant_pattern,
-                        &arm.body,
-                        arm.guard.as_deref(),
-                    );
-                    (variant_name.clone(), handler)
+                    (
+                        variant_name.clone(),
+                        self.build_variant_handler(variant_pattern, &arm.body),
+                    )
                 }
                 ResolvedPattern::Wildcard | ResolvedPattern::Identifier { .. } => {
-                    // Wildcard becomes the "_" handler
-                    let handler = self.build_simple_handler(&arm.body);
-                    ("_".to_string(), handler)
+                    ("_".to_string(), self.build_simple_handler(&arm.body))
                 }
-                ResolvedPattern::Literal(lit) => {
-                    // Literal pattern - use the literal value as the key
-                    let key = self.literal_to_string(lit);
-                    let handler = self.build_simple_handler(&arm.body);
-                    (key, handler)
-                }
+                ResolvedPattern::Literal(literal) => (
+                    self.literal_to_string(literal),
+                    self.build_simple_handler(&arm.body),
+                ),
                 _ => continue,
             };
-
-            props.push(PropOrSpread::Prop(Box::new(Prop::KeyValue(KeyValueProp {
-                key: PropName::Ident(IdentName::new(handler_name.into(), DUMMY_SP)),
-                value: Box::new(handler_fn),
-            }))));
+            properties.push(ObjectPropertyKind::new_object_property(
+                SPAN,
+                PropertyKind::Init,
+                PropertyKey::new_static_identifier(
+                    SPAN,
+                    Ident::from_str_in(&handler_name, self),
+                    self,
+                ),
+                handler,
+                false,
+                false,
+                false,
+                self,
+            ));
         }
-
-        Expr::Object(ObjectLit {
-            span: DUMMY_SP,
-            props,
-        })
+        Expression::new_object_expression(SPAN, properties, self)
     }
 
-    /// Build a handler function for a variant pattern
-    /// For unit variants: () => expr
-    /// For tuple variants: ({ 0: a, 1: b }) => expr (destructures positionally)
-    /// For struct variants: ({ x, y }) => expr
     fn build_variant_handler(
         &self,
         variant_pattern: &crate::semantic::EnumVariantPattern,
         body: &ResolvedExpression,
-        guard: Option<&ResolvedExpression>,
-    ) -> Expr {
+    ) -> Expression<'a> {
         use crate::semantic::EnumVariantPattern;
 
-        let body_expr = self.compile_expr(body);
-
-        // If there's a guard, wrap the body in a conditional
-        let final_body = if let Some(_guard_expr) = guard {
-            // Guards are better handled with matchWithGuards()
-            // For now, just use the body directly
-            body_expr
-        } else {
-            body_expr
-        };
-
+        let final_body = self.compile_expr(body);
         match variant_pattern {
-            EnumVariantPattern::Unit => {
-                // () => body
-                self.make_arrow_fn(vec![], final_body)
+            EnumVariantPattern::Unit => self.make_arrow_fn(ArenaVec::new_in(self), final_body),
+            EnumVariantPattern::Tuple(patterns) if patterns.is_empty() => {
+                self.make_arrow_fn(ArenaVec::new_in(self), final_body)
             }
-            EnumVariantPattern::Tuple(patterns) => {
-                // ({ 0: a, 1: b }) => body
-                if patterns.is_empty() {
-                    self.make_arrow_fn(vec![], final_body)
-                } else {
-                    let pattern = self.build_tuple_destructure_pattern_from_patterns(patterns);
-                    self.make_arrow_fn_with_pattern(pattern, final_body)
-                }
+            EnumVariantPattern::Tuple(patterns) => self.make_arrow_fn_with_pattern(
+                self.build_tuple_destructure_pattern_from_patterns(patterns),
+                final_body,
+            ),
+            EnumVariantPattern::Struct(fields) if fields.is_empty() => {
+                self.make_arrow_fn(ArenaVec::new_in(self), final_body)
             }
-            EnumVariantPattern::Struct(fields) => {
-                // ({ x, y }) => body
-                if fields.is_empty() {
-                    self.make_arrow_fn(vec![], final_body)
-                } else {
-                    let pattern = self.build_struct_destructure_pattern_from_fields(fields);
-                    self.make_arrow_fn_with_pattern(pattern, final_body)
-                }
-            }
+            EnumVariantPattern::Struct(fields) => self.make_arrow_fn_with_pattern(
+                self.build_struct_destructure_pattern_from_fields(fields),
+                final_body,
+            ),
         }
     }
 
-    /// Build a simple handler function: () => expr
-    fn build_simple_handler(&self, body: &ResolvedExpression) -> Expr {
-        let body_expr = self.compile_expr(body);
-        self.make_arrow_fn(vec![], body_expr)
+    fn build_simple_handler(&self, body: &ResolvedExpression) -> Expression<'a> {
+        self.make_arrow_fn(ArenaVec::new_in(self), self.compile_expr(body))
     }
 
-    /// Create an arrow function: () => expr
-    fn make_arrow_fn(&self, params: Vec<Pat>, body: Expr) -> Expr {
-        Expr::Arrow(ArrowExpr {
-            span: DUMMY_SP,
-            params,
-            body: Box::new(BlockStmtOrExpr::Expr(Box::new(body))),
-            is_async: false,
-            is_generator: false,
-            type_params: None,
-            return_type: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    pub(crate) fn make_arrow_fn(
+        &self,
+        params: ArenaVec<'a, FormalParameter<'a>>,
+        body: Expression<'a>,
+    ) -> Expression<'a> {
+        Expression::new_arrow_function_expression(
+            SPAN,
+            false,
+            None,
+            FormalParameters::boxed(
+                SPAN,
+                FormalParameterKind::ArrowFormalParameters,
+                params,
+                None,
+                self,
+            ),
+            None,
+            ArrowFunctionBody::from(body),
+            self,
+        )
     }
 
-    /// Create an arrow function with a destructuring pattern parameter
-    fn make_arrow_fn_with_pattern(&self, pattern: Pat, body: Expr) -> Expr {
-        Expr::Arrow(ArrowExpr {
-            span: DUMMY_SP,
-            params: vec![pattern],
-            body: Box::new(BlockStmtOrExpr::Expr(Box::new(body))),
-            is_async: false,
-            is_generator: false,
-            type_params: None,
-            return_type: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    fn make_arrow_fn_with_pattern(
+        &self,
+        pattern: BindingPattern<'a>,
+        body: Expression<'a>,
+    ) -> Expression<'a> {
+        self.make_arrow_fn(
+            ArenaVec::from_iter_in(
+                [FormalParameter::new(
+                    SPAN,
+                    [],
+                    pattern,
+                    None,
+                    None,
+                    false,
+                    None,
+                    false,
+                    false,
+                    self,
+                )],
+                self,
+            ),
+            body,
+        )
     }
 
-    /// Build object destructuring pattern for tuple: { 0: a, 1: b }
-    fn build_tuple_destructure_pattern_from_patterns(&self, patterns: &[ResolvedPattern]) -> Pat {
-        use swc_core::ecma::ast::{KeyValuePatProp, ObjectPat, ObjectPatProp};
-
-        let props: Vec<ObjectPatProp> = patterns
-            .iter()
-            .enumerate()
-            .map(|(idx, pattern)| {
-                ObjectPatProp::KeyValue(KeyValuePatProp {
-                    key: PropName::Num(swc_core::ecma::ast::Number {
-                        span: DUMMY_SP,
-                        value: idx as f64,
-                        raw: None,
-                    }),
-                    value: Box::new(self.compile_pattern(pattern)),
-                })
-            })
-            .collect();
-
-        Pat::Object(ObjectPat {
-            span: DUMMY_SP,
-            props,
-            optional: false,
-            type_ann: None,
-        })
+    fn build_tuple_destructure_pattern_from_patterns(
+        &self,
+        patterns: &[ResolvedPattern],
+    ) -> BindingPattern<'a> {
+        let properties = ArenaVec::from_iter_in(
+            patterns.iter().enumerate().map(|(index, pattern)| {
+                BindingProperty::new(
+                    SPAN,
+                    PropertyKey::new_numeric_literal(
+                        SPAN,
+                        index_number(index),
+                        None,
+                        NumberBase::Decimal,
+                        self,
+                    ),
+                    self.compile_pattern(pattern),
+                    false,
+                    false,
+                    self,
+                )
+            }),
+            self,
+        );
+        BindingPattern::new_object_pattern(SPAN, properties, None, self)
     }
 
-    /// Build object destructuring pattern for struct: { x, y }
     fn build_struct_destructure_pattern_from_fields(
         &self,
         fields: &[(String, ResolvedPattern)],
-    ) -> Pat {
-        use swc_core::ecma::ast::{
-            AssignPatProp, BindingIdent, KeyValuePatProp, ObjectPat, ObjectPatProp,
-        };
-
-        let props: Vec<ObjectPatProp> = fields
-            .iter()
-            .map(|(field_name, pattern)| {
-                let ts_field_name = field_name.to_case(Case::Camel);
-
-                if let ResolvedPattern::Identifier { name, .. } = pattern {
-                    let binding_name = name.to_case(Case::Camel);
-                    if binding_name == ts_field_name {
-                        return ObjectPatProp::Assign(AssignPatProp {
-                            span: DUMMY_SP,
-                            key: BindingIdent {
-                                id: Ident::new(
-                                    binding_name.into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                ),
-                                type_ann: None,
-                            },
-                            value: None,
-                        });
-                    }
-                }
-
-                ObjectPatProp::KeyValue(KeyValuePatProp {
-                    key: PropName::Ident(IdentName::new(ts_field_name.into(), DUMMY_SP)),
-                    value: Box::new(self.compile_pattern(pattern)),
-                })
-            })
-            .collect();
-
-        Pat::Object(ObjectPat {
-            span: DUMMY_SP,
-            props,
-            optional: false,
-            type_ann: None,
-        })
+    ) -> BindingPattern<'a> {
+        let properties = ArenaVec::from_iter_in(
+            fields.iter().map(|(field_name, pattern)| {
+                let field_name = field_name.to_case(Case::Camel);
+                let shorthand = matches!(
+                    pattern,
+                    ResolvedPattern::Identifier { name, .. }
+                        if name.to_case(Case::Camel) == field_name
+                );
+                BindingProperty::new(
+                    SPAN,
+                    PropertyKey::new_static_identifier(
+                        SPAN,
+                        Ident::from_str_in(&field_name, self),
+                        self,
+                    ),
+                    self.compile_pattern(pattern),
+                    shorthand,
+                    false,
+                    self,
+                )
+            }),
+            self,
+        );
+        BindingPattern::new_object_pattern(SPAN, properties, None, self)
     }
 
-    /// Convert a literal to its string representation for use as object key
-    fn literal_to_string(&self, lit: &crate::semantic::ResolvedLiteral) -> String {
+    fn literal_to_string(&self, literal: &crate::semantic::ResolvedLiteral) -> String {
         use crate::semantic::ResolvedLiteral;
-        match lit {
-            ResolvedLiteral::Number(s) => s.clone(),
-            ResolvedLiteral::BigInt(s) => s.clone(),
-            ResolvedLiteral::String(s) => s.clone(),
-            ResolvedLiteral::Char(c) => c.to_string(),
-            ResolvedLiteral::Bool(b) => b.to_string(),
+        match literal {
+            ResolvedLiteral::Number(value)
+            | ResolvedLiteral::BigInt(value)
+            | ResolvedLiteral::String(value) => value.clone(),
+            ResolvedLiteral::Char(value) => value.to_string(),
+            ResolvedLiteral::Bool(value) => value.to_string(),
             ResolvedLiteral::Unit => "undefined".to_string(),
             ResolvedLiteral::Null => "null".to_string(),
         }

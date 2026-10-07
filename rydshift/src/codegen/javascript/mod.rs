@@ -10,69 +10,69 @@ use crate::codegen::Codegen;
 use crate::registry::{DereferenceSemantics, SymbolInfo};
 use crate::semantic::{self, ResolvedExpression, ResolvedExpressionKind};
 use convert_case::{Case, Casing};
+use oxc_allocator::{Allocator, ArenaBox, ArenaVec, GetAllocator};
+use oxc_ast::ast::{
+    Argument, ArrowFunctionBody, AssignmentOperator, AssignmentTarget, BindingIdentifier,
+    BindingPattern, ExportSpecifier, Expression, FormalParameter, FormalParameterKind,
+    FormalParameters, Function, Ident, IdentifierName, ImportDeclarationSpecifier,
+    ImportOrExportKind, ModuleExportName, ObjectPropertyKind, Program, SourceType, Statement, Str,
+    StringLiteral, VariableDeclarationKind, VariableDeclarator,
+};
+use oxc_ast::builder::{AstBuilder, GetAstBuilder};
+use oxc_span::{SPAN, Span};
 use shim_tracker::ShimTracker;
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
-use swc_core::common::comments::{Comment, CommentKind, Comments, SingleThreadedComments};
-use swc_core::common::{BytePos, DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    ArrowExpr, AssignExpr, AssignOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Decl, Expr,
-    ExprOrSpread, ExprStmt, Function, Ident, ImportDecl, ImportNamedSpecifier, ImportPhase,
-    ImportSpecifier, MemberExpr, MemberProp, Module, ModuleDecl, ModuleItem, ObjectLit, ParenExpr,
-    Pat, PropOrSpread, SpreadElement, Stmt, Str, VarDecl, VarDeclKind, VarDeclarator,
-};
+
+use crate::codegen::comments::{CommentOverflow, CommentStore};
 
 pub struct JsCodegen<'a> {
     pub module: &'a semantic::ModuleContext,
+    /// Builds nodes in the arena of the program being generated
+    ast: AstBuilder<'a>,
     /// Counter for generating unique wildcard names
     wildcard_counter: Cell<u32>,
     /// Counter for generating unique try variable names (for ? operator)
     try_counter: Cell<u32>,
     /// Tracks which runtime library types are used
     shim_tracker: ShimTracker,
-    /// Comments to be attached to generated code
-    comments: SingleThreadedComments,
-    /// Counter for generating unique positions for comments
-    comment_pos_counter: Cell<u32>,
+    /// Leading comments of the generated program, JSDoc carrying the types
+    comments: CommentStore,
     /// Tracks which namespace variables have been declared (to avoid duplicates)
     declared_namespaces: RefCell<HashSet<String>>,
 }
 
+impl<'a> GetAstBuilder<'a> for JsCodegen<'a> {
+    type Builder = AstBuilder<'a>;
+
+    fn builder(&self) -> &AstBuilder<'a> {
+        &self.ast
+    }
+}
+
+impl<'a> GetAllocator<'a> for JsCodegen<'a> {
+    fn allocator(&self) -> &'a Allocator {
+        self.ast.allocator()
+    }
+}
+
 impl<'a> JsCodegen<'a> {
-    pub fn new(module: &'a semantic::ModuleContext) -> Self {
+    pub fn new(module: &'a semantic::ModuleContext, allocator: &'a Allocator) -> Self {
         Self {
             module,
+            ast: AstBuilder::new(allocator),
             wildcard_counter: Cell::new(0),
             try_counter: Cell::new(0),
             shim_tracker: ShimTracker::new(),
-            comments: SingleThreadedComments::default(),
-            comment_pos_counter: Cell::new(1),
+            comments: CommentStore::default(),
             declared_namespaces: RefCell::new(HashSet::new()),
         }
     }
 
-    /// Get a unique byte position for attaching comments
-    pub fn next_comment_pos(&self) -> BytePos {
-        let pos = self.comment_pos_counter.get();
-        self.comment_pos_counter.set(pos + 1);
-        BytePos(pos)
-    }
-
-    /// Attach a JSDoc comment as a leading comment at the given position
-    pub fn attach_jsdoc(&self, pos: BytePos, lines: Vec<String>) {
-        if lines.is_empty() {
-            return;
-        }
-        let content = format!("*\n * {}\n ", lines.join("\n * "));
-        self.comments.add_leading(
-            pos,
-            Comment {
-                kind: CommentKind::Block,
-                span: DUMMY_SP,
-                text: content.into(),
-            },
-        );
+    /// Registers a JSDoc block and returns the span to give the node it documents
+    pub fn jsdoc(&self, lines: &[String]) -> Span {
+        self.comments.jsdoc(lines)
     }
 
     /// Get a reference to the shim tracker
@@ -126,7 +126,7 @@ impl<'a> JsCodegen<'a> {
         } else {
             let path_str = path_segments
                 .iter()
-                .map(|s| s.as_str())
+                .map(|segment| segment.as_str())
                 .collect::<Vec<_>>()
                 .join("/");
             base_dir.join(path_str).with_extension("js")
@@ -144,7 +144,7 @@ impl<'a> JsCodegen<'a> {
                 // Check if all variants are unit variants
                 return variants
                     .values()
-                    .all(|v| matches!(v, crate::registry::EnumVariant::Unit));
+                    .all(|variant| matches!(variant, crate::registry::EnumVariant::Unit));
             }
         }
         // If we can't find the enum, assume it's complex to be safe
@@ -155,20 +155,20 @@ impl<'a> JsCodegen<'a> {
     ///
     /// Converts Rust `use` statements to JavaScript imports.
     /// Only generates imports for external modules (not `crate::` paths).
-    fn generate_imports(&self) -> Vec<ModuleItem> {
-        let mut imports = Vec::new();
+    fn generate_imports(&self) -> ArenaVec<'a, Statement<'a>> {
+        let mut imports = ArenaVec::new_in(self);
 
         for resolved_import in &self.module.imports {
             // Skip glob imports and internal crate imports
             if resolved_import.is_glob {
                 continue;
             }
-            if resolved_import.path.first().map(|s| s.as_str()) == Some("crate") {
+            if resolved_import.path.first().map(|segment| segment.as_str()) == Some("crate") {
                 continue;
             }
 
             // Skip std/core imports since they don't map to JS modules
-            let first = resolved_import.path.first().map(|s| s.as_str());
+            let first = resolved_import.path.first().map(|segment| segment.as_str());
             if first == Some("std") || first == Some("core") || first == Some("alloc") {
                 continue;
             }
@@ -178,9 +178,10 @@ impl<'a> JsCodegen<'a> {
             if first == Some("mirror") {
                 // Check if this is a web API global (document, window, console, etc.)
                 let is_web_api_global = resolved_import.path.len() >= 3
-                    && resolved_import.path.get(1).map(|s| s.as_str()) == Some("web_api")
+                    && resolved_import.path.get(1).map(|segment| segment.as_str())
+                        == Some("web_api")
                     && matches!(
-                        resolved_import.path.get(2).map(|s| s.as_str()),
+                        resolved_import.path.get(2).map(|segment| segment.as_str()),
                         Some(
                             "document" | "window" | "console" | "local_storage" | "session_storage"
                         )
@@ -192,42 +193,33 @@ impl<'a> JsCodegen<'a> {
 
             // Generate import path: convert Rust path to JS module path
             // e.g., ["external", "module", "Item"] -> "external/module"
-            if resolved_import.path.len() >= 2 {
-                let module_path = resolved_import.path[..resolved_import.path.len() - 1].join("/");
-
-                let import = ModuleItem::ModuleDecl(ModuleDecl::Import(ImportDecl {
-                    span: DUMMY_SP,
-                    specifiers: vec![ImportSpecifier::Named(ImportNamedSpecifier {
-                        span: DUMMY_SP,
-                        local: Ident::new(
-                            resolved_import.local_name.clone().into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ),
-                        imported: None, // Same name
-                        is_type_only: false,
-                    })],
-                    src: Box::new(Str {
-                        span: DUMMY_SP,
-                        value: module_path.into(),
-                        raw: None,
-                    }),
-                    type_only: false,
-                    with: None,
-                    phase: ImportPhase::Evaluation,
-                }));
-
-                imports.push(import);
+            if let Some((_item_name, module_segments)) = resolved_import.path.split_last()
+                && !module_segments.is_empty()
+            {
+                let module_path = module_segments.join("/");
+                let local_name = Ident::from_str_in(&resolved_import.local_name, self);
+                imports.push(Statement::new_import_declaration(
+                    SPAN,
+                    Some(ArenaVec::from_array_in(
+                        [ImportDeclarationSpecifier::new_import_specifier(
+                            SPAN,
+                            ModuleExportName::new_identifier_name(SPAN, local_name, self),
+                            BindingIdentifier::new(SPAN, local_name, self),
+                            ImportOrExportKind::Value,
+                            self,
+                        )],
+                        self,
+                    )),
+                    StringLiteral::new(SPAN, Str::from_str_in(&module_path, self), None, self),
+                    None,
+                    None,
+                    ImportOrExportKind::Value,
+                    self,
+                ));
             }
         }
 
         imports
-    }
-
-    /// Generate module with JSDoc comments for JavaScript output
-    pub fn generate_with_comments(self) -> (Module, SingleThreadedComments) {
-        let module = self.generate();
-        (module, self.comments)
     }
 
     /// Generate a JavaScript namespace using IIFE pattern.
@@ -250,13 +242,11 @@ impl<'a> JsCodegen<'a> {
     pub fn make_js_namespace(
         &self,
         name: &str,
-        functions: Vec<(String, Function)>,
-        jsdoc_comment: Option<BytePos>,
-    ) -> Vec<ModuleItem> {
-        use swc_core::common::Span;
-
-        let mut items = Vec::new();
-        let ns_ident = Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
+        functions: Vec<(String, ArenaBox<'a, Function<'a>>)>,
+        jsdoc: Span,
+    ) -> ArenaVec<'a, Statement<'a>> {
+        let mut items = ArenaVec::new_in(self);
+        let namespace_name = Ident::from_str_in(name, self);
 
         // Only emit `var TypeName = {};` if this namespace hasn't been declared yet
         let already_declared = self.declared_namespaces.borrow().contains(name);
@@ -265,29 +255,20 @@ impl<'a> JsCodegen<'a> {
                 .borrow_mut()
                 .insert(name.to_string());
 
-            let span = jsdoc_comment
-                .map(|pos| Span::new(pos, pos))
-                .unwrap_or(DUMMY_SP);
-            let var_decl = ModuleItem::Stmt(Stmt::Decl(Decl::Var(Box::new(VarDecl {
-                span,
-                kind: VarDeclKind::Var,
-                declare: false,
-                decls: vec![VarDeclarator {
-                    span: DUMMY_SP,
-                    name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                        id: ns_ident.clone(),
-                        type_ann: None,
-                    }),
-                    // Initialize directly with {} to avoid use-before-declaration
-                    init: Some(Box::new(Expr::Object(ObjectLit {
-                        span: DUMMY_SP,
-                        props: vec![],
-                    }))),
-                    definite: false,
-                }],
-                ctxt: SyntaxContext::empty(),
-            }))));
-            items.push(var_decl);
+            items.push(Statement::new_variable_declaration(
+                jsdoc,
+                VariableDeclarationKind::Var,
+                [VariableDeclarator::new(
+                    SPAN,
+                    BindingPattern::new_binding_identifier(SPAN, namespace_name, self),
+                    None,
+                    Some(Expression::new_object_expression(SPAN, [], self)),
+                    false,
+                    self,
+                )],
+                false,
+                self,
+            ));
         }
 
         if functions.is_empty() {
@@ -295,131 +276,141 @@ impl<'a> JsCodegen<'a> {
         }
 
         // Build IIFE body: TypeName.methodName = function(...) { ... };
-        let mut iife_stmts = Vec::new();
+        let mut iife_statements = ArenaVec::new_in(self);
         for (method_name, func) in functions {
-            // TypeName.methodName = (...) => { ... }
-            let arrow = ArrowExpr {
-                span: func.span,
-                params: func.params.into_iter().map(|p| p.pat).collect(),
-                body: Box::new(BlockStmtOrExpr::BlockStmt(func.body.unwrap_or_default())),
-                is_async: func.is_async,
-                is_generator: func.is_generator,
-                type_params: None,
-                return_type: None,
-                ctxt: SyntaxContext::empty(),
+            let function = func.unbox();
+            let method_span = function.span;
+            let parameters = function.params.unbox();
+            let (directives, statements) = if let Some(body) = function.body {
+                let body = body.unbox();
+                (body.directives, body.statements)
+            } else {
+                (ArenaVec::new_in(self), ArenaVec::new_in(self))
             };
-            let assign = Stmt::Expr(ExprStmt {
-                span: DUMMY_SP,
-                expr: Box::new(Expr::Assign(AssignExpr {
-                    span: DUMMY_SP,
-                    op: AssignOp::Assign,
-                    left: swc_core::ecma::ast::AssignTarget::Simple(
-                        swc_core::ecma::ast::SimpleAssignTarget::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(ns_ident.clone())),
-                            prop: MemberProp::Ident(swc_core::ecma::ast::IdentName::new(
-                                method_name.into(),
-                                DUMMY_SP,
-                            )),
-                        }),
+            let arrow = Expression::new_arrow_function_expression(
+                SPAN,
+                function.r#async,
+                None,
+                FormalParameters::boxed(
+                    SPAN,
+                    FormalParameterKind::ArrowFormalParameters,
+                    parameters.items,
+                    parameters.rest,
+                    self,
+                ),
+                None,
+                ArrowFunctionBody::new_function_body(SPAN, directives, statements, self),
+                self,
+            );
+            iife_statements.push(Statement::new_expression_statement(
+                method_span,
+                Expression::new_assignment_expression(
+                    SPAN,
+                    AssignmentOperator::Assign,
+                    AssignmentTarget::new_static_member_expression(
+                        SPAN,
+                        Expression::new_identifier(SPAN, namespace_name, self),
+                        IdentifierName::new(SPAN, Ident::from_str_in(&method_name, self), self),
+                        false,
+                        self,
                     ),
-                    right: Box::new(Expr::Arrow(arrow)),
-                })),
-            });
-            iife_stmts.push(assign);
+                    arrow,
+                    self,
+                ),
+                self,
+            ));
         }
 
         // ((TypeName) => { ... })(TypeName)
-        let param_ident = Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty());
-        let iife_arrow = ArrowExpr {
-            span: DUMMY_SP,
-            params: vec![Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                id: param_ident,
-                type_ann: None,
-            })],
-            body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                span: DUMMY_SP,
-                stmts: iife_stmts,
-                ctxt: SyntaxContext::empty(),
-            })),
-            is_async: false,
-            is_generator: false,
-            type_params: None,
-            return_type: None,
-            ctxt: SyntaxContext::empty(),
-        };
-        let iife = Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                span: DUMMY_SP,
-                expr: Box::new(Expr::Arrow(iife_arrow)),
-            }))),
-            args: vec![ExprOrSpread {
-                spread: None,
-                // Just pass TypeName (already initialized above)
-                expr: Box::new(Expr::Ident(ns_ident.clone())),
-            }],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        });
-
-        items.push(ModuleItem::Stmt(Stmt::Expr(ExprStmt {
-            span: DUMMY_SP,
-            expr: Box::new(iife),
-        })));
+        let parameter = FormalParameter::new(
+            SPAN,
+            [],
+            BindingPattern::new_binding_identifier(SPAN, namespace_name, self),
+            None,
+            None,
+            false,
+            None,
+            false,
+            false,
+            self,
+        );
+        let iife_arrow = Expression::new_arrow_function_expression(
+            SPAN,
+            false,
+            None,
+            FormalParameters::boxed(
+                SPAN,
+                FormalParameterKind::ArrowFormalParameters,
+                [parameter],
+                None,
+                self,
+            ),
+            None,
+            ArrowFunctionBody::new_function_body(SPAN, [], iife_statements, self),
+            self,
+        );
+        items.push(Statement::new_expression_statement(
+            SPAN,
+            Expression::new_call_expression(
+                SPAN,
+                iife_arrow,
+                None,
+                [Argument::from(Expression::new_identifier(
+                    SPAN,
+                    namespace_name,
+                    self,
+                ))],
+                false,
+                self,
+            ),
+            self,
+        ));
 
         // Add export { TypeName } for ES modules - only if not already exported
         // (multiple impl blocks for the same type should only export once)
         if !already_declared {
-            items.push(ModuleItem::ModuleDecl(ModuleDecl::ExportNamed(
-                swc_core::ecma::ast::NamedExport {
-                    span: DUMMY_SP,
-                    specifiers: vec![swc_core::ecma::ast::ExportSpecifier::Named(
-                        swc_core::ecma::ast::ExportNamedSpecifier {
-                            span: DUMMY_SP,
-                            orig: swc_core::ecma::ast::ModuleExportName::Ident(ns_ident.clone()),
-                            exported: None,
-                            is_type_only: false,
-                        },
-                    )],
-                    src: None,
-                    type_only: false,
-                    with: None,
-                },
-            )));
+            items.push(Statement::new_export_named_declaration(
+                SPAN,
+                [ExportSpecifier::new(
+                    SPAN,
+                    ModuleExportName::new_identifier_reference(SPAN, namespace_name, self),
+                    ModuleExportName::new_identifier_name(SPAN, namespace_name, self),
+                    ImportOrExportKind::Value,
+                    self,
+                )],
+                ImportOrExportKind::Value,
+                self,
+            ));
         }
 
         items
     }
 
     /// Generate the import statement for used runtime library types
-    fn generate_shim_import(&self) -> ModuleItem {
-        let specifiers: Vec<ImportSpecifier> = self
-            .shim_tracker
-            .get_used_types()
-            .into_iter()
-            .map(|name| {
-                ImportSpecifier::Named(ImportNamedSpecifier {
-                    span: DUMMY_SP,
-                    local: Ident::new(name.into(), DUMMY_SP, SyntaxContext::empty()),
-                    imported: None,
-                    is_type_only: false,
-                })
-            })
-            .collect();
-
-        ModuleItem::ModuleDecl(ModuleDecl::Import(ImportDecl {
-            span: DUMMY_SP,
-            specifiers,
-            src: Box::new(Str {
-                span: DUMMY_SP,
-                value: crate::codegen::shared::RUNTIME_MODULE.into(),
-                raw: None,
+    fn generate_shim_import(&self) -> Statement<'a> {
+        let specifiers = ArenaVec::from_iter_in(
+            self.shim_tracker.get_used_types().into_iter().map(|name| {
+                let imported_name = Ident::from_str_in(name, self);
+                ImportDeclarationSpecifier::new_import_specifier(
+                    SPAN,
+                    ModuleExportName::new_identifier_name(SPAN, imported_name, self),
+                    BindingIdentifier::new(SPAN, imported_name, self),
+                    ImportOrExportKind::Value,
+                    self,
+                )
             }),
-            type_only: false,
-            with: None,
-            phase: ImportPhase::Evaluation,
-        }))
+            self,
+        );
+
+        Statement::new_import_declaration(
+            SPAN,
+            Some(specifiers),
+            StringLiteral::new(SPAN, crate::codegen::shared::RUNTIME_MODULE, None, self),
+            None,
+            None,
+            ImportOrExportKind::Value,
+            self,
+        )
     }
 }
 
@@ -428,20 +419,15 @@ impl<'a> JsCodegen<'a> {
 // =============================================================================
 
 impl<'a> Codegen for JsCodegen<'a> {
-    type Output = Module;
-    type ExprOutput = Expr;
+    type Output = Result<Program<'a>, CommentOverflow>;
+    type ExprOutput = Expression<'a>;
 
-    fn generate(&self) -> Module {
-        let mut body = Vec::new();
-
-        // Generate import statements from module.imports (use statements)
-        for import_stmt in self.generate_imports() {
-            body.push(import_stmt);
-        }
+    fn generate(&self) -> Result<Program<'a>, CommentOverflow> {
+        let mut body = self.generate_imports();
 
         for item in &self.module.items {
-            if let Some(module_items) = self.generate_item(item) {
-                body.extend(module_items);
+            if let Some(statements) = self.generate_item(item) {
+                body.extend(statements);
             }
         }
 
@@ -451,14 +437,20 @@ impl<'a> Codegen for JsCodegen<'a> {
             body.insert(0, import);
         }
 
-        Module {
-            span: DUMMY_SP,
+        let (source_text, comments) = self.comments.finish(self.allocator())?;
+        Ok(Program::new(
+            SPAN,
+            SourceType::mjs(),
+            source_text,
+            comments,
+            None,
+            [],
             body,
-            shebang: None,
-        }
+            self,
+        ))
     }
 
-    fn compile_expr(&self, expr: &ResolvedExpression) -> Expr {
+    fn compile_expr(&self, expr: &ResolvedExpression) -> Expression<'a> {
         match &expr.kind {
             ResolvedExpressionKind::Literal(lit) => {
                 self.compile_literal(lit, Some(&expr.resolved_type))
@@ -468,25 +460,29 @@ impl<'a> Codegen for JsCodegen<'a> {
                     match info {
                         SymbolInfo::Variable { name, .. } => {
                             // Preserve SCREAMING_SNAKE_CASE for constants
-                            let ts_name = if name
-                                .chars()
-                                .all(|c| c.is_uppercase() || c == '_' || c.is_numeric())
-                            {
+                            let ts_name = if name.chars().all(|character| {
+                                character.is_uppercase()
+                                    || character == '_'
+                                    || character.is_numeric()
+                            }) {
                                 name.clone()
                             } else {
                                 name.to_case(Case::Camel)
                             };
-                            Expr::Ident(Ident::new(
-                                ts_name.into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))
+                            Expression::new_identifier(
+                                SPAN,
+                                Ident::from_str_in(&ts_name, self),
+                                self,
+                            )
                         }
-                        SymbolInfo::Function { name, .. } => Expr::Ident(Ident::new(
-                            name.to_case(Case::Camel).into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        )),
+                        SymbolInfo::Function { name, .. } => {
+                            let function_name = name.to_case(Case::Camel);
+                            Expression::new_identifier(
+                                SPAN,
+                                Ident::from_str_in(&function_name, self),
+                                self,
+                            )
+                        }
                         _ => self.undefined_expr(),
                     }
                 } else {
@@ -561,13 +557,13 @@ impl<'a> Codegen for JsCodegen<'a> {
                         } else {
                             // Copy: create a shallow copy via object spread for complex types
                             let inner_expr = self.compile_expr(inner);
-                            Expr::Object(ObjectLit {
-                                span: DUMMY_SP,
-                                props: vec![PropOrSpread::Spread(SpreadElement {
-                                    dot3_token: DUMMY_SP,
-                                    expr: Box::new(inner_expr),
-                                })],
-                            })
+                            Expression::new_object_expression(
+                                SPAN,
+                                [ObjectPropertyKind::new_spread_property(
+                                    SPAN, inner_expr, self,
+                                )],
+                                self,
+                            )
                         }
                     }
                 }
@@ -663,5 +659,49 @@ impl<'a> Codegen for JsCodegen<'a> {
                 args,
             } => self.compile_web_api_call(global_name, method_name, args),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::JsCodegen;
+    use crate::codegen::Codegen;
+    use crate::codegen::emit::emit_program;
+    use oxc_allocator::Allocator;
+
+    fn compile_js(source: &str) -> String {
+        let file = syn::parse_file(source).expect("test source parses");
+        let module = crate::registry::analyze_file(&file).expect("test source analyzes");
+        let allocator = Allocator::default();
+        let program = JsCodegen::new(&module, &allocator)
+            .generate()
+            .expect("comments fit in one program");
+        emit_program(&program)
+    }
+
+    /// Asserts the JSDoc block containing `tag` ends right before `declaration`.
+    fn assert_jsdoc_precedes(code: &str, tag: &str, declaration: &str) {
+        let tag_start = code
+            .find(tag)
+            .unwrap_or_else(|| panic!("no {tag} in:\n{code}"));
+        let declaration_start = code
+            .find(declaration)
+            .unwrap_or_else(|| panic!("no {declaration} in:\n{code}"));
+        let between = code
+            .get(tag_start + tag.len()..declaration_start)
+            .unwrap_or_else(|| panic!("{tag} is not before {declaration} in:\n{code}"));
+        assert_eq!(between.trim(), "*/", "{code}");
+    }
+
+    #[test]
+    fn test_static_jsdoc_precedes_its_export() {
+        let code = compile_js("pub static LIMIT: i32 = 10;");
+        assert_jsdoc_precedes(&code, "@type {number}", "export const limit");
+    }
+
+    #[test]
+    fn test_function_jsdoc_precedes_its_export() {
+        let code = compile_js("pub fn double(value: i32) -> i32 { value * 2 }");
+        assert_jsdoc_precedes(&code, "@returns {number}", "export function double");
     }
 }

@@ -6,11 +6,13 @@ mod report;
 mod semantic;
 
 use codegen::Codegen;
-use codegen::emit::emit_module;
+use codegen::emit::emit_program;
 use std::env;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
+
+use oxc_allocator::Allocator;
 
 use config::ExpansionConfig;
 use expand::ExpansionResult;
@@ -361,29 +363,22 @@ fn main() {
         // Generate code for each module and write to separate files
         let mut files_written = 0;
         for (_path, module) in analyzed.context.modules_in_order() {
-            let (module_code, out_path) = match output_format {
+            let allocator = Allocator::default();
+            let (program, out_path) = match output_format {
                 OutputFormat::TypeScript => {
-                    let codegen = crate::codegen::TsCodegen::new(module);
-                    let out_path = codegen.output_path(output_dir);
-                    match emit_module(codegen.generate(), None) {
-                        Ok(code) => (code, out_path),
-                        Err(error) => {
-                            eprintln!("Emission error for {}: {error}", out_path.display());
-                            std::process::exit(1);
-                        }
-                    }
+                    let codegen = crate::codegen::TsCodegen::new(module, &allocator);
+                    (codegen.generate(), codegen.output_path(output_dir))
                 }
                 OutputFormat::JavaScript => {
-                    let codegen = crate::codegen::JsCodegen::new(module);
-                    let out_path = codegen.output_path(output_dir);
-                    let (swc_module, comments) = codegen.generate_with_comments();
-                    match emit_module(swc_module, Some(&comments)) {
-                        Ok(code) => (code, out_path),
-                        Err(error) => {
-                            eprintln!("Emission error for {}: {error}", out_path.display());
-                            std::process::exit(1);
-                        }
-                    }
+                    let codegen = crate::codegen::JsCodegen::new(module, &allocator);
+                    (codegen.generate(), codegen.output_path(output_dir))
+                }
+            };
+            let module_code = match program {
+                Ok(program) => emit_program(&program),
+                Err(error) => {
+                    eprintln!("Emission error for {}: {error}", out_path.display());
+                    std::process::exit(1);
                 }
             };
 
@@ -432,20 +427,17 @@ fn main() {
                             eprintln!("[trace] analyze: {:?}", analyze_start.elapsed());
                         }
                         let codegen_start = std::time::Instant::now();
-                        let emitted = match output_format {
-                            OutputFormat::TypeScript => emit_module(
-                                crate::codegen::TsCodegen::new(&module).generate(),
-                                None,
-                            ),
+                        let allocator = Allocator::default();
+                        let program = match output_format {
+                            OutputFormat::TypeScript => {
+                                crate::codegen::TsCodegen::new(&module, &allocator).generate()
+                            }
                             OutputFormat::JavaScript => {
-                                let (swc_module, comments) =
-                                    crate::codegen::JsCodegen::new(&module)
-                                        .generate_with_comments();
-                                emit_module(swc_module, Some(&comments))
+                                crate::codegen::JsCodegen::new(&module, &allocator).generate()
                             }
                         };
-                        let result = match emitted {
-                            Ok(code) => Some(code),
+                        let result = match program {
+                            Ok(program) => Some(emit_program(&program)),
                             Err(error) => {
                                 eprintln!("Emission error: {error}");
                                 std::process::exit(1);

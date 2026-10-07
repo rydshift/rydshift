@@ -1,8 +1,8 @@
 use super::JsCodegen;
 use crate::codegen::Codegen;
 use crate::semantic::ResolvedExpression;
-use swc_core::common::DUMMY_SP;
-use swc_core::ecma::ast::{CondExpr, Expr};
+use oxc_ast::ast::Expression;
+use oxc_span::SPAN;
 
 impl<'a> JsCodegen<'a> {
     pub(crate) fn compile_if_expr(
@@ -10,20 +10,16 @@ impl<'a> JsCodegen<'a> {
         condition: &ResolvedExpression,
         then_block: &crate::semantic::ResolvedBlock,
         else_block: Option<&crate::semantic::ResolvedBlock>,
-    ) -> Expr {
-        let cond = Box::new(self.compile_expr(condition));
-        let cons = Box::new(self.compile_block_value(then_block));
-        let alt = if let Some(else_b) = else_block {
-            Box::new(self.compile_block_value(else_b))
-        } else {
-            Box::new(self.undefined_expr())
-        };
-
-        Expr::Cond(CondExpr {
-            span: DUMMY_SP,
-            test: cond,
-            cons,
-            alt,
-        })
+    ) -> Expression<'a> {
+        Expression::new_conditional_expression(
+            SPAN,
+            self.compile_expr(condition),
+            self.compile_block_value(then_block),
+            else_block.map_or_else(
+                || self.undefined_expr(),
+                |block| self.compile_block_value(block),
+            ),
+            self,
+        )
     }
 }

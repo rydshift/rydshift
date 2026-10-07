@@ -1,6 +1,7 @@
-//! Expression code generation - translates ResolvedExpression to SWC AST
+//! Expression code generation for resolved expressions.
 
 use crate::codegen::Codegen;
+use crate::codegen::shared::index_number;
 
 mod expr_assign;
 mod expr_binary;
@@ -22,140 +23,116 @@ mod expr_while;
 mod helpers;
 
 use crate::codegen::typescript::types::TypeCompiler;
-use crate::registry::{EnumVariant, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
+use crate::registry::{
+    EnumVariant, GenericParam, PrimitiveType, ResolvedType, SymbolId, SymbolInfo,
+};
 use crate::semantic::{
     EnumVariantKind, JsGlobalConstant, ResolvedExpression, ResolvedExpressionKind,
 };
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    ArrowExpr, AwaitExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, Expr,
-    ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit, ParenExpr,
-    PropOrSpread, Stmt, Str, TsConstAssertion, TsTypeParamInstantiation, UnaryExpr, UnaryOp,
+use oxc_allocator::{ArenaBox, ArenaVec, CloneIn, GetAllocator};
+use oxc_ast::ast::{
+    Argument, ArrowFunctionBody, BinaryOperator, BindingPattern, Expression, FormalParameter,
+    FormalParameterKind, FormalParameters, Ident, IdentifierName, NumberBase, ObjectPropertyKind,
+    PropertyKey, PropertyKind, Statement, TSTypeParameterInstantiation, UnaryOperator,
 };
+use oxc_span::SPAN;
 
 pub(super) use super::TsCodegen;
 use super::shim_tracker::ShimType;
 
 impl<'a> TsCodegen<'a> {
-    /// Compile a standalone function call from stdlib/external crate (e.g., std::mem::drop)
     pub(crate) fn compile_std_function_call(
         &self,
         path: &str,
         args: &[ResolvedExpression],
-    ) -> Expr {
-        let compiled_args: Vec<ExprOrSpread> = args
-            .iter()
-            .map(|arg| ExprOrSpread {
-                spread: None,
-                expr: Box::new(self.compile_expr(arg)),
-            })
-            .collect();
-
-        // Handle common stdlib functions with JavaScript equivalents
+    ) -> Expression<'a> {
+        let compiled_args: ArenaVec<'a, Argument<'a>> = ArenaVec::from_iter_in(
+            args.iter()
+                .map(|argument| Argument::from(self.compile_expr(argument))),
+            self,
+        );
         match path {
-            // std::mem functions
-            "std::mem::drop" => {
-                // drop() is a no-op in JavaScript - just evaluate the expression
-                if let Some(arg) = compiled_args.into_iter().next() {
-                    *arg.expr
-                } else {
-                    self.undefined_expr()
+            "std::mem::drop" | "std::mem::take" | "std::mem::replace"
+                if !compiled_args.is_empty() =>
+            {
+                match compiled_args.into_iter().next() {
+                    Some(Argument::SpreadElement(spread)) => spread.unbox().argument,
+                    Some(argument) => match Expression::try_from(argument) {
+                        Ok(expression) => expression,
+                        Err(_) => self.undefined_expr(),
+                    },
+                    None => self.undefined_expr(),
                 }
             }
-            "std::mem::swap" => {
-                // swap(&mut a, &mut b) -> [a, b] = [b, a] (requires IIFE for expression context)
-                // For now, just compile as undefined (swap is typically used as statement)
+            "std::mem::drop" | "std::mem::take" | "std::mem::replace" | "std::mem::swap" => {
                 self.undefined_expr()
             }
-            "std::mem::take" | "std::mem::replace" => {
-                // take/replace need IIFE - just return the first arg for now
-                if let Some(arg) = compiled_args.into_iter().next() {
-                    *arg.expr
-                } else {
-                    self.undefined_expr()
-                }
-            }
-
-            // std::cmp functions
             "std::cmp::max" | "core::cmp::max" => {
                 self.static_method_call("Math", "max", compiled_args, None)
             }
             "std::cmp::min" | "core::cmp::min" => {
                 self.static_method_call("Math", "min", compiled_args, None)
             }
-
-            // std::convert functions
-            "std::convert::identity" | "core::convert::identity" => {
-                if let Some(arg) = compiled_args.into_iter().next() {
-                    *arg.expr
-                } else {
-                    self.undefined_expr()
-                }
-            }
-
-            // Default: generate a qualified call (may need import handling)
+            "std::convert::identity" | "core::convert::identity" => compiled_args
+                .into_iter()
+                .next()
+                .and_then(|argument| Expression::try_from(argument).ok())
+                .unwrap_or_else(|| self.undefined_expr()),
             _ => {
-                // Convert path to JavaScript identifier (e.g., std::mem::drop -> std_mem_drop)
-                // For now, just use the last segment
-                let func_name = path.split("::").last().unwrap_or(path);
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                        func_name.to_case(Case::Camel).into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    )))),
-                    args: compiled_args,
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
+                let function_name = match path.rsplit("::").next() {
+                    Some(name) => name,
+                    None => path,
+                }
+                .to_case(Case::Camel);
+                Expression::new_call_expression(
+                    SPAN,
+                    Expression::new_identifier(
+                        SPAN,
+                        Ident::from_str_in(&function_name, self),
+                        self,
+                    ),
+                    None,
+                    compiled_args,
+                    false,
+                    self,
+                )
             }
         }
     }
 
-    /// Compile a Web API call from the mirror library.
-    /// Converts Rust snake_case module calls to JavaScript global method calls.
-    /// e.g., `document::get_element_by_id("x")` -> `document.getElementById("x")`
     pub(crate) fn compile_web_api_call(
         &self,
         global_name: &str,
         method_name: &str,
         args: &[ResolvedExpression],
-    ) -> Expr {
-        let compiled_args: Vec<ExprOrSpread> = args
-            .iter()
-            .map(|arg| ExprOrSpread {
-                spread: None,
-                expr: Box::new(self.compile_expr(arg)),
-            })
-            .collect();
-
-        // Convert snake_case method name to camelCase
-        let js_method_name = method_name.to_case(Case::Camel);
-
-        // Create: global.method(args)
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    global_name.into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new(js_method_name.into(), DUMMY_SP)),
-            }))),
-            args: compiled_args,
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    ) -> Expression<'a> {
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, Ident::from_str_in(global_name, self), self),
+                IdentifierName::new(
+                    SPAN,
+                    Ident::from_str_in(&method_name.to_case(Case::Camel), self),
+                    self,
+                ),
+                false,
+                self,
+            ),
+            None,
+            ArenaVec::from_iter_in(
+                args.iter()
+                    .map(|argument| Argument::from(self.compile_expr(argument))),
+                self,
+            ),
+            false,
+            self,
+        )
     }
 
-    /// Compile a stdlib constant (e.g., std::f64::consts::PI)
-    pub(crate) fn compile_std_constant(&self, path: &str) -> Expr {
+    pub(crate) fn compile_std_constant(&self, path: &str) -> Expression<'a> {
         match path {
-            // Math constants
             "std::f64::consts::PI" | "core::f64::consts::PI" | "f64::consts::PI" => {
                 self.math_property("PI")
             }
@@ -163,17 +140,13 @@ impl<'a> TsCodegen<'a> {
                 self.math_property("E")
             }
             "std::f64::consts::TAU" | "core::f64::consts::TAU" | "f64::consts::TAU" => {
-                // TAU = 2 * PI
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Mul,
-                    left: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 2.0,
-                        raw: None,
-                    }))),
-                    right: Box::new(self.math_property("PI")),
-                })
+                Expression::new_binary_expression(
+                    SPAN,
+                    self.number_literal(2.0),
+                    BinaryOperator::Multiplication,
+                    self.math_property("PI"),
+                    self,
+                )
             }
             "std::f64::consts::SQRT_2" | "core::f64::consts::SQRT_2" | "f64::consts::SQRT_2" => {
                 self.math_property("SQRT2")
@@ -184,217 +157,169 @@ impl<'a> TsCodegen<'a> {
             "std::f64::consts::LN_10" | "core::f64::consts::LN_10" | "f64::consts::LN_10" => {
                 self.math_property("LN10")
             }
-
-            // Integer max/min values
-            "i8::MAX" | "std::i8::MAX" => self.number_literal(i8::MAX as f64),
-            "i8::MIN" | "std::i8::MIN" => self.number_literal(i8::MIN as f64),
-            "i16::MAX" | "std::i16::MAX" => self.number_literal(i16::MAX as f64),
-            "i16::MIN" | "std::i16::MIN" => self.number_literal(i16::MIN as f64),
-            "i32::MAX" | "std::i32::MAX" => self.number_literal(i32::MAX as f64),
-            "i32::MIN" | "std::i32::MIN" => self.number_literal(i32::MIN as f64),
-            "u8::MAX" | "std::u8::MAX" => self.number_literal(u8::MAX as f64),
-            "u16::MAX" | "std::u16::MAX" => self.number_literal(u16::MAX as f64),
-            "u32::MAX" | "std::u32::MAX" => self.number_literal(u32::MAX as f64),
-            "usize::MAX" | "std::usize::MAX" => {
-                // Use Number.MAX_SAFE_INTEGER for usize
-                Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(Ident::new(
-                        "Number".into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    ))),
-                    prop: MemberProp::Ident(IdentName::new("MAX_SAFE_INTEGER".into(), DUMMY_SP)),
-                })
+            "i8::MAX" | "std::i8::MAX" => self.number_literal(f64::from(i8::MAX)),
+            "i8::MIN" | "std::i8::MIN" => self.number_literal(f64::from(i8::MIN)),
+            "i16::MAX" | "std::i16::MAX" => self.number_literal(f64::from(i16::MAX)),
+            "i16::MIN" | "std::i16::MIN" => self.number_literal(f64::from(i16::MIN)),
+            "i32::MAX" | "std::i32::MAX" => self.number_literal(f64::from(i32::MAX)),
+            "i32::MIN" | "std::i32::MIN" => self.number_literal(f64::from(i32::MIN)),
+            "u8::MAX" | "std::u8::MAX" => self.number_literal(f64::from(u8::MAX)),
+            "u16::MAX" | "std::u16::MAX" => self.number_literal(f64::from(u16::MAX)),
+            "u32::MAX" | "std::u32::MAX" => self.number_literal(f64::from(u32::MAX)),
+            "usize::MAX" | "std::usize::MAX" => Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Number", self),
+                IdentifierName::new(SPAN, "MAX_SAFE_INTEGER", self),
+                false,
+                self,
+            ),
+            "f64::INFINITY" | "std::f64::INFINITY" => Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Number", self),
+                IdentifierName::new(SPAN, "POSITIVE_INFINITY", self),
+                false,
+                self,
+            ),
+            "f64::NEG_INFINITY" | "std::f64::NEG_INFINITY" => {
+                Expression::new_static_member_expression(
+                    SPAN,
+                    Expression::new_identifier(SPAN, "Number", self),
+                    IdentifierName::new(SPAN, "NEGATIVE_INFINITY", self),
+                    false,
+                    self,
+                )
             }
-
-            // Float special values
-            "f64::INFINITY" | "std::f64::INFINITY" => Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    "Number".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new("POSITIVE_INFINITY".into(), DUMMY_SP)),
-            }),
-            "f64::NEG_INFINITY" | "std::f64::NEG_INFINITY" => Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    "Number".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new("NEGATIVE_INFINITY".into(), DUMMY_SP)),
-            }),
-            "f64::NAN" | "std::f64::NAN" => {
-                Expr::Ident(Ident::new("NaN".into(), DUMMY_SP, SyntaxContext::empty()))
-            }
-
-            // Default: use undefined
+            "f64::NAN" | "std::f64::NAN" => Expression::new_identifier(SPAN, "NaN", self),
             _ => self.undefined_expr(),
         }
     }
 
-    /// Create a number literal expression
-    fn number_literal(&self, value: f64) -> Expr {
-        Expr::Lit(Lit::Num(Number {
-            span: DUMMY_SP,
-            value,
-            raw: None,
-        }))
+    fn number_literal(&self, value: f64) -> Expression<'a> {
+        Expression::new_numeric_literal(SPAN, value, None, NumberBase::Decimal, self)
     }
 
-    pub(crate) fn compile_js_global_constant(&self, constant: JsGlobalConstant) -> Expr {
+    pub(crate) fn compile_js_global_constant(&self, constant: JsGlobalConstant) -> Expression<'a> {
         match constant {
             JsGlobalConstant::MathPi => self.math_property("PI"),
             JsGlobalConstant::MathE => self.math_property("E"),
-            JsGlobalConstant::MathTau => {
-                // TAU = 2 * PI
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Mul,
-                    left: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 2.0,
-                        raw: None,
-                    }))),
-                    right: Box::new(self.math_property("PI")),
-                })
-            }
+            JsGlobalConstant::MathTau => Expression::new_binary_expression(
+                SPAN,
+                self.number_literal(2.0),
+                BinaryOperator::Multiplication,
+                self.math_property("PI"),
+                self,
+            ),
             JsGlobalConstant::MathSqrt2 => self.math_property("SQRT2"),
             JsGlobalConstant::MathLn2 => self.math_property("LN2"),
             JsGlobalConstant::MathLn10 => self.math_property("LN10"),
         }
     }
 
-    /// Compile an await expression: `await <inner>`
-    pub(crate) fn compile_await_expr(&self, inner: &ResolvedExpression) -> Expr {
-        Expr::Await(AwaitExpr {
-            span: DUMMY_SP,
-            arg: Box::new(self.compile_expr(inner)),
-        })
+    pub(crate) fn compile_await_expr(&self, inner: &ResolvedExpression) -> Expression<'a> {
+        Expression::new_await_expression(SPAN, self.compile_expr(inner), self)
     }
 
-    fn math_property(&self, prop: &str) -> Expr {
-        Expr::Member(MemberExpr {
-            span: DUMMY_SP,
-            obj: Box::new(Expr::Ident(Ident::new(
-                "Math".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ))),
-            prop: MemberProp::Ident(IdentName::new(prop.into(), DUMMY_SP)),
-        })
+    fn math_property(&self, name: &str) -> Expression<'a> {
+        Expression::new_static_member_expression(
+            SPAN,
+            Expression::new_identifier(SPAN, "Math", self),
+            IdentifierName::new(SPAN, Ident::from_str_in(name, self), self),
+            false,
+            self,
+        )
     }
 
-    fn convert_to_bigint(&self, expr: Expr) -> Expr {
-        // If it's already a number literal, we could make it a bigint literal,
-        // but wrapping in BigInt() is safer and general
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                "BigInt".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            )))),
-            args: vec![ExprOrSpread {
-                spread: None,
-                expr: Box::new(expr),
-            }],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    fn convert_to_bigint(&self, expression: Expression<'a>) -> Expression<'a> {
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_identifier(SPAN, "BigInt", self),
+            None,
+            [Argument::from(expression)],
+            false,
+            self,
+        )
     }
 
-    fn member_call(&self, receiver: Expr, method: &str, args: Vec<ExprOrSpread>) -> Expr {
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(receiver),
-                prop: MemberProp::Ident(IdentName::new(method.into(), DUMMY_SP)),
-            }))),
+    fn member_call(
+        &self,
+        receiver: Expression<'a>,
+        method: &str,
+        args: ArenaVec<'a, Argument<'a>>,
+    ) -> Expression<'a> {
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_static_member_expression(
+                SPAN,
+                receiver,
+                IdentifierName::new(SPAN, Ident::from_str_in(method, self), self),
+                false,
+                self,
+            ),
+            None,
             args,
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+            false,
+            self,
+        )
     }
 
-    /// Generate a static method call like `Vec.range(...)` or `Math.abs(...)`
     fn static_method_call(
         &self,
-        class_name: &str,
+        class: &str,
         method: &str,
-        args: Vec<ExprOrSpread>,
-        type_args: Option<Box<TsTypeParamInstantiation>>,
-    ) -> Expr {
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    class_name.into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new(method.into(), DUMMY_SP)),
-            }))),
-            args,
+        args: ArenaVec<'a, Argument<'a>>,
+        type_args: Option<ArenaBox<'a, TSTypeParameterInstantiation<'a>>>,
+    ) -> Expression<'a> {
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, Ident::from_str_in(class, self), self),
+                IdentifierName::new(SPAN, Ident::from_str_in(method, self), self),
+                false,
+                self,
+            ),
             type_args,
-            ctxt: SyntaxContext::empty(),
-        })
+            args,
+            false,
+            self,
+        )
     }
 
-    fn static_math_call(&self, method: &str, arg: Expr) -> Expr {
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    "Math".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new(method.into(), DUMMY_SP)),
-            }))),
-            args: vec![ExprOrSpread {
-                spread: None,
-                expr: Box::new(arg),
-            }],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    fn static_math_call(&self, method: &str, argument: Expression<'a>) -> Expression<'a> {
+        self.static_method_call(
+            "Math",
+            method,
+            ArenaVec::from_array_in([Argument::from(argument)], self),
+            None,
+        )
     }
 
-    pub(crate) fn compile_field_access(&self, base: &ResolvedExpression, field_name: &str) -> Expr {
-        let base_expr = self.compile_expr(base);
-
-        // Check if field_name is a numeric index (tuple access like .0, .1)
+    pub(crate) fn compile_field_access(
+        &self,
+        base: &ResolvedExpression,
+        field_name: &str,
+    ) -> Expression<'a> {
+        let base_expression = self.compile_expr(base);
         if let Ok(index) = field_name.parse::<usize>() {
-            // Use bracket notation for numeric indices: tuple[0] instead of tuple.0
-            Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(base_expr),
-                prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
-                    span: DUMMY_SP,
-                    expr: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: index as f64,
-                        raw: None,
-                    }))),
-                }),
-            })
+            Expression::new_computed_member_expression(
+                SPAN,
+                base_expression,
+                self.number_literal(index_number(index)),
+                false,
+                self,
+            )
         } else {
-            // Use dot notation for named fields
-            Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(base_expr),
-                prop: MemberProp::Ident(IdentName::new(
-                    field_name.to_case(Case::Camel).into(),
-                    DUMMY_SP,
-                )),
-            })
+            Expression::new_static_member_expression(
+                SPAN,
+                base_expression,
+                IdentifierName::new(
+                    SPAN,
+                    Ident::from_str_in(&field_name.to_case(Case::Camel), self),
+                    self,
+                ),
+                false,
+                self,
+            )
         }
     }
 
@@ -402,658 +327,488 @@ impl<'a> TsCodegen<'a> {
         &self,
         base: &ResolvedExpression,
         index: &ResolvedExpression,
-    ) -> Expr {
-        use crate::semantic::ResolvedExpressionKind;
-
-        let base_expr = self.compile_expr(base);
-
-        // Handle tuple index (e.g., m[(1, 2)] for Matrix types)
-        // This expands to chained indexing: m[0][1][2]
-        // where 0 accesses the inner array field, then 1 and 2 are row/col indices
+    ) -> Expression<'a> {
+        let base_expression = self.compile_expr(base);
         if let ResolvedExpressionKind::TupleLiteral(tuple_elements) = &index.kind {
-            // Start with base[0] to access the inner array field
-            let mut result = Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(base_expr),
-                prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
-                    span: DUMMY_SP,
-                    expr: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 0.0,
-                        raw: None,
-                    }))),
-                }),
-            });
-
-            // Chain each tuple element as an index: [row][col]
-            for elem in tuple_elements {
-                let elem_expr = self.compile_expr(elem);
-                result = Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(result),
-                    prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
-                        span: DUMMY_SP,
-                        expr: Box::new(elem_expr),
-                    }),
-                });
+            let mut result = Expression::new_computed_member_expression(
+                SPAN,
+                base_expression,
+                self.number_literal(0.0),
+                false,
+                self,
+            );
+            for element in tuple_elements {
+                result = Expression::new_computed_member_expression(
+                    SPAN,
+                    result,
+                    self.compile_expr(element),
+                    false,
+                    self,
+                );
             }
-
-            return result;
+            result
+        } else {
+            Expression::new_computed_member_expression(
+                SPAN,
+                base_expression,
+                self.compile_expr(index),
+                false,
+                self,
+            )
         }
-
-        // Standard single-value index
-        let index_expr = self.compile_expr(index);
-        Expr::Member(MemberExpr {
-            span: DUMMY_SP,
-            obj: Box::new(base_expr),
-            prop: MemberProp::Computed(swc_core::ecma::ast::ComputedPropName {
-                span: DUMMY_SP,
-                expr: Box::new(index_expr),
-            }),
-        })
     }
 
-    pub(crate) fn undefined_expr(&self) -> Expr {
-        Expr::Ident(Ident::new(
-            "undefined".into(),
-            DUMMY_SP,
-            SyntaxContext::empty(),
-        ))
+    pub(crate) fn undefined_expr(&self) -> Expression<'a> {
+        Expression::new_identifier(SPAN, "undefined", self)
     }
 
-    /// Create a throw new Error(msg) expression
-    /// Note: In expression context, we wrap in an IIFE
-    fn throw_error(&self, msg: Expr) -> Expr {
-        // (() => { throw new Error(msg); })()
-        let throw_stmt = Stmt::Throw(swc_core::ecma::ast::ThrowStmt {
-            span: DUMMY_SP,
-            arg: Box::new(Expr::New(swc_core::ecma::ast::NewExpr {
-                span: DUMMY_SP,
-                callee: Box::new(Expr::Ident(Ident::new(
-                    "Error".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                args: Some(vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(msg),
-                }]),
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
-            })),
-        });
-
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                span: DUMMY_SP,
-                expr: Box::new(Expr::Arrow(ArrowExpr {
-                    span: DUMMY_SP,
-                    params: vec![],
-                    body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                        span: DUMMY_SP,
-                        stmts: vec![throw_stmt],
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                    is_async: false,
-                    is_generator: false,
-                    type_params: None,
-                    return_type: None,
-                    ctxt: SyntaxContext::empty(),
-                })),
-            }))),
-            args: vec![],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    fn throw_error(&self, message: Expression<'a>) -> Expression<'a> {
+        let throw_statement = Statement::new_throw_statement(
+            SPAN,
+            Expression::new_new_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Error", self),
+                None,
+                [Argument::from(message)],
+                self,
+            ),
+            self,
+        );
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_arrow_function_expression(
+                SPAN,
+                false,
+                None,
+                FormalParameters::boxed(
+                    SPAN,
+                    FormalParameterKind::ArrowFormalParameters,
+                    [],
+                    None,
+                    self,
+                ),
+                None,
+                ArrowFunctionBody::new_function_body(SPAN, [], [throw_statement], self),
+                self,
+            ),
+            None,
+            [],
+            false,
+            self,
+        )
     }
 
-    /// Compile assert: if (!condition) throw new Error(msg)
-    fn compile_assert(&self, condition: Expr, msg: Expr) -> Expr {
-        // (() => { if (!condition) throw new Error(msg); })()
-        let throw_stmt = Stmt::Throw(swc_core::ecma::ast::ThrowStmt {
-            span: DUMMY_SP,
-            arg: Box::new(Expr::New(swc_core::ecma::ast::NewExpr {
-                span: DUMMY_SP,
-                callee: Box::new(Expr::Ident(Ident::new(
-                    "Error".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                args: Some(vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(msg),
-                }]),
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
-            })),
-        });
-
-        let if_stmt = Stmt::If(swc_core::ecma::ast::IfStmt {
-            span: DUMMY_SP,
-            test: Box::new(Expr::Unary(UnaryExpr {
-                span: DUMMY_SP,
-                op: UnaryOp::Bang,
-                // Wrap condition in parentheses to ensure correct precedence: !(cond) not !cond
-                arg: Box::new(Expr::Paren(ParenExpr {
-                    span: DUMMY_SP,
-                    expr: Box::new(condition),
-                })),
-            })),
-            cons: Box::new(throw_stmt),
-            alt: None,
-        });
-
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                span: DUMMY_SP,
-                expr: Box::new(Expr::Arrow(ArrowExpr {
-                    span: DUMMY_SP,
-                    params: vec![],
-                    body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                        span: DUMMY_SP,
-                        stmts: vec![if_stmt],
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                    is_async: false,
-                    is_generator: false,
-                    type_params: None,
-                    return_type: None,
-                    ctxt: SyntaxContext::empty(),
-                })),
-            }))),
-            args: vec![],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    fn compile_assert(&self, condition: Expression<'a>, message: Expression<'a>) -> Expression<'a> {
+        let throw_statement = Statement::new_throw_statement(
+            SPAN,
+            Expression::new_new_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Error", self),
+                None,
+                [Argument::from(message)],
+                self,
+            ),
+            self,
+        );
+        let if_statement = Statement::new_if_statement(
+            SPAN,
+            Expression::new_unary_expression(SPAN, UnaryOperator::LogicalNot, condition, self),
+            throw_statement,
+            None,
+            self,
+        );
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_arrow_function_expression(
+                SPAN,
+                false,
+                None,
+                FormalParameters::boxed(
+                    SPAN,
+                    FormalParameterKind::ArrowFormalParameters,
+                    [],
+                    None,
+                    self,
+                ),
+                None,
+                ArrowFunctionBody::new_function_body(SPAN, [], [if_statement], self),
+                self,
+            ),
+            None,
+            [],
+            false,
+            self,
+        )
     }
 
-    /// Compile tuple struct literal: Cents(100) -> { 0: 100 } as Cents
     pub(crate) fn compile_tuple_struct_literal(
         &self,
         struct_id: SymbolId,
         _struct_name: &str,
         fields: &[ResolvedExpression],
         resolved_type: &ResolvedType,
-    ) -> Expr {
-        // Get field types from symbol table
+    ) -> Expression<'a> {
         let field_types: Vec<ResolvedType> = if let Some(SymbolInfo::Struct {
             fields: struct_fields,
             ..
         }) = self.module.symbol_table.get(struct_id)
         {
-            struct_fields.iter().map(|(_, ty)| ty.clone()).collect()
+            struct_fields
+                .iter()
+                .map(|(_, field_type)| field_type.clone())
+                .collect()
         } else {
-            vec![]
+            Vec::new()
         };
-
-        let mut props: Vec<PropOrSpread> = vec![];
-
-        // Add numbered fields, wrapping bigint values with BigInt() and Vec fields with Vec.from()
-        for (idx, value) in fields.iter().enumerate() {
-            // Use the expression's resolved_type first (already substituted), fall back to symbol table
-            let expr_type = &value.resolved_type;
-            let field_type = field_types.get(idx);
-
-            // Check if this field should be bigint but the value is a number literal
-            let field_is_bigint = field_type
-                .is_some_and(|ty| matches!(ty, ResolvedType::Primitive(PrimitiveType::BigInt)));
-
-            // Check if the expression type is Vec<T> or Array - if so, compile with Vec context for proper nesting
-            // Note: ResolvedType::Array is compiled to Vec<T> in TypeScript
-            // Use expr_type (which has generics substituted) instead of field_type from symbol table
-            let is_vec_or_array = matches!(expr_type, ResolvedType::Generic(g) if g.base.name == "Vec")
-                || matches!(expr_type, ResolvedType::Array { .. });
-
-            let compiled_value = if is_vec_or_array {
-                // Compile array literal with Vec type context (handles nested Vec<Vec<T>>)
-                if let ResolvedExpressionKind::ArrayLiteral(elements) = &value.kind {
-                    // Convert Array type to a pseudo-Vec type for compile_array_literal
-                    let vec_type = self.array_to_vec_type(expr_type);
-                    self.compile_array_literal(elements, &vec_type)
+        let properties = ArenaVec::from_iter_in(
+            fields.iter().enumerate().map(|(index, value)| {
+                let expression_type = &value.resolved_type;
+                let field_is_bigint = field_types.get(index).is_some_and(|field_type| {
+                    matches!(field_type, ResolvedType::Primitive(PrimitiveType::BigInt))
+                });
+                let is_vec_or_array = matches!(expression_type, ResolvedType::Generic(generic) if generic.base.name == "Vec")
+                    || matches!(expression_type, ResolvedType::Array { .. });
+                let compiled_value = if is_vec_or_array
+                    && let ResolvedExpressionKind::ArrayLiteral(elements) = &value.kind
+                {
+                    self.compile_array_literal(elements, &self.array_to_vec_type(expression_type))
                 } else {
                     self.compile_expr(value)
-                }
-            } else {
-                self.compile_expr(value)
-            };
-
-            let final_value = if field_is_bigint && !self.is_bigint_expr(&compiled_value) {
-                // Wrap with BigInt()
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                        "BigInt".into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    )))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(compiled_value),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
-            } else {
-                compiled_value
-            };
-
-            props.push(PropOrSpread::Prop(Box::new(
-                swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
-                    key: swc_core::ecma::ast::PropName::Num(Number {
-                        span: DUMMY_SP,
-                        value: idx as f64,
-                        raw: None,
-                    }),
-                    value: Box::new(final_value),
-                }),
-            )));
-        }
-
-        let obj_lit = Expr::Object(ObjectLit {
-            span: DUMMY_SP,
-            props,
-        });
-
-        // Use type compiler to generate the full type with generics
-        let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
-        let ts_type = type_compiler.compile(resolved_type);
-
-        // Wrap with type assertion: { 0: val } as StructName<T>
-        Expr::TsAs(swc_core::ecma::ast::TsAsExpr {
-            span: DUMMY_SP,
-            expr: Box::new(obj_lit),
-            type_ann: Box::new(ts_type),
-        })
+                };
+                let final_value = if field_is_bigint && !self.is_bigint_expr(&compiled_value) {
+                    self.convert_to_bigint(compiled_value)
+                } else {
+                    compiled_value
+                };
+                ObjectPropertyKind::new_object_property(
+                    SPAN,
+                    PropertyKind::Init,
+                    PropertyKey::new_numeric_literal(
+                        SPAN,
+                        index_number(index),
+                        None,
+                        NumberBase::Decimal,
+                        self,
+                    ),
+                    final_value,
+                    false,
+                    false,
+                    false,
+                    self,
+                )
+            }),
+            self,
+        );
+        let type_compiler = TypeCompiler::with_shim_tracker(self.allocator(), self.shim_tracker());
+        Expression::new_ts_as_expression(
+            SPAN,
+            Expression::new_object_expression(SPAN, properties, self),
+            type_compiler.compile(resolved_type),
+            self,
+        )
     }
 
-    /// Check if an expression is already a bigint (BigInt call or bigint literal)
-    fn is_bigint_expr(&self, expr: &Expr) -> bool {
-        match expr {
-            Expr::Call(call) => {
-                if let Callee::Expr(callee_expr) = &call.callee
-                    && let Expr::Ident(ident) = callee_expr.as_ref()
-                {
-                    return ident.sym.as_ref() == "BigInt";
-                }
-                false
+    fn is_bigint_expr(&self, expression: &Expression<'a>) -> bool {
+        match expression {
+            Expression::CallExpression(call) => {
+                matches!(&call.callee, Expression::Identifier(identifier) if identifier.name.as_str() == "BigInt")
             }
-            Expr::Lit(Lit::BigInt(_)) => true,
+            Expression::BigIntLiteral(_) => true,
             _ => false,
         }
     }
 
-    /// Compile enum variant literal: Message::Move { x, y } -> { tag: "Move", x, y }
-    /// For simple enums (all unit variants): TrafficLight::Red -> "Red"
     pub(crate) fn compile_enum_variant_literal(
         &self,
         enum_id: SymbolId,
         variant_name: &str,
         variant_kind: &EnumVariantKind,
-    ) -> Expr {
-        // Check if this is a simple enum (all unit variants)
-        // If so, unit variants should be string literals, not objects
+    ) -> Expression<'a> {
         if matches!(variant_kind, EnumVariantKind::Unit)
-            && let Some(symbol) = self.module.symbol_table.get(enum_id)
-            && let SymbolInfo::Enum { variants, .. } = symbol
+            && let Some(SymbolInfo::Enum { variants, .. }) = self.module.symbol_table.get(enum_id)
+            && variants
+                .values()
+                .all(|variant| matches!(variant, EnumVariant::Unit))
         {
-            let is_simple_enum = variants.values().all(|v| matches!(v, EnumVariant::Unit));
-            if is_simple_enum {
-                // Return just the string literal for simple enums
-                return Expr::Lit(Lit::Str(Str {
-                    span: DUMMY_SP,
-                    value: variant_name.into(),
-                    raw: None,
-                }));
-            }
+            return Expression::new_string_literal(
+                SPAN,
+                oxc_ast::ast::Str::from_str_in(variant_name, self),
+                None,
+                self,
+            );
         }
-
-        let mut props: Vec<PropOrSpread> = vec![
-            // Add the discriminant tag
-            PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                swc_core::ecma::ast::KeyValueProp {
-                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                        "tag".into(),
-                        DUMMY_SP,
-                    )),
-                    value: Box::new(Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: variant_name.into(),
-                        raw: None,
-                    }))),
-                },
-            ))),
-        ];
-
+        let mut properties = ArenaVec::new_in(self);
+        properties.push(ObjectPropertyKind::new_object_property(
+            SPAN,
+            PropertyKind::Init,
+            PropertyKey::new_static_identifier(SPAN, "tag", self),
+            Expression::new_string_literal(
+                SPAN,
+                oxc_ast::ast::Str::from_str_in(variant_name, self),
+                None,
+                self,
+            ),
+            false,
+            false,
+            false,
+            self,
+        ));
         match variant_kind {
-            EnumVariantKind::Unit => {
-                // Unit variant for complex enum: { tag: "Quit" }
-            }
+            EnumVariantKind::Unit => {}
             EnumVariantKind::Tuple(fields) => {
-                // Tuple variant: { tag: "Move", 0: x, 1: y }
-                for (idx, value) in fields.iter().enumerate() {
-                    props.push(PropOrSpread::Prop(Box::new(
-                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
-                            key: swc_core::ecma::ast::PropName::Num(Number {
-                                span: DUMMY_SP,
-                                value: idx as f64,
-                                raw: None,
-                            }),
-                            value: Box::new(self.compile_expr(value)),
-                        }),
-                    )));
+                for (index, value) in fields.iter().enumerate() {
+                    properties.push(ObjectPropertyKind::new_object_property(
+                        SPAN,
+                        PropertyKind::Init,
+                        PropertyKey::new_numeric_literal(
+                            SPAN,
+                            index_number(index),
+                            None,
+                            NumberBase::Decimal,
+                            self,
+                        ),
+                        self.compile_expr(value),
+                        false,
+                        false,
+                        false,
+                        self,
+                    ));
                 }
             }
             EnumVariantKind::Struct(fields) => {
-                // Struct variant: { tag: "Move", x: 10, y: 20 }
                 for (name, value) in fields {
-                    props.push(PropOrSpread::Prop(Box::new(
-                        swc_core::ecma::ast::Prop::KeyValue(swc_core::ecma::ast::KeyValueProp {
-                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                name.to_case(Case::Camel).into(),
-                                DUMMY_SP,
-                            )),
-                            value: Box::new(self.compile_expr(value)),
-                        }),
-                    )));
+                    properties.push(ObjectPropertyKind::new_object_property(
+                        SPAN,
+                        PropertyKind::Init,
+                        PropertyKey::new_static_identifier(
+                            SPAN,
+                            Ident::from_str_in(&name.to_case(Case::Camel), self),
+                            self,
+                        ),
+                        self.compile_expr(value),
+                        false,
+                        false,
+                        false,
+                        self,
+                    ));
                 }
             }
         }
-
-        // Wrap in `as const` to preserve literal types for discriminated unions
-        Expr::TsConstAssertion(TsConstAssertion {
-            span: DUMMY_SP,
-            expr: Box::new(Expr::Object(ObjectLit {
-                span: DUMMY_SP,
-                props,
-            })),
-        })
+        self.as_const(Expression::new_object_expression(SPAN, properties, self))
     }
 
-    /// Compile a range expression (e.g., 0..10, 0..=9)
-    /// For Vec types: Vec.range(start, end, inclusive) or Vec.rangeBigInt(start, end, inclusive)
-    /// For arrays: Array.from({ length: N }, (_, i) => start + i)
     pub(crate) fn compile_range_expr(
         &self,
         start: Option<&ResolvedExpression>,
         end: Option<&ResolvedExpression>,
         inclusive: bool,
         resolved_type: &ResolvedType,
-    ) -> Expr {
-        use crate::registry::PrimitiveType;
-
-        // Check if target type is Vec
-        let is_vec = matches!(resolved_type, ResolvedType::Generic(g) if g.base.name == "Vec");
-
-        // Check if the range produces BigInt values
+    ) -> Expression<'a> {
+        let is_vec =
+            matches!(resolved_type, ResolvedType::Generic(generic) if generic.base.name == "Vec");
         let is_bigint = match resolved_type {
-            ResolvedType::Slice(elem)
+            ResolvedType::Slice(element)
             | ResolvedType::Array {
-                element_type: elem, ..
-            } => {
-                matches!(
-                    elem.as_ref(),
-                    ResolvedType::Primitive(PrimitiveType::BigInt)
-                )
-            }
-            ResolvedType::Generic(g) if g.base.name == "Vec" => g.params.first().is_some_and(|p| {
-                matches!(
-                    p,
-                    crate::registry::GenericParam::Type(ResolvedType::Primitive(
-                        PrimitiveType::BigInt
-                    ))
-                )
-            }),
-            _ => {
-                start.is_some_and(|s| {
+                element_type: element,
+                ..
+            } => matches!(
+                element.as_ref(),
+                ResolvedType::Primitive(PrimitiveType::BigInt)
+            ),
+            ResolvedType::Generic(generic) if generic.base.name == "Vec" => {
+                generic.params.first().is_some_and(|param| {
                     matches!(
-                        &s.resolved_type,
+                        param,
+                        GenericParam::Type(ResolvedType::Primitive(PrimitiveType::BigInt))
+                    )
+                })
+            }
+            _ => {
+                start.is_some_and(|expression| {
+                    matches!(
+                        expression.resolved_type,
                         ResolvedType::Primitive(PrimitiveType::BigInt)
                     )
-                }) || end.is_some_and(|e| {
+                }) || end.is_some_and(|expression| {
                     matches!(
-                        &e.resolved_type,
+                        expression.resolved_type,
                         ResolvedType::Primitive(PrimitiveType::BigInt)
                     )
                 })
             }
         };
-
-        // If no end, return empty array/Vec
         let Some(end) = end else {
             if is_vec {
                 self.shim_tracker().mark_used(ShimType::Vec);
-                return self.static_method_call("Vec", "new", vec![], None);
+                return self.static_method_call("Vec", "new", ArenaVec::new_in(self), None);
             }
-            return Expr::Array(swc_core::ecma::ast::ArrayLit {
-                span: DUMMY_SP,
-                elems: vec![],
-            });
+            return Expression::new_array_expression(SPAN, [], self);
         };
-
-        // Compile start and end expressions
-        let start_expr = start.map(|s| self.compile_expr(s)).unwrap_or_else(|| {
-            if is_bigint {
-                self.wrap_in_bigint(Expr::Lit(Lit::Num(Number {
-                    span: DUMMY_SP,
-                    value: 0.0,
-                    raw: None,
-                })))
-            } else {
-                Expr::Lit(Lit::Num(Number {
-                    span: DUMMY_SP,
-                    value: 0.0,
-                    raw: None,
-                }))
-            }
-        });
-        let end_expr = self.compile_expr(end);
-
-        // For Vec, use Vec.range() or Vec.rangeBigInt()
+        let start_expression = start.map_or_else(
+            || {
+                let zero = self.number_literal(0.0);
+                if is_bigint {
+                    self.wrap_in_bigint(zero)
+                } else {
+                    zero
+                }
+            },
+            |expression| self.compile_expr(expression),
+        );
+        let end_expression = self.compile_expr(end);
         if is_vec {
             self.shim_tracker().mark_used(ShimType::Vec);
-            let method_name = if is_bigint { "rangeBigInt" } else { "range" };
-            let inclusive_arg = Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                span: DUMMY_SP,
-                value: inclusive,
-            }));
             return self.static_method_call(
                 "Vec",
-                method_name,
-                vec![
-                    ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(start_expr),
-                    },
-                    ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(end_expr),
-                    },
-                    ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(inclusive_arg),
-                    },
-                ],
+                if is_bigint { "rangeBigInt" } else { "range" },
+                ArenaVec::from_array_in(
+                    [
+                        Argument::from(start_expression),
+                        Argument::from(end_expression),
+                        Argument::new_boolean_literal(SPAN, inclusive, self),
+                    ],
+                    self,
+                ),
                 None,
             );
         }
-
-        // For plain arrays, use Array.from
-        self.compile_array_range(start_expr, end_expr, inclusive, is_bigint)
+        self.compile_array_range(start_expression, end_expression, inclusive, is_bigint)
     }
 
-    /// Compile a range to Array.from({ length: N }, (_, i) => start + i)
     fn compile_array_range(
         &self,
-        start_expr: Expr,
-        end_expr: Expr,
+        start_expression: Expression<'a>,
+        end_expression: Expression<'a>,
         inclusive: bool,
         is_bigint: bool,
-    ) -> Expr {
-        // Calculate length
-        let length_expr = if is_bigint {
-            let diff = Expr::Call(CallExpr {
-                span: DUMMY_SP,
-                callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                    "Number".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                )))),
-                args: vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::Sub,
-                        left: Box::new(end_expr),
-                        right: Box::new(start_expr.clone()),
-                    })),
-                }],
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
-            });
-            if inclusive {
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Add,
-                    left: Box::new(diff),
-                    right: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 1.0,
-                        raw: None,
-                    }))),
-                })
-            } else {
-                diff
-            }
+    ) -> Expression<'a> {
+        let difference = Expression::new_binary_expression(
+            SPAN,
+            end_expression,
+            BinaryOperator::Subtraction,
+            start_expression.clone_in(self.allocator()),
+            self,
+        );
+        let difference = if is_bigint {
+            Expression::new_call_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Number", self),
+                None,
+                [Argument::from(difference)],
+                false,
+                self,
+            )
         } else {
-            let diff = Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::Sub,
-                left: Box::new(end_expr),
-                right: Box::new(start_expr.clone()),
-            });
-            if inclusive {
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Add,
-                    left: Box::new(Expr::Paren(ParenExpr {
-                        span: DUMMY_SP,
-                        expr: Box::new(diff),
-                    })),
-                    right: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 1.0,
-                        raw: None,
-                    }))),
-                })
-            } else {
-                diff
-            }
+            difference
         };
-
-        // Build mapper body
-        let index_expr = Expr::Ident(Ident::new("__i".into(), DUMMY_SP, SyntaxContext::empty()));
-        let mapper_body = if is_bigint {
-            Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::Add,
-                left: Box::new(self.wrap_in_bigint(start_expr)),
-                right: Box::new(self.wrap_in_bigint(index_expr)),
-            })
+        let length_expression = if inclusive {
+            Expression::new_binary_expression(
+                SPAN,
+                difference,
+                BinaryOperator::Addition,
+                self.number_literal(1.0),
+                self,
+            )
         } else {
-            Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::Add,
-                left: Box::new(start_expr),
-                right: Box::new(index_expr),
-            })
+            difference
         };
-
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    "Array".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
-            }))),
-            args: vec![
-                ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Object(ObjectLit {
-                        span: DUMMY_SP,
-                        props: vec![PropOrSpread::Prop(Box::new(
-                            swc_core::ecma::ast::Prop::KeyValue(
-                                swc_core::ecma::ast::KeyValueProp {
-                                    key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                        "length".into(),
-                                        DUMMY_SP,
-                                    )),
-                                    value: Box::new(length_expr),
-                                },
-                            ),
-                        ))],
-                    })),
-                },
-                ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Arrow(ArrowExpr {
-                        span: DUMMY_SP,
-                        params: vec![
-                            swc_core::ecma::ast::Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                id: Ident::new("_".into(), DUMMY_SP, SyntaxContext::empty()),
-                                type_ann: None,
-                            }),
-                            swc_core::ecma::ast::Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                id: Ident::new("__i".into(), DUMMY_SP, SyntaxContext::empty()),
-                                type_ann: None,
-                            }),
-                        ],
-                        body: Box::new(BlockStmtOrExpr::Expr(Box::new(mapper_body))),
-                        is_async: false,
-                        is_generator: false,
-                        type_params: None,
-                        return_type: None,
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                },
+        let index_expression = Expression::new_identifier(SPAN, "__i", self);
+        let mapper_body = Expression::new_binary_expression(
+            SPAN,
+            if is_bigint {
+                self.wrap_in_bigint(start_expression)
+            } else {
+                start_expression
+            },
+            BinaryOperator::Addition,
+            if is_bigint {
+                self.wrap_in_bigint(index_expression)
+            } else {
+                index_expression
+            },
+            self,
+        );
+        let parameters = [
+            FormalParameter::new(
+                SPAN,
+                [],
+                BindingPattern::new_binding_identifier(SPAN, "_", self),
+                None,
+                None,
+                false,
+                None,
+                false,
+                false,
+                self,
+            ),
+            FormalParameter::new(
+                SPAN,
+                [],
+                BindingPattern::new_binding_identifier(SPAN, "__i", self),
+                None,
+                None,
+                false,
+                None,
+                false,
+                false,
+                self,
+            ),
+        ];
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Array", self),
+                IdentifierName::new(SPAN, "from", self),
+                false,
+                self,
+            ),
+            None,
+            [
+                Argument::new_object_expression(
+                    SPAN,
+                    [ObjectPropertyKind::new_object_property(
+                        SPAN,
+                        PropertyKind::Init,
+                        PropertyKey::new_static_identifier(SPAN, "length", self),
+                        length_expression,
+                        false,
+                        false,
+                        false,
+                        self,
+                    )],
+                    self,
+                ),
+                Argument::new_arrow_function_expression(
+                    SPAN,
+                    false,
+                    None,
+                    FormalParameters::boxed(
+                        SPAN,
+                        FormalParameterKind::ArrowFormalParameters,
+                        parameters,
+                        None,
+                        self,
+                    ),
+                    None,
+                    ArrowFunctionBody::from(mapper_body),
+                    self,
+                ),
             ],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+            false,
+            self,
+        )
     }
 
-    /// Wrap an expression in BigInt()
-    fn wrap_in_bigint(&self, expr: Expr) -> Expr {
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                "BigInt".into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            )))),
-            args: vec![ExprOrSpread {
-                spread: None,
-                expr: Box::new(expr),
-            }],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+    fn wrap_in_bigint(&self, expression: Expression<'a>) -> Expression<'a> {
+        self.convert_to_bigint(expression)
     }
 
-    /// Convert a ResolvedType::Array to a pseudo-Vec type for compile_array_literal
-    /// This is needed because Array types are compiled to Vec<T> in TypeScript,
-    /// but the semantic analyzer stores them as Array types.
-    fn array_to_vec_type(&self, ty: &ResolvedType) -> ResolvedType {
-        use crate::registry::{GenericParam, GenericType, NamedType};
+    fn array_to_vec_type(&self, resolved_type: &ResolvedType) -> ResolvedType {
+        use crate::registry::{GenericType, NamedType};
 
-        match ty {
+        match resolved_type {
             ResolvedType::Array { element_type, .. } => {
-                // Recursively convert nested arrays
                 let inner = self.array_to_vec_type(element_type);
                 ResolvedType::Generic(GenericType {
                     base: Box::new(NamedType {
@@ -1064,11 +819,8 @@ impl<'a> TsCodegen<'a> {
                     params: vec![GenericParam::Type(inner)],
                 })
             }
-            ResolvedType::Generic(g) if g.base.name == "Vec" => {
-                // Already a Vec, just return as-is
-                ty.clone()
-            }
-            _ => ty.clone(),
+            ResolvedType::Generic(generic) if generic.base.name == "Vec" => resolved_type.clone(),
+            _ => resolved_type.clone(),
         }
     }
 }

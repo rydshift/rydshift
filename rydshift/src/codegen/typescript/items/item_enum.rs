@@ -1,253 +1,189 @@
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::{EnumVariant, SymbolInfo};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsPropertySignature, TsTypeAnn, TsTypeParam,
-    TsTypeParamDecl,
+use oxc_allocator::{ArenaVec, GetAllocator};
+use oxc_ast::ast::{
+    BindingIdentifier, Declaration, Ident, NumberBase, PropertyKey, Statement, Str, TSLiteral,
+    TSSignature, TSType, TSTypeAnnotation, TSTypeParameter, TSTypeParameterDeclaration,
 };
+use oxc_span::SPAN;
 
 impl<'a> TsCodegen<'a> {
-    pub(crate) fn generate_enum(&self, id: crate::registry::SymbolId) -> Option<Vec<ModuleItem>> {
-        let info = self.module.symbol_table.get(id)?;
-        match info {
-            SymbolInfo::Enum {
-                name,
-                variants,
-                generics,
-                inherent_methods: _,
-                implemented_traits: _,
-            } => {
-                let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
+    pub(crate) fn generate_enum(
+        &self,
+        id: crate::registry::SymbolId,
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
+        let SymbolInfo::Enum {
+            name,
+            variants,
+            generics,
+            inherent_methods: _,
+            implemented_traits: _,
+        } = self.module.symbol_table.get(id)?
+        else {
+            return None;
+        };
 
-                // Generate type parameters from generics with constraints from bounds
-                let type_params = if generics.is_empty() {
-                    None
-                } else {
-                    let params: Vec<TsTypeParam> = generics
-                        .iter()
-                        .map(|g| TsTypeParam {
-                            span: DUMMY_SP,
-                            name: Ident::new(
-                                g.name.clone().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
+        let type_compiler = TypeCompiler::with_shim_tracker(self.allocator(), self.shim_tracker());
+        let type_parameters = if generics.is_empty() {
+            None
+        } else {
+            Some(TSTypeParameterDeclaration::boxed(
+                SPAN,
+                ArenaVec::from_iter_in(
+                    generics.iter().map(|generic| {
+                        TSTypeParameter::new(
+                            SPAN,
+                            BindingIdentifier::new(
+                                SPAN,
+                                Ident::from_str_in(&generic.name, self),
+                                self,
                             ),
-                            is_in: false,
-                            is_out: false,
-                            is_const: false,
-                            constraint: type_compiler.compile_trait_bounds(&g.bounds),
-                            default: None,
-                        })
-                        .collect();
-                    Some(Box::new(TsTypeParamDecl {
-                        span: DUMMY_SP,
-                        params,
-                    }))
-                };
-                // For Rust enums, generate TypeScript type alias with union
-                // For simple enums (unit variants), use string literal union
-                // For complex enums, use discriminated union
+                            type_compiler.compile_trait_bounds(&generic.bounds),
+                            None,
+                            false,
+                            false,
+                            false,
+                            self,
+                        )
+                    }),
+                    self,
+                ),
+                self,
+            ))
+        };
+        let has_data = variants.values().any(|variant| match variant {
+            EnumVariant::Unit => false,
+            EnumVariant::Tuple(fields) => !fields.is_empty(),
+            EnumVariant::Struct(fields) => !fields.is_empty(),
+        });
 
-                let has_data = variants.iter().any(|(_, variant)| match variant {
-                    EnumVariant::Unit => false,
-                    EnumVariant::Tuple(fields) => !fields.is_empty(),
-                    EnumVariant::Struct(fields) => !fields.is_empty(),
-                });
-
-                if has_data {
-                    // Generate discriminated union type
-                    // type EnumName = { tag: "Variant1" } | { tag: "Variant2", 0: number } | ...
-                    let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
-                    let variant_types: Vec<swc_core::ecma::ast::TsType> = variants
-                        .iter()
-                        .map(|(variant_name, variant)| {
-                            // Create object type with tag and fields
-                            let mut members: Vec<swc_core::ecma::ast::TsTypeElement> = vec![
-                                // tag: "VariantName"
-                                swc_core::ecma::ast::TsTypeElement::TsPropertySignature(
-                                    TsPropertySignature {
-                                        span: DUMMY_SP,
-                                        readonly: true,
-                                        key: Box::new(swc_core::ecma::ast::Expr::Ident(
-                                            Ident::new(
-                                                "tag".into(),
-                                                DUMMY_SP,
-                                                SyntaxContext::empty(),
-                                            ),
-                                        )),
-                                        computed: false,
-                                        optional: false,
-                                        type_ann: Some(Box::new(TsTypeAnn {
-                                            span: DUMMY_SP,
-                                            type_ann: Box::new(
-                                                swc_core::ecma::ast::TsType::TsLitType(
-                                                    swc_core::ecma::ast::TsLitType {
-                                                        span: DUMMY_SP,
-                                                        lit: swc_core::ecma::ast::TsLit::Str(
-                                                            swc_core::ecma::ast::Str {
-                                                                span: DUMMY_SP,
-                                                                value: variant_name.clone().into(),
-                                                                raw: None,
-                                                            },
-                                                        ),
-                                                    },
-                                                ),
-                                            ),
-                                        })),
-                                    },
+        let mut variant_types = if has_data {
+            ArenaVec::from_iter_in(
+                variants.iter().map(|(variant_name, variant)| {
+                    let mut members = ArenaVec::from_array_in(
+                        [TSSignature::new_ts_property_signature(
+                            SPAN,
+                            false,
+                            false,
+                            true,
+                            PropertyKey::new_static_identifier(SPAN, "tag", self),
+                            Some(TSTypeAnnotation::boxed(
+                                SPAN,
+                                TSType::new_ts_literal_type(
+                                    SPAN,
+                                    TSLiteral::new_string_literal(
+                                        SPAN,
+                                        Str::from_str_in(variant_name, self),
+                                        None,
+                                        self,
+                                    ),
+                                    self,
                                 ),
-                            ];
-
-                            // Add variant data fields
-                            match variant {
-                                EnumVariant::Unit => {}
-                                EnumVariant::Tuple(fields) => {
-                                    for (idx, field_type) in fields.iter().enumerate() {
-                                        members.push(
-                                            swc_core::ecma::ast::TsTypeElement::TsPropertySignature(
-                                                TsPropertySignature {
-                                                    span: DUMMY_SP,
-                                                    readonly: false,
-                                                    key: Box::new(swc_core::ecma::ast::Expr::Lit(
-                                                        swc_core::ecma::ast::Lit::Num(
-                                                            swc_core::ecma::ast::Number {
-                                                                span: DUMMY_SP,
-                                                                value: idx as f64,
-                                                                raw: None,
-                                                            },
-                                                        ),
-                                                    )),
-                                                    computed: false,
-                                                    optional: false,
-                                                    type_ann: Some(Box::new(TsTypeAnn {
-                                                        span: DUMMY_SP,
-                                                        type_ann: Box::new(
-                                                            type_compiler.compile(field_type),
-                                                        ),
-                                                    })),
-                                                },
-                                            ),
-                                        );
-                                    }
-                                }
-                                EnumVariant::Struct(fields) => {
-                                    for (field_name, field_type) in fields {
-                                        members.push(
-                                            swc_core::ecma::ast::TsTypeElement::TsPropertySignature(
-                                                TsPropertySignature {
-                                                    span: DUMMY_SP,
-                                                    readonly: false,
-                                                    key: Box::new(
-                                                        swc_core::ecma::ast::Expr::Ident(
-                                                            Ident::new(
-                                                                field_name.clone().into(),
-                                                                DUMMY_SP,
-                                                                SyntaxContext::empty(),
-                                                            ),
-                                                        ),
-                                                    ),
-                                                    computed: false,
-                                                    optional: false,
-                                                    type_ann: Some(Box::new(TsTypeAnn {
-                                                        span: DUMMY_SP,
-                                                        type_ann: Box::new(
-                                                            type_compiler.compile(field_type),
-                                                        ),
-                                                    })),
-                                                },
-                                            ),
-                                        );
-                                    }
-                                }
+                                self,
+                            )),
+                            self,
+                        )],
+                        self,
+                    );
+                    match variant {
+                        EnumVariant::Unit => {}
+                        EnumVariant::Tuple(fields) => {
+                            for (index, field_type) in fields.iter().enumerate() {
+                                let index_name = index.to_string();
+                                let key = match index_name.parse::<f64>() {
+                                    Ok(index_value) => PropertyKey::new_numeric_literal(
+                                        SPAN,
+                                        index_value,
+                                        None,
+                                        NumberBase::Decimal,
+                                        self,
+                                    ),
+                                    Err(_) => PropertyKey::new_string_literal(
+                                        SPAN,
+                                        Str::from_str_in(&index_name, self),
+                                        None,
+                                        self,
+                                    ),
+                                };
+                                members.push(TSSignature::new_ts_property_signature(
+                                    SPAN,
+                                    false,
+                                    false,
+                                    false,
+                                    key,
+                                    Some(TSTypeAnnotation::boxed(
+                                        SPAN,
+                                        type_compiler.compile(field_type),
+                                        self,
+                                    )),
+                                    self,
+                                ));
                             }
-
-                            swc_core::ecma::ast::TsType::TsTypeLit(swc_core::ecma::ast::TsTypeLit {
-                                span: DUMMY_SP,
-                                members,
-                            })
-                        })
-                        .collect();
-
-                    let union_type = if variant_types.len() == 1 {
-                        variant_types.into_iter().next().unwrap()
-                    } else {
-                        swc_core::ecma::ast::TsType::TsUnionOrIntersectionType(
-                            swc_core::ecma::ast::TsUnionOrIntersectionType::TsUnionType(
-                                swc_core::ecma::ast::TsUnionType {
-                                    span: DUMMY_SP,
-                                    types: variant_types.into_iter().map(Box::new).collect(),
-                                },
-                            ),
-                        )
-                    };
-
-                    let enum_name = name.clone();
-                    let ident = Ident::new(enum_name.into(), DUMMY_SP, SyntaxContext::empty());
-
-                    let type_alias = swc_core::ecma::ast::TsTypeAliasDecl {
-                        span: DUMMY_SP,
-                        declare: false,
-                        id: ident,
-                        type_params: type_params.clone(),
-                        type_ann: Box::new(union_type),
-                    };
-
-                    Some(vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(
-                        ExportDecl {
-                            span: DUMMY_SP,
-                            decl: Decl::TsTypeAlias(Box::new(type_alias)),
-                        },
-                    ))])
-                } else {
-                    // Simple enum - generate string literal union
-                    let variant_types: Vec<swc_core::ecma::ast::TsType> = variants
-                        .keys()
-                        .map(|variant_name| {
-                            swc_core::ecma::ast::TsType::TsLitType(swc_core::ecma::ast::TsLitType {
-                                span: DUMMY_SP,
-                                lit: swc_core::ecma::ast::TsLit::Str(swc_core::ecma::ast::Str {
-                                    span: DUMMY_SP,
-                                    value: variant_name.clone().into(),
-                                    raw: None,
-                                }),
-                            })
-                        })
-                        .collect();
-
-                    let union_type = if variant_types.len() == 1 {
-                        variant_types.into_iter().next().unwrap()
-                    } else {
-                        swc_core::ecma::ast::TsType::TsUnionOrIntersectionType(
-                            swc_core::ecma::ast::TsUnionOrIntersectionType::TsUnionType(
-                                swc_core::ecma::ast::TsUnionType {
-                                    span: DUMMY_SP,
-                                    types: variant_types.into_iter().map(Box::new).collect(),
-                                },
-                            ),
-                        )
-                    };
-
-                    let enum_name = name.clone();
-                    let ident = Ident::new(enum_name.into(), DUMMY_SP, SyntaxContext::empty());
-
-                    let type_alias = swc_core::ecma::ast::TsTypeAliasDecl {
-                        span: DUMMY_SP,
-                        declare: false,
-                        id: ident,
-                        type_params,
-                        type_ann: Box::new(union_type),
-                    };
-
-                    Some(vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(
-                        ExportDecl {
-                            span: DUMMY_SP,
-                            decl: Decl::TsTypeAlias(Box::new(type_alias)),
-                        },
-                    ))])
-                }
+                        }
+                        EnumVariant::Struct(fields) => {
+                            for (field_name, field_type) in fields {
+                                members.push(TSSignature::new_ts_property_signature(
+                                    SPAN,
+                                    false,
+                                    false,
+                                    false,
+                                    PropertyKey::new_static_identifier(
+                                        SPAN,
+                                        Ident::from_str_in(field_name, self),
+                                        self,
+                                    ),
+                                    Some(TSTypeAnnotation::boxed(
+                                        SPAN,
+                                        type_compiler.compile(field_type),
+                                        self,
+                                    )),
+                                    self,
+                                ));
+                            }
+                        }
+                    }
+                    TSType::new_ts_type_literal(SPAN, members, self)
+                }),
+                self,
+            )
+        } else {
+            ArenaVec::from_iter_in(
+                variants.keys().map(|variant_name| {
+                    TSType::new_ts_literal_type(
+                        SPAN,
+                        TSLiteral::new_string_literal(
+                            SPAN,
+                            Str::from_str_in(variant_name, self),
+                            None,
+                            self,
+                        ),
+                        self,
+                    )
+                }),
+                self,
+            )
+        };
+        let union_type = if variant_types.len() == 1 {
+            match variant_types.pop() {
+                Some(variant_type) => variant_type,
+                None => TSType::new_ts_union_type(SPAN, [], self),
             }
-            _ => None,
-        }
+        } else {
+            TSType::new_ts_union_type(SPAN, variant_types, self)
+        };
+        let declaration = Declaration::new_ts_type_alias_declaration(
+            SPAN,
+            BindingIdentifier::new(SPAN, Ident::from_str_in(name, self), self),
+            type_parameters,
+            union_type,
+            false,
+            self,
+        );
+
+        Some(ArenaVec::from_array_in(
+            [Statement::new_export_declaration(SPAN, declaration, self)],
+            self,
+        ))
     }
 }

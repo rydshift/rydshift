@@ -1,38 +1,28 @@
-//! Extern crate code generation - handles extern crate declarations
-//!
-//! Note: `extern crate` is mostly obsolete with Rust 2018 edition since
-//! dependencies are automatically available. We generate a JSDoc comment
-//! documenting the external dependency.
+//! Extern crate code generation.
 
 use super::JsCodegen;
 use crate::registry::{SymbolId, SymbolInfo};
-use swc_core::common::Span;
-use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
+use oxc_allocator::ArenaVec;
+use oxc_ast::ast::Statement;
 
 impl<'a> JsCodegen<'a> {
-    /// Generate JavaScript for extern crate.
-    ///
-    /// Generates a JSDoc comment documenting the external crate dependency.
-    /// The types from external crates are resolved through the type registry.
-    pub(crate) fn generate_extern_crate(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        let symbol = self.module.symbol_table.get(id)?;
-
-        let SymbolInfo::ExternCrate { name, alias } = symbol else {
+    pub(crate) fn generate_extern_crate(
+        &self,
+        id: SymbolId,
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
+        let SymbolInfo::ExternCrate { name, alias } = self.module.symbol_table.get(id)? else {
             return None;
         };
-
-        // Generate a JSDoc comment documenting the extern crate
         let comment = if let Some(alias) = alias {
             format!("@external {} (aliased as {})", name, alias)
         } else {
             format!("@external {}", name)
         };
+        let span = self.jsdoc(&[comment]);
 
-        let comment_pos = self.next_comment_pos();
-        self.attach_jsdoc(comment_pos, vec![comment]);
-
-        Some(vec![ModuleItem::Stmt(Stmt::Empty(EmptyStmt {
-            span: Span::new(comment_pos, comment_pos),
-        }))])
+        Some(ArenaVec::from_array_in(
+            [Statement::new_empty_statement(span, self)],
+            self,
+        ))
     }
 }

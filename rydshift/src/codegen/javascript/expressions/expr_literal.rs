@@ -4,195 +4,142 @@ use crate::codegen::javascript::shim_tracker::ShimType;
 use crate::registry::{GenericParam, PrimitiveType, ResolvedType, SymbolId, SymbolInfo};
 use crate::semantic::{ResolvedExpression, ResolvedExpressionKind, ResolvedLiteral};
 use convert_case::{Case, Casing};
-use std::collections::HashMap;
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    ArrayLit, CallExpr, Callee, Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp,
-    Number, ObjectLit, PropOrSpread, Str,
+use oxc_allocator::ArenaVec;
+use oxc_ast::ast::{
+    Argument, ArrayExpressionElement, Expression, Ident, IdentifierName, NumberBase,
+    ObjectPropertyKind, PropertyKey, PropertyKind, Str,
 };
+use oxc_span::SPAN;
+use std::collections::HashMap;
 
 impl<'a> JsCodegen<'a> {
-    pub(crate) fn compile_literal(&self, lit: &ResolvedLiteral, ty: Option<&ResolvedType>) -> Expr {
-        match lit {
-            ResolvedLiteral::String(s) => Expr::Lit(Lit::Str(Str {
-                span: DUMMY_SP,
-                value: s.clone().into(),
-                raw: None,
-            })),
-            ResolvedLiteral::Char(c) => Expr::Lit(Lit::Str(Str {
-                span: DUMMY_SP,
-                value: c.to_string().into(),
-                raw: None,
-            })),
-            ResolvedLiteral::Number(n) => {
-                // Check type hint first
-                if let Some(ResolvedType::Primitive(PrimitiveType::BigInt)) = ty {
-                    return Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                            "BigInt".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        )))),
-                        args: vec![ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(Expr::Lit(Lit::Str(Str {
-                                span: DUMMY_SP,
-                                value: n.clone().into(),
-                                raw: None,
-                            }))),
-                        }],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    });
+    pub(crate) fn compile_literal(
+        &self,
+        literal: &ResolvedLiteral,
+        resolved_type: Option<&ResolvedType>,
+    ) -> Expression<'a> {
+        match literal {
+            ResolvedLiteral::String(value) => {
+                Expression::new_string_literal(SPAN, Str::from_str_in(value, self), None, self)
+            }
+            ResolvedLiteral::Char(value) => {
+                let string = value.to_string();
+                Expression::new_string_literal(SPAN, Str::from_str_in(&string, self), None, self)
+            }
+            ResolvedLiteral::Number(number) => {
+                if matches!(
+                    resolved_type,
+                    Some(ResolvedType::Primitive(PrimitiveType::BigInt))
+                ) {
+                    return self.bigint_from_string(number);
                 }
 
-                // Check for potential precision loss
-                let is_integer = !n.contains('.') && !n.contains('e') && !n.contains('E');
+                let is_integer =
+                    !number.contains('.') && !number.contains('e') && !number.contains('E');
                 if is_integer {
-                    let needs_bigint = if let Ok(val) = n.parse::<i64>() {
-                        val.abs() > 9007199254740991 // MAX_SAFE_INTEGER
-                    } else {
-                        true // Too big for i64, definitely needs BigInt
-                    };
-
+                    let needs_bigint = number
+                        .parse::<i64>()
+                        .map_or(true, |value| value.unsigned_abs() > 9_007_199_254_740_991);
                     if needs_bigint {
-                        return Expr::Call(CallExpr {
-                            span: DUMMY_SP,
-                            callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                                "BigInt".into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            )))),
-                            args: vec![ExprOrSpread {
-                                spread: None,
-                                expr: Box::new(Expr::Lit(Lit::Str(Str {
-                                    span: DUMMY_SP,
-                                    value: n.clone().into(),
-                                    raw: None,
-                                }))),
-                            }],
-                            type_args: None,
-                            ctxt: SyntaxContext::empty(),
-                        });
+                        return self.bigint_from_string(number);
                     }
                 }
 
-                let value: f64 = n.parse().unwrap_or(0.0);
-                Expr::Lit(Lit::Num(Number {
-                    span: DUMMY_SP,
-                    value,
-                    raw: Some(n.clone().into()),
-                }))
+                Expression::new_numeric_literal(
+                    SPAN,
+                    number.parse().unwrap_or(0.0),
+                    None,
+                    NumberBase::Decimal,
+                    self,
+                )
             }
-            ResolvedLiteral::BigInt(n) => {
-                // For BigInt, use BigInt() constructor
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                        "BigInt".into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    )))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(Expr::Lit(Lit::Str(Str {
-                            span: DUMMY_SP,
-                            value: n.clone().into(),
-                            raw: None,
-                        }))),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
-            }
-            ResolvedLiteral::Bool(b) => Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                span: DUMMY_SP,
-                value: *b,
-            })),
+            ResolvedLiteral::BigInt(number) => self.bigint_from_string(number),
+            ResolvedLiteral::Bool(value) => Expression::new_boolean_literal(SPAN, *value, self),
             ResolvedLiteral::Unit => self.undefined_expr(),
-            ResolvedLiteral::Null => {
-                Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))
-            }
+            ResolvedLiteral::Null => Expression::new_null_literal(SPAN, self),
         }
     }
 
-    /// Check if a ResolvedType is Vec and return the element type if so
-    fn get_vec_element_type<'b>(&self, ty: &'b ResolvedType) -> Option<&'b ResolvedType> {
-        match ty {
-            ResolvedType::Generic(generic) => {
-                if generic.base.name == "Vec" {
-                    // Get the first type parameter
-                    generic.params.first().and_then(|param| {
-                        if let GenericParam::Type(elem_ty) = param {
-                            Some(elem_ty)
-                        } else {
-                            None
-                        }
-                    })
-                } else {
-                    None
-                }
-            }
+    fn bigint_from_string(&self, value: &str) -> Expression<'a> {
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_identifier(SPAN, "BigInt", self),
+            None,
+            [Argument::from(Expression::new_string_literal(
+                SPAN,
+                Str::from_str_in(value, self),
+                None,
+                self,
+            ))],
+            false,
+            self,
+        )
+    }
+
+    fn get_vec_element_type<'b>(
+        &self,
+        resolved_type: &'b ResolvedType,
+    ) -> Option<&'b ResolvedType> {
+        let ResolvedType::Generic(generic) = resolved_type else {
+            return None;
+        };
+        if generic.base.name != "Vec" {
+            return None;
+        }
+        generic.params.first().and_then(|param| match param {
+            GenericParam::Type(element_type) => Some(element_type),
             _ => None,
-        }
+        })
     }
 
-    /// Check if an expression is already a Vec.from() or similar shim constructor call
-    fn is_vec_constructor(&self, expr: &Expr) -> bool {
-        if let Expr::Call(call) = expr
-            && let Callee::Expr(callee_expr) = &call.callee
-            && let Expr::Member(member) = callee_expr.as_ref()
-            && let Expr::Ident(ident) = member.obj.as_ref()
-        {
-            // Check for Vec.from, Vec.new, VecDeque.from, etc.
-            let name = ident.sym.as_ref();
-            if matches!(name, "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap")
-                && let MemberProp::Ident(prop) = &member.prop
-            {
-                return matches!(prop.sym.as_ref(), "from" | "new");
-            }
-        }
-        false
+    fn is_vec_constructor(&self, expression: &Expression<'a>) -> bool {
+        let Expression::CallExpression(call) = expression else {
+            return false;
+        };
+        let Expression::StaticMemberExpression(member) = &call.callee else {
+            return false;
+        };
+        let Expression::Identifier(identifier) = &member.object else {
+            return false;
+        };
+        matches!(
+            identifier.name.as_str(),
+            "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap"
+        ) && matches!(member.property.name.as_str(), "from" | "new")
     }
 
-    /// Wrap an array expression with Vec.from(arr)
-    fn wrap_with_vec_from(&self, array_expr: Expr, _element_type: &ResolvedType) -> Expr {
-        // Don't double-wrap if already a Vec constructor
+    fn wrap_with_vec_from(
+        &self,
+        array_expr: Expression<'a>,
+        _element_type: &ResolvedType,
+    ) -> Expression<'a> {
         if self.is_vec_constructor(&array_expr) {
             return array_expr;
         }
 
         self.shim_tracker().mark_used(ShimType::Vec);
-
-        // Generate: Vec.from(array_expr) - no type annotations in JavaScript
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    "Vec".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
-            }))),
-            args: vec![ExprOrSpread {
-                spread: None,
-                expr: Box::new(array_expr),
-            }],
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+        Expression::new_call_expression(
+            SPAN,
+            Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Vec", self),
+                IdentifierName::new(SPAN, "from", self),
+                false,
+                self,
+            ),
+            None,
+            [Argument::from(array_expr)],
+            false,
+            self,
+        )
     }
 
     pub(crate) fn compile_struct_literal(
         &self,
         struct_id: SymbolId,
         fields: &[(String, ResolvedExpression)],
-        #[allow(unused_variables)] resolved_type: &ResolvedType,
-    ) -> Expr {
-        // Get field types from symbol table
+        _resolved_type: &ResolvedType,
+    ) -> Expression<'a> {
         let field_types: HashMap<String, ResolvedType> = if let Some(SymbolInfo::Struct {
             fields: struct_fields,
             ..
@@ -204,130 +151,95 @@ impl<'a> JsCodegen<'a> {
             HashMap::new()
         };
 
-        let props: Vec<PropOrSpread> = fields
-            .iter()
-            .map(|(name, value)| {
+        let properties = ArenaVec::from_iter_in(
+            fields.iter().map(|(name, value)| {
                 let field_type = field_types.get(name);
+                let field_is_bigint = field_type.is_some_and(|resolved_type| {
+                    matches!(
+                        resolved_type,
+                        ResolvedType::Primitive(PrimitiveType::BigInt)
+                    )
+                });
+                let is_vec_field = field_type.is_some_and(|resolved_type| {
+                    matches!(
+                        resolved_type,
+                        ResolvedType::Generic(generic) if generic.base.name == "Vec"
+                    )
+                });
 
-                // Check if this field should be bigint but the value is a number literal
-                let field_is_bigint = field_type
-                    .is_some_and(|ty| matches!(ty, ResolvedType::Primitive(PrimitiveType::BigInt)));
-
-                // Check if this field is Vec<T> - if so, compile with Vec context for proper nesting
-                let is_vec_field = field_type.is_some_and(
-                    |ty| matches!(ty, ResolvedType::Generic(g) if g.base.name == "Vec"),
-                );
-
-                let compiled_value = if is_vec_field {
-                    // Compile array literal with Vec type context (handles nested Vec<Vec<T>>)
-                    if let ResolvedExpressionKind::ArrayLiteral(elements) = &value.kind {
-                        self.compile_array_literal(elements, field_type.unwrap())
-                    } else {
-                        self.compile_expr(value)
-                    }
+                let compiled_value = if is_vec_field
+                    && let Some(vec_type) = field_type
+                    && let ResolvedExpressionKind::ArrayLiteral(elements) = &value.kind
+                {
+                    self.compile_array_literal(elements, vec_type)
                 } else {
                     self.compile_expr(value)
                 };
-
                 let final_value = if field_is_bigint && !self.is_bigint_expr(&compiled_value) {
-                    // Wrap with BigInt()
-                    Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                            "BigInt".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        )))),
-                        args: vec![ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(compiled_value),
-                        }],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
+                    self.wrap_in_bigint(compiled_value)
                 } else {
                     compiled_value
                 };
+                let property_name = name.to_case(Case::Camel);
+                ObjectPropertyKind::new_object_property(
+                    SPAN,
+                    PropertyKind::Init,
+                    PropertyKey::new_static_identifier(
+                        SPAN,
+                        Ident::from_str_in(&property_name, self),
+                        self,
+                    ),
+                    final_value,
+                    false,
+                    false,
+                    false,
+                    self,
+                )
+            }),
+            self,
+        );
 
-                PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                    swc_core::ecma::ast::KeyValueProp {
-                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                            name.to_case(Case::Camel).into(),
-                            DUMMY_SP,
-                        )),
-                        value: Box::new(final_value),
-                    },
-                )))
-            })
-            .collect();
-
-        // Return the object literal without type assertion (JSDoc provides type info)
-        Expr::Object(ObjectLit {
-            span: DUMMY_SP,
-            props,
-        })
+        Expression::new_object_expression(SPAN, properties, self)
     }
 
-    pub(crate) fn compile_tuple_literal(&self, elements: &[ResolvedExpression]) -> Expr {
-        let elems: Vec<Option<ExprOrSpread>> = elements
-            .iter()
-            .map(|e| {
-                Some(ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(self.compile_expr(e)),
-                })
-            })
-            .collect();
-
-        Expr::Array(ArrayLit {
-            span: DUMMY_SP,
-            elems,
-        })
+    pub(crate) fn compile_tuple_literal(&self, elements: &[ResolvedExpression]) -> Expression<'a> {
+        let compiled = ArenaVec::from_iter_in(
+            elements
+                .iter()
+                .map(|element| ArrayExpressionElement::from(self.compile_expr(element))),
+            self,
+        );
+        Expression::new_array_expression(SPAN, compiled, self)
     }
 
     pub(crate) fn compile_array_literal(
         &self,
         elements: &[ResolvedExpression],
         array_type: &ResolvedType,
-    ) -> Expr {
-        // Get element type if this is a Vec (for nested Vec handling)
-        let vec_elem_type = self.get_vec_element_type(array_type);
-
-        let elems: Vec<Option<ExprOrSpread>> = elements
-            .iter()
-            .map(|e| {
-                // If element type is also Vec and this element is an array literal, recurse
-                let compiled = if let Some(elem_ty) = vec_elem_type {
-                    if matches!(elem_ty, ResolvedType::Generic(g) if g.base.name == "Vec") {
-                        if let ResolvedExpressionKind::ArrayLiteral(inner_elements) = &e.kind {
-                            self.compile_array_literal(inner_elements, elem_ty)
-                        } else {
-                            self.compile_expr(e)
-                        }
-                    } else {
-                        self.compile_expr(e)
-                    }
+    ) -> Expression<'a> {
+        let vec_element_type = self.get_vec_element_type(array_type);
+        let compiled = ArenaVec::from_iter_in(
+            elements.iter().map(|element| {
+                let expression = if let Some(element_type) = vec_element_type
+                    && matches!(
+                        element_type,
+                        ResolvedType::Generic(generic) if generic.base.name == "Vec"
+                    )
+                    && let ResolvedExpressionKind::ArrayLiteral(inner_elements) = &element.kind
+                {
+                    self.compile_array_literal(inner_elements, element_type)
                 } else {
-                    self.compile_expr(e)
+                    self.compile_expr(element)
                 };
-                Some(ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(compiled),
-                })
-            })
-            .collect();
+                ArrayExpressionElement::from(expression)
+            }),
+            self,
+        );
+        let array_expr = Expression::new_array_expression(SPAN, compiled, self);
 
-        let array_expr = Expr::Array(ArrayLit {
-            span: DUMMY_SP,
-            elems,
-        });
-
-        // Check if the target type is Vec<T> - if so, wrap with Vec.from<T>()
-        if let Some(elem_type) = vec_elem_type {
-            return self.wrap_with_vec_from(array_expr, elem_type);
+        if let Some(element_type) = vec_element_type {
+            return self.wrap_with_vec_from(array_expr, element_type);
         }
-
-        // In JavaScript, we don't need type assertions - JSDoc provides type info
         array_expr
     }
 }

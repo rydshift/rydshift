@@ -26,11 +26,8 @@ tokio = { version = "1", features = ["process", "time", "rt", "rt-multi-thread"]
 toml = "1.1.2"
 surrealdb = { version = "3.0", default-features = false, features = ["kv-surrealkv"] }
 surrealdb-types = "3.0"
-swc_core = { version = "62.0.0", default-features = false, features = [
-  "common",
-  "ecma_ast",
-  "ecma_visit",
-  "ecma_codegen",
-  "ecma_transforms",
-] }
+oxc_allocator = "0.153.0"
+oxc_ast = "0.153.0"
+oxc_codegen = "0.153.0"
+oxc_span = "0.153.0"
 

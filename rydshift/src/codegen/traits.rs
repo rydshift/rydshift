@@ -25,8 +25,8 @@ use crate::semantic::ResolvedExpression;
 ///
 /// ## Associated Types
 ///
-/// - `Output`: The final module output (e.g., `swc_core::ecma::ast::Module`, `String`)
-/// - `ExprOutput`: Output for expressions (e.g., `swc_core::ecma::ast::Expr`, `String`)
+/// - `Output`: The final module output (e.g., `Result<oxc_ast::ast::Program, _>`, `String`)
+/// - `ExprOutput`: Output for expressions (e.g., `oxc_ast::ast::Expression`, `String`)
 pub trait Codegen {
     /// The final module output type.
     type Output;

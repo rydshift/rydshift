@@ -1,287 +1,235 @@
-//! Statement code generation - translates ResolvedStatement to SWC Stmt
-use crate::codegen::Codegen;
+//! Statement code generation for resolved statements.
 
+use oxc_allocator::ArenaVec;
+use oxc_ast::ast::{
+    Argument, BindingIdentifier, BindingPattern, Expression, FormalParameter, FormalParameterKind,
+    FormalParameters, FunctionBody, FunctionType, Ident, IdentifierName, ObjectPropertyKind,
+    PropertyKey, PropertyKind, Statement, UnaryOperator, VariableDeclarationKind,
+    VariableDeclarator,
+};
+use oxc_span::SPAN;
+
+use crate::codegen::Codegen;
 use crate::codegen::javascript::types::TypeCompiler;
+use crate::codegen::shared::JsProperty;
 use crate::registry::{ResolvedType, SymbolInfo};
 use crate::semantic::{
     ResolvedBlock, ResolvedExpression, ResolvedExpressionKind, ResolvedItem, ResolvedPattern,
     ResolvedStatement,
 };
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
-use swc_core::ecma::ast::{
-    CallExpr, Callee, Decl, Expr, ExprStmt, FnDecl, Function, Ident, IdentName, Lit, MemberExpr,
-    MemberProp, ObjectLit, Param, Pat, PropOrSpread, ReturnStmt, Stmt, UnaryExpr, UnaryOp, VarDecl,
-    VarDeclKind, VarDeclarator,
-};
 
 use super::JsCodegen;
 
 impl<'a> JsCodegen<'a> {
-    /// Compile a resolved statement into an SWC statement
-    pub(crate) fn compile_stmt(&self, stmt: &ResolvedStatement) -> Vec<Stmt> {
-        match stmt {
+    pub(crate) fn compile_statement(
+        &self,
+        statement: &ResolvedStatement,
+    ) -> ArenaVec<'a, Statement<'a>> {
+        match statement {
             ResolvedStatement::Let {
                 pattern,
                 initializer,
                 ..
             } => self.compile_let_stmt(pattern, initializer.as_deref()),
-            ResolvedStatement::Expression(expr) => {
-                // Check if this is a return expression - needs special handling
-                if let ResolvedExpressionKind::Return(inner) = &expr.kind {
-                    vec![Stmt::Return(ReturnStmt {
-                        span: DUMMY_SP,
-                        arg: inner.as_ref().map(|e| Box::new(self.compile_expr(e))),
-                    })]
-                // Check if this is an if expression with early returns - compile as statement
+            ResolvedStatement::Expression(expression) => {
+                if let ResolvedExpressionKind::Return(inner) = &expression.kind {
+                    ArenaVec::from_array_in(
+                        [Statement::new_return_statement(
+                            SPAN,
+                            inner.as_ref().map(|value| self.compile_expr(value)),
+                            self,
+                        )],
+                        self,
+                    )
                 } else if let ResolvedExpressionKind::If {
                     condition,
                     then_block,
                     else_block,
-                } = &expr.kind
+                } = &expression.kind
                 {
                     self.compile_if_stmt(condition, then_block, else_block.as_ref())
                 } else {
-                    vec![Stmt::Expr(ExprStmt {
-                        span: DUMMY_SP,
-                        expr: Box::new(self.compile_expr(expr)),
-                    })]
+                    ArenaVec::from_array_in(
+                        [Statement::new_expression_statement(
+                            SPAN,
+                            self.compile_expr(expression),
+                            self,
+                        )],
+                        self,
+                    )
                 }
             }
-            ResolvedStatement::Item(item) => {
-                // Compile local items (e.g., local functions) as statements
-                self.compile_local_item(item)
-            }
+            ResolvedStatement::Item(item) => self.compile_local_item(item),
         }
     }
 
-    /// Compile a local item (e.g., local function) as a statement
-    fn compile_local_item(&self, item: &ResolvedItem) -> Vec<Stmt> {
-        match item {
-            ResolvedItem::Function { id, body } => {
-                if let Some(SymbolInfo::Function {
-                    name,
-                    signature,
-                    generics,
-                    param_patterns,
-                    ..
-                }) = self.module.symbol_table.get(*id)
-                {
-                    let func_name = name.to_case(Case::Camel);
-                    let ident = Ident::new(func_name.into(), DUMMY_SP, SyntaxContext::empty());
+    fn compile_local_item(&self, item: &ResolvedItem) -> ArenaVec<'a, Statement<'a>> {
+        let ResolvedItem::Function { id, body } = item else {
+            return ArenaVec::new_in(self);
+        };
+        let Some(SymbolInfo::Function {
+            name,
+            signature,
+            generics,
+            param_patterns,
+            ..
+        }) = self.module.symbol_table.get(*id)
+        else {
+            return ArenaVec::new_in(self);
+        };
 
-                    let type_compiler =
-                        TypeCompiler::with_generics_and_shim_tracker(generics, self.shim_tracker());
-
-                    // Build JSDoc lines
-                    let mut jsdoc_lines = Vec::new();
-
-                    // @template lines for generics
-                    for generic in generics {
-                        if !TypeCompiler::has_arithmetic_bounds(&generic.bounds) {
-                            if let Some(constraint) =
-                                type_compiler.compile_trait_bounds(&generic.bounds)
-                            {
-                                jsdoc_lines
-                                    .push(format!("@template {{{}}} {}", constraint, generic.name));
-                            } else {
-                                jsdoc_lines.push(format!("@template {}", generic.name));
-                            }
-                        }
-                    }
-
-                    // @param lines
-                    for (param_name, param_type) in signature
-                        .param_names
-                        .iter()
-                        .zip(signature.param_types.iter())
-                    {
-                        let ts_name = if param_name.starts_with('_') {
-                            param_name.clone()
-                        } else {
-                            param_name.to_case(Case::Camel)
-                        };
-                        let type_str = type_compiler.compile(param_type);
-                        jsdoc_lines.push(format!("@param {{{}}} {}", type_str, ts_name));
-                    }
-
-                    // @returns line
-                    let return_type_str = type_compiler.compile(&signature.return_type);
-                    jsdoc_lines.push(format!("@returns {{{}}}", return_type_str));
-
-                    // Generate parameters without type annotations
-                    let params: Vec<Param> = signature
-                        .param_names
-                        .iter()
-                        .map(|param_name| {
-                            let ts_name = if param_name.starts_with('_') {
-                                param_name.clone()
-                            } else {
-                                param_name.to_case(Case::Camel)
-                            };
-                            Param {
-                                span: DUMMY_SP,
-                                decorators: Vec::new(),
-                                pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                    id: Ident::new(
-                                        ts_name.into(),
-                                        DUMMY_SP,
-                                        SyntaxContext::empty(),
-                                    ),
-                                    type_ann: None,
-                                }),
-                            }
-                        })
-                        .collect();
-
-                    // Generate function body with destructuring statements prepended
-                    let mut body_block = self.compile_block(body);
-
-                    // Generate destructuring statements for parameters with patterns
-                    let destructuring_stmts = self
-                        .generate_destructuring_statements(&signature.param_names, param_patterns);
-
-                    if !destructuring_stmts.is_empty() {
-                        let mut new_stmts = destructuring_stmts;
-                        new_stmts.extend(body_block.stmts);
-                        body_block.stmts = new_stmts;
-                    }
-
-                    // Attach JSDoc comment
-                    let comment_pos = self.next_comment_pos();
-                    self.attach_jsdoc(comment_pos, jsdoc_lines);
-
-                    let function = Function {
-                        params,
-                        decorators: Vec::new(),
-                        span: Span::new(comment_pos, comment_pos),
-                        body: Some(body_block),
-                        is_generator: false,
-                        is_async: false,
-                        type_params: None,
-                        return_type: None,
-                        ctxt: SyntaxContext::empty(),
-                    };
-
-                    let decl = Decl::Fn(FnDecl {
-                        ident,
-                        declare: false,
-                        function: Box::new(function),
-                    });
-
-                    vec![Stmt::Decl(decl)]
+        let type_compiler =
+            TypeCompiler::with_generics_and_shim_tracker(generics, self.shim_tracker());
+        let mut jsdoc_lines = Vec::new();
+        for generic in generics {
+            if !TypeCompiler::has_arithmetic_bounds(&generic.bounds) {
+                if let Some(constraint) = type_compiler.compile_trait_bounds(&generic.bounds) {
+                    jsdoc_lines.push(format!("@template {{{}}} {}", constraint, generic.name));
                 } else {
-                    vec![]
+                    jsdoc_lines.push(format!("@template {}", generic.name));
                 }
             }
-            // Other items (structs, enums, etc.) are typically not defined inside blocks
-            // in normal Rust code, but if they are, we ignore them for now
-            _ => vec![],
         }
+        for (param_name, param_type) in signature
+            .param_names
+            .iter()
+            .zip(signature.param_types.iter())
+        {
+            let output_name = if param_name.starts_with('_') {
+                param_name.clone()
+            } else {
+                param_name.to_case(Case::Camel)
+            };
+            jsdoc_lines.push(format!(
+                "@param {{{}}} {}",
+                type_compiler.compile(param_type),
+                output_name
+            ));
+        }
+        jsdoc_lines.push(format!(
+            "@returns {{{}}}",
+            type_compiler.compile(&signature.return_type)
+        ));
+
+        let params = ArenaVec::from_iter_in(
+            signature.param_names.iter().map(|param_name| {
+                let output_name = if param_name.starts_with('_') {
+                    param_name.clone()
+                } else {
+                    param_name.to_case(Case::Camel)
+                };
+                FormalParameter::new(
+                    SPAN,
+                    [],
+                    BindingPattern::new_binding_identifier(
+                        SPAN,
+                        Ident::from_str_in(&output_name, self),
+                        self,
+                    ),
+                    None,
+                    None,
+                    false,
+                    None,
+                    false,
+                    false,
+                    self,
+                )
+            }),
+            self,
+        );
+        let mut statements =
+            self.generate_destructuring_statements(&signature.param_names, param_patterns);
+        statements.extend(self.compile_block(body));
+        let span = self.jsdoc(&jsdoc_lines);
+
+        ArenaVec::from_array_in(
+            [Statement::new_function_declaration(
+                span,
+                FunctionType::FunctionDeclaration,
+                Some(BindingIdentifier::new(
+                    SPAN,
+                    Ident::from_str_in(&name.to_case(Case::Camel), self),
+                    self,
+                )),
+                false,
+                false,
+                false,
+                None,
+                None,
+                FormalParameters::boxed(
+                    SPAN,
+                    FormalParameterKind::FormalParameter,
+                    params,
+                    None,
+                    self,
+                ),
+                None,
+                Some(FunctionBody::boxed(SPAN, [], statements, self)),
+                self,
+            )],
+            self,
+        )
     }
 
     fn compile_let_stmt(
         &self,
-        pattern: &crate::semantic::ResolvedPattern,
-        initializer: Option<&crate::semantic::ResolvedExpression>,
-    ) -> Vec<Stmt> {
-        // Skip compile-time-only declarations (e.g., `let _: AssertParamIsClone<T>;`)
-        // These have no initializer and use wildcard patterns - they're type assertions only
-        if initializer.is_none() {
-            match pattern {
-                ResolvedPattern::Wildcard => {
-                    // Pure wildcard `_` with no initializer - skip entirely
-                    return vec![];
-                }
-                ResolvedPattern::Identifier { name, .. } if name.starts_with('_') => {
-                    // Named wildcard like `_0` with no initializer - skip entirely
-                    return vec![];
-                }
-                _ => {}
-            }
+        pattern: &ResolvedPattern,
+        initializer: Option<&ResolvedExpression>,
+    ) -> ArenaVec<'a, Statement<'a>> {
+        if initializer.is_none()
+            && (matches!(pattern, ResolvedPattern::Wildcard)
+                || matches!(pattern, ResolvedPattern::Identifier { name, .. } if name.starts_with('_')))
+        {
+            return ArenaVec::new_in(self);
         }
-
-        // Check if initializer is a Try (?) expression - needs special handling
-        if let Some(init_expr) = initializer
-            && let ResolvedExpressionKind::Try(inner) = &init_expr.kind
+        if let Some(initializer) = initializer
+            && let ResolvedExpressionKind::Try(inner) = &initializer.kind
         {
             return self.compile_let_with_try(pattern, inner);
         }
 
-        let pat = self.compile_pattern(pattern);
-
-        // Get the variable's declared type from the symbol table (from type annotation)
         let declared_type = self.get_variable_type_from_pattern(pattern);
-
-        // For collection constructors (HashSet::new, HashMap::new, etc.), use the variable's
-        // inferred type from the symbol table instead of the expression's type.
-        // This allows type inference from .insert() calls to propagate.
-        let init = initializer.map(|e| {
+        let init = initializer.map(|expression| {
             if let ResolvedExpressionKind::StdTypeConstructor {
                 type_name,
                 method_name,
                 args,
-            } = &e.kind
+            } = &expression.kind
             {
-                Box::new(self.compile_std_type_constructor(
-                    type_name,
-                    method_name,
-                    args,
-                    &declared_type,
-                ))
+                self.compile_std_type_constructor(type_name, method_name, args, &declared_type)
             } else if let ResolvedExpressionKind::MethodCall {
                 receiver,
                 method_name,
                 ..
-            } = &e.kind
+            } = &expression.kind
+                && method_name == "collect"
+                && let ResolvedExpressionKind::Range {
+                    start,
+                    end,
+                    inclusive,
+                } = &receiver.kind
             {
-                // Handle .collect() on range expressions - pass the declared type for BigInt handling
-                if method_name == "collect"
-                    && let ResolvedExpressionKind::Range {
-                        start,
-                        end,
-                        inclusive,
-                    } = &receiver.kind
-                {
-                    // Compile range with the declared type (e.g., Vec<bigint>)
-                    return Box::new(self.compile_range_expr(
-                        start.as_deref(),
-                        end.as_deref(),
-                        *inclusive,
-                        &declared_type,
-                    ));
-                }
-                Box::new(self.compile_expr(e))
+                self.compile_range_expr(
+                    start.as_deref(),
+                    end.as_deref(),
+                    *inclusive,
+                    &declared_type,
+                )
             } else {
-                Box::new(self.compile_expr(e))
+                self.compile_expr(expression)
             }
         });
-
-        // Use `const` for immutable bindings, `let` for mutable
-        // Rust: `let x` -> TS: `const x`
-        // Rust: `let mut x` -> TS: `let x`
-        let kind = if Self::is_pattern_mutable(pattern) {
-            VarDeclKind::Let
-        } else {
-            VarDeclKind::Const
-        };
-
-        vec![Stmt::Decl(Decl::Var(Box::new(VarDecl {
-            span: DUMMY_SP,
-            kind,
-            declare: false,
-            decls: vec![VarDeclarator {
-                span: DUMMY_SP,
-                name: pat,
+        ArenaVec::from_array_in(
+            [self.variable_statement(
+                Self::variable_kind(pattern),
+                self.compile_pattern(pattern),
                 init,
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })))]
+            )],
+            self,
+        )
     }
 
-    /// Get the variable's type from the symbol table based on the pattern.
-    /// This is used to get the inferred type for collection constructors.
     fn get_variable_type_from_pattern(&self, pattern: &ResolvedPattern) -> ResolvedType {
         if let ResolvedPattern::Identifier { id, .. } = pattern
             && let Some(SymbolInfo::Variable { ty, .. }) = self.module.symbol_table.get(*id)
@@ -291,441 +239,297 @@ impl<'a> JsCodegen<'a> {
         ResolvedType::Unknown
     }
 
-    /// Compile `let x = expr?;` with special handling for map_err patterns.
-    ///
-    /// For `let n = s.parse().map_err(|_| Error)?;` generates:
-    /// ```typescript
-    /// const n = Number(s);
-    /// if (Number.isNaN(n)) {
-    ///     return { ok: false, error: { tag: "Error" } } as const;
-    /// }
-    /// ```
     fn compile_let_with_try(
         &self,
-        pattern: &crate::semantic::ResolvedPattern,
-        inner_expr: &ResolvedExpression,
-    ) -> Vec<Stmt> {
-        // Check for map_err pattern: expr.map_err(closure)?
+        pattern: &ResolvedPattern,
+        inner_expression: &ResolvedExpression,
+    ) -> ArenaVec<'a, Statement<'a>> {
         if let ResolvedExpressionKind::MethodCall {
             receiver,
             method_name,
             args,
             ..
-        } = &inner_expr.kind
+        } = &inner_expression.kind
             && method_name == "map_err"
-            && args.len() == 1
+            && let [error_closure] = args.as_slice()
         {
-            return self.compile_try_with_map_err(pattern, receiver, &args[0]);
+            return self.compile_try_with_map_err(pattern, receiver, error_closure);
         }
-
-        // Default: simple try pattern without map_err
-        self.compile_simple_try(pattern, inner_expr)
+        self.compile_simple_try(pattern, inner_expression)
     }
 
-    /// Compile `let x = base_expr.map_err(closure)?`
-    /// Generates flattened if-return code
     fn compile_try_with_map_err(
         &self,
-        pattern: &crate::semantic::ResolvedPattern,
-        base_expr: &ResolvedExpression,
+        pattern: &ResolvedPattern,
+        base_expression: &ResolvedExpression,
         error_closure: &ResolvedExpression,
-    ) -> Vec<Stmt> {
-        // Extract the closure body (the mapped error expression)
+    ) -> ArenaVec<'a, Statement<'a>> {
         let mapped_error = if let ResolvedExpressionKind::Closure { body, .. } = &error_closure.kind
         {
             self.compile_expr(body)
         } else {
-            // Fallback: just compile the expression directly
             self.compile_expr(error_closure)
         };
-
-        // Check if base_expr is str.parse() - needs special handling
         if let ResolvedExpressionKind::MethodCall {
             receiver,
             method_name,
             ..
-        } = &base_expr.kind
+        } = &base_expression.kind
             && method_name == "parse"
         {
             return self.compile_parse_with_error(pattern, receiver, mapped_error);
         }
-
-        // Default: compile as Result check with mapped error
-        self.compile_result_try_with_mapped_error(pattern, base_expr, mapped_error)
+        self.compile_result_try_with_mapped_error(pattern, base_expression, mapped_error)
     }
 
-    /// Compile `let n = s.parse().map_err(closure)?` for string parsing
-    /// Generates: const n = Number(s); if (Number.isNaN(n)) { return error; }
     fn compile_parse_with_error(
         &self,
-        pattern: &crate::semantic::ResolvedPattern,
-        string_expr: &ResolvedExpression,
-        mapped_error: Expr,
-    ) -> Vec<Stmt> {
-        let compiled_string = self.compile_expr(string_expr);
-        let pat = self.compile_pattern(pattern);
-        let kind = if Self::is_pattern_mutable(pattern) {
-            VarDeclKind::Let
-        } else {
-            VarDeclKind::Const
-        };
-
-        // const n = Number(s);
-        let var_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
-            span: DUMMY_SP,
-            kind,
-            declare: false,
-            decls: vec![VarDeclarator {
-                span: DUMMY_SP,
-                name: pat.clone(),
-                init: Some(Box::new(Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                        "Number".into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    )))),
-                    args: vec![swc_core::ecma::ast::ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(compiled_string),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                }))),
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })));
-
-        // Get the variable name for the isNaN check
-        let var_ident = self.pattern_to_ident(pattern);
-
-        // if (Number.isNaN(n)) { return { ok: false, error: mapped_error } as const; }
-        let error_return = self.make_error_result(mapped_error);
-        let check_stmt = Stmt::If(swc_core::ecma::ast::IfStmt {
-            span: DUMMY_SP,
-            test: Box::new(Expr::Call(CallExpr {
-                span: DUMMY_SP,
-                callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(Ident::new(
-                        "Number".into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    ))),
-                    prop: MemberProp::Ident(IdentName::new("isNaN".into(), DUMMY_SP)),
-                }))),
-                args: vec![swc_core::ecma::ast::ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Ident(var_ident)),
-                }],
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
-            })),
-            cons: Box::new(Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(error_return)),
-            })),
-            alt: None,
-        });
-
-        vec![var_decl, check_stmt]
+        pattern: &ResolvedPattern,
+        string_expression: &ResolvedExpression,
+        mapped_error: Expression<'a>,
+    ) -> ArenaVec<'a, Statement<'a>> {
+        let variable_name = self.pattern_to_ident(pattern);
+        let declaration = self.variable_statement(
+            Self::variable_kind(pattern),
+            self.compile_pattern(pattern),
+            Some(Expression::new_call_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "Number", self),
+                None,
+                [Argument::from(self.compile_expr(string_expression))],
+                false,
+                self,
+            )),
+        );
+        let check = Statement::new_if_statement(
+            SPAN,
+            Expression::new_call_expression(
+                SPAN,
+                self.static_member(Expression::new_identifier(SPAN, "Number", self), "isNaN"),
+                None,
+                [Argument::from(Expression::new_identifier(
+                    SPAN,
+                    variable_name,
+                    self,
+                ))],
+                false,
+                self,
+            ),
+            Statement::new_return_statement(SPAN, Some(self.make_error_result(mapped_error)), self),
+            None,
+            self,
+        );
+        ArenaVec::from_array_in([declaration, check], self)
     }
 
-    /// Compile a generic Result try with mapped error
     fn compile_result_try_with_mapped_error(
         &self,
-        pattern: &crate::semantic::ResolvedPattern,
-        base_expr: &ResolvedExpression,
-        mapped_error: Expr,
-    ) -> Vec<Stmt> {
-        let temp_var = Ident::new("__res".into(), DUMMY_SP, SyntaxContext::empty());
-        let compiled_base = self.compile_expr(base_expr);
-
-        // const __res = base_expr;
-        let res_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
-            span: DUMMY_SP,
-            kind: VarDeclKind::Const,
-            declare: false,
-            decls: vec![VarDeclarator {
-                span: DUMMY_SP,
-                name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                    id: temp_var.clone(),
-                    type_ann: None,
-                }),
-                init: Some(Box::new(compiled_base)),
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })));
-
-        // if (!__res.ok) { return { ok: false, error: mapped_error } as const; }
-        let error_return = self.make_error_result(mapped_error);
-        let check_stmt = Stmt::If(swc_core::ecma::ast::IfStmt {
-            span: DUMMY_SP,
-            test: Box::new(Expr::Unary(UnaryExpr {
-                span: DUMMY_SP,
-                op: UnaryOp::Bang,
-                arg: Box::new(Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(temp_var.clone())),
-                    prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
-                })),
-            })),
-            cons: Box::new(Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(error_return)),
-            })),
-            alt: None,
-        });
-
-        // const x = __res.value;
-        let pat = self.compile_pattern(pattern);
-        let kind = if Self::is_pattern_mutable(pattern) {
-            VarDeclKind::Let
-        } else {
-            VarDeclKind::Const
-        };
-
-        let value_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
-            span: DUMMY_SP,
-            kind,
-            declare: false,
-            decls: vec![VarDeclarator {
-                span: DUMMY_SP,
-                name: pat,
-                init: Some(Box::new(Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(temp_var)),
-                    prop: MemberProp::Ident(IdentName::new("value".into(), DUMMY_SP)),
-                }))),
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })));
-
-        vec![res_decl, check_stmt, value_decl]
+        pattern: &ResolvedPattern,
+        base_expression: &ResolvedExpression,
+        mapped_error: Expression<'a>,
+    ) -> ArenaVec<'a, Statement<'a>> {
+        let temporary_name = Ident::from("__res");
+        let declaration = self.variable_statement(
+            VariableDeclarationKind::Const,
+            BindingPattern::new_binding_identifier(SPAN, temporary_name, self),
+            Some(self.compile_expr(base_expression)),
+        );
+        let check = self.failed_result_check(temporary_name, self.make_error_result(mapped_error));
+        let value = self.variable_statement(
+            Self::variable_kind(pattern),
+            self.compile_pattern(pattern),
+            Some(self.static_member(
+                Expression::new_identifier(SPAN, temporary_name, self),
+                "value",
+            )),
+        );
+        ArenaVec::from_array_in([declaration, check, value], self)
     }
 
-    /// Compile simple try without map_err
     fn compile_simple_try(
         &self,
-        pattern: &crate::semantic::ResolvedPattern,
-        inner_expr: &ResolvedExpression,
-    ) -> Vec<Stmt> {
+        pattern: &ResolvedPattern,
+        inner_expression: &ResolvedExpression,
+    ) -> ArenaVec<'a, Statement<'a>> {
         let try_name = self.unique_try();
-        let temp_var = Ident::new(try_name.into(), DUMMY_SP, SyntaxContext::empty());
-        let compiled_inner = self.compile_expr(inner_expr);
-
-        // const __tryN = expr;
-        let try_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
-            span: DUMMY_SP,
-            kind: VarDeclKind::Const,
-            declare: false,
-            decls: vec![VarDeclarator {
-                span: DUMMY_SP,
-                name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                    id: temp_var.clone(),
-                    type_ann: None,
-                }),
-                init: Some(Box::new(compiled_inner)),
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })));
-
-        // if (!__try.ok) return __try;
-        let check_stmt = Stmt::If(swc_core::ecma::ast::IfStmt {
-            span: DUMMY_SP,
-            test: Box::new(Expr::Unary(UnaryExpr {
-                span: DUMMY_SP,
-                op: UnaryOp::Bang,
-                arg: Box::new(Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(temp_var.clone())),
-                    prop: MemberProp::Ident(IdentName::new("ok".into(), DUMMY_SP)),
-                })),
-            })),
-            cons: Box::new(Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(Expr::Ident(temp_var.clone()))),
-            })),
-            alt: None,
-        });
-
-        // const x = __try.value;
-        let pat = self.compile_pattern(pattern);
-        let kind = if Self::is_pattern_mutable(pattern) {
-            VarDeclKind::Let
-        } else {
-            VarDeclKind::Const
-        };
-
-        let value_decl = Stmt::Decl(Decl::Var(Box::new(VarDecl {
-            span: DUMMY_SP,
-            kind,
-            declare: false,
-            decls: vec![VarDeclarator {
-                span: DUMMY_SP,
-                name: pat,
-                init: Some(Box::new(Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(Expr::Ident(temp_var)),
-                    prop: MemberProp::Ident(IdentName::new("value".into(), DUMMY_SP)),
-                }))),
-                definite: false,
-            }],
-            ctxt: SyntaxContext::empty(),
-        })));
-
-        vec![try_decl, check_stmt, value_decl]
+        let temporary_name = Ident::from_str_in(&try_name, self);
+        let declaration = self.variable_statement(
+            VariableDeclarationKind::Const,
+            BindingPattern::new_binding_identifier(SPAN, temporary_name, self),
+            Some(self.compile_expr(inner_expression)),
+        );
+        let check = self.failed_result_check(
+            temporary_name,
+            Expression::new_identifier(SPAN, temporary_name, self),
+        );
+        let value = self.variable_statement(
+            Self::variable_kind(pattern),
+            self.compile_pattern(pattern),
+            Some(self.static_member(
+                Expression::new_identifier(SPAN, temporary_name, self),
+                "value",
+            )),
+        );
+        ArenaVec::from_array_in([declaration, check, value], self)
     }
 
-    /// Create { ok: false, error: expr }
-    fn make_error_result(&self, error_expr: Expr) -> Expr {
-        Expr::Object(ObjectLit {
-            span: DUMMY_SP,
-            props: vec![
-                PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                    swc_core::ecma::ast::KeyValueProp {
-                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                            "ok".into(),
-                            DUMMY_SP,
-                        )),
-                        value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                            span: DUMMY_SP,
-                            value: false,
-                        }))),
-                    },
-                ))),
-                PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                    swc_core::ecma::ast::KeyValueProp {
-                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                            "error".into(),
-                            DUMMY_SP,
-                        )),
-                        value: Box::new(error_expr),
-                    },
-                ))),
+    fn failed_result_check(
+        &self,
+        temporary_name: Ident<'a>,
+        return_value: Expression<'a>,
+    ) -> Statement<'a> {
+        Statement::new_if_statement(
+            SPAN,
+            Expression::new_unary_expression(
+                SPAN,
+                UnaryOperator::LogicalNot,
+                self.static_member(Expression::new_identifier(SPAN, temporary_name, self), "ok"),
+                self,
+            ),
+            Statement::new_return_statement(SPAN, Some(return_value), self),
+            None,
+            self,
+        )
+    }
+
+    pub(crate) fn make_error_result(&self, error: Expression<'a>) -> Expression<'a> {
+        self.result_object(false, JsProperty::Error, error)
+    }
+
+    pub(crate) fn make_ok_result(&self, value: Expression<'a>) -> Expression<'a> {
+        self.result_object(true, JsProperty::Value, value)
+    }
+
+    fn result_object(
+        &self,
+        ok: bool,
+        payload_name: JsProperty,
+        payload: Expression<'a>,
+    ) -> Expression<'a> {
+        Expression::new_object_expression(
+            SPAN,
+            [
+                ObjectPropertyKind::new_object_property(
+                    SPAN,
+                    PropertyKind::Init,
+                    PropertyKey::new_static_identifier(SPAN, JsProperty::Ok.as_str(), self),
+                    Expression::new_boolean_literal(SPAN, ok, self),
+                    false,
+                    false,
+                    false,
+                    self,
+                ),
+                ObjectPropertyKind::new_object_property(
+                    SPAN,
+                    PropertyKind::Init,
+                    PropertyKey::new_static_identifier(SPAN, payload_name.as_str(), self),
+                    payload,
+                    false,
+                    false,
+                    false,
+                    self,
+                ),
             ],
-        })
+            self,
+        )
     }
 
-    /// Create { ok: true, value: expr }
-    pub(crate) fn make_ok_result(&self, value_expr: Expr) -> Expr {
-        Expr::Object(ObjectLit {
-            span: DUMMY_SP,
-            props: vec![
-                PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                    swc_core::ecma::ast::KeyValueProp {
-                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                            "ok".into(),
-                            DUMMY_SP,
-                        )),
-                        value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                            span: DUMMY_SP,
-                            value: true,
-                        }))),
-                    },
-                ))),
-                PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                    swc_core::ecma::ast::KeyValueProp {
-                        key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                            "value".into(),
-                            DUMMY_SP,
-                        )),
-                        value: Box::new(value_expr),
-                    },
-                ))),
-            ],
-        })
-    }
-
-    /// Extract identifier from pattern (for simple identifier patterns)
-    fn pattern_to_ident(&self, pattern: &crate::semantic::ResolvedPattern) -> Ident {
+    fn pattern_to_ident(&self, pattern: &ResolvedPattern) -> Ident<'a> {
         match pattern {
-            crate::semantic::ResolvedPattern::Identifier { name, .. } => {
-                Ident::new(name.clone().into(), DUMMY_SP, SyntaxContext::empty())
-            }
-            _ => Ident::new("__v".into(), DUMMY_SP, SyntaxContext::empty()),
+            ResolvedPattern::Identifier { name, .. } => Ident::from_str_in(name, self),
+            _ => Ident::from("__v"),
         }
     }
 
-    /// Check if a pattern contains any mutable bindings
-    pub(crate) fn is_pattern_mutable(pattern: &crate::semantic::ResolvedPattern) -> bool {
+    pub(crate) fn is_pattern_mutable(pattern: &ResolvedPattern) -> bool {
         match pattern {
-            crate::semantic::ResolvedPattern::Identifier { is_mut, .. } => *is_mut,
-            crate::semantic::ResolvedPattern::Tuple(patterns) => {
+            ResolvedPattern::Identifier { is_mut, .. } => *is_mut,
+            ResolvedPattern::Tuple(patterns) | ResolvedPattern::Or(patterns) => {
                 patterns.iter().any(Self::is_pattern_mutable)
             }
-            crate::semantic::ResolvedPattern::Struct { fields, .. } => {
-                fields.iter().any(|(_, p)| Self::is_pattern_mutable(p))
-            }
-            crate::semantic::ResolvedPattern::Or(patterns) => {
-                patterns.iter().any(Self::is_pattern_mutable)
-            }
-            crate::semantic::ResolvedPattern::At { subpattern, .. } => {
-                Self::is_pattern_mutable(subpattern)
-            }
+            ResolvedPattern::Struct { fields, .. } => fields
+                .iter()
+                .any(|(_, field_pattern)| Self::is_pattern_mutable(field_pattern)),
+            ResolvedPattern::At { subpattern, .. } => Self::is_pattern_mutable(subpattern),
             _ => false,
         }
     }
 
-    /// Compile an if expression as a statement (for early returns, etc.)
     fn compile_if_stmt(
         &self,
-        condition: &crate::semantic::ResolvedExpression,
+        condition: &ResolvedExpression,
         then_block: &ResolvedBlock,
         else_block: Option<&ResolvedBlock>,
-    ) -> Vec<Stmt> {
-        let test = Box::new(self.compile_expr(condition));
-        let cons_stmts = self.compile_block_stmts(then_block);
-        let cons = Box::new(Stmt::Block(swc_core::ecma::ast::BlockStmt {
-            span: DUMMY_SP,
-            stmts: cons_stmts,
-            ctxt: SyntaxContext::empty(),
-        }));
-
-        let alt = else_block.map(|else_b| {
-            let alt_stmts = self.compile_block_stmts(else_b);
-            Box::new(Stmt::Block(swc_core::ecma::ast::BlockStmt {
-                span: DUMMY_SP,
-                stmts: alt_stmts,
-                ctxt: SyntaxContext::empty(),
-            }))
-        });
-
-        vec![Stmt::If(swc_core::ecma::ast::IfStmt {
-            span: DUMMY_SP,
-            test,
-            cons,
-            alt,
-        })]
+    ) -> ArenaVec<'a, Statement<'a>> {
+        ArenaVec::from_array_in(
+            [Statement::new_if_statement(
+                SPAN,
+                self.compile_expr(condition),
+                Statement::new_block_statement(SPAN, self.compile_block_stmts(then_block), self),
+                else_block.map(|block| {
+                    Statement::new_block_statement(SPAN, self.compile_block_stmts(block), self)
+                }),
+                self,
+            )],
+            self,
+        )
     }
 
-    /// Compile a block's statements into a vector of SWC statements
-    pub(crate) fn compile_block_stmts(&self, block: &ResolvedBlock) -> Vec<Stmt> {
-        let mut stmts: Vec<Stmt> = block
-            .statements
-            .iter()
-            .flat_map(|stmt| self.compile_stmt(stmt))
-            .collect();
-
-        // Add the tail expression as a return statement
+    pub(crate) fn compile_block_stmts(&self, block: &ResolvedBlock) -> ArenaVec<'a, Statement<'a>> {
+        let mut statements = ArenaVec::new_in(self);
+        for statement in &block.statements {
+            statements.extend(self.compile_statement(statement));
+        }
         if let Some(tail) = &block.tail_expression {
             if tail.resolved_type == ResolvedType::Unit {
-                stmts.push(Stmt::Expr(ExprStmt {
-                    span: DUMMY_SP,
-                    expr: Box::new(self.compile_expr(tail)),
-                }));
+                statements.push(Statement::new_expression_statement(
+                    SPAN,
+                    self.compile_expr(tail),
+                    self,
+                ));
             } else {
-                stmts.push(Stmt::Return(ReturnStmt {
-                    span: DUMMY_SP,
-                    arg: Some(Box::new(self.compile_expr(tail))),
-                }));
+                statements.push(Statement::new_return_statement(
+                    SPAN,
+                    Some(self.compile_expr(tail)),
+                    self,
+                ));
             }
         }
+        statements
+    }
 
-        stmts
+    fn variable_kind(pattern: &ResolvedPattern) -> VariableDeclarationKind {
+        if Self::is_pattern_mutable(pattern) {
+            VariableDeclarationKind::Let
+        } else {
+            VariableDeclarationKind::Const
+        }
+    }
+
+    fn variable_statement(
+        &self,
+        kind: VariableDeclarationKind,
+        pattern: BindingPattern<'a>,
+        init: Option<Expression<'a>>,
+    ) -> Statement<'a> {
+        Statement::new_variable_declaration(
+            SPAN,
+            kind,
+            [VariableDeclarator::new(
+                SPAN, pattern, None, init, false, self,
+            )],
+            false,
+            self,
+        )
+    }
+
+    fn static_member(&self, object: Expression<'a>, property: &'static str) -> Expression<'a> {
+        Expression::new_static_member_expression(
+            SPAN,
+            object,
+            IdentifierName::new(SPAN, property, self),
+            false,
+            self,
+        )
     }
 }

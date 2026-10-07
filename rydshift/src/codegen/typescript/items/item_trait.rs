@@ -2,160 +2,158 @@ use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::SymbolInfo;
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    BindingIdent, Decl, ExportDecl, Ident, ModuleDecl, ModuleItem, TsFnParam, TsInterfaceBody,
-    TsInterfaceDecl, TsKeywordType, TsKeywordTypeKind, TsMethodSignature, TsPropertySignature,
-    TsTypeAnn, TsTypeElement, TsTypeParam, TsTypeParamDecl,
+use oxc_allocator::{ArenaVec, GetAllocator};
+use oxc_ast::ast::{
+    BindingIdentifier, BindingPattern, Declaration, FormalParameter, FormalParameterKind,
+    FormalParameters, Ident, PropertyKey, Statement, TSInterfaceBody, TSMethodSignatureKind,
+    TSSignature, TSType, TSTypeAnnotation, TSTypeParameter, TSTypeParameterDeclaration,
 };
+use oxc_span::SPAN;
 
 impl<'a> TsCodegen<'a> {
-    pub(crate) fn generate_trait(&self, id: crate::registry::SymbolId) -> Option<Vec<ModuleItem>> {
-        let info = self.module.symbol_table.get(id)?;
-        match info {
-            SymbolInfo::Trait {
-                name,
-                generics,
-                associated_types,
-                method_signatures,
-                ..
-            } => {
-                let interface_name = name.clone();
-                let ident = Ident::new(interface_name.into(), DUMMY_SP, SyntaxContext::empty());
-                let type_compiler = TypeCompiler::with_associated_types(associated_types);
+    pub(crate) fn generate_trait(
+        &self,
+        id: crate::registry::SymbolId,
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
+        let SymbolInfo::Trait {
+            name,
+            generics,
+            associated_types,
+            method_signatures,
+            ..
+        } = self.module.symbol_table.get(id)?
+        else {
+            return None;
+        };
 
-                // Generate type parameters from generics
-                let type_params = if generics.is_empty() {
-                    None
-                } else {
-                    let params: Vec<TsTypeParam> = generics
-                        .iter()
-                        .map(|g| TsTypeParam {
-                            span: DUMMY_SP,
-                            name: Ident::new(
-                                g.name.clone().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
+        let type_compiler = TypeCompiler::with_associated_types(self.allocator(), associated_types);
+        let type_parameters = if generics.is_empty() {
+            None
+        } else {
+            Some(TSTypeParameterDeclaration::boxed(
+                SPAN,
+                ArenaVec::from_iter_in(
+                    generics.iter().map(|generic| {
+                        TSTypeParameter::new(
+                            SPAN,
+                            BindingIdentifier::new(
+                                SPAN,
+                                Ident::from_str_in(&generic.name, self),
+                                self,
                             ),
-                            is_in: false,
-                            is_out: false,
-                            is_const: false,
-                            constraint: type_compiler.compile_trait_bounds(&g.bounds),
-                            default: None,
-                        })
-                        .collect();
-                    Some(Box::new(TsTypeParamDecl {
-                        span: DUMMY_SP,
-                        params,
-                    }))
-                };
+                            type_compiler.compile_trait_bounds(&generic.bounds),
+                            None,
+                            false,
+                            false,
+                            false,
+                            self,
+                        )
+                    }),
+                    self,
+                ),
+                self,
+            ))
+        };
 
-                // Generate associated types as optional readonly properties with type `unknown`
-                // Optional because implementers (like Vec) may not explicitly declare the type
-                let associated_type_props: Vec<TsTypeElement> = associated_types
+        let mut body = ArenaVec::from_iter_in(
+            associated_types.iter().map(|associated_type_name| {
+                TSSignature::new_ts_property_signature(
+                    SPAN,
+                    false,
+                    true,
+                    true,
+                    PropertyKey::new_static_identifier(
+                        SPAN,
+                        Ident::from_str_in(associated_type_name, self),
+                        self,
+                    ),
+                    Some(TSTypeAnnotation::boxed(
+                        SPAN,
+                        TSType::new_ts_unknown_keyword(SPAN, self),
+                        self,
+                    )),
+                    self,
+                )
+            }),
+            self,
+        );
+        body.extend(method_signatures.iter().map(|(method_name, signature)| {
+            let ts_method_name = method_name.to_case(Case::Camel);
+            let parameters = ArenaVec::from_iter_in(
+                signature
+                    .param_names
                     .iter()
-                    .map(|assoc_type_name| {
-                        TsTypeElement::TsPropertySignature(TsPropertySignature {
-                            span: DUMMY_SP,
-                            readonly: true,
-                            key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
-                                assoc_type_name.clone().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))),
-                            computed: false,
-                            optional: true,
-                            type_ann: Some(Box::new(TsTypeAnn {
-                                span: DUMMY_SP,
-                                type_ann: Box::new(swc_core::ecma::ast::TsType::TsKeywordType(
-                                    TsKeywordType {
-                                        span: DUMMY_SP,
-                                        kind: TsKeywordTypeKind::TsUnknownKeyword,
-                                    },
-                                )),
-                            })),
-                        })
-                    })
-                    .collect();
+                    .zip(signature.param_types.iter())
+                    .filter(|(param_name, _)| *param_name != "self")
+                    .map(|(param_name, param_type)| {
+                        let ts_name = if param_name.starts_with('_') {
+                            param_name.clone()
+                        } else {
+                            param_name.to_case(Case::Camel)
+                        };
+                        FormalParameter::new(
+                            SPAN,
+                            [],
+                            BindingPattern::new_binding_identifier(
+                                SPAN,
+                                Ident::from_str_in(&ts_name, self),
+                                self,
+                            ),
+                            Some(TSTypeAnnotation::boxed(
+                                SPAN,
+                                type_compiler.compile(param_type),
+                                self,
+                            )),
+                            None,
+                            false,
+                            None,
+                            false,
+                            false,
+                            self,
+                        )
+                    }),
+                self,
+            );
+            TSSignature::new_ts_method_signature(
+                SPAN,
+                PropertyKey::new_static_identifier(
+                    SPAN,
+                    Ident::from_str_in(&ts_method_name, self),
+                    self,
+                ),
+                false,
+                false,
+                TSMethodSignatureKind::Method,
+                None,
+                None,
+                FormalParameters::boxed(
+                    SPAN,
+                    FormalParameterKind::Signature,
+                    parameters,
+                    None,
+                    self,
+                ),
+                Some(TSTypeAnnotation::boxed(
+                    SPAN,
+                    type_compiler.compile(&signature.return_type),
+                    self,
+                )),
+                self,
+            )
+        }));
+        let declaration = Declaration::new_ts_interface_declaration(
+            SPAN,
+            BindingIdentifier::new(SPAN, Ident::from_str_in(name, self), self),
+            type_parameters,
+            [],
+            TSInterfaceBody::boxed(SPAN, body, self),
+            false,
+            self,
+        );
 
-                // Generate method signatures
-                let method_sigs: Vec<TsTypeElement> = method_signatures
-                    .iter()
-                    .map(|(method_name, signature)| {
-                        let ts_method_name = method_name.to_case(Case::Camel);
-
-                        // Generate parameters, skipping 'self' (first param if named "self")
-                        let params: Vec<TsFnParam> = signature
-                            .param_names
-                            .iter()
-                            .zip(signature.param_types.iter())
-                            .filter(|(name, _)| *name != "self")
-                            .map(|(param_name, param_type)| {
-                                let ts_name = if param_name.starts_with('_') {
-                                    param_name.clone()
-                                } else {
-                                    param_name.to_case(Case::Camel)
-                                };
-                                TsFnParam::Ident(BindingIdent {
-                                    id: Ident::new(
-                                        ts_name.into(),
-                                        DUMMY_SP,
-                                        SyntaxContext::empty(),
-                                    ),
-                                    type_ann: Some(Box::new(TsTypeAnn {
-                                        span: DUMMY_SP,
-                                        type_ann: Box::new(type_compiler.compile(param_type)),
-                                    })),
-                                })
-                            })
-                            .collect();
-
-                        // Generate return type
-                        let type_ann = Some(Box::new(TsTypeAnn {
-                            span: DUMMY_SP,
-                            type_ann: Box::new(type_compiler.compile(&signature.return_type)),
-                        }));
-
-                        TsTypeElement::TsMethodSignature(TsMethodSignature {
-                            span: DUMMY_SP,
-                            key: Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
-                                ts_method_name.into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))),
-                            computed: false,
-                            optional: false,
-                            params,
-                            type_ann,
-                            type_params: None, // Method-level generics could be added later
-                        })
-                    })
-                    .collect();
-
-                // Combine associated types and method signatures
-                let mut body = associated_type_props;
-                body.extend(method_sigs);
-
-                let interface_decl = TsInterfaceDecl {
-                    span: DUMMY_SP,
-                    id: ident,
-                    declare: false,
-                    type_params,
-                    extends: Vec::new(),
-                    body: TsInterfaceBody {
-                        span: DUMMY_SP,
-                        body,
-                    },
-                };
-
-                Some(vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(
-                    ExportDecl {
-                        span: DUMMY_SP,
-                        decl: Decl::TsInterface(Box::new(interface_decl)),
-                    },
-                ))])
-            }
-            _ => None,
-        }
+        Some(ArenaVec::from_array_in(
+            [Statement::new_export_declaration(SPAN, declaration, self)],
+            self,
+        ))
     }
 }

@@ -2,13 +2,15 @@ use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
 use crate::registry::SymbolInfo;
 use convert_case::{Case, Casing};
-use swc_core::common::Span;
-use swc_core::ecma::ast::{EmptyStmt, ModuleItem, Stmt};
+use oxc_allocator::ArenaVec;
+use oxc_ast::ast::Statement;
 
 impl<'a> JsCodegen<'a> {
-    pub(crate) fn generate_trait(&self, id: crate::registry::SymbolId) -> Option<Vec<ModuleItem>> {
-        let info = self.module.symbol_table.get(id)?;
-        match info {
+    pub(crate) fn generate_trait(
+        &self,
+        id: crate::registry::SymbolId,
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
+        match self.module.symbol_table.get(id)? {
             SymbolInfo::Trait {
                 name,
                 generics,
@@ -17,11 +19,7 @@ impl<'a> JsCodegen<'a> {
                 ..
             } => {
                 let type_compiler = TypeCompiler::with_associated_types(associated_types);
-
-                // Build JSDoc lines
                 let mut jsdoc_lines = Vec::new();
-
-                // @template lines for generics
                 for generic in generics {
                     if let Some(constraint) = type_compiler.compile_trait_bounds(&generic.bounds) {
                         jsdoc_lines.push(format!("@template {{{}}} {}", constraint, generic.name));
@@ -29,53 +27,37 @@ impl<'a> JsCodegen<'a> {
                         jsdoc_lines.push(format!("@template {}", generic.name));
                     }
                 }
-
-                // @typedef {Object} TraitName
                 jsdoc_lines.push(format!("@typedef {{Object}} {}", name));
-
-                // @property for associated types (optional unknown)
-                for assoc_type_name in associated_types {
-                    jsdoc_lines.push(format!("@property {{unknown}} [{}]", assoc_type_name));
+                for associated_type_name in associated_types {
+                    jsdoc_lines.push(format!("@property {{unknown}} [{}]", associated_type_name));
                 }
-
-                // @property for method signatures
                 for (method_name, signature) in method_signatures {
-                    let ts_method_name = method_name.to_case(Case::Camel);
-
-                    // Generate parameter types, skipping 'self'
-                    let params: Vec<String> = signature
+                    let parameters: Vec<String> = signature
                         .param_names
                         .iter()
                         .zip(signature.param_types.iter())
                         .filter(|(name, _)| *name != "self")
-                        .map(|(param_name, param_type)| {
-                            let ts_name = if param_name.starts_with('_') {
-                                param_name.clone()
+                        .map(|(parameter_name, parameter_type)| {
+                            let js_name = if parameter_name.starts_with('_') {
+                                parameter_name.clone()
                             } else {
-                                param_name.to_case(Case::Camel)
+                                parameter_name.to_case(Case::Camel)
                             };
-                            let type_str = type_compiler.compile(param_type);
-                            format!("{}: {}", ts_name, type_str)
+                            format!("{}: {}", js_name, type_compiler.compile(parameter_type))
                         })
                         .collect();
-
-                    let return_type_str = type_compiler.compile(&signature.return_type);
                     jsdoc_lines.push(format!(
                         "@property {{function({}): {}}} {}",
-                        params.join(", "),
-                        return_type_str,
-                        ts_method_name
+                        parameters.join(", "),
+                        type_compiler.compile(&signature.return_type),
+                        method_name.to_case(Case::Camel)
                     ));
                 }
-
-                // Attach JSDoc comment to empty statement (no runtime code)
-                // Traits are purely type-level in JavaScript
-                let comment_pos = self.next_comment_pos();
-                self.attach_jsdoc(comment_pos, jsdoc_lines);
-
-                Some(vec![ModuleItem::Stmt(Stmt::Empty(EmptyStmt {
-                    span: Span::new(comment_pos, comment_pos),
-                }))])
+                let span = self.jsdoc(&jsdoc_lines);
+                Some(ArenaVec::from_array_in(
+                    [Statement::new_empty_statement(span, self)],
+                    self,
+                ))
             }
             _ => None,
         }

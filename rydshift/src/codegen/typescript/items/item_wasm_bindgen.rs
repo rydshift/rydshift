@@ -1,26 +1,24 @@
-//! WasmBindgen module code generation - generates imports from WASM glue code.
+//! WasmBindgen module code generation.
 
 use super::TsCodegen;
 use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    Ident, ImportDecl, ImportNamedSpecifier, ImportPhase, ImportSpecifier, ModuleDecl, ModuleItem,
-    Str,
+use oxc_allocator::ArenaVec;
+use oxc_ast::ast::{
+    BindingIdentifier, Ident, ImportDeclarationSpecifier, ImportOrExportKind, ModuleExportName,
+    Statement, Str, StringLiteral,
 };
+use oxc_span::SPAN;
 
 impl<'a> TsCodegen<'a> {
-    /// Generate TypeScript imports for a wasm-bindgen module.
-    ///
-    /// Creates import statements from the WASM glue code:
-    /// `import { fn1, fn2 } from "./pkg/module.js";`
-    pub(crate) fn generate_wasm_bindgen_module(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        let symbol = self.module.symbol_table.get(id)?;
-
+    pub(crate) fn generate_wasm_bindgen_module(
+        &self,
+        id: SymbolId,
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
         let SymbolInfo::WasmBindgenModule {
             import_path,
             functions,
-        } = symbol
+        } = self.module.symbol_table.get(id)?
         else {
             return None;
         };
@@ -29,47 +27,33 @@ impl<'a> TsCodegen<'a> {
             return None;
         }
 
-        // Generate import specifiers for each function
-        let specifiers: Vec<ImportSpecifier> = functions
-            .keys()
-            .map(|fn_name| {
-                let js_name = fn_name.to_case(Case::Camel);
-                // If the JS name differs from the original Rust name, use imported alias
-                if js_name != *fn_name {
-                    ImportSpecifier::Named(ImportNamedSpecifier {
-                        span: DUMMY_SP,
-                        local: Ident::new(js_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        imported: Some(swc_core::ecma::ast::ModuleExportName::Ident(Ident::new(
-                            fn_name.clone().into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                        is_type_only: false,
-                    })
-                } else {
-                    ImportSpecifier::Named(ImportNamedSpecifier {
-                        span: DUMMY_SP,
-                        local: Ident::new(js_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        imported: None,
-                        is_type_only: false,
-                    })
-                }
-            })
-            .collect();
-
-        let import = ModuleItem::ModuleDecl(ModuleDecl::Import(ImportDecl {
-            span: DUMMY_SP,
-            specifiers,
-            src: Box::new(Str {
-                span: DUMMY_SP,
-                value: import_path.clone().into(),
-                raw: None,
+        let specifiers = ArenaVec::from_iter_in(
+            functions.keys().map(|function_name| {
+                let js_name = function_name.to_case(Case::Camel);
+                ImportDeclarationSpecifier::new_import_specifier(
+                    SPAN,
+                    ModuleExportName::new_identifier_name(
+                        SPAN,
+                        Ident::from_str_in(function_name, self),
+                        self,
+                    ),
+                    BindingIdentifier::new(SPAN, Ident::from_str_in(&js_name, self), self),
+                    ImportOrExportKind::Value,
+                    self,
+                )
             }),
-            type_only: false,
-            with: None,
-            phase: ImportPhase::Evaluation,
-        }));
+            self,
+        );
+        let import = Statement::new_import_declaration(
+            SPAN,
+            Some(specifiers),
+            StringLiteral::new(SPAN, Str::from_str_in(import_path, self), None, self),
+            None,
+            None,
+            ImportOrExportKind::Value,
+            self,
+        );
 
-        Some(vec![import])
+        Some(ArenaVec::from_array_in([import], self))
     }
 }

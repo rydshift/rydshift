@@ -7,19 +7,14 @@ use crate::codegen::shared::{
 use crate::registry::ResolvedType;
 use crate::semantic::ResolvedExpression;
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    ArrayLit, ArrowExpr, BinExpr, BinaryOp, BlockStmt, BlockStmtOrExpr, CallExpr, Callee, CondExpr,
-    Expr, ExprOrSpread, Ident, IdentName, Lit, MemberExpr, MemberProp, Number, ObjectLit,
-    ParenExpr, Pat, PropOrSpread, ReturnStmt, Stmt, Str, UnaryExpr, UnaryOp, VarDecl, VarDeclKind,
-    VarDeclarator,
+use oxc_allocator::{ArenaVec, CloneIn, GetAllocator};
+use oxc_ast::ast::{
+    Argument, ArrayExpressionElement, ArrowFunctionBody, BinaryOperator, BindingPattern,
+    Expression, FormalParameter, FormalParameterKind, FormalParameters, Ident, IdentifierName,
+    LogicalOperator, ObjectPropertyKind, PropertyKey, PropertyKind, Statement, UnaryOperator,
+    VariableDeclarationKind, VariableDeclarator,
 };
-
-/// Helper for literal type preservation - in JavaScript, just return the expression as-is
-/// (TypeScript uses `as const`, but that's not valid JavaScript)
-fn as_const(expr: Expr) -> Expr {
-    expr
-}
+use oxc_span::SPAN;
 
 impl<'a> JsCodegen<'a> {
     /// Generate a namespace-style method call: TypeName.methodName(receiver, ...args)
@@ -27,54 +22,35 @@ impl<'a> JsCodegen<'a> {
         &self,
         type_name: &str,
         method_name: &str,
-        receiver: Expr,
-        mut args: Vec<ExprOrSpread>,
-    ) -> Expr {
-        let ts_method_name = self.escape_reserved_word(&method_name.to_case(Case::Camel));
-
-        // Prepend receiver as first argument (self)
-        args.insert(
-            0,
-            ExprOrSpread {
-                spread: None,
-                expr: Box::new(receiver),
-            },
+        receiver: Expression<'a>,
+        args: ArenaVec<'a, Argument<'a>>,
+    ) -> Expression<'a> {
+        let method_name = self.escape_reserved_word(&method_name.to_case(Case::Camel));
+        let arguments =
+            ArenaVec::from_iter_in(std::iter::once(Argument::from(receiver)).chain(args), self);
+        let callee = Expression::new_static_member_expression(
+            SPAN,
+            self.identifier(type_name),
+            IdentifierName::new(SPAN, Ident::from_str_in(&method_name, self), self),
+            false,
+            self,
         );
-
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                span: DUMMY_SP,
-                obj: Box::new(Expr::Ident(Ident::new(
-                    type_name.into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                prop: MemberProp::Ident(IdentName::new(ts_method_name.into(), DUMMY_SP)),
-            }))),
-            args,
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+        Expression::new_call_expression(SPAN, callee, None, arguments, false, self)
     }
+
     pub(crate) fn compile_method_call(
         &self,
         receiver: &ResolvedExpression,
         method_name: &str,
         args: &[ResolvedExpression],
-    ) -> Expr {
+    ) -> Expression<'a> {
         let receiver_expr = self.compile_expr(receiver);
-        let compiled_args: Vec<ExprOrSpread> = args
-            .iter()
-            .map(|arg| ExprOrSpread {
-                spread: None,
-                expr: Box::new(self.compile_expr(arg)),
-            })
-            .collect();
+        let compiled_args = ArenaVec::from_iter_in(
+            args.iter()
+                .map(|argument| Argument::from(self.compile_expr(argument))),
+            self,
+        );
 
-        // Check if this is a user-defined method on a struct/enum
-        // If so, we need to use the namespace pattern: TypeName.methodName(self, args)
-        // First try with the receiver's type if known
         if let Some(type_name) = Self::get_user_defined_type_name(&receiver.resolved_type)
             && self.is_user_defined_method(&type_name, method_name)
         {
@@ -86,431 +62,180 @@ impl<'a> JsCodegen<'a> {
             );
         }
 
-        // Fallback: check if there's any user-defined method with this name
-        // This handles cases where the receiver type is Unknown but the method exists
-        if let Some(owner_type) = self.find_method_owner_type(method_name) {
-            return self.namespace_method_call(
-                &owner_type,
-                method_name,
-                receiver_expr,
-                compiled_args,
-            );
-        }
-
-        // Handle Rust-to-TypeScript method mappings using enums
-
-        // 1. Passthrough methods - return receiver unchanged
         if PassthroughMethod::from_str(method_name).is_some() {
             return receiver_expr;
         }
 
-        // 2. Renamed methods - simple name mapping
         if let Some(renamed) = RenamedMethod::from_str(method_name) {
-            let args = if renamed.takes_args() {
+            let arguments = if renamed.takes_args() {
                 compiled_args
             } else {
-                vec![]
+                ArenaVec::new_in(self)
             };
-            let call = self.member_call(receiver_expr, renamed.js_method().as_str(), args);
-
-            // Methods that return undefined but should return null for Option<T>
+            let call = self.member_call(receiver_expr, renamed.js_method().as_str(), arguments);
             if renamed.needs_null_coalesce() {
-                return Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::NullishCoalescing,
-                    left: Box::new(call),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                        span: DUMMY_SP,
-                    }))),
-                });
+                return Expression::new_logical_expression(
+                    SPAN,
+                    call,
+                    LogicalOperator::Coalesce,
+                    Expression::new_null_literal(SPAN, self),
+                    self,
+                );
             }
             return call;
         }
 
-        // 3. Math methods - call Math.* static functions
         if let Some(math) = MathMethod::from_str(method_name) {
             return self.static_math_call(math.js_name(), receiver_expr);
         }
 
-        // 4. Time methods
         if let Some(time) = TimeMethod::from_str(method_name) {
             return self.compile_time_method(time, receiver_expr, &compiled_args);
         }
 
-        // 5. Custom methods with complex logic
         if let Some(custom) = CustomMethod::from_str(method_name) {
             return self.compile_custom_method(custom, receiver, receiver_expr, compiled_args);
         }
 
-        // Default: convert to camelCase and call
-        let ts_method_name = method_name.to_case(Case::Camel);
-        self.member_call(receiver_expr, &ts_method_name, compiled_args)
+        self.member_call(
+            receiver_expr,
+            &method_name.to_case(Case::Camel),
+            compiled_args,
+        )
     }
 
-    /// Compile time-related methods
     fn compile_time_method(
         &self,
         method: TimeMethod,
-        receiver_expr: Expr,
-        compiled_args: &[ExprOrSpread],
-    ) -> Expr {
+        receiver_expr: Expression<'a>,
+        compiled_args: &ArenaVec<'a, Argument<'a>>,
+    ) -> Expression<'a> {
         match method {
             TimeMethod::DurationSince if compiled_args.len() == 1 => {
-                // receiver.getTime() - arg.getTime() (returns milliseconds)
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Sub,
-                    left: Box::new(self.member_call(
+                let Some(argument) = self.argument_expression(compiled_args, 0) else {
+                    return receiver_expr;
+                };
+                Expression::new_binary_expression(
+                    SPAN,
+                    self.member_call(
                         receiver_expr,
                         JsMethod::GetTime.as_str(),
-                        vec![],
-                    )),
-                    right: Box::new(self.member_call(
-                        *compiled_args[0].expr.clone(),
-                        JsMethod::GetTime.as_str(),
-                        vec![],
-                    )),
-                })
+                        ArenaVec::new_in(self),
+                    ),
+                    BinaryOperator::Subtraction,
+                    self.member_call(argument, JsMethod::GetTime.as_str(), ArenaVec::new_in(self)),
+                    self,
+                )
             }
-            TimeMethod::Elapsed => {
-                // Date.now() - receiver
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Sub,
-                    left: Box::new(Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(Ident::new(
-                                JsGlobal::Date.as_str().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))),
-                            prop: MemberProp::Ident(IdentName::new(
-                                JsMethod::Now.as_str().into(),
-                                DUMMY_SP,
-                            )),
-                        }))),
-                        args: vec![],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })),
-                    right: Box::new(receiver_expr),
-                })
-            }
+            TimeMethod::Elapsed => Expression::new_binary_expression(
+                SPAN,
+                self.static_method_call(
+                    JsGlobal::Date.as_str(),
+                    JsMethod::Now.as_str(),
+                    ArenaVec::new_in(self),
+                ),
+                BinaryOperator::Subtraction,
+                receiver_expr,
+                self,
+            ),
             TimeMethod::AsSecs => {
-                // Math.floor(receiver / 1000)
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(Expr::Ident(Ident::new(
-                            JsGlobal::Math.as_str().into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                        prop: MemberProp::Ident(IdentName::new(
-                            JsMethod::Floor.as_str().into(),
-                            DUMMY_SP,
-                        )),
-                    }))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(Expr::Bin(BinExpr {
-                            span: DUMMY_SP,
-                            op: BinaryOp::Div,
-                            left: Box::new(Expr::Paren(ParenExpr {
-                                span: DUMMY_SP,
-                                expr: Box::new(receiver_expr),
-                            })),
-                            right: Box::new(Expr::Lit(Lit::Num(Number {
-                                span: DUMMY_SP,
-                                value: 1000.0,
-                                raw: None,
-                            }))),
-                        })),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
+                let divided = Expression::new_binary_expression(
+                    SPAN,
+                    receiver_expr,
+                    BinaryOperator::Division,
+                    self.number_literal(1000.0),
+                    self,
+                );
+                self.static_method_call(
+                    JsGlobal::Math.as_str(),
+                    JsMethod::Floor.as_str(),
+                    ArenaVec::from_iter_in([Argument::from(divided)], self),
+                )
             }
-            TimeMethod::AsMicros => {
-                // receiver * 1000
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Mul,
-                    left: Box::new(receiver_expr),
-                    right: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 1000.0,
-                        raw: None,
-                    }))),
-                })
-            }
-            TimeMethod::AsNanos => {
-                // receiver * 1000000
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::Mul,
-                    left: Box::new(receiver_expr),
-                    right: Box::new(Expr::Lit(Lit::Num(Number {
-                        span: DUMMY_SP,
-                        value: 1_000_000.0,
-                        raw: None,
-                    }))),
-                })
-            }
+            TimeMethod::AsMicros => Expression::new_binary_expression(
+                SPAN,
+                receiver_expr,
+                BinaryOperator::Multiplication,
+                self.number_literal(1000.0),
+                self,
+            ),
+            TimeMethod::AsNanos => Expression::new_binary_expression(
+                SPAN,
+                receiver_expr,
+                BinaryOperator::Multiplication,
+                self.number_literal(1_000_000.0),
+                self,
+            ),
             _ => receiver_expr,
         }
     }
 
-    /// Compile custom methods with complex logic
     fn compile_custom_method(
         &self,
         method: CustomMethod,
         receiver: &ResolvedExpression,
-        receiver_expr: Expr,
-        compiled_args: Vec<ExprOrSpread>,
-    ) -> Expr {
+        receiver_expr: Expression<'a>,
+        compiled_args: ArenaVec<'a, Argument<'a>>,
+    ) -> Expression<'a> {
         match method {
             CustomMethod::Enumerate => {
-                // Determine element type T from receiver
-                // For Maps (HashMap, BTreeMap), element type is [K, V] tuple
-                let map_tuple_type: Option<ResolvedType> = match &receiver.resolved_type {
-                    ResolvedType::Generic(generic)
-                        if matches!(generic.base.name.as_str(), "HashMap" | "BTreeMap" | "Map") =>
-                    {
-                        // Map iteration yields [K, V] tuples
-                        let mut params_iter = generic.params.iter();
-                        let key_type = params_iter.next().and_then(|p| match p {
-                            crate::registry::GenericParam::Type(t) => Some(t.clone()),
-                            _ => None,
-                        });
-                        let value_type = params_iter.next().and_then(|p| match p {
-                            crate::registry::GenericParam::Type(t) => Some(t.clone()),
-                            _ => None,
-                        });
-                        match (key_type, value_type) {
-                            (Some(k), Some(v)) => Some(ResolvedType::Tuple(vec![k, v])),
-                            _ => None,
-                        }
-                    }
-                    _ => None,
-                };
-
-                let element_type: Option<&ResolvedType> = if map_tuple_type.is_some() {
-                    map_tuple_type.as_ref()
-                } else {
-                    match &receiver.resolved_type {
-                        ResolvedType::Array { element_type, .. }
-                        | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
-                        // Handle &[T] references
-                        ResolvedType::Reference(r) => match r.element_type.as_ref() {
-                            ResolvedType::Array { element_type, .. }
-                            | ResolvedType::Slice(element_type) => Some(element_type.as_ref()),
-                            _ => None,
-                        },
-                        ResolvedType::Generic(generic) => {
-                            // Assume first param is the element type for Vec, etc.
-                            generic.params.first().and_then(|p| match p {
-                                crate::registry::GenericParam::Type(t) => Some(t),
-                                _ => None,
-                            })
-                        }
-                        _ => None,
-                    }
-                };
-
-                // Create arrow function: (v, i) => [i, v]
-                // In JavaScript, we return a plain array - JSDoc provides type info
-                let body_expr = if element_type.is_some() {
-                    Expr::Array(ArrayLit {
-                        span: DUMMY_SP,
-                        elems: vec![
-                            Some(ExprOrSpread {
-                                spread: None,
-                                expr: Box::new(Expr::Ident(Ident::new(
-                                    InternalVar::TempI.as_str().into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                ))),
-                            }),
-                            Some(ExprOrSpread {
-                                spread: None,
-                                expr: Box::new(Expr::Ident(Ident::new(
-                                    InternalVar::TempV.as_str().into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                ))),
-                            }),
-                        ],
-                    })
-                } else {
-                    // Return plain array - no `as const` in JavaScript
-                    Expr::Array(ArrayLit {
-                        span: DUMMY_SP,
-                        elems: vec![
-                            Some(ExprOrSpread {
-                                spread: None,
-                                expr: Box::new(Expr::Ident(Ident::new(
-                                    InternalVar::TempI.as_str().into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                ))),
-                            }),
-                            Some(ExprOrSpread {
-                                spread: None,
-                                expr: Box::new(Expr::Ident(Ident::new(
-                                    InternalVar::TempV.as_str().into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                ))),
-                            }),
-                        ],
-                    })
-                };
-
-                let arrow = Expr::Arrow(ArrowExpr {
-                    span: DUMMY_SP,
-                    params: vec![
-                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                            id: Ident::new(
-                                InternalVar::TempV.as_str().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ),
-                            type_ann: None,
-                        }),
-                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                            id: Ident::new(
-                                InternalVar::TempI.as_str().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ),
-                            type_ann: None,
-                        }),
-                    ],
-                    body: Box::new(BlockStmtOrExpr::Expr(Box::new(body_expr))),
-                    is_async: false,
-                    is_generator: false,
-                    type_params: None,
-                    return_type: None,
-                    ctxt: SyntaxContext::empty(),
-                });
-
-                // Map and Set don't have .map() - need to convert to array first
+                let arrow = self.expression_arrow(
+                    [InternalVar::TempV.as_str(), InternalVar::TempI.as_str()],
+                    self.enumerated_pair(),
+                );
                 let is_map_or_set = matches!(
                     &receiver.resolved_type,
-                    ResolvedType::Generic(g) if matches!(
-                        g.base.name.as_str(),
+                    ResolvedType::Generic(generic) if matches!(
+                        generic.base.name.as_str(),
                         "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
                     )
                 );
-
-                let iterable_expr = if is_map_or_set {
-                    // Wrap in Array.from(receiver) for Map/Set
-                    Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(Ident::new(
-                                "Array".into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))),
-                            prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
-                        }))),
-                        args: vec![ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(receiver_expr),
-                        }],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
+                let iterable = if is_map_or_set {
+                    self.static_method_call(
+                        "Array",
+                        "from",
+                        ArenaVec::from_iter_in([Argument::from(receiver_expr)], self),
+                    )
                 } else {
                     receiver_expr
                 };
-
                 self.member_call(
-                    iterable_expr,
+                    iterable,
                     JsMethod::Map.as_str(),
-                    vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(arrow),
-                    }],
+                    ArenaVec::from_iter_in([Argument::from(arrow)], self),
                 )
             }
-
             CustomMethod::Sum => {
-                let reducer = Expr::Arrow(ArrowExpr {
-                    span: DUMMY_SP,
-                    params: vec![
-                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                            id: Ident::new(
-                                InternalVar::TempA.as_str().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ),
-                            type_ann: None,
-                        }),
-                        Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                            id: Ident::new(
-                                InternalVar::TempB.as_str().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ),
-                            type_ann: None,
-                        }),
-                    ],
-                    body: Box::new(BlockStmtOrExpr::Expr(Box::new(Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::Add,
-                        left: Box::new(Expr::Ident(Ident::new(
-                            InternalVar::TempA.as_str().into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                        right: Box::new(Expr::Ident(Ident::new(
-                            InternalVar::TempB.as_str().into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                    })))),
-                    is_async: false,
-                    is_generator: false,
-                    type_params: None,
-                    return_type: None,
-                    ctxt: SyntaxContext::empty(),
-                });
+                let reducer_body = Expression::new_binary_expression(
+                    SPAN,
+                    self.identifier(InternalVar::TempA.as_str()),
+                    BinaryOperator::Addition,
+                    self.identifier(InternalVar::TempB.as_str()),
+                    self,
+                );
+                let reducer = self.expression_arrow(
+                    [InternalVar::TempA.as_str(), InternalVar::TempB.as_str()],
+                    reducer_body,
+                );
                 self.member_call(
                     receiver_expr,
                     JsMethod::Reduce.as_str(),
-                    vec![
-                        ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(reducer),
-                        },
-                        ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(Expr::Lit(Lit::Num(Number {
-                                span: DUMMY_SP,
-                                value: 0.0,
-                                raw: None,
-                            }))),
-                        },
-                    ],
+                    ArenaVec::from_iter_in(
+                        [
+                            Argument::from(reducer),
+                            Argument::from(self.number_literal(0.0)),
+                        ],
+                        self,
+                    ),
                 )
             }
-
             CustomMethod::Len => {
-                // Check receiver type to determine how to get length
-                // Shim collections and slices (which are typed as Vec<T>) use .len() method
                 let is_shim_collection = matches!(
                     &receiver.resolved_type,
-                    ResolvedType::Generic(g) if matches!(
-                        g.base.name.as_str(),
-                        "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet" |
-                        "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap"
+                    ResolvedType::Generic(generic) if matches!(
+                        generic.base.name.as_str(),
+                        "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
+                            | "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap"
                     )
                 );
                 let is_slice_or_array = matches!(
@@ -519,821 +244,503 @@ impl<'a> JsCodegen<'a> {
                 );
                 let is_ref_to_slice = matches!(
                     &receiver.resolved_type,
-                    ResolvedType::Reference(r) if matches!(r.element_type.as_ref(), ResolvedType::Slice(_) | ResolvedType::Array { .. })
+                    ResolvedType::Reference(reference) if matches!(
+                        reference.element_type.as_ref(),
+                        ResolvedType::Slice(_) | ResolvedType::Array { .. }
+                    )
                 );
-
                 if is_shim_collection || is_slice_or_array || is_ref_to_slice {
-                    // Shim collections use .len() method
-                    // Slices/arrays are typed as Vec<T> in output, so also use .len()
-                    Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(receiver_expr),
-                            prop: MemberProp::Ident(IdentName::new("len".into(), DUMMY_SP)),
-                        }))),
-                        args: vec![],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
+                    self.member_call(receiver_expr, "len", ArenaVec::new_in(self))
                 } else {
-                    // Fallback for unknown types - use .length property
-                    Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(receiver_expr),
-                        prop: MemberProp::Ident(IdentName::new(
-                            JsProperty::Length.as_str().into(),
-                            DUMMY_SP,
-                        )),
-                    })
+                    self.member(receiver_expr, JsProperty::Length.as_str())
                 }
             }
-
-            CustomMethod::IsSome => Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::NotEqEq,
-                left: Box::new(receiver_expr),
-                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                    span: DUMMY_SP,
-                }))),
-            }),
-
-            CustomMethod::IsNone => Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::EqEqEq,
-                left: Box::new(receiver_expr),
-                right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                    span: DUMMY_SP,
-                }))),
-            }),
-
+            CustomMethod::IsSome => Expression::new_binary_expression(
+                SPAN,
+                receiver_expr,
+                BinaryOperator::StrictInequality,
+                Expression::new_null_literal(SPAN, self),
+                self,
+            ),
+            CustomMethod::IsNone => Expression::new_binary_expression(
+                SPAN,
+                receiver_expr,
+                BinaryOperator::StrictEquality,
+                Expression::new_null_literal(SPAN, self),
+                self,
+            ),
             CustomMethod::IsEmpty => {
-                // Check if this is a Vec-like type that has .isEmpty() method
                 let is_vec_like = matches!(
                     &receiver.resolved_type,
-                    ResolvedType::Generic(g) if matches!(
-                        g.base.name.as_str(),
-                        "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap" | "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
+                    ResolvedType::Generic(generic) if matches!(
+                        generic.base.name.as_str(),
+                        "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap"
+                            | "HashMap" | "BTreeMap" | "HashSet" | "BTreeSet"
                     )
                 ) || matches!(
                     &receiver.resolved_type,
                     ResolvedType::Slice(_) | ResolvedType::Array { .. }
                 );
-
                 if is_vec_like {
-                    // Vec shim uses .isEmpty() method
-                    Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(receiver_expr),
-                            prop: MemberProp::Ident(IdentName::new("isEmpty".into(), DUMMY_SP)),
-                        }))),
-                        args: vec![],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
+                    self.member_call(receiver_expr, "isEmpty", ArenaVec::new_in(self))
                 } else {
-                    // Fallback: .length === 0
-                    Expr::Bin(BinExpr {
-                        span: DUMMY_SP,
-                        op: BinaryOp::EqEqEq,
-                        left: Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(receiver_expr),
-                            prop: MemberProp::Ident(IdentName::new(
-                                JsProperty::Length.as_str().into(),
-                                DUMMY_SP,
-                            )),
-                        })),
-                        right: Box::new(Expr::Lit(Lit::Num(Number {
-                            span: DUMMY_SP,
-                            value: 0.0,
-                            raw: None,
-                        }))),
-                    })
+                    Expression::new_binary_expression(
+                        SPAN,
+                        self.member(receiver_expr, JsProperty::Length.as_str()),
+                        BinaryOperator::StrictEquality,
+                        self.number_literal(0.0),
+                        self,
+                    )
                 }
             }
-
-            CustomMethod::Clone => Expr::Call(CallExpr {
-                span: DUMMY_SP,
-                callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                    JsGlobal::StructuredClone.as_str().into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                )))),
-                args: vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(receiver_expr),
-                }],
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
-            }),
-
+            CustomMethod::Clone => Expression::new_call_expression(
+                SPAN,
+                self.identifier(JsGlobal::StructuredClone.as_str()),
+                None,
+                [Argument::from(receiver_expr)],
+                false,
+                self,
+            ),
             CustomMethod::UnwrapOr if compiled_args.len() == 1 => {
-                // receiver ?? default
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::NullishCoalescing,
-                    left: Box::new(receiver_expr),
-                    right: compiled_args[0].expr.clone(),
-                })
-            }
-
-            CustomMethod::OkOr if compiled_args.len() == 1 => {
-                // Option<T>.ok_or(err) -> Result<T, E>
-                // receiver !== null ? { ok: true, value: receiver } : { ok: false, error: err }
-                let temp_var = Ident::new("__opt".into(), DUMMY_SP, SyntaxContext::empty());
-
-                // Store receiver in temp var to avoid double evaluation
-                let var_decl = Stmt::Decl(
-                    VarDecl {
-                        span: DUMMY_SP,
-                        kind: VarDeclKind::Const,
-                        declare: false,
-                        decls: vec![VarDeclarator {
-                            span: DUMMY_SP,
-                            name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                id: temp_var.clone(),
-                                type_ann: None,
-                            }),
-                            init: Some(Box::new(receiver_expr)),
-                            definite: false,
-                        }],
-                        ctxt: SyntaxContext::empty(),
-                    }
-                    .into(),
-                );
-
-                // __opt !== null
-                let condition = Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::NotEqEq,
-                    left: Box::new(Expr::Ident(temp_var.clone())),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                        span: DUMMY_SP,
-                    }))),
-                });
-
-                // { ok: true, value: __opt } as const
-                let ok_result = as_const(Expr::Object(ObjectLit {
-                    span: DUMMY_SP,
-                    props: vec![
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Ok.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                    span: DUMMY_SP,
-                                    value: true,
-                                }))),
-                            },
-                        ))),
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Value.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Ident(temp_var.clone())),
-                            },
-                        ))),
-                    ],
-                }));
-
-                // { ok: false, error: err } as const
-                let err_result = as_const(Expr::Object(ObjectLit {
-                    span: DUMMY_SP,
-                    props: vec![
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Ok.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                    span: DUMMY_SP,
-                                    value: false,
-                                }))),
-                            },
-                        ))),
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Error.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: compiled_args[0].expr.clone(),
-                            },
-                        ))),
-                    ],
-                }));
-
-                // IIFE: (() => { const __opt = receiver; return __opt !== null ? ok : err; })()
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                        span: DUMMY_SP,
-                        expr: Box::new(Expr::Arrow(ArrowExpr {
-                            span: DUMMY_SP,
-                            params: vec![],
-                            body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                                span: DUMMY_SP,
-                                stmts: vec![
-                                    var_decl,
-                                    Stmt::Return(ReturnStmt {
-                                        span: DUMMY_SP,
-                                        arg: Some(Box::new(Expr::Cond(CondExpr {
-                                            span: DUMMY_SP,
-                                            test: Box::new(condition),
-                                            cons: Box::new(ok_result),
-                                            alt: Box::new(err_result),
-                                        }))),
-                                    }),
-                                ],
-                                ctxt: SyntaxContext::empty(),
-                            })),
-                            is_async: false,
-                            is_generator: false,
-                            type_params: None,
-                            return_type: None,
-                            ctxt: SyntaxContext::empty(),
-                        })),
-                    }))),
-                    args: vec![],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
-            }
-
-            CustomMethod::Parse => {
-                // Simulate parsing a number (most common case)
-                // const n = Number(receiver);
-                // return isNaN(n) ? { ok: false, error: "ParseError" } : { ok: true, value: n };
-
-                let temp_var = Ident::new(
-                    InternalVar::TempN.as_str().into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                );
-
-                // const __n = Number(receiver);
-                let var_decl = Stmt::Decl(
-                    VarDecl {
-                        span: DUMMY_SP,
-                        kind: VarDeclKind::Const,
-                        declare: false,
-                        decls: vec![VarDeclarator {
-                            span: DUMMY_SP,
-                            name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                id: temp_var.clone(),
-                                type_ann: None,
-                            }),
-                            init: Some(Box::new(Expr::Call(CallExpr {
-                                span: DUMMY_SP,
-                                callee: Callee::Expr(Box::new(Expr::Ident(Ident::new(
-                                    JsGlobal::Number.as_str().into(),
-                                    DUMMY_SP,
-                                    SyntaxContext::empty(),
-                                )))),
-                                args: vec![ExprOrSpread {
-                                    spread: None,
-                                    expr: Box::new(receiver_expr),
-                                }],
-                                type_args: None,
-                                ctxt: SyntaxContext::empty(),
-                            }))),
-                            definite: false,
-                        }],
-                        ctxt: SyntaxContext::empty(),
-                    }
-                    .into(),
-                );
-
-                // Check Number.isNaN(__n)
-                let check_nan = Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(Expr::Ident(Ident::new(
-                            JsGlobal::Number.as_str().into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                        prop: MemberProp::Ident(IdentName::new("isNaN".into(), DUMMY_SP)),
-                    }))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(Expr::Ident(temp_var.clone())),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                });
-
-                // Error result: { ok: false, error: ... } as const
-                let error_res = as_const(Expr::Object(ObjectLit {
-                    span: DUMMY_SP,
-                    props: vec![
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Ok.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                    span: DUMMY_SP,
-                                    value: false,
-                                }))),
-                            },
-                        ))),
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Error.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Object(ObjectLit {
-                                    // Mock error object
-                                    span: DUMMY_SP,
-                                    props: vec![PropOrSpread::Prop(Box::new(
-                                        swc_core::ecma::ast::Prop::KeyValue(
-                                            swc_core::ecma::ast::KeyValueProp {
-                                                key: swc_core::ecma::ast::PropName::Ident(
-                                                    IdentName::new(
-                                                        JsProperty::Tag.as_str().into(),
-                                                        DUMMY_SP,
-                                                    ),
-                                                ),
-                                                value: Box::new(Expr::Lit(Lit::Str(Str {
-                                                    span: DUMMY_SP,
-                                                    value: ErrorTag::ParseIntError.as_str().into(),
-                                                    raw: None,
-                                                }))),
-                                            },
-                                        ),
-                                    ))],
-                                })),
-                            },
-                        ))),
-                    ],
-                }));
-
-                // Ok result: { ok: true, value: __n } as const
-                let ok_res = as_const(Expr::Object(ObjectLit {
-                    span: DUMMY_SP,
-                    props: vec![
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Ok.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                    span: DUMMY_SP,
-                                    value: true,
-                                }))),
-                            },
-                        ))),
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Value.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Ident(temp_var.clone())),
-                            },
-                        ))),
-                    ],
-                }));
-
-                // IIFE wrapping
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                        span: DUMMY_SP,
-                        expr: Box::new(Expr::Arrow(ArrowExpr {
-                            span: DUMMY_SP,
-                            params: vec![],
-                            body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                                span: DUMMY_SP,
-                                stmts: vec![
-                                    var_decl,
-                                    Stmt::Return(ReturnStmt {
-                                        span: DUMMY_SP,
-                                        arg: Some(Box::new(Expr::Cond(CondExpr {
-                                            span: DUMMY_SP,
-                                            test: Box::new(check_nan),
-                                            cons: Box::new(error_res),
-                                            alt: Box::new(ok_res),
-                                        }))),
-                                    }),
-                                ],
-                                ctxt: SyntaxContext::empty(),
-                            })),
-                            is_async: false,
-                            is_generator: false,
-                            type_params: None,
-                            return_type: None,
-                            ctxt: SyntaxContext::empty(),
-                        })),
-                    }))),
-                    args: vec![],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
-            }
-
-            CustomMethod::MapErr if compiled_args.len() == 1 => {
-                let temp_var = Ident::new(
-                    InternalVar::TempRes.as_str().into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                );
-
-                let var_decl = Stmt::Decl(
-                    VarDecl {
-                        span: DUMMY_SP,
-                        kind: VarDeclKind::Const,
-                        declare: false,
-                        decls: vec![VarDeclarator {
-                            span: DUMMY_SP,
-                            name: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                id: temp_var.clone(),
-                                type_ann: None,
-                            }),
-                            init: Some(Box::new(receiver_expr)),
-                            definite: false,
-                        }],
-                        ctxt: SyntaxContext::empty(),
-                    }
-                    .into(),
-                );
-
-                // Wrap arrow functions in parentheses for IIFE: ((_) => ...)(...)
-                let callee_expr = match compiled_args[0].expr.as_ref() {
-                    Expr::Arrow(_) => Expr::Paren(ParenExpr {
-                        span: DUMMY_SP,
-                        expr: compiled_args[0].expr.clone(),
-                    }),
-                    _ => *compiled_args[0].expr.clone(),
+                let Some(default_value) = self.argument_expression(&compiled_args, 0) else {
+                    return receiver_expr;
                 };
-
-                let op_call = Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(callee_expr)),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(temp_var.clone())),
-                            prop: MemberProp::Ident(IdentName::new(
-                                JsProperty::Error.as_str().into(),
-                                DUMMY_SP,
-                            )),
-                        })),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                });
-
-                // Error result construction: { ok: false, error: op(res.error) } as const
-                let error_res = as_const(Expr::Object(ObjectLit {
-                    span: DUMMY_SP,
-                    props: vec![
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Ok.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                    span: DUMMY_SP,
-                                    value: false,
-                                }))),
-                            },
-                        ))),
-                        PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                            swc_core::ecma::ast::KeyValueProp {
-                                key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                    JsProperty::Error.as_str().into(),
-                                    DUMMY_SP,
-                                )),
-                                value: Box::new(op_call),
-                            },
-                        ))),
-                    ],
-                }));
-
-                // if (!__res.ok) return { ok: false, error: op(__res.error) }; return __res;
-                let if_stmt = Stmt::If(swc_core::ecma::ast::IfStmt {
-                    span: DUMMY_SP,
-                    test: Box::new(Expr::Unary(UnaryExpr {
-                        span: DUMMY_SP,
-                        op: UnaryOp::Bang,
-                        arg: Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(temp_var.clone())),
-                            prop: MemberProp::Ident(IdentName::new(
-                                JsProperty::Ok.as_str().into(),
-                                DUMMY_SP,
-                            )),
-                        })),
-                    })),
-                    cons: Box::new(Stmt::Return(ReturnStmt {
-                        span: DUMMY_SP,
-                        arg: Some(Box::new(error_res)),
-                    })),
-                    alt: None,
-                });
-
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Paren(ParenExpr {
-                        span: DUMMY_SP,
-                        expr: Box::new(Expr::Arrow(ArrowExpr {
-                            span: DUMMY_SP,
-                            params: vec![],
-                            body: Box::new(BlockStmtOrExpr::BlockStmt(BlockStmt {
-                                span: DUMMY_SP,
-                                stmts: vec![
-                                    var_decl,
-                                    if_stmt,
-                                    Stmt::Return(ReturnStmt {
-                                        span: DUMMY_SP,
-                                        arg: Some(Box::new(Expr::Ident(temp_var.clone()))),
-                                    }),
-                                ],
-                                ctxt: SyntaxContext::empty(),
-                            })),
-                            is_async: false,
-                            is_generator: false,
-                            type_params: None,
-                            return_type: None,
-                            ctxt: SyntaxContext::empty(),
-                        })),
-                    }))),
-                    args: vec![],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
+                Expression::new_logical_expression(
+                    SPAN,
+                    receiver_expr,
+                    LogicalOperator::Coalesce,
+                    default_value,
+                    self,
+                )
             }
-
+            CustomMethod::OkOr if compiled_args.len() == 1 => {
+                let Some(error) = self.argument_expression(&compiled_args, 0) else {
+                    return receiver_expr;
+                };
+                let temp_name = "__opt";
+                let declaration = self.const_statement(temp_name, receiver_expr);
+                let condition = Expression::new_binary_expression(
+                    SPAN,
+                    self.identifier(temp_name),
+                    BinaryOperator::StrictInequality,
+                    Expression::new_null_literal(SPAN, self),
+                    self,
+                );
+                let result = Expression::new_conditional_expression(
+                    SPAN,
+                    condition,
+                    self.as_const(self.make_ok_result(self.identifier(temp_name))),
+                    self.as_const(self.make_error_result(error)),
+                    self,
+                );
+                self.iife(ArenaVec::from_iter_in(
+                    [
+                        declaration,
+                        Statement::new_return_statement(SPAN, Some(result), self),
+                    ],
+                    self,
+                ))
+            }
+            CustomMethod::Parse => {
+                let temp_name = InternalVar::TempN.as_str();
+                let parsed = Expression::new_call_expression(
+                    SPAN,
+                    self.identifier(JsGlobal::Number.as_str()),
+                    None,
+                    [Argument::from(receiver_expr)],
+                    false,
+                    self,
+                );
+                let declaration = self.const_statement(temp_name, parsed);
+                let check_nan = self.static_method_call(
+                    JsGlobal::Number.as_str(),
+                    "isNaN",
+                    ArenaVec::from_iter_in([Argument::from(self.identifier(temp_name))], self),
+                );
+                let parse_error = Expression::new_object_expression(
+                    SPAN,
+                    [self.object_property(
+                        JsProperty::Tag.as_str(),
+                        Expression::new_string_literal(
+                            SPAN,
+                            ErrorTag::ParseIntError.as_str(),
+                            None,
+                            self,
+                        ),
+                    )],
+                    self,
+                );
+                let result = Expression::new_conditional_expression(
+                    SPAN,
+                    check_nan,
+                    self.as_const(self.make_error_result(parse_error)),
+                    self.as_const(self.make_ok_result(self.identifier(temp_name))),
+                    self,
+                );
+                self.iife(ArenaVec::from_iter_in(
+                    [
+                        declaration,
+                        Statement::new_return_statement(SPAN, Some(result), self),
+                    ],
+                    self,
+                ))
+            }
+            CustomMethod::MapErr if compiled_args.len() == 1 => {
+                let Some(operation) = self.argument_expression(&compiled_args, 0) else {
+                    return receiver_expr;
+                };
+                let temp_name = InternalVar::TempRes.as_str();
+                let declaration = self.const_statement(temp_name, receiver_expr);
+                let operation_call = Expression::new_call_expression(
+                    SPAN,
+                    operation,
+                    None,
+                    [Argument::from(self.member(
+                        self.identifier(temp_name),
+                        JsProperty::Error.as_str(),
+                    ))],
+                    false,
+                    self,
+                );
+                let error_result = self.as_const(self.make_error_result(operation_call));
+                let condition = Expression::new_unary_expression(
+                    SPAN,
+                    UnaryOperator::LogicalNot,
+                    self.member(self.identifier(temp_name), JsProperty::Ok.as_str()),
+                    self,
+                );
+                let if_statement = Statement::new_if_statement(
+                    SPAN,
+                    condition,
+                    Statement::new_return_statement(SPAN, Some(error_result), self),
+                    None,
+                    self,
+                );
+                self.iife(ArenaVec::from_iter_in(
+                    [
+                        declaration,
+                        if_statement,
+                        Statement::new_return_statement(
+                            SPAN,
+                            Some(self.identifier(temp_name)),
+                            self,
+                        ),
+                    ],
+                    self,
+                ))
+            }
             CustomMethod::Chars => self.member_call(
                 receiver_expr,
                 JsMethod::Split.as_str(),
-                vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Lit(Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: "".into(),
-                        raw: None,
-                    }))),
-                }],
+                ArenaVec::from_iter_in(
+                    [Argument::from(Expression::new_string_literal(
+                        SPAN, "", None, self,
+                    ))],
+                    self,
+                ),
             ),
-
-            CustomMethod::Fold if compiled_args.len() == 2 => self.member_call(
-                receiver_expr,
-                JsMethod::Reduce.as_str(),
-                vec![compiled_args[1].clone(), compiled_args[0].clone()],
-            ),
-
+            CustomMethod::Fold if compiled_args.len() == 2 => {
+                let Some(initial) = compiled_args.first() else {
+                    return receiver_expr;
+                };
+                let Some(operation) = compiled_args.get(1) else {
+                    return receiver_expr;
+                };
+                self.member_call(
+                    receiver_expr,
+                    JsMethod::Reduce.as_str(),
+                    ArenaVec::from_iter_in(
+                        [
+                            operation.clone_in(self.allocator()),
+                            initial.clone_in(self.allocator()),
+                        ],
+                        self,
+                    ),
+                )
+            }
             CustomMethod::Take if compiled_args.len() == 1 => {
-                // .take(n) -> .slice(0, n) - but wrap in Vec.from() to preserve Vec type
-                let slice_call = self.member_call(
+                let Some(count) = compiled_args.first() else {
+                    return receiver_expr;
+                };
+                let slice = self.member_call(
                     receiver_expr,
                     JsMethod::Slice.as_str(),
-                    vec![
-                        ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(Expr::Lit(Lit::Num(Number {
-                                span: DUMMY_SP,
-                                value: 0.0,
-                                raw: None,
-                            }))),
-                        },
-                        compiled_args[0].clone(),
-                    ],
+                    ArenaVec::from_iter_in(
+                        [
+                            Argument::from(self.number_literal(0.0)),
+                            count.clone_in(self.allocator()),
+                        ],
+                        self,
+                    ),
                 );
-                // Wrap in Vec.from() to maintain Vec<T> return type
                 self.shim_tracker().mark_used(ShimType::Vec);
-                Expr::Call(CallExpr {
-                    span: DUMMY_SP,
-                    callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                        span: DUMMY_SP,
-                        obj: Box::new(Expr::Ident(Ident::new(
-                            "Vec".into(),
-                            DUMMY_SP,
-                            SyntaxContext::empty(),
-                        ))),
-                        prop: MemberProp::Ident(IdentName::new("from".into(), DUMMY_SP)),
-                    }))),
-                    args: vec![ExprOrSpread {
-                        spread: None,
-                        expr: Box::new(slice_call),
-                    }],
-                    type_args: None,
-                    ctxt: SyntaxContext::empty(),
-                })
+                self.static_method_call(
+                    "Vec",
+                    "from",
+                    ArenaVec::from_iter_in([Argument::from(slice)], self),
+                )
             }
-
             CustomMethod::Insert if compiled_args.len() == 1 => {
-                // For Set: set.insert(value) -> set.insert(value) (shim method)
                 self.shim_tracker().mark_used(ShimType::HashSet);
                 self.member_call(receiver_expr, "insert", compiled_args)
             }
-
             CustomMethod::Insert if compiled_args.len() == 2 => {
-                // Map: map.insert(key, value) -> map.insert(key, value) (shim method)
                 self.shim_tracker().mark_used(ShimType::HashMap);
                 self.member_call(receiver_expr, "insert", compiled_args)
             }
-
-            CustomMethod::Powi if compiled_args.len() == 1 => Expr::Bin(BinExpr {
-                span: DUMMY_SP,
-                op: BinaryOp::Exp,
-                left: Box::new(receiver_expr),
-                right: compiled_args[0].expr.clone(),
-            }),
-
+            CustomMethod::Powi if compiled_args.len() == 1 => {
+                let Some(exponent) = self.argument_expression(&compiled_args, 0) else {
+                    return receiver_expr;
+                };
+                Expression::new_binary_expression(
+                    SPAN,
+                    receiver_expr,
+                    BinaryOperator::Exponential,
+                    exponent,
+                    self,
+                )
+            }
             CustomMethod::PushFront => {
-                // VecDeque: dq.push_front(v) -> dq.pushFront(v) (shim method)
                 self.shim_tracker().mark_used(ShimType::VecDeque);
                 self.member_call(receiver_expr, "pushFront", compiled_args)
             }
-
             CustomMethod::PushBack => {
-                // VecDeque: dq.push_back(v) -> dq.pushBack(v) (shim method)
                 self.shim_tracker().mark_used(ShimType::VecDeque);
                 self.member_call(receiver_expr, "pushBack", compiled_args)
             }
-
             CustomMethod::PopFront => {
-                // VecDeque: dq.pop_front() -> dq.popFront() ?? null (shim method)
                 self.shim_tracker().mark_used(ShimType::VecDeque);
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::NullishCoalescing,
-                    left: Box::new(self.member_call(receiver_expr, "popFront", vec![])),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                        span: DUMMY_SP,
-                    }))),
-                })
+                Expression::new_logical_expression(
+                    SPAN,
+                    self.member_call(receiver_expr, "popFront", ArenaVec::new_in(self)),
+                    LogicalOperator::Coalesce,
+                    Expression::new_null_literal(SPAN, self),
+                    self,
+                )
             }
-
             CustomMethod::PopBack => {
-                // VecDeque: dq.pop_back() -> dq.popBack() ?? null (shim method)
                 self.shim_tracker().mark_used(ShimType::VecDeque);
-                Expr::Bin(BinExpr {
-                    span: DUMMY_SP,
-                    op: BinaryOp::NullishCoalescing,
-                    left: Box::new(self.member_call(receiver_expr, "popBack", vec![])),
-                    right: Box::new(Expr::Lit(Lit::Null(swc_core::ecma::ast::Null {
-                        span: DUMMY_SP,
-                    }))),
-                })
+                Expression::new_logical_expression(
+                    SPAN,
+                    self.member_call(receiver_expr, "popBack", ArenaVec::new_in(self)),
+                    LogicalOperator::Coalesce,
+                    Expression::new_null_literal(SPAN, self),
+                    self,
+                )
             }
-
             CustomMethod::ContainsKey => {
-                // Map: map.contains_key(k) -> map.containsKey(k) (shim method)
                 self.shim_tracker().mark_used(ShimType::HashMap);
                 self.member_call(receiver_expr, "containsKey", compiled_args)
             }
-
             CustomMethod::Iter | CustomMethod::IntoIter => {
-                // For shim collection types (Vec, VecDeque, etc.), call .asSlice() to get
-                // the underlying array so iterator methods like .find(), .map() work
                 let is_shim_collection = matches!(
                     &receiver.resolved_type,
-                    ResolvedType::Generic(g) if matches!(
-                        g.base.name.as_str(),
+                    ResolvedType::Generic(generic) if matches!(
+                        generic.base.name.as_str(),
                         "Vec" | "VecDeque" | "LinkedList" | "BinaryHeap"
                     )
                 );
-
                 if is_shim_collection {
-                    // vec.iter() -> vec.asSlice()
-                    self.member_call(receiver_expr, "asSlice", vec![])
+                    self.member_call(receiver_expr, "asSlice", ArenaVec::new_in(self))
                 } else {
-                    // For slices/arrays (plain JS arrays) and other types, pass through unchanged
-                    // JS arrays already have .find(), .map(), etc.
                     receiver_expr
                 }
             }
-
             CustomMethod::Contains => {
-                // For HashSet/BTreeSet: mark shim and call contains
-                // For String/slice: use includes
                 let is_set = matches!(
                     &receiver.resolved_type,
-                    ResolvedType::Generic(g) if matches!(g.base.name.as_str(), "HashSet" | "BTreeSet")
+                    ResolvedType::Generic(generic) if matches!(
+                        generic.base.name.as_str(),
+                        "HashSet" | "BTreeSet"
+                    )
                 );
                 if is_set {
                     self.shim_tracker().mark_used(ShimType::HashSet);
                     self.member_call(receiver_expr, "contains", compiled_args)
                 } else {
-                    // String.contains() or slice contains -> includes
                     self.member_call(receiver_expr, JsMethod::Includes.as_str(), compiled_args)
                 }
             }
-
             CustomMethod::Entry => {
-                // HashMap entry API: map.entry(key) -> map.entry(key)
                 self.shim_tracker().mark_used(ShimType::Entry);
                 self.member_call(receiver_expr, "entry", compiled_args)
             }
-
-            CustomMethod::OrInsert => {
-                // Entry: entry.or_insert(value) -> entry.orInsert(value)
-                self.member_call(receiver_expr, "orInsert", compiled_args)
-            }
-
+            CustomMethod::OrInsert => self.member_call(receiver_expr, "orInsert", compiled_args),
             CustomMethod::OrInsertWith => {
-                // Entry: entry.or_insert_with(fn) -> entry.orInsertWith(fn)
                 self.member_call(receiver_expr, "orInsertWith", compiled_args)
             }
-
             CustomMethod::Cmp => {
-                // Mark Ordering shim as used since cmp returns Ordering
                 self.shim_tracker().mark_used(ShimType::Ordering);
-
-                // For primitives: Math.sign(a - b) gives -1, 0, or 1 (matches Ordering enum)
-                // For other types: call .cmp() method if available
                 let is_primitive = matches!(&receiver.resolved_type, ResolvedType::Primitive(_));
-
                 if is_primitive && compiled_args.len() == 1 {
-                    // Math.sign(receiver - other)
-                    Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(Ident::new(
-                                JsGlobal::Math.as_str().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))),
-                            prop: MemberProp::Ident(IdentName::new("sign".into(), DUMMY_SP)),
-                        }))),
-                        args: vec![ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(Expr::Bin(BinExpr {
-                                span: DUMMY_SP,
-                                op: BinaryOp::Sub,
-                                left: Box::new(receiver_expr),
-                                right: compiled_args[0].expr.clone(),
-                            })),
-                        }],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
+                    let Some(other) = self.argument_expression(&compiled_args, 0) else {
+                        return receiver_expr;
+                    };
+                    let difference = Expression::new_binary_expression(
+                        SPAN,
+                        receiver_expr,
+                        BinaryOperator::Subtraction,
+                        other,
+                        self,
+                    );
+                    self.static_method_call(
+                        JsGlobal::Math.as_str(),
+                        "sign",
+                        ArenaVec::from_iter_in([Argument::from(difference)], self),
+                    )
                 } else {
-                    // Non-primitive: call cmp method directly
                     self.member_call(receiver_expr, "cmp", compiled_args)
                 }
             }
-
             CustomMethod::PartialCmp => {
-                // Mark Ordering shim as used since partial_cmp returns Option<Ordering>
                 self.shim_tracker().mark_used(ShimType::Ordering);
-
-                // For primitives: Math.sign(a - b) wrapped as Option (always Some for primitives)
-                // For other types: call .partialCmp() method if available
                 let is_primitive = matches!(&receiver.resolved_type, ResolvedType::Primitive(_));
-
                 if is_primitive && compiled_args.len() == 1 {
-                    // Math.sign(receiver - other) - primitives always have a defined ordering
-                    Expr::Call(CallExpr {
-                        span: DUMMY_SP,
-                        callee: Callee::Expr(Box::new(Expr::Member(MemberExpr {
-                            span: DUMMY_SP,
-                            obj: Box::new(Expr::Ident(Ident::new(
-                                JsGlobal::Math.as_str().into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            ))),
-                            prop: MemberProp::Ident(IdentName::new("sign".into(), DUMMY_SP)),
-                        }))),
-                        args: vec![ExprOrSpread {
-                            spread: None,
-                            expr: Box::new(Expr::Bin(BinExpr {
-                                span: DUMMY_SP,
-                                op: BinaryOp::Sub,
-                                left: Box::new(receiver_expr),
-                                right: compiled_args[0].expr.clone(),
-                            })),
-                        }],
-                        type_args: None,
-                        ctxt: SyntaxContext::empty(),
-                    })
+                    let Some(other) = self.argument_expression(&compiled_args, 0) else {
+                        return receiver_expr;
+                    };
+                    let difference = Expression::new_binary_expression(
+                        SPAN,
+                        receiver_expr,
+                        BinaryOperator::Subtraction,
+                        other,
+                        self,
+                    );
+                    self.static_method_call(
+                        JsGlobal::Math.as_str(),
+                        "sign",
+                        ArenaVec::from_iter_in([Argument::from(difference)], self),
+                    )
                 } else {
-                    // Non-primitive: call partialCmp method directly
                     self.member_call(receiver_expr, "partialCmp", compiled_args)
                 }
             }
-
-            // Fallback for unmatched custom methods
             _ => receiver_expr,
         }
+    }
+
+    fn identifier(&self, name: &str) -> Expression<'a> {
+        Expression::new_identifier(SPAN, Ident::from_str_in(name, self), self)
+    }
+
+    fn as_const(&self, expression: Expression<'a>) -> Expression<'a> {
+        expression
+    }
+
+    fn member(&self, object: Expression<'a>, property: &str) -> Expression<'a> {
+        Expression::new_static_member_expression(
+            SPAN,
+            object,
+            IdentifierName::new(SPAN, Ident::from_str_in(property, self), self),
+            false,
+            self,
+        )
+    }
+
+    fn argument_expression(
+        &self,
+        arguments: &ArenaVec<'a, Argument<'a>>,
+        index: usize,
+    ) -> Option<Expression<'a>> {
+        arguments
+            .get(index)
+            .and_then(Argument::as_expression)
+            .map(|expression| expression.clone_in(self.allocator()))
+    }
+
+    fn expression_arrow<const PARAMS: usize>(
+        &self,
+        names: [&str; PARAMS],
+        body: Expression<'a>,
+    ) -> Expression<'a> {
+        let params = ArenaVec::from_iter_in(
+            names.into_iter().map(|name| {
+                FormalParameter::new_plain(
+                    SPAN,
+                    BindingPattern::new_binding_identifier(
+                        SPAN,
+                        Ident::from_str_in(name, self),
+                        self,
+                    ),
+                    self,
+                )
+            }),
+            self,
+        );
+        Expression::new_arrow_function_expression(
+            SPAN,
+            false,
+            None,
+            FormalParameters::boxed(
+                SPAN,
+                FormalParameterKind::ArrowFormalParameters,
+                params,
+                None,
+                self,
+            ),
+            None,
+            ArrowFunctionBody::from(body),
+            self,
+        )
+    }
+
+    fn enumerated_pair(&self) -> Expression<'a> {
+        Expression::new_array_expression(
+            SPAN,
+            [
+                ArrayExpressionElement::from(self.identifier(InternalVar::TempI.as_str())),
+                ArrayExpressionElement::from(self.identifier(InternalVar::TempV.as_str())),
+            ],
+            self,
+        )
+    }
+
+    fn object_property(&self, name: &str, value: Expression<'a>) -> ObjectPropertyKind<'a> {
+        ObjectPropertyKind::new_object_property(
+            SPAN,
+            PropertyKind::Init,
+            PropertyKey::new_static_identifier(SPAN, Ident::from_str_in(name, self), self),
+            value,
+            false,
+            false,
+            false,
+            self,
+        )
+    }
+
+    fn const_statement(&self, name: &str, value: Expression<'a>) -> Statement<'a> {
+        Statement::new_variable_declaration(
+            SPAN,
+            VariableDeclarationKind::Const,
+            [VariableDeclarator::new(
+                SPAN,
+                BindingPattern::new_binding_identifier(SPAN, Ident::from_str_in(name, self), self),
+                None,
+                Some(value),
+                false,
+                self,
+            )],
+            false,
+            self,
+        )
+    }
+
+    fn iife(&self, statements: ArenaVec<'a, Statement<'a>>) -> Expression<'a> {
+        let arrow = Expression::new_arrow_function_expression(
+            SPAN,
+            false,
+            None,
+            FormalParameters::boxed(
+                SPAN,
+                FormalParameterKind::ArrowFormalParameters,
+                [],
+                None,
+                self,
+            ),
+            None,
+            ArrowFunctionBody::new_function_body(SPAN, [], statements, self),
+            self,
+        );
+        Expression::new_call_expression(SPAN, arrow, None, [], false, self)
     }
 }

@@ -3,91 +3,103 @@ use crate::codegen::javascript::types::TypeCompiler;
 use crate::registry::SymbolInfo;
 use crate::semantic::ResolvedItem;
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
-use swc_core::ecma::ast::{Function, Ident, ModuleItem, Param, Pat};
+use oxc_allocator::{ArenaBox, ArenaVec};
+use oxc_ast::ast::Ident;
+use oxc_ast::ast::{
+    BindingPattern, FormalParameter, FormalParameterKind, FormalParameters, Function, FunctionBody,
+    FunctionType, Statement,
+};
+use oxc_span::SPAN;
 
 impl<'a> JsCodegen<'a> {
     pub(crate) fn generate_impl(
         &self,
         type_id: crate::registry::SymbolId,
         items: &[ResolvedItem],
-    ) -> Option<Vec<ModuleItem>> {
-        // Generate a namespace with the type name containing all impl methods
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
         let type_name = match self.module.symbol_table.get(type_id)? {
             SymbolInfo::Struct { name, .. } | SymbolInfo::Enum { name, .. } => name.clone(),
             _ => return None,
         };
-
         let type_compiler = TypeCompiler::with_shim_tracker(self.shim_tracker());
-        let mut functions: Vec<(String, Function)> = Vec::new();
+        let mut functions: Vec<(String, ArenaBox<'a, Function<'a>>)> = Vec::new();
 
-        for impl_item in items {
-            if let ResolvedItem::Function { id, body } = impl_item
+        for implementation_item in items {
+            if let ResolvedItem::Function { id, body } = implementation_item
                 && let Some(SymbolInfo::Function {
                     name, signature, ..
                 }) = self.module.symbol_table.get(*id)
             {
-                // Convert to camelCase and escape reserved words
-                let func_name = self.escape_reserved_word(&name.to_case(Case::Camel));
-
-                // Build JSDoc lines
+                let function_name = self.escape_reserved_word(&name.to_case(Case::Camel));
                 let mut jsdoc_lines = Vec::new();
-                for (param_name, param_type) in signature
-                    .param_names
-                    .iter()
-                    .zip(signature.param_types.iter())
-                {
-                    let ts_name = param_name.to_case(Case::Camel);
-                    let type_str = type_compiler.compile(param_type);
-                    jsdoc_lines.push(format!("@param {{{}}} {}", type_str, ts_name));
-                }
-                let return_type_str = type_compiler.compile(&signature.return_type);
-                jsdoc_lines.push(format!("@returns {{{}}}", return_type_str));
-
-                // Generate parameters without type annotations
-                let params: Vec<Param> = signature
-                    .param_names
-                    .iter()
-                    .map(|param_name| {
-                        let ts_name = param_name.to_case(Case::Camel);
-                        Param {
-                            span: DUMMY_SP,
-                            decorators: Vec::new(),
-                            pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                                id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                                type_ann: None,
-                            }),
-                        }
-                    })
-                    .collect();
-
-                let body_block = Some(self.compile_block(body));
-
-                // Attach JSDoc comment to the function
-                let comment_pos = self.next_comment_pos();
-                self.attach_jsdoc(comment_pos, jsdoc_lines);
-
-                let function = Function {
-                    params,
-                    decorators: Vec::new(),
-                    span: Span::new(comment_pos, comment_pos),
-                    body: body_block,
-                    is_generator: false,
-                    is_async: false,
-                    type_params: None,
-                    return_type: None,
-                    ctxt: SyntaxContext::empty(),
-                };
-
-                functions.push((func_name, function));
+                let parameters = ArenaVec::from_iter_in(
+                    signature
+                        .param_names
+                        .iter()
+                        .zip(signature.param_types.iter())
+                        .map(|(parameter_name, parameter_type)| {
+                            let js_name = parameter_name.to_case(Case::Camel);
+                            jsdoc_lines.push(format!(
+                                "@param {{{}}} {}",
+                                type_compiler.compile(parameter_type),
+                                js_name
+                            ));
+                            FormalParameter::new(
+                                SPAN,
+                                [],
+                                BindingPattern::new_binding_identifier(
+                                    SPAN,
+                                    Ident::from_str_in(&js_name, self),
+                                    self,
+                                ),
+                                None,
+                                None,
+                                false,
+                                None,
+                                false,
+                                false,
+                                self,
+                            )
+                        }),
+                    self,
+                );
+                jsdoc_lines.push(format!(
+                    "@returns {{{}}}",
+                    type_compiler.compile(&signature.return_type)
+                ));
+                let span = self.jsdoc(&jsdoc_lines);
+                let function = Function::boxed(
+                    span,
+                    FunctionType::FunctionExpression,
+                    None,
+                    false,
+                    false,
+                    false,
+                    None,
+                    None,
+                    FormalParameters::boxed(
+                        SPAN,
+                        FormalParameterKind::FormalParameter,
+                        parameters,
+                        None,
+                        self,
+                    ),
+                    None,
+                    Some(FunctionBody::boxed(
+                        SPAN,
+                        [],
+                        self.compile_block(body),
+                        self,
+                    )),
+                    self,
+                );
+                functions.push((function_name, function));
             }
         }
-
         if functions.is_empty() {
-            return None;
+            None
+        } else {
+            Some(self.make_js_namespace(&type_name, functions, SPAN))
         }
-
-        // Use the JavaScript-compatible namespace helper
-        Some(self.make_js_namespace(&type_name, functions, None))
     }
 }

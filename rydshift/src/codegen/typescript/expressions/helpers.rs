@@ -30,20 +30,4 @@ impl<'a> TsCodegen<'a> {
         }
         false
     }
-
-    /// Find the owner type for a method by looking it up in the symbol table
-    pub(crate) fn find_method_owner_type(&self, method_name: &str) -> Option<String> {
-        for (_, info) in self.module.symbol_table.iter() {
-            if let SymbolInfo::Function {
-                name,
-                owner_type: Some(owner),
-                ..
-            } = info
-                && name == method_name
-            {
-                return Some(owner.clone());
-            }
-        }
-        None
-    }
 }

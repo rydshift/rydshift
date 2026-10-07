@@ -1,4 +1,4 @@
-//! Item code generation - generates functions, structs, enums, etc.
+//! Item code generation for functions, structs, enums, and related declarations.
 
 mod item_const;
 mod item_enum;
@@ -18,11 +18,12 @@ mod item_wasm_bindgen;
 use super::JsCodegen;
 use crate::semantic::{ResolvedItem, ResolvedPattern};
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{Decl, Ident, ModuleItem, Stmt, VarDecl, VarDeclKind, VarDeclarator};
+use oxc_allocator::ArenaVec;
+use oxc_ast::ast::{Expression, Ident, Statement, VariableDeclarationKind, VariableDeclarator};
+use oxc_span::SPAN;
 
 impl<'a> JsCodegen<'a> {
-    pub(crate) fn generate_item(&self, item: &ResolvedItem) -> Option<Vec<ModuleItem>> {
+    pub(crate) fn generate_item(&self, item: &ResolvedItem) -> Option<ArenaVec<'a, Statement<'a>>> {
         match item {
             ResolvedItem::Function { id, body } => self.generate_function(*id, body),
             ResolvedItem::Struct { id } => self.generate_struct(*id),
@@ -38,52 +39,48 @@ impl<'a> JsCodegen<'a> {
             ResolvedItem::Union { id } => self.generate_union(*id),
             ResolvedItem::ForeignModule { id } => self.generate_foreign_module(*id),
             ResolvedItem::WasmBindgenModule { id } => self.generate_wasm_bindgen_module(*id),
-            // Items that don't generate code
             ResolvedItem::Use { .. } | ResolvedItem::Unknown { .. } => None,
         }
     }
 
-    /// Generates destructuring statements for function parameters with patterns
+    /// Generates destructuring declarations for function parameters with patterns.
     pub(crate) fn generate_destructuring_statements(
         &self,
         param_names: &[String],
         param_patterns: &[Option<ResolvedPattern>],
-    ) -> Vec<Stmt> {
-        let mut stmts = Vec::new();
-
-        for (i, pattern_opt) in param_patterns.iter().enumerate() {
-            if let Some(pattern) = pattern_opt {
-                let param_name = &param_names[i];
-                let ts_param_name = if param_name.starts_with('_') {
-                    param_name.clone()
-                } else {
-                    param_name.to_case(Case::Camel)
-                };
-
-                // Generate: const <pattern> = <param_name>;
-                if let Some(destructuring_pat) = self.pattern_to_destructuring_pat(pattern) {
-                    let var_decl = VarDecl {
-                        span: DUMMY_SP,
-                        kind: VarDeclKind::Const,
-                        declare: false,
-                        decls: vec![VarDeclarator {
-                            span: DUMMY_SP,
-                            name: destructuring_pat,
-                            init: Some(Box::new(swc_core::ecma::ast::Expr::Ident(Ident::new(
-                                ts_param_name.into(),
-                                DUMMY_SP,
-                                SyntaxContext::empty(),
-                            )))),
-                            definite: false,
-                        }],
-                        ctxt: SyntaxContext::empty(),
+    ) -> ArenaVec<'a, Statement<'a>> {
+        let statements =
+            param_names
+                .iter()
+                .zip(param_patterns)
+                .filter_map(|(param_name, pattern)| {
+                    let pattern = pattern.as_ref()?;
+                    let destructuring_pattern = self.pattern_to_destructuring_pat(pattern)?;
+                    let ts_param_name = if param_name.starts_with('_') {
+                        param_name.clone()
+                    } else {
+                        param_name.to_case(Case::Camel)
                     };
 
-                    stmts.push(Stmt::Decl(Decl::Var(Box::new(var_decl))));
-                }
-            }
-        }
-
-        stmts
+                    Some(Statement::new_variable_declaration(
+                        SPAN,
+                        VariableDeclarationKind::Const,
+                        [VariableDeclarator::new(
+                            SPAN,
+                            destructuring_pattern,
+                            None,
+                            Some(Expression::new_identifier(
+                                SPAN,
+                                Ident::from_str_in(&ts_param_name, self),
+                                self,
+                            )),
+                            false,
+                            self,
+                        )],
+                        false,
+                        self,
+                    ))
+                });
+        ArenaVec::from_iter_in(statements, self)
     }
 }

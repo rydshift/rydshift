@@ -6,6 +6,12 @@ use std::collections::HashSet;
 /// Module specifier of the runtime library generated code imports from.
 pub const RUNTIME_MODULE: &str = "@rydshift/mirror";
 
+/// A tuple field index or collection length as a JavaScript number.
+/// The conversion is exact below 2^53, far beyond any index source code can name.
+pub fn index_number(index: usize) -> f64 {
+    index as f64
+}
+
 /// Types from the runtime library (`RUNTIME_MODULE`)
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ShimType {

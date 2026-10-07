@@ -1,3 +1,4 @@
+pub mod comments;
 pub mod emit;
 mod javascript;
 pub mod shared;

@@ -1,8 +1,8 @@
 use super::JsCodegen;
 use crate::codegen::Codegen;
 use crate::semantic::ResolvedExpression;
-use swc_core::common::DUMMY_SP;
-use swc_core::ecma::ast::{Expr, IdentName, Lit, ObjectLit, PropOrSpread};
+use oxc_ast::ast::{Expression, ObjectPropertyKind, PropertyKey, PropertyKind};
+use oxc_span::SPAN;
 
 impl<'a> JsCodegen<'a> {
     /// Compile prelude enum variants (Some, None, Ok, Err)
@@ -11,66 +11,52 @@ impl<'a> JsCodegen<'a> {
         enum_name: &str,
         variant_name: &str,
         args: &[ResolvedExpression],
-    ) -> Expr {
+    ) -> Expression<'a> {
         match (enum_name, variant_name) {
-            // Some(value) -> value (in TS, we use T | null for Option<T>)
-            ("Option", "Some") => {
-                if let Some(arg) = args.first() {
-                    self.compile_expr(arg)
-                } else {
-                    self.undefined_expr()
-                }
-            }
-            // None -> null
-            ("Option", "None") => {
-                Expr::Lit(Lit::Null(swc_core::ecma::ast::Null { span: DUMMY_SP }))
-            }
-            // Ok(value) -> { ok: true, value: value }
+            ("Option", "Some") => args.first().map_or_else(
+                || self.undefined_expr(),
+                |argument| self.compile_expr(argument),
+            ),
+            ("Option", "None") => Expression::new_null_literal(SPAN, self),
             ("Result", "Ok") => {
-                let value_expr = if let Some(arg) = args.first() {
-                    self.compile_expr(arg)
-                } else {
-                    self.undefined_expr()
-                };
-                self.make_ok_result(value_expr)
+                let value = args.first().map_or_else(
+                    || self.undefined_expr(),
+                    |argument| self.compile_expr(argument),
+                );
+                self.make_ok_result(value)
             }
-            // Err(error) -> { ok: false, error: error }
             ("Result", "Err") => {
-                let error_expr = if let Some(arg) = args.first() {
-                    self.compile_expr(arg)
-                } else {
-                    self.undefined_expr()
-                };
-                let props = vec![
-                    PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
-                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                "ok".into(),
-                                DUMMY_SP,
-                            )),
-                            value: Box::new(Expr::Lit(Lit::Bool(swc_core::ecma::ast::Bool {
-                                span: DUMMY_SP,
-                                value: false,
-                            }))),
-                        },
-                    ))),
-                    PropOrSpread::Prop(Box::new(swc_core::ecma::ast::Prop::KeyValue(
-                        swc_core::ecma::ast::KeyValueProp {
-                            key: swc_core::ecma::ast::PropName::Ident(IdentName::new(
-                                "error".into(),
-                                DUMMY_SP,
-                            )),
-                            value: Box::new(error_expr),
-                        },
-                    ))),
-                ];
-                // Return plain object - no `as const` in JavaScript
-                Expr::Object(ObjectLit {
-                    span: DUMMY_SP,
-                    props,
-                })
+                let error = args.first().map_or_else(
+                    || self.undefined_expr(),
+                    |argument| self.compile_expr(argument),
+                );
+                Expression::new_object_expression(
+                    SPAN,
+                    [
+                        ObjectPropertyKind::new_object_property(
+                            SPAN,
+                            PropertyKind::Init,
+                            PropertyKey::new_static_identifier(SPAN, "ok", self),
+                            Expression::new_boolean_literal(SPAN, false, self),
+                            false,
+                            false,
+                            false,
+                            self,
+                        ),
+                        ObjectPropertyKind::new_object_property(
+                            SPAN,
+                            PropertyKind::Init,
+                            PropertyKey::new_static_identifier(SPAN, "error", self),
+                            error,
+                            false,
+                            false,
+                            false,
+                            self,
+                        ),
+                    ],
+                    self,
+                )
             }
-            // Default fallback
             _ => self.undefined_expr(),
         }
     }

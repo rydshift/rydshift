@@ -1,55 +1,44 @@
-//! Foreign module code generation - generates stub functions for extern blocks.
-//!
-//! Special handling for `extern "JavaScript"` blocks:
-//! - Functions are compiled to direct JavaScript calls, not stubs
-//! - Supports calling browser APIs (document, window, etc.) from Rust code
+//! Foreign module code generation.
 
 use super::TsCodegen;
 use crate::codegen::typescript::types::TypeCompiler;
 use crate::registry::{SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, SyntaxContext};
-use swc_core::ecma::ast::{
-    BlockStmt, CallExpr, Callee, Decl, ExportDecl, Expr, ExprOrSpread, FnDecl, Function, Ident,
-    IdentName, MemberExpr, MemberProp, ModuleDecl, ModuleItem, NewExpr, Param, Pat, ReturnStmt,
-    Stmt, Str, ThrowStmt, TsTypeAnn, TsTypeParam, TsTypeParamDecl,
+use oxc_allocator::{ArenaVec, GetAllocator};
+use oxc_ast::ast::{
+    Argument, BindingIdentifier, BindingPattern, Declaration, Expression, FormalParameter,
+    FormalParameterKind, FormalParameters, FunctionBody, FunctionType, Ident, IdentifierName,
+    Statement, Str, TSTypeAnnotation, TSTypeParameter, TSTypeParameterDeclaration,
 };
+use oxc_span::SPAN;
 
 impl<'a> TsCodegen<'a> {
-    /// Generate TypeScript for a foreign module (extern block).
-    ///
-    /// For `extern "JavaScript"` blocks, generates passthrough functions that
-    /// directly call the JavaScript global function/method.
-    ///
-    /// For other ABIs, creates stub functions that throw "not implemented" errors,
-    /// with proper TypeScript type annotations.
-    pub(crate) fn generate_foreign_module(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        let symbol = self.module.symbol_table.get(id)?;
-
-        let SymbolInfo::ForeignModule { abi, functions } = symbol else {
+    pub(crate) fn generate_foreign_module(
+        &self,
+        id: SymbolId,
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
+        let SymbolInfo::ForeignModule { abi, functions } = self.module.symbol_table.get(id)? else {
             return None;
         };
-
         if functions.is_empty() {
             return None;
         }
 
         let is_js_passthrough = abi.as_deref() == Some("JavaScript");
-        let mut items = Vec::new();
-        let type_compiler = TypeCompiler::new();
-
-        for (fn_name, fn_id) in functions {
+        let mut items = ArenaVec::new_in(self);
+        let type_compiler = TypeCompiler::new(self.allocator());
+        for (function_name, function_id) in functions {
             if let Some(SymbolInfo::Function {
                 signature,
                 generics,
                 ..
-            }) = self.module.symbol_table.get(*fn_id)
+            }) = self.module.symbol_table.get(*function_id)
             {
                 let generated = if is_js_passthrough {
-                    self.generate_js_passthrough(fn_name, signature, &type_compiler)
+                    self.generate_js_passthrough(function_name, signature, &type_compiler)
                 } else {
                     self.generate_foreign_stub(
-                        fn_name,
+                        function_name,
                         signature,
                         generics,
                         abi.as_deref(),
@@ -63,268 +52,240 @@ impl<'a> TsCodegen<'a> {
         if items.is_empty() { None } else { Some(items) }
     }
 
-    /// Generate a TypeScript passthrough function for `extern "JavaScript"` blocks.
     fn generate_js_passthrough(
         &self,
         name: &str,
         signature: &crate::registry::FunctionType,
-        type_compiler: &TypeCompiler,
-    ) -> Vec<ModuleItem> {
-        let func_name = name.to_case(Case::Camel);
-        let ident = Ident::new(func_name.clone().into(), DUMMY_SP, SyntaxContext::empty());
+        type_compiler: &TypeCompiler<'_, 'a>,
+    ) -> ArenaVec<'a, Statement<'a>> {
+        let parameters = self.foreign_parameters(signature, type_compiler);
+        let call_expression = self.build_js_call_expr(name, &signature.param_names);
+        let body_statement = if *signature.return_type == crate::registry::ResolvedType::Unit {
+            Statement::new_expression_statement(SPAN, call_expression, self)
+        } else {
+            Statement::new_return_statement(SPAN, Some(call_expression), self)
+        };
+        let function_name = name.to_case(Case::Camel);
+        let declaration = Declaration::new_function_declaration(
+            SPAN,
+            FunctionType::FunctionDeclaration,
+            Some(BindingIdentifier::new(
+                SPAN,
+                Ident::from_str_in(&function_name, self),
+                self,
+            )),
+            false,
+            false,
+            false,
+            None,
+            None,
+            FormalParameters::boxed(
+                SPAN,
+                FormalParameterKind::FormalParameter,
+                parameters,
+                None,
+                self,
+            ),
+            Some(TSTypeAnnotation::boxed(
+                SPAN,
+                type_compiler.compile(&signature.return_type),
+                self,
+            )),
+            Some(FunctionBody::boxed(SPAN, [], [body_statement], self)),
+            self,
+        );
+        ArenaVec::from_array_in(
+            [Statement::new_export_declaration(SPAN, declaration, self)],
+            self,
+        )
+    }
 
-        // Generate parameters with TypeScript type annotations
-        let params: Vec<Param> = signature
-            .param_names
-            .iter()
-            .zip(signature.param_types.iter())
-            .map(|(param_name, param_type)| {
+    fn foreign_parameters(
+        &self,
+        signature: &crate::registry::FunctionType,
+        type_compiler: &TypeCompiler<'_, 'a>,
+    ) -> ArenaVec<'a, FormalParameter<'a>> {
+        ArenaVec::from_iter_in(
+            signature
+                .param_names
+                .iter()
+                .zip(signature.param_types.iter())
+                .map(|(param_name, param_type)| {
+                    let ts_name = if param_name.starts_with('_') {
+                        param_name.clone()
+                    } else {
+                        param_name.to_case(Case::Camel)
+                    };
+                    FormalParameter::new(
+                        SPAN,
+                        [],
+                        BindingPattern::new_binding_identifier(
+                            SPAN,
+                            Ident::from_str_in(&ts_name, self),
+                            self,
+                        ),
+                        Some(TSTypeAnnotation::boxed(
+                            SPAN,
+                            type_compiler.compile(param_type),
+                            self,
+                        )),
+                        None,
+                        false,
+                        None,
+                        false,
+                        false,
+                        self,
+                    )
+                }),
+            self,
+        )
+    }
+
+    fn build_js_call_expr(&self, name: &str, param_names: &[String]) -> Expression<'a> {
+        let arguments = ArenaVec::from_iter_in(
+            param_names.iter().map(|param_name| {
                 let ts_name = if param_name.starts_with('_') {
                     param_name.clone()
                 } else {
                     param_name.to_case(Case::Camel)
                 };
-                Param {
-                    span: DUMMY_SP,
-                    decorators: Vec::new(),
-                    pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                        id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        type_ann: Some(Box::new(TsTypeAnn {
-                            span: DUMMY_SP,
-                            type_ann: Box::new(type_compiler.compile(param_type)),
-                        })),
-                    }),
-                }
-            })
-            .collect();
-
-        // Generate return type annotation
-        let return_type = Some(Box::new(TsTypeAnn {
-            span: DUMMY_SP,
-            type_ann: Box::new(type_compiler.compile(&signature.return_type)),
-        }));
-
-        // Parse the function name to determine the call target
-        let call_expr = self.build_js_call_expr(name, &signature.param_names);
-
-        // Generate body: return jsCall(args)
-        let body_stmt = if *signature.return_type == crate::registry::ResolvedType::Unit {
-            Stmt::Expr(swc_core::ecma::ast::ExprStmt {
-                span: DUMMY_SP,
-                expr: Box::new(call_expr),
-            })
-        } else {
-            Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(call_expr)),
-            })
-        };
-
-        let body = BlockStmt {
-            span: DUMMY_SP,
-            stmts: vec![body_stmt],
-            ctxt: SyntaxContext::empty(),
-        };
-
-        let function = Function {
-            params,
-            decorators: Vec::new(),
-            span: DUMMY_SP,
-            body: Some(body),
-            is_generator: false,
-            is_async: false,
-            type_params: None,
-            return_type,
-            ctxt: SyntaxContext::empty(),
-        };
-
-        vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(ExportDecl {
-            span: DUMMY_SP,
-            decl: Decl::Fn(FnDecl {
-                ident,
-                declare: false,
-                function: Box::new(function),
+                Argument::new_identifier(SPAN, Ident::from_str_in(&ts_name, self), self)
             }),
-        }))]
-    }
+            self,
+        );
 
-    /// Build the JavaScript call expression based on the function name convention.
-    fn build_js_call_expr(&self, name: &str, param_names: &[String]) -> Expr {
-        let args: Vec<ExprOrSpread> = param_names
-            .iter()
-            .map(|param_name| {
-                let ts_name = if param_name.starts_with('_') {
-                    param_name.clone()
-                } else {
-                    param_name.to_case(Case::Camel)
-                };
-                ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Ident(Ident::new(
-                        ts_name.into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    ))),
-                }
-            })
-            .collect();
-
-        let parts: Vec<&str> = name.split('_').collect();
-
-        let callee_expr = if parts.len() == 1 {
-            Expr::Ident(Ident::new(
-                parts[0].to_case(Case::Camel).into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ))
-        } else {
-            let mut expr = Expr::Ident(Ident::new(
-                parts[0].into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ));
-
-            for part in &parts[1..] {
-                expr = Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(expr),
-                    prop: MemberProp::Ident(IdentName::new(
-                        part.to_case(Case::Camel).into(),
-                        DUMMY_SP,
-                    )),
-                });
-            }
-            expr
+        let mut parts = name.split('_');
+        let Some(first_part) = parts.next() else {
+            return Expression::new_call_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, "", self),
+                None,
+                arguments,
+                false,
+                self,
+            );
         };
-
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(callee_expr)),
-            args,
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+        let callee = if let Some(second_part) = parts.next() {
+            let mut member = Expression::new_static_member_expression(
+                SPAN,
+                Expression::new_identifier(SPAN, Ident::from_str_in(first_part, self), self),
+                IdentifierName::new(
+                    SPAN,
+                    Ident::from_str_in(&second_part.to_case(Case::Camel), self),
+                    self,
+                ),
+                false,
+                self,
+            );
+            for part in parts {
+                member = Expression::new_static_member_expression(
+                    SPAN,
+                    member,
+                    IdentifierName::new(
+                        SPAN,
+                        Ident::from_str_in(&part.to_case(Case::Camel), self),
+                        self,
+                    ),
+                    false,
+                    self,
+                );
+            }
+            member
+        } else {
+            let function_name = first_part.to_case(Case::Camel);
+            Expression::new_identifier(SPAN, Ident::from_str_in(&function_name, self), self)
+        };
+        Expression::new_call_expression(SPAN, callee, None, arguments, false, self)
     }
 
-    /// Generate a stub function that throws "not implemented" error.
     fn generate_foreign_stub(
         &self,
         name: &str,
         signature: &crate::registry::FunctionType,
         generics: &[crate::registry::GenericParamDef],
         abi: Option<&str>,
-        type_compiler: &TypeCompiler,
-    ) -> Vec<ModuleItem> {
-        let func_name = name.to_case(Case::Camel);
-        let ident = Ident::new(func_name.clone().into(), DUMMY_SP, SyntaxContext::empty());
-
-        // Generate type parameters
-        let type_params = if generics.is_empty() {
+        type_compiler: &TypeCompiler<'_, 'a>,
+    ) -> ArenaVec<'a, Statement<'a>> {
+        let type_parameters = if generics.is_empty() {
             None
         } else {
-            let params: Vec<TsTypeParam> = generics
-                .iter()
-                .map(|g| TsTypeParam {
-                    span: DUMMY_SP,
-                    name: Ident::new(g.name.clone().into(), DUMMY_SP, SyntaxContext::empty()),
-                    is_in: false,
-                    is_out: false,
-                    is_const: false,
-                    constraint: type_compiler.compile_trait_bounds(&g.bounds),
-                    default: None,
-                })
-                .collect();
-            Some(Box::new(TsTypeParamDecl {
-                span: DUMMY_SP,
-                params,
-            }))
-        };
-
-        // Generate parameters with TypeScript type annotations
-        let params: Vec<Param> = signature
-            .param_names
-            .iter()
-            .zip(signature.param_types.iter())
-            .map(|(param_name, param_type)| {
-                let ts_name = if param_name.starts_with('_') {
-                    param_name.clone()
-                } else {
-                    param_name.to_case(Case::Camel)
-                };
-                Param {
-                    span: DUMMY_SP,
-                    decorators: Vec::new(),
-                    pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                        id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        type_ann: Some(Box::new(TsTypeAnn {
-                            span: DUMMY_SP,
-                            type_ann: Box::new(type_compiler.compile(param_type)),
-                        })),
+            Some(TSTypeParameterDeclaration::boxed(
+                SPAN,
+                ArenaVec::from_iter_in(
+                    generics.iter().map(|generic| {
+                        TSTypeParameter::new(
+                            SPAN,
+                            BindingIdentifier::new(
+                                SPAN,
+                                Ident::from_str_in(&generic.name, self),
+                                self,
+                            ),
+                            type_compiler.compile_trait_bounds(&generic.bounds),
+                            None,
+                            false,
+                            false,
+                            false,
+                            self,
+                        )
                     }),
-                }
-            })
-            .collect();
-
-        // Generate return type annotation
-        let return_type = Some(Box::new(TsTypeAnn {
-            span: DUMMY_SP,
-            type_ann: Box::new(type_compiler.compile(&signature.return_type)),
-        }));
-
-        // Generate body: throw new Error("...")
-        let error_msg = format!(
-            "Foreign function '{}' from extern \"{}\" block is not implemented. FFI bridge required.",
-            name,
-            abi.unwrap_or("Rust")
+                    self,
+                ),
+                self,
+            ))
+        };
+        let abi_name = abi.unwrap_or("Rust");
+        let error_message = format!(
+            "Foreign function '{name}' from extern \"{abi_name}\" block is not implemented. FFI bridge required."
         );
-
-        let throw_stmt = Stmt::Throw(ThrowStmt {
-            span: DUMMY_SP,
-            arg: Box::new(Expr::New(NewExpr {
-                span: DUMMY_SP,
-                callee: Box::new(Expr::Ident(Ident::new(
-                    "Error".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                args: Some(vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: error_msg.into(),
-                        raw: None,
-                    }))),
-                }]),
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
-            })),
-        });
-
-        let body = BlockStmt {
-            span: DUMMY_SP,
-            stmts: vec![throw_stmt],
-            ctxt: SyntaxContext::empty(),
-        };
-
-        let function = Function {
-            params,
-            decorators: Vec::new(),
-            span: DUMMY_SP,
-            body: Some(body),
-            is_generator: false,
-            is_async: false,
-            type_params,
-            return_type,
-            ctxt: SyntaxContext::empty(),
-        };
-
-        vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(ExportDecl {
-            span: DUMMY_SP,
-            decl: Decl::Fn(FnDecl {
-                ident,
-                declare: false,
-                function: Box::new(function),
-            }),
-        }))]
+        let error_expression = Expression::new_new_expression(
+            SPAN,
+            Expression::new_identifier(SPAN, "Error", self),
+            None,
+            [Argument::new_string_literal(
+                SPAN,
+                Str::from_str_in(&error_message, self),
+                None,
+                self,
+            )],
+            self,
+        );
+        let function_name = name.to_case(Case::Camel);
+        let declaration = Declaration::new_function_declaration(
+            SPAN,
+            FunctionType::FunctionDeclaration,
+            Some(BindingIdentifier::new(
+                SPAN,
+                Ident::from_str_in(&function_name, self),
+                self,
+            )),
+            false,
+            false,
+            false,
+            type_parameters,
+            None,
+            FormalParameters::boxed(
+                SPAN,
+                FormalParameterKind::FormalParameter,
+                self.foreign_parameters(signature, type_compiler),
+                None,
+                self,
+            ),
+            Some(TSTypeAnnotation::boxed(
+                SPAN,
+                type_compiler.compile(&signature.return_type),
+                self,
+            )),
+            Some(FunctionBody::boxed(
+                SPAN,
+                [],
+                [Statement::new_throw_statement(SPAN, error_expression, self)],
+                self,
+            )),
+            self,
+        );
+        ArenaVec::from_array_in(
+            [Statement::new_export_declaration(SPAN, declaration, self)],
+            self,
+        )
     }
 }

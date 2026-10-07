@@ -1,51 +1,40 @@
-//! Foreign module code generation - generates stub functions for extern blocks.
-//!
-//! Special handling for `extern "JavaScript"` blocks:
-//! - Functions are compiled to direct JavaScript calls, not stubs
-//! - Supports calling browser APIs (document, window, etc.) from Rust code
+//! Foreign module code generation.
 
 use super::JsCodegen;
 use crate::codegen::javascript::types::TypeCompiler;
-use crate::registry::{SymbolId, SymbolInfo};
+use crate::registry::{FunctionType as RegistryFunctionType, SymbolId, SymbolInfo};
 use convert_case::{Case, Casing};
-use swc_core::common::{DUMMY_SP, Span, SyntaxContext};
-use swc_core::ecma::ast::{
-    BlockStmt, CallExpr, Callee, Decl, ExportDecl, Expr, ExprOrSpread, FnDecl, Function, Ident,
-    IdentName, MemberExpr, MemberProp, ModuleDecl, ModuleItem, NewExpr, Param, Pat, ReturnStmt,
-    Stmt, Str, ThrowStmt,
+use oxc_allocator::{ArenaBox, ArenaVec};
+use oxc_ast::ast::{
+    Argument, BindingIdentifier, BindingPattern, Declaration, Expression, FormalParameter,
+    FormalParameterKind, FormalParameters, FunctionBody, FunctionType, IdentifierName, Statement,
 };
+use oxc_ast::ast::{Ident, Str};
+use oxc_span::SPAN;
 
 impl<'a> JsCodegen<'a> {
-    /// Generate JavaScript for a foreign module (extern block).
-    ///
-    /// For `extern "JavaScript"` blocks, generates passthrough functions that
-    /// directly call the JavaScript global function/method.
-    ///
-    /// For other ABIs, creates stub functions that throw "not implemented" errors,
-    /// with full JSDoc documentation of the expected function signatures.
-    pub(crate) fn generate_foreign_module(&self, id: SymbolId) -> Option<Vec<ModuleItem>> {
-        let symbol = self.module.symbol_table.get(id)?;
-
-        let SymbolInfo::ForeignModule { abi, functions } = symbol else {
+    pub(crate) fn generate_foreign_module(
+        &self,
+        id: SymbolId,
+    ) -> Option<ArenaVec<'a, Statement<'a>>> {
+        let SymbolInfo::ForeignModule { abi, functions } = self.module.symbol_table.get(id)? else {
             return None;
         };
-
-        let is_js_passthrough = abi.as_deref() == Some("JavaScript");
-        let mut items = Vec::new();
+        let is_javascript_passthrough = abi.as_deref() == Some("JavaScript");
         let type_compiler = TypeCompiler::new();
-
-        for (fn_name, fn_id) in functions {
+        let mut items = ArenaVec::new_in(self);
+        for (function_name, function_id) in functions {
             if let Some(SymbolInfo::Function {
                 signature,
                 generics,
                 ..
-            }) = self.module.symbol_table.get(*fn_id)
+            }) = self.module.symbol_table.get(*function_id)
             {
-                let generated = if is_js_passthrough {
-                    self.generate_js_passthrough(fn_name, signature, &type_compiler)
+                let generated = if is_javascript_passthrough {
+                    self.generate_js_passthrough(function_name, signature, &type_compiler)
                 } else {
                     self.generate_foreign_stub(
-                        fn_name,
+                        function_name,
                         signature,
                         generics,
                         abi.as_deref(),
@@ -55,298 +44,204 @@ impl<'a> JsCodegen<'a> {
                 items.extend(generated);
             }
         }
-
         if items.is_empty() { None } else { Some(items) }
     }
 
-    /// Generate a JavaScript passthrough function for `extern "JavaScript"` blocks.
-    ///
-    /// Function names use a special convention:
-    /// - `document_getElementById` -> `document.getElementById(...)`
-    /// - `window_alert` -> `window.alert(...)`
-    /// - `console_log` -> `console.log(...)`
-    /// - `my_func` -> `my_func(...)` (global function)
     fn generate_js_passthrough(
         &self,
         name: &str,
-        signature: &crate::registry::FunctionType,
+        signature: &RegistryFunctionType,
         type_compiler: &TypeCompiler,
-    ) -> Vec<ModuleItem> {
-        let func_name = name.to_case(Case::Camel);
-        let ident = Ident::new(func_name.clone().into(), DUMMY_SP, SyntaxContext::empty());
-
-        // Build JSDoc comment
+    ) -> ArenaVec<'a, Statement<'a>> {
         let mut jsdoc_lines = vec!["@extern JavaScript passthrough function".to_string()];
-
-        // Add @param lines
-        for (param_name, param_type) in signature.param_names.iter().zip(&signature.param_types) {
-            let ts_name = if param_name.starts_with('_') {
-                param_name.clone()
-            } else {
-                param_name.to_case(Case::Camel)
-            };
-            let type_str = type_compiler.compile(param_type);
-            jsdoc_lines.push(format!("@param {{{}}} {}", type_str, ts_name));
-        }
-
-        // Add @returns line
-        let return_type_str = type_compiler.compile(&signature.return_type);
-        jsdoc_lines.push(format!("@returns {{{}}}", return_type_str));
-
-        // Generate parameters
-        let params: Vec<Param> = signature
-            .param_names
-            .iter()
-            .map(|param_name| {
-                let ts_name = if param_name.starts_with('_') {
-                    param_name.clone()
-                } else {
-                    param_name.to_case(Case::Camel)
-                };
-                Param {
-                    span: DUMMY_SP,
-                    decorators: Vec::new(),
-                    pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                        id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        type_ann: None,
-                    }),
-                }
-            })
-            .collect();
-
-        // Parse the function name to determine the call target
-        // Convention: object_method -> object.method, just_func -> just_func
-        let call_expr = self.build_js_call_expr(name, &signature.param_names);
-
-        // Generate body: return jsCall(args)
-        let body_stmt = if *signature.return_type == crate::registry::ResolvedType::Unit {
-            Stmt::Expr(swc_core::ecma::ast::ExprStmt {
-                span: DUMMY_SP,
-                expr: Box::new(call_expr),
-            })
+        self.add_foreign_signature_jsdoc(&mut jsdoc_lines, signature, type_compiler);
+        let call_expression = self.build_js_call_expr(name, &signature.param_names);
+        let body_statement = if *signature.return_type == crate::registry::ResolvedType::Unit {
+            Statement::new_expression_statement(SPAN, call_expression, self)
         } else {
-            Stmt::Return(ReturnStmt {
-                span: DUMMY_SP,
-                arg: Some(Box::new(call_expr)),
-            })
+            Statement::new_return_statement(SPAN, Some(call_expression), self)
         };
+        ArenaVec::from_array_in(
+            [self.export_foreign_function(
+                name,
+                self.foreign_parameters(&signature.param_names),
+                ArenaVec::from_array_in([body_statement], self),
+                &jsdoc_lines,
+            )],
+            self,
+        )
+    }
 
-        let body = BlockStmt {
-            span: DUMMY_SP,
-            stmts: vec![body_stmt],
-            ctxt: SyntaxContext::empty(),
-        };
-
-        // Attach JSDoc
-        let comment_pos = self.next_comment_pos();
-        self.attach_jsdoc(comment_pos, jsdoc_lines);
-
-        let function = Function {
-            params,
-            decorators: Vec::new(),
-            span: Span::new(comment_pos, comment_pos),
-            body: Some(body),
-            is_generator: false,
-            is_async: false,
-            type_params: None,
-            return_type: None,
-            ctxt: SyntaxContext::empty(),
-        };
-
-        vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(ExportDecl {
-            span: DUMMY_SP,
-            decl: Decl::Fn(FnDecl {
-                ident,
-                declare: false,
-                function: Box::new(function),
+    fn build_js_call_expr(&self, name: &str, parameter_names: &[String]) -> Expression<'a> {
+        let arguments = ArenaVec::from_iter_in(
+            parameter_names.iter().map(|parameter_name| {
+                let js_name = if parameter_name.starts_with('_') {
+                    parameter_name.clone()
+                } else {
+                    parameter_name.to_case(Case::Camel)
+                };
+                Argument::from(Expression::new_identifier(
+                    SPAN,
+                    Ident::from_str_in(&js_name, self),
+                    self,
+                ))
             }),
-        }))]
-    }
-
-    /// Build the JavaScript call expression based on the function name convention.
-    ///
-    /// - `document_getElementById` -> `document.getElementById(...)`
-    /// - `window_location_href` -> `window.location.href` (property access with no args)
-    /// - `alert` -> `alert(...)`
-    fn build_js_call_expr(&self, name: &str, param_names: &[String]) -> Expr {
-        // Build argument list
-        let args: Vec<ExprOrSpread> = param_names
-            .iter()
-            .map(|param_name| {
-                let ts_name = if param_name.starts_with('_') {
-                    param_name.clone()
-                } else {
-                    param_name.to_case(Case::Camel)
-                };
-                ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Ident(Ident::new(
-                        ts_name.into(),
-                        DUMMY_SP,
-                        SyntaxContext::empty(),
-                    ))),
-                }
-            })
-            .collect();
-
-        // Parse name: split by underscore to get object.method chain
-        let parts: Vec<&str> = name.split('_').collect();
-
-        let callee_expr = if parts.len() == 1 {
-            // Simple global function
-            Expr::Ident(Ident::new(
-                parts[0].to_case(Case::Camel).into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ))
+            self,
+        );
+        let mut parts = name.split('_');
+        let first_part = parts.next().unwrap_or(name);
+        let mut callee = if name.contains('_') {
+            Expression::new_identifier(SPAN, Ident::from_str_in(first_part, self), self)
         } else {
-            // Object.method chain: document_getElementById -> document.getElementById
-            let mut expr = Expr::Ident(Ident::new(
-                parts[0].into(),
-                DUMMY_SP,
-                SyntaxContext::empty(),
-            ));
-
-            for part in &parts[1..] {
-                expr = Expr::Member(MemberExpr {
-                    span: DUMMY_SP,
-                    obj: Box::new(expr),
-                    prop: MemberProp::Ident(IdentName::new(
-                        part.to_case(Case::Camel).into(),
-                        DUMMY_SP,
-                    )),
-                });
-            }
-            expr
+            let global_name = first_part.to_case(Case::Camel);
+            Expression::new_identifier(SPAN, Ident::from_str_in(&global_name, self), self)
         };
-
-        Expr::Call(CallExpr {
-            span: DUMMY_SP,
-            callee: Callee::Expr(Box::new(callee_expr)),
-            args,
-            type_args: None,
-            ctxt: SyntaxContext::empty(),
-        })
+        for part in parts {
+            let property_name = part.to_case(Case::Camel);
+            callee = Expression::new_static_member_expression(
+                SPAN,
+                callee,
+                IdentifierName::new(SPAN, Ident::from_str_in(&property_name, self), self),
+                false,
+                self,
+            );
+        }
+        Expression::new_call_expression(SPAN, callee, None, arguments, false, self)
     }
 
-    /// Generate a stub function that throws "not implemented" error.
     fn generate_foreign_stub(
         &self,
         name: &str,
-        signature: &crate::registry::FunctionType,
+        signature: &RegistryFunctionType,
         generics: &[crate::registry::GenericParamDef],
         abi: Option<&str>,
         type_compiler: &TypeCompiler,
-    ) -> Vec<ModuleItem> {
-        let func_name = name.to_case(Case::Camel);
-        let ident = Ident::new(func_name.clone().into(), DUMMY_SP, SyntaxContext::empty());
-
-        // Build JSDoc comment
+    ) -> ArenaVec<'a, Statement<'a>> {
+        let abi_name = abi.unwrap_or("Rust");
         let mut jsdoc_lines = vec![format!(
             "@extern Foreign function from `extern \"{}\"` block",
-            abi.unwrap_or("Rust")
+            abi_name
         )];
         jsdoc_lines.push("@throws {Error} Not implemented - requires FFI bridge".to_string());
-
-        // Add @template lines for generics
         for generic in generics {
             jsdoc_lines.push(format!("@template {}", generic.name));
         }
+        self.add_foreign_signature_jsdoc(&mut jsdoc_lines, signature, type_compiler);
+        let error_message = format!(
+            "Foreign function '{}' from extern \"{}\" block is not implemented. FFI bridge required.",
+            name, abi_name
+        );
+        let error = Expression::new_new_expression(
+            SPAN,
+            Expression::new_identifier(SPAN, "Error", self),
+            None,
+            [Argument::from(Expression::new_string_literal(
+                SPAN,
+                Str::from_str_in(&error_message, self),
+                None,
+                self,
+            ))],
+            self,
+        );
+        ArenaVec::from_array_in(
+            [self.export_foreign_function(
+                name,
+                self.foreign_parameters(&signature.param_names),
+                ArenaVec::from_array_in([Statement::new_throw_statement(SPAN, error, self)], self),
+                &jsdoc_lines,
+            )],
+            self,
+        )
+    }
 
-        // Add @param lines
-        for (param_name, param_type) in signature.param_names.iter().zip(&signature.param_types) {
-            let ts_name = if param_name.starts_with('_') {
-                param_name.clone()
-            } else {
-                param_name.to_case(Case::Camel)
-            };
-            let type_str = type_compiler.compile(param_type);
-            jsdoc_lines.push(format!("@param {{{}}} {}", type_str, ts_name));
-        }
-
-        // Add @returns line
-        let return_type_str = type_compiler.compile(&signature.return_type);
-        jsdoc_lines.push(format!("@returns {{{}}}", return_type_str));
-
-        // Generate parameters
-        let params: Vec<Param> = signature
+    fn add_foreign_signature_jsdoc(
+        &self,
+        lines: &mut Vec<String>,
+        signature: &RegistryFunctionType,
+        type_compiler: &TypeCompiler,
+    ) {
+        for (parameter_name, parameter_type) in signature
             .param_names
             .iter()
-            .map(|param_name| {
-                let ts_name = if param_name.starts_with('_') {
-                    param_name.clone()
-                } else {
-                    param_name.to_case(Case::Camel)
-                };
-                Param {
-                    span: DUMMY_SP,
-                    decorators: Vec::new(),
-                    pat: Pat::Ident(swc_core::ecma::ast::BindingIdent {
-                        id: Ident::new(ts_name.into(), DUMMY_SP, SyntaxContext::empty()),
-                        type_ann: None,
-                    }),
-                }
-            })
-            .collect();
+            .zip(signature.param_types.iter())
+        {
+            let js_name = if parameter_name.starts_with('_') {
+                parameter_name.clone()
+            } else {
+                parameter_name.to_case(Case::Camel)
+            };
+            lines.push(format!(
+                "@param {{{}}} {}",
+                type_compiler.compile(parameter_type),
+                js_name
+            ));
+        }
+        lines.push(format!(
+            "@returns {{{}}}",
+            type_compiler.compile(&signature.return_type)
+        ));
+    }
 
-        // Generate body: throw new Error("...")
-        let error_msg = format!(
-            "Foreign function '{}' from extern \"{}\" block is not implemented. FFI bridge required.",
-            name,
-            abi.unwrap_or("Rust")
+    fn foreign_parameters(&self, parameter_names: &[String]) -> ArenaBox<'a, FormalParameters<'a>> {
+        FormalParameters::boxed(
+            SPAN,
+            FormalParameterKind::FormalParameter,
+            ArenaVec::from_iter_in(
+                parameter_names.iter().map(|parameter_name| {
+                    let js_name = if parameter_name.starts_with('_') {
+                        parameter_name.clone()
+                    } else {
+                        parameter_name.to_case(Case::Camel)
+                    };
+                    FormalParameter::new(
+                        SPAN,
+                        [],
+                        BindingPattern::new_binding_identifier(
+                            SPAN,
+                            Ident::from_str_in(&js_name, self),
+                            self,
+                        ),
+                        None,
+                        None,
+                        false,
+                        None,
+                        false,
+                        false,
+                        self,
+                    )
+                }),
+                self,
+            ),
+            None,
+            self,
+        )
+    }
+
+    fn export_foreign_function(
+        &self,
+        name: &str,
+        parameters: ArenaBox<'a, FormalParameters<'a>>,
+        statements: ArenaVec<'a, Statement<'a>>,
+        jsdoc_lines: &[String],
+    ) -> Statement<'a> {
+        let declaration = Declaration::new_function_declaration(
+            SPAN,
+            FunctionType::FunctionDeclaration,
+            Some(BindingIdentifier::new(
+                SPAN,
+                Ident::from_str_in(&name.to_case(Case::Camel), self),
+                self,
+            )),
+            false,
+            false,
+            false,
+            None,
+            None,
+            parameters,
+            None,
+            Some(FunctionBody::boxed(SPAN, [], statements, self)),
+            self,
         );
-
-        let throw_stmt = Stmt::Throw(ThrowStmt {
-            span: DUMMY_SP,
-            arg: Box::new(Expr::New(NewExpr {
-                span: DUMMY_SP,
-                callee: Box::new(Expr::Ident(Ident::new(
-                    "Error".into(),
-                    DUMMY_SP,
-                    SyntaxContext::empty(),
-                ))),
-                args: Some(vec![ExprOrSpread {
-                    spread: None,
-                    expr: Box::new(Expr::Lit(swc_core::ecma::ast::Lit::Str(Str {
-                        span: DUMMY_SP,
-                        value: error_msg.into(),
-                        raw: None,
-                    }))),
-                }]),
-                type_args: None,
-                ctxt: SyntaxContext::empty(),
-            })),
-        });
-
-        let body = BlockStmt {
-            span: DUMMY_SP,
-            stmts: vec![throw_stmt],
-            ctxt: SyntaxContext::empty(),
-        };
-
-        // Attach JSDoc
-        let comment_pos = self.next_comment_pos();
-        self.attach_jsdoc(comment_pos, jsdoc_lines);
-
-        let function = Function {
-            params,
-            decorators: Vec::new(),
-            span: Span::new(comment_pos, comment_pos),
-            body: Some(body),
-            is_generator: false,
-            is_async: false,
-            type_params: None,
-            return_type: None,
-            ctxt: SyntaxContext::empty(),
-        };
-
-        vec![ModuleItem::ModuleDecl(ModuleDecl::ExportDecl(ExportDecl {
-            span: DUMMY_SP,
-            decl: Decl::Fn(FnDecl {
-                ident,
-                declare: false,
-                function: Box::new(function),
-            }),
-        }))]
+        Statement::new_export_declaration(self.jsdoc(jsdoc_lines), declaration, self)
     }
 }
