@@ -2,7 +2,7 @@
 
 A Rust-to-TypeScript and JavaScript transpiler. rydshift parses Rust, resolves it
 with a semantic analyzer backed by the standard library's rustdoc JSON, and emits
-readable TypeScript with types or JavaScript with JSDoc.
+TypeScript with types or JavaScript with JSDoc.
 
 The goal is behavioral parity with the Rust source, with every point where Rust
 and JavaScript semantics diverge exposed as a configurable translation decision.
@@ -196,15 +196,18 @@ emits (#18).
 ## Testing
 
 ```bash
-pixi run test          # compile every fixture, then format and lint the output
+pixi run test          # compile every fixture to TypeScript, then check the output
+pixi run test:js       # the same for JavaScript, then the behavioral suite
 pixi run test:verbose
 cargo test --workspace # unit tests, including the registry against the real rustdoc JSON
 ```
 
 The runner compiles each fixture in `rydshift/src/lib/` into
-`rydshift/outputs/typescript/`, formats and lints it with Biome, and reports
-failures. Currently 21 of 27 fixtures pass. The behavioral comparison against
-`rustc` does not run yet (#19).
+`rydshift/outputs/{typescript,javascript}/`, formats it with Biome, type-checks it
+with `tsc --strict` and lints it with Biome, and reports failures. Currently 2 of 27
+fixtures pass in TypeScript mode and none in JavaScript mode. The behavioral suite
+runs only once every fixture compiles, and the comparison against `rustc` does not
+run yet (#19).
 
 ## Project structure
 
@@ -214,7 +217,7 @@ rydshift/            core compiler
   src/expand/        cargo expand integration
   src/semantic/      scopes, name resolution, type inference, patterns
   src/registry/      stdlib registry: rustdoc JSON parsing, SurrealKV cache
-  src/codegen/       TypeScript and JavaScript backends (swc)
+  src/codegen/       TypeScript and JavaScript backends (oxc)
   src/lib/           test fixtures
 rydshift_derive/     attribute macros (not yet read by the compiler)
 mirror/              runtime: rust/ declares JavaScript and web APIs, typescript/ is @rydshift/mirror

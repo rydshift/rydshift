@@ -27,7 +27,7 @@ Default to using Deno instead of Node.js.
 ## Project Structure
 
 - **`rydshift/`**: The core Rust crate containing the compiler logic.
-    - `src/codegen/`: Code generation logic (using `swc`).
+    - `src/codegen/`: Code generation logic (builds an `oxc` AST and prints it with `oxc_codegen`).
     - `src/semantic/`: Semantic analysis (type checking, scoping).
     - `src/lib/`: Contains Rust source files used as test cases for the transpiler.
 - **`tooling/`**: Test runner, scripts, and test infrastructure.
@@ -60,8 +60,10 @@ The project uses a custom test runner to verify compilation and execution parity
 
 **Run all tests (compiles test cases in `rydshift/src/lib/` and checks parity):**
 ```bash
-cargo run --bin test-runner --
+pixi run test      # TypeScript output
+pixi run test:js   # JavaScript output, then the behavioral suite
 ```
+The behavioral suite imports the JavaScript outputs, so it only runs in JavaScript mode.
 *Note: This requires `deno` (provided by the pixi env) and dependencies in `tooling/test-harness/ts-runner` to be available.*
 
 **Test Runner Options:**

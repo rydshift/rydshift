@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Rydshift translates Rust source into readable TypeScript or JavaScript. Rust and
+Rydshift translates Rust source into TypeScript or JavaScript. Rust and
 JavaScript disagree on fundamentals: integers have widths and overflow rules in
 Rust and do not exist in JavaScript, Rust values are copied and moved while
 JavaScript objects are shared by reference, and trait dispatch has no direct
@@ -13,7 +13,7 @@ translation decision with a set of strategies, a documented default, and a state
 effect on behavioral parity. Constructs that no configured strategy can translate
 are rejected with a diagnostic, never approximated silently.
 
-This document describes the design. Section 8 records what is implemented today;
+This document describes the design. Section 7 records what is implemented today;
 everything else is the direction the implementation is heading.
 
 ## 1. Motivation
@@ -25,13 +25,14 @@ something up:
 
 - **WebAssembly** preserves Rust semantics exactly, but the output is an opaque
   binary. Interop with JavaScript values crosses a serialization boundary, bundles
-  grow, and the code cannot be read, stepped through or tree-shaken like the rest
-  of the frontend.
-- **Hand-written ports** are readable but unverified, and every change must be
-  made twice.
+  grow, and the code cannot be stepped through or tree-shaken like the rest of
+  the frontend.
+- **Hand-written ports** drift from the original, and every change must be made
+  twice.
 
-Rydshift aims for the middle: output a TypeScript developer can read, debug and
-import like any other module, whose behavior is checked against the original Rust.
+Rydshift aims for the middle: output a TypeScript developer can import, step
+through and tree-shake like any other module, with the behavior of the original
+Rust.
 
 ## 2. Design principles
 
@@ -49,12 +50,9 @@ import like any other module, whose behavior is checked against the original Rus
    construct, compilation fails with a diagnostic that names the construct, the
    decision and the strategies that would handle it. Emitting `undefined` or an
    untyped fallback is a bug.
-5. **Readable output.** Generated code uses plain TypeScript data (interfaces,
+5. **Plain JavaScript data.** Generated code uses plain TypeScript data (interfaces,
    discriminated unions, functions) and a small typed runtime library,
    `@rydshift/mirror`, only where the language has no equivalent.
-6. **Verified by differential testing.** Every fixture runs under `rustc` and under
-   a JavaScript runtime, and the results are compared. A decision's strategies are
-   each tested, not only its default.
 
 ## 3. Architecture
 
@@ -75,7 +73,7 @@ Resolved IR
 Lowering  (planned)                 translation decisions applied here
     │
     ▼
-swc AST ── emitter ──► TypeScript with types, or JavaScript with JSDoc
+oxc AST ── printer ──► TypeScript with types, or JavaScript with JSDoc
                           │
                           └── imports @rydshift/mirror where needed
 ```
@@ -93,8 +91,8 @@ swc AST ── emitter ──► TypeScript with types, or JavaScript with JSDoc
   It is where translation decisions are applied and where expression-oriented Rust
   (blocks, `match`, `loop` and `?` as values) becomes statement-oriented
   JavaScript without changing control flow.
-- **Code generation** builds an swc AST and emits TypeScript with type
-  annotations, or JavaScript with JSDoc.
+- **Code generation** builds an oxc AST and prints it with `oxc_codegen` as
+  TypeScript with type annotations, or JavaScript with JSDoc.
 
 ## 4. Translation decisions
 
@@ -218,7 +216,7 @@ defect rather than a strategy, the tracking issue is linked.
 
 - **Strategies:** panics throw a `RustPanic` error (`throw`), or terminate the
   process or worker (`abort`). Indexing, `unwrap` and `expect` are `checked`
-  (bounds and presence tested, as in Rust) or `unchecked`.
+  (bounds and presence checked, as in Rust) or `unchecked`.
 - **Current:** partial; out-of-bounds indexing yields `undefined`.
 
 ### 5.8 Structs, impls and enums
@@ -290,21 +288,7 @@ defect rather than a strategy, the tracking issue is linked.
   only, the implementation supplied in JavaScript).
 - **Current:** not implemented.
 
-## 6. Verification
-
-Parity is established by differential testing:
-
-1. Each fixture in `rydshift/src/lib` is compiled by `rustc` and by Rydshift.
-2. The generated code is formatted, linted and type-checked.
-3. Test functions run under both, and their outputs are compared.
-4. For every decision, the fixture set is run under each strategy. Divergent
-   strategies are checked against their documented divergence rather than exact
-   equality.
-
-Today the runner performs steps 1 and 2; the behavioral comparison does not run.
-See #19.
-
-## 7. Non-goals
+## 6. Non-goals
 
 - `unsafe` code, raw pointers and FFI. These are candidates for the `wasm`
   dependency mode, not for translation.
@@ -312,7 +296,7 @@ See #19.
 - Complete coverage of `std`. Coverage grows from what real code uses, and
   anything uncovered is rejected.
 
-## 8. Status
+## 7. Status
 
 Implemented:
 
@@ -321,20 +305,19 @@ Implemented:
   (`Some`, `None`, `Ok`, `Err`), pattern analysis for `match`, `if let` and `for`.
 - The standard library registry built from the pinned toolchain's rustdoc JSON
   (format v61) and cached in SurrealKV.
-- TypeScript and JavaScript code generation through swc: functions, structs,
+- TypeScript and JavaScript code generation through oxc: functions, structs,
   impls, enums, traits, closures, `match`, `if let`, string templates.
 - `rydshift.toml` for reports, macro expansion and diagnostics.
-- A fixture test runner: 21 of 27 fixtures compile, format and lint cleanly.
 
 Not yet implemented: the lowering stage, the `[translation]` configuration and
-every decision in section 5 beyond its current behavior, attributes, dependency
-modes and the behavioral parity harness. Defects are tracked in the issue tracker.
+every decision in section 5 beyond its current behavior, attributes and dependency
+modes. Defects are tracked in the issue tracker.
 
 Roadmap, in order:
 
 1. **Correctness foundation.** The lowering stage for control flow and `?`
    (#2, #3); reject instead of emitting `undefined` (#10); fail the build on
-   errors (#11); the behavioral parity harness (#19).
+   errors (#11).
 2. **The decision framework.** `[translation]` configuration, module and item
    overrides, and the audit report; then the first decisions: integers (5.1),
    Option and Result (5.2, 5.3) and naming (5.10).
