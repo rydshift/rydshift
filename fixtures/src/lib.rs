@@ -1,0 +1,180 @@
+// Basic features test modules
+pub mod console_test;
+pub mod constructor_fix_test;
+pub mod mathematical_operations;
+pub mod simple_examples;
+pub mod static_vs_instance_methods;
+
+// CamelCase conversion test modules
+pub mod assignment_operations;
+pub mod comprehensive_snake_case;
+pub mod debug_macro;
+pub mod simple_debug;
+pub mod simple_functions;
+pub mod template_literal_issues;
+
+// Pattern matching test modules
+pub mod hyper_complex;
+pub mod if_let_patterns;
+pub mod match_expressions;
+pub mod option_types;
+pub mod parameter_destructuring;
+pub mod result_types;
+
+// Structs and enums test modules
+pub mod user_management;
+
+// Demo showcase test modules
+pub mod complete_example;
+
+// Macro inlining test modules
+pub mod closure_types_test;
+pub mod simple_macro_test;
+pub mod slice_pattern_test;
+pub mod test_macros;
+
+// Advanced features test module
+pub mod advanced_features;
+pub mod giga_complex;
+pub mod shadowing_test;
+pub mod ultra_complex;
+
+// Compiler completion fixtures
+pub mod collection_drops;
+pub mod collections;
+pub mod control_flow;
+pub mod formatting;
+pub mod iterators;
+pub mod numerics;
+pub mod option_result;
+pub mod patterns;
+pub mod range_values;
+pub mod smart_pointers;
+pub mod strings;
+pub mod traits_generics;
+pub mod try_operator;
+pub mod value_semantics;
+
+// Open-issue regression fixtures
+pub mod issue_collections;
+pub mod issue_control_flow;
+pub mod issue_formatting;
+pub mod issue_generics;
+pub mod issue_naming;
+pub mod issue_numerics;
+pub mod issue_patterns;
+pub mod issue_value_semantics;
+
+// Realistic whole-program fixtures
+pub mod program_algorithms;
+pub mod program_async;
+pub mod program_bank;
+pub mod program_closures;
+pub mod program_collections;
+pub mod program_graph;
+pub mod program_inventory;
+pub mod program_iterators;
+pub mod program_matrix;
+pub mod program_modules;
+pub mod program_patterns;
+pub mod program_state_machine;
+pub mod program_structures;
+pub mod program_text;
+pub mod program_tokenizer;
+pub mod program_types;
+
+// Trait objects: supertraits, upcasting, shared pointers, drops
+pub mod trait_objects;
+
+// Ownership and scope semantics: generic copies, temporary lifetimes, float text
+pub mod discarded_values;
+pub mod enum_copies;
+pub mod float_formatting;
+pub mod generic_copy;
+pub mod ordered_ranges;
+pub mod splice_drain;
+pub mod temporary_scopes;
+
+// Places and comparisons: checked stores, byte order of text, ordering of options and enums
+pub mod comparison_semantics;
+pub mod indexed_assignment;
+
+// Values of items: struct update, uses of constants and statics, impls written by macros
+pub mod item_values;
+
+// Impl selection: default methods, supertraits, blanket impls, copies through a type parameter
+pub mod impl_selection;
+
+// Supertraits: a bound reached through a later supertrait, and through two steps
+pub mod supertrait_paths;
+
+// Option methods on a generic payload
+pub mod generic_options;
+
+// Copies by shape with a leaf that is Copy through a supertrait
+pub mod copy_shapes;
+
+// Copies by shape of generic structs and enums with nested fields
+pub mod copy_nested;
+
+// A copy never runs clone, where Clone and the copy do not agree
+pub mod copy_not_clone;
+
+// Mutable patterns through options and references
+pub mod mutable_option_patterns;
+pub mod option_reference_patterns;
+
+// Rest bindings of slice patterns, written through when bound by mutable reference
+pub mod rest_patterns;
+
+// Drops at the end of a scope, for values that are never moved
+pub mod drop_scopes;
+
+// Drops of values that are moved or reassigned
+pub mod drop_moves;
+
+// Drops of values held as operands, and of the value an assignment replaces
+pub mod drop_operands;
+
+// Operands keep the value they had when they were evaluated
+pub mod operand_order;
+
+// Temporaries are dropped where their scope ends
+pub mod temporary_drops;
+
+// RefCell guards release their borrow where they are dropped
+pub mod refcell_guards;
+
+// Drops through tuples, options, boxes, vectors, cells and shared pointers
+pub mod drop_containers;
+
+// A boxed trait object drops the value it owns
+pub mod drop_trait_objects;
+
+// The standard library beyond the programs above: one module per family
+pub mod std_cells;
+pub mod std_formatters;
+pub mod std_numerics;
+pub mod std_sources;
+pub mod std_strings;
+pub mod std_times;
+
+// Operator traits, on types of the crate, on numbers and through type parameters
+pub mod mutable_reference_records;
+pub mod operator_traits;
+
+// Ownership: parts moved out of a local, futures and closures that own values, iterators
+// that drop what they consume, trait objects behind pointers
+pub mod async_captures;
+pub mod closure_captures;
+pub mod discarded_parts;
+pub mod fat_pointers;
+pub mod into_iter_refs;
+pub mod iterator_consumers;
+pub mod iterator_drops;
+pub mod partial_moves;
+pub mod trait_bounds;
+pub mod vec_slices;
+
+// Names a program chooses that the generated code also has a use for
+pub mod name_collisions;

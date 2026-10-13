@@ -1,0 +1,167 @@
+//! Workspace discovery and timeout-bound child process execution.
+
+use std::env;
+use std::fs;
+use std::io::Read;
+use std::path::{Path, PathBuf};
+use std::process::{Command, ExitStatus, Stdio};
+use std::thread;
+use std::time::{Duration, Instant};
+
+use super::arguments::RunnerError;
+
+pub(super) const RUN_TIMEOUT: Duration = Duration::from_secs(30);
+pub(super) const TOOL_TIMEOUT: Duration = Duration::from_secs(300);
+
+pub(super) struct ProcessOutput {
+    pub(super) status: ExitStatus,
+    pub(super) stdout: Vec<u8>,
+    pub(super) stderr: Vec<u8>,
+    pub(super) timed_out: bool,
+}
+
+fn is_root(path: &Path) -> bool {
+    path.join("rydshift").is_dir() && path.join("fixtures").is_dir()
+}
+
+pub(super) fn workspace_root() -> Result<PathBuf, RunnerError> {
+    if let Some(value) = env::var_os("RYDSHIFT_ROOT") {
+        let path = PathBuf::from(value);
+        if !is_root(&path) {
+            return Err(RunnerError::Message(format!(
+                "RYDSHIFT_ROOT={} does not contain rydshift/ and fixtures/",
+                path.display()
+            )));
+        }
+        return fs::canonicalize(&path).map_err(|error| {
+            RunnerError::io(format!("failed to resolve {}", path.display()), error)
+        });
+    }
+    let current = env::current_dir()
+        .map_err(|error| RunnerError::io("failed to read current directory", error))?;
+    for ancestor in current.ancestors() {
+        if is_root(ancestor) {
+            return fs::canonicalize(ancestor).map_err(|error| {
+                RunnerError::io(format!("failed to resolve {}", ancestor.display()), error)
+            });
+        }
+    }
+    Err(RunnerError::Message(format!(
+        "could not find the workspace root above {}; set RYDSHIFT_ROOT",
+        current.display()
+    )))
+}
+
+pub(super) fn required_binary(root: &Path, name: &str) -> Result<PathBuf, RunnerError> {
+    let path = root
+        .join("target/debug")
+        .join(format!("{name}{}", env::consts::EXE_SUFFIX));
+    if path.is_file() {
+        Ok(path)
+    } else {
+        Err(RunnerError::Message(format!(
+            "required binary {} is missing; run `pixi run build` first",
+            path.display()
+        )))
+    }
+}
+
+fn pipe_reader(
+    mut pipe: impl Read + Send + 'static,
+    description: &'static str,
+) -> thread::JoinHandle<Result<Vec<u8>, RunnerError>> {
+    thread::spawn(move || {
+        let mut output = Vec::new();
+        pipe.read_to_end(&mut output)
+            .map_err(|error| RunnerError::io(format!("failed to read {description}"), error))?;
+        Ok(output)
+    })
+}
+
+fn join_reader(
+    reader: thread::JoinHandle<Result<Vec<u8>, RunnerError>>,
+    description: &str,
+) -> Result<Vec<u8>, RunnerError> {
+    match reader.join() {
+        Ok(result) => result,
+        Err(_) => Err(RunnerError::Message(format!(
+            "{description} reader thread terminated unexpectedly"
+        ))),
+    }
+}
+
+pub(super) fn run_command(
+    mut command: Command,
+    root: &Path,
+    timeout: Duration,
+    verbose: bool,
+) -> Result<ProcessOutput, RunnerError> {
+    command
+        .current_dir(root)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    if verbose {
+        println!("$ {command:?}");
+    }
+    let description = format!("{command:?}");
+    let mut child = command
+        .spawn()
+        .map_err(|error| RunnerError::io(format!("failed to start {description}"), error))?;
+    let stdout = child.stdout.take().ok_or_else(|| {
+        RunnerError::Message(format!("failed to capture stdout for {description}"))
+    })?;
+    let stderr = child.stderr.take().ok_or_else(|| {
+        RunnerError::Message(format!("failed to capture stderr for {description}"))
+    })?;
+    let stdout_reader = pipe_reader(stdout, "subprocess stdout");
+    let stderr_reader = pipe_reader(stderr, "subprocess stderr");
+    let started = Instant::now();
+    let (status, timed_out) = loop {
+        match child.try_wait().map_err(|error| {
+            RunnerError::io(format!("failed while waiting for {description}"), error)
+        })? {
+            Some(status) => break (status, false),
+            None if started.elapsed() >= timeout => {
+                child.kill().map_err(|error| {
+                    RunnerError::io(format!("failed to terminate {description}"), error)
+                })?;
+                let status = child.wait().map_err(|error| {
+                    RunnerError::io(format!("failed to reap {description}"), error)
+                })?;
+                break (status, true);
+            }
+            None => thread::sleep(Duration::from_millis(10)),
+        }
+    };
+    Ok(ProcessOutput {
+        status,
+        stdout: join_reader(stdout_reader, "stdout")?,
+        stderr: join_reader(stderr_reader, "stderr")?,
+        timed_out,
+    })
+}
+
+pub(super) fn text(bytes: &[u8]) -> String {
+    String::from_utf8_lossy(bytes).into_owned()
+}
+
+pub(super) fn process_failure(output: &ProcessOutput) -> String {
+    format!(
+        "status: {}{}\nstdout:\n{}\nstderr:\n{}",
+        output.status,
+        if output.timed_out { " (timed out)" } else { "" },
+        text(&output.stdout),
+        text(&output.stderr)
+    )
+}
+
+pub(super) fn require_success(description: &str, output: ProcessOutput) -> Result<(), RunnerError> {
+    if output.status.success() && !output.timed_out {
+        Ok(())
+    } else {
+        Err(RunnerError::Message(format!(
+            "{description} failed\n{}",
+            process_failure(&output)
+        )))
+    }
+}
