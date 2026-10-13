@@ -1,0 +1,183 @@
+import type { Formatter } from "../fmt/fmt.ts";
+import type { Hasher } from "../hash/hash.ts";
+import type { Option } from "../option/index.ts";
+import { some } from "../option/option.ts";
+import { panic } from "../lang/panic.ts";
+import { invalidArgument } from "../lang/boundary.ts";
+import type {
+	Clone,
+	Debug,
+	Default,
+	Display,
+	Hash,
+	Ord,
+	PartialEq,
+	PartialOrd,
+} from "../lang/traits.ts";
+import { Iter } from "../iter/iter.ts";
+import { utf8Length } from "../str/utf8.ts";
+import { of } from "../iter/sources.ts";
+import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
+import { writeU32 as writeU32Hasher } from "../hash/hash.ts";
+
+export function codePoint(character: string): number {
+	return character.codePointAt(0) ?? 0;
+}
+
+function compare(left: string, right: string): "Less" | "Equal" | "Greater" {
+	const leftCodePoint = codePoint(left);
+	const rightCodePoint = codePoint(right);
+	return leftCodePoint < rightCodePoint ? "Less" : leftCodePoint > rightCodePoint ? "Greater" : "Equal";
+}
+
+export function isRustWhitespace(character: string): boolean {
+	const value = codePoint(character);
+	return value === 0x09 || value === 0x0a || value === 0x0b || value === 0x0c || value === 0x0d ||
+		value === 0x20 || value === 0x85 || value === 0xa0 || value === 0x1680 ||
+		(value >= 0x2000 && value <= 0x200a) || value === 0x2028 || value === 0x2029 ||
+		value === 0x202f || value === 0x205f || value === 0x3000;
+}
+
+function mustEscapeDebug(character: string): boolean {
+	if (character === " ") return false;
+	if (character === "\uff9e" || character === "\uff9f") return false;
+	return /[\p{Cc}\p{Co}\p{Cf}\p{Zl}\p{Zp}\p{Grapheme_Extend}\p{Default_Ignorable_Code_Point}\p{Unassigned}]/u.test(character) ||
+		isRustWhitespace(character);
+}
+
+export function escapeCharDebug(character: string, quote: "'" | "\""): string {
+	if (character === quote) return `\\${quote}`;
+	if (character === "\\") return "\\\\";
+	if (character === "\n") return "\\n";
+	if (character === "\r") return "\\r";
+	if (character === "\t") return "\\t";
+	if (character === "\0") return "\\0";
+	return mustEscapeDebug(character) ? `\\u{${codePoint(character).toString(16)}}` : character;
+}
+
+/** Rejects a value from outside generated code that is not one Unicode scalar value. */
+export function expect(value: unknown): undefined {
+		const scalar = typeof value === "string" ? value.codePointAt(0) : undefined;
+		const valid = typeof value === "string" && scalar !== undefined &&
+			value.length === String.fromCodePoint(scalar).length &&
+			!(scalar >= 0xd800 && scalar <= 0xdfff);
+		if (!valid) invalidArgument("char", value);
+	}
+
+export function fromU32(value: number): Option<string> {
+		return Number.isInteger(value) && value >= 0 && value <= 0x10ffff && !(value >= 0xd800 && value <= 0xdfff)
+			? some(String.fromCodePoint(value))
+			: null;
+	}
+
+export function fromDigit(value: number, radix: number): Option<string> {
+		if (radix > 36) panic("from_digit: radix is too high (maximum 36)");
+		if (!Number.isInteger(value) || value < 0 || value >= radix) return null;
+		return some(String.fromCodePoint(value < 10 ? 48 + value : 97 + value - 10));
+	}
+
+export function toDigit(character: string, radix: number): Option<number> {
+		if (radix > 36) panic("to_digit: radix is too high (maximum 36)");
+		const value = codePoint(character);
+		const digit = value >= 48 && value <= 57 ? value - 48
+			: value >= 65 && value <= 90 ? value - 65 + 10
+			: value >= 97 && value <= 122 ? value - 97 + 10
+			: -1;
+		return digit >= 0 && digit < radix ? some(digit) : null;
+	}
+
+export function isDigit(character: string, radix: number): boolean {
+		return toDigit(character, radix) !== null;
+	}
+
+export const isAlphabetic = (character: string): boolean => /\p{Alphabetic}/u.test(character);
+
+export const isNumeric = (character: string): boolean => /\p{N}/u.test(character);
+
+export const isAlphanumeric = (character: string): boolean => /[\p{Alphabetic}\p{N}]/u.test(character);
+
+export const isUppercase = (character: string): boolean => /\p{Uppercase}/u.test(character);
+
+export const isLowercase = (character: string): boolean => /\p{Lowercase}/u.test(character);
+
+export const isControl = (character: string): boolean => /\p{Cc}/u.test(character);
+
+export const isAscii = (character: string): boolean => codePoint(character) < 0x80;
+
+export const isAsciiAlphabetic = (character: string): boolean => /^[A-Za-z]$/.test(character);
+
+export const isAsciiUppercase = (character: string): boolean => /^[A-Z]$/.test(character);
+
+export const isAsciiLowercase = (character: string): boolean => /^[a-z]$/.test(character);
+
+export const isAsciiAlphanumeric = (character: string): boolean => /^[A-Za-z0-9]$/.test(character);
+
+export const isAsciiDigit = (character: string): boolean => /^[0-9]$/.test(character);
+
+export const isAsciiOctdigit = (character: string): boolean => /^[0-7]$/.test(character);
+
+export const isAsciiHexDigit = (character: string): boolean => /^[A-Fa-f0-9]$/.test(character);
+
+export function isAsciiPunctuation(character: string): boolean {
+		const value = codePoint(character);
+		return (value >= 0x21 && value <= 0x2f) || (value >= 0x3a && value <= 0x40) ||
+			(value >= 0x5b && value <= 0x60) || (value >= 0x7b && value <= 0x7e);
+	}
+
+export function isAsciiGraphic(character: string): boolean {
+		const value = codePoint(character);
+		return value >= 0x21 && value <= 0x7e;
+	}
+
+export function isAsciiWhitespace(character: string): boolean {
+		return character === " " || character === "\t" || character === "\n" || character === "\r" ||
+			character === "\v" || character === "\f";
+	}
+
+export function isAsciiControl(character: string): boolean {
+		const value = codePoint(character);
+		return value < 0x20 || value === 0x7f;
+	}
+
+export function toUppercase(character: string): Iter<string> {
+		return of([...character.toUpperCase()]);
+	}
+
+export function toLowercase(character: string): Iter<string> {
+		return of([...character.toLowerCase()]);
+	}
+
+export const toAsciiUppercase = (character: string): string => /^[a-z]$/.test(character) ? character.toUpperCase() : character;
+
+export const toAsciiLowercase = (character: string): string => /^[A-Z]$/.test(character) ? character.toLowerCase() : character;
+
+export function eqIgnoreAsciiCase(left: string, right: string): boolean {
+		return toAsciiLowercase(left) === toAsciiLowercase(right);
+	}
+
+export const lenUtf16 = (character: string): number => character.length;
+
+export function escapeDebug(character: string): Iter<string> {
+		return of([...(character === "\"" ? "\\\"" : escapeCharDebug(character, "'"))]);
+	}
+
+export const PartialEqChar = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
+
+export const PartialOrdChar = { partialCmp: compare } satisfies PartialOrd<string>;
+
+export const OrdChar = { cmp: compare } satisfies Ord<string>;
+
+export const HashChar = {
+		hash: (value: string, state: Hasher) => writeU32Hasher(state, codePoint(value)),
+		primitiveKey: true,
+	} satisfies Hash<string> & { primitiveKey: true };
+
+export const CloneChar = { clone: (value: string) => value } satisfies Clone<string>;
+
+export const DefaultChar = { default: () => "\0" } satisfies Default<string>;
+
+export const DisplayChar = { fmt: (value: string, formatter: Formatter) => padFormatter(formatter, value) } satisfies Display<string>;
+
+export const DebugChar = {
+		fmt: (value: string, formatter: Formatter) => writeStrFormatter(formatter, `'${escapeCharDebug(value, "'")}'`),
+	} satisfies Debug<string>;
