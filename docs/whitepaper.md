@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Rydshift translates Rust source into TypeScript or JavaScript. Rust and
+Rydshift translates Rust source into TypeScript. Rust and
 JavaScript disagree on fundamentals: integers have widths and overflow rules in
 Rust and do not exist in JavaScript, Rust values are copied and moved while
 JavaScript objects are shared by reference, and trait dispatch has no direct
@@ -13,7 +13,8 @@ translation decision with a set of strategies, a documented default, and a state
 effect on behavioral parity. Constructs that no configured strategy can translate
 are rejected with a diagnostic, never approximated silently.
 
-This document describes the design. Section 7 records what is implemented today;
+This document describes the design. Today the compiler implements one strategy
+per decision, chosen for exact parity; section 7 records what is implemented, and
 everything else is the direction the implementation is heading.
 
 ## 1. Motivation
@@ -57,42 +58,55 @@ Rust.
 ## 3. Architecture
 
 ```
-Rust source
-    │
-    ├── cargo expand (optional)      macro expansion
-    ▼
-syn AST
+Rust crate
     │
     ▼
-Semantic analysis                  scopes, name resolution, type inference,
-    │   ◄── stdlib registry         patterns; std/core types from rustdoc JSON
+rustc (rydshift as the driver)      parsing, macro expansion, name resolution,
+    │                                type checking, trait selection, borrow checking
     ▼
-Resolved IR
+THIR per body                        typed, desugared, every method call resolved
     │
     ▼
-Lowering  (planned)                 translation decisions applied here
-    │
+Resolution                           what the Rust means: impls selected, moves and
+    │                                ownership found, std items named
     ▼
-oxc AST ── printer ──► TypeScript with types, or JavaScript with JSDoc
-                          │
-                          └── imports @rydshift/mirror where needed
+Rydshift IR                          owned data, independent of rustc and of the
+    │                                output language
+    ▼
+Back end                             expressions to statements, places, patterns,
+    │                                dictionaries, drop glue; std items mapped onto
+    ▼                                the runtime
+oxc AST ── oxc_codegen ──► TypeScript, one module per Rust module
+                               │
+                               └── imports @rydshift/mirror where needed
 ```
 
-- **Parsing and expansion.** Source is parsed with `syn`. When `cargo expand` is
-  available, macros (including derives) are expanded first so analysis sees the
-  code the Rust compiler sees.
-- **Semantic analysis** builds scopes and a symbol table, resolves names and
-  paths, infers types and analyzes patterns, producing a resolved IR.
-- **The standard library registry** supplies types, methods and trait
-  implementations for `core` and `std`. It is built from the rustdoc JSON of the
-  pinned nightly toolchain (`rust-toolchain.toml`) and cached in an embedded
-  SurrealKV database.
-- **Lowering** is the planned stage between the resolved IR and code generation.
-  It is where translation decisions are applied and where expression-oriented Rust
-  (blocks, `match`, `loop` and `?` as values) becomes statement-oriented
-  JavaScript without changing control flow.
-- **Code generation** builds an oxc AST and prints it with `oxc_codegen` as
-  TypeScript with type annotations, or JavaScript with JSDoc.
+- **The compiler front end is rustc.** rydshift is a rustc driver built against
+  the pinned nightly's compiler crates. `rydshift build` runs `cargo check` with
+  rydshift as the workspace wrapper, so the user's crate is compiled exactly as
+  cargo would compile it: macros, derives, features and dependencies included.
+  After analysis, rydshift reads each body's THIR (typed high-level IR), where
+  every expression carries its type, every method call and operator is resolved
+  to its definition, and `for`, `?`, `.await` and `format_args!` are desugared.
+- **Resolution** is the only stage that reads rustc. It turns each body into the
+  Rydshift IR and decides everything that depends on what the Rust means: the impl a
+  call selects, what a pattern or a closure moves, what an iterator or a future owns.
+  The IR names no output language, so another back end starts from the same IR.
+- **The back end** turns expression-oriented Rust into statement-oriented TypeScript
+  without changing control flow. Blocks, `match`, `if`, `loop` and `?` in value
+  position write into a destination (a variable, a return, or nothing), loops and
+  labeled blocks carry Rust's labels, and `match` becomes a chain of pattern tests.
+  No immediately invoked function expressions are emitted.
+- **Trait calls** are resolved with rustc's own trait selection. A call with a
+  concrete receiver calls the impl directly; a call on a type parameter goes
+  through a dictionary (an implementation record) that callers pass for each bound.
+- **Std items** are recognized by definition path during resolution and named as
+  enum variants in the IR. The back end generates each as a call onto
+  `@rydshift/mirror`, or inline where JavaScript has an exact equivalent. Anything
+  not recognized is an error at the call's span.
+- **Code generation** builds an oxc AST and prints it with `oxc_codegen`. Output
+  type-checks under TypeScript 7 with `strict`, `noUncheckedIndexedAccess` and
+  `exactOptionalPropertyTypes`.
 
 ## 4. Translation decisions
 
@@ -140,8 +154,7 @@ decision is a configuration error.
 
 ## 5. Decision catalog
 
-"Current" describes what the compiler does today. Where current behavior is a
-defect rather than a strategy, the tracking issue is linked.
+"Current" describes the strategy the compiler implements today.
 
 ### 5.1 Integers and floats
 
@@ -157,8 +170,18 @@ defect rather than a strategy, the tracking issue is linked.
     shifts; for code known not to rely on them.
 - **Related:** 64 and 128 bit integers default to `bigint` under every strategy
   except `number-unchecked`. `f32` is `fround` (exact) or `f64` (divergent).
-- **Current:** all widths up to 32 bits and floats are `number` with no masking,
-  `/` is floating point, and casts are no-ops. See #7.
+- **Current:** `checked` or `wrapping` according to the crate's `overflow-checks`
+  setting, so debug builds panic and release builds wrap exactly as rustc's
+  output does. Widths up to 32 bits, `isize` and `usize` are `number`; 64 and 128
+  bit integers are `bigint`; `f32` rounds through `Math.fround`. An `isize` or
+  `usize` value beyond 2^53 other than `MIN` and `MAX` cannot be held exactly by a
+  `number` and panics when it arises.
+- **Float functions:** `sin`, `exp`, `ln`, `powf`, `hypot`, `mul_add` and the
+  rest are a TypeScript port of Rust's own `libm`, for `f64` and `f32`. Native Rust
+  calls the host's math library, so its last digit varies by platform; the
+  reference here is Rust on `wasm32`, where the math is Rust's own, and the port
+  matches it bit for bit. The engine's `Math` functions are not used: they differ
+  from Rust in the last digit on some inputs.
 
 ### 5.2 Option
 
@@ -168,8 +191,9 @@ defect rather than a strategy, the tracking issue is linked.
   - `tagged`: `{ tag: "Some", value: T } | { tag: "None" }`. Exact for every `T`.
   - `class`: the `Some` and `None` classes from `@rydshift/mirror`, with Rust's
     combinator methods.
-- **Current:** `nullable`, without the rejection rule, and combinators are not
-  lowered. See #9.
+- **Current:** an exact variant of `nullable`: `T | null`, where a payload that
+  may itself be `null` (`Option<Option<T>>`, `Option<()>`, a type parameter) is
+  boxed in a runtime `Some`. Every combinator is lowered.
 
 ### 5.3 Result
 
@@ -179,8 +203,8 @@ defect rather than a strategy, the tracking issue is linked.
   - `throw`: functions return `T` and `Err(e)` becomes a thrown error carrying
     `e`; `?` becomes ordinary propagation. Idiomatic, and only valid where every
     caller handles the error by propagating or matching.
-- **Current:** `tagged` for construction and for `let x = expr?;`; other uses of
-  `?` are incorrect. See #3 and #9.
+- **Current:** `tagged`, with `?` lowered as an early return in every position,
+  applying the `From` conversion of the error type.
 
 ### 5.4 Value semantics
 
@@ -193,15 +217,31 @@ defect rather than a strategy, the tracking issue is linked.
     at compile time. Exact where accepted.
   - For `&mut` scalars: `ref-box` (a `{ value }` cell) or `return-values` (the
     function returns the updated values and the caller reassigns).
-- **Current:** no value semantics; structs alias and `&mut` scalars do not work.
-  See #8.
+- **Current:** `copy-on-move` for `Copy` values, and `ref-box` for `&mut` to
+  numbers, strings, enums and options; `&mut` to an object is the object, and
+  assignment through it replaces its contents in place. A copy reaches as deep as
+  Rust's: through tuples, arrays, structs, enum variants and the payloads of
+  `Option` and `Result`, and through the `Clone` dictionary for a `Copy` type
+  parameter. `mem::swap`, `mem::replace` and `mem::take` are exact.
+- **Constants:** every use of a `const` is a value of its own, as in Rust, so
+  changing one use never changes another. A constant nothing can change in place
+  (a number, a string, a fieldless enum) is one shared value; a `Copy` object is
+  copied at each use; an owned value such as a `Vec` is lowered to a function and
+  evaluated at each use, including each element of `[CONSTANT; n]`. A `static` is
+  one place. An associated constant whose type would need evaluating again is
+  rejected, since a trait record holds values.
+- **Drops:** values are dropped where Rust drops them. A temporary lives until
+  the end of the scope rustc assigns it (the enclosing statement, a condition, a
+  match arm), so a `RefCell` borrow taken in an `if` condition is released before
+  the body runs; a value nobody takes is dropped where it was produced.
 
 ### 5.5 Equality and ordering
 
 - **Strategies:** `structural` (a generated or runtime equality for types that
   derive `PartialEq`, and comparison for `PartialOrd`) or `reference` (`===`,
   divergent for structs, tuples and collections).
-- **Current:** `===` everywhere. See #8.
+- **Current:** `structural`, through the `PartialEq`, `PartialOrd` and `Ord`
+  records of each type.
 
 ### 5.6 Strings
 
@@ -210,14 +250,19 @@ defect rather than a strategy, the tracking issue is linked.
   - `utf8`: lengths and indices in UTF-8 bytes, `chars` by code point. Exact.
   - `utf16`: native JavaScript string semantics. Fast, and divergent for any
     non-ASCII text.
-- **Current:** `utf16`, with `chars` splitting surrogate pairs. See #14.
+- **Current:** `utf8`. Strings are JavaScript strings; lengths, indices and
+  slicing are measured in UTF-8 bytes, slicing inside a character panics like
+  Rust, and `chars` iterates code points.
 
 ### 5.7 Panics and bounds
 
 - **Strategies:** panics throw a `RustPanic` error (`throw`), or terminate the
   process or worker (`abort`). Indexing, `unwrap` and `expect` are `checked`
   (bounds and presence checked, as in Rust) or `unchecked`.
-- **Current:** partial; out-of-bounds indexing yields `undefined`.
+- **Current:** `throw` and `checked`, with Rust's panic messages. A binary's
+  entry module catches a panic that reaches `main`, prints it to standard error
+  and exits with status 101; an `Err` returned from `main` prints as
+  `Error: {err:?}` and exits with status 1.
 
 ### 5.8 Structs, impls and enums
 
@@ -227,7 +272,8 @@ defect rather than a strategy, the tracking issue is linked.
   configurable, or a class hierarchy.
 - **Fieldless enums:** string literal unions, TypeScript `enum`, or a frozen
   constant object.
-- **Current:** `interface-namespace` and a union tagged by `tag`.
+- **Current:** a data type plus an object of functions taking `self`; fieldless
+  enums are string literal unions, others a union tagged by `tag`.
 
 ### 5.9 Traits and generics
 
@@ -237,16 +283,26 @@ defect rather than a strategy, the tracking issue is linked.
     each bound.
   - `prototype`: with `class` structs, trait methods become class methods.
 - `dyn Trait` and `impl Trait` resolve to the trait's interface type under both.
-- **Current:** generic bounds introduce a hidden implementation parameter that
-  callers never pass, and impls of different traits collide. See #21.
+- **Current:** `namespaced`. A generic impl's record is a factory taking the
+  impl's own dictionaries and const parameters. `impl Trait` is its hidden type.
+  A pointer to a trait object is a fat pointer, `{ data, vtable }`, as in Rust:
+  for `&dyn Trait` and `Box<dyn Trait>` the data is the concrete value, and for a
+  trait object behind `Rc`, `RefCell` or a guard it is those wrappers, so
+  `Rc<RefCell<T>>` coerces to `Rc<RefCell<dyn Trait>>` and keeps sharing its
+  allocation. The vtable holds the trait's methods, each supertrait's record by
+  name (which makes upcasting a spread), and the concrete type's drop glue.
 
 ### 5.10 Naming
 
 - **Strategies:** `camel` (Rust names converted to JavaScript conventions) or
   `preserve`. Under both, a name that collides after conversion, or with a
   reserved word, is a compile error rather than a silent rename.
-- **Current:** `camel`, applied inconsistently between declarations and uses. See
-  #5 and #12.
+- **Current:** `camel`. Every binding is handed out from the names already in
+  scope: a taken name gets a number (`value2`) and a reserved word an underscore
+  (`try_`). The runtime's names are taken in every module, so a local called
+  `ok` becomes `ok2`, and a runtime export is imported under a `Mirror` alias
+  only when an item of the module has its name. Names the compiler makes up by
+  position (`dictionary0`, `argument1`) have a shape nothing else is given.
 
 ### 5.11 Collections and iterators
 
@@ -255,15 +311,18 @@ defect rather than a strategy, the tracking issue is linked.
 - **Iterators:** `lazy` (generator based, matching Rust's evaluation order) or
   `eager` (array methods, faster, divergent when adapters have side effects or the
   source is infinite).
-- **Current:** a mix, chosen per method name without the receiver type. See #14.
+- **Current:** `Vec`, arrays and slices are JavaScript arrays operated on by the
+  runtime; maps and sets are runtime classes; iterators are `lazy`.
 
 ### 5.12 Modules and output layout
 
 - **Strategies:** one ES module per Rust module with relative imports, or a single
   output file with namespaces. The import extension style (`.ts`, `.js` or none)
   and the runtime library specifier are configurable.
-- **Current:** single file per input; `--project` mode writes one file per module
-  but does not resolve cross-module references. See #15.
+- **Current:** one ES module per Rust module, with `.ts` relative imports and
+  the runtime imported from `@rydshift/mirror`. A library crate's root is
+  `index.ts`; a binary crate's is `bin/<name>.ts`, an entry module that runs
+  `main`.
 
 ### 5.13 Formatting
 
@@ -271,27 +330,94 @@ defect rather than a strategy, the tracking issue is linked.
 - **Strategies:** `exact` (the runtime implements Rust's format specification,
   including width, precision, alignment, `{:?}` and `{:#?}`) or `template`
   (template literals for plain `{}`, rejecting format specs).
-- **Current:** template literals, with format specs ignored. See #13.
+- **Current:** `exact`.
 
 ### 5.14 Async and concurrency
 
-- `async fn` and `.await` translate to `Promise` and `await`.
+- `async fn` and async blocks translate to lazy futures that make progress only
+  when polled, as in Rust. Bridging them to `Promise` is a strategy for code that
+  awaits JavaScript APIs.
 - Threads and data parallelism translate to a worker pool; the design for Rayon
   is in [multithreading.md](multithreading.md).
-- **Current:** `async` is honored for free functions only. Concurrency is not
-  implemented.
+- **Current:** futures are generator-backed and polled by the program, so
+  executors written in Rust work unchanged. `Mutex` and `RwLock` work with
+  single-threaded semantics. Threads are not implemented.
 
 ### 5.15 Dependencies
 
-- Each dependency crate is `transpile` (translated like the user's crate), `wasm`
-  (compiled to WebAssembly with generated bindings), or `stub` (type declarations
-  only, the implementation supplied in JavaScript).
+- Every dependency is translated, by the same compiler and to the same standard
+  as the user's crate. There is no second mode with different rules for
+  third-party code.
+- Widely used crates are translated ahead of time and published as packages on
+  JSR. A registry records which crate versions and feature sets have a published
+  translation; a dependency found there is imported from its package, and one
+  that is not is translated as part of the build.
+- Generic code takes dictionaries instead of being monomorphized, so one
+  published translation serves every instantiation. A translation is specific to
+  a crate version, a feature set and the compiler's naming and calling
+  conventions, so the registry is keyed by all three.
+- Procedural macros and build scripts run natively during analysis and are never
+  translated.
+- **Current:** not implemented. The compiler translates the selected package
+  only.
+
+### 5.16 WebAssembly
+
+- **Scope:** Rust that JavaScript cannot express exactly: `unsafe` memory, raw
+  pointers, unions, layout queries, SIMD. WebAssembly is not a way to consume a
+  dependency; dependencies are translated (5.15).
+- **Opt-in:** `wasm = true` in `rydshift.toml`. Without it, code that needs
+  WebAssembly is rejected at its span: the Rust is too complex to compile without
+  WebAssembly, and the fix is to opt in or to simplify the code or its
+  dependencies.
+- **Ports first:** whatever TypeScript can compute exactly is ported, even where
+  WebAssembly would be faster, so that it never depends on the opt-in. Float math
+  is the first case (5.1).
+- **Runtime kernels:** the same parts of `@rydshift/mirror` compiled from Rust to
+  WebAssembly. A build without WebAssembly uses the port; a build with it uses
+  the kernel, with identical results and, for the functions where the port is
+  slow, less time per call. On a build without it, the compiler notes that
+  enabling WebAssembly would make the code faster. The kernel exists
+  (`mirror/kernel`) and is what the port is verified against; generated code does
+  not use it yet.
+- **Islands:** a function or module the compiler cannot translate, whose
+  signature can cross the boundary (numbers, strings, byte buffers, plain data,
+  opaque handles), is compiled by rustc for `wasm32` and called through generated
+  TypeScript bindings. The rest of the crate is translated as usual.
+- **Rejection rule:** code that needs WebAssembly and whose signature cannot
+  cross the boundary (it takes a closure, a trait object or a translated
+  collection by reference) is rejected with or without the opt-in. This is the
+  only Rust the compiler refuses outright.
 - **Current:** not implemented.
+
+### 5.17 Callers outside the translated code
+
+- **Scope:** values that reach generated code from hand-written JavaScript or
+  TypeScript. Rust checks argument types at compile time; TypeScript's `number`,
+  `string` and `boolean` are wider than `i32`, `u8`, `f32` or `char`, so a caller
+  can pass a value no Rust program could.
+- **Rule:** a value is checked once, where it enters. A function reachable from
+  outside the crate checks each scalar argument (integers, floats, `bool`,
+  `char`, strings) on entry and throws a `TypeError` naming the type and the
+  value. Past the entry nothing re-checks, so translated code calling translated
+  code pays nothing more than the entry check itself.
+- **Current:** scalar parameters are checked, directly or behind a shared
+  reference. Aggregates built by the caller (an object passed where a struct is
+  expected, an array for a `Vec`) are not, and neither is a field the caller
+  assigns to an object the translated code owns.
+- **Known gap:** the check follows Rust's visibility, but the generated modules
+  export more than that. Every function is exported so that other generated
+  modules can import it, and the methods of trait impls sit in exported records.
+  A caller that imports a crate-private function or calls a record method
+  directly reaches code that checks nothing. Closing it means exporting only what
+  Rust exposes plus what another module actually imports, and checking exactly
+  the first set.
 
 ## 6. Non-goals
 
-- `unsafe` code, raw pointers and FFI. These are candidates for the `wasm`
-  dependency mode, not for translation.
+- Translating `unsafe` code, raw pointers and FFI to JavaScript. They have no
+  exact JavaScript form; they are candidates for WebAssembly modules called from
+  the generated code.
 - Lifetimes in the output. They are checked by `rustc` and erased.
 - Complete coverage of `std`. Coverage grows from what real code uses, and
   anything uncovered is rejected.
@@ -300,27 +426,33 @@ defect rather than a strategy, the tracking issue is linked.
 
 Implemented:
 
-- Parsing with `syn` and optional macro expansion through `cargo expand`.
-- Semantic analysis: scopes, name resolution, type inference, prelude variants
-  (`Some`, `None`, `Ok`, `Err`), pattern analysis for `match`, `if let` and `for`.
-- The standard library registry built from the pinned toolchain's rustdoc JSON
-  (format v61) and cached in SurrealKV.
-- TypeScript and JavaScript code generation through oxc: functions, structs,
-  impls, enums, traits, closures, `match`, `if let`, string templates.
-- `rydshift.toml` for reports, macro expansion and diagnostics.
+- The rustc driver: `rydshift build` for library and binary crates through
+  cargo, `rydshift compile` for single files, and errors reported at their spans.
+- Lowering of the whole expression language: control flow with labels and
+  values, `?`, patterns including slices, bindings by reference and nested
+  options, closures with Rust's capture semantics, const generics, async blocks
+  and functions, hand-written `Future` impls and executors, drop glue for `Drop`,
+  `Rc`, `Arc`, guards and trait objects, and temporaries with Rust's lifetimes.
+- Traits and generics through dictionaries, associated types and constants,
+  default methods, operator traits and generic impls; trait objects with
+  supertrait dispatch, upcasting and shared pointers.
+- The strategies under "Current" in section 5, one per decision.
+- `@rydshift/mirror`: integers and floats, strings, `Option` and `Result`,
+  formatting, `Vec` and slices, `VecDeque`, `HashMap`, `HashSet`, `BTreeMap`,
+  `BTreeSet`, `BinaryHeap`, iterators, `Cell`, `RefCell`, `Rc`, `Weak`, `Mutex`,
+  `RwLock`, futures, `Duration`, `Instant` and `SystemTime`.
 
-Not yet implemented: the lowering stage, the `[translation]` configuration and
-every decision in section 5 beyond its current behavior, attributes and dependency
-modes. Defects are tracked in the issue tracker.
+Not yet implemented: the `[translation]` configuration and every strategy in
+section 5 other than the current one, attributes, dependencies, WebAssembly,
+threads, and
+the parts of `std` that real code has not needed yet.
 
 Roadmap, in order:
 
-1. **Correctness foundation.** The lowering stage for control flow and `?`
-   (#2, #3); reject instead of emitting `undefined` (#10); fail the build on
-   errors (#11).
+1. **Breadth.** Grow `std` coverage from real crates.
 2. **The decision framework.** `[translation]` configuration, module and item
-   overrides, and the audit report; then the first decisions: integers (5.1),
-   Option and Result (5.2, 5.3) and naming (5.10).
-3. **Breadth.** Value semantics, traits and generics, modules, collections,
-   strings and formatting.
-4. **Tooling.** A `cargo rydshift` subcommand, dependency modes and attributes.
+   overrides, and the audit report; then alternative strategies for integers,
+   Option and Result, and naming.
+3. **Performance.** Inline JavaScript arithmetic where the types prove it exact.
+4. **Tooling.** A `cargo rydshift` subcommand, translated dependencies with the
+   package registry, and attributes.
