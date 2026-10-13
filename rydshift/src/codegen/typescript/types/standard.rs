@@ -1,0 +1,365 @@
+//! Standard-library IR types as TypeScript types.
+
+use oxc_ast::ast::TSType;
+
+use super::super::TsCodegen;
+use super::super::runtime::RuntimeType;
+use super::super::runtime::records::AssertKind;
+use crate::codegen::traits::Codegen;
+use crate::ir::std_item::StdType;
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// A runtime type that wraps one value, such as a cell or a borrow guard.
+    fn wrapper_type(&self, runtime: RuntimeType, arguments: &[Type]) -> TSType<'a> {
+        let inner = arguments
+            .first()
+            .map_or_else(|| self.js.ty_never(), |ty| self.compile_type(ty));
+        self.runtime_type_with_arguments(runtime, vec![inner])
+    }
+
+    pub(super) fn ts_std_type(&self, ty: &Type) -> TSType<'a> {
+        let js = &self.js;
+        match ty {
+            Type::Std(StdType::String, _) => js.ty_string(),
+            Type::Std(StdType::PhantomData, _) => js.ty_undefined(),
+            Type::Std(StdType::Future | StdType::Poll, arguments) => {
+                let output = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner));
+                let runtime = if matches!(ty, Type::Std(StdType::Future, _)) {
+                    RuntimeType::Future
+                } else {
+                    RuntimeType::Poll
+                };
+                self.runtime_type_with_arguments(runtime, vec![output])
+            }
+            Type::Std(StdType::Context, _) => self.runtime_type(RuntimeType::Context),
+            Type::Std(StdType::Waker, _) => self.runtime_type(RuntimeType::Waker),
+            Type::Std(StdType::Pin, arguments) => arguments
+                .first()
+                .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner)),
+            Type::Std(StdType::Option, arguments) => {
+                let payload = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner));
+                self.runtime_type_with_arguments(RuntimeType::Option, vec![payload])
+            }
+            Type::Std(StdType::Result, arguments) => {
+                let ok = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner));
+                let error = arguments
+                    .get(1)
+                    .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner));
+                self.runtime_type_with_arguments(RuntimeType::Result, vec![ok, error])
+            }
+            Type::Std(StdType::Vec, arguments) => match arguments.first() {
+                Some(element) => js.ty_array(self.compile_type(element)),
+                None => js.ty_array(js.ty_never()),
+            },
+            Type::Std(StdType::SliceIter | StdType::OptionIter | StdType::Iterator, arguments) => {
+                let argument = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![argument])
+            }
+            Type::Std(StdType::VecSplice | StdType::Windows | StdType::Chunks, arguments) => {
+                let argument = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![argument])
+            }
+            Type::Std(StdType::CharIndices, _) => self.runtime_type_with_arguments(
+                RuntimeType::Iter,
+                vec![js.ty_tuple(vec![js.ty_number(), js.ty_string()])],
+            ),
+            Type::Std(StdType::Bytes, _) => {
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![js.ty_number()])
+            }
+            Type::Std(StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines, _) => {
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![js.ty_string()])
+            }
+            Type::Std(StdType::SliceIterMut, arguments) => {
+                let argument = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
+                let reference = self.runtime_type_with_arguments(RuntimeType::Ref, vec![argument]);
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![reference])
+            }
+            Type::Std(StdType::RangeInclusive, arguments) => {
+                let argument = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
+                self.runtime_type_with_arguments(RuntimeType::RangeInclusive, vec![argument])
+            }
+            Type::Std(StdType::Range, arguments) => {
+                let argument = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
+                self.runtime_type_with_arguments(RuntimeType::Range, vec![argument])
+            }
+            Type::Std(StdType::Box | StdType::MaybeUninit, arguments) => arguments
+                .first()
+                .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner)),
+            Type::Std(StdType::Cell, arguments) => self.wrapper_type(RuntimeType::Cell, arguments),
+            Type::Std(StdType::Weak, arguments) => self.wrapper_type(RuntimeType::Weak, arguments),
+            Type::Std(StdType::Mutex, arguments) => {
+                self.wrapper_type(RuntimeType::Mutex, arguments)
+            }
+            Type::Std(StdType::MutexGuard, arguments) => {
+                self.wrapper_type(RuntimeType::MutexGuard, arguments)
+            }
+            Type::Std(StdType::RwLock, arguments) => {
+                self.wrapper_type(RuntimeType::RwLock, arguments)
+            }
+            Type::Std(StdType::RwLockReadGuard, arguments) => {
+                self.wrapper_type(RuntimeType::RwLockReadGuard, arguments)
+            }
+            Type::Std(StdType::RwLockWriteGuard, arguments) => {
+                self.wrapper_type(RuntimeType::RwLockWriteGuard, arguments)
+            }
+            Type::Std(StdType::PoisonError, arguments) => {
+                self.wrapper_type(RuntimeType::PoisonError, arguments)
+            }
+            Type::Std(StdType::TryLockError, arguments) => {
+                self.wrapper_type(RuntimeType::TryLockError, arguments)
+            }
+            Type::Std(StdType::Instant, _) => self.runtime_type(RuntimeType::Instant),
+            Type::Std(StdType::SystemTime, _) => self.runtime_type(RuntimeType::SystemTime),
+            Type::Std(StdType::SystemTimeError, _) => {
+                self.runtime_type(RuntimeType::SystemTimeError)
+            }
+            Type::Std(StdType::RefCell, arguments) => {
+                self.wrapper_type(RuntimeType::RefCell, arguments)
+            }
+            Type::Std(StdType::Ref, arguments) => {
+                self.wrapper_type(RuntimeType::BorrowRef, arguments)
+            }
+            Type::Std(StdType::RefMut, arguments) => {
+                self.wrapper_type(RuntimeType::BorrowRefMut, arguments)
+            }
+            Type::Std(StdType::FmtArguments, _) => self.runtime_type(RuntimeType::Arguments),
+            Type::Std(StdType::FmtArgument, _) => self.runtime_type(RuntimeType::Argument),
+            Type::Std(StdType::ParseIntError, _) => self.runtime_type(RuntimeType::ParseIntError),
+            Type::Std(StdType::TryFromIntError, _) => {
+                self.runtime_type(RuntimeType::TryFromIntError)
+            }
+            Type::Std(StdType::Duration, _) => self.runtime_type(RuntimeType::Duration),
+            Type::Std(StdType::ParseFloatError, _) => {
+                self.runtime_type(RuntimeType::ParseFloatError)
+            }
+            Type::Std(StdType::Ordering, _) => self.runtime_type(RuntimeType::Ordering),
+            Type::Std(StdType::Alignment, _) => self.runtime_type(RuntimeType::Alignment),
+            Type::Std(StdType::AssertKind, _) => js.ty_union(vec![
+                js.ty_string_literal(AssertKind::Eq.as_str()),
+                js.ty_string_literal(AssertKind::Ne.as_str()),
+                js.ty_string_literal(AssertKind::Match.as_str()),
+            ]),
+            Type::Std(StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase, _) => {
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![js.ty_string()])
+            }
+            Type::Std(StdType::RangeFull, _) => self.runtime_type(RuntimeType::RangeFull),
+            Type::Std(StdType::FmtError, _) => self.runtime_type(RuntimeType::FmtError),
+            Type::Std(StdType::Formatter, _) => self.runtime_type(RuntimeType::Formatter),
+            Type::Std(StdType::HashMap | StdType::BTreeMap, arguments) => {
+                let runtime = if matches!(ty, Type::Std(StdType::HashMap, _)) {
+                    RuntimeType::HashMap
+                } else {
+                    RuntimeType::BTreeMap
+                };
+                let key = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                let value = arguments
+                    .get(1)
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(runtime, vec![key, value])
+            }
+            Type::Std(
+                kind @ (StdType::HashSet
+                | StdType::BTreeSet
+                | StdType::VecDeque
+                | StdType::BinaryHeap
+                | StdType::Reverse
+                | StdType::Rc),
+                arguments,
+            ) => {
+                let runtime = match kind {
+                    StdType::HashSet => RuntimeType::HashSet,
+                    StdType::BTreeSet => RuntimeType::BTreeSet,
+                    StdType::VecDeque => RuntimeType::VecDeque,
+                    StdType::BinaryHeap => RuntimeType::BinaryHeap,
+                    StdType::Reverse => RuntimeType::Reverse,
+                    StdType::Rc => RuntimeType::Rc,
+                    StdType::Option
+                    | StdType::Result
+                    | StdType::String
+                    | StdType::Vec
+                    | StdType::SliceIter
+                    | StdType::SliceIterMut
+                    | StdType::OptionIter
+                    | StdType::RangeInclusive
+                    | StdType::Range
+                    | StdType::Box
+                    | StdType::Weak
+                    | StdType::Mutex
+                    | StdType::MutexGuard
+                    | StdType::RwLock
+                    | StdType::RwLockReadGuard
+                    | StdType::RwLockWriteGuard
+                    | StdType::PoisonError
+                    | StdType::TryLockError
+                    | StdType::Instant
+                    | StdType::SystemTime
+                    | StdType::SystemTimeError
+                    | StdType::Cell
+                    | StdType::RefCell
+                    | StdType::Ref
+                    | StdType::RefMut
+                    | StdType::MaybeUninit
+                    | StdType::FmtArguments
+                    | StdType::FmtArgument
+                    | StdType::ParseIntError
+                    | StdType::TryFromIntError
+                    | StdType::Duration
+                    | StdType::ParseFloatError
+                    | StdType::Ordering
+                    | StdType::Alignment
+                    | StdType::AssertKind
+                    | StdType::Chars
+                    | StdType::CharToLowercase
+                    | StdType::CharToUppercase
+                    | StdType::RangeFull
+                    | StdType::PhantomData
+                    | StdType::Future
+                    | StdType::Context
+                    | StdType::Waker
+                    | StdType::Poll
+                    | StdType::Pin
+                    | StdType::VecSplice
+                    | StdType::Windows
+                    | StdType::Chunks
+                    | StdType::CharIndices
+                    | StdType::Bytes
+                    | StdType::StrSplit
+                    | StdType::SplitWhitespace
+                    | StdType::Lines
+                    | StdType::FmtError
+                    | StdType::Formatter
+                    | StdType::HashMap
+                    | StdType::BTreeMap
+                    | StdType::HashMapIntoIter
+                    | StdType::HashMapIter
+                    | StdType::MapValues
+                    | StdType::MapKeys
+                    | StdType::HashSetIter
+                    | StdType::BTreeMapRange
+                    | StdType::HashEntry
+                    | StdType::BTreeEntry
+                    | StdType::RangeTo
+                    | StdType::RangeToInclusive
+                    | StdType::RangeFrom
+                    | StdType::Peekable
+                    | StdType::Iterator => return js.ty_never(),
+                };
+                let element = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(runtime, vec![element])
+            }
+            Type::Std(
+                StdType::HashMapIntoIter | StdType::HashMapIter | StdType::BTreeMapRange,
+                arguments,
+            ) => {
+                let key = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                let value = arguments
+                    .get(1)
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(
+                    RuntimeType::Iter,
+                    vec![js.ty_tuple(vec![key, value])],
+                )
+            }
+            Type::Std(StdType::HashSetIter, arguments) => {
+                let element = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![element])
+            }
+            Type::Std(StdType::MapValues, arguments) => {
+                let value = arguments
+                    .get(1)
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![value])
+            }
+            Type::Std(StdType::MapKeys, arguments) => {
+                let key = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![key])
+            }
+            Type::Std(StdType::HashEntry, arguments) => {
+                let key = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                let value = arguments
+                    .get(1)
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::Entry, vec![key, value])
+            }
+            Type::Std(StdType::BTreeEntry, arguments) => {
+                let key = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                let value = arguments
+                    .get(1)
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::BTreeEntry, vec![key, value])
+            }
+            Type::Std(StdType::RangeTo, arguments) => {
+                let element = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::RangeTo, vec![element])
+            }
+            Type::Std(StdType::RangeToInclusive, arguments) => {
+                let element = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::RangeToInclusive, vec![element])
+            }
+            Type::Std(StdType::RangeFrom, arguments) => {
+                let element = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::RangeFrom, vec![element])
+            }
+            Type::Std(StdType::Peekable, arguments) => {
+                let element = arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
+                self.runtime_type_with_arguments(RuntimeType::Peekable, vec![element])
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => js.ty_never(),
+        }
+    }
+}
