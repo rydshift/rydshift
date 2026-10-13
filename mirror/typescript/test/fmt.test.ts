@@ -1,0 +1,167 @@
+import { describe, expect, it } from "vitest";
+import { RustPanic } from "../src/lang/panic.ts";
+import type { Dyn as DynValue } from "../src/lang/index.ts";
+import type { Debug } from "../src/lang/traits.ts";
+import {
+	arg,
+	assertFailed,
+	compose,
+	count,
+	format,
+	Formatter,
+	type FormatSpec,
+	type PlaceholderSpec,
+	debugHex as debugHexFormatter,
+	debugList as debugListFormatter,
+	debugStruct as debugStructFormatter,
+	debugStructField1Finish as debugStructField1FinishFormatter,
+	entriesDebugList,
+	fieldDebugStruct,
+	finishDebugList,
+	finishDebugStruct,
+	pad as padFormatter,
+	toString as toStringFormatter,
+	writeStrFormatter,
+} from "../src/fmt/fmt.ts";
+import { Dyn, Str, I32 } from "../src/index.ts";
+
+const baseSpec: FormatSpec = {
+	fill: " ", align: null, sign: null, alternate: false, zeroPad: false,
+	width: null, precision: null, debugHex: null,
+};
+
+function placeholder(overrides: Partial<PlaceholderSpec> = {}): PlaceholderSpec {
+	return {
+		arg: 0, fill: " ", align: null, sign: null, alternate: false, zeroPad: false,
+		width: null, precision: null, debugHex: null, ...overrides,
+	};
+}
+
+describe("trait objects", () => {
+	it("drops the value a trait object owns through its vtable, once per call", () => {
+		const dropped: unknown[] = [];
+		const owning = { data: "owned", vtable: { drop_glue: (data: unknown) => dropped.push(data) } };
+		Dyn.drop(owning);
+		expect(dropped).toEqual(["owned"]);
+	});
+
+	it("drops nothing for a trait object made from a reference, or for another value", () => {
+		expect(Dyn.drop({ data: 1, vtable: {} })).toBeUndefined();
+		expect(Dyn.drop({ data: 1, vtable: { drop_glue: 3 } })).toBeUndefined();
+		expect(Dyn.drop(null)).toBeUndefined();
+		expect(Dyn.drop("text")).toBeUndefined();
+	});
+});
+
+describe("formatting", () => {
+	it("stores renderers and counts directly and reuses default arguments", () => {
+		const rendered = arg("text", (value, formatter) => writeStrFormatter(formatter, value));
+		const counted = count(4);
+		expect(rendered.kind).toBe("render");
+		if (rendered.kind === "render") expect(typeof rendered.render).toBe("function");
+		expect(counted).toEqual({ kind: "count", count: 4 });
+
+		const args = [rendered];
+		const composed = compose(["", ""], args, [placeholder()]);
+		expect(composed.args).toBe(args);
+		expect(format(composed)).toBe("text");
+	});
+
+	it("pads strings and sign-aware integral parts", () => {
+		const text = new Formatter({ ...baseSpec, fill: ".", align: "center", width: 6, precision: 3 });
+		padFormatter(text, "hello");
+		expect(toStringFormatter(text)).toBe(".hel..");
+
+		const integer = new Formatter({ ...baseSpec, sign: "+", alternate: true, zeroPad: true, width: 8 });
+		I32.LowerHex.fmt(42, integer);
+		expect(toStringFormatter(integer)).toBe("+0x0002a");
+	});
+
+	it("composes repeated, reordered, and dynamically-sized arguments", () => {
+		const source = [arg("hello", (value, formatter) => padFormatter(formatter, value)), count(7), count(3)];
+		const argumentsValue = compose(
+			["<", "> <", "> <", ">"],
+			source,
+			[
+				placeholder({ fill: ".", align: "center", width: { arg: 1 }, precision: { arg: 2 } }),
+				placeholder({ align: "right", width: 7 }),
+				placeholder({ align: "left", width: 7 }),
+			],
+		);
+		expect(format(argumentsValue)).toBe("<..hel..> <  hello> <hello  >");
+	});
+
+	it("passes sign, alternate, zero-pad, and debug-hex specs to records", () => {
+		const integerArguments = compose(
+			["", " ", ""],
+			[arg(42, I32.LowerHex.fmt), arg(-7, I32.Display.fmt)],
+			[
+				placeholder({ arg: 0, sign: "+", alternate: true, zeroPad: true, width: 8 }),
+				placeholder({ arg: 1, zeroPad: true, width: 4 }),
+			],
+		);
+		expect(format(integerArguments)).toBe("+0x0002a -007");
+
+		const debugHex = compose(
+			["", ""],
+			[arg("ignored", (_value, formatter) => writeStrFormatter(formatter, debugHexFormatter(formatter) ?? "none"))],
+			[placeholder({ debugHex: "upper" })],
+		);
+		expect(format(debugHex)).toBe("upper");
+	});
+
+	it("builds compact and PadAdapter-style pretty Debug output", () => {
+		const compact = new Formatter();
+		finishDebugStruct(fieldDebugStruct(fieldDebugStruct(debugStructFormatter(compact, "Point"), "x", 1, I32.Debug), "name", "a", Str.Debug));
+		expect(toStringFormatter(compact)).toBe('Point { x: 1, name: "a" }');
+
+		const pretty = new Formatter({ ...baseSpec, alternate: true });
+		const innerDebug = {
+			fmt: (values: readonly number[], formatter: Formatter) => finishDebugList(entriesDebugList(debugListFormatter(formatter), values, I32.Debug)),
+		};
+		finishDebugStruct(fieldDebugStruct(debugStructFormatter(pretty, "Outer"), "values", [1, 2], innerDebug));
+		expect(toStringFormatter(pretty)).toBe("Outer {\n    values: [\n        1,\n        2,\n    ],\n}");
+	});
+
+	it("formats dynamic Debug values used by derived helpers", () => {
+		const dynamic: DynValue<{ readonly Debug: Debug<number> }> = { data: 9, vtable: { Debug: I32.Debug } };
+		const formatter = new Formatter();
+		debugStructField1FinishFormatter(formatter, "Nine", "value", dynamic);
+		expect(toStringFormatter(formatter)).toBe("Nine { value: 9 }");
+		const forwarded = new Formatter();
+		Dyn.Debug.fmt(dynamic, forwarded);
+		expect(toStringFormatter(forwarded)).toBe("9");
+	});
+
+	it("formats a trait object behind a wrapper through its own vtable", () => {
+		const held: DynValue<{ readonly Debug: Debug<number> }, { readonly held: unknown }> = {
+			data: { held: 9 },
+			vtable: { Debug: I32.Debug },
+		};
+		const record = Dyn.wrapped("Debug", (inner) => ({
+			fmt: (wrapper: { readonly held: unknown }, formatter: Formatter) => inner.fmt(wrapper.held, formatter),
+		}));
+		const formatter = new Formatter();
+		record.fmt(held, formatter);
+		expect(toStringFormatter(formatter)).toBe("9");
+	});
+
+	it("matches assert_failed_inner panic messages", () => {
+		const message = compose(["numbers differ: ", ""], [arg(3, I32.Display.fmt)], [placeholder()]);
+		let actual = "";
+		try {
+			assertFailed("Eq", 1, 2, message, I32.Debug, I32.Debug);
+		} catch (error: unknown) {
+			if (error instanceof RustPanic) actual = error.message;
+		}
+		expect(actual).toBe("assertion `left == right` failed: numbers differ: 3\n  left: 1\n right: 2");
+
+		let matchMessage = "";
+		try {
+			assertFailed("Match", "value", "Some(_)", null, Str.Debug, Str.Display);
+		} catch (error: unknown) {
+			if (error instanceof RustPanic) matchMessage = error.message;
+		}
+		expect(matchMessage).toBe('assertion `left matches right` failed\n  left: "value"\n right: Some(_)');
+	});
+});
