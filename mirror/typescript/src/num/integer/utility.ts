@@ -1,0 +1,241 @@
+import { panic } from "../../lang/panic.ts";
+import { TryFromIntError } from "./errors.ts";
+import type { Integer } from "./spec.ts";
+import { bigintValue, bounded, bytesOf, checked, exponential, fromBytes, inRange, ord, panicking, parse, represented, unsignedRepresented, wrapped } from "./representation.ts";
+import type { IntegerState } from "./state.ts";
+import type { Result } from "../../result/index.ts";
+import type { ParseIntError } from "./errors.ts";
+import type { CastSourceKind } from "./types.ts";
+import type { Clone, Default, LowerExp, PartialOrd, UpperExp } from "../../lang/traits.ts";
+import { padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
+
+export function min<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
+  return bigintValue(spec, left) <= bigintValue(spec, right) ? left : right;
+}
+
+export function max<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
+  return bigintValue(spec, left) >= bigintValue(spec, right) ? left : right;
+}
+
+export function clamp<T extends Integer>(spec: IntegerState<T>, value: T, minimum: T, maximum: T): T {
+  if (bigintValue(spec, minimum) > bigintValue(spec, maximum)) {
+    panic(
+      `min > max, or either was NaN. min = ${bigintValue(spec, minimum)}, max = ${
+        bigintValue(spec, maximum)
+      }`,
+    );
+  }
+  return bigintValue(spec, value) < bigintValue(spec, minimum)
+    ? minimum
+    : bigintValue(spec, value) > bigintValue(spec, maximum)
+    ? maximum
+    : value;
+}
+
+export function absDiff<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
+  return unsignedRepresented(spec,
+    bigintValue(spec, left) >= bigintValue(spec, right)
+      ? bigintValue(spec, left) - bigintValue(spec, right)
+      : bigintValue(spec, right) - bigintValue(spec, left),
+  );
+}
+
+export function isPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T): boolean {
+  const raw = bigintValue(spec, value);
+  return raw > 0n && (raw & (raw - 1n)) === 0n;
+}
+
+export function nextPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T): T {
+  const raw = bigintValue(spec, value);
+  if (raw <= 1n) return represented(spec, 1n);
+  return panicking(spec, 1n << BigInt((raw - 1n).toString(2).length), "add");
+}
+
+export function checkedNextPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T): T | null {
+  const raw = bigintValue(spec, value);
+  if (raw <= 1n) return represented(spec, 1n);
+  return checked(spec, 1n << BigInt((raw - 1n).toString(2).length));
+}
+
+export function wrappingNextPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T): T {
+  const raw = bigintValue(spec, value);
+  if (raw <= 1n) return represented(spec, 1n);
+  return wrapped(spec, 1n << BigInt((raw - 1n).toString(2).length));
+}
+
+export function isqrt<T extends Integer>(spec: IntegerState<T>, value: T): T {
+  const raw = bigintValue(spec, value);
+  if (raw < 0n) panic("argument of integer square root cannot be negative");
+  if (raw < 2n) return represented(spec, raw);
+  let result = 1n << BigInt(Math.ceil(raw.toString(2).length / 2));
+  let next = (result + raw / result) >> 1n;
+  while (next < result) {
+    result = next;
+    next = (result + raw / result) >> 1n;
+  }
+  return represented(spec, result);
+}
+
+export function checkedIsqrt<T extends Integer>(spec: IntegerState<T>, value: T): T | null {
+  const raw = bigintValue(spec, value);
+  if (raw < 0n) return null;
+  if (raw < 2n) return represented(spec, raw);
+  let result = 1n << BigInt(Math.ceil(raw.toString(2).length / 2));
+  let next = (result + raw / result) >> 1n;
+  while (next < result) {
+    result = next;
+    next = (result + raw / result) >> 1n;
+  }
+  return represented(spec, result);
+}
+
+export function ilog<T extends Integer>(spec: IntegerState<T>, value: T, base: T): number {
+  let raw = bigintValue(spec, value);
+  const radix = bigintValue(spec, base);
+  if (raw <= 0n) panic("argument of integer logarithm must be positive");
+  if (radix <= 1n) panic("base of integer logarithm must be at least 2");
+  let result = 0;
+  while (raw >= radix) {
+    raw /= radix;
+    result += 1;
+  }
+  return result;
+}
+
+export function ilog2<T extends Integer>(spec: IntegerState<T>, value: T): number {
+  const raw = bigintValue(spec, value);
+  if (raw <= 0n) panic("argument of integer logarithm must be positive");
+  return raw.toString(2).length - 1;
+}
+
+export function ilog10<T extends Integer>(spec: IntegerState<T>, value: T): number {
+  const raw = bigintValue(spec, value);
+  if (raw <= 0n) panic("argument of integer logarithm must be positive");
+  return raw.toString().length - 1;
+}
+
+export function checkedIlog<T extends Integer>(spec: IntegerState<T>, value: T, base: T): number | null {
+  let raw = bigintValue(spec, value);
+  const radix = bigintValue(spec, base);
+  if (radix <= 1n) panic("base of integer logarithm must be at least 2");
+  if (raw <= 0n) return null;
+  let result = 0;
+  while (raw >= radix) {
+    raw /= radix;
+    result += 1;
+  }
+  return result;
+}
+
+export function checkedIlog2<T extends Integer>(spec: IntegerState<T>, value: T): number | null {
+  const raw = bigintValue(spec, value);
+  return raw <= 0n ? null : raw.toString(2).length - 1;
+}
+
+export function checkedIlog10<T extends Integer>(spec: IntegerState<T>, value: T): number | null {
+  const raw = bigintValue(spec, value);
+  return raw <= 0n ? null : raw.toString().length - 1;
+}
+
+export function unsignedAbs<T extends Integer>(spec: IntegerState<T>, value: T): T {
+  const raw = bigintValue(spec, value);
+  return unsignedRepresented(spec, raw < 0n ? -raw : raw);
+}
+
+export function toString<T extends Integer>(spec: IntegerState<T>, value: T): string {
+  return bigintValue(spec, value).toString();
+}
+
+export function fromStr<T extends Integer>(spec: IntegerState<T>, value: string): Result<T, ParseIntError> {
+  return parse(spec, value, 10);
+}
+
+export function toLeBytes<T extends Integer>(spec: IntegerState<T>, value: T): number[] {
+  return bytesOf(spec, value, true);
+}
+
+export function toBeBytes<T extends Integer>(spec: IntegerState<T>, value: T): number[] {
+  return bytesOf(spec, value, false);
+}
+
+export function toNeBytes<T extends Integer>(spec: IntegerState<T>, value: T): number[] {
+  return bytesOf(spec, value, true);
+}
+
+export function fromLeBytes<T extends Integer>(spec: IntegerState<T>, bytes: number[]): T {
+  return fromBytes(spec, bytes, true);
+}
+
+export function fromBeBytes<T extends Integer>(spec: IntegerState<T>, bytes: number[]): T {
+  return fromBytes(spec, bytes, false);
+}
+
+export function fromNeBytes<T extends Integer>(spec: IntegerState<T>, bytes: number[]): T {
+  return fromBytes(spec, bytes, true);
+}
+
+export function cast<T extends Integer>(spec: IntegerState<T>, value: Integer | string | boolean, fromKind: CastSourceKind): T {
+  let raw: bigint;
+  if (fromKind === "bool") raw = value ? 1n : 0n;
+  else if (fromKind === "char") {
+    raw = BigInt(typeof value === "string" ? value.codePointAt(0) ?? 0 : 0);
+  } else if (fromKind === "f32" || fromKind === "f64") {
+    const numeric = typeof value === "number" ? value : Number(value);
+    raw = Number.isNaN(numeric)
+      ? 0n
+      : numeric === Infinity
+      ? spec.maximum
+      : numeric === -Infinity
+      ? spec.minimum
+      : BigInt(Math.trunc(numeric));
+    return bounded(spec, raw);
+  } else if (fromKind === "usize" && value === 2 ** 64) {
+    raw = (1n << 64n) - 1n;
+  } else if (fromKind === "isize" && value === 2 ** 63) {
+    raw = (1n << 63n) - 1n;
+  } else raw = BigInt(value);
+  return wrapped(spec, raw);
+}
+
+export function tryCast<T extends Integer>(spec: IntegerState<T>, value: Integer | string | boolean, fromKind: CastSourceKind): Result<T, TryFromIntError> {
+  let raw: bigint;
+  if (fromKind === "bool") raw = value ? 1n : 0n;
+  else if (fromKind === "char") {
+    raw = BigInt(typeof value === "string" ? value.codePointAt(0) ?? 0 : 0);
+  } else if (fromKind === "f32" || fromKind === "f64") {
+    return { ok: false, error: new TryFromIntError() };
+  } else if (fromKind === "usize" && value === 2 ** 64) {
+    raw = (1n << 64n) - 1n;
+  } else if (fromKind === "isize" && value === 2 ** 63) {
+    raw = (1n << 63n) - 1n;
+  } else raw = BigInt(value);
+  return inRange(spec, raw)
+    ? { ok: true, value: represented(spec, raw) }
+    : { ok: false, error: new TryFromIntError() };
+}
+
+export function partialOrdRecord<T extends Integer>(spec: IntegerState<T>): PartialOrd<T> {
+  return { partialCmp: ord(spec).cmp };
+}
+
+export function cloneRecord<T extends Integer>(): Clone<T> {
+  return { clone: (value) => value };
+}
+
+export function defaultRecord<T extends Integer>(spec: IntegerState<T>): Default<T> {
+  return { default: () => represented(spec, 0n) };
+}
+
+export function lowerExpRecord<T extends Integer>(spec: IntegerState<T>): LowerExp<T> {
+  return {
+    fmt: (value, formatter) =>
+      padNumericFormatter(formatter, exponential(spec, value, false, precisionFormatter(formatter))),
+  };
+}
+
+export function upperExpRecord<T extends Integer>(spec: IntegerState<T>): UpperExp<T> {
+  return {
+    fmt: (value, formatter) =>
+      padNumericFormatter(formatter, exponential(spec, value, true, precisionFormatter(formatter))),
+  };
+}
