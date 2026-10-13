@@ -1,0 +1,16 @@
+//! Standard-library call generation by family.
+
+mod cells;
+pub(super) mod collection_methods;
+mod collections;
+pub(in crate::codegen::typescript) mod instantiate;
+mod iterators;
+mod memory;
+pub(super) mod option_result;
+pub(in crate::codegen::typescript) mod records;
+mod slices;
+mod std_traits;
+mod string;
+mod traits;
+pub(in crate::codegen::typescript) mod vec;
+pub(in crate::codegen::typescript) mod web;
