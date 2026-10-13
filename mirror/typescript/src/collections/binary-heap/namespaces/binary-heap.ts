@@ -1,0 +1,21 @@
+// The `BinaryHeap` namespace: exactly the functions and records generated code reaches through it.
+export {
+	push,
+	pop,
+	peek,
+	len,
+	isEmpty,
+	iter,
+	clear,
+	drain,
+	retain,
+	extend,
+	intoSortedVec,
+	intoVec,
+	newBinaryHeap as new,
+	withCapacity,
+	from,
+	CloneBinaryHeap as Clone,
+	DebugBinaryHeap as Debug,
+	DefaultBinaryHeap as Default,
+} from "../binary-heap.ts";
