@@ -10,9 +10,9 @@ async function writeError(message: string): Promise<void> {
   }
 }
 
-const [modulePath, exportName, ...extraArguments] = Deno.args;
+const [modulePath, exportName, panicFile, ...extraArguments] = Deno.args;
 if (modulePath === undefined || exportName === undefined || extraArguments.length !== 0) {
-  await writeError("usage: fixture-driver.ts <module.ts> <exportName>\n");
+  await writeError("usage: fixture-driver.ts <module.ts> <exportName> [<panicFile>]\n");
   Deno.exit(2);
 }
 
@@ -29,7 +29,13 @@ try {
   await fixtureExport();
 } catch (error: unknown) {
   if (isRecord(error) && error.name === "RustPanic" && typeof error.message === "string") {
-    await writeError(`panicked: ${error.message}\n`);
+    // The message goes to its own file when one is named, so it is read exactly and never
+    // mistaken for the program's own stderr.
+    if (panicFile === undefined) {
+      await writeError(`panicked: ${error.message}\n`);
+    } else {
+      await Deno.writeTextFile(panicFile, error.message);
+    }
     Deno.exit(101);
   }
   if (isRecord(error) && typeof error.stack === "string") {

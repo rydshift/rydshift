@@ -143,7 +143,8 @@ that says so. Compiling it to WebAssembly is not implemented yet, so today the
 opt-in changes only the error.
 
 The compiler reports anything it cannot translate exactly as an error at the
-offending span, and writes no output for a crate with errors. Generated code
+offending span. A module with an error is left out of the output and the build
+fails; the modules without one are still written. Generated code
 imports `@rydshift/mirror` (from npm) and type-checks under TypeScript 7 with
 `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 
@@ -158,10 +159,11 @@ pixi run test:unit     # Rust unit tests
 
 The parity suite compiles the `fixtures` crate with rydshift, type-checks the
 output with TypeScript 7, then runs every `main` and `panic_case_*` entry both
-natively and under Deno and compares stdout byte for byte, plus the panic message.
-It also compiles each program in `fixtures/fail/` and checks that rydshift rejects
-it with the diagnostics its `//~ ERROR` comments name. Pass module names to run a
-subset: `./target/debug/test-runner strings iterators`.
+natively and under Deno and compares stdout and stderr byte for byte, the exit
+code, and the panic message. It also compiles each program in `fixtures/fail/`
+and checks that rydshift rejects it with exactly the diagnostics its `//~ ERROR`
+comments name, each at its line. Pass module names to run a subset:
+`./target/debug/test-runner strings iterators`.
 
 ## Project structure
 

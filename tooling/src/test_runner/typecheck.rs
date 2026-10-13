@@ -8,6 +8,11 @@ use std::process::Command;
 use super::arguments::RunnerError;
 use super::process::{TOOL_TIMEOUT, require_success, run_command, text};
 
+/// The configuration the runner writes beside the generated files.
+pub(super) const TSCONFIG: &str = "tsconfig.json";
+/// The library root's file, which no fixture module imports and which is checked for itself.
+const ROOT_MODULE: &str = "index.ts";
+
 fn write_tsconfig(
     directory: &Path,
     modules: &[String],
@@ -22,11 +27,14 @@ fn write_tsconfig(
             .iter()
             .map(|binary| format!("    \"bin/{binary}.ts\"")),
     );
+    if directory.join(ROOT_MODULE).is_file() {
+        files.push(format!("    \"{ROOT_MODULE}\""));
+    }
     let files = files.join(",\n");
     let content = format!(
         "{{\n  \"compilerOptions\": {{\n    \"strict\": true,\n    \"noEmit\": true,\n    \"target\": \"es2024\",\n    \"lib\": [\"es2024\"],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true,\n    \"verbatimModuleSyntax\": true,\n    \"allowImportingTsExtensions\": true,\n    \"skipLibCheck\": true\n  }},\n  \"files\": [\n{files}\n  ]\n}}\n"
     );
-    let path = directory.join("tsconfig.json");
+    let path = directory.join(TSCONFIG);
     fs::write(&path, content)
         .map_err(|error| RunnerError::io(format!("failed to write {}", path.display()), error))?;
     Ok(path)
@@ -53,31 +61,39 @@ fn ensure_mirror_link(root: &Path, verbose: bool) -> Result<(), RunnerError> {
     }
 }
 
+#[derive(Debug, PartialEq, Eq)]
 enum DiagnosticTarget {
     Module(String),
     Binary(String),
 }
 
+/// The fixture a TypeScript diagnostic belongs to: the module or binary whose file, or whose
+/// directory of nested modules, the diagnostic's path starts with under the output directory.
 fn diagnostic_target(
     line: &str,
+    root: &Path,
+    directory: &Path,
     modules: &BTreeSet<String>,
     binaries: &BTreeSet<String>,
 ) -> Option<DiagnosticTarget> {
     let marker = line.find(".ts(")?;
     let path = Path::new(line.get(..marker + 3)?);
-    let file = path.file_name()?.to_str()?;
-    let module = file.strip_suffix(".ts")?;
-    if path
-        .parent()
-        .and_then(Path::file_name)
-        .is_some_and(|parent| parent == "bin")
-        && binaries.contains(module)
-    {
-        Some(DiagnosticTarget::Binary(module.to_owned()))
-    } else if modules.contains(module) {
-        Some(DiagnosticTarget::Module(module.to_owned()))
+    let mut components = path
+        .strip_prefix(directory)
+        .or_else(|_| path.strip_prefix(root.join(directory)))
+        .ok()?
+        .components()
+        .map(|component| Path::new(component.as_os_str()).file_stem());
+    let first = components.next()??.to_str()?;
+    if first == "bin" {
+        let binary = components.next()??.to_str()?;
+        binaries
+            .contains(binary)
+            .then(|| DiagnosticTarget::Binary(binary.to_owned()))
     } else {
-        None
+        modules
+            .contains(first)
+            .then(|| DiagnosticTarget::Module(first.to_owned()))
     }
 }
 
@@ -88,6 +104,8 @@ pub(super) struct TypeCheckReport {
     pub(super) global: Vec<String>,
 }
 
+/// Type-checks the generated modules and binaries in `directory`, which is relative to `root`
+/// as the compiler reports its paths.
 pub(super) fn type_check(
     root: &Path,
     directory: &Path,
@@ -111,7 +129,7 @@ pub(super) fn type_check(
         });
     }
     ensure_mirror_link(root, verbose)?;
-    let config = write_tsconfig(directory, modules, binaries)?;
+    let config = write_tsconfig(&root.join(directory), modules, binaries)?;
     let mut command = Command::new("deno");
     command.args(["run", "-A", "npm:typescript@7.0.2/tsc", "-p"]);
     command.arg(config);
@@ -129,7 +147,7 @@ pub(super) fn type_check(
     let binary_names: BTreeSet<String> = binaries.iter().cloned().collect();
     let mut global = Vec::new();
     for line in diagnostics.lines().filter(|line| line.contains("error TS")) {
-        match diagnostic_target(line, &module_names, &binary_names) {
+        match diagnostic_target(line, root, directory, &module_names, &binary_names) {
             Some(DiagnosticTarget::Module(module)) => {
                 if let Some(errors) = attributed.get_mut(&module) {
                     errors.push(line.to_owned());
@@ -160,4 +178,68 @@ pub(super) fn type_check(
         per_binary: binary_errors,
         global,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+    use std::path::Path;
+
+    use super::{DiagnosticTarget, diagnostic_target};
+
+    fn target(line: &str) -> Option<DiagnosticTarget> {
+        let modules = BTreeSet::from(["program_modules".to_owned(), "model".to_owned()]);
+        let binaries = BTreeSet::from(["tool".to_owned()]);
+        diagnostic_target(
+            line,
+            Path::new("/work"),
+            Path::new("target/rydshift-fixtures"),
+            &modules,
+            &binaries,
+        )
+    }
+
+    #[test]
+    fn a_diagnostic_belongs_to_the_fixture_its_path_starts_with() {
+        let module = Some(DiagnosticTarget::Module("program_modules".to_owned()));
+        assert_eq!(
+            target("target/rydshift-fixtures/program_modules.ts(3,5): error TS2322: no"),
+            module
+        );
+        // A nested module belongs to the fixture that holds it, not to one that shares its name.
+        assert_eq!(
+            target("target/rydshift-fixtures/program_modules/model.ts(3,5): error TS2322: no"),
+            module
+        );
+        assert_eq!(
+            target("/work/target/rydshift-fixtures/program_modules/model.ts(1,1): error TS1: no"),
+            module
+        );
+    }
+
+    #[test]
+    fn a_binary_owns_its_file_and_its_modules() {
+        let binary = Some(DiagnosticTarget::Binary("tool".to_owned()));
+        assert_eq!(
+            target("target/rydshift-fixtures/bin/tool.ts(1,1): error TS1: no"),
+            binary
+        );
+        assert_eq!(
+            target("target/rydshift-fixtures/bin/tool/parsing.ts(1,1): error TS1: no"),
+            binary
+        );
+    }
+
+    #[test]
+    fn a_file_of_no_fixture_has_no_target() {
+        assert_eq!(
+            target("target/rydshift-fixtures/index.ts(1,1): error TS1: no"),
+            None
+        );
+        assert_eq!(
+            target("mirror/typescript/dist/index.d.ts(1,1): error TS1: no"),
+            None
+        );
+        assert_eq!(target("error TS5083: Cannot read file"), None);
+    }
 }

@@ -2,7 +2,7 @@
 
 use std::env;
 use std::fs;
-use std::io::Read;
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
 use std::thread;
@@ -141,6 +141,18 @@ pub(super) fn run_command(
     })
 }
 
+/// Removes `path` and everything in it; a directory that is not there is already removed.
+pub(super) fn remove_directory(path: &Path) -> Result<(), RunnerError> {
+    match fs::remove_dir_all(path) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(RunnerError::io(
+            format!("failed to remove {}", path.display()),
+            error,
+        )),
+    }
+}
+
 pub(super) fn text(bytes: &[u8]) -> String {
     String::from_utf8_lossy(bytes).into_owned()
 }
@@ -163,5 +175,18 @@ pub(super) fn require_success(description: &str, output: ProcessOutput) -> Resul
             "{description} failed\n{}",
             process_failure(&output)
         )))
+    }
+}
+
+/// A process that ran to the end with `code`, for tests of what the runner makes of one.
+#[cfg(test)]
+pub(super) fn finished(code: i32, stdout: &str, stderr: &str) -> ProcessOutput {
+    use std::os::unix::process::ExitStatusExt;
+
+    ProcessOutput {
+        status: ExitStatus::from_raw(code << 8),
+        stdout: stdout.as_bytes().to_vec(),
+        stderr: stderr.as_bytes().to_vec(),
+        timed_out: false,
     }
 }

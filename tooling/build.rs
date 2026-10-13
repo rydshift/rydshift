@@ -1,8 +1,13 @@
-use std::collections::BTreeSet;
+#[path = "src/suites.rs"]
+mod suites;
+
+use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
+
+use suites::{SUITES, Suite};
 
 fn invalid_data(message: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.into())
@@ -68,10 +73,10 @@ fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<String>> 
         let Some(signature) = trimmed.strip_prefix("pub fn ") else {
             continue;
         };
-        let Some(open_parenthesis) = signature.find('(') else {
+        let Some((name, after_open)) = signature.split_once('(') else {
             continue;
         };
-        let name = signature[..open_parenthesis].trim();
+        let name = name.trim();
         if name != "main" && !name.starts_with("panic_case_") {
             continue;
         }
@@ -82,15 +87,14 @@ fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<String>> 
                 line_index + 1
             )));
         }
-        let after_open = &signature[open_parenthesis + 1..];
-        let Some(close_parenthesis) = after_open.find(')') else {
+        let Some((parameters, _)) = after_open.split_once(')') else {
             return Err(invalid_data(format!(
                 "{}:{}: fixture entry `{name}` must close its parameter list on the declaration line",
                 source_path.display(),
                 line_index + 1
             )));
         };
-        if !after_open[..close_parenthesis].trim().is_empty() {
+        if !parameters.trim().is_empty() {
             return Err(invalid_data(format!(
                 "{}:{}: fixture entry `{name}` must take zero arguments",
                 source_path.display(),
@@ -118,7 +122,14 @@ fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<String>> 
     Ok(entries)
 }
 
-fn generate_dispatch(fixtures_root: &Path, output_path: &Path) -> io::Result<()> {
+/// The probe's entries for one suite, as rows of the dispatch table. `owners` records which
+/// suite each module belongs to: a module name selects one fixture across every suite.
+fn suite_dispatch(
+    suite: &Suite,
+    workspace_root: &Path,
+    owners: &mut BTreeMap<String, &'static str>,
+) -> io::Result<String> {
+    let fixtures_root = workspace_root.join(suite.directory);
     let lib_path = fixtures_root.join("src/lib.rs");
     println!("cargo:rerun-if-changed={}", lib_path.display());
     let lib_source = fs::read_to_string(&lib_path).map_err(|error| {
@@ -127,10 +138,14 @@ fn generate_dispatch(fixtures_root: &Path, output_path: &Path) -> io::Result<()>
             format!("failed to read {}: {error}", lib_path.display()),
         )
     })?;
-    let modules = fixture_modules(&lib_source, &lib_path)?;
-
-    let mut generated = String::from("pub const ENTRIES: &[(&str, &str, fn())] = &[\n");
-    for module in modules {
+    let mut generated = String::new();
+    for module in fixture_modules(&lib_source, &lib_path)? {
+        if let Some(owner) = owners.insert(module.clone(), suite.package) {
+            return Err(invalid_data(format!(
+                "{}: fixture module `{module}` is also a module of `{owner}`",
+                lib_path.display()
+            )));
+        }
         let source_path = fixtures_root.join("src").join(format!("{module}.rs"));
         println!("cargo:rerun-if-changed={}", source_path.display());
         let source = fs::read_to_string(&source_path).map_err(|error| {
@@ -141,9 +156,19 @@ fn generate_dispatch(fixtures_root: &Path, output_path: &Path) -> io::Result<()>
         })?;
         for entry in fixture_entries(&source, &source_path)? {
             generated.push_str(&format!(
-                "    (\"{module}\", \"{entry}\", fixtures::{module}::{entry} as fn()),\n"
+                "    Entry {{ package: \"{package}\", module: \"{module}\", name: \"{entry}\", run: {package}::{module}::{entry} }},\n",
+                package = suite.package
             ));
         }
+    }
+    Ok(generated)
+}
+
+fn generate_dispatch(workspace_root: &Path, output_path: &Path) -> io::Result<()> {
+    let mut generated = String::from("const ENTRIES: &[Entry] = &[\n");
+    let mut owners = BTreeMap::new();
+    for suite in SUITES {
+        generated.push_str(&suite_dispatch(suite, workspace_root, &mut owners)?);
     }
     generated.push_str("];\n");
     fs::write(output_path, generated).map_err(|error| {
@@ -156,10 +181,11 @@ fn generate_dispatch(fixtures_root: &Path, output_path: &Path) -> io::Result<()>
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let manifest_directory = PathBuf::from(env::var("CARGO_MANIFEST_DIR")?);
-    let fixtures_root = manifest_directory.join("../fixtures");
+    let workspace_root = manifest_directory.join("..");
     let output_directory = PathBuf::from(env::var("OUT_DIR")?);
+    println!("cargo:rerun-if-changed=src/suites.rs");
     generate_dispatch(
-        &fixtures_root,
+        &workspace_root,
         &output_directory.join("fixture_dispatch.rs"),
     )?;
     Ok(())

@@ -61,11 +61,12 @@ code in the parity suite and the vanilla playground.
   compare the port against it. A test oracle, not part of the runtime.
 - `fixtures/`: the parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
   module whose `pub fn main()` and `pub fn panic_case_*()` are test entries.
-  `fail/` holds programs the compiler must reject.
+  `fail/` holds programs the compiler must reject, each a single file or a package directory.
 - `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
   `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
-  runtime's numeric modules) and `measure/` (bundle size and speed of generated code against a
-  build of the runtime, bundled with Vite).
+  runtime's numeric modules, from the generators in `numeric-modules/`) and `measure/` (bundle
+  size and speed of generated code against a build of the runtime, bundled with Vite).
+  `src/suites.rs` lists the fixture packages the runner compiles and runs.
 - `playground/`: SvelteKit and vanilla JavaScript demos.
 
 ## Building and running
@@ -94,16 +95,29 @@ pixi run test          # build, then the parity suite
 pixi run test:verbose  # with full diagnostics and stdout diffs
 pixi run test:mirror   # runtime library tests: type-check, then Vitest
 pixi run test:float    # the float math port against Rust's own, two million inputs per function
-pixi run test:unit     # Rust unit tests
-./target/debug/test-runner [-v] [--no-run] [MODULE ...]
+pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit)
+./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]
 ```
 
-The runner compiles the fixtures crate once, type-checks the output with
-TypeScript 7 (`strict`, `noUncheckedIndexedAccess`,
-`exactOptionalPropertyTypes`), then runs every entry natively and under Deno and
-compares stdout byte for byte, plus the panic message. With no modules named, it
-also checks that every program in `fixtures/fail/` is rejected with the
-diagnostics named by its `//~ ERROR <text>` comments.
+The runner compiles each fixture package once into an emptied output directory and fails
+the suite when the build's exit status and the files it wrote disagree. It type-checks the
+output with TypeScript 7 (`strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`), then runs every entry natively and under Deno, several at a
+time, and compares stdout and stderr byte for byte, the exit code, and the panic message,
+which each side writes to a file of its own. With no modules named, it also builds a package
+that has no `rydshift.toml` again with `--wasm` and requires the same files.
+
+With no modules named, it checks that every program in `fixtures/fail/` is rejected with
+exactly the diagnostics its comments name, each at the line of its comment:
+
+- `//~ ERROR <text>`: an error whose message contains the text, at this line.
+- `//~^ ERROR <text>`: the same one line up; each further `^` is one line higher.
+- `//~? ERROR <text>`: an error with no location.
+- `HELP` in place of `ERROR`: a help note on the error found there.
+
+An error nothing expects fails the fixture, and so does a compiler crash. A reject fixture is
+a single file, which may start with `//@ flags: --wasm` or `//@ kind: bin` and must leave no
+output, or a package directory built through its manifest and its `rydshift.toml`.
 
 Each program in `fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
 runner runs each natively and under Deno and compares stdout and stderr byte for byte and the

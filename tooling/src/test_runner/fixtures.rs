@@ -1,15 +1,18 @@
 //! Fixture discovery, selection, runtime building, and compilation.
 
-use std::collections::{BTreeMap, BTreeSet};
-use std::fs;
-use std::io;
-use std::path::Path;
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus};
 
 use super::arguments::{Config, RunnerError};
 use super::process::{
-    RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, require_success, run_command, text,
+    ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory, require_success,
+    run_command, text,
 };
+use super::suites::{SUITES, Suite};
+
+/// The entries of every fixture module, by package and then by module.
+pub(super) type Entries = BTreeMap<String, BTreeMap<String, Vec<String>>>;
 
 pub(super) struct CompileFailure {
     pub(super) status: ExitStatus,
@@ -21,13 +24,15 @@ pub(super) struct CompileFailure {
 pub(super) struct FixtureCompilation {
     pub(super) modules: BTreeMap<String, CompileFailure>,
     pub(super) binaries: BTreeMap<String, CompileFailure>,
+    /// The build failed and nothing it reported belongs to a module or binary of the suite.
+    pub(super) unattributed: Option<CompileFailure>,
 }
 
 pub(super) fn list_entries(
     fixture_probe: &Path,
     root: &Path,
     verbose: bool,
-) -> Result<BTreeMap<String, Vec<String>>, RunnerError> {
+) -> Result<Entries, RunnerError> {
     let mut command = Command::new(fixture_probe);
     command.arg("--list");
     let output = run_command(command, root, RUN_TIMEOUT, verbose)?;
@@ -42,23 +47,26 @@ pub(super) fn list_entries(
             "fixture-probe --list returned invalid UTF-8: {error}"
         ))
     })?;
-    let mut result: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    let mut result = Entries::new();
     for (line_index, line) in listing.lines().enumerate() {
         let fields: Vec<&str> = line.split_whitespace().collect();
-        if fields.len() != 2 {
+        let [package, module, entry] = fields.as_slice() else {
             return Err(RunnerError::Message(format!(
                 "fixture-probe --list line {} is malformed: {line:?}",
                 line_index + 1
             )));
-        }
-        let entries = result.entry(fields[0].to_owned()).or_default();
-        if entries.iter().any(|entry| entry == fields[1]) {
+        };
+        let entries = result
+            .entry((*package).to_owned())
+            .or_default()
+            .entry((*module).to_owned())
+            .or_default();
+        if entries.iter().any(|existing| existing == entry) {
             return Err(RunnerError::Message(format!(
-                "fixture-probe --list contains duplicate `{} {}`",
-                fields[0], fields[1]
+                "fixture-probe --list contains duplicate `{package} {module} {entry}`"
             )));
         }
-        entries.push(fields[1].to_owned());
+        entries.push((*entry).to_owned());
     }
     if result.is_empty() {
         return Err(RunnerError::Message(
@@ -68,26 +76,37 @@ pub(super) fn list_entries(
     Ok(result)
 }
 
-pub(super) fn select_modules(
-    config: &Config,
-    entries: &BTreeMap<String, Vec<String>>,
-) -> Result<Vec<String>, RunnerError> {
-    if config.requested_modules.is_empty() {
-        return Ok(entries.keys().cloned().collect());
+/// Checks that every suite and module named on the command line exists.
+pub(super) fn check_requests(config: &Config, entries: &Entries) -> Result<(), RunnerError> {
+    for package in &config.requested_suites {
+        if !SUITES.iter().any(|suite| suite.package == package) {
+            return Err(RunnerError::Message(format!("unknown suite `{package}`")));
+        }
     }
-    let mut selected = Vec::new();
-    let mut seen = BTreeSet::new();
     for module in &config.requested_modules {
-        if !entries.contains_key(module) {
+        if !entries.values().any(|modules| modules.contains_key(module)) {
             return Err(RunnerError::Message(format!(
                 "unknown fixture module `{module}`"
             )));
         }
-        if seen.insert(module.clone()) {
-            selected.push(module.clone());
-        }
     }
-    Ok(selected)
+    Ok(())
+}
+
+/// The modules of `suite` this run covers, in order.
+pub(super) fn select_modules(config: &Config, suite: &Suite, entries: &Entries) -> Vec<String> {
+    let named = |package: &str| {
+        config.requested_suites.is_empty()
+            || config.requested_suites.iter().any(|name| name == package)
+    };
+    let Some(modules) = entries.get(suite.package).filter(|_| named(suite.package)) else {
+        return Vec::new();
+    };
+    modules
+        .keys()
+        .filter(|module| config.is_full() || config.requested_modules.contains(module))
+        .cloned()
+        .collect()
 }
 
 pub(super) fn build_mirror(root: &Path, verbose: bool) -> Result<(), RunnerError> {
@@ -103,8 +122,36 @@ pub(super) fn build_mirror(root: &Path, verbose: bool) -> Result<(), RunnerError
     require_success("mirror runtime build", output)
 }
 
-/// Compiles the whole fixtures crate once; a module whose file is missing afterwards failed.
+/// Why one module or binary of a build did not compile, or `None` when it did: its file is
+/// there and no error points into its source.
+fn target_failure(
+    build: &ProcessOutput,
+    generated: &Path,
+    source: &Path,
+) -> Option<CompileFailure> {
+    let errors = errors_in(&build.stderr, &source.to_string_lossy());
+    if generated.is_file() && errors.is_empty() {
+        return None;
+    }
+    let stderr = if !errors.is_empty() {
+        errors
+    } else if build.status.success() && !build.timed_out {
+        b"the compiler reported success and wrote no file".to_vec()
+    } else {
+        b"not compiled: the build stopped before this target".to_vec()
+    };
+    Some(CompileFailure {
+        status: build.status,
+        stdout: Vec::new(),
+        stderr,
+        timed_out: build.timed_out,
+    })
+}
+
+/// Compiles the whole suite once into an emptied output directory, so nothing from an earlier
+/// run can stand in for what this one failed to write.
 pub(super) fn compile_fixtures(
+    suite: &Suite,
     modules: &[String],
     binaries: &[String],
     root: &Path,
@@ -112,96 +159,65 @@ pub(super) fn compile_fixtures(
     output_directory: &Path,
     verbose: bool,
 ) -> Result<FixtureCompilation, RunnerError> {
-    for module in modules {
-        let output_path = output_directory.join(format!("{module}.ts"));
-        match fs::remove_file(&output_path) {
-            Ok(()) => {}
-            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
-            Err(error) => {
-                return Err(RunnerError::io(
-                    format!("failed to remove {}", output_path.display()),
-                    error,
-                ));
-            }
-        }
-    }
-    for binary in binaries {
-        let output_path = output_directory.join("bin").join(format!("{binary}.ts"));
-        match fs::remove_file(&output_path) {
-            Ok(()) => {}
-            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
-            Err(error) => {
-                return Err(RunnerError::io(
-                    format!("failed to remove {}", output_path.display()),
-                    error,
-                ));
-            }
-        }
-    }
+    remove_directory(output_directory)?;
+    let package_directory = PathBuf::from(suite.directory);
     let mut command = Command::new(rydshift);
     command
         .arg("build")
         .arg("--manifest-path")
-        .arg("fixtures/Cargo.toml")
+        .arg(package_directory.join("Cargo.toml"))
         .arg("--out")
         .arg(output_directory);
-    let output = run_command(command, root, TOOL_TIMEOUT, verbose)?;
+    let build = run_command(command, root, TOOL_TIMEOUT, verbose)?;
     let mut module_failures = BTreeMap::new();
     for module in modules {
-        if output_directory.join(format!("{module}.ts")).is_file() {
-            continue;
-        }
-        let marker = format!("fixtures/src/{module}.rs");
-        let stderr = module_diagnostics(&output.stderr, &marker);
-        module_failures.insert(
-            module.clone(),
-            CompileFailure {
-                status: output.status,
-                stdout: Vec::new(),
-                stderr,
-                timed_out: output.timed_out,
-            },
+        let failure = target_failure(
+            &build,
+            &output_directory.join(format!("{module}.ts")),
+            &package_directory.join("src").join(format!("{module}.rs")),
         );
+        module_failures.extend(failure.map(|failure| (module.clone(), failure)));
     }
     let mut binary_failures = BTreeMap::new();
     for binary in binaries {
-        if output_directory
-            .join("bin")
-            .join(format!("{binary}.ts"))
-            .is_file()
-        {
-            continue;
-        }
-        let marker = format!("fixtures/src/bin/{binary}.rs");
-        let stderr = module_diagnostics(&output.stderr, &marker);
-        binary_failures.insert(
-            binary.clone(),
-            CompileFailure {
-                status: output.status,
-                stdout: Vec::new(),
-                stderr,
-                timed_out: output.timed_out,
-            },
+        let failure = target_failure(
+            &build,
+            &output_directory.join("bin").join(format!("{binary}.ts")),
+            &package_directory
+                .join("src/bin")
+                .join(format!("{binary}.rs")),
         );
+        binary_failures.extend(failure.map(|failure| (binary.clone(), failure)));
     }
+    let failed = !build.status.success() || build.timed_out;
+    let unattributed = (failed && module_failures.is_empty() && binary_failures.is_empty())
+        .then_some(CompileFailure {
+            status: build.status,
+            stdout: build.stdout,
+            stderr: build.stderr,
+            timed_out: build.timed_out,
+        });
     Ok(FixtureCompilation {
         modules: module_failures,
         binaries: binary_failures,
+        unattributed,
     })
 }
 
-/// The diagnostics in `stderr` that point into `file`, each with its message line.
-fn module_diagnostics(stderr: &[u8], file: &str) -> Vec<u8> {
+/// The errors in `stderr` that point into `file`, each with its message line.
+fn errors_in(stderr: &[u8], file: &str) -> Vec<u8> {
     let text = text(stderr);
     let mut selected = String::new();
     let mut current = String::new();
+    let mut is_error = false;
     let mut matches = false;
     for line in text.lines() {
         if line.starts_with("error") || line.starts_with("warning") {
-            if matches {
+            if is_error && matches {
                 selected.push_str(&current);
             }
             current.clear();
+            is_error = line.starts_with("error");
             matches = false;
         }
         if line.contains(file) {
@@ -210,12 +226,31 @@ fn module_diagnostics(stderr: &[u8], file: &str) -> Vec<u8> {
         current.push_str(line);
         current.push('\n');
     }
-    if matches {
+    if is_error && matches {
         selected.push_str(&current);
     }
-    if selected.is_empty() {
-        text.into_bytes()
-    } else {
-        selected.into_bytes()
+    selected.into_bytes()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::errors_in;
+
+    #[test]
+    fn only_errors_that_point_into_the_file_are_selected() {
+        let stderr = "\
+warning: unused variable
+ --> fixtures/src/strings.rs:4:9
+error: rydshift: first
+ --> fixtures/src/strings.rs:7:5
+error: rydshift: elsewhere
+ --> fixtures/src/issue_strings.rs:2:1
+error: could not compile `fixtures` (lib) due to 2 previous errors
+";
+        assert_eq!(
+            String::from_utf8_lossy(&errors_in(stderr.as_bytes(), "fixtures/src/strings.rs")),
+            "error: rydshift: first\n --> fixtures/src/strings.rs:7:5\n"
+        );
+        assert!(errors_in(stderr.as_bytes(), "fixtures/src/vec_slices.rs").is_empty());
     }
 }

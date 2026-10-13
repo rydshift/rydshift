@@ -1,0 +1,16 @@
+//! The fixture packages of the parity suite. The build script generates the probe's entries
+//! from this list and the runner compiles and runs each package in it.
+
+/// A fixture package: a library whose `pub mod`s are fixture modules, with its binaries in
+/// `src/bin/`.
+pub struct Suite {
+    /// The cargo package, whose library crate has the same name.
+    pub package: &'static str,
+    /// The package directory, relative to the workspace root.
+    pub directory: &'static str,
+}
+
+pub const SUITES: &[Suite] = &[Suite {
+    package: "fixtures",
+    directory: "fixtures",
+}];

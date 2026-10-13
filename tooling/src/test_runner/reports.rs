@@ -1,11 +1,11 @@
 //! Fixture result structures and report printing.
 
 use super::arguments::Config;
-use super::binaries::BinaryReport;
 use super::compare::EntryReport;
 use super::fixtures::CompileFailure;
 use super::process::text;
 use super::rejections::RejectReport;
+use super::suite::SuiteReport;
 
 pub(super) struct ModuleReport {
     pub(super) name: String,
@@ -36,158 +36,137 @@ fn compile_summary(failure: &CompileFailure) -> String {
     format!("compiler exited {}: {diagnostic}", failure.status)
 }
 
-pub(super) fn print_reports(
-    reports: &[ModuleReport],
-    global: &[String],
-    rejections: &[RejectReport],
-    binaries: &[BinaryReport],
+/// What stopped a module or binary before it ran: its compile error or its type errors.
+/// Returns whether anything did.
+fn print_blocked(
+    compile_failure: Option<&CompileFailure>,
+    type_errors: &[String],
     config: &Config,
-) {
-    for report in reports {
+) -> bool {
+    if let Some(failure) = compile_failure {
+        println!("  compile error: {}", compile_summary(failure));
+        if config.verbose {
+            println!(
+                "  stdout:\n{}\n  stderr:\n{}",
+                text(&failure.stdout),
+                text(&failure.stderr)
+            );
+        }
+        true
+    } else if !type_errors.is_empty() {
+        println!("  type errors:");
+        for error in type_errors {
+            println!("    {error}");
+        }
+        true
+    } else if config.no_run {
+        println!("  compiled and type-checked");
+        true
+    } else {
+        false
+    }
+}
+
+fn print_entry(label: &str, entry: &EntryReport, config: &Config) {
+    println!(
+        "  {label}{}",
+        if entry.passed { "pass" } else { &entry.detail }
+    );
+    if config.verbose && !entry.passed {
+        println!("{}", entry.full_detail);
+    }
+}
+
+fn print_details(suite: &SuiteReport, config: &Config) {
+    for report in &suite.modules {
         println!("{}:", report.name);
-        if let Some(failure) = &report.compile_failure {
-            println!("  compile error: {}", compile_summary(failure));
-            if config.verbose {
-                println!(
-                    "  stdout:\n{}\n  stderr:\n{}",
-                    text(&failure.stdout),
-                    text(&failure.stderr)
-                );
-            }
-        } else if !report.type_errors.is_empty() {
-            println!("  type errors:");
-            for error in &report.type_errors {
-                println!("    {error}");
-            }
-        } else if config.no_run {
-            println!("  compiled and type-checked");
-        } else {
+        if !print_blocked(report.compile_failure.as_ref(), &report.type_errors, config) {
             for entry in &report.entries {
-                println!(
-                    "  {}: {}",
-                    entry.name,
-                    if entry.passed { "pass" } else { &entry.detail }
-                );
-                if config.verbose && !entry.passed {
-                    println!("{}", entry.full_detail);
-                }
+                print_entry(&format!("{}: ", entry.name), entry, config);
             }
         }
     }
-    if !global.is_empty() {
-        println!("global type-check errors:");
-        for error in global {
+    if !suite.global.is_empty() {
+        println!("suite errors:");
+        for error in &suite.global {
             println!("  {error}");
         }
+    }
+    for report in &suite.binaries {
+        println!("bin/{}:", report.name);
+        if !print_blocked(report.compile_failure.as_ref(), &report.type_errors, config)
+            && let Some(comparison) = &report.comparison
+        {
+            print_entry("", comparison, config);
+        }
+    }
+}
+
+fn verdict(passed: bool) -> &'static str {
+    if passed { "PASS" } else { "FAIL" }
+}
+
+pub(super) fn print_reports(suites: &[SuiteReport], rejections: &[RejectReport], config: &Config) {
+    for suite in suites {
+        print_details(suite, config);
     }
     for rejection in rejections {
         if let Some(problem) = &rejection.problem {
             println!("fail/{}: {problem}", rejection.name);
         }
     }
-    for report in binaries {
-        println!("bin/{}:", report.name);
-        if let Some(failure) = &report.compile_failure {
-            println!("  compile error: {}", compile_summary(failure));
-            if config.verbose {
-                println!(
-                    "  stdout:\n{}\n  stderr:\n{}",
-                    text(&failure.stdout),
-                    text(&failure.stderr)
-                );
-            }
-        } else if !report.type_errors.is_empty() {
-            println!("  type errors:");
-            for error in &report.type_errors {
-                println!("    {error}");
-            }
-        } else if config.no_run {
-            println!("  compiled and type-checked");
-        } else if let Some(comparison) = &report.comparison {
-            println!(
-                "  {}",
-                if comparison.passed {
-                    "pass"
-                } else {
-                    &comparison.detail
-                }
-            );
-            if config.verbose && !comparison.passed {
-                println!("{}", comparison.full_detail);
-            }
-        }
-    }
     println!();
     println!("Module                         Result");
     println!("-----------------------------  ------");
-    for report in reports {
-        let passed = global.is_empty() && report.passed(config.no_run);
-        println!(
-            "{:<29}  {}",
-            report.name,
-            if passed { "PASS" } else { "FAIL" }
-        );
+    let mut passed_modules = 0_usize;
+    let mut failed_modules = 0_usize;
+    for suite in suites {
+        for report in &suite.modules {
+            let passed = suite.global.is_empty() && report.passed(config.no_run);
+            if passed {
+                passed_modules += 1;
+            } else {
+                failed_modules += 1;
+            }
+            println!("{:<29}  {}", report.name, verdict(passed));
+        }
     }
-    let passed_modules = reports
-        .iter()
-        .filter(|report| global.is_empty() && report.passed(config.no_run))
-        .count();
-    let failed_modules = reports.len() - passed_modules;
-    let passed_entries = reports
-        .iter()
-        .flat_map(|report| &report.entries)
-        .filter(|entry| entry.passed)
-        .count();
-    let failed_entries = reports
-        .iter()
-        .flat_map(|report| &report.entries)
-        .filter(|entry| !entry.passed)
-        .count();
     for rejection in rejections {
         let name = format!("fail/{}", rejection.name);
-        println!(
-            "{name:<29}  {}",
-            if rejection.problem.is_none() {
-                "PASS"
-            } else {
-                "FAIL"
+        println!("{name:<29}  {}", verdict(rejection.problem.is_none()));
+    }
+    let mut passed_binaries = 0_usize;
+    let mut binaries = 0_usize;
+    for suite in suites {
+        for report in &suite.binaries {
+            let passed = suite.global.is_empty() && report.passed(config.no_run);
+            binaries += 1;
+            if passed {
+                passed_binaries += 1;
             }
-        );
+            let name = format!("bin/{}", report.name);
+            println!("{name:<29}  {}", verdict(passed));
+        }
     }
-    for report in binaries {
-        let name = format!("bin/{}", report.name);
-        let passed = if config.no_run {
-            report.type_checked()
-        } else {
-            report.passed()
-        };
-        println!("{name:<29}  {}", if passed { "PASS" } else { "FAIL" });
-    }
+    let entries = || {
+        suites
+            .iter()
+            .flat_map(|suite| &suite.modules)
+            .flat_map(|report| &report.entries)
+    };
+    let passed_entries = entries().filter(|entry| entry.passed).count();
+    let failed_entries = entries().filter(|entry| !entry.passed).count();
     let rejected = rejections
         .iter()
         .filter(|rejection| rejection.problem.is_none())
         .count();
     println!();
-    let passed_binaries = binaries
-        .iter()
-        .filter(|report| {
-            if config.no_run {
-                report.type_checked()
-            } else {
-                report.passed()
-            }
-        })
-        .count();
-    if binaries.is_empty() {
-        println!(
-            "Totals: {passed_modules} modules passed, {failed_modules} modules failed, {passed_entries} entries passed, {failed_entries} entries failed, {rejected}/{} rejections",
-            rejections.len()
-        );
-    } else {
-        println!(
-            "Totals: {passed_modules} modules passed, {failed_modules} modules failed, {passed_entries} entries passed, {failed_entries} entries failed, {rejected}/{} rejections, {passed_binaries}/{} binaries",
-            rejections.len(),
-            binaries.len()
-        );
+    let mut totals = format!(
+        "Totals: {passed_modules} modules passed, {failed_modules} modules failed, {passed_entries} entries passed, {failed_entries} entries failed, {rejected}/{} rejections",
+        rejections.len()
+    );
+    if binaries != 0 {
+        totals.push_str(&format!(", {passed_binaries}/{binaries} binaries"));
     }
+    println!("{totals}");
 }

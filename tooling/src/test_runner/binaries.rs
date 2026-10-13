@@ -1,6 +1,7 @@
 //! Binary fixture discovery, execution, and reports.
 
 use std::fs;
+use std::io;
 use std::path::Path;
 use std::process::Command;
 
@@ -8,6 +9,7 @@ use super::arguments::RunnerError;
 use super::compare::{EntryReport, compare_binary};
 use super::fixtures::CompileFailure;
 use super::process::{RUN_TIMEOUT, required_binary, run_command};
+use super::suites::Suite;
 
 pub(super) struct BinaryReport {
     pub(super) name: String,
@@ -21,20 +23,31 @@ impl BinaryReport {
         self.compile_failure.is_none() && self.type_errors.is_empty()
     }
 
-    pub(super) fn passed(&self) -> bool {
+    /// Whether the binary did what was asked of it: with `no_run`, compiling and
+    /// type-checking is all that was.
+    pub(super) fn passed(&self, no_run: bool) -> bool {
         self.type_checked()
-            && self
-                .comparison
-                .as_ref()
-                .is_some_and(|comparison| comparison.passed)
+            && (no_run
+                || self
+                    .comparison
+                    .as_ref()
+                    .is_some_and(|comparison| comparison.passed))
     }
 }
 
-pub(super) fn list_binaries(root: &Path) -> Result<Vec<String>, RunnerError> {
-    let directory = root.join("fixtures/src/bin");
-    let listing = fs::read_dir(&directory).map_err(|error| {
-        RunnerError::io(format!("failed to list {}", directory.display()), error)
-    })?;
+/// The binaries of a suite: the programs in its `src/bin/`, when it has one.
+pub(super) fn list_binaries(root: &Path, suite: &Suite) -> Result<Vec<String>, RunnerError> {
+    let directory = root.join(suite.directory).join("src/bin");
+    let listing = match fs::read_dir(&directory) {
+        Ok(listing) => listing,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) => {
+            return Err(RunnerError::io(
+                format!("failed to list {}", directory.display()),
+                error,
+            ));
+        }
+    };
     let mut binaries = Vec::new();
     for entry in listing {
         let path = entry
@@ -53,12 +66,6 @@ pub(super) fn list_binaries(root: &Path) -> Result<Vec<String>, RunnerError> {
         }
     }
     binaries.sort();
-    if binaries.is_empty() {
-        return Err(RunnerError::Message(format!(
-            "no binary fixtures found in {}",
-            directory.display()
-        )));
-    }
     Ok(binaries)
 }
 
@@ -72,9 +79,9 @@ pub(super) fn run_binary(
     let mut native_command = Command::new(native_path);
     native_command.env("RUST_BACKTRACE", "0");
     let native = run_command(native_command, root, RUN_TIMEOUT, verbose)?;
-    let generated = output_directory.join("bin").join(format!("{name}.ts"));
-    let mut typescript_command = Command::new("deno");
-    typescript_command.arg("run").arg("-A").arg(generated);
-    let typescript = run_command(typescript_command, root, RUN_TIMEOUT, verbose)?;
-    Ok(compare_binary(name, native, typescript))
+    let generated_path = output_directory.join("bin").join(format!("{name}.ts"));
+    let mut generated_command = Command::new("deno");
+    generated_command.arg("run").arg("-A").arg(generated_path);
+    let generated = run_command(generated_command, root, RUN_TIMEOUT, verbose)?;
+    Ok(compare_binary(name, &native, &generated))
 }

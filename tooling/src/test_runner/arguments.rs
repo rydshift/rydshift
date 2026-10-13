@@ -3,6 +3,8 @@
 use std::env;
 use std::fmt;
 use std::io;
+use std::num::NonZeroUsize;
+use std::thread;
 
 #[derive(Debug)]
 pub(super) enum RunnerError {
@@ -40,7 +42,19 @@ impl std::error::Error for RunnerError {
 pub(super) struct Config {
     pub(super) verbose: bool,
     pub(super) no_run: bool,
+    /// How many fixture entries run at once.
+    pub(super) jobs: usize,
+    /// The suites to run, by package; every suite when empty.
+    pub(super) requested_suites: Vec<String>,
     pub(super) requested_modules: Vec<String>,
+}
+
+impl Config {
+    /// Whether the run covers everything: only then do the checks that belong to no one
+    /// module (binaries, rejections) run.
+    pub(super) fn is_full(&self) -> bool {
+        self.requested_modules.is_empty()
+    }
 }
 
 pub(super) enum Arguments {
@@ -48,15 +62,34 @@ pub(super) enum Arguments {
     Help,
 }
 
+pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]";
+
 pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut verbose = false;
     let mut no_run = false;
+    let mut jobs = None;
+    let mut requested_suites = Vec::new();
     let mut requested_modules = Vec::new();
-    for argument in env::args().skip(1) {
+    let mut arguments = env::args().skip(1);
+    while let Some(argument) = arguments.next() {
         match argument.as_str() {
             "-v" | "--verbose" => verbose = true,
             "--no-run" => no_run = true,
             "-h" | "--help" => return Ok(Arguments::Help),
+            "--jobs" => {
+                let value = arguments
+                    .next()
+                    .ok_or_else(|| RunnerError::Message("--jobs needs a count".to_owned()))?;
+                let count = value
+                    .parse::<NonZeroUsize>()
+                    .map_err(|_| RunnerError::Message(format!("invalid --jobs count `{value}`")))?;
+                jobs = Some(count.get());
+            }
+            "--suite" => requested_suites.push(
+                arguments
+                    .next()
+                    .ok_or_else(|| RunnerError::Message("--suite needs a package".to_owned()))?,
+            ),
             _ if argument.starts_with('-') => {
                 return Err(RunnerError::Message(format!(
                     "unknown option `{argument}`; use --help for usage"
@@ -65,9 +98,17 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
             _ => requested_modules.push(argument),
         }
     }
+    let jobs = match jobs {
+        Some(jobs) => jobs,
+        None => thread::available_parallelism()
+            .map_err(|error| RunnerError::io("failed to read the available parallelism", error))?
+            .get(),
+    };
     Ok(Arguments::Run(Config {
         verbose,
         no_run,
+        jobs,
+        requested_suites,
         requested_modules,
     }))
 }
