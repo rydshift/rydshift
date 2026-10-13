@@ -1,0 +1,20 @@
+// The `Ordering` namespace: exactly the functions and records generated code reaches through it.
+export {
+	LESS as Less,
+	EQUAL as Equal,
+	GREATER as Greater,
+	reverse,
+	thenOrdering as then_,
+	thenWith,
+	isLt,
+	isLe,
+	isGt,
+	isGe,
+	isEq,
+	isNe,
+	partialEqRecord as PartialEq,
+	ordRecord as Ord,
+	partialOrdRecord as PartialOrd,
+	debugRecord as Debug,
+	cloneRecord as Clone,
+} from "../ordering.ts";

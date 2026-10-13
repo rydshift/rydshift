@@ -1,0 +1,17 @@
+// The `Hasher` namespace: exactly the functions and records generated code reaches through it.
+export {
+	writeU8,
+	writeU16,
+	writeU32,
+	writeU64,
+	writeU128,
+	writeUsize,
+	writeI8,
+	writeI16,
+	writeI32,
+	writeI64,
+	writeI128,
+	writeIsize,
+	writeStr,
+	finish,
+} from "../hash.ts";
