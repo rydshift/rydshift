@@ -1,0 +1,49 @@
+//! Range constructors and operations.
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum RangeFunction {
+    Inclusive,
+    From,
+    To,
+    ToInclusive,
+    Contains(RangeKind),
+    IsEmpty(RangeKind),
+    Start,
+    End,
+    IntoInner,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum RangeKind {
+    Exclusive,
+    Inclusive,
+}
+
+impl RangeFunction {
+    pub fn parse(path: &str) -> Option<Self> {
+        Some(match path {
+            "core::ops::range::RangeInclusive::new" => Self::Inclusive,
+            "core::ops::range::Range::contains" => Self::Contains(RangeKind::Exclusive),
+            "core::ops::range::RangeInclusive::contains" => Self::Contains(RangeKind::Inclusive),
+            "core::ops::range::Range::is_empty" => Self::IsEmpty(RangeKind::Exclusive),
+            "core::ops::range::RangeInclusive::is_empty" => Self::IsEmpty(RangeKind::Inclusive),
+            "core::ops::range::RangeInclusive::start" => Self::Start,
+            "core::ops::range::RangeInclusive::end" => Self::End,
+            "core::ops::range::RangeInclusive::into_inner" => Self::IntoInner,
+            _ => return None,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::RangeFunction;
+
+    #[test]
+    fn parses_range_functions() {
+        assert_eq!(
+            RangeFunction::parse("core::ops::range::RangeInclusive::new"),
+            Some(RangeFunction::Inclusive)
+        );
+    }
+}

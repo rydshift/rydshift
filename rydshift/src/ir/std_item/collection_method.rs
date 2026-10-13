@@ -1,0 +1,184 @@
+//! A method of a map, a set, a deque or a heap, named by its collection and its operation.
+//! Every one of them is the same operation in each collection that has it.
+
+use super::collection::CollectionKind;
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct CollectionCall {
+    pub kind: CollectionKind,
+    pub operation: CollectionOperation,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum CollectionOperation {
+    New,
+    WithCapacity,
+    From,
+    Insert,
+    Get,
+    GetMut,
+    GetOrInsertWith,
+    Remove,
+    RemoveEntry,
+    Contains,
+    ContainsKey,
+    Len,
+    IsEmpty,
+    Clear,
+    Keys,
+    Values,
+    ValuesMut,
+    Iter,
+    IterMut,
+    Drain,
+    Retain,
+    Extend,
+    Entry,
+    Union,
+    Intersection,
+    Difference,
+    SymmetricDifference,
+    IsSubset,
+    IsSuperset,
+    IsDisjoint,
+    Range,
+    First,
+    Last,
+    FirstKeyValue,
+    LastKeyValue,
+    PopFirst,
+    PopLast,
+    SplitOff,
+    Append,
+    Front,
+    Back,
+    PushFront,
+    PushBack,
+    PopFront,
+    PopBack,
+    RotateLeft,
+    RotateRight,
+    Truncate,
+    MakeContiguous,
+    Push,
+    Pop,
+    Peek,
+    IntoSortedVec,
+    IntoVec,
+}
+
+impl CollectionCall {
+    pub fn parse(path: &str) -> Option<Self> {
+        let (owner, operation) = path.rsplit_once("::")?;
+        let kind = match owner {
+            "std::collections::hash::map::HashMap" => CollectionKind::HashMap,
+            "std::collections::hash::set::HashSet" => CollectionKind::HashSet,
+            "alloc::collections::btree::map::BTreeMap" => CollectionKind::BTreeMap,
+            "alloc::collections::btree::set::BTreeSet" => CollectionKind::BTreeSet,
+            "alloc::collections::vec_deque::VecDeque" => CollectionKind::VecDeque,
+            "alloc::collections::binary_heap::BinaryHeap" => CollectionKind::BinaryHeap,
+            _ => return None,
+        };
+        Some(Self {
+            kind,
+            operation: CollectionOperation::parse(operation)?,
+        })
+    }
+
+    /// Whether the collection keeps one entry per key, so that a second one is dropped.
+    pub fn keyed(self) -> bool {
+        match self.kind {
+            CollectionKind::HashMap
+            | CollectionKind::HashSet
+            | CollectionKind::BTreeMap
+            | CollectionKind::BTreeSet => true,
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => false,
+        }
+    }
+
+    /// Whether the method never drops a value it is given or holds.
+    pub(super) fn keeps_values(self) -> bool {
+        // These remove values without returning them.
+        let removes = matches!(
+            self.operation,
+            CollectionOperation::Clear
+                | CollectionOperation::Retain
+                | CollectionOperation::Truncate
+                | CollectionOperation::Drain
+        );
+        // A keyed collection drops the key or element it already holds, or the one it is
+        // given.
+        let replaces = self.keyed()
+            && matches!(
+                self.operation,
+                CollectionOperation::Insert
+                    | CollectionOperation::Remove
+                    | CollectionOperation::Extend
+                    | CollectionOperation::From
+                    | CollectionOperation::Append
+            );
+        !(removes || replaces)
+    }
+}
+
+impl CollectionOperation {
+    fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "new" => Self::New,
+            "with_capacity" => Self::WithCapacity,
+            "from" => Self::From,
+            "insert" => Self::Insert,
+            "get" => Self::Get,
+            "get_mut" => Self::GetMut,
+            "get_or_insert_with" => Self::GetOrInsertWith,
+            "remove" => Self::Remove,
+            "remove_entry" => Self::RemoveEntry,
+            "contains" => Self::Contains,
+            "contains_key" => Self::ContainsKey,
+            "len" => Self::Len,
+            "is_empty" => Self::IsEmpty,
+            "clear" => Self::Clear,
+            "keys" => Self::Keys,
+            "values" => Self::Values,
+            "values_mut" => Self::ValuesMut,
+            "iter" => Self::Iter,
+            "iter_mut" => Self::IterMut,
+            "drain" => Self::Drain,
+            "retain" => Self::Retain,
+            "extend" => Self::Extend,
+            "entry" => Self::Entry,
+            "union" => Self::Union,
+            "intersection" => Self::Intersection,
+            "difference" => Self::Difference,
+            "symmetric_difference" => Self::SymmetricDifference,
+            "is_subset" => Self::IsSubset,
+            "is_superset" => Self::IsSuperset,
+            "is_disjoint" => Self::IsDisjoint,
+            "range" => Self::Range,
+            "first" => Self::First,
+            "last" => Self::Last,
+            "first_key_value" => Self::FirstKeyValue,
+            "last_key_value" => Self::LastKeyValue,
+            "pop_first" => Self::PopFirst,
+            "pop_last" => Self::PopLast,
+            "split_off" => Self::SplitOff,
+            "append" => Self::Append,
+            "front" => Self::Front,
+            "back" => Self::Back,
+            "push_front" => Self::PushFront,
+            "push_back" => Self::PushBack,
+            "pop_front" => Self::PopFront,
+            "pop_back" => Self::PopBack,
+            "rotate_left" => Self::RotateLeft,
+            "rotate_right" => Self::RotateRight,
+            "truncate" => Self::Truncate,
+            "make_contiguous" => Self::MakeContiguous,
+            "push" => Self::Push,
+            "pop" => Self::Pop,
+            "peek" => Self::Peek,
+            "into_sorted_vec" => Self::IntoSortedVec,
+            "into_vec" => Self::IntoVec,
+            _ => return None,
+        })
+    }
+}

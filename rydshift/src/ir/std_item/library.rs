@@ -1,0 +1,188 @@
+//! Functions of the standard library that the resolver has nothing to decide about: the
+//! operands and the result say all a back end needs. Each names the Rust function; what it
+//! becomes is the back end's business.
+
+parsed_items! {
+    pub enum LibraryFunction {
+        // Shared pointers, cells and locks
+        ArcNew = "alloc::sync::Arc::new",
+        ArcStrongCount = "alloc::sync::Arc::strong_count",
+        ArcWeakCount = "alloc::sync::Arc::weak_count",
+        ArcDowngrade = "alloc::sync::Arc::downgrade",
+        ArcPtrEq = "alloc::sync::Arc::ptr_eq",
+        RcTryUnwrap = "alloc::rc::Rc::try_unwrap",
+        ArcTryUnwrap = "alloc::sync::Arc::try_unwrap",
+        WeakNew = "alloc::sync::Weak::new",
+        WeakUpgrade = "alloc::sync::Weak::upgrade",
+        WeakStrongCount = "alloc::rc::Weak::strong_count" | "alloc::sync::Weak::strong_count",
+        WeakWeakCount = "alloc::rc::Weak::weak_count" | "alloc::sync::Weak::weak_count",
+        CellReplace = "core::cell::Cell::replace",
+        CellIntoInner = "core::cell::Cell::into_inner",
+        CellSwap = "core::cell::Cell::swap",
+        RefCellTryBorrow = "core::cell::RefCell::try_borrow",
+        RefCellTryBorrowMut = "core::cell::RefCell::try_borrow_mut",
+        RefCellSwap = "core::cell::RefCell::swap",
+        RefClone = "core::cell::Ref::clone",
+        RefMap = "core::cell::Ref::map",
+        MutexNew = "std::sync::poison::mutex::Mutex::new",
+        MutexLock = "std::sync::poison::mutex::Mutex::lock",
+        MutexTryLock = "std::sync::poison::mutex::Mutex::try_lock",
+        MutexIntoInner = "std::sync::poison::mutex::Mutex::into_inner",
+        RwLockNew = "std::sync::poison::rwlock::RwLock::new",
+        RwLockRead = "std::sync::poison::rwlock::RwLock::read",
+        RwLockWrite = "std::sync::poison::rwlock::RwLock::write",
+        // `Option` and `Result`
+        OptionUnwrapUnchecked = "core::option::Option::unwrap_unchecked",
+        OptionInspect = "core::option::Option::inspect",
+        OptionAnd = "core::option::Option::and",
+        OptionTranspose = "core::option::Option::transpose",
+        ResultIsOkAnd = "core::result::Result::is_ok_and",
+        ResultIsErrAnd = "core::result::Result::is_err_and",
+        ResultAsRef = "core::result::Result::as_ref",
+        ResultMapOr = "core::result::Result::map_or",
+        ResultMapOrElse = "core::result::Result::map_or_else",
+        ResultInspect = "core::result::Result::inspect",
+        ResultInspectErr = "core::result::Result::inspect_err",
+        ResultAnd = "core::result::Result::and",
+        ResultOr = "core::result::Result::or",
+        ResultUnwrapUnchecked = "core::result::Result::unwrap_unchecked",
+        ResultUnwrapErrUnchecked = "core::result::Result::unwrap_err_unchecked",
+        ResultUnwrapOrElse = "core::result::Result::unwrap_or_else",
+        ResultIter = "core::result::Result::iter",
+        ResultTranspose = "core::result::Result::transpose",
+        ResultFlatten = "core::result::Result::flatten",
+        ResultCopied = "core::result::Result::copied",
+        // Comparisons by a function
+        CmpMaxBy = "core::cmp::max_by",
+        CmpMinBy = "core::cmp::min_by",
+        CmpMaxByKey = "core::cmp::max_by_key",
+        CmpMinByKey = "core::cmp::min_by_key",
+        // Text
+        StringWithCapacity = "alloc::string::String::with_capacity",
+        StringFromUtf8 = "alloc::string::String::from_utf8",
+        StringAsBytes = "alloc::string::String::as_bytes",
+        StringIntoBytes = "alloc::string::String::into_bytes",
+        StrIsCharBoundary = "core::str::str::is_char_boundary",
+        StrRsplit = "core::str::str::rsplit",
+        StrRmatches = "core::str::str::rmatches",
+        StrRmatchIndices = "core::str::str::rmatch_indices",
+        StrSplitn = "core::str::str::splitn",
+        StrRsplitn = "core::str::str::rsplitn",
+        StrSplitInclusive = "core::str::str::split_inclusive",
+        StrSplitAsciiWhitespace = "core::str::str::split_ascii_whitespace",
+        StrSplitTerminator = "core::str::str::split_terminator",
+        StrRsplitTerminator = "core::str::str::rsplit_terminator",
+        StrTrimLeft = "core::str::str::trim_left",
+        StrTrimRight = "core::str::str::trim_right",
+        StrTrimAscii = "core::str::str::trim_ascii",
+        StrTrimAsciiStart = "core::str::str::trim_ascii_start",
+        StrTrimAsciiEnd = "core::str::str::trim_ascii_end",
+        StrStripCircumfix = "core::str::str::strip_circumfix",
+        StrTrimPrefix = "core::str::str::trim_prefix",
+        StrTrimSuffix = "core::str::str::trim_suffix",
+        StrRsplitOnce = "core::str::str::rsplit_once",
+        StrMatches = "core::str::str::matches",
+        StrMatchIndices = "core::str::str::match_indices",
+        StrIsAscii = "core::str::str::is_ascii",
+        StrReplacen = "core::str::str::replacen",
+        StrEscapeDebug = "core::str::str::escape_debug",
+        StrFloorCharBoundary = "core::str::str::floor_char_boundary",
+        StrCeilCharBoundary = "core::str::str::ceil_char_boundary",
+        StrSplitAt = "core::str::str::split_at",
+        StrSplitAtChecked = "core::str::str::split_at_checked",
+        CharIsControl = "core::char::char::is_control",
+        CharIsDigit = "core::char::char::is_digit",
+        CharIsAscii = "core::char::char::is_ascii",
+        CharIsAsciiAlphanumeric = "core::char::char::is_ascii_alphanumeric",
+        CharIsAsciiOctdigit = "core::char::char::is_ascii_octdigit",
+        CharIsAsciiHexdigit = "core::char::char::is_ascii_hexdigit",
+        CharIsAsciiGraphic = "core::char::char::is_ascii_graphic",
+        CharIsAsciiWhitespace = "core::char::char::is_ascii_whitespace",
+        CharIsAsciiControl = "core::char::char::is_ascii_control",
+        CharToAsciiUppercase = "core::char::char::to_ascii_uppercase",
+        CharToAsciiLowercase = "core::char::char::to_ascii_lowercase",
+        CharLenUtf16 = "core::char::char::len_utf16",
+        CharEscapeDebug = "core::char::char::escape_debug",
+        CharFromU32 = "core::char::char::from_u32"
+            | "core::char::convert::from_u32"
+            | "core::char::from_u32",
+        // Time
+        DurationNew = "core::time::Duration::new",
+        DurationFromMicros = "core::time::Duration::from_micros",
+        DurationFromNanos = "core::time::Duration::from_nanos",
+        DurationFromSecsF64 = "core::time::Duration::from_secs_f64",
+        DurationFromSecsF32 = "core::time::Duration::from_secs_f32",
+        DurationTryFromSecsF64 = "core::time::Duration::try_from_secs_f64",
+        DurationTryFromSecsF32 = "core::time::Duration::try_from_secs_f32",
+        DurationIsZero = "core::time::Duration::is_zero",
+        DurationSubsecMicros = "core::time::Duration::subsec_micros",
+        DurationSubsecNanos = "core::time::Duration::subsec_nanos",
+        DurationAsMicros = "core::time::Duration::as_micros",
+        DurationAsNanos = "core::time::Duration::as_nanos",
+        DurationAsSecsF64 = "core::time::Duration::as_secs_f64",
+        DurationAsSecsF32 = "core::time::Duration::as_secs_f32",
+        DurationAbsDiff = "core::time::Duration::abs_diff",
+        DurationCheckedAdd = "core::time::Duration::checked_add",
+        DurationCheckedSub = "core::time::Duration::checked_sub",
+        DurationCheckedMul = "core::time::Duration::checked_mul",
+        DurationCheckedDiv = "core::time::Duration::checked_div",
+        DurationSaturatingAdd = "core::time::Duration::saturating_add",
+        DurationSaturatingSub = "core::time::Duration::saturating_sub",
+        DurationSaturatingMul = "core::time::Duration::saturating_mul",
+        DurationMulF64 = "core::time::Duration::mul_f64",
+        DurationDivF64 = "core::time::Duration::div_f64",
+        DurationDivDurationF64 = "core::time::Duration::div_duration_f64",
+        InstantNow = "std::time::Instant::now",
+        InstantElapsed = "std::time::Instant::elapsed",
+        InstantDurationSince = "std::time::Instant::duration_since",
+        InstantCheckedDurationSince = "std::time::Instant::checked_duration_since",
+        InstantSaturatingDurationSince = "std::time::Instant::saturating_duration_since",
+        InstantCheckedAdd = "std::time::Instant::checked_add",
+        InstantCheckedSub = "std::time::Instant::checked_sub",
+        SystemTimeNow = "std::time::SystemTime::now",
+        SystemTimeDurationSince = "std::time::SystemTime::duration_since",
+        SystemTimeElapsed = "std::time::SystemTime::elapsed",
+        SystemTimeCheckedAdd = "std::time::SystemTime::checked_add",
+        SystemTimeCheckedSub = "std::time::SystemTime::checked_sub",
+        SystemTimeErrorDuration = "std::time::SystemTimeError::duration",
+        // Vectors, slices and arrays
+        SliceCopyFromSlice = "core::slice::slice::copy_from_slice",
+        VecFrom = "alloc::vec::Vec::from",
+        ArrayLen = "core::array::array::len",
+        VecAppend = "alloc::vec::Vec::append",
+        VecFirst = "alloc::vec::Vec::first",
+        VecLast = "alloc::vec::Vec::last",
+        SliceFillWith = "core::slice::slice::fill_with",
+        SliceRotateRight = "core::slice::slice::rotate_right",
+        SliceChunksExact = "core::slice::slice::chunks_exact",
+        SliceSplitFirst = "core::slice::slice::split_first",
+        SliceSplitLast = "core::slice::slice::split_last",
+        ArrayMap = "core::array::array::map",
+    }
+}
+
+impl LibraryFunction {
+    /// Whether the function never drops a value it is given or holds.
+    pub(super) fn keeps_values(self) -> bool {
+        // Each of these drops the value it does not return or keep.
+        !matches!(
+            self,
+            Self::OptionAnd
+                | Self::ResultIsOkAnd
+                | Self::ResultIsErrAnd
+                | Self::ResultMapOr
+                | Self::ResultAnd
+                | Self::ResultOr
+                | Self::CmpMaxBy
+                | Self::CmpMinBy
+                | Self::CmpMaxByKey
+                | Self::CmpMinByKey
+        )
+    }
+
+    /// Whether the function orders two values by a key it computes, which is its third type
+    /// argument.
+    pub fn orders_by_key(self) -> bool {
+        matches!(self, Self::CmpMaxByKey | Self::CmpMinByKey)
+    }
+}

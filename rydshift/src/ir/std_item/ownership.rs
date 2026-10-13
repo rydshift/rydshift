@@ -1,0 +1,368 @@
+//! What each standard function can drop of the values it is given or holds. Most keep every one:
+//! they store it, return it, or hand it to a closure. The others drop one inside the library,
+//! where a back end has to run its drop glue.
+
+use super::StdItem;
+use super::cell::CellFunction;
+use super::clone::CloneFunction;
+use super::cmp::CmpFunction;
+use super::collection::{CollectionFunction, CollectionKind};
+use super::iter::IterFunction;
+use super::option_result::OptionResultFunction;
+use super::vec::VecFunction;
+
+/// What a standard function can drop inside the library.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Drops {
+    Nothing,
+    /// Any value it is given or holds.
+    Anything,
+    /// Only the argument at this position.
+    Argument(usize),
+    /// Only this part of its receiver: the payload of an `Option`, the value (0) or the error
+    /// (1) of a `Result`.
+    ReceiverPart(usize),
+    /// Only items of the iterator it is called on.
+    Items,
+}
+
+impl Drops {
+    fn unless(keeps_values: bool) -> Self {
+        if keeps_values {
+            Self::Nothing
+        } else {
+            Self::Anything
+        }
+    }
+}
+
+impl StdItem {
+    /// What the function can drop of the values it is given or holds.
+    pub fn drops(self) -> Drops {
+        match self {
+            Self::Cell(function) => Drops::unless(function.keeps_values()),
+            Self::Cmp(function) => Drops::unless(function.keeps_values()),
+            Self::Collection(function) => Drops::unless(function.keeps_values()),
+            Self::Iter(function) => function.drops(),
+            Self::OptionResult(function) => function.drops(),
+            Self::Vec(function) => Drops::unless(function.keeps_values()),
+            Self::Library(function) => Drops::unless(function.keeps_values()),
+            Self::CollectionMethod(call) => Drops::unless(call.keeps_values()),
+            // The target drops what it held.
+            Self::Clone(CloneFunction::CloneFrom) => Drops::Anything,
+            // These work on references, on values without drop glue, or move what they take.
+            Self::Char(_)
+            | Self::Clone(CloneFunction::Clone | CloneFunction::Default)
+            | Self::Duration(_)
+            | Self::Fmt(_)
+            | Self::Future(_)
+            | Self::Hint(_)
+            | Self::Mem(_)
+            | Self::Num(_)
+            | Self::Web(_)
+            | Self::Ops(_)
+            | Self::Panic(_)
+            | Self::Range(_)
+            | Self::Slice(_)
+            | Self::String(_) => Drops::Nothing,
+        }
+    }
+}
+
+impl CellFunction {
+    fn keeps_values(self) -> bool {
+        match self {
+            // `set` drops the value the cell held.
+            Self::CellSet => false,
+            Self::RcNew
+            | Self::RcDeref
+            | Self::RcStrongCount
+            | Self::RcWeakCount
+            | Self::RcDowngrade
+            | Self::RcPtrEq
+            | Self::WeakNew
+            | Self::WeakUpgrade
+            | Self::CellNew
+            | Self::CellGet
+            | Self::RefCellNew
+            | Self::RefCellBorrow
+            | Self::RefCellBorrowMut
+            | Self::RefCellIntoInner
+            | Self::RefCellReplace
+            | Self::RcGetMut
+            | Self::RcMakeMut
+            | Self::RcIntoInner
+            | Self::CellTake
+            | Self::RefCellReplaceWith
+            | Self::RefCellTake
+            | Self::RefMutMap
+            | Self::MutexGetMut
+            | Self::RefDeref
+            | Self::RefMutDeref => true,
+        }
+    }
+}
+
+impl CmpFunction {
+    fn keeps_values(self) -> bool {
+        match self {
+            // The one that is not returned is dropped.
+            Self::Max | Self::Min | Self::MinMethod | Self::MaxMethod | Self::Clamp => false,
+            Self::PartialLt
+            | Self::PartialLe
+            | Self::PartialGt
+            | Self::PartialGe
+            | Self::PartialCmp
+            | Self::PartialEq
+            | Self::PartialNe
+            | Self::OrdCmp
+            | Self::OrderingThen
+            | Self::OrderingThenWith
+            | Self::OrderingReverse
+            | Self::OrderingIsLt
+            | Self::OrderingIsLe
+            | Self::OrderingIsGt
+            | Self::OrderingIsGe
+            | Self::OrderingIsEq
+            | Self::OrderingIsNe
+            | Self::DiscriminantValue => true,
+        }
+    }
+}
+
+/// Whether a collection keeps one entry per key, and so drops what a second one brings.
+fn keyed(kind: CollectionKind) -> bool {
+    match kind {
+        CollectionKind::HashMap
+        | CollectionKind::HashSet
+        | CollectionKind::BTreeMap
+        | CollectionKind::BTreeSet => true,
+        CollectionKind::VecDeque | CollectionKind::BinaryHeap => false,
+    }
+}
+
+impl CollectionFunction {
+    fn keeps_values(self) -> bool {
+        match self {
+            // A keyed collection drops the key or the element a later one replaces.
+            Self::From(kind) => !keyed(kind),
+            // The value is dropped when the entry is occupied.
+            Self::OrInsert(_) => false,
+            // The iterator drops the entries that are left when it is dropped.
+            Self::IntoIter(_) => false,
+            // A second entry for a key is dropped.
+            Self::CollectHashMap
+            | Self::CollectHashSet
+            | Self::CollectBTreeMap
+            | Self::CollectBTreeSet => false,
+            // `insert_entry` drops the value the entry held.
+            Self::InsertEntry(_) => false,
+            Self::AndModify(_)
+            | Self::OrDefault(_)
+            | Self::OrInsertWith(_)
+            | Self::OrInsertWithKey(_)
+            | Self::EntryKey(_)
+            | Self::ReverseNew => true,
+        }
+    }
+}
+
+impl IterFunction {
+    fn drops(self) -> Drops {
+        match self {
+            // These consume items without handing them on: they skip some, keep one of
+            // several, or count them.
+            Self::Filter
+            | Self::Count
+            | Self::Find
+            | Self::Skip
+            | Self::TakeWhile
+            | Self::SkipWhile
+            | Self::StepBy
+            | Self::Min
+            | Self::Max
+            | Self::MinBy
+            | Self::MinByKey
+            | Self::MaxBy
+            | Self::MaxByKey
+            | Self::Last
+            | Self::Nth
+            | Self::NthBack
+            | Self::Rfind
+            // A sum or a comparison consumes its items, and a collection into an `Option` or
+            // a `Result` drops what it gathered when it stops early.
+            | Self::Sum
+            | Self::Product
+            | Self::Eq
+            | Self::Ne
+            | Self::Cmp
+            | Self::PartialCmp
+            | Self::Lt
+            | Self::Le
+            | Self::Gt
+            | Self::Ge
+            | Self::IsSorted
+            | Self::CollectOptionVec
+            | Self::CollectResultVec => Drops::Items,
+            // The value it repeats is dropped when fewer copies are taken than asked for.
+            Self::RepeatN | Self::Repeat => Drops::Anything,
+            // An item goes to a closure, into the result, or stays in the iterator.
+            Self::IntoIter
+            | Self::Enumerate
+            | Self::Map
+            | Self::Rev
+            | Self::CollectVec
+            | Self::CollectString
+            | Self::Copied
+            | Self::Cloned
+            | Self::All
+            | Self::Inspect
+            | Self::Take
+            | Self::FilterMap
+            | Self::Zip
+            | Self::Chain
+            | Self::Peekable
+            | Self::Peek
+            | Self::Next
+            | Self::NextBack
+            | Self::FlatMap
+            | Self::Flatten
+            | Self::Scan
+            | Self::Fold
+            | Self::Rfold
+            | Self::Reduce
+            | Self::TryFold
+            | Self::TryFoldOption
+            | Self::TryFoldResult
+            | Self::Position
+            | Self::Rposition
+            | Self::Any
+            | Self::FindMap
+            | Self::MapWhile
+            | Self::Fuse
+            | Self::ByRef
+            | Self::ForEach
+            | Self::SizeHint
+            | Self::Len
+            | Self::Unzip
+            | Self::Partition
+            | Self::Once
+            | Self::Empty
+            | Self::FromFn
+            | Self::Successors
+            | Self::Cycle
+            | Self::NextIf
+            | Self::NextIfEq
+            | Self::TryForEach
+            | Self::TryForEachOption
+            | Self::TryForEachResult => Drops::Nothing,
+        }
+    }
+}
+
+impl OptionResultFunction {
+    fn drops(self) -> Drops {
+        match self {
+            // A fallback that is not needed.
+            Self::BoolThenSome
+            | Self::OptionOr
+            | Self::OptionUnwrapOr
+            | Self::OptionOkOr
+            | Self::OptionMapOr
+            | Self::OptionGetOrInsert => Drops::Argument(1),
+            // A payload that is filtered out or replaced.
+            Self::OptionFilter | Self::OptionInsert => Drops::ReceiverPart(0),
+            // The error, when it panics or is discarded.
+            Self::ResultUnwrap
+            | Self::ResultExpect
+            | Self::ResultOk
+            | Self::ResultUnwrapOrDefault => Drops::ReceiverPart(1),
+            // The value, when it panics or is discarded.
+            Self::ResultUnwrapErr | Self::ResultExpectErr | Self::ResultErr => {
+                Drops::ReceiverPart(0)
+            }
+            // Either side: the one that has no partner, the error or the fallback.
+            Self::OptionZip | Self::OptionXor | Self::ResultUnwrapOr => Drops::Anything,
+            Self::BoolThen
+            | Self::OptionUnwrap
+            | Self::OptionExpect
+            | Self::OptionIsSome
+            | Self::OptionIsNone
+            | Self::OptionMap
+            | Self::OptionAndThen
+            | Self::OptionOrElse
+            | Self::OptionUnwrapOrElse
+            | Self::OptionUnwrapOrDefault
+            | Self::OptionOkOrElse
+            | Self::OptionTake
+            | Self::OptionReplace
+            | Self::OptionAsRef
+            | Self::OptionAsMut
+            | Self::OptionAsDeref
+            | Self::OptionAsDerefMut
+            | Self::OptionGetOrInsertWith
+            | Self::OptionFlatten
+            | Self::OptionIsSomeAnd
+            | Self::OptionIsNoneOr
+            | Self::OptionMapOrElse
+            | Self::OptionCopied
+            | Self::OptionCloned
+            | Self::OptionIter
+            | Self::ResultIsOk
+            | Self::ResultIsErr
+            | Self::ResultMapErr
+            | Self::ResultMap
+            | Self::ResultAndThen
+            | Self::ResultOrElse
+            | Self::ResultAsMut
+            | Self::OptionGetOrInsertDefault
+            | Self::OptionIterMut
+            | Self::OptionTakeIf
+            | Self::OptionUnzip
+            | Self::ResultIterMut
+            | Self::ResultCloned => Drops::Nothing,
+        }
+    }
+}
+
+impl VecFunction {
+    fn keeps_values(self) -> bool {
+        match self {
+            // These drop elements, or leave them to an iterator's drop. `vec![value; 0]` drops
+            // its value.
+            Self::IntoIter
+            | Self::Clear
+            | Self::Dedup
+            | Self::DedupByKey
+            | Self::Retain
+            | Self::Truncate
+            | Self::Drain
+            | Self::Splice
+            | Self::FromElem
+            | Self::Resize
+            | Self::ResizeWith
+            | Self::RetainMut
+            | Self::DedupBy => false,
+            Self::New
+            | Self::WithCapacity
+            | Self::BoxIntoVec
+            | Self::Push
+            | Self::WriteBoxViaMove
+            | Self::BoxNewUninit
+            | Self::BoxNew
+            | Self::Len
+            | Self::Iter
+            | Self::Pop
+            | Self::First
+            | Self::IsEmpty
+            | Self::ToVec
+            | Self::AsSlice
+            | Self::Insert
+            | Self::Remove
+            | Self::SwapRemove
+            | Self::Extend
+            | Self::ExtendFromSlice
+            | Self::SplitOff => true,
+        }
+    }
+}

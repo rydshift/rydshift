@@ -1,0 +1,41 @@
+//! Future operations emitted by async desugaring.
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum FutureFunction {
+    IntoFuture,
+    Poll,
+    PinNewUnchecked,
+    GetContext,
+    WakerNoop,
+    ContextFromWaker,
+    ContextWaker,
+    WakerWake,
+    BoxPin,
+    PinAsMut,
+    ThreadYield,
+}
+
+impl FutureFunction {
+    pub fn parse(path: &str) -> Option<Self> {
+        match path {
+            "core::future::into_future::IntoFuture::into_future" => Some(Self::IntoFuture),
+            "core::future::future::Future::poll" => Some(Self::Poll),
+            "core::pin::Pin::new_unchecked"
+            | "core::pin::Pin::new"
+            | "core::pin::pin_new_unchecked_in_helper" => Some(Self::PinNewUnchecked),
+            "core::future::get_context" => Some(Self::GetContext),
+            "core::task::wake::Waker::noop" => Some(Self::WakerNoop),
+            "core::task::wake::Context::from_waker" => Some(Self::ContextFromWaker),
+            "core::task::wake::Context::waker" => Some(Self::ContextWaker),
+            "core::task::wake::Waker::wake" | "core::task::wake::Waker::wake_by_ref" => {
+                Some(Self::WakerWake)
+            }
+            "alloc::boxed::Box::pin" => Some(Self::BoxPin),
+            "core::pin::Pin::as_mut"
+            | "core::pin::Pin::get_mut"
+            | "core::pin::Pin::get_unchecked_mut" => Some(Self::PinAsMut),
+            "std::thread::functions::yield_now" => Some(Self::ThreadYield),
+            _ => None,
+        }
+    }
+}
