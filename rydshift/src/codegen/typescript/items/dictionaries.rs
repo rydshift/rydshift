@@ -1,9 +1,10 @@
 //! TypeScript types for proof dictionaries passed to generic items.
 
-use oxc_ast::ast::TSType;
+use oxc_ast::ast::{TSSignature, TSType};
 
 use super::super::TsCodegen;
 use super::super::calls::records::runtime_bound;
+use super::super::drops::carries_associated_glue;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
@@ -257,6 +258,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some((name, ty, true))
                 })
         });
+        // The glue of each associated type, where the impl's type for it has some.
+        let associated_drops = trait_item
+            .associated_types
+            .iter()
+            .filter_map(|associated| self.associated_drop_signature(bound, &associated.id));
         self.js.ty_literal(
             methods
                 .chain(
@@ -265,7 +271,33 @@ impl<'a> TsCodegen<'_, 'a> {
                         .chain(associated_bounds)
                         .map(|(key, ty, readonly)| self.js.property_signature(&key, ty, readonly)),
                 )
+                .chain(associated_drops)
                 .collect(),
+        )
+    }
+
+    /// `Name_drop?: (value: T) => void`: the member of a record of `bound` that holds the drop
+    /// glue of the associated type `T`.
+    pub(in crate::codegen::typescript) fn associated_drop_signature(
+        &self,
+        bound: &TraitRef,
+        associated: &AssociatedTypeId,
+    ) -> Option<TSSignature<'a>> {
+        let projection = Type::Projection {
+            trait_ref: Box::new(bound.clone()),
+            associated: associated.clone(),
+        };
+        let glue = self.js.ty_function(
+            vec![JsParam {
+                name: RecordParameter::Value.as_str().to_string(),
+                ty: Some(self.compile_type(&projection)),
+                optional: false,
+            }],
+            self.js.ty_void(),
+        );
+        Some(
+            self.js
+                .optional_property_signature(&self.associated_drop_member_name(associated)?, glue),
         )
     }
 
@@ -281,10 +313,35 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(associated_bound_member(name, bound_index))
     }
 
+    /// The type of the record of a standard trait: its methods, and the glue of each
+    /// associated type they hand out, where that type has some.
     pub(in crate::codegen::typescript) fn std_dictionary_type(
         &self,
         bound: &TraitRef,
     ) -> TSType<'a> {
+        let record = self.std_record_type(bound);
+        if !carries_associated_glue(bound.trait_id) {
+            return record;
+        }
+        let drops: Vec<_> = self
+            .dictionary_projections(bound)
+            .iter()
+            .filter_map(|projection| {
+                let Type::Projection { associated, .. } = projection else {
+                    return None;
+                };
+                self.associated_drop_signature(bound, associated)
+            })
+            .collect();
+        if drops.is_empty() {
+            record
+        } else {
+            self.js
+                .ty_intersection(vec![record, self.js.ty_literal(drops)])
+        }
+    }
+
+    fn std_record_type(&self, bound: &TraitRef) -> TSType<'a> {
         let self_ty = &bound.self_ty;
         let binary = |method: TraitMethod, output: Type| {
             self.js.ty_object(vec![(

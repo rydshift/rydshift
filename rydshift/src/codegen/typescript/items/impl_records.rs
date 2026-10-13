@@ -3,6 +3,7 @@
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 
 use super::super::calls::records::runtime_bound;
+use super::super::drops::carries_associated_glue;
 use super::super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::super::names::{Positional, value_case};
 use super::super::runtime::ordering::TraitMethod;
@@ -48,6 +49,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         self.proof_dictionaries.borrow_mut().clear();
         let glue_params = self.bind_parameter_glue(None, &implementation.generics);
+        self.bounds
+            .borrow_mut()
+            .clone_from(&implementation.generics.bounds);
         self.projections.borrow_mut().clear();
         self.projections.borrow_mut().extend(
             implementation
@@ -312,12 +316,7 @@ impl<'a> TsCodegen<'_, 'a> {
             arguments.extend(self.forwarded_glue(
                 &implementation.generics,
                 &function.generics,
-                |parameter| {
-                    self.parameter_glue
-                        .borrow()
-                        .get(parameter)
-                        .map(|name| self.js.ident(name))
-                },
+                |parameter| self.held_glue(&Type::Parameter(parameter.clone())),
                 |parameter| {
                     own_glue
                         .iter()
@@ -475,6 +474,11 @@ impl<'a> TsCodegen<'_, 'a> {
             properties.push((value_case(&symbol.name), self.symbol(constant.symbol, span)));
         }
         for associated in &implementation.associated_types {
+            if carries_associated_glue(trait_ref.trait_id)
+                && let Some(glue) = self.drop_function(&associated.ty, span)
+            {
+                properties.push((self.associated_drop_member_name(&associated.id)?, glue));
+            }
             for (bound_index, proof) in associated.proofs.iter().enumerate() {
                 if !runtime_bound(proof.trait_ref.trait_id) {
                     continue;

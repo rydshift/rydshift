@@ -10,7 +10,8 @@ use super::js::Param as JsParam;
 use super::runtime::RuntimeType;
 use super::runtime::javascript::CallableMember;
 use crate::codegen::traits::Codegen;
-use crate::ir::std_item::StdType;
+use crate::ir::call::TraitId;
+use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{IntType, Type};
 use dynamic::fat_tail;
@@ -107,10 +108,15 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Whether a mutable borrow of `pointee` is a reference object. A type parameter that
-    /// stands for a callable is a function, which a borrow reaches directly.
+    /// stands for a callable is a function, and one that stands for an iterator is an object:
+    /// a borrow reaches either directly.
     pub(in crate::codegen::typescript) fn reference_is_boxed(&self, pointee: &Type) -> bool {
         if let Type::Parameter(parameter) = pointee.peel_references()
-            && self.callable_parameters.borrow().contains_key(parameter)
+            && (self.callable_parameters.borrow().contains_key(parameter)
+                || self.bounds.borrow().iter().any(|bound| {
+                    bound.trait_id == TraitId::Std(StdTrait::Iterator)
+                        && bound.self_ty == Type::Parameter(parameter.clone())
+                }))
         {
             return false;
         }

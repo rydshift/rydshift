@@ -219,9 +219,11 @@ decision is a configuration error.
     function returns the updated values and the caller reassigns).
 - **Current:** `copy-on-move` for `Copy` values, and `ref-box` for `&mut` to
   numbers, strings, enums and options; `&mut` to an object is the object, and
-  assignment through it replaces its contents in place. A copy reaches as deep as
-  Rust's: through tuples, arrays, structs, enum variants and the payloads of
-  `Option` and `Result`, and through the `Clone` dictionary for a `Copy` type
+  assignment through it replaces its contents in place. A `&mut T` to a type
+  parameter is whichever of the two its holder keeps: generic code cannot know,
+  so it reads and writes such a reference through the runtime. A copy reaches as
+  deep as Rust's: through tuples, arrays, structs, enum variants and the payloads
+  of `Option` and `Result`, and through the record of the `Copy` bound for a type
   parameter. `mem::swap`, `mem::replace` and `mem::take` are exact.
 - **Constants:** every use of a `const` is a value of its own, as in Rust, so
   changing one use never changes another. A constant nothing can change in place
@@ -233,7 +235,10 @@ decision is a configuration error.
 - **Drops:** values are dropped where Rust drops them. A temporary lives until
   the end of the scope rustc assigns it (the enclosing statement, a condition, a
   match arm), so a `RefCell` borrow taken in an `if` condition is released before
-  the body runs; a value nobody takes is dropped where it was produced.
+  the body runs; a value nobody takes is dropped where it was produced. Generic
+  code drops a value of a type parameter with the drop function its caller hands
+  it for that type, and a value of an associated type with the one the bound's
+  record carries.
 
 ### 5.5 Equality and ordering
 
@@ -283,8 +288,11 @@ decision is a configuration error.
     each bound.
   - `prototype`: with `class` structs, trait methods become class methods.
 - `dyn Trait` and `impl Trait` resolve to the trait's interface type under both.
-- **Current:** `namespaced`. A generic impl's record is a factory taking the
-  impl's own dictionaries and const parameters. `impl Trait` is its hidden type.
+- **Current:** `namespaced`. A generic function takes, after its operands, its
+  const parameters, a dictionary for each bound, and one optional drop function
+  for each type parameter whose values may need dropping. A generic impl's
+  record is a factory taking the same for the impl, and a trait method takes
+  them for the generics it declares itself. `impl Trait` is its hidden type.
   A pointer to a trait object is a fat pointer, `{ data, vtable }`, as in Rust:
   for `&dyn Trait` and `Box<dyn Trait>` the data is the concrete value, and for a
   trait object behind `Rc`, `RefCell` or a guard it is those wrappers, so

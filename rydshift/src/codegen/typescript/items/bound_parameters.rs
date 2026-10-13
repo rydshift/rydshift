@@ -2,15 +2,14 @@
 
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
-use super::super::runtime::iterator::IteratorRecordMethod;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::{BoundDictionary, TsCodegen};
 use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
 use crate::ir::generics::TraitRef;
-use crate::ir::std_item::{StdTrait, StdType};
-use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use crate::ir::std_item::StdTrait;
+use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// One dictionary parameter per bound, in declaration order. A bound whose self type is a
@@ -76,25 +75,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             TraitId::User(symbol) => self.user_dictionary_type(symbol, bound),
             TraitId::Std(StdTrait::From | StdTrait::FromStr) => self.std_dictionary_type(bound),
-            TraitId::Std(StdTrait::Iterator) => {
-                let item = Type::Projection {
-                    trait_ref: Box::new(bound.clone()),
-                    associated: AssociatedTypeId::Std(StdAssociatedType::Item),
-                };
-                let next_ty = self.js.ty_function(
-                    vec![JsParam {
-                        name: RecordParameter::Iterator.as_str().to_string(),
-                        ty: Some(self.compile_type(&bound.self_ty)),
-                        optional: false,
-                    }],
-                    self.compile_type(&Type::Std(StdType::Option, vec![item])),
-                );
-                self.js.ty_object(vec![(
-                    IteratorRecordMethod::Next.as_str().to_string(),
-                    next_ty,
-                    true,
-                )])
-            }
+            TraitId::Std(StdTrait::Iterator) => self.std_dictionary_type(bound),
             TraitId::Std(
                 StdTrait::Fmt(_)
                 | StdTrait::Clone

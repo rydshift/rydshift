@@ -1,7 +1,11 @@
 //! A value whose type is a type parameter is dropped by the generic code that owns it, with the
 //! drop of the type it was instantiated with.
 
+use std::future::Future;
+use std::ops::Add;
+use std::pin::pin;
 use std::rc::Rc;
+use std::task::{Context, Poll, Waker};
 
 struct Noisy(&'static str);
 
@@ -202,6 +206,126 @@ fn apply_to<S, T>(sink: &S, value: T, function: fn(&S, T)) {
     function(sink, value);
 }
 
+trait Maker {
+    type Made;
+
+    fn make(&self) -> Self::Made;
+}
+
+struct NoisyMaker(&'static str);
+
+impl Maker for NoisyMaker {
+    type Made = Noisy;
+
+    fn make(&self) -> Noisy {
+        Noisy(self.0)
+    }
+}
+
+struct NumberMaker;
+
+impl Maker for NumberMaker {
+    type Made = i32;
+
+    fn make(&self) -> i32 {
+        7
+    }
+}
+
+fn make_and_drop<M: Maker>(maker: &M) {
+    let _made = maker.make();
+    println!("made");
+}
+
+fn make_pair<M: Maker>(maker: &M) -> M::Made {
+    let first = maker.make();
+    let _second = (maker.make(), 1);
+    println!("made a pair");
+    first
+}
+
+fn drain<I: Iterator>(items: I) -> usize {
+    let mut count = 0;
+    for _item in items {
+        count += 1;
+        println!("item {count}");
+    }
+    count
+}
+
+fn first_item<I: Iterator>(mut items: I) -> Option<I::Item> {
+    let first = items.next();
+    let _second = items.next();
+    println!("took two");
+    first
+}
+
+struct Countdown(u32);
+
+impl Iterator for Countdown {
+    type Item = Noisy;
+
+    fn next(&mut self) -> Option<Noisy> {
+        if self.0 == 0 {
+            return None;
+        }
+        self.0 -= 1;
+        Some(Noisy(if self.0 == 0 { "last" } else { "counted" }))
+    }
+}
+
+struct Tag(&'static str);
+
+impl Add for Tag {
+    type Output = Noisy;
+
+    fn add(self, other: Tag) -> Noisy {
+        println!("adding {} and {}", self.0, other.0);
+        Noisy("sum")
+    }
+}
+
+fn add_and_drop<T: Add>(left: T, right: T) {
+    let _sum = left + right;
+    println!("added");
+}
+
+fn block_on<F: Future>(future: F) -> F::Output {
+    let mut future = pin!(future);
+    let mut context = Context::from_waker(Waker::noop());
+    loop {
+        if let Poll::Ready(value) = future.as_mut().poll(&mut context) {
+            return value;
+        }
+    }
+}
+
+fn run_and_drop<F: Future>(future: F) {
+    let _output = block_on(future);
+    println!("ran");
+}
+
+trait Factory {
+    type Line: Maker;
+
+    fn line(&self) -> Self::Line;
+}
+
+struct NoisyFactory;
+
+impl Factory for NoisyFactory {
+    type Line = NoisyMaker;
+
+    fn line(&self) -> NoisyMaker {
+        NoisyMaker("lined")
+    }
+}
+
+fn through_factory<F: Factory>(factory: &F) {
+    let _made = factory.line().make();
+    println!("through the factory");
+}
+
 fn count_owners<T>(shared: Rc<T>) -> usize {
     Rc::strong_count(&shared)
 }
@@ -298,6 +422,28 @@ pub fn main() {
     apply_to(&Quiet, Noisy("z6"), Sink::accept);
     apply_once(Noisy("z7"), |value| Quiet.accept(value));
     apply(5, consume);
+
+    make_and_drop(&NoisyMaker("made-1"));
+    make_and_drop(&NumberMaker);
+    let kept = make_pair(&NoisyMaker("made-2"));
+    println!("kept {}", kept.0);
+    println!("number {}", make_pair(&NumberMaker));
+    println!(
+        "drained {}",
+        drain(vec![Noisy("d1"), Noisy("d2")].into_iter())
+    );
+    println!("drained {}", drain(Countdown(2)));
+    println!("drained {}", drain([1, 2, 3].into_iter()));
+    let first = first_item(vec![Noisy("f1"), Noisy("f2"), Noisy("f3")].into_iter());
+    println!("first is some: {}", first.is_some());
+    drop(first);
+
+    add_and_drop(Tag("left"), Tag("right"));
+    add_and_drop(1, 2);
+    run_and_drop(async { Noisy("output") });
+    run_and_drop(async { 5 });
+
+    through_factory(&NoisyFactory);
 
     println!("end of main");
 }

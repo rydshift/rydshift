@@ -69,6 +69,11 @@ pub(super) fn const_parameter(id: &GenericParamId, module: Option<&NameScope>) -
 
 /// The member of a record that holds the record of an associated type's bound. The underscore
 /// keeps it apart from a method: a method's name has none once it is in camel case.
+/// The member of a trait's record that holds the drop glue of the associated type `name`.
+pub(super) fn associated_drop_member(name: &str) -> String {
+    format!("{name}_drop")
+}
+
 pub(super) fn associated_bound_member(name: &str, bound_index: usize) -> String {
     format!("{}_{bound_index}", value_case(name))
 }

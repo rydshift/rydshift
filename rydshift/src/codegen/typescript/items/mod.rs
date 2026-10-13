@@ -272,6 +272,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.drop_flags.borrow_mut().clear();
         self.part_flags.borrow_mut().clear();
         self.proof_dictionaries.borrow_mut().clear();
+        *self.bounds.borrow_mut() = parent
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .chain(&function.generics.bounds)
+            .cloned()
+            .collect();
         self.projections.borrow_mut().clear();
         self.projections.borrow_mut().extend(
             parent

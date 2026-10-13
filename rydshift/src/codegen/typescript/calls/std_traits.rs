@@ -68,6 +68,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.operands(arguments),
             );
         }
+        // Every iterator is `IntoIterator` as itself, and a type parameter that is one has no
+        // other impl to select.
+        if method == StdTraitMethodName::IntoIterator
+            && matches!(
+                proof.trait_ref.self_ty,
+                Type::Parameter(_) | Type::Projection { .. }
+            )
+        {
+            return match self.operands(arguments).into_iter().next() {
+                Some(iterator) => iterator,
+                None => self.rejected(span, "rydshift: IntoIterator call without a value"),
+            };
+        }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty),

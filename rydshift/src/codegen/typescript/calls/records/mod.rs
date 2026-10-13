@@ -15,7 +15,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
-use crate::ir::types::{IntType, Type};
+use crate::ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
 pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
     members::runtime_bound(trait_id)
@@ -49,6 +49,24 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let record = self.proved_record(bound, span)?;
+        // A future the runtime made yields its first type argument, and its record carries
+        // the glue of that value.
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+            && matches!(bound.source, ProofSource::Standard | ProofSource::Builtin)
+            && let Type::Std(StdType::Future, arguments) = bound.trait_ref.self_ty.peel_references()
+            && let Some(glue) = arguments
+                .first()
+                .and_then(|output| self.drop_function(output, span))
+            && let Some(member) =
+                self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Output))
+        {
+            return Some(self.js.object_with_spread(record, [(member, glue)]));
+        }
+        Some(record)
+    }
+
+    fn proved_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         match bound.source {
             ProofSource::EnclosingBound {
                 index,

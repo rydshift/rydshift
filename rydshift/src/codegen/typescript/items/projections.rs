@@ -2,10 +2,15 @@
 
 use super::super::TsCodegen;
 use super::super::calls::records::runtime_bound;
+use super::substitutions::substitute_trait_ref;
 use crate::ir::call::TraitId;
 use crate::ir::generics::{Generics, TraitRef};
 use crate::ir::std_item::StdTrait;
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+
+/// How far a dictionary's type is followed through the bounds a trait declares on its
+/// associated types. A trait whose associated type is bound by the trait itself never ends.
+const NESTED_BOUNDS: usize = 4;
 
 pub(super) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
     match ty {
@@ -104,12 +109,36 @@ impl TsCodegen<'_, '_> {
             .chain(&own.bounds)
             .filter(|bound| runtime_bound(bound.trait_id))
         {
-            collect_projections(&bound.self_ty, &mut found);
-            for argument in &bound.arguments {
-                collect_projections(argument, &mut found);
-            }
-            found.extend(self.dictionary_projections(bound));
+            self.collect_dictionary_projections(bound, &mut found, NESTED_BOUNDS);
         }
         found
+    }
+
+    /// The associated types the dictionary of `bound` is written with, and those of the
+    /// records it keeps for the bounds its trait declares on its associated types.
+    fn collect_dictionary_projections(
+        &self,
+        bound: &TraitRef,
+        found: &mut Vec<Type>,
+        depth: usize,
+    ) {
+        collect_projections(&bound.self_ty, found);
+        for argument in &bound.arguments {
+            collect_projections(argument, found);
+        }
+        found.extend(self.dictionary_projections(bound));
+        let (Some(declaration), Some(deeper)) =
+            (self.index.user_trait(bound.trait_id), depth.checked_sub(1))
+        else {
+            return;
+        };
+        for associated in &declaration.associated_types {
+            for associated_bound in &associated.bounds {
+                if runtime_bound(associated_bound.trait_id) {
+                    let selected = substitute_trait_ref(associated_bound, declaration, bound);
+                    self.collect_dictionary_projections(&selected, found, deeper);
+                }
+            }
+        }
     }
 }

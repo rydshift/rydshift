@@ -9,6 +9,7 @@ use super::super::runtime::iterator::{IteratorMethod, IteratorRecordMethod};
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{DurationMethod, RuntimeValue};
+use super::instantiate::instantiate_type;
 use super::vec::element_of;
 use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, ProofSource, TraitId};
@@ -194,10 +195,28 @@ impl<'a> TsCodegen<'_, 'a> {
                     [self.js.ident(iterator)],
                 ),
             );
-            return Some(
-                self.js
-                    .object([(IteratorRecordMethod::Next.as_str().to_string(), next)]),
-            );
+            // A standard iterator's first type argument is its item.
+            let item = match bound.trait_ref.self_ty.peel_references() {
+                Type::Std(_, arguments) => arguments.first(),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. } => None,
+            };
+            return Some(self.iterator_record_value(next, item, span));
         };
         let Some(implementation) = self.index.implementation(bound.trait_ref.trait_id, *symbol)
         else {
@@ -228,11 +247,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 [self.js.ident(iterator)],
             ),
         );
-        let _ = self.compile_type(&item_type.ty);
-        Some(
-            self.js
-                .object([(IteratorRecordMethod::Next.as_str().to_string(), next)]),
-        )
+        let item = instantiate_type(&item_type.ty, &bound.type_arguments);
+        Some(self.iterator_record_value(next, Some(&item), span))
+    }
+
+    /// `{ next, Item_drop }`: an `Iterator` record, with the glue of its items where they have
+    /// some.
+    fn iterator_record_value(
+        &self,
+        next: JsExpression<'a>,
+        item: Option<&Type>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let mut members = vec![(IteratorRecordMethod::Next.as_str().to_string(), next)];
+        let glue = item.and_then(|item| self.drop_function(item, span));
+        let member =
+            self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item));
+        if let (Some(glue), Some(member)) = (glue, member) {
+            members.push((member, glue));
+        }
+        self.js.object(members)
     }
 }
 

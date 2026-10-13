@@ -4,6 +4,7 @@ mod glue;
 mod loops;
 mod owned;
 mod parameters;
+pub(super) use parameters::carries_associated_glue;
 mod parts;
 mod shapes;
 pub(super) mod temporaries;
@@ -94,16 +95,17 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Str
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Projection { .. }
             | Type::Reference { .. }
             // The platform owns a host value: nothing here drops it.
             | Type::Host(_) => DropSupport::None,
-            // Its glue is whatever the caller handed over, if this item takes any for it.
-            Type::Parameter(parameter) => {
-                if self.parameter_glue.borrow().contains_key(parameter) {
-                    DropSupport::Plain
-                } else {
-                    DropSupport::None
+            // Its glue is whatever this item was handed for it: as a parameter, or in the
+            // record of the bound that defines an associated type.
+            Type::Parameter(_) | Type::Projection { .. } => {
+                let known = self.projections.borrow().get(ty).cloned();
+                match known {
+                    Some(known) => self.drop_support(&known, visiting),
+                    None if self.held_glue(ty).is_some() => DropSupport::Plain,
+                    None => DropSupport::None,
                 }
             }
             // A closure drops what it captured by move. What a `dyn Fn` owns is known only

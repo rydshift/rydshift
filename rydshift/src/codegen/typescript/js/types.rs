@@ -114,6 +114,23 @@ impl<'a> Js<'a> {
         TSType::new_ts_type_literal(SPAN, self.vec(members), self)
     }
 
+    /// `readonly key?: ty | undefined`: a member that may be left out or written as `undefined`.
+    pub fn optional_property_signature(&self, key: &str, ty: TSType<'a>) -> TSSignature<'a> {
+        TSSignature::TSPropertySignature(TSPropertySignature::boxed(
+            SPAN,
+            false,
+            true,
+            true,
+            self.property_key(key),
+            Some(TSTypeAnnotation::boxed(
+                SPAN,
+                self.ty_union(vec![ty, self.ty_undefined()]),
+                self,
+            )),
+            self,
+        ))
+    }
+
     pub fn property_signature(&self, key: &str, ty: TSType<'a>, readonly: bool) -> TSSignature<'a> {
         TSSignature::TSPropertySignature(TSPropertySignature::boxed(
             SPAN,

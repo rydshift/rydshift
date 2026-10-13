@@ -29,7 +29,7 @@ use crate::ir::adt::Adt;
 use crate::ir::body::{Block, Body, PartStep, Statement as IrStatement};
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
-use crate::ir::generics::GenericParamId;
+use crate::ir::generics::{GenericParamId, TraitRef};
 use crate::ir::item::{Constant, Function, Impl, Trait, TypeAlias};
 use crate::ir::pattern::Pattern;
 use crate::ir::symbol::{LocalId, LoopId, ModuleId, SpanId, SymbolId};
@@ -111,8 +111,11 @@ pub struct TsCodegen<'ir, 'a> {
     projections: RefCell<HashMap<Type, Type>>,
     projection_names: RefCell<HashMap<Type, String>>,
     callable_parameters: RefCell<HashMap<GenericParamId, Type>>,
-    /// The parameter that holds the drop glue of each type parameter in scope.
-    parameter_glue: RefCell<HashMap<GenericParamId, String>>,
+    /// The parameter that holds the drop glue of each type parameter in scope. Inside the
+    /// glue function of a type, also of each associated type that the type mentions.
+    parameter_glue: RefCell<HashMap<Type, String>>,
+    /// The bounds of the item being generated, in the order of their dictionaries.
+    bounds: RefCell<Vec<TraitRef>>,
     /// Active loops and the destination receiving each loop's break value.
     loops: RefCell<HashMap<LoopId, (String, body::Dest)>>,
     /// Where statements go: the innermost open statement list last.
@@ -165,6 +168,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             projection_names: RefCell::default(),
             callable_parameters: RefCell::default(),
             parameter_glue: RefCell::default(),
+            bounds: RefCell::default(),
             loops: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),
             drop_glue_names: RefCell::default(),

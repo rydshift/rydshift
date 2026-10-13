@@ -57,9 +57,12 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         value: JsExpression<'a>,
     ) -> Option<Statement<'a>> {
-        if let Type::Parameter(parameter) = ty {
-            let name = self.parameter_glue.borrow().get(parameter).cloned()?;
-            return Some(self.parameter_drop(&name, value));
+        if matches!(ty, Type::Parameter(_) | Type::Projection { .. }) {
+            let known = self.projections.borrow().get(ty).cloned();
+            return match known {
+                Some(known) => self.drop_call(&known, value),
+                None => self.held_drop(ty, value),
+            };
         }
         if let Type::Std(std_type, arguments) = ty {
             match std_drop(*std_type) {
@@ -119,19 +122,12 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// What the glue function of `ty` is handed for the type parameters `ty` mentions: the glue
-    /// each has here.
+    /// What the glue function of `ty` is handed for the type parameters and associated types
+    /// that `ty` mentions: the glue each has here.
     fn mentioned_glue(&self, ty: &Type) -> Vec<JsExpression<'a>> {
-        let mut mentioned = Vec::new();
-        type_parameters(ty, &mut mentioned);
-        let glue = mentioned
+        let glue = opaque_types(ty)
             .iter()
-            .map(|parameter| {
-                self.parameter_glue
-                    .borrow()
-                    .get(parameter)
-                    .map(|name| self.js.ident(name))
-            })
+            .map(|opaque| self.drop_function(opaque, SpanId(0)))
             .collect();
         self.trailing_optional(glue)
     }
@@ -143,9 +139,12 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        if let Type::Parameter(parameter) = ty {
-            let name = self.parameter_glue.borrow().get(parameter).cloned()?;
-            return Some(self.js.ident(&name));
+        if matches!(ty, Type::Parameter(_) | Type::Projection { .. }) {
+            let known = self.projections.borrow().get(ty).cloned();
+            return match known {
+                Some(known) => self.drop_function(&known, span),
+                None => self.held_glue(ty),
+            };
         }
         if self.drop_support(ty, &mut HashSet::new()) == DropSupport::Plain
             && glue_function_drops(ty)
@@ -181,18 +180,30 @@ impl<'a> TsCodegen<'_, 'a> {
             .borrow_mut()
             .insert(ty.clone(), name.clone());
         let value = "value";
-        // Glue is declared beside the items, where no type parameter is in scope: it takes
-        // the ones its type mentions as its own, and the glue of each.
+        // Glue is declared beside the items, where no type parameter is in scope and no bound
+        // has a record: it takes the parameters its type mentions as its own, stands each
+        // associated type for one more, and takes the glue of each of them.
         let mut mentioned = Vec::new();
         type_parameters(ty, &mut mentioned);
-        let handed: Vec<(GenericParamId, String)> = mentioned
+        let opaque = opaque_types(ty);
+        let handed: Vec<(Type, String)> = opaque
             .iter()
             .enumerate()
-            .map(|(index, parameter)| (parameter.clone(), Positional::Drop.name(index)))
+            .map(|(index, opaque)| (opaque.clone(), Positional::Drop.name(index)))
             .collect();
-        let outer = self
+        let associated: Vec<(Type, String)> = opaque
+            .iter()
+            .filter(|opaque| matches!(opaque, Type::Projection { .. }))
+            .enumerate()
+            .map(|(index, opaque)| (opaque.clone(), Positional::Associated.name(index)))
+            .collect();
+        let outer_glue = self
             .parameter_glue
             .replace(handed.iter().cloned().collect());
+        let outer_names = self
+            .projection_names
+            .replace(associated.iter().cloned().collect());
+        let outer_known = self.projections.take();
         let erased = self.erase_dyn.replace(false);
         let body = self.drop_glue_body(ty, value);
         let mut params = vec![JsParam {
@@ -203,13 +214,16 @@ impl<'a> TsCodegen<'_, 'a> {
         params.extend(
             handed
                 .into_iter()
-                .map(|(parameter, name)| self.glue_parameter(name, &Type::Parameter(parameter))),
+                .map(|(opaque, name)| self.glue_parameter(name, &opaque)),
         );
         self.erase_dyn.set(erased);
-        self.parameter_glue.replace(outer);
+        self.projections.replace(outer_known);
+        self.projection_names.replace(outer_names);
+        self.parameter_glue.replace(outer_glue);
         let names: Vec<String> = mentioned
             .iter()
             .map(|parameter| self.generic_parameter(parameter))
+            .chain(associated.into_iter().map(|(_, name)| name))
             .collect();
         let declaration = self.js.function_decl(
             &name,
@@ -540,6 +554,59 @@ fn glue_function_drops(ty: &Type) -> bool {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_) => false,
+    }
+}
+
+/// The types `ty` mentions that only its user can drop: each type parameter and each associated
+/// type, in the order it mentions them.
+fn opaque_types(ty: &Type) -> Vec<Type> {
+    let mut found = Vec::new();
+    collect_opaque(ty, &mut found);
+    found
+}
+
+fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
+    match ty {
+        Type::Parameter(_) | Type::Projection { .. } => {
+            if !found.contains(ty) {
+                found.push(ty.clone());
+            }
+        }
+        Type::Reference { pointee, .. } => collect_opaque(pointee, found),
+        Type::Slice(element) | Type::Array { element, .. } => collect_opaque(element, found),
+        Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+            for part in parts {
+                collect_opaque(part, found);
+            }
+        }
+        Type::Function {
+            params,
+            output,
+            captures,
+        } => {
+            for param in params {
+                collect_opaque(param, found);
+            }
+            collect_opaque(output, found);
+            if let Captures::Owned(owned) = captures {
+                for owned in owned {
+                    collect_opaque(owned, found);
+                }
+            }
+        }
+        Type::TraitObject(object) => {
+            for (_, associated) in &object.associated {
+                collect_opaque(associated, found);
+            }
+        }
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Host(_) => {}
     }
 }
 
