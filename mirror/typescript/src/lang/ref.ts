@@ -1,0 +1,102 @@
+import { hasElement } from "../vec/element.ts";
+import { panic } from "./panic.ts";
+
+/** Marks runtime `Ref` places, so generic code can tell a `Ref` from an object passed directly. */
+export const REF_BRAND: unique symbol = Symbol("rydshift.ref");
+
+export interface Ref<T> { v: T; readonly [REF_BRAND]?: true }
+
+abstract class RuntimeRef<T> implements Ref<T> {
+	get [REF_BRAND](): true { return true; }
+	abstract get v(): T;
+	abstract set v(value: T);
+}
+
+class ClosureRef<T> extends RuntimeRef<T> {
+	constructor(
+		private readonly getValue: () => T,
+		private readonly setValue: (value: T) => void,
+	) { super(); }
+	get v(): T { return this.getValue(); }
+	set v(value: T) { this.setValue(value); }
+}
+
+class FieldRef<O, K extends keyof O> extends RuntimeRef<O[K]> {
+	constructor(private readonly object: O, private readonly key: K) { super(); }
+	get v(): O[K] { return this.object[this.key]; }
+	set v(value: O[K]) { this.object[this.key] = value; }
+}
+
+class IndexRef<T> extends RuntimeRef<T> {
+	constructor(private readonly array: T[], private readonly index: number) { super(); }
+	get v(): T {
+		const value = this.array[this.index];
+		if (hasElement(this.array, this.index, value)) return value;
+		return panic(`index out of bounds: the len is ${this.array.length} but the index is ${this.index}`);
+	}
+	set v(value: T) { this.array[this.index] = value; }
+}
+
+class CellRef<T> extends RuntimeRef<T> {
+	constructor(private value: T) { super(); }
+	get v(): T { return this.value; }
+	set v(value: T) { this.value = value; }
+}
+
+export function ref<T>(getValue: () => T, setValue: (value: T) => void): Ref<T> {
+	return new ClosureRef(getValue, setValue);
+}
+
+export function isRef<T>(value: T | Ref<T>): value is Ref<T> {
+	return typeof value === "object" && value !== null && REF_BRAND in value;
+}
+
+/** `*r` for `r: &mut T` with a generic `T`: the value behind a `Ref`, or the object itself. */
+export function deref<T>(value: T | Ref<T>): T {
+	return isRef(value) ? value.v : value;
+}
+
+/**
+ * A `&mut T` returned by generic code to a caller whose `T` is value-like: generic code
+ * borrows such places through a `Ref`, so anything else is a lowering bug.
+ */
+export function asRef<T>(value: T | Ref<T>): Ref<T> {
+	return isRef(value) ? value : panic("rydshift: a mutable reference to a value-like type is not a Ref");
+}
+
+/** `*r = value` for `r: &mut T` with a generic `T`. */
+export function assignThrough<T>(target: T | Ref<T>, value: T): undefined {
+	if (isRef(target)) {
+		target.v = value;
+	} else if (typeof target === "object" && target !== null && typeof value === "object" && value !== null) {
+		assignInPlace(target, value);
+	} else {
+		panic("rydshift: assignment through a reference to a value that is not an object or a Ref");
+	}
+}
+
+export function fieldRef<O, K extends keyof O>(object: O, key: K): Ref<O[K]> {
+	return new FieldRef(object, key);
+}
+
+export function indexRef<T>(array: T[], index: number): Ref<T> {
+	if (!Number.isInteger(index) || index < 0 || index >= array.length) {
+		panic(`index out of bounds: the len is ${array.length} but the index is ${index}`);
+	}
+	return new IndexRef(array, index);
+}
+
+export function cell<T>(value: T): Ref<T> {
+	return new CellRef(value);
+}
+
+export function assignInPlace<T extends object>(target: T, source: T): undefined {
+	if (target === source) return;
+	for (const key of Reflect.ownKeys(target)) {
+		if (!Reflect.deleteProperty(target, key) && key !== "length") throw new Error(`cannot delete property ${String(key)} during in-place assignment`);
+	}
+	for (const key of Reflect.ownKeys(source)) {
+		const descriptor = Reflect.getOwnPropertyDescriptor(source, key);
+		if (descriptor !== undefined && !Reflect.defineProperty(target, key, descriptor)) throw new Error(`cannot define property ${String(key)} during in-place assignment`);
+	}
+}
