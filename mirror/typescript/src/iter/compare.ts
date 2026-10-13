@@ -1,0 +1,173 @@
+import type { Ord, PartialOrd } from "../lang/traits.ts";
+import type { Option } from "../option/index.ts";
+import { unwrapSome } from "../option/option.ts";
+import type { Ordering } from "../cmp/index.ts";
+import { Iter, isPresent } from "./iter.ts";
+import { from, of } from "./sources.ts";
+
+/**
+ * Walks this iterator beside `other`, as the comparisons do: an item of each is handed to
+ * `decide` until it gives a verdict, and `ended` gives one when either runs out. Each
+ * item is dropped once it has been looked at, the right one first, and both iterators when
+ * the walk is over, `other` first.
+ */
+export function beside<T, U, R>(self: Iter<T>, against: Iterable<U>, decide: (left: T, right: U) => R | undefined, ended: (ordering: Ordering) => R, dropItem?: (value: T) => void, dropOther?: (value: U) => void): R {
+  // A collection handed over by value is iterated as its owner.
+  const other: Iter<U> = Array.isArray(against)
+    ? of<U>(against, dropOther)
+    : from(against);
+  try {
+    while (true) {
+      const left = self.next();
+      if (!isPresent(left)) {
+        const right = other.next();
+        if (!isPresent(right)) return ended("Equal");
+        dropOther?.(unwrapSome(right));
+        return ended("Less");
+      }
+      const leftValue = unwrapSome(left);
+      let right: Option<U>;
+      try {
+        right = other.next();
+      } catch (error) {
+        dropItem?.(leftValue);
+        throw error;
+      }
+      if (!isPresent(right)) {
+        dropItem?.(leftValue);
+        return ended("Greater");
+      }
+      const rightValue = unwrapSome(right);
+      let verdict: R | undefined;
+      try {
+        verdict = decide(leftValue, rightValue);
+      } finally {
+        try {
+          dropOther?.(rightValue);
+        } finally {
+          dropItem?.(leftValue);
+        }
+      }
+      if (verdict !== undefined) return verdict;
+    }
+  } finally {
+    try {
+      other.drop();
+    } finally {
+      self.drop();
+    }
+  }
+}
+
+export function eq<T, U>(self: Iter<T>, other: Iterable<U>, eq: { eq(left: T, right: U): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+  return beside(self,
+    other,
+    (left, right) => (eq.eq(left, right) ? undefined : false),
+    (ordering) => ordering === "Equal",
+    dropItem,
+    dropOther,
+  );
+}
+
+export function cmp<T>(self: Iter<T>, other: Iterable<T>, ord: Ord<T>, dropItem?: (value: T) => void, dropOther?: (value: T) => void): Ordering {
+  return beside<T, T, Ordering>(self,
+    other,
+    (left, right) => {
+      const ordering = ord.cmp(left, right);
+      return ordering === "Equal" ? undefined : ordering;
+    },
+    (ordering) => ordering,
+    dropItem,
+    dropOther,
+  );
+}
+
+export function lt<T>(self: Iter<T>, other: Iterable<T>, ord: Ord<T>): boolean {
+  return cmp(self, other, ord) === "Less";
+}
+
+export function le<T>(self: Iter<T>, other: Iterable<T>, ord: Ord<T>): boolean {
+  return cmp(self, other, ord) !== "Greater";
+}
+
+export function gt<T>(self: Iter<T>, other: Iterable<T>, ord: Ord<T>): boolean {
+  return cmp(self, other, ord) === "Greater";
+}
+
+export function ge<T>(self: Iter<T>, other: Iterable<T>, ord: Ord<T>): boolean {
+  return cmp(self, other, ord) !== "Less";
+}
+
+export function ne<T, U>(self: Iter<T>, other: Iterable<U>, equality: { eq(left: T, right: U): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+  return !eq(self, other, equality, dropItem, dropOther);
+}
+
+export function partialCmp<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partialCmp(left: T, right: U): Ordering | null }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): Option<Ordering> {
+  // An undecided pair is "the items do not compare", which is a verdict of its own.
+  const verdict = beside<T, U, { readonly ordering: Ordering | null }>(self,
+    other,
+    (left, right) => {
+      const ordering = ord.partialCmp(left, right);
+      return ordering === "Equal" ? undefined : { ordering };
+    },
+    (ordering) => ({ ordering }),
+    dropItem,
+    dropOther,
+  );
+  return verdict.ordering;
+}
+
+export function partialLt<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partialCmp(left: T, right: U): Ordering | null }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+  return partialCmp(self, other, ord, dropItem, dropOther) === "Less";
+}
+
+export function partialLe<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partialCmp(left: T, right: U): Ordering | null }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+  const ordering = partialCmp(self, other, ord, dropItem, dropOther);
+  return ordering === "Less" || ordering === "Equal";
+}
+
+export function partialGt<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partialCmp(left: T, right: U): Ordering | null }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+  return partialCmp(self, other, ord, dropItem, dropOther) === "Greater";
+}
+
+export function partialGe<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partialCmp(left: T, right: U): Ordering | null }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+  const ordering = partialCmp(self, other, ord, dropItem, dropOther);
+  return ordering === "Greater" || ordering === "Equal";
+}
+
+/** `is_sorted`: each item is dropped when the next one replaces it, and the last at the end. */
+export function isSorted<T>(self: Iter<T>, ord: PartialOrd<T>, dropItem?: (value: T) => void): boolean {
+  const first = self.next();
+  if (!isPresent(first)) {
+    self.drop();
+    return true;
+  }
+  let previous = unwrapSome(first);
+  try {
+    while (true) {
+      const value = self.next();
+      if (!isPresent(value)) return true;
+      const current = unwrapSome(value);
+      let ordering: Ordering | null;
+      try {
+        ordering = ord.partialCmp(previous, current);
+      } catch (error) {
+        dropItem?.(current);
+        throw error;
+      }
+      if (ordering === null || ordering === "Greater") {
+        dropItem?.(current);
+        return false;
+      }
+      const replaced = previous;
+      previous = current;
+      dropItem?.(replaced);
+    }
+  } finally {
+    try {
+      dropItem?.(previous);
+    } finally {
+      self.drop();
+    }
+  }
+}
