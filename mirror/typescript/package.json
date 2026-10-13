@@ -4,28 +4,15 @@
 	"description": "TypeScript runtime helpers for Rydshift transpiled code",
 	"license": "ISC",
 	"type": "module",
+	"sideEffects": [
+		"./dist/io/io.js"
+	],
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
-		},
-		"./match": {
-			"types": "./dist/match.d.ts",
-			"import": "./dist/match.js"
-		},
-		"./traits": {
-			"types": "./dist/traits/index.d.ts",
-			"import": "./dist/traits/index.js"
-		},
-		"./object-oriented": {
-			"types": "./dist/object-oriented/index.d.ts",
-			"import": "./dist/object-oriented/index.js"
-		},
-		"./declarative": {
-			"types": "./dist/declarative/index.d.ts",
-			"import": "./dist/declarative/index.js"
 		}
 	},
 	"files": [
@@ -43,8 +30,10 @@
 		"transpiler"
 	],
 	"scripts": {
-		"build": "tsc",
-		"prepublishOnly": "npm run build",
-		"clean": "rm -rf dist"
+		"build": "tsc -p .",
+		"test": "tsc -p tsconfig.test.json && vitest run"
+	},
+	"devDependencies": {
+		"vitest": "^5.0.4"
 	}
 }

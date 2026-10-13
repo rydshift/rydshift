@@ -1,0 +1,120 @@
+// What generated code imports. Each directory is one family of Rust's library, named for its path
+// in `std`; `lang` is what the language itself needs and no library module holds.
+export {
+	asRef,
+	assignInPlace,
+	assignThrough,
+	cell,
+	Closure,
+	deref,
+	Dyn,
+	fieldRef,
+	indexRef,
+	isRef,
+	panic,
+	ref,
+	REF_BRAND,
+	RefRecord,
+	RustPanic,
+	Tuple,
+	Unit,
+} from "./lang/index.ts";
+export type {
+	Binary,
+	Clone,
+	Debug,
+	Default,
+	Display,
+	DynVtable,
+	Hash,
+	LowerExp,
+	LowerHex,
+	Octal,
+	Ord,
+	PartialEq,
+	PartialOrd,
+	Ref,
+	UpperExp,
+	UpperHex,
+} from "./lang/index.ts";
+
+export { copySome, Option, Some, some, unwrapSome } from "./option/index.ts";
+export type { Option as OptionType } from "./option/index.ts";
+export { err, ok, Result } from "./result/index.ts";
+export type { Result as ResultType } from "./result/index.ts";
+export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
+export type { Ordering as OrderingType } from "./cmp/index.ts";
+export { Mem } from "./mem/index.ts";
+export { DefaultHasher, Hasher } from "./hash/index.ts";
+export {
+	arg,
+	DebugList,
+	DebugMap,
+	DebugStruct,
+	debugStructFieldsFinish,
+	DebugTuple,
+	debugTupleFieldsFinish,
+	Fmt,
+	FmtError,
+	format,
+	Formatter,
+	writeStr,
+} from "./fmt/index.ts";
+export type { Alignment, Argument, Arguments, FmtResult, FormatSpec, PlaceholderSpec } from "./fmt/index.ts";
+
+export { Bool, ParseBoolError } from "./bool/index.ts";
+export { Char, CharTryFromError, ParseCharError } from "./char/index.ts";
+export { byteIndexFromUtf16, isAscii, Str, utf16IndexFromByte, utf8Bytes, utf8Length } from "./str/index.ts";
+export type { StrPattern } from "./str/index.ts";
+export { Ascii, Cast } from "./num/index.ts";
+export {
+	I128,
+	I16,
+	I32,
+	I64,
+	I8,
+	Isize,
+	ParseIntError,
+	TryFromIntError,
+	U128,
+	U16,
+	U32,
+	U64,
+	U8,
+	Usize,
+} from "./num/integer/index.ts";
+export type { CastSourceKind, IntegerNamespace, IntKindName, ParseIntErrorKind } from "./num/integer/index.ts";
+export { F32, F64, ParseFloatError } from "./num/float/index.ts";
+export type { FloatNamespace } from "./num/float/index.ts";
+
+export { Iter, Peekable } from "./iter/index.ts";
+export type { DoubleEndedIter } from "./iter/index.ts";
+export { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./ops/index.ts";
+export type { RangeBounds } from "./ops/index.ts";
+
+export { SliceMut, Vec } from "./vec/index.ts";
+export type { MutSlice } from "./vec/index.ts";
+export { Entry, HashMap } from "./collections/hash-map/index.ts";
+export { HashSet } from "./collections/hash-set/index.ts";
+export { BTreeEntry, BTreeMap } from "./collections/btree-map/index.ts";
+export { BTreeSet } from "./collections/btree-set/index.ts";
+export { VecDeque } from "./collections/vec-deque/index.ts";
+export { BinaryHeap } from "./collections/binary-heap/index.ts";
+
+export { BorrowRef, BorrowRefMut, Cell, RefCell } from "./cell/index.ts";
+export { Rc, Weak } from "./rc/index.ts";
+export {
+	Mutex,
+	MutexGuard,
+	PoisonError,
+	RwLock,
+	RwLockReadGuard,
+	RwLockWriteGuard,
+	TryLockError,
+} from "./sync/index.ts";
+
+export { Context, Future, Waker } from "./future/index.ts";
+export type { Coroutine, Poll } from "./future/index.ts";
+export { Duration, Instant, SystemTime, SystemTimeError, TryFromFloatSecsError } from "./time/index.ts";
+export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";
+export { Process } from "./process/index.ts";
