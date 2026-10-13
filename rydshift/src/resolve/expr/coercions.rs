@@ -1,0 +1,197 @@
+//! Coercions to trait objects.
+
+use rustc_middle::ty::{ExistentialPredicate, GenericParamDefKind, Ty, TyKind};
+use rustc_span::Span;
+
+use super::super::body::BodyResolver;
+use super::super::paths::std_path;
+use crate::ir::expression::CoercionKind;
+use crate::ir::std_item::{StdTrait, StdType};
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    pub(super) fn standard_trait_object_target(&self, ty: Ty<'tcx>) -> bool {
+        match ty.kind() {
+            TyKind::Dynamic(predicates, ..) => predicates
+                .principal_def_id()
+                .is_some_and(|trait_id| !trait_id.is_local()),
+            TyKind::Ref(_, pointee, _) => self.standard_trait_object_target(*pointee),
+            TyKind::Adt(_, arguments) => arguments
+                .types()
+                .any(|argument| self.standard_trait_object_target(argument)),
+            _ => false,
+        }
+    }
+
+    /// The type that is unsized, the trait object it becomes, and whether the pointer that is
+    /// coerced owns it. The two types name the same pointers and wrappers down to that point.
+    fn unsized_pair(
+        &self,
+        source: Ty<'tcx>,
+        target: Ty<'tcx>,
+    ) -> Option<(Ty<'tcx>, Ty<'tcx>, bool)> {
+        let tcx = self.resolver.tcx;
+        let (mut source, mut target) = (source, target);
+        // The outermost pointer decides: a reference borrows, anything else owns.
+        let mut owning = None;
+        loop {
+            if matches!(target.kind(), TyKind::Dynamic(..)) {
+                return Some((source, target, owning == Some(true)));
+            }
+            match (source.kind(), target.kind()) {
+                (TyKind::Ref(_, inner_source, _), TyKind::Ref(_, inner_target, _)) => {
+                    owning.get_or_insert(false);
+                    (source, target) = (*inner_source, *inner_target);
+                }
+                (TyKind::Adt(source_adt, source_args), TyKind::Adt(target_adt, target_args))
+                    if source_adt.did() == target_adt.did()
+                        && matches!(
+                            StdType::parse(&std_path(tcx, target_adt.did())),
+                            Some(
+                                StdType::Box
+                                    | StdType::Pin
+                                    | StdType::Rc
+                                    | StdType::Cell
+                                    | StdType::RefCell
+                                    | StdType::Mutex
+                                    | StdType::RwLock
+                            )
+                        ) =>
+                {
+                    owning.get_or_insert(true);
+                    (source, target) = (source_args.types().next()?, target_args.types().next()?);
+                }
+                _ => return None,
+            }
+        }
+    }
+
+    pub(super) fn trait_object_coercion(
+        &self,
+        source: Ty<'tcx>,
+        target: Ty<'tcx>,
+        span: Span,
+    ) -> CoercionKind {
+        let Some((concrete, dynamic, boxed)) = self.unsized_pair(source, target) else {
+            let wrapper = match target.kind() {
+                TyKind::Adt(adt, _) => self.resolver.tcx.item_name(adt.did()).to_string(),
+                _ => target.to_string(),
+            };
+            self.resolver.error(
+                span,
+                format!("rydshift: trait object behind `{wrapper}` is not supported"),
+            );
+            return CoercionKind::Unsize;
+        };
+        let TyKind::Dynamic(predicates, ..) = dynamic.kind() else {
+            self.resolver.error(
+                span,
+                "rydshift: trait object coercion has no dynamic target",
+            );
+            return CoercionKind::Unsize;
+        };
+        let Some(principal) = predicates.principal() else {
+            self.resolver
+                .error(span, "rydshift: trait object has no principal trait");
+            return CoercionKind::Unsize;
+        };
+        let principal = self
+            .resolver
+            .tcx
+            .instantiate_bound_regions_with_erased(principal);
+        if self
+            .resolver
+            .tcx
+            .fn_trait_kind_from_def_id(principal.def_id)
+            .is_some()
+        {
+            return CoercionKind::FunctionTraitObject;
+        }
+        if let TyKind::Dynamic(source_predicates, ..) = concrete.kind() {
+            if source_predicates.principal_def_id() == Some(principal.def_id) {
+                return CoercionKind::Unsize;
+            }
+            if !principal.def_id.is_local()
+                && !matches!(
+                    StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
+                    Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future)
+                )
+            {
+                self.resolver.error(
+                    span,
+                    format!(
+                        "rydshift: standard trait object `dyn {}` is not supported",
+                        self.resolver.tcx.item_name(principal.def_id)
+                    ),
+                );
+                return CoercionKind::Unsize;
+            }
+            let selected = principal.with_self_ty(self.resolver.tcx, concrete);
+            return CoercionKind::TraitObjectUpcast {
+                proof: Box::new(self.selected_proof(selected, span)),
+            };
+        }
+        if !principal.def_id.is_local() {
+            if span.from_expansion() {
+                return CoercionKind::Unsize;
+            }
+            if matches!(
+                StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
+                Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future)
+            ) {
+                let selected = principal.with_self_ty(self.resolver.tcx, concrete);
+                let proof = self.selected_proof(selected, span);
+                return CoercionKind::TraitObject {
+                    trait_id: proof.trait_ref.trait_id,
+                    proof: Box::new(proof),
+                    owned: boxed.then(|| self.ty(concrete, span)),
+                };
+            }
+            self.resolver.error(
+                span,
+                format!(
+                    "rydshift: standard trait object `dyn {}` is not supported",
+                    self.resolver.tcx.item_name(principal.def_id)
+                ),
+            );
+            return CoercionKind::Unsize;
+        }
+        if self
+            .resolver
+            .tcx
+            .associated_items(principal.def_id)
+            .in_definition_order()
+            .filter(|item| item.is_fn())
+            .any(|item| {
+                self.resolver
+                    .tcx
+                    .generics_of(item.def_id)
+                    .own_params
+                    .iter()
+                    .any(|param| !matches!(param.kind, GenericParamDefKind::Lifetime))
+            })
+        {
+            self.resolver.error(
+                span,
+                "rydshift: a generic method on a trait object is not supported",
+            );
+            return CoercionKind::Unsize;
+        }
+        if predicates
+            .iter()
+            .any(|predicate| matches!(predicate.skip_binder(), ExistentialPredicate::Projection(_)))
+        {
+            self.resolver.error(
+                span,
+                "rydshift: an associated type on a trait object is not supported",
+            );
+            return CoercionKind::Unsize;
+        }
+        let selected = principal.with_self_ty(self.resolver.tcx, concrete);
+        let proof = self.selected_proof(selected, span);
+        CoercionKind::TraitObject {
+            trait_id: proof.trait_ref.trait_id,
+            proof: Box::new(proof),
+            owned: boxed.then(|| self.ty(concrete, span)),
+        }
+    }
+}

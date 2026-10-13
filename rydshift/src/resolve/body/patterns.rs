@@ -1,0 +1,402 @@
+//! Patterns in a body, including the constants they match.
+
+use rustc_ast::ByRef;
+use rustc_data_structures::fx::FxHashMap;
+use rustc_hir::{Mutability, RangeEnd};
+use rustc_middle::thir::{Pat, PatKind, PatRangeBoundary};
+use rustc_middle::ty::{FloatTy, Ty, TyKind, Value};
+use rustc_span::Span;
+
+use super::super::paths::std_path;
+use super::BodyResolver;
+use super::bindings::{collect_pattern_bindings, replace_pattern_bindings};
+use crate::ir::expression::{Expression, ExpressionKind, Literal, StdConstructor};
+use crate::ir::pattern::{
+    BindingMode, BindingRead, Pattern, ReferenceMutability, SliceKind, SliceRest, SliceRestView,
+};
+use crate::ir::std_item::StdType;
+use crate::ir::types::Type;
+
+impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
+    pub fn pattern(&mut self, pattern: &Pat<'tcx>) -> Pattern {
+        match &pattern.kind {
+            PatKind::Wild | PatKind::Missing => Pattern::Wildcard,
+            PatKind::Binding {
+                var,
+                name,
+                mode,
+                subpattern: None,
+                ty,
+                ..
+            } => {
+                let rust_ty = *ty;
+                let ty = self.ty(*ty, pattern.span);
+                let local =
+                    self.declare(Some(*var), name.as_str(), ty, mode.1.is_mut(), pattern.span);
+                Pattern::Binding {
+                    local,
+                    mode: binding_mode(mode.0),
+                    read: self.binding_read(mode.0, rust_ty, pattern.span),
+                }
+            }
+            PatKind::Binding {
+                var,
+                name,
+                mode,
+                subpattern: Some(subpattern),
+                ty,
+                ..
+            } => {
+                let rust_ty = *ty;
+                let ty = self.ty(*ty, pattern.span);
+                let local =
+                    self.declare(Some(*var), name.as_str(), ty, mode.1.is_mut(), pattern.span);
+                Pattern::BindingAt {
+                    local,
+                    mode: binding_mode(mode.0),
+                    read: self.binding_read(mode.0, rust_ty, pattern.span),
+                    pattern: Box::new(self.pattern(subpattern)),
+                }
+            }
+            PatKind::Leaf { subpatterns } if matches!(pattern.ty.kind(), TyKind::Tuple(_)) => {
+                Pattern::Tuple(
+                    subpatterns
+                        .iter()
+                        .map(|field| (field.field.as_usize(), self.pattern(&field.pattern)))
+                        .collect(),
+                )
+            }
+            PatKind::Variant {
+                adt_def,
+                variant_index,
+                subpatterns,
+                ..
+            } => {
+                let fields = subpatterns
+                    .iter()
+                    .map(|field| (field.field.as_usize(), self.pattern(&field.pattern)))
+                    .collect();
+                if adt_def.did().is_local() {
+                    match self.resolver.symbol_of(adt_def.did()) {
+                        Some(symbol) => Pattern::Adt {
+                            symbol,
+                            variant: variant_index.as_usize(),
+                            fields,
+                            ty: self.ty(pattern.ty, pattern.span),
+                        },
+                        None => {
+                            self.resolver.error(
+                                pattern.span,
+                                "rydshift: pattern on an unresolved algebraic data type",
+                            );
+                            Pattern::Wildcard
+                        }
+                    }
+                } else {
+                    let variant = adt_def.variant(*variant_index).name.as_str();
+                    let constructor = StdType::parse(&std_path(self.resolver.tcx, adt_def.did()))
+                        .and_then(|ty| StdConstructor::parse(ty, variant));
+                    match constructor {
+                        Some(
+                            constructor @ (StdConstructor::OptionNone
+                            | StdConstructor::OptionSome
+                            | StdConstructor::ResultOk
+                            | StdConstructor::ResultErr
+                            | StdConstructor::Reverse
+                            | StdConstructor::OrderingLess
+                            | StdConstructor::OrderingEqual
+                            | StdConstructor::OrderingGreater
+                            | StdConstructor::Alignment(_)
+                            | StdConstructor::PhantomData
+                            | StdConstructor::PollReady
+                            | StdConstructor::PollPending),
+                        ) => Pattern::StdAdt {
+                            constructor,
+                            fields,
+                            ty: self.ty(pattern.ty, pattern.span),
+                        },
+                        Some(
+                            StdConstructor::AssertEq
+                            | StdConstructor::AssertNe
+                            | StdConstructor::AssertMatch
+                            | StdConstructor::RangeFull,
+                        )
+                        | None => {
+                            self.resolver.error(
+                                pattern.span,
+                                "rydshift: this standard-library pattern is not supported",
+                            );
+                            Pattern::Wildcard
+                        }
+                    }
+                }
+            }
+            PatKind::Leaf { subpatterns } => {
+                let TyKind::Adt(adt, _) = pattern.ty.kind() else {
+                    self.resolver
+                        .error(pattern.span, "rydshift: this leaf pattern is not supported");
+                    return Pattern::Wildcard;
+                };
+                match self.resolver.symbol_of(adt.did()) {
+                    Some(symbol) => Pattern::Adt {
+                        symbol,
+                        variant: 0,
+                        fields: subpatterns
+                            .iter()
+                            .map(|field| (field.field.as_usize(), self.pattern(&field.pattern)))
+                            .collect(),
+                        ty: self.ty(pattern.ty, pattern.span),
+                    },
+                    None if StdType::parse(&std_path(self.resolver.tcx, adt.did()))
+                        == Some(StdType::Reverse) =>
+                    {
+                        Pattern::StdAdt {
+                            constructor: StdConstructor::Reverse,
+                            fields: subpatterns
+                                .iter()
+                                .map(|field| (field.field.as_usize(), self.pattern(&field.pattern)))
+                                .collect(),
+                            ty: self.ty(pattern.ty, pattern.span),
+                        }
+                    }
+                    None => {
+                        self.resolver.error(
+                            pattern.span,
+                            "rydshift: pattern on an unresolved algebraic data type",
+                        );
+                        Pattern::Wildcard
+                    }
+                }
+            }
+            PatKind::Deref { subpattern, .. } => {
+                let (mutability, pointee) = match pattern.ty.kind() {
+                    TyKind::Ref(_, pointee, Mutability::Not) => {
+                        (ReferenceMutability::Shared, *pointee)
+                    }
+                    TyKind::Ref(_, pointee, Mutability::Mut) => {
+                        (ReferenceMutability::Mutable, *pointee)
+                    }
+                    _ => {
+                        self.resolver.error(
+                            pattern.span,
+                            "rydshift: dereference pattern without a reference",
+                        );
+                        return Pattern::Wildcard;
+                    }
+                };
+                Pattern::Deref {
+                    pattern: Box::new(self.pattern(subpattern)),
+                    mutability,
+                    pointee: self.ty(pointee, pattern.span),
+                }
+            }
+            PatKind::Constant { value } => match self.constant_pattern(*value, pattern.span) {
+                Some(pattern) => pattern,
+                None => {
+                    self.resolver.error(
+                        pattern.span,
+                        "rydshift: this constant pattern is not supported",
+                    );
+                    Pattern::Wildcard
+                }
+            },
+            PatKind::Range(range) => {
+                let value = |boundary| match boundary {
+                    PatRangeBoundary::Finite(valtree) => self
+                        .constant_literal(
+                            Value {
+                                ty: range.ty,
+                                valtree,
+                            },
+                            pattern.span,
+                        )
+                        .map(|(literal, _)| literal),
+                    PatRangeBoundary::NegInfinity | PatRangeBoundary::PosInfinity => None,
+                };
+                Pattern::Range {
+                    low: value(range.lo),
+                    high: value(range.hi),
+                    inclusive: range.end == RangeEnd::Included,
+                    ty: self.ty(pattern.ty, pattern.span),
+                }
+            }
+            PatKind::Or { pats } => {
+                let mut patterns: Vec<Pattern> =
+                    pats.iter().map(|pattern| self.pattern(pattern)).collect();
+                let mut bindings = FxHashMap::default();
+                if let Some(canonical) = patterns.last() {
+                    collect_pattern_bindings(canonical, &self.locals, &mut bindings);
+                }
+                for pattern in &mut patterns {
+                    replace_pattern_bindings(pattern, &self.locals, &bindings);
+                }
+                Pattern::Or(patterns)
+            }
+            PatKind::Slice {
+                prefix,
+                slice,
+                suffix,
+            } => self.slice_pattern(prefix, slice.as_deref(), suffix, SliceKind::Slice),
+            PatKind::Array {
+                prefix,
+                slice,
+                suffix,
+            } => self.slice_pattern(prefix, slice.as_deref(), suffix, SliceKind::Array),
+            _ => {
+                self.resolver
+                    .error(pattern.span, "rydshift: this pattern is not supported");
+                Pattern::Wildcard
+            }
+        }
+    }
+
+    fn slice_pattern(
+        &mut self,
+        prefix: &[Pat<'tcx>],
+        rest: Option<&Pat<'tcx>>,
+        suffix: &[Pat<'tcx>],
+        kind: SliceKind,
+    ) -> Pattern {
+        let rest = rest.map(|rest| {
+            let view = match mutable_rest_type(rest) {
+                Some(ty) => SliceRestView::Mutable(self.ty(ty, rest.span)),
+                None => SliceRestView::Shared(self.ty(rest.ty, rest.span)),
+            };
+            SliceRest {
+                pattern: Box::new(self.pattern(rest)),
+                view,
+                span: self.resolver.span(rest.span),
+            }
+        });
+        Pattern::Slice {
+            kind,
+            prefix: prefix.iter().map(|pattern| self.pattern(pattern)).collect(),
+            rest,
+            suffix: suffix.iter().map(|pattern| self.pattern(pattern)).collect(),
+        }
+    }
+
+    pub(super) fn pattern_for_initializer(
+        &mut self,
+        pattern: &Pat<'tcx>,
+        initializer: Option<&Expression>,
+    ) -> Pattern {
+        if let (
+            PatKind::Binding {
+                var,
+                name,
+                mode,
+                subpattern: None,
+                ..
+            },
+            Some(initializer),
+        ) = (&pattern.kind, initializer)
+            && initializer.ty.contains_trait_object()
+        {
+            let concrete_ty = if let ExpressionKind::Tuple(fields) = &initializer.kind {
+                Type::Tuple(fields.iter().map(|field| field.ty.clone()).collect())
+            } else {
+                initializer.ty.clone()
+            };
+            let local = self.declare(
+                Some(*var),
+                name.as_str(),
+                concrete_ty,
+                mode.1.is_mut(),
+                pattern.span,
+            );
+            return Pattern::Binding {
+                local,
+                mode: binding_mode(mode.0),
+                read: BindingRead::Move,
+            };
+        }
+        self.pattern(pattern)
+    }
+
+    fn constant_pattern(&self, value: Value<'tcx>, span: Span) -> Option<Pattern> {
+        let (literal, ty) = self.constant_literal(value, span)?;
+        Some(Pattern::Literal { value: literal, ty })
+    }
+
+    fn constant_literal(&self, value: Value<'tcx>, span: Span) -> Option<(Literal, Type)> {
+        if matches!(value.ty.kind(), TyKind::Str) {
+            let referenced = Value {
+                ty: Ty::new_imm_ref(
+                    self.resolver.tcx,
+                    self.resolver.tcx.lifetimes.re_erased,
+                    value.ty,
+                ),
+                valtree: value.valtree,
+            };
+            let bytes = referenced.try_to_raw_bytes(self.resolver.tcx)?;
+            let text = std::str::from_utf8(bytes).ok()?.to_string();
+            return Some((Literal::Str(text), Type::Str));
+        }
+        let scalar = value.try_to_leaf()?;
+        let bits = scalar.to_bits_unchecked();
+        let size = scalar.size().bits();
+        let literal = match value.ty.kind() {
+            TyKind::Bool => Literal::Bool(bits != 0),
+            TyKind::Char => Literal::Char(u32::try_from(bits).ok().and_then(char::from_u32)?),
+            TyKind::Int(_) => {
+                let shift = 128_u64.saturating_sub(size);
+                let signed = ((bits << shift) as i128) >> shift;
+                Literal::Int {
+                    magnitude: signed.unsigned_abs(),
+                    negative: signed < 0,
+                }
+            }
+            TyKind::Uint(_) => Literal::Int {
+                magnitude: bits,
+                negative: false,
+            },
+            TyKind::Float(FloatTy::F32) => Literal::Float(f64::from(f32::from_bits(bits as u32))),
+            TyKind::Float(FloatTy::F64) => Literal::Float(f64::from_bits(bits as u64)),
+            _ => return None,
+        };
+        Some((literal, self.ty(value.ty, span)))
+    }
+
+    fn binding_read(&self, mode: ByRef, ty: Ty<'tcx>, span: Span) -> BindingRead {
+        if mode == ByRef::No && self.type_is_copy(ty) {
+            BindingRead::Copy {
+                bound_parts: self.copy_bound_parts(ty, span),
+                span: self.resolver.span(span),
+            }
+        } else {
+            BindingRead::Move
+        }
+    }
+}
+
+fn mutable_rest_type<'tcx>(rest: &Pat<'tcx>) -> Option<Ty<'tcx>> {
+    match &rest.kind {
+        PatKind::Binding { mode, ty, .. } if matches!(mode.0, ByRef::Yes(_, Mutability::Mut)) => {
+            Some(*ty)
+        }
+        PatKind::Wild
+        | PatKind::Missing
+        | PatKind::Binding { .. }
+        | PatKind::Variant { .. }
+        | PatKind::Leaf { .. }
+        | PatKind::Deref { .. }
+        | PatKind::Constant { .. }
+        | PatKind::Range(_)
+        | PatKind::Slice { .. }
+        | PatKind::Array { .. }
+        | PatKind::Or { .. }
+        | PatKind::Never
+        | PatKind::DerefPattern { .. }
+        | PatKind::Guard { .. }
+        | PatKind::Error(_) => None,
+    }
+}
+
+fn binding_mode(mode: ByRef) -> BindingMode {
+    match mode {
+        ByRef::No => BindingMode::ByValue,
+        ByRef::Yes(_, Mutability::Not) => BindingMode::BySharedReference,
+        ByRef::Yes(_, Mutability::Mut) => BindingMode::ByMutableReference,
+    }
+}
