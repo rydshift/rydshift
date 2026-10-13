@@ -1,0 +1,259 @@
+//! Output names: case conversion plus collision avoidance.
+//!
+//! Every binding is handed out by a `NameScope`, which gives a taken name a number. A name the
+//! compiler makes up by position (`dictionary0`, `argument1`) needs no scope: a scope hands
+//! that shape to nothing else.
+
+use std::collections::HashSet;
+
+use convert_case::{Case, Casing};
+
+/// Words that cannot be bound as identifiers in a TS module, plus the globals generated code
+/// relies on, which a binding must not shadow.
+const RESERVED: &[&str] = &[
+    "arguments",
+    "await",
+    "break",
+    "case",
+    "catch",
+    "class",
+    "const",
+    "continue",
+    "debugger",
+    "default",
+    "delete",
+    "do",
+    "else",
+    "enum",
+    "eval",
+    "export",
+    "extends",
+    "false",
+    "finally",
+    "for",
+    "function",
+    "if",
+    "implements",
+    "import",
+    "in",
+    "instanceof",
+    "interface",
+    "let",
+    "new",
+    "null",
+    "package",
+    "private",
+    "protected",
+    "public",
+    "return",
+    "static",
+    "super",
+    "switch",
+    "this",
+    "throw",
+    "true",
+    "try",
+    "typeof",
+    "var",
+    "void",
+    "while",
+    "with",
+    "yield",
+    "undefined",
+    "NaN",
+    "Infinity",
+    "globalThis",
+    "Object",
+    "Array",
+    "Number",
+    "BigInt",
+    "String",
+    "Boolean",
+    "Symbol",
+    "Math",
+    "Error",
+    "Map",
+    "Set",
+    "JSON",
+    "Promise",
+    "Reflect",
+    "Iterator",
+    "any",
+    "unknown",
+    "never",
+    "object",
+    "number",
+    "string",
+    "boolean",
+    "bigint",
+    "symbol",
+];
+
+pub fn is_reserved(name: &str) -> bool {
+    RESERVED.contains(&name)
+}
+
+/// What the compiler names by position: the kind of thing and its index among its kind.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Positional {
+    /// The record of a trait bound a generic function is handed.
+    Dictionary,
+    /// The record of a supertrait an implementation's record is built from.
+    Supertrait,
+    /// A parameter of a function the compiler writes around a constructor.
+    Argument,
+    /// The function that drops the values of one type.
+    DropGlue,
+    /// A type parameter standing for an associated type that is not known.
+    Associated,
+    /// A type parameter Rust gives no usable name.
+    Parameter,
+}
+
+impl Positional {
+    const ALL: [Self; 6] = [
+        Self::Dictionary,
+        Self::Supertrait,
+        Self::Argument,
+        Self::DropGlue,
+        Self::Associated,
+        Self::Parameter,
+    ];
+
+    const fn prefix(self) -> &'static str {
+        match self {
+            Self::Dictionary => "dictionary",
+            Self::Supertrait => "supertrait",
+            Self::Argument => "argument",
+            Self::DropGlue => "dropGlue",
+            Self::Associated => "Associated",
+            Self::Parameter => "Parameter",
+        }
+    }
+
+    pub fn name(self, index: impl std::fmt::Display) -> String {
+        format!("{}{index}", self.prefix())
+    }
+}
+
+/// Whether `name` has the shape of a positional name: one of the prefixes and then digits.
+pub fn is_positional(name: &str) -> bool {
+    Positional::ALL.iter().any(|kind| {
+        name.strip_prefix(kind.prefix()).is_some_and(|digits| {
+            !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit())
+        })
+    })
+}
+
+/// camelCase for values (functions, locals, fields, methods), keeping leading underscores.
+pub fn value_case(rust_name: &str) -> String {
+    let trimmed = rust_name.trim_start_matches('_');
+    let prefix = &rust_name[..rust_name.len() - trimmed.len()];
+    if trimmed.is_empty() {
+        return rust_name.to_string();
+    }
+    if trimmed.chars().all(|character| {
+        character.is_ascii_uppercase() || character.is_ascii_digit() || character == '_'
+    }) {
+        // SCREAMING_CASE constants keep their spelling.
+        return rust_name.to_string();
+    }
+    format!("{prefix}{}", trimmed.to_case(Case::Camel))
+}
+
+/// A set of names already bound in one scope, handing out fresh names on request.
+#[derive(Default, Clone)]
+pub struct NameScope {
+    used: HashSet<String>,
+}
+
+impl NameScope {
+    /// Binds `wanted` or the first free `wantedN`, and returns the bound name. A word the
+    /// language keeps, and a name of the shape the compiler keeps, take an underscore first.
+    pub fn fresh(&mut self, wanted: &str) -> String {
+        let base = if is_reserved(wanted) || wanted.is_empty() || is_positional(wanted) {
+            format!("{wanted}_")
+        } else {
+            wanted.to_string()
+        };
+        if self.used.insert(base.clone()) {
+            return base;
+        }
+        // A number is set off from a name that ends in one, and from a name that would take
+        // the compiler's shape with any number after it.
+        let separator = if base.ends_with(|last: char| last.is_ascii_digit())
+            || is_positional(&format!("{base}0"))
+        {
+            "_"
+        } else {
+            ""
+        };
+        let mut counter = 2usize;
+        loop {
+            let candidate = format!("{base}{separator}{counter}");
+            if self.used.insert(candidate.clone()) {
+                return candidate;
+            }
+            counter += 1;
+        }
+    }
+
+    /// Takes `name` for something that is not renamed, and says whether it was free.
+    pub fn reserve(&mut self, name: &str) -> bool {
+        self.used.insert(name.to_string())
+    }
+
+    pub fn contains(&self, name: &str) -> bool {
+        self.used.contains(name)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{NameScope, Positional, is_positional};
+
+    #[test]
+    fn a_taken_name_gets_a_number() {
+        let mut scope = NameScope::default();
+        assert_eq!(scope.fresh("value"), "value");
+        assert_eq!(scope.fresh("value"), "value2");
+        assert_eq!(scope.fresh("value"), "value3");
+    }
+
+    #[test]
+    fn a_number_is_set_off_from_a_name_that_ends_in_one() {
+        let mut scope = NameScope::default();
+        assert_eq!(scope.fresh("__self0"), "__self0");
+        assert_eq!(scope.fresh("__self0"), "__self0_2");
+    }
+
+    #[test]
+    fn a_reserved_word_takes_an_underscore() {
+        let mut scope = NameScope::default();
+        assert_eq!(scope.fresh("try"), "try_");
+        assert_eq!(scope.fresh("try"), "try_2");
+        assert_eq!(scope.fresh(""), "_");
+    }
+
+    #[test]
+    fn nothing_is_given_a_positional_shape() {
+        let mut scope = NameScope::default();
+        assert_eq!(scope.fresh("dictionary0"), "dictionary0_");
+        // The prefix alone is an ordinary name, and its second holder is not `argument2`.
+        assert_eq!(scope.fresh("argument"), "argument");
+        assert_eq!(scope.fresh("argument"), "argument_2");
+        assert_eq!(scope.fresh("argument"), "argument_3");
+        assert!(is_positional(&Positional::Argument.name(2)));
+        assert!(!is_positional("argument"));
+        assert!(!is_positional("argument_2"));
+        assert!(!is_positional("arguments12"));
+    }
+
+    #[test]
+    fn a_reserved_name_is_not_handed_out_again() {
+        let mut scope = NameScope::default();
+        assert!(scope.reserve("ok"));
+        assert!(!scope.reserve("ok"));
+        assert_eq!(scope.fresh("ok"), "ok2");
+    }
+}
