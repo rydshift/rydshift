@@ -1,0 +1,85 @@
+//! Source and compiler-generated scalar literals.
+
+use rustc_ast::LitKind;
+use rustc_middle::ty::{FloatTy, ScalarInt, Ty, TyKind};
+use rustc_span::Span;
+
+use super::body::BodyResolver;
+use crate::ir::expression::Literal;
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    pub(super) fn literal(
+        &self,
+        literal: &LitKind,
+        negative: bool,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Literal> {
+        Some(match literal {
+            LitKind::Str(symbol, _) => Literal::Str(symbol.as_str().to_string()),
+            LitKind::ByteStr(bytes, _) => Literal::Bytes(bytes.as_byte_str().to_vec()),
+            LitKind::Char(character) => Literal::Char(*character),
+            LitKind::Bool(value) => Literal::Bool(*value),
+            LitKind::Byte(byte) => Literal::Int {
+                magnitude: u128::from(*byte),
+                negative: false,
+            },
+            LitKind::Int(value, _) => Literal::Int {
+                magnitude: value.get(),
+                negative,
+            },
+            LitKind::Float(symbol, _) => {
+                let digits: String = symbol
+                    .as_str()
+                    .chars()
+                    .filter(|character| *character != '_')
+                    .collect();
+                let digits = digits.trim_end_matches("f32").trim_end_matches("f64");
+                // An `f32` literal is the nearest `f32`, which is not always the nearest `f64`
+                // rounded.
+                let parsed = match ty.kind() {
+                    TyKind::Float(FloatTy::F32) => digits.parse::<f32>().map(f64::from),
+                    _ => digits.parse::<f64>(),
+                };
+                match parsed {
+                    Ok(value) => Literal::Float(if negative { -value } else { value }),
+                    Err(_) => {
+                        self.resolver
+                            .error(span, "rydshift: unparsable float literal");
+                        return None;
+                    }
+                }
+            }
+            LitKind::CStr(..) | LitKind::Err(_) => return None,
+        })
+    }
+
+    pub(super) fn scalar_literal(
+        &self,
+        scalar: ScalarInt,
+        ty: Ty<'tcx>,
+        _span: Span,
+    ) -> Option<Literal> {
+        let bits = scalar.to_bits_unchecked();
+        let size = scalar.size().bits();
+        Some(match ty.kind() {
+            TyKind::Bool => Literal::Bool(bits != 0),
+            TyKind::Char => Literal::Char(u32::try_from(bits).ok().and_then(char::from_u32)?),
+            TyKind::Int(_) => {
+                let shift = 128_u64.saturating_sub(size);
+                let signed = ((bits << shift) as i128) >> shift;
+                Literal::Int {
+                    magnitude: signed.unsigned_abs(),
+                    negative: signed < 0,
+                }
+            }
+            TyKind::Uint(_) => Literal::Int {
+                magnitude: bits,
+                negative: false,
+            },
+            TyKind::Float(FloatTy::F32) => Literal::Float(f64::from(f32::from_bits(bits as u32))),
+            TyKind::Float(FloatTy::F64) => Literal::Float(f64::from_bits(bits as u64)),
+            _ => return None,
+        })
+    }
+}

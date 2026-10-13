@@ -1,0 +1,269 @@
+//! Free items and the walk that resolves a module.
+
+use rustc_hir::def::DefKind;
+use rustc_hir::def_id::{DefId, LocalDefId, LocalModId};
+use rustc_middle::ty::{GenericParamDefKind, Ty as RustTy, TypingEnv, Unnormalized};
+
+use super::Resolver;
+use super::body::BodyResolver;
+use crate::ir::item::{Constant, ConstantKind, ConstantRead, Function, Item, TypeAlias};
+use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use adts::resolve_adt;
+use declarations::{declare_impl_symbol, declare_symbol};
+use traits::{resolve_impl, resolve_trait};
+
+fn free_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<LocalDefId> {
+    resolver
+        .tcx
+        .hir_module_items(LocalModId::new_unchecked(module))
+        .free_items()
+        .map(|item| item.owner_id.def_id)
+        .collect()
+}
+
+pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
+    let tcx = resolver.tcx;
+    let Some(module_id) = resolver.module_of(module) else {
+        return;
+    };
+    for def_id in free_items(resolver, module) {
+        match tcx.def_kind(def_id) {
+            DefKind::Fn
+            | DefKind::Struct
+            | DefKind::Enum
+            | DefKind::Trait
+            | DefKind::TyAlias
+            | DefKind::Const
+            | DefKind::Static { .. } => {
+                declare_symbol(resolver, module_id, def_id);
+                if tcx.def_kind(def_id) == DefKind::Trait {
+                    for associated in tcx.associated_item_def_ids(def_id) {
+                        if let Some(local) = associated.as_local() {
+                            declare_symbol(resolver, module_id, local);
+                        }
+                    }
+                }
+                if tcx.def_kind(def_id) == DefKind::Trait
+                    && tcx
+                        .generics_of(def_id)
+                        .own_params
+                        .iter()
+                        .any(|param| matches!(param.kind, GenericParamDefKind::Const { .. }))
+                {
+                    resolver.error(
+                        tcx.def_span(def_id),
+                        "rydshift: const parameters on traits are not supported",
+                    );
+                }
+            }
+            DefKind::Impl { .. } => {
+                declare_impl_symbol(resolver, module_id, def_id);
+                for associated in tcx.associated_item_def_ids(def_id) {
+                    if matches!(
+                        tcx.def_kind(*associated),
+                        DefKind::AssocFn | DefKind::AssocConst | DefKind::AssocTy
+                    ) && let Some(local) = associated.as_local()
+                    {
+                        declare_symbol(resolver, module_id, local);
+                    }
+                }
+            }
+            DefKind::Union => resolver.requires_wasm(tcx.def_span(def_id), "unions"),
+            DefKind::ForeignMod | DefKind::ForeignTy | DefKind::GlobalAsm => {
+                resolver.requires_wasm(tcx.def_span(def_id), "foreign items");
+            }
+            DefKind::Use | DefKind::ExternCrate | DefKind::Mod | DefKind::Macro(_) => continue,
+            other => {
+                resolver.error(
+                    tcx.def_span(def_id),
+                    format!("rydshift: {other:?} items are not supported"),
+                );
+                continue;
+            }
+        }
+    }
+}
+
+pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
+    let mut items = Vec::new();
+    for def_id in free_items(resolver, module) {
+        let _owner = resolver.enter(def_id.to_def_id());
+        match resolver.tcx.def_kind(def_id) {
+            DefKind::Fn => items.extend(resolve_function(resolver, def_id).map(Item::Function)),
+            DefKind::Struct | DefKind::Enum => {
+                items.extend(resolve_adt(resolver, def_id).map(Item::Adt));
+            }
+            DefKind::TyAlias => {
+                items.extend(resolve_type_alias(resolver, def_id).map(Item::TypeAlias));
+            }
+            DefKind::Const | DefKind::Static { .. } => {
+                items.extend(resolve_constant(resolver, def_id).map(Item::Constant));
+            }
+            DefKind::Trait => items.extend(resolve_trait(resolver, def_id).map(Item::Trait)),
+            DefKind::Impl { .. } => items.extend(resolve_impl(resolver, def_id).map(Item::Impl)),
+            _ => {}
+        }
+    }
+    items
+}
+
+fn resolve_type_alias(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<TypeAlias> {
+    let tcx = resolver.tcx;
+    if tcx
+        .generics_of(def_id)
+        .own_params
+        .iter()
+        .any(|param| matches!(param.kind, GenericParamDefKind::Const { .. }))
+        && tcx.impl_of_assoc(def_id.to_def_id()).is_none()
+    {
+        resolver.error(
+            tcx.def_span(def_id),
+            "rydshift: const-generic type aliases are not supported",
+        );
+        return None;
+    }
+    Some(TypeAlias {
+        symbol: resolver.symbol_of(def_id.to_def_id())?,
+        generics: resolver.generics(def_id.to_def_id()),
+        ty: resolver.resolve_type(
+            tcx.type_of(def_id)
+                .instantiate_identity()
+                .skip_normalization(),
+            tcx.def_span(def_id),
+        ),
+        reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+    })
+}
+
+fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Constant> {
+    let tcx = resolver.tcx;
+    if tcx.generics_of(def_id).count() != 0 {
+        resolver.error(
+            tcx.def_span(def_id),
+            "rydshift: generic constants are not supported",
+        );
+        return None;
+    }
+    let (thir, root) = tcx.thir_body(def_id).ok()?;
+    let thir = thir.borrow();
+    let _owner = resolver.enter(def_id.to_def_id());
+    let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
+    let value = body.expr(root);
+    let rust_ty = tcx
+        .type_of(def_id)
+        .instantiate_identity()
+        .skip_normalization();
+    let ty = resolver.resolve_type(rust_ty, tcx.def_span(def_id));
+    let kind = match tcx.def_kind(def_id) {
+        DefKind::Const | DefKind::AssocConst => {
+            ConstantKind::Const(constant_read(resolver, rust_ty, &ty))
+        }
+        DefKind::Static { mutability, .. } => ConstantKind::Static {
+            mutable: mutability.is_mut(),
+        },
+        _ => return None,
+    };
+    Some(Constant {
+        symbol: resolver.symbol_of(def_id.to_def_id())?,
+        ty,
+        value,
+        kind,
+        reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+    })
+}
+
+pub(super) fn constant_read<'tcx>(
+    resolver: &Resolver<'tcx>,
+    rust_ty: RustTy<'tcx>,
+    ty: &Type,
+) -> ConstantRead {
+    use crate::ir::std_item::StdType;
+    use crate::ir::types::Type;
+
+    let copy = resolver
+        .tcx
+        .type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), rust_ty);
+    if copy
+        && (matches!(
+            ty.peel_references(),
+            Type::Tuple(fields) if !fields.is_empty()
+        ) || matches!(
+            ty.peel_references(),
+            Type::Array { .. } | Type::Adt(_, _) | Type::Std(StdType::Result, _)
+        ))
+    {
+        ConstantRead::Copied
+    } else if copy
+        || matches!(
+            ty.peel_references(),
+            Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Function { .. }
+                | Type::Std(StdType::String, _)
+        )
+    {
+        ConstantRead::Shared
+    } else {
+        ConstantRead::Fresh
+    }
+}
+
+fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Function> {
+    let tcx = resolver.tcx;
+    let _owner = resolver.enter(def_id.to_def_id());
+    let symbol = resolver.symbol_of(def_id.to_def_id())?;
+    let (thir, root) = tcx.thir_body(def_id).ok()?;
+    let thir = thir.borrow();
+    let signature = tcx.instantiate_bound_regions_with_erased(
+        tcx.fn_sig(def_id)
+            .instantiate_identity()
+            .skip_normalization(),
+    );
+    let output_ty = tcx
+        .try_normalize_erasing_regions(
+            TypingEnv::post_analysis(tcx, def_id),
+            Unnormalized::new_wip(signature.output()),
+        )
+        .unwrap_or_else(|_| signature.output());
+    let output = resolver.resolve_type(output_ty, tcx.def_span(def_id));
+    let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
+    let params = body.params(false);
+    let value = body.expr(root);
+    Some(Function {
+        symbol,
+        generics: resolver.generics(def_id.to_def_id()),
+        params,
+        output,
+        body: body.finish(value),
+        reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+    })
+}
+
+pub(in crate::resolve) fn associated_type_id(
+    resolver: &Resolver<'_>,
+    def_id: DefId,
+) -> Option<AssociatedTypeId> {
+    if def_id.is_local() {
+        return resolver.symbol_of(def_id).map(AssociatedTypeId::User);
+    }
+    let item_name = resolver.tcx.item_name(def_id);
+    let name = item_name.as_str();
+    let Some(associated) = StdAssociatedType::parse(name) else {
+        resolver.error(
+            resolver.tcx.def_span(def_id),
+            format!("rydshift: associated type `{name}` is not supported"),
+        );
+        return None;
+    };
+    Some(AssociatedTypeId::Std(associated))
+}
+
+mod adts;
+mod declarations;
+mod traits;

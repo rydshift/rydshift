@@ -1,0 +1,165 @@
+//! Standard library algebraic data types.
+
+use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
+use rustc_span::{Span, sym};
+
+use super::super::Resolver;
+use super::super::paths::{is_transparent_wrapper, std_path};
+use super::super::selection::select_impl;
+use crate::ir::std_item::StdType;
+use crate::ir::std_item::web::host_type;
+use crate::ir::types::Type;
+
+impl<'tcx> Resolver<'tcx> {
+    pub(super) fn std_adt_type(
+        &self,
+        adt: &AdtDef<'tcx>,
+        args: GenericArgsRef<'tcx>,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Type {
+        if is_transparent_wrapper(self.tcx, adt.did())
+            && let Some(wrapped) = args.types().next()
+        {
+            return self.resolve_type(wrapped, span);
+        }
+        let path = std_path(self.tcx, adt.did());
+        if let Some(name) = host_type(&path) {
+            return Type::Host(name.to_string());
+        }
+        match StdType::parse(&path) {
+            Some(kind @ (StdType::Peekable | StdType::VecSplice)) => self
+                .std_iterator_type(kind, ty, span)
+                .unwrap_or_else(|| self.unresolved_type(ty, span)),
+            Some(std_type) => {
+                let arity = match std_type {
+                    StdType::Option => 1,
+                    StdType::Result => 2,
+                    StdType::Vec
+                    | StdType::SliceIter
+                    | StdType::SliceIterMut
+                    | StdType::OptionIter => 1,
+                    StdType::VecSplice | StdType::Windows | StdType::Chunks => 1,
+                    StdType::RangeInclusive => 1,
+                    StdType::Range => 1,
+                    StdType::RangeFrom => 1,
+                    StdType::Box
+                    | StdType::Rc
+                    | StdType::Weak
+                    | StdType::Mutex
+                    | StdType::MutexGuard
+                    | StdType::RwLock
+                    | StdType::RwLockReadGuard
+                    | StdType::RwLockWriteGuard
+                    | StdType::PoisonError
+                    | StdType::TryLockError
+                    | StdType::Cell
+                    | StdType::RefCell
+                    | StdType::Ref
+                    | StdType::RefMut
+                    | StdType::MaybeUninit => 1,
+                    StdType::String | StdType::FmtArguments | StdType::FmtArgument => 0,
+                    StdType::ParseIntError
+                    | StdType::TryFromIntError
+                    | StdType::Duration
+                    | StdType::ParseFloatError
+                    | StdType::Ordering
+                    | StdType::Alignment
+                    | StdType::AssertKind
+                    | StdType::Chars
+                    | StdType::CharToLowercase
+                    | StdType::CharToUppercase
+                    | StdType::Instant
+                    | StdType::SystemTime
+                    | StdType::SystemTimeError
+                    | StdType::RangeFull => 0,
+                    StdType::PhantomData => 1,
+                    StdType::Future => 1,
+                    StdType::Context => 0,
+                    StdType::Waker => 0,
+                    StdType::Poll => 1,
+                    StdType::Pin => 1,
+                    StdType::CharIndices
+                    | StdType::Bytes
+                    | StdType::StrSplit
+                    | StdType::SplitWhitespace
+                    | StdType::Lines => 0,
+                    StdType::FmtError | StdType::Formatter => 0,
+                    StdType::HashMap | StdType::BTreeMap => 2,
+                    StdType::HashSet
+                    | StdType::BTreeSet
+                    | StdType::VecDeque
+                    | StdType::BinaryHeap
+                    | StdType::Reverse => 1,
+                    StdType::HashMapIntoIter
+                    | StdType::HashMapIter
+                    | StdType::MapValues
+                    | StdType::MapKeys
+                    | StdType::BTreeMapRange => 2,
+                    StdType::HashSetIter => 1,
+                    StdType::HashEntry | StdType::BTreeEntry => 2,
+                    StdType::RangeTo => 1,
+                    StdType::RangeToInclusive => 1,
+                    StdType::Peekable | StdType::Iterator => 1,
+                };
+                Type::Std(
+                    std_type,
+                    args.types()
+                        .take(arity)
+                        .map(|argument| self.resolve_type(argument, span))
+                        .collect(),
+                )
+            }
+            None => self
+                .std_iterator_type(StdType::Iterator, ty, span)
+                .unwrap_or_else(|| self.unresolved_type(ty, span)),
+        }
+    }
+
+    /// The type of a standard iterator: what it yields, then what it owns. `None` when `ty`
+    /// is not an iterator.
+    fn std_iterator_type(&self, kind: StdType, ty: Ty<'tcx>, span: Span) -> Option<Type> {
+        let tcx = self.tcx;
+        let typing_env = self.typing_env();
+        let iterator = tcx.get_diagnostic_item(sym::Iterator)?;
+        let item = tcx.get_diagnostic_item(sym::IteratorItem)?;
+        select_impl(tcx, typing_env, TraitRef::new(tcx, iterator, [ty]))?;
+        let projection = Ty::new_projection(tcx, IsRigid::No, item, [ty]);
+        let item = tcx
+            .try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(projection))
+            .ok()?;
+        let mut arguments = vec![self.resolve_type(item, span)];
+        self.owned_by_iterator(ty, span, &mut arguments);
+        Some(Type::Std(kind, arguments))
+    }
+
+    /// The types of the values a standard iterator owns: those of its type arguments that are
+    /// dropped with it. An iterator it adapts counts for what that one owns, and a closure
+    /// for nothing, since what a closure captures is dropped where it was made.
+    fn owned_by_iterator(&self, ty: Ty<'tcx>, span: Span, owned: &mut Vec<Type>) {
+        let tcx = self.tcx;
+        let typing_env = self.typing_env();
+        if !ty.needs_drop(tcx, typing_env) {
+            return;
+        }
+        let TyKind::Adt(_, args) = ty.kind() else {
+            return;
+        };
+        for argument in args.types() {
+            match argument.kind() {
+                TyKind::Closure(..) | TyKind::FnDef(..) | TyKind::FnPtr(..) => {}
+                TyKind::Adt(inner, _)
+                    if !inner.did().is_local()
+                        && StdType::parse(&std_path(tcx, inner.did()))
+                            .is_none_or(|std_type| std_type == StdType::Peekable) =>
+                {
+                    self.owned_by_iterator(argument, span, owned);
+                }
+                _ if argument.needs_drop(tcx, typing_env) => {
+                    owned.push(self.resolve_type(argument, span));
+                }
+                _ => {}
+            }
+        }
+    }
+}

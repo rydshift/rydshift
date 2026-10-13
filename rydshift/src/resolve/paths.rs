@@ -1,0 +1,98 @@
+//! Canonical paths for external definitions.
+
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::{Ty, TyCtxt, TyKind};
+
+enum ErasedRuntimeType {
+    Allocator,
+    HashBuilder,
+}
+
+impl ErasedRuntimeType {
+    fn parse(path: &str) -> Option<Self> {
+        Some(match path {
+            "alloc::alloc::Global" => Self::Allocator,
+            "std::hash::random::RandomState" | "core::hash::BuildHasherDefault" => {
+                Self::HashBuilder
+            }
+            _ => return None,
+        })
+    }
+}
+
+/// A standard type that only wraps one value and stands for nothing of its own: in the IR it
+/// is the value.
+enum TransparentWrapper {
+    /// What `pin!` keeps the pinned value in.
+    PinMacroHelper,
+}
+
+impl TransparentWrapper {
+    fn parse(path: &str) -> Option<Self> {
+        Some(match path {
+            "core::pin::PinMacroHelper" => Self::PinMacroHelper,
+            _ => return None,
+        })
+    }
+}
+
+pub(super) fn is_transparent_wrapper(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
+    TransparentWrapper::parse(&std_path(tcx, def_id)).is_some()
+}
+
+pub(super) fn is_erased_runtime_type(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
+    let TyKind::Adt(adt, _) = ty.kind() else {
+        return false;
+    };
+    ErasedRuntimeType::parse(&std_path(tcx, adt.did())).is_some()
+}
+
+/// `crate::module::Name` from the canonical definition path, without generic arguments.
+pub fn std_path(tcx: TyCtxt<'_>, def_id: DefId) -> String {
+    let mut segments = vec![tcx.crate_name(def_id.krate).to_string()];
+    for component in tcx.def_path(def_id).data {
+        if let Some(name) = component.data.get_opt_name() {
+            segments.push(name.to_string());
+        }
+    }
+    segments.join("::")
+}
+
+/// The lookup key of a std item. Trait methods use the trait path; inherent methods use the
+/// receiver type path.
+pub fn std_key(tcx: TyCtxt<'_>, def_id: DefId) -> String {
+    let item_name = tcx
+        .opt_item_name(def_id)
+        .map(|name| name.to_string())
+        .unwrap_or_default();
+    if let Some(trait_id) = tcx.trait_of_assoc(def_id) {
+        return format!("{}::{item_name}", std_path(tcx, trait_id));
+    }
+    if let Some(impl_id) = tcx.impl_of_assoc(def_id) {
+        if let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) {
+            return format!(
+                "{}::{item_name}",
+                std_path(tcx, trait_ref.skip_binder().def_id)
+            );
+        }
+        let self_ty = tcx
+            .type_of(impl_id)
+            .instantiate_identity()
+            .skip_normalization();
+        return format!("{}::{item_name}", self_type_key(tcx, self_ty));
+    }
+    std_path(tcx, def_id)
+}
+
+fn self_type_key(tcx: TyCtxt<'_>, self_ty: Ty<'_>) -> String {
+    match self_ty.kind() {
+        TyKind::Adt(adt, _) => std_path(tcx, adt.did()),
+        TyKind::Str => "core::str::str".to_string(),
+        TyKind::Slice(_) => "core::slice::slice".to_string(),
+        TyKind::Array(..) => "core::array::array".to_string(),
+        TyKind::Char => "core::char::char".to_string(),
+        TyKind::Bool => "core::bool::bool".to_string(),
+        TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => format!("core::num::{self_ty}"),
+        _ => self_ty.to_string(),
+    }
+}
