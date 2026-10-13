@@ -1,19 +1,18 @@
 [toolchain]
-# Nightly is required by `-Zcodegen-backend` (see .cargo/config.toml). The
-# rustdoc JSON format tracks the nightly, so bumping this can require parser
-# changes in rydshift/src/registry/parser.rs.
+# rydshift is a rustc driver: it reads THIR through `rustc_private`, so it is
+# tied to this nightly's compiler crates (`rustc-dev`). Bumping the pin can
+# require changes wherever those APIs moved, and in resolve/format.rs if the
+# `format_args!` template encoding changed.
 channel = "nightly-2026-09-22"
 # Without the cranelift component, `codegen-backend = "cranelift"` fails at
 # backend load, not at config parse.
-# rust-docs-json supplies core.json/std.json for the stdlib registry; build.rs
-# bakes its directory into the binary.
 components = [
 	"rust-src",
 	"rustfmt",
 	"clippy",
+	"rustc-dev",
+	"llvm-tools",
 	"rustc-codegen-cranelift-preview",
-	"rust-docs-json",
 ]
-# tooling/test-harness is built by wasm-pack.
-targets = ["wasm32-unknown-unknown"]
 profile = "default"
+targets = ["wasm32-unknown-unknown"]

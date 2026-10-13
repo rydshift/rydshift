@@ -8,9 +8,6 @@ rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 rustflags = ["-C", "link-arg=-ld_new"]
 
 # Enables the `codegen-backend` profile key used by [profile.dev] in Cargo.toml.
-# Nightly-only. Crates cranelift can't compile correctly are forced back to LLVM
-# per-package in Cargo.toml's [profile.dev.package.*]: currently the aws-lc
-# stack. wasm is unaffected: wasm-pack builds release, and only dev switches
-# backend.
+# Nightly-only.
 [unstable]
 codegen-backend = true

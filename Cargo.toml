@@ -1,5 +1,5 @@
 [workspace]
-members = ["mirror/rust", "rydshift", "rydshift_derive", "tooling", "tooling/test-harness"]
+members = ["fixtures", "mirror/kernel", "mirror/rust", "rydshift", "tooling"]
 resolver = "3"
 
 # Faster dev compiles; release stays on LLVM. Gated by [unstable] in
@@ -7,29 +7,14 @@ resolver = "3"
 [profile.dev]
 codegen-backend = "cranelift"
 
-# AWS LC crypto stack: Cranelift mis-emits the extern-C call sites
-# referencing the build.rs-built `libaws_lc_0_*_crypto.a` static archive, so
-# the final link can't resolve `aws_lc_0_*_*` symbols.
-[profile.dev.package.aws-lc-sys]
-codegen-backend = "llvm"
-
-[profile.dev.package.aws-lc-rs]
-codegen-backend = "llvm"
-
-[profile.dev.package.ring]
-codegen-backend = "llvm"
-
-# jsonwebtoken's monomorphizations of aws-lc-rs surface the unresolved symbols
-# in binaries; route through LLVM so its rmeta carries the link-lib references
-# cargo needs to emit `-l aws_lc_*`.
-[profile.dev.package.jsonwebtoken]
-codegen-backend = "llvm"
-
-# The binary that links the above.
+# Panics must unwind with Rust's exit status and message: rustc's diagnostics
+# unwind through the driver, and fixture panics are compared against the
+# generated code's. Cranelift does not emit unwind tables.
 [profile.dev.package.rydshift]
 codegen-backend = "llvm"
 
-# Embedded SurrealDB is unusably slow unoptimized: building the stdlib tables
-# took minutes in a dev build.
-[profile.dev.package."*"]
-opt-level = 3
+[profile.dev.package.fixtures]
+codegen-backend = "llvm"
+
+[profile.dev.package.tooling]
+codegen-backend = "llvm"

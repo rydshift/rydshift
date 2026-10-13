@@ -3,31 +3,17 @@ name = "rydshift"
 version = "0.1.0"
 edition = "2024"
 
-[lib]
-name = "tests"
-path = "src/lib/mod.rs"
-crate-type = ["cdylib", "rlib"]
+# A rustc driver: it links the compiler's own crates (`rustc-dev` component).
+[package.metadata.rust-analyzer]
+rustc_private = true
 
 [dependencies]
-chrono = { version = "0.4.41", features = ["serde"] }
-syn = { version = "2.0.104", features = ["full", "visit"] }
-quote = "1.0.40"
 convert_case = "0.11.0"
-dirs = "6.0"
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-walkdir = "2.5.0"
-regex = "1"
-indexmap = { version = "2.13.1", features = ["serde"] }
-rayon = "1.10"
-proc-macro2 = "1.0.97"
-futures-executor = "0.3.31"
-tokio = { version = "1", features = ["process", "time", "rt", "rt-multi-thread"] }
-toml = "1.1.2"
-surrealdb = { version = "3.0", default-features = false, features = ["kv-surrealkv"] }
-surrealdb-types = "3.0"
 oxc_allocator = "0.153.0"
 oxc_ast = "0.153.0"
 oxc_codegen = "0.153.0"
 oxc_span = "0.153.0"
-
+oxc_str = "0.153.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+toml = { version = "1.1.8", default-features = false, features = ["parse", "serde"] }
