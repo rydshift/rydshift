@@ -1,0 +1,208 @@
+//! Fixed records and mutable indexing.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::super::TsCodegen;
+use super::super::super::js::Param as JsParam;
+use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::vec::VecMethod;
+use super::super::super::runtime::{FutureMethod, RuntimeValue};
+use crate::codegen::traits::Codegen;
+use crate::ir::call::{Proof, ProofSource};
+use crate::ir::expression::Expression;
+use crate::ir::std_item::StdType;
+use crate::ir::symbol::SpanId;
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(in crate::codegen::typescript) fn fixed_trait_record(
+        &self,
+        member: TraitRecordMember,
+        ty: &Type,
+    ) -> Option<JsExpression<'a>> {
+        if matches!(ty.peel_references(), Type::Std(StdType::PhantomData, _)) {
+            return self.phantom_record(member);
+        }
+        if member == TraitRecordMember::Future
+            && let Type::Std(StdType::Future, arguments) = ty.peel_references()
+        {
+            return self.future_record(arguments);
+        }
+        Some(self.runtime_member(fixed_namespace(ty)?, member.as_str()))
+    }
+
+    fn future_record(&self, arguments: &[Type]) -> Option<JsExpression<'a>> {
+        let output = arguments.first()?;
+        let future = Type::Std(StdType::Future, vec![output.clone()]);
+        let future_ref = Type::Reference {
+            mutable: true,
+            pointee: Box::new(future.clone()),
+        };
+        let context_ref = Type::Reference {
+            mutable: true,
+            pointee: Box::new(Type::Std(StdType::Context, Vec::new())),
+        };
+        let value = RecordParameter::Value.as_str();
+        let context = RecordParameter::Right.as_str();
+        let poll = self.js.call(
+            self.js.member(
+                self.runtime_member(RuntimeValue::Future, FutureMethod::Record.as_str()),
+                TraitMethod::Poll.as_str(),
+            ),
+            [
+                self.js.ident(value),
+                self.js
+                    .call(self.runtime(RuntimeValue::Deref), [self.js.ident(context)]),
+            ],
+        );
+        Some(self.js.object([(
+            TraitMethod::Poll.as_str().to_string(),
+            self.js.arrow_expr(
+                vec![
+                    JsParam {
+                        name: value.to_string(),
+                        ty: Some(self.js.ty_union(vec![
+                            self.compile_type(&future),
+                            self.compile_type(&future_ref),
+                        ])),
+                    },
+                    JsParam {
+                        name: context.to_string(),
+                        ty: Some(self.compile_type(&context_ref)),
+                    },
+                ],
+                poll,
+            ),
+        )]))
+    }
+
+    fn phantom_record(&self, member: TraitRecordMember) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let parameter = |name: &str| JsParam {
+            name: name.to_string(),
+            ty: Some(js.ty_unknown()),
+        };
+        let (method, params, value) = match member {
+            TraitRecordMember::Clone => {
+                (TraitMethod::Clone, vec![parameter("value")], js.undefined())
+            }
+            TraitRecordMember::PartialEq => (
+                TraitMethod::Eq,
+                vec![parameter("left"), parameter("right")],
+                js.bool(true),
+            ),
+            TraitRecordMember::PartialOrd => (
+                TraitMethod::PartialCmp,
+                vec![parameter("left"), parameter("right")],
+                js.string("Equal"),
+            ),
+            TraitRecordMember::Ord => (
+                TraitMethod::Cmp,
+                vec![parameter("left"), parameter("right")],
+                js.string("Equal"),
+            ),
+            TraitRecordMember::Hash => (
+                TraitMethod::Hash,
+                vec![parameter("value"), parameter("state")],
+                js.undefined(),
+            ),
+            TraitRecordMember::Default => (TraitMethod::Default, Vec::new(), js.undefined()),
+            TraitRecordMember::Add
+            | TraitRecordMember::Sub
+            | TraitRecordMember::Div
+            | TraitRecordMember::BitAnd
+            | TraitRecordMember::BitOr
+            | TraitRecordMember::BitXor
+            | TraitRecordMember::Shl
+            | TraitRecordMember::Shr
+            | TraitRecordMember::Not
+            | TraitRecordMember::Binary
+            | TraitRecordMember::Copy
+            | TraitRecordMember::Debug
+            | TraitRecordMember::Display
+            | TraitRecordMember::Error
+            | TraitRecordMember::FromStr
+            | TraitRecordMember::Future
+            | TraitRecordMember::Index
+            | TraitRecordMember::Mul
+            | TraitRecordMember::Neg
+            | TraitRecordMember::Octal
+            | TraitRecordMember::Rem
+            | TraitRecordMember::LowerExp
+            | TraitRecordMember::LowerHex
+            | TraitRecordMember::UpperExp
+            | TraitRecordMember::UpperHex => return None,
+        };
+        Some(js.object([(method.as_str().to_string(), js.arrow_expr(params, value))]))
+    }
+
+    pub(in crate::codegen::typescript) fn mutable_index_reference(
+        &self,
+        mutable: Option<&Proof>,
+        base: &Expression,
+        index: &Expression,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if let Some(proof) = mutable {
+            match proof.source {
+                ProofSource::Local(_)
+                | ProofSource::EnclosingBound { .. }
+                | ProofSource::AssociatedTypeBound { .. } => {
+                    if let Some(record) = self.trait_record(proof, span) {
+                        return self.js.call(
+                            self.js.member(record, TraitMethod::IndexMut.as_str()),
+                            self.operands(&[base, index]),
+                        );
+                    }
+                }
+                ProofSource::Vtable { .. } => {
+                    return self.rejected(span, "rydshift: vtable trait proof is not generated");
+                }
+                ProofSource::Standard | ProofSource::Builtin => {}
+            }
+        }
+        self.js.call(
+            self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
+            [self.compile_place(base), self.compile_expr(index)],
+        )
+    }
+}
+
+/// The runtime namespace that holds the records of a type that takes none from its parts: a
+/// primitive, text, or a standard type the runtime models as a class of its own.
+pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<RuntimeValue> {
+    Some(match ty.peel_references() {
+        Type::Int(int) => RuntimeValue::of_int(*int),
+        Type::Float(float) => RuntimeValue::of_float(*float),
+        Type::Bool => RuntimeValue::Bool,
+        Type::Char => RuntimeValue::Char,
+        Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,
+        Type::Unit => RuntimeValue::Unit,
+        Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
+        Type::Std(StdType::RangeFull, _) => RuntimeValue::RangeFull,
+        Type::Std(StdType::ParseIntError, _) => RuntimeValue::ParseIntError,
+        Type::Std(StdType::ParseFloatError, _) => RuntimeValue::ParseFloatError,
+        Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
+        Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,
+        Type::Std(StdType::PoisonError, _) => RuntimeValue::PoisonError,
+        Type::Std(StdType::TryLockError, _) => RuntimeValue::TryLockError,
+        Type::Std(StdType::Weak, _) => RuntimeValue::Weak,
+        Type::Std(StdType::Duration, _) => RuntimeValue::Duration,
+        Type::Std(StdType::Instant, _) => RuntimeValue::Instant,
+        Type::Std(StdType::SystemTime, _) => RuntimeValue::SystemTime,
+        Type::Std(StdType::SystemTimeError, _) => RuntimeValue::SystemTimeError,
+        Type::Never
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => return None,
+    })
+}

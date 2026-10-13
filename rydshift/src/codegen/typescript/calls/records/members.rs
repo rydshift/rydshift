@@ -1,0 +1,149 @@
+//! Trait record member names.
+
+use super::super::super::TsCodegen;
+use super::super::super::names::value_case;
+use super::super::super::runtime::fmt_record;
+use super::super::super::runtime::ordering::TraitRecordMember;
+use crate::ir::call::TraitId;
+use crate::ir::std_item::StdTrait;
+use crate::ir::symbol::SpanId;
+
+impl TsCodegen<'_, '_> {
+    pub(in crate::codegen::typescript) fn vtable_member(
+        &self,
+        trait_id: TraitId,
+        span: SpanId,
+    ) -> Option<String> {
+        match trait_id {
+            TraitId::User(symbol) => self.krate.symbols.get(symbol).map(|item| item.name.clone()),
+            TraitId::Std(StdTrait::Fmt(formatting)) => {
+                Some(fmt_record(formatting).as_str().to_string())
+            }
+            TraitId::Std(StdTrait::Error) => Some(TraitRecordMember::Error.as_str().to_string()),
+            TraitId::Std(StdTrait::Future) => Some(TraitRecordMember::Future.as_str().to_string()),
+            TraitId::Std(
+                StdTrait::Clone
+                | StdTrait::Copy
+                | StdTrait::PartialEq
+                | StdTrait::Eq
+                | StdTrait::PartialOrd
+                | StdTrait::Ord
+                | StdTrait::Hash
+                | StdTrait::Hasher
+                | StdTrait::Default
+                | StdTrait::StructuralPartialEq
+                | StdTrait::TrivialClone
+                | StdTrait::Iterator
+                | StdTrait::Sized
+                | StdTrait::MetaSized
+                | StdTrait::Binary(_)
+                | StdTrait::Assign(_)
+                | StdTrait::Unary(_)
+                | StdTrait::Deref
+                | StdTrait::DerefMut
+                | StdTrait::Index
+                | StdTrait::IndexMut
+                | StdTrait::From
+                | StdTrait::FromStr
+                | StdTrait::TryFrom
+                | StdTrait::Into
+                | StdTrait::TryInto
+                | StdTrait::IntoIterator
+                | StdTrait::FromIterator
+                | StdTrait::Drop
+                | StdTrait::Fn
+                | StdTrait::FnMut
+                | StdTrait::FnOnce
+                | StdTrait::Destruct,
+            ) => {
+                self.error(span, "rydshift: a standard trait cannot be a vtable member");
+                None
+            }
+        }
+    }
+
+    pub(in crate::codegen::typescript) fn trait_record_member(
+        &self,
+        trait_id: TraitId,
+        span: SpanId,
+    ) -> Option<String> {
+        let member = match trait_id {
+            TraitId::User(symbol) => {
+                let Some(symbol) = self.krate.symbols.get(symbol) else {
+                    self.error(span, "rydshift: trait record member has no declaration");
+                    return None;
+                };
+                return Some(value_case(&symbol.name));
+            }
+            TraitId::Std(StdTrait::Fmt(formatting)) => fmt_record(formatting).as_str(),
+            TraitId::Std(StdTrait::Error) => TraitRecordMember::Error.as_str(),
+            TraitId::Std(StdTrait::Clone) => TraitRecordMember::Clone.as_str(),
+            TraitId::Std(StdTrait::Copy) => TraitRecordMember::Copy.as_str(),
+            TraitId::Std(StdTrait::PartialEq) => TraitRecordMember::PartialEq.as_str(),
+            TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd.as_str(),
+            TraitId::Std(StdTrait::Ord) => TraitRecordMember::Ord.as_str(),
+            TraitId::Std(StdTrait::Hash) => TraitRecordMember::Hash.as_str(),
+            TraitId::Std(StdTrait::Default) => TraitRecordMember::Default.as_str(),
+            TraitId::Std(StdTrait::FromStr) => TraitRecordMember::FromStr.as_str(),
+            TraitId::Std(StdTrait::Future) => TraitRecordMember::Future.as_str(),
+            TraitId::Std(
+                StdTrait::Eq
+                | StdTrait::Hasher
+                | StdTrait::StructuralPartialEq
+                | StdTrait::TrivialClone
+                | StdTrait::Iterator
+                | StdTrait::Sized
+                | StdTrait::MetaSized
+                | StdTrait::Binary(_)
+                | StdTrait::Assign(_)
+                | StdTrait::Unary(_)
+                | StdTrait::Deref
+                | StdTrait::DerefMut
+                | StdTrait::Index
+                | StdTrait::IndexMut
+                | StdTrait::From
+                | StdTrait::TryFrom
+                | StdTrait::Into
+                | StdTrait::TryInto
+                | StdTrait::IntoIterator
+                | StdTrait::FromIterator
+                | StdTrait::Drop
+                | StdTrait::Fn
+                | StdTrait::FnMut
+                | StdTrait::FnOnce
+                | StdTrait::Destruct,
+            ) => {
+                self.error(span, "rydshift: trait has no runtime record member");
+                return None;
+            }
+        };
+        Some(member.to_string())
+    }
+}
+
+pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
+    matches!(
+        trait_id,
+        TraitId::User(_)
+            | TraitId::Std(
+                StdTrait::Fmt(_)
+                    | StdTrait::Copy
+                    | StdTrait::Clone
+                    | StdTrait::PartialEq
+                    | StdTrait::PartialOrd
+                    | StdTrait::Ord
+                    | StdTrait::Hash
+                    | StdTrait::Hasher
+                    | StdTrait::Default
+                    | StdTrait::Iterator
+                    | StdTrait::Binary(_)
+                    | StdTrait::Assign(_)
+                    | StdTrait::Unary(_)
+                    | StdTrait::Index
+                    | StdTrait::From
+                    | StdTrait::FromStr
+                    | StdTrait::Error
+                    | StdTrait::Future
+            )
+    )
+}

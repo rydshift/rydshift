@@ -1,0 +1,103 @@
+//! Records of the operator traits for the types the runtime has a namespace for.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::super::TsCodegen;
+use super::super::super::js::Param as JsParam;
+use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::javascript::ReferenceField;
+use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::super::runtime::records::RecordParameter;
+use crate::codegen::traits::Codegen;
+use crate::ir::call::{Proof, TraitId};
+use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The record of an operator trait or of `Index` for a number, a bool, text or a time value: a
+    /// member of the type's namespace. The runtime has none for a compound assignment, which
+    /// is the operator applied to what the target holds.
+    pub(super) fn operator_record(&self, bound: &Proof) -> Option<JsExpression<'a>> {
+        let namespace = match bound.trait_ref.self_ty.peel_references() {
+            Type::Int(int) => RuntimeValue::of_int(*int),
+            Type::Float(float) => RuntimeValue::of_float(*float),
+            Type::Bool => RuntimeValue::Bool,
+            Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,
+            Type::Std(StdType::Duration, _) => RuntimeValue::Duration,
+            Type::Std(StdType::Instant, _) => RuntimeValue::Instant,
+            Type::Std(StdType::SystemTime, _) => RuntimeValue::SystemTime,
+            Type::Unit
+            | Type::Never
+            | Type::Char
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => return None,
+        };
+        let js = &self.js;
+        let trait_id = bound.trait_ref.trait_id;
+        if let TraitId::Std(StdTrait::Binary(op)) = trait_id {
+            let member = TraitRecordMember::of_binary(op)?;
+            return Some(self.runtime_member(namespace, member.as_str()));
+        }
+        if let TraitId::Std(StdTrait::Unary(op)) = trait_id {
+            let member = TraitRecordMember::of_unary(op);
+            return Some(self.runtime_member(namespace, member.as_str()));
+        }
+        if trait_id == TraitId::Std(StdTrait::Index) {
+            return Some(self.runtime_member(namespace, TraitRecordMember::Index.as_str()));
+        }
+        let TraitId::Std(StdTrait::Assign(op)) = trait_id else {
+            return None;
+        };
+        let (record, combine, assign) = (
+            TraitRecordMember::of_binary(op)?,
+            TraitMethod::of_binary(op)?,
+            TraitMethod::of_assign(op)?,
+        );
+        let target = RecordParameter::Left.as_str();
+        let operand = RecordParameter::Right.as_str();
+        let self_ty = bound.trait_ref.self_ty.peel_references();
+        let combined = js.call(
+            js.member(
+                self.runtime_member(namespace, record.as_str()),
+                combine.as_str(),
+            ),
+            [
+                js.member(js.ident(target), ReferenceField::Value.as_str()),
+                js.ident(operand),
+            ],
+        );
+        let store = js.assign(
+            js.target_member(js.ident(target), ReferenceField::Value.as_str()),
+            combined,
+        );
+        let function = js.arrow(
+            vec![
+                JsParam {
+                    name: target.to_string(),
+                    ty: Some(self.compile_type(&Type::Reference {
+                        mutable: true,
+                        pointee: Box::new(self_ty.clone()),
+                    })),
+                },
+                JsParam {
+                    name: operand.to_string(),
+                    ty: Some(
+                        self.compile_type(bound.trait_ref.arguments.first().unwrap_or(self_ty)),
+                    ),
+                },
+            ],
+            Some(js.ty_undefined()),
+            vec![js.expr_stmt(store)],
+        );
+        Some(js.object([(assign.as_str().to_string(), function)]))
+    }
+}
