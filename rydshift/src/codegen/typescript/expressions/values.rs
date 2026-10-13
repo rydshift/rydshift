@@ -1,0 +1,245 @@
+//! Tuple, array and algebraic data type literals.
+
+use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
+
+use super::super::js::Param as JsParam;
+use super::super::names::Positional;
+use super::super::runtime::collection::CollectionMethod;
+use super::super::runtime::format_spec::AlignmentName;
+use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal};
+use super::super::runtime::ordering::OrderingMember;
+use super::super::runtime::records::AssertKind;
+use super::super::runtime::{RangeMethod, RuntimeValue};
+use super::super::{TsCodegen, index_number};
+use super::construction::AdtLiteral;
+use crate::codegen::traits::Codegen;
+use crate::ir::adt::AdtKind;
+use crate::ir::call::Proof;
+use crate::ir::expression::{Expression, ExpressionKind, StdConstructor};
+use crate::ir::item::ConstantRead;
+use crate::ir::symbol::{SpanId, SymbolId};
+use crate::ir::types::ArrayLength;
+
+pub(super) struct AdtParts<'ir> {
+    pub symbol: &'ir SymbolId,
+    pub variant: &'ir usize,
+    pub fields: &'ir [(usize, Expression)],
+    pub base: &'ir Option<Box<Expression>>,
+    pub copied_base_fields: &'ir [usize],
+    pub bound_parts: &'ir [Proof],
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(super) fn constructor(
+        &self,
+        symbol: SymbolId,
+        variant_index: usize,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(definition) = self.index.adt(symbol) else {
+            return self.rejected(span, "rydshift: unresolved constructor type");
+        };
+        let Some(variant) = definition.variants.get(variant_index) else {
+            return self.rejected(span, "rydshift: unresolved constructor variant");
+        };
+        let params: Vec<_> = variant
+            .fields
+            .iter()
+            .enumerate()
+            .map(|(index, _)| JsParam {
+                name: Positional::Argument.name(index),
+                ty: None,
+            })
+            .collect();
+        let mut properties = Vec::new();
+        if definition.kind == AdtKind::Enum {
+            properties.push((
+                AdtField::Tag.as_str().to_string(),
+                self.js.string(&variant.name),
+            ));
+        }
+        for (index, parameter) in params.iter().enumerate() {
+            let Some(name) = self.naming.fields.get(&(symbol, variant_index, index)) else {
+                self.error(span, "rydshift: unresolved constructor field");
+                continue;
+            };
+            properties.push((name.clone(), self.js.ident(&parameter.name)));
+        }
+        self.js.arrow_expr(params, self.js.object(properties))
+    }
+
+    pub(super) fn tuple_literal(
+        &self,
+        fields: &[Expression],
+        expression: &Expression,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let fields: Vec<&Expression> = fields.iter().collect();
+        let literal = js.array(self.operands(&fields));
+        // Keeps the literal a tuple where TypeScript would infer an array.
+        JsExpression::new_ts_satisfies_expression(
+            SPAN,
+            literal,
+            self.compile_type(&expression.ty),
+            js,
+        )
+    }
+
+    pub(super) fn array_literal(
+        &self,
+        elements: &[Expression],
+        expression: &Expression,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let elements: Vec<&Expression> = elements.iter().collect();
+        JsExpression::new_ts_satisfies_expression(
+            SPAN,
+            js.array(self.operands(&elements)),
+            self.compile_type(&expression.ty),
+            js,
+        )
+    }
+
+    pub(super) fn repeat_literal(
+        &self,
+        value: &Expression,
+        length: &ArrayLength,
+        bound_parts: &[Proof],
+        expression: &Expression,
+    ) -> JsExpression<'a> {
+        let element = if matches!(
+            value.kind,
+            ExpressionKind::Constant {
+                read: ConstantRead::Fresh,
+                ..
+            }
+        ) {
+            self.compile_expr(value)
+        } else {
+            let compiled = self.compile_expr(value);
+            let name = self.spill("repeat", compiled, &value.ty);
+            self.copy_value(
+                self.js.ident(&name),
+                &value.ty,
+                bound_parts,
+                expression.span,
+            )
+        };
+        let length = match length {
+            ArrayLength::Constant(length) => match usize::try_from(*length) {
+                Ok(length) => self.js.number(index_number(length)),
+                Err(_) => {
+                    self.error(
+                        expression.span,
+                        "rydshift: array repeat length does not fit an index",
+                    );
+                    self.js.number(0.0)
+                }
+            },
+            ArrayLength::Parameter(parameter) => self.js.ident(&self.const_parameter(parameter)),
+        };
+        let shape = self
+            .js
+            .object([(ArrayMember::Length.as_str().to_string(), length)]);
+        let mapper = self.js.arrow_expr(Vec::new(), element);
+        self.js.call(
+            self.js
+                .path(&[JavaScriptGlobal::Array.as_str(), ArrayMember::From.as_str()]),
+            [shape, mapper],
+        )
+    }
+
+    pub(super) fn adt_literal(
+        &self,
+        literal: AdtParts<'_>,
+        expression: &Expression,
+    ) -> JsExpression<'a> {
+        let AdtParts {
+            symbol,
+            variant,
+            fields,
+            base,
+            copied_base_fields,
+            bound_parts,
+        } = literal;
+        self.adt(AdtLiteral {
+            symbol: *symbol,
+            variant_index: *variant,
+            fields,
+            base: base.as_deref(),
+            copied_base_fields,
+            bound_parts,
+            ty: &expression.ty,
+            span: expression.span,
+        })
+    }
+
+    pub(super) fn std_adt_literal(
+        &self,
+        constructor: &StdConstructor,
+        fields: &[Expression],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let fields: Vec<&Expression> = fields.iter().collect();
+        let values = self.operands(&fields);
+        match constructor {
+            StdConstructor::OptionNone => js.null(),
+            StdConstructor::OptionSome => js.call(self.runtime(RuntimeValue::Some), values),
+            StdConstructor::ResultOk => js.call(self.runtime(RuntimeValue::Ok), values),
+            StdConstructor::ResultErr => js.call(self.runtime(RuntimeValue::Err), values),
+            StdConstructor::OrderingLess
+            | StdConstructor::OrderingEqual
+            | StdConstructor::OrderingGreater => {
+                let member = match constructor {
+                    StdConstructor::OrderingLess => OrderingMember::Less,
+                    StdConstructor::OrderingEqual => OrderingMember::Equal,
+                    StdConstructor::OrderingGreater => OrderingMember::Greater,
+                    StdConstructor::OptionNone
+                    | StdConstructor::OptionSome
+                    | StdConstructor::ResultOk
+                    | StdConstructor::ResultErr
+                    | StdConstructor::AssertEq
+                    | StdConstructor::AssertNe
+                    | StdConstructor::AssertMatch
+                    | StdConstructor::Reverse
+                    | StdConstructor::RangeFull
+                    | StdConstructor::PhantomData
+                    | StdConstructor::PollReady
+                    | StdConstructor::Alignment(_)
+                    | StdConstructor::PollPending => {
+                        return self
+                            .rejected(span, "rydshift: non-Ordering constructor used as Ordering");
+                    }
+                };
+                self.runtime_member(RuntimeValue::Ordering, member.as_str())
+            }
+            StdConstructor::Alignment(align) => js.string(AlignmentName::of(*align).as_str()),
+            StdConstructor::AssertEq => js.string(AssertKind::Eq.as_str()),
+            StdConstructor::AssertNe => js.string(AssertKind::Ne.as_str()),
+            StdConstructor::AssertMatch => js.string(AssertKind::Match.as_str()),
+            StdConstructor::Reverse => self.js.call(
+                self.runtime_member(RuntimeValue::Reverse, CollectionMethod::New.as_str()),
+                values,
+            ),
+            StdConstructor::RangeFull => self.js.call(
+                self.runtime_member(RuntimeValue::RangeFull, RangeMethod::New.as_str()),
+                [],
+            ),
+            StdConstructor::PhantomData => js.undefined(),
+            StdConstructor::PollReady => {
+                let Some(value) = values.into_iter().next() else {
+                    return self.rejected(span, "rydshift: Poll::Ready without a value");
+                };
+                js.object([
+                    (AdtField::Tag.as_str().to_string(), js.string("Ready")),
+                    ("0".to_string(), value),
+                ])
+            }
+            StdConstructor::PollPending => {
+                js.object([(AdtField::Tag.as_str().to_string(), js.string("Pending"))])
+            }
+        }
+    }
+}

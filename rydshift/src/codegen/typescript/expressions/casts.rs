@@ -1,0 +1,227 @@
+//! Rust numeric casts.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::TsCodegen;
+use super::super::runtime::integer::IntMethod;
+use super::super::runtime::javascript::{CastSource, JavaScriptGlobal, MathMethod};
+use super::super::runtime::vec::VecMethod;
+use super::super::runtime::{CharMethod, RuntimeValue};
+use super::super::types::is_bigint;
+use crate::ir::call::TraitId;
+use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::symbol::SpanId;
+use crate::ir::types::{FloatType, IntType, Type};
+
+impl<'a> TsCodegen<'_, 'a> {
+    fn cast_source(&self, from: &Type, span: SpanId) -> Option<CastSource> {
+        let source = match from.peel_references() {
+            Type::Bool => CastSource::Bool,
+            Type::Char => CastSource::Char,
+            Type::Int(int) => match int {
+                IntType::I8 => CastSource::I8,
+                IntType::I16 => CastSource::I16,
+                IntType::I32 => CastSource::I32,
+                IntType::I64 => CastSource::I64,
+                IntType::I128 => CastSource::I128,
+                IntType::Isize => CastSource::Isize,
+                IntType::U8 => CastSource::U8,
+                IntType::U16 => CastSource::U16,
+                IntType::U32 => CastSource::U32,
+                IntType::U64 => CastSource::U64,
+                IntType::U128 => CastSource::U128,
+                IntType::Usize => CastSource::Usize,
+            },
+            Type::Float(FloatType::F32) => CastSource::F32,
+            Type::Float(FloatType::F64) => CastSource::F64,
+            Type::Unit
+            | Type::Never
+            | Type::Str
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Std(_, _) => {
+                self.error(span, "rydshift: cast from this type is not generated");
+                return None;
+            }
+        };
+        Some(source)
+    }
+
+    pub(crate) fn try_cast(
+        &self,
+        value: JsExpression<'a>,
+        from: &Type,
+        to: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(source) = self.cast_source(from, span) else {
+            return self.js.undefined();
+        };
+        match to {
+            Type::Int(int) => self.js.call(
+                self.int_method(*int, IntMethod::TryCast),
+                [value, self.js.string(source.as_str())],
+            ),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Std(_, _) => self.rejected(
+                span,
+                "rydshift: fallible cast to this type is not generated",
+            ),
+        }
+    }
+
+    /// `From::from` between standard types: `value` of type `from` as a `to`.
+    pub(crate) fn converted(
+        &self,
+        value: JsExpression<'a>,
+        from: &Type,
+        to: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let source = from.peel_references();
+        let target = to.peel_references();
+        // Every type is made from itself, and text from text.
+        if target == source || matches!(target, Type::Std(StdType::String, _)) {
+            return value;
+        }
+        if let Type::Std(std_type, parts) = target {
+            let text = matches!(source, Type::Str | Type::Std(StdType::String, _));
+            if *std_type == StdType::Box
+                && text
+                && matches!(
+                    parts.first(),
+                    Some(Type::TraitObject(object))
+                        if object.trait_id == TraitId::Std(StdTrait::Error)
+                )
+            {
+                return self.text_error(value);
+            }
+            let made_from_part = parts.first() == Some(source);
+            if *std_type == StdType::Box && made_from_part {
+                return value;
+            }
+            if *std_type == StdType::Option && made_from_part {
+                return self.js.call(self.runtime(RuntimeValue::Some), [value]);
+            }
+            if *std_type == StdType::Vec {
+                let method = if matches!(source, Type::Str | Type::Std(StdType::String, _)) {
+                    VecMethod::FromStringBytes
+                } else {
+                    VecMethod::From
+                };
+                return self.js.call(
+                    self.runtime_member(RuntimeValue::Vec, method.as_str()),
+                    [value],
+                );
+            }
+        }
+        self.cast(value, from, to, span)
+    }
+
+    pub(crate) fn cast(
+        &self,
+        value: JsExpression<'a>,
+        from: &Type,
+        to: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if from == to {
+            return value;
+        }
+        let Some(source) = self.cast_source(from, span) else {
+            return self.js.undefined();
+        };
+        match to {
+            Type::Int(int) => self.js.call(
+                self.int_method(*int, IntMethod::Cast),
+                [value, self.js.string(source.as_str())],
+            ),
+            Type::Float(target) => {
+                let number = match from.peel_references() {
+                    Type::Float(_) => value,
+                    Type::Int(int) if !is_bigint(*int) => value,
+                    Type::Unit
+                    | Type::Never
+                    | Type::Bool
+                    | Type::Char
+                    | Type::Str
+                    | Type::Reference { .. }
+                    | Type::Tuple(_)
+                    | Type::Array { .. }
+                    | Type::Slice(_)
+                    | Type::Function { .. }
+                    | Type::TraitObject(_)
+                    | Type::Host(_)
+                    | Type::Adt(_, _)
+                    | Type::Std(_, _)
+                    | Type::Parameter(_)
+                    | Type::Projection { .. }
+                    | Type::Int(_) => self
+                        .js
+                        .call(self.js.ident(JavaScriptGlobal::Number.as_str()), [value]),
+                };
+                match target {
+                    FloatType::F32 => self.js.call(
+                        self.js.member(
+                            self.js.ident(JavaScriptGlobal::Math.as_str()),
+                            MathMethod::Fround.as_str(),
+                        ),
+                        [number],
+                    ),
+                    FloatType::F64 => number,
+                }
+            }
+            Type::Char if matches!(from.peel_references(), Type::Int(IntType::U8)) => self.js.call(
+                self.runtime_member(RuntimeValue::Char, CharMethod::FromU8.as_str()),
+                [value],
+            ),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Std(_, _) => {
+                self.rejected(span, "rydshift: cast to this type is not generated")
+            }
+        }
+    }
+}
+
+/// An integer literal as the number that holds it.
+pub(crate) fn signed_number(magnitude: u128, negative: bool) -> f64 {
+    let value = magnitude.to_string().parse::<f64>().unwrap_or_default();
+    if negative { -value } else { value }
+}

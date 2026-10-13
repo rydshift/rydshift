@@ -1,0 +1,102 @@
+//! Literal values.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::process::TimeConstant;
+use super::super::types::is_bigint;
+use super::casts::signed_number;
+use crate::ir::expression::Literal;
+use crate::ir::std_item::duration::StdConstant;
+use crate::ir::symbol::SpanId;
+use crate::ir::types::{IntType, Type};
+
+const MAX_EXACT_NUMBER: u128 = 1 << 53;
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(crate) fn literal(&self, literal: &Literal, ty: &Type, span: SpanId) -> JsExpression<'a> {
+        let js = &self.js;
+        match literal {
+            Literal::Unit => js.undefined(),
+            Literal::Bool(value) => js.bool(*value),
+            Literal::Char(character) => js.string(&character.to_string()),
+            Literal::Str(text) => js.string(text),
+            Literal::Bytes(bytes) => js.array(bytes.iter().map(|byte| js.number(f64::from(*byte)))),
+            Literal::Float(value) => js.number(*value),
+            Literal::ConstParameter(parameter) => js.ident(&self.const_parameter(parameter)),
+            Literal::Std(constant) => {
+                let (namespace, member) = match constant {
+                    StdConstant::DurationZero => (RuntimeValue::Duration, TimeConstant::Zero),
+                    StdConstant::DurationMax => (RuntimeValue::Duration, TimeConstant::Max),
+                    StdConstant::DurationSecond => (RuntimeValue::Duration, TimeConstant::Second),
+                    StdConstant::DurationMillisecond => {
+                        (RuntimeValue::Duration, TimeConstant::Millisecond)
+                    }
+                    StdConstant::DurationMicrosecond => {
+                        (RuntimeValue::Duration, TimeConstant::Microsecond)
+                    }
+                    StdConstant::DurationNanosecond => {
+                        (RuntimeValue::Duration, TimeConstant::Nanosecond)
+                    }
+                    StdConstant::UnixEpoch => (RuntimeValue::SystemTime, TimeConstant::UnixEpoch),
+                };
+                self.runtime_member(namespace, member.as_str())
+            }
+            Literal::Int {
+                magnitude,
+                negative,
+            } => match ty {
+                Type::Int(int) if is_bigint(*int) => {
+                    js.bigint(&format!("{}{magnitude}", if *negative { "-" } else { "" }))
+                }
+                Type::Int(int) => {
+                    // The runtime holds pointer-sized maxima as their rounded power of two.
+                    let exact = *magnitude <= MAX_EXACT_NUMBER
+                        || match int {
+                            IntType::Usize => *magnitude == u128::from(u64::MAX),
+                            IntType::Isize => {
+                                *magnitude == if *negative { 1 << 63 } else { (1 << 63) - 1 }
+                            }
+                            IntType::I8
+                            | IntType::I16
+                            | IntType::I32
+                            | IntType::I64
+                            | IntType::I128
+                            | IntType::U8
+                            | IntType::U16
+                            | IntType::U32
+                            | IntType::U64
+                            | IntType::U128 => false,
+                        };
+                    if !exact {
+                        self.error(
+                            span,
+                            "rydshift: integer literal exceeds the exact range of a JavaScript number",
+                        );
+                    }
+                    js.number(signed_number(*magnitude, *negative))
+                }
+                Type::Float(_) => js.number(signed_number(*magnitude, *negative)),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Std(_, _) => {
+                    self.rejected(span, "rydshift: integer literal of a non-numeric type")
+                }
+            },
+        }
+    }
+}
