@@ -1,0 +1,23 @@
+// The `Instant` namespace: exactly the functions and records generated code reaches through it.
+export {
+	nowInstant as now,
+	elapsedInstant as elapsed,
+	checkedDurationSince,
+	durationSinceInstant as durationSince,
+	saturatingDurationSince,
+	checkedAddInstant as checkedAdd,
+	checkedSubInstant as checkedSub,
+	addInstant as add,
+	subDuration,
+	subInstant as sub,
+	CloneInstant as Clone,
+	CopyInstant as Copy,
+	PartialEqInstant as PartialEq,
+	EqInstant as Eq,
+	OrdInstant as Ord,
+	PartialOrdInstant as PartialOrd,
+	HashInstant as Hash,
+	DebugInstant as Debug,
+	AddInstant as Add,
+	SubInstant as Sub,
+} from "../points.ts";

@@ -1,0 +1,114 @@
+import { panic } from "../lang/panic.ts";
+import { deref, type Ref } from "../lang/ref.ts";
+
+/** `std::task::Poll<T>`, shaped like any other Rust enum with a payload. */
+export type Poll<T> = { readonly tag: "Ready"; readonly 0: T } | { readonly tag: "Pending" };
+
+/** `std::task::Waker`. Polling is driven by the program itself, so waking has no effect. */
+export class Waker {
+}
+
+export function noop(): Waker {
+	return NOOP_WAKER;
+}
+
+export function wake(_waker: Waker): undefined {}
+
+const NOOP_WAKER = new Waker();
+
+/** `std::task::Context`. */
+export class Context {
+	readonly waker: Waker;
+
+	constructor(waker: Waker) {
+		this.waker = waker;
+	}
+}
+
+export function fromWaker(waker: Waker): Context {
+	return new Context(waker);
+}
+
+/** The body of an async block: a generator resumed with the poll context. */
+export type Coroutine<T> = (context: Context) => Generator<undefined, T, Context>;
+
+/** What a suspended coroutine is resumed with when its future is dropped: it unwinds from there. */
+const DROPPED: unique symbol = Symbol("rydshift.future.dropped");
+
+/** A Rust future: lazy until polled, stepping its coroutine once per `poll`. */
+export class Future<T> {
+	readonly body: Coroutine<T>;
+	readonly dropUnstarted: (() => void) | undefined;
+	running: Generator<undefined, T, Context> | null = null;
+	finished = false;
+
+	constructor(body: Coroutine<T>, dropUnstarted: (() => void) | undefined) {
+		this.body = body;
+		this.dropUnstarted = dropUnstarted;
+	}
+}
+
+/**
+ * A future that runs `body`. A body that took values by move drops them itself once it
+ * runs; `dropUnstarted` drops them for a future that is dropped before its first poll.
+ */
+export function fromCoroutine<T>(body: Coroutine<T>, dropUnstarted?: () => void): Future<T> {
+	return new Future(body, dropUnstarted);
+}
+
+export function poll<T>(future: Future<T>, context: Context): Poll<T> {
+	return stepFuture(future, context);
+}
+
+/** The `Future` record, for generic code bounded by `F: Future`, which pins through a `Ref`. */
+export const FutureFuture = {
+	poll<T>(future: Future<T> | Ref<Future<T>>, context: Context): Poll<T> {
+		return poll(deref(future), context);
+	},
+};
+
+/**
+ * Drops the future. One that has finished holds nothing. One that never started drops what
+ * it took. One that is suspended unwinds from where it stopped, which drops what was alive
+ * there.
+ */
+export function drop<T>(self: Future<T>): undefined {
+	if (self.finished) return;
+	self.finished = true;
+	const running = self.running;
+	if (running === null) {
+		self.dropUnstarted?.();
+		return;
+	}
+	self.running = null;
+	try {
+		running.throw(DROPPED);
+	} catch (error) {
+		if (error !== DROPPED) throw error;
+	}
+}
+
+export function stepFuture<T>(self: Future<T>, context: Context): Poll<T> {
+	if (self.finished) {
+		return panic("`async fn` resumed after completion");
+	}
+	let step: IteratorResult<undefined, T>;
+	try {
+		step = self.running === null ? start(self, context) : self.running.next(context);
+	} catch (error) {
+		// A body that panicked has unwound: nothing of it is left to drop.
+		self.finished = true;
+		throw error;
+	}
+	if (step.done === true) {
+		self.finished = true;
+		return { tag: "Ready", 0: step.value };
+	}
+	return { tag: "Pending" };
+}
+
+export function start<T>(self: Future<T>, context: Context): IteratorResult<undefined, T> {
+	const running = self.body(context);
+	self.running = running;
+	return running.next(context);
+}

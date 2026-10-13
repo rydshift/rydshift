@@ -1,0 +1,21 @@
+// The `SystemTime` namespace: exactly the functions and records generated code reaches through it.
+export {
+	nowSystemTime as now,
+	durationSinceSystemTime as durationSince,
+	elapsedSystemTime as elapsed,
+	checkedAddSystemTime as checkedAdd,
+	checkedSubSystemTime as checkedSub,
+	addSystemTime as add,
+	subSystemTime as sub,
+	UNIX_EPOCH,
+	CloneSystemTime as Clone,
+	CopySystemTime as Copy,
+	PartialEqSystemTime as PartialEq,
+	EqSystemTime as Eq,
+	OrdSystemTime as Ord,
+	PartialOrdSystemTime as PartialOrd,
+	HashSystemTime as Hash,
+	DebugSystemTime as Debug,
+	AddSystemTime as Add,
+	SubSystemTime as Sub,
+} from "../points.ts";
