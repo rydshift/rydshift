@@ -1,0 +1,139 @@
+//! Resolved call targets, generic arguments, and the proof of each declared bound.
+
+use super::generics::TraitRef;
+use super::std_item::fmt::FmtTrait;
+use super::std_item::{StdItem, StdTrait};
+use super::symbol::SymbolId;
+use super::types::{AssociatedTypeId, Type};
+
+#[derive(Clone, Debug)]
+pub struct Call {
+    pub item: CallItem,
+    pub type_arguments: Vec<Type>,
+    pub const_arguments: Vec<ConstArgument>,
+    pub proofs: Vec<Proof>,
+}
+
+#[derive(Clone, Debug)]
+pub enum CallItem {
+    Function(SymbolId),
+    TraitMethod {
+        trait_id: TraitId,
+        method: TraitMethodId,
+    },
+    Std(StdItem),
+}
+
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum TraitMethodId {
+    User(SymbolId),
+    Std(StdTraitMethod),
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct StdTraitMethod {
+    pub trait_id: StdTrait,
+    pub method: StdTraitMethodName,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum StdTraitMethodName {
+    From,
+    Into,
+    Deref,
+    IntoIterator,
+    FromIterator,
+    Index,
+    Hash,
+    Format(FmtTrait),
+}
+
+impl StdTraitMethod {
+    pub fn parse(path: &str) -> Option<Self> {
+        Some(match path {
+            "core::convert::From::from" => Self {
+                trait_id: StdTrait::From,
+                method: StdTraitMethodName::From,
+            },
+            "core::convert::Into::into" => Self {
+                trait_id: StdTrait::Into,
+                method: StdTraitMethodName::Into,
+            },
+            "core::ops::deref::Deref::deref" => Self {
+                trait_id: StdTrait::Deref,
+                method: StdTraitMethodName::Deref,
+            },
+            "core::iter::traits::collect::IntoIterator::into_iter" => Self {
+                trait_id: StdTrait::IntoIterator,
+                method: StdTraitMethodName::IntoIterator,
+            },
+            "core::iter::traits::collect::FromIterator::from_iter"
+            | "core::iter::traits::iterator::Iterator::collect" => Self {
+                trait_id: StdTrait::FromIterator,
+                method: StdTraitMethodName::FromIterator,
+            },
+            "core::ops::index::Index::index" => Self {
+                trait_id: StdTrait::Index,
+                method: StdTraitMethodName::Index,
+            },
+            "core::hash::Hash::hash" => Self {
+                trait_id: StdTrait::Hash,
+                method: StdTraitMethodName::Hash,
+            },
+            "core::fmt::Display::fmt" => Self {
+                trait_id: StdTrait::Fmt(FmtTrait::Display),
+                method: StdTraitMethodName::Format(FmtTrait::Display),
+            },
+            "core::fmt::Debug::fmt" => Self {
+                trait_id: StdTrait::Fmt(FmtTrait::Debug),
+                method: StdTraitMethodName::Format(FmtTrait::Debug),
+            },
+            _ => return None,
+        })
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Proof {
+    pub trait_ref: TraitRef,
+    pub source: ProofSource,
+    pub type_arguments: Vec<Type>,
+    pub const_arguments: Vec<ConstArgument>,
+    pub nested: Vec<Proof>,
+    pub supertraits: Vec<Proof>,
+}
+
+#[derive(Clone, Debug)]
+pub enum ProofSource {
+    Local(SymbolId),
+    Standard,
+    Builtin,
+    EnclosingBound {
+        index: usize,
+        supertraits: Vec<TraitId>,
+    },
+    AssociatedTypeBound {
+        source: Box<Proof>,
+        associated: AssociatedTypeId,
+        bound_index: usize,
+        supertraits: Vec<TraitId>,
+    },
+    Vtable {
+        supertraits: Vec<TraitId>,
+    },
+}
+
+#[derive(Clone, Debug)]
+pub enum ConstArgument {
+    Parameter(super::generics::GenericParamId),
+    Bool(bool),
+    Char(char),
+    Integer { value: u128, ty: Type },
+}
+
+/// A trait.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum TraitId {
+    Std(StdTrait),
+    User(SymbolId),
+}

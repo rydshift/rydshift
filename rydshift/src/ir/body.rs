@@ -1,0 +1,148 @@
+//! Function bodies: locals, blocks and statements.
+
+use super::expression::Expression;
+use super::pattern::Pattern;
+use super::symbol::{LocalId, SpanId};
+use super::types::Type;
+
+/// A variable or parameter of a body.
+#[derive(Clone, Debug)]
+pub struct Local {
+    /// The Rust name; several locals of one body may share it through shadowing.
+    pub name: String,
+    pub ty: Type,
+    pub mutable: bool,
+    pub span: SpanId,
+    pub usage: LocalUsage,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LocalInitialization {
+    Initialized,
+    Uninitialized,
+}
+
+#[derive(Clone, Debug)]
+pub struct LocalUsage {
+    pub initialization: LocalInitialization,
+    pub moves: Vec<SpanId>,
+    pub capture: Option<SpanId>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UnsupportedMoveKind {
+    Partial(LocalId),
+    Place,
+    /// A temporary that is read in place and not moved, so it is dropped where its scope ends.
+    Temporary,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct UnsupportedMove {
+    pub span: SpanId,
+    pub kind: UnsupportedMoveKind,
+}
+
+/// The payload of a variant of a standard enum.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum StdPayload {
+    Some,
+    Ok,
+    Err,
+}
+
+/// One step from a value to a part of it that can move out on its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum PartStep {
+    /// A field of a variant of a struct or an enum, or of a tuple, whose variant is 0.
+    Field {
+        variant: usize,
+        field: usize,
+    },
+    Payload(StdPayload),
+}
+
+/// When a part of a local moves out.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MoveSite {
+    /// When the expression with this span is evaluated.
+    Evaluated(SpanId),
+    /// When a pattern has matched and the code it guards, which has this span, is entered.
+    /// For a `let` with an `else`, the span is the initializer's.
+    Matched(SpanId),
+}
+
+/// A part of a local that is moved out on its own, leaving the rest of the local in place.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PartialMove {
+    pub site: MoveSite,
+    pub local: LocalId,
+    pub path: Vec<PartStep>,
+}
+
+/// The code of a function, with the locals it declares indexed by `LocalId`.
+#[derive(Debug)]
+pub struct Body {
+    pub locals: Vec<Local>,
+    pub unsupported_moves: Vec<UnsupportedMove>,
+    pub partial_moves: Vec<PartialMove>,
+    pub value: Expression,
+}
+
+impl Body {
+    pub fn local(&self, id: LocalId) -> Option<&Local> {
+        self.locals.get(id.0)
+    }
+
+    pub fn moves_local_at(&self, id: LocalId, span: SpanId) -> bool {
+        self.local(id)
+            .is_some_and(|local| local.usage.moves.contains(&span))
+    }
+
+    /// The parts of locals that move at `site`.
+    pub fn partial_moves_at(&self, site: MoveSite) -> impl Iterator<Item = &PartialMove> {
+        self.partial_moves
+            .iter()
+            .filter(move |moved| moved.site == site)
+    }
+
+    /// The parts of `local` that move on their own somewhere in the body, each once.
+    pub fn moved_parts(&self, local: LocalId) -> Vec<&[PartStep]> {
+        let mut parts: Vec<&[PartStep]> = Vec::new();
+        for moved in self
+            .partial_moves
+            .iter()
+            .filter(|moved| moved.local == local)
+        {
+            if !parts.contains(&moved.path.as_slice()) {
+                parts.push(&moved.path);
+            }
+        }
+        parts
+    }
+
+    pub fn unsupported_move_at(&self, span: SpanId) -> Option<UnsupportedMoveKind> {
+        self.unsupported_moves
+            .iter()
+            .find(|unsupported| unsupported.span == span)
+            .map(|unsupported| unsupported.kind)
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Block {
+    pub statements: Vec<Statement>,
+    /// The expression the block evaluates to; without one its value is `()`.
+    pub tail: Option<Box<Expression>>,
+}
+
+#[derive(Clone, Debug)]
+pub enum Statement {
+    Let {
+        pattern: Pattern,
+        initializer: Option<Expression>,
+        otherwise: Option<Block>,
+    },
+    /// An expression evaluated for its effects; its value is dropped.
+    Expression(Expression),
+}

@@ -1,0 +1,85 @@
+//! The Rydshift IR: a resolved Rust program, independent of rustc and of any output language.
+//!
+//! `resolve` builds it from rustc's analysis; a `Codegen` back end reads nothing else. Every name
+//! is already resolved to what it refers to, every expression carries its type, and every std
+//! item is an enum variant, so a back end never compares strings or asks what something means.
+//!
+//! # Generic items and trait selection
+//!
+//! The generic IR is deliberately symbolic rather than monomorphized. Every function, ADT,
+//! trait, and impl owns an ordered `Generics` declaration containing type and const parameters
+//! plus its elaborated trait bounds. A type parameter is identified by its owner and parameter
+//! index. `Type` represents that parameter directly and represents an unnormalized associated
+//! type as a projection containing the complete trait reference and associated-item identity.
+//! Lifetimes remain absent because rustc has already checked and erased them.
+//!
+//! Traits and impls are first-class `Item` variants. A trait owns its supertraits, required and
+//! provided methods, associated types, and associated constants. An impl owns its optional trait
+//! reference, self type, generic declaration, methods, and associated values. Expanded derives
+//! are ordinary impl items; the IR never asks a back end to synthesize Rust's derive semantics.
+//! Local associated items use `SymbolId`; standard traits, methods, and associated types are
+//! parsed into enums at the resolver boundary.
+//!
+//! A resolved call names the declared function or trait method, records all type and evaluated
+//! const arguments, and has one proof for every runtime-relevant declared bound, in declaration
+//! order. A proof is either a selected local/standard/builtin impl with its own arguments, a
+//! bound of the enclosing item, a bound of an associated type reached through a trait bound, or a
+//! trait-object vtable. Static trait calls name the selected
+//! impl method; unresolved dispatch names the trait method plus its proof. Standard trait methods
+//! such as `From::from`, `Deref::deref`, `IntoIterator::into_iter`,
+//! `FromIterator::from_iter`, and `Index::index` retain that identity and their `Self` type rather
+//! than being rewritten into unrelated standard functions. Back ends may choose records or
+//! another calling convention, but may not repeat rustc impl selection or inspect types to guess
+//! which method was called.
+
+pub mod adt;
+pub mod body;
+pub mod call;
+pub mod expression;
+pub mod format;
+pub mod generics;
+pub mod item;
+pub mod operator;
+pub mod pattern;
+pub mod std_item;
+pub mod symbol;
+pub mod types;
+
+use call::Proof;
+use item::Item;
+use operator::Overflow;
+use symbol::{ModuleId, SymbolId, SymbolTable};
+
+/// What a crate is built as.
+#[derive(Clone, Debug)]
+pub enum CrateKind {
+    Library,
+    /// A program: `entry` is its `main`.
+    Binary {
+        entry: SymbolId,
+        /// When `main` returns a `Result`: the proof that its error is printed with `Debug`,
+        /// as the process does before it exits with a failure.
+        failure: Option<Box<Proof>>,
+    },
+}
+
+/// A whole resolved crate.
+#[derive(Debug)]
+pub struct Crate {
+    pub name: String,
+    pub kind: CrateKind,
+    /// What integer arithmetic does on overflow, from the crate's `overflow-checks` setting.
+    pub overflow: Overflow,
+    /// The crate root first, then its modules in path order.
+    pub modules: Vec<Module>,
+    pub symbols: SymbolTable,
+}
+
+/// One Rust module and the items declared directly in it.
+#[derive(Debug)]
+pub struct Module {
+    pub id: ModuleId,
+    /// The module's path from the crate root; empty for the root.
+    pub path: Vec<String>,
+    pub items: Vec<Item>,
+}
