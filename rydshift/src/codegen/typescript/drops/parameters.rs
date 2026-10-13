@@ -79,22 +79,46 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// What a record's member hands the function of `parent` it forwards to: for each of the
-    /// parent's type parameters what `parent_glue` gives. The function's own type parameters
-    /// get none, since a record's member names none of them.
+    /// parent's type parameters what `parent_glue` gives, and for each of the function's own
+    /// what `own_glue` gives.
     pub(in crate::codegen::typescript) fn forwarded_glue(
         &self,
         parent: &Generics,
         own: &Generics,
         parent_glue: impl Fn(&GenericParamId) -> Option<JsExpression<'a>>,
+        own_glue: impl Fn(&GenericParamId) -> Option<JsExpression<'a>>,
     ) -> Vec<JsExpression<'a>> {
         let glue = glue_parameters(Some(parent), own)
             .map(|parameter| {
                 if own.params.iter().any(|param| param.id == *parameter) {
-                    None
+                    own_glue(parameter)
                 } else {
                     parent_glue(parameter)
                 }
             })
+            .collect();
+        self.trailing_optional(glue)
+    }
+
+    /// The number of glue parameters an item with these generics takes.
+    pub(in crate::codegen::typescript) fn glue_parameter_count(generics: &Generics) -> usize {
+        glue_parameters(None, generics).count()
+    }
+
+    /// The glue a method is handed for its own type parameters, where `arguments` are the
+    /// type arguments of `parent` and then its own.
+    pub(in crate::codegen::typescript) fn own_glue_arguments(
+        &self,
+        parent: &Generics,
+        own: &Generics,
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let inherited = type_parameters(None, parent).count();
+        let glue = type_parameters(None, own)
+            .zip(arguments.iter().skip(inherited))
+            .filter(|((_, handed), _)| *handed)
+            .map(|(_, argument)| self.drop_function(argument, span))
             .collect();
         self.trailing_optional(glue)
     }

@@ -187,10 +187,38 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(symbol) = self.krate.symbols.get(*method) else {
                     return self.rejected(span, "rydshift: trait method without its name");
                 };
-                self.js.call(
-                    self.js.member(record, &value_case(&symbol.name)),
-                    self.operands(&arguments),
-                )
+                let mut values = self.operands(&arguments);
+                // For the generics the method declares itself: its const arguments, the
+                // record of each of its bounds, and the glue of its type arguments.
+                values.extend(
+                    call.const_arguments
+                        .iter()
+                        .map(|argument| self.const_argument(argument, span)),
+                );
+                values.extend(
+                    call.proofs
+                        .iter()
+                        .skip(1)
+                        .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
+                        .filter_map(|proof| self.trait_record(proof, span)),
+                );
+                let declared = self.index.user_trait(*trait_id).and_then(|declaration| {
+                    declaration
+                        .methods
+                        .iter()
+                        .find(|declared| declared.symbol == *method)
+                        .map(|declared| (declaration, declared))
+                });
+                if let Some((declaration, declared)) = declared {
+                    values.extend(self.own_glue_arguments(
+                        &declaration.generics,
+                        &declared.generics,
+                        &call.type_arguments,
+                        span,
+                    ));
+                }
+                self.js
+                    .call(self.js.member(record, &value_case(&symbol.name)), values)
             }
             CallItem::TraitMethod {
                 method: TraitMethodId::Std(method),

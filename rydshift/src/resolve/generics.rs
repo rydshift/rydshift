@@ -205,6 +205,37 @@ impl<'tcx> Resolver<'tcx> {
                 Some((clause, span))
             })
             .collect();
+        self.instantiated_trait_refs(def_id, clauses, generic_args)
+    }
+
+    /// As `elaborated_trait_refs`, for the clauses `def_id` declares itself and not those of
+    /// the trait or impl it is in.
+    pub(super) fn own_elaborated_trait_refs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<RustTraitRef<'tcx>> {
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        let clauses = self
+            .tcx
+            .clauses_of(def_id)
+            .instantiate_own(self.tcx, identity)
+            .filter_map(|(clause, _)| {
+                let clause = clause.skip_normalization();
+                clause.as_trait_clause()?;
+                Some((clause, span))
+            })
+            .collect();
+        self.instantiated_trait_refs(def_id, clauses, generic_args)
+    }
+
+    fn instantiated_trait_refs(
+        &self,
+        def_id: DefId,
+        clauses: Vec<(ty::Clause<'tcx>, Span)>,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Vec<RustTraitRef<'tcx>> {
         self.with_implied_records(clauses, def_id.is_local())
             .into_iter()
             .filter_map(|(clause, _clause_span)| {

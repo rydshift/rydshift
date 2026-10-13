@@ -272,6 +272,17 @@ impl<'a> Js<'a> {
         params: Vec<Param<'a>>,
         body: Expression<'a>,
     ) -> Expression<'a> {
+        self.typed_arrow_expr(type_params, params, None, body)
+    }
+
+    /// `<T, ...>(params): return_type => body`.
+    pub fn typed_arrow_expr(
+        &self,
+        type_params: &[String],
+        params: Vec<Param<'a>>,
+        return_type: Option<TSType<'a>>,
+        body: Expression<'a>,
+    ) -> Expression<'a> {
         let body =
             ArrowFunctionBody::new_function_body(SPAN, [], self.vec([self.ret(Some(body))]), self);
         Expression::new_arrow_function_expression(
@@ -279,7 +290,7 @@ impl<'a> Js<'a> {
             false,
             self.type_parameters(type_params),
             self.formal_parameters(params),
-            None,
+            return_type.map(|ty| TSTypeAnnotation::boxed(SPAN, ty, self)),
             body,
             self,
         )

@@ -159,6 +159,37 @@ fn call_later<T>(value: T) -> impl FnOnce() {
     }
 }
 
+trait Sink {
+    fn accept<U>(&self, value: U);
+
+    fn describe<U: std::fmt::Debug>(&self, value: U) -> String;
+
+    fn accept_twice<U>(&self, first: U, second: U) {
+        println!("accepting two");
+        self.accept(first);
+        self.accept(second);
+    }
+}
+
+struct Quiet;
+
+impl Sink for Quiet {
+    fn accept<U>(&self, _value: U) {
+        println!("accepted");
+    }
+
+    fn describe<U: std::fmt::Debug>(&self, value: U) -> String {
+        format!("described {value:?}")
+    }
+}
+
+fn feed<S: Sink>(sink: &S) {
+    sink.accept(Noisy("y1"));
+    println!("{}", sink.describe(7));
+    println!("{}", sink.describe("text"));
+    sink.accept_twice(Noisy("y2"), Noisy("y3"));
+}
+
 fn count_owners<T>(shared: Rc<T>) -> usize {
     Rc::strong_count(&shared)
 }
@@ -242,6 +273,10 @@ pub fn main() {
     println!("owners after: {}", Rc::strong_count(&shared));
     consume(Rc::clone(&shared));
     println!("owners at the end: {}", Rc::strong_count(&shared));
+
+    feed(&Quiet);
+    Quiet.accept(Noisy("y4"));
+    Quiet.accept_twice(1, 2);
 
     println!("end of main");
 }

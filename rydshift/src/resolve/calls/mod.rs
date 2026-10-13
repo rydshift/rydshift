@@ -83,11 +83,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         method: TraitMethodId::User(method_symbol),
                     },
                     type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
-                    const_arguments: Vec::new(),
-                    proofs: vec![self.selected_proof(
+                    const_arguments: self.resolver.const_arguments(*def_id, generic_args, span),
+                    // The proof of the trait, then of each bound the method declares itself.
+                    proofs: std::iter::once(self.selected_proof(
                         RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
                         span,
-                    )],
+                    ))
+                    .chain(
+                        self.proofs_of(
+                            self.resolver
+                                .own_elaborated_trait_refs(*def_id, generic_args, span),
+                            span,
+                        ),
+                    )
+                    .collect(),
                 },
                 arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
             }
@@ -343,9 +352,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
     ) -> Vec<Proof> {
+        self.proofs_of(
+            self.resolver
+                .elaborated_trait_refs(def_id, generic_args, span),
+            span,
+        )
+    }
+
+    /// The proof of each of `trait_refs` that an item is handed a record or a marker for.
+    fn proofs_of(&self, trait_refs: Vec<RustTraitRef<'tcx>>, span: rustc_span::Span) -> Vec<Proof> {
         let tcx = self.resolver.tcx;
-        self.resolver
-            .elaborated_trait_refs(def_id, generic_args, span)
+        trait_refs
             .into_iter()
             .filter(|trait_ref| {
                 trait_ref.def_id.is_local()

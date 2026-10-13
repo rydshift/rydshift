@@ -4,7 +4,7 @@ use oxc_ast::ast::TSType;
 
 use super::super::TsCodegen;
 use super::super::calls::records::runtime_bound;
-use super::super::js::Param as JsParam;
+use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
 use super::super::runtime::RuntimeType;
@@ -50,10 +50,13 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 self.compile_type(&method.output)
             };
-            Some(
-                self.js
-                    .method_signature(&value_case(&symbol.name), Vec::new(), params, output),
-            )
+            let own = self.member_generics(&method.generics, &TraitRef::clone, 0, 0);
+            Some(self.js.method_signature(
+                &value_case(&symbol.name),
+                TypeParam::unconstrained(&own.type_params),
+                params,
+                output,
+            ))
         });
         self.js.ty_literal(methods.collect())
     }
@@ -183,7 +186,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let methods = trait_item.methods.iter().filter_map(|method| {
             let symbol = self.krate.symbols.get(method.symbol)?;
-            let params = method
+            let mut params: Vec<JsParam<'a>> = method
                 .params
                 .iter()
                 .enumerate()
@@ -193,11 +196,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     optional: false,
                 })
                 .collect();
+            // What the method takes for the generics it declares itself.
+            let own = self.member_generics(
+                &method.generics,
+                &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
+                trait_item.generics.bounds.len(),
+                Self::glue_parameter_count(&trait_item.generics),
+            );
+            let type_params = TypeParam::unconstrained(&own.type_params);
+            params.extend(own.into_params());
             // A method signature checks its parameters both ways, so the record of an impl,
             // whose `&mut Self` is one representation, fits a parameter that allows either.
             Some(self.js.method_signature(
                 &value_case(&symbol.name),
-                Vec::new(),
+                type_params,
                 params,
                 self.compile_type(&substitute_trait_type(&method.output, trait_item, bound)),
             ))

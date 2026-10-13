@@ -227,7 +227,32 @@ impl<'a> TsCodegen<'_, 'a> {
                         .is_some_and(|declared| object_reference(declared, &param.ty))
                 })
                 .collect();
-            let params: Vec<_> = function
+            // What the function takes for the generics it declares itself. A caller follows the
+            // trait's declaration, so the two have to ask for the same things.
+            let impl_glue = Self::glue_parameter_count(&implementation.generics);
+            let own = self.member_generics(
+                &function.generics,
+                &TraitRef::clone,
+                implementation.generics.bounds.len(),
+                impl_glue,
+            );
+            if declared.is_some_and(|method| {
+                self.member_shape(&method.generics) != self.member_shape(&function.generics)
+            }) {
+                self.error(
+                    span,
+                    format!(
+                        "rydshift: `{}` declares other bounds on its own parameters than its trait does, which is not generated yet",
+                        symbol.name
+                    ),
+                );
+                return None;
+            }
+            let own_consts = own.const_names();
+            let own_dictionaries = own.dictionary_names();
+            let own_glue = own.glue_names();
+            let own_type_params = own.type_params.clone();
+            let mut params: Vec<_> = function
                 .params
                 .iter()
                 .zip(&object_behind_generic)
@@ -268,6 +293,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 })
                 .collect();
+            params.extend(own.into_params());
             arguments.extend(
                 implementation
                     .generics
@@ -276,11 +302,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
                     .map(|param| self.js.ident(&self.const_parameter(&param.id))),
             );
+            arguments.extend(own_consts.iter().map(|name| self.js.ident(name)));
             arguments.extend(
                 runtime_bounds
                     .iter()
                     .map(|(index, _)| self.js.ident(&Positional::Dictionary.name(index))),
             );
+            arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
             arguments.extend(self.forwarded_glue(
                 &implementation.generics,
                 &function.generics,
@@ -290,9 +318,14 @@ impl<'a> TsCodegen<'_, 'a> {
                         .get(parameter)
                         .map(|name| self.js.ident(name))
                 },
+                |parameter| {
+                    own_glue
+                        .iter()
+                        .find(|(own, _)| own == parameter)
+                        .map(|(_, name)| self.js.ident(name))
+                },
             ));
-            // A method with type parameters of its own leaves them all to be inferred: the
-            // record's member names none of them.
+            // A method with type parameters of its own leaves them all to be inferred.
             let own_parameters = function
                 .generics
                 .params
@@ -314,7 +347,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 type_arguments,
                 arguments,
             );
-            properties.push((value_case(&symbol.name), self.js.arrow_expr(params, call)));
+            // A member that declares type parameters says what it returns: its record is
+            // often an argument of the call it makes, which leaves nothing to infer from.
+            let output = (!own_type_params.is_empty()).then(|| self.compile_type(&function.output));
+            properties.push((
+                value_case(&symbol.name),
+                self.js
+                    .typed_arrow_expr(&own_type_params, params, output, call),
+            ));
         }
 
         for method in trait_item
@@ -334,7 +374,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }) {
                 continue;
             }
-            let params: Vec<_> = method
+            let mut params: Vec<_> = method
                 .params
                 .iter()
                 .enumerate()
@@ -351,6 +391,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .map(|param| self.js.ident(&param.name))
                 .collect();
+            let own = self.member_generics(
+                &default.generics,
+                &|own_bound| substitute_trait_ref(own_bound, declaration, trait_ref),
+                implementation.generics.bounds.len(),
+                Self::glue_parameter_count(&implementation.generics),
+            );
+            let own_dictionaries = own.dictionary_names();
+            let own_glue = own.glue_names();
+            let own_type_params = own.type_params.clone();
+            arguments.extend(own.const_names().iter().map(|name| self.js.ident(name)));
+            params.extend(own.into_params());
             for (position, bound) in trait_item
                 .into_iter()
                 .flat_map(|trait_item| &trait_item.generics.bounds)
@@ -374,6 +425,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     return None;
                 }
             }
+            arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
             // The glue of `Self` and of the trait's other parameters is that of the types this
             // impl gives them.
             arguments.extend(self.forwarded_glue(
@@ -387,13 +439,35 @@ impl<'a> TsCodegen<'_, 'a> {
                     );
                     self.drop_function(&selected, span)
                 },
+                |parameter| {
+                    own_glue
+                        .iter()
+                        .find(|(own, _)| own == parameter)
+                        .map(|(_, name)| self.js.ident(name))
+                },
             ));
             let mut type_arguments = vec![self.compile_type(&trait_ref.self_ty)];
             type_arguments.extend(trait_ref.arguments.iter().map(|ty| self.compile_type(ty)));
+            type_arguments.extend(
+                own_type_params
+                    .iter()
+                    .map(|name| self.js.ty_ref(name, Vec::new())),
+            );
             let call =
                 self.js
                     .call_typed(self.symbol(default.symbol, span), type_arguments, arguments);
-            properties.push((value_case(&declared.name), self.js.arrow_expr(params, call)));
+            let output = (!own_type_params.is_empty()).then(|| {
+                self.compile_type(&substitute_trait_type(
+                    &method.output,
+                    declaration,
+                    trait_ref,
+                ))
+            });
+            properties.push((
+                value_case(&declared.name),
+                self.js
+                    .typed_arrow_expr(&own_type_params, params, output, call),
+            ));
         }
 
         for constant in &implementation.associated_constants {

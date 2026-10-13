@@ -8,6 +8,7 @@ mod copies;
 mod defaults;
 mod dictionaries;
 mod impl_records;
+mod method_generics;
 mod projections;
 pub(super) mod substitutions;
 
