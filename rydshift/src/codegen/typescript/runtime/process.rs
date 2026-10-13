@@ -1,0 +1,44 @@
+//! Process entry-point names.
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ProcessMethod {
+    Run,
+    RunResult,
+    Exit,
+}
+
+impl ProcessMethod {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Run => "run",
+            Self::RunResult => "runResult",
+            Self::Exit => "exit",
+        }
+    }
+}
+
+/// A constant of the runtime's time classes.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TimeConstant {
+    Zero,
+    Max,
+    Second,
+    Millisecond,
+    Microsecond,
+    Nanosecond,
+    UnixEpoch,
+}
+
+impl TimeConstant {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Zero => "ZERO",
+            Self::Max => "MAX",
+            Self::Second => "SECOND",
+            Self::Millisecond => "MILLISECOND",
+            Self::Microsecond => "MICROSECOND",
+            Self::Nanosecond => "NANOSECOND",
+            Self::UnixEpoch => "UNIX_EPOCH",
+        }
+    }
+}

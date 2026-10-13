@@ -1,0 +1,42 @@
+//! Collection namespace members.
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CollectionMethod {
+    New,
+    From,
+    OrInsert,
+    OrInsertValue,
+    AndModify,
+    AndModifyValue,
+    OrDefault,
+    OrDefaultValue,
+    OrInsertWith,
+    OrInsertWithValue,
+    OrInsertWithKey,
+    OrInsertWithKeyValue,
+    EntryKey,
+    InsertEntry,
+    Iter,
+}
+
+impl CollectionMethod {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::New => "new",
+            Self::From => "from",
+            Self::OrInsert => "orInsert",
+            Self::OrInsertValue => "orInsertValue",
+            Self::AndModify => "andModify",
+            Self::AndModifyValue => "andModifyValue",
+            Self::OrDefault => "orDefault",
+            Self::OrDefaultValue => "orDefaultValue",
+            Self::OrInsertWith => "orInsertWith",
+            Self::OrInsertWithValue => "orInsertWithValue",
+            Self::OrInsertWithKey => "orInsertWithKey",
+            Self::OrInsertWithKeyValue => "orInsertWithKeyValue",
+            Self::EntryKey => "entryKey",
+            Self::InsertEntry => "insertEntry",
+            Self::Iter => "iter",
+        }
+    }
+}

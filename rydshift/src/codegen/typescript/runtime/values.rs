@@ -1,0 +1,31 @@
+//! The runtime namespace of each numeric type.
+
+use super::RuntimeValue;
+use crate::ir::types::{FloatType, IntType};
+
+impl RuntimeValue {
+    /// The namespace of an integer type's operations.
+    pub const fn of_int(int: IntType) -> Self {
+        match int {
+            IntType::I8 => Self::I8,
+            IntType::I16 => Self::I16,
+            IntType::I32 => Self::I32,
+            IntType::I64 => Self::I64,
+            IntType::I128 => Self::I128,
+            IntType::Isize => Self::Isize,
+            IntType::U8 => Self::U8,
+            IntType::U16 => Self::U16,
+            IntType::U32 => Self::U32,
+            IntType::U64 => Self::U64,
+            IntType::U128 => Self::U128,
+            IntType::Usize => Self::Usize,
+        }
+    }
+
+    pub const fn of_float(float: FloatType) -> Self {
+        match float {
+            FloatType::F32 => Self::F32,
+            FloatType::F64 => Self::F64,
+        }
+    }
+}
