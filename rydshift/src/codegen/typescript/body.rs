@@ -166,6 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Literal(_)
             | ExpressionKind::Local(_)
             | ExpressionKind::Item(_)
+            | ExpressionKind::Function(_)
             | ExpressionKind::Constructor { .. }
             | ExpressionKind::Constant { .. }
             | ExpressionKind::StdFunction(_)

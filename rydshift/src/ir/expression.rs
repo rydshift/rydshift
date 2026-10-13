@@ -50,6 +50,7 @@ impl Expression {
             ExpressionKind::Copy { operand, .. } => Some(PlaceStep::Copy(operand)),
             ExpressionKind::Literal(_)
             | ExpressionKind::Item(_)
+            | ExpressionKind::Function(_)
             | ExpressionKind::Constructor { .. }
             | ExpressionKind::Constant { .. }
             | ExpressionKind::StdFunction(_)
@@ -262,6 +263,9 @@ pub enum ExpressionKind {
     Literal(Literal),
     Local(LocalId),
     Item(SymbolId),
+    /// A generic function of the crate as a value, with the arguments and proofs that choose
+    /// what it is handed.
+    Function(Call),
     Constructor {
         symbol: SymbolId,
         variant: usize,
@@ -279,6 +283,8 @@ pub enum ExpressionKind {
     TraitFunction {
         method: super::call::TraitMethodId,
         proof: super::call::Proof,
+        /// What the method is handed for the generics it declares itself.
+        own: super::call::MethodArguments,
     },
     Unary {
         op: UnaryOp,

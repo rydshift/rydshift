@@ -19,7 +19,8 @@ use super::body::BodyResolver;
 use super::format::decode;
 use super::paths::std_key;
 use crate::ir::call::{
-    Call, CallItem, Proof, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
+    Call, CallItem, MethodArguments, Proof, ProofSource, StdTraitMethod, StdTraitMethodName,
+    TraitId, TraitMethodId,
 };
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use crate::ir::generics::TraitRef;
@@ -89,13 +90,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
                         span,
                     ))
-                    .chain(
-                        self.proofs_of(
-                            self.resolver
-                                .own_elaborated_trait_refs(*def_id, generic_args, span),
-                            span,
-                        ),
-                    )
+                    .chain(self.own_proofs(*def_id, generic_args, span))
                     .collect(),
                 },
                 arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
@@ -103,12 +98,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         } else if def_id.is_local() {
             match self.resolver.symbol_of(*def_id) {
                 Some(symbol) => ExpressionKind::Call {
-                    call: Call {
-                        item: CallItem::Function(symbol),
-                        type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
-                        const_arguments: self.resolver.const_arguments(*def_id, generic_args, span),
-                        proofs: self.call_proofs(*def_id, generic_args, span),
-                    },
+                    call: self.function_call(symbol, *def_id, generic_args, span),
                     arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
                 },
                 None => return self.unresolved(id, "a call to an unresolved item"),
@@ -344,6 +334,50 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty: self.ty(expression.ty, expression.span),
             span: self.resolver.span(expression.span),
         }
+    }
+
+    /// A function of the crate at `generic_args`, with the proof of each of its bounds.
+    pub(in crate::resolve) fn function_call(
+        &self,
+        symbol: SymbolId,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Call {
+        Call {
+            item: CallItem::Function(symbol),
+            type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+            const_arguments: self.resolver.const_arguments(def_id, generic_args, span),
+            proofs: self.call_proofs(def_id, generic_args, span),
+        }
+    }
+
+    /// What a trait method is handed for the generics it declares itself.
+    pub(in crate::resolve) fn method_arguments(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> MethodArguments {
+        MethodArguments {
+            type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+            const_arguments: self.resolver.const_arguments(def_id, generic_args, span),
+            proofs: self.own_proofs(def_id, generic_args, span),
+        }
+    }
+
+    /// The proof of each bound that `def_id` declares itself.
+    fn own_proofs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Vec<Proof> {
+        self.proofs_of(
+            self.resolver
+                .own_elaborated_trait_refs(def_id, generic_args, span),
+            span,
+        )
     }
 
     fn call_proofs(

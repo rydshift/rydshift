@@ -53,6 +53,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(expression.span, "rydshift: use of an unbound local"),
             },
             ExpressionKind::Item(symbol) => self.symbol(*symbol, expression.span),
+            ExpressionKind::Function(call) => {
+                self.function_value(call, &expression.ty, expression.span)
+            }
             ExpressionKind::Constructor { symbol, variant } => {
                 self.constructor(*symbol, *variant, expression.span)
             }
@@ -91,8 +94,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::StdFunction(item) => {
                 self.std_function(*item, &expression.ty, expression.span)
             }
-            ExpressionKind::TraitFunction { method, proof } => {
-                self.trait_function(method, proof, &expression.ty, expression.span)
+            ExpressionKind::TraitFunction { method, proof, own } => {
+                self.trait_function(method, proof, own, &expression.ty, expression.span)
             }
             ExpressionKind::Unary { op, operand } => {
                 let value = self.compile_expr(operand);

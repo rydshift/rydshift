@@ -10,7 +10,7 @@ use super::super::runtime::dynamic::ClosureMethod;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::{CharMethod, FutureMethod, RuntimeType, RuntimeValue, StrMethod};
 use crate::codegen::traits::Codegen;
-use crate::ir::call::{Proof, StdTraitMethodName, TraitMethodId};
+use crate::ir::call::{MethodArguments, Proof, StdTraitMethodName, TraitMethodId};
 use crate::ir::expression::{CallReceiver, ClosureKind, Expression};
 use crate::ir::item::Param;
 use crate::ir::std_item::StdItem;
@@ -24,6 +24,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         method: &TraitMethodId,
         proof: &Proof,
+        own: &MethodArguments,
         ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -64,9 +65,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             })
             .collect();
-        let arguments = parameters
+        let mut arguments: Vec<_> = parameters
             .iter()
-            .map(|parameter| self.js.ident(&parameter.name));
+            .map(|parameter| self.js.ident(&parameter.name))
+            .collect();
+        if let TraitMethodId::User(symbol) = method {
+            arguments.extend(self.method_generic_arguments(
+                proof.trait_ref.trait_id,
+                *symbol,
+                &own.const_arguments,
+                &own.proofs,
+                &own.type_arguments,
+                span,
+            ));
+        }
         let value = self.js.call(self.js.member(record, &member), arguments);
         self.js.arrow(
             parameters,

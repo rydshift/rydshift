@@ -99,6 +99,7 @@ impl PatternPlace {
             }
             ExpressionKind::Literal(_)
             | ExpressionKind::Item(_)
+            | ExpressionKind::Function(_)
             | ExpressionKind::Constant { .. }
             | ExpressionKind::StdFunction(_)
             | ExpressionKind::TraitFunction { .. }

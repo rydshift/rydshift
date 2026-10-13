@@ -190,6 +190,18 @@ fn feed<S: Sink>(sink: &S) {
     sink.accept_twice(Noisy("y2"), Noisy("y3"));
 }
 
+fn apply<T>(value: T, function: fn(T)) {
+    function(value);
+}
+
+fn apply_once<T, F: FnOnce(T)>(value: T, function: F) {
+    function(value);
+}
+
+fn apply_to<S, T>(sink: &S, value: T, function: fn(&S, T)) {
+    function(sink, value);
+}
+
 fn count_owners<T>(shared: Rc<T>) -> usize {
     Rc::strong_count(&shared)
 }
@@ -277,6 +289,15 @@ pub fn main() {
     feed(&Quiet);
     Quiet.accept(Noisy("y4"));
     Quiet.accept_twice(1, 2);
+
+    apply(Noisy("z1"), consume);
+    apply_once(Noisy("z2"), consume);
+    let named: fn(Noisy) = consume;
+    named(Noisy("z3"));
+    vec![Noisy("z4"), Noisy("z5")].into_iter().for_each(consume);
+    apply_to(&Quiet, Noisy("z6"), Sink::accept);
+    apply_once(Noisy("z7"), |value| Quiet.accept(value));
+    apply(5, consume);
 
     println!("end of main");
 }

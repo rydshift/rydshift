@@ -14,6 +14,16 @@ pub struct Call {
     pub proofs: Vec<Proof>,
 }
 
+/// What a trait method used as a value is handed for the generics it declares itself.
+#[derive(Clone, Debug, Default)]
+pub struct MethodArguments {
+    /// The type arguments of the trait, then of the method.
+    pub type_arguments: Vec<Type>,
+    pub const_arguments: Vec<ConstArgument>,
+    /// The proof of each bound the method declares.
+    pub proofs: Vec<Proof>,
+}
+
 #[derive(Clone, Debug)]
 pub enum CallItem {
     Function(SymbolId),

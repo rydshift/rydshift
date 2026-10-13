@@ -1,8 +1,10 @@
 //! Resolved calls.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{Expression as JsExpression, TSType};
 
 use super::super::TsCodegen;
+use super::super::js::Param as JsParam;
+use super::super::names::Positional;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
@@ -11,7 +13,7 @@ use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
 use crate::codegen::traits::Codegen;
 use crate::ir::call::{
-    Call, CallItem, ConstArgument, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
+    Call, CallItem, ConstArgument, Proof, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
 };
 use crate::ir::expression::{Expression, Literal};
 use crate::ir::generics::GenericParamKind;
@@ -30,25 +32,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let arguments: Vec<&Expression> = arguments.iter().collect();
         match &call.item {
             CallItem::Function(symbol) => {
-                let declaration = self.index.function(*symbol).map(|declaration| {
-                    let function = declaration.function;
-                    let type_params = declaration
-                        .parent_generics
-                        .into_iter()
-                        .flat_map(|generics| &generics.params)
-                        .chain(&function.generics.params)
-                        .filter(|param| matches!(param.kind, GenericParamKind::Type))
-                        .count();
-                    (
-                        function.params.as_slice(),
-                        type_params,
-                        function_has_projection(function)
-                            || !self
-                                .bound_projections(declaration.parent_generics, &function.generics)
-                                .is_empty(),
-                    )
-                });
-                let params = declaration.map(|declaration| declaration.0);
+                let params = self
+                    .index
+                    .function(*symbol)
+                    .map(|declaration| declaration.function.params.as_slice());
                 let mut values: Vec<_> = self
                     .operands(&arguments)
                     .into_iter()
@@ -86,37 +73,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         }
                     })
                     .collect();
-                values.extend(
-                    call.const_arguments
-                        .iter()
-                        .map(|argument| self.const_argument(argument, span)),
-                );
-                values.extend(
-                    call.proofs
-                        .iter()
-                        .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
-                        .filter_map(|proof| self.trait_record(proof, span)),
-                );
-                if let Some(callee) = self.index.function(*symbol) {
-                    values.extend(self.glue_arguments(
-                        callee.parent_generics,
-                        &callee.function.generics,
-                        &call.type_arguments,
-                        span,
-                    ));
-                }
-                let type_arguments = if declaration.is_some_and(|declaration| declaration.2) {
-                    Vec::new()
-                } else {
-                    call.type_arguments
-                        .iter()
-                        .take(
-                            declaration
-                                .map_or(call.type_arguments.len(), |declaration| declaration.1),
-                        )
-                        .map(|argument| self.compile_type(argument))
-                        .collect()
-                };
+                values.extend(self.generic_arguments(call, *symbol, span));
+                let type_arguments = self.explicit_type_arguments(call, *symbol);
                 let called = self
                     .js
                     .call_typed(self.symbol(*symbol, span), type_arguments, values);
@@ -188,35 +146,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.rejected(span, "rydshift: trait method without its name");
                 };
                 let mut values = self.operands(&arguments);
-                // For the generics the method declares itself: its const arguments, the
-                // record of each of its bounds, and the glue of its type arguments.
-                values.extend(
-                    call.const_arguments
-                        .iter()
-                        .map(|argument| self.const_argument(argument, span)),
-                );
-                values.extend(
-                    call.proofs
-                        .iter()
-                        .skip(1)
-                        .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
-                        .filter_map(|proof| self.trait_record(proof, span)),
-                );
-                let declared = self.index.user_trait(*trait_id).and_then(|declaration| {
-                    declaration
-                        .methods
-                        .iter()
-                        .find(|declared| declared.symbol == *method)
-                        .map(|declared| (declaration, declared))
-                });
-                if let Some((declaration, declared)) = declared {
-                    values.extend(self.own_glue_arguments(
-                        &declaration.generics,
-                        &declared.generics,
-                        &call.type_arguments,
-                        span,
-                    ));
-                }
+                values.extend(self.method_generic_arguments(
+                    *trait_id,
+                    *method,
+                    &call.const_arguments,
+                    call.proofs.get(1..).unwrap_or_default(),
+                    &call.type_arguments,
+                    span,
+                ));
                 self.js
                     .call(self.js.member(record, &value_case(&symbol.name)), values)
             }
@@ -264,6 +201,147 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             },
         }
+    }
+
+    /// What a function of the crate is handed after its operands for its generics: its const
+    /// arguments, the record of each of its bounds, and the glue of its type arguments.
+    fn generic_arguments(
+        &self,
+        call: &Call,
+        symbol: SymbolId,
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let mut values: Vec<JsExpression<'a>> = call
+            .const_arguments
+            .iter()
+            .map(|argument| self.const_argument(argument, span))
+            .collect();
+        values.extend(
+            call.proofs
+                .iter()
+                .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
+                .filter_map(|proof| self.trait_record(proof, span)),
+        );
+        if let Some(callee) = self.index.function(symbol) {
+            values.extend(self.glue_arguments(
+                callee.parent_generics,
+                &callee.function.generics,
+                &call.type_arguments,
+                span,
+            ));
+        }
+        values
+    }
+
+    /// The type arguments a call of a function of the crate writes out. One whose signature
+    /// names an associated type leaves them all to be inferred.
+    fn explicit_type_arguments(&self, call: &Call, symbol: SymbolId) -> Vec<TSType<'a>> {
+        let Some(declaration) = self.index.function(symbol) else {
+            return call
+                .type_arguments
+                .iter()
+                .map(|argument| self.compile_type(argument))
+                .collect();
+        };
+        let function = declaration.function;
+        if function_has_projection(function)
+            || !self
+                .bound_projections(declaration.parent_generics, &function.generics)
+                .is_empty()
+        {
+            return Vec::new();
+        }
+        let type_params = declaration
+            .parent_generics
+            .into_iter()
+            .flat_map(|generics| &generics.params)
+            .chain(&function.generics.params)
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .count();
+        call.type_arguments
+            .iter()
+            .take(type_params)
+            .map(|argument| self.compile_type(argument))
+            .collect()
+    }
+
+    /// A generic function of the crate as a value. One that is handed nothing for its generics
+    /// is the function itself; any other is a function that hands them over.
+    pub(super) fn function_value(&self, call: &Call, ty: &Type, span: SpanId) -> JsExpression<'a> {
+        let CallItem::Function(symbol) = &call.item else {
+            return self.rejected(span, "rydshift: a function value that is not a function");
+        };
+        let handed = self.generic_arguments(call, *symbol, span);
+        if handed.is_empty() {
+            return self.symbol(*symbol, span);
+        }
+        let Type::Function { params, output, .. } = ty else {
+            return self.rejected(span, "rydshift: function value without a function type");
+        };
+        let parameters: Vec<_> = params
+            .iter()
+            .enumerate()
+            .map(|(index, ty)| JsParam {
+                name: Positional::Argument.name(index),
+                ty: Some(self.compile_type(ty)),
+                optional: false,
+            })
+            .collect();
+        let values: Vec<_> = parameters
+            .iter()
+            .map(|parameter| self.js.ident(&parameter.name))
+            .chain(handed)
+            .collect();
+        let called = self.js.call_typed(
+            self.symbol(*symbol, span),
+            self.explicit_type_arguments(call, *symbol),
+            values,
+        );
+        self.js.arrow(
+            parameters,
+            Some(self.compile_type(output)),
+            vec![self.js.ret(Some(called))],
+        )
+    }
+
+    /// What a trait method is handed after its operands for the generics it declares itself:
+    /// its const arguments, the record of each of its bounds, and the glue of its type
+    /// arguments, which follow the trait's in `type_arguments`.
+    pub(in crate::codegen::typescript) fn method_generic_arguments(
+        &self,
+        trait_id: TraitId,
+        method: SymbolId,
+        const_arguments: &[ConstArgument],
+        own_proofs: &[Proof],
+        type_arguments: &[Type],
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let mut values: Vec<JsExpression<'a>> = const_arguments
+            .iter()
+            .map(|argument| self.const_argument(argument, span))
+            .collect();
+        values.extend(
+            own_proofs
+                .iter()
+                .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
+                .filter_map(|proof| self.trait_record(proof, span)),
+        );
+        let declared = self.index.user_trait(trait_id).and_then(|declaration| {
+            declaration
+                .methods
+                .iter()
+                .find(|declared| declared.symbol == method)
+                .map(|declared| (declaration, declared))
+        });
+        if let Some((declaration, declared)) = declared {
+            values.extend(self.own_glue_arguments(
+                &declaration.generics,
+                &declared.generics,
+                type_arguments,
+                span,
+            ));
+        }
+        values
     }
 
     fn call_vtable_method(

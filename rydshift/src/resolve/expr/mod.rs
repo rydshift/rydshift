@@ -13,7 +13,7 @@ use rustc_middle::ty::{TraitRef as RustTraitRef, TyKind, TypingEnv};
 use super::body::BodyResolver;
 use super::for_loops::scoped_loop_body;
 use super::paths::std_key;
-use crate::ir::call::{StdTraitMethod, TraitMethodId};
+use crate::ir::call::{MethodArguments, StdTraitMethod, TraitMethodId};
 use crate::ir::expression::{CoercionKind, Expression, ExpressionKind, Literal};
 use crate::ir::generics::GenericParamId;
 use crate::ir::operator::{BinaryOp, LogicalOp, UnaryOp};
@@ -123,17 +123,33 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         Some(symbol)
                             if let Some(trait_def) = self.resolver.tcx.trait_of_assoc(*def_id) =>
                         {
+                            let arguments = arguments.skip_binder();
                             ExpressionKind::TraitFunction {
                                 method: TraitMethodId::User(symbol),
                                 proof: self.selected_proof(
                                     RustTraitRef::from_assoc(
                                         self.resolver.tcx,
                                         trait_def,
-                                        arguments.skip_binder(),
+                                        arguments,
                                     ),
                                     span,
                                 ),
+                                own: self.method_arguments(*def_id, arguments, span),
                             }
+                        }
+                        // A generic function carries the arguments that choose what it is
+                        // handed: its dictionaries and the drop glue of its type arguments.
+                        Some(symbol)
+                            if arguments
+                                .skip_binder()
+                                .non_erasable_generics()
+                                .next()
+                                .is_some() =>
+                        {
+                            let arguments = arguments.skip_binder();
+                            ExpressionKind::Function(
+                                self.function_call(symbol, *def_id, arguments, span),
+                            )
                         }
                         Some(symbol) => ExpressionKind::Item(symbol),
                         None => {
@@ -172,6 +188,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 ),
                                 span,
                             ),
+                            own: MethodArguments::default(),
                         }
                     } else {
                         match StdItem::parse(&path) {

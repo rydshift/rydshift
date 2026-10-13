@@ -109,9 +109,22 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
     type_symbols(&expression.ty, symbols);
     match &expression.kind {
         ExpressionKind::Literal(_) | ExpressionKind::Local(_) | ExpressionKind::StdFunction(_) => {}
-        ExpressionKind::TraitFunction { proof, .. } => proof_symbols(proof, symbols),
+        ExpressionKind::TraitFunction { proof, own, .. } => {
+            proof_symbols(proof, symbols);
+            for own in &own.proofs {
+                proof_symbols(own, symbols);
+            }
+        }
         ExpressionKind::Item(symbol) => {
             symbols.insert(*symbol);
+        }
+        ExpressionKind::Function(call) => {
+            if let CallItem::Function(symbol) = &call.item {
+                symbols.insert(*symbol);
+            }
+            for proof in &call.proofs {
+                proof_symbols(proof, symbols);
+            }
         }
         ExpressionKind::Constructor { symbol, .. } => {
             symbols.insert(*symbol);
