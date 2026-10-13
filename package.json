@@ -3,38 +3,20 @@
 	"private": true,
 	"type": "module",
 	"workspaces": [
-		"rydshift",
 		"playground/sveltekit",
 		"playground/vanilla",
-		"mirror/typescript",
-		"tooling/test-harness/ts-runner"
+		"mirror/typescript"
 	],
 	"scripts": {
-		"build": "cargo build --package rydshift",
-		"build:release": "cargo build --package rydshift --release",
-		"compile:ts": "cargo run --package rydshift --",
-		"compile:js": "cargo run --package rydshift --",
-		"test": "cargo run --bin test-runner --",
-		"test:ts": "cargo run --bin test-runner -- --ts",
-		"test:js": "cargo run --bin test-runner -- --js",
-		"test:verbose": "cargo run --bin test-runner -- -v",
-		"test:all": "deno run -A tooling/scripts/test-all.ts",
-		"test:parity": "deno run -A tooling/scripts/test-all.ts --parity-only",
-		"test:codegen": "deno run -A tooling/scripts/test-all.ts --codegen-only",
-		"test:full": "deno run -A tooling/scripts/test-all.ts",
 		"test:playground:sveltekit": "npm run test -w playground/sveltekit",
 		"test:playground:sveltekit:e2e": "npm run test:e2e -w playground/sveltekit",
 		"test:playground:vanilla": "npm run test -w playground/vanilla",
 		"test:playground:vanilla:e2e": "npm run test:e2e -w playground/vanilla",
 		"test:playgrounds": "npm run test:playground:sveltekit && npm run test:playground:vanilla",
-		"test:playgrounds:e2e": "npm run test:playground:sveltekit:e2e && npm run test:playground:vanilla:e2e",
-		"check": "cargo check --package rydshift",
-		"clippy": "cargo clippy --package rydshift"
-	},
-	"dependencies": {
-		"typescript": "^5.9.3"
+		"test:playgrounds:e2e": "npm run test:playground:sveltekit:e2e && npm run test:playground:vanilla:e2e"
 	},
 	"devDependencies": {
-		"@types/node": "^24.0.0"
+		"@types/node": "^24.0.0",
+		"typescript": "7.0.2"
 	}
 }

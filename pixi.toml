@@ -13,30 +13,22 @@ version = "0.1.0"
 build = "cargo build"
 test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build"] }
-"test:js" = { cmd = "./target/debug/test-runner --js", depends-on = ["build"] }
+"test:mirror" = "npm --prefix mirror/typescript test"
+"generate:numeric" = "node tooling/generate-numeric-modules.ts"
+"build:mirror" = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript"
+"build:kernel" = "cargo build -p mirror_kernel --release --target wasm32-unknown-unknown"
+"test:float" = { cmd = "deno run -A mirror/kernel/oracle.ts", depends-on = ["build:kernel"] }
+"test:unit" = "cargo test --workspace"
 
 [dependencies]
-# Toolchain pinned in rust-toolchain.toml. Also called at runtime by
-# registry/{stdlib,convert,parser}.rs to locate rustdoc JSON. brads-forge:
-# not on conda-forge.
+# Toolchain pinned in rust-toolchain.toml. brads-forge: not on conda-forge.
 rustup = "*"
-# `npx` (test_runner.rs) and `npm` (test-harness/run-tests.sh).
+# Supports the playground package scripts.
 nodejs = ">=24"
-# Runs tooling/scripts/test-all.ts. From github-releases: conda-forge lags
-# upstream and its build lacks `deno upgrade`.
+# Runs generated fixtures and the TypeScript runtime tests.
 deno = { version = "*", channel = "https://prefix.dev/github-releases" }
-# test_runner.rs formats/lints generated TS with it.
-biome = ">=2.5"
-# test_runner.rs typechecks generated TS with it. 5.9.x matches package.json.
-typescript = ">=5.9,<6"
-# Builds tooling/test-harness (test-harness/run-tests.sh).
-wasm-pack = ">=0.15"
-# surrealdb's kv-rocksdb pulls C and C++ sources (rocksdb, lz4, zstd, bzip2).
-# Both halves must come from one toolchain: with only a C compiler on PATH, C++
-# fell through to /usr/bin/g++, which emits glibc 2.38+ `__isoc23_*` calls that
-# conda's older sysroot libc can't resolve at link.
+# The linker driver (`cc`) rustc invokes to link binaries.
 c-compiler = "*"
-cxx-compiler = "*"
 
 [activation.env]
 # Share toolchains with the global rustup install instead of re-downloading
