@@ -1,0 +1,154 @@
+//! Formatting calls dispatched from the standard-call entry point.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+
+use super::super::TsCodegen;
+use super::super::runtime::javascript::ReferenceField;
+use super::super::runtime::methods::member_case;
+use super::super::runtime::{FmtMethod, RuntimeValue, WriterMethod};
+use crate::ir::call::Proof;
+use crate::ir::expression::Expression;
+use crate::ir::std_item::fmt::{FmtFunction, Written};
+use crate::ir::std_item::{StdType, StdType::Formatter};
+use crate::ir::symbol::SpanId;
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(super) fn format_std_call(
+        &self,
+        function: FmtFunction,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        span: SpanId,
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        match function {
+            FmtFunction::ArgumentsFromStr => {
+                let pieces = js.array(values);
+                self.fmt_call(FmtMethod::Compose, vec![pieces, js.array([]), js.array([])])
+            }
+            FmtFunction::ArgumentNew(_) => {
+                let (Some(value), Some(formatter)) = (
+                    values.next(),
+                    impls
+                        .first()
+                        .and_then(|bound| self.fmt_formatter(bound, span)),
+                ) else {
+                    return self.rejected(span, "rydshift: a formatted argument without its trait");
+                };
+                self.fmt_call(FmtMethod::Arg, vec![value, formatter])
+            }
+            FmtFunction::ArgumentCount => self.fmt_call(FmtMethod::Count, values.collect()),
+            FmtFunction::Format => js.call(self.runtime(RuntimeValue::Format), values),
+            FmtFunction::Print => js.call(self.runtime(RuntimeValue::Print), values),
+            FmtFunction::Eprint => js.call(self.runtime(RuntimeValue::Eprint), values),
+            FmtFunction::MustUse => match values.next() {
+                Some(value) => value,
+                None => self.rejected(span, "rydshift: must_use without a value"),
+            },
+            FmtFunction::ArgumentsAsStr => self.fmt_call(FmtMethod::AsStr, values.collect()),
+            FmtFunction::Formatter(method) => {
+                let Some(receiver) = values.next() else {
+                    return self.rejected(span, "rydshift: a Formatter method without a receiver");
+                };
+                // A method of the formatter is a function of `Formatter` that takes it first.
+                js.call(
+                    self.runtime_member(RuntimeValue::Formatter, &member_case(method.name())),
+                    std::iter::once(receiver).chain(values),
+                )
+            }
+            FmtFunction::DebugStructFinish(fields) => {
+                let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
+                    return self.rejected(span, "rydshift: derived struct formatter is incomplete");
+                };
+                let mut names = Vec::new();
+                let mut field_values = Vec::new();
+                for _ in 0..fields {
+                    let (Some(field_name), Some(value)) = (values.next(), values.next()) else {
+                        return self.rejected(span, "rydshift: malformed derived struct formatter");
+                    };
+                    names.push(field_name);
+                    field_values.push(value);
+                }
+                let records: Option<Vec<_>> = impls
+                    .iter()
+                    .map(|proof| self.fmt_record_for_bound(proof, span))
+                    .collect();
+                let Some(records) = records else {
+                    return self.rejected(
+                        span,
+                        "rydshift: derived struct formatter has no field record",
+                    );
+                };
+                self.fmt_call(
+                    FmtMethod::DebugStructFieldsFinish,
+                    vec![
+                        formatter,
+                        name,
+                        js.array(names),
+                        js.array(field_values),
+                        js.array(records),
+                    ],
+                )
+            }
+            FmtFunction::DebugTupleFinish(fields) => {
+                let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
+                    return self.rejected(span, "rydshift: derived tuple formatter is incomplete");
+                };
+                let field_values: Vec<_> = values.take(fields.into()).collect();
+                if field_values.len() != usize::from(fields) {
+                    return self.rejected(span, "rydshift: malformed derived tuple formatter");
+                }
+                let records: Option<Vec<_>> = impls
+                    .iter()
+                    .map(|proof| self.fmt_record_for_bound(proof, span))
+                    .collect();
+                let Some(records) = records else {
+                    return self.rejected(
+                        span,
+                        "rydshift: derived tuple formatter has no field record",
+                    );
+                };
+                self.fmt_call(
+                    FmtMethod::DebugTupleFieldsFinish,
+                    vec![formatter, name, js.array(field_values), js.array(records)],
+                )
+            }
+            FmtFunction::Write(written) => {
+                let (Some(receiver), Some(operand), Some(receiver_ir)) =
+                    (values.next(), values.next(), arguments.first())
+                else {
+                    return self.rejected(span, "rydshift: a write without its operands");
+                };
+                if matches!(receiver_ir.ty.peel_references(), Type::Std(Formatter, _)) {
+                    let method = match written {
+                        Written::Arguments => WriterMethod::Arguments,
+                        Written::Text => WriterMethod::Text,
+                        Written::Char => WriterMethod::Char,
+                    };
+                    return js.call(
+                        self.runtime_member(RuntimeValue::Formatter, method.as_str()),
+                        [receiver, operand],
+                    );
+                }
+                if !matches!(
+                    receiver_ir.ty.peel_references(),
+                    Type::Std(StdType::String, _)
+                ) {
+                    return self.rejected(span, "rydshift: unsupported formatting writer");
+                }
+                let receiver = self.spill("stringWriter", receiver, &receiver_ir.ty);
+                let current = js.member(js.ident(&receiver), ReferenceField::Value.as_str());
+                let appended = match written {
+                    Written::Arguments => js.call(self.runtime(RuntimeValue::Format), [operand]),
+                    Written::Text | Written::Char => operand,
+                };
+                let joined = js.binary(current, BinaryOperator::Addition, appended);
+                let target = js.target_member(js.ident(&receiver), ReferenceField::Value.as_str());
+                self.push(js.expr_stmt(js.assign(target, joined)));
+                self.runtime_member(RuntimeValue::Fmt, FmtMethod::OkUnit.as_str())
+            }
+        }
+    }
+}
