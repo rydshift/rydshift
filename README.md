@@ -1,131 +1,110 @@
 # rydshift
 
-A Rust-to-TypeScript and JavaScript transpiler. rydshift parses Rust, resolves it
-with a semantic analyzer backed by the standard library's rustdoc JSON, and emits
-TypeScript with types or JavaScript with JSDoc.
+A Rust-to-TypeScript compiler. rydshift runs inside `rustc` as a compiler driver,
+reads each function's typed THIR after type checking and borrow checking, and
+lowers it to TypeScript. Generated code behaves like the Rust source: integer
+widths and overflow, value semantics, pattern matching, `Option`/`Result`,
+traits and generics, formatting, drops and panics all follow Rust. Where
+JavaScript has no equivalent, the generated code calls `@rydshift/mirror`, a typed
+runtime library.
 
-The goal is behavioral parity with the Rust source, with every point where Rust
-and JavaScript semantics diverge exposed as a configurable translation decision.
-The design, the decision catalog and the roadmap are in
+The design, the translation decisions and the roadmap are in
 [docs/whitepaper.md](docs/whitepaper.md).
 
-> **Status: early and experimental.** Many constructs translate incorrectly today.
-> The open issues track each known gap, and the whitepaper's status section
-> summarizes what is implemented.
+> **Status: experimental.** Every construct the test suite covers matches native
+> Rust output byte for byte, and anything the compiler cannot translate exactly is
+> rejected with a diagnostic. Coverage of `std` grows from what real code uses.
 
 ## Example
 
 ```rust
-pub struct Rect {
-    pub width: f64,
-    pub height: f64,
-}
-
-impl Rect {
-    pub fn area(&self) -> f64 {
-        self.width * self.height
-    }
-}
-
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Shape {
-    Circle(f64),
-    Square(f64),
+    Circle { radius: f64 },
+    Rect { width: f64, height: f64 },
 }
 
-pub fn describe(shape: Shape) -> String {
-    match shape {
-        Shape::Circle(radius) => format!("circle r={}", radius),
-        Shape::Square(side) => format!("square s={}", side),
+impl Shape {
+    pub fn area(&self) -> f64 {
+        match self {
+            Shape::Circle { radius } => std::f64::consts::PI * radius * radius,
+            Shape::Rect { width, height } => width * height,
+        }
     }
 }
 
-pub fn parse_width(input: &str) -> Result<f64, String> {
-    let width = input.parse::<f64>().map_err(|_| "not a number".to_string())?;
-    Ok(width)
+pub fn parse_side(input: &str) -> Result<u32, String> {
+    let side: u32 = input.trim().parse().map_err(|_| format!("bad side: {input:?}"))?;
+    Ok(side * 2)
 }
 ```
 
-compiles to:
+compiles to (excerpt):
 
 ```typescript
-import { Result, match } from "@rydshift/mirror";
-export interface Rect {
-    width: number;
-    height: number;
-}
-export namespace Rect {
-    export function area(self: Rect): number {
-        return self.width * self.height;
-    }
-}
+import { U32, Str, Fmt, format, ok, err, panic, Result } from "@rydshift/mirror";
+import type { ParseIntError, Formatter, FmtError } from "@rydshift/mirror";
 export type Shape = {
-    readonly tag: "Circle";
-    0: number;
+	readonly tag: "Circle";
+	radius: number;
 } | {
-    readonly tag: "Square";
-    0: number;
+	readonly tag: "Rect";
+	width: number;
+	height: number;
 };
-export function describe(shape: Shape): string {
-    return match(shape, {
-        Circle: ({ 0: radius })=>`circle r=${radius}`,
-        Square: ({ 0: side })=>`square s=${side}`
-    });
-}
-export function parseWidth(input: string): {
-    readonly ok: true;
-    value: number;
-} | {
-    readonly ok: false;
-    error: string;
-} {
-    const width = Number(input);
-    if (Number.isNaN(width)) return {
-        ok: false,
-        error: "not a number"
-    } as const;
-    return {
-        ok: true,
-        value: width
-    } as const;
+export const Shape = { area: function(self: Shape): number {
+	let patternValue: Shape = self;
+	let matched: boolean = false;
+	let radius!: number;
+	if (!matched && true && patternValue.tag === "Circle" && (radius = patternValue.radius, true)) {
+		matched = true;
+		return 3.141592653589793 * radius * radius;
+	}
+	// ...
+} };
+export function parseSide(input: string): Result<number, string> {
+	Str.expect(input);
+	const try_: Result<number, string> = Result.mapErr(U32.fromStr(Str.trim(input)), (_: ParseIntError): string => {
+		// ... format!("bad side: {input:?}")
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const side: number = try_.value;
+	return ok(U32.Mul.mul(side, 2));
 }
 ```
 
-This output also shows two open defects: the unused `Result` import (#9), and
-`Number(input)`, which accepts inputs such as `""` that Rust's `parse` rejects (#3).
+`u32` parsing rejects what Rust rejects, `side * 2` panics on overflow like a
+debug build, and the derived `Debug`, `Clone` and `PartialEq` impls are records
+that generic code receives as dictionaries.
 
-## What works today
+## How Rust maps to TypeScript
 
-- **Items:** functions, structs with named fields, enums with unit, tuple and struct
-  variants, `impl` blocks (as a namespace of functions taking `self`), traits (as
-  interfaces), constants, type aliases.
-- **Expressions:** arithmetic and logic, closures, method calls resolved against
-  the standard library, `format!` family macros (as template literals), `vec!`.
-- **Pattern matching:** `match`, `if let`, destructuring in `let` and `for`.
-- **Types:** primitives, `Option<T>` as `T | null`, `Result<T, E>` as a tagged
-  object, generics on functions and types, references erased.
-- **Standard library knowledge:** types, methods and trait implementations of
-  `core` and `std`, read from the rustdoc JSON of the pinned toolchain.
-- **Macro expansion** through `cargo expand`, so derives and declarative macros
-  are analyzed as the Rust compiler sees them.
-- **Output:** TypeScript with type annotations, or JavaScript with JSDoc.
-
-Known gaps are tracked as issues. The most significant: loops, blocks and `match`
-in expression position are lowered to IIFEs, which breaks `return`, `break` and
-`continue` inside them (#2); all integer types collapse to `number` without
-overflow or integer division (#7); structs are shared by reference rather than
-copied (#8); and unsupported constructs can be emitted as `undefined` instead of
-failing (#10).
+| Rust | TypeScript |
+|---|---|
+| `i8`..`i32`, `u8`..`u32`, `isize`, `usize`, `f32`, `f64` | `number`, with Rust's division, shifts, casts and overflow (panic or wrap, following the crate's `overflow-checks`); `f32` rounds through `Math.fround` |
+| `i64`, `u64`, `i128`, `u128` | `bigint`, with the same overflow rules |
+| structs, tuples, arrays, `Vec` | objects and arrays; `Copy` values, including the payloads of enums, `Option` and `Result`, are copied where Rust copies them |
+| enums | string literal unions when fieldless, otherwise objects tagged by `tag` |
+| `Option<T>` | `T \| null`, with a `Some` box only where `T` itself may be `null` (`Option<Option<T>>`, `Option<()>`) |
+| `Result<T, E>` | `{ ok: true, value } \| { ok: false, error }` |
+| `&mut` to a number, string or enum | a `Ref` cell; `&mut` to an object is the object |
+| trait impls | records under the type (`Shape.Display`), passed as dictionaries for generic bounds |
+| `&dyn Trait`, `Box<dyn Trait>`, `Rc<RefCell<dyn Trait>>` | a fat pointer `{ data, vtable }`, with supertrait dispatch, upcasting and drop glue |
+| `async` blocks and functions | lazy futures polled by the program, like Rust |
+| `Drop`, `Rc`, `RefCell` guards | drop glue that runs where Rust drops: scope end, the end of a temporary's statement, early return, `break` and `?` |
+| `fn main` of a binary crate | an entry module that runs `main` and exits with Rust's status: 101 after a panic, 1 after printing a returned `Err` |
+| `panic!`, failed `unwrap`, out-of-bounds indexing | a thrown `RustPanic` with Rust's message |
+| modules | one TypeScript module per Rust module, with relative imports |
 
 ## Requirements
 
-- [rustup](https://rustup.rs). `rust-toolchain.toml` pins the nightly toolchain
-  with its `rust-docs-json`, `clippy` and `rustfmt` components, and rustup installs
-  them on the first build.
-- [cargo-expand](https://github.com/dtolnay/cargo-expand) (optional) for macro
-  expansion: `cargo install cargo-expand`. Without it, sources are analyzed
-  unexpanded.
-- [pixi](https://pixi.sh) to run the project's tasks.
-- [Biome](https://biomejs.dev) for the test runner's format and lint checks.
+- [pixi](https://pixi.sh). The pixi environment provides rustup, Deno and a C
+  toolchain.
+- `rust-toolchain.toml` pins the nightly and its `rustc-dev` component; rustup
+  installs them on the first build. rydshift links against that nightly's compiler
+  crates, so it builds and runs only with that toolchain.
 
 ## Usage
 
@@ -135,93 +114,67 @@ Build:
 pixi run build
 ```
 
-Compile a single file. The output format follows the output extension:
+Compile a crate, one TypeScript module per Rust module:
 
 ```bash
-./target/debug/rydshift input.rs output.ts   # TypeScript with types
-./target/debug/rydshift input.rs output.js   # JavaScript with JSDoc
+./target/debug/rydshift build --manifest-path path/to/Cargo.toml --out out/
+./target/debug/rydshift build -p my_crate --out out/      # one package of a workspace
 ```
 
-Options:
+A library's root module is `out/index.ts`. A binary's is `out/bin/<name>.ts`,
+which runs `main` when executed:
 
-| Option | Effect |
-|---|---|
-| `--expand` / `--no-expand` | Force macro expansion on or off |
-| `--features <F,...>` | Features passed to `cargo expand` |
-| `--manifest-path <PATH>` | Cargo.toml to expand against, instead of discovering it |
-| `--project <DIR>` | Compile every module of a crate, one output file per module. Cross-module references are not resolved yet (#15) |
-
-Set `RYDSHIFT_TRACE=1` to print per-phase timings.
-
-### Standard library registry
-
-Standard library types come from `core.json` and `std.json` in the pinned
-toolchain's `rust-docs-json` component. The build records that directory in the
-binary, and `RYDSHIFT_RUSTDOC_JSON_DIR` overrides it at runtime. The first run
-builds a cache in an embedded SurrealKV database under the user cache directory
-(`~/Library/Caches/rydshift/db` on macOS). The cache rebuilds automatically when
-the toolchain pin changes.
-
-### Configuration
-
-`rydshift.toml` is discovered from the input file's directory (or the `--project`
-directory) upwards. Unknown keys are an error, and relative paths resolve against
-the file's directory.
-
-```toml
-[expansion]
-enabled = true              # command-line flags override these values
-features = ["serde"]
-release = false
-manifest_path = "Cargo.toml"
-
-[report]                    # --project mode only
-enabled = true
-path = "reports/rydshift-report.md"
-
-[diagnostics]               # --project mode only
-warnings_as_errors = false
+```bash
+deno run -A out/bin/my_tool.ts
 ```
 
-Translation decisions (the `[translation]` table described in the whitepaper) are
-not implemented yet.
+Compile a single file, as a library or as a binary:
 
-## Runtime library
+```bash
+./target/debug/rydshift compile src/shapes.rs --out out/
+./target/debug/rydshift compile --bin src/main.rs --out out/
+```
 
-Generated code imports helpers such as `match` from `@rydshift/mirror`, the
-TypeScript package in `mirror/typescript`. It is not published yet, and its
-`Option` and `Result` classes do not yet match the representation the compiler
-emits (#18).
+Rust that TypeScript cannot express exactly (raw pointers, unions, memory layout
+queries, `transmute`, SIMD, foreign functions) can only run as WebAssembly, which
+is opt-in: set `wasm = true` in a `rydshift.toml` beside the package manifest or
+at the workspace root, or pass `--wasm`. Without the opt-in such code is an error
+that says so. Compiling it to WebAssembly is not implemented yet, so today the
+opt-in changes only the error.
+
+The compiler reports anything it cannot translate exactly as an error at the
+offending span, and writes no output for a crate with errors. Generated code
+imports `@rydshift/mirror` (from npm) and type-checks under TypeScript 7 with
+`strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 
 ## Testing
 
 ```bash
-pixi run test          # compile every fixture to TypeScript, then check the output
-pixi run test:js       # the same for JavaScript, then the behavioral suite
-pixi run test:verbose
-cargo test --workspace # unit tests, including the registry against the real rustdoc JSON
+pixi run test          # build, then the parity suite
+pixi run test:verbose  # the same, with full diagnostics and diffs
+pixi run test:mirror   # the runtime library's own tests
+pixi run test:unit     # Rust unit tests
 ```
 
-The runner compiles each fixture in `rydshift/src/lib/` into
-`rydshift/outputs/{typescript,javascript}/`, formats it with Biome, type-checks it
-with `tsc --strict` and lints it with Biome, and reports failures. Currently 2 of 27
-fixtures pass in TypeScript mode and none in JavaScript mode. The behavioral suite
-runs only once every fixture compiles, and the comparison against `rustc` does not
-run yet (#19).
+The parity suite compiles the `fixtures` crate with rydshift, type-checks the
+output with TypeScript 7, then runs every `main` and `panic_case_*` entry both
+natively and under Deno and compares stdout byte for byte, plus the panic message.
+It also compiles each program in `fixtures/fail/` and checks that rydshift rejects
+it with the diagnostics its `//~ ERROR` comments name. Pass module names to run a
+subset: `./target/debug/test-runner strings iterators`.
 
 ## Project structure
 
 ```
-rydshift/            core compiler
-  src/config/        rydshift.toml
-  src/expand/        cargo expand integration
-  src/semantic/      scopes, name resolution, type inference, patterns
-  src/registry/      stdlib registry: rustdoc JSON parsing, SurrealKV cache
-  src/codegen/       TypeScript and JavaScript backends (oxc)
-  src/lib/           test fixtures
-rydshift_derive/     attribute macros (not yet read by the compiler)
-mirror/              runtime: rust/ declares JavaScript and web APIs, typescript/ is @rydshift/mirror
-tooling/             test runner and parity test harness
+rydshift/            the compiler: a rustc driver
+  src/driver/        command line, cargo integration, rustc callbacks
+  src/resolve/       rustc's THIR to the Rydshift IR
+  src/ir/            the IR, independent of rustc and of the output language
+  src/codegen/       back ends; typescript/ prints the IR through an oxc AST
+mirror/typescript/   @rydshift/mirror, the runtime library
+mirror/rust/         Rust declarations of JavaScript and web APIs
+fixtures/            the parity fixtures crate, and fail/ for rejected programs
+tooling/             test runner and the native fixture probe
 playground/          SvelteKit and vanilla JavaScript demos
 docs/                whitepaper and design notes
 ```

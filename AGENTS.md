@@ -1,91 +1,154 @@
 # Rydshift
 
-Rydshift is a Rust-to-TypeScript/JavaScript transpiler. It parses Rust source code, performs semantic analysis, and generates equivalent TypeScript or JavaScript code. The project aims for high parity between the original Rust execution and the generated JavaScript/TypeScript behavior.
+Rydshift compiles Rust to TypeScript. It is a rustc driver: it runs inside the
+compiler, reads each body's THIR after analysis, resolves it to an IR of its own,
+and a back end prints that IR as TypeScript through an oxc AST. The generated code
+must behave exactly like the Rust source; anything that cannot be translated
+exactly is an error at its span. The design is in `docs/whitepaper.md`.
 
----
-description: Use Deno instead of Node.js, npm, pnpm, or vite.
-globs: "*.ts, *.tsx, *.html, *.css, *.js, *.jsx, package.json"
-alwaysApply: false
----
+## JavaScript tooling
 
-Default to using Deno instead of Node.js.
+The runtime's tests run on Vitest and bundles are built with Vite. Both come from the
+workspace's packages and run through `pixi run` (`pixi run test:mirror`, `tooling/measure/`).
+New tests are Vitest tests.
 
-- Use `deno run -A <file>` instead of `node <file>` or `ts-node <file>`
-- Use `deno test -A` instead of `jest` or `vitest`
-- Use `deno install` instead of `npm install` or `yarn install` or `pnpm install`
-- Use `deno task <script>` instead of `npm run <script>`
-- Deno is provided by the pixi env; run tooling through `pixi run`.
+Deno, from the pixi environment, still installs the workspace's packages
+(`pixi run deno install`), runs the TypeScript compiler for `build:mirror`, and runs generated
+code in the parity suite and the vanilla playground.
 
-## APIs
+## Project structure
 
-- Use `Deno.serve()` for HTTP. Don't use `express`.
-- `WebSocket` is built-in. Don't use `ws`.
-- Prefer `Deno.readTextFile` / `Deno.writeTextFile` over `node:fs`
-- `new Deno.Command()` instead of execa.
+- `rydshift/`: the compiler, a pipeline of stages.
+    - `src/driver/`: the command line (`build`, `compile`) in `mod.rs`; the cargo wrapper
+      mode that picks the selected package's targets and the rustc callbacks that run the
+      compiler after analysis in `wrapper.rs`.
+    - `src/pipeline.rs`: the stages as types, each consumed to make the next:
+      `Analyzed` (rustc's analysis) → `Resolved` (the IR) → `Generated` (files).
+    - `src/resolve/`: rustc's THIR to the IR. The only code that touches rustc. Every
+      decision about what the Rust means is made here: which impl a call selects, what
+      a pattern moves, what a closure or a future owns.
+    - `src/ir/`: the Rydshift IR. Owned data, independent of rustc and of any output
+      language. `ir/std_item/` holds the std library's items as enums, one file per
+      family; `ir/std_item/ownership.rs` says what each can drop inside the library.
+    - `src/codegen/traits.rs`: `Codegen` (one module) and `Backend` (one crate), the
+      traits an output language implements.
+    - `src/codegen/typescript/`: the TypeScript back end. The only code that touches oxc
+      or knows what `@rydshift/mirror` exports (`runtime/`). `calls/` generates std calls
+      by family, `drops/` drop glue and live flags, `js/` the oxc AST builders.
+- `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
+  imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
+  functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it uses
+  WebAssembly. Its sources are one directory per family, named for the family's path in
+  `std` (`option/`, `cmp/`, `fmt/`, `cell/`, `sync/`, `collections/hash-map/`,
+  `num/integer/`); `lang/` holds what the language itself needs and no library module does
+  (references, trait objects, tuples, closures, the trait record types, panics). A family's
+  directory holds its implementation, a `namespaces/<name>.ts` for each namespace generated
+  code reaches, and an `index.ts` that is the family's face: it exports each namespace with
+  `export * as`, beside the type that shares its name where there is one, and the package
+  index exports from the family indexes only. A new item goes in the directory of its `std`
+  path, never in a catch-all. A namespace (`Vec`, `Option`, `I32`) is a module of functions,
+  so a bundler keeps only what a program calls. A runtime type
+  (`HashMap`, `Rc`, `Formatter`) is a class of fields only; what it does is functions of the
+  namespace with its name, each taking the value first (`HashMap.insert(map, key, value)`).
+  An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
+  chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
+  `sizeHint`, `len`, `drop`). No namespace exports a function named `then`: a module with
+  one is a promise to whatever awaits it. The numeric
+  modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
+  and `f64.ts`) are generated: `pixi run generate:numeric` writes
+  them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
+- `mirror/kernel/`: Rust's float math exported for `wasm32`, with the scripts that
+  compare the port against it. A test oracle, not part of the runtime.
+- `fixtures/`: the parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
+  module whose `pub fn main()` and `pub fn panic_case_*()` are test entries.
+  `fail/` holds programs the compiler must reject.
+- `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
+  `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
+  runtime's numeric modules) and `measure/` (bundle size and speed of generated code against a
+  build of the runtime, bundled with Vite).
+- `playground/`: SvelteKit and vanilla JavaScript demos.
 
+## Building and running
 
-## Project Structure
-
-- **`rydshift/`**: The core Rust crate containing the compiler logic.
-    - `src/codegen/`: Code generation logic (builds an `oxc` AST and prints it with `oxc_codegen`).
-    - `src/semantic/`: Semantic analysis (type checking, scoping).
-    - `src/lib/`: Contains Rust source files used as test cases for the transpiler.
-- **`tooling/`**: Test runner, scripts, and test infrastructure.
-    - `src/test_runner.rs`: The custom test runner binary (`test-runner`).
-    - `test-harness/`: Infrastructure for verifying parity between Rust and generated JS/TS.
-    - `test-harness/ts-runner/`: TypeScript scripts (run with `deno run -A`) that execute the generated code and compare results against Rust.
-    - `scripts/`: Unified test scripts (e.g., `test-all.ts`).
-- **`playground/sveltekit/`**: A SvelteKit-based frontend, likely for demonstrating the transpiler or providing a web interface.
-- **`mirror/`**: Contains shared types or code mirrored between Rust and TypeScript environments.
-
-## Usage
-
-### Building
-To build the core compiler:
 ```bash
-cargo build --package rydshift
+pixi run build
+./target/debug/rydshift build --manifest-path <Cargo.toml> [-p <package>] [--wasm] --out <dir>
+./target/debug/rydshift compile [--bin] [--wasm] <file.rs> --out <dir>
 ```
 
-`rust-toolchain.toml` pins the nightly and its `rust-docs-json` component, which rustup installs on the first build. Stdlib type resolution reads `core.json` and `std.json` from that component; `build.rs` bakes the directory into the binary and `RYDSHIFT_RUSTDOC_JSON_DIR` overrides it at runtime. The rustdoc JSON format tracks the nightly, so bumping the pin can require parser changes in `rydshift/src/registry/parser.rs`.
+`build` reads `rydshift.toml` beside the package manifest, then at the workspace root
+(`RYDSHIFT_CONFIG` overrides the path). Its only key so far is `wasm = true`, the same as
+`--wasm`; unknown keys are errors.
 
-### Compiling Files
-To transpile a Rust file to TypeScript or JavaScript:
+A library crate's root module is `<dir>/index.ts`. A binary crate's is
+`<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's `Process`.
+
+`rust-toolchain.toml` pins the nightly with its `rustc-dev` component. rydshift
+uses `rustc_private`, so bumping the pin can require changes wherever compiler
+APIs moved, and in `resolve/format.rs` if the `format_args!` template encoding changed.
+
+## Testing
+
 ```bash
-cargo run --package rydshift -- <input.rs> <output.ts|output.js>
-```
-The output format is determined by the file extension (`.ts` or `.js`).
-
-### Testing
-The project uses a custom test runner to verify compilation and execution parity.
-
-**Run all tests (compiles test cases in `rydshift/src/lib/` and checks parity):**
-```bash
-pixi run test      # TypeScript output
-pixi run test:js   # JavaScript output, then the behavioral suite
-```
-The behavioral suite imports the JavaScript outputs, so it only runs in JavaScript mode.
-*Note: This requires `deno` (provided by the pixi env) and dependencies in `tooling/test-harness/ts-runner` to be available.*
-
-**Test Runner Options:**
-- `--js`: Output JavaScript with JSDoc (default is TypeScript).
-- `--ts`: Output TypeScript (default).
-- `--skip-ts`: Skip TypeScript type checking (faster).
-- `--skip-lint`: Skip Biome linting.
-- `--no-behavioral`: Compile only, do not run the generated code.
-- `--verbose` or `-v`: Enable verbose output.
-- `[FILES...]`: Run specific files (e.g., `cargo run --bin test-runner -- if_let_patterns.rs`).
-
-**Example:**
-```bash
-# Run specific test with verbose output, skipping type checks
-cargo run --bin test-runner -- -v --skip-ts if_let_patterns.rs
+pixi run test          # build, then the parity suite
+pixi run test:verbose  # with full diagnostics and stdout diffs
+pixi run test:mirror   # runtime library tests: type-check, then Vitest
+pixi run test:float    # the float math port against Rust's own, two million inputs per function
+pixi run test:unit     # Rust unit tests
+./target/debug/test-runner [-v] [--no-run] [MODULE ...]
 ```
 
-## Development Conventions
+The runner compiles the fixtures crate once, type-checks the output with
+TypeScript 7 (`strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`), then runs every entry natively and under Deno and
+compares stdout byte for byte, plus the panic message. With no modules named, it
+also checks that every program in `fixtures/fail/` is rejected with the
+diagnostics named by its `//~ ERROR <text>` comments.
 
-- **JS Runtime:** This project prefers **Deno** over Node.js/npm. Use `deno install`, `deno run -A`, etc.
-- **Formatting/Linting:**
-    - **Rust:** Standard `cargo fmt` and `cargo clippy`.
-    - **JS/TS:** Uses **Biome** (`biome`) for formatting and linting generated code.
-- **Test Cases:** New test cases are added as Rust modules in `rydshift/src/lib/`.
-- **Parity:** The "Gold Standard" is that the generated JS/TS must behave identically to the Rust source.
+Each program in `fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
+runner runs each natively and under Deno and compares stdout and stderr byte for byte and the
+exit status; for a program that panics it compares the panic message in place of stderr.
+
+The parity suite runs under Deno only. The end-to-end check is the vanilla playground, which
+compiles a Rust crate, bundles the output for the browser and drives the page in Chromium:
+
+```bash
+cd playground/vanilla
+pixi run deno run -A scripts/transpile.ts
+pixi run npx playwright test
+```
+
+A change to the compiler or the runtime is not verified until that spec has run. The
+SvelteKit playground builds against the translated `mirror` crate and has a smaller spec
+(page load in Chromium, Firefox and WebKit):
+
+```bash
+cd playground/sveltekit
+pixi run npm run test       # translate, then unit tests
+pixi run npm run test:e2e   # build, then the browser spec
+```
+
+## Conventions
+
+- **Parity is the gold standard.** A fixture states behavior by printing it; a
+  case that must panic is its own `panic_case_*` entry.
+- **Reject, never approximate.** An unsupported construct is an error at the most
+  precise span available (`Resolver::error`, or `Codegen::error` in a back end); never
+  emit `undefined` or a guess. A construct that has no exact TypeScript form at all (raw
+  memory, layout, SIMD, foreign code) calls `Resolver::requires_wasm` instead, which words
+  the error by whether the build opted in to WebAssembly.
+- **No source file over 500 lines.** A file that would pass it becomes a directory
+  module with one concern per file. A class is not split: one runtime file is over the limit
+  for that reason, `mirror/typescript/src/iter/iter.ts`, the iterator and the adapters that
+  extend it. A fixture is one program and stays one file.
+- **Names are enums, not strings.** A std path, a runtime namespace or a member name
+  is parsed into an enum variant once, at the boundary, and matched as a variant
+  after that. No raw string comparisons after the boundary.
+- **Std coverage** is an item in `ir/std_item/`, parsed from its definition path, what the
+  back end generates for it in `codegen/typescript/calls/`, and a runtime implementation in
+  `mirror/typescript` with its own tests. A family whose members all become the same kind
+  of call is one table (`named_methods!`, `parsed_items!`), not a match arm per member.
+- **Rust:** `cargo fmt`, and `cargo clippy --workspace --all-targets
+  --all-features -- -D warnings` must pass, fixtures included.
+- **TypeScript:** the runtime must build with `pixi run build:mirror` and pass
+  `pixi run test:mirror`.
