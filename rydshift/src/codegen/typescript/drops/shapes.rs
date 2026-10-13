@@ -1,0 +1,116 @@
+//! How each standard type is dropped.
+
+use crate::ir::std_item::StdType;
+
+/// What dropping a value of a standard type does.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum StdDrop {
+    /// Nothing that shows: it owns no value of its type arguments, or never drops one.
+    Nothing,
+    /// It gives something back and holds nothing to drop: a borrow guard, a weak pointer.
+    Releases,
+    /// A shared pointer: its count goes down, and the last one drops the value inside.
+    Shared,
+    /// A box or a pin, which is the value it holds.
+    Boxed,
+    /// An option: its payload, when it has one.
+    Payload,
+    /// A result: its value or its error.
+    OkOrError,
+    /// A collection that is iterated element by element.
+    Elements,
+    /// A map, iterated entry by entry: a key and a value.
+    Entries,
+    /// A cell, whose value is taken out to be dropped.
+    Cell,
+    /// A `RefCell`, whose value is taken out to be dropped.
+    RefCell,
+    /// An iterator, which drops the items it still holds, or a future, which drops what it
+    /// captured and what it kept across its last suspension. Its arguments after the first are
+    /// the types of the values it owns.
+    Iterator,
+    /// A `Splice`, whose drop puts the replacement in.
+    Splices,
+    /// A lock, whose value is read out to be dropped.
+    Lock,
+    /// It owns values of its type arguments and their drops are not generated: an entry.
+    Opaque,
+}
+
+pub(super) fn std_drop(std_type: StdType) -> StdDrop {
+    match std_type {
+        StdType::Ref
+        | StdType::RefMut
+        | StdType::Weak
+        | StdType::MutexGuard
+        | StdType::RwLockReadGuard
+        | StdType::RwLockWriteGuard => StdDrop::Releases,
+        StdType::Rc => StdDrop::Shared,
+        StdType::Box | StdType::Pin => StdDrop::Boxed,
+        StdType::Option => StdDrop::Payload,
+        StdType::Result => StdDrop::OkOrError,
+        StdType::Vec
+        | StdType::VecDeque
+        | StdType::HashSet
+        | StdType::BTreeSet
+        | StdType::BinaryHeap => StdDrop::Elements,
+        StdType::HashMap | StdType::BTreeMap => StdDrop::Entries,
+        StdType::Cell => StdDrop::Cell,
+        StdType::RefCell => StdDrop::RefCell,
+        StdType::String
+        | StdType::SliceIter
+        | StdType::SliceIterMut
+        | StdType::OptionIter
+        | StdType::MaybeUninit
+        | StdType::FmtArguments
+        | StdType::FmtArgument
+        | StdType::ParseIntError
+        | StdType::TryFromIntError
+        | StdType::Duration
+        | StdType::ParseFloatError
+        | StdType::Ordering
+        | StdType::Alignment
+        | StdType::AssertKind
+        | StdType::Chars
+        | StdType::CharToLowercase
+        | StdType::CharToUppercase
+        | StdType::RangeFull
+        | StdType::PhantomData
+        | StdType::Context
+        | StdType::Waker
+        | StdType::Windows
+        | StdType::Chunks
+        | StdType::CharIndices
+        | StdType::Bytes
+        | StdType::StrSplit
+        | StdType::SplitWhitespace
+        | StdType::Lines
+        | StdType::FmtError
+        | StdType::Formatter
+        | StdType::HashMapIter
+        | StdType::MapValues
+        | StdType::MapKeys
+        | StdType::HashSetIter
+        | StdType::BTreeMapRange
+        | StdType::Instant
+        | StdType::SystemTime
+        | StdType::SystemTimeError
+        // A lock on one thread is never poisoned and never held by another: these errors are
+        // never made with a guard inside.
+        | StdType::PoisonError
+        | StdType::TryLockError => StdDrop::Nothing,
+        StdType::RangeInclusive
+        | StdType::Range
+        | StdType::RangeFrom
+        | StdType::RangeTo
+        | StdType::RangeToInclusive
+        | StdType::Reverse
+        | StdType::Poll
+        | StdType::HashMapIntoIter
+        | StdType::HashEntry
+        | StdType::BTreeEntry => StdDrop::Opaque,
+        StdType::Iterator | StdType::Peekable | StdType::Future => StdDrop::Iterator,
+        StdType::VecSplice => StdDrop::Splices,
+        StdType::Mutex | StdType::RwLock => StdDrop::Lock,
+    }
+}
