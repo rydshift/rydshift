@@ -91,6 +91,8 @@ pub mod discarded_values;
 pub mod enum_copies;
 pub mod float_formatting;
 pub mod generic_copy;
+pub mod generic_drops;
+pub mod generic_references;
 pub mod ordered_ranges;
 pub mod splice_drain;
 pub mod temporary_scopes;

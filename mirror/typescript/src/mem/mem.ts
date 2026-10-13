@@ -1,4 +1,6 @@
+import { panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
+import { isRef } from "../lang/ref.ts";
 import type { Clone, Default } from "../lang/traits.ts";
 
 function descriptors(value: object): Map<PropertyKey, PropertyDescriptor> {
@@ -35,6 +37,22 @@ export function swap<T>(left: Ref<T>, right: Ref<T>): undefined {
     right.v = value;
   }
 
+/**
+ * `mem::swap` through references to a type parameter. Generic code cannot know whether its
+ * caller holds such a value behind a `Ref` or as an object in place, so each side is either.
+ */
+export function swapThrough<T>(left: T | Ref<T>, right: T | Ref<T>): undefined {
+    if (isRef(left)) {
+      left.v = replaceThrough(right, left.v);
+    } else if (isRef(right)) {
+      right.v = replaceThrough(left, right.v);
+    } else if (typeof left === "object" && left !== null && typeof right === "object" && right !== null) {
+      swapObjects(left, right);
+    } else {
+      panic("rydshift: a swap through references to values that are not objects or a Ref");
+    }
+  }
+
 export function swapObjects<T extends object>(left: T, right: T): undefined {
     if (left === right) return;
     if (Array.isArray(left) && Array.isArray(right)) {
@@ -54,6 +72,25 @@ export function replace<T>(place: Ref<T>, value: T): T {
     const previous = place.v;
     place.v = value;
     return previous;
+  }
+
+/**
+ * `mem::replace` through a reference to a type parameter: a `Ref`, or an object its holder
+ * keeps in place. What the object held is moved out to an object of its own, since the holder
+ * goes on naming the same one.
+ */
+export function replaceThrough<T>(place: T | Ref<T>, value: T): T {
+    if (isRef(place)) return replace(place, value);
+    if (Array.isArray(place) && Array.isArray(value)) {
+      const previous = Object.assign([], place);
+      place.length = 0;
+      place.push(...value);
+      return previous;
+    }
+    if (typeof place === "object" && place !== null && typeof value === "object" && value !== null) {
+      return replaceObject(place, value);
+    }
+    return panic("rydshift: a replacement through a reference to a value that is not an object or a Ref");
   }
 
 export function replaceObject<T extends object>(place: T, value: T): T {

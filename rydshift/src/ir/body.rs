@@ -1,6 +1,6 @@
 //! Function bodies: locals, blocks and statements.
 
-use super::expression::Expression;
+use super::expression::{Expression, TemporaryScope};
 use super::pattern::Pattern;
 use super::symbol::{LocalId, SpanId};
 use super::types::Type;
@@ -14,6 +14,9 @@ pub struct Local {
     pub mutable: bool,
     pub span: SpanId,
     pub usage: LocalUsage,
+    /// Where a local declared by `super let` is dropped: with the temporaries of the statement
+    /// around its block. None for every other local, which is dropped with its own block.
+    pub extended: Option<TemporaryScope>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -78,6 +78,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         vec![JsParam {
                             name: parameter,
                             ty: Some(self.compile_type(element)),
+                            optional: false,
                         }],
                         Some(self.compile_type(element)),
                         statements,

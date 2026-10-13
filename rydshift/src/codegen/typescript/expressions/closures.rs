@@ -61,6 +61,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(index, ty)| JsParam {
                 name: format!("argument{index}"),
                 ty: Some(self.compile_type(ty)),
+                optional: false,
             })
             .collect();
         let arguments = parameters
@@ -119,6 +120,7 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![JsParam {
                 name,
                 ty: Some(self.compile_type(input)),
+                optional: false,
             }],
             Some(self.compile_type(output)),
             vec![self.js.ret(Some(value))],
@@ -268,6 +270,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 JsParam {
                     name: self.bind_local(param.local, &wanted),
                     ty: Some(self.compile_type(&param.ty)),
+                    optional: false,
                 }
             })
             .collect();

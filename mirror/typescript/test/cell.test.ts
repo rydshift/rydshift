@@ -278,6 +278,34 @@ describe("Rc, Weak, and Mem", () => {
     expect(array).toEqual([3]);
     expect(Mem.cloneSlice([4, 5], numberClone)).toEqual([4, 5]);
   });
+
+  it("replaces and swaps through whatever the holder of a generic reference keeps", () => {
+    const held = { value: 1 };
+    // What the object held is moved out: the holder's object is the same one.
+    const previous = Mem.replaceThrough(held, { value: 2 });
+    expect(previous).not.toBe(held);
+    expect([previous.value, held.value]).toEqual([1, 2]);
+    const boxed = cell(1);
+    expect(Mem.replaceThrough(boxed, 2)).toBe(1);
+    expect(boxed.v).toBe(2);
+    const list = [1, 2];
+    expect(Mem.replaceThrough(list, [7])).toEqual([1, 2]);
+    expect(list).toEqual([7]);
+    expect(() => Mem.replaceThrough(1, 2)).toThrow("not an object or a Ref");
+
+    const other = { value: 9 };
+    Mem.swapThrough(held, other);
+    expect([held.value, other.value]).toEqual([9, 2]);
+    const rebound = cell({ value: 5 });
+    Mem.swapThrough(held, rebound);
+    expect([held.value, rebound.v.value]).toEqual([5, 9]);
+    Mem.swapThrough(rebound, held);
+    expect([held.value, rebound.v.value]).toEqual([9, 5]);
+    const left = cell(1);
+    const right = cell(2);
+    Mem.swapThrough(left, right);
+    expect([left.v, right.v]).toEqual([2, 1]);
+  });
 });
 
 describe("a mutable guard mapped across a value and an object", () => {

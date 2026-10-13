@@ -14,6 +14,9 @@ pub struct GenericParamId {
 pub struct GenericParam {
     pub id: GenericParamId,
     pub kind: GenericParamKind,
+    /// Whether a value of the parameter may have drop glue: false for a const parameter, and
+    /// for a type the bounds of its item make `Copy`.
+    pub may_need_drop: bool,
 }
 
 #[derive(Clone, Debug)]

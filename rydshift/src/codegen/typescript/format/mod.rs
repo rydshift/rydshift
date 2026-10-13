@@ -337,7 +337,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Iter(function) => {
                 self.iter_call(function, impls, arguments, output, span, values)
             }
-            StdItem::Mem(function) => self.memory_call(function, arguments, span, values),
+            StdItem::Mem(function) => self.memory_call(function, impls, arguments, span, values),
             StdItem::Num(NumFunction::From) => {
                 let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
                     return self.rejected(span, "rydshift: From conversion without an argument");

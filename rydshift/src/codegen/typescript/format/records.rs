@@ -48,6 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![JsParam {
                     name: inner,
                     ty: None,
+                    optional: false,
                 }],
                 thin?,
             );
@@ -93,10 +94,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     let value = JsParam {
                         name: "value".to_string(),
                         ty: Some(self.js.ty_undefined()),
+                        optional: false,
                     };
                     let formatter = JsParam {
                         name: "formatter".to_string(),
                         ty: Some(self.runtime_type(RuntimeType::Formatter)),
+                        optional: false,
                     };
                     let body = self.js.call(
                         self.runtime(RuntimeValue::Panic),

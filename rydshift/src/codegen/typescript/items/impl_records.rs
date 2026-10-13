@@ -5,9 +5,10 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 use super::super::calls::records::runtime_bound;
 use super::super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::super::names::{Positional, value_case};
-use super::super::runtime::RuntimeType;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::types::boxed_mutable_reference;
 use super::super::{BoundDictionary, TsCodegen};
 use super::substitutions::{substitute_self, substitute_trait_ref, substitute_trait_type};
 use crate::codegen::traits::Codegen;
@@ -17,6 +18,24 @@ use crate::ir::item::{Impl, Trait};
 use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
+
+/// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
+/// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
+/// type parameter.
+fn object_reference(declared: &Type, concrete: &Type) -> bool {
+    matches!(
+        declared,
+        Type::Reference { mutable: true, pointee }
+            if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
+    ) && matches!(
+        concrete,
+        Type::Reference { mutable: true, pointee }
+            if !matches!(
+                pointee.as_ref(),
+                Type::Parameter(_) | Type::Projection { .. } | Type::Function { .. } | Type::TraitObject(_)
+            ) && !boxed_mutable_reference(pointee)
+    )
+}
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn generate_impl_record(
@@ -28,6 +47,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         }
         self.proof_dictionaries.borrow_mut().clear();
+        let glue_params = self.bind_parameter_glue(None, &implementation.generics);
         self.projections.borrow_mut().clear();
         self.projections.borrow_mut().extend(
             implementation
@@ -106,6 +126,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(JsParam {
                     name: self.const_parameter(&param.id),
                     ty: Some(self.compile_type(ty)),
+                    optional: false,
                 })
             })
             .collect();
@@ -115,6 +136,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitId::User(symbol) => self.user_dictionary_type(symbol, bound),
                 TraitId::Std(_) => self.std_dictionary_type(bound),
             }),
+            optional: false,
         }));
         let supertrait_params: Option<Vec<_>> = runtime_supertraits
             .iter()
@@ -128,10 +150,12 @@ impl<'a> TsCodegen<'_, 'a> {
                         TraitId::User(symbol) => self.user_dictionary_type(symbol, &selected),
                         TraitId::Std(_) => self.std_dictionary_type(&selected),
                     }),
+                    optional: false,
                 })
             })
             .collect();
         params.extend(supertrait_params?);
+        params.extend(glue_params);
         let body = vec![
             self.js.let_decl(&record_name, None, Some(value), true),
             self.js.ret(Some(self.js.ident(&record_name))),
@@ -182,11 +206,33 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut properties = Vec::new();
         for function in &implementation.functions {
             let symbol = self.krate.symbols.get(function.symbol)?;
-            let params: Vec<_> = function
+            // What the trait declares for each parameter of this function.
+            let declared = trait_item.and_then(|trait_item| {
+                trait_item.methods.iter().find(|method| {
+                    self.krate
+                        .symbols
+                        .get(method.symbol)
+                        .is_some_and(|declared| declared.name == symbol.name)
+                })
+            });
+            // Generic code hands a reference to a type parameter in whichever form it holds,
+            // and this impl keeps its value as the object itself: the member takes either.
+            let object_behind_generic: Vec<bool> = function
                 .params
                 .iter()
                 .enumerate()
-                .map(|(index, param)| JsParam {
+                .map(|(index, param)| {
+                    declared
+                        .and_then(|method| method.params.get(index))
+                        .is_some_and(|declared| object_reference(declared, &param.ty))
+                })
+                .collect();
+            let params: Vec<_> = function
+                .params
+                .iter()
+                .zip(&object_behind_generic)
+                .enumerate()
+                .map(|(index, (param, either))| JsParam {
                     name: format!("arg{index}"),
                     ty: Some(
                         if self.hasher_parameter(
@@ -195,15 +241,32 @@ impl<'a> TsCodegen<'_, 'a> {
                             &function.generics,
                         ) {
                             self.runtime_type(RuntimeType::Hasher)
+                        } else if *either {
+                            self.js.ty_union(vec![
+                                self.compile_type(&param.ty),
+                                self.runtime_type_with_arguments(
+                                    RuntimeType::Ref,
+                                    vec![self.compile_type(&param.ty)],
+                                ),
+                            ])
                         } else {
                             self.compile_type(&param.ty)
                         },
                     ),
+                    optional: false,
                 })
                 .collect();
             let mut arguments: Vec<_> = params
                 .iter()
-                .map(|param| self.js.ident(&param.name))
+                .zip(&object_behind_generic)
+                .map(|(param, either)| {
+                    let argument = self.js.ident(&param.name);
+                    if *either {
+                        self.js.call(self.runtime(RuntimeValue::Deref), [argument])
+                    } else {
+                        argument
+                    }
+                })
                 .collect();
             arguments.extend(
                 implementation
@@ -218,6 +281,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .map(|(index, _)| self.js.ident(&Positional::Dictionary.name(index))),
             );
+            arguments.extend(self.forwarded_glue(
+                &implementation.generics,
+                &function.generics,
+                |parameter| {
+                    self.parameter_glue
+                        .borrow()
+                        .get(parameter)
+                        .map(|name| self.js.ident(name))
+                },
+            ));
             // A method with type parameters of its own leaves them all to be inferred: the
             // record's member names none of them.
             let own_parameters = function
@@ -252,6 +325,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             };
             let declared = self.krate.symbols.get(method.symbol)?;
+            let declaration = trait_item?;
             if implementation.functions.iter().any(|function| {
                 self.krate
                     .symbols
@@ -270,6 +344,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         Some(declaration) => substitute_trait_type(ty, declaration, trait_ref),
                         None => substitute_self(ty, &trait_ref.self_ty),
                     })),
+                    optional: false,
                 })
                 .collect();
             let mut arguments: Vec<_> = params
@@ -299,6 +374,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     return None;
                 }
             }
+            // The glue of `Self` and of the trait's other parameters is that of the types this
+            // impl gives them.
+            arguments.extend(self.forwarded_glue(
+                &declaration.generics,
+                &default.generics,
+                |parameter| {
+                    let selected = substitute_trait_type(
+                        &Type::Parameter(parameter.clone()),
+                        declaration,
+                        trait_ref,
+                    );
+                    self.drop_function(&selected, span)
+                },
+            ));
             let mut type_arguments = vec![self.compile_type(&trait_ref.self_ty)];
             type_arguments.extend(trait_ref.arguments.iter().map(|ty| self.compile_type(ty)));
             let call =
@@ -357,6 +446,7 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
                 ty: Some(self.compile_type(&implementation.self_ty)),
+                optional: false,
             }],
             Some(self.compile_type(&implementation.self_ty)),
             statements,

@@ -87,6 +87,11 @@ impl<'a> Js<'a> {
         )
     }
 
+    /// `object[index]`.
+    pub fn ty_indexed(&self, object: TSType<'a>, index: TSType<'a>) -> TSType<'a> {
+        TSType::new_ts_indexed_access_type(SPAN, object, index, self)
+    }
+
     pub fn ty_string_literal(&self, value: &str) -> TSType<'a> {
         TSType::new_ts_literal_type(
             SPAN,

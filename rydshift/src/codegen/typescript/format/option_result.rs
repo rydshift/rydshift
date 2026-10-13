@@ -5,7 +5,6 @@ use oxc_ast::ast::Expression as JsExpression;
 use super::super::TsCodegen;
 use super::super::calls::option_result::option_result_method;
 use super::super::place::may_be_nullish;
-use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::{OptionResultMethod, RuntimeValue};
 use super::super::types::boxed_mutable_reference;
 use crate::ir::call::Proof;
@@ -237,18 +236,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             OptionResultFunction::OptionUnwrapOrDefault => {
-                let fallback = if matches!(output, Type::Parameter(_) | Type::Projection { .. }) {
-                    let Some(record) = impls
-                        .first()
-                        .and_then(|proof| self.trait_record(proof, span))
-                    else {
-                        return self.rejected(span, "rydshift: Option default without its proof");
-                    };
-                    self.js
-                        .call(self.js.member(record, TraitMethod::Default.as_str()), [])
-                } else {
-                    self.default_value(output, span)
-                };
+                let fallback = self.proved_default(output, impls.first(), span);
                 self.js.call(
                     self.runtime_member(
                         RuntimeValue::Option,
@@ -308,18 +296,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             OptionResultFunction::ResultUnwrapOrDefault => {
-                let fallback = if matches!(output, Type::Parameter(_) | Type::Projection { .. }) {
-                    let Some(record) = impls
-                        .first()
-                        .and_then(|proof| self.trait_record(proof, span))
-                    else {
-                        return self.rejected(span, "rydshift: Result default without its proof");
-                    };
-                    self.js
-                        .call(self.js.member(record, TraitMethod::Default.as_str()), [])
-                } else {
-                    self.default_value(output, span)
-                };
+                let fallback = self.proved_default(output, impls.first(), span);
                 self.js.call(
                     self.runtime_member(
                         RuntimeValue::Result,

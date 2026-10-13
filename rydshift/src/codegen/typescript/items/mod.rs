@@ -338,6 +338,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                                 )
                         },
                     ),
+                    optional: false,
                 }
             })
             .collect();
@@ -353,6 +354,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     Some(JsParam {
                         name: self.const_parameter(&param.id),
                         ty: Some(self.compile_type(ty)),
+                        optional: false,
                     })
                 }),
         );
@@ -363,6 +365,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .chain(function.generics.bounds.iter()),
             &mut params,
         );
+        params.extend(self.bind_parameter_glue(parent, &function.generics));
         let checked = function.reachable
             && parent.is_none_or(|generics| generics.bounds.is_empty())
             && function.generics.bounds.is_empty();

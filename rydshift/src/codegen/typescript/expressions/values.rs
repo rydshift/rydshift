@@ -50,6 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(index, _)| JsParam {
                 name: Positional::Argument.name(index),
                 ty: None,
+                optional: false,
             })
             .collect();
         let mut properties = Vec::new();

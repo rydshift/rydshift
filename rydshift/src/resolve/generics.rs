@@ -2,7 +2,8 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
-    self, EarlyBinder, GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef, Upcast,
+    self, EarlyBinder, GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef, TypingEnv,
+    Upcast,
 };
 use rustc_span::{Span, kw};
 use rustc_type_ir::elaborate::supertraits;
@@ -35,6 +36,11 @@ impl<'tcx> Resolver<'tcx> {
                         ),
                     ),
                 };
+                // rustc answers in the item's own environment, so a parameter that is `Copy`
+                // through a supertrait or a where clause is known to have no glue.
+                let may_need_drop = matches!(param.kind, GenericParamDefKind::Type { .. })
+                    && ty::Ty::new_param(self.tcx, param.index, param.name)
+                        .needs_drop(self.tcx, TypingEnv::post_analysis(self.tcx, def_id));
                 Some(GenericParam {
                     id: GenericParamId {
                         index: param.index,
@@ -42,6 +48,7 @@ impl<'tcx> Resolver<'tcx> {
                         is_self: param.name == kw::SelfUpper,
                     },
                     kind,
+                    may_need_drop,
                 })
             })
             .collect();

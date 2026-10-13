@@ -118,6 +118,14 @@ impl<'a> TsCodegen<'_, 'a> {
                         arguments.push(self.trait_record(proof, span)?);
                     }
                 }
+                if let Some(implementation) = self.index.implementation_of(symbol) {
+                    arguments.extend(self.glue_arguments(
+                        None,
+                        &implementation.generics,
+                        &bound.type_arguments,
+                        span,
+                    ));
+                }
                 let record = self.symbol(symbol, span);
                 let factory = !bound.type_arguments.is_empty() || !arguments.is_empty();
                 return Some(if factory {
@@ -206,6 +214,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             vec![JsParam {
                                 name: parameter.to_string(),
                                 ty: Some(parameter_ty),
+                                optional: false,
                             }],
                             converted,
                         ),
@@ -224,6 +233,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         vec![JsParam {
                             name: parameter.to_string(),
                             ty: Some(self.js.ty_number()),
+                            optional: false,
                         }],
                         converted,
                     ),

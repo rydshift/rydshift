@@ -8,6 +8,7 @@ use oxc_span::SPAN;
 use super::shapes::{StdDrop, std_drop};
 use super::{DropSupport, TsCodegen};
 use crate::codegen::traits::Codegen;
+use crate::codegen::typescript::calls::records::runtime_bound;
 use crate::codegen::typescript::index_number;
 use crate::codegen::typescript::js::{
     Function as JsFunction, Param as JsParam, TypeParam, Visibility,
@@ -21,7 +22,7 @@ use crate::codegen::typescript::runtime::javascript::{AdtField, RcField, ResultF
 use crate::codegen::typescript::runtime::records::RecordParameter;
 use crate::codegen::typescript::types::dynamic::{dyn_tail, fat_tail};
 use crate::ir::adt::{Adt, AdtKind, Variant};
-use crate::ir::generics::GenericParamId;
+use crate::ir::generics::{GenericParamId, GenericParamKind};
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::{Captures, Type};
@@ -56,6 +57,10 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         value: JsExpression<'a>,
     ) -> Option<Statement<'a>> {
+        if let Type::Parameter(parameter) = ty {
+            let name = self.parameter_glue.borrow().get(parameter).cloned()?;
+            return Some(self.parameter_drop(&name, value));
+        }
         if let Type::Std(std_type, arguments) = ty {
             match std_drop(*std_type) {
                 // A guard or a weak pointer gives back what it holds itself. One that guards a
@@ -106,10 +111,29 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(self.js.expr_stmt(self.js.call(run, [value])));
         }
         let glue = self.drop_glue(ty)?;
+        let mut arguments = vec![value];
+        arguments.extend(self.mentioned_glue(ty));
         Some(
             self.js
-                .expr_stmt(self.js.call(self.js.ident(&glue), [value])),
+                .expr_stmt(self.js.call(self.js.ident(&glue), arguments)),
         )
+    }
+
+    /// What the glue function of `ty` is handed for the type parameters `ty` mentions: the glue
+    /// each has here.
+    fn mentioned_glue(&self, ty: &Type) -> Vec<JsExpression<'a>> {
+        let mut mentioned = Vec::new();
+        type_parameters(ty, &mut mentioned);
+        let glue = mentioned
+            .iter()
+            .map(|parameter| {
+                self.parameter_glue
+                    .borrow()
+                    .get(parameter)
+                    .map(|name| self.js.ident(name))
+            })
+            .collect();
+        self.trailing_optional(glue)
     }
 
     /// A function that drops a value of `ty`, to be called by code that does not know the
@@ -119,12 +143,24 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        if let Type::Parameter(parameter) = ty {
+            let name = self.parameter_glue.borrow().get(parameter).cloned()?;
+            return Some(self.js.ident(&name));
+        }
+        if self.drop_support(ty, &mut HashSet::new()) == DropSupport::Plain
+            && glue_function_drops(ty)
+            && self.mentioned_glue(ty).is_empty()
+            && let Some(glue) = self.drop_glue(ty)
+        {
+            return Some(self.js.ident(&glue));
+        }
         let value = RecordParameter::Value.as_str();
         let drop = self.drop_statement(ty, self.js.ident(value), span)?;
         Some(self.js.arrow(
             vec![JsParam {
                 name: value.to_string(),
                 ty: Some(self.compile_type(ty)),
+                optional: false,
             }],
             Some(self.js.ty_void()),
             vec![drop],
@@ -145,14 +181,32 @@ impl<'a> TsCodegen<'_, 'a> {
             .borrow_mut()
             .insert(ty.clone(), name.clone());
         let value = "value";
-        let erased = self.erase_dyn.replace(false);
-        let body = self.drop_glue_body(ty, value);
-        let parameter = self.compile_type(ty);
-        self.erase_dyn.set(erased);
         // Glue is declared beside the items, where no type parameter is in scope: it takes
-        // the ones its type mentions as its own.
+        // the ones its type mentions as its own, and the glue of each.
         let mut mentioned = Vec::new();
         type_parameters(ty, &mut mentioned);
+        let handed: Vec<(GenericParamId, String)> = mentioned
+            .iter()
+            .enumerate()
+            .map(|(index, parameter)| (parameter.clone(), Positional::Drop.name(index)))
+            .collect();
+        let outer = self
+            .parameter_glue
+            .replace(handed.iter().cloned().collect());
+        let erased = self.erase_dyn.replace(false);
+        let body = self.drop_glue_body(ty, value);
+        let mut params = vec![JsParam {
+            name: value.to_string(),
+            ty: Some(self.compile_type(ty)),
+            optional: false,
+        }];
+        params.extend(
+            handed
+                .into_iter()
+                .map(|(parameter, name)| self.glue_parameter(name, &Type::Parameter(parameter))),
+        );
+        self.erase_dyn.set(erased);
+        self.parameter_glue.replace(outer);
         let names: Vec<String> = mentioned
             .iter()
             .map(|parameter| self.generic_parameter(parameter))
@@ -162,10 +216,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Visibility::Local,
             JsFunction {
                 type_params: TypeParam::unconstrained(&names),
-                params: vec![JsParam {
-                    name: value.to_string(),
-                    ty: Some(parameter),
-                }],
+                params,
                 return_type: self.js.ty_void(),
                 body,
             },
@@ -352,9 +403,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 .symbols
                 .get(destructor)
                 .map_or(SpanId(0), |symbol| symbol.span);
-            let call = self
-                .js
-                .call(self.symbol(destructor, span), [self.js.ident(value)]);
+            let mut values = vec![self.js.ident(value)];
+            values.extend(self.destructor_glue(destructor, arguments, span));
+            let call = self.js.call(self.symbol(destructor, span), values);
             body.push(self.js.expr_stmt(call));
         }
         match adt.kind {
@@ -382,6 +433,58 @@ impl<'a> TsCodegen<'_, 'a> {
         body
     }
 
+    /// What a destructor is handed for the type parameters of its impl: the glue of the
+    /// arguments the dropped type gives them.
+    fn destructor_glue(
+        &self,
+        destructor: SymbolId,
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let (Some(implementation), Some(declaration)) = (
+            self.index.implementation_of(destructor),
+            self.index.function(destructor),
+        ) else {
+            return Vec::new();
+        };
+        if implementation
+            .generics
+            .bounds
+            .iter()
+            .any(|bound| runtime_bound(bound.trait_id))
+        {
+            self.error(
+                span,
+                "rydshift: the destructor of a type whose parameters have trait bounds is not generated yet",
+            );
+            return Vec::new();
+        }
+        let Type::Adt(_, declared) = &implementation.self_ty else {
+            return Vec::new();
+        };
+        // The impl may list its parameters in another order than the type does.
+        let selected: Vec<Type> = implementation
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .map(|param| {
+                declared
+                    .iter()
+                    .position(|ty| *ty == Type::Parameter(param.id.clone()))
+                    .and_then(|position| arguments.get(position))
+                    .cloned()
+                    .unwrap_or(Type::Never)
+            })
+            .collect();
+        self.glue_arguments(
+            Some(&implementation.generics),
+            &declaration.function.generics,
+            &selected,
+            span,
+        )
+    }
+
     fn variant_field_drops(
         &self,
         adt: &Adt,
@@ -403,6 +506,40 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.drop_call(&ty, self.js.member(self.js.ident(value), key))
             })
             .collect()
+    }
+}
+
+/// Whether a value of `ty` is dropped by calling the glue function of the type, and not by a
+/// call on the value that the runtime answers.
+fn glue_function_drops(ty: &Type) -> bool {
+    match ty {
+        Type::Std(std_type, _) => match std_drop(*std_type) {
+            StdDrop::Releases | StdDrop::Splices | StdDrop::Iterator | StdDrop::Boxed => false,
+            StdDrop::Nothing
+            | StdDrop::Shared
+            | StdDrop::Payload
+            | StdDrop::OkOrError
+            | StdDrop::Elements
+            | StdDrop::Entries
+            | StdDrop::Cell
+            | StdDrop::RefCell
+            | StdDrop::Lock
+            | StdDrop::Opaque => true,
+        },
+        Type::Adt(_, _) | Type::Tuple(_) | Type::Array { .. } | Type::Slice(_) => true,
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Reference { .. }
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_) => false,
     }
 }
 

@@ -223,7 +223,17 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             return;
         };
-        let drop_locals = self.statement_drop_locals(statement);
+        // A local that outlives this block is dropped by the scope it was handed to.
+        let drop_locals: Vec<LocalId> = self
+            .statement_drop_locals(statement)
+            .into_iter()
+            .filter(|local| {
+                self.body
+                    .get()
+                    .and_then(|body| body.local(*local))
+                    .is_none_or(|declared| declared.extended.is_none())
+            })
+            .collect();
         let mut own = Vec::new();
         let extended = self.extended_temporaries(|| own = self.compile_statement(statement));
         let remaining = self.collect(|| self.block_rest(rest, tail, dest, ty));
@@ -304,6 +314,15 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let constant = !declared.mutable && value.is_some();
         let name = self.bind_local(local, &value_case(&declared.name));
+        // A `super let` local with drop glue is declared by the scope that drops it.
+        if let Some(scope) = declared.extended
+            && self.needs_drop(&declared.ty)
+        {
+            // Its part flags are declared with it; here they are only given their names.
+            self.register_part_flags(local);
+            self.extended_local(local, &name, value, scope);
+            return;
+        }
         let declaration = self.js.let_decl(
             &name,
             Some(self.compile_type(&declared.ty)),

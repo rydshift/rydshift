@@ -70,6 +70,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect()
             }
+            // A box is the value it holds.
+            Type::Std(StdType::Box, arguments) => arguments
+                .first()
+                .map(|held| self.parts_of(held, place))
+                .unwrap_or_default(),
             Type::Std(StdType::Option, arguments) => arguments
                 .first()
                 .map(|payload| Parts {

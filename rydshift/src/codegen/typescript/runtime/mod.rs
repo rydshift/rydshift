@@ -86,6 +86,7 @@ runtime_names! {
         Deref => "deref",
         AssignThrough => "assignThrough",
         AssignInPlace => "assignInPlace",
+        AsRef => "asRef",
         Rc => "Rc",
         Weak => "Weak",
         Cell => "Cell",
@@ -378,6 +379,9 @@ pub enum MemMethod {
     Replace,
     ReplaceObject,
     ReplaceArray,
+    /// The forms for a reference to a type parameter, which is a `Ref` or an object in place.
+    SwapThrough,
+    ReplaceThrough,
 }
 
 /// A function of a floating-point namespace.

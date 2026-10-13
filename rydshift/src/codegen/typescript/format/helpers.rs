@@ -14,7 +14,7 @@ use crate::ir::std_item::clone::CloneFunction;
 use crate::ir::std_item::ops::OpsFunction;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// `$Fmt.compose(pieces, arguments, specs)`: the literal text between placeholders, the
+    /// `Fmt.compose(pieces, arguments, specs)`: the literal text between placeholders, the
     /// arguments, and what each placeholder asks for.
     pub fn format_arguments(&self, template: &[Piece], arguments: &Expression) -> JsExpression<'a> {
         let js = &self.js;

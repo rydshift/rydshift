@@ -145,6 +145,31 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
+    /// Records where the local that a `super let` declares is dropped. rustc drops every other
+    /// local with the rest of the block its `let` is in, `remainder`.
+    pub(in crate::resolve) fn extend_local(&mut self, pattern: &Pat<'tcx>, remainder: Scope) {
+        let PatKind::Binding { var, .. } = &pattern.kind else {
+            return;
+        };
+        let Some(owner) = self.owner.as_local() else {
+            return;
+        };
+        let tree = self.resolver.tcx.region_scope_tree(owner);
+        let Some(scope) = tree.var_scope(var.0.local_id) else {
+            return;
+        };
+        if scope == remainder {
+            return;
+        }
+        let extended = self.drop_scope(scope);
+        if let Some(local) = self
+            .local(*var)
+            .and_then(|local| self.locals.get_mut(local.0))
+        {
+            local.extended = Some(extended);
+        }
+    }
+
     /// Where rustc drops the temporary of expression `id`. `None` for one that is never
     /// dropped: a constant holds it.
     fn temporary_scope(&mut self, id: ExprId) -> Option<TemporaryScope> {
@@ -152,7 +177,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let scope = tree
             .temporary_scope(self.thir[id].temp_scope_id)
             .temp_lifetime?;
-        Some(match scope.data {
+        Some(self.drop_scope(scope))
+    }
+
+    /// The scope `scope` as the IR names it.
+    fn drop_scope(&mut self, scope: Scope) -> TemporaryScope {
+        match scope.data {
             // The rest of the block after a `let`: the temporary is extended to it.
             ScopeData::Remainder(_) => TemporaryScope::Block,
             ScopeData::Node
@@ -165,6 +195,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let next = ScopeId(self.temporary_scopes.len());
                 TemporaryScope::Scope(*self.temporary_scopes.entry(scope).or_insert(next))
             }
-        })
+        }
     }
 }

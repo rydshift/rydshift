@@ -111,6 +111,8 @@ pub struct TsCodegen<'ir, 'a> {
     projections: RefCell<HashMap<Type, Type>>,
     projection_names: RefCell<HashMap<Type, String>>,
     callable_parameters: RefCell<HashMap<GenericParamId, Type>>,
+    /// The parameter that holds the drop glue of each type parameter in scope.
+    parameter_glue: RefCell<HashMap<GenericParamId, String>>,
     /// Active loops and the destination receiving each loop's break value.
     loops: RefCell<HashMap<LoopId, (String, body::Dest)>>,
     /// Where statements go: the innermost open statement list last.
@@ -162,6 +164,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             projections: RefCell::default(),
             projection_names: RefCell::default(),
             callable_parameters: RefCell::default(),
+            parameter_glue: RefCell::default(),
             loops: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),
             drop_glue_names: RefCell::default(),

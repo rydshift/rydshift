@@ -4,6 +4,8 @@ export {
 	swap,
 	swapObjects,
 	replace,
+	replaceThrough,
+	swapThrough,
 	replaceObject,
 	replaceArray,
 	take,

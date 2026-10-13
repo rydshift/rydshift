@@ -275,9 +275,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | NumFunction::TryInto,
             ) => Vec::new(),
             StdItem::Ops(_) => self.call_proofs(def_id, generic_args, span),
-            StdItem::Mem(
-                MemFunction::Swap | MemFunction::Replace | MemFunction::Take | MemFunction::Drop,
-            ) => Vec::new(),
+            StdItem::Mem(MemFunction::Take) => generic_args
+                .types()
+                .next()
+                .map(|taken| self.prove(StdTrait::Default, taken, &[], span))
+                .into_iter()
+                .collect(),
+            StdItem::Mem(MemFunction::Swap | MemFunction::Replace | MemFunction::Drop) => {
+                Vec::new()
+            }
             StdItem::Range(
                 RangeFunction::Inclusive
                 | RangeFunction::From

@@ -71,6 +71,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![JsParam {
                     name: replacement.clone(),
                     ty: Some(self.compile_type(&place.ty)),
+                    optional: false,
                 }],
                 None,
                 vec![self.js.expr_stmt(self.js.assign(
@@ -94,6 +95,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![JsParam {
                     name: replacement.clone(),
                     ty: Some(self.compile_type(&place.ty)),
+                    optional: false,
                 }],
                 None,
                 vec![self.js.expr_stmt(self.js.assign(
@@ -130,6 +132,7 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![JsParam {
                 name: replacement.clone(),
                 ty: Some(self.compile_type(&place.ty)),
+                optional: false,
             }],
             None,
             vec![
@@ -225,6 +228,16 @@ impl<'a> TsCodegen<'_, 'a> {
             self.assign_dropping(target, value, span);
             return;
         }
+        if let ExpressionKind::Deref(reference) = &target.kind
+            && self.generic_reference(&reference.ty)
+        {
+            let store = js.call(
+                self.runtime(RuntimeValue::AssignThrough),
+                [self.compile_expr(reference), value],
+            );
+            self.push(js.expr_stmt(store));
+            return;
+        }
         if let Some(replaced) = replaced_in_place(target) {
             let call = js.call(
                 self.runtime_member(RuntimeValue::Mem, replaced.method.as_str()),
@@ -272,6 +285,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 [js.ident(&reference), value],
             );
             self.push(js.try_finally(vec![drop], vec![js.expr_stmt(replace)]));
+            return;
+        }
+        // What a reference to a type parameter held is taken out as it is replaced: a caller
+        // that keeps the value as an object goes on naming the same object.
+        if let ExpressionKind::Deref(reference) = &target.kind
+            && self.generic_reference(&reference.ty)
+        {
+            let replaced = js.call(
+                self.runtime_member(RuntimeValue::Mem, MemMethod::ReplaceThrough.as_str()),
+                [self.compile_expr(reference), value],
+            );
+            let old = self.spill("old", replaced, &target.ty);
+            if let Some(drop) = self.drop_statement(&target.ty, js.ident(&old), span) {
+                self.push(drop);
+            }
             return;
         }
         let place = match target.place_step() {

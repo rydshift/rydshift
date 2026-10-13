@@ -87,12 +87,14 @@ impl<'a> TsCodegen<'_, 'a> {
                         mutable: true,
                         pointee: Box::new(self_ty.clone()),
                     })),
+                    optional: false,
                 },
                 JsParam {
                     name: operand.to_string(),
                     ty: Some(
                         self.compile_type(bound.trait_ref.arguments.first().unwrap_or(self_ty)),
                     ),
+                    optional: false,
                 },
             ],
             Some(js.ty_undefined()),

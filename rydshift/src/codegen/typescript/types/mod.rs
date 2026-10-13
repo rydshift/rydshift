@@ -8,6 +8,7 @@ use oxc_ast::ast::TSType;
 use super::TsCodegen;
 use super::js::Param as JsParam;
 use super::runtime::RuntimeType;
+use super::runtime::javascript::CallableMember;
 use crate::codegen::traits::Codegen;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
@@ -92,6 +93,19 @@ pub fn boxed_mutable_reference(pointee: &Type) -> bool {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// Whether `ty` is a mutable reference to a type parameter or an associated type. Generic
+    /// code cannot know whether its caller holds such a value behind a reference object or as
+    /// an object in place, so the reference is either, and is read and written through the
+    /// runtime.
+    pub(in crate::codegen::typescript) fn generic_reference(&self, ty: &Type) -> bool {
+        matches!(
+            ty,
+            Type::Reference { mutable: true, pointee }
+                if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
+                    && self.reference_is_boxed(pointee)
+        )
+    }
+
     /// Whether a mutable borrow of `pointee` is a reference object. A type parameter that
     /// stands for a callable is a function, which a borrow reaches directly.
     pub(in crate::codegen::typescript) fn reference_is_boxed(&self, pointee: &Type) -> bool {
@@ -182,6 +196,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                 ])
             }
+            Type::Reference { pointee, .. } if self.generic_reference(ty) => js.ty_union(vec![
+                self.compile_type(pointee),
+                self.runtime_type_with_arguments(
+                    RuntimeType::Ref,
+                    vec![self.compile_type(pointee)],
+                ),
+            ]),
             Type::Reference {
                 mutable: true,
                 pointee,
@@ -198,17 +219,35 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             Type::Array { element, .. } => js.ty_array(self.compile_type(element)),
             Type::Slice(element) => js.ty_array(self.compile_type(element)),
-            Type::Function { params, output, .. } => js.ty_function(
-                params
+            Type::Function { params, output, .. } => {
+                let parameters = params
                     .iter()
                     .enumerate()
                     .map(|(index, param)| JsParam {
                         name: format!("arg{index}"),
                         ty: Some(self.compile_type(param)),
+                        optional: false,
                     })
-                    .collect(),
-                self.compile_type(output),
-            ),
+                    .collect();
+                let output = self.compile_type(output);
+                if params.iter().any(|param| self.generic_reference(param)) {
+                    // A function handed to generic code takes a reference in the one form its
+                    // own caller keeps. A method signature checks its parameters both ways, so
+                    // it fits a parameter that allows either form.
+                    let member = CallableMember::Call.as_str();
+                    js.ty_indexed(
+                        js.ty_literal(vec![js.method_signature(
+                            member,
+                            Vec::new(),
+                            parameters,
+                            output,
+                        )]),
+                        js.ty_string_literal(member),
+                    )
+                } else {
+                    js.ty_function(parameters, output)
+                }
+            }
             // Inside the wrappers of a fat pointer the value is the concrete one.
             Type::TraitObject(_) if self.erase_dyn.get() => js.ty_unknown(),
             Type::TraitObject(object) => match self.dyn_vtable_type(object) {

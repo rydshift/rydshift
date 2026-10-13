@@ -67,6 +67,8 @@ impl<'a> GetAllocator<'a> for Js<'a> {
 pub struct Param<'a> {
     pub name: String,
     pub ty: Option<TSType<'a>>,
+    /// Whether a caller may leave it out.
+    pub optional: bool,
 }
 
 impl<'a> Js<'a> {

@@ -252,7 +252,7 @@ impl<'a> Js<'a> {
                 BindingPattern::new_binding_identifier(SPAN, self.ident_str(&param.name), self),
                 param.ty.map(|ty| TSTypeAnnotation::boxed(SPAN, ty, self)),
                 None,
-                false,
+                param.optional,
                 None,
                 false,
                 false,

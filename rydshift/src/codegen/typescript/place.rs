@@ -327,6 +327,7 @@ impl PatternPlace {
                     vec![JsParam {
                         name: replacement.clone(),
                         ty: Some(codegen.compile_type(pointee)),
+                        optional: false,
                     }],
                     closure_place.assign(codegen, codegen.js.ident(&replacement)),
                 );

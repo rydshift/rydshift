@@ -7,6 +7,7 @@ use super::generics::GenericParamId;
 use super::item::{ConstantRead, Param};
 use super::operator::{BinaryOp, LogicalOp, UnaryOp};
 use super::pattern::Pattern;
+use super::std_item::StdType;
 use super::symbol::{LocalId, LoopId, ScopeId, SpanId, SymbolId};
 use super::types::Type;
 
@@ -145,11 +146,17 @@ pub enum StdConstructor {
 }
 
 impl Expression {
-    /// The local this place is a part of, and the fields that lead from the local to it. None
-    /// when the place is reached through anything but fields: a dereference, an index.
+    /// The local this place is a part of, and the fields that lead from the local to it. A
+    /// box is the value it holds, so what it holds is reached with no step. None when the
+    /// place is reached through anything else: a dereference of a reference, an index.
     pub fn part_of_local(&self) -> Option<(LocalId, Vec<PartStep>)> {
         if let ExpressionKind::Local(local) = &self.kind {
             return Some((*local, Vec::new()));
+        }
+        if let ExpressionKind::Deref(boxed) = &self.kind
+            && matches!(boxed.ty, Type::Std(StdType::Box, _))
+        {
+            return boxed.part_of_local();
         }
         let (base, step) = if let ExpressionKind::TupleField { base, index } = &self.kind {
             (

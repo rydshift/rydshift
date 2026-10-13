@@ -8,14 +8,20 @@ use crate::codegen::typescript::body::Dest;
 use crate::codegen::typescript::expressions::properties::is_inert;
 use crate::ir::body::MoveSite;
 use crate::ir::expression::{Expression, TemporaryScope};
-use crate::ir::symbol::{ScopeId, SpanId};
+use crate::ir::symbol::{LocalId, ScopeId, SpanId};
 use crate::ir::types::Type;
 
-/// The variable a temporary is kept in for its drop.
-pub(in crate::codegen::typescript) struct Holder {
-    name: String,
-    ty: Type,
-    span: SpanId,
+/// What a scope drops at its end.
+pub(in crate::codegen::typescript) enum Holder {
+    /// A temporary, kept for its drop in a variable of its own.
+    Temporary {
+        name: String,
+        ty: Type,
+        span: SpanId,
+    },
+    /// A local that `super let` declares: it is declared ahead of the scope, with the flags
+    /// that say what it still holds, and given its value where the `let` stands.
+    Local(LocalId),
 }
 
 /// An open scope and the temporaries that are dropped at its end, first made first.
@@ -145,12 +151,27 @@ impl<'a> TsCodegen<'_, 'a> {
             return compiled;
         }
         let name = self.spill("t", compiled, &value.ty);
-        let holder = Holder {
-            name: self.temp("tmp"),
+        let holder = self.temp("tmp");
+        self.push(js.expr_stmt(js.assign(js.target_ident(&holder), js.ident(&name))));
+        let holder = Holder::Temporary {
+            name: holder,
             ty: value.ty.clone(),
             span: value.span,
         };
-        self.push(js.expr_stmt(js.assign(js.target_ident(&holder.name), js.ident(&name))));
+        self.keep_for_drop(holder, scope, 0, &value.ty, value.span);
+        js.ident(&name)
+    }
+
+    /// Hands `holder` to the scope that drops it. A holder for the rest of a block goes to the
+    /// statement being compiled, or to the one `outward` statements around it.
+    fn keep_for_drop(
+        &self,
+        holder: Holder,
+        scope: TemporaryScope,
+        outward: usize,
+        ty: &Type,
+        span: SpanId,
+    ) {
         let frame = match scope {
             TemporaryScope::Scope(scope) => self
                 .temporary_frames
@@ -171,22 +192,48 @@ impl<'a> TsCodegen<'_, 'a> {
                 .get_mut(frame)
                 .map(|frame| frame.holders.push(holder)),
             (TemporaryScope::Scope(_), None) => None,
-            (TemporaryScope::Block, _) => self
-                .block_temporaries
-                .borrow_mut()
-                .last_mut()
-                .map(|holders| holders.push(holder)),
+            (TemporaryScope::Block, _) => {
+                let mut statements = self.block_temporaries.borrow_mut();
+                statements
+                    .len()
+                    .checked_sub(outward.saturating_add(1))
+                    .and_then(|index| statements.get_mut(index))
+                    .map(|holders| holders.push(holder))
+            }
         };
         if held.is_none() {
             self.error(
-                value.span,
+                span,
                 format!(
-                    "rydshift: a temporary of type `{}` is dropped at the end of a scope that is not generated yet",
-                    self.drop_type_name(&value.ty)
+                    "rydshift: a value of type `{}` is dropped at the end of a scope that is not generated yet",
+                    self.drop_type_name(ty)
                 ),
             );
         }
-        js.ident(&name)
+    }
+
+    /// Declares the local of a `super let`, which has drop glue, in the scope that drops it,
+    /// and gives it `value` here.
+    pub(in crate::codegen::typescript) fn extended_local(
+        &self,
+        local: LocalId,
+        name: &str,
+        value: Option<JsExpression<'a>>,
+        scope: TemporaryScope,
+    ) {
+        let js = &self.js;
+        let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
+            return;
+        };
+        // The flag is declared with the local, ahead of the scope, and starts unset.
+        let flag = self.temp("live");
+        self.drop_flags.borrow_mut().insert(local, flag.clone());
+        // The statement around the block of the `let` is the one that keeps it.
+        self.keep_for_drop(Holder::Local(local), scope, 1, &declared.ty, declared.span);
+        if let Some(value) = value {
+            self.push(js.expr_stmt(js.assign(js.target_ident(name), value)));
+            self.push(js.expr_stmt(js.assign(js.target_ident(&flag), js.bool(true))));
+        }
     }
 
     /// Runs `build` for one statement of a block and returns the temporaries it extended to
@@ -233,6 +280,41 @@ impl<'a> TsCodegen<'_, 'a> {
             .unwrap_or_default()
     }
 
+    /// The declarations of a `super let` local that its scope drops: the local, the flag that
+    /// says it holds a value, and the flags of the parts that move out of it on their own.
+    fn extended_local_declarations(&self, local: LocalId) -> Vec<Statement<'a>> {
+        let js = &self.js;
+        let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
+            return Vec::new();
+        };
+        let mut declarations = Vec::new();
+        if let Some(name) = self.local_name(local) {
+            declarations.push(js.let_decl(
+                &name,
+                Some(self.compile_type(&declared.ty)),
+                None,
+                false,
+            ));
+        }
+        if let Some(flag) = self.drop_flags.borrow().get(&local) {
+            declarations.push(js.let_decl(flag, None, Some(js.bool(false)), false));
+        }
+        let mut parts: Vec<String> = self
+            .part_flags
+            .borrow()
+            .iter()
+            .filter(|((owner, _), _)| *owner == local)
+            .map(|(_, flag)| flag.clone())
+            .collect();
+        parts.sort();
+        declarations.extend(
+            parts
+                .iter()
+                .map(|flag| js.let_decl(flag, None, Some(js.bool(false)), false)),
+        );
+        declarations
+    }
+
     /// `body`, followed however it ends by the drops of `holders`, last made first.
     pub(in crate::codegen::typescript) fn push_dropping(
         &self,
@@ -247,20 +329,32 @@ impl<'a> TsCodegen<'_, 'a> {
             return;
         }
         for holder in &holders {
-            let ty = js.ty_union(vec![self.compile_type(&holder.ty), js.ty_undefined()]);
-            self.push(js.let_decl(&holder.name, Some(ty), None, false));
+            match holder {
+                Holder::Temporary { name, ty, .. } => {
+                    let ty = js.ty_union(vec![self.compile_type(ty), js.ty_undefined()]);
+                    self.push(js.let_decl(name, Some(ty), None, false));
+                }
+                Holder::Local(local) => {
+                    for declaration in self.extended_local_declarations(*local) {
+                        self.push(declaration);
+                    }
+                }
+            }
         }
         let finalizer = holders
             .iter()
             .rev()
-            .filter_map(|holder| {
-                let drop = self.drop_statement(&holder.ty, js.ident(&holder.name), holder.span)?;
-                let held = js.binary(
-                    js.ident(&holder.name),
-                    BinaryOperator::StrictInequality,
-                    js.undefined(),
-                );
-                Some(js.if_stmt(held, vec![drop], None))
+            .filter_map(|holder| match holder {
+                Holder::Temporary { name, ty, span } => {
+                    let drop = self.drop_statement(ty, js.ident(name), *span)?;
+                    let held = js.binary(
+                        js.ident(name),
+                        BinaryOperator::StrictInequality,
+                        js.undefined(),
+                    );
+                    Some(js.if_stmt(held, vec![drop], None))
+                }
+                Holder::Local(local) => self.local_drop(*local),
             })
             .collect();
         self.push(js.try_finally(body, finalizer));

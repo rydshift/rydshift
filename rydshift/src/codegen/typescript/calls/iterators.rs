@@ -187,6 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![JsParam {
                     name: iterator.to_string(),
                     ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
+                    optional: false,
                 }],
                 self.js.call(
                     self.runtime_member(RuntimeValue::Iter, IteratorRecordMethod::Next.as_str()),
@@ -220,6 +221,7 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![JsParam {
                 name: iterator.to_string(),
                 ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
+                optional: false,
             }],
             self.js.call(
                 self.symbol(function.symbol, span),

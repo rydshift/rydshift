@@ -20,6 +20,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn memory_call(
         &self,
         function: MemFunction,
+        impls: &[Proof],
         arguments: &[&Expression],
         span: SpanId,
         mut values: std::vec::IntoIter<JsExpression<'a>>,
@@ -35,7 +36,10 @@ impl<'a> TsCodegen<'_, 'a> {
         }) else {
             return self.rejected(span, "rydshift: memory operation without a place");
         };
+        let generic = matches!(place_type, Type::Parameter(_) | Type::Projection { .. });
         let method = match function {
+            MemFunction::Swap if generic => MemMethod::SwapThrough,
+            MemFunction::Replace | MemFunction::Take if generic => MemMethod::ReplaceThrough,
             MemFunction::Swap => {
                 if boxed_mutable_reference(place_type) {
                     MemMethod::Swap
@@ -67,7 +71,7 @@ impl<'a> TsCodegen<'_, 'a> {
             *place = self.compile_expr(source);
         }
         if function == MemFunction::Take {
-            values.push(self.default_value(place_type, span));
+            values.push(self.proved_default(place_type, impls.first(), span));
         }
         self.js.call(
             self.runtime_member(RuntimeValue::Mem, method.as_str()),
@@ -99,6 +103,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let copy = js.call(js.member(record, TraitMethod::Clone.as_str()), [source]);
         let replaced = self.memory_call(
             MemFunction::Replace,
+            &[],
             arguments,
             span,
             vec![target, copy].into_iter(),

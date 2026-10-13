@@ -97,6 +97,14 @@ impl<'a> TsCodegen<'_, 'a> {
                         .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
                         .filter_map(|proof| self.trait_record(proof, span)),
                 );
+                if let Some(callee) = self.index.function(*symbol) {
+                    values.extend(self.glue_arguments(
+                        callee.parent_generics,
+                        &callee.function.generics,
+                        &call.type_arguments,
+                        span,
+                    ));
+                }
                 let type_arguments = if declaration.is_some_and(|declaration| declaration.2) {
                     Vec::new()
                 } else {
@@ -109,8 +117,54 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|argument| self.compile_type(argument))
                         .collect()
                 };
-                self.js
-                    .call_typed(self.symbol(*symbol, span), type_arguments, values)
+                let called = self
+                    .js
+                    .call_typed(self.symbol(*symbol, span), type_arguments, values);
+                // Generic code hands back whatever reference it holds. This caller keeps a
+                // value of the type it chose as a `Ref` or as the object itself, and takes the
+                // one it keeps.
+                let adapted = self
+                    .index
+                    .function(*symbol)
+                    .filter(|callee| self.generic_reference(&callee.function.output))
+                    .and_then(|_| match output {
+                        Type::Reference {
+                            mutable: true,
+                            pointee,
+                        } if !matches!(
+                            pointee.as_ref(),
+                            Type::Parameter(_) | Type::Projection { .. }
+                        ) =>
+                        {
+                            Some(if self.reference_is_boxed(pointee) {
+                                RuntimeValue::AsRef
+                            } else {
+                                RuntimeValue::Deref
+                            })
+                        }
+                        Type::Reference { .. }
+                        | Type::Unit
+                        | Type::Never
+                        | Type::Bool
+                        | Type::Char
+                        | Type::Str
+                        | Type::Int(_)
+                        | Type::Float(_)
+                        | Type::Tuple(_)
+                        | Type::Array { .. }
+                        | Type::Slice(_)
+                        | Type::Function { .. }
+                        | Type::TraitObject(_)
+                        | Type::Host(_)
+                        | Type::Adt(_, _)
+                        | Type::Std(_, _)
+                        | Type::Parameter(_)
+                        | Type::Projection { .. } => None,
+                    });
+                match adapted {
+                    Some(adapter) => self.js.call(self.runtime(adapter), [called]),
+                    None => called,
+                }
             }
             CallItem::Std(item) => self.std_call(*item, &call.proofs, &arguments, output, span),
             CallItem::TraitMethod {

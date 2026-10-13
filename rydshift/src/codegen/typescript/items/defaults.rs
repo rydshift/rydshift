@@ -108,6 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         vec![JsParam {
                             name: parameter,
                             ty: Some(self.compile_type(element)),
+                            optional: false,
                         }],
                         Some(self.compile_type(element)),
                         statements,
@@ -302,8 +303,33 @@ impl<'a> TsCodegen<'_, 'a> {
             .call(self.js.member(record, TraitMethod::Clone.as_str()), [value])
     }
 
+    /// The default value of `ty`. One the language gives is written out; any other is the
+    /// `default` of the impl that `proof` selects.
+    pub(crate) fn proved_default(
+        &self,
+        ty: &Type,
+        proof: Option<&Proof>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if let Some(value) = self.written_default(ty) {
+            return value;
+        }
+        let Some(record) = proof.and_then(|proof| self.trait_record(proof, span)) else {
+            return self.rejected(span, "rydshift: `Default` for this type has no proof");
+        };
+        self.js
+            .call(self.js.member(record, TraitMethod::Default.as_str()), [])
+    }
+
     pub(crate) fn default_value(&self, ty: &Type, span: SpanId) -> JsExpression<'a> {
-        match ty {
+        self.written_default(ty).unwrap_or_else(|| {
+            self.rejected(span, "rydshift: `Default` for this type is not generated")
+        })
+    }
+
+    /// The default value of a type whose default is a literal.
+    fn written_default(&self, ty: &Type) -> Option<JsExpression<'a>> {
+        Some(match ty {
             Type::Bool => self.js.bool(false),
             Type::Char | Type::Str | Type::Std(StdType::String, _) => self.js.string(""),
             Type::Int(int) if !is_bigint(*int) => self.js.number(0.0),
@@ -331,9 +357,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Adt(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. }
-            | Type::Std(_, _) => {
-                self.rejected(span, "rydshift: `Default` for this type is not generated")
-            }
-        }
+            | Type::Std(_, _) => return None,
+        })
     }
 }

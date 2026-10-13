@@ -70,6 +70,12 @@ pub enum ReferenceField {
     Value,
 }
 
+/// The member a function type is written as when its parameters are checked both ways.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CallableMember {
+    Call,
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum RcField {
     Value,
@@ -143,6 +149,14 @@ impl ReferenceField {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Value => "v",
+        }
+    }
+}
+
+impl CallableMember {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Call => "call",
         }
     }
 }

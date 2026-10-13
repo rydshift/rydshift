@@ -3,6 +3,7 @@
 mod glue;
 mod loops;
 mod owned;
+mod parameters;
 mod parts;
 mod shapes;
 pub(super) mod temporaries;
@@ -93,11 +94,18 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Str
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
             // The platform owns a host value: nothing here drops it.
             | Type::Host(_) => DropSupport::None,
+            // Its glue is whatever the caller handed over, if this item takes any for it.
+            Type::Parameter(parameter) => {
+                if self.parameter_glue.borrow().contains_key(parameter) {
+                    DropSupport::Plain
+                } else {
+                    DropSupport::None
+                }
+            }
             // A closure drops what it captured by move. What a `dyn Fn` owns is known only
             // to the closure behind it, which the runtime keeps a drop for.
             Type::Function { captures, .. } => match captures {

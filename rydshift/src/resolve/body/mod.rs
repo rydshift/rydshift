@@ -88,6 +88,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                 moves: Vec::new(),
                 capture: None,
             },
+            extended: None,
         });
         if let Some(var) = var {
             self.local_ids.insert(var, id);
@@ -226,11 +227,14 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     initializer,
                     else_block,
                     init_scope,
+                    remainder_scope,
                     ..
                 } => {
                     let value = initializer.map(|initializer| self.expr(initializer));
                     let consumed = self.pattern_consumes(pattern);
+                    let declared = pattern;
                     let pattern = self.pattern_for_initializer(pattern, value.as_ref());
+                    self.extend_local(declared, *remainder_scope);
                     let initializer = match (*initializer, value) {
                         (Some(id), Some(value)) => {
                             let value = self.matched(id, value, [&pattern], consumed);

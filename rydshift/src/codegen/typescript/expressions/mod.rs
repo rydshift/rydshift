@@ -293,6 +293,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutable: true,
                 place,
             } => self.mutable_borrow(place, expression.span),
+            ExpressionKind::Deref(inner) if self.generic_reference(&inner.ty) => js.call(
+                self.runtime(RuntimeValue::Deref),
+                [self.compile_expr(without_copy(inner))],
+            ),
             ExpressionKind::Deref(inner)
                 if matches!(
                     &inner.ty,

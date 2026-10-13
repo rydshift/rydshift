@@ -66,10 +66,12 @@ impl<'a> TsCodegen<'_, 'a> {
                             self.compile_type(&future),
                             self.compile_type(&future_ref),
                         ])),
+                        optional: false,
                     },
                     JsParam {
                         name: context.to_string(),
                         ty: Some(self.compile_type(&context_ref)),
+                        optional: false,
                     },
                 ],
                 poll,
@@ -82,6 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let parameter = |name: &str| JsParam {
             name: name.to_string(),
             ty: Some(js.ty_unknown()),
+            optional: false,
         };
         let (method, params, value) = match member {
             TraitRecordMember::Clone => {

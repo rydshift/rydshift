@@ -42,6 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     } else {
                         self.compile_type(ty)
                     }),
+                    optional: false,
                 })
                 .collect();
             let output = if mentions_self(&method.output) {
@@ -90,10 +91,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     JsParam {
                         name: RecordParameter::Value.as_str().to_string(),
                         ty: Some(js.ty_unknown()),
+                        optional: false,
                     },
                     JsParam {
                         name: RecordParameter::Right.as_str().to_string(),
                         ty: Some(self.compile_type(&context_ref)),
+                        optional: false,
                     },
                 ],
                 self.compile_type(&Type::Std(StdType::Poll, vec![output.clone()])),
@@ -104,6 +107,7 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
                 ty: Some(js.ty_never()),
+                optional: false,
             }],
             js.ty_void(),
         );
@@ -162,6 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
                 ty: Some(self.js.ty_never()),
+                optional: false,
             }],
             self.js.ty_void(),
         );
@@ -185,6 +190,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|(index, ty)| JsParam {
                     name: format!("arg{index}"),
                     ty: Some(self.receiver_type(ty, &substitute_trait_type(ty, trait_item, bound))),
+                    optional: false,
                 })
                 .collect();
             // A method signature checks its parameters both ways, so the record of an impl,
@@ -276,10 +282,12 @@ impl<'a> TsCodegen<'_, 'a> {
                         JsParam {
                             name: RecordParameter::Left.as_str().to_string(),
                             ty: Some(self.compile_type(self_ty)),
+                            optional: false,
                         },
                         JsParam {
                             name: RecordParameter::Right.as_str().to_string(),
                             ty: Some(self.compile_type(bound.arguments.first().unwrap_or(self_ty))),
+                            optional: false,
                         },
                     ],
                     self.compile_type(&output),
@@ -357,12 +365,14 @@ impl<'a> TsCodegen<'_, 'a> {
                             JsParam {
                                 name: RecordParameter::Left.as_str().to_string(),
                                 ty: Some(target),
+                                optional: false,
                             },
                             JsParam {
                                 name: RecordParameter::Right.as_str().to_string(),
                                 ty: Some(
                                     self.compile_type(bound.arguments.first().unwrap_or(self_ty)),
                                 ),
+                                optional: false,
                             },
                         ],
                         self.js.ty_undefined(),
@@ -398,10 +408,12 @@ impl<'a> TsCodegen<'_, 'a> {
                             JsParam {
                                 name: RecordParameter::Value.as_str().to_string(),
                                 ty: Some(self.compile_type(self_ty)),
+                                optional: false,
                             },
                             JsParam {
                                 name: RecordParameter::Formatter.as_str().to_string(),
                                 ty: Some(formatter),
+                                optional: false,
                             },
                         ],
                         self.js.ty_unknown(),
@@ -416,10 +428,12 @@ impl<'a> TsCodegen<'_, 'a> {
                         JsParam {
                             name: RecordParameter::Value.as_str().to_string(),
                             ty: Some(self.compile_type(self_ty)),
+                            optional: false,
                         },
                         JsParam {
                             name: RecordParameter::Right.as_str().to_string(),
                             ty: Some(self.runtime_type(RuntimeType::Hasher)),
+                            optional: false,
                         },
                     ],
                     self.js.ty_undefined(),
@@ -436,6 +450,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     vec![JsParam {
                         name: RecordParameter::Iterator.as_str().to_string(),
                         ty: Some(self.compile_type(self_ty)),
+                        optional: false,
                     }],
                     self.compile_type(&Type::Std(StdType::Option, vec![item])),
                 );
@@ -468,10 +483,12 @@ impl<'a> TsCodegen<'_, 'a> {
                                     self.compile_type(self_ty),
                                     self.compile_type(&pinned),
                                 ])),
+                                optional: false,
                             },
                             JsParam {
                                 name: RecordParameter::Right.as_str().to_string(),
                                 ty: Some(self.compile_type(&context)),
+                                optional: false,
                             },
                         ],
                         self.compile_type(&Type::Std(StdType::Poll, vec![output])),
@@ -512,6 +529,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![JsParam {
                     name: RecordParameter::Value.as_str().to_string(),
                     ty: Some(self.compile_type(input)),
+                    optional: false,
                 }],
                 self.compile_type(output),
             ),

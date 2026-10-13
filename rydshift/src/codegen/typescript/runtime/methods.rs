@@ -75,6 +75,8 @@ impl MemMethod {
             Self::Replace => "replace",
             Self::ReplaceObject => "replaceObject",
             Self::ReplaceArray => "replaceArray",
+            Self::SwapThrough => "swapThrough",
+            Self::ReplaceThrough => "replaceThrough",
         }
     }
 }

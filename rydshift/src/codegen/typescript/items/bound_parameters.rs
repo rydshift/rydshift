@@ -48,6 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         vec![JsParam {
                             name: RecordParameter::Value.as_str().to_string(),
                             ty: Some(self.compile_type(&bound.self_ty)),
+                            optional: false,
                         }],
                         self.compile_type(&bound.self_ty),
                     );
@@ -68,6 +69,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         vec![JsParam {
                             name: RecordParameter::Iterator.as_str().to_string(),
                             ty: Some(self.compile_type(&bound.self_ty)),
+                            optional: false,
                         }],
                         self.compile_type(&Type::Std(StdType::Option, vec![item])),
                     );
@@ -117,7 +119,11 @@ impl<'a> TsCodegen<'_, 'a> {
             self.proof_dictionaries
                 .borrow_mut()
                 .insert(index, BoundDictionary { name: name.clone() });
-            params.push(JsParam { name, ty: Some(ty) });
+            params.push(JsParam {
+                name,
+                ty: Some(ty),
+                optional: false,
+            });
         }
     }
 }

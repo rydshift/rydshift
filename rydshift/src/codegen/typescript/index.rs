@@ -82,6 +82,21 @@ impl<'ir> CrateIndex<'ir> {
         })
     }
 
+    /// The impl that declares `symbol`: the impl itself, or one of its functions.
+    pub fn implementation_of(&self, symbol: SymbolId) -> Option<&'ir Impl> {
+        match self.items.get(&symbol).copied() {
+            Some(Item::Impl(implementation)) => Some(implementation),
+            Some(
+                Item::Adt(_)
+                | Item::TypeAlias(_)
+                | Item::Constant(_)
+                | Item::Function(_)
+                | Item::Trait(_),
+            )
+            | None => None,
+        }
+    }
+
     pub fn module(&self, id: ModuleId) -> Option<&'ir Module> {
         self.modules.get(&id).copied()
     }
