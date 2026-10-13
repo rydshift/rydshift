@@ -1,0 +1,255 @@
+//! Assignment places.
+
+mod assign;
+
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::{RangeField, ReferenceField};
+use super::super::runtime::vec::VecMethod;
+use super::super::{TsCodegen, index_number};
+use crate::codegen::traits::Codegen;
+use crate::ir::call::ProofSource;
+use crate::ir::expression::{Expression, ExpressionKind, StdField};
+use crate::ir::std_item::StdType;
+use crate::ir::symbol::SpanId;
+use crate::ir::types::{IntType, Type};
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(in crate::codegen::typescript) fn compile_place(
+        &self,
+        place: &Expression,
+    ) -> oxc_ast::ast::Expression<'a> {
+        match &place.kind {
+            ExpressionKind::Copy { operand: inner, .. } => self.compile_place(inner),
+            ExpressionKind::Borrow { place, .. } => self.compile_place(place),
+            ExpressionKind::Deref(inner)
+                if matches!(
+                    &inner.ty,
+                    Type::Reference { mutable: true, pointee }
+                        if self.reference_is_boxed(pointee)
+                ) =>
+            {
+                self.js
+                    .member(self.compile_expr(inner), ReferenceField::Value.as_str())
+            }
+            ExpressionKind::Deref(inner) => self.compile_place(inner),
+            ExpressionKind::TupleField { base, index } => self.js.index(
+                self.compile_place(base),
+                self.js.number(index_number(*index)),
+            ),
+            ExpressionKind::Field {
+                base,
+                symbol,
+                variant,
+                field,
+            } => self
+                .naming
+                .fields
+                .get(&(*symbol, *variant, *field))
+                .map_or_else(
+                    || self.rejected(place.span, "rydshift: assignment field has no output name"),
+                    |key| self.js.member(self.compile_place(base), key),
+                ),
+            ExpressionKind::Index {
+                base,
+                index,
+                proof: _,
+                mutable,
+            } => {
+                if let Some(proof) = mutable.as_deref()
+                    && matches!(
+                        proof.source,
+                        ProofSource::Local(_)
+                            | ProofSource::EnclosingBound { .. }
+                            | ProofSource::AssociatedTypeBound { .. }
+                    )
+                {
+                    let reference =
+                        self.mutable_index_reference(Some(proof), base, index, place.span);
+                    return self.js.member(reference, ReferenceField::Value.as_str());
+                }
+                if matches!(index.ty.peel_references(), Type::Int(IntType::Usize))
+                    && matches!(
+                        base.ty.peel_references(),
+                        Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
+                    )
+                {
+                    let reference = self.js.call(
+                        self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
+                        [self.compile_place(base), self.compile_expr(index)],
+                    );
+                    self.js.member(reference, ReferenceField::Value.as_str())
+                } else {
+                    self.js
+                        .index(self.compile_place(base), self.compile_expr(index))
+                }
+            }
+            ExpressionKind::Literal(_)
+            | ExpressionKind::Item(_)
+            | ExpressionKind::Constructor { .. }
+            | ExpressionKind::Constant { .. }
+            | ExpressionKind::StdFunction(_)
+            | ExpressionKind::TraitFunction { .. }
+            | ExpressionKind::Local(_)
+            | ExpressionKind::Unary { .. }
+            | ExpressionKind::Cast(_)
+            | ExpressionKind::Coerce { .. }
+            | ExpressionKind::Binary { .. }
+            | ExpressionKind::Logical { .. }
+            | ExpressionKind::Let { .. }
+            | ExpressionKind::Call { .. }
+            | ExpressionKind::CallValue { .. }
+            | ExpressionKind::Closure { .. }
+            | ExpressionKind::Yield(_)
+            | ExpressionKind::Scope { .. }
+            | ExpressionKind::Temporary { .. }
+            | ExpressionKind::Try { .. }
+            | ExpressionKind::If { .. }
+            | ExpressionKind::Match { .. }
+            | ExpressionKind::For { .. }
+            | ExpressionKind::Loop { .. }
+            | ExpressionKind::Block(_)
+            | ExpressionKind::Assign { .. }
+            | ExpressionKind::AssignOp { .. }
+            | ExpressionKind::Return(_)
+            | ExpressionKind::Break { .. }
+            | ExpressionKind::Continue { .. }
+            | ExpressionKind::Tuple(_)
+            | ExpressionKind::Array(_)
+            | ExpressionKind::Repeat { .. }
+            | ExpressionKind::Adt { .. }
+            | ExpressionKind::StdAdt { .. }
+            | ExpressionKind::StdField { .. }
+            | ExpressionKind::Range { .. }
+            | ExpressionKind::FormatArguments { .. } => self.compile_expr(place),
+        }
+    }
+
+    pub(super) fn assignment_target(
+        &self,
+        target: &Expression,
+        span: SpanId,
+    ) -> Option<oxc_ast::ast::AssignmentTarget<'a>> {
+        match &target.kind {
+            ExpressionKind::Copy { operand: inner, .. } => self.assignment_target(inner, span),
+            ExpressionKind::Deref(inner)
+                if matches!(
+                    &inner.ty,
+                    Type::Reference { mutable: true, pointee }
+                        if self.reference_is_boxed(pointee)
+                ) =>
+            {
+                Some(
+                    self.js
+                        .target_member(self.compile_expr(inner), ReferenceField::Value.as_str()),
+                )
+            }
+            ExpressionKind::Deref(inner) => self.assignment_target(inner, span),
+            ExpressionKind::Local(local) => self
+                .local_name(*local)
+                .map(|name| self.js.target_ident(&name)),
+            ExpressionKind::TupleField { base, index } => Some(self.js.target_index(
+                self.compile_place(base),
+                self.js.number(index_number(*index)),
+            )),
+            ExpressionKind::Index {
+                base,
+                index,
+                proof: _,
+                mutable,
+            } => {
+                if let Some(proof) = mutable.as_deref()
+                    && matches!(
+                        proof.source,
+                        ProofSource::Local(_)
+                            | ProofSource::EnclosingBound { .. }
+                            | ProofSource::AssociatedTypeBound { .. }
+                    )
+                {
+                    let reference = self.mutable_index_reference(Some(proof), base, index, span);
+                    return Some(
+                        self.js
+                            .target_member(reference, ReferenceField::Value.as_str()),
+                    );
+                }
+                if matches!(
+                    base.ty.peel_references(),
+                    Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
+                ) {
+                    let reference = self.js.call(
+                        self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
+                        [self.compile_place(base), self.compile_expr(index)],
+                    );
+                    Some(
+                        self.js
+                            .target_member(reference, ReferenceField::Value.as_str()),
+                    )
+                } else {
+                    Some(
+                        self.js
+                            .target_index(self.compile_place(base), self.compile_expr(index)),
+                    )
+                }
+            }
+            ExpressionKind::Field {
+                base,
+                symbol,
+                variant,
+                field,
+            } => self
+                .naming
+                .fields
+                .get(&(*symbol, *variant, *field))
+                .map(|key| self.js.target_member(self.compile_place(base), key)),
+            ExpressionKind::StdField { base, field } => {
+                let field = match field {
+                    StdField::RangeStart => RangeField::Start,
+                    StdField::RangeEnd => RangeField::End,
+                };
+                Some(
+                    self.js
+                        .target_member(self.compile_place(base), field.as_str()),
+                )
+            }
+            ExpressionKind::Literal(_)
+            | ExpressionKind::Item(_)
+            | ExpressionKind::Constructor { .. }
+            | ExpressionKind::Constant { .. }
+            | ExpressionKind::StdFunction(_)
+            | ExpressionKind::TraitFunction { .. }
+            | ExpressionKind::Unary { .. }
+            | ExpressionKind::Cast(_)
+            | ExpressionKind::Coerce { .. }
+            | ExpressionKind::Binary { .. }
+            | ExpressionKind::Logical { .. }
+            | ExpressionKind::Let { .. }
+            | ExpressionKind::Call { .. }
+            | ExpressionKind::CallValue { .. }
+            | ExpressionKind::Closure { .. }
+            | ExpressionKind::Yield(_)
+            | ExpressionKind::Scope { .. }
+            | ExpressionKind::Temporary { .. }
+            | ExpressionKind::Try { .. }
+            | ExpressionKind::If { .. }
+            | ExpressionKind::Match { .. }
+            | ExpressionKind::For { .. }
+            | ExpressionKind::Loop { .. }
+            | ExpressionKind::Block(_)
+            | ExpressionKind::Assign { .. }
+            | ExpressionKind::AssignOp { .. }
+            | ExpressionKind::Return(_)
+            | ExpressionKind::Break { .. }
+            | ExpressionKind::Continue { .. }
+            | ExpressionKind::Borrow { .. }
+            | ExpressionKind::Tuple(_)
+            | ExpressionKind::Array(_)
+            | ExpressionKind::Repeat { .. }
+            | ExpressionKind::Adt { .. }
+            | ExpressionKind::StdAdt { .. }
+            | ExpressionKind::Range { .. }
+            | ExpressionKind::FormatArguments { .. } => {
+                self.error(span, "rydshift: assignment to this place is not generated");
+                None
+            }
+        }
+    }
+}
