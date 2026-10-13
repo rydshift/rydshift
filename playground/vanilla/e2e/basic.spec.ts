@@ -2,7 +2,7 @@
  * Playwright E2E tests for the Vanilla playground
  *
  * These tests verify that transpiled Rust code works correctly
- * when used in a browser environment with Bun.serve().
+ * when bundled for the browser and served by `index.ts`.
  */
 import { test, expect } from "@playwright/test";
 
@@ -664,46 +664,49 @@ test.describe("Boundary Conditions - Numbers", () => {
 		expect(result).toBe(479001600);
 	});
 
-	test("should handle factorial(13) - may exceed safe integer", async ({
-		page,
-	}) => {
+	test("should panic on factorial(13), which overflows u32", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
 		const result = await page.evaluate(() => {
 			const { factorial } = (window as any).__rydshiftTests;
-			const fact13 = factorial(13);
-			return {
-				value: fact13,
-				expected: 6227020800,
-				isSafe: Number.isSafeInteger(fact13),
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
 			};
+			return attempt(() => factorial(13));
 		});
 
-		// factorial(13) = 6227020800 which is still within safe integer range
-		expect(result.value).toBe(6227020800);
-		expect(result.isSafe).toBe(true);
+		// 13! = 6227020800 exceeds u32::MAX, and Rust panics on overflow in a checked build.
+		expect(result).toEqual({
+			name: "RustPanic",
+			message: "attempt to multiply with overflow",
+		});
 	});
 
-	test("should handle factorial(20) - tests larger values", async ({
-		page,
-	}) => {
+	test("should panic on factorial(20), far past u32", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
 		const result = await page.evaluate(() => {
 			const { factorial } = (window as any).__rydshiftTests;
-			const fact20 = factorial(20);
-			return {
-				value: fact20,
-				expected: 2432902008176640000,
-				isSafe: Number.isSafeInteger(fact20),
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
 			};
+			return attempt(() => factorial(20));
 		});
 
-		// factorial(20) = 2432902008176640000 - this exceeds safe integer!
-		// This test may reveal precision issues
-		expect(result.isSafe).toBe(false); // Expected to fail - precision lost
+		expect(result).toEqual({
+			name: "RustPanic",
+			message: "attempt to multiply with overflow",
+		});
 	});
 
 	test("should handle isEven with zero and negative numbers", async ({
@@ -730,153 +733,221 @@ test.describe("Boundary Conditions - Numbers", () => {
 		expect(result.negativeFifteenOdd).toBe(false);
 	});
 
-	test("should handle add near MAX_SAFE_INTEGER", async ({ page }) => {
+	test("should add up to i32::MAX and panic past it", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
 		const result = await page.evaluate(() => {
 			const { add } = (window as any).__rydshiftTests;
-			const maxSafe = Number.MAX_SAFE_INTEGER;
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
+			};
 			return {
-				nearMax: add(maxSafe - 10, 5),
-				atMax: add(maxSafe - 1, 1),
-				// This may show precision loss
-				overMax: add(maxSafe, 1),
-				overMaxIsSafe: Number.isSafeInteger(add(maxSafe, 1)),
+				atMax: attempt(() => add(2147483646, 1)),
+				overMax: attempt(() => add(2147483647, 1)),
+				underMin: attempt(() => add(-2147483648, -1)),
+				// A JavaScript number that no i32 holds is rejected before any arithmetic.
+				notAnI32: attempt(() => add(Number.MAX_SAFE_INTEGER - 10, 5)),
 			};
 		});
 
-		expect(result.nearMax).toBe(Number.MAX_SAFE_INTEGER - 5);
-		expect(result.atMax).toBe(Number.MAX_SAFE_INTEGER);
-		// overflow - precision loss expected
-		expect(result.overMaxIsSafe).toBe(false);
+		expect(result.atMax).toEqual({ value: 2147483647 });
+		expect(result.overMax).toEqual({
+			name: "RustPanic",
+			message: "attempt to add with overflow",
+		});
+		expect(result.underMin).toEqual({
+			name: "RustPanic",
+			message: "attempt to add with overflow",
+		});
+		expect(result.notAnI32).toEqual({
+			name: "TypeError",
+			message: "expected a value of type i32, found 9007199254740981",
+		});
 	});
 });
 
 test.describe("Type Coercion & NaN Tests", () => {
-	test("should handle NaN in add function", async ({ page }) => {
+	test("should reject NaN, which is not an i32", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
 		const result = await page.evaluate(() => {
 			const { add } = (window as any).__rydshiftTests;
-			const nanResult = add(NaN, 5);
-			const nanBoth = add(NaN, NaN);
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
+			};
 			return {
-				nanPlusFive: Number.isNaN(nanResult),
-				nanPlusNan: Number.isNaN(nanBoth),
+				first: attempt(() => add(NaN, 5)),
+				second: attempt(() => add(5, NaN)),
 			};
 		});
 
-		expect(result.nanPlusFive).toBe(true);
-		expect(result.nanPlusNan).toBe(true);
+		const rejected = {
+			name: "TypeError",
+			message: "expected a value of type i32, found NaN",
+		};
+		expect(result.first).toEqual(rejected);
+		expect(result.second).toEqual(rejected);
 	});
 
-	test("should handle Infinity in multiply", async ({ page }) => {
+	test("should reject Infinity, which is not an i32", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
 		const result = await page.evaluate(() => {
 			const { multiply } = (window as any).__rydshiftTests;
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
+			};
 			return {
-				infTimesTwo: multiply(Infinity, 2),
-				infTimesZero: multiply(Infinity, 0), // NaN
-				infTimesNegative: multiply(Infinity, -1),
+				positive: attempt(() => multiply(Infinity, 2)),
+				negative: attempt(() => multiply(2, -Infinity)),
 			};
 		});
 
-		expect(result.infTimesTwo).toBe(Infinity);
-		expect(Number.isNaN(result.infTimesZero)).toBe(true);
-		expect(result.infTimesNegative).toBe(-Infinity);
+		expect(result.positive).toEqual({
+			name: "TypeError",
+			message: "expected a value of type i32, found Infinity",
+		});
+		expect(result.negative).toEqual({
+			name: "TypeError",
+			message: "expected a value of type i32, found -Infinity",
+		});
 	});
 
-	test("should handle decimal inputs via direct API", async ({ page }) => {
+	test("should reject fractions, which are not i32s", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
 		const result = await page.evaluate(() => {
 			const { add, multiply } = (window as any).__rydshiftTests;
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
+			};
 			return {
-				addDecimals: add(3.7, 2.3),
-				multiplyDecimals: multiply(2.5, 4),
+				// 3.7 + 2.3 is 6 in JavaScript; neither operand is an i32.
+				add: attempt(() => add(3.7, 2.3)),
+				multiply: attempt(() => multiply(2.5, 4)),
 			};
 		});
 
-		// JS will preserve decimals since these are just numbers
-		expect(result.addDecimals).toBe(6);
-		expect(result.multiplyDecimals).toBe(10);
+		expect(result.add).toEqual({
+			name: "TypeError",
+			message: "expected a value of type i32, found 3.7",
+		});
+		expect(result.multiply).toEqual({
+			name: "TypeError",
+			message: "expected a value of type i32, found 2.5",
+		});
 	});
 
-	test("should handle UI with empty input fields (NaN from parseInt)", async ({
+	test("should leave the result alone when the inputs are empty", async ({
 		page,
 	}) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(`${error.name}: ${error.message}`));
 		await page.goto("/");
 
-		// Clear the input fields and try to add
+		// parseInt("") is NaN, which the generated function rejects.
 		await page.fill("#num-a", "");
 		await page.fill("#num-b", "");
 		await page.click("#calc-add");
 
-		const result = await page.locator("#math-result").textContent();
-		// parseInt("") returns NaN, so result should be NaN
-		expect(result).toContain("NaN");
+		await expect(page.locator("#math-result")).toHaveText("Result: -");
+		expect(errors).toEqual(["TypeError: expected a value of type i32, found NaN"]);
 	});
 
-	test("should handle direct API with non-numeric coercion", async ({ page }) => {
+	test("should reject values of other JavaScript types", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
-		// Test what happens when you pass strings to math functions
-		// This reveals JS type coercion behavior - potential bugs!
+		// Rust checks argument types at compile time. A JavaScript caller is checked on entry.
 		const result = await page.evaluate(() => {
-			const { add, multiply } = (window as any).__rydshiftTests;
+			const { add, multiply, greet } = (window as any).__rydshiftTests;
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
+			};
 			return {
-				// JS + operator: "abc" + 5 = "abc5" (string concatenation!)
-				stringAdd: add("abc" as any, 5),
-				// JS * operator: "xyz" * 2 = NaN (coerces to number first)
-				stringMultiply: multiply("xyz" as any, 2),
-				// Empty string + 5 = "5" (string!)
-				emptyString: add("" as any, 5),
-				// Object + 5 = "[object Object]5" (string!)
-				objectAdd: add({} as any, 5),
-				// null + 5 = 5 (null becomes 0)
-				nullAdd: add(null as any, 5),
-				// undefined + 5 = NaN
-				undefinedAdd: add(undefined as any, 5),
+				string: attempt(() => add("abc" as any, 5)),
+				numericString: attempt(() => multiply("3" as any, 2)),
+				emptyString: attempt(() => add("" as any, 5)),
+				object: attempt(() => add({} as any, 5)),
+				null: attempt(() => add(null as any, 5)),
+				undefined: attempt(() => add(undefined as any, 5)),
+				numberAsString: attempt(() => greet(7 as any)),
 			};
 		});
 
-		// BUG DETECTION: add() does string concatenation when given strings
-		// This is probably NOT the intended Rust behavior!
-		expect(result.stringAdd).toBe("abc5"); // String concat, not math!
-		expect(Number.isNaN(result.stringMultiply)).toBe(true); // NaN from coercion
-		expect(result.emptyString).toBe("5"); // String!
-		expect(result.objectAdd).toBe("[object Object]5"); // String concat!
-		expect(result.nullAdd).toBe(5); // null becomes 0
-		expect(Number.isNaN(result.undefinedAdd)).toBe(true); // undefined is NaN
+		const found = (value: string, type = "i32") => ({
+			name: "TypeError",
+			message: `expected a value of type ${type}, found ${value}`,
+		});
+		expect(result.string).toEqual(found('"abc"'));
+		expect(result.numericString).toEqual(found('"3"'));
+		expect(result.emptyString).toEqual(found('""'));
+		expect(result.object).toEqual(found("[object Object]"));
+		expect(result.null).toEqual(found("null"));
+		expect(result.undefined).toEqual(found("undefined"));
+		expect(result.numberAsString).toEqual(found("7", "str"));
 	});
 
-	test("should handle very large numbers in counter", async ({ page }) => {
+	test("should count up to i32::MAX and panic past it", async ({ page }) => {
 		await page.goto("/");
 		await page.waitForLoadState("networkidle");
 
 		const result = await page.evaluate(() => {
 			const { Counter } = (window as any).__rydshiftTests;
-			const counter = Counter.withValue(Number.MAX_SAFE_INTEGER - 1);
+			const attempt = (run: () => unknown) => {
+				try {
+					return { value: run() };
+				} catch (error) {
+					return { name: (error as Error).name, message: (error as Error).message };
+				}
+			};
+			const counter = Counter.withValue(2147483646);
 			Counter.increment(counter);
 			const atMax = Counter.get(counter);
-			Counter.increment(counter);
-			const overMax = Counter.get(counter);
+			const pastMax = attempt(() => Counter.increment(counter));
 			return {
 				atMax,
-				overMax,
-				atMaxIsSafe: Number.isSafeInteger(atMax),
-				overMaxIsSafe: Number.isSafeInteger(overMax),
+				pastMax,
+				// The failed increment left the counter as it was.
+				afterPanic: Counter.get(counter),
+				notAnI32: attempt(() => Counter.withValue(Number.MAX_SAFE_INTEGER - 1)),
 			};
 		});
 
-		expect(result.atMaxIsSafe).toBe(true);
-		expect(result.overMaxIsSafe).toBe(false);
+		expect(result.atMax).toBe(2147483647);
+		expect(result.pastMax).toEqual({
+			name: "RustPanic",
+			message: "attempt to add with overflow",
+		});
+		expect(result.afterPanic).toBe(2147483647);
+		expect(result.notAnI32).toEqual({
+			name: "TypeError",
+			message: "expected a value of type i32, found 9007199254740990",
+		});
 	});
 });
 

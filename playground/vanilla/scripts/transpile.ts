@@ -1,53 +1,48 @@
 #!/usr/bin/env -S deno run -A
 /**
- * Pre-test transpilation script for Vanilla playground
+ * Pre-test translation for the vanilla playground.
  *
- * Runs the rydshift transpiler to generate fresh TypeScript
- * from Rust source code before running tests.
+ * Compiles the playground's Rust crate with rydshift, then bundles the generated TypeScript
+ * and the runtime it imports into the one JavaScript module the page loads.
  */
-import * as path from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-// Replaces bun's `$` shell. Throws on non-zero exit, like `$` does by default.
-async function run(cmd: string, args: string[], cwd?: string): Promise<void> {
-	const { code } = await new Deno.Command(cmd, { args, cwd }).spawn().status;
+const PLAYGROUND_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT_DIR = resolve(PLAYGROUND_DIR, "..", "..");
+const MANIFEST = join(PLAYGROUND_DIR, "rust/Cargo.toml");
+const GENERATED_DIR = join(PLAYGROUND_DIR, "generated");
+const ENTRY = join(GENERATED_DIR, "index.ts");
+const BUNDLE = join(GENERATED_DIR, "lib.js");
+
+async function run(command: string, args: string[], cwd: string): Promise<void> {
+	const { code } = await new Deno.Command(command, { args, cwd }).spawn().status;
 	if (code !== 0) {
-		throw new Error(`${cmd} ${args.join(" ")} exited with ${code}`);
+		throw new Error(`${command} ${args.join(" ")} exited with ${code}`);
 	}
 }
 
-const PLAYGROUND_DIR = path.resolve(import.meta.dirname!, "..");
-const ROOT_DIR = path.resolve(PLAYGROUND_DIR, "..", "..");
-const RUST_INPUT = path.join(PLAYGROUND_DIR, "rust/src/lib.rs");
-const JS_OUTPUT = path.join(PLAYGROUND_DIR, "generated/lib.js");
+async function main(): Promise<void> {
+	console.log(`Manifest: ${MANIFEST}`);
+	console.log(`Output:   ${BUNDLE}`);
 
-async function main() {
-	console.log("=".repeat(60));
-	console.log("  Transpiling Rust to JavaScript (Vanilla Playground)");
-	console.log("=".repeat(60));
-	console.log();
+	console.log("[1/3] Building the runtime...");
+	await run("pixi", ["run", "build:mirror"], ROOT_DIR);
 
-	console.log(`Input:    ${RUST_INPUT}`);
-	console.log(`Output:   ${JS_OUTPUT}`);
-	console.log();
-
-	// Ensure output directory exists
-	await Deno.mkdir(path.dirname(JS_OUTPUT), { recursive: true });
-
-	// Run transpiler (--no-expand since this is a standalone crate without macros)
-	// Note: We skip cargo check because rydshift supports extern "JavaScript" blocks
-	// which rustc doesn't recognize. rydshift only needs to parse the Rust source.
-	console.log("[1/1] Running transpiler...");
+	console.log("[2/3] Compiling Rust to TypeScript...");
 	await run(
 		"cargo",
-		["run", "--release", "--bin", "rydshift", "--", "--no-expand", RUST_INPUT, JS_OUTPUT],
+		["run", "--quiet", "--bin", "rydshift", "--", "build", "--manifest-path", MANIFEST, "--out", GENERATED_DIR],
 		ROOT_DIR,
 	);
 
-	console.log();
-	console.log("Transpilation complete!");
+	console.log("[3/3] Bundling for the browser...");
+	await run("deno", ["bundle", "--platform", "browser", "--output", BUNDLE, ENTRY], ROOT_DIR);
+
+	console.log("Translation complete.");
 }
 
 main().catch((error) => {
-	console.error("Transpilation failed:", error);
+	console.error("Translation failed:", error);
 	Deno.exit(1);
 });
