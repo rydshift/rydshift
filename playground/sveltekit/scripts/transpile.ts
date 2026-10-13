@@ -1,51 +1,37 @@
 #!/usr/bin/env -S deno run -A
 /**
- * Pre-test transpilation script
+ * Pre-test translation for the SvelteKit playground.
  *
- * Runs the rydshift transpiler to generate fresh TypeScript bindings
- * from Rust source code before running tests.
+ * Compiles the `mirror` Rust crate with rydshift into `src/ts-bindings`, the TypeScript the
+ * playground's components import.
  */
-import * as path from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-// Replaces bun's `$` shell. Throws on non-zero exit, like `$` does by default.
-async function run(cmd: string, args: string[], cwd?: string): Promise<void> {
-	const { code } = await new Deno.Command(cmd, { args, cwd }).spawn().status;
+const PLAYGROUND_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT_DIR = resolve(PLAYGROUND_DIR, "..", "..");
+const MANIFEST = join(ROOT_DIR, "mirror/rust/Cargo.toml");
+const OUT_DIR = join(PLAYGROUND_DIR, "src/ts-bindings");
+
+async function run(command: string, args: string[], cwd: string): Promise<void> {
+	const { code } = await new Deno.Command(command, { args, cwd }).spawn().status;
 	if (code !== 0) {
-		throw new Error(`${cmd} ${args.join(" ")} exited with ${code}`);
+		throw new Error(`${command} ${args.join(" ")} exited with ${code}`);
 	}
 }
 
-const PLAYGROUND_DIR = path.resolve(import.meta.dirname!, "..");
-const ROOT_DIR = path.resolve(PLAYGROUND_DIR, "..", "..");
-const RUST_APP_CRATE = "mirror";
-const OUT_DIR = path.join(PLAYGROUND_DIR, "src/ts-bindings");
-
-async function main() {
-	console.log("=".repeat(60));
-	console.log("  Transpiling Rust to TypeScript");
-	console.log("=".repeat(60));
-	console.log();
-
-	console.log(`Crate:    ${RUST_APP_CRATE}`);
+async function main(): Promise<void> {
+	console.log(`Manifest: ${MANIFEST}`);
 	console.log(`Output:   ${OUT_DIR}`);
-	console.log();
-
-	// Ensure output directory exists
-	await Deno.mkdir(OUT_DIR, { recursive: true });
-
-	// Check Rust code compiles
-	console.log("[1/2] Checking Rust code...");
-	await run("cargo", ["check", "-p", RUST_APP_CRATE], ROOT_DIR);
-
-	// Run transpiler
-	console.log("[2/2] Running transpiler...");
-	await run("cargo", ["rust2ts", "--crate", RUST_APP_CRATE, "-o", OUT_DIR], ROOT_DIR);
-
-	console.log();
-	console.log("Transpilation complete!");
+	await run(
+		"cargo",
+		["run", "--quiet", "--bin", "rydshift", "--", "build", "--manifest-path", MANIFEST, "--out", OUT_DIR],
+		ROOT_DIR,
+	);
+	console.log("Translation complete.");
 }
 
 main().catch((error) => {
-	console.error("Transpilation failed:", error);
+	console.error("Translation failed:", error);
 	Deno.exit(1);
 });
