@@ -1,0 +1,98 @@
+//! The proofs a call carries: one for each bound its callee declares.
+
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef};
+
+use crate::ir::call::{Call, CallItem, MethodArguments, Proof, TraitId};
+use crate::ir::std_item::StdTrait;
+use crate::ir::symbol::SymbolId;
+use crate::resolve::body::BodyResolver;
+use crate::resolve::paths::std_path;
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// A function of the crate at `generic_args`, with the proof of each of its bounds.
+    pub(in crate::resolve) fn function_call(
+        &self,
+        symbol: SymbolId,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Call {
+        Call {
+            item: CallItem::Function(symbol),
+            type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+            const_arguments: self.resolver.const_arguments(def_id, generic_args, span),
+            proofs: self.call_proofs(def_id, generic_args, span),
+        }
+    }
+
+    /// What a trait method is handed for the generics it declares itself.
+    pub(in crate::resolve) fn method_arguments(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> MethodArguments {
+        MethodArguments {
+            type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+            const_arguments: self.resolver.const_arguments(def_id, generic_args, span),
+            proofs: self.own_proofs(def_id, generic_args, span),
+        }
+    }
+
+    /// The proof of each bound that `def_id` declares itself.
+    pub(super) fn own_proofs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Vec<Proof> {
+        self.proofs_of(
+            self.resolver
+                .own_elaborated_trait_refs(def_id, generic_args, span),
+            span,
+        )
+    }
+
+    pub(super) fn call_proofs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Vec<Proof> {
+        self.proofs_of(
+            self.resolver
+                .elaborated_trait_refs(def_id, generic_args, span),
+            span,
+        )
+    }
+
+    /// The proof of each of `trait_refs` that an item is handed a record or a marker for.
+    fn proofs_of(&self, trait_refs: Vec<RustTraitRef<'tcx>>, span: rustc_span::Span) -> Vec<Proof> {
+        let tcx = self.resolver.tcx;
+        trait_refs
+            .into_iter()
+            .filter(|trait_ref| {
+                trait_ref.def_id.is_local()
+                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
+            })
+            .filter(|trait_ref| {
+                let Some(trait_ref) = self.resolver.resolve_trait_ref(*trait_ref, span) else {
+                    return false;
+                };
+                !matches!(
+                    trait_ref.trait_id,
+                    TraitId::Std(
+                        StdTrait::Sized
+                            | StdTrait::MetaSized
+                            | StdTrait::Eq
+                            | StdTrait::StructuralPartialEq
+                            | StdTrait::TrivialClone
+                            | StdTrait::Destruct
+                    )
+                )
+            })
+            .map(|trait_ref| self.selected_proof(trait_ref, span))
+            .collect()
+    }
+}
