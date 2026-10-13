@@ -1,0 +1,142 @@
+import type { Option as OptionType } from "../option/index.ts";
+import { some, unwrapSome } from "../option/option.ts";
+import { ref, type Ref } from "../lang/ref.ts";
+import { Hasher, writeU8 as writeU8Hasher } from "../hash/hash.ts";
+import { panic } from "../lang/panic.ts";
+import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
+import { Iter } from "../iter/iter.ts";
+
+export type OkPayload<R> = R extends { readonly ok: true; readonly value: infer T } ? T : never;
+export type ErrPayload<R> = R extends { readonly ok: false; readonly error: infer E } ? E : never;
+export function ok<T>(value: T): Result<T, never> { return { ok: true, value }; }
+export function err<E>(error: E): Result<never, E> { return { ok: false, error }; }
+
+import {
+	Formatter,
+	debugTuple as debugTupleFormatter,
+	fieldDebugTuple,
+	finishDebugTuple,
+	toString as toStringFormatter,
+} from "../fmt/fmt.ts";
+import type { Result } from "./index.ts";
+import { empty, once } from "../iter/sources.ts";
+
+function rendered<T>(value: T, record: Debug<T>): string { const formatter = new Formatter(); record.fmt(value, formatter); return toStringFormatter(formatter); }
+
+export function resultAsMut<T, E>(place: Ref<Result<T, E>>, okBoxed: true, errBoxed: true): Result<Ref<T>, Ref<E>>;
+export function resultAsMut<T, E>(place: Ref<Result<T, E>>, okBoxed: true, errBoxed: false): Result<Ref<T>, E>;
+export function resultAsMut<T, E>(place: Ref<Result<T, E>>, okBoxed: false, errBoxed: true): Result<T, Ref<E>>;
+export function resultAsMut<T, E>(place: Ref<Result<T, E>>, okBoxed: false, errBoxed: false): Result<T, E>;
+export function resultAsMut<T, E>(place: Ref<Result<T, E>>, okBoxed: boolean, errBoxed: boolean): Result<T | Ref<T>, E | Ref<E>> {
+	const value = place.v;
+	if (value.ok) {
+		if (!okBoxed) return value;
+		return { ok: true, value: ref(() => {
+			const current = place.v;
+			return current.ok ? current.value : panic("rydshift: invalidated Result::as_mut reference");
+		}, (replacement) => { place.v = { ok: true, value: replacement }; }) };
+	}
+	if (!errBoxed) return value;
+	return { ok: false, error: ref(() => {
+		const current = place.v;
+		return current.ok ? panic("rydshift: invalidated Result::as_mut reference") : current.error;
+	}, (replacement) => { place.v = { ok: false, error: replacement }; }) };
+}
+
+export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: true): Iter<Ref<T>>;
+export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: false): Iter<T>;
+export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: boolean): Iter<T | Ref<T>> {
+	if (!place.v.ok) return empty();
+	if (!boxed) {
+		const current = place.v;
+		return current.ok ? once(current.value) : empty();
+	}
+	return once(ref(() => {
+		const current = place.v;
+		return current.ok ? current.value : panic("rydshift: invalidated Result::iter_mut reference");
+	}, (replacement) => { place.v = { ok: true, value: replacement }; }));
+}
+
+function resultOk<R extends Result<unknown, unknown>>(value: R): OptionType<OkPayload<R>>;
+function resultOk(value: Result<unknown, unknown>): OptionType<unknown> {
+	return value.ok ? some(value.value) : null;
+}
+
+function resultErr<R extends Result<unknown, unknown>>(value: R): OptionType<ErrPayload<R>>;
+function resultErr(value: Result<unknown, unknown>): OptionType<unknown> {
+	return value.ok ? null : some(value.error);
+}
+
+export function isOk<T, E>(value: Result<T, E>): boolean { return value.ok; }
+
+export function isErr<T, E>(value: Result<T, E>): boolean { return !value.ok; }
+
+export function isOkAnd<T, E>(value: Result<T, E>, predicate: (inner: T) => boolean): boolean { return value.ok && predicate(value.value); }
+
+export function isErrAnd<T, E>(value: Result<T, E>, predicate: (errorValue: E) => boolean): boolean { return !value.ok && predicate(value.error); }
+
+export function asRef<T, E>(value: Result<T, E>): Result<T, E> { return value; }
+
+export function map<T, E, U>(value: Result<T, E>, operation: (inner: T) => U): Result<U, E> { return value.ok ? { ok: true, value: operation(value.value) } : value; }
+
+export function mapErr<T, E, F>(value: Result<T, E>, operation: (errorValue: E) => F): Result<T, F> { return value.ok ? value : { ok: false, error: operation(value.error) }; }
+
+export function mapOr<T, E, U>(value: Result<T, E>, fallback: U, operation: (inner: T) => U): U { return value.ok ? operation(value.value) : fallback; }
+
+export function mapOrElse<T, E, U>(value: Result<T, E>, fallback: (errorValue: E) => U, operation: (inner: T) => U): U { return value.ok ? operation(value.value) : fallback(value.error); }
+
+export function inspect<T, E>(value: Result<T, E>, operation: (inner: T) => void): Result<T, E> { if (value.ok) operation(value.value); return value; }
+
+export function inspectErr<T, E>(value: Result<T, E>, operation: (errorValue: E) => void): Result<T, E> { if (!value.ok) operation(value.error); return value; }
+
+export function andThen<T, E, U>(value: Result<T, E>, operation: (inner: T) => Result<U, E>): Result<U, E> { return value.ok ? operation(value.value) : value; }
+
+export function orElse<T, E, F>(value: Result<T, E>, operation: (errorValue: E) => Result<T, F>): Result<T, F> { return value.ok ? value : operation(value.error); }
+
+export function and<T, E, U>(value: Result<T, E>, other: Result<U, E>): Result<U, E> { return value.ok ? other : value; }
+
+export function or<T, E, F>(value: Result<T, E>, other: Result<T, F>): Result<T, F> { return value.ok ? value : other; }
+
+export function unwrap<T, E>(value: Result<T, E>, errorDebug: Debug<E>): T { return value.ok ? value.value : panic(`called \`Result::unwrap()\` on an \`Err\` value: ${rendered(value.error, errorDebug)}`); }
+
+export function expect<T, E>(value: Result<T, E>, message: string, errorDebug: Debug<E>): T { return value.ok ? value.value : panic(`${message}: ${rendered(value.error, errorDebug)}`); }
+
+export function unwrapErr<T, E>(value: Result<T, E>, okDebug: Debug<T>): E { return value.ok ? panic(`called \`Result::unwrap_err()\` on an \`Ok\` value: ${rendered(value.value, okDebug)}`) : value.error; }
+
+export function expectErr<T, E>(value: Result<T, E>, message: string, okDebug: Debug<T>): E { return value.ok ? panic(`${message}: ${rendered(value.value, okDebug)}`) : value.error; }
+
+export function unwrapUnchecked<T, E>(value: Result<T, E>): T { return value.ok ? value.value : panic("called `Result::unwrap_unchecked()` on an `Err` value"); }
+
+export function unwrapErrUnchecked<T, E>(value: Result<T, E>): E { return value.ok ? panic("called `Result::unwrap_err_unchecked()` on an `Ok` value") : value.error; }
+
+export function unwrapOr<T, E>(value: Result<T, E>, fallback: T): T { return value.ok ? value.value : fallback; }
+
+export function unwrapOrElse<T, E>(value: Result<T, E>, operation: (errorValue: E) => T): T { return value.ok ? value.value : operation(value.error); }
+
+export function unwrapOrDefault<T, E>(value: Result<T, E>, defaultRecord: Default<T>): T { return value.ok ? value.value : defaultRecord.default(); }
+
+export function okResult<T, E>(value: Result<T, E>): OptionType<T> { return value.ok ? some(value.value) : null; }
+
+export function errResult<T, E>(value: Result<T, E>): OptionType<E> { return value.ok ? null : some(value.error); }
+
+export function iter<T, E>(value: Result<T, E>): Iter<T> { return value.ok ? once(value.value) : empty(); }
+
+export function copied<T, E>(value: Result<T, E>): Result<T, E> { return value; }
+
+export function cloned<T, E>(value: Result<T, E>, record: Clone<T>): Result<T, E> { return value.ok ? { ok: true, value: record.clone(value.value) } : value; }
+
+export function transpose<T, E>(value: Result<OptionType<T>, E>): OptionType<Result<T, E>> { return value.ok ? (value.value === null ? null : some({ ok: true, value: unwrapSome<T>(value.value) })) : some(value); }
+
+export function flatten<T, E>(value: Result<Result<T, E>, E>): Result<T, E> { return value.ok ? value.value : value; }
+
+export function PartialEq<T, E>(okRecord: PartialEq<T>, errorRecord: PartialEq<E>): PartialEq<Result<T, E>> { return { eq: (left, right) => left.ok ? right.ok && okRecord.eq(left.value, right.value) : !right.ok && errorRecord.eq(left.error, right.error) }; }
+
+export function Ord<T, E>(okRecord: Ord<T>, errorRecord: Ord<E>): Ord<Result<T, E>> { return { cmp: (left, right) => left.ok ? (right.ok ? okRecord.cmp(left.value, right.value) : "Less") : right.ok ? "Greater" : errorRecord.cmp(left.error, right.error) }; }
+
+export function PartialOrd<T, E>(okRecord: PartialOrd<T>, errorRecord: PartialOrd<E>): PartialOrd<Result<T, E>> { return { partialCmp: (left, right) => left.ok ? (right.ok ? okRecord.partialCmp(left.value, right.value) : "Less") : right.ok ? "Greater" : errorRecord.partialCmp(left.error, right.error) }; }
+
+export function Debug<T, E>(okRecord: Debug<T>, errorRecord: Debug<E>): Debug<Result<T, E>> { return { fmt: (value, formatter) => { if (value.ok) finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Ok"), value.value, okRecord)); else finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Err"), value.error, errorRecord)); } }; }
+
+export function Clone<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> { return { clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value) } : { ok: false, error: errorRecord.clone(value.error) } }; }
+
+export function Hash<T, E>(okRecord: Hash<T>, errorRecord: Hash<E>): Hash<Result<T, E>> { return { hash: (value, state: Hasher) => { writeU8Hasher(state, value.ok ? 0 : 1); if (value.ok) okRecord.hash(value.value, state); else errorRecord.hash(value.error, state); return undefined; } }; }
