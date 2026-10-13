@@ -1,0 +1,167 @@
+import { describe, expect, it } from "vitest";
+import type { Clone, Ord, PartialEq } from "../src/lang/traits.ts";
+import { unwrapSome } from "../src/option/option.ts";
+import { Vec } from "../src/index.ts";
+import { collectVec } from "../src/iter/collect.ts";
+
+const NumberEq: PartialEq<number> = {
+  eq: (left, right) => left === right,
+};
+const NumberOrd: Ord<number> = {
+  cmp: (left, right) =>
+    left < right ? "Less" : left > right ? "Greater" : "Equal",
+};
+
+describe("Vec mutations", () => {
+  it("drops removed values in Rust order", () => {
+    const dropped: string[] = [];
+    const dropValue = (value: string) => dropped.push(value);
+    const values = ["keep", "truncate-a", "truncate-b"];
+    Vec.truncate(values, 1, dropValue);
+    Vec.retain(values, () => false, dropValue);
+    expect(dropped).toEqual(["truncate-a", "truncate-b", "keep"]);
+
+    const drained = Vec.drain(["a", "b", "c"], {}, dropValue);
+    expect(drained.next()).toBe("a");
+    drained.drop();
+    expect(dropped).toEqual(["truncate-a", "truncate-b", "keep", "b", "c"]);
+  });
+  it("uses Rust's bounds messages", () => {
+    const values = [1, 2, 3];
+    expect(() => Vec.checkIndex(values, 5)).toThrow(
+      "index out of bounds: the len is 3 but the index is 5",
+    );
+    expect(() => Vec.remove(values, 5)).toThrow(
+      "removal index (is 5) should be < len (is 3)",
+    );
+    expect(() => Vec.insert(values, 5, 0)).toThrow(
+      "insertion index (is 5) should be <= len (is 3)",
+    );
+    expect(() => Vec.swapRemove(values, 5)).toThrow(
+      "swap_remove index (is 5) should be < len (is 3)",
+    );
+    expect(() => Vec.splitOff(values, 5)).toThrow(
+      "`at` split index (is 5) should be <= len (is 3)",
+    );
+    const invalidValues = [10, 20, 30];
+    const slice = Vec.sliceMut(invalidValues, 1, 3);
+    for (const entry of [
+      { subject: invalidValues, length: 3 },
+      { subject: slice, length: 2 },
+    ]) {
+      for (const invalid of [-1, entry.length, 0.5, NaN]) {
+        const message =
+          `index out of bounds: the len is ${entry.length} but the index is ${invalid}`;
+        expect(() => Vec.index(entry.subject, invalid)).toThrow(message);
+        expect(() => Vec.setIndex(entry.subject, invalid, 0)).toThrow(message);
+      }
+    }
+  });
+
+  it("keeps mutable subslices attached to their backing array", () => {
+    const values = [1, 2, 3, 4];
+    const outer = Vec.sliceMut(values, 1, 4);
+    const inner = Vec.sliceMut(outer, 1, 3);
+    Vec.setIndex(inner, 0, 9);
+    expect(values).toEqual([1, 2, 9, 4]);
+    Vec.reverse(outer);
+    expect(values).toEqual([1, 4, 9, 2]);
+  });
+
+  it("returns mutable places for value-like elements", () => {
+    const values = [2, 4];
+    unwrapSome(Vec.getMut(values, 1)).v = 7;
+    for (const place of Vec.iterMut(values)) place.v *= 2;
+    expect(values).toEqual([4, 14]);
+  });
+
+  it("passes object elements directly to mutable callbacks", () => {
+    const values = [{ value: 1 }, { value: 1 }, { value: 2 }];
+    Vec.retainMutObjects(values, (value) => {
+      value.value += 1;
+      return value.value !== 2;
+    });
+    expect(values).toEqual([{ value: 3 }]);
+  });
+});
+
+describe("Vec cloning operations", () => {
+  it("clones every repeated element except the moved final value", () => {
+    let clones = 0;
+    const record: Clone<{ value: number }> = {
+      clone: (value) => {
+        clones += 1;
+        return { value: value.value };
+      },
+    };
+    const original = { value: 3 };
+    const values = Vec.fromElem(original, 4, record);
+    expect(clones).toBe(3);
+    expect(values).toEqual([
+      { value: 3 },
+      { value: 3 },
+      { value: 3 },
+      original,
+    ]);
+
+    clones = 0;
+    const resized: { value: number }[] = [];
+    Vec.resize(resized, 3, original, record);
+    expect(clones).toBe(2);
+    expect(resized.at(-1)).toBe(original);
+  });
+
+  it("checks copy and clone source lengths", () => {
+    expect(() => Vec.copyFromSlice([0], [1, 2])).toThrow(
+      "copy_from_slice: source slice length (2) does not match destination slice length (1)",
+    );
+  });
+});
+
+describe("slice algorithms", () => {
+  it("sorts stably and searches by value and key", () => {
+    const values = [{ key: 1, tag: "a" }, { key: 0, tag: "b" }, {
+      key: 1,
+      tag: "c",
+    }];
+    Vec.sortBy(values, (left, right) => NumberOrd.cmp(left.key, right.key));
+    expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
+    expect(Vec.binarySearch([1, 3, 5], 3, NumberOrd)).toEqual({
+      ok: true,
+      value: 1,
+    });
+    expect(Vec.binarySearchByKey(values, 1, (value) => value.key, NumberOrd))
+      .toEqual({ ok: true, value: 2 });
+  });
+
+  it("supports ranges, windows, chunks, and adjacent comparisons", () => {
+    const values = [1, 2, 3, 4];
+    expect(Vec.indexRange(values, { start: 1, end: 3 })).toEqual([2, 3]);
+    expect(Vec.indexRangeInclusive(values, { start: 1, end: 2 })).toEqual([
+      2,
+      3,
+    ]);
+    expect(unwrapSome(Vec.getRange(values, { start: 1, end: 3 }))).toEqual([
+      2,
+      3,
+    ]);
+    expect(Vec.getRange(values, { start: 2, end: 8 })).toBeNull();
+    expect(collectVec(Vec.windows(values, 2))).toEqual([
+      [1, 2],
+      [2, 3],
+      [3, 4],
+    ]);
+    expect(collectVec(Vec.chunks(values, 3))).toEqual([[1, 2, 3], [4]]);
+    expect(Vec.startsWith(values, [1, 2], NumberEq)).toBe(true);
+    expect(Vec.endsWith(values, [3, 4], NumberEq)).toBe(true);
+  });
+
+  it("drains a range and preserves the remainder", () => {
+    const values = [1, 2, 3, 4];
+    expect(collectVec(Vec.drain(values, { start: 1, end: 3 }))).toEqual([
+      2,
+      3,
+    ]);
+    expect(values).toEqual([1, 4]);
+  });
+});

@@ -1,0 +1,350 @@
+import type { Clone, PartialEq } from "../lang/traits.ts";
+import type { Option } from "../option/index.ts";
+import { some } from "../option/option.ts";
+import type { Ref } from "../lang/ref.ts";
+import { indexRef } from "../lang/ref.ts";
+import { hasElement } from "./element.ts";
+import { panic } from "../lang/panic.ts";
+import { Iter } from "../iter/iter.ts";
+import { SliceMut } from "./slice-mut.ts";
+import { of } from "../iter/sources.ts";
+
+/** `&mut [T]`: a whole array, or a view of part of one. */
+export type MutSlice<T> = T[] | SliceMut<T>;
+export type Slice<T> = MutSlice<T>;
+export type SliceRange = {
+  readonly start?: number | null;
+  readonly end?: number | null;
+  readonly inclusive?: boolean;
+  readonly done?: boolean;
+};
+
+export function length<T>(slice: Slice<T>): number {
+  return slice.length;
+}
+export function set<T>(slice: Slice<T>, index: number, value: T): undefined {
+  if (slice instanceof SliceMut) slice.array[slice.start + index] = value;
+  else slice[index] = value;
+}
+export function arrayOf<T>(slice: Slice<T>): T[] {
+  return slice instanceof SliceMut
+    ? slice.array.slice(slice.start, slice.end)
+    : slice;
+}
+function isElement<T>(
+  element: T | undefined,
+  index: number,
+  length: number,
+): element is T {
+  return Number.isInteger(index) && index >= 0 && index < length;
+}
+export function checked<T>(slice: Slice<T>, index: number): T {
+  if (slice instanceof SliceMut) {
+    if (index >= 0 && index < slice.length) {
+      const position = slice.start + index;
+      const value = slice.array[position];
+      if (hasElement(slice.array, position, value)) return value;
+    }
+  } else {
+    const value = slice[index];
+    if (isElement(value, index, slice.length)) return value;
+  }
+  return panic(
+    `index out of bounds: the len is ${slice.length} but the index is ${index}`,
+  );
+}
+
+export function checkRange(
+  length: number,
+  start: number,
+  end: number,
+): undefined {
+  if (end > length) {
+    panic(`range end index ${end} out of range for slice of length ${length}`);
+  }
+  if (start > end) panic(`slice index starts at ${start} but ends at ${end}`);
+}
+
+export function rangeBounds(
+  range: SliceRange,
+  sliceLength: number,
+): [number, number] {
+  const start = range.start ?? 0;
+  const rawEnd = range.end ?? sliceLength;
+  if (range.inclusive && rawEnd >= sliceLength) {
+    panic(
+      `range end index ${rawEnd} out of range for slice of length ${sliceLength}`,
+    );
+  }
+  const end = range.inclusive ? rawEnd + 1 : rawEnd;
+  if (range.done) return [end, end];
+  checkRange(sliceLength, start, end);
+  return [start, end];
+}
+
+export function tryRangeBounds(
+  range: SliceRange,
+  sliceLength: number,
+): [number, number] | null {
+  const start = range.start ?? 0;
+  const rawEnd = range.end ?? sliceLength;
+  if (range.inclusive && rawEnd >= sliceLength) return null;
+  const end = range.inclusive ? rawEnd + 1 : rawEnd;
+  if (range.done) return [end, end];
+  return end > sliceLength || start > end ? null : [start, end];
+}
+
+export const index = checked;
+
+export function indexMut<T>(values: T[] | SliceMut<T>, index: number): Ref<T> {
+  checked(values, index);
+  return values instanceof SliceMut
+    ? indexRef(values.array, values.start + index)
+    : indexRef(values, index);
+}
+
+export function indexRange<T>(values: Slice<T>, range: SliceRange): T[] {
+  const [start, end] = rangeBounds(range, length(values));
+  return slice(values, start, end);
+}
+
+export function indexMutRange<T>(
+  values: T[] | SliceMut<T>,
+  range: SliceRange,
+): SliceMut<T> {
+  const [start, end] = rangeBounds(range, length(values));
+  return sliceMut(values, start, end);
+}
+
+export function indexRangeInclusive<T>(
+  values: Slice<T>,
+  range: SliceRange,
+): T[] {
+  return indexRange(values, { ...range, inclusive: true });
+}
+
+export function indexMutRangeInclusive<T>(
+  values: T[] | SliceMut<T>,
+  range: SliceRange,
+): SliceMut<T> {
+  return indexMutRange(values, { ...range, inclusive: true });
+}
+
+export function setIndex<T>(
+  values: Slice<T>,
+  index: number,
+  value: T,
+): undefined {
+  if (!Number.isInteger(index) || index < 0 || index >= values.length) {
+    return panic(
+      `index out of bounds: the len is ${values.length} but the index is ${index}`,
+    );
+  }
+  if (values instanceof SliceMut) values.array[values.start + index] = value;
+  else values[index] = value;
+}
+
+export function get<T>(values: Slice<T>, index: number): Option<T> {
+  return index < 0 || index >= length(values)
+    ? null
+    : some(checked(values, index));
+}
+
+export function getRange<T>(values: Slice<T>, range: SliceRange): Option<T[]> {
+  const bounds = tryRangeBounds(range, length(values));
+  return bounds === null ? null : some(slice(values, bounds[0], bounds[1]));
+}
+
+export function getMutRange<T>(
+  values: T[] | SliceMut<T>,
+  range: SliceRange,
+): Option<SliceMut<T>> {
+  const bounds = tryRangeBounds(range, length(values));
+  return bounds === null ? null : some(sliceMut(values, bounds[0], bounds[1]));
+}
+
+export function getMut<T>(
+  values: T[] | SliceMut<T>,
+  index: number,
+): Option<Ref<T>> {
+  if (index < 0 || index >= length(values)) return null;
+  return some(
+    values instanceof SliceMut
+      ? indexRef(values.array, values.start + index)
+      : indexRef(values, index),
+  );
+}
+
+export function firstMut<T>(values: T[] | SliceMut<T>): Option<Ref<T>> {
+  return getMut(values, 0);
+}
+
+export function lastMut<T>(values: T[] | SliceMut<T>): Option<Ref<T>> {
+  return getMut(values, length(values) - 1);
+}
+
+export function first<T>(values: Slice<T>): Option<T> {
+  return get(values, 0);
+}
+
+export function last<T>(values: Slice<T>): Option<T> {
+  return get(values, length(values) - 1);
+}
+
+export function contains<T>(
+  values: Slice<T>,
+  target: T,
+  eq: PartialEq<T>,
+): boolean {
+  for (const value of values) if (eq.eq(value, target)) return true;
+  return false;
+}
+
+export function iter<T>(values: Slice<T>): Iter<T> {
+  return of(arrayOf(values));
+}
+
+export function iterMut<T>(values: T[] | SliceMut<T>): Iter<Ref<T>> {
+  return of(
+    Array.from(
+      { length: length(values) },
+      (_unused, index) =>
+        values instanceof SliceMut
+          ? indexRef(values.array, values.start + index)
+          : indexRef(values, index),
+    ),
+  );
+}
+
+export function iterMutObjects<T extends object>(values: Slice<T>): Iter<T> {
+  return of(arrayOf(values));
+}
+
+export function intoIter<T>(
+  values: T[],
+  dropValue?: (value: T) => void,
+): Iter<T> {
+  const moved = values.splice(0);
+  return of(moved, dropValue);
+}
+
+export function splitAt<T>(values: Slice<T>, middle: number): [T[], T[]] {
+  const array = arrayOf(values);
+  if (middle > array.length) panic(`mid > len`);
+  return [array.slice(0, middle), array.slice(middle)];
+}
+
+export function splitAtMut<T>(
+  values: T[] | SliceMut<T>,
+  middle: number,
+): [SliceMut<T>, SliceMut<T>] {
+  if (middle > length(values)) panic(`mid > len`);
+  return [
+    sliceMut(values, 0, middle),
+    sliceMut(values, middle, length(values)),
+  ];
+}
+
+export function splitFirst<T>(values: Slice<T>): Option<[T, T[]]> {
+  if (length(values) === 0) return null;
+  return some([checked(values, 0), arrayOf(values).slice(1)]);
+}
+
+export function splitLast<T>(values: Slice<T>): Option<[T, T[]]> {
+  if (length(values) === 0) return null;
+  const lastIndex = length(values) - 1;
+  return some([
+    checked(values, lastIndex),
+    arrayOf(values).slice(0, lastIndex),
+  ]);
+}
+
+export function splitFirstMut<T>(
+  values: T[] | SliceMut<T>,
+): Option<[Ref<T>, SliceMut<T>]> {
+  if (length(values) === 0) return null;
+  const first = values instanceof SliceMut
+    ? indexRef(values.array, values.start)
+    : indexRef(values, 0);
+  return some([first, sliceMut(values, 1, length(values))]);
+}
+
+export function splitFirstMutObjects<T extends object>(
+  values: T[] | SliceMut<T>,
+): Option<[T, SliceMut<T>]> {
+  if (length(values) === 0) return null;
+  return some([checked(values, 0), sliceMut(values, 1, length(values))]);
+}
+
+export function splitLastMut<T>(
+  values: T[] | SliceMut<T>,
+): Option<[Ref<T>, SliceMut<T>]> {
+  if (length(values) === 0) return null;
+  const lastIndex = length(values) - 1;
+  const last = values instanceof SliceMut
+    ? indexRef(values.array, values.start + lastIndex)
+    : indexRef(values, lastIndex);
+  return some([last, sliceMut(values, 0, lastIndex)]);
+}
+
+export function splitLastMutObjects<T extends object>(
+  values: T[] | SliceMut<T>,
+): Option<[T, SliceMut<T>]> {
+  if (length(values) === 0) return null;
+  const lastIndex = length(values) - 1;
+  return some([
+    checked(values, lastIndex),
+    sliceMut(values, 0, lastIndex),
+  ]);
+}
+
+export function slice<T>(values: Slice<T>, start: number, end: number): T[] {
+  checkRange(length(values), start, end);
+  return arrayOf(values).slice(start, end);
+}
+
+export function sliceMut<T>(
+  values: T[] | SliceMut<T>,
+  start: number,
+  end: number,
+): SliceMut<T> {
+  checkRange(length(values), start, end);
+  return values instanceof SliceMut
+    ? new SliceMut(values.array, values.start + start, values.start + end)
+    : new SliceMut(values, start, end);
+}
+
+export function copyFromSlice<T>(
+  values: Slice<T>,
+  source: Slice<T>,
+): undefined {
+  if (length(values) !== length(source)) {
+    panic(
+      `copy_from_slice: source slice length (${
+        length(source)
+      }) does not match destination slice length (${length(values)})`,
+    );
+  }
+  const sourceValues = arrayOf(source);
+  for (let index = 0; index < sourceValues.length; index += 1) {
+    set(values, index, checked(sourceValues, index));
+  }
+}
+
+export function cloneFromSlice<T>(
+  values: Slice<T>,
+  source: Slice<T>,
+  clone: Clone<T>,
+): undefined {
+  if (length(values) !== length(source)) {
+    panic(
+      `copy_from_slice: source slice length (${
+        length(source)
+      }) does not match destination slice length (${length(values)})`,
+    );
+  }
+  const sourceValues = arrayOf(source);
+  for (let index = 0; index < sourceValues.length; index += 1) {
+    set(values, index, clone.clone(checked(sourceValues, index)));
+  }
+}
