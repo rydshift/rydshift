@@ -1,6 +1,7 @@
 [workspace]
 members = [
 	"fixtures",
+	"fixtures/islands",
 	"mirror/island",
 	"mirror/island_probe",
 	"mirror/kernel",
@@ -26,6 +27,9 @@ codegen-backend = "llvm"
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_islands]
 codegen-backend = "llvm"
 
 [profile.dev.package.tooling]

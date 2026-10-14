@@ -12,8 +12,11 @@ use super::process::{TOOL_TIMEOUT, require_success, run_command, text};
 pub(super) const TSCONFIG: &str = "tsconfig.json";
 /// The library root's file, which no fixture module imports and which is checked for itself.
 const ROOT_MODULE: &str = "index.ts";
+/// The globals generated code names, declared for a check against no platform's library.
+const GLOBALS: &str = "tooling/generated-globals.d.ts";
 
 fn write_tsconfig(
+    root: &Path,
     directory: &Path,
     modules: &[String],
     binaries: &[String],
@@ -30,6 +33,7 @@ fn write_tsconfig(
     if directory.join(ROOT_MODULE).is_file() {
         files.push(format!("    \"{ROOT_MODULE}\""));
     }
+    files.push(format!("    \"{}\"", root.join(GLOBALS).display()));
     let files = files.join(",\n");
     let content = format!(
         "{{\n  \"compilerOptions\": {{\n    \"strict\": true,\n    \"noEmit\": true,\n    \"target\": \"es2024\",\n    \"lib\": [\"es2024\"],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true,\n    \"verbatimModuleSyntax\": true,\n    \"allowImportingTsExtensions\": true,\n    \"skipLibCheck\": true\n  }},\n  \"files\": [\n{files}\n  ]\n}}\n"
@@ -129,7 +133,7 @@ pub(super) fn type_check(
         });
     }
     ensure_mirror_link(root, verbose)?;
-    let config = write_tsconfig(&root.join(directory), modules, binaries)?;
+    let config = write_tsconfig(root, &root.join(directory), modules, binaries)?;
     let mut command = Command::new("deno");
     command.args(["run", "-A", "npm:typescript@7.0.2/tsc", "-p"]);
     command.arg(config);

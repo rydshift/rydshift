@@ -65,6 +65,7 @@ runtime_names! {
         Eprint => "eprint",
         Io => "Io",
         Process => "Process",
+        Island => "Island",
         Vec => "Vec",
         Mem => "Mem",
         Cmp => "Cmp",
@@ -295,6 +296,7 @@ pub mod collection;
 pub mod collection_method;
 pub mod format_spec;
 pub mod integer;
+pub mod island;
 pub mod iterator;
 pub mod javascript;
 pub mod library;

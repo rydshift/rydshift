@@ -1,0 +1,276 @@
+//! What the build of a crate's island is told. The session that analysed the crate writes it;
+//! the session that compiles the island and the build that checks the result read it.
+
+use std::fmt;
+use std::path::PathBuf;
+
+use serde::{Deserialize, Serialize};
+
+use crate::codegen::traits::{HostImport, IslandTarget};
+
+/// Which target of a package a crate is.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Unit {
+    Library,
+    Binary,
+}
+
+/// Where in a source file something is written in.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub enum Position {
+    /// At this byte of the file as it is on disk: the brace that closes a module written
+    /// between braces.
+    Brace(u64),
+    /// After everything else in the file.
+    End,
+}
+
+/// Source the island is compiled with that the crate does not have.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Injection {
+    pub file: PathBuf,
+    pub position: Position,
+    pub source: String,
+}
+
+/// Why source could not be written into a file: the file is not the one that was analysed.
+#[derive(PartialEq, Eq, Debug)]
+pub struct Misplaced {
+    pub offset: u64,
+}
+
+impl fmt::Display for Misplaced {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            formatter,
+            "byte {} does not close a module, so the file changed after it was analysed",
+            self.offset
+        )
+    }
+}
+
+/// `text`, the content of a file, with each of `injections` written in. Nothing is written
+/// across a line: what follows a module's closing brace keeps its line, and only the brace
+/// itself moves along its own.
+pub fn inject(mut text: String, injections: &[Injection]) -> Result<String, Misplaced> {
+    let mut braces: Vec<(u64, &str)> = injections
+        .iter()
+        .filter_map(|injection| match injection.position {
+            Position::Brace(offset) => Some((offset, injection.source.as_str())),
+            Position::End => None,
+        })
+        .collect();
+    // From the last to the first, so that an offset is still where it was when it is used.
+    braces.sort_by(|left, right| right.cmp(left));
+    for (offset, source) in braces {
+        let index = usize::try_from(offset).map_err(|_| Misplaced { offset })?;
+        if text.as_bytes().get(index) != Some(&b'}') {
+            return Err(Misplaced { offset });
+        }
+        text.insert_str(index, source);
+    }
+    for injection in injections {
+        if injection.position == Position::End {
+            // The file may end in a comment with no line break after it.
+            text.push('\n');
+            text.push_str(&injection.source);
+            text.push('\n');
+        }
+    }
+    Ok(text)
+}
+
+/// What a place in the crate asks of a type's layout, and the answer where a session
+/// compiled the crate.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct LayoutFact {
+    pub file: PathBuf,
+    pub line: usize,
+    pub column: usize,
+    /// The type, as Rust prints it.
+    pub ty: String,
+    /// What is asked there, answered: a phrase that finishes "the type is".
+    pub answer: String,
+}
+
+impl LayoutFact {
+    /// Whether `other` is of the same type asked at the same place.
+    pub fn is_asked_where(&self, other: &LayoutFact) -> bool {
+        self.file == other.file
+            && self.line == other.line
+            && self.column == other.column
+            && self.ty == other.ty
+    }
+
+    /// What is wrong when `analysed` is this fact as the session that analysed the crate
+    /// found it, and the two do not agree: a query of the layout has one answer in the
+    /// island and another in the program the crate was analysed as.
+    pub fn disagreement(&self, analysed: &LayoutFact) -> Option<String> {
+        (self.answer != analysed.answer).then(|| {
+            format!(
+                "rydshift: a `{}` is {} in the island and {} where the crate is analysed: what is asked of its layout here has two answers",
+                self.ty, self.answer, analysed.answer
+            )
+        })
+    }
+}
+
+/// What selection knows of the build of a crate's island: everything but what the crate is
+/// and where the back end wants the result.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct IslandBuild {
+    pub target: IslandTarget,
+    pub provides: Vec<HostImport>,
+    pub overflow_checks: bool,
+    pub debug_assertions: bool,
+    pub exports: Vec<String>,
+    pub injections: Vec<Injection>,
+    pub layouts: Vec<LayoutFact>,
+}
+
+impl IslandBuild {
+    pub fn manifest(self, crate_name: String, unit: Unit, artifact: PathBuf) -> Manifest {
+        Manifest {
+            crate_name,
+            unit,
+            target: self.target,
+            overflow_checks: self.overflow_checks,
+            debug_assertions: self.debug_assertions,
+            artifact,
+            exports: self.exports,
+            provides: self.provides,
+            injections: self.injections,
+            layouts: self.layouts,
+        }
+    }
+}
+
+/// The build of one crate's island.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Manifest {
+    pub crate_name: String,
+    pub unit: Unit,
+    pub target: IslandTarget,
+    /// Whether the crate was analysed with overflow checks. The island is the same program
+    /// only when it is compiled the same way.
+    pub overflow_checks: bool,
+    pub debug_assertions: bool,
+    /// Where the island goes, relative to the output directory.
+    pub artifact: PathBuf,
+    /// The export of every island function.
+    pub exports: Vec<String>,
+    /// What the island may take from its host.
+    pub provides: Vec<HostImport>,
+    pub injections: Vec<Injection>,
+    /// The layout of every type the crate asks the layout of, as it was analysed.
+    pub layouts: Vec<LayoutFact>,
+}
+
+impl Manifest {
+    /// The file a crate's manifest is kept in: a package's library and a binary of the same
+    /// name are two crates.
+    pub fn file_name(&self) -> String {
+        let unit = match self.unit {
+            Unit::Library => "lib",
+            Unit::Binary => "bin",
+        };
+        format!("{unit}-{}.json", self.crate_name)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::{Injection, LayoutFact, Misplaced, Position, inject};
+
+    fn injection(position: Position, source: &str) -> Injection {
+        Injection {
+            file: PathBuf::from("lib.rs"),
+            position,
+            source: source.to_owned(),
+        }
+    }
+
+    fn asked(line: usize, ty: &str, answer: &str) -> LayoutFact {
+        LayoutFact {
+            file: PathBuf::from("lib.rs"),
+            line,
+            column: 4,
+            ty: ty.to_owned(),
+            answer: answer.to_owned(),
+        }
+    }
+
+    #[test]
+    fn a_layout_asked_at_one_place_of_one_type_must_have_one_answer() {
+        let island = asked(3, "usize", "4 bytes");
+        assert!(island.is_asked_where(&asked(3, "usize", "8 bytes")));
+        assert!(!island.is_asked_where(&asked(4, "usize", "8 bytes")));
+        // One place in a macro asks of whatever type each use of the macro names.
+        assert!(!island.is_asked_where(&asked(3, "u64", "8 bytes")));
+        assert_eq!(island.disagreement(&asked(3, "usize", "4 bytes")), None);
+        assert_eq!(
+            island.disagreement(&asked(3, "usize", "8 bytes")),
+            Some("rydshift: a `usize` is 4 bytes in the island and 8 bytes where the crate is analysed: what is asked of its layout here has two answers".to_owned())
+        );
+    }
+
+    #[test]
+    fn source_at_the_end_follows_everything_on_a_line_of_its_own() {
+        let text = "fn f() {}\n// no line break after this".to_owned();
+        assert_eq!(
+            inject(text, &[injection(Position::End, "mod added {}")]),
+            Ok("fn f() {}\n// no line break after this\nmod added {}\n".to_owned())
+        );
+    }
+
+    #[test]
+    fn source_at_a_brace_is_written_before_it_on_the_same_line() {
+        let text = "mod a {\n    fn f() {}\n}\nfn after() {}\n".to_owned();
+        assert_eq!(
+            inject(text, &[injection(Position::Brace(22), "mod added {} ")]),
+            Ok("mod a {\n    fn f() {}\nmod added {} }\nfn after() {}\n".to_owned())
+        );
+    }
+
+    #[test]
+    fn several_braces_of_one_file_each_keep_their_place() {
+        let text = "mod a {}\nmod b {}\n".to_owned();
+        let injections = [
+            injection(Position::Brace(7), "/* a */"),
+            injection(Position::Brace(16), "/* b */"),
+            injection(Position::End, "// end"),
+        ];
+        assert_eq!(
+            inject(text, &injections),
+            Ok("mod a {/* a */}\nmod b {/* b */}\n\n// end\n".to_owned())
+        );
+    }
+
+    #[test]
+    fn a_byte_that_closes_nothing_is_refused() {
+        let text = "mod a {}\n".to_owned();
+        assert_eq!(
+            inject(text.clone(), &[injection(Position::Brace(6), "x")]),
+            Err(Misplaced { offset: 6 })
+        );
+        assert_eq!(
+            inject(text, &[injection(Position::Brace(900), "x")]),
+            Err(Misplaced { offset: 900 })
+        );
+    }
+
+    #[test]
+    fn a_brace_inside_a_character_of_several_bytes_is_refused() {
+        // The second byte of `é` is not a brace, and no byte of a longer character is one.
+        let text = "// é\nmod a {}\n".to_owned();
+        assert_eq!(
+            inject(text, &[injection(Position::Brace(4), "x")]),
+            Err(Misplaced { offset: 4 })
+        );
+    }
+}

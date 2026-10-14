@@ -48,7 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             return value;
                         };
                         if matches!(
-                            declared,
+                            declared.as_ref(),
                             Type::Reference { mutable: true, pointee }
                                 if matches!(pointee.peel_references(), Type::Slice(_))
                         ) && (matches!(
@@ -405,9 +405,9 @@ impl<'a> TsCodegen<'_, 'a> {
 
 fn function_has_projection(function: &crate::ir::item::Function) -> bool {
     function
-        .params
+        .parameter_types()
         .iter()
-        .any(|param| has_projection(&param.ty))
+        .any(|ty| has_projection(ty))
         || has_projection(&function.output)
 }
 

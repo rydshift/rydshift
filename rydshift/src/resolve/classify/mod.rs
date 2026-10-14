@@ -2,6 +2,9 @@
 //! may have no exact form for. A need is read off rustc's own types and THIR, so an item
 //! that has one never has to be resolved to find it.
 
+mod crossing;
+mod home;
+pub(crate) mod layout;
 mod scan;
 
 use std::collections::BTreeMap;
@@ -15,7 +18,10 @@ use super::Resolver;
 use super::items::free_items;
 use crate::ir::need::{Need, NeedSite};
 use crate::ir::symbol::SymbolId;
-use crate::island::classification::{Classification, ItemNeeds, Owner};
+use crate::island::classification::{Classification, ItemNeeds, Owner, Session};
+use crossing::candidate;
+use home::{root_file, shared_files};
+use layout::layout_facts;
 use scan::{scan_body, type_needs};
 
 /// The needs found so far: by owner, each at most once per place.
@@ -179,11 +185,37 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         scan_body(tcx, def, &mut sites);
         found.add(def, sites);
     }
-    let enclosing = resolver
+    let enclosing: BTreeMap<SymbolId, SymbolId> = resolver
         .symbol_ids
         .borrow()
         .iter()
         .filter_map(|(def, symbol)| Some((*symbol, found.enclosing(def.as_local()?)?)))
+        .collect();
+    // Every item that has a need, and every item one of those is written in.
+    let mut concerned: Vec<SymbolId> = found
+        .sites
+        .keys()
+        .filter_map(|owner| match owner {
+            Owner::Item(symbol) => Some(*symbol),
+            Owner::Module(_) => None,
+        })
+        .collect();
+    let mut next = 0;
+    while let Some(symbol) = concerned.get(next).copied() {
+        next += 1;
+        if let Some(outer) = enclosing.get(&symbol)
+            && !concerned.contains(outer)
+        {
+            concerned.push(*outer);
+        }
+    }
+    let shared = shared_files(tcx, modules);
+    let candidates = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(_, symbol)| concerned.contains(symbol))
+        .filter_map(|(def, symbol)| Some((*symbol, candidate(tcx, def.as_local()?, &shared))))
         .collect();
     let needs = found
         .sites
@@ -206,5 +238,19 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
             })
         })
         .collect();
-    Classification { needs, enclosing }
+    Classification {
+        needs,
+        enclosing,
+        candidates,
+        layouts: layout_facts(tcx)
+            .into_iter()
+            .map(|(fact, _)| fact)
+            .collect(),
+        session: Session {
+            root: root_file(tcx),
+            pointer_width: u32::try_from(tcx.data_layout.pointer_size().bits()).unwrap_or(u32::MAX),
+            overflow_checks: tcx.sess.overflow_checks(),
+            debug_assertions: tcx.sess.opts.debug_assertions,
+        },
+    }
 }

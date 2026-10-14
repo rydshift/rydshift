@@ -16,16 +16,42 @@ pub enum Need {
     Simd,
 }
 
-/// The standard functions that ask for a type's layout.
-const LAYOUT_FUNCTIONS: [&str; 7] = [
-    "core::mem::size_of",
-    "core::mem::size_of_val",
-    "core::mem::align_of",
-    "core::mem::align_of_val",
-    "core::intrinsics::size_of",
-    "core::intrinsics::align_of",
-    "core::intrinsics::offset_of",
+/// What a layout query learns of the type it is asked of.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum LayoutAspect {
+    Size,
+    Alignment,
+    SizeAndAlignment,
+    /// Where the fields are.
+    Fields,
+}
+
+/// The standard functions that ask for a type's layout, and what each learns of it.
+const LAYOUT_FUNCTIONS: [(&str, LayoutAspect); 7] = [
+    ("core::mem::size_of", LayoutAspect::Size),
+    ("core::mem::size_of_val", LayoutAspect::Size),
+    ("core::mem::align_of", LayoutAspect::Alignment),
+    ("core::mem::align_of_val", LayoutAspect::Alignment),
+    ("core::intrinsics::size_of", LayoutAspect::Size),
+    ("core::intrinsics::align_of", LayoutAspect::Alignment),
+    ("core::intrinsics::offset_of", LayoutAspect::Fields),
 ];
+/// The standard module of layouts as values, which hold a size and an alignment.
+const LAYOUT_MODULE: &str = "core::alloc::layout::";
+
+impl LayoutAspect {
+    /// What the standard function at `path` learns of a type's layout, when it asks for one.
+    pub fn of_std_function(path: &str) -> Option<LayoutAspect> {
+        LAYOUT_FUNCTIONS
+            .iter()
+            .find(|(function, _)| *function == path)
+            .map(|(_, aspect)| *aspect)
+            .or_else(|| {
+                path.starts_with(LAYOUT_MODULE)
+                    .then_some(LayoutAspect::SizeAndAlignment)
+            })
+    }
+}
 /// The standard modules whose functions are SIMD: the architecture intrinsics and the
 /// portable vectors over them.
 const SIMD_MODULES: [&str; 3] = [
@@ -52,7 +78,7 @@ impl Need {
     pub fn of_std_function(path: &str) -> Option<Need> {
         if path.contains("::transmute") {
             Some(Need::Transmute)
-        } else if LAYOUT_FUNCTIONS.contains(&path) || path.starts_with("core::alloc::layout::") {
+        } else if LayoutAspect::of_std_function(path).is_some() {
             Some(Need::LayoutQuery)
         } else if SIMD_MODULES.iter().any(|module| path.starts_with(module)) {
             Some(Need::Simd)
@@ -71,7 +97,7 @@ pub struct NeedSite {
 
 #[cfg(test)]
 mod tests {
-    use super::Need;
+    use super::{LayoutAspect, Need};
 
     #[test]
     fn standard_functions_have_the_need_of_what_they_do() {
@@ -96,5 +122,21 @@ mod tests {
             Some(Need::Simd)
         );
         assert_eq!(Need::of_std_function("core::mem::swap"), None);
+    }
+
+    #[test]
+    fn a_layout_function_learns_one_thing_of_a_type() {
+        let aspect = LayoutAspect::of_std_function;
+        assert_eq!(aspect("core::mem::size_of_val"), Some(LayoutAspect::Size));
+        assert_eq!(aspect("core::mem::align_of"), Some(LayoutAspect::Alignment));
+        assert_eq!(
+            aspect("core::intrinsics::offset_of"),
+            Some(LayoutAspect::Fields)
+        );
+        assert_eq!(
+            aspect("core::alloc::layout::Layout::array"),
+            Some(LayoutAspect::SizeAndAlignment)
+        );
+        assert_eq!(aspect("core::mem::transmute"), None);
     }
 }

@@ -6,7 +6,7 @@ use rustc_middle::ty::{GenericParamDefKind, Ty as RustTy, TypingEnv, Unnormalize
 
 use super::Resolver;
 use super::body::BodyResolver;
-use crate::ir::item::{Constant, ConstantKind, ConstantRead, Function, Item, TypeAlias};
+use crate::ir::item::{Code, Constant, ConstantKind, ConstantRead, Function, Item, TypeAlias};
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use adts::resolve_adt;
 use declarations::{declare_impl_symbol, declare_symbol};
@@ -169,7 +169,7 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
     Some(Constant {
         symbol: resolver.symbol_of(def_id.to_def_id())?,
         ty,
-        value,
+        value: Box::new(value),
         kind,
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
     })
@@ -219,6 +219,16 @@ pub(super) fn constant_read<'tcx>(
 
 fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Function> {
     let tcx = resolver.tcx;
+    if let Some(island) = resolver.island(def_id.to_def_id()) {
+        // Its body is rustc's to compile. What the IR keeps is what crosses to reach it.
+        return Some(Function {
+            symbol: resolver.symbol_of(def_id.to_def_id())?,
+            generics: resolver.generics(def_id.to_def_id()),
+            output: island.signature.output_type(),
+            code: Code::Island(island.clone()),
+            reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+        });
+    }
     if resolver.is_set_aside(def_id.to_def_id()) {
         return None;
     }
@@ -244,9 +254,11 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     Some(Function {
         symbol,
         generics: resolver.generics(def_id.to_def_id()),
-        params,
         output,
-        body: body.finish(value),
+        code: Code::Body {
+            params,
+            body: Box::new(body.finish(value)),
+        },
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
     })
 }

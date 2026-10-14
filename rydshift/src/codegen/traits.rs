@@ -12,6 +12,8 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
+use serde::{Deserialize, Serialize};
+
 use crate::ir::adt::Adt;
 use crate::ir::body::{Block, Statement};
 use crate::ir::expression::Expression;
@@ -118,8 +120,26 @@ pub struct Capabilities {
 pub enum IslandSupport {
     /// It sets such code aside when asked, and the build did not ask.
     OptIn(OptInHint),
-    /// It sets such code aside, to be compiled by rustc for this target.
-    Enabled(IslandTarget),
+    /// It sets such code aside, to be compiled by rustc and hosted by its runtime.
+    Enabled(IslandHost),
+}
+
+/// What hosts a back end's islands.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct IslandHost {
+    /// What rustc compiles an island for.
+    pub target: IslandTarget,
+    /// Everything the back end's runtime gives an island that asks for it. An island that
+    /// takes anything else cannot be loaded.
+    pub provides: Vec<HostImport>,
+}
+
+/// Something an island takes from whatever hosts it, as the island names it.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct HostImport {
+    pub module: String,
+    pub name: String,
 }
 
 /// What a back end says about a need it could set aside when the build has not opted in.
@@ -131,14 +151,34 @@ pub struct OptInHint {
 }
 
 /// What rustc compiles an island for.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IslandTarget {
     Wasm32Wasip1,
+}
+
+impl IslandTarget {
+    /// The target as rustc names it.
+    pub fn triple(self) -> &'static str {
+        match self {
+            IslandTarget::Wasm32Wasip1 => "wasm32-wasip1",
+        }
+    }
+
+    /// How many bits a pointer is in an island compiled for the target.
+    pub fn pointer_width(self) -> u32 {
+        match self {
+            IslandTarget::Wasm32Wasip1 => 32,
+        }
+    }
 }
 
 /// An output language: a resolved crate in, source files out.
 pub trait Backend {
     fn capabilities(&self) -> Capabilities;
+
+    /// Where the island of `krate` goes, relative to the output directory. Asked only for a
+    /// crate that has one.
+    fn island_file(&self, krate: &Crate) -> PathBuf;
 
     fn generate_crate(&self, krate: &Crate, diagnostics: &dyn Diagnostics) -> Vec<OutputFile>;
 }

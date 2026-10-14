@@ -1,4 +1,6 @@
-use std::path::PathBuf;
+use std::path::Path;
+
+use mirror_island::support::message_of;
 
 /// One entry of a fixture module: `<package>::<module>::<name>`.
 struct Entry {
@@ -14,15 +16,18 @@ fn usage() {
     eprintln!("usage: fixture-probe --list | <package> <module> <entry> [<panic-file>]");
 }
 
-/// Sends a panic's message to `path` in place of stderr, so whoever runs the probe reads the
-/// message itself and not a rendering of it between the program's own output.
-fn report_panics_to(path: PathBuf) {
-    std::panic::set_hook(Box::new(move |info| {
-        let message = info.payload_as_str().unwrap_or("Box<dyn Any>");
-        if let Err(error) = std::fs::write(&path, message) {
+/// Runs an entry, and sends the message of a panic that ends it to `path` in place of
+/// stderr, so whoever runs the probe reads the message itself and not a rendering of it
+/// between the program's own output. A panic the entry catches itself ends nothing and is
+/// not reported.
+fn run_reporting_to(run: fn(), path: &Path) {
+    std::panic::set_hook(Box::new(|_| {}));
+    if let Err(payload) = std::panic::catch_unwind(run) {
+        if let Err(error) = std::fs::write(path, message_of(payload.as_ref())) {
             eprintln!("fixture-probe: cannot write {}: {error}", path.display());
         }
-    }));
+        std::panic::resume_unwind(payload);
+    }
 }
 
 fn main() {
@@ -48,8 +53,8 @@ fn main() {
         eprintln!("unknown fixture entry `{package}::{module}::{name}`");
         std::process::exit(2);
     };
-    if let Some(panic_file) = panic_file {
-        report_panics_to(PathBuf::from(panic_file));
+    match panic_file {
+        Some(panic_file) => run_reporting_to(entry.run, Path::new(panic_file)),
+        None => (entry.run)(),
     }
-    (entry.run)();
 }

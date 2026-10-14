@@ -2,7 +2,8 @@
 
 use std::collections::BTreeSet;
 
-use crate::codegen::traits::{Capabilities, IslandSupport, IslandTarget, OptInHint};
+use super::runtime::island::host_imports;
+use crate::codegen::traits::{Capabilities, IslandHost, IslandSupport, IslandTarget, OptInHint};
 use crate::ir::need::Need;
 
 /// Whether the build may compile what TypeScript cannot express to WebAssembly.
@@ -25,7 +26,10 @@ pub(super) fn capabilities(wasm: Wasm) -> Capabilities {
     Capabilities {
         expresses: BTreeSet::new(),
         islands: match wasm {
-            Wasm::Enabled => IslandSupport::Enabled(IslandTarget::Wasm32Wasip1),
+            Wasm::Enabled => IslandSupport::Enabled(IslandHost {
+                target: IslandTarget::Wasm32Wasip1,
+                provides: host_imports(),
+            }),
             Wasm::Disabled => IslandSupport::OptIn(OptInHint {
                 error: without_wasm,
                 help: "set `wasm = true` in rydshift.toml, or pass `--wasm`",

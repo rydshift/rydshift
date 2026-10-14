@@ -1,9 +1,12 @@
 //! Items and the declarations owned by traits and impls.
 
+use std::borrow::Cow;
+
 use super::adt::Adt;
 use super::body::Body;
 use super::call::Proof;
 use super::generics::{Generics, TraitRef};
+use super::island::Island;
 use super::symbol::{LocalId, SpanId, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 
@@ -29,7 +32,7 @@ pub struct TypeAlias {
 pub struct Constant {
     pub symbol: SymbolId,
     pub ty: Type,
-    pub value: super::expression::Expression,
+    pub value: Box<super::expression::Expression>,
     pub kind: ConstantKind,
     pub reachable: bool,
 }
@@ -51,18 +54,44 @@ pub enum ConstantRead {
 pub struct Function {
     pub symbol: SymbolId,
     pub generics: Generics,
-    pub params: Vec<Param>,
     pub output: Type,
-    pub body: Body,
+    pub code: Code,
     /// Whether code outside this crate can call the function.
     pub reachable: bool,
 }
 
+/// What a function is made of: a body to translate, or an export of an island to reach.
+#[derive(Debug)]
+pub enum Code {
+    /// The parameters bind locals of the body.
+    Body {
+        params: Vec<Param>,
+        body: Box<Body>,
+    },
+    Island(Island),
+}
+
 impl Function {
-    /// The declared type of the parameter at `index`: what a caller needs of it, and all it
-    /// needs.
-    pub fn parameter_type(&self, index: usize) -> Option<&Type> {
-        self.params.get(index).map(|param| &param.ty)
+    /// The declared type of each parameter, in order: what whoever uses the function from
+    /// outside needs of its parameters, and all it needs.
+    pub fn parameter_types(&self) -> Vec<Cow<'_, Type>> {
+        match &self.code {
+            Code::Body { params, .. } => params
+                .iter()
+                .map(|param| Cow::Borrowed(&param.ty))
+                .collect(),
+            Code::Island(island) => island
+                .signature
+                .params
+                .iter()
+                .map(|param| Cow::Owned(param.scalar.ty()))
+                .collect(),
+        }
+    }
+
+    /// The declared type of the parameter at `index`.
+    pub fn parameter_type(&self, index: usize) -> Option<Cow<'_, Type>> {
+        self.parameter_types().into_iter().nth(index)
     }
 }
 

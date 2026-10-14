@@ -7,7 +7,9 @@ mod capabilities;
 mod drops;
 pub(crate) mod expressions;
 mod format;
+mod imports;
 mod index;
+mod island;
 mod items;
 pub(crate) mod js;
 pub(crate) mod names;
@@ -20,6 +22,7 @@ mod types;
 
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::path::PathBuf;
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Program, SourceType, Statement, TSType};
@@ -28,22 +31,21 @@ use oxc_span::SPAN;
 use crate::codegen::traits::{Backend, Capabilities, Codegen, Diagnostics, OutputFile};
 use crate::ir::adt::Adt;
 use crate::ir::body::{Block, Body, PartStep, Statement as IrStatement};
-use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::generics::{GenericParamId, TraitRef};
 use crate::ir::item::{Constant, Function, Impl, Trait, TypeAlias};
 use crate::ir::pattern::Pattern;
-use crate::ir::symbol::{LocalId, LoopId, ModuleId, SpanId, SymbolId};
+use crate::ir::symbol::{LocalId, LoopId, SpanId, SymbolId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind, Module};
 use drops::temporaries::{Holder, TemporaryFrame, WaitingOperand};
 use index::CrateIndex;
+use island::{has_island, island_loader};
 use js::Js;
 use names::NameScope;
 use naming::Naming;
-use paths::{module_file, relative_specifier};
-use runtime::process::ProcessMethod;
-use runtime::{RUNTIME_MODULE, RuntimeType, RuntimeValue};
+use paths::module_file;
+use runtime::{RuntimeType, RuntimeValue};
 
 pub use capabilities::Wasm;
 
@@ -63,10 +65,14 @@ impl Backend for TypeScript {
         capabilities::capabilities(self.wasm)
     }
 
+    fn island_file(&self, krate: &Crate) -> PathBuf {
+        paths::island_file(krate)
+    }
+
     fn generate_crate(&self, krate: &Crate, diagnostics: &dyn Diagnostics) -> Vec<OutputFile> {
         let naming = Naming::of(krate);
         let index = CrateIndex::of(krate);
-        krate
+        let mut files: Vec<OutputFile> = krate
             .modules
             .iter()
             .filter_map(|module| {
@@ -80,7 +86,11 @@ impl Backend for TypeScript {
                     code: oxc_codegen::Codegen::new().build(&program).code,
                 })
             })
-            .collect()
+            .collect();
+        if has_island(krate) {
+            files.push(island_loader(krate));
+        }
+        files
     }
 }
 
@@ -105,6 +115,8 @@ pub struct TsCodegen<'ir, 'a> {
     imports: RefCell<BTreeMap<SymbolId, String>>,
     /// Types of other modules this one refers to, with the name each is imported under.
     type_imports: RefCell<BTreeMap<SymbolId, String>>,
+    /// The name the crate's island is imported under, once a function of the module reaches it.
+    island_local: RefCell<Option<String>>,
     /// The body of the function being generated.
     body: Cell<Option<&'ir Body>>,
     /// The names bound in the function being generated, on top of the module's.
@@ -167,6 +179,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             runtime_types: RefCell::default(),
             imports: RefCell::default(),
             type_imports: RefCell::default(),
+            island_local: RefCell::default(),
             body: Cell::new(None),
             names: RefCell::new(naming.scopes.get(&module.id).cloned().unwrap_or_default()),
             locals: RefCell::default(),
@@ -290,107 +303,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .entry(name.host)
             .or_insert_with(|| self.names.borrow_mut().fresh(&name.binding))
             .clone()
-    }
-
-    /// The module's imports: the runtime's values and types, then other modules.
-    fn import_statements(&self) -> Vec<Statement<'a>> {
-        let js = &self.js;
-        let mut statements = Vec::new();
-        let values: Vec<(String, String)> = self
-            .runtime_values
-            .borrow()
-            .iter()
-            .map(|value| {
-                (
-                    value.as_str().to_string(),
-                    self.runtime_local(value.as_str()).to_string(),
-                )
-            })
-            .collect();
-        if !values.is_empty() {
-            statements.push(js.import(&values, RUNTIME_MODULE, false));
-        }
-        let types: Vec<(String, String)> = self
-            .runtime_types
-            .borrow()
-            .iter()
-            .filter(|ty| {
-                self.runtime_values
-                    .borrow()
-                    .iter()
-                    .all(|value| value.as_str() != ty.as_str())
-            })
-            .map(|ty| {
-                (
-                    ty.as_str().to_string(),
-                    self.runtime_local(ty.as_str()).to_string(),
-                )
-            })
-            .collect();
-        if !types.is_empty() {
-            statements.push(js.import(&types, RUNTIME_MODULE, true));
-        }
-        let mut by_module: BTreeMap<ModuleId, Vec<(String, String)>> = BTreeMap::new();
-        for (id, local) in self.imports.borrow().iter() {
-            if let (Some(symbol), Some(exported)) =
-                (self.krate.symbols.get(*id), self.naming.symbols.get(id))
-            {
-                by_module
-                    .entry(symbol.module)
-                    .or_default()
-                    .push((exported.binding.clone(), local.clone()));
-            }
-        }
-        let value_imports = self.imports.borrow();
-        let mut type_by_module: BTreeMap<ModuleId, Vec<(String, String)>> = BTreeMap::new();
-        for (id, local) in self.type_imports.borrow().iter() {
-            if value_imports.contains_key(id) {
-                continue;
-            }
-            if let (Some(symbol), Some(exported)) =
-                (self.krate.symbols.get(*id), self.naming.symbols.get(id))
-            {
-                type_by_module
-                    .entry(symbol.module)
-                    .or_default()
-                    .push((exported.binding.clone(), local.clone()));
-            }
-        }
-        let own_file = module_file(self.krate, self.module);
-        for (module, names) in by_module {
-            if let Some(source) = self.index.module(module) {
-                let specifier = relative_specifier(&own_file, &module_file(self.krate, source));
-                statements.push(js.import(&names, &specifier, false));
-            }
-        }
-        for (module, names) in type_by_module {
-            if let Some(source) = self.index.module(module) {
-                let specifier = relative_specifier(&own_file, &module_file(self.krate, source));
-                statements.push(js.import(&names, &specifier, true));
-            }
-        }
-        statements
-    }
-
-    /// `$Process.run(main)`, which a binary's root module ends with. A `main` that returns a
-    /// `Result` is run with the record that prints its error.
-    fn entry_statement(&self, entry: SymbolId, failure: Option<&Proof>) -> Option<Statement<'a>> {
-        let symbol = self.krate.symbols.get(entry)?;
-        if symbol.module != self.module.id {
-            return None;
-        }
-        let main = self.symbol(entry, symbol.span);
-        let call = match failure {
-            Some(proof) => self.js.call(
-                self.runtime_member(RuntimeValue::Process, ProcessMethod::RunResult.as_str()),
-                [main, self.fmt_record_for_bound(proof, symbol.span)?],
-            ),
-            None => self.js.call(
-                self.runtime_member(RuntimeValue::Process, ProcessMethod::Run.as_str()),
-                [main],
-            ),
-        };
-        Some(self.js.expr_stmt(call))
     }
 }
 

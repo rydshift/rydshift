@@ -64,14 +64,14 @@ impl<'a> TsCodegen<'_, 'a> {
             });
             // Generic code hands a reference to a type parameter in whichever form it holds,
             // and this impl keeps its value as the object itself: the member takes either.
-            let object_behind_generic: Vec<bool> = function
-                .params
+            let parameter_types = function.parameter_types();
+            let object_behind_generic: Vec<bool> = parameter_types
                 .iter()
                 .enumerate()
-                .map(|(index, param)| {
+                .map(|(index, ty)| {
                     declared
                         .and_then(|method| method.params.get(index))
-                        .is_some_and(|declared| object_reference(declared, &param.ty))
+                        .is_some_and(|declared| object_reference(declared, ty))
                 })
                 .collect();
             // What the function takes for the generics it declares itself. A caller follows the
@@ -99,30 +99,29 @@ impl<'a> TsCodegen<'_, 'a> {
             let own_dictionaries = own.dictionary_names();
             let own_glue = own.glue_names();
             let own_type_params = own.type_params.clone();
-            let mut params: Vec<_> = function
-                .params
+            let mut params: Vec<_> = parameter_types
                 .iter()
                 .zip(&object_behind_generic)
                 .enumerate()
-                .map(|(index, (param, either))| JsParam {
+                .map(|(index, (ty, either))| JsParam {
                     name: format!("arg{index}"),
                     ty: Some(
                         if self.hasher_parameter(
-                            &param.ty,
+                            ty,
                             Some(&implementation.generics),
                             &function.generics,
                         ) {
                             self.runtime_type(RuntimeType::Hasher)
                         } else if *either {
                             self.js.ty_union(vec![
-                                self.compile_type(&param.ty),
+                                self.compile_type(ty),
                                 self.runtime_type_with_arguments(
                                     RuntimeType::Ref,
-                                    vec![self.compile_type(&param.ty)],
+                                    vec![self.compile_type(ty)],
                                 ),
                             ])
                         } else {
-                            self.compile_type(&param.ty)
+                            self.compile_type(ty)
                         },
                     ),
                     optional: false,

@@ -10,7 +10,14 @@ pub struct Suite {
     pub directory: &'static str,
 }
 
-pub const SUITES: &[Suite] = &[Suite {
-    package: "fixtures",
-    directory: "fixtures",
-}];
+pub const SUITES: &[Suite] = &[
+    Suite {
+        package: "fixtures",
+        directory: "fixtures",
+    },
+    // Functions set aside for an island; its `rydshift.toml` opts in to WebAssembly.
+    Suite {
+        package: "fixtures_islands",
+        directory: "fixtures/islands",
+    },
+];

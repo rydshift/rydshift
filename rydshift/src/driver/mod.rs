@@ -1,5 +1,6 @@
 //! Command line, cargo integration and rustc callbacks.
 
+mod island;
 pub(super) mod wrapper;
 
 use std::path::{Path, PathBuf};
@@ -26,6 +27,11 @@ const OUT_ENV: &str = "RYDSHIFT_OUT";
 const PACKAGE_ENV: &str = "RYDSHIFT_PACKAGE";
 /// Set for the wrapper when the build opted in to WebAssembly.
 const WASM_ENV: &str = "RYDSHIFT_WASM";
+/// Where the wrapper keeps the manifest of each crate that has an island, for the build of
+/// the islands that follows the analysis.
+const MANIFESTS_ENV: &str = "RYDSHIFT_ISLAND_MANIFESTS";
+/// The manifest of the island the wrapper compiles; set for the cargo run that builds one.
+const ISLAND_ENV: &str = "RYDSHIFT_ISLAND";
 /// Overrides where `rydshift build` looks for its settings.
 const CONFIG_ENV: &str = "RYDSHIFT_CONFIG";
 const CONFIG_FILE: &str = "rydshift.toml";
@@ -232,7 +238,8 @@ fn select_package<'metadata>(
 }
 
 /// `rydshift build`: cargo compiles dependencies normally and runs this binary as rustc for the
-/// package's targets, which then write TypeScript after type checking.
+/// package's targets, which then write TypeScript after type checking. A crate with functions
+/// set aside for an island is then compiled once more, for the island's target.
 fn build(
     manifest_path: Option<&Path>,
     package: Option<&str>,
@@ -271,13 +278,21 @@ fn build(
     if !clean.success() {
         return Err("`cargo clean` failed".to_string());
     }
+    let manifests = target_dir.join("islands");
+    match std::fs::remove_dir_all(&manifests) {
+        Ok(()) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(format!("cannot empty {}: {error}", manifests.display())),
+    }
     let mut check = Process::new("cargo");
     check
         .arg("check")
         .args(&common)
-        .env("RUSTC_WORKSPACE_WRAPPER", exe)
+        .env("RUSTC_WORKSPACE_WRAPPER", &exe)
         .env(OUT_ENV, &out)
-        .env(PACKAGE_ENV, &package);
+        .env(PACKAGE_ENV, &package)
+        .env(MANIFESTS_ENV, &manifests)
+        .env_remove(ISLAND_ENV);
     match wasm {
         Wasm::Enabled => check.env(WASM_ENV, "1"),
         Wasm::Disabled => check.env_remove(WASM_ENV),
@@ -285,11 +300,17 @@ fn build(
     let status = check
         .status()
         .map_err(|error| format!("cannot run cargo check: {error}"))?;
-    Ok(if status.success() {
-        ExitCode::SUCCESS
-    } else {
-        ExitCode::FAILURE
-    })
+    if !status.success() {
+        return Ok(ExitCode::FAILURE);
+    }
+    let cargo = island::build::Cargo {
+        exe: &exe,
+        common: &common,
+        package: &package,
+        target_dir: &target_dir,
+    };
+    island::build::build_islands(&cargo, &manifests, &out)?;
+    Ok(ExitCode::SUCCESS)
 }
 
 #[cfg(test)]

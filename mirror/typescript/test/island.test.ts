@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { writeStdout } from "../src/io/io.ts";
-import { call, instantiate, type Island } from "../src/island/island.ts";
+import { call, instantiate, load, type Island } from "../src/island/island.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 
 /** A crate with islands written by hand, built for the island target by `build:island-probe`. */
@@ -43,6 +44,16 @@ function thrown(run: () => void): unknown {
 }
 
 describe("an island", () => {
+	it("is loaded from the address of its file", async () => {
+		const island = await load(typeof PROBE === "string" ? pathToFileURL(PROBE) : PROBE);
+		expect(call(island, "probe_add", 40, 2)).toBe(42);
+	});
+
+	it("is not loaded from an address nothing answers at", async () => {
+		const missing = new URL("no-such-island.wasm", pathToFileURL(`${import.meta.dirname}/`));
+		await expect(load(missing)).rejects.toThrow();
+	});
+
 	it("gives back what a call returns, at every width", async () => {
 		const island = await probe();
 		expect(call(island, "probe_add", 40, 2)).toBe(42);

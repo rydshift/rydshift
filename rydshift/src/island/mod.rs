@@ -4,4 +4,7 @@
 //! selected from it.
 
 pub mod classification;
+pub mod manifest;
 pub mod select;
+pub mod shim;
+pub mod wasm;

@@ -15,8 +15,8 @@ mod paths;
 mod selection;
 mod types;
 
-use std::cell::{Cell, RefCell};
-use std::collections::BTreeSet;
+use std::cell::{Cell, Ref, RefCell};
+use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
@@ -24,6 +24,7 @@ use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 
+use crate::ir::island::Island;
 use crate::ir::need::Need;
 use crate::ir::operator::Overflow;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
@@ -60,6 +61,8 @@ pub struct Resolver<'tcx> {
     pub tcx: TyCtxt<'tcx>,
     /// The items that are not translated; none of them is resolved.
     set_aside: BTreeSet<SymbolId>,
+    /// The items set aside that are reached through an export of an island.
+    islands: BTreeMap<SymbolId, Island>,
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
@@ -143,10 +146,26 @@ impl<'tcx> Resolver<'tcx> {
         self.failed_modules.borrow_mut().insert(rejection.module);
     }
 
-    /// The resolver with `set_aside` as the items it does not resolve.
-    pub fn setting_aside(mut self, set_aside: BTreeSet<SymbolId>) -> Self {
+    /// The resolver with `set_aside` as the items it does not resolve, of which `islands`
+    /// are reached through an export.
+    pub fn setting_aside(
+        mut self,
+        set_aside: BTreeSet<SymbolId>,
+        islands: BTreeMap<SymbolId, Island>,
+    ) -> Self {
         self.set_aside = set_aside;
+        self.islands = islands;
         self
+    }
+
+    /// The export `def_id` is reached through, when it is an island.
+    pub fn island(&self, def_id: DefId) -> Option<&Island> {
+        self.islands.get(&self.symbol_of(def_id)?)
+    }
+
+    /// The items named so far.
+    pub fn symbol_table(&self) -> Ref<'_, SymbolTable> {
+        self.symbols.borrow()
     }
 
     /// Whether `def_id` is an item that is not translated.
@@ -196,6 +215,7 @@ pub fn declare_crate(tcx: TyCtxt<'_>) -> (Resolver<'_>, Vec<LocalDefId>) {
     let resolver = Resolver {
         tcx,
         set_aside: BTreeSet::new(),
+        islands: BTreeMap::new(),
         spans: RefCell::default(),
         symbols: RefCell::default(),
         symbol_ids: RefCell::default(),

@@ -16,9 +16,10 @@ use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
 
 use crate::codegen::traits::{Backend, Capabilities, Diagnostics, OutputFile};
-use crate::ir::Crate;
 use crate::ir::symbol::SpanId;
+use crate::ir::{Crate, CrateKind};
 use crate::island::classification::Classification;
+use crate::island::manifest::{IslandBuild, Manifest, Unit};
 use crate::island::select::select;
 use crate::resolve::classify::classify;
 use crate::resolve::{Resolver, SpanTable, declare_crate, resolve_crate};
@@ -58,13 +59,20 @@ impl<'tcx> Classified<'tcx> {
     /// Decides, against what a back end can do, which items are translated. What the back
     /// end can neither express nor set aside is reported at its span.
     pub fn select(self, capabilities: &Capabilities) -> Selected<'tcx> {
-        let selection = select(&self.classification, capabilities);
+        let selection = select(
+            &self.classification,
+            capabilities,
+            &self.resolver.symbol_table(),
+        );
         for rejection in &selection.rejections {
             self.resolver.reject(rejection);
         }
         Selected {
-            resolver: self.resolver.setting_aside(selection.set_aside),
+            resolver: self
+                .resolver
+                .setting_aside(selection.set_aside, selection.islands),
             modules: self.modules,
+            island: selection.build,
         }
     }
 }
@@ -73,6 +81,8 @@ impl<'tcx> Classified<'tcx> {
 pub struct Selected<'tcx> {
     resolver: Resolver<'tcx>,
     modules: Vec<LocalDefId>,
+    /// How the crate's island is built, when something was set aside for one.
+    island: Option<IslandBuild>,
 }
 
 impl<'tcx> Selected<'tcx> {
@@ -84,6 +94,7 @@ impl<'tcx> Selected<'tcx> {
             tcx,
             krate: resolution.krate,
             spans: resolution.spans,
+            island: self.island,
             failure: resolution.failure,
         }
     }
@@ -95,6 +106,7 @@ pub struct Resolved<'tcx> {
     tcx: TyCtxt<'tcx>,
     krate: Crate,
     spans: SpanTable,
+    island: Option<IslandBuild>,
     failure: Option<ErrorGuaranteed>,
 }
 
@@ -106,9 +118,18 @@ impl Resolved<'_> {
             failure: Cell::new(None),
         };
         let files = backend.generate_crate(&self.krate, &reporter);
+        let failure = self.failure.or(reporter.failure.get());
+        let unit = match self.krate.kind {
+            CrateKind::Library => Unit::Library,
+            CrateKind::Binary { .. } => Unit::Binary,
+        };
+        let artifact = backend.island_file(&self.krate);
         Generated {
             files,
-            failure: self.failure.or(reporter.failure.get()),
+            island: self
+                .island
+                .map(|build| build.manifest(self.krate.name, unit, artifact)),
+            failure,
         }
     }
 }
@@ -133,12 +154,8 @@ impl Diagnostics for Reporter<'_, '_> {
 /// The files a back end produced, and whether any stage reported an error. Only
 /// `Resolved::generate` makes one.
 pub struct Generated {
-    files: Vec<OutputFile>,
-    failure: Option<ErrorGuaranteed>,
-}
-
-impl Generated {
-    pub fn into_parts(self) -> (Vec<OutputFile>, Option<ErrorGuaranteed>) {
-        (self.files, self.failure)
-    }
+    pub files: Vec<OutputFile>,
+    /// The build of the crate's island, when the crate has one.
+    pub island: Option<Manifest>,
+    pub failure: Option<ErrorGuaranteed>,
 }

@@ -7,9 +7,11 @@ use rustc_driver::Compilation;
 use rustc_interface::interface::Compiler;
 use rustc_middle::ty::TyCtxt;
 
-use super::{CrateKind, OUT_ENV, PACKAGE_ENV, WASM_ENV};
+use super::island::{session, write_manifest};
+use super::{CrateKind, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV};
 use crate::codegen::traits::Backend;
 use crate::codegen::typescript::{TypeScript, Wasm};
+use crate::island::manifest::Manifest;
 use crate::pipeline::Analyzed;
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
@@ -28,8 +30,21 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
     } else {
         Wasm::Disabled
     };
-    match (translates(rustc_args), out) {
-        (true, Some(out)) => run_rustc(rustc_and_args.to_vec(), out, wasm, Compilation::Continue),
+    let translated = translates(rustc_args);
+    if let (true, Some(manifest)) = (translated, std::env::var_os(ISLAND_ENV)) {
+        return session::run(rustc_and_args.to_vec(), Path::new(&manifest));
+    }
+    match (translated, out) {
+        (true, Some(out)) => {
+            let callbacks = Callbacks {
+                out,
+                wasm,
+                manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
+                after: Compilation::Continue,
+                failed: false,
+            };
+            run_rustc(rustc_and_args.to_vec(), callbacks)
+        }
         _ => match Process::new(rustc).args(rustc_args).status() {
             Ok(status) if status.success() => ExitCode::SUCCESS,
             Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
@@ -74,17 +89,18 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
         "--edition".to_string(),
         "2024".to_string(),
     ];
-    run_rustc(args, out.to_path_buf(), wasm, Compilation::Stop)
-}
-
-fn run_rustc(mut args: Vec<String>, out: PathBuf, wasm: Wasm, after: Compilation) -> ExitCode {
-    args.push("-Zno-steal-thir".to_string());
-    let mut callbacks = Callbacks {
-        out,
+    let callbacks = Callbacks {
+        out: out.to_path_buf(),
         wasm,
-        after,
+        manifests: None,
+        after: Compilation::Stop,
         failed: false,
     };
+    run_rustc(args, callbacks)
+}
+
+fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> ExitCode {
+    args.push("-Zno-steal-thir".to_string());
     let code =
         rustc_driver::catch_with_exit_code(|| rustc_driver::run_compiler(&args, &mut callbacks));
     if callbacks.failed {
@@ -96,8 +112,25 @@ fn run_rustc(mut args: Vec<String>, out: PathBuf, wasm: Wasm, after: Compilation
 struct Callbacks {
     out: PathBuf,
     wasm: Wasm,
+    /// Where the manifest of a crate with an island is kept for the build that follows, when
+    /// one follows.
+    manifests: Option<PathBuf>,
     after: Compilation,
     failed: bool,
+}
+
+impl Callbacks {
+    /// Hands the crate's island on to the build that compiles it.
+    fn keep(&self, manifest: &Manifest) -> Result<(), String> {
+        match &self.manifests {
+            Some(directory) => write_manifest(directory, manifest)
+                .map_err(|message| format!("rydshift: {message}")),
+            None => Err(format!(
+                "rydshift: `{}` has functions that need an island, which is built for a package: use `rydshift build`",
+                manifest.crate_name
+            )),
+        }
+    }
 }
 
 impl rustc_driver::Callbacks for Callbacks {
@@ -106,16 +139,23 @@ impl rustc_driver::Callbacks for Callbacks {
             return Compilation::Stop;
         }
         let backend = TypeScript { wasm: self.wasm };
-        let (files, failure) = Analyzed::new(tcx)
+        let generated = Analyzed::new(tcx)
             .classify()
             .select(&backend.capabilities())
             .resolve()
-            .generate(&backend)
-            .into_parts();
-        if failure.is_some() {
+            .generate(&backend);
+        if generated.failure.is_some() {
             self.failed = true;
         }
-        for file in files {
+        // A crate whose island cannot be built is not written: its code would load nothing.
+        if let (false, Some(manifest)) = (self.failed, &generated.island)
+            && let Err(message) = self.keep(manifest)
+        {
+            tcx.dcx().err(message);
+            self.failed = true;
+            return Compilation::Stop;
+        }
+        for file in generated.files {
             let (relative, code) = (file.path, file.code);
             let path = self.out.join(&relative);
             let written = path

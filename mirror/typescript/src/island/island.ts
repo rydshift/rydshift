@@ -13,6 +13,12 @@ const MESSAGE_LENGTH = "__rydshift_message_length";
 /** What a WebAssembly module built as a library runs once before anything else in it. */
 const INITIALIZE = "_initialize";
 
+/** What reads a file where there is a file system: the module of that name in Node. */
+interface FileSystem { readFile(path: URL): Promise<Uint8Array<ArrayBuffer>> }
+interface ProcessRuntime { getBuiltinModule?(name: "node:fs/promises"): FileSystem }
+
+declare const process: ProcessRuntime;
+
 /** A value a WebAssembly function takes or gives back. */
 export type Scalar = number | bigint;
 
@@ -46,6 +52,17 @@ export async function instantiate(bytes: BufferSource): Promise<Island> {
 	const initialize = instance.exports[INITIALIZE];
 	if (typeof initialize === "function") initialize();
 	return new Island(instance.exports, memory, host);
+}
+
+/** Loads the island at `location`, which is a file beside the module that asks for it. */
+export async function load(location: URL): Promise<Island> {
+	// A runtime with a file system reads a file itself: its `fetch` may not take a file's address.
+	if (location.protocol === "file:" && typeof process !== "undefined" && typeof process.getBuiltinModule === "function") {
+		return instantiate(await process.getBuiltinModule("node:fs/promises").readFile(location));
+	}
+	const response = await fetch(location);
+	if (!response.ok) throw new Error(`the island at ${location.href} could not be loaded: ${response.status}`);
+	return instantiate(await response.arrayBuffer());
 }
 
 /** The message the island left for its last call, which it keeps until the next one. */

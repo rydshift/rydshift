@@ -1,11 +1,17 @@
 //! Selection: which items a back end cannot translate, given what it expresses.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
 
-use super::classification::{Classification, Owner};
-use crate::codegen::traits::{Capabilities, IslandSupport};
-use crate::ir::need::Need;
-use crate::ir::symbol::{ModuleId, SpanId, SymbolId};
+use super::classification::{
+    Candidate, CannotCross, Classification, Home, ItemNeeds, Owner, Session,
+};
+use super::manifest::{Injection, IslandBuild, Position};
+use super::shim::{exports_module, support_module};
+use crate::codegen::traits::{Capabilities, IslandHost, IslandSupport};
+use crate::ir::island::{Island, IslandSignature};
+use crate::ir::need::{Need, NeedSite};
+use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 
 /// Something in the crate the back end can neither express nor set aside.
 #[derive(PartialEq, Eq, Debug)]
@@ -24,19 +30,91 @@ pub struct Selection {
     /// The items that are not translated: something in each has no form in the output
     /// language.
     pub set_aside: BTreeSet<SymbolId>,
+    /// The items set aside that are reached through an export of an island. Each stands for
+    /// itself and for every item written in it.
+    pub islands: BTreeMap<SymbolId, Island>,
+    /// How the island those are exports of is built, when there are any.
+    pub build: Option<IslandBuild>,
     pub rejections: Vec<Rejection>,
 }
 
-fn rejection(need: Need, capabilities: &Capabilities) -> (String, Option<String>) {
-    match &capabilities.islands {
-        IslandSupport::OptIn(hint) => ((hint.error)(need), Some(hint.help.to_owned())),
-        IslandSupport::Enabled(_) => (
-            format!(
-                "rydshift: {} need an island, which is not implemented",
-                need.plural()
-            ),
-            None,
-        ),
+/// The export an island function is reached through.
+fn export_name(symbol: SymbolId) -> String {
+    format!("__rydshift_island_{}", symbol.0)
+}
+
+/// The signature as it crosses to the island `host` hosts, where a value as wide as a
+/// pointer is the same value only when the island's pointers are as wide as the ones the
+/// crate was analysed with.
+fn crossing(
+    candidate: &Candidate,
+    host: &IslandHost,
+    session: &Session,
+) -> Result<IslandSignature, CannotCross> {
+    // What every export stands on is written into the crate's root.
+    if session.root.is_none() {
+        return Err(CannotCross::ModuleWithoutFile);
+    }
+    let signature = &candidate.signature;
+    let analysed = session.pointer_width;
+    let island = host.target.pointer_width();
+    let widths_differ = island != analysed;
+    let pointer_sized = signature
+        .params
+        .iter()
+        .map(|param| param.scalar)
+        .chain(signature.output)
+        .find(|scalar| widths_differ && scalar.is_pointer_sized());
+    match pointer_sized {
+        Some(scalar) => Err(CannotCross::Width {
+            ty: scalar.rust_name().to_owned(),
+            analysed,
+            island,
+        }),
+        None => Ok(signature.clone()),
+    }
+}
+
+/// The build of the island `islands` are exports of: an export for each beside the function
+/// it reaches, and what the exports stand on in the crate's root.
+fn build(
+    host: &IslandHost,
+    classification: &Classification,
+    root: &Path,
+    islands: &[(&Island, &Home)],
+) -> IslandBuild {
+    let session = &classification.session;
+    let mut modules: BTreeMap<(&PathBuf, Position), Vec<(&Island, &Home)>> = BTreeMap::new();
+    for (island, home) in islands {
+        modules
+            .entry((&home.file, home.position))
+            .or_default()
+            .push((*island, *home));
+    }
+    let mut injections: Vec<Injection> = modules
+        .into_iter()
+        .map(|((file, position), functions)| Injection {
+            file: file.clone(),
+            position,
+            source: exports_module(functions),
+        })
+        .collect();
+    injections.push(Injection {
+        file: root.to_path_buf(),
+        position: Position::End,
+        source: support_module(),
+    });
+    IslandBuild {
+        target: host.target,
+        provides: host.provides.clone(),
+        overflow_checks: session.overflow_checks,
+        debug_assertions: session.debug_assertions,
+        exports: islands
+            .iter()
+            .map(|(island, _)| island.export.clone())
+            .collect(),
+        injections,
+        layouts: classification.layouts.clone(),
     }
 }
 
@@ -55,42 +133,31 @@ fn unshown(others: usize, owner: Owner) -> Option<String> {
 
 /// An item is set aside for any need the back end does not express, and so is every item
 /// whose body it is written in: nothing outside that body can name it, so it is the item
-/// around it that stands for it. Each such need is reported once for the item, where it first
-/// appears: every further place asks for the same remedy, and one expression of a type is
-/// rarely the only one.
-pub fn select(classification: &Classification, capabilities: &Capabilities) -> Selection {
+/// around it that stands for it. The outermost such item is reached through an export of an
+/// island when the back end has islands and the item's signature can cross to one; otherwise
+/// each need in it is reported, once per item, where it first appears.
+pub fn select(
+    classification: &Classification,
+    capabilities: &Capabilities,
+    symbols: &SymbolTable,
+) -> Selection {
     let mut selection = Selection::default();
-    for item in &classification.needs {
-        let unexpressed: Vec<_> = item
-            .sites
-            .iter()
-            .filter(|site| !capabilities.expresses.contains(&site.need))
-            .collect();
-        if unexpressed.is_empty() {
-            continue;
-        }
+    let unexpressed: Vec<(&ItemNeeds, Vec<&NeedSite>)> = classification
+        .needs
+        .iter()
+        .map(|item| {
+            let sites: Vec<&NeedSite> = item
+                .sites
+                .iter()
+                .filter(|site| !capabilities.expresses.contains(&site.need))
+                .collect();
+            (item, sites)
+        })
+        .filter(|(_, sites)| !sites.is_empty())
+        .collect();
+    for (item, _) in &unexpressed {
         if let Owner::Item(symbol) = item.owner {
             selection.set_aside.insert(symbol);
-        }
-        let mut reported: Vec<Need> = Vec::new();
-        for site in &unexpressed {
-            if reported.contains(&site.need) {
-                continue;
-            }
-            reported.push(site.need);
-            let others = unexpressed
-                .iter()
-                .filter(|other| other.need == site.need)
-                .count()
-                .saturating_sub(1);
-            let (message, help) = rejection(site.need, capabilities);
-            selection.rejections.push(Rejection {
-                span: site.span,
-                module: item.module,
-                message,
-                help,
-                note: unshown(others, item.owner),
-            });
         }
     }
     let mut promoted: Vec<SymbolId> = selection.set_aside.iter().copied().collect();
@@ -101,193 +168,105 @@ pub fn select(classification: &Classification, capabilities: &Capabilities) -> S
             promoted.push(*outer);
         }
     }
+    let root_of = |symbol: SymbolId| {
+        let mut root = symbol;
+        while let Some(outer) = classification.enclosing.get(&root) {
+            root = *outer;
+        }
+        root
+    };
+    // Why each outermost item cannot be an island, for those that cannot.
+    let mut refused: BTreeMap<SymbolId, CannotCross> = BTreeMap::new();
+    if let IslandSupport::Enabled(host) = &capabilities.islands {
+        let roots: BTreeSet<SymbolId> = selection
+            .set_aside
+            .iter()
+            .map(|symbol| root_of(*symbol))
+            .collect();
+        let mut homes: BTreeMap<SymbolId, &Home> = BTreeMap::new();
+        for root in roots {
+            let crossed = match classification.candidates.get(&root) {
+                Some(Ok(candidate)) => crossing(candidate, host, &classification.session)
+                    .map(|signature| (signature, &candidate.home)),
+                Some(Err(reason)) => Err(reason.clone()),
+                None => Err(CannotCross::NotAFunction),
+            };
+            match crossed {
+                Ok((signature, home)) => {
+                    homes.insert(root, home);
+                    selection.islands.insert(
+                        root,
+                        Island {
+                            export: export_name(root),
+                            signature,
+                        },
+                    );
+                }
+                Err(reason) => {
+                    refused.insert(root, reason);
+                }
+            }
+        }
+        let exported: Vec<(&Island, &Home)> = selection
+            .islands
+            .iter()
+            .filter_map(|(symbol, island)| Some((island, *homes.get(symbol)?)))
+            .collect();
+        if let (Some(root), false) = (&classification.session.root, exported.is_empty()) {
+            selection.build = Some(build(host, classification, root, &exported));
+        }
+    }
+    for (item, sites) in &unexpressed {
+        // What a need is reported as, or `None` when the item is reached through an island.
+        let report = |need: Need| -> Option<(String, Option<String>)> {
+            match (&capabilities.islands, item.owner) {
+                (IslandSupport::OptIn(hint), _) => {
+                    Some(((hint.error)(need), Some(hint.help.to_owned())))
+                }
+                // A declaration that is not an item of the IR is compiled into the island with
+                // everything else, and needs no export of its own.
+                (IslandSupport::Enabled(_), Owner::Module(_)) => None,
+                (IslandSupport::Enabled(_), Owner::Item(symbol)) => {
+                    let root = root_of(symbol);
+                    let reason = refused.get(&root)?;
+                    let name = symbols
+                        .get(root)
+                        .map_or("this item", |symbol| symbol.name.as_str());
+                    Some((
+                        format!(
+                            "rydshift: {} need an island, and `{name}` cannot be one: {reason}",
+                            need.plural()
+                        ),
+                        None,
+                    ))
+                }
+            }
+        };
+        let mut reported: Vec<Need> = Vec::new();
+        for site in sites {
+            if reported.contains(&site.need) {
+                continue;
+            }
+            reported.push(site.need);
+            let Some((message, help)) = report(site.need) else {
+                continue;
+            };
+            let others = sites
+                .iter()
+                .filter(|other| other.need == site.need)
+                .count()
+                .saturating_sub(1);
+            selection.rejections.push(Rejection {
+                span: site.span,
+                module: item.module,
+                message,
+                help,
+                note: unshown(others, item.owner),
+            });
+        }
+    }
     selection
 }
 
 #[cfg(test)]
-mod tests {
-    use std::collections::{BTreeMap, BTreeSet};
-
-    use super::{Rejection, select};
-    use crate::codegen::traits::{Capabilities, IslandSupport, OptInHint};
-    use crate::ir::need::{Need, NeedSite};
-    use crate::ir::symbol::{ModuleId, SpanId, SymbolId};
-    use crate::island::classification::{Classification, ItemNeeds, Owner};
-
-    fn site(need: Need, span: usize) -> NeedSite {
-        NeedSite {
-            need,
-            span: SpanId(span),
-        }
-    }
-
-    fn item(symbol: usize, module: usize, sites: Vec<NeedSite>) -> ItemNeeds {
-        ItemNeeds {
-            owner: Owner::Item(SymbolId(symbol)),
-            module: ModuleId(module),
-            sites,
-        }
-    }
-
-    fn classification() -> Classification {
-        Classification {
-            needs: vec![
-                item(
-                    3,
-                    1,
-                    vec![site(Need::RawPointer, 7), site(Need::Transmute, 8)],
-                ),
-                ItemNeeds {
-                    owner: Owner::Module(ModuleId(2)),
-                    module: ModuleId(2),
-                    sites: vec![site(Need::ForeignItem, 9)],
-                },
-            ],
-            enclosing: BTreeMap::new(),
-        }
-    }
-
-    fn opt_in(expresses: &[Need]) -> Capabilities {
-        Capabilities {
-            expresses: expresses.iter().copied().collect(),
-            islands: IslandSupport::OptIn(OptInHint {
-                error: |need| format!("no {} without the opt-in", need.plural()),
-                help: "opt in",
-            }),
-        }
-    }
-
-    fn rejected(span: usize, module: usize, message: &str, note: Option<&str>) -> Rejection {
-        Rejection {
-            span: SpanId(span),
-            module: ModuleId(module),
-            message: message.to_owned(),
-            help: Some("opt in".to_owned()),
-            note: note.map(str::to_owned),
-        }
-    }
-
-    fn symbols(ids: &[usize]) -> BTreeSet<SymbolId> {
-        ids.iter().copied().map(SymbolId).collect()
-    }
-
-    #[test]
-    fn an_item_with_an_unexpressed_need_is_set_aside_and_each_need_rejected() {
-        let selection = select(&classification(), &opt_in(&[]));
-        assert_eq!(selection.set_aside, symbols(&[3]));
-        assert_eq!(
-            selection.rejections,
-            vec![
-                rejected(7, 1, "no raw pointers without the opt-in", None),
-                rejected(8, 1, "no `transmute` calls without the opt-in", None),
-                rejected(9, 2, "no foreign items without the opt-in", None),
-            ]
-        );
-    }
-
-    #[test]
-    fn what_the_back_end_expresses_is_left_to_it() {
-        let selection = select(
-            &classification(),
-            &opt_in(&[Need::RawPointer, Need::Transmute, Need::ForeignItem]),
-        );
-        assert!(selection.set_aside.is_empty());
-        assert!(selection.rejections.is_empty());
-        let partly = select(&classification(), &opt_in(&[Need::RawPointer]));
-        assert_eq!(partly.set_aside, symbols(&[3]));
-        assert_eq!(partly.rejections.len(), 2);
-    }
-
-    #[test]
-    fn a_need_is_reported_once_where_it_first_appears_with_a_count_of_the_rest() {
-        let repeated = Classification {
-            needs: vec![
-                item(
-                    4,
-                    1,
-                    vec![
-                        site(Need::RawPointer, 10),
-                        site(Need::Transmute, 11),
-                        site(Need::RawPointer, 12),
-                        site(Need::RawPointer, 13),
-                    ],
-                ),
-                ItemNeeds {
-                    owner: Owner::Module(ModuleId(5)),
-                    module: ModuleId(5),
-                    sites: vec![site(Need::ForeignItem, 20), site(Need::ForeignItem, 21)],
-                },
-            ],
-            enclosing: BTreeMap::new(),
-        };
-        assert_eq!(
-            select(&repeated, &opt_in(&[])).rejections,
-            vec![
-                rejected(
-                    10,
-                    1,
-                    "no raw pointers without the opt-in",
-                    Some("2 more uses in this item are not shown")
-                ),
-                rejected(11, 1, "no `transmute` calls without the opt-in", None),
-                rejected(
-                    20,
-                    5,
-                    "no foreign items without the opt-in",
-                    Some("1 more use in this module is not shown")
-                ),
-            ]
-        );
-        // What the back end expresses is neither reported nor counted among the rest.
-        assert_eq!(
-            select(&repeated, &opt_in(&[Need::RawPointer])).rejections,
-            vec![
-                rejected(11, 1, "no `transmute` calls without the opt-in", None),
-                rejected(
-                    20,
-                    5,
-                    "no foreign items without the opt-in",
-                    Some("1 more use in this module is not shown")
-                ),
-            ]
-        );
-    }
-
-    /// `1` is written in `2`, which is written in `3`; `7` is written in `8`. Only `1` has a
-    /// need, and `9` stands alone with one.
-    fn nested() -> Classification {
-        Classification {
-            needs: vec![
-                item(1, 1, vec![site(Need::LayoutQuery, 30)]),
-                item(9, 1, vec![site(Need::RawPointer, 31)]),
-            ],
-            enclosing: BTreeMap::from([
-                (SymbolId(1), SymbolId(2)),
-                (SymbolId(2), SymbolId(3)),
-                (SymbolId(7), SymbolId(8)),
-            ]),
-        }
-    }
-
-    #[test]
-    fn a_need_in_a_nested_item_sets_aside_every_item_around_it() {
-        let selection = select(&nested(), &opt_in(&[]));
-        // `1` for its own need, then `2` and `3` around it. `7` and `8` need nothing, and
-        // being nested alone sets nothing aside.
-        assert_eq!(selection.set_aside, symbols(&[1, 2, 3, 9]));
-        // The items around it are not reported again: the need is where it is.
-        assert_eq!(
-            selection.rejections,
-            vec![
-                rejected(30, 1, "no memory layout queries without the opt-in", None),
-                rejected(31, 1, "no raw pointers without the opt-in", None),
-            ]
-        );
-    }
-
-    #[test]
-    fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
-        let selection = select(&nested(), &opt_in(&[Need::LayoutQuery]));
-        assert_eq!(selection.set_aside, symbols(&[9]));
-    }
-}
+mod tests;

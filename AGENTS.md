@@ -21,7 +21,9 @@ code in the parity suite and the vanilla playground.
 - `rydshift/`: the compiler, a pipeline of stages.
     - `src/driver/`: the command line (`build`, `compile`) in `mod.rs`; the cargo wrapper
       mode that picks the selected package's targets and the rustc callbacks that run the
-      compiler after analysis in `wrapper.rs`.
+      compiler after analysis in `wrapper.rs`. `island/` builds a crate's island: `build.rs`
+      is the second cargo run and the checks on what it produced, `session.rs` the rustc
+      session inside it, whose file loader writes the exports into the source as it is read.
     - `src/pipeline.rs`: the stages as types, each consumed to make the next:
       `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
       (what is translated) → `Resolved` (the IR) → `Generated` (files).
@@ -31,13 +33,18 @@ code in the parity suite and the vanilla playground.
       anything is resolved: it reads each item's needs (`ir/need.rs`) off rustc's types
       and THIR.
     - `src/island/`: what classification reports and what is selected from it, given what
-      a back end expresses. It knows neither rustc nor any output language.
+      a back end expresses. It knows neither rustc nor any output language. `select.rs`
+      decides which items are set aside and which of them an export reaches; `shim.rs`
+      writes the exports as Rust; `manifest.rs` is what the analysis hands the island's
+      build; `wasm.rs` reads what a built island declares.
     - `src/ir/`: the Rydshift IR. Owned data, independent of rustc and of any output
       language. `ir/std_item/` holds the std library's items as enums, one file per
       family; `ir/std_item/ownership.rs` says what each can drop inside the library.
     - `src/codegen/traits.rs`: `Codegen` (one module) and `Backend` (one crate), the
       traits an output language implements, and `Capabilities`: the needs its language
-      expresses and what it does with the rest.
+      expresses and what it does with the rest. A back end with islands names the target
+      rustc compiles them for and everything its runtime gives one (`IslandHost`), and says
+      where in the output the island goes (`Backend::island_file`).
     - `src/codegen/typescript/`: the TypeScript back end. The only code that touches oxc
       or knows what `@rydshift/mirror` exports (`runtime/`). `calls/` generates std calls
       by family, `drops/` drop glue and live flags, `js/` the oxc AST builders.
@@ -63,9 +70,14 @@ code in the parity suite and the vanilla playground.
   modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
   and `f64.ts`) are generated: `pixi run generate:numeric` writes
   them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
-  `island/` is not a family of `std`: it hosts an island. `Island.instantiate` gives it a
+  `island/` is not a family of `std`: it hosts an island. `Island.load` reads the island
+  from the address of its file, `Island.instantiate` gives it a
   WASI host (`wasi.ts`) in place of an operating system and `Island.call` calls one of its
-  exports, throwing a panic that unwound inside it as the `RustPanic` it is. The host writes
+  exports, throwing a panic that unwound inside it as the `RustPanic` it is. A value crosses
+  through the codec of its type (`codec.ts`: `Island.u32.lower`, `Island.u32.lift`). What
+  the host provides is listed twice, here and as `WasiFunction` in the back end's
+  `runtime/island.rs`, which is what a built island's imports are checked against: add to
+  both. The host writes
   what the island writes through the io module, behind whatever of a line the program has
   waiting, so the two keep their order. A host import never throws, since Rust code is on
   the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return,
@@ -75,9 +87,11 @@ code in the parity suite and the vanilla playground.
   compare the port against it. A test oracle, not part of the runtime.
 - `mirror/island/`: what a crate with islands stands on (`src/support.rs`): it runs an
   island function for an export, catches a panic with its message and every destructor run,
-  and hands the host what was written. It is not a dependency of anything: the compiler
+  and hands the host what was written. Its panic hook prints nothing: the program reports
+  the panic that reaches it, and one the island catches itself is silent. The compiler
   injects that one source file into the crate an island is compiled from, so the file names
-  nothing but `std`. The crate around it exists to compile and test it.
+  nothing but `std`. The crate around it exists to compile and test it, and the fixture
+  probe takes a panic's message the way it does.
 - `mirror/island_probe/`: a crate with islands written by hand, the support source included
   as a module of it the way an injected crate has it. `pixi run build:island-probe` builds
   it for `wasm32-wasip1` with a standard library compiled to unwind, which is how an island
@@ -87,6 +101,8 @@ code in the parity suite and the vanilla playground.
 - `fixtures/`: the parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
   module whose `pub fn main()` and `pub fn panic_case_*()` are test entries.
   `fail/` holds programs the compiler must reject, each a single file or a package directory.
+  `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
+  in to WebAssembly: its modules have functions set aside for an island.
 - `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
   `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
   runtime's numeric modules, from the generators in `numeric-modules/`) and `measure/` (bundle
@@ -105,6 +121,16 @@ pixi run build
 `build` reads `rydshift.toml` beside the package manifest, then at the workspace root
 (`RYDSHIFT_CONFIG` overrides the path). Its only key so far is `wasm = true`, the same as
 `--wasm`; unknown keys are errors.
+
+With the opt-in, a library with functions set aside is compiled a second time, by rustc for
+`wasm32-wasip1`, into `<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it
+and every module with a binding imports that. The second run is `cargo rustc --lib
+--crate-type cdylib -Zbuild-std=std,panic_unwind` with `-C panic=unwind`, through the same
+wrapper: the first build of a target directory compiles the standard library and needs the
+network for its dependencies. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
+the build has one, and is a `build.rustflags` configuration otherwise. The result is
+refused unless it exports every island function, takes nothing its host does not provide
+and can unwind. A binary's island and `rydshift compile` are not built yet and say so.
 
 A library crate's root module is `<dir>/index.ts`. A binary crate's is
 `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's `Process`.
@@ -128,9 +154,12 @@ The runner compiles each fixture package once into an emptied output directory a
 the suite when the build's exit status and the files it wrote disagree. It type-checks the
 output with TypeScript 7 (`strict`, `noUncheckedIndexedAccess`,
 `exactOptionalPropertyTypes`), then runs every entry natively and under Deno, several at a
-time, and compares stdout and stderr byte for byte, the exit code, and the panic message,
-which each side writes to a file of its own. With no modules named, it also builds a package
-that has no `rydshift.toml` again with `--wasm` and requires the same files.
+time, and compares stdout and stderr byte for byte, the exit code, and the message of the
+panic that ended the run, which each side writes to a file of its own. With no modules named,
+it also builds a package that has no `rydshift.toml` again with `--wasm` and requires the
+same files. The type-check is against the language's own library and nothing of a platform;
+the two globals the module that loads an island names are declared in
+`tooling/generated-globals.d.ts`.
 
 With no modules named, it checks that every program in `fixtures/fail/` is rejected with
 exactly the diagnostics its comments name, each at the line of its comment:
@@ -183,10 +212,22 @@ pixi run npm run test:e2e   # build, then the browser spec
   to say, never the resolver's: classification finds every need before resolution, and
   selection sets the item aside, with every item whose body it is written in, since
   nothing outside that body can name it. A set-aside item is never resolved, so nothing
-  else in it is reported. Until islands are implemented a set-aside item is an error,
-  reported once per need per item and worded by the back end (for TypeScript, by whether
-  the build opted in to WebAssembly). A need met during resolution is a defect of the
-  classifier and is reported as one.
+  else in it is reported. Where the back end has no islands for the build, a set-aside
+  item is an error, reported once per need per item and worded by the back end (for
+  TypeScript, by whether the build opted in to WebAssembly). A need met during resolution
+  is a defect of the classifier and is reported as one.
+- **An island function is exactly the function.** The outermost set-aside item is reached
+  through an export when it is a free function, not generic, not `async`, declared directly
+  in a module that is source the export can be written into, and takes and gives values
+  that cross as themselves (`bool`, `char`, integers to 64 bits, floats). Anything else is
+  an error that names the item and the reason (`CannotCross`); a set-aside item is never
+  silently absent. `usize` and `isize` do not cross while the island's pointers are not as
+  wide as the ones the crate was analysed with. A layout query whose answer in the island
+  is not the answer of the analysis stops the island's build at the query: both sessions
+  gather what each query learns (`resolve/classify/layout.rs`) and the island's compares.
+  What is written into the crate never moves a line of it: an export goes at the end of a
+  file, or on the line of a module's closing brace, and a function that reads its caller's
+  location cannot be an island.
 - **No source file over 500 lines.** A file that would pass it becomes a directory
   module with one concern per file. A class is not split: one runtime file is over the limit
   for that reason, `mirror/typescript/src/iter/iter.ts`, the iterator and the adapters that

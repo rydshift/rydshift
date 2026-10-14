@@ -20,6 +20,26 @@ pub fn module_file(krate: &Crate, module: &Module) -> PathBuf {
     path
 }
 
+/// The module that loads a crate's island: beside the crate's root module, under a name no
+/// Rust module can have.
+pub fn island_loader_file(krate: &Crate) -> PathBuf {
+    let directory = match krate.kind {
+        CrateKind::Binary { .. } => PathBuf::from("bin"),
+        CrateKind::Library => PathBuf::new(),
+    };
+    directory.join(format!("{}.island.ts", krate.name))
+}
+
+/// The island's file, which is beside the module that loads it.
+pub fn island_file_name(krate: &Crate) -> String {
+    format!("{}.wasm", krate.name)
+}
+
+/// Where the island's file goes in the output.
+pub fn island_file(krate: &Crate) -> PathBuf {
+    island_loader_file(krate).with_file_name(island_file_name(krate))
+}
+
 /// The `./b.ts`-style specifier that names the file `to` from the file `from`.
 pub fn relative_specifier(from: &Path, to: &Path) -> String {
     let from_directory: Vec<Component<'_>> = from

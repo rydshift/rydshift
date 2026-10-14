@@ -25,7 +25,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
 use crate::ir::generics::GenericParamKind;
 use crate::ir::generics::Generics;
-use crate::ir::item::{Constant, ConstantKind, ConstantRead, Function, TypeAlias};
+use crate::ir::item::{Code, Constant, ConstantKind, ConstantRead, Function, TypeAlias};
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::StdType;
 use crate::ir::types::{AssociatedTypeId, Captures, StdAssociatedType, Type};
@@ -106,7 +106,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
     }
 
-    fn boundary_namespace(ty: &Type) -> Option<RuntimeValue> {
+    pub(in crate::codegen::typescript) fn boundary_namespace(ty: &Type) -> Option<RuntimeValue> {
         match ty {
             Type::Reference {
                 mutable: false,
@@ -238,14 +238,33 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             })
     }
 
-    fn function(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
-        // Each function starts from the module's names, with no locals bound.
+    /// Starts a function's names from the module's, with no locals bound.
+    fn start_function_names(&self) {
         *self.names.borrow_mut() = self
             .naming
             .scopes
             .get(&self.module.id)
             .cloned()
             .unwrap_or_default();
+        // What the module imports is bound for the whole module from the first function that
+        // names it, so no later function may bind its name to something else.
+        for local in self
+            .imports
+            .borrow()
+            .values()
+            .chain(self.type_imports.borrow().values())
+            .chain(self.island_local.borrow().as_ref())
+        {
+            self.names.borrow_mut().reserve(local);
+        }
+    }
+
+    fn function(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
+        self.start_function_names();
+        let (parameters, function_body) = match &function.code {
+            Code::Body { params, body } => (params, body),
+            Code::Island(island) => return self.island_binding(function, island),
+        };
         // A const parameter is bound under its own name, which no temporary may take.
         for param in parent
             .into_iter()
@@ -257,16 +276,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .borrow_mut()
                     .reserve(&self.const_parameter(&param.id));
             }
-        }
-        // An item of another module is bound for the whole module from the first function
-        // that names it, so no later function may bind its name to something else.
-        for local in self
-            .imports
-            .borrow()
-            .values()
-            .chain(self.type_imports.borrow().values())
-        {
-            self.names.borrow_mut().reserve(local);
         }
         *self.locals.borrow_mut() = HashMap::new();
         self.drop_flags.borrow_mut().clear();
@@ -288,8 +297,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         );
         self.projection_names.borrow_mut().clear();
         let mut unresolved = Vec::new();
-        for ty in function
-            .params
+        for ty in parameters
             .iter()
             .map(|param| &param.ty)
             .chain(std::iter::once(&function.output))
@@ -323,13 +331,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .insert(param.id.clone(), callable);
             }
         }
-        self.body.set(Some(&function.body));
-        let mut params: Vec<JsParam<'a>> = function
-            .params
+        self.body.set(Some(function_body));
+        let mut params: Vec<JsParam<'a>> = parameters
             .iter()
             .map(|param| {
-                let wanted = function
-                    .body
+                let wanted = function_body
                     .local(param.local)
                     .map_or_else(|| "_".to_string(), |local| value_case(&local.name));
                 JsParam {
@@ -376,10 +382,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let checked = function.reachable
             && parent.is_none_or(|generics| generics.bounds.is_empty())
             && function.generics.bounds.is_empty();
-        let flags = self.parameter_flags(&function.params);
+        let flags = self.parameter_flags(parameters);
         let body = self.collect(|| {
             if checked {
-                for (declared, emitted) in function.params.iter().zip(&params) {
+                for (declared, emitted) in parameters.iter().zip(&params) {
                     if let Some(namespace) = Self::boundary_namespace(&declared.ty) {
                         let expect = self.runtime_member(namespace, ScalarMethod::Expect.as_str());
                         let call = self.js.call(expect, [self.js.ident(&emitted.name)]);
@@ -387,14 +393,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     }
                 }
             }
-            for (declared, emitted) in function.params.iter().zip(&params) {
+            for (declared, emitted) in parameters.iter().zip(&params) {
                 if let Some(pattern) = &declared.pattern {
                     self.bind_pattern_value(pattern, self.js.ident(&emitted.name));
                 }
             }
-            self.expression_into(&function.body.value, &Dest::Return);
+            self.expression_into(&function_body.value, &Dest::Return);
         });
-        let body = self.dropping_parameters(&function.params, flags, body);
+        let body = self.dropping_parameters(parameters, flags, body);
         JsFunction {
             type_params: parent
                 .into_iter()

@@ -139,8 +139,27 @@ Rust that TypeScript cannot express exactly (raw pointers, unions, memory layout
 queries, `transmute`, SIMD, foreign functions) can only run as WebAssembly, which
 is opt-in: set `wasm = true` in a `rydshift.toml` beside the package manifest or
 at the workspace root, or pass `--wasm`. Without the opt-in such code is an error
-that says so. Compiling it to WebAssembly is not implemented yet, so today the
-opt-in changes only the error.
+that says so.
+
+With it, `rydshift build` sets each function that has such code aside, compiles
+the library once more with rustc for `wasm32-wasip1`, and writes the result
+beside the generated code as `<crate>.wasm`: an island. The function is still
+there in TypeScript, under its own name and signature, and calls into the
+island. A panic in the island unwinds there, with every destructor run, and
+goes on through the TypeScript as the panic it is; what the island prints
+keeps its place in the program's output.
+
+So far an island function is a free function that is not generic and takes and
+returns `bool`, `char`, integers up to 64 bits and floats. Anything else that
+would need an island is an error that says why it cannot be one. `usize` and
+`isize` do not cross, because a pointer is 32 bits in the island, and a layout
+query whose answer is different there stops the build. Islands of a binary and
+of `rydshift compile` are not built yet.
+
+The first island build of a target directory compiles the standard library for
+the island's target, which takes a minute and fetches its dependencies. The
+loader uses top-level `await` and WebAssembly exception handling, so an island
+needs a current browser or runtime.
 
 The compiler reports anything it cannot translate exactly as an error at the
 offending span. A module with an error is left out of the output and the build
@@ -157,7 +176,7 @@ pixi run test:mirror   # the runtime library's own tests
 pixi run test:unit     # Rust unit tests
 ```
 
-The parity suite compiles the `fixtures` crate with rydshift, type-checks the
+The parity suite compiles each fixtures crate with rydshift, type-checks the
 output with TypeScript 7, then runs every `main` and `panic_case_*` entry both
 natively and under Deno and compares stdout and stderr byte for byte, the exit
 code, and the panic message. It also compiles each program in `fixtures/fail/`
@@ -169,14 +188,17 @@ comments name, each at its line. Pass module names to run a subset:
 
 ```
 rydshift/            the compiler: a rustc driver
-  src/driver/        command line, cargo integration, rustc callbacks
+  src/driver/        command line, cargo integration, rustc callbacks, island builds
   src/resolve/       rustc's THIR to the Rydshift IR, and what each item needs
   src/ir/            the IR, independent of rustc and of the output language
-  src/island/        what a back end cannot express and what is set aside for it
+  src/island/        what a back end cannot express, what is set aside for it,
+                     and the exports that reach it
   src/codegen/       back ends; typescript/ prints the IR through an oxc AST
 mirror/typescript/   @rydshift/mirror, the runtime library
+mirror/island/       the Rust every island is compiled with
 mirror/rust/         Rust declarations of JavaScript and web APIs
-fixtures/            the parity fixtures crate, and fail/ for rejected programs
+fixtures/            the parity fixtures crate, islands/ for functions set aside,
+                     and fail/ for rejected programs
 tooling/             test runner and the native fixture probe
 playground/          SvelteKit and vanilla JavaScript demos
 docs/                whitepaper and design notes

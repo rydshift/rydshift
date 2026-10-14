@@ -6,7 +6,7 @@ use crate::ir::body::{Block, Body, Statement};
 use crate::ir::call::TraitId;
 use crate::ir::call::{CallItem, Proof, ProofSource};
 use crate::ir::expression::{Expression, ExpressionKind, MatchArm};
-use crate::ir::item::Item;
+use crate::ir::item::{Code, Item};
 use crate::ir::pattern::{BindingRead, Pattern};
 use crate::ir::symbol::SymbolId;
 use crate::ir::types::{AssociatedTypeId, Type};
@@ -64,14 +64,20 @@ pub(in crate::codegen::typescript) fn item_symbols(item: &Item, symbols: &mut BT
 }
 
 fn function_symbols(function: &crate::ir::item::Function, symbols: &mut BTreeSet<SymbolId>) {
-    for param in &function.params {
-        type_symbols(&param.ty, symbols);
-        if let Some(pattern) = &param.pattern {
-            pattern_symbols(pattern, symbols);
-        }
-    }
     type_symbols(&function.output, symbols);
-    body_symbols(&function.body, symbols);
+    match &function.code {
+        Code::Body { params, body } => {
+            for param in params {
+                type_symbols(&param.ty, symbols);
+                if let Some(pattern) = &param.pattern {
+                    pattern_symbols(pattern, symbols);
+                }
+            }
+            body_symbols(body, symbols);
+        }
+        // What crosses to an island is a value of the machine, which names no item.
+        Code::Island(_) => {}
+    }
 }
 
 fn body_symbols(body: &Body, symbols: &mut BTreeSet<SymbolId>) {

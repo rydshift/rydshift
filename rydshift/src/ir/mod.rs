@@ -38,6 +38,7 @@ pub mod call;
 pub mod expression;
 pub mod format;
 pub mod generics;
+pub mod island;
 pub mod item;
 pub mod need;
 pub mod operator;
