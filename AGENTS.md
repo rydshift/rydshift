@@ -154,9 +154,9 @@ each static. Every export is named by its crate's key (`rydshift:lib:<crate>:isl
 
 `rydshift compile` analyses the file in process; when something in it needs an island, it
 writes a package around the file under `RYDSHIFT_COMPILE_DIR` (by default
-`rydshift-compile` in the system's temporary directory) and builds the island from it the
-same way, with one target directory for every file, so the standard library for the
-island's target is compiled once.
+`rydshift/compile` in the user's cache directory, never a directory other users can write
+to) and builds the island from it the same way, with one target directory for every file, so
+the standard library for the island's target is compiled once.
 
 A library crate's root module is `<dir>/index.ts`. A binary crate's is
 `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's `Process`.

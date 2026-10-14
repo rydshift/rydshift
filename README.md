@@ -164,8 +164,8 @@ it is compiled into the island and never called from TypeScript.
 and a layout query whose answer is different there stops the build. A binary's
 island is the program's: its library's island functions run in it too, so the
 program has one copy of each static. `rydshift compile` builds a file's island
-from a package it writes under `RYDSHIFT_COMPILE_DIR`, or the system's
-temporary directory.
+from a package it writes under `RYDSHIFT_COMPILE_DIR`, or `rydshift/compile`
+in the user's cache directory.
 
 The first island build of a target directory compiles the standard library for
 the island's target, which takes a minute and fetches its dependencies. The

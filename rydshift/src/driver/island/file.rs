@@ -5,9 +5,25 @@ use std::path::{Path, PathBuf};
 use super::build::{Cargo, build_islands};
 use crate::driver::CrateKind;
 
-/// Where a file compiled alone has its island built; a directory under the system's
-/// temporary directory when it is not set.
+/// Where a file compiled alone has its island built; `rydshift/compile` in the user's cache
+/// directory when it is not set.
 const COMPILE_DIR_ENV: &str = "RYDSHIFT_COMPILE_DIR";
+
+/// The directory of the user's caches. It is the user's own: a directory every user can
+/// write to, as the system's temporary directory can be, would let another user put a
+/// package there for this build to run.
+fn user_cache_dir() -> Option<PathBuf> {
+    let variable = |name: &str| std::env::var_os(name).filter(|value| !value.is_empty());
+    if cfg!(windows) {
+        variable("LOCALAPPDATA").map(PathBuf::from)
+    } else if cfg!(target_os = "macos") {
+        std::env::home_dir().map(|home| home.join("Library").join("Caches"))
+    } else {
+        variable("XDG_CACHE_HOME")
+            .map(PathBuf::from)
+            .or_else(|| std::env::home_dir().map(|home| home.join(".cache")))
+    }
+}
 
 /// A file compiled alone, as a crate, and the package its island is built from: one written
 /// around the file, under a directory every such build shares, so that the standard library
@@ -31,10 +47,15 @@ impl FileCrate {
             .and_then(|stem| stem.to_str())
             .map(|stem| stem.replace('-', "_"))
             .ok_or_else(|| format!("{} has no name a crate can have", file.display()))?;
-        let shared = std::env::var_os(COMPILE_DIR_ENV).map_or_else(
-            || std::env::temp_dir().join("rydshift-compile"),
-            PathBuf::from,
-        );
+        let shared = match std::env::var_os(COMPILE_DIR_ENV) {
+            Some(shared) => PathBuf::from(shared),
+            None => user_cache_dir()
+                .ok_or_else(|| {
+                    format!("rydshift: there is no cache directory to build the island of {} in: set {COMPILE_DIR_ENV}", file.display())
+                })?
+                .join("rydshift")
+                .join("compile"),
+        };
         let mut hasher = std::hash::DefaultHasher::new();
         std::hash::Hash::hash(&file, &mut hasher);
         let package = shared.join("packages").join(format!(
@@ -115,5 +136,20 @@ impl FileCrate {
             binaries: &binaries,
         };
         build_islands(&cargo, &manifests, out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::user_cache_dir;
+
+    #[test]
+    fn the_default_directory_is_the_user_s_own() {
+        let cache = user_cache_dir();
+        assert!(cache.is_some(), "the user has no cache directory");
+        assert!(
+            cache.is_some_and(|cache| !cache.starts_with(std::env::temp_dir())),
+            "the cache directory is in the temporary directory"
+        );
     }
 }
