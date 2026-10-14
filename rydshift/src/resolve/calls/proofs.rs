@@ -73,7 +73,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         trait_refs
             .into_iter()
             .filter(|trait_ref| {
-                trait_ref.def_id.is_local()
+                self.resolver.is_user(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
             })
             .filter(|trait_ref| {

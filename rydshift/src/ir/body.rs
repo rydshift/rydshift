@@ -6,7 +6,7 @@ use super::symbol::{LocalId, SpanId};
 use super::types::Type;
 
 /// A variable or parameter of a body.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Local {
     /// The Rust name; several locals of one body may share it through shadowing.
     pub name: String,
@@ -19,20 +19,20 @@ pub struct Local {
     pub extended: Option<TemporaryScope>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LocalInitialization {
     Initialized,
     Uninitialized,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct LocalUsage {
     pub initialization: LocalInitialization,
     pub moves: Vec<SpanId>,
     pub capture: Option<SpanId>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UnsupportedMoveKind {
     Partial(LocalId),
     Place,
@@ -40,14 +40,16 @@ pub enum UnsupportedMoveKind {
     Temporary,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub struct UnsupportedMove {
     pub span: SpanId,
     pub kind: UnsupportedMoveKind,
 }
 
 /// The payload of a variant of a standard enum.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash,
+)]
 pub enum StdPayload {
     Some,
     Ok,
@@ -55,7 +57,9 @@ pub enum StdPayload {
 }
 
 /// One step from a value to a part of it that can move out on its own.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash,
+)]
 pub enum PartStep {
     /// A field of a variant of a struct or an enum, or of a tuple, whose variant is 0.
     Field {
@@ -66,7 +70,7 @@ pub enum PartStep {
 }
 
 /// When a part of a local moves out.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MoveSite {
     /// When the expression with this span is evaluated.
     Evaluated(SpanId),
@@ -76,7 +80,7 @@ pub enum MoveSite {
 }
 
 /// A part of a local that is moved out on its own, leaving the rest of the local in place.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct PartialMove {
     pub site: MoveSite,
     pub local: LocalId,
@@ -84,7 +88,7 @@ pub struct PartialMove {
 }
 
 /// The code of a function, with the locals it declares indexed by `LocalId`.
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Body {
     pub locals: Vec<Local>,
     pub unsupported_moves: Vec<UnsupportedMove>,
@@ -132,14 +136,14 @@ impl Body {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Block {
     pub statements: Vec<Statement>,
     /// The expression the block evaluates to; without one its value is `()`.
     pub tail: Option<Box<Expression>>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum Statement {
     Let {
         pattern: Pattern,

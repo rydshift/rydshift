@@ -10,7 +10,8 @@ use rustc_span::Span;
 use super::super::paths::std_path;
 use super::BodyResolver;
 use super::bindings::{collect_pattern_bindings, replace_pattern_bindings};
-use crate::ir::expression::{Expression, ExpressionKind, Literal, StdConstructor};
+use crate::ir::constructor::StdConstructor;
+use crate::ir::expression::{Expression, ExpressionKind, Literal};
 use crate::ir::pattern::{
     BindingMode, BindingRead, Pattern, ReferenceMutability, SliceKind, SliceRest, SliceRestView,
 };
@@ -76,7 +77,12 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     .iter()
                     .map(|field| (field.field.as_usize(), self.pattern(&field.pattern)))
                     .collect();
-                if adt_def.did().is_local() {
+                if self
+                    .resolver
+                    .reject_linked_fields(adt_def.did(), pattern.span)
+                {
+                    Pattern::Wildcard
+                } else if self.resolver.is_user(adt_def.did()) {
                     match self.resolver.symbol_of(adt_def.did()) {
                         Some(symbol) => Pattern::Adt {
                             symbol,
@@ -137,6 +143,14 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                         .error(pattern.span, "rydshift: this leaf pattern is not supported");
                     return Pattern::Wildcard;
                 };
+                if self.resolver.reject_linked_fields(adt.did(), pattern.span) {
+                    // What the pattern binds is still declared, so nothing that reads it is
+                    // reported again.
+                    for field in subpatterns.iter() {
+                        self.pattern(&field.pattern);
+                    }
+                    return Pattern::Wildcard;
+                }
                 match self.resolver.symbol_of(adt.did()) {
                     Some(symbol) => Pattern::Adt {
                         symbol,

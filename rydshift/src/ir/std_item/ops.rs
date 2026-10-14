@@ -3,7 +3,7 @@
 use super::StdTrait;
 use crate::ir::operator::{BinaryOp, UnaryOp};
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OpsFunction {
     /// The method of an operator trait: `Add::add`, `BitAnd::bitand`.
     Binary(BinaryOp),

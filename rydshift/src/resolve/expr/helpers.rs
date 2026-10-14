@@ -7,7 +7,8 @@ use rustc_span::Span;
 
 use super::super::body::BodyResolver;
 use crate::ir::call::Proof;
-use crate::ir::expression::{ClosureKind, Expression, ExpressionKind, Literal, StdConstructor};
+use crate::ir::constructor::StdConstructor;
+use crate::ir::expression::{ClosureKind, Expression, ExpressionKind, Literal};
 use crate::ir::item::Param;
 use crate::ir::operator::BinaryOp;
 use crate::ir::std_item::{StdTrait, StdType};

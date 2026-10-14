@@ -1,6 +1,6 @@
 //! Maps, sets, deques, and heaps.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CollectionKind {
     HashMap,
     HashSet,
@@ -12,7 +12,7 @@ pub enum CollectionKind {
 
 /// The functions of maps, sets, deques and heaps that are not one of their own methods: a
 /// method of an entry, or a standard trait a collection implements.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CollectionFunction {
     /// `From<[T; N]>`.
     From(CollectionKind),

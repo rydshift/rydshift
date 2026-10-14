@@ -19,6 +19,7 @@ mod codegen;
 mod driver;
 pub mod ir;
 mod island;
+mod link;
 mod pipeline;
 mod resolve;
 

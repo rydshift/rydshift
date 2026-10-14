@@ -28,7 +28,7 @@ impl<'ir> CrateIndex<'ir> {
             modules: HashMap::new(),
             implementations: HashMap::new(),
         };
-        for module in &krate.modules {
+        for module in krate.all_modules() {
             index.modules.insert(module.id, module);
             for item in &module.items {
                 index.insert_item(item);

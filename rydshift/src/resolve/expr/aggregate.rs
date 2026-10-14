@@ -7,7 +7,8 @@ use super::super::body::BodyResolver;
 use super::super::paths::{is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
 use crate::ir::call::{Call, CallItem};
-use crate::ir::expression::{Expression, ExpressionKind, Literal, StdConstructor, StdField};
+use crate::ir::constructor::StdConstructor;
+use crate::ir::expression::{Expression, ExpressionKind, Literal, StdField};
 use crate::ir::generics::GenericParamId;
 use crate::ir::std_item::collection::CollectionFunction;
 use crate::ir::std_item::range::RangeFunction;
@@ -53,7 +54,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     None => return self.unresolved(id, "an array repeat length"),
                 }
             }
-            ExprKind::Adt(adt) if adt.adt_def.did().is_local() => {
+            ExprKind::Adt(adt) if self.resolver.is_user(adt.adt_def.did()) => {
+                if self.resolver.reject_linked_fields(adt.adt_def.did(), span) {
+                    return self.unresolved_expression(id);
+                }
                 let Some(symbol) = self.resolver.symbol_of(adt.adt_def.did()) else {
                     return self.unresolved(id, "an unresolved algebraic data type");
                 };
@@ -186,6 +190,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         field,
                     }
                 } else {
+                    if self.resolver.reject_linked_fields(adt.did(), span) {
+                        return self.unresolved_expression(id);
+                    }
                     let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
                         return self.unresolved(id, "a field of an unresolved type");
                     };

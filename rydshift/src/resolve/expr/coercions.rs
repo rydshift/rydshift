@@ -13,7 +13,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         match ty.kind() {
             TyKind::Dynamic(predicates, ..) => predicates
                 .principal_def_id()
-                .is_some_and(|trait_id| !trait_id.is_local()),
+                .is_some_and(|trait_id| !self.resolver.is_user(trait_id)),
             TyKind::Ref(_, pointee, _) => self.standard_trait_object_target(*pointee),
             TyKind::Adt(_, arguments) => arguments
                 .types()
@@ -110,7 +110,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             if source_predicates.principal_def_id() == Some(principal.def_id) {
                 return CoercionKind::Unsize;
             }
-            if !principal.def_id.is_local()
+            if !self.resolver.is_user(principal.def_id)
                 && !matches!(
                     StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
                     Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future)
@@ -130,7 +130,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 proof: Box::new(self.selected_proof(selected, span)),
             };
         }
-        if !principal.def_id.is_local() {
+        if !self.resolver.is_user(principal.def_id) {
             if span.from_expansion() {
                 return CoercionKind::Unsize;
             }

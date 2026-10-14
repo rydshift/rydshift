@@ -2,7 +2,7 @@
 
 use super::matched::{PatternMove, pattern_move};
 use crate::ir::body::{PartStep, StdPayload};
-use crate::ir::expression::StdConstructor;
+use crate::ir::constructor::StdConstructor;
 use crate::ir::pattern::{BindingRead, Pattern};
 
 /// The parts of a value that `pattern` binds by value, each as the steps that lead to it. None

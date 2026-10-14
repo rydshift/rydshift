@@ -287,7 +287,7 @@ pub(in crate::resolve) fn associated_type_id(
     resolver: &Resolver<'_>,
     def_id: DefId,
 ) -> Option<AssociatedTypeId> {
-    if def_id.is_local() {
+    if resolver.is_user(def_id) {
         return resolver.symbol_of(def_id).map(AssociatedTypeId::User);
     }
     let item_name = resolver.tcx.item_name(def_id);

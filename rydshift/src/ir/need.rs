@@ -5,7 +5,9 @@ use super::symbol::SpanId;
 /// A construct that is more than values, references and calls: memory as bytes, a layout, or
 /// code that is not Rust. A back end says which of these it expresses; what it does not is
 /// set aside for an island, or rejected.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
+)]
 pub enum Need {
     RawPointer,
     Union,
@@ -17,7 +19,7 @@ pub enum Need {
 }
 
 /// What a layout query learns of the type it is asked of.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum LayoutAspect {
     Size,
     Alignment,
@@ -98,7 +100,7 @@ impl Need {
 }
 
 /// Where an item has a need.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub struct NeedSite {
     pub need: Need,
     pub span: SpanId,

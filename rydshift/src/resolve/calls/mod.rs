@@ -49,7 +49,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
         };
         let generic_args = generic_args.skip_binder();
-        let external_path = (!def_id.is_local()).then(|| std_key(self.resolver.tcx, *def_id));
+        let external_path =
+            (!self.resolver.is_user(*def_id)).then(|| std_key(self.resolver.tcx, *def_id));
         if external_path.as_deref().and_then(SpecialCall::parse) == Some(SpecialCall::ClosureCall) {
             let receiver = if self.resolver.tcx.lang_items().fn_once_trait()
                 == self.resolver.tcx.trait_of_assoc(*def_id)
@@ -71,7 +72,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 },
                 arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
             }
-        } else if def_id.is_local()
+        } else if self.resolver.is_user(*def_id)
             && let Some(trait_def) = self.resolver.tcx.trait_of_assoc(*def_id)
             && let (Some(trait_symbol), Some(method_symbol)) = (
                 self.resolver.symbol_of(trait_def),
@@ -96,7 +97,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 },
                 arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
             }
-        } else if def_id.is_local() {
+        } else if self.resolver.is_user(*def_id) {
             match self.resolver.symbol_of(*def_id) {
                 Some(symbol) => ExpressionKind::Call {
                     call: self.function_call(symbol, *def_id, generic_args, span),
@@ -320,7 +321,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .map(|symbol| (symbol, target, instance.args))
     }
 
-    fn unresolved_expression(&self, id: ExprId) -> Expression {
+    pub(in crate::resolve) fn unresolved_expression(&self, id: ExprId) -> Expression {
         let expression = &self.thir[id];
         Expression {
             kind: ExpressionKind::Literal(Literal::Unit),

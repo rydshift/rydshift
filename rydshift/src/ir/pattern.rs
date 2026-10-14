@@ -1,23 +1,24 @@
 //! Patterns.
 
 use super::call::Proof;
-use super::expression::{Literal, StdConstructor};
+use super::constructor::StdConstructor;
+use super::expression::Literal;
 use super::symbol::{LocalId, SpanId, SymbolId};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BindingMode {
     ByValue,
     BySharedReference,
     ByMutableReference,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ReferenceMutability {
     Shared,
     Mutable,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum BindingRead {
     Move,
     Copy {
@@ -26,7 +27,7 @@ pub enum BindingRead {
     },
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct SliceRest {
     pub pattern: Box<Pattern>,
     pub view: SliceRestView,
@@ -34,19 +35,19 @@ pub struct SliceRest {
 }
 
 /// Whether a slice pattern matches an array, whose length is in its type, or a slice.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SliceKind {
     Array,
     Slice,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum SliceRestView {
     Shared(super::types::Type),
     Mutable(super::types::Type),
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum Pattern {
     /// `_`: matches anything and binds nothing.
     Wildcard,

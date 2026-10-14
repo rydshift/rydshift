@@ -3,7 +3,7 @@
 use crate::ir::types::{FloatType, IntType};
 
 /// A numeric type.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Numeric {
     Int(IntType),
     Float(FloatType),
@@ -191,7 +191,7 @@ named_methods! {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum NumFunction {
     Method(Numeric, NumMethod),
     Ascii(AsciiMethod),

@@ -9,7 +9,7 @@ use super::generics::{GenericParamId, TraitRef};
 use super::std_item::StdType;
 use super::symbol::SymbolId;
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IntType {
     I8,
     I16,
@@ -25,20 +25,20 @@ pub enum IntType {
     Usize,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FloatType {
     F32,
     F64,
 }
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum ArrayLength {
     Constant(u64),
     Parameter(GenericParamId),
 }
 
 /// The type of a value. Lifetimes are checked by rustc and are not part of it.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Type {
     Unit,
     Never,
@@ -79,7 +79,7 @@ pub enum Type {
     Host(String),
 }
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum AssociatedTypeId {
     User(SymbolId),
     Std(StdAssociatedType),
@@ -87,14 +87,14 @@ pub enum AssociatedTypeId {
 
 /// `dyn Trait<Associated = Type>`: the principal trait of a trait object's vtable, and the
 /// associated types the trait object fixes.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TraitObject {
     pub trait_id: TraitId,
     pub associated: Vec<(AssociatedTypeId, Type)>,
 }
 
 /// What a callable value owns, and so drops when it is dropped.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Captures {
     /// A function, or a closure that owns nothing with a destructor.
     None,
@@ -104,7 +104,7 @@ pub enum Captures {
     Unknown,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdAssociatedType {
     Err,
     Error,

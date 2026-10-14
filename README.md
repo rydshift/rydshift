@@ -131,6 +131,9 @@ neither. A binary's root module is
 deno run -A out/bin/my_tool.ts
 ```
 
+A binary's code calls into the library of its package as Rust does, and its
+generated code imports the library's modules from the same output.
+
 Compile a single file, as a library or as a binary:
 
 ```bash

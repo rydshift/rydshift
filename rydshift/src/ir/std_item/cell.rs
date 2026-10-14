@@ -1,6 +1,6 @@
 //! Reference-counted pointers and interior mutability.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CellFunction {
     RcNew,
     RcDeref,

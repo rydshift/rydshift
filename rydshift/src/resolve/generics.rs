@@ -109,7 +109,7 @@ impl<'tcx> Resolver<'tcx> {
         trait_ref: RustTraitRef<'tcx>,
         span: Span,
     ) -> Option<TraitRef> {
-        let trait_id = if trait_ref.def_id.is_local() {
+        let trait_id = if self.is_user(trait_ref.def_id) {
             TraitId::User(self.symbol_of(trait_ref.def_id)?)
         } else {
             let path = super::paths::std_path(self.tcx, trait_ref.def_id);
@@ -149,7 +149,7 @@ impl<'tcx> Resolver<'tcx> {
         for (clause, span) in clauses {
             elaborated.push((clause, span));
             let Some(bound) = trait_ref_of(tcx, clause)
-                .filter(|bound| !bound.def_id.is_local() && dictionary_self(*bound))
+                .filter(|bound| !self.is_user(bound.def_id) && dictionary_self(*bound))
             else {
                 continue;
             };
@@ -236,7 +236,7 @@ impl<'tcx> Resolver<'tcx> {
         clauses: Vec<(ty::Clause<'tcx>, Span)>,
         generic_args: GenericArgsRef<'tcx>,
     ) -> Vec<RustTraitRef<'tcx>> {
-        self.with_implied_records(clauses, def_id.is_local())
+        self.with_implied_records(clauses, self.is_user(def_id))
             .into_iter()
             .filter_map(|(clause, _clause_span)| {
                 let trait_clause = clause.as_trait_clause()?;

@@ -67,7 +67,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     }
 
     fn holds_value(&self, def_id: DefId) -> bool {
-        def_id.is_local()
+        self.resolver.is_user(def_id)
             || matches!(
                 StdType::parse(&std_path(self.resolver.tcx, def_id)),
                 Some(

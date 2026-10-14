@@ -269,7 +269,7 @@ impl<'tcx> Resolver<'tcx> {
                         captures: Captures::Unknown,
                     }
                 } else {
-                    let trait_id = if principal.def_id.is_local() {
+                    let trait_id = if self.is_user(principal.def_id) {
                         self.symbol_of(principal.def_id).map(TraitId::User)
                     } else {
                         StdTrait::parse(&super::paths::std_path(self.tcx, principal.def_id))
@@ -295,7 +295,7 @@ impl<'tcx> Resolver<'tcx> {
                     })
                 }
             }
-            TyKind::Adt(adt, args) if adt.did().is_local() => match self.symbol_of(adt.did()) {
+            TyKind::Adt(adt, args) if self.is_user(adt.did()) => match self.symbol_of(adt.did()) {
                 Some(symbol) => Type::Adt(
                     symbol,
                     args.types()
@@ -304,7 +304,7 @@ impl<'tcx> Resolver<'tcx> {
                 ),
                 None => self.unresolved_type(ty, span),
             },
-            TyKind::Adt(adt, args) if !adt.did().is_local() => {
+            TyKind::Adt(adt, args) if !self.is_user(adt.did()) => {
                 self.std_adt_type(adt, args, ty, span)
             }
             TyKind::Alias(..)
@@ -322,7 +322,7 @@ impl<'tcx> Resolver<'tcx> {
                 let Some(trait_def) = self.tcx.trait_of_assoc(associated_def) else {
                     return self.unresolved_type(ty, span);
                 };
-                let trait_id = if trait_def.is_local() {
+                let trait_id = if self.is_user(trait_def) {
                     match self.symbol_of(trait_def) {
                         Some(symbol) => TraitId::User(symbol),
                         None => return self.unresolved_type(ty, span),
@@ -334,7 +334,7 @@ impl<'tcx> Resolver<'tcx> {
                         None => return self.unresolved_type(ty, span),
                     }
                 };
-                let associated = if associated_def.is_local() {
+                let associated = if self.is_user(associated_def) {
                     match self.symbol_of(associated_def) {
                         Some(symbol) => AssociatedTypeId::User(symbol),
                         None => return self.unresolved_type(ty, span),

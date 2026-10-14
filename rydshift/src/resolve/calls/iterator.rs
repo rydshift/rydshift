@@ -121,7 +121,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             let receiver = receiver.peel_refs();
             let proved = match receiver.kind() {
                 TyKind::Param(_) => true,
-                TyKind::Adt(definition, _) => definition.did().is_local(),
+                TyKind::Adt(definition, _) => self.resolver.is_user(definition.did()),
                 _ => false,
             };
             if proved {

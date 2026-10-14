@@ -1,6 +1,6 @@
 //! Comparison functions.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CmpFunction {
     Max,
     Min,

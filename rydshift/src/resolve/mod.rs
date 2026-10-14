@@ -22,13 +22,16 @@ use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{TyCtxt, TypingEnv};
-use rustc_span::{ErrorGuaranteed, Span};
+use rustc_span::{DUMMY_SP, ErrorGuaranteed, Span};
 
+use crate::ir::adt::Representation;
+use crate::ir::item::Item;
 use crate::ir::need::Need;
 use crate::ir::operator::Overflow;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use crate::ir::{Crate, CrateKind, Entry, Module};
 use crate::island::select::{Export, Rejection};
+use crate::link::{ItemKey, Library};
 use body::proofs::bounds::termination;
 
 /// The source positions the IR refers to by `SpanId`.
@@ -38,6 +41,14 @@ pub struct SpanTable {
 }
 
 impl SpanTable {
+    /// A table whose first `count` ids are positions of another session: the library's,
+    /// which are nowhere in this one.
+    fn after(count: usize) -> Self {
+        SpanTable {
+            spans: vec![DUMMY_SP; count],
+        }
+    }
+
     fn add(&mut self, span: Span) -> SpanId {
         self.spans.push(span);
         SpanId(self.spans.len().saturating_sub(1))
@@ -45,6 +56,10 @@ impl SpanTable {
 
     pub fn get(&self, id: SpanId) -> Option<Span> {
         self.spans.get(id.0).copied()
+    }
+
+    pub fn len(&self) -> usize {
+        self.spans.len()
     }
 }
 
@@ -54,6 +69,10 @@ pub struct Resolution {
     pub krate: Crate,
     pub spans: SpanTable,
     pub failure: Option<ErrorGuaranteed>,
+    /// How many modules the crate has, those left out included.
+    pub module_count: usize,
+    /// The key of each item of the crate, by which the crates that use it find it.
+    pub keys: Vec<(ItemKey, SymbolId)>,
 }
 
 pub struct Resolver<'tcx> {
@@ -67,6 +86,10 @@ pub struct Resolver<'tcx> {
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
+    /// The items of the library the crate links, by their keys.
+    linked: FxHashMap<ItemKey, SymbolId>,
+    /// The library's modules, as the library resolved them.
+    library: Vec<Module>,
     module_ids: FxHashMap<LocalDefId, ModuleId>,
     /// The module being resolved, which an error is charged to.
     current: Cell<Option<ModuleId>>,
@@ -192,13 +215,62 @@ impl<'tcx> Resolver<'tcx> {
         self.spans.borrow_mut().add(span)
     }
 
+    /// The item `def_id` is: one of the crate's, or one of the library it links.
     pub fn symbol_of(&self, def_id: DefId) -> Option<SymbolId> {
-        self.symbol_ids.borrow().get(&def_id).copied()
+        let own = self.symbol_ids.borrow().get(&def_id).copied();
+        own.or_else(|| self.linked_symbol(def_id))
+    }
+
+    fn linked_symbol(&self, def_id: DefId) -> Option<SymbolId> {
+        if def_id.is_local() || self.linked.is_empty() {
+            return None;
+        }
+        self.linked.get(&item_key(self.tcx, def_id)).copied()
+    }
+
+    /// Reports `def_id` at `span` when it is a type of the library the crate links whose values
+    /// stay in the library's island: only code set aside there reads, builds or matches its
+    /// fields. Whether it was reported.
+    pub fn reject_linked_fields(&self, def_id: DefId, span: Span) -> bool {
+        let Some(symbol) = self.linked_symbol(def_id) else {
+            return false;
+        };
+        let opaque = self
+            .library
+            .iter()
+            .flat_map(|module| &module.items)
+            .any(|item| {
+                matches!(item, Item::Adt(adt)
+                    if adt.symbol == symbol
+                        && matches!(adt.representation, Representation::Opaque(_)))
+            });
+        if opaque {
+            self.error(
+                span,
+                format!(
+                    "rydshift: the values of `{}` stay in the island of the library that declares it, and only code set aside there reads, builds or matches its fields",
+                    self.tcx.def_path_str(def_id)
+                ),
+            );
+        }
+        opaque
+    }
+
+    /// Whether `def_id` is code the package wrote, translated here or with the library the
+    /// crate links, rather than the standard library's.
+    pub fn is_user(&self, def_id: DefId) -> bool {
+        def_id.is_local() || self.linked_symbol(def_id).is_some()
     }
 
     fn module_of(&self, module: LocalDefId) -> Option<ModuleId> {
         self.module_ids.get(&module).copied()
     }
+}
+
+/// The key of `def_id` that every session reading its crate gives it.
+fn item_key(tcx: TyCtxt<'_>, def_id: DefId) -> ItemKey {
+    let (first, second) = tcx.def_path_hash(def_id).0.split();
+    ItemKey(first.as_u64(), second.as_u64())
 }
 
 /// The path of a module from the crate root.
@@ -212,7 +284,7 @@ fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Vec<String> {
 
 /// Names the modules and items of the crate rustc has analysed, in the order the modules are
 /// resolved in. Nothing is resolved yet.
-pub fn declare_crate(tcx: TyCtxt<'_>) -> (Resolver<'_>, Vec<LocalDefId>) {
+pub fn declare_crate(tcx: TyCtxt<'_>, library: Option<Library>) -> (Resolver<'_>, Vec<LocalDefId>) {
     let root = CRATE_DEF_ID;
     let mut module_defs: Vec<LocalDefId> = vec![root];
     module_defs.extend(
@@ -221,19 +293,38 @@ pub fn declare_crate(tcx: TyCtxt<'_>) -> (Resolver<'_>, Vec<LocalDefId>) {
             .filter(|def_id| *def_id != root && tcx.def_kind(*def_id) == DefKind::Mod),
     );
     module_defs.sort_by_key(|module| module_path(tcx, *module));
+    // The library's items keep the ids it gave them; the crate's own come after them.
+    let (symbols, spans, linked, library_modules, first_module) = match library {
+        Some(library) => (
+            library.krate.symbols,
+            SpanTable::after(library.spans),
+            library.keys.into_iter().collect(),
+            library.krate.modules,
+            library.modules,
+        ),
+        None => (
+            SymbolTable::default(),
+            SpanTable::default(),
+            FxHashMap::default(),
+            Vec::new(),
+            0,
+        ),
+    };
     let module_ids = module_defs
         .iter()
         .enumerate()
-        .map(|(index, module)| (*module, ModuleId(index)))
+        .map(|(index, module)| (*module, ModuleId(first_module.saturating_add(index))))
         .collect();
     let resolver = Resolver {
         tcx,
         set_aside: BTreeSet::new(),
         islands: BTreeMap::new(),
         opaque: BTreeMap::new(),
-        spans: RefCell::default(),
-        symbols: RefCell::default(),
+        spans: RefCell::new(spans),
+        symbols: RefCell::new(symbols),
         symbol_ids: RefCell::default(),
+        linked,
+        library: library_modules,
         module_ids,
         current: Cell::new(None),
         owner: Cell::new(None),
@@ -287,8 +378,17 @@ pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId])
     };
     let failed = resolver.failed_modules.borrow().clone();
     modules.retain(|module| !failed.contains(&module.id));
+    let keys = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .map(|(def_id, symbol)| (item_key(tcx, *def_id), *symbol))
+        .collect();
+    let module_count = resolver.module_ids.len();
     Resolution {
         failure: resolver.failure.get(),
+        module_count,
+        keys,
         krate: Crate {
             name: tcx.crate_name(LOCAL_CRATE).to_string(),
             kind,
@@ -298,6 +398,7 @@ pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId])
                 Overflow::Wrapping
             },
             modules,
+            library: resolver.library,
             symbols: resolver.symbols.into_inner(),
         },
         spans: resolver.spans.into_inner(),

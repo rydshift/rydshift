@@ -3,14 +3,14 @@
 use super::call::TraitId;
 use super::types::Type;
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct GenericParamId {
     pub index: u32,
     pub name: String,
     pub is_self: bool,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct GenericParam {
     pub id: GenericParamId,
     pub kind: GenericParamKind,
@@ -19,13 +19,13 @@ pub struct GenericParam {
     pub may_need_drop: bool,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum GenericParamKind {
     Type,
     Const(Type),
 }
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TraitRef {
     pub trait_id: TraitId,
     pub self_ty: Type,
@@ -42,14 +42,14 @@ impl TraitRef {
     }
 }
 
-#[derive(Clone, Default, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Default, Debug)]
 pub struct Generics {
     pub params: Vec<GenericParam>,
     pub bounds: Vec<TraitRef>,
     pub projections: Vec<ProjectionEquality>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct ProjectionEquality {
     pub projection: Type,
     pub value: Type,

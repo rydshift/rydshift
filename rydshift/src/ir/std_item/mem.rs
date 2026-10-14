@@ -1,6 +1,6 @@
 //! Operations on places from `core::mem`.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum MemFunction {
     Swap,
     Replace,

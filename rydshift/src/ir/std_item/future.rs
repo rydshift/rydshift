@@ -1,6 +1,6 @@
 //! Future operations emitted by async desugaring.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FutureFunction {
     IntoFuture,
     Poll,

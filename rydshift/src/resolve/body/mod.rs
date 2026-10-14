@@ -155,7 +155,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         let iterator_ty = self.thir[iterable.iterator].ty;
         let span = self.thir[iterable.iterator].span;
         let own = match iterator_ty.peel_refs().kind() {
-            TyKind::Adt(adt, _) => adt.did().is_local(),
+            TyKind::Adt(adt, _) => self.resolver.is_user(adt.did()),
             TyKind::Param(_) | TyKind::Alias(..) => true,
             _ => false,
         };

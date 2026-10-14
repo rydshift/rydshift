@@ -2,6 +2,7 @@
 
 use super::body::{Block, PartStep};
 use super::call::{Call, Proof};
+use super::constructor::StdConstructor;
 use super::format::Piece;
 use super::generics::GenericParamId;
 use super::item::{ConstantRead, Param};
@@ -12,7 +13,7 @@ use super::symbol::{LocalId, ScopeId, SpanId, SymbolId, TargetId};
 use super::types::Type;
 
 /// An expression, with the type of the value it produces.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Expression {
     pub kind: ExpressionKind,
     pub ty: Type,
@@ -93,7 +94,7 @@ impl Expression {
 }
 
 /// Where a temporary is dropped.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TemporaryScope {
     /// When the scope with this id ends.
     Scope(ScopeId),
@@ -101,7 +102,7 @@ pub enum TemporaryScope {
     Block,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq)]
 pub enum Literal {
     Unit,
     Bool(bool),
@@ -113,39 +114,19 @@ pub enum Literal {
         magnitude: u128,
         negative: bool,
     },
-    Float(f64),
+    /// Kept as its bits, which every float has, NaN and the infinities among them.
+    Float(#[serde(with = "float_bits")] f64),
     /// A constant of the standard library that is a value of one of its types.
     Std(super::std_item::constant::StdConstant),
     /// A const parameter of the item, read as the value it stands for.
     ConstParameter(GenericParamId),
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct MatchArm {
     pub pattern: Pattern,
     pub guard: Option<Expression>,
     pub body: Expression,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum StdConstructor {
-    OptionNone,
-    OptionSome,
-    ResultOk,
-    ResultErr,
-    OrderingLess,
-    OrderingEqual,
-    OrderingGreater,
-    /// A variant of `fmt::Alignment`.
-    Alignment(super::format::Align),
-    AssertEq,
-    AssertNe,
-    AssertMatch,
-    Reverse,
-    RangeFull,
-    PhantomData,
-    PollReady,
-    PollPending,
 }
 
 impl Expression {
@@ -192,75 +173,13 @@ impl Expression {
     }
 }
 
-impl StdConstructor {
-    pub fn parse(ty: super::std_item::StdType, variant: &str) -> Option<Self> {
-        use super::std_item::StdType;
-
-        if ty == StdType::Option {
-            return match variant {
-                "None" => Some(Self::OptionNone),
-                "Some" => Some(Self::OptionSome),
-                _ => None,
-            };
-        }
-        if ty == StdType::Result {
-            return match variant {
-                "Ok" => Some(Self::ResultOk),
-                "Err" => Some(Self::ResultErr),
-                _ => None,
-            };
-        }
-        if ty == StdType::Ordering {
-            return match variant {
-                "Less" => Some(Self::OrderingLess),
-                "Equal" => Some(Self::OrderingEqual),
-                "Greater" => Some(Self::OrderingGreater),
-                _ => None,
-            };
-        }
-        if ty == StdType::Alignment {
-            return match variant {
-                "Left" => Some(Self::Alignment(super::format::Align::Left)),
-                "Right" => Some(Self::Alignment(super::format::Align::Right)),
-                "Center" => Some(Self::Alignment(super::format::Align::Center)),
-                _ => None,
-            };
-        }
-        if ty == StdType::AssertKind {
-            return match variant {
-                "Eq" => Some(Self::AssertEq),
-                "Ne" => Some(Self::AssertNe),
-                "Match" => Some(Self::AssertMatch),
-                _ => None,
-            };
-        }
-        if ty == StdType::Reverse && variant == "Reverse" {
-            return Some(Self::Reverse);
-        }
-        if ty == StdType::RangeFull && variant == "RangeFull" {
-            return Some(Self::RangeFull);
-        }
-        if ty == StdType::PhantomData && variant == "PhantomData" {
-            return Some(Self::PhantomData);
-        }
-        if ty == StdType::Poll {
-            return match variant {
-                "Ready" => Some(Self::PollReady),
-                "Pending" => Some(Self::PollPending),
-                _ => None,
-            };
-        }
-        None
-    }
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum StdField {
     RangeStart,
     RangeEnd,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ExpressionKind {
     Literal(Literal),
     Local(LocalId),
@@ -465,7 +384,7 @@ pub enum ExpressionKind {
 }
 
 /// How a call of a value takes the value it calls.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum CallReceiver {
     /// `Fn::call`, `FnMut::call_mut` and a call of a function pointer leave it where it is.
     Borrowed,
@@ -473,13 +392,13 @@ pub enum CallReceiver {
     Consumed,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ClosureKind {
     Function,
     Coroutine,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum CoercionKind {
     Unsize,
     ReifyFunctionPointer,
@@ -495,4 +414,17 @@ pub enum CoercionKind {
     TraitObjectUpcast {
         proof: Box<Proof>,
     },
+}
+
+/// A float as the bits of its value.
+mod float_bits {
+    use serde::{Deserialize, Deserializer, Serializer};
+
+    pub fn serialize<S: Serializer>(value: &f64, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(value.to_bits())
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<f64, D::Error> {
+        u64::deserialize(deserializer).map(f64::from_bits)
+    }
 }

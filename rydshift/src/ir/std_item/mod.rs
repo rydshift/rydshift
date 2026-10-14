@@ -5,7 +5,7 @@
 macro_rules! parsed_items {
     ($(#[$attribute:meta])* $visibility:vis enum $name:ident { $($variant:ident = $rust:literal $(| $alias:literal)*,)* }) => {
         $(#[$attribute])*
-        #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+        #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
         $visibility enum $name {
             $($variant,)*
         }
@@ -94,7 +94,7 @@ use vec::VecFunction;
 use web::WebFunction;
 
 /// A type of the standard library.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdType {
     Option,
     Result,
@@ -298,7 +298,7 @@ impl StdType {
 }
 
 /// A trait of the standard library.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdTrait {
     Fmt(FmtTrait),
     Clone,
@@ -412,7 +412,7 @@ impl StdTrait {
 }
 
 /// A function, method or constructor of the standard library.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdItem {
     Cell(CellFunction),
     Char(CharFunction),

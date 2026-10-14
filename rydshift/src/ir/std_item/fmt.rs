@@ -1,7 +1,7 @@
 //! Formatting and printing.
 
 /// The formatting traits a placeholder selects.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FmtTrait {
     Display,
     Debug,
@@ -33,7 +33,7 @@ named_methods! {
 }
 
 /// What `fmt::Write` appends to its writer.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Written {
     /// `write_fmt`: formatted arguments.
     Arguments,
@@ -43,7 +43,7 @@ pub enum Written {
     Char,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FmtFunction {
     /// `Arguments::from_str`: a template with no placeholders.
     ArgumentsFromStr,

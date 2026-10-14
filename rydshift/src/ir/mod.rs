@@ -35,6 +35,7 @@
 pub mod adt;
 pub mod body;
 pub mod call;
+pub mod constructor;
 pub mod expression;
 pub mod format;
 pub mod generics;
@@ -53,7 +54,7 @@ use operator::Overflow;
 use symbol::{ModuleId, SymbolId, SymbolTable};
 
 /// What a crate is built as.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum CrateKind {
     Library,
     /// A program, with its `main` once that resolved.
@@ -63,14 +64,14 @@ pub enum CrateKind {
 }
 
 /// A program's `main`.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Entry {
     pub symbol: SymbolId,
     pub termination: Termination,
 }
 
 /// What a `main` returns, which ends the process.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum Termination {
     /// `()` or `!`: the process succeeds once `main` returns.
     Unit,
@@ -85,7 +86,7 @@ pub enum Termination {
 }
 
 /// A whole resolved crate.
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Crate {
     pub name: String,
     pub kind: CrateKind,
@@ -93,11 +94,26 @@ pub struct Crate {
     pub overflow: Overflow,
     /// The crate root first, then its modules in path order.
     pub modules: Vec<Module>,
+    /// The modules of the package's library, which a binary's code reaches into. They are
+    /// generated with the library, and named here as the library names them.
+    pub library: Vec<Module>,
     pub symbols: SymbolTable,
 }
 
+impl Crate {
+    /// The library's modules, then the crate's own.
+    pub fn all_modules(&self) -> impl Iterator<Item = &Module> {
+        self.library.iter().chain(&self.modules)
+    }
+
+    /// Whether `module` is one of the library's.
+    pub fn is_library_module(&self, module: ModuleId) -> bool {
+        self.library.iter().any(|linked| linked.id == module)
+    }
+}
+
 /// One Rust module and the items declared directly in it.
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Module {
     pub id: ModuleId,
     /// The module's path from the crate root; empty for the root.

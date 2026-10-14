@@ -153,7 +153,7 @@ impl<'tcx> Resolver<'tcx> {
             match argument.kind() {
                 TyKind::Closure(..) | TyKind::FnDef(..) | TyKind::FnPtr(..) => {}
                 TyKind::Adt(inner, _)
-                    if !inner.did().is_local()
+                    if !self.is_user(inner.did())
                         && StdType::parse(&std_path(tcx, inner.did()))
                             .is_none_or(|std_type| std_type == StdType::Peekable) =>
                 {

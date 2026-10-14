@@ -1,6 +1,6 @@
 //! Range constructors and operations.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RangeFunction {
     Inclusive,
     From,
@@ -13,7 +13,7 @@ pub enum RangeFunction {
     IntoInner,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RangeKind {
     Exclusive,
     Inclusive,

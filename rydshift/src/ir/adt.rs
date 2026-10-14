@@ -3,13 +3,13 @@
 use super::symbol::SymbolId;
 use super::types::Type;
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum AdtKind {
     Struct,
     Enum,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Adt {
     pub symbol: SymbolId,
     /// The user `Drop::drop` method, when the type declares one.
@@ -21,7 +21,7 @@ pub struct Adt {
 }
 
 /// What generated code knows of a type's values.
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub enum Representation {
     /// Generated code builds its values and reads them, field by field.
     Fields(Fields),
@@ -30,14 +30,14 @@ pub enum Representation {
 }
 
 /// A struct or an enum as generated code builds it.
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Fields {
     pub kind: AdtKind,
     pub variants: Vec<Variant>,
 }
 
 /// A type whose values stay in an island.
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Opaque {
     /// The export of the island that drops a value generated code lets go of. A type no
     /// island function gives a value of has none, and generated code never holds one.
@@ -71,13 +71,13 @@ impl Adt {
     }
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Variant {
     pub name: String,
     pub fields: Vec<Field>,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Field {
     /// `None` for tuple fields, whose position is their Rust name.
     pub name: Option<String>,

@@ -4,13 +4,17 @@ use std::path::{Path, PathBuf};
 use std::process::{Command as Process, ExitCode};
 
 use rustc_driver::Compilation;
+use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_interface::interface::Compiler;
 use rustc_middle::ty::TyCtxt;
 
 use super::island::file::FileCrate;
 use super::island::{session, write_manifest};
+use super::link::{linked_library, write_library};
 use super::toolchain::Toolchain;
-use super::{CrateKind, ISLAND_ENV, ISLANDS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV};
+use super::{
+    CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV,
+};
 use crate::codegen::traits::Backend;
 use crate::codegen::typescript::{TypeScript, Wasm};
 use crate::island::manifest::Manifest;
@@ -50,6 +54,7 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
                 out,
                 wasm,
                 manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
+                links: std::env::var_os(LINKS_ENV).map(PathBuf::from),
                 forced,
                 after: Compilation::Continue,
                 failed: false,
@@ -134,6 +139,7 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
         out: out.to_path_buf(),
         wasm,
         manifests: Some(alone.manifests()),
+        links: None,
         forced: Forced::default(),
         after: Compilation::Stop,
         failed: false,
@@ -176,6 +182,8 @@ struct Callbacks {
     /// Where the manifest of a crate with an island is kept for the build that follows, when
     /// one follows.
     manifests: Option<PathBuf>,
+    /// Where the package's library leaves its IR for the binaries, when they are built after it.
+    links: Option<PathBuf>,
     /// What `[island]` sets aside of the crate.
     forced: Forced,
     after: Compilation,
@@ -202,11 +210,36 @@ impl rustc_driver::Callbacks for Callbacks {
             return Compilation::Stop;
         }
         let backend = TypeScript { wasm: self.wasm };
-        let generated = Analyzed::new(tcx)
+        let mut analyzed = Analyzed::new(tcx);
+        if let Some(links) = &self.links {
+            match linked_library(links, tcx) {
+                Ok(Some(library)) => analyzed = analyzed.linking(library),
+                Ok(None) => {}
+                Err(message) => {
+                    tcx.dcx().err(format!("rydshift: {message}"));
+                    self.failed = true;
+                    return Compilation::Stop;
+                }
+            }
+        }
+        let resolved = analyzed
             .classify(&self.forced)
             .select(&backend.capabilities())
-            .resolve()
-            .generate(&backend);
+            .resolve();
+        // A library is handed on to the binaries of its package, which are analysed after it.
+        if let Some(links) = &self.links
+            && tcx.entry_fn(()).is_none()
+            && let Err(message) = write_library(
+                links,
+                tcx.crate_name(LOCAL_CRATE).as_str(),
+                &resolved.library(),
+            )
+        {
+            tcx.dcx().err(format!("rydshift: {message}"));
+            self.failed = true;
+            return Compilation::Stop;
+        }
+        let generated = resolved.generate(&backend);
         if generated.failure.is_some() {
             self.failed = true;
         }

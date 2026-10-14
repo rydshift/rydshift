@@ -24,7 +24,8 @@ code in the parity suite and the vanilla playground.
       compiler after analysis in `wrapper.rs`. `island/` builds a crate's island: `build.rs`
       is the second cargo run and the checks on what it produced, `session.rs` the rustc
       session inside it, whose file loader writes the exports into the source as it is read,
-      `file.rs` the package written around a file `compile` is given.
+      `file.rs` the package written around a file `compile` is given. `link.rs` keeps the
+      IR of the package's library for its binaries and finds it for one.
     - `src/pipeline.rs`: the stages as types, each consumed to make the next:
       `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
       (what is translated) → `Resolved` (the IR) → `Generated` (files).
@@ -41,6 +42,8 @@ code in the parity suite and the vanilla playground.
       writes the exports as Rust, and the codec of each struct and enum that crosses;
       `manifest.rs` is what the analysis hands the island's build; `wasm.rs` reads what a
       built island declares.
+    - `src/link.rs`: what a package's library hands its binaries: its resolved `Crate`, how
+      many modules and spans it has, and the key of each item (rustc's hash of its path).
     - `src/ir/`: the Rydshift IR. Owned data, independent of rustc and of any output
       language. `ir/std_item/` holds the std library's items as enums, one file per
       family; `ir/std_item/ownership.rs` says what each can drop inside the library.
@@ -193,6 +196,14 @@ A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through 
 without its trailing underscores, is `index` or `bin` takes one more underscore
 (`codegen/typescript/paths.rs`), so the library and the binaries never write the same file. The
 runner's `layout.rs` follows the same rule.
+
+A binary's translated code reaches into the library of its package. The library's session
+writes its resolved IR under the build's target directory (`RYDSHIFT_LINKS`), and the session
+of each binary, which cargo runs after it, starts from it: the library's items keep the ids it
+gave them and are found by their keys, its modules are `Crate.library`, named as the library
+names them and never generated again, and the binary imports them from the library's files.
+Whatever decides between the package's code and the standard library's asks
+`Resolver::is_user`, never `is_local`.
 
 `rust-toolchain.toml` pins the nightly with its `rustc-dev` component. rydshift
 uses `rustc_private`, so bumping the pin can require changes wherever compiler

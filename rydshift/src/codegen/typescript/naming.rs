@@ -6,12 +6,12 @@ use super::expressions;
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
 use super::runtime::javascript::AdtField;
 use super::runtime::{RuntimeType, RuntimeValue};
-use crate::ir::Crate;
 use crate::ir::adt::AdtKind;
 use crate::ir::generics::GenericParamId;
 use crate::ir::item::Item;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::Type;
+use crate::ir::{Crate, CrateKind};
 
 /// How an item's Rust name becomes its output name.
 enum NameCase {
@@ -133,7 +133,7 @@ impl Naming {
             runtime_aliases: HashMap::new(),
         };
         let runtime = runtime_names();
-        for module in &krate.modules {
+        for module in krate.all_modules() {
             let scope = naming.scopes.entry(module.id).or_default();
             for item in &module.items {
                 // A type, a trait and a constant keep the name Rust gives them; a function
@@ -183,6 +183,10 @@ impl Naming {
                                     member: None,
                                 },
                             );
+                            // A binary of the package may select any impl of its library.
+                            if matches!(krate.kind, CrateKind::Library) {
+                                naming.exports.insert(implementation.symbol);
+                            }
                         }
                         let inherent = implementation.trait_ref.is_none();
                         for function in &implementation.functions {
@@ -256,7 +260,7 @@ impl Naming {
         // beside the type, so what it names is named from the type's module, wherever the
         // impl is written.
         let mut referenced: BTreeMap<ModuleId, BTreeSet<SymbolId>> = BTreeMap::new();
-        for module in &krate.modules {
+        for module in krate.all_modules() {
             for item in &module.items {
                 expressions::references::item_symbols(
                     item,
@@ -297,7 +301,7 @@ impl Naming {
 
     fn name_members(&mut self, krate: &Crate) {
         let mut member_scopes: HashMap<SymbolId, NameScope> = HashMap::new();
-        for module in &krate.modules {
+        for module in krate.all_modules() {
             for item in &module.items {
                 match item {
                     Item::Adt(adt) => {

@@ -6,7 +6,7 @@ use super::std_item::{StdItem, StdTrait};
 use super::symbol::SymbolId;
 use super::types::{AssociatedTypeId, Type};
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Call {
     pub item: CallItem,
     pub type_arguments: Vec<Type>,
@@ -15,7 +15,7 @@ pub struct Call {
 }
 
 /// What a trait method used as a value is handed for the generics it declares itself.
-#[derive(Clone, Debug, Default)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, Default)]
 pub struct MethodArguments {
     /// The type arguments of the trait, then of the method.
     pub type_arguments: Vec<Type>,
@@ -24,7 +24,7 @@ pub struct MethodArguments {
     pub proofs: Vec<Proof>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum CallItem {
     Function(SymbolId),
     TraitMethod {
@@ -34,19 +34,19 @@ pub enum CallItem {
     Std(StdItem),
 }
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum TraitMethodId {
     User(SymbolId),
     Std(StdTraitMethod),
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct StdTraitMethod {
     pub trait_id: StdTrait,
     pub method: StdTraitMethodName,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdTraitMethodName {
     From,
     Into,
@@ -103,7 +103,7 @@ impl StdTraitMethod {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Proof {
     pub trait_ref: TraitRef,
     pub source: ProofSource,
@@ -113,7 +113,7 @@ pub struct Proof {
     pub supertraits: Vec<Proof>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ProofSource {
     Local(SymbolId),
     Standard,
@@ -133,7 +133,7 @@ pub enum ProofSource {
     },
 }
 
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ConstArgument {
     Parameter(super::generics::GenericParamId),
     Bool(bool),
@@ -142,7 +142,7 @@ pub enum ConstArgument {
 }
 
 /// A trait.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum TraitId {
     Std(StdTrait),
     User(SymbolId),

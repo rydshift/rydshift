@@ -1,6 +1,6 @@
 //! Clone operations.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CloneFunction {
     Clone,
     /// `Clone::clone_from`: the target takes a copy of the source.

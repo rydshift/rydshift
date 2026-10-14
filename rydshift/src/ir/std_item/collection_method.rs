@@ -3,13 +3,13 @@
 
 use super::collection::CollectionKind;
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CollectionCall {
     pub kind: CollectionKind,
     pub operation: CollectionOperation,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CollectionOperation {
     New,
     WithCapacity,

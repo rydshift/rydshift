@@ -1,7 +1,7 @@
 //! `format_args!` templates.
 
 /// One `{...}` placeholder.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct Placeholder {
     pub argument: usize,
     pub fill: char,
@@ -15,27 +15,27 @@ pub struct Placeholder {
     pub precision: Option<Count>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Align {
     Left,
     Right,
     Center,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DebugHex {
     Lower,
     Upper,
 }
 
 /// A width or precision: a literal, or taken from another argument.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Count {
     Literal(u16),
     Argument(u16),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Eq)]
 pub enum Piece {
     Literal(String),
     Placeholder(Placeholder),

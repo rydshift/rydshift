@@ -112,7 +112,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .filter_map(|clause| clause.skip_normalization().as_trait_clause())
             .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
             .filter(|trait_ref| {
-                trait_ref.def_id.is_local()
+                self.resolver.is_user(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
             })
             .collect()

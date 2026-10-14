@@ -2,6 +2,7 @@
 
 mod config;
 mod island;
+mod link;
 mod toolchain;
 pub(super) mod wrapper;
 
@@ -39,6 +40,8 @@ const MANIFESTS_ENV: &str = "RYDSHIFT_ISLAND_MANIFESTS";
 const ISLAND_ENV: &str = "RYDSHIFT_ISLAND";
 /// What `[island]` sets aside, for the wrapper, as JSON.
 const ISLANDS_ENV: &str = "RYDSHIFT_ISLANDS";
+/// Where the wrapper keeps the IR of the package's library, which its binaries link.
+const LINKS_ENV: &str = "RYDSHIFT_LINKS";
 
 /// What a single file is compiled as.
 #[derive(Clone, Copy)]
@@ -287,10 +290,13 @@ fn build(
         return Err("`cargo clean` failed".to_string());
     }
     let manifests = target_dir.join("islands");
-    match std::fs::remove_dir_all(&manifests) {
-        Ok(()) => {}
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => return Err(format!("cannot empty {}: {error}", manifests.display())),
+    let links = target_dir.join("links");
+    for directory in [&manifests, &links] {
+        match std::fs::remove_dir_all(directory) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(format!("cannot empty {}: {error}", directory.display())),
+        }
     }
     let mut check = toolchain.cargo();
     check
@@ -300,6 +306,7 @@ fn build(
         .env(OUT_ENV, &out)
         .env(PACKAGE_ENV, &package)
         .env(MANIFESTS_ENV, &manifests)
+        .env(LINKS_ENV, &links)
         .env(ISLANDS_ENV, forced)
         .env_remove(ISLAND_ENV);
     match wasm {

@@ -1,6 +1,6 @@
 //! `str` and `String` operations.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StringFunction {
     New,
     Contains,

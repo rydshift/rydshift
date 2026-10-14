@@ -63,7 +63,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let mut nested = Vec::new();
         let mut supertraits = Vec::new();
         let source = match select_impl(tcx, self.typing_env, selected) {
-            Some(SelectedImpl::Local { impl_id, arguments }) => {
+            Some(SelectedImpl::Impl { impl_id, arguments }) if self.resolver.is_user(impl_id) => {
                 type_arguments.extend(arguments.types().map(|ty| self.ty(ty, span)));
                 const_arguments = self.resolver.const_arguments(impl_id, arguments, span);
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
@@ -77,7 +77,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     }
                 }
             }
-            Some(SelectedImpl::External { impl_id, arguments }) => {
+            Some(SelectedImpl::Impl { impl_id, arguments }) => {
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
                 nested.extend(self.default_key_proofs(selected, span));
                 supertraits = self.supertrait_proofs(selected, span);
@@ -170,7 +170,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             .into_iter()
             .filter(|trait_ref| !is_erased_runtime_type(tcx, trait_ref.self_ty()))
             .filter(|trait_ref| {
-                trait_ref.def_id.is_local()
+                self.resolver.is_user(trait_ref.def_id)
                     || self.runtime_trait(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)) == Some(StdTrait::Eq)
             })
@@ -279,7 +279,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Future
                     | StdTrait::Error
             )
-        ) || trait_id.is_local()
+        ) || self.resolver.is_user(trait_id)
             && !matches!(
                 StdTrait::parse(&path),
                 Some(

@@ -16,30 +16,40 @@ use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
 
 use crate::codegen::traits::{Backend, Capabilities, Diagnostics, OutputFile};
-use crate::ir::symbol::SpanId;
+use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::{Crate, CrateKind};
 use crate::island::classification::Classification;
 use crate::island::manifest::{IslandBuild, Manifest, Unit};
 use crate::island::path::Forced;
 use crate::island::select::select;
+use crate::link::{ItemKey, Library, LibraryRef};
 use crate::resolve::classify::classify;
 use crate::resolve::{Resolver, SpanTable, declare_crate, resolve_crate};
 
 /// A crate rustc has parsed, expanded and type-checked.
 pub struct Analyzed<'tcx> {
     tcx: TyCtxt<'tcx>,
+    library: Option<Library>,
 }
 
 impl<'tcx> Analyzed<'tcx> {
     pub fn new(tcx: TyCtxt<'tcx>) -> Self {
-        Analyzed { tcx }
+        Analyzed { tcx, library: None }
+    }
+
+    /// The crate reaches into `library`, the package's library a binary links.
+    pub fn linking(self, library: Library) -> Self {
+        Analyzed {
+            library: Some(library),
+            ..self
+        }
     }
 
     /// Names every item and finds what each needs that an output language may not express.
     /// Nothing is resolved yet.
     /// What `forced` names is set aside whatever it needs.
     pub fn classify(self, forced: &Forced) -> Classified<'tcx> {
-        let (resolver, modules) = declare_crate(self.tcx);
+        let (resolver, modules) = declare_crate(self.tcx, self.library);
         let classification = classify(&resolver, &modules, forced);
         Classified {
             resolver,
@@ -100,6 +110,8 @@ impl<'tcx> Selected<'tcx> {
             spans: resolution.spans,
             island: self.island,
             failure: resolution.failure,
+            module_count: resolution.module_count,
+            keys: resolution.keys,
         }
     }
 }
@@ -112,9 +124,21 @@ pub struct Resolved<'tcx> {
     spans: SpanTable,
     island: Option<IslandBuild>,
     failure: Option<ErrorGuaranteed>,
+    module_count: usize,
+    keys: Vec<(ItemKey, SymbolId)>,
 }
 
 impl Resolved<'_> {
+    /// The crate as the binaries of its package link it.
+    pub fn library(&self) -> LibraryRef<'_> {
+        LibraryRef {
+            krate: &self.krate,
+            modules: self.module_count,
+            spans: self.spans.len(),
+            keys: &self.keys,
+        }
+    }
+
     /// Runs a back end over the crate.
     pub fn generate(self, backend: &impl Backend) -> Generated {
         let reporter = Reporter {

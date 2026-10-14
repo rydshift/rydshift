@@ -10,7 +10,7 @@ use super::island::Island;
 use super::symbol::{LocalId, SpanId, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub enum Item {
     Adt(Adt),
     TypeAlias(TypeAlias),
@@ -20,7 +20,7 @@ pub enum Item {
     Impl(Impl),
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct TypeAlias {
     pub symbol: SymbolId,
     pub generics: Generics,
@@ -28,7 +28,7 @@ pub struct TypeAlias {
     pub reachable: bool,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Constant {
     pub symbol: SymbolId,
     pub ty: Type,
@@ -37,20 +37,20 @@ pub struct Constant {
     pub reachable: bool,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ConstantKind {
     Const(ConstantRead),
     Static,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ConstantRead {
     Shared,
     Copied,
     Fresh,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Function {
     pub symbol: SymbolId,
     pub generics: Generics,
@@ -61,7 +61,7 @@ pub struct Function {
 }
 
 /// What a function is made of: a body to translate, or an export of an island to reach.
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub enum Code {
     /// The parameters bind locals of the body.
     Body {
@@ -94,7 +94,7 @@ impl Function {
     }
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Trait {
     pub symbol: SymbolId,
     pub generics: Generics,
@@ -105,7 +105,7 @@ pub struct Trait {
     pub reachable: bool,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct TraitMethod {
     pub symbol: SymbolId,
     pub generics: Generics,
@@ -114,21 +114,21 @@ pub struct TraitMethod {
     pub default: Option<Function>,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct AssociatedTypeDeclaration {
     pub id: AssociatedTypeId,
     pub bounds: Vec<TraitRef>,
     pub default: Option<Type>,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct AssociatedConstantDeclaration {
     pub symbol: SymbolId,
     pub ty: Type,
     pub default: Option<Constant>,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Impl {
     pub symbol: SymbolId,
     pub trait_ref: Option<TraitRef>,
@@ -145,7 +145,7 @@ pub struct Impl {
     pub trait_bounds: Vec<Option<Proof>>,
 }
 
-#[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct AssociatedTypeValue {
     pub id: AssociatedTypeId,
     pub ty: Type,
@@ -172,7 +172,7 @@ impl Item {
 }
 
 /// A parameter: the local it binds and its type.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Param {
     pub local: LocalId,
     pub ty: Type,

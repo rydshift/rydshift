@@ -1,7 +1,7 @@
 //! Operators.
 
 /// What integer arithmetic does when a result does not fit.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Overflow {
     /// Panic, as a build with `overflow-checks` does.
     Checked,
@@ -9,7 +9,7 @@ pub enum Overflow {
     Wrapping,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum BinaryOp {
     Add,
     Sub,
@@ -29,14 +29,14 @@ pub enum BinaryOp {
     Ge,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum UnaryOp {
     Not,
     Neg,
 }
 
 /// `&&` and `||`, which evaluate their right operand only when the left one does not decide.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum LogicalOp {
     And,
     Or,

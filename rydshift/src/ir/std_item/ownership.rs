@@ -12,7 +12,7 @@ use super::option_result::OptionResultFunction;
 use super::vec::VecFunction;
 
 /// What a standard function can drop inside the library.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Drops {
     Nothing,
     /// Any value it is given or holds.

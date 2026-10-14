@@ -1,6 +1,6 @@
 //! Panicking entry points used by macros.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PanicFunction {
     Format,
     Message,

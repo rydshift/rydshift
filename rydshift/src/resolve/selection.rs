@@ -16,11 +16,8 @@ use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::fmt::FmtTrait;
 
 pub(super) enum SelectedImpl<'tcx> {
-    Local {
-        impl_id: DefId,
-        arguments: GenericArgsRef<'tcx>,
-    },
-    External {
+    /// An impl written in some crate, with the arguments it is selected with.
+    Impl {
         impl_id: DefId,
         arguments: GenericArgsRef<'tcx>,
     },
@@ -47,16 +44,9 @@ pub(super) fn select_impl<'tcx>(
                 return None;
             }
             let arguments = tcx.erase_and_anonymize_regions(arguments);
-            if data.impl_def_id.is_local() {
-                SelectedImpl::Local {
-                    impl_id: data.impl_def_id,
-                    arguments,
-                }
-            } else {
-                SelectedImpl::External {
-                    impl_id: data.impl_def_id,
-                    arguments,
-                }
+            SelectedImpl::Impl {
+                impl_id: data.impl_def_id,
+                arguments,
             }
         }
         ImplSource::Param(_) => SelectedImpl::Enclosing,

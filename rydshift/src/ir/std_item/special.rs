@@ -1,6 +1,6 @@
 //! Compiler-handled standard calls that do not reach a back end.
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum SpecialCall {
     ClosureCall,
     FormatArguments,

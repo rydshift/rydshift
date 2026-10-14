@@ -4,7 +4,7 @@
 use super::types::{FloatType, IntType, Type};
 
 /// A value that crosses an island's boundary as one value of the machine.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Scalar {
     Bool,
     Char,
@@ -61,7 +61,7 @@ impl Scalar {
 }
 
 /// How the values of a call into an island cross.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Convention {
     /// Each is one value of the machine: the export takes and gives them as they are.
     Direct,
@@ -70,7 +70,7 @@ pub enum Convention {
 }
 
 /// A parameter of an island function: the name it was given and its type.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct IslandParam {
     pub name: String,
     pub ty: Type,
@@ -78,7 +78,7 @@ pub struct IslandParam {
 
 /// A function set aside for an island, the export it is reached through, and how its values
 /// cross to it.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Island {
     pub export: String,
     pub convention: Convention,

@@ -74,7 +74,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     is_self: false,
                 }))
             }
-            ExprKind::NamedConst { def_id, args, .. } if def_id.is_local() => {
+            ExprKind::NamedConst { def_id, args, .. } if self.resolver.is_user(*def_id) => {
                 match self.resolver.symbol_of(*def_id) {
                     Some(symbol) => {
                         let ty = self.ty(expr.ty, span);
@@ -117,7 +117,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             }
             ExprKind::ZstLiteral { .. } => match expr.ty.kind() {
-                TyKind::FnDef(def_id, arguments) if def_id.is_local() => {
+                TyKind::FnDef(def_id, arguments) if self.resolver.is_user(*def_id) => {
                     match self.resolver.symbol_of(*def_id) {
                         // A method of a trait is the method of the impl its arguments select.
                         Some(symbol)
@@ -172,7 +172,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         }
                     }
                 }
-                TyKind::FnDef(def_id, arguments) if !def_id.is_local() => {
+                TyKind::FnDef(def_id, arguments) if !self.resolver.is_user(*def_id) => {
                     let path = super::paths::std_key(self.resolver.tcx, *def_id);
                     if let Some(method) = StdTraitMethod::parse(&path) {
                         let Some(trait_def) = self.resolver.tcx.trait_of_assoc(*def_id) else {

@@ -1,6 +1,6 @@
 //! Slice operations.
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SliceFunction {
     Len,
     SplitAtMut,
