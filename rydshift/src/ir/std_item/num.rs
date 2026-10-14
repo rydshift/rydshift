@@ -165,6 +165,8 @@ named_methods! {
         TotalCmp = "total_cmp",
         ToBits = "to_bits",
         FromBits = "from_bits",
+        NextUp = "next_up",
+        NextDown = "next_down",
     }
 }
 

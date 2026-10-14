@@ -99,6 +99,8 @@ export interface FloatNamespace<Bits extends number | bigint> {
   signum(value: number): number;
   copysign(value: number, sign: number): number;
   totalCmp(left: number, right: number): Ordering;
+  nextUp(value: number): number;
+  nextDown(value: number): number;
   toBits(value: number): Bits;
   fromBits(bits: Bits): number;
   fromStr(value: string): Result<number, ParseFloatError>;

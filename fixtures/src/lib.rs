@@ -185,6 +185,7 @@ pub mod name_collisions;
 
 // The pressure-test campaign
 pub mod assignment_order;
+pub mod float_bits;
 pub mod float_parsing;
 pub mod inclusive_ranges;
 pub mod integer_overflow_panics;

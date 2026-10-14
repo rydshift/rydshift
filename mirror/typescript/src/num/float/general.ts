@@ -221,6 +221,23 @@ export function copysign(single: boolean, value: number, sign: number): number {
   return rounded(single, (sign < 0 || Object.is(sign, -0) ? -1 : 1) * Math.abs(value));
 }
 
+/**
+ * The least float greater than `value`, as Rust's `next_up` is: from either zero the least
+ * positive subnormal, from the largest finite value infinity, and a NaN or positive infinity
+ * as it is. `next_down` is the same toward negative infinity.
+ */
+export function nextUp(single: boolean, value: number): number {
+  if (Number.isNaN(value) || value === Infinity) return value;
+  if (value === 0) return floatFromBits(1n, single);
+  const bits = bitsOf(value, single);
+  return floatFromBits(value > 0 ? bits + 1n : bits - 1n, single);
+}
+
+export function nextDown(single: boolean, value: number): number {
+  // A NaN is itself, its sign included.
+  return Number.isNaN(value) ? value : -nextUp(single, -value);
+}
+
 export function totalCmp(single: boolean, left: number, right: number): Ordering {
   const width = single ? 32n : 64n;
   let leftBits = bitsOf(left, single);

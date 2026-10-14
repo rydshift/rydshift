@@ -94,46 +94,57 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: standard function value without a function type",
             );
         };
-        let Some(input) = params.first() else {
-            return self.rejected(
-                span,
-                "rydshift: this standard function value has no parameter",
-            );
+        let names: Vec<String> = params.iter().map(|_| self.temp("argument")).collect();
+        let arguments = || names.iter().map(|name| self.js.ident(name));
+        let value = match (item, params.as_slice(), names.as_slice()) {
+            // A numeric method takes what its function type says, `self` first.
+            (StdItem::Num(NumFunction::Method(numeric, method)), _, _) => self
+                .js
+                .call(self.numeric_member(numeric, method), arguments()),
+            (_, [input], [name]) => {
+                let input_ty = input.peel_references();
+                if item == StdItem::String(StringFunction::ToString) && input_ty == &Type::Str {
+                    self.js.ident(name)
+                } else if item == StdItem::String(StringFunction::Trim) && input_ty == &Type::Str {
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Str, StrMethod::Trim.as_str()),
+                        [self.js.ident(name)],
+                    )
+                } else if item == StdItem::String(StringFunction::Len) && input_ty == &Type::Str {
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Str, StrMethod::Len.as_str()),
+                        [self.js.ident(name)],
+                    )
+                } else if let (StdItem::Char(function), Type::Char) = (item, input_ty) {
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Char, CharMethod::of(function).as_str()),
+                        [self.js.ident(name)],
+                    )
+                } else {
+                    return self.rejected(
+                        span,
+                        "rydshift: this standard function value is not generated",
+                    );
+                }
+            }
+            _ => {
+                return self.rejected(
+                    span,
+                    "rydshift: this standard function value is not generated",
+                );
+            }
         };
-        let name = self.temp("argument");
-        let input_ty = input.peel_references();
-        let value = if let StdItem::Num(NumFunction::Method(numeric, method)) = item {
-            self.js
-                .call(self.numeric_member(numeric, method), [self.js.ident(&name)])
-        } else if item == StdItem::String(StringFunction::ToString) && input_ty == &Type::Str {
-            self.js.ident(&name)
-        } else if item == StdItem::String(StringFunction::Trim) && input_ty == &Type::Str {
-            self.js.call(
-                self.runtime_member(RuntimeValue::Str, StrMethod::Trim.as_str()),
-                [self.js.ident(&name)],
-            )
-        } else if item == StdItem::String(StringFunction::Len) && input_ty == &Type::Str {
-            self.js.call(
-                self.runtime_member(RuntimeValue::Str, StrMethod::Len.as_str()),
-                [self.js.ident(&name)],
-            )
-        } else if let (StdItem::Char(function), Type::Char) = (item, input_ty) {
-            self.js.call(
-                self.runtime_member(RuntimeValue::Char, CharMethod::of(function).as_str()),
-                [self.js.ident(&name)],
-            )
-        } else {
-            return self.rejected(
-                span,
-                "rydshift: this standard function value is not generated",
-            );
-        };
-        self.js.arrow(
-            vec![JsParam {
-                name,
-                ty: Some(self.compile_type(input)),
+        let parameters = params
+            .iter()
+            .zip(&names)
+            .map(|(param, name)| JsParam {
+                name: name.clone(),
+                ty: Some(self.compile_type(param)),
                 optional: false,
-            }],
+            })
+            .collect();
+        self.js.arrow(
+            parameters,
             Some(self.compile_type(output)),
             vec![self.js.ret(Some(value))],
         )

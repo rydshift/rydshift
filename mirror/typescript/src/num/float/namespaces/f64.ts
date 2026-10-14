@@ -11,11 +11,11 @@ import {
 	isNormal as generalIsNormal, isSignNegative as generalIsSignNegative,
 	isSignPositive as generalIsSignPositive, isSubnormal as generalIsSubnormal, lowerHexRecord,
 	max as generalMax, maximum as generalMaximum, min as generalMin, minimum as generalMinimum,
-	mul as generalMul, neg as generalNeg, partialEqRecord, partialOrdRecord, recip as generalRecip,
-	rem as generalRem, round as generalRound, roundTiesEven as generalRoundTiesEven,
-	signum as generalSignum, sqrt as generalSqrt, sub as generalSub, toBitsF64,
-	toDegrees as generalToDegrees, toRadians as generalToRadians, totalCmp as generalTotalCmp,
-	trunc as generalTrunc, upperHexRecord,
+	mul as generalMul, neg as generalNeg, nextDown as generalNextDown, nextUp as generalNextUp,
+	partialEqRecord, partialOrdRecord, recip as generalRecip, rem as generalRem, round as generalRound,
+	roundTiesEven as generalRoundTiesEven, signum as generalSignum, sqrt as generalSqrt,
+	sub as generalSub, toBitsF64, toDegrees as generalToDegrees, toRadians as generalToRadians,
+	totalCmp as generalTotalCmp, trunc as generalTrunc, upperHexRecord,
 } from "../general.ts";
 
 type Members = FloatNamespace<bigint>;
@@ -68,6 +68,8 @@ export function isSignNegative(value: number): boolean { return generalIsSignNeg
 export function signum(value: number): number { return generalSignum(value); }
 export function copysign(value: number, sign: number): number { return generalCopysign(false, value, sign); }
 export function totalCmp(left: number, right: number): Ordering { return generalTotalCmp(false, left, right); }
+export function nextUp(value: number): number { return generalNextUp(false, value); }
+export function nextDown(value: number): number { return generalNextDown(false, value); }
 export function toBits(value: number): bigint { return toBitsF64(value); }
 export function fromBits(bits: bigint): number { return fromBitsF64(bits); }
 export function fromStr(value: string): Result<number, ParseFloatError> { return generalFromStr(false, value); }
