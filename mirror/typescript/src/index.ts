@@ -63,7 +63,7 @@ export {
 export type { Alignment, Argument, Arguments, FmtResult, FormatSpec, PlaceholderSpec } from "./fmt/index.ts";
 
 export { Bool, ParseBoolError } from "./bool/index.ts";
-export { Char, CharTryFromError, ParseCharError } from "./char/index.ts";
+export { Char, CharTryFromError, ParseCharError, ToLowercase, ToUppercase } from "./char/index.ts";
 export { byteIndexFromUtf16, isAscii, Str, utf16IndexFromByte, utf8Bytes, utf8Length } from "./str/index.ts";
 export type { StrPattern } from "./str/index.ts";
 export { Ascii, Cast } from "./num/index.ts";

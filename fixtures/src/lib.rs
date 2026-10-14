@@ -193,6 +193,7 @@ pub mod integer_wide_casts;
 pub mod issue_enum_tag_field;
 pub mod issue_global_names;
 pub mod radix_formatting;
+pub mod text_case_mapping;
 pub mod text_literal_patterns;
 pub mod text_slicing_panics;
 pub mod usize_limits;

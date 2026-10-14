@@ -16,6 +16,7 @@ import type {
 } from "../lang/traits.ts";
 import { Iter } from "../iter/iter.ts";
 import { utf8Length } from "../str/utf8.ts";
+import { CaseMapping } from "./case.ts";
 import { of } from "../iter/sources.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU32 as writeU32Hasher } from "../hash/hash.ts";
@@ -139,12 +140,12 @@ export function isAsciiControl(character: string): boolean {
 		return value < 0x20 || value === 0x7f;
 	}
 
-export function toUppercase(character: string): Iter<string> {
-		return of([...character.toUpperCase()]);
+export function toUppercase(character: string): CaseMapping {
+		return new CaseMapping([...character.toUpperCase()]);
 	}
 
-export function toLowercase(character: string): Iter<string> {
-		return of([...character.toLowerCase()]);
+export function toLowercase(character: string): CaseMapping {
+		return new CaseMapping([...character.toLowerCase()]);
 	}
 
 export const toAsciiUppercase = (character: string): string => /^[a-z]$/.test(character) ? character.toUpperCase() : character;

@@ -156,9 +156,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_string_literal(AssertKind::Ne.as_str()),
                 js.ty_string_literal(AssertKind::Match.as_str()),
             ]),
-            Type::Std(StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase, _) => {
+            Type::Std(StdType::Chars, _) => {
                 self.runtime_type_with_arguments(RuntimeType::Iter, vec![js.ty_string()])
             }
+            Type::Std(StdType::CharToLowercase, _) => self.runtime_type(RuntimeType::ToLowercase),
+            Type::Std(StdType::CharToUppercase, _) => self.runtime_type(RuntimeType::ToUppercase),
             Type::Std(StdType::RangeFull, _) => self.runtime_type(RuntimeType::RangeFull),
             Type::Std(StdType::FmtError, _) => self.runtime_type(RuntimeType::FmtError),
             Type::Std(StdType::Formatter, _) => self.runtime_type(RuntimeType::Formatter),

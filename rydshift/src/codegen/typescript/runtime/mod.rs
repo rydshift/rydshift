@@ -66,6 +66,8 @@ runtime_names! {
         Io => "Io",
         Process => "Process",
         Island => "Island",
+        ToLowercase => "ToLowercase",
+        ToUppercase => "ToUppercase",
         Vec => "Vec",
         Mem => "Mem",
         Cmp => "Cmp",
@@ -184,6 +186,8 @@ runtime_names! {
         Waker => "Waker",
         Poll => "Poll",
         Handle => "Handle",
+        ToLowercase => "ToLowercase",
+        ToUppercase => "ToUppercase",
     }
 }
 

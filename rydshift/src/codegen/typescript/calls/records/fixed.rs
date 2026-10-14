@@ -195,6 +195,8 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Std(StdType::Instant, _) => RuntimeValue::Instant,
         Type::Std(StdType::SystemTime, _) => RuntimeValue::SystemTime,
         Type::Std(StdType::SystemTimeError, _) => RuntimeValue::SystemTimeError,
+        Type::Std(StdType::CharToLowercase, _) => RuntimeValue::ToLowercase,
+        Type::Std(StdType::CharToUppercase, _) => RuntimeValue::ToUppercase,
         Type::Never
         | Type::Reference { .. }
         | Type::Tuple(_)
