@@ -161,8 +161,11 @@ that needs an island and takes one is an error that says so. A private helper th
 it is compiled into the island and never called from TypeScript.
 
 `usize` and `isize` do not cross, because a pointer is 32 bits in the island,
-and a layout query whose answer is different there stops the build. Islands of
-a binary and of `rydshift compile` are not built yet.
+and a layout query whose answer is different there stops the build. A binary's
+island is the program's: its library's island functions run in it too, so the
+program has one copy of each static. `rydshift compile` builds a file's island
+from a package it writes under `RYDSHIFT_COMPILE_DIR`, or the system's
+temporary directory.
 
 The first island build of a target directory compiles the standard library for
 the island's target, which takes a minute and fetches its dependencies. The

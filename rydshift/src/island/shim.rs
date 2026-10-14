@@ -2,12 +2,15 @@
 //! island function, the codec of each struct and enum that crosses, and what those stand on.
 
 use super::classification::{Crossing, Fields, Home, Lend, Record, RecordShape, Safety};
+use super::manifest::export_name;
 use crate::ir::island::Scalar;
 
 /// The module the support source is written into, at the root of the crate.
 const SUPPORT_MODULE: &str = "__rydshift_support";
 /// The module the island's half of the byte codec is written into, at the root of the crate.
 const WIRE_MODULE: &str = "__rydshift_wire";
+/// The module the support's exports are written into, at the root of the crate.
+const ENTRIES_MODULE: &str = "__rydshift_entries";
 /// The module of what is written into a module. It is a child of the module whose items it
 /// names, so it can name them whatever their visibility.
 const EXPORTS_MODULE: &str = "__rydshift_exports";
@@ -25,10 +28,47 @@ pub fn wire_module() -> String {
     format!("mod {WIRE_MODULE} {{\n{WIRE_SOURCE}}}")
 }
 
+/// What the host reaches of the support: the name of each function, which is also the name
+/// of its export after the crate's key, its parameters and what it gives back.
+const ENTRIES: [(&str, &str, &str); 6] = [
+    ("outcome", "", "u32"),
+    ("message", "", "*const u8"),
+    ("message_length", "", "usize"),
+    ("input", "length: usize", "*mut u8"),
+    ("output", "", "*const u8"),
+    ("output_length", "", "usize"),
+];
+
+/// The exports of the support of the crate that the island of a program knows as `key`.
+pub fn entry_exports(key: &str) -> Vec<String> {
+    ENTRIES
+        .iter()
+        .map(|(name, _, _)| export_name(key, name))
+        .collect()
+}
+
+/// The support as the host reaches it, under names that are the crate's own. A program's
+/// island holds the support of each of its crates that has island functions, and each is
+/// reached by its own names.
+pub fn entries_module(key: &str) -> String {
+    let mut source = format!("mod {ENTRIES_MODULE} {{ ");
+    for (name, params, output) in ENTRIES {
+        let arguments = params.split(':').next().unwrap_or_default();
+        source.push_str(&format!(
+            "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {name}({params}) -> {output} {{ crate::{SUPPORT_MODULE}::{name}({arguments}) }} ",
+            export = export_name(key, name),
+        ));
+    }
+    source.push('}');
+    source
+}
+
 /// An island function as its export is written.
 pub struct Exported<'island> {
     /// The name of the export.
     pub export: &'island str,
+    /// The name of the function that is exported, which is unique in its module.
+    pub function: String,
     pub crossing: &'island Crossing,
     pub home: &'island Home,
 }
@@ -54,8 +94,9 @@ fn direct_export(exported: &Exported<'_>, params: &[Scalar], output: Option<Scal
         .collect();
     let output = output.map_or_else(String::new, |scalar| format!(" -> {}", scalar.rust_name()));
     format!(
-        "#[unsafe(no_mangle)] pub extern \"C\" fn {export}({declared}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {call}) }}",
+        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}({declared}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {call}) }}",
         export = exported.export,
+        function = exported.function,
         declared = declared.join(", "),
         call = call(exported.home, &arguments),
     )
@@ -96,8 +137,9 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend]) -> String {
         )
     };
     format!(
-        "#[unsafe(no_mangle)] pub extern \"C\" fn {export}() {{ crate::{SUPPORT_MODULE}::answered(|input, output| {{ let mut input = {wire}::Input::new(input); {held}input.finish()?; {run}::core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
+        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}() {{ crate::{SUPPORT_MODULE}::answered(|input, output| {{ let mut input = {wire}::Input::new(input); {held}input.finish()?; {run}::core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
         export = exported.export,
+        function = exported.function,
     )
 }
 

@@ -23,7 +23,8 @@ code in the parity suite and the vanilla playground.
       mode that picks the selected package's targets and the rustc callbacks that run the
       compiler after analysis in `wrapper.rs`. `island/` builds a crate's island: `build.rs`
       is the second cargo run and the checks on what it produced, `session.rs` the rustc
-      session inside it, whose file loader writes the exports into the source as it is read.
+      session inside it, whose file loader writes the exports into the source as it is read,
+      `file.rs` the package written around a file `compile` is given.
     - `src/pipeline.rs`: the stages as types, each consumed to make the next:
       `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
       (what is translated) → `Resolved` (the IR) → `Generated` (files).
@@ -141,7 +142,21 @@ wrapper: the first build of a target directory compiles the standard library and
 network for its dependencies. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
 the build has one, and is a `build.rustflags` configuration otherwise. The result is
 refused unless it exports every island function, takes nothing its host does not provide
-and can unwind. A binary's island and `rydshift compile` are not built yet and say so.
+and can unwind.
+
+A binary with functions set aside is compiled the same way with `cargo rustc --bin <name>
+-- -Zwasi-exec-model=reactor`, into `<dir>/bin/<name>.wasm`, with its library linked in and
+the library's exports written into it: a binary's island is the program's. Its root module
+claims it (`Island.claim`) before it imports anything else, and a library's loader
+(`Island.load`) takes the claimed island in place of its own, so a program has one copy of
+each static. Every export is named by its crate's key (`rydshift:lib:<crate>:island:<id>`,
+`rydshift:bin:<crate>:outcome`), so a library's and a binary's do not collide.
+
+`rydshift compile` analyses the file in process; when something in it needs an island, it
+writes a package around the file under `RYDSHIFT_COMPILE_DIR` (by default
+`rydshift-compile` in the system's temporary directory) and builds the island from it the
+same way, with one target directory for every file, so the standard library for the
+island's target is compiled once.
 
 A library crate's root module is `<dir>/index.ts`. A binary crate's is
 `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's `Process`.
@@ -250,7 +265,10 @@ pixi run npm run test:e2e   # build, then the browser spec
   an error that names the item and the reason (`CannotCross`), unless nothing translated
   can reach the item: a private function, method of a type's own impl, constant or static
   that only set-aside items name is compiled into the island with them and needs no export
-  (`Reach`). A set-aside item is never
+  (`Reach`), and so is any item, set aside or not, that only set-aside items name: code only
+  an island uses is never translated. A static that holds state (`mut`, thread-local, or not
+  `Freeze`) and that both sides reach is an error, since each would hold its own copy. A
+  `static mut` is never translated yet: its access is a raw pointer in THIR. A set-aside item is never
   silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
   wide as the ones the crate was analysed with. A layout query whose answer in the island
   is not the answer of the analysis stops the island's build at the query: both sessions

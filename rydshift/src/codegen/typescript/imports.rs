@@ -5,10 +5,12 @@ use std::collections::BTreeMap;
 use oxc_ast::ast::Statement;
 
 use super::TsCodegen;
+use super::island::has_island;
 use super::paths::{island_loader_file, module_file, relative_specifier};
 use super::runtime::island::ISLAND_BINDING;
 use super::runtime::process::ProcessMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
+use crate::ir::CrateKind;
 use crate::ir::call::Proof;
 use crate::ir::symbol::{ModuleId, SymbolId};
 
@@ -18,6 +20,24 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn import_statements(&self) -> Vec<Statement<'a>> {
         let js = &self.js;
         let mut statements = Vec::new();
+        let own_file = module_file(self.krate, self.module);
+        // A binary's island is the program's, and is claimed before anything of the program
+        // runs: before a library it imports loads an island of its own.
+        let is_binary_root =
+            matches!(self.krate.kind, CrateKind::Binary { .. }) && self.module.path.is_empty();
+        if is_binary_root && has_island(self.krate) && self.island_local.borrow().is_none() {
+            statements.push(js.import_for_effect(&relative_specifier(
+                &own_file,
+                &island_loader_file(self.krate),
+            )));
+        }
+        if is_binary_root && let Some(local) = self.island_local.borrow().as_ref() {
+            statements.push(js.import(
+                &[(ISLAND_BINDING.to_string(), local.clone())],
+                &relative_specifier(&own_file, &island_loader_file(self.krate)),
+                false,
+            ));
+        }
         let values: Vec<(String, String)> = self
             .runtime_values
             .borrow()
@@ -78,7 +98,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     .push((exported.binding.clone(), local.clone()));
             }
         }
-        let own_file = module_file(self.krate, self.module);
         for (module, names) in by_module {
             if let Some(source) = self.index.module(module) {
                 let specifier = relative_specifier(&own_file, &module_file(self.krate, source));
@@ -91,7 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 statements.push(js.import(&names, &specifier, true));
             }
         }
-        if let Some(local) = self.island_local.borrow().as_ref() {
+        if let (false, Some(local)) = (is_binary_root, self.island_local.borrow().as_ref()) {
             let specifier = relative_specifier(&own_file, &island_loader_file(self.krate));
             statements.push(js.import(
                 &[(ISLAND_BINDING.to_string(), local.clone())],

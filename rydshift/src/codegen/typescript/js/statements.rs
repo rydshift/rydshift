@@ -210,6 +210,19 @@ impl<'a> Js<'a> {
     }
 
     /// `import { a, b as c } from "source";` (type-only when `type_only`).
+    /// `import "<source>";`, which runs the module and binds nothing of it.
+    pub fn import_for_effect(&self, source: &str) -> Statement<'a> {
+        Statement::new_import_declaration(
+            SPAN,
+            None,
+            StringLiteral::new(SPAN, self.str(source), None, self),
+            None,
+            None,
+            ImportOrExportKind::Value,
+            self,
+        )
+    }
+
     pub fn import(
         &self,
         names: &[(String, String)],

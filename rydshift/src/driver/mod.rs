@@ -30,7 +30,8 @@ const WASM_ENV: &str = "RYDSHIFT_WASM";
 /// Where the wrapper keeps the manifest of each crate that has an island, for the build of
 /// the islands that follows the analysis.
 const MANIFESTS_ENV: &str = "RYDSHIFT_ISLAND_MANIFESTS";
-/// The manifest of the island the wrapper compiles; set for the cargo run that builds one.
+/// Where the manifests of the islands the wrapper compiles are; set for the cargo run that
+/// builds one.
 const ISLAND_ENV: &str = "RYDSHIFT_ISLAND";
 /// Overrides where `rydshift build` looks for its settings.
 const CONFIG_ENV: &str = "RYDSHIFT_CONFIG";
@@ -187,6 +188,15 @@ impl Config {
 struct Package {
     name: String,
     manifest_path: PathBuf,
+    targets: Vec<Target>,
+}
+
+/// A target of a package, as `cargo metadata` describes it.
+#[derive(Deserialize)]
+struct Target {
+    name: String,
+    /// What it is built as: `lib`, `bin`, and others.
+    kind: Vec<String>,
 }
 
 fn metadata(manifest_path: Option<&Path>) -> Result<Metadata, String> {
@@ -303,11 +313,18 @@ fn build(
     if !status.success() {
         return Ok(ExitCode::FAILURE);
     }
+    let binaries: Vec<String> = selected
+        .targets
+        .iter()
+        .filter(|target| target.kind.iter().any(|kind| kind == "bin"))
+        .map(|target| target.name.clone())
+        .collect();
     let cargo = island::build::Cargo {
         exe: &exe,
         common: &common,
         package: &package,
         target_dir: &target_dir,
+        binaries: &binaries,
     };
     island::build::build_islands(&cargo, &manifests, &out)?;
     Ok(ExitCode::SUCCESS)

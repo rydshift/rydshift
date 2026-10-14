@@ -79,27 +79,31 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         Some(&crate_facts.layouts),
         "what the crate asks of layouts goes with the build"
     );
-    // The codec is written into the root with what the exports stand on.
-    let last_two: Vec<&str> = build
+    // The codec and the support's exports are written into the root with the support.
+    let last_three: Vec<&str> = build
         .map(|build| {
             build
                 .injections
                 .iter()
                 .rev()
-                .take(2)
+                .take(3)
                 .map(|injection| injection.source.get(..22).unwrap_or_default())
                 .collect()
         })
         .unwrap_or_default();
     assert_eq!(
-        last_two,
-        ["mod __rydshift_wire {\n", "mod __rydshift_support"]
+        last_three,
+        [
+            "mod __rydshift_entries",
+            "mod __rydshift_wire {\n",
+            "mod __rydshift_support"
+        ]
     );
     assert_eq!(
         build.map(|build| build.exports.clone()),
         Some(vec![
-            "__rydshift_island_3".to_owned(),
-            "__rydshift_island_9".to_owned()
+            "rydshift:lib:fixture:island:3".to_owned(),
+            "rydshift:lib:fixture:island:9".to_owned()
         ])
     );
     assert_eq!(
@@ -129,6 +133,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             (PathBuf::from("a.rs"), Position::End),
             (PathBuf::from("lib.rs"), Position::End),
             (PathBuf::from("lib.rs"), Position::End),
+            (PathBuf::from("lib.rs"), Position::End),
         ]
     );
     let sources: Vec<&str> = build
@@ -141,11 +146,12 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         })
         .unwrap_or_default();
     assert!(
-        matches!(sources.as_slice(), [in_braces, at_end, support, wire]
-            if in_braces.contains("__rydshift_island_9") && in_braces.contains("super::declared(")
-                && at_end.contains("__rydshift_island_3") && at_end.contains("super::declared(")
+        matches!(sources.as_slice(), [in_braces, at_end, support, wire, entries]
+            if in_braces.contains("rydshift:lib:fixture:island:9") && in_braces.contains("super::declared(")
+                && at_end.contains("rydshift:lib:fixture:island:3") && at_end.contains("super::declared(")
                 && support.starts_with("mod __rydshift_support {")
-                && wire.starts_with("mod __rydshift_wire {")),
+                && wire.starts_with("mod __rydshift_wire {")
+                && entries.contains("rydshift:lib:fixture:outcome")),
         "{sources:?}"
     );
 }
@@ -272,7 +278,8 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
     assert_eq!(
         selection.islands.get(&SymbolId(3)),
         Some(&Export {
-            name: "__rydshift_island_3".to_owned(),
+            symbol: SymbolId(3),
+            name: "rydshift:lib:fixture:island:3".to_owned(),
             convention: Convention::Bytes,
             params: vec!["value".to_owned()],
         })
@@ -297,6 +304,7 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
             (PathBuf::from("a.rs"), false, false),
             (PathBuf::from("b.rs"), false, false),
             (PathBuf::from("rows.rs"), true, false),
+            (PathBuf::from("lib.rs"), false, false),
             (PathBuf::from("lib.rs"), false, false),
             (PathBuf::from("lib.rs"), false, false),
         ]

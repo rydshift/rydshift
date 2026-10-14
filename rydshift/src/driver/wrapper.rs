@@ -7,6 +7,7 @@ use rustc_driver::Compilation;
 use rustc_interface::interface::Compiler;
 use rustc_middle::ty::TyCtxt;
 
+use super::island::file::FileCrate;
 use super::island::{session, write_manifest};
 use super::{CrateKind, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV};
 use crate::codegen::traits::Backend;
@@ -31,8 +32,8 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         Wasm::Disabled
     };
     let translated = translates(rustc_args);
-    if let (true, Some(manifest)) = (translated, std::env::var_os(ISLAND_ENV)) {
-        return session::run(rustc_and_args.to_vec(), Path::new(&manifest));
+    if let (true, Some(manifests)) = (translated, std::env::var_os(ISLAND_ENV)) {
+        return session::run(rustc_and_args.to_vec(), Path::new(&manifests));
     }
     match (translated, out) {
         (true, Some(out)) => {
@@ -76,14 +77,29 @@ fn translates(rustc_args: &[String]) -> bool {
         && value_of("--crate-type").is_none_or(|crate_type| crate_type != "proc-macro")
 }
 
+/// `rydshift compile`: the file is analysed here, as a crate of its own. When something in
+/// it needs an island, the island is built from a package written around the file.
 pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path) -> ExitCode {
     let crate_type = match kind {
         CrateKind::Library => "lib",
         CrateKind::Binary => "bin",
     };
+    let alone = match FileCrate::of(file, kind) {
+        Ok(alone) => alone,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
+    if let Err(message) = alone.clear_manifests() {
+        eprintln!("error: {message}");
+        return ExitCode::FAILURE;
+    }
     let args = vec![
         "rustc".to_string(),
-        file.display().to_string(),
+        alone.file.display().to_string(),
+        "--crate-name".to_string(),
+        alone.crate_name.clone(),
         "--crate-type".to_string(),
         crate_type.to_string(),
         "--edition".to_string(),
@@ -92,11 +108,28 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
     let callbacks = Callbacks {
         out: out.to_path_buf(),
         wasm,
-        manifests: None,
+        manifests: Some(alone.manifests()),
         after: Compilation::Stop,
         failed: false,
     };
-    run_rustc(args, callbacks)
+    let analysed = run_rustc(args, callbacks);
+    if analysed != ExitCode::SUCCESS {
+        return analysed;
+    }
+    let exe = match std::env::current_exe() {
+        Ok(exe) => exe,
+        Err(error) => {
+            eprintln!("error: cannot locate the rydshift executable: {error}");
+            return ExitCode::FAILURE;
+        }
+    };
+    match alone.build_islands(&exe, out) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(message) => {
+            eprintln!("error: {message}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
 fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> ExitCode {
@@ -126,7 +159,7 @@ impl Callbacks {
             Some(directory) => write_manifest(directory, manifest)
                 .map_err(|message| format!("rydshift: {message}")),
             None => Err(format!(
-                "rydshift: `{}` has functions that need an island, which is built for a package: use `rydshift build`",
+                "rydshift: `{}` has functions that need an island, and this build has nowhere to keep how to build it",
                 manifest.crate_name
             )),
         }

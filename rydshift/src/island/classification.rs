@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::PathBuf;
 
-use super::manifest::{LayoutFact, Position};
+use super::manifest::{LayoutFact, Position, Unit};
 use crate::ir::island::{Convention, Scalar};
 use crate::ir::need::NeedSite;
 use crate::ir::symbol::{ModuleId, SymbolId};
@@ -37,8 +37,10 @@ pub struct Classification {
     /// For each item that has a need, and each item one is written in: what it would be as
     /// an island, or why it cannot be one.
     pub candidates: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
-    /// For each of those items, what can reach it.
+    /// For each item of the crate, what can reach it.
     pub reach: BTreeMap<SymbolId, Reach>,
+    /// Each static that holds state, and what names it.
+    pub stateful: BTreeMap<SymbolId, BTreeSet<Owner>>,
     /// The structs and enums of the crate that a candidate's values are made of.
     pub records: BTreeMap<SymbolId, Record>,
     /// The layout of every type the crate asks the layout of.
@@ -50,6 +52,9 @@ pub struct Classification {
 /// it is compiled the same way.
 #[derive(Default, Clone, PartialEq, Eq, Debug)]
 pub struct Session {
+    pub crate_name: String,
+    /// Whether the crate is a package's library or one of its binaries.
+    pub unit: Unit,
     /// The source file of the crate's root module, when it is a file that can be found.
     pub root: Option<PathBuf>,
     /// How many bits a pointer is.

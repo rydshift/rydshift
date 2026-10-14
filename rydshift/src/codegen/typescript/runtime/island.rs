@@ -11,6 +11,8 @@ pub const ISLAND_BINDING: &str = "island";
 pub enum IslandMember {
     Call,
     Load,
+    /// The load of a binary's island, which is the program's.
+    Claim,
     /// What the arguments of a call in bytes are written into.
     Begin,
     /// The call in bytes itself, which gives its answer to read.
@@ -39,6 +41,7 @@ impl IslandMember {
         match self {
             Self::Call => "call",
             Self::Load => "load",
+            Self::Claim => "claim",
             Self::Begin => "begin",
             Self::Send => "send",
             Self::SendChanging => "sendChanging",

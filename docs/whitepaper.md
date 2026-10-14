@@ -413,11 +413,16 @@ decision is a configuration error.
   cross the boundary (it takes a closure, a trait object or a collection other
   than a vector) is rejected with or without the opt-in, unless nothing
   translated can reach it. This is the only Rust the compiler refuses outright.
-- **Current:** islands are built for a library by `rydshift build`: functions
-  of modules and methods of impls, with every kind of value above. Not yet: a
-  type with a raw pointer or a union in it as an opaque handle, items set aside
-  by name in `rydshift.toml`, a static both sides would hold, islands of a binary
-  and of `rydshift compile`, and runtime kernels in generated code.
+- **One program, one island:** a binary's island holds its library's island
+  functions too, and the library takes the binary's island in place of its own,
+  so a program has one copy of each static, as it does natively. What only island
+  code uses is compiled into the island and never translated; a static that
+  holds state and that both sides reach is rejected.
+- **Current:** islands are built by `rydshift build` for a library and its
+  binaries, and by `rydshift compile` for a file: functions of modules and
+  methods of impls, with every kind of value above. Not yet: a type with a raw
+  pointer or a union in it as an opaque handle, items set aside by name in
+  `rydshift.toml`, and runtime kernels in generated code.
 
 ### 5.17 Callers outside the translated code
 

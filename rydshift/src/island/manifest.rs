@@ -9,10 +9,36 @@ use serde::{Deserialize, Serialize};
 use crate::codegen::traits::{HostImport, IslandTarget};
 
 /// Which target of a package a crate is.
-#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Unit {
+    #[default]
     Library,
     Binary,
+}
+
+/// The name the island of a program knows a crate of it by. A package's library and one of
+/// its binaries may share a crate name, and are two crates of one program.
+pub fn crate_key(unit: Unit, crate_name: &str) -> String {
+    let unit = match unit {
+        Unit::Library => "lib",
+        Unit::Binary => "bin",
+    };
+    format!("{unit}:{crate_name}")
+}
+
+/// The file the manifest of a crate is kept in: a package's library and a binary of the same
+/// name are two crates.
+pub fn manifest_file_name(unit: Unit, crate_name: &str) -> String {
+    let unit = match unit {
+        Unit::Library => "lib",
+        Unit::Binary => "bin",
+    };
+    format!("{unit}-{crate_name}.json")
+}
+
+/// The name an export of a crate's island has, which no other crate of the program uses.
+pub fn export_name(key: &str, name: &str) -> String {
+    format!("rydshift:{key}:{name}")
 }
 
 /// Where in a source file something is written in.
@@ -126,6 +152,8 @@ pub struct IslandBuild {
     pub overflow_checks: bool,
     pub debug_assertions: bool,
     pub exports: Vec<String>,
+    /// The source file of the crate's root module.
+    pub root: PathBuf,
     pub injections: Vec<Injection>,
     pub layouts: Vec<LayoutFact>,
 }
@@ -141,6 +169,7 @@ impl IslandBuild {
             artifact,
             exports: self.exports,
             provides: self.provides,
+            root: self.root,
             injections: self.injections,
             layouts: self.layouts,
         }
@@ -164,20 +193,17 @@ pub struct Manifest {
     pub exports: Vec<String>,
     /// What the island may take from its host.
     pub provides: Vec<HostImport>,
+    /// The source file of the crate's root module.
+    pub root: PathBuf,
     pub injections: Vec<Injection>,
     /// The layout of every type the crate asks the layout of, as it was analysed.
     pub layouts: Vec<LayoutFact>,
 }
 
 impl Manifest {
-    /// The file a crate's manifest is kept in: a package's library and a binary of the same
-    /// name are two crates.
+    /// The file the manifest is kept in.
     pub fn file_name(&self) -> String {
-        let unit = match self.unit {
-            Unit::Library => "lib",
-            Unit::Binary => "bin",
-        };
-        format!("{unit}-{}.json", self.crate_name)
+        manifest_file_name(self.unit, &self.crate_name)
     }
 }
 

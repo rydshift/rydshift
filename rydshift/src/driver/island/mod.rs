@@ -1,7 +1,8 @@
 //! Building a crate's island: the rustc session that compiles the crate with its exports
 //! written in, and the cargo run around it.
 
-pub(super) mod build;
+pub(in crate::driver) mod build;
+pub(in crate::driver) mod file;
 pub(super) mod session;
 
 use std::path::Path;

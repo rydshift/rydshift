@@ -13,7 +13,7 @@ use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
 
 use super::read_manifest;
-use crate::island::manifest::{Injection, Manifest, inject};
+use crate::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
 use crate::resolve::classify::layout::layout_facts;
 
 /// Reads source files from disk, and writes into the ones the manifest names.
@@ -116,10 +116,30 @@ impl rustc_driver::Callbacks for Callbacks {
     }
 }
 
-/// Compiles the island of the crate these rustc arguments name, as the manifest at
-/// `manifest` says.
-pub(in crate::driver) fn run(mut args: Vec<String>, manifest: &Path) -> ExitCode {
-    let manifest = match read_manifest(manifest) {
+/// The value rustc is given for `flag`.
+fn value_of<'args>(args: &'args [String], flag: &str) -> Option<&'args str> {
+    args.iter()
+        .position(|argument| argument == flag)
+        .and_then(|index| args.get(index + 1))
+        .map(String::as_str)
+}
+
+/// Compiles the crate these rustc arguments name for an island, with what its manifest in
+/// `manifests` says is written into it. A crate of the package with no manifest has nothing
+/// set aside, and is compiled as it is: a binary's island holds its library whether or not
+/// the library has island functions of its own.
+pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCode {
+    let rustc_args = args.get(1..).unwrap_or_default();
+    let unit = match value_of(rustc_args, "--crate-type") {
+        Some("bin") => Unit::Binary,
+        _ => Unit::Library,
+    };
+    let crate_name = value_of(rustc_args, "--crate-name").unwrap_or_default();
+    let path = manifests.join(manifest_file_name(unit, crate_name));
+    if !path.is_file() {
+        return compiled_as_it_is(args);
+    }
+    let manifest = match read_manifest(&path) {
         Ok(manifest) => manifest,
         Err(message) => {
             eprintln!("error: {message}");
@@ -144,4 +164,20 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifest: &Path) -> ExitCode
         return ExitCode::FAILURE;
     }
     code
+}
+
+/// Runs rustc on `args` as cargo asked, with nothing written into the crate.
+fn compiled_as_it_is(args: Vec<String>) -> ExitCode {
+    let Some((rustc, rustc_args)) = args.split_first() else {
+        eprintln!("error: the rustc wrapper was run without a compiler");
+        return ExitCode::FAILURE;
+    };
+    match std::process::Command::new(rustc).args(rustc_args).status() {
+        Ok(status) if status.success() => ExitCode::SUCCESS,
+        Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
+        Err(error) => {
+            eprintln!("error: cannot run rustc: {error}");
+            ExitCode::FAILURE
+        }
+    }
 }

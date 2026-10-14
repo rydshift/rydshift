@@ -18,12 +18,13 @@ use super::runtime::library::library_member;
 use super::runtime::vec::VecMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue, ScalarMethod};
 use crate::codegen::traits::{Codegen, OutputFile};
-use crate::ir::Crate;
 use crate::ir::island::{Convention, Island, Scalar};
 use crate::ir::item::{Code, Function, Item};
 use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
+use crate::ir::{Crate, CrateKind};
+use crate::island::manifest::{Unit, crate_key};
 
 /// Whether any function of the crate is reached through an island.
 pub(super) fn has_island(krate: &Crate) -> bool {
@@ -45,15 +46,22 @@ pub(super) fn has_island(krate: &Crate) -> bool {
 }
 
 /// The module that loads the crate's island and exports it. The island is a file beside the
-/// module, and is there before anything that imports the module runs.
+/// module, and is there before anything that imports the module runs. A binary's island is
+/// the program's, and holds the island functions of its library too: the binary claims it,
+/// and its library's module loads that in place of its own.
 pub(super) fn island_loader(krate: &Crate) -> OutputFile {
     let namespace = RuntimeValue::Island.as_str();
+    let (unit, load) = match krate.kind {
+        CrateKind::Library => (Unit::Library, IslandMember::Load),
+        CrateKind::Binary { .. } => (Unit::Binary, IslandMember::Claim),
+    };
     OutputFile {
         path: island_loader_file(krate),
         code: format!(
-            "import {{ {namespace} }} from \"{RUNTIME_MODULE}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"./{file}\", import.meta.url));\n",
-            load = IslandMember::Load.as_str(),
+            "import {{ {namespace} }} from \"{RUNTIME_MODULE}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"./{file}\", import.meta.url), \"{key}\");\n",
+            load = load.as_str(),
             file = island_file_name(krate),
+            key = crate_key(unit, &krate.name),
         ),
     }
 }

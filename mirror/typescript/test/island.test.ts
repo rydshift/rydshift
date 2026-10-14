@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { writeStdout } from "../src/io/io.ts";
 import { bool, f32, f64, u16, u32, u8 } from "../src/island/codec.ts";
-import { begin, call, instantiate, load, send, sendChanging, type Island } from "../src/island/island.ts";
+import { begin, call, instantiate, Island, load, send, sendChanging } from "../src/island/island.ts";
 import { finish, of, option, readVariant, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";
 import type { Option } from "../src/option/index.ts";
 import { RustPanic } from "../src/lang/panic.ts";
@@ -12,8 +12,11 @@ import { RustPanic } from "../src/lang/panic.ts";
 const PROBE = process.env.RYDSHIFT_ISLAND_PROBE
 	?? new URL("../../../target/wasm32-wasip1/debug/mirror_island_probe.wasm", import.meta.url);
 
-function probe(): Promise<Island> {
-	return instantiate(readFileSync(PROBE));
+/** The key the probe's crate exports its support under. */
+const PROBE_KEY = "probe";
+
+async function probe(): Promise<Island> {
+	return new Island(await instantiate(readFileSync(PROBE)), PROBE_KEY);
 }
 
 /** What the program writes to its two streams while `run` runs. */
@@ -48,13 +51,13 @@ function thrown(run: () => void): unknown {
 
 describe("an island", () => {
 	it("is loaded from the address of its file", async () => {
-		const island = await load(typeof PROBE === "string" ? pathToFileURL(PROBE) : PROBE);
+		const island = await load(typeof PROBE === "string" ? pathToFileURL(PROBE) : PROBE, PROBE_KEY);
 		expect(call(island, "probe_add", 40, 2)).toBe(42);
 	});
 
 	it("is not loaded from an address nothing answers at", async () => {
 		const missing = new URL("no-such-island.wasm", pathToFileURL(`${import.meta.dirname}/`));
-		await expect(load(missing)).rejects.toThrow();
+		await expect(load(missing, PROBE_KEY)).rejects.toThrow();
 	});
 
 	it("gives back what a call returns, at every width", async () => {
@@ -183,12 +186,12 @@ describe("a call into an island whose values cross as bytes", () => {
 
 	it("reads an answer the island had to grow its memory for", async () => {
 		const island = await probe();
-		const before = island.memory.buffer.byteLength;
+		const before = island.instance.memory.buffer.byteLength;
 		const count = 3 * 1024 * 1024;
 		const writer = begin();
 		u32.encode(writer, count);
 		const answer = send(island, "probe_fill", writer);
-		expect(island.memory.buffer.byteLength).toBeGreaterThan(before);
+		expect(island.instance.memory.buffer.byteLength).toBeGreaterThan(before);
 		expect(answer.bytes.length).toBe(count);
 		expect(answer.bytes[0]).toBe(0);
 		expect(answer.bytes[250]).toBe(250);
@@ -198,12 +201,12 @@ describe("a call into an island whose values cross as bytes", () => {
 
 	it("hands over arguments the island has to grow its memory for", async () => {
 		const island = await probe();
-		const before = island.memory.buffer.byteLength;
+		const before = island.instance.memory.buffer.byteLength;
 		const length = 3 * 1024 * 1024;
 		const writer = begin();
 		for (let index = 0; index < length; index += 1) u8.encode(writer, index % 256);
 		const answer = send(island, "probe_reverse", writer);
-		expect(island.memory.buffer.byteLength).toBeGreaterThan(before);
+		expect(island.instance.memory.buffer.byteLength).toBeGreaterThan(before);
 		expect(answer.bytes.length).toBe(length);
 		expect(answer.bytes[0]).toBe((length - 1) % 256);
 		expect(answer.bytes[length - 1]).toBe(0);

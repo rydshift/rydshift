@@ -2,18 +2,18 @@ import { RustPanic } from "../lang/panic.ts";
 import { type Host, wasiHost } from "./wasi.ts";
 import { Reader, Writer, written } from "./wire.ts";
 
-// How a call into an island ended, as `__rydshift_outcome` of the island's support says it.
+// How a call into an island ended, as the `outcome` of the island's support says it.
 const RETURNED = 0;
 const PANICKED = 1;
 const FAILED = 2;
 
-/** The exports every island has beside its own, from the support it is compiled with. */
-const OUTCOME = "__rydshift_outcome";
-const MESSAGE = "__rydshift_message";
-const MESSAGE_LENGTH = "__rydshift_message_length";
-const INPUT = "__rydshift_input";
-const OUTPUT = "__rydshift_output";
-const OUTPUT_LENGTH = "__rydshift_output_length";
+/** What every crate with island functions exports of its support, beside its own. */
+const OUTCOME = "outcome";
+const MESSAGE = "message";
+const MESSAGE_LENGTH = "message_length";
+const INPUT = "input";
+const OUTPUT = "output";
+const OUTPUT_LENGTH = "output_length";
 /** What a WebAssembly module built as a library runs once before anything else in it. */
 const INITIALIZE = "_initialize";
 
@@ -26,12 +26,23 @@ declare const process: ProcessRuntime;
 /** A value a WebAssembly function takes or gives back. */
 export type Scalar = number | bigint;
 
-/** Code compiled by rustc to WebAssembly, and what hosts it. */
-export class Island {
+/** Code compiled by rustc to WebAssembly, instantiated, and what hosts it. */
+export class Instance {
 	constructor(
 		readonly exports: WebAssembly.Exports,
 		readonly memory: WebAssembly.Memory,
 		readonly host: Host,
+	) {}
+}
+
+/**
+ * The island of one crate of a program: an instance, and the key the crate's exports are
+ * named by in it. The crates of a program with a binary share the binary's instance.
+ */
+export class Island {
+	constructor(
+		readonly instance: Instance,
+		readonly key: string,
 	) {}
 }
 
@@ -41,8 +52,13 @@ function exported(exports: WebAssembly.Exports, name: string): Function {
 	return candidate;
 }
 
+/** The export of the support of `island`'s crate that is called `name`. */
+function entry(island: Island, name: string): Function {
+	return exported(island.instance.exports, `rydshift:${island.key}:${name}`);
+}
+
 /** Instantiates the island in `bytes` and runs its initialisation. */
-export async function instantiate(bytes: BufferSource): Promise<Island> {
+export async function instantiate(bytes: BufferSource): Promise<Instance> {
 	let memory: WebAssembly.Memory | undefined;
 	const host = wasiHost(() => {
 		if (memory === undefined) throw new Error("the island reached its host before it had a memory");
@@ -55,11 +71,11 @@ export async function instantiate(bytes: BufferSource): Promise<Island> {
 	memory = instance.exports.memory;
 	const initialize = instance.exports[INITIALIZE];
 	if (typeof initialize === "function") initialize();
-	return new Island(instance.exports, memory, host);
+	return new Instance(instance.exports, memory, host);
 }
 
-/** Loads the island at `location`, which is a file beside the module that asks for it. */
-export async function load(location: URL): Promise<Island> {
+/** Reads the island at `location`, which is a file beside the module that asks for it. */
+async function fetched(location: URL): Promise<Instance> {
 	// A runtime with a file system reads a file itself: its `fetch` may not take a file's address.
 	if (location.protocol === "file:" && typeof process !== "undefined" && typeof process.getBuiltinModule === "function") {
 		return instantiate(await process.getBuiltinModule("node:fs/promises").readFile(location));
@@ -69,14 +85,37 @@ export async function load(location: URL): Promise<Island> {
 	return instantiate(await response.arrayBuffer());
 }
 
+/** The instance of the program that is running, once a binary has claimed it. */
+let program: Promise<Instance> | undefined;
+
+/**
+ * The island of the library crate `key`, at `location`. When a binary has claimed the
+ * program's island, which holds the library's island functions too, it is that one: a
+ * program has one of each static and of each thread's state, as it does natively.
+ */
+export async function load(location: URL, key: string): Promise<Island> {
+	return new Island(await (program ?? fetched(location)), key);
+}
+
+/**
+ * The island of the binary crate `key`, at `location`, which is the program's: whatever
+ * library of it loads its island after this gets this one. A binary's root module loads it
+ * before anything else, so no library has loaded its own first.
+ */
+export async function claim(location: URL, key: string): Promise<Island> {
+	if (program !== undefined) throw new Error(`a program has one island, and \`${key}\` claimed it second`);
+	program = fetched(location);
+	return new Island(await program, key);
+}
+
 /** The message the island left for its last call, which it keeps until the next one. */
 function message(island: Island): string {
-	const length: unknown = exported(island.exports, MESSAGE_LENGTH)();
-	const pointer: unknown = exported(island.exports, MESSAGE)();
+	const length: unknown = entry(island, MESSAGE_LENGTH)();
+	const pointer: unknown = entry(island, MESSAGE)();
 	if (typeof length !== "number" || typeof pointer !== "number") {
 		throw new Error("the island gave no message for a call that did not return");
 	}
-	return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(island.memory.buffer, pointer, length));
+	return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(island.instance.memory.buffer, pointer, length));
 }
 
 /**
@@ -86,19 +125,19 @@ function message(island: Island): string {
 export function call(island: Island, name: string, ...values: Scalar[]): unknown {
 	let value: unknown;
 	try {
-		value = exported(island.exports, name)(...values);
+		value = exported(island.instance.exports, name)(...values);
 	} catch (error) {
 		// The island stopped where it stood. When its host had failed it, that is why.
-		const failure = island.host.failure;
-		island.host.failure = undefined;
+		const failure = island.instance.host.failure;
+		island.instance.host.failure = undefined;
 		throw failure === undefined ? error : failure.cause;
 	}
-	const failure = island.host.failure;
+	const failure = island.instance.host.failure;
 	if (failure !== undefined) {
-		island.host.failure = undefined;
+		island.instance.host.failure = undefined;
 		throw failure.cause;
 	}
-	const outcome: unknown = exported(island.exports, OUTCOME)();
+	const outcome: unknown = entry(island, OUTCOME)();
 	if (outcome === RETURNED) return value;
 	if (outcome === PANICKED) throw new RustPanic(message(island));
 	if (outcome === FAILED) throw new Error(message(island));
@@ -107,7 +146,7 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 
 /** A number the island gave for a place in its memory or a count of bytes there. */
 function address(island: Island, name: string, ...values: Scalar[]): number {
-	const answer: unknown = exported(island.exports, name)(...values);
+	const answer: unknown = entry(island, name)(...values);
 	if (typeof answer !== "number") throw new Error(`the island's \`${name}\` gave ${typeof answer} where a number is`);
 	return answer >>> 0;
 }
@@ -134,12 +173,12 @@ function hand(island: Island, writer: Writer): undefined {
 	const input = address(island, INPUT, bytes.length);
 	if (input === 0) throw new Error(`the island has no room for the ${bytes.length} bytes of a call's arguments`);
 	// The island may have grown its memory to make the room: the buffer is asked for now.
-	new Uint8Array(island.memory.buffer, input, bytes.length).set(bytes);
+	new Uint8Array(island.instance.memory.buffer, input, bytes.length).set(bytes);
 }
 
 /** The bytes the island left of its last call, to read. */
 function answer(island: Island): Reader {
-	return new Reader(new Uint8Array(island.memory.buffer, address(island, OUTPUT), address(island, OUTPUT_LENGTH)));
+	return new Reader(new Uint8Array(island.instance.memory.buffer, address(island, OUTPUT), address(island, OUTPUT_LENGTH)));
 }
 
 /**

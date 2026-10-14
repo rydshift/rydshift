@@ -13,7 +13,7 @@ use crate::ir::symbol::{ModuleId, SpanId, Symbol, SymbolId, SymbolTable};
 use crate::island::classification::{
     Candidate, Classification, Crossing, Home, ItemNeeds, Owner, Place, Safety, Session,
 };
-use crate::island::manifest::Position;
+use crate::island::manifest::{Position, Unit};
 
 pub(super) fn site(need: Need, span: usize) -> NeedSite {
     NeedSite {
@@ -91,6 +91,8 @@ pub(super) fn enabled() -> Capabilities {
 /// A crate analysed where a pointer is 64 bits, with overflow checks and no debug assertions.
 pub(super) fn analysed() -> Session {
     Session {
+        crate_name: "fixture".to_owned(),
+        unit: Unit::Library,
         root: Some(PathBuf::from("lib.rs")),
         pointer_width: 64,
         overflow_checks: true,
@@ -155,7 +157,8 @@ pub(super) fn takes(scalar: Scalar) -> Crossing {
 /// The export selection leaves for the symbol `symbol` when its values cross as themselves.
 pub(super) fn direct(symbol: usize) -> Export {
     Export {
-        name: format!("__rydshift_island_{symbol}"),
+        symbol: SymbolId(symbol),
+        name: format!("rydshift:lib:fixture:island:{symbol}"),
         convention: Convention::Direct,
         params: vec!["value".to_owned()],
     }

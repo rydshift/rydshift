@@ -5,21 +5,12 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::Command as Process;
 
-use super::read_manifest;
+use super::{read_manifest, write_manifest};
 use crate::codegen::traits::IslandTarget;
 use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
-use crate::island::manifest::{Manifest, Unit};
+use crate::island::manifest::{Injection, Manifest, Position, Unit, crate_key};
+use crate::island::shim::entry_exports;
 use crate::island::wasm::{Declarations, declarations};
-
-/// The exports every island has beside its own, from what its exports stand on.
-const SUPPORT_EXPORTS: [&str; 6] = [
-    "__rydshift_outcome",
-    "__rydshift_message",
-    "__rydshift_message_length",
-    "__rydshift_input",
-    "__rydshift_output",
-    "__rydshift_output_length",
-];
 
 /// How cargo is run for the package being built.
 pub(in crate::driver) struct Cargo<'build> {
@@ -30,6 +21,8 @@ pub(in crate::driver) struct Cargo<'build> {
     pub common: &'build [String],
     pub package: &'build str,
     pub target_dir: &'build Path,
+    /// The package's binary targets, by the names cargo knows them by.
+    pub binaries: &'build [String],
 }
 
 /// Where the flag that makes panics unwind is put for cargo to pass on.
@@ -67,26 +60,31 @@ fn unwinding(encoded: Option<OsString>, plain: Option<OsString>) -> Unwinding {
     }
 }
 
-/// What is wrong with the island `declared` describes, when it is not the one `manifest`
-/// asks for.
-fn check(manifest: &Manifest, declared: &Declarations) -> Result<(), String> {
-    let name = &manifest.crate_name;
-    let triple = manifest.target.triple();
-    let missing = manifest
-        .exports
-        .iter()
-        .map(String::as_str)
-        .chain(SUPPORT_EXPORTS)
-        .find(|export| !declared.exports.iter().any(|found| found == export));
-    if let Some(export) = missing {
-        return Err(format!(
-            "rydshift: the island of `{name}` has no export `{export}`: what it reaches is not compiled for {triple}"
-        ));
+/// What is wrong with the island `declared` describes, when it is not the one that holds the
+/// crates of `held`. The last of them is the crate the island is built for.
+fn check(held: &[&Manifest], declared: &Declarations) -> Result<(), String> {
+    let Some(built) = held.last() else {
+        return Ok(());
+    };
+    let name = &built.crate_name;
+    let triple = built.target.triple();
+    for manifest in held {
+        let entries = entry_exports(&crate_key(manifest.unit, &manifest.crate_name));
+        let missing = manifest
+            .exports
+            .iter()
+            .chain(&entries)
+            .find(|export| !declared.exports.contains(export));
+        if let Some(export) = missing {
+            return Err(format!(
+                "rydshift: the island of `{name}` has no export `{export}`: what it reaches is not compiled for {triple}"
+            ));
+        }
     }
     if let Some(import) = declared
         .imports
         .iter()
-        .find(|import| !manifest.provides.contains(import))
+        .find(|import| !built.provides.contains(import))
     {
         return Err(format!(
             "rydshift: the island of `{name}` takes `{}` from `{}`, which its host does not provide",
@@ -112,19 +110,26 @@ fn run(mut cargo: Process, what: &str) -> Result<(), String> {
     }
 }
 
-/// Builds the island `manifest`, kept at `path`, describes, and puts it in `out`.
+/// Which target of the package an island is built from.
+enum Built<'target> {
+    Library,
+    /// A binary, by the name cargo knows it by.
+    Binary(&'target str),
+}
+
+/// Builds the island that holds the crates of `held`, the last of which it is built for, and
+/// puts it in `out`. The manifests are in `manifests`, where the wrapper finds each crate's.
 fn build_island(
     cargo: &Cargo<'_>,
-    path: &Path,
-    manifest: &Manifest,
+    manifests: &Path,
+    built: &Built<'_>,
+    held: &[&Manifest],
     out: &Path,
 ) -> Result<(), String> {
+    let Some(manifest) = held.last() else {
+        return Ok(());
+    };
     let name = &manifest.crate_name;
-    if manifest.unit == Unit::Binary {
-        return Err(format!(
-            "rydshift: the binary `{name}` has functions that need an island, and only a library's island is built"
-        ));
-    }
     let triple = manifest.target.triple();
     // Cargo does not know what is written into the crate, so nothing it kept of an earlier
     // island is the one this manifest describes.
@@ -135,13 +140,18 @@ fn build_island(
         .args(["--target", triple]);
     run(clean, "`cargo clean` for the island")?;
     let mut build = Process::new("cargo");
-    build.arg("rustc").args(cargo.common).args([
-        "--lib",
-        "--crate-type",
-        "cdylib",
-        "--target",
-        triple,
-    ]);
+    build.arg("rustc").args(cargo.common);
+    let file = match built {
+        Built::Library => {
+            build.args(["--lib", "--crate-type", "cdylib"]);
+            format!("{name}.wasm")
+        }
+        Built::Binary(target) => {
+            build.args(["--bin", target]);
+            format!("{target}.wasm")
+        }
+    };
+    build.args(["--target", triple]);
     match manifest.target {
         IslandTarget::Wasm32Wasip1 => {
             build.args([
@@ -161,20 +171,21 @@ fn build_island(
                 Unwinding::Environment { name, value } => build.env(name, value),
                 Unwinding::Configuration(setting) => build.args(["--config", setting]),
             };
+            // A binary's island is called into, and does not run its `main`: it is built
+            // as one that initialises itself and waits.
+            if let Built::Binary(_) = built {
+                build.args(["--", "-Zwasi-exec-model=reactor"]);
+            }
         }
     }
     build
         .env("RUSTC_WORKSPACE_WRAPPER", cargo.exe)
         .env(PACKAGE_ENV, cargo.package)
-        .env(ISLAND_ENV, path)
+        .env(ISLAND_ENV, manifests)
         .env_remove(OUT_ENV)
         .env_remove(MANIFESTS_ENV);
     run(build, &format!("the build of the island of `{name}`"))?;
-    let artifact = cargo
-        .target_dir
-        .join(triple)
-        .join("debug")
-        .join(format!("{name}.wasm"));
+    let artifact = cargo.target_dir.join(triple).join("debug").join(file);
     let bytes = std::fs::read(&artifact)
         .map_err(|error| format!("cannot read {}: {error}", artifact.display()))?;
     let declared = declarations(&bytes).map_err(|malformed| {
@@ -183,7 +194,7 @@ fn build_island(
             artifact.display()
         )
     })?;
-    check(manifest, &declared)?;
+    check(held, &declared)?;
     let destination = out.join(&manifest.artifact);
     destination
         .parent()
@@ -193,7 +204,8 @@ fn build_island(
 }
 
 /// Builds the island of every crate the analysis left a manifest for in `manifests`, and
-/// puts each beside the code generated in `out`.
+/// puts each beside the code generated in `out`. A library's island is its own; a binary's
+/// is the program's, and holds the library's island functions too.
 pub(in crate::driver) fn build_islands(
     cargo: &Cargo<'_>,
     manifests: &Path,
@@ -210,8 +222,42 @@ pub(in crate::driver) fn build_islands(
         .collect::<Result<Vec<PathBuf>, std::io::Error>>()
         .map_err(|error| format!("cannot read {}: {error}", manifests.display()))?;
     paths.sort();
-    for path in paths {
-        build_island(cargo, &path, &read_manifest(&path)?, out)?;
+    let read = paths
+        .iter()
+        .map(|path| read_manifest(path))
+        .collect::<Result<Vec<Manifest>, String>>()?;
+    let library = read.iter().find(|manifest| manifest.unit == Unit::Library);
+    if let Some(library) = library {
+        build_island(cargo, manifests, &Built::Library, &[library], out)?;
+    }
+    for binary in read.iter().filter(|manifest| manifest.unit == Unit::Binary) {
+        let target = cargo
+            .binaries
+            .iter()
+            .find(|target| target.replace('-', "_") == binary.crate_name)
+            .ok_or_else(|| {
+                format!(
+                    "rydshift: the package has no binary target for the crate `{}`",
+                    binary.crate_name
+                )
+            })?;
+        // The library is linked into the binary's island whether or not the binary uses
+        // it: a program's island holds every island function of the program.
+        let linked = library.map(|library| {
+            let mut linked = binary.clone();
+            linked.injections.push(Injection {
+                file: linked.root.clone(),
+                position: Position::End,
+                source: format!("extern crate {} as _;", library.crate_name),
+            });
+            linked
+        });
+        if let Some(linked) = &linked {
+            write_manifest(manifests, linked)?;
+        }
+        let built = linked.as_ref().unwrap_or(binary);
+        let held: Vec<&Manifest> = library.into_iter().chain([built]).collect();
+        build_island(cargo, manifests, &Built::Binary(target), &held, out)?;
     }
     Ok(())
 }
@@ -224,6 +270,7 @@ mod tests {
     use super::{Unwinding, check, unwinding};
     use crate::codegen::traits::{HostImport, IslandTarget};
     use crate::island::manifest::{Manifest, Unit};
+    use crate::island::shim::entry_exports;
     use crate::island::wasm::Declarations;
 
     fn import(name: &str) -> HostImport {
@@ -241,8 +288,9 @@ mod tests {
             overflow_checks: true,
             debug_assertions: true,
             artifact: PathBuf::from("codec.wasm"),
-            exports: vec!["__rydshift_island_4".to_owned()],
+            exports: vec!["rydshift:lib:codec:island:4".to_owned()],
             provides: vec![import("write")],
+            root: PathBuf::from("lib.rs"),
             injections: Vec::new(),
             layouts: Vec::new(),
         }
@@ -252,25 +300,18 @@ mod tests {
     fn island() -> Declarations {
         Declarations {
             imports: vec![import("write")],
-            exports: [
-                "_initialize",
-                "__rydshift_island_4",
-                "__rydshift_outcome",
-                "__rydshift_message",
-                "__rydshift_message_length",
-                "__rydshift_input",
-                "__rydshift_output",
-                "__rydshift_output_length",
-            ]
-            .map(str::to_owned)
-            .to_vec(),
+            exports: ["_initialize", "rydshift:lib:codec:island:4"]
+                .into_iter()
+                .map(str::to_owned)
+                .chain(entry_exports("lib:codec"))
+                .collect(),
             tags: true,
         }
     }
 
     #[test]
     fn the_island_asked_for_passes() {
-        assert_eq!(check(&manifest(), &island()), Ok(()));
+        assert_eq!(check(&[&manifest()], &island()), Ok(()));
     }
 
     #[test]
@@ -278,10 +319,10 @@ mod tests {
         let mut declared = island();
         declared
             .exports
-            .retain(|export| export != "__rydshift_island_4");
+            .retain(|export| export != "rydshift:lib:codec:island:4");
         assert_eq!(
-            check(&manifest(), &declared),
-            Err("rydshift: the island of `codec` has no export `__rydshift_island_4`: what it reaches is not compiled for wasm32-wasip1".to_owned())
+            check(&[&manifest()], &declared),
+            Err("rydshift: the island of `codec` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm32-wasip1".to_owned())
         );
     }
 
@@ -290,10 +331,35 @@ mod tests {
         let mut declared = island();
         declared
             .exports
-            .retain(|export| export != "__rydshift_message");
+            .retain(|export| export != "rydshift:lib:codec:message");
         assert!(
-            check(&manifest(), &declared)
-                .is_err_and(|message| message.contains("has no export `__rydshift_message`"))
+            check(&[&manifest()], &declared).is_err_and(
+                |message| message.contains("has no export `rydshift:lib:codec:message`")
+            )
+        );
+    }
+
+    #[test]
+    fn a_binary_s_island_holds_its_library_s_island_functions_too() {
+        let binary = Manifest {
+            crate_name: "tool".to_owned(),
+            unit: Unit::Binary,
+            exports: vec!["rydshift:bin:tool:island:2".to_owned()],
+            ..manifest()
+        };
+        let mut declared = island();
+        declared
+            .exports
+            .push("rydshift:bin:tool:island:2".to_owned());
+        declared.exports.extend(entry_exports("bin:tool"));
+        assert_eq!(check(&[&manifest(), &binary], &declared), Ok(()));
+        // The binary's island without the library's island functions.
+        declared
+            .exports
+            .retain(|export| export != "rydshift:lib:codec:island:4");
+        assert_eq!(
+            check(&[&manifest(), &binary], &declared),
+            Err("rydshift: the island of `tool` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm32-wasip1".to_owned())
         );
     }
 
@@ -302,7 +368,7 @@ mod tests {
         let mut declared = island();
         declared.imports.push(import("random_get"));
         assert_eq!(
-            check(&manifest(), &declared),
+            check(&[&manifest()], &declared),
             Err("rydshift: the island of `codec` takes `random_get` from `host`, which its host does not provide".to_owned())
         );
     }
@@ -312,7 +378,7 @@ mod tests {
         let mut declared = island();
         declared.tags = false;
         assert!(
-            check(&manifest(), &declared)
+            check(&[&manifest()], &declared)
                 .is_err_and(|message| message.contains("aborts where it should unwind"))
         );
     }

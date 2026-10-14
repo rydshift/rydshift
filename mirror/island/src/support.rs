@@ -2,12 +2,16 @@
 //! island is compiled from, so it names nothing but `std` and nothing by its own path.
 //!
 //! An island function is reached through an export that runs it inside `guarded`. A call
-//! either returns, panics or fails, and the host asks which through `__rydshift_outcome`
-//! before it trusts what the export gave back.
+//! either returns, panics or fails, and the host asks which through `outcome` before it
+//! trusts what the export gave back.
 //!
 //! A function whose arguments or answer are more than one value of the machine each is run
-//! inside `answered`: the host writes the arguments as bytes where `__rydshift_input` says,
-//! and reads the answer from `__rydshift_output`.
+//! inside `answered`: the host writes the arguments as bytes where `input` says, and reads
+//! the answer from `output`.
+//!
+//! None of this is exported here. A program's island holds the support of each of its crates
+//! that has island functions, so each crate exports what the host reaches of its own under
+//! names of its own.
 
 use std::any::Any;
 use std::cell::RefCell;
@@ -19,11 +23,11 @@ use std::sync::Once;
 /// What a panic is reported as when its payload is not a string, as Rust's own hook does.
 const OPAQUE_PAYLOAD: &str = "Box<dyn Any>";
 
-/// `__rydshift_outcome`: the call returned, and what the export gave back is its value.
+/// `outcome`: the call returned, and what the export gave back is its value.
 pub const RETURNED: u32 = 0;
-/// `__rydshift_outcome`: the call panicked. The message is the panic's.
+/// `outcome`: the call panicked. The message is the panic's.
 pub const PANICKED: u32 = 1;
-/// `__rydshift_outcome`: the island could not do what a call needs of it. The message says
+/// `outcome`: the island could not do what a call needs of it. The message says
 /// what; this is never a panic of the program.
 pub const FAILED: u32 = 2;
 
@@ -116,8 +120,7 @@ pub fn answered<Failure: Display>(body: impl FnOnce(&[u8], &mut Vec<u8>) -> Resu
 
 /// Makes room for the `length` bytes of the next call's arguments and says where: the host
 /// writes them there. Null when the island has no room for them.
-#[unsafe(no_mangle)]
-pub extern "C" fn __rydshift_input(length: usize) -> *mut u8 {
+pub fn input(length: usize) -> *mut u8 {
     INPUT.with(|slot| {
         let mut input = slot.borrow_mut();
         input.clear();
@@ -131,20 +134,17 @@ pub extern "C" fn __rydshift_input(length: usize) -> *mut u8 {
 
 /// Where the bytes of the last call's answer start. They stay where they are until the next
 /// call into the island.
-#[unsafe(no_mangle)]
-pub extern "C" fn __rydshift_output() -> *const u8 {
+pub fn output() -> *const u8 {
     OUTPUT.with(|slot| slot.borrow().as_ptr())
 }
 
 /// How many bytes the last call's answer is.
-#[unsafe(no_mangle)]
-pub extern "C" fn __rydshift_output_length() -> usize {
+pub fn output_length() -> usize {
     OUTPUT.with(|slot| slot.borrow().len())
 }
 
 /// How the last call into the island ended: `RETURNED`, `PANICKED` or `FAILED`.
-#[unsafe(no_mangle)]
-pub extern "C" fn __rydshift_outcome() -> u32 {
+pub fn outcome() -> u32 {
     OUTCOME.with(|slot| match &*slot.borrow() {
         Outcome::Returned => RETURNED,
         Outcome::Panicked(_) => PANICKED,
@@ -154,8 +154,7 @@ pub extern "C" fn __rydshift_outcome() -> u32 {
 
 /// Where the message of the last call's panic or failure starts. It stays where it is until
 /// the next call into the island.
-#[unsafe(no_mangle)]
-pub extern "C" fn __rydshift_message() -> *const u8 {
+pub fn message() -> *const u8 {
     OUTCOME.with(|slot| match &*slot.borrow() {
         Outcome::Returned => std::ptr::null(),
         Outcome::Panicked(message) | Outcome::Failed(message) => message.as_ptr(),
@@ -163,8 +162,7 @@ pub extern "C" fn __rydshift_message() -> *const u8 {
 }
 
 /// How many bytes of UTF-8 the message of the last call's panic or failure is.
-#[unsafe(no_mangle)]
-pub extern "C" fn __rydshift_message_length() -> usize {
+pub fn message_length() -> usize {
     OUTCOME.with(|slot| match &*slot.borrow() {
         Outcome::Returned => 0,
         Outcome::Panicked(message) | Outcome::Failed(message) => message.len(),

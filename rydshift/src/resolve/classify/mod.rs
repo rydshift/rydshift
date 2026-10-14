@@ -10,8 +10,8 @@ mod scan;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::Ty;
+use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
+use rustc_middle::ty::{Ty, TypingEnv};
 use rustc_span::Span;
 
 use super::Resolver;
@@ -19,6 +19,7 @@ use super::items::free_items;
 use crate::ir::need::{Need, NeedSite};
 use crate::ir::symbol::SymbolId;
 use crate::island::classification::{Classification, ItemNeeds, Owner, Reach, Session};
+use crate::island::manifest::Unit;
 use crossing::Crosser;
 use home::{root_file, shared_files};
 use layout::layout_facts;
@@ -104,6 +105,19 @@ impl<'tcx> Found<'_, 'tcx> {
         } else {
             Reach::Everywhere
         }
+    }
+
+    /// Whether `def` is a static that holds state: one that is `mut`, one of each thread, or
+    /// one whose value can change behind a shared reference.
+    fn holds_state(&self, def: LocalDefId) -> bool {
+        let tcx = self.resolver.tcx;
+        let DefKind::Static { mutability, .. } = tcx.def_kind(def) else {
+            return false;
+        };
+        let ty = tcx.type_of(def).instantiate_identity().skip_normalization();
+        mutability.is_mut()
+            || tcx.is_thread_local_static(def.to_def_id())
+            || !ty.is_freeze(tcx, TypingEnv::fully_monomorphized())
     }
 
     fn add(&mut self, def: LocalDefId, sites: impl IntoIterator<Item = (Need, Span)>) {
@@ -258,11 +272,23 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
             concerned.push(*outer);
         }
     }
+    // A static that holds state is one value of the program, and what names it is kept.
+    let stateful: BTreeMap<SymbolId, BTreeSet<Owner>> = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(def, _)| def.as_local().is_some_and(|local| found.holds_state(local)))
+        .map(|(_, symbol)| {
+            (
+                *symbol,
+                found.named.get(symbol).cloned().unwrap_or_default(),
+            )
+        })
+        .collect();
     let reach = resolver
         .symbol_ids
         .borrow()
         .iter()
-        .filter(|(_, symbol)| concerned.contains(symbol))
         .filter_map(|(def, symbol)| {
             let named = found.named.remove(symbol).unwrap_or_default();
             Some((*symbol, found.reach(def.as_local()?, named)))
@@ -303,12 +329,19 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         enclosing,
         candidates,
         reach,
+        stateful,
         records: crosser.records,
         layouts: layout_facts(tcx)
             .into_iter()
             .map(|(fact, _)| fact)
             .collect(),
         session: Session {
+            crate_name: tcx.crate_name(LOCAL_CRATE).to_string(),
+            unit: if tcx.entry_fn(()).is_some() {
+                Unit::Binary
+            } else {
+                Unit::Library
+            },
             root: root_file(tcx),
             pointer_width: u32::try_from(tcx.data_layout.pointer_size().bits()).unwrap_or(u32::MAX),
             overflow_checks: tcx.sess.overflow_checks(),
