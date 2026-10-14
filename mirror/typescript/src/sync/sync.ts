@@ -18,6 +18,16 @@ export class PoisonError<T> {
 	constructor(readonly value: T) {}
 }
 
+/** `PoisonError::into_inner`: the guard the poisoned lock was taken with. */
+export function intoInnerPoisonError<T>(error: PoisonError<T>): T {
+	return error.value;
+}
+
+/** `PoisonError::get_ref`: a shared borrow of that guard, which is the guard. */
+export function getRefPoisonError<T>(error: PoisonError<T>): T {
+	return error.value;
+}
+
 export const DebugPoisonError: Debug<PoisonError<unknown>> = {
 	fmt: (_value, formatter: Formatter) => finishNonExhaustiveDebugStruct(debugStructFormatter(formatter, "PoisonError")),
 };

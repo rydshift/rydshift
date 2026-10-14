@@ -31,6 +31,8 @@ parsed_items! {
         RwLockNew = "std::sync::poison::rwlock::RwLock::new",
         RwLockRead = "std::sync::poison::rwlock::RwLock::read",
         RwLockWrite = "std::sync::poison::rwlock::RwLock::write",
+        PoisonErrorIntoInner = "std::sync::poison::PoisonError::into_inner",
+        PoisonErrorGetRef = "std::sync::poison::PoisonError::get_ref",
         // `Option` and `Result`
         OptionUnwrapUnchecked = "core::option::Option::unwrap_unchecked",
         OptionInspect = "core::option::Option::inspect",

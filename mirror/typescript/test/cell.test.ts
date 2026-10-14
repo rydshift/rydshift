@@ -50,6 +50,7 @@ import {
 } from "../src/rc/rc.ts";
 import {
 	Mutex,
+	PoisonError,
 	RwLock,
 	DebugMutex,
 	DebugRwLock,
@@ -64,7 +65,7 @@ import {
 	tryLock as tryLockMutex,
 	write as writeRwLock,
 } from "../src/sync/sync.ts";
-import { Mem, TryLockError } from "../src/index.ts";
+import { Mem, PoisonError as PoisonErrorNamespace, TryLockError } from "../src/index.ts";
 
 const numberDefault: Default<number> = { default: () => 0 };
 const numberClone: Clone<number> = { clone: (value) => value };
@@ -177,6 +178,12 @@ describe("Mutex and RwLock", () => {
     expect(second.ok).toBe(true);
     if (second.ok) dropMutexGuard(second.value);
     expect(intoInnerMutex(mutex)).toEqual({ ok: true, value: 6 });
+  });
+
+  it("gives back the guard a poisoned lock was taken with", () => {
+    const poisoned = new PoisonError("guard");
+    expect(PoisonErrorNamespace.intoInner(poisoned)).toBe("guard");
+    expect(PoisonErrorNamespace.getRef(poisoned)).toBe("guard");
   });
 
   it("supports shared reads, exclusive writes, and exact Debug output", () => {
