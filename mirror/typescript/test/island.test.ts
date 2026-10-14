@@ -8,6 +8,9 @@ import type { Option } from "../src/option/index.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { PROBE, PROBE_KEY, probe, thrown, written } from "./island-probe.ts";
 
+/** Megabytes cross one byte at a time into a debug build of the probe, which takes seconds. */
+const GROWING_TIMEOUT = 30_000;
+
 describe("an island", () => {
 	it("is loaded from the address of its file", async () => {
 		const island = await load(PROBE, PROBE_KEY);
@@ -156,7 +159,7 @@ describe("a call into an island whose values cross as bytes", () => {
 		expect(answer.bytes[250]).toBe(250);
 		expect(answer.bytes[251]).toBe(0);
 		expect(answer.bytes[count - 1]).toBe((count - 1) % 251);
-	});
+	}, GROWING_TIMEOUT);
 
 	it("hands over arguments the island has to grow its memory for", async () => {
 		const island = await probe();
@@ -169,7 +172,7 @@ describe("a call into an island whose values cross as bytes", () => {
 		expect(answer.bytes.length).toBe(length);
 		expect(answer.bytes[0]).toBe((length - 1) % 256);
 		expect(answer.bytes[length - 1]).toBe(0);
-	});
+	}, GROWING_TIMEOUT);
 
 	it("is a failure and no panic when the island cannot read its arguments", async () => {
 		const island = await probe();
