@@ -7,7 +7,9 @@ import type { Clone, Debug, Default, Display, Hash, Ord, PartialEq, PartialOrd }
 import type { Hasher } from "../hash/hash.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
-import { escapeCharDebug, isAsciiWhitespace, isRustWhitespace } from "../char/char.ts";
+import { codePoint, escapeCharDebug, isAsciiWhitespace, isRustWhitespace } from "../char/char.ts";
+import { inRanges, mapped } from "../char/properties.ts";
+import { CASE_IGNORABLE, CASED, TO_LOWERCASE_EXPANSIONS, TO_LOWERCASE_RUNS, TO_UPPERCASE_EXPANSIONS, TO_UPPERCASE_RUNS } from "../char/unicode.ts";
 import { byteIndexFromUtf16, isAscii, utf16IndexFromByte, utf8Bytes, utf8Length } from "./utf8.ts";
 import { Iter } from "../iter/iter.ts";
 import type { RangeBounds } from "../ops/range.ts";
@@ -345,9 +347,40 @@ export function replacen(value: string, from: StrPattern, to: string, count: num
 		return output;
 	}
 
-export const toUppercase = (value: string): string => value.toUpperCase();
+export function toUppercase(value: string): string {
+	let output = "";
+	for (const character of value) output += mapped(TO_UPPERCASE_RUNS, TO_UPPERCASE_EXPANSIONS, codePoint(character));
+	return output;
+}
 
-export const toLowercase = (value: string): string => value.toLowerCase();
+const CAPITAL_SIGMA = 0x3a3;
+
+/** Whether, past the characters the final sigma's rule skips, the next of `characters` is cased. */
+function casedAfterIgnorable(characters: readonly string[]): boolean {
+	for (const character of characters) {
+		const code = codePoint(character);
+		if (inRanges(CASE_IGNORABLE, code)) continue;
+		return inRanges(CASED, code);
+	}
+	return false;
+}
+
+/** A capital sigma lowercases to a final sigma where it ends a word, as Rust decides that. */
+export function toLowercase(value: string): string {
+	const characters = [...value];
+	let output = "";
+	characters.forEach((character, index) => {
+		const code = codePoint(character);
+		if (code !== CAPITAL_SIGMA) {
+			output += mapped(TO_LOWERCASE_RUNS, TO_LOWERCASE_EXPANSIONS, code);
+			return;
+		}
+		const final = casedAfterIgnorable(characters.slice(0, index).reverse()) &&
+			!casedAfterIgnorable(characters.slice(index + 1));
+		output += final ? "\u03c2" : "\u03c3";
+	});
+	return output;
+}
 
 export const toAsciiUppercase = (value: string): string => value.replace(/[a-z]/g, (character) => character.toUpperCase());
 

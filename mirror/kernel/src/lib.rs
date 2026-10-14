@@ -1,3 +1,7 @@
+mod integers;
+mod output;
+mod text;
+
 macro_rules! unary {
     ($name:ident, $type:ty, $method:ident) => {
         #[unsafe(no_mangle)]

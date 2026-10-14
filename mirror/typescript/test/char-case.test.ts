@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Char, ToLowercase } from "../src/index.ts";
+import { Char, Str, ToLowercase } from "../src/index.ts";
 import { Formatter, toString } from "../src/fmt/fmt.ts";
 
 function displayed(value: ReturnType<typeof Char.toLowercase>): string {
@@ -21,5 +21,25 @@ describe("a character's case mapping", () => {
     expect(mapping.nextBack()).toBe("I");
     expect(displayed(mapping)).toBe("F");
     expect(mapping.len()).toBe(1);
+  });
+});
+
+describe("the Unicode the runtime knows", () => {
+  it("is the standard library's, not the engine's", () => {
+    // Unicode 17 gave U+0277 an uppercase, and made U+0558 alphabetic.
+    expect([...Char.toUppercase("\u0277")]).toEqual(["\ua7dd"]);
+    expect(Char.isAlphabetic("\u0558")).toBe(true);
+    expect(Char.isControl("\u009f")).toBe(true);
+    expect(Char.isControl("\u00a0")).toBe(false);
+  });
+
+  it("lowercases a capital sigma to a final one where it ends a word", () => {
+    expect(Str.toLowercase("\u03a3")).toBe("\u03c3");
+    expect(Str.toLowercase("A\u03a3")).toBe("a\u03c2");
+    expect(Str.toLowercase("A\u03a3B")).toBe("a\u03c3b");
+    // An apostrophe is skipped on either side.
+    expect(Str.toLowercase("A'\u03a3'")).toBe("a'\u03c2'");
+    expect(Str.toLowercase("A\u03a3'B")).toBe("a\u03c3'b");
+    expect(Str.toUppercase("stra\u00dfe")).toBe("STRASSE");
   });
 });

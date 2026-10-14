@@ -22,6 +22,9 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 # a profile cannot ask for it on a target whose default is to abort.
 "build:island-probe" = { cmd = "cargo build -p mirror_island_probe --target wasm32-wasip1 -Zbuild-std=std,panic_unwind", env = { RUSTFLAGS = "-C panic=unwind", CARGO_PROFILE_DEV_CODEGEN_BACKEND = "llvm" } }
 "test:float" = { cmd = "deno run -A mirror/kernel/oracle.ts", depends-on = ["build:kernel"] }
+"test:integers" = { cmd = "deno run -A mirror/kernel/integers.ts", depends-on = ["build:kernel"] }
+"test:text" = { cmd = "deno run -A mirror/kernel/text.ts", depends-on = ["build:kernel"] }
+"generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
 "test:unit" = "cargo test --workspace"
 
 [dependencies]

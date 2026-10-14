@@ -77,6 +77,10 @@ code in the parity suite and the vanilla playground.
   modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
   and `f64.ts`) are generated: `pixi run generate:numeric` writes
   them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
+  `src/char/unicode.ts` is generated too: `pixi run generate:unicode` asks Rust's standard
+  library about every code point and writes what the runtime classifies and maps characters by,
+  so a program reads text as the Rust it was translated from does, whatever Unicode the engine
+  running it knows. No function of the runtime asks the engine's Unicode tables.
   `island/` is not a family of `std`: it hosts an island. `Island.load` reads the island
   from the address of its file, `Island.instantiate` gives it a
   WASI host (`wasi.ts`) in place of an operating system and `Island.call` calls one of its
@@ -97,8 +101,12 @@ code in the parity suite and the vanilla playground.
   the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return,
   so `std::process::exit` inside an island is exact where there is a process to end and not
   in a browser, where it unwinds through the island.
-- `mirror/kernel/`: Rust's float math exported for `wasm32`, with the scripts that
-  compare the port against it. A test oracle, not part of the runtime.
+- `mirror/kernel/`: Rust's own standard library exported for `wasm32`, with the scripts that
+  compare the runtime against it: its float math (`oracle.ts`), its integers' arithmetic, bit
+  operations, casts, formatting and parsing (`integers.ts`), and its floats as text, text as
+  floats and every character's case and properties (`text.ts`). Each compares the text Rust's
+  `Debug` writes of every result, and a panic on one side must be a panic on the other. A test
+  oracle, and the source of the runtime's Unicode tables, never part of the runtime.
 - `mirror/island/`: what a crate with islands stands on. `src/support.rs` runs an
   island function for an export, catches a panic with its message and every destructor run,
   and hands the host what was written. Its panic hook prints nothing: the program reports
@@ -218,6 +226,8 @@ pixi run test          # build, then the parity suite
 pixi run test:verbose  # with full diagnostics and stdout diffs
 pixi run test:mirror   # runtime library tests: builds the island probe, type-checks, then Vitest
 pixi run test:float    # the float math port against Rust's own, two million inputs per function
+pixi run test:integers # every width's integer operations against Rust's, at the edges of each
+pixi run test:text     # float formatting and parsing, and every character, against Rust's
 pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics)
 ./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]
 ```

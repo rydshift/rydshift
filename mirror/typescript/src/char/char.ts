@@ -17,6 +17,18 @@ import type {
 import { Iter } from "../iter/iter.ts";
 import { utf8Length } from "../str/utf8.ts";
 import { CaseMapping } from "./case.ts";
+import { inRanges, mapped } from "./properties.ts";
+import {
+	ALPHABETIC,
+	ESCAPED,
+	LOWERCASE,
+	NUMERIC,
+	TO_LOWERCASE_EXPANSIONS,
+	TO_LOWERCASE_RUNS,
+	TO_UPPERCASE_EXPANSIONS,
+	TO_UPPERCASE_RUNS,
+	UPPERCASE,
+} from "./unicode.ts";
 import { of } from "../iter/sources.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU32 as writeU32Hasher } from "../hash/hash.ts";
@@ -40,10 +52,7 @@ export function isRustWhitespace(character: string): boolean {
 }
 
 function mustEscapeDebug(character: string): boolean {
-	if (character === " ") return false;
-	if (character === "\uff9e" || character === "\uff9f") return false;
-	return /[\p{Cc}\p{Co}\p{Cf}\p{Zl}\p{Zp}\p{Grapheme_Extend}\p{Default_Ignorable_Code_Point}\p{Unassigned}]/u.test(character) ||
-		isRustWhitespace(character);
+	return inRanges(ESCAPED, codePoint(character));
 }
 
 export function escapeCharDebug(character: string, quote: "'" | "\""): string {
@@ -91,17 +100,21 @@ export function isDigit(character: string, radix: number): boolean {
 		return toDigit(character, radix) !== null;
 	}
 
-export const isAlphabetic = (character: string): boolean => /\p{Alphabetic}/u.test(character);
+export const isAlphabetic = (character: string): boolean => inRanges(ALPHABETIC, codePoint(character));
 
-export const isNumeric = (character: string): boolean => /\p{N}/u.test(character);
+export const isNumeric = (character: string): boolean => inRanges(NUMERIC, codePoint(character));
 
-export const isAlphanumeric = (character: string): boolean => /[\p{Alphabetic}\p{N}]/u.test(character);
+export const isAlphanumeric = (character: string): boolean => isAlphabetic(character) || isNumeric(character);
 
-export const isUppercase = (character: string): boolean => /\p{Uppercase}/u.test(character);
+export const isUppercase = (character: string): boolean => inRanges(UPPERCASE, codePoint(character));
 
-export const isLowercase = (character: string): boolean => /\p{Lowercase}/u.test(character);
+export const isLowercase = (character: string): boolean => inRanges(LOWERCASE, codePoint(character));
 
-export const isControl = (character: string): boolean => /\p{Cc}/u.test(character);
+/** The `Cc` category, which Unicode never changes. */
+export function isControl(character: string): boolean {
+	const value = codePoint(character);
+	return value <= 0x1f || (value >= 0x7f && value <= 0x9f);
+}
 
 export const isAscii = (character: string): boolean => codePoint(character) < 0x80;
 
@@ -141,11 +154,11 @@ export function isAsciiControl(character: string): boolean {
 	}
 
 export function toUppercase(character: string): CaseMapping {
-		return new CaseMapping([...character.toUpperCase()]);
+		return new CaseMapping([...mapped(TO_UPPERCASE_RUNS, TO_UPPERCASE_EXPANSIONS, codePoint(character))]);
 	}
 
 export function toLowercase(character: string): CaseMapping {
-		return new CaseMapping([...character.toLowerCase()]);
+		return new CaseMapping([...mapped(TO_LOWERCASE_RUNS, TO_LOWERCASE_EXPANSIONS, codePoint(character))]);
 	}
 
 export const toAsciiUppercase = (character: string): string => /^[a-z]$/.test(character) ? character.toUpperCase() : character;
