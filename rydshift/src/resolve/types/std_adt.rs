@@ -111,7 +111,13 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::StrSplit
                     | StdType::SplitWhitespace
                     | StdType::Lines => 0,
-                    StdType::FmtError | StdType::Formatter => 0,
+                    StdType::FmtError
+                    | StdType::Formatter
+                    | StdType::DebugStruct
+                    | StdType::DebugTuple
+                    | StdType::DebugList
+                    | StdType::DebugSet
+                    | StdType::DebugMap => 0,
                     StdType::HashMap | StdType::BTreeMap => 2,
                     StdType::HashSet
                     | StdType::BTreeSet

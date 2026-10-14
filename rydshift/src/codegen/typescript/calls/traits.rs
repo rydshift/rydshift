@@ -200,6 +200,11 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Lines
         | StdType::FmtError
         | StdType::Formatter
+        | StdType::DebugStruct
+        | StdType::DebugTuple
+        | StdType::DebugList
+        | StdType::DebugSet
+        | StdType::DebugMap
         | StdType::HashMapIntoIter
         | StdType::HashMapIter
         | StdType::MapValues

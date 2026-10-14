@@ -1,5 +1,8 @@
 //! Maps, sets, deques, and heaps.
 
+use super::StdType;
+use crate::ir::types::Type;
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CollectionKind {
     HashMap,
@@ -8,6 +11,38 @@ pub enum CollectionKind {
     BTreeSet,
     VecDeque,
     BinaryHeap,
+}
+
+impl CollectionKind {
+    /// The collection `ty` is, behind any references.
+    pub fn of(ty: &Type) -> Option<Self> {
+        match ty.peel_references() {
+            Type::Std(StdType::HashMap, _) => Some(Self::HashMap),
+            Type::Std(StdType::HashSet, _) => Some(Self::HashSet),
+            Type::Std(StdType::BTreeMap, _) => Some(Self::BTreeMap),
+            Type::Std(StdType::BTreeSet, _) => Some(Self::BTreeSet),
+            Type::Std(StdType::VecDeque, _) => Some(Self::VecDeque),
+            Type::Std(StdType::BinaryHeap, _) => Some(Self::BinaryHeap),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => None,
+        }
+    }
 }
 
 /// The functions of maps, sets, deques and heaps that are not one of their own methods: a
@@ -26,10 +61,11 @@ pub enum CollectionFunction {
     /// `Entry::key`.
     EntryKey(CollectionKind),
     InsertEntry(CollectionKind),
-    CollectHashMap,
-    CollectHashSet,
-    CollectBTreeMap,
-    CollectBTreeSet,
+    /// `FromIterator`: the collection gathered from an iterator.
+    Collect(CollectionKind),
+    /// `Index`: the element at a position or the value of a key, which panics when there is
+    /// none.
+    Index(CollectionKind),
     ReverseNew,
 }
 

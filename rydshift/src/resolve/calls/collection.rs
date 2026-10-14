@@ -19,10 +19,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Vec<Proof> {
         let kind = match function {
             CollectionFunction::From(kind) => Some(kind),
-            CollectionFunction::CollectHashMap => Some(CollectionKind::HashMap),
-            CollectionFunction::CollectHashSet => Some(CollectionKind::HashSet),
-            CollectionFunction::CollectBTreeMap => Some(CollectionKind::BTreeMap),
-            CollectionFunction::CollectBTreeSet => Some(CollectionKind::BTreeSet),
+            CollectionFunction::Collect(kind) => Some(kind),
             CollectionFunction::OrDefault(_) => {
                 let ty = self.thir[id].ty;
                 let value = match ty.kind() {
@@ -38,6 +35,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | CollectionFunction::EntryKey(_)
             | CollectionFunction::InsertEntry(_)
             | CollectionFunction::AndModify(_)
+            | CollectionFunction::Index(_)
             | CollectionFunction::ReverseNew => None,
         };
         match (kind, self.container_element(self.thir[id].ty)) {

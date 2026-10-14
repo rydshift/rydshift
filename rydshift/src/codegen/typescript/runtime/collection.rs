@@ -4,6 +4,7 @@
 pub enum CollectionMethod {
     New,
     From,
+    Index,
     OrInsert,
     OrInsertValue,
     AndModify,
@@ -24,6 +25,7 @@ impl CollectionMethod {
         match self {
             Self::New => "new",
             Self::From => "from",
+            Self::Index => "index",
             Self::OrInsert => "orInsert",
             Self::OrInsertValue => "orInsertValue",
             Self::AndModify => "andModify",

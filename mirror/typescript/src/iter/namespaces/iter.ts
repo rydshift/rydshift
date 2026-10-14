@@ -16,6 +16,8 @@ export {
 	peekable,
 	flatMap,
 	flatten,
+	flattenInto,
+	flatMapInto,
 	scan,
 	inspect,
 	fuse,

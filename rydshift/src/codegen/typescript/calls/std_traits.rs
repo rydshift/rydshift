@@ -117,7 +117,7 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 fn from_item(ty: &Type) -> Option<StdItem> {
-    collection_kind(ty)
+    CollectionKind::of(ty)
         .map(|kind| StdItem::Collection(CollectionFunction::From(kind)))
         .or(Some(StdItem::Num(NumFunction::From)))
 }
@@ -146,7 +146,7 @@ fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
 }
 
 fn into_iterator_item(ty: &Type) -> Option<StdItem> {
-    if let Some(kind) = collection_kind(ty) {
+    if let Some(kind) = CollectionKind::of(ty) {
         Some(StdItem::Collection(CollectionFunction::IntoIter(kind)))
     } else {
         Some(StdItem::Vec(VecFunction::IntoIter))
@@ -154,14 +154,8 @@ fn into_iterator_item(ty: &Type) -> Option<StdItem> {
 }
 
 fn from_iterator_item(ty: &Type) -> Option<StdItem> {
-    if let Some(kind) = collection_kind(ty) {
-        return Some(StdItem::Collection(match kind {
-            CollectionKind::HashMap => CollectionFunction::CollectHashMap,
-            CollectionKind::HashSet => CollectionFunction::CollectHashSet,
-            CollectionKind::BTreeMap => CollectionFunction::CollectBTreeMap,
-            CollectionKind::BTreeSet => CollectionFunction::CollectBTreeSet,
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => return None,
-        }));
+    if let Some(kind) = CollectionKind::of(ty) {
+        return Some(StdItem::Collection(CollectionFunction::Collect(kind)));
     }
     Some(StdItem::Iter(match ty.peel_references() {
         Type::Std(StdType::String, _) => IterFunction::CollectString,
@@ -190,6 +184,9 @@ fn from_iterator_item(ty: &Type) -> Option<StdItem> {
 }
 
 fn index_item(ty: &Type) -> Option<StdItem> {
+    if let Some(kind) = CollectionKind::of(ty) {
+        return Some(StdItem::Collection(CollectionFunction::Index(kind)));
+    }
     if matches!(
         ty.peel_references(),
         Type::Str | Type::Std(StdType::String, _)
@@ -197,34 +194,5 @@ fn index_item(ty: &Type) -> Option<StdItem> {
         Some(StdItem::String(StringFunction::Index))
     } else {
         Some(StdItem::Ops(OpsFunction::Index))
-    }
-}
-
-pub(in crate::codegen::typescript) fn collection_kind(ty: &Type) -> Option<CollectionKind> {
-    match ty.peel_references() {
-        Type::Std(StdType::HashMap, _) => Some(CollectionKind::HashMap),
-        Type::Std(StdType::HashSet, _) => Some(CollectionKind::HashSet),
-        Type::Std(StdType::BTreeMap, _) => Some(CollectionKind::BTreeMap),
-        Type::Std(StdType::BTreeSet, _) => Some(CollectionKind::BTreeSet),
-        Type::Std(StdType::VecDeque, _) => Some(CollectionKind::VecDeque),
-        Type::Std(StdType::BinaryHeap, _) => Some(CollectionKind::BinaryHeap),
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Reference { .. }
-        | Type::Tuple(_)
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Host(_)
-        | Type::Adt(_, _)
-        | Type::Std(_, _)
-        | Type::Parameter(_)
-        | Type::Projection { .. } => None,
     }
 }

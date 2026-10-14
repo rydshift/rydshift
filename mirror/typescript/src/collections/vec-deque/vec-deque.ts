@@ -91,9 +91,7 @@ export function get<T>(self: VecDeque<T>, index: number): Option<T> {
 export function indexVecDeque<T>(self: VecDeque<T>, index: number): T {
   const value = self.values[index];
   if (hasElement(self.values, index, value)) return value;
-  return panic(
-    `index out of bounds: the len is ${self.values.length} but the index is ${index}`,
-  );
+  return panic("out of bounds access");
 }
 
 export function len<T>(self: VecDeque<T>): number {

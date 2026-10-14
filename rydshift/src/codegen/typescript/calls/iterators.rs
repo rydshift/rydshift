@@ -91,6 +91,19 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let mut arguments: Vec<JsExpression<'a>> = values.collect();
+        // An option or a result is an iterator of what it holds only through its `iter`.
+        if let Some(into) = self.flattened_into(function, impls) {
+            arguments.push(into);
+            let method = if function == IterFunction::Flatten {
+                IterMethod::FlattenInto
+            } else {
+                IterMethod::FlatMapInto
+            };
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                std::iter::once(receiver).chain(arguments),
+            );
+        }
         if function == IterFunction::Map
             && let Some(Type::Reference {
                 mutable: true,

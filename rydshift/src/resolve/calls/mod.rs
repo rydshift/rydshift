@@ -25,7 +25,7 @@ use crate::ir::call::{
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use crate::ir::generics::TraitRef;
 use crate::ir::need::Need;
-use crate::ir::std_item::collection::CollectionFunction;
+use crate::ir::std_item::collection::{CollectionFunction, CollectionKind};
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::special::SpecialCall;
@@ -159,34 +159,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
                 proof.trait_ref = trait_ref.clone();
                 if method.method == StdTraitMethodName::FromIterator {
-                    let collection = match trait_ref.self_ty.peel_references() {
-                        Type::Std(StdType::HashMap, _) => Some(CollectionFunction::CollectHashMap),
-                        Type::Std(StdType::HashSet, _) => Some(CollectionFunction::CollectHashSet),
-                        Type::Std(StdType::BTreeMap, _) => {
-                            Some(CollectionFunction::CollectBTreeMap)
-                        }
-                        Type::Std(StdType::BTreeSet, _) => {
-                            Some(CollectionFunction::CollectBTreeSet)
-                        }
-                        Type::Unit
-                        | Type::Never
-                        | Type::Bool
-                        | Type::Char
-                        | Type::Str
-                        | Type::Int(_)
-                        | Type::Float(_)
-                        | Type::Reference { .. }
-                        | Type::Tuple(_)
-                        | Type::Array { .. }
-                        | Type::Slice(_)
-                        | Type::Function { .. }
-                        | Type::TraitObject(_)
-                        | Type::Host(_)
-                        | Type::Adt(_, _)
-                        | Type::Std(_, _)
-                        | Type::Parameter(_)
-                        | Type::Projection { .. } => None,
-                    };
+                    let collection =
+                        CollectionKind::of(&trait_ref.self_ty).map(CollectionFunction::Collect);
                     proof.nested = collection.map_or_else(Vec::new, |collection| {
                         self.collection_impls(collection, id, span)
                     });

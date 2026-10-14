@@ -2,7 +2,7 @@
 
 use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgsRef, TyKind};
-use rustc_span::Span;
+use rustc_span::{Span, sym};
 
 use super::super::body::BodyResolver;
 use crate::ir::call::Proof;
@@ -111,6 +111,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             && let Some(element) = self.iterator_item_source_type(id)
         {
             impls.push(self.prove(needed, element, &[], span));
+        }
+        // What `flatten` flattens, and what `flat_map`'s closure gives, is proved
+        // `IntoIterator` when it is an option or a result: the proof says which, since neither
+        // is an iterator of what it holds without its `iter`.
+        let flattened = if function == IterFunction::Flatten {
+            self.iterator_item_source_type(id)
+        } else if function == IterFunction::FlatMap {
+            generic_args.types().nth(1)
+        } else {
+            None
+        };
+        if let Some(flattened) = flattened
+            && let TyKind::Adt(adt, _) = flattened.peel_refs().kind()
+            && [sym::Option, sym::Result]
+                .into_iter()
+                .any(|item| self.resolver.tcx.is_diagnostic_item(item, adt.did()))
+        {
+            impls.push(self.prove(StdTrait::IntoIterator, flattened, &[], span));
         }
         if function == IterFunction::Cloned
             && let Some(element) = self.iterator_item_source_type(id)

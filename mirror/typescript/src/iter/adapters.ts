@@ -75,6 +75,16 @@ export function flatten<U>(self: Iter<Iterable<U>>): Iter<U> {
   return new FlattenIter(self);
 }
 
+/** `flatten` of items that are iterators only through `into`: options and results. */
+export function flattenInto<T, U>(self: Iter<T>, into: (value: T) => Iterable<U>): Iter<U> {
+  return new FlattenIter(map(self, into));
+}
+
+/** `flat_map` with a closure that gives what is an iterator only through `into`. */
+export function flatMapInto<T, V, U>(self: Iter<T>, mapper: (value: T) => V, into: (value: V) => Iterable<U>): Iter<U> {
+  return new FlatMapIter(self, (value: T) => into(mapper(value)));
+}
+
 export function scan<T, S, U>(self: Iter<T>, state: S, mapper: (state: Ref<S>, value: T) => Option<U>): Iter<U> {
   return new ScanIter(self, state, mapper);
 }

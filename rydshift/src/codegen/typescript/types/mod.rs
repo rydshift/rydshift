@@ -60,6 +60,11 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
             | Type::Std(
                 StdType::Vec
                     | StdType::Formatter
+                    | StdType::DebugStruct
+                    | StdType::DebugTuple
+                    | StdType::DebugList
+                    | StdType::DebugSet
+                    | StdType::DebugMap
                     | StdType::Pin
                     | StdType::Context
                     | StdType::Waker
@@ -79,6 +84,15 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::Lines
                     | StdType::Peekable
                     | StdType::Iterator
+                    | StdType::OptionIter
+                    | StdType::HashMapIter
+                    | StdType::HashMapIntoIter
+                    | StdType::MapValues
+                    | StdType::MapKeys
+                    | StdType::HashSetIter
+                    | StdType::BTreeMapRange
+                    | StdType::CharToLowercase
+                    | StdType::CharToUppercase
                     | StdType::HashMap
                     | StdType::HashSet
                     | StdType::BTreeMap

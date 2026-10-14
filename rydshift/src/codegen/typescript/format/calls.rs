@@ -8,7 +8,7 @@ use super::super::runtime::methods::member_case;
 use super::super::runtime::{FmtMethod, RuntimeValue, WriterMethod};
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
-use crate::ir::std_item::fmt::{FmtFunction, Written};
+use crate::ir::std_item::fmt::{DebugBuilder, FmtFunction, Written};
 use crate::ir::std_item::{StdType, StdType::Formatter};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
@@ -113,6 +113,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.fmt_call(
                     FmtMethod::DebugTupleFieldsFinish,
                     vec![formatter, name, js.array(field_values), js.array(records)],
+                )
+            }
+            FmtFunction::Builder(builder, method) => {
+                let namespace = match builder {
+                    DebugBuilder::Struct => RuntimeValue::DebugStruct,
+                    DebugBuilder::Tuple => RuntimeValue::DebugTuple,
+                    // A set is written as a list is, between braces.
+                    DebugBuilder::List | DebugBuilder::Set => RuntimeValue::DebugList,
+                    DebugBuilder::Map => RuntimeValue::DebugMap,
+                };
+                // What `entries` writes is handed the record of each of its parts.
+                let records: Option<Vec<_>> = impls
+                    .iter()
+                    .map(|proof| self.fmt_record_for_bound(proof, span))
+                    .collect();
+                let Some(records) = records else {
+                    return self.rejected(span, "rydshift: debug builder entries have no record");
+                };
+                js.call(
+                    self.runtime_member(namespace, &member_case(method.name())),
+                    values.chain(records),
                 )
             }
             FmtFunction::Write(written) => {

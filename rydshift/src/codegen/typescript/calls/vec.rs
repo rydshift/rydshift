@@ -10,6 +10,7 @@ use super::super::types::boxed_mutable_reference;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::std_item::StdType;
+use crate::ir::std_item::collection::CollectionKind;
 use crate::ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use crate::ir::std_item::vec::VecFunction;
 use crate::ir::symbol::SpanId;
@@ -37,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if function == VecFunction::Extend
             && let Some(kind) = arguments
                 .first()
-                .and_then(|receiver| super::std_traits::collection_kind(&receiver.ty))
+                .and_then(|receiver| CollectionKind::of(&receiver.ty))
         {
             let call = CollectionCall {
                 kind,

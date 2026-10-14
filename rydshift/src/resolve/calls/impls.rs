@@ -10,7 +10,7 @@ use crate::ir::call::Proof;
 use crate::ir::std_item::char::CharFunction;
 use crate::ir::std_item::clone::CloneFunction;
 use crate::ir::std_item::cmp::CmpFunction;
-use crate::ir::std_item::fmt::{FmtFunction, FmtTrait};
+use crate::ir::std_item::fmt::{BuilderMethod, DebugBuilder, FmtFunction, FmtTrait};
 use crate::ir::std_item::future::FutureFunction;
 use crate::ir::std_item::hint::HintFunction;
 use crate::ir::std_item::mem::MemFunction;
@@ -147,6 +147,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FmtFunction::Write(_)
                 | FmtFunction::Formatter(_),
             ) => Vec::new(),
+            // `entries<D: Debug, I>` of a list or a set, `entries<K: Debug, V: Debug, I>` of a
+            // map: each written part is handed its record.
+            StdItem::Fmt(FmtFunction::Builder(builder, BuilderMethod::Entries)) => generic_args
+                .types()
+                .take(if builder == DebugBuilder::Map { 2 } else { 1 })
+                .map(|part| self.prove(StdTrait::Fmt(FmtTrait::Debug), part, &[], span))
+                .collect(),
+            StdItem::Fmt(FmtFunction::Builder(_, _)) => Vec::new(),
             StdItem::Fmt(
                 function @ (FmtFunction::DebugStructFinish(_) | FmtFunction::DebugTupleFinish(_)),
             ) => self.format_field_impls(function, id),

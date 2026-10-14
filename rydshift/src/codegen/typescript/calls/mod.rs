@@ -3,6 +3,7 @@
 mod cells;
 pub(super) mod collection_methods;
 mod collections;
+mod flatten;
 pub(in crate::codegen::typescript) mod instantiate;
 mod iterators;
 mod memory;

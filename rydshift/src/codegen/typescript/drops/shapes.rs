@@ -91,6 +91,11 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Lines
         | StdType::FmtError
         | StdType::Formatter
+        | StdType::DebugStruct
+        | StdType::DebugTuple
+        | StdType::DebugList
+        | StdType::DebugSet
+        | StdType::DebugMap
         | StdType::HashMapIter
         | StdType::MapValues
         | StdType::MapKeys

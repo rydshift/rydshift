@@ -30,7 +30,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | FmtFunction::MustUse
             | FmtFunction::ArgumentsAsStr
             | FmtFunction::Write(_)
-            | FmtFunction::Formatter(_) => return Vec::new(),
+            | FmtFunction::Formatter(_)
+            | FmtFunction::Builder(_, _) => return Vec::new(),
         };
         positions
             .filter_map(|position| args.get(position))

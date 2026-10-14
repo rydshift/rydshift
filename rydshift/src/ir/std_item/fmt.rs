@@ -29,6 +29,47 @@ named_methods! {
         SignMinus = "sign_minus",
         SignAwareZeroPad = "sign_aware_zero_pad",
         DebugStructFieldsFinish = "debug_struct_fields_finish",
+        DebugStruct = "debug_struct",
+        DebugTuple = "debug_tuple",
+        DebugList = "debug_list",
+        DebugSet = "debug_set",
+        DebugMap = "debug_map",
+    }
+}
+
+/// A builder a `Formatter` gives for writing a value's `Debug` by its parts.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum DebugBuilder {
+    Struct,
+    Tuple,
+    List,
+    Set,
+    Map,
+}
+
+impl DebugBuilder {
+    fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "DebugStruct" => Self::Struct,
+            "DebugTuple" => Self::Tuple,
+            "DebugList" => Self::List,
+            "DebugSet" => Self::Set,
+            "DebugMap" => Self::Map,
+            _ => return None,
+        })
+    }
+}
+
+named_methods! {
+    /// A method of a `Debug` builder, which the back end's builders have under the same name.
+    pub enum BuilderMethod {
+        Field = "field",
+        Entry = "entry",
+        Entries = "entries",
+        Key = "key",
+        Value = "value",
+        Finish = "finish",
+        FinishNonExhaustive = "finish_non_exhaustive",
     }
 }
 
@@ -65,6 +106,8 @@ pub enum FmtFunction {
     Formatter(FormatterMethod),
     DebugStructFinish(u8),
     DebugTupleFinish(u8),
+    /// A method of a `Debug` builder.
+    Builder(DebugBuilder, BuilderMethod),
 }
 
 impl FmtFunction {
@@ -103,6 +146,13 @@ impl FmtFunction {
             "core::fmt::Formatter::debug_tuple_field4_finish" => Self::DebugTupleFinish(4),
             "core::fmt::Formatter::debug_tuple_field5_finish" => Self::DebugTupleFinish(5),
             _ => {
+                if let Some(method) = path.strip_prefix("core::fmt::builders::") {
+                    let (builder, method) = method.split_once("::")?;
+                    return Some(Self::Builder(
+                        DebugBuilder::parse(builder)?,
+                        BuilderMethod::parse(method)?,
+                    ));
+                }
                 return FormatterMethod::parse(path.strip_prefix("core::fmt::Formatter::")?)
                     .map(Self::Formatter);
             }
@@ -112,7 +162,7 @@ impl FmtFunction {
 
 #[cfg(test)]
 mod tests {
-    use super::{FmtFunction, FmtTrait, FormatterMethod};
+    use super::{BuilderMethod, DebugBuilder, FmtFunction, FmtTrait, FormatterMethod};
 
     #[test]
     fn parses_argument_constructors_with_their_trait() {
@@ -132,7 +182,21 @@ mod tests {
             FmtFunction::parse("core::fmt::Formatter::sign_aware_zero_pad"),
             Some(FmtFunction::Formatter(FormatterMethod::SignAwareZeroPad))
         );
-        assert_eq!(FmtFunction::parse("core::fmt::Formatter::debug_list"), None);
+        assert_eq!(
+            FmtFunction::parse("core::fmt::Formatter::debug_list"),
+            Some(FmtFunction::Formatter(FormatterMethod::DebugList))
+        );
+        assert_eq!(
+            FmtFunction::parse("core::fmt::builders::DebugMap::entries"),
+            Some(FmtFunction::Builder(
+                DebugBuilder::Map,
+                BuilderMethod::Entries
+            ))
+        );
+        assert_eq!(
+            FmtFunction::parse("core::fmt::builders::DebugMap::unknown"),
+            None
+        );
     }
 
     #[test]

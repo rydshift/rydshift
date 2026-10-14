@@ -169,6 +169,13 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::RangeFull, _) => self.runtime_type(RuntimeType::RangeFull),
             Type::Std(StdType::FmtError, _) => self.runtime_type(RuntimeType::FmtError),
             Type::Std(StdType::Formatter, _) => self.runtime_type(RuntimeType::Formatter),
+            Type::Std(StdType::DebugStruct, _) => self.runtime_type(RuntimeType::DebugStruct),
+            Type::Std(StdType::DebugTuple, _) => self.runtime_type(RuntimeType::DebugTuple),
+            // A set is written as a list is, between braces.
+            Type::Std(StdType::DebugList | StdType::DebugSet, _) => {
+                self.runtime_type(RuntimeType::DebugList)
+            }
+            Type::Std(StdType::DebugMap, _) => self.runtime_type(RuntimeType::DebugMap),
             Type::Std(StdType::HashMap | StdType::BTreeMap, arguments) => {
                 let runtime = if matches!(ty, Type::Std(StdType::HashMap, _)) {
                     RuntimeType::HashMap
@@ -258,6 +265,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Lines
                     | StdType::FmtError
                     | StdType::Formatter
+                    | StdType::DebugStruct
+                    | StdType::DebugTuple
+                    | StdType::DebugList
+                    | StdType::DebugSet
+                    | StdType::DebugMap
                     | StdType::HashMap
                     | StdType::BTreeMap
                     | StdType::HashMapIntoIter

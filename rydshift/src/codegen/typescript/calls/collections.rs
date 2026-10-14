@@ -26,22 +26,18 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let mut values: Vec<JsExpression<'a>> = values.collect();
         let (kind, method) = match function {
-            CollectionFunction::CollectHashMap
-            | CollectionFunction::CollectHashSet
-            | CollectionFunction::CollectBTreeMap
-            | CollectionFunction::CollectBTreeSet => {
+            CollectionFunction::Collect(collected) => {
                 let Some(receiver) = values.into_iter().next() else {
                     return self
                         .rejected(span, "rydshift: collection conversion without a receiver");
                 };
-                let method = if function == CollectionFunction::CollectHashMap {
-                    IterMethod::CollectHashMap
-                } else if function == CollectionFunction::CollectHashSet {
-                    IterMethod::CollectHashSet
-                } else if function == CollectionFunction::CollectBTreeMap {
-                    IterMethod::CollectBTreeMap
-                } else {
-                    IterMethod::CollectBTreeSet
+                let method = match collected {
+                    CollectionKind::HashMap => IterMethod::CollectHashMap,
+                    CollectionKind::HashSet => IterMethod::CollectHashSet,
+                    CollectionKind::BTreeMap => IterMethod::CollectBTreeMap,
+                    CollectionKind::BTreeSet => IterMethod::CollectBTreeSet,
+                    CollectionKind::VecDeque => IterMethod::CollectVecDeque,
+                    CollectionKind::BinaryHeap => IterMethod::CollectBinaryHeap,
                 };
                 let records: Vec<_> = collection_proofs(function, impls)
                     .into_iter()
@@ -78,6 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 (kind, CollectionMethod::From)
             }
             CollectionFunction::IntoIter(kind) => (kind, CollectionMethod::Iter),
+            CollectionFunction::Index(kind) => (kind, CollectionMethod::Index),
             CollectionFunction::OrInsert(kind) => (
                 kind,
                 if boxed_output(output, self.index) {
@@ -139,8 +136,7 @@ fn collection_proofs(function: CollectionFunction, proofs: &[Proof]) -> Vec<&Pro
     if matches!(
         function,
         CollectionFunction::From(CollectionKind::HashMap | CollectionKind::HashSet)
-            | CollectionFunction::CollectHashMap
-            | CollectionFunction::CollectHashSet
+            | CollectionFunction::Collect(CollectionKind::HashMap | CollectionKind::HashSet)
     ) {
         let mut ordered = Vec::new();
         ordered.extend(

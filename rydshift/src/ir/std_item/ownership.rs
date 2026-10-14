@@ -151,10 +151,13 @@ impl CollectionFunction {
             // The iterator drops the entries that are left when it is dropped.
             Self::IntoIter(_) => false,
             // A second entry for a key is dropped.
-            Self::CollectHashMap
-            | Self::CollectHashSet
-            | Self::CollectBTreeMap
-            | Self::CollectBTreeSet => false,
+            Self::Collect(
+                CollectionKind::HashMap
+                | CollectionKind::HashSet
+                | CollectionKind::BTreeMap
+                | CollectionKind::BTreeSet,
+            ) => false,
+            Self::Collect(CollectionKind::VecDeque | CollectionKind::BinaryHeap) => true,
             // `insert_entry` drops the value the entry held.
             Self::InsertEntry(_) => false,
             Self::AndModify(_)
@@ -162,6 +165,7 @@ impl CollectionFunction {
             | Self::OrInsertWith(_)
             | Self::OrInsertWithKey(_)
             | Self::EntryKey(_)
+            | Self::Index(_)
             | Self::ReverseNew => true,
         }
     }
