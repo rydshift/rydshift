@@ -17,6 +17,7 @@ extern crate rustc_type_ir;
 mod codegen;
 mod driver;
 pub mod ir;
+mod island;
 mod pipeline;
 mod resolve;
 

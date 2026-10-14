@@ -24,6 +24,7 @@ use crate::ir::call::{
 };
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use crate::ir::generics::TraitRef;
+use crate::ir::need::Need;
 use crate::ir::std_item::collection::CollectionFunction;
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::iter::IterFunction;
@@ -105,19 +106,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
         } else {
             let path = external_path.unwrap_or_else(|| std_key(self.resolver.tcx, *def_id));
-            let special = SpecialCall::parse(&path);
-            if matches!(special, Some(SpecialCall::Layout | SpecialCall::Transmute)) {
-                let what = match special {
-                    Some(SpecialCall::Layout) => "memory layout queries",
-                    Some(SpecialCall::Transmute) => "`transmute` calls",
-                    Some(SpecialCall::ClosureCall | SpecialCall::FormatArguments) | None => {
-                        return self.unresolved(id, "this compiler-handled call");
-                    }
-                };
-                self.resolver.requires_wasm(span, what);
+            if let Some(need) = Need::of_std_function(&path) {
+                self.resolver.need(span, need);
                 return self.unresolved_expression(id);
             }
-            if special == Some(SpecialCall::FormatArguments) {
+            if SpecialCall::parse(&path) == Some(SpecialCall::FormatArguments) {
                 match self.format_arguments(args) {
                     Some(kind) => kind,
                     None => return self.unresolved(id, "this format template"),

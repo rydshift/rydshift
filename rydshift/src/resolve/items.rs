@@ -12,7 +12,7 @@ use adts::resolve_adt;
 use declarations::{declare_impl_symbol, declare_symbol};
 use traits::{resolve_impl, resolve_trait};
 
-fn free_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<LocalDefId> {
+pub(super) fn free_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<LocalDefId> {
     resolver
         .tcx
         .hir_module_items(LocalModId::new_unchecked(module))
@@ -68,9 +68,9 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                     }
                 }
             }
-            DefKind::Union => resolver.requires_wasm(tcx.def_span(def_id), "unions"),
-            DefKind::ForeignMod | DefKind::ForeignTy | DefKind::GlobalAsm => {
-                resolver.requires_wasm(tcx.def_span(def_id), "foreign items");
+            // Classification says what each of these needs; none is an item of the IR.
+            DefKind::Union | DefKind::ForeignMod | DefKind::ForeignTy | DefKind::GlobalAsm => {
+                continue;
             }
             DefKind::Use | DefKind::ExternCrate | DefKind::Mod | DefKind::Macro(_) => continue,
             other => {
@@ -137,6 +137,9 @@ fn resolve_type_alias(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Typ
 
 fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Constant> {
     let tcx = resolver.tcx;
+    if resolver.is_set_aside(def_id.to_def_id()) {
+        return None;
+    }
     if tcx.generics_of(def_id).count() != 0 {
         resolver.error(
             tcx.def_span(def_id),
@@ -216,6 +219,9 @@ pub(super) fn constant_read<'tcx>(
 
 fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Function> {
     let tcx = resolver.tcx;
+    if resolver.is_set_aside(def_id.to_def_id()) {
+        return None;
+    }
     let _owner = resolver.enter(def_id.to_def_id());
     let symbol = resolver.symbol_of(def_id.to_def_id())?;
     let (thir, root) = tcx.thir_body(def_id).ok()?;

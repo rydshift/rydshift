@@ -3,6 +3,7 @@
 
 mod body;
 mod calls;
+pub mod classify;
 mod closures;
 mod expr;
 mod for_loops;
@@ -23,10 +24,11 @@ use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 
+use crate::ir::need::Need;
 use crate::ir::operator::Overflow;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use crate::ir::{Crate, CrateKind, Module};
-use crate::pipeline::Wasm;
+use crate::island::select::Rejection;
 use body::proofs::bounds::termination_proof;
 
 /// The source positions the IR refers to by `SpanId`.
@@ -56,7 +58,8 @@ pub struct Resolution {
 
 pub struct Resolver<'tcx> {
     pub tcx: TyCtxt<'tcx>,
-    wasm: Wasm,
+    /// The items that are not translated; none of them is resolved.
+    set_aside: BTreeSet<SymbolId>,
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
@@ -109,26 +112,47 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    /// Reports a construct that only a future WebAssembly island can represent exactly.
-    pub fn requires_wasm(&self, span: Span, what: &str) {
-        if self.wasm == Wasm::Enabled {
-            self.error(
-                span,
-                format!("rydshift: {what} need a wasm island, which is not implemented"),
-            );
-            return;
-        }
-        let mut diagnostic = self.tcx.dcx().struct_span_err(
+    /// Reports a need met while resolving. Classification finds every need before anything
+    /// is resolved and the item that has it is set aside or rejected then, so meeting one
+    /// here is a defect of the classifier, and is said as one.
+    pub fn need(&self, span: Span, need: Need) {
+        self.error(
             span,
             format!(
-                "rydshift: Rust code too complex to compile without wasm ({what}): opt in to wasm, or simplify the code or its dependencies"
+                "rydshift: {} were not classified before resolution; this is a bug in rydshift",
+                need.plural()
             ),
         );
-        diagnostic.help("set `wasm = true` in rydshift.toml, or pass `--wasm`");
-        self.failure.set(Some(diagnostic.emit_err()));
-        if let Some(module) = self.current.get() {
-            self.failed_modules.borrow_mut().insert(module);
+    }
+
+    /// Reports what selection could neither translate nor set aside. Its module is left out
+    /// of the crate.
+    pub fn reject(&self, rejection: &Rejection) {
+        let dcx = self.tcx.dcx();
+        let mut diagnostic = match self.spans.borrow().get(rejection.span) {
+            Some(span) => dcx.struct_span_err(span, rejection.message.clone()),
+            None => dcx.struct_err(rejection.message.clone()),
+        };
+        if let Some(help) = &rejection.help {
+            diagnostic.help(help.clone());
         }
+        if let Some(note) = &rejection.note {
+            diagnostic.note(note.clone());
+        }
+        self.failure.set(Some(diagnostic.emit_err()));
+        self.failed_modules.borrow_mut().insert(rejection.module);
+    }
+
+    /// The resolver with `set_aside` as the items it does not resolve.
+    pub fn setting_aside(mut self, set_aside: BTreeSet<SymbolId>) -> Self {
+        self.set_aside = set_aside;
+        self
+    }
+
+    /// Whether `def_id` is an item that is not translated.
+    pub fn is_set_aside(&self, def_id: DefId) -> bool {
+        self.symbol_of(def_id)
+            .is_some_and(|symbol| self.set_aside.contains(&symbol))
     }
 
     pub fn span(&self, span: Span) -> SpanId {
@@ -153,8 +177,9 @@ fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Vec<String> {
         .collect()
 }
 
-/// Resolves the crate rustc has analysed.
-pub fn resolve_crate(tcx: TyCtxt<'_>, wasm: Wasm) -> Resolution {
+/// Names the modules and items of the crate rustc has analysed, in the order the modules are
+/// resolved in. Nothing is resolved yet.
+pub fn declare_crate(tcx: TyCtxt<'_>) -> (Resolver<'_>, Vec<LocalDefId>) {
     let root = CRATE_DEF_ID;
     let mut module_defs: Vec<LocalDefId> = vec![root];
     module_defs.extend(
@@ -170,7 +195,7 @@ pub fn resolve_crate(tcx: TyCtxt<'_>, wasm: Wasm) -> Resolution {
         .collect();
     let resolver = Resolver {
         tcx,
-        wasm,
+        set_aside: BTreeSet::new(),
         spans: RefCell::default(),
         symbols: RefCell::default(),
         symbol_ids: RefCell::default(),
@@ -184,8 +209,16 @@ pub fn resolve_crate(tcx: TyCtxt<'_>, wasm: Wasm) -> Resolution {
         resolver.current.set(resolver.module_of(*module));
         items::declare_items(&resolver, *module);
     }
+    resolver.current.set(None);
+    (resolver, module_defs)
+}
+
+/// Resolves the items the crate translates.
+pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId]) -> Resolution {
+    let tcx = resolver.tcx;
+    let root = CRATE_DEF_ID;
     let mut modules: Vec<Module> = Vec::new();
-    for module in &module_defs {
+    for module in module_defs {
         let Some(id) = resolver.module_of(*module) else {
             continue;
         };

@@ -23,15 +23,21 @@ code in the parity suite and the vanilla playground.
       mode that picks the selected package's targets and the rustc callbacks that run the
       compiler after analysis in `wrapper.rs`.
     - `src/pipeline.rs`: the stages as types, each consumed to make the next:
-      `Analyzed` (rustc's analysis) → `Resolved` (the IR) → `Generated` (files).
+      `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
+      (what is translated) → `Resolved` (the IR) → `Generated` (files).
     - `src/resolve/`: rustc's THIR to the IR. The only code that touches rustc. Every
       decision about what the Rust means is made here: which impl a call selects, what
-      a pattern moves, what a closure or a future owns.
+      a pattern moves, what a closure or a future owns. `classify/` runs first, before
+      anything is resolved: it reads each item's needs (`ir/need.rs`) off rustc's types
+      and THIR.
+    - `src/island/`: what classification reports and what is selected from it, given what
+      a back end expresses. It knows neither rustc nor any output language.
     - `src/ir/`: the Rydshift IR. Owned data, independent of rustc and of any output
       language. `ir/std_item/` holds the std library's items as enums, one file per
       family; `ir/std_item/ownership.rs` says what each can drop inside the library.
     - `src/codegen/traits.rs`: `Codegen` (one module) and `Backend` (one crate), the
-      traits an output language implements.
+      traits an output language implements, and `Capabilities`: the needs its language
+      expresses and what it does with the rest.
     - `src/codegen/typescript/`: the TypeScript back end. The only code that touches oxc
       or knows what `@rydshift/mirror` exports (`runtime/`). `calls/` generates std calls
       by family, `drops/` drop glue and live flags, `js/` the oxc AST builders.
@@ -147,10 +153,15 @@ pixi run npm run test:e2e   # build, then the browser spec
 - **Parity is the gold standard.** A fixture states behavior by printing it; a
   case that must panic is its own `panic_case_*` entry.
 - **Reject, never approximate.** An unsupported construct is an error at the most
-  precise span available (`Resolver::error`, or `Codegen::error` in a back end); never
-  emit `undefined` or a guess. A construct that has no exact TypeScript form at all (raw
-  memory, layout, SIMD, foreign code) calls `Resolver::requires_wasm` instead, which words
-  the error by whether the build opted in to WebAssembly.
+  precise span available (`Resolver::error`, or `TsCodegen::error` in the TypeScript back
+  end, which reports through `Diagnostics`); never emit `undefined` or a guess. A construct
+  that an output language may have no exact form for (raw memory, layout, SIMD, inline
+  assembly, foreign code) is a `Need`. Which needs a language expresses is the back end's
+  to say, never the resolver's: classification finds every need before resolution, and
+  selection sets the item aside. Until islands are implemented a set-aside item is an
+  error, reported once per need per item and worded by the back end (for TypeScript, by
+  whether the build opted in to WebAssembly). A need met during resolution is a defect of
+  the classifier and is reported as one.
 - **No source file over 500 lines.** A file that would pass it becomes a directory
   module with one concern per file. A class is not split: one runtime file is over the limit
   for that reason, `mirror/typescript/src/iter/iter.ts`, the iterator and the adapters that

@@ -8,6 +8,9 @@ use crate::ir::adt::{Adt, AdtKind, Field, Variant};
 
 pub(super) fn resolve_adt(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Adt> {
     let tcx = resolver.tcx;
+    if resolver.is_set_aside(def_id.to_def_id()) {
+        return None;
+    }
     let definition = tcx.adt_def(def_id);
     let identity = GenericArgs::identity_for_item(tcx, def_id);
     let variants = definition

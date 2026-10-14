@@ -170,8 +170,9 @@ comments name, each at its line. Pass module names to run a subset:
 ```
 rydshift/            the compiler: a rustc driver
   src/driver/        command line, cargo integration, rustc callbacks
-  src/resolve/       rustc's THIR to the Rydshift IR
+  src/resolve/       rustc's THIR to the Rydshift IR, and what each item needs
   src/ir/            the IR, independent of rustc and of the output language
+  src/island/        what a back end cannot express and what is set aside for it
   src/codegen/       back ends; typescript/ prints the IR through an oxc AST
 mirror/typescript/   @rydshift/mirror, the runtime library
 mirror/rust/         Rust declarations of JavaScript and web APIs

@@ -9,12 +9,14 @@
 //! is represented, what its runtime library is called, how names are spelled) lives in the
 //! back end and never in the IR.
 
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use crate::ir::adt::Adt;
 use crate::ir::body::{Block, Statement};
 use crate::ir::expression::Expression;
 use crate::ir::item::{Constant, Function, Impl, Item, Trait, TypeAlias};
+use crate::ir::need::Need;
 use crate::ir::pattern::Pattern;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
@@ -104,7 +106,39 @@ pub trait Codegen<'ir> {
     fn compile_statement(&self, statement: &Statement) -> Self::BlockOutput;
 }
 
+/// What a back end's language has an exact form for, and what the back end does with the
+/// rest. The crate is classified against this before any of it is resolved.
+pub struct Capabilities {
+    /// The needs the language expresses itself.
+    pub expresses: BTreeSet<Need>,
+    pub islands: IslandSupport,
+}
+
+/// How a back end runs what its language cannot express.
+pub enum IslandSupport {
+    /// It sets such code aside when asked, and the build did not ask.
+    OptIn(OptInHint),
+    /// It sets such code aside, to be compiled by rustc for this target.
+    Enabled(IslandTarget),
+}
+
+/// What a back end says about a need it could set aside when the build has not opted in.
+pub struct OptInHint {
+    /// The error for one need.
+    pub error: fn(Need) -> String,
+    /// How to opt in.
+    pub help: &'static str,
+}
+
+/// What rustc compiles an island for.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum IslandTarget {
+    Wasm32Wasip1,
+}
+
 /// An output language: a resolved crate in, source files out.
 pub trait Backend {
+    fn capabilities(&self) -> Capabilities;
+
     fn generate_crate(&self, krate: &Crate, diagnostics: &dyn Diagnostics) -> Vec<OutputFile>;
 }

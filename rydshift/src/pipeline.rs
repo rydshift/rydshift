@@ -2,7 +2,8 @@
 //! back end can only ever be handed modules that resolved completely.
 //!
 //! ```text
-//! Analyzed (rustc's analysis) -> Resolved (the Rydshift IR) -> Generated (output files)
+//! Analyzed (rustc's analysis) -> Classified (what each item needs) -> Selected (what is
+//! translated) -> Resolved (the Rydshift IR) -> Generated (output files)
 //! ```
 //!
 //! A module with something untranslatable is reported and left out; the other modules go on,
@@ -10,37 +11,77 @@
 
 use std::cell::Cell;
 
+use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
 
-use crate::codegen::traits::{Backend, Diagnostics, OutputFile};
+use crate::codegen::traits::{Backend, Capabilities, Diagnostics, OutputFile};
 use crate::ir::Crate;
 use crate::ir::symbol::SpanId;
-use crate::resolve::{SpanTable, resolve_crate};
-
-/// Whether the build may compile what TypeScript cannot express to WebAssembly.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Wasm {
-    Disabled,
-    Enabled,
-}
+use crate::island::classification::Classification;
+use crate::island::select::select;
+use crate::resolve::classify::classify;
+use crate::resolve::{Resolver, SpanTable, declare_crate, resolve_crate};
 
 /// A crate rustc has parsed, expanded and type-checked.
 pub struct Analyzed<'tcx> {
     tcx: TyCtxt<'tcx>,
-    wasm: Wasm,
 }
 
 impl<'tcx> Analyzed<'tcx> {
-    pub fn new(tcx: TyCtxt<'tcx>, wasm: Wasm) -> Self {
-        Analyzed { tcx, wasm }
+    pub fn new(tcx: TyCtxt<'tcx>) -> Self {
+        Analyzed { tcx }
     }
 
-    /// Builds the IR. What has no IR form is reported at its span.
+    /// Names every item and finds what each needs that an output language may not express.
+    /// Nothing is resolved yet.
+    pub fn classify(self) -> Classified<'tcx> {
+        let (resolver, modules) = declare_crate(self.tcx);
+        let classification = classify(&resolver, &modules);
+        Classified {
+            resolver,
+            modules,
+            classification,
+        }
+    }
+}
+
+/// A crate whose items are named and whose needs are known. Only `Analyzed::classify` makes
+/// one.
+pub struct Classified<'tcx> {
+    resolver: Resolver<'tcx>,
+    modules: Vec<LocalDefId>,
+    classification: Classification,
+}
+
+impl<'tcx> Classified<'tcx> {
+    /// Decides, against what a back end can do, which items are translated. What the back
+    /// end can neither express nor set aside is reported at its span.
+    pub fn select(self, capabilities: &Capabilities) -> Selected<'tcx> {
+        let selection = select(&self.classification, capabilities);
+        for rejection in &selection.rejections {
+            self.resolver.reject(rejection);
+        }
+        Selected {
+            resolver: self.resolver.setting_aside(selection.set_aside),
+            modules: self.modules,
+        }
+    }
+}
+
+/// A crate that knows which of its items are translated. Only `Classified::select` makes one.
+pub struct Selected<'tcx> {
+    resolver: Resolver<'tcx>,
+    modules: Vec<LocalDefId>,
+}
+
+impl<'tcx> Selected<'tcx> {
+    /// Builds the IR of what is translated. What has no IR form is reported at its span.
     pub fn resolve(self) -> Resolved<'tcx> {
-        let resolution = resolve_crate(self.tcx, self.wasm);
+        let tcx = self.resolver.tcx;
+        let resolution = resolve_crate(self.resolver, &self.modules);
         Resolved {
-            tcx: self.tcx,
+            tcx,
             krate: resolution.krate,
             spans: resolution.spans,
             failure: resolution.failure,
@@ -49,7 +90,7 @@ impl<'tcx> Analyzed<'tcx> {
 }
 
 /// A crate in the Rydshift IR: every module in it resolved completely. Only
-/// `Analyzed::resolve` makes one.
+/// `Selected::resolve` makes one.
 pub struct Resolved<'tcx> {
     tcx: TyCtxt<'tcx>,
     krate: Crate,

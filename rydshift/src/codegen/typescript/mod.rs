@@ -3,6 +3,7 @@
 
 mod body;
 mod calls;
+mod capabilities;
 mod drops;
 pub(crate) mod expressions;
 mod format;
@@ -24,7 +25,7 @@ use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Program, SourceType, Statement, TSType};
 use oxc_span::SPAN;
 
-use crate::codegen::traits::{Backend, Codegen, Diagnostics, OutputFile};
+use crate::codegen::traits::{Backend, Capabilities, Codegen, Diagnostics, OutputFile};
 use crate::ir::adt::Adt;
 use crate::ir::body::{Block, Body, PartStep, Statement as IrStatement};
 use crate::ir::call::Proof;
@@ -44,8 +45,12 @@ use paths::{module_file, relative_specifier};
 use runtime::process::ProcessMethod;
 use runtime::{RUNTIME_MODULE, RuntimeType, RuntimeValue};
 
+pub use capabilities::Wasm;
+
 /// The TypeScript output language.
-pub struct TypeScript;
+pub struct TypeScript {
+    pub wasm: Wasm,
+}
 
 /// An index or count as the number literal that holds it. Exact below 2^53, which every index
 /// into generated code is.
@@ -54,6 +59,10 @@ pub fn index_number(index: usize) -> f64 {
 }
 
 impl Backend for TypeScript {
+    fn capabilities(&self) -> Capabilities {
+        capabilities::capabilities(self.wasm)
+    }
+
     fn generate_crate(&self, krate: &Crate, diagnostics: &dyn Diagnostics) -> Vec<OutputFile> {
         let naming = Naming::of(krate);
         let index = CrateIndex::of(krate);

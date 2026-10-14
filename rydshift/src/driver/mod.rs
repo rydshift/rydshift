@@ -7,7 +7,7 @@ use std::process::{Command as Process, ExitCode};
 
 use serde::Deserialize;
 
-use crate::pipeline::Wasm;
+use crate::codegen::typescript::Wasm;
 
 pub const USAGE: &str = "usage:
   rydshift build [--manifest-path <Cargo.toml>] [-p <package>] [--wasm] --out <dir>

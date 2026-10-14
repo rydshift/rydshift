@@ -9,6 +9,7 @@ use super::items::associated_type_id;
 use crate::ir::call::ConstArgument;
 use crate::ir::call::TraitId;
 use crate::ir::generics::{GenericParamId, TraitRef};
+use crate::ir::need::Need;
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::StdType;
 use crate::ir::types::{
@@ -126,7 +127,7 @@ impl<'tcx> Resolver<'tcx> {
                 pointee: Box::new(self.resolve_type(*pointee, span)),
             },
             TyKind::RawPtr(..) => {
-                self.requires_wasm(span, "raw pointers");
+                self.need(span, Need::RawPointer);
                 Type::Never
             }
             TyKind::Tuple(fields) if fields.is_empty() => Type::Unit,

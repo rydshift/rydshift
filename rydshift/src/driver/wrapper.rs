@@ -8,8 +8,9 @@ use rustc_interface::interface::Compiler;
 use rustc_middle::ty::TyCtxt;
 
 use super::{CrateKind, OUT_ENV, PACKAGE_ENV, WASM_ENV};
-use crate::codegen::typescript::TypeScript;
-use crate::pipeline::{Analyzed, Wasm};
+use crate::codegen::traits::Backend;
+use crate::codegen::typescript::{TypeScript, Wasm};
+use crate::pipeline::Analyzed;
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
 pub fn run_as_wrapper(args: &[String]) -> ExitCode {
@@ -104,9 +105,12 @@ impl rustc_driver::Callbacks for Callbacks {
         if tcx.dcx().has_errors().is_some() {
             return Compilation::Stop;
         }
-        let (files, failure) = Analyzed::new(tcx, self.wasm)
+        let backend = TypeScript { wasm: self.wasm };
+        let (files, failure) = Analyzed::new(tcx)
+            .classify()
+            .select(&backend.capabilities())
             .resolve()
-            .generate(&TypeScript)
+            .generate(&backend)
             .into_parts();
         if failure.is_some() {
             self.failed = true;
