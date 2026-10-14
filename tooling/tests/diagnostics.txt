@@ -1,0 +1,226 @@
+# Diagnostics no program of `fixtures/fail/` can be made to show, one per line, as the
+# compiler's source writes them.
+#
+# `internal:` a defect of the compiler, reported as one: a step met what an earlier step
+# guarantees it never hands on.
+# `environment:` what the machine, the toolchain or the build's configuration causes.
+
+environment: rydshift: cannot write {}: {error}
+environment: rydshift: the island at {} cannot be read: {malformed}
+environment: rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with
+environment: rydshift: the island of {path} is not built: its path has a quote or a line break
+environment: rydshift: the package has no binary target for the crate `{}`
+environment: rydshift: the toolchain rydshift is built with, at {}, has no {name}
+environment: rydshift: there is no cache directory to build the island of {} in: set {COMPILE_DIR_ENV}
+
+internal: rydshift: Box write without a value
+internal: rydshift: Clone call without an argument type
+internal: rydshift: Clone call without an argument value
+internal: rydshift: Clone value is not generated
+internal: rydshift: Context::waker without a context
+internal: rydshift: Default without its selected impl
+internal: rydshift: From conversion without an argument
+internal: rydshift: From parameter has no proof
+internal: rydshift: Future::poll without a future
+internal: rydshift: Into must dispatch through From
+internal: rydshift: Into::into without its From proof
+internal: rydshift: Into::into without its proof
+internal: rydshift: IntoFuture::into_future without a value
+internal: rydshift: IntoIterator call without a value
+internal: rydshift: Iterator::try_fold and try_for_each support Option and Result residuals
+internal: rydshift: ManuallyDrop without a value
+internal: rydshift: Option without a payload type
+internal: rydshift: Option::unzip takes a pair
+internal: rydshift: Poll::Ready without a value
+internal: rydshift: RangeFrom without a start value
+internal: rydshift: RangeFrom without an argument type
+internal: rydshift: Result without both payload types
+internal: rydshift: Result::expect without its Debug impl
+internal: rydshift: Result::unwrap without its Debug impl
+internal: rydshift: Result::unwrap_err without its Debug impl
+internal: rydshift: ToString without its Display impl
+internal: rydshift: TryFrom conversion without an argument
+internal: rydshift: TryFrom result has no success type
+internal: rydshift: TryFrom result is not a Result
+internal: rydshift: Vec wrapper without a value
+internal: rydshift: VecDeque::contains without its record
+internal: rydshift: `?` conversion to a trait object lacks its implementation proof
+internal: rydshift: `?` conversion without its proof
+internal: rydshift: `Default` for this type has no proof
+internal: rydshift: `Default` for this type is not generated
+internal: rydshift: a Clone value has no proof
+internal: rydshift: a Copy parameter has no proof
+internal: rydshift: a Copy projection has no proof
+internal: rydshift: a Copy record has no clone
+internal: rydshift: a Formatter method without a receiver
+internal: rydshift: a `From` proof without the type it converts
+internal: rydshift: a `Result` without both of its types
+internal: rydshift: a `main` that returns `{ty}` is not generated
+internal: rydshift: a `try_` method without its residual
+internal: rydshift: a comparison is not an assignment
+internal: rydshift: a copied range or `Reverse` has no type of what it holds
+internal: rydshift: a copied wrapper without its value's type
+internal: rydshift: a default method bound has no proof
+internal: rydshift: a displayed panic without its value
+internal: rydshift: a field with no name of its own was selected to cross to an island
+internal: rydshift: a formatted argument without its trait
+internal: rydshift: a function value that is not a function
+internal: rydshift: a later operand makes a temporary that outlives this value, and the order of their drops on a panic is not generated yet
+internal: rydshift: a standard trait cannot be a vtable member
+internal: rydshift: a string mutation without a receiver
+internal: rydshift: a temporary of type `{}` is dropped here, and temporary drops are not generated yet
+internal: rydshift: a text conversion without a value
+internal: rydshift: a union is translated only where its values stay in an island
+internal: rydshift: a value of type `{}` is dropped at the end of a scope that is not generated yet
+internal: rydshift: a value that is not one value of the machine was selected to cross to an island as one
+internal: rydshift: a vtable record cannot be used without its trait-object receiver
+internal: rydshift: a write without its operands
+internal: rydshift: an operator trait without its method
+internal: rydshift: arithmetic call without two operands
+internal: rydshift: arithmetic on this type is not generated
+internal: rydshift: array repeat length does not fit an index
+internal: rydshift: as_ref without a value
+internal: rydshift: assert failure without its Debug impl
+internal: rydshift: assignment field has no output name
+internal: rydshift: assignment to this place is not generated
+internal: rydshift: associated type `{name}` is not supported
+internal: rydshift: associated type bound has no output name
+internal: rydshift: binary expression without two operands
+internal: rydshift: black_box without a value
+internal: rydshift: bool::then without two operands
+internal: rydshift: bool::then_some without two operands
+internal: rydshift: break target is not active
+internal: rydshift: cast from this type is not generated
+internal: rydshift: cast to this type is not generated
+internal: rydshift: clamp without two bounds
+internal: rydshift: clone_from without its operands
+internal: rydshift: collection conversion without a receiver
+internal: rydshift: comparison has no trait proof
+internal: rydshift: comparison proof has no runtime record
+internal: rydshift: comparison without a receiver
+internal: rydshift: compound assignment without its operands
+internal: rydshift: compound assignment without its record
+internal: rydshift: condition value is missing
+internal: rydshift: constant value is missing
+internal: rydshift: continue target is not active
+internal: rydshift: copied Option payload is missing
+internal: rydshift: copied Result payload is missing
+internal: rydshift: copied enum field has no output name
+internal: rydshift: copied enum is incomplete
+internal: rydshift: copied field has no output name
+internal: rydshift: copied pattern binding is missing
+internal: rydshift: copied struct has no variant
+internal: rydshift: copied type has no declaration
+internal: rydshift: copying a value of this type is not generated
+internal: rydshift: debug builder entries have no record
+internal: rydshift: dereference pattern without a reference
+internal: rydshift: dereference without a value
+internal: rydshift: derived struct formatter has no field record
+internal: rydshift: derived struct formatter is incomplete
+internal: rydshift: derived tuple formatter has no field record
+internal: rydshift: derived tuple formatter is incomplete
+internal: rydshift: discriminant query on a non-enum
+internal: rydshift: discriminant query on an enum with no variants
+internal: rydshift: discriminant query on an unknown enum
+internal: rydshift: discriminant query without a value
+internal: rydshift: drop without a value
+internal: rydshift: dropping a value of type `{}` is not generated yet
+internal: rydshift: enclosing trait proof was not emitted
+internal: rydshift: equality comparison without two operands
+internal: rydshift: fallible cast to this type is not generated
+internal: rydshift: forget without a value
+internal: rydshift: formatted panic without arguments
+internal: rydshift: function value without a function type
+internal: rydshift: get_or_insert_default without its Default
+internal: rydshift: indexing without an index type
+internal: rydshift: integer literal of a non-numeric type
+internal: rydshift: integer operator is not generated
+internal: rydshift: iterator call without a receiver
+internal: rydshift: iterator implementation has no Item type
+internal: rydshift: iterator implementation has no next method
+internal: rydshift: iterator implementation is unavailable
+internal: rydshift: logical expression without a right operand
+internal: rydshift: malformed derived struct formatter
+internal: rydshift: malformed derived tuple formatter
+internal: rydshift: memory operation without a place
+internal: rydshift: must_use without a value
+internal: rydshift: mutable borrow of an unbound local
+internal: rydshift: mutable dereference without a value
+internal: rydshift: no implementation satisfies `{selected}`
+internal: rydshift: non-Ordering constructor used as Ordering
+internal: rydshift: non-method comparison used as an ordered method
+internal: rydshift: non-ordering comparison used as PartialOrd
+internal: rydshift: non-ordering operation in comparison
+internal: rydshift: non-range item used as a range comparison
+internal: rydshift: non-range item used as a range edge
+internal: rydshift: operand value is missing
+internal: rydshift: operator call without its operand
+internal: rydshift: operator call without its record
+internal: rydshift: ordered bounds without two operands
+internal: rydshift: ordered method without a receiver
+internal: rydshift: ordered method without a value
+internal: rydshift: ordered method without an argument
+internal: rydshift: partial comparison without two operands
+internal: rydshift: pattern on an unresolved algebraic data type
+internal: rydshift: range comparison without PartialOrd
+internal: rydshift: reference to a type that was not generated
+internal: rydshift: reference to an item that was not generated
+internal: rydshift: scoped value is missing
+internal: rydshift: selected enclosing bound is not declared
+internal: rydshift: selected impl has no identity
+internal: rydshift: selected standard trait proof has no runtime record
+internal: rydshift: standard function value without a function type
+internal: rydshift: standard trait method without its proof
+internal: rydshift: str::parse has no FromStr proof
+internal: rydshift: str::parse without a Result output
+internal: rydshift: the discriminant of this type is not an integer
+internal: rydshift: the entry function is not an item
+internal: rydshift: the operator proof is unavailable
+internal: rydshift: the selected `Deref` impl is unavailable
+internal: rydshift: this associated item is not local
+internal: rydshift: this associated type bound is not declared
+internal: rydshift: this call can drop a value with drop glue inside the standard library, and that is not generated yet
+internal: rydshift: this comparison is not generated
+internal: rydshift: this compound assignment on a standard type is not generated
+internal: rydshift: this constant pattern is not supported
+internal: rydshift: this formatting impl is not generated
+internal: rydshift: this impl of a standard trait is not generated
+internal: rydshift: this is not an operation on a place
+internal: rydshift: this is not an operator trait
+internal: rydshift: this leaf pattern is not supported
+internal: rydshift: this local trait impl is unavailable
+internal: rydshift: this method takes a standard range value; other range bounds are not translated
+internal: rydshift: this operand type is not generated
+internal: rydshift: this standard trait has no definition
+internal: rydshift: this store through a reference to a type parameter is not generated yet
+internal: rydshift: this trait is not a formatting trait
+internal: rydshift: this trait record is not generated
+internal: rydshift: trait function value without a function type
+internal: rydshift: trait has no runtime record member
+internal: rydshift: trait method without its name
+internal: rydshift: trait method without its proof
+internal: rydshift: trait object coercion has no dynamic target
+internal: rydshift: trait record member has no declaration
+internal: rydshift: trait-object upcast lacks vtable proof
+internal: rydshift: translated code reaches the representation of `{name}`, whose values stay in an island: the classifier missed it
+internal: rydshift: transparent future operation without a value
+internal: rydshift: transparent pin operation without a value
+internal: rydshift: unparsable float literal
+internal: rydshift: unresolved algebraic data type literal
+internal: rydshift: unresolved constructor field
+internal: rydshift: unresolved constructor type
+internal: rydshift: unresolved constructor variant
+internal: rydshift: unresolved enum variant
+internal: rydshift: unresolved field name
+internal: rydshift: unresolved field name in struct literal
+internal: rydshift: unresolved field name in struct update
+internal: rydshift: unsupported boolean operator
+internal: rydshift: unsupported float operator
+internal: rydshift: unsupported formatting writer
+internal: rydshift: use of an unbound local
+internal: rydshift: virtual call without a receiver
+internal: rydshift: vtable proof is not for a trait object
+internal: rydshift: vtable trait proof is not generated
+internal: rydshift: what a copied range or `Reverse` holds has no Copy proof
+internal: rydshift: {what} was selected to cross to an island, and has no codec
+internal: rydshift: {} were not classified before resolution; this is a bug in rydshift

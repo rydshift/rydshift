@@ -216,7 +216,7 @@ pixi run test          # build, then the parity suite
 pixi run test:verbose  # with full diagnostics and stdout diffs
 pixi run test:mirror   # runtime library tests: builds the island probe, type-checks, then Vitest
 pixi run test:float    # the float math port against Rust's own, two million inputs per function
-pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit)
+pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics)
 ./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]
 ```
 
@@ -242,6 +242,12 @@ exactly the diagnostics its comments name, each at the line of its comment:
 An error nothing expects fails the fixture, and so does a compiler crash. A reject fixture is
 a single file, which may start with `//@ flags: --wasm` or `//@ kind: bin` and must leave no
 output, or a package directory built through its manifest and its `rydshift.toml`.
+
+Every `"rydshift: …"` message in the compiler's source is either expected by a reject fixture
+or listed in `tooling/tests/diagnostics.txt`, as `internal` (a step met what an earlier one never
+hands on) or `environment` (the machine, the toolchain or the build's configuration); the gate in
+`tooling/tests/diagnostics.rs` fails on any other, and on a listed one a fixture expects or the
+compiler no longer has. A new diagnostic a program can reach gets a reject fixture.
 
 Each program in `fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
 runner runs each natively and under Deno and compares stdout and stderr byte for byte and the

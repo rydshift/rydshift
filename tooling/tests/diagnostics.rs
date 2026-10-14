@@ -1,0 +1,179 @@
+//! Every diagnostic the compiler can give a program is pinned: each `"rydshift: …"` message in
+//! its source is either expected by a program of `fixtures/fail/`, or listed in
+//! `diagnostics.txt` as one no program can reach (a defect of the compiler reported as one) or
+//! one the environment causes (a missing tool, an unreadable file).
+
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
+
+const PREFIX: &str = "rydshift: ";
+const LISTED: &str = "tests/diagnostics.txt";
+
+#[test]
+fn every_diagnostic_is_expected_by_a_program_or_listed() {
+    let tooling = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let root = tooling.join("..");
+    let mut messages = BTreeSet::new();
+    for file in files(&root.join("rydshift/src")) {
+        // A module of unit tests holds their inputs.
+        if file.components().any(|part| part.as_os_str() == "tests") {
+            continue;
+        }
+        let source = std::fs::read_to_string(&file).expect("a compiler source is readable");
+        // A unit test's messages are its own inputs.
+        let compiled = source.split("#[cfg(test)]").next().unwrap_or_default();
+        messages.extend(literals(compiled));
+    }
+    let mut expected = Vec::new();
+    for file in files(&root.join("fixtures/fail")) {
+        let source = std::fs::read_to_string(&file).expect("a reject fixture is readable");
+        expected.extend(expectations(&source));
+    }
+    let listed_text =
+        std::fs::read_to_string(tooling.join(LISTED)).expect("the list of diagnostics is readable");
+    let listed: BTreeSet<&str> = listed_text
+        .lines()
+        .filter_map(|line| {
+            line.strip_prefix("internal: ")
+                .or_else(|| line.strip_prefix("environment: "))
+        })
+        .collect();
+    let mut problems = Vec::new();
+    for message in &messages {
+        let pieces = fragments(message);
+        let pinned = expected
+            .iter()
+            .any(|expectation| made_by(expectation, &pieces));
+        match (pinned, listed.contains(message.as_str())) {
+            (true, true) => problems.push(format!("listed, but a program expects it: {message}")),
+            (false, false) => problems.push(format!("neither expected nor listed: {message}")),
+            (true, false) | (false, true) => {}
+        }
+    }
+    for message in &listed {
+        if !messages.contains(*message) {
+            problems.push(format!(
+                "listed, but the compiler no longer has it: {message}"
+            ));
+        }
+    }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
+
+fn files(directory: &Path) -> Vec<PathBuf> {
+    let mut found = Vec::new();
+    let mut pending = vec![directory.to_path_buf()];
+    while let Some(next) = pending.pop() {
+        let entries = std::fs::read_dir(&next).expect("a source directory is readable");
+        for entry in entries {
+            let path = entry.expect("a directory entry is readable").path();
+            if path.is_dir() {
+                pending.push(path);
+            } else if path.extension().is_some_and(|extension| extension == "rs") {
+                found.push(path);
+            }
+        }
+    }
+    found.sort();
+    found
+}
+
+/// The string literals of `source` that start with the prefix, as written: escapes resolved,
+/// format placeholders kept.
+fn literals(source: &str) -> Vec<String> {
+    let opening = format!("\"{PREFIX}");
+    let mut found = Vec::new();
+    let mut rest = source;
+    while let Some(start) = rest.find(&opening) {
+        let mut text = String::new();
+        let mut characters = rest[start + 1..].char_indices();
+        let mut end = rest.len();
+        while let Some((index, character)) = characters.next() {
+            match character {
+                '"' => {
+                    end = start + 1 + index + 1;
+                    break;
+                }
+                '\\' => match characters.next() {
+                    // A line continuation drops the break and the indentation after it.
+                    Some((_, '\n')) => {
+                        let tail = &rest[start + 1 + index + 2..];
+                        let skipped = tail.len() - tail.trim_start().len();
+                        for _ in 0..skipped {
+                            characters.next();
+                        }
+                    }
+                    Some((_, escaped)) => text.push(escaped),
+                    None => break,
+                },
+                other => text.push(other),
+            }
+        }
+        found.push(text);
+        rest = &rest[end.min(rest.len())..];
+    }
+    found
+}
+
+/// What the error expectations of a reject fixture expect a message to contain.
+fn expectations(source: &str) -> Vec<String> {
+    source
+        .lines()
+        .filter_map(|line| {
+            let (_, comment) = line.split_once("//~")?;
+            let comment = comment.trim_start_matches(['^', '?']);
+            let text = comment.trim_start().strip_prefix("ERROR")?;
+            Some(text.trim().to_owned())
+        })
+        .filter(|text| text.starts_with(PREFIX))
+        .collect()
+}
+
+/// The literal text of a format string between its placeholders.
+fn fragments(message: &str) -> Vec<String> {
+    let mut pieces = Vec::new();
+    let mut current = String::new();
+    let mut characters = message.chars().peekable();
+    while let Some(character) = characters.next() {
+        match character {
+            '{' | '}' if characters.peek() == Some(&character) => {
+                characters.next();
+                current.push(character);
+            }
+            '{' => {
+                for inner in characters.by_ref() {
+                    if inner == '}' {
+                        break;
+                    }
+                }
+                pieces.push(std::mem::take(&mut current));
+            }
+            other => current.push(other),
+        }
+    }
+    pieces.push(current);
+    pieces
+}
+
+/// Whether `expectation` starts a message the format string of `pieces` makes, each placeholder
+/// standing for any text. An expectation may stop inside the text between placeholders, never
+/// where a placeholder stops: what it names would then be anything at all.
+fn made_by(expectation: &str, pieces: &[String]) -> bool {
+    let Some((first, rest)) = pieces.split_first() else {
+        return expectation.is_empty();
+    };
+    if !expectation.is_empty() && first.starts_with(expectation) {
+        return true;
+    }
+    let Some(after) = expectation.strip_prefix(first.as_str()) else {
+        return false;
+    };
+    if rest.is_empty() {
+        return after.is_empty();
+    }
+    after
+        .char_indices()
+        .map(|(index, _)| index)
+        .chain(std::iter::once(after.len()))
+        .any(|split| made_by(&after[split..], rest))
+}
