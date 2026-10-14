@@ -1,1 +1,10 @@
 wasm = true
+
+# Set aside for the island whatever they need: `island_forced` checks that they run there as
+# they would anywhere.
+[island]
+functions = [
+	"fixtures_islands::island_forced::checksum",
+	"fixtures_islands::island_forced::Accumulator::add",
+]
+modules = ["fixtures_islands::island_forced::kernels"]

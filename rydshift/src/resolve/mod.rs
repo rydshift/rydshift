@@ -116,6 +116,11 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
+    /// Reports what is wrong with the crate as a whole, at no place in it.
+    pub fn error_unplaced(&self, message: impl Into<String>) {
+        self.failure.set(Some(self.tcx.dcx().err(message.into())));
+    }
+
     /// Reports a need met while resolving. Classification finds every need before anything
     /// is resolved and the item that has it is set aside or rejected then, so meeting one
     /// here is a defect of the classifier, and is said as one.

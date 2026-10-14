@@ -20,6 +20,7 @@ use crate::ir::symbol::SpanId;
 use crate::ir::{Crate, CrateKind};
 use crate::island::classification::Classification;
 use crate::island::manifest::{IslandBuild, Manifest, Unit};
+use crate::island::path::Forced;
 use crate::island::select::select;
 use crate::resolve::classify::classify;
 use crate::resolve::{Resolver, SpanTable, declare_crate, resolve_crate};
@@ -36,9 +37,10 @@ impl<'tcx> Analyzed<'tcx> {
 
     /// Names every item and finds what each needs that an output language may not express.
     /// Nothing is resolved yet.
-    pub fn classify(self) -> Classified<'tcx> {
+    /// What `forced` names is set aside whatever it needs.
+    pub fn classify(self, forced: &Forced) -> Classified<'tcx> {
         let (resolver, modules) = declare_crate(self.tcx);
-        let classification = classify(&resolver, &modules);
+        let classification = classify(&resolver, &modules, forced);
         Classified {
             resolver,
             modules,

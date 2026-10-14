@@ -2,6 +2,7 @@
 
 mod build;
 mod kept;
+mod report;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -11,10 +12,11 @@ use super::classification::{
 use super::manifest::{IslandBuild, crate_key, export_name};
 use crate::codegen::traits::{Capabilities, IslandHost, IslandSupport};
 use crate::ir::island::Convention;
-use crate::ir::need::{Need, NeedSite};
+use crate::ir::need::NeedSite;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use build::build;
-use kept::{internal_methods, representation_rejections, visible_types};
+use kept::{internal_methods, visible_types};
+use report::reported;
 
 /// Something in the crate the back end can neither express nor set aside.
 #[derive(PartialEq, Eq, Debug)]
@@ -265,19 +267,6 @@ fn choose<'classification>(
     chosen
 }
 
-/// That `others` more places in `owner` have a need already reported there once.
-fn unshown(others: usize, owner: Owner) -> Option<String> {
-    let place = match owner {
-        Owner::Item(_) => "item",
-        Owner::Module(_) => "module",
-    };
-    match others {
-        0 => None,
-        1 => Some(format!("1 more use in this {place} is not shown")),
-        _ => Some(format!("{others} more uses in this {place} are not shown")),
-    }
-}
-
 /// An item is set aside for any need the back end does not express, and so is every item
 /// whose body it is written in: nothing outside that body can name it, so it is the item
 /// around it that stands for it. The outermost such item is reached through an export of an
@@ -305,6 +294,31 @@ pub fn select(
     for (item, _) in &unexpressed {
         if let Owner::Item(symbol) = item.owner {
             selection.set_aside.insert(symbol);
+        }
+    }
+    // What the configuration sets aside by name is set aside whatever it needs, where the
+    // back end has islands; where it has none, there is nowhere to set it.
+    match &capabilities.islands {
+        IslandSupport::Enabled(_) => selection
+            .set_aside
+            .extend(classification.forced.iter().copied()),
+        IslandSupport::OptIn(hint) => {
+            selection.rejections.extend(
+                classification
+                    .forced
+                    .iter()
+                    .filter_map(|symbol| symbols.get(*symbol))
+                    .map(|symbol| Rejection {
+                        span: symbol.span,
+                        module: symbol.module,
+                        message: format!(
+                            "rydshift: `[island]` sets `{}` aside, and this build has no islands",
+                            symbol.name
+                        ),
+                        help: Some(hint.help.to_owned()),
+                        note: None,
+                    }),
+            );
         }
     }
     // A type that is set aside keeps its values in the island when there is one, and
@@ -403,71 +417,14 @@ pub fn select(
             ));
         }
     }
-    for (item, sites) in &unexpressed {
-        // What a need is reported as, or `None` when the item is reached through an island.
-        let report = |need: Need| -> Option<(String, Option<String>)> {
-            match (&capabilities.islands, item.owner) {
-                (IslandSupport::OptIn(hint), _) => {
-                    Some(((hint.error)(need), Some(hint.help.to_owned())))
-                }
-                // A declaration that is not an item of the IR is compiled into the island with
-                // everything else, and needs no export of its own.
-                (IslandSupport::Enabled(_), Owner::Module(_)) => None,
-                (IslandSupport::Enabled(_), Owner::Item(symbol)) => {
-                    let root = root_of(symbol);
-                    let reason = refused.get(&root)?;
-                    let name = symbols
-                        .get(root)
-                        .map_or("this item", |symbol| symbol.name.as_str());
-                    Some((
-                        format!(
-                            "rydshift: {} need an island, and `{name}` cannot be one: {reason}",
-                            need.plural()
-                        ),
-                        None,
-                    ))
-                }
-            }
-        };
-        let mut reported: Vec<Need> = Vec::new();
-        for site in sites {
-            if reported.contains(&site.need) {
-                continue;
-            }
-            reported.push(site.need);
-            let Some((message, help)) = report(site.need) else {
-                continue;
-            };
-            let others = sites
-                .iter()
-                .filter(|other| other.need == site.need)
-                .count()
-                .saturating_sub(1);
-            selection.rejections.push(Rejection {
-                span: site.span,
-                module: item.module,
-                message,
-                help,
-                note: unshown(others, item.owner),
-            });
-        }
-    }
-    // An item set aside only for what it does with a type that stays in the island has no
-    // need of its own to report.
-    let reported: BTreeSet<SymbolId> = unexpressed
-        .iter()
-        .filter_map(|(item, _)| match item.owner {
-            Owner::Item(symbol) => Some(root_of(symbol)),
-            Owner::Module(_) => None,
-        })
-        .collect();
-    selection.rejections.extend(representation_rejections(
+    selection.rejections.extend(reported(
         classification,
-        &opaque,
-        &refused,
-        &reported,
-        root_of,
+        capabilities,
         symbols,
+        &unexpressed,
+        &refused,
+        &opaque,
+        root_of,
     ));
     selection
 }

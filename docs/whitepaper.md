@@ -427,6 +427,10 @@ decision is a configuration error.
   cross the boundary (it takes a closure, a trait object or a collection other
   than a vector) is rejected with or without the opt-in, unless nothing
   translated can reach it. This is the only Rust the compiler refuses outright.
+- **By name:** an `[island]` table in `rydshift.toml` sets functions, methods and
+  whole modules aside whatever they need, by path. A path that names nothing, or
+  several things, or a thing that cannot be an island function by name is an
+  error, so a renamed function cannot silently leave the island.
 - **One program, one island:** a binary's island holds its library's island
   functions too, and the library takes the binary's island in place of its own,
   so a program has one copy of each static, as it does natively. What only island
@@ -436,8 +440,8 @@ decision is a configuration error.
   binaries, and by `rydshift compile` for a file: functions of modules and
   methods of impls, the methods of a standard derive among them, with every kind
   of value above and values that stay in the island, formatted by their own
-  `Debug` and `Display`. Not yet: items set aside by name in `rydshift.toml`, and
-  runtime kernels in generated code.
+  `Debug` and `Display`, and items set aside by name. Not yet: runtime kernels in
+  generated code.
 
 ### 5.17 Callers outside the translated code
 

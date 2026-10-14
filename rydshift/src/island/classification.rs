@@ -56,6 +56,9 @@ pub struct Classification {
     pub trait_impls: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
     /// For each of those that has one, its destructor and the impl it is in.
     pub destructors: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
+    /// The functions and methods the build's configuration sets aside by name, whatever they
+    /// need.
+    pub forced: BTreeSet<SymbolId>,
     /// The layout of every type the crate asks the layout of.
     pub layouts: Vec<LayoutFact>,
     pub session: Session,

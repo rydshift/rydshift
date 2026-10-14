@@ -182,6 +182,20 @@ the island's target, which takes a minute and fetches its dependencies. The
 loader uses top-level `await` and WebAssembly exception handling, so an island
 needs a current browser or runtime.
 
+Functions that need no island can be put in one by path, for instance where
+Rust compiled to WebAssembly is faster than the translation:
+
+```toml
+wasm = true
+
+[island]
+functions = ["codec::tables::decode", "codec::tables::Table::lookup"]
+modules = ["codec::simd"]
+```
+
+A path that names nothing, names several items, or names a constant, a static
+or a generic function is an error.
+
 The compiler reports anything it cannot translate exactly as an error at the
 offending span. A module with an error is left out of the output and the build
 fails; the modules without one are still written. Generated code

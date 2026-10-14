@@ -1,0 +1,14 @@
+wasm = true
+
+[island]
+functions = [
+	"island_config_paths::missing",
+	"island_config_paths::identity",
+	"island_config_paths::LIMIT",
+	"island_config_paths::outer::inner",
+	"island_config_paths::Shape::area",
+	"island_config_paths::Point::fmt",
+	"island_config_paths::total",
+	"island_config_paths::checksum",
+]
+modules = ["island_config_paths::nowhere"]

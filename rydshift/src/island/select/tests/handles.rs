@@ -243,3 +243,70 @@ fn what_reaches_into_a_kept_value_and_cannot_be_an_island_is_reported_where_it_d
         )]
     );
 }
+
+/// A crate whose `item6` has no need and is set aside by name: crossable when `crosses`.
+fn forced(crosses: bool) -> Classification {
+    let candidate = if crosses {
+        Ok(declared(
+            Crossing::Bytes {
+                params: Vec::new(),
+                output: Given::Encoded,
+            },
+            "lib.rs",
+            Position::End,
+        ))
+    } else {
+        Err(CannotCross::Generic)
+    };
+    Classification {
+        candidates: BTreeMap::from([(SymbolId(6), candidate)]),
+        reach: BTreeMap::from([(SymbolId(6), Reach::Everywhere)]),
+        forced: BTreeSet::from([SymbolId(6)]),
+        session: analysed(),
+        ..Classification::default()
+    }
+}
+
+#[test]
+fn what_is_set_aside_by_name_is_an_island_function_whatever_it_needs() {
+    let selection = select(&forced(true), &enabled(), &symbols());
+    assert_eq!(selection.set_aside, ids(&[6]));
+    assert!(selection.islands.contains_key(&SymbolId(6)));
+    assert!(
+        selection.rejections.is_empty(),
+        "{:?}",
+        selection.rejections
+    );
+}
+
+#[test]
+fn what_is_set_aside_by_name_and_cannot_cross_is_reported_at_it() {
+    let selection = select(&forced(false), &enabled(), &symbols());
+    assert_eq!(
+        selection
+            .rejections
+            .iter()
+            .map(|rejection| rejection.message.as_str())
+            .collect::<Vec<_>>(),
+        [
+            "rydshift: `[island]` sets `item6` aside, and it cannot be an island function: it is generic"
+        ]
+    );
+}
+
+#[test]
+fn what_is_set_aside_by_name_has_nowhere_to_go_without_islands() {
+    let selection = select(&forced(true), &super::opt_in(&[]), &symbols());
+    assert!(selection.set_aside.is_empty());
+    assert_eq!(
+        selection
+            .rejections
+            .iter()
+            .map(|rejection| (rejection.message.as_str(), rejection.help.as_deref()))
+            .collect::<Vec<_>>(),
+        [(
+            "rydshift: `[island]` sets `item6` aside, and this build has no islands",
+            Some("opt in")
+        )]
+    );
+}

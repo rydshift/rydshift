@@ -5,6 +5,7 @@
 
 pub mod classification;
 pub mod manifest;
+pub mod path;
 pub mod select;
 pub mod shim;
 pub mod wasm;

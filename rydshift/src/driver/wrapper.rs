@@ -9,10 +9,11 @@ use rustc_middle::ty::TyCtxt;
 
 use super::island::file::FileCrate;
 use super::island::{session, write_manifest};
-use super::{CrateKind, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV};
+use super::{CrateKind, ISLAND_ENV, ISLANDS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV};
 use crate::codegen::traits::Backend;
 use crate::codegen::typescript::{TypeScript, Wasm};
 use crate::island::manifest::Manifest;
+use crate::island::path::Forced;
 use crate::pipeline::Analyzed;
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
@@ -37,10 +38,18 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
     }
     match (translated, out) {
         (true, Some(out)) => {
+            let forced = match forced_for(rustc_args) {
+                Ok(forced) => forced,
+                Err(message) => {
+                    eprintln!("error: {message}");
+                    return ExitCode::FAILURE;
+                }
+            };
             let callbacks = Callbacks {
                 out,
                 wasm,
                 manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
+                forced,
                 after: Compilation::Continue,
                 failed: false,
             };
@@ -55,6 +64,21 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             }
         },
     }
+}
+
+/// What `[island]` sets aside of the crate these rustc arguments compile.
+fn forced_for(rustc_args: &[String]) -> Result<Forced, String> {
+    let Some(written) = std::env::var_os(ISLANDS_ENV) else {
+        return Ok(Forced::default());
+    };
+    let forced: Forced = serde_json::from_str(&written.to_string_lossy())
+        .map_err(|error| format!("cannot read what `[island]` sets aside: {error}"))?;
+    let crate_name = rustc_args
+        .iter()
+        .position(|argument| argument == "--crate-name")
+        .and_then(|index| rustc_args.get(index + 1))
+        .map_or("", String::as_str);
+    Ok(forced.of_crate(crate_name))
 }
 
 /// Whether this rustc invocation compiles a library or binary of the package being translated.
@@ -109,6 +133,7 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
         out: out.to_path_buf(),
         wasm,
         manifests: Some(alone.manifests()),
+        forced: Forced::default(),
         after: Compilation::Stop,
         failed: false,
     };
@@ -148,6 +173,8 @@ struct Callbacks {
     /// Where the manifest of a crate with an island is kept for the build that follows, when
     /// one follows.
     manifests: Option<PathBuf>,
+    /// What `[island]` sets aside of the crate.
+    forced: Forced,
     after: Compilation,
     failed: bool,
 }
@@ -173,7 +200,7 @@ impl rustc_driver::Callbacks for Callbacks {
         }
         let backend = TypeScript { wasm: self.wasm };
         let generated = Analyzed::new(tcx)
-            .classify()
+            .classify(&self.forced)
             .select(&backend.capabilities())
             .resolve()
             .generate(&backend);

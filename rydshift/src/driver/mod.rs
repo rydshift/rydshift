@@ -1,5 +1,6 @@
 //! Command line, cargo integration and rustc callbacks.
 
+mod config;
 mod island;
 pub(super) mod wrapper;
 
@@ -9,6 +10,7 @@ use std::process::{Command as Process, ExitCode};
 use serde::Deserialize;
 
 use crate::codegen::typescript::Wasm;
+use config::Config;
 
 pub const USAGE: &str = "usage:
   rydshift build [--manifest-path <Cargo.toml>] [-p <package>] [--wasm] --out <dir>
@@ -33,9 +35,8 @@ const MANIFESTS_ENV: &str = "RYDSHIFT_ISLAND_MANIFESTS";
 /// Where the manifests of the islands the wrapper compiles are; set for the cargo run that
 /// builds one.
 const ISLAND_ENV: &str = "RYDSHIFT_ISLAND";
-/// Overrides where `rydshift build` looks for its settings.
-const CONFIG_ENV: &str = "RYDSHIFT_CONFIG";
-const CONFIG_FILE: &str = "rydshift.toml";
+/// What `[island]` sets aside, for the wrapper, as JSON.
+const ISLANDS_ENV: &str = "RYDSHIFT_ISLANDS";
 
 /// What a single file is compiled as.
 #[derive(Clone, Copy)]
@@ -147,43 +148,6 @@ struct Metadata {
     packages: Vec<Package>,
 }
 
-/// `rydshift.toml`. An unknown key is an error: a misspelled setting must not pass silently.
-#[derive(Deserialize, Default, Debug, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-struct Config {
-    #[serde(default)]
-    wasm: bool,
-}
-
-impl Config {
-    fn parse(text: &str) -> Result<Config, String> {
-        toml::from_str(text).map_err(|error| error.to_string())
-    }
-
-    /// The settings from `RYDSHIFT_CONFIG` when set, otherwise from the first `rydshift.toml`
-    /// found in `directories`; the defaults when there is none.
-    fn load(directories: &[&Path]) -> Result<Config, String> {
-        if let Some(path) = std::env::var_os(CONFIG_ENV).map(PathBuf::from) {
-            let text = std::fs::read_to_string(&path)
-                .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-            return Config::parse(&text)
-                .map_err(|error| format!("invalid {}: {error}", path.display()));
-        }
-        for directory in directories {
-            let path = directory.join(CONFIG_FILE);
-            match std::fs::read_to_string(&path) {
-                Ok(text) => {
-                    return Config::parse(&text)
-                        .map_err(|error| format!("invalid {}: {error}", path.display()));
-                }
-                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-                Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
-            }
-        }
-        Ok(Config::default())
-    }
-}
-
 #[derive(Deserialize)]
 struct Package {
     name: String,
@@ -264,6 +228,36 @@ fn build(
     let config = Config::load(&[package_directory, &metadata.workspace_root])?;
     let wasm = if config.wasm { Wasm::Enabled } else { wasm };
     let package = selected.name.clone();
+    // A path names a crate of the package: its library or one of its binaries.
+    let crates: Vec<String> = selected
+        .targets
+        .iter()
+        .filter(|target| {
+            target
+                .kind
+                .iter()
+                .any(|kind| kind == "bin" || kind == "lib" || kind == "rlib")
+        })
+        .map(|target| target.name.replace('-', "_"))
+        .collect();
+    if let Some(path) = config
+        .forced
+        .paths()
+        .find(|path| !crates.contains(&path.crate_name))
+    {
+        return Err(format!(
+            "rydshift: `[island]` sets `{path}` aside, and the package `{package}` has no crate `{}`",
+            path.crate_name
+        ));
+    }
+    if !config.forced.is_empty() && matches!(wasm, Wasm::Disabled) {
+        return Err(
+            "rydshift: `[island]` sets items aside for the island, and the build has not opted in to WebAssembly: set `wasm = true`"
+                .to_owned(),
+        );
+    }
+    let forced = serde_json::to_string(&config.forced)
+        .map_err(|error| format!("cannot pass on what `[island]` sets aside: {error}"))?;
     let out = std::path::absolute(out)
         .map_err(|error| format!("cannot resolve {}: {error}", out.display()))?;
     // A target directory of its own, so rydshift's rustc never shares artifacts with plain
@@ -302,6 +296,7 @@ fn build(
         .env(OUT_ENV, &out)
         .env(PACKAGE_ENV, &package)
         .env(MANIFESTS_ENV, &manifests)
+        .env(ISLANDS_ENV, forced)
         .env_remove(ISLAND_ENV);
     match wasm {
         Wasm::Enabled => check.env(WASM_ENV, "1"),
@@ -328,35 +323,4 @@ fn build(
     };
     island::build::build_islands(&cargo, &manifests, &out)?;
     Ok(ExitCode::SUCCESS)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::Config;
-
-    #[test]
-    fn config_defaults_to_no_wasm() {
-        assert_eq!(Config::parse(""), Ok(Config { wasm: false }));
-    }
-
-    #[test]
-    fn config_opts_in_to_wasm() {
-        assert_eq!(Config::parse("wasm = true\n"), Ok(Config { wasm: true }));
-    }
-
-    #[test]
-    fn config_rejects_unknown_keys() {
-        let error = Config::parse("wsam = true\n");
-        assert!(
-            error
-                .as_ref()
-                .is_err_and(|message| message.contains("wsam")),
-            "{error:?}"
-        );
-    }
-
-    #[test]
-    fn config_rejects_a_wrong_type() {
-        assert!(Config::parse("wasm = \"yes\"\n").is_err());
-    }
 }

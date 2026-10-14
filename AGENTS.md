@@ -136,8 +136,16 @@ pixi run build
 ```
 
 `build` reads `rydshift.toml` beside the package manifest, then at the workspace root
-(`RYDSHIFT_CONFIG` overrides the path). Its only key so far is `wasm = true`, the same as
-`--wasm`; unknown keys are errors.
+(`RYDSHIFT_CONFIG` overrides the path; `driver/config.rs`). `wasm = true` is the same as
+`--wasm`. An `[island]` table sets items aside for the island whatever they need:
+`functions` lists paths to functions and methods (`codec::tables::Table::lookup`), `modules`
+paths to modules whose every function and method goes, the modules in them too. Each path is
+read once into its crate and names (`island/path.rs`), handed to the wrapper as
+`RYDSHIFT_ISLANDS`, and matched against the items of its crate (`resolve/classify/forced.rs`):
+a path that names nothing, several items, or an item that cannot be an island by name (a
+constant, a static, a generic function, one written in a function, a method its trait
+provides) is an error, and so is a crate the package does not have, or `[island]` without
+the opt-in. Unknown keys are errors.
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
 `wasm32-wasip1`, into `<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it

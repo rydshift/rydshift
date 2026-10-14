@@ -3,6 +3,7 @@
 //! that has one never has to be resolved to find it.
 
 mod crossing;
+mod forced;
 mod handles;
 mod home;
 pub(crate) mod layout;
@@ -21,7 +22,9 @@ use crate::ir::need::{Need, NeedSite};
 use crate::ir::symbol::{SpanId, SymbolId};
 use crate::island::classification::{Classification, ItemNeeds, Owner, Reach, Session};
 use crate::island::manifest::Unit;
+use crate::island::path::Forced;
 use crossing::Crosser;
+use forced::forced_items;
 use handles::{destructors, handle_types, trait_impls};
 use home::{root_file, shared_files};
 use layout::layout_facts;
@@ -229,9 +232,18 @@ impl<'tcx> Found<'_, 'tcx> {
     }
 }
 
-/// Finds the needs of every item of the crate. Symbols must already be declared.
-pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classification {
+/// Finds the needs of every item of the crate, and what `forced` sets aside by name. Symbols
+/// must already be declared.
+pub fn classify(
+    resolver: &Resolver<'_>,
+    modules: &[LocalDefId],
+    forced: &Forced,
+) -> Classification {
     let tcx = resolver.tcx;
+    let forced = forced_items(resolver, forced);
+    for error in &forced.errors {
+        resolver.error_unplaced(error);
+    }
     let mut found = Found {
         resolver,
         sites: BTreeMap::new(),
@@ -314,6 +326,7 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
             Owner::Item(symbol) => Some(*symbol),
             Owner::Module(_) => None,
         })
+        .chain(forced.symbols.iter().copied())
         .collect::<BTreeSet<SymbolId>>()
         .into_iter()
         .collect();
@@ -389,6 +402,7 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         handles,
         representations,
         mentions,
+        forced: forced.symbols,
         layouts: layout_facts(tcx)
             .into_iter()
             .map(|(fact, _)| fact)
