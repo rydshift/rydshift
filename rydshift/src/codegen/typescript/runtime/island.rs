@@ -15,6 +15,8 @@ pub enum IslandMember {
     Begin,
     /// The call in bytes itself, which gives its answer to read.
     Send,
+    /// The same, for a function that is lent values to change.
+    SendChanging,
     /// The check that an answer was read to its end.
     Finish,
     /// Names the type of a codec written out in place.
@@ -39,6 +41,7 @@ impl IslandMember {
             Self::Load => "load",
             Self::Begin => "begin",
             Self::Send => "send",
+            Self::SendChanging => "sendChanging",
             Self::Finish => "finish",
             Self::Of => "of",
             Self::Text => "text",

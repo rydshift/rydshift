@@ -8,6 +8,7 @@ pub mod island_helpers;
 pub mod island_layouts;
 pub mod island_methods;
 pub mod island_modules;
+pub mod island_mutable_borrows;
 pub mod island_options;
 pub mod island_output;
 pub mod island_panics;

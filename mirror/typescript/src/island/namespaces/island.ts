@@ -5,6 +5,7 @@ export {
 	call,
 	begin,
 	send,
+	sendChanging,
 } from "../island.ts";
 export {
 	bool,

@@ -4,6 +4,8 @@
 
 mod wire;
 
+use wire::untyped;
+
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 
 use super::TsCodegen;
@@ -11,11 +13,15 @@ use super::js::{Function as JsFunction, Param as JsParam};
 use super::names::value_case;
 use super::paths::{island_file_name, island_loader_file};
 use super::runtime::island::{CodecMethod, ISLAND_BINDING, IslandMember};
+use super::runtime::javascript::ReferenceField;
+use super::runtime::library::library_member;
+use super::runtime::vec::VecMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue, ScalarMethod};
 use crate::codegen::traits::{Codegen, OutputFile};
 use crate::ir::Crate;
 use crate::ir::island::{Convention, Island, Scalar};
 use crate::ir::item::{Code, Function, Item};
+use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 
@@ -92,7 +98,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .params
             .iter()
             .zip(&params)
-            .map(|(param, bound)| (&param.ty, self.js.ident(&bound.name)));
+            .map(|(param, bound)| (&param.ty, bound.name.as_str()));
         match island.convention {
             Convention::Direct => self.direct_call(function, island, arguments, span, &mut body),
             Convention::Bytes => self.bytes_call(function, island, arguments, span, &mut body),
@@ -111,7 +117,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         function: &Function,
         island: &Island,
-        arguments: impl Iterator<Item = (&'call Type, JsExpression<'a>)>,
+        arguments: impl Iterator<Item = (&'call Type, &'call str)>,
         span: SpanId,
         body: &mut Vec<Statement<'a>>,
     ) {
@@ -125,9 +131,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         };
         let mut lowered = vec![self.island_instance(), self.js.string(&island.export)];
-        lowered.extend(
-            arguments.map(|(ty, value)| self.codec_call(direct(ty), CodecMethod::Lower, [value])),
-        );
+        lowered.extend(arguments.map(|(ty, name)| {
+            self.codec_call(direct(ty), CodecMethod::Lower, [self.js.ident(name)])
+        }));
         let called = self.js.call(
             self.runtime_member(RuntimeValue::Island, IslandMember::Call.as_str()),
             lowered,
@@ -143,12 +149,14 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// A call whose values cross as bytes: each argument is written with the codec of its
-    /// type, and the answer is read with the codec of the function's.
+    /// type, and the answer is read with the codec of the function's. What a parameter that
+    /// is a mutable reference borrows is written like any other value, and read back into
+    /// the place it was borrowed from before the answer is.
     fn bytes_call<'call>(
         &self,
         function: &Function,
         island: &Island,
-        arguments: impl Iterator<Item = (&'call Type, JsExpression<'a>)>,
+        arguments: impl Iterator<Item = (&'call Type, &'call str)>,
         span: SpanId,
         body: &mut Vec<Statement<'a>>,
     ) {
@@ -156,28 +164,48 @@ impl<'a> TsCodegen<'_, 'a> {
             |member: IslandMember| self.runtime_member(RuntimeValue::Island, member.as_str());
         let call = self.names.borrow_mut().fresh("call");
         let answer = self.names.borrow_mut().fresh("answer");
+        let changed = self.names.borrow_mut().fresh("changed");
         body.push(self.js.let_decl(
             &call,
             None,
             Some(self.js.call(member(IslandMember::Begin), [])),
             true,
         ));
-        for (ty, value) in arguments {
+        let mut written_back = Vec::new();
+        for (ty, name) in arguments {
+            let lent = match ty {
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                } => self.lent_to_change(pointee, name, &changed, span),
+                _ => Lent {
+                    codec: self.wire(ty, span),
+                    value: self.js.ident(name),
+                    back: None,
+                },
+            };
             body.push(self.js.expr_stmt(self.codec_call(
-                self.wire(ty, span),
+                lent.codec,
                 CodecMethod::Encode,
-                [self.js.ident(&call), value],
+                [self.js.ident(&call), lent.value],
             )));
+            written_back.extend(lent.back);
         }
-        let sent = self.js.call(
-            member(IslandMember::Send),
-            [
-                self.island_instance(),
-                self.js.string(&island.export),
-                self.js.ident(&call),
-            ],
+        let mut sent = vec![
+            self.island_instance(),
+            self.js.string(&island.export),
+            self.js.ident(&call),
+        ];
+        let send = if written_back.is_empty() {
+            IslandMember::Send
+        } else {
+            sent.push(self.js.arrow(vec![untyped(&changed)], None, written_back));
+            IslandMember::SendChanging
+        };
+        body.push(
+            self.js
+                .let_decl(&answer, None, Some(self.js.call(member(send), sent)), true),
         );
-        body.push(self.js.let_decl(&answer, None, Some(sent), true));
         let finished = |answer: &str| {
             self.js.expr_stmt(
                 self.js
@@ -198,4 +226,56 @@ impl<'a> TsCodegen<'_, 'a> {
         body.push(finished(&answer));
         body.push(self.js.ret(Some(self.js.ident(&value))));
     }
+
+    /// How the argument `name`, a mutable reference to a `pointee`, is written for the
+    /// island and read back from `changed`. A reference to a value is a reference object,
+    /// whose value is read and set; one to an object is the object, which is given the
+    /// fields of what comes back; one to a slice is the slice, whose elements are.
+    fn lent_to_change(&self, pointee: &Type, name: &str, changed: &str, span: SpanId) -> Lent<'a> {
+        let codec = || self.wire(pointee, span);
+        let back = self.codec_call(codec(), CodecMethod::Decode, [self.js.ident(changed)]);
+        if let Type::Slice(_) = pointee {
+            let (namespace, copy) = library_member(LibraryFunction::SliceCopyFromSlice);
+            return Lent {
+                codec: codec(),
+                value: self.js.call(
+                    self.runtime_member(RuntimeValue::Vec, VecMethod::ToVec.as_str()),
+                    [self.js.ident(name)],
+                ),
+                back: Some(self.js.expr_stmt(self.js.call(
+                    self.runtime_member(namespace, copy),
+                    [self.js.ident(name), back],
+                ))),
+            };
+        }
+        if self.reference_is_boxed(pointee) {
+            let held = ReferenceField::Value.as_str();
+            return Lent {
+                codec: codec(),
+                value: self.js.member(self.js.ident(name), held),
+                back: Some(
+                    self.js.expr_stmt(
+                        self.js
+                            .assign(self.js.target_member(self.js.ident(name), held), back),
+                    ),
+                ),
+            };
+        }
+        Lent {
+            codec: codec(),
+            value: self.js.ident(name),
+            back: Some(self.js.expr_stmt(self.js.call(
+                self.runtime(RuntimeValue::AssignInPlace),
+                [self.js.ident(name), back],
+            ))),
+        }
+    }
+}
+
+/// An argument of a call in bytes: the codec that writes it, the value that is written, and
+/// the statement that reads it back when it was lent to be changed.
+struct Lent<'a> {
+    codec: JsExpression<'a>,
+    value: JsExpression<'a>,
+    back: Option<Statement<'a>>,
 }

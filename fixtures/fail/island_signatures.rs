@@ -29,9 +29,15 @@ pub async fn asynchronous() -> u32 {
     //~^ ERROR rydshift: memory layout queries need an island, and `asynchronous` cannot be one: it is `async`
 }
 
-pub fn takes_a_mutable_borrow(count: &mut u32) {
-    *count += std::mem::size_of::<u32>() as u32;
-    //~^ ERROR rydshift: memory layout queries need an island, and `takes_a_mutable_borrow` cannot be one: its parameter `count` is a `&mut u32`
+pub fn takes_text_to_change(text: &mut str) {
+    text.make_ascii_uppercase();
+    let _ = std::mem::size_of::<u32>();
+    //~^ ERROR rydshift: memory layout queries need an island, and `takes_text_to_change` cannot be one: its parameter `text` is a `&mut str`
+}
+
+pub fn takes_a_mutable_borrow_in_an_option(count: Option<&mut u32>) -> u32 {
+    count.map_or(0, |count| *count) + std::mem::size_of::<u32>() as u32
+    //~^ ERROR rydshift: memory layout queries need an island, and `takes_a_mutable_borrow_in_an_option` cannot be one: its parameter `count` is a `std::option::Option<&mut u32>`, and a `&mut u32` does not cross
 }
 
 pub fn takes_a_function(apply: fn(u32) -> u32) -> u32 {
@@ -139,9 +145,9 @@ pub struct Meter {
 }
 
 impl Meter {
-    pub fn raised(&mut self) {
-        self.reading += std::mem::size_of::<u32>() as u32;
-        //~^ ERROR rydshift: memory layout queries need an island, and `raised` cannot be one: its parameter `self` is a `&mut Meter`
+    pub fn poured(&mut self, into: &mut dyn std::fmt::Write) {
+        let _ = write!(into, "{}", self.reading + std::mem::size_of::<u32>() as u32);
+        //~^ ERROR rydshift: memory layout queries need an island, and `poured` cannot be one: its parameter `into` is a `&mut dyn std::fmt::Write`, and a `dyn std::fmt::Write` does not cross
     }
 }
 

@@ -154,9 +154,10 @@ or `async`. What it takes and returns crosses the boundary by value: numbers,
 `bool`, `char`, `String`, `Vec`, arrays, tuples, `Option`, `Result`, `Box`, and
 structs and enums of the crate made of those that have no destructor. A
 parameter may be a shared borrow of any of them (`&str`, `&[T]`, `&T`,
-`Option<&T>`). Mutable borrows, closures, trait objects and other collections
-do not cross yet, and a function that needs an island and takes one is an error
-that says so. A private helper that only island code calls can take anything:
+`Option<&T>`), or a mutable one (`&mut T`, `&mut [T]`): what the function
+changes through it is changed for the caller, also when the function panics.
+Closures, trait objects and other collections do not cross yet, and a function
+that needs an island and takes one is an error that says so. A private helper that only island code calls can take anything:
 it is compiled into the island and never called from TypeScript.
 
 `usize` and `isize` do not cross, because a pointer is 32 bits in the island,

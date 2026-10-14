@@ -16,8 +16,8 @@ use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{ArrayLength, Type};
 
-/// A parameter whose type is whatever the codec it belongs to says.
-fn untyped<'a>(name: &str) -> JsParam<'a> {
+/// A parameter whose type is whatever it is handed to says.
+pub(super) fn untyped<'a>(name: &str) -> JsParam<'a> {
     JsParam {
         name: name.to_owned(),
         ty: None,

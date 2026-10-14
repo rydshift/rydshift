@@ -296,6 +296,17 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
 
     /// How an export hands the function a parameter of type `ty`.
     fn lend(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<Lend, Refused> {
+        if let TyKind::Ref(_, borrowed, mutability) = ty.kind()
+            && mutability.is_mut()
+        {
+            return match borrowed.kind() {
+                // Text is changed in place only by what knows its bytes.
+                TyKind::Str => Err(Refused::of(ty, None)),
+                TyKind::Slice(element) => self.value(*element, walked),
+                _ => self.value(*borrowed, walked),
+            }
+            .map(|()| Lend::Changed);
+        }
         if borrows(ty) {
             self.lent(ty, walked).map(|()| Lend::Lent)
         } else {

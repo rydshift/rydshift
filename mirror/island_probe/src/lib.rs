@@ -264,3 +264,52 @@ pub extern "C" fn probe_label() {
         Result::<(), wire::Fault>::Ok(())
     });
 }
+
+/// A function that changes what it is lent, and then panics for a value too large.
+fn push_checked(numbers: &mut Vec<u8>, value: u8, name: &str) -> u32 {
+    numbers.push(value);
+    assert!(value < 100, "{name} is too large at {value}");
+    u32::try_from(numbers.len()).unwrap_or(u32::MAX)
+}
+
+/// The export the compiler writes for `push_checked`: what the function was lent to change
+/// is written back before its answer, and when there is no answer because it panicked.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_push_checked() {
+    support::answered(|input, output| {
+        let mut input = wire::Input::new(input);
+        let mut held0 = wire::Decode::decode(&mut input)?;
+        let held1 = wire::Decode::decode(&mut input)?;
+        let held2 = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            let answer = push_checked(
+                wire::LentMut::lend(&mut held0),
+                held1,
+                wire::Lent::lend(&held2),
+            );
+            let mut written = Vec::new();
+            wire::Encode::encode(&answer, &mut written).map(|()| written)
+        }));
+        wire::Encode::encode(&held0, output)?;
+        match outcome {
+            Ok(written) => output.extend(written?),
+            Err(panic) => std::panic::resume_unwind(panic),
+        }
+        Result::<(), wire::Fault>::Ok(())
+    });
+}
+
+/// Reverses a slice it is lent, which stays as long as it was.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_reverse_lent() {
+    support::answered(|input, output| {
+        let mut input = wire::Input::new(input);
+        let mut held0: Vec<u16> = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let lent: &mut [u16] = wire::LentMut::lend(&mut held0);
+        lent.reverse();
+        wire::Encode::encode(&held0, output)?;
+        Result::<(), wire::Fault>::Ok(())
+    });
+}

@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { writeStdout } from "../src/io/io.ts";
 import { bool, f32, f64, u16, u32, u8 } from "../src/island/codec.ts";
-import { begin, call, instantiate, load, send, type Island } from "../src/island/island.ts";
+import { begin, call, instantiate, load, send, sendChanging, type Island } from "../src/island/island.ts";
 import { finish, of, option, readVariant, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";
 import type { Option } from "../src/option/index.ts";
 import { RustPanic } from "../src/lang/panic.ts";
@@ -310,6 +310,68 @@ describe("a call that lends an island what it borrows", () => {
 		};
 		expect(labelled("caf\u{E9}", [1, 2], true, ["here", 7])).toBe("caf\u{E9} [1, 2] Some(true) (\"here\", 7)");
 		expect(labelled("", [], null, ["", 0])).toBe(" [] None (\"\", 0)");
+	});
+});
+
+describe("a call that lends an island a value to change", () => {
+	/** `push_checked` of the probe, as the compiler binds it. */
+	function pushChecked(island: Island, numbers: number[], value: number, name: string): number {
+		const writer = begin();
+		vec(u8).encode(writer, numbers);
+		u8.encode(writer, value);
+		text.encode(writer, name);
+		const answer = sendChanging(island, "probe_push_checked", writer, (changed) => {
+			const back = vec(u8).decode(changed);
+			numbers.length = 0;
+			numbers.push(...back);
+		});
+		const length = u32.decode(answer);
+		finish(answer);
+		return length;
+	}
+
+	it("changes what was lent, and gives the function's answer after it", async () => {
+		const island = await probe();
+		const numbers = [1, 2];
+		expect(pushChecked(island, numbers, 3, "three")).toBe(3);
+		expect(numbers).toStrictEqual([1, 2, 3]);
+		expect(pushChecked(island, numbers, 4, "four")).toBe(4);
+		expect(numbers).toStrictEqual([1, 2, 3, 4]);
+	});
+
+	it("changes what was lent when the function panics after changing it", async () => {
+		const island = await probe();
+		const numbers = [1];
+		const panic = thrown(() => pushChecked(island, numbers, 200, "caf\u{E9}"));
+		expect(panic).toBeInstanceOf(RustPanic);
+		expect(panic).toHaveProperty("message", "caf\u{E9} is too large at 200");
+		expect(numbers).toStrictEqual([1, 200]);
+		// The island answers again after it.
+		expect(pushChecked(island, numbers, 5, "five")).toBe(3);
+		expect(numbers).toStrictEqual([1, 200, 5]);
+	});
+
+	it("leaves what was lent alone when the island could not read its arguments", async () => {
+		const island = await probe();
+		let read = false;
+		const failure = thrown(() => sendChanging(island, "probe_push_checked", begin(), () => {
+			read = true;
+		}));
+		expect(failure).not.toBeInstanceOf(RustPanic);
+		expect(failure).toHaveProperty("message", "the island was handed arguments it cannot read: the bytes end inside a value");
+		expect(read).toBe(false);
+	});
+
+	it("changes a slice in place", async () => {
+		const island = await probe();
+		const writer = begin();
+		vec(u16).encode(writer, [1, 2, 3]);
+		let back: number[] = [];
+		const answer = sendChanging(island, "probe_reverse_lent", writer, (changed) => {
+			back = vec(u16).decode(changed);
+		});
+		finish(answer);
+		expect(back).toStrictEqual([3, 2, 1]);
 	});
 });
 

@@ -411,6 +411,32 @@ impl<'held, Value: Lent<'held>> Lent<'held> for Option<Value> {
     }
 }
 
+/// A parameter that borrows to change. The export holds what it borrows, lends that for
+/// the call, and writes it back afterwards, so that what the function changed is changed
+/// for whoever lent it.
+pub trait LentMut<'held>: Sized {
+    /// What the export holds.
+    type Held: Decode + Encode;
+
+    fn lend(held: &'held mut Self::Held) -> Self;
+}
+
+impl<'held, Value: Decode + Encode> LentMut<'held> for &'held mut Value {
+    type Held = Value;
+
+    fn lend(held: &'held mut Value) -> Self {
+        held
+    }
+}
+
+impl<'held, Element: Decode + Encode> LentMut<'held> for &'held mut [Element] {
+    type Held = Vec<Element>;
+
+    fn lend(held: &'held mut Vec<Element>) -> Self {
+        held.as_mut_slice()
+    }
+}
+
 /// A number beside a borrow is lent as itself.
 macro_rules! lent_as_themselves {
     ($($scalar:ty),*) => {$(

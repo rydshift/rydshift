@@ -111,6 +111,9 @@ pub enum Lend {
     /// What the parameter borrows is held by the export and lent for the call: the
     /// parameter is a shared reference, or is made of them.
     Lent,
+    /// The parameter is a mutable reference: what it borrows is held by the export, lent to
+    /// be changed, and written back when the call ends, however it ends.
+    Changed,
 }
 
 /// The end of a module, as a place in a source file: where something is written that must

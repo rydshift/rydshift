@@ -98,7 +98,7 @@ code in the parity suite and the vanilla playground.
   and hands the host what was written. Its panic hook prints nothing: the program reports
   the panic that reaches it, and one the island catches itself is silent. `src/wire.rs` is
   the island's half of the byte codec, and how an export lends a function what the function
-  borrows (`Lent`). The compiler injects each of the two source files, as it is, into the
+  borrows (`Lent`, and `LentMut` for what it borrows to change). The compiler injects each of the two source files, as it is, into the
   crate an island is compiled from, so neither names anything but `std` or the other. The
   crate around them exists to compile and test them, and the fixture probe takes a panic's
   message the way the support does. `corpus.txt` is values and the bytes they cross as:
@@ -235,8 +235,11 @@ pixi run npm run test:e2e   # build, then the browser spec
   integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
   a struct or an enum of the crate that is not generic, has no destructor and is made of
   the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
-  tuples; the export holds what is borrowed and lends it for the call. What is given back
-  may borrow at any depth. `&mut` does not cross yet. What crosses is decided on rustc's
+  tuples; the export holds what is borrowed and lends it for the call. A parameter may be
+  `&mut T` or `&mut [T]` itself: what it borrows is written back when the call ends, also
+  when it ends in a panic, and read into the place that was lent before the panic goes on
+  (`Island.sendChanging`). What is given back
+  may borrow at any depth, and not mutably. What crosses is decided on rustc's
   types in `resolve/classify/crossing.rs` and written as a codec from the IR's types in
   `codegen/typescript/island/wire.rs`: a type added to one is added to the other, to the
   two halves of the codec and to `corpus.txt`. Anything else is

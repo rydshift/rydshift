@@ -107,6 +107,21 @@ fn an_export_in_bytes_holds_what_it_reads_and_hands_it_on_or_lends_it() {
 }
 
 #[test]
+fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
+    let crossing = Crossing::Bytes {
+        params: vec![Lend::Changed, Lend::Lent],
+    };
+    assert_eq!(
+        export(
+            "__rydshift_island_6",
+            &crossing,
+            &home("super::push", Safety::Safe)
+        ),
+        "mod __rydshift_exports { use super::*; #[unsafe(no_mangle)] pub extern \"C\" fn __rydshift_island_6() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let mut held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::Decode::decode(&mut input)?; input.finish()?; let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| { let answer = super::push(crate::__rydshift_wire::LentMut::lend(&mut held0), crate::__rydshift_wire::Lent::lend(&held1)); let mut written = ::std::vec::Vec::new(); crate::__rydshift_wire::Encode::encode(&answer, &mut written).map(|()| written) })); crate::__rydshift_wire::Encode::encode(&held0, output)?; match outcome { ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) } ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+    );
+}
+
+#[test]
 fn an_unsafe_function_in_bytes_is_called_in_an_unsafe_block() {
     let crossing = Crossing::Bytes { params: Vec::new() };
     let written = export(
@@ -213,6 +228,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         "pub struct Input<",
         "pub fn finish(",
         "pub trait Lent<",
+        "pub trait LentMut<",
         "pub enum Fault",
         "pub struct TooLong",
         "Variant(u32)",

@@ -62,25 +62,42 @@ fn direct_export(exported: &Exported<'_>, params: &[Scalar], output: Option<Scal
 }
 
 /// The export of a function whose values cross as bytes: it reads each argument into a
-/// value it holds, hands the function those, and writes what the function gives back.
+/// value it holds, hands the function those or lends them, and writes what the function
+/// gives back, after whatever the function was lent to change.
 fn bytes_export(exported: &Exported<'_>, params: &[Lend]) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let mut held = String::new();
     let mut arguments = Vec::new();
+    let mut changed = String::new();
     for (index, lend) in params.iter().enumerate() {
         // The type of what is read is the function's to say: the export names none.
+        let mutable = if *lend == Lend::Changed { "mut " } else { "" };
         held.push_str(&format!(
-            "let held{index} = {wire}::Decode::decode(&mut input)?; "
+            "let {mutable}held{index} = {wire}::Decode::decode(&mut input)?; "
         ));
         arguments.push(match lend {
             Lend::Owned => format!("held{index}"),
             Lend::Lent => format!("{wire}::Lent::lend(&held{index})"),
+            Lend::Changed => format!("{wire}::LentMut::lend(&mut held{index})"),
         });
+        if *lend == Lend::Changed {
+            changed.push_str(&format!("{wire}::Encode::encode(&held{index}, output)?; "));
+        }
     }
+    let call = call(exported.home, &arguments);
+    let run = if changed.is_empty() {
+        format!("let answer = {call}; {wire}::Encode::encode(&answer, output)?; ")
+    } else {
+        // What the function changed is written first, and whether or not the function
+        // returned: a panic leaves it changed too. The answer may borrow from what was
+        // lent, so it is written out inside the call, before that is read again.
+        format!(
+            "let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| {{ let answer = {call}; let mut written = ::std::vec::Vec::new(); {wire}::Encode::encode(&answer, &mut written).map(|()| written) }})); {changed}match outcome {{ ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) }} "
+        )
+    };
     format!(
-        "#[unsafe(no_mangle)] pub extern \"C\" fn {export}() {{ crate::{SUPPORT_MODULE}::answered(|input, output| {{ let mut input = {wire}::Input::new(input); {held}input.finish()?; let answer = {call}; {wire}::Encode::encode(&answer, output)?; ::core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
+        "#[unsafe(no_mangle)] pub extern \"C\" fn {export}() {{ crate::{SUPPORT_MODULE}::answered(|input, output| {{ let mut input = {wire}::Input::new(input); {held}input.finish()?; {run}::core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
         export = exported.export,
-        call = call(exported.home, &arguments),
     )
 }
 

@@ -123,11 +123,40 @@ export function begin(): Writer {
  * what they are until the next call into it.
  */
 export function send(island: Island, name: string, writer: Writer): Reader {
+	hand(island, writer);
+	call(island, name);
+	return answer(island);
+}
+
+/** Writes the bytes of a call's arguments where the island makes room for them. */
+function hand(island: Island, writer: Writer): undefined {
 	const bytes = written(writer);
 	const input = address(island, INPUT, bytes.length);
 	if (input === 0) throw new Error(`the island has no room for the ${bytes.length} bytes of a call's arguments`);
 	// The island may have grown its memory to make the room: the buffer is asked for now.
 	new Uint8Array(island.memory.buffer, input, bytes.length).set(bytes);
-	call(island, name);
+}
+
+/** The bytes the island left of its last call, to read. */
+function answer(island: Island): Reader {
 	return new Reader(new Uint8Array(island.memory.buffer, address(island, OUTPUT), address(island, OUTPUT_LENGTH)));
+}
+
+/**
+ * A call whose function is lent values to change. The island writes those back before its
+ * answer, and `changed` reads them into whatever lent them. It does so when the call
+ * panicked too: what a function changed before it panicked stays changed, and the panic
+ * goes on once it is.
+ */
+export function sendChanging(island: Island, name: string, writer: Writer, changed: (reader: Reader) => undefined): Reader {
+	hand(island, writer);
+	try {
+		call(island, name);
+	} catch (error) {
+		if (error instanceof RustPanic) changed(answer(island));
+		throw error;
+	}
+	const reader = answer(island);
+	changed(reader);
+	return reader;
 }
