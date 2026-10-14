@@ -355,10 +355,13 @@ export function toUppercase(value: string): string {
 
 const CAPITAL_SIGMA = 0x3a3;
 
-/** Whether, past the characters the final sigma's rule skips, the next of `characters` is cased. */
-function casedAfterIgnorable(characters: readonly string[]): boolean {
-	for (const character of characters) {
-		const code = codePoint(character);
+/**
+ * Whether, past the characters the final sigma's rule skips, the next of `characters` from
+ * `start` in the direction of `step` is cased. It reads no further than that one.
+ */
+function casedAfterIgnorable(characters: readonly string[], start: number, step: 1 | -1): boolean {
+	for (let index = start; index >= 0 && index < characters.length; index += step) {
+		const code = codePoint(characters[index] ?? "");
 		if (inRanges(CASE_IGNORABLE, code)) continue;
 		return inRanges(CASED, code);
 	}
@@ -375,8 +378,8 @@ export function toLowercase(value: string): string {
 			output += mapped(TO_LOWERCASE_RUNS, TO_LOWERCASE_EXPANSIONS, code);
 			return;
 		}
-		const final = casedAfterIgnorable(characters.slice(0, index).reverse()) &&
-			!casedAfterIgnorable(characters.slice(index + 1));
+		const final = casedAfterIgnorable(characters, index - 1, -1) &&
+			!casedAfterIgnorable(characters, index + 1, 1);
 		output += final ? "\u03c2" : "\u03c3";
 	});
 	return output;

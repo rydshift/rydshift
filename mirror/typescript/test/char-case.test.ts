@@ -42,4 +42,13 @@ describe("the Unicode the runtime knows", () => {
     expect(Str.toLowercase("A\u03a3'B")).toBe("a\u03c3'b");
     expect(Str.toUppercase("stra\u00dfe")).toBe("STRASSE");
   });
+
+  it("reads only a sigma's neighbours, so many sigmas take no longer than as many letters", () => {
+    const sigmas = "\u03a3".repeat(200_000);
+    const started = performance.now();
+    const lowered = Str.toLowercase(sigmas);
+    expect(performance.now() - started).toBeLessThan(2_000);
+    expect(lowered.endsWith("\u03c3\u03c2")).toBe(true);
+    expect(lowered.startsWith("\u03c3\u03c3")).toBe(true);
+  });
 });
