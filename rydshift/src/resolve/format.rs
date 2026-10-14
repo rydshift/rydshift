@@ -12,6 +12,39 @@ const ALTERNATE: u32 = 1 << 23;
 const ZERO_PAD: u32 = 1 << 24;
 const DEBUG_LOWER_HEX: u32 = 1 << 25;
 const DEBUG_UPPER_HEX: u32 = 1 << 26;
+
+/// A count of a placeholder. Its flag says the placeholder has one; the template holds its value
+/// only when the value is an argument or not zero.
+#[derive(Clone, Copy)]
+enum CountField {
+    Width,
+    Precision,
+}
+
+impl CountField {
+    const fn flag(self) -> u32 {
+        match self {
+            Self::Width => 1 << 27,
+            Self::Precision => 1 << 28,
+        }
+    }
+
+    /// The bit of the placeholder's head that says its value follows.
+    const fn encoded(self) -> u8 {
+        match self {
+            Self::Width => 1 << 1,
+            Self::Precision => 1 << 2,
+        }
+    }
+
+    /// The bit of the placeholder's head that says its value is an argument's index.
+    const fn indirect(self) -> u8 {
+        match self {
+            Self::Width => 1 << 4,
+            Self::Precision => 1 << 5,
+        }
+    }
+}
 const DEFAULT_FLAGS: u32 = ' ' as u32 | (3 << 29);
 
 /// Decodes a template. `None` means the bytes are not a valid template for this toolchain.
@@ -45,28 +78,20 @@ pub fn decode(template: &[u8]) -> Option<Vec<Piece>> {
                 } else {
                     DEFAULT_FLAGS
                 };
-                let width = if placeholder & 2 != 0 {
-                    let value = read_u16(template, position)?;
-                    position += 2;
-                    Some(if placeholder & 0x10 != 0 {
-                        Count::Argument(value)
-                    } else {
-                        Count::Literal(value)
-                    })
-                } else {
-                    None
-                };
-                let precision = if placeholder & 4 != 0 {
-                    let value = read_u16(template, position)?;
-                    position += 2;
-                    Some(if placeholder & 0x20 != 0 {
-                        Count::Argument(value)
-                    } else {
-                        Count::Literal(value)
-                    })
-                } else {
-                    None
-                };
+                let width = count(
+                    CountField::Width,
+                    flags,
+                    placeholder,
+                    template,
+                    &mut position,
+                )?;
+                let precision = count(
+                    CountField::Precision,
+                    flags,
+                    placeholder,
+                    template,
+                    &mut position,
+                )?;
                 let argument = if placeholder & 8 != 0 {
                     let value = usize::from(read_u16(template, position)?);
                     position += 2;
@@ -102,6 +127,27 @@ pub fn decode(template: &[u8]) -> Option<Vec<Piece>> {
             _ => return None,
         }
     }
+}
+
+/// The `field` of the placeholder with `flags` whose head is `placeholder`: absent, zero when
+/// the template leaves its value out, or the value that follows.
+fn count(
+    field: CountField,
+    flags: u32,
+    placeholder: u8,
+    template: &[u8],
+    position: &mut usize,
+) -> Option<Option<Count>> {
+    if placeholder & field.encoded() == 0 {
+        return Some((flags & field.flag() != 0).then_some(Count::Literal(0)));
+    }
+    let value = read_u16(template, *position)?;
+    *position += 2;
+    Some(Some(if placeholder & field.indirect() != 0 {
+        Count::Argument(value)
+    } else {
+        Count::Literal(value)
+    }))
 }
 
 fn read_u16(bytes: &[u8], position: usize) -> Option<u16> {
@@ -152,6 +198,23 @@ mod tests {
         };
         assert_eq!(placeholder.align, Some(Align::Right));
         assert_eq!(placeholder.width, Some(Count::Literal(5)));
+    }
+
+    #[test]
+    fn decodes_a_zero_precision_the_template_leaves_out() {
+        // `{:.0}`: the flags say there is a precision, and its value, zero, is not written.
+        let flags: u32 = ' ' as u32 | (1 << 28) | (3 << 29);
+        let mut template = vec![0xC1];
+        template.extend_from_slice(&flags.to_le_bytes());
+        template.push(0);
+        let Some(pieces) = decode(&template) else {
+            panic!("template did not decode")
+        };
+        let Some(Piece::Placeholder(placeholder)) = pieces.first() else {
+            panic!("no placeholder")
+        };
+        assert_eq!(placeholder.precision, Some(Count::Literal(0)));
+        assert_eq!(placeholder.width, None);
     }
 
     #[test]
