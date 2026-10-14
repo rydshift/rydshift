@@ -32,23 +32,23 @@ impl<'a> TsCodegen<'_, 'a> {
         let arguments: Vec<&Expression> = arguments.iter().collect();
         match &call.item {
             CallItem::Function(symbol) => {
-                let params = self
-                    .index
-                    .function(*symbol)
-                    .map(|declaration| declaration.function.params.as_slice());
+                let callee = self.index.function(*symbol);
                 let mut values: Vec<_> = self
                     .operands(&arguments)
                     .into_iter()
                     .enumerate()
                     .map(|(index, value)| {
-                        let Some(param) = params.and_then(|params| params.get(index)) else {
+                        let Some(declared) = callee
+                            .as_ref()
+                            .and_then(|callee| callee.function.parameter_type(index))
+                        else {
                             return value;
                         };
                         let Some(argument) = arguments.get(index) else {
                             return value;
                         };
                         if matches!(
-                            &param.ty,
+                            declared,
                             Type::Reference { mutable: true, pointee }
                                 if matches!(pointee.peel_references(), Type::Slice(_))
                         ) && (matches!(

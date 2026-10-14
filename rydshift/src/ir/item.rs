@@ -58,6 +58,14 @@ pub struct Function {
     pub reachable: bool,
 }
 
+impl Function {
+    /// The declared type of the parameter at `index`: what a caller needs of it, and all it
+    /// needs.
+    pub fn parameter_type(&self, index: usize) -> Option<&Type> {
+        self.params.get(index).map(|param| &param.ty)
+    }
+}
+
 #[derive(Debug)]
 pub struct Trait {
     pub symbol: SymbolId,
