@@ -17,6 +17,7 @@ const STDERR = 2;
 const REALTIME = 0;
 const MONOTONIC = 1;
 const NANOSECONDS_PER_MILLISECOND = 1_000_000;
+const NANOSECONDS_PER_MILLISECOND_WIDE = 1_000_000n;
 
 /** One of the program's output streams, as an island writes to it: in bytes. */
 interface Stream {
@@ -112,11 +113,13 @@ export function wasiHost(memory: () => WebAssembly.Memory): Host {
 				return SUCCESS;
 			},
 			clock_time_get(clock: number, _precision: bigint, time: number): number {
-				let milliseconds: number;
-				if (clock === REALTIME) milliseconds = Date.now();
-				else if (clock === MONOTONIC) milliseconds = performance.now();
+				let nanoseconds: bigint;
+				// The time of day in nanoseconds is more than a number holds exactly, so it is
+				// made of whole milliseconds as a big integer.
+				if (clock === REALTIME) nanoseconds = BigInt(Date.now()) * NANOSECONDS_PER_MILLISECOND_WIDE;
+				else if (clock === MONOTONIC) nanoseconds = BigInt(Math.round(performance.now() * NANOSECONDS_PER_MILLISECOND));
 				else return INVALID;
-				view().setBigUint64(time, BigInt(Math.round(milliseconds * NANOSECONDS_PER_MILLISECOND)), true);
+				view().setBigUint64(time, nanoseconds, true);
 				return SUCCESS;
 			},
 			/** `std::process::exit` inside the island: the program ends here, as it does outside. */
