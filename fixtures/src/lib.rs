@@ -206,4 +206,5 @@ pub mod static_mut_state;
 pub mod text_case_mapping;
 pub mod text_literal_patterns;
 pub mod text_slicing_panics;
+pub mod text_utf8_conversion;
 pub mod usize_limits;

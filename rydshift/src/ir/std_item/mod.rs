@@ -137,6 +137,10 @@ pub enum StdType {
     /// `core::fmt::rt::Argument`, one formatted argument.
     FmtArgument,
     ParseIntError,
+    /// `str::Utf8Error`: where bytes stop being UTF-8.
+    Utf8Error,
+    /// `string::FromUtf8Error`: the bytes that are not UTF-8, and where they stop being.
+    FromUtf8Error,
     TryFromIntError,
     Duration,
     ParseFloatError,
@@ -225,6 +229,8 @@ impl StdType {
             "core::fmt::Arguments" => Self::FmtArguments,
             "core::fmt::rt::Argument" => Self::FmtArgument,
             "core::num::error::ParseIntError" => Self::ParseIntError,
+            "core::str::error::Utf8Error" => Self::Utf8Error,
+            "alloc::string::FromUtf8Error" => Self::FromUtf8Error,
             "core::num::error::TryFromIntError" => Self::TryFromIntError,
             "core::time::Duration" => Self::Duration,
             "core::num::float_parse::ParseFloatError" => Self::ParseFloatError,

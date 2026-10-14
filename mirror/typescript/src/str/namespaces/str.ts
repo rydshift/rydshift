@@ -4,7 +4,6 @@ export {
 	newStr as new,
 	withCapacity,
 	from,
-	fromUtf8,
 	isEmpty,
 	chars,
 	charIndices,
@@ -94,3 +93,4 @@ export {
 	utf8Length as len,
 	isAscii,
 } from "../utf8.ts";
+export { fromUtf8, fromUtf8Str, fromUtf8Lossy } from "../utf8-error.ts";

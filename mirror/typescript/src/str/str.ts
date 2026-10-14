@@ -17,11 +17,6 @@ import { writeStr as writeStrHasher } from "../hash/hash.ts";
 
 export type StrPattern = string | readonly string[] | ((character: string) => boolean);
 
-export interface FromUtf8Error {
-	readonly bytes: number[];
-	readonly error: { readonly validUpTo: number; readonly errorLen: Option<number> };
-}
-
 function matchesCharacter(character: string, pattern: StrPattern): boolean {
 	return typeof pattern === "function" ? pattern(character) : typeof pattern === "string" ? character === pattern : pattern.includes(character);
 }
@@ -118,28 +113,6 @@ function splitInclusivePattern(value: string, pattern: StrPattern): string[] {
 	return output;
 }
 
-function utf8Error(bytes: readonly number[]): { readonly validUpTo: number; readonly errorLen: Option<number> } {
-	for (let index = 0; index < bytes.length; index += 1) {
-		const first = bytes[index];
-		if (first === undefined) break;
-		if (first <= 0x7f) continue;
-		const width = first >= 0xc2 && first <= 0xdf ? 2 : first >= 0xe0 && first <= 0xef ? 3 : first >= 0xf0 && first <= 0xf4 ? 4 : 0;
-		if (width === 0) return { validUpTo: index, errorLen: 1 };
-		if (index + width > bytes.length) return { validUpTo: index, errorLen: null };
-		const second = bytes[index + 1];
-		if (second === undefined || second < 0x80 || second > 0xbf || first === 0xe0 && second < 0xa0 ||
-			first === 0xed && second > 0x9f || first === 0xf0 && second < 0x90 || first === 0xf4 && second > 0x8f) {
-			return { validUpTo: index, errorLen: 1 };
-		}
-		for (let continuation = 2; continuation < width; continuation += 1) {
-			const byte = bytes[index + continuation];
-			if (byte === undefined || byte < 0x80 || byte > 0xbf) return { validUpTo: index, errorLen: continuation };
-		}
-		index += width - 1;
-	}
-	return { validUpTo: bytes.length, errorLen: null };
-}
-
 function rangeBounds(range: RangeBounds<number>, length: number): [number, number] {
 	const start = range.start ?? 0;
 	const rawEnd = range.end ?? length;
@@ -165,12 +138,6 @@ export const newStr = (): string => "";
 export const withCapacity = (_capacity: number): string => "";
 
 export const from = (value: string): string => value;
-
-export function fromUtf8(bytes: number[]): Result<string, FromUtf8Error> {
-		const error = utf8Error(bytes);
-		if (error.validUpTo !== bytes.length) return err({ bytes, error });
-		return ok(new TextDecoder().decode(Uint8Array.from(bytes)));
-	}
 
 export const isEmpty = (value: string): boolean => value.length === 0;
 

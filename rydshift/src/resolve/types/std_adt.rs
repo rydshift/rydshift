@@ -4,7 +4,7 @@ use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Un
 use rustc_span::{Span, sym};
 
 use super::super::Resolver;
-use super::super::paths::{is_transparent_wrapper, std_path};
+use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
 use super::super::selection::select_impl;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::web::host_type;
@@ -22,6 +22,20 @@ impl<'tcx> Resolver<'tcx> {
             && let Some(wrapped) = args.types().next()
         {
             return self.resolve_type(wrapped, span);
+        }
+        if is_cow(self.tcx, adt.did()) {
+            if args
+                .types()
+                .next()
+                .is_some_and(|borrowed| matches!(borrowed.kind(), TyKind::Str))
+            {
+                return Type::Std(StdType::String, Vec::new());
+            }
+            self.error(
+                span,
+                "rydshift: a `Cow` of anything but `str` is not supported",
+            );
+            return Type::Never;
         }
         let path = std_path(self.tcx, adt.did());
         if let Some(name) = host_type(&path) {
@@ -64,6 +78,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::FmtArgument
                     | StdType::ExitCode => 0,
                     StdType::ParseIntError
+                    | StdType::Utf8Error
+                    | StdType::FromUtf8Error
                     | StdType::TryFromIntError
                     | StdType::Duration
                     | StdType::ParseFloatError

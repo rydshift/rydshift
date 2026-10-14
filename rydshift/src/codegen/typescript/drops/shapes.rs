@@ -67,6 +67,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::FmtArguments
         | StdType::FmtArgument
         | StdType::ParseIntError
+        | StdType::Utf8Error
+        | StdType::FromUtf8Error
         | StdType::TryFromIntError
         | StdType::Duration
         | StdType::ParseFloatError

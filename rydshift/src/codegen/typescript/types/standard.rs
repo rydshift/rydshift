@@ -144,6 +144,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::FmtArguments, _) => self.runtime_type(RuntimeType::Arguments),
             Type::Std(StdType::FmtArgument, _) => self.runtime_type(RuntimeType::Argument),
             Type::Std(StdType::ParseIntError, _) => self.runtime_type(RuntimeType::ParseIntError),
+            Type::Std(StdType::Utf8Error, _) => self.runtime_type(RuntimeType::Utf8Error),
+            Type::Std(StdType::FromUtf8Error, _) => self.runtime_type(RuntimeType::FromUtf8Error),
             Type::Std(StdType::TryFromIntError, _) => {
                 self.runtime_type(RuntimeType::TryFromIntError)
             }
@@ -228,6 +230,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::FmtArguments
                     | StdType::FmtArgument
                     | StdType::ParseIntError
+                    | StdType::Utf8Error
+                    | StdType::FromUtf8Error
                     | StdType::TryFromIntError
                     | StdType::Duration
                     | StdType::ParseFloatError

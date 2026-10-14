@@ -185,6 +185,8 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
         Type::Std(StdType::RangeFull, _) => RuntimeValue::RangeFull,
         Type::Std(StdType::ParseIntError, _) => RuntimeValue::ParseIntError,
+        Type::Std(StdType::Utf8Error, _) => RuntimeValue::Utf8Error,
+        Type::Std(StdType::FromUtf8Error, _) => RuntimeValue::FromUtf8Error,
         Type::Std(StdType::ParseFloatError, _) => RuntimeValue::ParseFloatError,
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
         Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,

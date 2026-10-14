@@ -1,5 +1,5 @@
 import type { Debug, Display } from "../../lang/traits.ts";
-import { writeStrFormatter } from "../../fmt/fmt.ts";
+import { debugStruct, fieldDebugStruct, finishDebugStruct, writeStrFormatter } from "../../fmt/fmt.ts";
 
 export type ParseIntErrorKind =
   | "Empty"
@@ -28,9 +28,16 @@ export const DisplayParseIntError: Display<ParseIntError> = {
   fmt: (value, formatter) => writeStrFormatter(formatter, value.message),
 };
 
+/** The kind's name, as its derived `Debug` writes a fieldless variant. */
+const DebugParseIntErrorKind: Debug<ParseIntErrorKind> = {
+  fmt: (kind, formatter) => writeStrFormatter(formatter, kind),
+};
+
 export const DebugParseIntError: Debug<ParseIntError> = {
   fmt: (value, formatter) =>
-    writeStrFormatter(formatter, `ParseIntError { kind: ${value.kind} }`),
+    finishDebugStruct(
+      fieldDebugStruct(debugStruct(formatter, "ParseIntError"), "kind", value.kind, DebugParseIntErrorKind),
+    ),
 };
 
 export class TryFromIntError extends Error {

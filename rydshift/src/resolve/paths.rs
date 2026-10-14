@@ -36,6 +36,14 @@ impl TransparentWrapper {
     }
 }
 
+/// `borrow::Cow`, which the IR has only of `str`: text, borrowed or owned, is a `String` as a
+/// value.
+pub(super) fn is_cow(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
+    std_path(tcx, def_id) == COW_PATH
+}
+
+const COW_PATH: &str = "alloc::borrow::Cow";
+
 pub(super) fn is_transparent_wrapper(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
     TransparentWrapper::parse(&std_path(tcx, def_id)).is_some()
 }

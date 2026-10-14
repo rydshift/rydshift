@@ -173,6 +173,8 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::FmtArguments
         | StdType::FmtArgument
         | StdType::ParseIntError
+        | StdType::Utf8Error
+        | StdType::FromUtf8Error
         | StdType::TryFromIntError
         | StdType::ParseFloatError
         | StdType::Ordering

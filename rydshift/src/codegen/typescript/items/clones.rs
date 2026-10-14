@@ -172,7 +172,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Ordering
                 | StdType::Alignment
                 | StdType::FmtArgument
-                | StdType::ExitCode,
+                | StdType::ExitCode
+                | StdType::Utf8Error,
                 _,
             ) => true,
             Type::Tuple(fields) => fields.iter().all(|field| self.identity_clone(field)),
