@@ -1,3 +1,5 @@
+import { Future } from "@rydshift/mirror";
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -26,7 +28,8 @@ try {
   if (typeof fixtureExport !== "function") {
     throw new Error(`fixture module ${modulePath} has no callable export ${exportName}`);
   }
-  await fixtureExport();
+  // An async entry gives back its future, which runs to its end as a program blocking on it.
+  Future.drive(await fixtureExport());
 } catch (error: unknown) {
   if (isRecord(error) && error.name === "RustPanic" && typeof error.message === "string") {
     // The message goes to its own file when one is named, so it is read exactly and never

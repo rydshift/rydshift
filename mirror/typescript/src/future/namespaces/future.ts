@@ -1,5 +1,7 @@
-// The `Future` namespace: exactly the functions and records generated code reaches through it.
+// The `Future` namespace: the functions and records generated code reaches through it, and
+// `drive`, which a host runs a returned future with.
 export {
+	drive,
 	drop,
 	fromCoroutine,
 	poll,

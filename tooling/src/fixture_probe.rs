@@ -1,4 +1,6 @@
+use std::future::Future;
 use std::path::Path;
+use std::task::{Context, Poll, Waker};
 
 use mirror_island::support::message_of;
 
@@ -11,6 +13,18 @@ struct Entry {
 }
 
 include!(concat!(env!("OUT_DIR"), "/fixture_dispatch.rs"));
+
+/// Polls `future` with a waker that does nothing until it is ready: an async entry runs as a
+/// program that blocks on it, the way the runtime's `Future.drive` runs the generated one.
+fn block_on<T>(future: impl Future<Output = T>) -> T {
+    let mut future = std::pin::pin!(future);
+    let mut context = Context::from_waker(Waker::noop());
+    loop {
+        if let Poll::Ready(value) = future.as_mut().poll(&mut context) {
+            return value;
+        }
+    }
+}
 
 fn usage() {
     eprintln!("usage: fixture-probe --list | <package> <module> <entry> [<panic-file>]");

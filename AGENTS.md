@@ -119,7 +119,9 @@ code in the parity suite and the vanilla playground.
   `-Zbuild-std`: a cargo profile cannot ask for it on a target whose default is to abort,
   and a build without it succeeds and aborts on a panic.
 - `fixtures/`: the parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
-  module whose `pub fn main()` and `pub fn panic_case_*()` are test entries.
+  module whose `pub fn main()` and `pub fn panic_case_*()` are test entries. An entry may be
+  an `async fn`: the fixture probe polls its future with a waker that does nothing until it is
+  ready, and the Deno driver does the same through the runtime's `Future.drive`.
   `fail/` holds programs the compiler must reject, each a single file or a package directory.
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
   in to WebAssembly: its modules have functions set aside for an island. `wrapping/` is one

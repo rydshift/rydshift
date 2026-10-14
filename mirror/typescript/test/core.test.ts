@@ -7,6 +7,7 @@ import {
 	Context,
 	Future,
 	Waker,
+	drive as driveFuture,
 	drop as dropFuture,
 	fromCoroutine as fromCoroutineFuture,
 	fromWaker as fromWakerContext,
@@ -186,6 +187,20 @@ describe("dropping a future", () => {
 		expect(() => pollFuture(panicked, context)).toThrow("boom");
 		dropFuture(panicked);
 		expect(events).toEqual([]);
+	});
+	it("is driven by a host until it is ready, and anything else is itself", () => {
+		let polls = 0;
+		const future = fromCoroutineFuture(function* () {
+			polls += 1;
+			yield;
+			polls += 1;
+			yield;
+			return "done";
+		});
+		expect(driveFuture(future)).toBe("done");
+		expect(polls).toBe(2);
+		expect(driveFuture(undefined)).toBe(undefined);
+		expect(driveFuture(7)).toBe(7);
 	});
 });
 

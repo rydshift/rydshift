@@ -64,14 +64,30 @@ fn fixture_modules(lib_source: &str, lib_path: &Path) -> io::Result<Vec<String>>
     Ok(modules)
 }
 
-fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<String>> {
+/// Whether an entry is an `async fn`, whose future the probe runs to its end.
+#[derive(Clone, Copy)]
+enum Asynchrony {
+    Sync,
+    Async,
+}
+
+struct FixtureEntry {
+    name: String,
+    asynchronous: Asynchrony,
+}
+
+fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<FixtureEntry>> {
     let mut entries = Vec::new();
     let mut seen = BTreeSet::new();
 
     for (line_index, line) in source.lines().enumerate() {
         let trimmed = line.trim_start();
-        let Some(signature) = trimmed.strip_prefix("pub fn ") else {
-            continue;
+        let (signature, asynchronous) = match trimmed.strip_prefix("pub async fn ") {
+            Some(signature) => (signature, Asynchrony::Async),
+            None => match trimmed.strip_prefix("pub fn ") {
+                Some(signature) => (signature, Asynchrony::Sync),
+                None => continue,
+            },
         };
         let Some((name, after_open)) = signature.split_once('(') else {
             continue;
@@ -108,17 +124,20 @@ fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<String>> 
                 line_index + 1
             )));
         }
-        entries.push(name.to_owned());
+        entries.push(FixtureEntry {
+            name: name.to_owned(),
+            asynchronous,
+        });
     }
 
     if !seen.contains("main") {
         return Err(invalid_data(format!(
-            "{} must define `pub fn main()`",
+            "{} must define `pub fn main()` or `pub async fn main()`",
             source_path.display()
         )));
     }
-    entries.sort();
-    entries.sort_by_key(|entry| if entry.as_str() == "main" { 0 } else { 1 });
+    entries.sort_by(|left, right| left.name.cmp(&right.name));
+    entries.sort_by_key(|entry| if entry.name == "main" { 0 } else { 1 });
     Ok(entries)
 }
 
@@ -155,8 +174,14 @@ fn suite_dispatch(
             )
         })?;
         for entry in fixture_entries(&source, &source_path)? {
+            let name = &entry.name;
+            let path = format!("{package}::{module}::{name}", package = suite.package);
+            let run = match entry.asynchronous {
+                Asynchrony::Sync => path,
+                Asynchrony::Async => format!("|| block_on({path}())"),
+            };
             generated.push_str(&format!(
-                "    Entry {{ package: \"{package}\", module: \"{module}\", name: \"{entry}\", run: {package}::{module}::{entry} }},\n",
+                "    Entry {{ package: \"{package}\", module: \"{module}\", name: \"{name}\", run: {run} }},\n",
                 package = suite.package
             ));
         }

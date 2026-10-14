@@ -60,6 +60,19 @@ export function poll<T>(future: Future<T>, context: Context): Poll<T> {
 	return stepFuture(future, context);
 }
 
+/**
+ * What a host makes of what a function returned: a future is polled with a waker that does
+ * nothing until it is ready, as a program that blocks on it would; anything else is itself.
+ */
+export function drive(value: unknown): unknown {
+	if (!(value instanceof Future)) return value;
+	const context = new Context(NOOP_WAKER);
+	while (true) {
+		const polled = stepFuture(value, context);
+		if (polled.tag === "Ready") return polled[0];
+	}
+}
+
 /** The `Future` record, for generic code bounded by `F: Future`, which pins through a `Ref`. */
 export const FutureFuture = {
 	poll<T>(future: Future<T> | Ref<Future<T>>, context: Context): Poll<T> {
