@@ -52,6 +52,15 @@ impl LayoutAspect {
             })
     }
 }
+/// The standard functions that reinterpret the bytes of a value as another type.
+const TRANSMUTE_FUNCTIONS: [&str; 5] = [
+    "core::intrinsics::transmute",
+    "core::intrinsics::transmute_unchecked",
+    "core::mem::transmute_copy",
+    "core::mem::transmute_prefix",
+    "core::mem::transmute_neo",
+];
+
 /// The standard modules whose functions are SIMD: the architecture intrinsics and the
 /// portable vectors over them.
 const SIMD_MODULES: [&str; 3] = [
@@ -76,7 +85,7 @@ impl Need {
 
     /// The need of calling or naming the standard function at `path`, when it has one.
     pub fn of_std_function(path: &str) -> Option<Need> {
-        if path.contains("::transmute") {
+        if TRANSMUTE_FUNCTIONS.contains(&path) {
             Some(Need::Transmute)
         } else if LayoutAspect::of_std_function(path).is_some() {
             Some(Need::LayoutQuery)
@@ -122,6 +131,8 @@ mod tests {
             Some(Need::Simd)
         );
         assert_eq!(Need::of_std_function("core::mem::swap"), None);
+        // A function of another crate is not the standard one its name starts like.
+        assert_eq!(Need::of_std_function("codec::transmute_bytes"), None);
     }
 
     #[test]
