@@ -407,6 +407,7 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
         ExpressionKind::Literal(_)
         | ExpressionKind::Item(_)
         | ExpressionKind::Static(_)
+        | ExpressionKind::StaticMut(_)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }

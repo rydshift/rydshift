@@ -40,7 +40,7 @@ pub struct Constant {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ConstantKind {
     Const(ConstantRead),
-    Static,
+    Static { mutable: bool },
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]

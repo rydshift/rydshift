@@ -54,9 +54,11 @@ impl<'a> TsCodegen<'_, 'a> {
             },
             ExpressionKind::Item(symbol) => self.symbol(*symbol, expression.span),
             // A static is the function that gives its place.
-            ExpressionKind::Static(symbol) => {
-                self.js.call(self.symbol(*symbol, expression.span), [])
-            }
+            ExpressionKind::Static(symbol) => self.static_cell(*symbol, expression.span),
+            ExpressionKind::StaticMut(symbol) => js.member(
+                self.static_cell(*symbol, expression.span),
+                ReferenceField::Value.as_str(),
+            ),
             ExpressionKind::Function(call) => {
                 self.function_value(call, &expression.ty, expression.span)
             }

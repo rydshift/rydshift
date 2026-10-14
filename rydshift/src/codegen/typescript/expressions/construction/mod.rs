@@ -233,6 +233,7 @@ pub(super) fn mutable_slice_source(expression: &Expression) -> bool {
         | ExpressionKind::Local(_)
         | ExpressionKind::Item(_)
         | ExpressionKind::Static(_)
+        | ExpressionKind::StaticMut(_)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }

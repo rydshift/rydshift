@@ -81,6 +81,7 @@ pub(super) fn without_copy(expression: &Expression) -> &Expression {
         | ExpressionKind::Local(_)
         | ExpressionKind::Item(_)
         | ExpressionKind::Static(_)
+        | ExpressionKind::StaticMut(_)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }

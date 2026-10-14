@@ -11,6 +11,7 @@ use rustc_middle::ty::adjustment::PointerCoercion;
 use rustc_middle::ty::{TraitRef as RustTraitRef, TyKind, TypingEnv};
 
 use super::body::BodyResolver;
+use super::classify::scan::static_mut_place;
 use super::for_loops::scoped_loop_body;
 use super::paths::std_key;
 use crate::ir::call::{MethodArguments, StdTraitMethod, TraitMethodId};
@@ -329,6 +330,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 },
                 place: Box::new(self.place_operand(*arg)),
             },
+            ExprKind::Deref { .. }
+                if let Some(def_id) = static_mut_place(self.resolver.tcx, thir, expr) =>
+            {
+                match self.resolver.symbol_of(def_id) {
+                    Some(symbol) => ExpressionKind::StaticMut(symbol),
+                    None => return self.unresolved(id, "an unresolved static item"),
+                }
+            }
             ExprKind::Deref { arg } => ExpressionKind::Deref(Box::new(self.place_operand(*arg))),
             ExprKind::Tuple { .. }
             | ExprKind::Array { .. }

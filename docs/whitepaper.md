@@ -237,7 +237,9 @@ decision is a configuration error.
   value, the others computing it on first use and keeping it, because a function
   declaration exists before any code of its module runs: Rust has no order of
   loading, and a module reached through a cycle of imports finds its constants
-  whole. A trait record holds an associated constant as that function.
+  whole. A trait record holds an associated constant as that function. A
+  `static mut`, which rustc reaches through a raw pointer, is read and written in
+  place: its function gives the cell that holds it, so every module shares it.
 - **Drops:** values are dropped where Rust drops them. A temporary lives until
   the end of the scope rustc assigns it (the enclosing statement, a condition, a
   match arm), so a `RefCell` borrow taken in an `if` condition is released before

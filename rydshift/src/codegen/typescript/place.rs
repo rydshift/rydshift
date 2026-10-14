@@ -102,6 +102,7 @@ impl PatternPlace {
             ExpressionKind::Literal(_)
             | ExpressionKind::Item(_)
             | ExpressionKind::Static(_)
+            | ExpressionKind::StaticMut(_)
             | ExpressionKind::Function(_)
             | ExpressionKind::Constant { .. }
             | ExpressionKind::StdFunction(_)

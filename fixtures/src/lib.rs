@@ -202,6 +202,7 @@ pub mod library_api;
 pub mod module_visibility;
 pub mod operand_order_places;
 pub mod radix_formatting;
+pub mod static_mut_state;
 pub mod text_case_mapping;
 pub mod text_literal_patterns;
 pub mod text_slicing_panics;

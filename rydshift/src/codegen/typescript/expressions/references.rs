@@ -127,7 +127,9 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
                 proof_symbols(own, symbols);
             }
         }
-        ExpressionKind::Item(symbol) | ExpressionKind::Static(symbol) => {
+        ExpressionKind::Item(symbol)
+        | ExpressionKind::Static(symbol)
+        | ExpressionKind::StaticMut(symbol) => {
             symbols.insert(*symbol);
         }
         ExpressionKind::Function(call) => {

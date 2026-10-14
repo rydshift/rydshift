@@ -8,7 +8,7 @@ mod foreign;
 mod handles;
 mod home;
 pub(crate) mod layout;
-mod scan;
+pub(in crate::resolve) mod scan;
 
 use std::collections::{BTreeMap, BTreeSet};
 

@@ -1,5 +1,6 @@
 //! The needs in one type, and in one body.
 
+use rustc_hir::Mutability;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
@@ -142,6 +143,16 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
     }
 
     fn visit_expr(&mut self, expr: &'scan Expr<'tcx>) {
+        // A `static mut` is read and written in place: the raw pointer rustc reaches it through
+        // is no value of the program.
+        if let Some(def_id) = static_mut_place(self.tcx, self.thir, expr) {
+            type_needs(expr.ty, expr.span, &mut self.scanned.sites);
+            self.mention(expr.ty);
+            if def_id.is_local() {
+                self.scanned.named.push(def_id);
+            }
+            return;
+        }
         type_needs(expr.ty, expr.span, &mut self.scanned.sites);
         self.mention(expr.ty);
         if let TyKind::FnDef(function, _) = expr.ty.kind()
@@ -191,6 +202,23 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
         }
         walk_pat(self, pat);
     }
+}
+
+/// The `static mut` that `expr` is the place of, when it is one: rustc reaches it by
+/// dereferencing a raw pointer to it.
+pub(in crate::resolve) fn static_mut_place(
+    tcx: TyCtxt<'_>,
+    thir: &Thir<'_>,
+    expr: &Expr<'_>,
+) -> Option<DefId> {
+    let ExprKind::Deref { arg } = &expr.kind else {
+        return None;
+    };
+    let ExprKind::StaticRef { def_id, .. } = &thir[*arg].kind else {
+        return None;
+    };
+    (tcx.static_mutability(*def_id) == Some(Mutability::Mut) && !tcx.is_foreign_item(*def_id))
+        .then_some(*def_id)
 }
 
 /// What the body of `owner` does: the needs in the type of each parameter, pattern and

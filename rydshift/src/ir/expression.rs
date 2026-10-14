@@ -52,6 +52,7 @@ impl Expression {
             ExpressionKind::Literal(_)
             | ExpressionKind::Item(_)
             | ExpressionKind::Static(_)
+            | ExpressionKind::StaticMut(_)
             | ExpressionKind::Function(_)
             | ExpressionKind::Constructor { .. }
             | ExpressionKind::Constant { .. }
@@ -186,6 +187,8 @@ pub enum ExpressionKind {
     Item(SymbolId),
     /// The place a static is.
     Static(SymbolId),
+    /// The place a `static mut` is, which is read and written in place.
+    StaticMut(SymbolId),
     /// A generic function of the crate as a value, with the arguments and proofs that choose
     /// what it is handed.
     Function(Call),

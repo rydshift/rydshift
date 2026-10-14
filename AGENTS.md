@@ -325,8 +325,7 @@ pixi run npm run test:e2e   # build, then the browser spec
   (`Reach`), and so is any item, set aside or not, that only set-aside items name: code only
   an island uses is never translated. A static that holds state (`mut`, thread-local, or not
   `Freeze`) and that both sides reach is an error, since each would hold its own copy. A
-  `static mut` is never translated yet: its access is a raw pointer in THIR. A set-aside item is never
-  silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
+  set-aside item is never silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
   wide as the ones the crate was analysed with. A layout query whose answer in the island
   is not the answer of the analysis stops the island's build at the query: both sessions
   gather what each query learns (`resolve/classify/layout.rs`) and the island's compares.

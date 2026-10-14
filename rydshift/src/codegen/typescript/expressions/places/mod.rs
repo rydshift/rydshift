@@ -36,6 +36,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     .member(self.compile_expr(inner), ReferenceField::Value.as_str())
             }
             ExpressionKind::Deref(inner) => self.compile_place(inner),
+            ExpressionKind::StaticMut(symbol) => self.js.member(
+                self.static_cell(*symbol, place.span),
+                ReferenceField::Value.as_str(),
+            ),
             ExpressionKind::TupleField { base, index } => self.js.index(
                 self.compile_place(base),
                 self.js.number(index_number(*index)),
@@ -224,6 +228,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         .target_member(self.compile_place(base), field.as_str()),
                 )
             }
+            ExpressionKind::StaticMut(symbol) => Some(self.js.target_member(
+                self.static_cell(*symbol, span),
+                ReferenceField::Value.as_str(),
+            )),
             ExpressionKind::Literal(_)
             | ExpressionKind::Item(_)
             | ExpressionKind::Static(_)
