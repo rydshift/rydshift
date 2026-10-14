@@ -17,6 +17,10 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "build:mirror" = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript"
 "build:kernel" = "cargo build -p mirror_kernel --release --target wasm32-unknown-unknown"
+# A hand-written crate with islands, built the way an island is: for the island target, with a
+# standard library compiled to unwind. The unwinding has to be asked of the compiler itself;
+# a profile cannot ask for it on a target whose default is to abort.
+"build:island-probe" = { cmd = "cargo build -p mirror_island_probe --target wasm32-wasip1 -Zbuild-std=std,panic_unwind", env = { RUSTFLAGS = "-C panic=unwind", CARGO_PROFILE_DEV_CODEGEN_BACKEND = "llvm" } }
 "test:float" = { cmd = "deno run -A mirror/kernel/oracle.ts", depends-on = ["build:kernel"] }
 "test:unit" = "cargo test --workspace"
 

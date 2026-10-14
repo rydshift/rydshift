@@ -1,5 +1,13 @@
 [workspace]
-members = ["fixtures", "mirror/kernel", "mirror/rust", "rydshift", "tooling"]
+members = [
+	"fixtures",
+	"mirror/island",
+	"mirror/island_probe",
+	"mirror/kernel",
+	"mirror/rust",
+	"rydshift",
+	"tooling",
+]
 resolver = "3"
 
 # Faster dev compiles; release stays on LLVM. Gated by [unstable] in
@@ -8,9 +16,13 @@ resolver = "3"
 codegen-backend = "cranelift"
 
 # Panics must unwind with Rust's exit status and message: rustc's diagnostics
-# unwind through the driver, and fixture panics are compared against the
-# generated code's. Cranelift does not emit unwind tables.
+# unwind through the driver, fixture panics are compared against the generated
+# code's, and what an island stands on catches the panics of the code it runs.
+# Cranelift does not emit unwind tables.
 [profile.dev.package.rydshift]
+codegen-backend = "llvm"
+
+[profile.dev.package.mirror_island]
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures]

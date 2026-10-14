@@ -65,6 +65,17 @@ code in the parity suite and the vanilla playground.
   them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
 - `mirror/kernel/`: Rust's float math exported for `wasm32`, with the scripts that
   compare the port against it. A test oracle, not part of the runtime.
+- `mirror/island/`: what a crate with islands stands on (`src/support.rs`): it runs an
+  island function for an export, catches a panic with its message and every destructor run,
+  and hands the host what was written. It is not a dependency of anything: the compiler
+  injects that one source file into the crate an island is compiled from, so the file names
+  nothing but `std`. The crate around it exists to compile and test it.
+- `mirror/island_probe/`: a crate with islands written by hand, the support source included
+  as a module of it the way an injected crate has it. `pixi run build:island-probe` builds
+  it for `wasm32-wasip1` with a standard library compiled to unwind, which is how an island
+  is built. Unwinding must be asked of the compiler by flag (`-C panic=unwind`) and needs
+  `-Zbuild-std`: a cargo profile cannot ask for it on a target whose default is to abort,
+  and a build without it succeeds and aborts on a panic.
 - `fixtures/`: the parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
   module whose `pub fn main()` and `pub fn panic_case_*()` are test entries.
   `fail/` holds programs the compiler must reject, each a single file or a package directory.

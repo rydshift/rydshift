@@ -1,0 +1,16 @@
+[package]
+name = "mirror_island_probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "A crate with islands written by hand, for testing what hosts one"
+
+[lib]
+crate-type = ["cdylib"]
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+undocumented_unsafe_blocks = "deny"
