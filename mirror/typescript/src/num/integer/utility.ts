@@ -203,15 +203,14 @@ export function tryCast<T extends Integer>(spec: IntegerState<T>, value: Integer
   else if (fromKind === "char") {
     raw = BigInt(typeof value === "string" ? value.codePointAt(0) ?? 0 : 0);
   } else if (fromKind === "f32" || fromKind === "f64") {
-    return { ok: false, error: new TryFromIntError() };
+    return { ok: false, error: new TryFromIntError(Number(value) < 0 ? "NegOverflow" : "PosOverflow") };
   } else if (fromKind === "usize" && value === 2 ** 64) {
     raw = (1n << 64n) - 1n;
   } else if (fromKind === "isize" && value === 2 ** 63) {
     raw = (1n << 63n) - 1n;
   } else raw = BigInt(value);
-  return inRange(spec, raw)
-    ? { ok: true, value: represented(spec, raw) }
-    : { ok: false, error: new TryFromIntError() };
+  if (inRange(spec, raw)) return { ok: true, value: represented(spec, raw) };
+  return { ok: false, error: new TryFromIntError(raw < spec.minimum ? "NegOverflow" : "PosOverflow") };
 }
 
 export function partialOrdRecord<T extends Integer>(spec: IntegerState<T>): PartialOrd<T> {

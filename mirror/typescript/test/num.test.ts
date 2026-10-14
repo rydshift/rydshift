@@ -3,6 +3,7 @@ import { type FormatSpec, Formatter, toString as toStringFormatter } from "../sr
 import {
   ParseIntError,
   ParseFloatError,
+  TryFromIntError,
   Bool,
   Ascii,
   Char,
@@ -123,9 +124,12 @@ describe("integer namespaces", () => {
     expect(I8.tryCast(127, "i32")).toEqual({ ok: true, value: 127 });
     const failed = I8.tryCast(128, "i32");
     if (failed.ok) throw new Error("expected conversion failure");
-    expect(failed.error.message).toBe(
-      "out of range integral type conversion attempted",
-    );
+    expect(failed.error.message).toBe("number too large to fit in target type");
+    expect(rendered(failed.error, TryFromIntError.Debug)).toBe("TryFromIntError(PosOverflow)");
+    const below = U8.tryCast(-1, "i32");
+    if (below.ok) throw new Error("expected conversion failure");
+    expect(rendered(below.error, TryFromIntError.Display)).toBe("number too small to fit in target type");
+    expect(rendered(below.error, TryFromIntError.Debug)).toBe("TryFromIntError(NegOverflow)");
   });
 });
 

@@ -40,18 +40,22 @@ export const DebugParseIntError: Debug<ParseIntError> = {
     ),
 };
 
+/** Which side of the target type's range a value that did not fit was on. */
+export type TryFromIntErrorKind = "PosOverflow" | "NegOverflow";
+
 export class TryFromIntError extends Error {
-  constructor() {
-    super("out of range integral type conversion attempted");
+  readonly kind: TryFromIntErrorKind;
+  constructor(kind: TryFromIntErrorKind) {
+    super(kind === "PosOverflow" ? "number too large to fit in target type" : "number too small to fit in target type");
+    this.kind = kind;
     this.name = "TryFromIntError";
   }
 }
 
 export const DisplayTryFromIntError: Display<TryFromIntError> = {
-  fmt: (_value, formatter) =>
-    writeStrFormatter(formatter, "out of range integral type conversion attempted"),
+  fmt: (value, formatter) => writeStrFormatter(formatter, value.message),
 };
 
 export const DebugTryFromIntError: Debug<TryFromIntError> = {
-  fmt: (_value, formatter) => writeStrFormatter(formatter, "TryFromIntError(())"),
+  fmt: (value, formatter) => writeStrFormatter(formatter, `TryFromIntError(${value.kind})`),
 };
