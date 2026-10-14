@@ -61,24 +61,86 @@ export function scientificFromShortest(value: string, upper: boolean): string {
   return `${negative ? "-" : ""}${mantissa}${upper ? "E" : "e"}${exponent}`;
 }
 
+/** Digits as `toPrecision` writes them, with no zero ending the fraction. */
+function tidied(digits: string): string {
+  return digits.replace(/(\.\d*?[1-9])0+(e|$)/, "$1$2").replace(/\.0+(e|$)/, "$1");
+}
+
+/**
+ * The fewest digits that read back as `value`, as an `f32`. Of the decimals with that many
+ * digits, the nearest to `value` is tried first; where it reads back as another `f32`, its
+ * neighbour on the other side of `value` still may not, and no other can.
+ */
 function shortestF32(value: number): string {
   if (!Number.isFinite(value) || value === 0) return value.toString();
   for (let precision = 1; precision <= 9; precision += 1) {
-    const candidate = value.toPrecision(precision);
-    if (Math.fround(Number(candidate)) === value) {
-      return candidate.replace(/(\.\d*?[1-9])0+(e|$)/, "$1$2").replace(
-        /\.0+(e|$)/,
-        "$1",
-      );
-    }
+    const nearest = value.toPrecision(precision);
+    if (Math.fround(Number(nearest)) === value) return tidied(nearest);
+    const [mantissa = "", exponent = "0"] = value.toExponential(precision - 1).split("e");
+    const magnitude = BigInt(mantissa.replace("-", "").replace(".", ""));
+    const step = Math.abs(Number(nearest)) < Math.abs(value) ? 1n : -1n;
+    const neighbour = Number(`${value < 0 ? "-" : ""}${magnitude + step}e${Number(exponent) - (precision - 1)}`);
+    if (Math.fround(neighbour) === value) return tidied(neighbour.toPrecision(precision));
   }
   return value.toString();
+}
+
+/** `digits` × 10^`exponent` in the notation `Number.prototype.toString` writes. */
+function javascriptNotation(negative: boolean, digits: string, exponent: number): string {
+  const trimmed = digits.replace(/0+$/, "");
+  const point = exponent + digits.length;
+  const length = trimmed.length;
+  let body: string;
+  if (length <= point && point <= 21) body = trimmed + "0".repeat(point - length);
+  else if (0 < point && point <= 21) body = `${trimmed.slice(0, point)}.${trimmed.slice(point)}`;
+  else if (-6 < point && point <= 0) body = `0.${"0".repeat(-point)}${trimmed}`;
+  else {
+    const power = point - 1;
+    const mantissa = length === 1 ? trimmed : `${trimmed[0]}.${trimmed.slice(1)}`;
+    body = `${mantissa}e${power < 0 ? "-" : "+"}${Math.abs(power)}`;
+  }
+  return `${negative ? "-" : ""}${body}`;
+}
+
+/** Whether `value` is exactly halfway between `digits` and `digits + 1`, times 10^`exponent`. */
+function halfway(value: number, digits: bigint, exponent: number): boolean {
+  const bits = bitsOf(Math.abs(value));
+  const exponentBits = Number((bits >> 52n) & 0x7ffn);
+  const fraction = bits & ((1n << 52n) - 1n);
+  const significand = exponentBits === 0 ? fraction : (1n << 52n) | fraction;
+  const power = exponentBits === 0 ? -1074 : exponentBits - 1023 - 52;
+  // 2 × value = (2 × digits + 1) × 10^exponent, with every power moved to the side it is whole on.
+  let left = 2n * significand;
+  let right = 2n * digits + 1n;
+  if (power >= 0) left <<= BigInt(power);
+  else right <<= BigInt(-power);
+  if (exponent >= 0) right *= 10n ** BigInt(exponent);
+  else left *= 10n ** BigInt(-exponent);
+  return left === right;
+}
+
+/**
+ * The fewest digits that read back as `value`, as an `f64`. Where two decimals of that many
+ * digits read back as it and lie as near it, JavaScript keeps the even one and Rust the one
+ * further from zero.
+ */
+function shortestF64(value: number): string {
+  const nearest = value.toString();
+  if (!Number.isFinite(value)) return nearest;
+  const [mantissa = "", exponentText = "0"] = value.toExponential().split("e");
+  const digits = mantissa.replace("-", "").replace(".", "");
+  const exponent = Number(exponentText) - (digits.length - 1);
+  const up = BigInt(digits) + 1n;
+  const negative = value < 0;
+  if (Number(`${negative ? "-" : ""}${up}e${exponent}`) !== value) return nearest;
+  if (!halfway(value, BigInt(digits), exponent)) return nearest;
+  return javascriptNotation(negative, up.toString(), exponent);
 }
 
 export function shortest(value: number, single: boolean): string {
   // `(-0).toString()` drops the sign Rust prints.
   if (Object.is(value, -0)) return "-0";
-  return single ? shortestF32(value) : value.toString();
+  return single ? shortestF32(value) : shortestF64(value);
 }
 
 export function special(value: number): string | null {
@@ -140,14 +202,24 @@ export function scientificExact(
   const bits = bitsOf(absolute);
   const exponentBits = Number((bits >> 52n) & 0x7ffn);
   const fraction = bits & ((1n << 52n) - 1n);
-  let numerator = exponentBits === 0 ? fraction : (1n << 52n) | fraction;
-  let denominator = 1n;
+  let exact = exponentBits === 0 ? fraction : (1n << 52n) | fraction;
+  let unit = 1n;
   const exponent2 = exponentBits === 0 ? -1074 : exponentBits - 1023 - 52;
-  if (exponent2 >= 0) numerator <<= BigInt(exponent2);
-  else denominator <<= BigInt(-exponent2);
-  const decimalScale = precision - exponent10;
-  if (decimalScale >= 0) numerator *= 10n ** BigInt(decimalScale);
-  else denominator *= 10n ** BigInt(-decimalScale);
+  if (exponent2 >= 0) exact <<= BigInt(exponent2);
+  else unit <<= BigInt(-exponent2);
+  // The shortest form can round up to the next power of ten, which the value is below: the
+  // exponent is the one at which the value has as many digits as are asked for.
+  const scaled = (exponent: number): [bigint, bigint] => {
+    const decimalScale = precision - exponent;
+    return decimalScale >= 0
+      ? [exact * 10n ** BigInt(decimalScale), unit]
+      : [exact, unit * 10n ** BigInt(-decimalScale)];
+  };
+  let [numerator, denominator] = scaled(exponent10);
+  if (numerator / denominator < 10n ** BigInt(precision)) {
+    exponent10 -= 1;
+    [numerator, denominator] = scaled(exponent10);
+  }
   let rounded = numerator / denominator;
   const remainder = numerator % denominator;
   if (

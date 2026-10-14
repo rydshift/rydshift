@@ -127,7 +127,8 @@ export function padIntegral(self: Formatter, isNonNegative: boolean, prefix: str
 // Numeric records call this after producing Rust-compatible decimal digits.
 export function padNumeric(self: Formatter, value: string): FmtResult {
 	const hasSign = value.startsWith("-") || value.startsWith("+");
-	const sign = hasSign ? value[0] ?? "" : self.spec.sign === "+" ? "+" : "";
+	// A NaN has no sign to show, whatever the formatter asks for.
+	const sign = hasSign ? value[0] ?? "" : self.spec.sign === "+" && value !== "NaN" ? "+" : "";
 	return padFormattedParts(self, sign, "", hasSign ? value.slice(1) : value);
 }
 
