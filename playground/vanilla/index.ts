@@ -5,9 +5,10 @@
  */
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { playgroundPort } from "./port.ts";
 
 const PLAYGROUND_DIR = dirname(fileURLToPath(import.meta.url));
-const PORT = 3000;
+const PORT = playgroundPort();
 
 /** The files the page loads, by request path. */
 const FILES = new Map<string, { path: string; contentType: string }>([

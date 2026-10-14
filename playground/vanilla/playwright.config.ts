@@ -1,4 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import { playgroundPort } from "./port.ts";
+
+const PLAYGROUND = `http://localhost:${playgroundPort()}`;
 
 export default defineConfig({
 	testDir: "./e2e",
@@ -8,7 +11,7 @@ export default defineConfig({
 	workers: process.env.CI ? 1 : undefined,
 	reporter: "html",
 	use: {
-		baseURL: "http://localhost:3000",
+		baseURL: PLAYGROUND,
 		trace: "on-first-retry",
 	},
 	projects: [
@@ -19,7 +22,7 @@ export default defineConfig({
 	],
 	webServer: {
 		command: "deno run -A --watch index.ts",
-		url: "http://localhost:3000",
+		url: PLAYGROUND,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120 * 1000,
 	},

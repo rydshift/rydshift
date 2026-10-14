@@ -138,6 +138,10 @@ pixi run deno run -A scripts/transpile.ts
 pixi run npx playwright test
 ```
 
+The tests use whatever already answers on port 3000 and start the playground only when
+nothing does, so with another program on that port they run against it.
+`PLAYGROUND_PORT=<port>` moves the server and the tests together.
+
 A change to the compiler or the runtime is not verified until that spec has run. The
 SvelteKit playground builds against the translated `mirror` crate and has a smaller spec
 (page load in Chromium, Firefox and WebKit):
