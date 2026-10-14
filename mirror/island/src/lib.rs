@@ -99,6 +99,16 @@ mod tests {
     }
 
     #[test]
+    fn the_panic_that_ends_a_call_is_reported_and_not_one_caught_before_it() {
+        guarded(|| -> u8 {
+            let caught = panic::catch_unwind(|| 100 / black_box(0));
+            assert!(caught.is_err());
+            panic::resume_unwind(Box::new("the second"))
+        });
+        assert_eq!(outcome(), panicked("the second"));
+    }
+
+    #[test]
     fn a_panic_raised_past_the_hook_is_reported_by_its_payload() {
         guarded(|| -> u8 { panic::resume_unwind(Box::new("resumed")) });
         assert_eq!(outcome(), panicked("resumed"));
