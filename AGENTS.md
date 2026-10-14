@@ -162,10 +162,12 @@ pixi run npm run test:e2e   # build, then the browser spec
   that an output language may have no exact form for (raw memory, layout, SIMD, inline
   assembly, foreign code) is a `Need`. Which needs a language expresses is the back end's
   to say, never the resolver's: classification finds every need before resolution, and
-  selection sets the item aside. Until islands are implemented a set-aside item is an
-  error, reported once per need per item and worded by the back end (for TypeScript, by
-  whether the build opted in to WebAssembly). A need met during resolution is a defect of
-  the classifier and is reported as one.
+  selection sets the item aside, with every item whose body it is written in, since
+  nothing outside that body can name it. A set-aside item is never resolved, so nothing
+  else in it is reported. Until islands are implemented a set-aside item is an error,
+  reported once per need per item and worded by the back end (for TypeScript, by whether
+  the build opted in to WebAssembly). A need met during resolution is a defect of the
+  classifier and is reported as one.
 - **No source file over 500 lines.** A file that would pass it becomes a directory
   module with one concern per file. A class is not split: one runtime file is over the limit
   for that reason, `mirror/typescript/src/iter/iter.ts`, the iterator and the adapters that

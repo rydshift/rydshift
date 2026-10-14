@@ -53,9 +53,11 @@ fn unshown(others: usize, owner: Owner) -> Option<String> {
     }
 }
 
-/// An item is set aside for any need the back end does not express. Each such need is
-/// reported once for the item, where it first appears: every further place asks for the same
-/// remedy, and one expression of a type is rarely the only one.
+/// An item is set aside for any need the back end does not express, and so is every item
+/// whose body it is written in: nothing outside that body can name it, so it is the item
+/// around it that stands for it. Each such need is reported once for the item, where it first
+/// appears: every further place asks for the same remedy, and one expression of a type is
+/// rarely the only one.
 pub fn select(classification: &Classification, capabilities: &Capabilities) -> Selection {
     let mut selection = Selection::default();
     for item in &classification.needs {
@@ -91,12 +93,20 @@ pub fn select(classification: &Classification, capabilities: &Capabilities) -> S
             });
         }
     }
+    let mut promoted: Vec<SymbolId> = selection.set_aside.iter().copied().collect();
+    while let Some(inner) = promoted.pop() {
+        if let Some(outer) = classification.enclosing.get(&inner)
+            && selection.set_aside.insert(*outer)
+        {
+            promoted.push(*outer);
+        }
+    }
     selection
 }
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
+    use std::collections::{BTreeMap, BTreeSet};
 
     use super::{Rejection, select};
     use crate::codegen::traits::{Capabilities, IslandSupport, OptInHint};
@@ -111,20 +121,29 @@ mod tests {
         }
     }
 
+    fn item(symbol: usize, module: usize, sites: Vec<NeedSite>) -> ItemNeeds {
+        ItemNeeds {
+            owner: Owner::Item(SymbolId(symbol)),
+            module: ModuleId(module),
+            sites,
+        }
+    }
+
     fn classification() -> Classification {
         Classification {
             needs: vec![
-                ItemNeeds {
-                    owner: Owner::Item(SymbolId(3)),
-                    module: ModuleId(1),
-                    sites: vec![site(Need::RawPointer, 7), site(Need::Transmute, 8)],
-                },
+                item(
+                    3,
+                    1,
+                    vec![site(Need::RawPointer, 7), site(Need::Transmute, 8)],
+                ),
                 ItemNeeds {
                     owner: Owner::Module(ModuleId(2)),
                     module: ModuleId(2),
                     sites: vec![site(Need::ForeignItem, 9)],
                 },
             ],
+            enclosing: BTreeMap::new(),
         }
     }
 
@@ -148,10 +167,14 @@ mod tests {
         }
     }
 
+    fn symbols(ids: &[usize]) -> BTreeSet<SymbolId> {
+        ids.iter().copied().map(SymbolId).collect()
+    }
+
     #[test]
     fn an_item_with_an_unexpressed_need_is_set_aside_and_each_need_rejected() {
         let selection = select(&classification(), &opt_in(&[]));
-        assert_eq!(selection.set_aside, BTreeSet::from([SymbolId(3)]));
+        assert_eq!(selection.set_aside, symbols(&[3]));
         assert_eq!(
             selection.rejections,
             vec![
@@ -171,7 +194,7 @@ mod tests {
         assert!(selection.set_aside.is_empty());
         assert!(selection.rejections.is_empty());
         let partly = select(&classification(), &opt_in(&[Need::RawPointer]));
-        assert_eq!(partly.set_aside, BTreeSet::from([SymbolId(3)]));
+        assert_eq!(partly.set_aside, symbols(&[3]));
         assert_eq!(partly.rejections.len(), 2);
     }
 
@@ -179,22 +202,23 @@ mod tests {
     fn a_need_is_reported_once_where_it_first_appears_with_a_count_of_the_rest() {
         let repeated = Classification {
             needs: vec![
-                ItemNeeds {
-                    owner: Owner::Item(SymbolId(4)),
-                    module: ModuleId(1),
-                    sites: vec![
+                item(
+                    4,
+                    1,
+                    vec![
                         site(Need::RawPointer, 10),
                         site(Need::Transmute, 11),
                         site(Need::RawPointer, 12),
                         site(Need::RawPointer, 13),
                     ],
-                },
+                ),
                 ItemNeeds {
                     owner: Owner::Module(ModuleId(5)),
                     module: ModuleId(5),
                     sites: vec![site(Need::ForeignItem, 20), site(Need::ForeignItem, 21)],
                 },
             ],
+            enclosing: BTreeMap::new(),
         };
         assert_eq!(
             select(&repeated, &opt_in(&[])).rejections,
@@ -227,5 +251,43 @@ mod tests {
                 ),
             ]
         );
+    }
+
+    /// `1` is written in `2`, which is written in `3`; `7` is written in `8`. Only `1` has a
+    /// need, and `9` stands alone with one.
+    fn nested() -> Classification {
+        Classification {
+            needs: vec![
+                item(1, 1, vec![site(Need::LayoutQuery, 30)]),
+                item(9, 1, vec![site(Need::RawPointer, 31)]),
+            ],
+            enclosing: BTreeMap::from([
+                (SymbolId(1), SymbolId(2)),
+                (SymbolId(2), SymbolId(3)),
+                (SymbolId(7), SymbolId(8)),
+            ]),
+        }
+    }
+
+    #[test]
+    fn a_need_in_a_nested_item_sets_aside_every_item_around_it() {
+        let selection = select(&nested(), &opt_in(&[]));
+        // `1` for its own need, then `2` and `3` around it. `7` and `8` need nothing, and
+        // being nested alone sets nothing aside.
+        assert_eq!(selection.set_aside, symbols(&[1, 2, 3, 9]));
+        // The items around it are not reported again: the need is where it is.
+        assert_eq!(
+            selection.rejections,
+            vec![
+                rejected(30, 1, "no memory layout queries without the opt-in", None),
+                rejected(31, 1, "no raw pointers without the opt-in", None),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
+        let selection = select(&nested(), &opt_in(&[Need::LayoutQuery]));
+        assert_eq!(selection.set_aside, symbols(&[9]));
     }
 }

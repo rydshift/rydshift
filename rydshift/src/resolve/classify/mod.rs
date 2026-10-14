@@ -14,6 +14,7 @@ use rustc_span::Span;
 use super::Resolver;
 use super::items::free_items;
 use crate::ir::need::{Need, NeedSite};
+use crate::ir::symbol::SymbolId;
 use crate::island::classification::{Classification, ItemNeeds, Owner};
 use scan::{scan_body, type_needs};
 
@@ -36,6 +37,26 @@ impl<'tcx> Found<'_, 'tcx> {
                 return Owner::Module(module);
             }
             current = self.resolver.tcx.local_parent(current);
+        }
+    }
+
+    /// The item whose body `def` is written in, if it is written in one. An item declared
+    /// in a module, an impl or a trait is at item level and has none. A closure, or the body
+    /// of an `async fn`, stands between an item and the function around it without being an
+    /// item itself, and is passed through.
+    fn enclosing(&self, def: LocalDefId) -> Option<SymbolId> {
+        let tcx = self.resolver.tcx;
+        let mut current = tcx.opt_local_parent(def)?;
+        loop {
+            if self.resolver.module_of(current).is_some()
+                || matches!(tcx.def_kind(current), DefKind::Impl { .. } | DefKind::Trait)
+            {
+                return None;
+            }
+            if let Some(symbol) = self.resolver.symbol_of(current.to_def_id()) {
+                return Some(symbol);
+            }
+            current = tcx.opt_local_parent(current)?;
         }
     }
 
@@ -158,6 +179,12 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         scan_body(tcx, def, &mut sites);
         found.add(def, sites);
     }
+    let enclosing = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter_map(|(def, symbol)| Some((*symbol, found.enclosing(def.as_local()?)?)))
+        .collect();
     let needs = found
         .sites
         .into_iter()
@@ -179,5 +206,5 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
             })
         })
         .collect();
-    Classification { needs }
+    Classification { needs, enclosing }
 }

@@ -1,5 +1,7 @@
 //! What classification learns about a crate before any of it is resolved.
 
+use std::collections::BTreeMap;
+
 use crate::ir::need::NeedSite;
 use crate::ir::symbol::{ModuleId, SymbolId};
 
@@ -20,8 +22,12 @@ pub struct ItemNeeds {
     pub sites: Vec<NeedSite>,
 }
 
-/// Every such item of a crate.
+/// What is known of a crate's items before any is resolved.
 #[derive(Default, Debug)]
 pub struct Classification {
+    /// Every item that has a need.
     pub needs: Vec<ItemNeeds>,
+    /// For each item written inside the body of another, that other item. Nothing outside
+    /// the body can name such an item, so whatever it needs, the item around it needs too.
+    pub enclosing: BTreeMap<SymbolId, SymbolId>,
 }
