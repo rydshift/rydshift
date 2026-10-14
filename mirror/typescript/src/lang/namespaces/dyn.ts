@@ -2,6 +2,7 @@
 export {
 	wrapped,
 	drop,
+	DROP_GLUE,
 	Debug,
 	Display,
 	LowerHex,

@@ -149,6 +149,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::TryFromIntError, _) => {
                 self.runtime_type(RuntimeType::TryFromIntError)
             }
+            Type::Std(StdType::CharTryFromError, _) => {
+                self.runtime_type(RuntimeType::CharTryFromError)
+            }
             Type::Std(StdType::Duration, _) => self.runtime_type(RuntimeType::Duration),
             Type::Std(StdType::ExitCode, _) => js.ty_number(),
             Type::Std(StdType::ParseFloatError, _) => {
@@ -240,6 +243,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Utf8Error
                     | StdType::FromUtf8Error
                     | StdType::TryFromIntError
+                    | StdType::CharTryFromError
                     | StdType::Duration
                     | StdType::ParseFloatError
                     | StdType::Ordering

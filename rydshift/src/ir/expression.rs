@@ -178,6 +178,8 @@ impl Expression {
 pub enum StdField {
     RangeStart,
     RangeEnd,
+    /// `cmp::Reverse`'s one field.
+    ReverseValue,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

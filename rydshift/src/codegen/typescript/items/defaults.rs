@@ -227,20 +227,28 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Context
                 | StdType::Duration
                 | StdType::Instant
-                | StdType::SystemTime,
+                | StdType::SystemTime
+                | StdType::PhantomData
+                | StdType::TryFromIntError
+                | StdType::CharTryFromError,
                 _,
             ) => value,
-            Type::Std(StdType::Reverse, arguments)
+            // A `Poll` is never changed in place, so one of values that are their own copies is
+            // its own copy.
+            Type::Std(StdType::Poll, arguments)
                 if arguments
                     .iter()
                     .all(|argument| self.identity_clone(argument)) =>
             {
                 value
             }
-            Type::Std(StdType::Range, arguments) => {
-                self.copy_range(value, RuntimeValue::Range, arguments, bound_parts, span)
+            Type::Std(StdType::Reverse, arguments) => {
+                self.copy_holder(value, RuntimeValue::Reverse, arguments, bound_parts, span)
             }
-            Type::Std(StdType::RangeInclusive, arguments) => self.copy_range(
+            Type::Std(StdType::Range, arguments) => {
+                self.copy_holder(value, RuntimeValue::Range, arguments, bound_parts, span)
+            }
+            Type::Std(StdType::RangeInclusive, arguments) => self.copy_holder(
                 value,
                 RuntimeValue::RangeInclusive,
                 arguments,
@@ -248,12 +256,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
             ),
             Type::Std(StdType::RangeFrom, arguments) => {
-                self.copy_range(value, RuntimeValue::RangeFrom, arguments, bound_parts, span)
+                self.copy_holder(value, RuntimeValue::RangeFrom, arguments, bound_parts, span)
             }
             Type::Std(StdType::RangeTo, arguments) => {
-                self.copy_range(value, RuntimeValue::RangeTo, arguments, bound_parts, span)
+                self.copy_holder(value, RuntimeValue::RangeTo, arguments, bound_parts, span)
             }
-            Type::Std(StdType::RangeToInclusive, arguments) => self.copy_range(
+            Type::Std(StdType::RangeToInclusive, arguments) => self.copy_holder(
                 value,
                 RuntimeValue::RangeToInclusive,
                 arguments,
@@ -271,15 +279,17 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Slice(_)
             | Type::TraitObject(_)
             | Type::Std(_, _)
-            | Type::Host(_) => {
-                self.rejected(span, format!("rydshift: copying `{ty:?}` is not generated"))
-            }
+            | Type::Host(_) => self.rejected(
+                span,
+                "rydshift: copying a value of this type is not generated",
+            ),
         }
     }
 
     /// Copies a parameter or a projection by the record its own proof names.
-    /// A range copied through the runtime record of its kind, given the record of its bounds.
-    fn copy_range(
+    /// A range or a `Reverse` copied through the runtime record of its kind, given the record of
+    /// what it holds.
+    fn copy_holder(
         &self,
         value: JsExpression<'a>,
         namespace: RuntimeValue,
@@ -288,14 +298,20 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let Some(element) = arguments.first() else {
-            return self.rejected(span, "rydshift: copied range has no bound type");
+            return self.rejected(
+                span,
+                "rydshift: a copied range or `Reverse` has no type of what it holds",
+            );
         };
         let record = match bound_part(bound_parts, element) {
             Some(proof) => self.trait_record(proof, span),
             None => self.fixed_trait_record(TraitRecordMember::Clone, element),
         };
         let Some(record) = record else {
-            return self.rejected(span, "rydshift: copied range bound has no Copy proof");
+            return self.rejected(
+                span,
+                "rydshift: what a copied range or `Reverse` holds has no Copy proof",
+            );
         };
         self.js.call(
             self.js.member(

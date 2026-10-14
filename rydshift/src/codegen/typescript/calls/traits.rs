@@ -176,6 +176,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Utf8Error
         | StdType::FromUtf8Error
         | StdType::TryFromIntError
+        | StdType::CharTryFromError
         | StdType::ParseFloatError
         | StdType::Ordering
         | StdType::Alignment

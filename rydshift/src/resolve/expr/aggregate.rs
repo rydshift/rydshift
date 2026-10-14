@@ -4,7 +4,7 @@ use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{ConstKind, TyKind};
 
 use super::super::body::BodyResolver;
-use super::super::paths::{is_transparent_wrapper, std_path};
+use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
 use crate::ir::call::{Call, CallItem};
 use crate::ir::constructor::StdConstructor;
@@ -90,6 +90,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             {
                 return self.expr(wrapped.expr);
             }
+            // A `Cow` of `str` is its text, borrowed or owned alike.
+            ExprKind::Adt(adt)
+                if is_cow(self.resolver.tcx, adt.adt_def.did())
+                    && let [text] = &*adt.fields =>
+            {
+                let text = self.expr(text.expr);
+                return Expression {
+                    ty: self.ty(expr.ty, span),
+                    ..text
+                };
+            }
             ExprKind::Adt(adt) => {
                 let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.adt_def.did()));
                 if std_type == Some(StdType::Range) {
@@ -142,7 +153,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     let Some(constructor) =
                         std_type.and_then(|ty| StdConstructor::parse(ty, variant))
                     else {
-                        return self.unresolved(id, "this standard-library constructor");
+                        let named = self
+                            .resolver
+                            .tcx
+                            .def_path_str(adt.adt_def.variant(adt.variant_index).def_id);
+                        return self.unresolved(id, &format!("the constructor `{named}`"));
                     };
                     ExpressionKind::StdAdt {
                         constructor,
@@ -181,6 +196,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         && matches!(std_type, Some(StdType::RangeTo | StdType::RangeToInclusive)))
                 {
                     Some(StdField::RangeEnd)
+                } else if index == 0 && std_type == Some(StdType::Reverse) {
+                    Some(StdField::ReverseValue)
                 } else {
                     None
                 };

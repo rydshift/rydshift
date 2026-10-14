@@ -114,7 +114,13 @@ impl<'tcx> Resolver<'tcx> {
         } else {
             let path = super::paths::std_path(self.tcx, trait_ref.def_id);
             let Some(trait_id) = StdTrait::parse(&path) else {
-                self.error(span, format!("rydshift: trait `{path}` is not supported"));
+                self.error(
+                    span,
+                    format!(
+                        "rydshift: trait `{}` is not supported",
+                        self.tcx.def_path_str(trait_ref.def_id)
+                    ),
+                );
                 return None;
             };
             TraitId::Std(trait_id)

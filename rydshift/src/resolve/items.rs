@@ -78,7 +78,11 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
             other => {
                 resolver.error(
                     tcx.def_span(def_id),
-                    format!("rydshift: {other:?} items are not supported"),
+                    format!(
+                        "rydshift: {} {} is not supported",
+                        tcx.def_kind_descr_article(other, def_id.to_def_id()),
+                        tcx.def_kind_descr(other, def_id.to_def_id())
+                    ),
                 );
                 continue;
             }

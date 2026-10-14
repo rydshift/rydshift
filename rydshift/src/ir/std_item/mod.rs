@@ -142,6 +142,8 @@ pub enum StdType {
     /// `string::FromUtf8Error`: the bytes that are not UTF-8, and where they stop being.
     FromUtf8Error,
     TryFromIntError,
+    /// `char::CharTryFromError`: a `u32` that is no `char`.
+    CharTryFromError,
     Duration,
     ParseFloatError,
     Ordering,
@@ -238,6 +240,7 @@ impl StdType {
             "core::str::error::Utf8Error" => Self::Utf8Error,
             "alloc::string::FromUtf8Error" => Self::FromUtf8Error,
             "core::num::error::TryFromIntError" => Self::TryFromIntError,
+            "core::char::convert::CharTryFromError" => Self::CharTryFromError,
             "core::time::Duration" => Self::Duration,
             "core::num::float_parse::ParseFloatError" => Self::ParseFloatError,
             "core::cmp::Ordering" => Self::Ordering,

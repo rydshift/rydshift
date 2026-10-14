@@ -15,7 +15,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::call::{
     Call, CallItem, ConstArgument, Proof, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
 };
-use crate::ir::expression::{Expression, Literal};
+use crate::ir::expression::Expression;
 use crate::ir::generics::GenericParamKind;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::{SpanId, SymbolId};
@@ -389,16 +389,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         match argument {
             ConstArgument::Parameter(parameter) => self.js.ident(&self.const_parameter(parameter)),
-            ConstArgument::Bool(value) => self.js.bool(*value),
-            ConstArgument::Char(value) => self.js.string(&value.to_string()),
-            ConstArgument::Integer { value, ty } => self.literal(
-                &Literal::Int {
-                    magnitude: *value,
-                    negative: false,
-                },
-                ty,
-                span,
-            ),
+            ConstArgument::Value { value, ty } => self.literal(value, ty, span),
         }
     }
 }

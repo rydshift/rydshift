@@ -13,6 +13,8 @@ pub(super) enum StdDrop {
     Shared,
     /// A box or a pin, which is the value it holds.
     Boxed,
+    /// A `Reverse`, whose one field is the value it holds.
+    Field,
     /// An option: its payload, when it has one.
     Payload,
     /// A result: its value or its error.
@@ -47,6 +49,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RwLockWriteGuard => StdDrop::Releases,
         StdType::Rc => StdDrop::Shared,
         StdType::Box | StdType::Pin => StdDrop::Boxed,
+        StdType::Reverse => StdDrop::Field,
         StdType::Option => StdDrop::Payload,
         StdType::Result => StdDrop::OkOrError,
         StdType::Vec
@@ -70,6 +73,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Utf8Error
         | StdType::FromUtf8Error
         | StdType::TryFromIntError
+        | StdType::CharTryFromError
         | StdType::Duration
         | StdType::ParseFloatError
         | StdType::Ordering
@@ -113,7 +117,6 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RangeFrom
         | StdType::RangeTo
         | StdType::RangeToInclusive
-        | StdType::Reverse
         | StdType::Poll
         | StdType::HashMapIntoIter
         | StdType::HashEntry

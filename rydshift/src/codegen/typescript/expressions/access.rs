@@ -3,7 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::javascript::RangeField;
+use super::super::runtime::javascript::std_field_member;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::vec::VecMethod;
 use super::super::{TsCodegen, index_number};
@@ -63,12 +63,10 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     pub(super) fn std_field_read(&self, base: &Expression, field: &StdField) -> JsExpression<'a> {
-        let js = &self.js;
-        let field = match field {
-            StdField::RangeStart => RangeField::Start,
-            StdField::RangeEnd => RangeField::End,
-        };
-        js.member(self.compile_expr(without_copy(base)), field.as_str())
+        self.js.member(
+            self.compile_expr(without_copy(base)),
+            std_field_member(*field),
+        )
     }
 }
 

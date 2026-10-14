@@ -40,14 +40,14 @@ function placeholder(overrides: Partial<PlaceholderSpec> = {}): PlaceholderSpec 
 describe("trait objects", () => {
 	it("drops the value a trait object owns through its vtable, once per call", () => {
 		const dropped: unknown[] = [];
-		const owning = { data: "owned", vtable: { drop_glue: (data: unknown) => dropped.push(data) } };
+		const owning = { data: "owned", vtable: { [Dyn.DROP_GLUE]: (data: unknown) => dropped.push(data) } };
 		Dyn.drop(owning);
 		expect(dropped).toEqual(["owned"]);
 	});
 
 	it("drops nothing for a trait object made from a reference, or for another value", () => {
 		expect(Dyn.drop({ data: 1, vtable: {} })).toBeUndefined();
-		expect(Dyn.drop({ data: 1, vtable: { drop_glue: 3 } })).toBeUndefined();
+		expect(Dyn.drop({ data: 1, vtable: { [Dyn.DROP_GLUE]: 3 } })).toBeUndefined();
 		expect(Dyn.drop(null)).toBeUndefined();
 		expect(Dyn.drop("text")).toBeUndefined();
 	});

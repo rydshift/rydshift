@@ -162,7 +162,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ProofSource::Vtable { .. } => {
                     return self.rejected(span, "rydshift: vtable trait proof is not generated");
                 }
-                ProofSource::Standard | ProofSource::Builtin => {}
+                ProofSource::Standard | ProofSource::Builtin | ProofSource::TypeName(_) => {}
             }
         }
         self.js.call(
@@ -189,6 +189,7 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Std(StdType::FromUtf8Error, _) => RuntimeValue::FromUtf8Error,
         Type::Std(StdType::ParseFloatError, _) => RuntimeValue::ParseFloatError,
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
+        Type::Std(StdType::CharTryFromError, _) => RuntimeValue::CharTryFromError,
         Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,
         Type::Std(StdType::PoisonError, _) => RuntimeValue::PoisonError,
         Type::Std(StdType::TryLockError, _) => RuntimeValue::TryLockError,

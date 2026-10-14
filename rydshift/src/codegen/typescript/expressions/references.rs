@@ -350,7 +350,8 @@ fn proof_symbols(proof: &Proof, symbols: &mut BTreeSet<SymbolId>) {
         ProofSource::Standard
         | ProofSource::Builtin
         | ProofSource::EnclosingBound { .. }
-        | ProofSource::Vtable { .. } => {}
+        | ProofSource::Vtable { .. }
+        | ProofSource::TypeName(_) => {}
     }
     for nested in proof.nested.iter().chain(&proof.supertraits) {
         proof_symbols(nested, symbols);

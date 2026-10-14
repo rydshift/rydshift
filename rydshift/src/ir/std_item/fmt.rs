@@ -13,6 +13,22 @@ pub enum FmtTrait {
     UpperExp,
 }
 
+impl FmtTrait {
+    /// The placeholder that formats through the trait.
+    pub const fn placeholder(self) -> &'static str {
+        match self {
+            Self::Display => "{}",
+            Self::Debug => "{:?}",
+            Self::Octal => "{:o}",
+            Self::LowerHex => "{:x}",
+            Self::UpperHex => "{:X}",
+            Self::Binary => "{:b}",
+            Self::LowerExp => "{:e}",
+            Self::UpperExp => "{:E}",
+        }
+    }
+}
+
 named_methods! {
     /// A method of `Formatter` that a back end's formatter has under the same name, taking
     /// the same operands.

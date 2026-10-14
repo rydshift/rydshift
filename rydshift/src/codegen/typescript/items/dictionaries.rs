@@ -10,6 +10,7 @@ use super::super::drops::carries_associated_glue;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynDrop;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
@@ -105,8 +106,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.compile_type(&Type::Std(StdType::Poll, vec![output.clone()])),
             )
         };
-        let drop = js.optional_method_signature(
-            DynDrop::Glue.as_str(),
+        let drop = js.optional_computed_method_signature(
+            self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
                 ty: Some(js.ty_never()),
@@ -164,8 +165,8 @@ impl<'a> TsCodegen<'_, 'a> {
             }))
             .collect();
         // The glue that drops the value, on a trait object that owns one with drop glue.
-        let drop = self.js.optional_method_signature(
-            DynDrop::Glue.as_str(),
+        let drop = self.js.optional_computed_method_signature(
+            self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
                 ty: Some(self.js.ty_never()),

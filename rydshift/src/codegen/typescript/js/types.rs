@@ -1,7 +1,7 @@
 //! TypeScript type constructors.
 
 use oxc_ast::ast::{
-    IdentifierName, PropertyKey, TSLiteral, TSMethodSignatureKind, TSPropertySignature,
+    Expression, IdentifierName, PropertyKey, TSLiteral, TSMethodSignatureKind, TSPropertySignature,
     TSSignature, TSTupleElement, TSType, TSTypeAnnotation, TSTypeName,
     TSTypeParameterInstantiation,
 };
@@ -168,17 +168,17 @@ impl<'a> Js<'a> {
         )
     }
 
-    /// `name?(params): return_type`.
-    pub fn optional_method_signature(
+    /// `[key]?(params): return_type`, its key an expression of a unique symbol.
+    pub fn optional_computed_method_signature(
         &self,
-        name: &str,
+        key: Expression<'a>,
         params: Vec<Param<'a>>,
         return_type: TSType<'a>,
     ) -> TSSignature<'a> {
         TSSignature::new_ts_method_signature(
             SPAN,
-            self.property_key(name),
-            false,
+            PropertyKey::from(key),
+            true,
             true,
             TSMethodSignatureKind::Method,
             None,

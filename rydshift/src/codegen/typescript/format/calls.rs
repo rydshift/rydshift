@@ -29,13 +29,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.fmt_call(FmtMethod::Compose, vec![pieces, js.array([]), js.array([])])
             }
             FmtFunction::ArgumentNew(_) => {
-                let (Some(value), Some(formatter)) = (
-                    values.next(),
-                    impls
-                        .first()
-                        .and_then(|bound| self.fmt_formatter(bound, span)),
-                ) else {
+                let (Some(value), Some(bound)) = (values.next(), impls.first()) else {
                     return self.rejected(span, "rydshift: a formatted argument without its trait");
+                };
+                // A formatter that cannot be made is reported where it is made.
+                let Some(formatter) = self.fmt_formatter(bound, span) else {
+                    return js.undefined();
                 };
                 self.fmt_call(FmtMethod::Arg, vec![value, formatter])
             }

@@ -215,6 +215,34 @@ impl<'a> Js<'a> {
         Expression::new_object_expression(SPAN, self.vec(all), self)
     }
 
+    /// `{ ...base, key: value, ..., [computed]: value, ... }`.
+    pub fn object_with_computed(
+        &self,
+        base: Expression<'a>,
+        properties: impl IntoIterator<Item = (String, Expression<'a>)>,
+        computed: impl IntoIterator<Item = (Expression<'a>, Expression<'a>)>,
+    ) -> Expression<'a> {
+        let mut all = vec![ObjectPropertyKind::new_spread_property(SPAN, base, self)];
+        all.extend(
+            properties
+                .into_iter()
+                .map(|(key, value)| self.property(&key, value)),
+        );
+        all.extend(computed.into_iter().map(|(key, value)| {
+            ObjectPropertyKind::new_object_property(
+                SPAN,
+                PropertyKind::Init,
+                PropertyKey::from(key),
+                value,
+                false,
+                false,
+                true,
+                self,
+            )
+        }));
+        Expression::new_object_expression(SPAN, self.vec(all), self)
+    }
+
     fn property(&self, key: &str, value: Expression<'a>) -> ObjectPropertyKind<'a> {
         ObjectPropertyKind::new_object_property(
             SPAN,

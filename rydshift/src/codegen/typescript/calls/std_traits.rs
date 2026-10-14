@@ -96,10 +96,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(item) = item else {
             return self.rejected(
                 span,
-                format!(
-                    "rydshift: standard trait impl `{:?}` is not generated",
-                    proof.trait_ref
-                ),
+                "rydshift: this impl of a standard trait is not generated",
             );
         };
         if method == StdTraitMethodName::From && matches!(item, StdItem::Num(NumFunction::From)) {

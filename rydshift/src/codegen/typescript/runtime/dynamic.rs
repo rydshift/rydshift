@@ -18,7 +18,7 @@ impl DynField {
 /// How the value a trait object owns is dropped.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DynDrop {
-    /// The vtable member that holds the owned value's drop glue.
+    /// The runtime's symbol a vtable keys the owned value's drop glue by.
     Glue,
     /// The runtime function that runs that glue.
     Run,
@@ -27,8 +27,8 @@ pub enum DynDrop {
 impl DynDrop {
     pub const fn as_str(self) -> &'static str {
         match self {
-            // No method has this name: a method's name has no underscore once it is in camel case.
-            Self::Glue => "drop_glue",
+            // A symbol, so no member named by a trait can be it.
+            Self::Glue => "DROP_GLUE",
             Self::Run => "drop",
         }
     }

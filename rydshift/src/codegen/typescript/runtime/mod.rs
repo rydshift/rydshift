@@ -116,6 +116,7 @@ runtime_names! {
         FromUtf8Error => "FromUtf8Error",
         ParseFloatError => "ParseFloatError",
         TryFromIntError => "TryFromIntError",
+        CharTryFromError => "CharTryFromError",
         Ordering => "Ordering",
         RangeFull => "RangeFull",
         FmtError => "FmtError",
@@ -170,6 +171,7 @@ runtime_names! {
         Utf8Error => "Utf8Error",
         FromUtf8Error => "FromUtf8Error",
         TryFromIntError => "TryFromIntError",
+        CharTryFromError => "CharTryFromError",
         Duration => "Duration",
         ParseFloatError => "ParseFloatError",
         Formatter => "Formatter",
@@ -309,6 +311,7 @@ pub enum CharMethod {
     FromDigit,
     LenUtf8,
     FromU8,
+    TryFromU32,
 }
 
 pub mod collection;

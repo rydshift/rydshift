@@ -71,7 +71,6 @@ impl FromStr for Meters {
 struct NoUrl;
 struct HasUrl;
 
-#[derive(Debug)]
 struct Request<State> {
     url: Option<String>,
     headers: Vec<(String, String)>,

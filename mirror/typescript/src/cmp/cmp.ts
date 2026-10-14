@@ -13,7 +13,7 @@ import { panic } from "../lang/panic.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/fmt.ts";
 
 export class Reverse<T> {
-  readonly 0: T;
+  0: T;
   constructor(value: T) {
     this[0] = value;
   }

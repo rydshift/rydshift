@@ -8,7 +8,7 @@ use super::super::calls::records::fixed::fixed_namespace;
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::ordering::TraitMethod;
-use super::super::runtime::{RuntimeType, RuntimeValue, fmt_record};
+use super::super::runtime::{RuntimeType, RuntimeValue, WriterMethod, fmt_record};
 use super::super::types::dynamic::fat_tail;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::fmt::FmtTrait;
@@ -90,7 +90,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         match bound.trait_ref.trait_id {
             TraitId::Std(StdTrait::Fmt(formatting)) => {
-                if matches!(bound.trait_ref.self_ty, Type::Std(StdType::PhantomData, _)) {
+                // `PhantomData` writes its own name and the name of the type it marks, whatever
+                // the formatter's options.
+                if let ProofSource::TypeName(name) = &bound.source {
                     let value = JsParam {
                         name: "value".to_string(),
                         ty: Some(self.js.ty_undefined()),
@@ -102,10 +104,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         optional: false,
                     };
                     let body = self.js.call(
-                        self.runtime(RuntimeValue::Panic),
-                        [self.js.string(
-                            "rydshift: formatting PhantomData<T> needs the name of a generic T",
-                        )],
+                        self.runtime_member(RuntimeValue::Formatter, WriterMethod::Text.as_str()),
+                        [
+                            self.js.ident(&formatter.name),
+                            self.js.string(&format!("PhantomData<{name}>")),
+                        ],
                     );
                     return Some(self.js.object([(
                         TraitMethod::Fmt.as_str().to_string(),
@@ -186,7 +189,8 @@ impl<'a> TsCodegen<'_, 'a> {
             self.error(
                 span,
                 format!(
-                    "rydshift: formatting proof for `{ty:?}` has no runtime record for {formatting:?}"
+                    "rydshift: formatting this type with `{}` is not generated",
+                    formatting.placeholder()
                 ),
             );
             return None;

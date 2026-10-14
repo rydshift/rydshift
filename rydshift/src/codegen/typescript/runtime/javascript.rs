@@ -1,5 +1,7 @@
 //! Runtime schema strings used by casts and JavaScript globals.
 
+use crate::ir::expression::StdField;
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum CastSource {
     Bool,
@@ -93,18 +95,12 @@ pub enum AdtField {
     Tag,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum RangeField {
-    Start,
-    End,
-}
-
-impl RangeField {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Start => "start",
-            Self::End => "end",
-        }
+/// The member of the runtime's object a field of a standard type is.
+pub const fn std_field_member(field: StdField) -> &'static str {
+    match field {
+        StdField::RangeStart => "start",
+        StdField::RangeEnd => "end",
+        StdField::ReverseValue => "0",
     }
 }
 

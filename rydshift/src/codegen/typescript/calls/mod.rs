@@ -7,6 +7,7 @@ mod flatten;
 pub(in crate::codegen::typescript) mod instantiate;
 mod iterators;
 mod memory;
+mod numeric;
 pub(super) mod option_result;
 pub(in crate::codegen::typescript) mod records;
 mod slices;

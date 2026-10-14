@@ -81,9 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             return self.rejected(
                 span,
-                format!(
-                    "rydshift: `{item:?}` can drop a value with drop glue inside the standard library, and that is not generated yet"
-                ),
+                "rydshift: this call can drop a value with drop glue inside the standard library, and that is not generated yet",
             );
         }
         let values = self.operands(arguments);

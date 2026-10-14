@@ -1,7 +1,9 @@
 //! Source and compiler-generated scalar literals.
 
 use rustc_ast::LitKind;
-use rustc_middle::ty::{FloatTy, ScalarInt, Ty, TyKind};
+use rustc_hir::def_id::DefId;
+use rustc_middle::mir::UnevaluatedConst;
+use rustc_middle::ty::{FloatTy, GenericArgsRef, ScalarInt, Ty, TyKind, TypingEnv};
 use rustc_span::Span;
 
 use super::body::BodyResolver;
@@ -54,32 +56,48 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         })
     }
 
-    pub(super) fn scalar_literal(
+    /// The value of the constant `def_id`, evaluated, when it is a number, a `bool` or a `char`.
+    pub(super) fn evaluated_scalar(
         &self,
-        scalar: ScalarInt,
+        def_id: DefId,
+        args: GenericArgsRef<'tcx>,
         ty: Ty<'tcx>,
-        _span: Span,
+        span: Span,
     ) -> Option<Literal> {
-        let bits = scalar.to_bits_unchecked();
-        let size = scalar.size().bits();
-        Some(match ty.kind() {
-            TyKind::Bool => Literal::Bool(bits != 0),
-            TyKind::Char => Literal::Char(u32::try_from(bits).ok().and_then(char::from_u32)?),
-            TyKind::Int(_) => {
-                let shift = 128_u64.saturating_sub(size);
-                let signed = ((bits << shift) as i128) >> shift;
-                Literal::Int {
-                    magnitude: signed.unsigned_abs(),
-                    negative: signed < 0,
-                }
-            }
-            TyKind::Uint(_) => Literal::Int {
-                magnitude: bits,
-                negative: false,
-            },
-            TyKind::Float(FloatTy::F32) => Literal::Float(f64::from(f32::from_bits(bits as u32))),
-            TyKind::Float(FloatTy::F64) => Literal::Float(f64::from_bits(bits as u64)),
-            _ => return None,
-        })
+        self.resolver
+            .tcx
+            .const_eval_resolve(
+                TypingEnv::fully_monomorphized(),
+                UnevaluatedConst::new(def_id, args),
+                span,
+            )
+            .ok()?
+            .try_to_scalar_int()
+            .and_then(|scalar| scalar_literal(scalar, ty))
     }
+}
+
+/// The literal a scalar of type `ty` is, when `ty` is a number, a `bool` or a `char`.
+pub(super) fn scalar_literal(scalar: ScalarInt, ty: Ty<'_>) -> Option<Literal> {
+    let bits = scalar.to_bits_unchecked();
+    let size = scalar.size().bits();
+    Some(match ty.kind() {
+        TyKind::Bool => Literal::Bool(bits != 0),
+        TyKind::Char => Literal::Char(u32::try_from(bits).ok().and_then(char::from_u32)?),
+        TyKind::Int(_) => {
+            let shift = 128_u64.saturating_sub(size);
+            let signed = ((bits << shift) as i128) >> shift;
+            Literal::Int {
+                magnitude: signed.unsigned_abs(),
+                negative: signed < 0,
+            }
+        }
+        TyKind::Uint(_) => Literal::Int {
+            magnitude: bits,
+            negative: false,
+        },
+        TyKind::Float(FloatTy::F32) => Literal::Float(f64::from(f32::from_bits(bits as u32))),
+        TyKind::Float(FloatTy::F64) => Literal::Float(f64::from_bits(bits as u64)),
+        _ => return None,
+    })
 }

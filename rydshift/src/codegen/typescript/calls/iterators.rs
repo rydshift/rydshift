@@ -4,18 +4,17 @@ use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::integer::IntMethod;
 use super::super::runtime::iterator::IterMethod;
-use super::super::runtime::iterator::{IteratorMethod, IteratorRecordMethod, NumericOpsField};
+use super::super::runtime::iterator::{IteratorMethod, IteratorRecordMethod};
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{DurationMethod, RuntimeValue};
 use super::instantiate::instantiate_type;
+use super::numeric::Numeric;
 use super::vec::element_of;
 use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::expression::Expression;
-use crate::ir::operator::Overflow;
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
@@ -115,44 +114,21 @@ impl<'a> TsCodegen<'_, 'a> {
             let reference = std::mem::replace(callback, self.js.null());
             *callback = self.js.member(reference, ReferenceField::Value.as_str());
         }
+        let mut method = method;
         if matches!(function, IterFunction::Sum | IterFunction::Product) {
-            let numeric = match output.peel_references() {
-                // In a crate without overflow checks, a sum or a product of integers wraps.
-                Type::Int(int) if self.krate.overflow == Overflow::Wrapping => {
-                    let namespace = RuntimeValue::of_int(*int);
-                    let field = |field: NumericOpsField, member: &str| {
-                        (
-                            field.as_str().to_owned(),
-                            self.runtime_member(namespace, member),
-                        )
-                    };
-                    self.js.object([
-                        field(
-                            NumericOpsField::SumIdentity,
-                            NumericOpsField::SumIdentity.as_str(),
-                        ),
-                        field(
-                            NumericOpsField::ProductIdentity,
-                            NumericOpsField::ProductIdentity.as_str(),
-                        ),
-                        field(NumericOpsField::Add, IntMethod::WrappingAdd.as_str()),
-                        field(NumericOpsField::Mul, IntMethod::WrappingMul.as_str()),
-                    ])
+            match self.numeric_consumer(function, output, span) {
+                Some(Numeric::Operations(numeric_method, numeric)) => {
+                    method = numeric_method;
+                    arguments.push(numeric);
                 }
-                Type::Int(int) => self.runtime(RuntimeValue::of_int(*int)),
-                Type::Float(float) => self.runtime(RuntimeValue::of_float(*float)),
-                Type::Std(StdType::Duration, _) if function == IterFunction::Sum => {
+                Some(Numeric::Durations) => {
                     return self.js.call(
                         self.runtime_member(RuntimeValue::Duration, DurationMethod::Sum.as_str()),
                         [receiver],
                     );
                 }
-                _ => {
-                    return self
-                        .rejected(span, "rydshift: numeric iterator consumer for this type");
-                }
-            };
-            arguments.push(numeric);
+                None => return self.js.undefined(),
+            }
         }
         // Every proof but the iterator's own is a record the method takes for its items: to
         // copy, compare or order them.

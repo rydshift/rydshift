@@ -49,12 +49,13 @@ pub(super) fn reported(
                 (IslandSupport::Enabled(_), Owner::Item(symbol)) => {
                     let root = root_of(symbol);
                     let reason = refused.get(&root)?;
-                    let name = symbols
-                        .get(root)
-                        .map_or("this item", |symbol| symbol.name.as_str());
+                    let name = symbols.get(root).map_or_else(
+                        || "this item".to_owned(),
+                        |symbol| format!("`{}`", symbol.name),
+                    );
                     Some((
                         format!(
-                            "rydshift: {} need an island, and `{name}` cannot be one: {reason}",
+                            "rydshift: {} need an island, and {name} cannot be one: {reason}",
                             need.plural()
                         ),
                         None,

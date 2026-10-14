@@ -27,21 +27,24 @@ export function wrapped<Trait extends FormatTrait, Data>(
 	};
 }
 
-interface Owning { readonly data: unknown; readonly vtable: { readonly drop_glue: (data: unknown) => unknown } }
+/** The key a vtable holds its value's drop glue under: a symbol, which no member named by a trait can be. */
+export const DROP_GLUE: unique symbol = Symbol("rydshift.dropGlue");
+
+interface Owning { readonly data: unknown; readonly vtable: { readonly [DROP_GLUE]: (data: unknown) => unknown } }
 
 /** Whether `value` is a trait object whose vtable carries drop glue for the value it owns. */
 function owns(value: unknown): value is Owning {
 	if (typeof value !== "object" || value === null || !("data" in value) || !("vtable" in value)) return false;
 	const vtable = value.vtable;
-	return typeof vtable === "object" && vtable !== null && "drop_glue" in vtable && typeof vtable.drop_glue === "function";
+	return typeof vtable === "object" && vtable !== null && DROP_GLUE in vtable && typeof vtable[DROP_GLUE] === "function";
 }
 
 /**
- * Drops the value a trait object owns. Its vtable holds that value's drop glue under `drop_glue`
- * when the concrete type has any; a trait object made from a reference never does.
+ * Drops the value a trait object owns. Its vtable holds that value's drop glue under
+ * `DROP_GLUE` when the concrete type has any; a trait object made from a reference never does.
  */
 export function drop(object: unknown): undefined {
-	if (owns(object)) object.vtable.drop_glue(object.data);
+	if (owns(object)) object.vtable[DROP_GLUE](object.data);
 }
 
 export const Debug = through("Debug");

@@ -70,6 +70,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.int_method(*int, IntMethod::TryCast),
                 [value, self.js.string(source.as_str())],
             ),
+            Type::Char if source == CastSource::U32 => self.js.call(
+                self.runtime_member(RuntimeValue::Char, CharMethod::TryFromU32.as_str()),
+                [value],
+            ),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -154,6 +158,13 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         if from == to {
             return value;
+        }
+        // An enum is cast through its discriminant, a value of its `repr`.
+        if matches!(from.peel_references(), Type::Adt(_, _)) {
+            return match self.discriminant(value, from, span) {
+                Some((discriminant, int)) => self.cast(discriminant, &Type::Int(int), to, span),
+                None => self.js.undefined(),
+            };
         }
         let Some(source) = self.cast_source(from, span) else {
             return self.js.undefined();

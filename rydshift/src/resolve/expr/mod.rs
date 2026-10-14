@@ -5,10 +5,10 @@ mod coercions;
 mod control;
 mod helpers;
 
-use rustc_middle::mir::{BorrowKind, UnOp, UnevaluatedConst};
+use rustc_middle::mir::{BorrowKind, UnOp};
 use rustc_middle::thir::{ExprId, ExprKind, LogicalOp as ThirLogicalOp};
 use rustc_middle::ty::adjustment::PointerCoercion;
-use rustc_middle::ty::{TraitRef as RustTraitRef, TyKind, TypingEnv};
+use rustc_middle::ty::{TraitRef as RustTraitRef, TyKind};
 
 use super::body::BodyResolver;
 use super::classify::scan::static_mut_place;
@@ -64,10 +64,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(literal) => ExpressionKind::Literal(literal),
                 None => return self.unresolved(id, "this literal"),
             },
-            ExprKind::NonHirLiteral { lit, .. } => match self.scalar_literal(*lit, expr.ty, span) {
-                Some(literal) => ExpressionKind::Literal(literal),
-                None => return self.unresolved(id, "this compiler literal"),
-            },
+            ExprKind::NonHirLiteral { lit, .. } => {
+                match super::literals::scalar_literal(*lit, expr.ty) {
+                    Some(literal) => ExpressionKind::Literal(literal),
+                    None => return self.unresolved(id, "this compiler literal"),
+                }
+            }
             ExprKind::ConstParam { param, .. } => {
                 ExpressionKind::Literal(Literal::ConstParameter(GenericParamId {
                     index: param.index,
@@ -101,20 +103,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 ExpressionKind::Literal(Literal::Std(constant))
             }
             ExprKind::NamedConst { def_id, args, .. } => {
-                let unevaluated = UnevaluatedConst::new(*def_id, args);
-                match self.resolver.tcx.const_eval_resolve(
-                    TypingEnv::fully_monomorphized(),
-                    unevaluated,
-                    span,
-                ) {
-                    Ok(value) => match value
-                        .try_to_scalar_int()
-                        .and_then(|scalar| self.scalar_literal(scalar, expr.ty, span))
-                    {
-                        Some(literal) => ExpressionKind::Literal(literal),
-                        None => return self.unresolved(id, "this named constant"),
-                    },
-                    Err(_) => return self.unresolved(id, "this named constant"),
+                match self.evaluated_scalar(*def_id, args, expr.ty, span) {
+                    Some(literal) => ExpressionKind::Literal(literal),
+                    None => {
+                        let named = self.resolver.tcx.def_path_str(*def_id);
+                        return self.unresolved(id, &format!("the constant `{named}`"));
+                    }
                 }
             }
             ExprKind::ZstLiteral { .. } => match expr.ty.kind() {
@@ -197,8 +191,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             None => match self.constructor_function(&path, expr.ty, span) {
                                 Some(closure) => closure,
                                 None => {
+                                    let named = self.resolver.tcx.def_path_str(*def_id);
                                     return self
-                                        .unresolved(id, &format!("`{path}` as a function value"));
+                                        .unresolved(id, &format!("`{named}` as a function value"));
                                 }
                             },
                         }
@@ -218,10 +213,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(symbol) => ExpressionKind::Static(symbol),
                 None => return self.unresolved(id, "an unresolved static item"),
             },
-            ExprKind::ConstBlock { did, .. } => match self.resolver.symbol_of(*did) {
-                Some(symbol) => ExpressionKind::Item(symbol),
-                None => return self.unresolved(id, "an unresolved constant block"),
-            },
+            // An inline constant is the value it evaluates to.
+            ExprKind::ConstBlock { did, args } => {
+                match self.evaluated_scalar(*did, args, expr.ty, span) {
+                    Some(literal) => ExpressionKind::Literal(literal),
+                    None => {
+                        return self.unresolved(
+                            id,
+                            "a constant block whose value is not a number, a `bool` or a `char`",
+                        );
+                    }
+                }
+            }
             ExprKind::Unary { op, arg } => ExpressionKind::Unary {
                 op: match op {
                     UnOp::Not => UnaryOp::Not,

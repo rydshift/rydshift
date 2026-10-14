@@ -43,7 +43,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                         }
                     }
                 }
-                ProofSource::Vtable { .. } => {}
+                ProofSource::Vtable { .. } | ProofSource::TypeName(_) => {}
             }
         }
         let _frame = stack.pop();

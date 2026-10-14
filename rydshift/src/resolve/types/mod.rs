@@ -1,6 +1,5 @@
 //! rustc types to IR types.
 
-use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, FloatTy, IntTy, Ty, TyKind, TypingEnv, UintTy};
 use rustc_span::{Span, kw};
 
@@ -22,55 +21,32 @@ mod std_adt;
 impl<'tcx> Resolver<'tcx> {
     pub(in crate::resolve) fn const_arguments(
         &self,
-        def_id: DefId,
         arguments: ty::GenericArgsRef<'tcx>,
         span: Span,
     ) -> Vec<ConstArgument> {
         arguments
             .iter()
-            .enumerate()
-            .filter_map(|(index, argument)| argument.as_const().map(|constant| (index, constant)))
-            .filter_map(|(index, constant)| match constant.kind() {
+            .filter_map(|argument| argument.as_const())
+            .filter_map(|constant| match constant.kind() {
                 ty::ConstKind::Param(parameter) => Some(ConstArgument::Parameter(GenericParamId {
                     index: parameter.index,
                     name: parameter.name.to_string(),
                     is_self: false,
                 })),
                 _ => constant
-                    .try_to_target_usize(self.tcx)
-                    .map(|value| ConstArgument::Integer {
-                        value: u128::from(value),
-                        ty: {
-                            let mut owner = Some(def_id);
-                            let mut parameter = None;
-                            while let Some(def_id) = owner {
-                                let generics = self.tcx.generics_of(def_id);
-                                parameter = generics
-                                    .own_params
-                                    .iter()
-                                    .find(|parameter| parameter.index as usize == index);
-                                if parameter.is_some() {
-                                    break;
-                                }
-                                owner = generics.parent;
-                            }
-                            parameter.map_or(Type::Int(IntType::Usize), |parameter| {
-                                self.resolve_type(
-                                    self.tcx
-                                        .type_of(parameter.def_id)
-                                        .instantiate_identity()
-                                        .skip_normalization(),
-                                    span,
-                                )
-                            })
-                        },
+                    .try_to_value()
+                    .and_then(|value| {
+                        let literal = super::literals::scalar_literal(value.try_to_leaf()?, value.ty)?;
+                        Some(ConstArgument::Value {
+                            value: literal,
+                            ty: self.resolve_type(value.ty, span),
+                        })
                     })
                     .or_else(|| {
                         self.error(
                             span,
                             format!(
-                                "rydshift: const argument for `{}` cannot be evaluated",
-                                constant
+                                "rydshift: the const argument `{constant}` is not a number, a `bool` or a `char`"
                             ),
                         );
                         None

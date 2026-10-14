@@ -7,7 +7,25 @@ import { I8, F64 } from "../src/index.ts";
 import { byRef, cycle, filter, flatMap, flatten, inspect, map, mapWhile, peekable, rev, scan, skip, take, zip } from "../src/iter/adapters.ts";
 import { collectBTreeSet, collectOption, collectOptionVec, collectResult, collectResultVec, collectVec } from "../src/iter/collect.ts";
 import { cmp, eq, isSorted, partialCmp, partialLt } from "../src/iter/compare.ts";
-import { any, count, last, max, min, nthBack, partitionWith, product, rfind, rfold, sum, tryFoldOption, tryFoldResult } from "../src/iter/consumers.ts";
+import {
+  any,
+  count,
+  last,
+  max,
+  min,
+  nthBack,
+  partitionWith,
+  product,
+  productOptions,
+  productResults,
+  rfind,
+  rfold,
+  sum,
+  sumOptions,
+  sumResults,
+  tryFoldOption,
+  tryFoldResult,
+} from "../src/iter/consumers.ts";
 import { empty, fromFn, fromRecord, of, repeatN } from "../src/iter/sources.ts";
 
 const NumberOrd: Ord<number> & PartialEq<number> & PartialOrd<number> = {
@@ -230,6 +248,25 @@ describe("Iter consumers", () => {
     expect(() => sum(of([127, 1]), I8)).toThrow(
       "attempt to add with overflow",
     );
+  });
+
+  it("sums and multiplies what options and results hold, up to the first that holds nothing", () => {
+    expect(sumOptions(of([some(2), some(3)]), I8)).toEqual(some(5));
+    expect(sumOptions(of<number | null>([]), I8)).toEqual(some(0));
+    expect(productOptions(of([some(2), some(3)]), I8)).toEqual(some(6));
+    // The items after the first `None` are never taken, so an overflow there is never reached.
+    expect(sumOptions(of([some(1), null, some(127)]), I8)).toBe(null);
+    expect(() => sumOptions(of([some(127), some(1), null]), I8)).toThrow("attempt to add with overflow");
+    const results: Result<number, string>[] = [{ ok: true, value: 4 }, { ok: false, error: "first" }, { ok: false, error: "second" }];
+    expect(sumResults(of(results), I8)).toEqual({ ok: false, error: "first" });
+    expect(productResults(of(results.slice(0, 1)), I8)).toEqual({ ok: true, value: 4 });
+    let taken = 0;
+    const counted = fromFn(() => {
+      taken += 1;
+      return taken > 3 ? null : some(taken === 2 ? null : some(taken));
+    });
+    expect(sumOptions(counted, I8)).toBe(null);
+    expect(taken).toBe(2);
   });
 
   it("supports reverse consumers, comparisons, and fallible folds", () => {

@@ -59,7 +59,7 @@ pub fn two_levels_down() -> usize {
 
 pub fn with_no_need() -> usize {
     std::thread::spawn(|| 1);
-    //~^ ERROR rydshift: `std::thread::functions::spawn` is not supported
+    //~^ ERROR rydshift: `std::thread::spawn` is not supported
     //~^^ ERROR rydshift: the type `std::thread::JoinHandle<i32>` is not supported
     7
 }

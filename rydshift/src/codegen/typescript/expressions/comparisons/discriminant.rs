@@ -3,11 +3,11 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::super::TsCodegen;
-use super::super::super::index_number;
 use super::super::super::runtime::javascript::AdtField;
-use crate::ir::expression::Expression;
+use crate::ir::adt::Variant;
+use crate::ir::expression::{Expression, Literal};
 use crate::ir::symbol::SpanId;
-use crate::ir::types::Type;
+use crate::ir::types::{IntType, Type};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn discriminant_value(
@@ -16,25 +16,59 @@ impl<'a> TsCodegen<'_, 'a> {
         mut values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let js = &self.js;
         let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
             return self.rejected(span, "rydshift: discriminant query without a value");
         };
-        let Type::Adt(symbol, _) = argument.ty.peel_references() else {
-            return self.rejected(span, "rydshift: discriminant query on a non-enum");
+        self.discriminant(value, &argument.ty, span)
+            .map_or_else(|| self.js.undefined(), |(discriminant, _)| discriminant)
+    }
+
+    /// The discriminant of `value`, a value of the enum `ty` or a reference to one, and the type
+    /// it is of.
+    pub(in crate::codegen::typescript) fn discriminant(
+        &self,
+        value: JsExpression<'a>,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<(JsExpression<'a>, IntType)> {
+        let js = &self.js;
+        let Type::Adt(symbol, _) = ty.peel_references() else {
+            self.error(span, "rydshift: discriminant query on a non-enum");
+            return None;
         };
         let Some(adt) = self
             .index
             .adt(*symbol)
             .and_then(|adt| self.built_fields(adt))
         else {
-            return self.rejected(span, "rydshift: discriminant query on an unknown enum");
+            self.error(span, "rydshift: discriminant query on an unknown enum");
+            return None;
         };
-        let name = self.spill("enum", value, &argument.ty);
-        let unit = adt.variants.iter().all(|variant| variant.fields.is_empty());
-        let mut result = js.number(0.0);
-        for (index, variant) in adt.variants.iter().enumerate().rev() {
-            let tag = if unit {
+        let discriminant_type = Type::Int(adt.discriminant);
+        let name = self.spill("enum", value, ty);
+        let fieldless = adt.is_fieldless_enum();
+        let mut variants = adt.variants.iter().rev();
+        // The last variant is what is left when no other matched.
+        let Some(last) = variants.next() else {
+            self.error(
+                span,
+                "rydshift: discriminant query on an enum with no variants",
+            );
+            return None;
+        };
+        let literal = |variant: &Variant| {
+            self.literal(
+                &Literal::Int {
+                    magnitude: variant.discriminant.magnitude,
+                    negative: variant.discriminant.negative,
+                },
+                &discriminant_type,
+                span,
+            )
+        };
+        let mut result = literal(last);
+        for variant in variants {
+            let tag = if fieldless {
                 js.ident(&name)
             } else {
                 js.member(js.ident(&name), AdtField::Tag.as_str())
@@ -44,8 +78,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 BinaryOperator::StrictEquality,
                 js.string(&variant.name),
             );
-            result = js.conditional(condition, js.number(index_number(index)), result);
+            result = js.conditional(condition, literal(variant), result);
         }
-        result
+        Some((result, adt.discriminant))
     }
 }

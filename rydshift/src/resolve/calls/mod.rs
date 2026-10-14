@@ -4,6 +4,7 @@ mod cells;
 mod collection;
 mod impls;
 mod iterator;
+mod option_deref;
 mod proofs;
 mod std_traits;
 
@@ -67,7 +68,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 call: Call {
                     item: CallItem::Function(symbol),
                     type_arguments: selected_args.types().map(|ty| self.ty(ty, span)).collect(),
-                    const_arguments: self.resolver.const_arguments(target, selected_args, span),
+                    const_arguments: self.resolver.const_arguments(selected_args, span),
                     proofs: self.call_proofs(target, selected_args, span),
                 },
                 arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
@@ -86,7 +87,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         method: TraitMethodId::User(method_symbol),
                     },
                     type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
-                    const_arguments: self.resolver.const_arguments(*def_id, generic_args, span),
+                    const_arguments: self.resolver.const_arguments(generic_args, span),
                     // The proof of the trait, then of each bound the method declares itself.
                     proofs: std::iter::once(self.selected_proof(
                         RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
@@ -174,7 +175,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         type_arguments: std::iter::once(trait_ref.self_ty.clone())
                             .chain(trait_ref.arguments.iter().cloned())
                             .collect(),
-                        const_arguments: self.resolver.const_arguments(*def_id, generic_args, span),
+                        const_arguments: self.resolver.const_arguments(generic_args, span),
                         proofs: std::iter::once(proof).chain(yields).collect(),
                     },
                     arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
@@ -236,8 +237,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
                     },
                     None => {
-                        self.resolver
-                            .error(span, format!("rydshift: `{path}` is not supported"));
+                        self.resolver.error(
+                            span,
+                            format!(
+                                "rydshift: `{}` is not supported",
+                                self.resolver.tcx.def_path_str(*def_id)
+                            ),
+                        );
                         return self.unresolved_expression(id);
                     }
                 }

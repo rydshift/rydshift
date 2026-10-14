@@ -10,7 +10,11 @@ use crate::ir::types::{Captures, Type};
 pub(super) fn glue_function_drops(ty: &Type) -> bool {
     match ty {
         Type::Std(std_type, _) => match std_drop(*std_type) {
-            StdDrop::Releases | StdDrop::Splices | StdDrop::Iterator | StdDrop::Boxed => false,
+            StdDrop::Releases
+            | StdDrop::Splices
+            | StdDrop::Iterator
+            | StdDrop::Boxed
+            | StdDrop::Field => false,
             StdDrop::Nothing
             | StdDrop::Shared
             | StdDrop::Payload

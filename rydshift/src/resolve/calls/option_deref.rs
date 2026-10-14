@@ -1,0 +1,62 @@
+//! What `Option::as_deref` and `as_deref_mut` dereference the value they hold through.
+
+use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
+use rustc_span::Span;
+
+use super::super::body::BodyResolver;
+use super::super::paths::{is_cow, std_path};
+use crate::ir::call::Proof;
+use crate::ir::std_item::option_result::OptionResultFunction;
+use crate::ir::std_item::{StdTrait, StdType};
+
+/// Whether a reference to `ty` is what it dereferences to in the IR, so a dereference changes
+/// nothing.
+fn deref_is_erased<'tcx>(resolver: &BodyResolver<'_, 'tcx>, ty: Ty<'tcx>) -> bool {
+    match ty.kind() {
+        TyKind::Ref(..) => true,
+        // `Cow<str>` is a `String` in the IR.
+        TyKind::Adt(adt, _) => {
+            is_cow(resolver.resolver.tcx, adt.did())
+                || matches!(
+                    StdType::parse(&std_path(resolver.resolver.tcx, adt.did())),
+                    Some(StdType::String | StdType::Vec | StdType::Box | StdType::Rc)
+                )
+        }
+        _ => false,
+    }
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The proofs `function` takes for the option's type argument in `generic_args`: none for
+    /// a value that is what it dereferences to, the crate's own `Deref` for a type of the
+    /// crate.
+    pub(super) fn option_deref_proofs(
+        &self,
+        function: OptionResultFunction,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        match generic_args.types().next() {
+            Some(held) if deref_is_erased(self, held) => Vec::new(),
+            Some(held)
+                if function == OptionResultFunction::OptionAsDeref
+                    && matches!(held.kind(), TyKind::Adt(adt, _) if self.resolver.is_user(adt.did())) =>
+            {
+                vec![self.prove(StdTrait::Deref, held, &[], span)]
+            }
+            Some(held) => {
+                let method = if function == OptionResultFunction::OptionAsDerefMut {
+                    "as_deref_mut"
+                } else {
+                    "as_deref"
+                };
+                self.resolver.error(
+                    span,
+                    format!("rydshift: `{method}` of an `Option<{held}>` is not generated"),
+                );
+                Vec::new()
+            }
+            None => Vec::new(),
+        }
+    }
+}

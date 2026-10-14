@@ -1,7 +1,7 @@
 //! Algebraic data types declared by the crate.
 
 use super::symbol::SymbolId;
-use super::types::Type;
+use super::types::{IntType, Type};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum AdtKind {
@@ -33,6 +33,8 @@ pub enum Representation {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Fields {
     pub kind: AdtKind,
+    /// The type of its variants' discriminants: the enum's `repr`, `isize` when it has none.
+    pub discriminant: IntType,
     pub variants: Vec<Variant>,
 }
 
@@ -74,7 +76,17 @@ impl Adt {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Variant {
     pub name: String,
+    /// What `as` and `discriminant_value` read of a value of the variant. A struct's one variant
+    /// is zero.
+    pub discriminant: Discriminant,
     pub fields: Vec<Field>,
+}
+
+/// A discriminant by magnitude and sign, of the type its enum's discriminants are of.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Discriminant {
+    pub magnitude: u128,
+    pub negative: bool,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug)]

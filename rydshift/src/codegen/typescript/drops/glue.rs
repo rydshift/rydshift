@@ -20,9 +20,10 @@ use crate::codegen::typescript::place::may_be_nullish;
 use crate::codegen::typescript::runtime::RuntimeValue;
 use crate::codegen::typescript::runtime::cells::{CellMember, GuardMember, LockMember};
 use crate::codegen::typescript::runtime::dynamic::{ClosureMethod, DynDrop, DynField};
-use crate::codegen::typescript::runtime::javascript::{RcField, ResultField};
+use crate::codegen::typescript::runtime::javascript::{RcField, ResultField, std_field_member};
 use crate::codegen::typescript::runtime::records::RecordParameter;
 use crate::codegen::typescript::types::dynamic::{dyn_tail, fat_tail};
+use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
@@ -91,6 +92,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 // A box is the value it holds.
                 StdDrop::Boxed => return self.drop_call(arguments.first()?, value),
+                StdDrop::Field => {
+                    return self.drop_call(
+                        arguments.first()?,
+                        self.js
+                            .member(value, std_field_member(StdField::ReverseValue)),
+                    );
+                }
                 StdDrop::Nothing
                 | StdDrop::Shared
                 | StdDrop::Payload
@@ -377,6 +385,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     StdDrop::Nothing
                     | StdDrop::Releases
                     | StdDrop::Boxed
+                    | StdDrop::Field
                     | StdDrop::Iterator
                     | StdDrop::Splices
                     | StdDrop::Opaque => Vec::new(),

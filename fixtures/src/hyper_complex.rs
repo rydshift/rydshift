@@ -258,7 +258,7 @@ pub const fn tri(n: usize) -> usize {
 
 // ---------- Phantom & zero-sized ----------
 
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct Id<T> {
     raw: u128,
     _marker: PhantomData<T>,

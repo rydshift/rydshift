@@ -160,7 +160,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     record
                 });
             }
-            ProofSource::Standard | ProofSource::Builtin => {}
+            ProofSource::Standard | ProofSource::Builtin | ProofSource::TypeName(_) => {}
         }
         if let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
             && let [nested] = bound.nested.as_slice()

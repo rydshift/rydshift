@@ -28,14 +28,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &self,
         source: Ty<'tcx>,
         target: Ty<'tcx>,
-    ) -> Option<(Ty<'tcx>, Ty<'tcx>, bool)> {
+    ) -> Result<(Ty<'tcx>, Ty<'tcx>, bool), Ty<'tcx>> {
         let tcx = self.resolver.tcx;
         let (mut source, mut target) = (source, target);
         // The outermost pointer decides: a reference borrows, anything else owns.
         let mut owning = None;
         loop {
             if matches!(target.kind(), TyKind::Dynamic(..)) {
-                return Some((source, target, owning == Some(true)));
+                return Ok((source, target, owning == Some(true)));
             }
             match (source.kind(), target.kind()) {
                 (TyKind::Ref(_, inner_source, _), TyKind::Ref(_, inner_target, _)) => {
@@ -58,9 +58,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         ) =>
                 {
                     owning.get_or_insert(true);
-                    (source, target) = (source_args.types().next()?, target_args.types().next()?);
+                    let (Some(inner_source), Some(inner_target)) =
+                        (source_args.types().next(), target_args.types().next())
+                    else {
+                        return Err(target);
+                    };
+                    (source, target) = (inner_source, inner_target);
                 }
-                _ => return None,
+                _ => return Err(target),
             }
         }
     }
@@ -71,16 +76,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         target: Ty<'tcx>,
         span: Span,
     ) -> CoercionKind {
-        let Some((concrete, dynamic, boxed)) = self.unsized_pair(source, target) else {
-            let wrapper = match target.kind() {
-                TyKind::Adt(adt, _) => self.resolver.tcx.item_name(adt.did()).to_string(),
-                _ => target.to_string(),
-            };
-            self.resolver.error(
-                span,
-                format!("rydshift: trait object behind `{wrapper}` is not supported"),
-            );
-            return CoercionKind::Unsize;
+        let (concrete, dynamic, boxed) = match self.unsized_pair(source, target) {
+            Ok(pair) => pair,
+            Err(holder) => {
+                self.resolver.error(
+                    span,
+                    format!("rydshift: a trait object held in `{holder}` is not supported"),
+                );
+                return CoercionKind::Unsize;
+            }
         };
         let TyKind::Dynamic(predicates, ..) = dynamic.kind() else {
             self.resolver.error(

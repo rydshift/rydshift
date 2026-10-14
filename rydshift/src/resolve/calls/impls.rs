@@ -2,10 +2,9 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
+use rustc_middle::ty::GenericArgsRef;
 
 use super::super::body::BodyResolver;
-use super::super::paths::std_path;
 use crate::ir::call::Proof;
 use crate::ir::std_item::char::CharFunction;
 use crate::ir::std_item::clone::CloneFunction;
@@ -21,18 +20,7 @@ use crate::ir::std_item::range::RangeFunction;
 use crate::ir::std_item::slice::SliceFunction;
 use crate::ir::std_item::string::StringFunction;
 use crate::ir::std_item::vec::VecFunction;
-use crate::ir::std_item::{StdItem, StdTrait, StdType};
-
-fn deref_is_erased<'tcx>(resolver: &BodyResolver<'_, 'tcx>, ty: Ty<'tcx>) -> bool {
-    match ty.kind() {
-        TyKind::Ref(..) => true,
-        TyKind::Adt(adt, _) => matches!(
-            StdType::parse(&std_path(resolver.resolver.tcx, adt.did())),
-            Some(StdType::String | StdType::Vec | StdType::Box | StdType::Rc)
-        ),
-        _ => false,
-    }
-}
+use crate::ir::std_item::{StdItem, StdTrait};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The impls a std item's bounds select at this call.
@@ -449,20 +437,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .into_iter()
                 .collect(),
             StdItem::OptionResult(
-                OptionResultFunction::OptionAsDeref | OptionResultFunction::OptionAsDerefMut,
-            ) => {
-                if !generic_args
-                    .types()
-                    .next()
-                    .is_some_and(|ty| deref_is_erased(self, ty))
-                {
-                    self.resolver.error(
-                        span,
-                        "rydshift: this Option dereference cannot be represented exactly",
-                    );
-                }
-                Vec::new()
-            }
+                function @ (OptionResultFunction::OptionAsDeref
+                | OptionResultFunction::OptionAsDerefMut),
+            ) => self.option_deref_proofs(function, generic_args, span),
             StdItem::OptionResult(
                 OptionResultFunction::ResultUnwrap | OptionResultFunction::ResultExpect,
             ) => generic_args

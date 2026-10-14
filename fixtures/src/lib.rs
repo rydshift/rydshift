@@ -43,13 +43,16 @@ pub mod ultra_complex;
 pub mod collection_drops;
 pub mod collections;
 pub mod control_flow;
+pub mod drop_wrappers;
 pub mod formatting;
 pub mod iterators;
 pub mod numerics;
 pub mod option_result;
 pub mod patterns;
+pub mod phantom_markers;
 pub mod range_values;
 pub mod smart_pointers;
+pub mod std_values_rest;
 pub mod strings;
 pub mod traits_generics;
 pub mod try_operator;
@@ -89,8 +92,10 @@ pub mod program_types;
 pub mod trait_objects;
 
 // Ownership and scope semantics: generic copies, temporary lifetimes, float text
+pub mod const_arguments;
 pub mod discarded_values;
 pub mod enum_copies;
+pub mod enum_discriminants;
 pub mod float_formatting;
 pub mod generic_copy;
 pub mod generic_drops;

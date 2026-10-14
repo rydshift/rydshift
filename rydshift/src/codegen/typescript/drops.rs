@@ -90,6 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     merge_support(DropSupport::Plain, self.parts_support(arguments, visiting))
                 }
                 StdDrop::Boxed
+                | StdDrop::Field
                 | StdDrop::Payload
                 | StdDrop::OkOrError
                 | StdDrop::Elements

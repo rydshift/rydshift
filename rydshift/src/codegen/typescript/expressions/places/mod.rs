@@ -3,12 +3,12 @@
 mod assign;
 
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::javascript::{RangeField, ReferenceField};
+use super::super::runtime::javascript::{ReferenceField, std_field_member};
 use super::super::runtime::vec::VecMethod;
 use super::super::{TsCodegen, index_number};
 use crate::codegen::traits::Codegen;
 use crate::ir::call::ProofSource;
-use crate::ir::expression::{Expression, ExpressionKind, StdField};
+use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{IntType, Type};
@@ -218,16 +218,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 .fields
                 .get(&(*symbol, *variant, *field))
                 .map(|key| self.js.target_member(self.compile_place(base), key)),
-            ExpressionKind::StdField { base, field } => {
-                let field = match field {
-                    StdField::RangeStart => RangeField::Start,
-                    StdField::RangeEnd => RangeField::End,
-                };
-                Some(
-                    self.js
-                        .target_member(self.compile_place(base), field.as_str()),
-                )
-            }
+            ExpressionKind::StdField { base, field } => Some(
+                self.js
+                    .target_member(self.compile_place(base), std_field_member(*field)),
+            ),
             ExpressionKind::StaticMut(symbol) => Some(self.js.target_member(
                 self.static_cell(*symbol, span),
                 ReferenceField::Value.as_str(),

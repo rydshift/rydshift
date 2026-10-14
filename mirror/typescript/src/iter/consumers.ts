@@ -239,6 +239,58 @@ export function product<T>(self: Iter<T>, numeric: NumericOps<T>): T {
   return fold(self, numeric.productIdentity, numeric.mul);
 }
 
+/** A fold of what the options hold, which ends at the first `None` and is `None`. */
+function foldSome<T>(self: Iter<Option<T>>, initial: T, combine: (total: T, value: T) => T): Option<T> {
+  let total = initial;
+  while (true) {
+    const value = self.next();
+    if (!isPresent(value)) {
+      self.drop();
+      return some(total);
+    }
+    const held = unwrapSome(value);
+    if (!isPresent(held)) {
+      self.drop();
+      return null;
+    }
+    total = combine(total, unwrapSome(held));
+  }
+}
+
+/** A fold of what the results hold, which ends at the first `Err` and is that error. */
+function foldOk<T, E>(self: Iter<Result<T, E>>, initial: T, combine: (total: T, value: T) => T): Result<T, E> {
+  let total = initial;
+  while (true) {
+    const value = self.next();
+    if (!isPresent(value)) {
+      self.drop();
+      return { ok: true, value: total };
+    }
+    const held = unwrapSome(value);
+    if (!held.ok) {
+      self.drop();
+      return held;
+    }
+    total = combine(total, held.value);
+  }
+}
+
+export function sumOptions<T>(self: Iter<Option<T>>, numeric: NumericOps<T>): Option<T> {
+  return foldSome(self, numeric.sumIdentity, numeric.add);
+}
+
+export function productOptions<T>(self: Iter<Option<T>>, numeric: NumericOps<T>): Option<T> {
+  return foldSome(self, numeric.productIdentity, numeric.mul);
+}
+
+export function sumResults<T, E>(self: Iter<Result<T, E>>, numeric: NumericOps<T>): Result<T, E> {
+  return foldOk(self, numeric.sumIdentity, numeric.add);
+}
+
+export function productResults<T, E>(self: Iter<Result<T, E>>, numeric: NumericOps<T>): Result<T, E> {
+  return foldOk(self, numeric.productIdentity, numeric.mul);
+}
+
 export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean): [T[], T[]] {
   const accepted: T[] = [];
   const rejected: T[] = [];

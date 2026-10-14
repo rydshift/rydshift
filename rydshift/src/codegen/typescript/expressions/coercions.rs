@@ -39,21 +39,17 @@ impl<'a> TsCodegen<'_, 'a> {
             keyed.push((name, record));
         }
         // A trait object that owns its value carries the glue that drops it.
-        if let Some(glue) = owned.and_then(|owned| self.drop_function(owned, span)) {
-            if keyed
-                .iter()
-                .any(|(member, _)| member == DynDrop::Glue.as_str())
-            {
-                return self.rejected(
-                    span,
-                    "rydshift: a trait named `drop_glue` takes the member a trait object keeps its drop glue under",
-                );
-            }
-            keyed.push((DynDrop::Glue.as_str().to_string(), glue));
-        }
+        let glue = owned
+            .and_then(|owned| self.drop_function(owned, span))
+            .map(|glue| {
+                (
+                    self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
+                    glue,
+                )
+            });
         let vtable = self
             .js
-            .object_with_spread(self.js.ident(&record_name), keyed);
+            .object_with_computed(self.js.ident(&record_name), keyed, glue);
         self.js.object([
             (DynField::Data.as_str().to_string(), data),
             (DynField::Vtable.as_str().to_string(), vtable),

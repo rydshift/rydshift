@@ -131,14 +131,19 @@ pub enum ProofSource {
     Vtable {
         supertraits: Vec<TraitId>,
     },
+    /// The standard library's `Debug` of `PhantomData`, which writes `PhantomData<` and the name
+    /// of the type it marks: that name, as rustc writes it.
+    TypeName(String),
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ConstArgument {
     Parameter(super::generics::GenericParamId),
-    Bool(bool),
-    Char(char),
-    Integer { value: u128, ty: Type },
+    /// A value, of the parameter's type.
+    Value {
+        value: super::expression::Literal,
+        ty: Type,
+    },
 }
 
 /// A trait.
