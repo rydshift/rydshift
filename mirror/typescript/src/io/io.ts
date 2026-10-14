@@ -90,6 +90,9 @@ export function exit(code: number): never {
 /** Writes text to standard error, unbuffered like Rust's. */
 export function writeStderr(text: string): undefined { output(text, true); }
 
+/** Writes text to standard output, behind whatever of a line is already waiting there. */
+export function writeStdout(text: string): undefined { output(text, false); }
+
 export function print(argumentsValue: Arguments): undefined { output(format(argumentsValue), false); }
 export function eprint(argumentsValue: Arguments): undefined { output(format(argumentsValue), true); }
 export function stdout(): { write: (argumentsValue: Arguments) => void } { return { write: print }; }

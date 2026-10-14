@@ -43,7 +43,7 @@ code in the parity suite and the vanilla playground.
       by family, `drops/` drop glue and live flags, `js/` the oxc AST builders.
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
   imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
-  functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it uses
+  functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it is itself
   WebAssembly. Its sources are one directory per family, named for the family's path in
   `std` (`option/`, `cmp/`, `fmt/`, `cell/`, `sync/`, `collections/hash-map/`,
   `num/integer/`); `lang/` holds what the language itself needs and no library module does
@@ -63,6 +63,14 @@ code in the parity suite and the vanilla playground.
   modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
   and `f64.ts`) are generated: `pixi run generate:numeric` writes
   them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
+  `island/` is not a family of `std`: it hosts an island. `Island.instantiate` gives it a
+  WASI host (`wasi.ts`) in place of an operating system and `Island.call` calls one of its
+  exports, throwing a panic that unwound inside it as the `RustPanic` it is. The host writes
+  what the island writes through the io module, behind whatever of a line the program has
+  waiting, so the two keep their order. A host import never throws, since Rust code is on
+  the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return,
+  so `std::process::exit` inside an island is exact where there is a process to end and not
+  in a browser, where it unwinds through the island.
 - `mirror/kernel/`: Rust's float math exported for `wasm32`, with the scripts that
   compare the port against it. A test oracle, not part of the runtime.
 - `mirror/island/`: what a crate with islands stands on (`src/support.rs`): it runs an
@@ -110,7 +118,7 @@ APIs moved, and in `resolve/format.rs` if the `format_args!` template encoding c
 ```bash
 pixi run test          # build, then the parity suite
 pixi run test:verbose  # with full diagnostics and stdout diffs
-pixi run test:mirror   # runtime library tests: type-check, then Vitest
+pixi run test:mirror   # runtime library tests: builds the island probe, type-checks, then Vitest
 pixi run test:float    # the float math port against Rust's own, two million inputs per function
 pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit)
 ./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]

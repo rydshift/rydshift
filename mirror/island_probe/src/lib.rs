@@ -8,6 +8,7 @@ mod support;
 
 use std::cell::Cell;
 use std::hint::black_box;
+use std::io::Write;
 
 thread_local! {
     static DROPPED: Cell<u32> = const { Cell::new(0) };
@@ -75,4 +76,27 @@ pub extern "C" fn probe_negate_wide(value: i64) -> i64 {
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_halve(value: f64) -> f64 {
     support::guarded(|| value / 2.0)
+}
+
+/// Leaves a byte that is not UTF-8 waiting on standard output, for the flush that follows the
+/// call. Returns 1 when writing it already failed.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_write_invalid() -> i32 {
+    support::guarded(|| i32::from(std::io::stdout().write_all(&[0xFF]).is_err()))
+}
+
+/// Writes one two-byte character in two writes, flushed apart, then ends the line. Returns
+/// how many of the three steps failed.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_split_character() -> i32 {
+    support::guarded(|| {
+        let mut output = std::io::stdout();
+        let steps = [
+            output.write_all(&[0xC3]),
+            output.flush(),
+            output.write_all(&[0xA9, b'\n']),
+        ];
+        let failed = steps.iter().filter(|step| step.is_err()).count();
+        i32::try_from(failed).unwrap_or(i32::MAX)
+    })
 }

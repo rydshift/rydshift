@@ -13,7 +13,7 @@ version = "0.1.0"
 build = "cargo build"
 test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build"] }
-"test:mirror" = "npm --prefix mirror/typescript test"
+"test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe"] }
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "build:mirror" = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript"
 "build:kernel" = "cargo build -p mirror_kernel --release --target wasm32-unknown-unknown"
