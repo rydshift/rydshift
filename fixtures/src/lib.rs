@@ -197,6 +197,7 @@ pub mod integer_wide_casts;
 pub mod issue_enum_tag_field;
 pub mod issue_global_names;
 pub mod issue_module_cycles;
+pub mod iterator_protocol;
 pub mod module_visibility;
 pub mod operand_order_places;
 pub mod radix_formatting;

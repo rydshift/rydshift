@@ -69,12 +69,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.operands(arguments),
             );
         }
-        // Every iterator is `IntoIterator` as itself, and a type parameter that is one has no
-        // other impl to select.
+        // Every iterator is `IntoIterator` as itself. A type parameter that is one has no other
+        // impl to select, and the only one of the standard library a type of the package has,
+        // or a mutable borrow of one, is that one.
         if method == StdTraitMethodName::IntoIterator
             && matches!(
-                proof.trait_ref.self_ty,
-                Type::Parameter(_) | Type::Projection { .. }
+                proof.trait_ref.self_ty.peel_references(),
+                Type::Parameter(_) | Type::Projection { .. } | Type::Adt(_, _)
             )
         {
             return match self.operands(arguments).into_iter().next() {
