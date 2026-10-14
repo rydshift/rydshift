@@ -116,6 +116,16 @@ describe("integer namespaces", () => {
     expect(Bool.fromStr("TRUE").ok).toBe(false);
   });
 
+  it("divides Euclidean or answers None where the division would panic", () => {
+    expect(I8.checkedDivEuclid(-7, 2)).toBe(-4);
+    expect(I8.checkedRemEuclid(-7, 2)).toBe(1);
+    expect(I8.checkedRemEuclid(-7, -2)).toBe(1);
+    expect(I8.checkedDivEuclid(-128, -1)).toBe(null);
+    expect(I8.checkedRemEuclid(-128, -1)).toBe(null);
+    expect(U8.checkedDivEuclid(7, 0)).toBe(null);
+    expect(I128.checkedRemEuclid(-(2n ** 127n), 3n)).toBe(1n);
+  });
+
   it("casts with Rust saturation and fallible range checks", () => {
     expect(I8.cast(Number.NaN, "f64")).toBe(0);
     expect(I8.cast(Infinity, "f64")).toBe(127);

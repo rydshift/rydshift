@@ -46,6 +46,8 @@ named_methods! {
         CheckedMul = "checked_mul",
         CheckedDiv = "checked_div",
         CheckedRem = "checked_rem",
+        CheckedDivEuclid = "checked_div_euclid",
+        CheckedRemEuclid = "checked_rem_euclid",
         CheckedNeg = "checked_neg",
         CheckedShl = "checked_shl",
         CheckedShr = "checked_shr",

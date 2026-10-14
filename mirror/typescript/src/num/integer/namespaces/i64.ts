@@ -38,9 +38,11 @@ import {
 	upperExpRecord, wrappingNextPowerOfTwo as generalWrappingNextPowerOfTwo,
 } from "../utility.ts";
 import {
-	checkedAdd as generalCheckedAdd, checkedDiv as generalCheckedDiv, checkedMul as generalCheckedMul,
+	checkedAdd as generalCheckedAdd, checkedDiv as generalCheckedDiv,
+	checkedDivEuclid as generalCheckedDivEuclid, checkedMul as generalCheckedMul,
 	checkedNeg as generalCheckedNeg, checkedPow as generalCheckedPow, checkedRem as generalCheckedRem,
-	checkedShl as generalCheckedShl, checkedShr as generalCheckedShr, checkedSub as generalCheckedSub,
+	checkedRemEuclid as generalCheckedRemEuclid, checkedShl as generalCheckedShl,
+	checkedShr as generalCheckedShr, checkedSub as generalCheckedSub,
 	overflowingAdd as generalOverflowingAdd, overflowingDiv as generalOverflowingDiv,
 	overflowingMul as generalOverflowingMul, overflowingNeg as generalOverflowingNeg,
 	overflowingPow as generalOverflowingPow, overflowingRem as generalOverflowingRem,
@@ -219,6 +221,8 @@ export function checkedMul(left: bigint, right: bigint): bigint | null {
 }
 export function checkedDiv(left: bigint, right: bigint): bigint | null { return generalCheckedDiv(STATE, left, right); }
 export function checkedRem(left: bigint, right: bigint): bigint | null { return generalCheckedRem(STATE, left, right); }
+export function checkedDivEuclid(left: bigint, right: bigint): bigint | null { return generalCheckedDivEuclid(STATE, left, right); }
+export function checkedRemEuclid(left: bigint, right: bigint): bigint | null { return generalCheckedRemEuclid(STATE, left, right); }
 export function checkedNeg(value: bigint): bigint | null { return generalCheckedNeg(STATE, value); }
 export function checkedShl(value: bigint, amount: number | bigint): bigint | null { return generalCheckedShl(STATE, value, amount); }
 export function checkedShr(value: bigint, amount: number | bigint): bigint | null { return generalCheckedShr(STATE, value, amount); }

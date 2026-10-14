@@ -1,6 +1,7 @@
 import { panic } from "../../lang/panic.ts";
 import type { Integer } from "./spec.ts";
 import { bigintValue, bounded, checked, checkedNumberProduct, exactNumberProduct, numberBounded, numberChecked, numberOverflowed, numberShiftModulo, numberShl, numberShr, numberWrapped, overflowed, represented, shiftAmount, shiftModulo, validShift, wrapped } from "./representation.ts";
+import { divEuclid, remEuclid } from "./bits.ts";
 import type { IntegerState } from "./state.ts";
 
 export function wrappingAdd<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
@@ -100,6 +101,22 @@ export function checkedRem<T extends Integer>(spec: IntegerState<T>, left: T, ri
   return second === 0n || first === spec.minimum && second === -1n
     ? null
     : represented(spec, first % second);
+}
+
+/** `divEuclid`, or `None` where it would panic: by zero, or `MIN` by `-1`. */
+export function checkedDivEuclid<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T | null {
+  const second = bigintValue(spec, right);
+  return second === 0n || bigintValue(spec, left) === spec.minimum && second === -1n
+    ? null
+    : divEuclid(spec, left, right);
+}
+
+/** `remEuclid`, or `None` where it would panic: by zero, or `MIN` by `-1`. */
+export function checkedRemEuclid<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T | null {
+  const second = bigintValue(spec, right);
+  return second === 0n || bigintValue(spec, left) === spec.minimum && second === -1n
+    ? null
+    : remEuclid(spec, left, right);
 }
 
 export function checkedNeg<T extends Integer>(spec: IntegerState<T>, value: T): T | null {

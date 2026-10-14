@@ -85,6 +85,8 @@ export interface IntegerNamespace<T extends Integer> {
   checkedMul(left: T, right: T): T | null;
   checkedDiv(left: T, right: T): T | null;
   checkedRem(left: T, right: T): T | null;
+  checkedDivEuclid(left: T, right: T): T | null;
+  checkedRemEuclid(left: T, right: T): T | null;
   checkedNeg(value: T): T | null;
   checkedShl(value: T, amount: number | bigint): T | null;
   checkedShr(value: T, amount: number | bigint): T | null;
