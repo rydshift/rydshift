@@ -58,6 +58,7 @@ pub mod value_semantics;
 // Open-issue regression fixtures
 pub mod issue_collections;
 pub mod issue_control_flow;
+pub mod issue_cross_module_impl;
 pub mod issue_formatting;
 pub mod issue_generics;
 pub mod issue_naming;

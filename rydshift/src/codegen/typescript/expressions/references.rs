@@ -63,7 +63,10 @@ pub(in crate::codegen::typescript) fn item_symbols(item: &Item, symbols: &mut BT
     }
 }
 
-fn function_symbols(function: &crate::ir::item::Function, symbols: &mut BTreeSet<SymbolId>) {
+pub(in crate::codegen::typescript) fn function_symbols(
+    function: &crate::ir::item::Function,
+    symbols: &mut BTreeSet<SymbolId>,
+) {
     type_symbols(&function.output, symbols);
     match &function.code {
         Code::Body { params, body } => {

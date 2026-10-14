@@ -86,10 +86,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             self.js
                 .type_alias(&name.binding, exported, &type_params, ty),
         ];
+        // The methods of a type are members of one object beside it, whichever module each of
+        // its impls is written in.
         let methods: Vec<(String, Expression<'a>)> = self
-            .module
-            .items
+            .krate
+            .modules
             .iter()
+            .flat_map(|module| &module.items)
             .filter_map(|item| {
                 let Item::Impl(implementation) = item else {
                     return None;

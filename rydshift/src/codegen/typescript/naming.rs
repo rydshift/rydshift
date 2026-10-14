@@ -1,6 +1,6 @@
 //! Output names allocated for crate items, members, and fields.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use super::expressions;
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
@@ -250,18 +250,43 @@ impl Naming {
     }
 
     fn name_cross_module_exports(&mut self, krate: &Crate) {
+        // What each module's generated code names. A method of a type's own impl is generated
+        // beside the type, so what it names is named from the type's module, wherever the
+        // impl is written.
+        let mut referenced: BTreeMap<ModuleId, BTreeSet<SymbolId>> = BTreeMap::new();
         for module in &krate.modules {
-            let mut referenced = BTreeSet::new();
             for item in &module.items {
-                expressions::references::item_symbols(item, &mut referenced);
+                expressions::references::item_symbols(
+                    item,
+                    referenced.entry(module.id).or_default(),
+                );
+                let Item::Impl(implementation) = item else {
+                    continue;
+                };
+                let host = match implementation.self_ty.peel_references() {
+                    Type::Adt(host, _) if implementation.trait_ref.is_none() => {
+                        krate.symbols.get(*host)
+                    }
+                    _ => None,
+                };
+                if let Some(host) = host.filter(|host| host.module != module.id) {
+                    for function in &implementation.functions {
+                        expressions::references::function_symbols(
+                            function,
+                            referenced.entry(host.module).or_default(),
+                        );
+                    }
+                }
             }
-            for symbol in referenced {
+        }
+        for (module, symbols) in referenced {
+            for symbol in symbols {
                 let (Some(definition), Some(name)) =
                     (krate.symbols.get(symbol), self.symbols.get(&symbol))
                 else {
                     continue;
                 };
-                if definition.module != module.id {
+                if definition.module != module {
                     self.exports.insert(name.host);
                 }
             }
