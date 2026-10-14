@@ -62,7 +62,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutability,
                 pointee,
             } => {
-                let inner = place.clone().dereference(*mutability, pointee);
+                let inner = place.clone().dereference(*mutability, pointee, self.index);
                 self.pattern_place_condition(pattern, &inner)
             }
             Pattern::Literal { value, ty } => js.binary(

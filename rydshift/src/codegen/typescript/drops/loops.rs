@@ -64,7 +64,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let by_reference = matches!(
             &iterable.ty,
             Type::Reference { mutable: true, pointee }
-                if element_of(pointee).is_some_and(boxed_mutable_reference)
+                if element_of(pointee).is_some_and(|held| boxed_mutable_reference(held, self.index))
         );
         let compiled = if by_reference {
             js.call(

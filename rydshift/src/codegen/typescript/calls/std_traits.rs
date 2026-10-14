@@ -5,6 +5,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use super::super::TsCodegen;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::types::boxed_mutable_reference;
+use crate::codegen::typescript::index::CrateIndex;
 use crate::ir::call::{Proof, ProofSource, StdTraitMethodName};
 use crate::ir::expression::Expression;
 use crate::ir::std_item::cell::CellFunction;
@@ -83,7 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
-            StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty),
+            StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self.index),
             StdTraitMethodName::IntoIterator => into_iterator_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::FromIterator => from_iterator_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Index => index_item(&proof.trait_ref.self_ty),
@@ -120,7 +121,7 @@ fn from_item(ty: &Type) -> Option<StdItem> {
         .or(Some(StdItem::Num(NumFunction::From)))
 }
 
-fn deref_item(ty: &Type) -> Option<StdItem> {
+fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
     Some(match ty.peel_references() {
         Type::Std(StdType::Rc, _) => StdItem::Cell(CellFunction::RcDeref),
         Type::Std(StdType::Ref | StdType::RwLockReadGuard, _) => {
@@ -134,7 +135,7 @@ fn deref_item(ty: &Type) -> Option<StdItem> {
             if matches!(
                 pinned.first(),
                 Some(Type::Reference { mutable: true, pointee })
-                    if boxed_mutable_reference(pointee)
+                    if boxed_mutable_reference(pointee, index)
             ) =>
         {
             StdItem::Cell(CellFunction::RefMutDeref)

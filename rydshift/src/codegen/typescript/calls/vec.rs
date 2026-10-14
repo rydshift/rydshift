@@ -56,7 +56,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && matches!(
                 receiver_ty,
                 Type::Reference { mutable: true, pointee }
-                    if boxed_mutable_reference(pointee)
+                    if boxed_mutable_reference(pointee, self.index)
             )
         {
             let taken = std::mem::replace(receiver, self.js.null());
@@ -64,7 +64,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let element = receiver_ty.and_then(element_of);
         // A mutable borrow of an element that is an object is the object itself.
-        let objects = element.is_some_and(|element| !boxed_mutable_reference(element));
+        let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
         let method = match function {
             VecFunction::BoxIntoVec | VecFunction::BoxNew | VecFunction::AsSlice => {
                 return match values.into_iter().next() {

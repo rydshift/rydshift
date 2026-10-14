@@ -6,10 +6,12 @@ mod standard;
 use oxc_ast::ast::TSType;
 
 use super::TsCodegen;
+use super::index::CrateIndex;
 use super::js::Param as JsParam;
 use super::runtime::RuntimeType;
 use super::runtime::javascript::CallableMember;
 use crate::codegen::traits::Codegen;
+use crate::ir::adt::Adt;
 use crate::ir::call::TraitId;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
@@ -31,12 +33,18 @@ pub const fn is_bigint(int: IntType) -> bool {
     }
 }
 
-pub fn boxed_mutable_reference(pointee: &Type) -> bool {
+pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
     // A box is the value it holds, so a borrow of one is a borrow of that value.
     if let Type::Std(StdType::Box, held) = pointee.peel_references()
         && let Some(held) = held.first()
     {
-        return boxed_mutable_reference(held);
+        return boxed_mutable_reference(held, index);
+    }
+    // An enum of names alone is the name of its variant, which is a value and no object.
+    if let Type::Adt(symbol, _) = pointee.peel_references()
+        && index.adt(*symbol).is_some_and(Adt::is_fieldless_enum)
+    {
+        return true;
     }
     !matches!(
         pointee.peel_references(),
@@ -120,7 +128,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return false;
         }
-        boxed_mutable_reference(pointee)
+        boxed_mutable_reference(pointee, self.index)
     }
 
     /// The type of a method's receiver parameter whose declared type is `declared` and which

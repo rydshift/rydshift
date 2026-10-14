@@ -34,8 +34,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(_) | None => &[],
         };
         // Whether a mutable reference to a part is a reference object.
-        let through_reference =
-            |part: Option<&Type>| js.bool(part.is_some_and(boxed_mutable_reference));
+        let through_reference = |part: Option<&Type>| {
+            js.bool(part.is_some_and(|held| boxed_mutable_reference(held, self.index)))
+        };
         match function {
             function @ (OptionResultFunction::OptionInsert
             | OptionResultFunction::OptionGetOrInsert
@@ -226,7 +227,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     None
                 };
-                arguments.push(js.bool(pointee.is_some_and(boxed_mutable_reference)));
+                arguments.push(
+                    js.bool(pointee.is_some_and(|held| boxed_mutable_reference(held, self.index))),
+                );
                 self.js.call(
                     self.runtime_member(
                         RuntimeValue::Option,
@@ -280,7 +283,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         let Type::Reference { pointee, .. } = ty else {
                             return false;
                         };
-                        boxed_mutable_reference(pointee)
+                        boxed_mutable_reference(pointee, self.index)
                     })
                 };
                 let types = if let Type::Std(StdType::Result, types) = output {

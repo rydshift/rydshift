@@ -292,9 +292,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 |reader| self.read_fields(adt, 0, fields, reader, span),
             ),
             (AdtKind::Struct, _) => self.uncrossed(span, "a struct of other than one shape"),
-            (AdtKind::Enum, variants)
-                if variants.iter().all(|variant| variant.fields.is_empty()) =>
-            {
+            (AdtKind::Enum, variants) if adt.is_fieldless_enum() => {
                 let names = self
                     .js
                     .array(variants.iter().map(|variant| self.js.string(&variant.name)));

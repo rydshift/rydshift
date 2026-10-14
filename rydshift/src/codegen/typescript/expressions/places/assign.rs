@@ -10,6 +10,7 @@ use super::super::super::types::boxed_mutable_reference;
 use super::super::super::{TsCodegen, index_number};
 use super::super::properties::is_total;
 use crate::codegen::traits::Codegen;
+use crate::codegen::typescript::index::CrateIndex;
 use crate::ir::call::Proof;
 use crate::ir::expression::{Expression, ExpressionKind, PlaceStep};
 use crate::ir::operator::BinaryOp;
@@ -238,7 +239,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.push(js.expr_stmt(store));
             return;
         }
-        if let Some(replaced) = replaced_in_place(target) {
+        if let Some(replaced) = replaced_in_place(target, self.index) {
             let call = js.call(
                 self.runtime_member(RuntimeValue::Mem, replaced.method.as_str()),
                 [self.compile_expr(replaced.reference), value],
@@ -266,7 +267,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let unsupported =
             "rydshift: an assignment that drops the old value of this place is not generated yet";
-        if let Some(replaced) = replaced_in_place(target) {
+        if let Some(replaced) = replaced_in_place(target, self.index) {
             // The reference is evaluated once and named: both the drop and the store use it.
             let reference = self.held_base(
                 self.compile_expr(replaced.reference),
@@ -428,7 +429,10 @@ struct ReplacedInPlace<'ir> {
     method: MemMethod,
 }
 
-fn replaced_in_place(target: &Expression) -> Option<ReplacedInPlace<'_>> {
+fn replaced_in_place<'target>(
+    target: &'target Expression,
+    index: &CrateIndex<'_>,
+) -> Option<ReplacedInPlace<'target>> {
     let ExpressionKind::Deref(reference) = &target.kind else {
         return None;
     };
@@ -439,7 +443,7 @@ fn replaced_in_place(target: &Expression) -> Option<ReplacedInPlace<'_>> {
     else {
         return None;
     };
-    if boxed_mutable_reference(pointee) {
+    if boxed_mutable_reference(pointee, index) {
         return None;
     }
     let method = if matches!(

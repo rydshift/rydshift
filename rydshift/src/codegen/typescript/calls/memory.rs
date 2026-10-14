@@ -41,14 +41,14 @@ impl<'a> TsCodegen<'_, 'a> {
             MemFunction::Swap if generic => MemMethod::SwapThrough,
             MemFunction::Replace | MemFunction::Take if generic => MemMethod::ReplaceThrough,
             MemFunction::Swap => {
-                if boxed_mutable_reference(place_type) {
+                if boxed_mutable_reference(place_type, self.index) {
                     MemMethod::Swap
                 } else {
                     MemMethod::SwapObjects
                 }
             }
             MemFunction::Replace | MemFunction::Take => {
-                if boxed_mutable_reference(place_type) {
+                if boxed_mutable_reference(place_type, self.index) {
                     MemMethod::Replace
                 } else if matches!(
                     place_type.peel_references(),
@@ -64,7 +64,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         };
         let mut values: Vec<JsExpression<'a>> = values.collect();
-        if !boxed_mutable_reference(place_type)
+        if !boxed_mutable_reference(place_type, self.index)
             && let (Some(argument), Some(place)) = (arguments.first(), values.first_mut())
         {
             let source = memory_place(argument);

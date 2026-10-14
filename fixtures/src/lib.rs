@@ -59,6 +59,7 @@ pub mod value_semantics;
 pub mod issue_collections;
 pub mod issue_control_flow;
 pub mod issue_cross_module_impl;
+pub mod issue_enum_references;
 pub mod issue_formatting;
 pub mod issue_generics;
 pub mod issue_naming;

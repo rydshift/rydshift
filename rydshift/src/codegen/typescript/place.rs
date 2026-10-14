@@ -9,6 +9,7 @@ use super::runtime::vec::VecMethod;
 use super::types::boxed_mutable_reference;
 use super::{TsCodegen, index_number};
 use crate::codegen::traits::Codegen;
+use crate::codegen::typescript::index::CrateIndex;
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::pattern::ReferenceMutability;
 use crate::ir::std_item::StdType;
@@ -77,6 +78,7 @@ impl PatternPlace {
                             ReferenceMutability::Shared
                         },
                         pointee,
+                        codegen.index,
                     ),
                     Type::Unit
                     | Type::Never
@@ -170,7 +172,12 @@ impl PatternPlace {
         Self::SomePayload(Box::new(self), Payload { ty, holding })
     }
 
-    pub(super) fn dereference(self, mutability: ReferenceMutability, pointee: &Type) -> Self {
+    pub(super) fn dereference(
+        self,
+        mutability: ReferenceMutability,
+        pointee: &Type,
+        index: &CrateIndex<'_>,
+    ) -> Self {
         match mutability {
             ReferenceMutability::Shared => self,
             ReferenceMutability::Mutable
@@ -178,7 +185,7 @@ impl PatternPlace {
             {
                 Self::GenericDeref(Box::new(self))
             }
-            ReferenceMutability::Mutable if boxed_mutable_reference(pointee) => {
+            ReferenceMutability::Mutable if boxed_mutable_reference(pointee, index) => {
                 Self::RefValue(Box::new(self))
             }
             ReferenceMutability::Mutable => Self::ObjectDeref(Box::new(self)),

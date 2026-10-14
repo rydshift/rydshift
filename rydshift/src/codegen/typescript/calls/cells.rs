@@ -159,7 +159,7 @@ impl<'a> TsCodegen<'_, 'a> {
         });
         let through_reference = matches!(
             output,
-            Type::Reference { mutable: true, pointee } if boxed_mutable_reference(pointee)
+            Type::Reference { mutable: true, pointee } if boxed_mutable_reference(pointee, self.index)
         );
         if guarded && !through_reference {
             self.js.member(value, GuardMember::Value.as_str())

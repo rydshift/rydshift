@@ -36,12 +36,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .iter()
             .enumerate()
             .map(|(variant_index, variant)| {
-                if adt.kind == AdtKind::Enum
-                    && adt
-                        .variants
-                        .iter()
-                        .all(|candidate| candidate.fields.is_empty())
-                {
+                if adt.is_fieldless_enum() {
                     return self.js.ty_string_literal(&variant.name);
                 }
                 let mut fields = Vec::new();

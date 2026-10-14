@@ -77,8 +77,8 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::HashMap | CollectionKind::BTreeMap
         );
         // Values that are objects are handed out themselves, not through a reference object.
-        let direct_values =
-            if map { second } else { first }.is_some_and(|value| !boxed_mutable_reference(value));
+        let direct_values = if map { second } else { first }
+            .is_some_and(|value| !boxed_mutable_reference(value, self.index));
         let value_member = if map && operation == CollectionOperation::GetMut {
             Some(ValueMember::Get)
         } else if map && operation == CollectionOperation::GetOrInsertWith {

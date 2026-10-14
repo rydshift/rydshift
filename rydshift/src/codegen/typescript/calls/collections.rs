@@ -7,6 +7,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
 use super::super::types::boxed_mutable_reference;
+use crate::codegen::typescript::index::CrateIndex;
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::StdType;
@@ -79,7 +80,7 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionFunction::IntoIter(kind) => (kind, CollectionMethod::Iter),
             CollectionFunction::OrInsert(kind) => (
                 kind,
-                if boxed_output(output) {
+                if boxed_output(output, self.index) {
                     CollectionMethod::OrInsert
                 } else {
                     CollectionMethod::OrInsertValue
@@ -101,7 +102,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 (
                     kind,
-                    if boxed_output(output) {
+                    if boxed_output(output, self.index) {
                         CollectionMethod::OrDefault
                     } else {
                         CollectionMethod::OrDefaultValue
@@ -110,7 +111,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             CollectionFunction::OrInsertWith(kind) => (
                 kind,
-                if boxed_output(output) {
+                if boxed_output(output, self.index) {
                     CollectionMethod::OrInsertWith
                 } else {
                     CollectionMethod::OrInsertWithValue
@@ -118,7 +119,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             CollectionFunction::OrInsertWithKey(kind) => (
                 kind,
-                if boxed_output(output) {
+                if boxed_output(output, self.index) {
                     CollectionMethod::OrInsertWithKey
                 } else {
                     CollectionMethod::OrInsertWithKeyValue
@@ -157,8 +158,8 @@ fn collection_proofs(function: CollectionFunction, proofs: &[Proof]) -> Vec<&Pro
     proofs.iter().collect()
 }
 
-fn boxed_output(output: &Type) -> bool {
-    matches!(output, Type::Reference { pointee, .. } if boxed_mutable_reference(pointee))
+fn boxed_output(output: &Type, index: &CrateIndex<'_>) -> bool {
+    matches!(output, Type::Reference { pointee, .. } if boxed_mutable_reference(pointee, index))
 }
 
 fn boxed_entry_output(output: &Type) -> bool {

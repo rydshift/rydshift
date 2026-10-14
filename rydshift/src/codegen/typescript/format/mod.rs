@@ -392,7 +392,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     VecMethod::IndexMutRange
                 } else if let Type::Reference { pointee, .. } = output
-                    && super::types::boxed_mutable_reference(pointee)
+                    && super::types::boxed_mutable_reference(pointee, self.index)
                 {
                     VecMethod::IndexMut
                 } else {

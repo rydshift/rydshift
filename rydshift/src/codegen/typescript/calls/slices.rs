@@ -68,7 +68,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A mutable borrow of an element that is an object is the object itself; any other
         // is a reference to its place in the slice.
-        let boxed = element.is_some_and(boxed_mutable_reference);
+        let boxed = element.is_some_and(|held| boxed_mutable_reference(held, self.index));
         // `get` takes a position or a range of them.
         let by_range = !matches!(
             arguments.get(1).map(|index| index.ty.peel_references()),

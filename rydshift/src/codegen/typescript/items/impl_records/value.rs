@@ -4,6 +4,7 @@ use crate::codegen::traits::Codegen;
 use crate::codegen::typescript::TsCodegen;
 use crate::codegen::typescript::calls::records::runtime_bound;
 use crate::codegen::typescript::drops::carries_associated_glue;
+use crate::codegen::typescript::index::CrateIndex;
 use crate::codegen::typescript::items::substitutions::{
     substitute_self, substitute_trait_ref, substitute_trait_type,
 };
@@ -24,7 +25,7 @@ use oxc_ast::ast::Expression as JsExpression;
 /// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
 /// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
 /// type parameter.
-fn object_reference(declared: &Type, concrete: &Type) -> bool {
+fn object_reference(declared: &Type, concrete: &Type, index: &CrateIndex<'_>) -> bool {
     matches!(
         declared,
         Type::Reference { mutable: true, pointee }
@@ -35,7 +36,7 @@ fn object_reference(declared: &Type, concrete: &Type) -> bool {
             if !matches!(
                 pointee.as_ref(),
                 Type::Parameter(_) | Type::Projection { .. } | Type::Function { .. } | Type::TraitObject(_)
-            ) && !boxed_mutable_reference(pointee)
+            ) && !boxed_mutable_reference(pointee, index)
     )
 }
 
@@ -71,7 +72,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|(index, ty)| {
                     declared
                         .and_then(|method| method.params.get(index))
-                        .is_some_and(|declared| object_reference(declared, ty))
+                        .is_some_and(|declared| object_reference(declared, ty, self.index))
                 })
                 .collect();
             // What the function takes for the generics it declares itself. A caller follows the

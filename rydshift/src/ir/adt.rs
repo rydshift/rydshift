@@ -21,6 +21,18 @@ pub struct Adt {
     pub reachable: bool,
 }
 
+impl Adt {
+    /// Whether the type is an enum none of whose variants holds anything: a value of it is
+    /// which variant it is and no more.
+    pub fn is_fieldless_enum(&self) -> bool {
+        self.kind == AdtKind::Enum
+            && self
+                .variants
+                .iter()
+                .all(|variant| variant.fields.is_empty())
+    }
+}
+
 #[derive(Debug)]
 pub struct Variant {
     pub name: String,
