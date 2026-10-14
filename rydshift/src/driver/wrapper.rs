@@ -9,6 +9,7 @@ use rustc_middle::ty::TyCtxt;
 
 use super::island::file::FileCrate;
 use super::island::{session, write_manifest};
+use super::toolchain::Toolchain;
 use super::{CrateKind, ISLAND_ENV, ISLANDS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV};
 use crate::codegen::traits::Backend;
 use crate::codegen::typescript::{TypeScript, Wasm};
@@ -148,7 +149,9 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
             return ExitCode::FAILURE;
         }
     };
-    match alone.build_islands(&exe, out) {
+    let built =
+        Toolchain::linked().and_then(|toolchain| alone.build_islands(&toolchain, &exe, out));
+    match built {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {
             eprintln!("error: {message}");

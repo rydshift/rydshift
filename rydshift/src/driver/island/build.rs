@@ -5,6 +5,7 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::Command as Process;
 
+use super::super::toolchain::Toolchain;
 use super::{read_manifest, write_manifest};
 use crate::codegen::traits::IslandTarget;
 use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
@@ -14,6 +15,7 @@ use crate::island::wasm::{Declarations, declarations};
 
 /// How cargo is run for the package being built.
 pub(in crate::driver) struct Cargo<'build> {
+    pub toolchain: &'build Toolchain,
     /// This program, which cargo runs in place of rustc.
     pub exe: &'build Path,
     /// The arguments every cargo run of the build takes: the package, where it is, and the
@@ -133,13 +135,13 @@ fn build_island(
     let triple = manifest.target.triple();
     // Cargo does not know what is written into the crate, so nothing it kept of an earlier
     // island is the one this manifest describes.
-    let mut clean = Process::new("cargo");
+    let mut clean = cargo.toolchain.cargo();
     clean
         .arg("clean")
         .args(cargo.common)
         .args(["--target", triple]);
     run(clean, "`cargo clean` for the island")?;
-    let mut build = Process::new("cargo");
+    let mut build = cargo.toolchain.cargo();
     build.arg("rustc").args(cargo.common);
     let file = match built {
         Built::Library => {

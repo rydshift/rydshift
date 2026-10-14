@@ -2,15 +2,17 @@
 
 mod config;
 mod island;
+mod toolchain;
 pub(super) mod wrapper;
 
 use std::path::{Path, PathBuf};
-use std::process::{Command as Process, ExitCode};
+use std::process::ExitCode;
 
 use serde::Deserialize;
 
 use crate::codegen::typescript::Wasm;
 use config::Config;
+use toolchain::Toolchain;
 
 pub const USAGE: &str = "usage:
   rydshift build [--manifest-path <Cargo.toml>] [-p <package>] [--wasm] --out <dir>
@@ -163,8 +165,8 @@ struct Target {
     kind: Vec<String>,
 }
 
-fn metadata(manifest_path: Option<&Path>) -> Result<Metadata, String> {
-    let mut cargo = Process::new("cargo");
+fn metadata(toolchain: &Toolchain, manifest_path: Option<&Path>) -> Result<Metadata, String> {
+    let mut cargo = toolchain.cargo();
     cargo.args(["metadata", "--no-deps", "--format-version", "1"]);
     if let Some(manifest_path) = manifest_path {
         cargo.arg("--manifest-path").arg(manifest_path);
@@ -222,7 +224,8 @@ fn build(
 ) -> Result<ExitCode, String> {
     let exe = std::env::current_exe()
         .map_err(|error| format!("cannot locate the rydshift executable: {error}"))?;
-    let metadata = metadata(manifest_path)?;
+    let toolchain = Toolchain::linked()?;
+    let metadata = metadata(&toolchain, manifest_path)?;
     let selected = select_package(&metadata, manifest_path, package)?;
     let package_directory = selected.manifest_path.parent().unwrap_or(Path::new("."));
     let config = Config::load(&[package_directory, &metadata.workspace_root])?;
@@ -274,7 +277,8 @@ fn build(
         common.push(manifest_path.display().to_string());
     }
     // Always re-analyze the package so its output is regenerated.
-    let clean = Process::new("cargo")
+    let clean = toolchain
+        .cargo()
         .arg("clean")
         .args(&common)
         .status()
@@ -288,7 +292,7 @@ fn build(
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
         Err(error) => return Err(format!("cannot empty {}: {error}", manifests.display())),
     }
-    let mut check = Process::new("cargo");
+    let mut check = toolchain.cargo();
     check
         .arg("check")
         .args(&common)
@@ -315,6 +319,7 @@ fn build(
         .map(|target| target.name.clone())
         .collect();
     let cargo = island::build::Cargo {
+        toolchain: &toolchain,
         exe: &exe,
         common: &common,
         package: &package,

@@ -2,6 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
+use super::super::toolchain::Toolchain;
 use super::build::{Cargo, build_islands};
 use crate::driver::CrateKind;
 
@@ -107,7 +108,12 @@ impl FileCrate {
 
     /// Builds the island the analysis left a manifest for, if it left one, and puts it in
     /// `out`.
-    pub(in crate::driver) fn build_islands(&self, exe: &Path, out: &Path) -> Result<(), String> {
+    pub(in crate::driver) fn build_islands(
+        &self,
+        toolchain: &Toolchain,
+        exe: &Path,
+        out: &Path,
+    ) -> Result<(), String> {
         let manifests = self.manifests();
         if !manifests.is_dir() {
             return Ok(());
@@ -129,6 +135,7 @@ impl FileCrate {
             CrateKind::Binary => vec![self.crate_name.clone()],
         };
         let cargo = Cargo {
+            toolchain,
             exe,
             common: &common,
             package: &self.crate_name,
