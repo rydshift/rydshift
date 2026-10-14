@@ -1,5 +1,5 @@
 // Minimal DOM glue - imports the generated Rust library
-import { User, Counter, add, multiply, factorial, isEven, greet } from "../generated/lib.js";
+import { User, Counter, add, multiply, factorial, isEven, greet, checksum, byteAt, byteCounts } from "../generated/lib.js";
 
 // Test runner function for e2e tests
 function runTests() {
@@ -14,6 +14,8 @@ function runTests() {
 		["isEven(4) = true", () => isEven(4)],
 		["isEven(3) = false", () => !isEven(3)],
 		["greet('World')", () => greet("World") === "Hello, World!"],
+		["checksum('hello') in the island", () => checksum("hello") === 1335831723],
+		["byteAt('abc', 1) in the island", () => byteAt("abc", 1) === 98],
 	];
 	let passed = 0, failed = 0;
 	for (const [, fn] of testCases) {
@@ -23,7 +25,7 @@ function runTests() {
 }
 
 // Expose for e2e tests
-window.__rydshiftTests = { User, Counter, add, multiply, factorial, isEven, greet, runTests };
+window.__rydshiftTests = { User, Counter, add, multiply, factorial, isEven, greet, checksum, byteAt, byteCounts, runTests };
 
 // State
 let currentUser = null;
@@ -97,6 +99,26 @@ $("greet-btn").onclick = () => {
 	$("greet-result").textContent = greet(name);
 };
 
+// Island handlers: each calls into the crate's WebAssembly
+$("island-checksum").onclick = () => {
+	$("island-result").textContent = `Checksum: ${checksum($("island-text").value)}`;
+};
+
+$("island-counts").onclick = () => {
+	const counts = byteCounts($("island-text").value);
+	$("island-result").textContent = `Bytes: ${counts.map(([byte, count]) => `${byte}x${count}`).join(" ")}`;
+};
+
+$("island-byte").onclick = () => {
+	const index = parseInt($("island-index").value);
+	try {
+		$("island-byte-result").textContent = `Byte: ${byteAt($("island-text").value, index)}`;
+	} catch (error) {
+		// A panic in the island arrives here as the panic it is.
+		$("island-byte-result").textContent = `Panicked: ${error.message}`;
+	}
+};
+
 // Run initial tests and display results
 const tests = [
 	["User.make creates user", () => User.make(1, "Test", "test@test.com").name === "Test"],
@@ -109,6 +131,8 @@ const tests = [
 	["isEven(4) = true", () => isEven(4)],
 	["isEven(3) = false", () => !isEven(3)],
 	["greet('World')", () => greet("World") === "Hello, World!"],
+	["checksum('hello') in the island", () => checksum("hello") === 1335831723],
+	["byteAt('abc', 1) in the island", () => byteAt("abc", 1) === 98],
 ];
 
 let passed = 0, failed = 0;

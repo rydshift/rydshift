@@ -125,3 +125,52 @@ pub fn is_even(n: i32) -> bool {
 pub fn greet(name: &str) -> String {
     format!("Hello, {}!", name)
 }
+
+// ============================================================================
+// Island: memory as bytes, which TypeScript has no form for. With `wasm = true`
+// in rydshift.toml these are compiled to WebAssembly and called from the page.
+// ============================================================================
+
+/// The FNV-1a hash of a text's bytes, read one at a time through a raw pointer.
+pub fn checksum(text: &str) -> u32 {
+    let bytes = text.as_bytes();
+    let start = bytes.as_ptr();
+    let mut hash: u32 = 2_166_136_261;
+    for offset in 0..bytes.len() {
+        // SAFETY: `offset` is less than the length of the slice `start` points to.
+        let byte = unsafe { *start.add(offset) };
+        hash = (hash ^ u32::from(byte)).wrapping_mul(16_777_619);
+    }
+    hash
+}
+
+/// The byte of a text at `index`. Panics for an index past the end.
+pub fn byte_at(text: &str, index: u32) -> u8 {
+    let bytes = text.as_bytes();
+    assert!(
+        (index as usize) < bytes.len(),
+        "index {index} is past the end of {} bytes",
+        bytes.len()
+    );
+    // SAFETY: the index was checked against the length just above.
+    unsafe { *bytes.as_ptr().add(index as usize) }
+}
+
+/// How often each byte value of a text occurs, most frequent first, and prints the count.
+pub fn byte_counts(text: &str) -> Vec<(u8, u32)> {
+    let mut counts = [0_u32; 256];
+    let bytes = text.as_bytes();
+    let start = bytes.as_ptr();
+    for offset in 0..bytes.len() {
+        // SAFETY: `offset` is less than the length of the slice `start` points to.
+        counts[usize::from(unsafe { *start.add(offset) })] += 1;
+    }
+    let mut found: Vec<(u8, u32)> = (0_u8..=255)
+        .zip(counts)
+        .filter(|(_, count)| *count > 0)
+        .collect();
+    found.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
+    println!("island counted {} distinct bytes", found.len());
+    found
+}
+

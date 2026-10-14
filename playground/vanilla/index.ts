@@ -15,6 +15,8 @@ const FILES = new Map<string, { path: string; contentType: string }>([
 	["/", { path: "public/index.html", contentType: "text/html; charset=utf-8" }],
 	["/app.js", { path: "public/app.js", contentType: "text/javascript; charset=utf-8" }],
 	["/generated/lib.js", { path: "generated/lib.js", contentType: "text/javascript; charset=utf-8" }],
+	// The crate's island, which the generated library loads from beside itself.
+	["/generated/vanilla_playground.wasm", { path: "generated/vanilla_playground.wasm", contentType: "application/wasm" }],
 ]);
 
 Deno.serve({ port: PORT }, async (request) => {

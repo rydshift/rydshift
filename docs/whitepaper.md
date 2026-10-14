@@ -388,15 +388,36 @@ decision is a configuration error.
   enabling WebAssembly would make the code faster. The kernel exists
   (`mirror/kernel`) and is what the port is verified against; generated code does
   not use it yet.
-- **Islands:** a function or module the compiler cannot translate, whose
-  signature can cross the boundary (numbers, strings, byte buffers, plain data,
-  opaque handles), is compiled by rustc for `wasm32` and called through generated
-  TypeScript bindings. The rest of the crate is translated as usual.
+- **Islands:** a function the compiler cannot translate, whose signature can
+  cross the boundary, is compiled by rustc and called through a generated
+  TypeScript function of the same name and signature. The rest of the crate is
+  translated as usual. The whole crate is compiled a second time for
+  `wasm32-wasip1`, with one export written into it for each island function, so
+  an island function calls whatever else the crate has as Rust does, and what
+  only island code calls needs no export and may take anything.
+- **What crosses:** by value. A number, a `bool` or a `char` is one value of the
+  machine. Text, vectors, arrays, tuples, options, results, and the crate's
+  structs and enums of plain data cross as bytes, in one little-endian form both
+  sides are tested against. A shared borrow is held by the export and lent for
+  the call; a mutable one is written back when the call ends, however it ends.
+- **Exactness:** an island is Rust on a target of its own, and is held to the
+  program the crate was analysed as. A panic unwinds inside it, with every
+  destructor run, and goes on through the TypeScript as the panic it is, so the
+  island's standard library is built to unwind. What the island prints goes
+  through the program's own output, in order. A pointer is 32 bits there:
+  `usize` and `isize` do not cross, and a layout query whose answer differs
+  between the two targets stops the build at the query. What is written into the
+  crate moves no line of it. Float functions the island computes are Rust's own
+  `libm`, which is what the runtime ports.
 - **Rejection rule:** code that needs WebAssembly and whose signature cannot
-  cross the boundary (it takes a closure, a trait object or a translated
-  collection by reference) is rejected with or without the opt-in. This is the
-  only Rust the compiler refuses outright.
-- **Current:** not implemented.
+  cross the boundary (it takes a closure, a trait object or a collection other
+  than a vector) is rejected with or without the opt-in, unless nothing
+  translated can reach it. This is the only Rust the compiler refuses outright.
+- **Current:** islands are built for a library by `rydshift build`: functions
+  of modules and methods of impls, with every kind of value above. Not yet: a
+  type with a raw pointer or a union in it as an opaque handle, items set aside
+  by name in `rydshift.toml`, a static both sides would hold, islands of a binary
+  and of `rydshift compile`, and runtime kernels in generated code.
 
 ### 5.17 Callers outside the translated code
 

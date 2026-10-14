@@ -192,3 +192,28 @@ describe("String Functions", () => {
 		expect(greet("")).toBe("Hello, !");
 	});
 });
+
+describe("Island", () => {
+	test("should hash a text's bytes in the island", async () => {
+		const { checksum } = await import(LIB_PATH);
+
+		expect(checksum("hello")).toBe(1335831723);
+		expect(checksum("")).toBe(2166136261);
+		expect(checksum("café \u{1F600}")).toBe(3693638546);
+	});
+
+	test("should give back a list of pairs from the island", async () => {
+		const { byteCounts } = await import(LIB_PATH);
+
+		expect(byteCounts("banana")).toEqual([[97, 3], [110, 2], [98, 1]]);
+		expect(byteCounts("")).toEqual([]);
+	});
+
+	test("should throw a panic in the island as the panic it is, and go on", async () => {
+		const { byteAt } = await import(LIB_PATH);
+
+		expect(byteAt("abc", 2)).toBe(99);
+		expect(() => byteAt("abc", 7)).toThrow("index 7 is past the end of 3 bytes");
+		expect(byteAt("abc", 0)).toBe(97);
+	});
+});

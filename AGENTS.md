@@ -197,6 +197,10 @@ pixi run deno run -A scripts/transpile.ts
 pixi run npx playwright test
 ```
 
+The playground's crate opts in to WebAssembly and has an island, which the page loads from
+`generated/` and calls: `e2e/islands.spec.ts` is the one check that an island runs in a
+browser.
+
 The tests use whatever already answers on port 3000 and start the playground only when
 nothing does, so with another program on that port they run against it.
 `PLAYGROUND_PORT=<port>` moves the server and the tests together.
