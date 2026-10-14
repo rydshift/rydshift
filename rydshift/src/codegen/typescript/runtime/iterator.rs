@@ -200,3 +200,24 @@ impl IterMethod {
         }
     }
 }
+
+/// A field of the operations `Iter.sum` and `Iter.product` are handed: what an integer's or a
+/// float's namespace has, or what generated code puts together in its place.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum NumericOpsField {
+    SumIdentity,
+    ProductIdentity,
+    Add,
+    Mul,
+}
+
+impl NumericOpsField {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::SumIdentity => "sumIdentity",
+            Self::ProductIdentity => "productIdentity",
+            Self::Add => "add",
+            Self::Mul => "mul",
+        }
+    }
+}

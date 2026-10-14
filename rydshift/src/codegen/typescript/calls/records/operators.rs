@@ -5,13 +5,22 @@ use oxc_ast::ast::Expression as JsExpression;
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::javascript::ReferenceField;
 use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
 use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, TraitId};
+use crate::ir::operator::{BinaryOp, Overflow, UnaryOp};
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::types::Type;
+
+/// The function of an integer's namespace that `op` is in a crate without overflow checks,
+/// where the operators of the standard library wrap; none where it is the same either way.
+fn wrapping_function(op: BinaryOp) -> Option<IntMethod> {
+    let wrapping = IntMethod::of_operator(op, Overflow::Wrapping)?;
+    (Some(wrapping) != IntMethod::of_operator(op, Overflow::Checked)).then_some(wrapping)
+}
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of an operator trait or of `Index` for a number, a bool, text or a time value: a
@@ -43,6 +52,24 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let js = &self.js;
         let trait_id = bound.trait_ref.trait_id;
+        // In a crate without overflow checks, an integer's operator wraps.
+        let wrapping = matches!(bound.trait_ref.self_ty.peel_references(), Type::Int(_))
+            && self.krate.overflow == Overflow::Wrapping;
+        let wrapping_op = |op: BinaryOp| wrapping.then(|| wrapping_function(op)).flatten();
+        if let TraitId::Std(StdTrait::Binary(op)) = trait_id
+            && let (Some(function), Some(method)) = (wrapping_op(op), TraitMethod::of_binary(op))
+        {
+            return Some(js.object([(
+                method.as_str().to_string(),
+                self.runtime_member(namespace, function.as_str()),
+            )]));
+        }
+        if trait_id == TraitId::Std(StdTrait::Unary(UnaryOp::Neg)) && wrapping {
+            return Some(js.object([(
+                TraitMethod::Neg.as_str().to_string(),
+                self.runtime_member(namespace, IntMethod::WrappingNeg.as_str()),
+            )]));
+        }
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id {
             let member = TraitRecordMember::of_binary(op)?;
             return Some(self.runtime_member(namespace, member.as_str()));
@@ -65,11 +92,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let target = RecordParameter::Left.as_str();
         let operand = RecordParameter::Right.as_str();
         let self_ty = bound.trait_ref.self_ty.peel_references();
-        let combined = js.call(
-            js.member(
+        let combine_function = match wrapping_op(op) {
+            Some(function) => self.runtime_member(namespace, function.as_str()),
+            None => js.member(
                 self.runtime_member(namespace, record.as_str()),
                 combine.as_str(),
             ),
+        };
+        let combined = js.call(
+            combine_function,
             [
                 js.member(js.ident(target), ReferenceField::Value.as_str()),
                 js.ident(operand),

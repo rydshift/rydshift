@@ -2,6 +2,7 @@
 members = [
 	"fixtures",
 	"fixtures/islands",
+	"fixtures/wrapping",
 	"mirror/island",
 	"mirror/island_probe",
 	"mirror/kernel",
@@ -31,6 +32,11 @@ codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_islands]
 codegen-backend = "llvm"
+
+# What a release build is: an integer that overflows wraps.
+[profile.dev.package.fixtures_wrapping]
+codegen-backend = "llvm"
+overflow-checks = false
 
 [profile.dev.package.tooling]
 codegen-backend = "llvm"

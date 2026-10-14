@@ -119,7 +119,11 @@ code in the parity suite and the vanilla playground.
   module whose `pub fn main()` and `pub fn panic_case_*()` are test entries.
   `fail/` holds programs the compiler must reject, each a single file or a package directory.
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
-  in to WebAssembly: its modules have functions set aside for an island.
+  in to WebAssembly: its modules have functions set aside for an island. `wrapping/` is one
+  (`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the
+  workspace manifest sets for the package: an integer that overflows wraps there, in the
+  operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
+  operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
 - `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
   `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
   runtime's numeric modules, from the generators in `numeric-modules/`) and `measure/` (bundle

@@ -20,4 +20,9 @@ pub const SUITES: &[Suite] = &[
         package: "fixtures_islands",
         directory: "fixtures/islands",
     },
+    // Compiled without overflow checks, as a release build is.
+    Suite {
+        package: "fixtures_wrapping",
+        directory: "fixtures/wrapping",
+    },
 ];
