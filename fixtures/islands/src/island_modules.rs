@@ -50,6 +50,16 @@ fn around_a_function() -> u32 {
     within() + 100
 }
 
+fn around_a_type(scale: u32) -> u32 {
+    struct Within(u32);
+    impl Within {
+        fn measured(&self) -> u32 {
+            self.0 * std::mem::size_of::<u16>() as u32
+        }
+    }
+    Within(scale).measured()
+}
+
 fn around_a_closure(scale: u32) -> u32 {
     let measure = || std::mem::align_of::<u16>() as u32;
     measure() * scale
@@ -102,7 +112,12 @@ pub fn main() {
         inner::deeper::shown()
     );
     println!("from a macro: {}", from_a_macro());
-    println!("around: {} {}", around_a_function(), around_a_closure(21));
+    println!(
+        "around: {} {} {}",
+        around_a_function(),
+        around_a_closure(21),
+        around_a_type(9)
+    );
     // SAFETY: the function is safe to call with any value.
     println!("unsafe: {}", unsafe { unchecked(41) });
     println!("raw names: {}", r#loop(40));

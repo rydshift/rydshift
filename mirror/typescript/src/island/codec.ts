@@ -1,11 +1,17 @@
 import type { Scalar } from "./island.ts";
+import {
+	readF32, readF64, readI16, readI32, readI64, readI8, readU16, readU32, readU64, readU8,
+	type Wire, type Writer,
+	writeF32, writeF64, writeI16, writeI32, writeI64, writeI8, writeU16, writeU32, writeU64, writeU8,
+} from "./wire.ts";
 
 /**
- * How one kind of value crosses to an island: what the island is handed for it, and what its
- * answer is read as. A WebAssembly function takes and gives numbers and big integers, so a
- * value that is neither in the program is one of them on the way.
+ * How one kind of value crosses to an island as itself: what the island is handed for it, and
+ * what its answer is read as. A WebAssembly function takes and gives numbers and big
+ * integers, so a value that is neither in the program is one of them on the way. The same
+ * value crosses as bytes where it is part of something that does.
  */
-export interface Codec<T> {
+export interface Codec<T> extends Wire<T> {
 	lower(value: T): Scalar;
 	lift(raw: unknown): T;
 }
@@ -20,27 +26,117 @@ function wide(raw: unknown): bigint {
 	return raw;
 }
 
-/** An integer that fits a WebAssembly `i32` as it is. */
-const narrow: Codec<number> = { lower: (value) => value, lift: number };
+export const i8: Codec<number> = {
+	lower: (value) => value,
+	lift: number,
+	encode: writeI8,
+	decode: readI8,
+};
+export const i16: Codec<number> = {
+	lower: (value) => value,
+	lift: number,
+	encode: writeI16,
+	decode: readI16,
+};
+export const i32: Codec<number> = {
+	lower: (value) => value,
+	lift: number,
+	encode: writeI32,
+	decode: readI32,
+};
+export const u8: Codec<number> = {
+	lower: (value) => value,
+	lift: number,
+	encode: writeU8,
+	decode: readU8,
+};
+export const u16: Codec<number> = {
+	lower: (value) => value,
+	lift: number,
+	encode: writeU16,
+	decode: readU16,
+};
+export const u32: Codec<number> = {
+	lower: (value) => value,
+	/** WebAssembly has no unsigned type: the bits come back as a signed integer. */
+	lift: (raw) => number(raw) >>> 0,
+	encode: writeU32,
+	decode: readU32,
+};
+export const i64: Codec<bigint> = {
+	lower: (value) => value,
+	lift: wide,
+	encode: writeI64,
+	decode: readI64,
+};
+export const u64: Codec<bigint> = {
+	lower: (value) => value,
+	lift: (raw) => BigInt.asUintN(64, wide(raw)),
+	encode: writeU64,
+	decode: readU64,
+};
+export const f32: Codec<number> = {
+	lower: (value) => value,
+	lift: number,
+	encode: writeF32,
+	decode: readF32,
+};
+export const f64: Codec<number> = {
+	lower: (value) => value,
+	lift: number,
+	encode: writeF64,
+	decode: readF64,
+};
 
-export const i8: Codec<number> = narrow;
-export const i16: Codec<number> = narrow;
-export const i32: Codec<number> = narrow;
-export const u8: Codec<number> = narrow;
-export const u16: Codec<number> = narrow;
-/** WebAssembly has no unsigned type: the bits come back as a signed integer. */
-export const u32: Codec<number> = { lower: (value) => value, lift: (raw) => number(raw) >>> 0 };
-export const i64: Codec<bigint> = { lower: (value) => value, lift: wide };
-export const u64: Codec<bigint> = { lower: (value) => value, lift: (raw) => BigInt.asUintN(64, wide(raw)) };
-export const f32: Codec<number> = narrow;
-export const f64: Codec<number> = narrow;
-export const bool: Codec<boolean> = { lower: (value) => (value ? 1 : 0), lift: (raw) => number(raw) !== 0 };
+/** The low half of a 128-bit integer, and then the high half with its sign. */
+function writeHalves(writer: Writer, value: bigint): undefined {
+	writeU64(writer, BigInt.asUintN(64, value));
+	writeU64(writer, BigInt.asUintN(64, value >> 64n));
+}
+
+/** A 128-bit integer is no one value of the machine, and crosses only as bytes. */
+export const i128: Wire<bigint> = {
+	encode: writeHalves,
+	decode(reader) {
+		const low = readU64(reader);
+		return (readI64(reader) << 64n) | low;
+	},
+};
+export const u128: Wire<bigint> = {
+	encode: writeHalves,
+	decode(reader) {
+		const low = readU64(reader);
+		return (readU64(reader) << 64n) | low;
+	},
+};
+
+export const bool: Codec<boolean> = {
+	lower: (value) => (value ? 1 : 0),
+	lift: (raw) => number(raw) !== 0,
+	encode(writer, value) { writeU8(writer, value ? 1 : 0); },
+	decode(reader) {
+		const byte = readU8(reader);
+		if (byte > 1) throw new Error(`the byte ${byte} of the island's answer is not a bool`);
+		return byte === 1;
+	},
+};
+
+function scalarOf(value: string): number {
+	const scalar = value.codePointAt(0);
+	if (scalar === undefined) throw new Error("an empty string is not a char");
+	return scalar;
+}
+
 /** A `char` is a string of one scalar in the program and the scalar's number in the island. */
 export const char: Codec<string> = {
-	lower(value) {
-		const scalar = value.codePointAt(0);
-		if (scalar === undefined) throw new Error("an empty string is not a char");
-		return scalar;
-	},
+	lower: scalarOf,
 	lift: (raw) => String.fromCodePoint(number(raw)),
+	encode(writer, value) { writeU32(writer, scalarOf(value)); },
+	decode(reader) {
+		const scalar = readU32(reader);
+		if (scalar > 0x10FFFF || (scalar >= 0xD800 && scalar <= 0xDFFF)) {
+			throw new Error(`0x${scalar.toString(16)} in the island's answer is not a char`);
+		}
+		return String.fromCodePoint(scalar);
+	},
 };

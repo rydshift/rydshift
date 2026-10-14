@@ -13,12 +13,27 @@ pub enum Scalar {
 }
 
 impl Scalar {
-    pub fn ty(self) -> Type {
-        match self {
-            Scalar::Bool => Type::Bool,
-            Scalar::Char => Type::Char,
-            Scalar::Int(int) => Type::Int(int),
-            Scalar::Float(float) => Type::Float(float),
+    /// The scalar `ty` is, when it is one.
+    pub fn of(ty: &Type) -> Option<Scalar> {
+        match ty {
+            Type::Bool => Some(Scalar::Bool),
+            Type::Char => Some(Scalar::Char),
+            Type::Int(int) => Some(Scalar::Int(*int)),
+            Type::Float(float) => Some(Scalar::Float(*float)),
+            Type::Unit
+            | Type::Never
+            | Type::Str
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Host(_) => None,
         }
     }
 
@@ -43,38 +58,29 @@ impl Scalar {
             Scalar::Float(FloatType::F64) => "f64",
         }
     }
-
-    /// Whether the value is as wide as a pointer of whatever it is compiled for, so that it
-    /// is not the same value on two targets whose pointers differ.
-    pub fn is_pointer_sized(self) -> bool {
-        matches!(self, Scalar::Int(IntType::Isize | IntType::Usize))
-    }
 }
 
-/// A parameter of an island function: the name it was given and how its value crosses.
+/// How the values of a call into an island cross.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Convention {
+    /// Each is one value of the machine: the export takes and gives them as they are.
+    Direct,
+    /// The arguments are written as bytes for the export to read, and so is its answer.
+    Bytes,
+}
+
+/// A parameter of an island function: the name it was given and its type.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct IslandParam {
     pub name: String,
-    pub scalar: Scalar,
+    pub ty: Type,
 }
 
-/// What an island function takes and gives across the boundary.
-#[derive(Clone, PartialEq, Eq, Debug)]
-pub struct IslandSignature {
-    pub params: Vec<IslandParam>,
-    /// What it returns, or `None` for a function that returns nothing.
-    pub output: Option<Scalar>,
-}
-
-impl IslandSignature {
-    pub fn output_type(&self) -> Type {
-        self.output.map_or(Type::Unit, Scalar::ty)
-    }
-}
-
-/// A function set aside for an island, and the export it is reached through.
+/// A function set aside for an island, the export it is reached through, and how its values
+/// cross to it.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Island {
     pub export: String,
-    pub signature: IslandSignature,
+    pub convention: Convention,
+    pub params: Vec<IslandParam>,
 }

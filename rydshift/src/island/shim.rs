@@ -1,128 +1,211 @@
 //! The Rust an island is compiled with that the crate does not have: an export for each
-//! island function, and what the exports stand on.
+//! island function, the codec of each struct and enum that crosses, and what those stand on.
 
-use super::classification::{Home, Safety};
-use crate::ir::island::Island;
+use super::classification::{Crossing, Fields, Home, Lend, Record, RecordShape, Safety};
+use crate::ir::island::Scalar;
 
 /// The module the support source is written into, at the root of the crate.
 const SUPPORT_MODULE: &str = "__rydshift_support";
-/// The module of a module's exports. It is a child of the module whose functions it
-/// exports, so it can name them whatever their visibility.
+/// The module the island's half of the byte codec is written into, at the root of the crate.
+const WIRE_MODULE: &str = "__rydshift_wire";
+/// The module of what is written into a module. It is a child of the module whose items it
+/// names, so it can name them whatever their visibility.
 const EXPORTS_MODULE: &str = "__rydshift_exports";
 
 const SUPPORT_SOURCE: &str = include_str!("../../../mirror/island/src/support.rs");
+const WIRE_SOURCE: &str = include_str!("../../../mirror/island/src/wire.rs");
 
 /// What the exports stand on, as a module of the crate.
 pub fn support_module() -> String {
     format!("mod {SUPPORT_MODULE} {{\n{SUPPORT_SOURCE}}}")
 }
 
-/// The exports of the island functions of one module. It is one line, so that it can be
-/// written before the module's closing brace without moving anything to another line.
-pub fn exports_module<'a>(functions: impl IntoIterator<Item = (&'a Island, &'a Home)>) -> String {
-    let mut source = format!("mod {EXPORTS_MODULE} {{ ");
-    for (island, home) in functions {
-        let params: Vec<String> = island
-            .signature
-            .params
-            .iter()
-            .enumerate()
-            .map(|(index, param)| format!("argument{index}: {}", param.scalar.rust_name()))
-            .collect();
-        let arguments: Vec<String> = (0..island.signature.params.len())
-            .map(|index| format!("argument{index}"))
-            .collect();
-        let output = island
-            .signature
-            .output
-            .map_or_else(String::new, |scalar| format!(" -> {}", scalar.rust_name()));
-        let call = format!("super::{}({})", home.function, arguments.join(", "));
-        let call = match home.safety {
-            Safety::Safe => call,
-            Safety::Unsafe => format!("unsafe {{ {call} }}"),
-        };
-        source.push_str(&format!(
-            "#[unsafe(no_mangle)] pub extern \"C\" fn {export}({params}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {call}) }} ",
-            export = island.export,
-            params = params.join(", "),
+/// The island's half of the byte codec, as a module of the crate.
+pub fn wire_module() -> String {
+    format!("mod {WIRE_MODULE} {{\n{WIRE_SOURCE}}}")
+}
+
+/// An island function as its export is written.
+pub struct Exported<'island> {
+    /// The name of the export.
+    pub export: &'island str,
+    pub crossing: &'island Crossing,
+    pub home: &'island Home,
+}
+
+/// The call of the function with `arguments`, from the module of its exports.
+fn call(home: &Home, arguments: &[String]) -> String {
+    let call = format!("{}({})", home.function, arguments.join(", "));
+    match home.safety {
+        Safety::Safe => call,
+        Safety::Unsafe => format!("unsafe {{ {call} }}"),
+    }
+}
+
+/// The export of a function whose values each cross as themselves.
+fn direct_export(exported: &Exported<'_>, params: &[Scalar], output: Option<Scalar>) -> String {
+    let declared: Vec<String> = params
+        .iter()
+        .enumerate()
+        .map(|(index, scalar)| format!("argument{index}: {}", scalar.rust_name()))
+        .collect();
+    let arguments: Vec<String> = (0..params.len())
+        .map(|index| format!("argument{index}"))
+        .collect();
+    let output = output.map_or_else(String::new, |scalar| format!(" -> {}", scalar.rust_name()));
+    format!(
+        "#[unsafe(no_mangle)] pub extern \"C\" fn {export}({declared}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {call}) }}",
+        export = exported.export,
+        declared = declared.join(", "),
+        call = call(exported.home, &arguments),
+    )
+}
+
+/// The export of a function whose values cross as bytes: it reads each argument into a
+/// value it holds, hands the function those, and writes what the function gives back.
+fn bytes_export(exported: &Exported<'_>, params: &[Lend]) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let mut held = String::new();
+    let mut arguments = Vec::new();
+    for (index, lend) in params.iter().enumerate() {
+        // The type of what is read is the function's to say: the export names none.
+        held.push_str(&format!(
+            "let held{index} = {wire}::Decode::decode(&mut input)?; "
         ));
+        arguments.push(match lend {
+            Lend::Owned => format!("held{index}"),
+            Lend::Lent => format!("{wire}::Lent::lend(&held{index})"),
+        });
+    }
+    format!(
+        "#[unsafe(no_mangle)] pub extern \"C\" fn {export}() {{ crate::{SUPPORT_MODULE}::answered(|input, output| {{ let mut input = {wire}::Input::new(input); {held}input.finish()?; let answer = {call}; {wire}::Encode::encode(&answer, output)?; ::core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
+        export = exported.export,
+        call = call(exported.home, &arguments),
+    )
+}
+
+/// The pattern that takes `fields` apart as `field0`, `field1` and so on, after `path`.
+fn pattern(path: &str, fields: &Fields) -> String {
+    match fields {
+        Fields::Unit => path.to_owned(),
+        Fields::Tuple(count) => {
+            let bound: Vec<String> = (0..*count).map(|index| format!("field{index}")).collect();
+            format!("{path}({})", bound.join(", "))
+        }
+        Fields::Named(names) => {
+            let bound: Vec<String> = names
+                .iter()
+                .enumerate()
+                .map(|(index, name)| format!("{name}: field{index}"))
+                .collect();
+            format!("{path} {{ {} }}", bound.join(", "))
+        }
+    }
+}
+
+/// The value of `fields` after `path`, each field read from the input in order.
+fn construction(path: &str, fields: &Fields) -> String {
+    let read = format!("crate::{WIRE_MODULE}::Decode::decode(input)?");
+    match fields {
+        Fields::Unit => path.to_owned(),
+        Fields::Tuple(count) => {
+            let values: Vec<&str> = (0..*count).map(|_| read.as_str()).collect();
+            format!("{path}({})", values.join(", "))
+        }
+        Fields::Named(names) => {
+            let values: Vec<String> = names.iter().map(|name| format!("{name}: {read}")).collect();
+            format!("{path} {{ {} }}", values.join(", "))
+        }
+    }
+}
+
+fn field_count(fields: &Fields) -> usize {
+    match fields {
+        Fields::Unit => 0,
+        Fields::Tuple(count) => *count,
+        Fields::Named(names) => names.len(),
+    }
+}
+
+/// The statements that write each of `fields`, bound by `pattern`, in order.
+fn writes(fields: &Fields) -> String {
+    (0..field_count(fields))
+        .map(|index| format!("crate::{WIRE_MODULE}::Encode::encode(field{index}, output)?; "))
+        .collect()
+}
+
+/// The island's half of the codec of a struct or an enum: its fields in the order they are
+/// declared, after the number of the variant for an enum. No field's type is named; each is
+/// whatever the type declares.
+fn record_codec(record: &Record) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let name = &record.name;
+    let ok = "::core::result::Result::Ok";
+    let (encode, decode) = match &record.shape {
+        RecordShape::Struct(fields) => (
+            format!(
+                "match self {{ {} => {{ {}{ok}(()) }} }}",
+                pattern("Self", fields),
+                writes(fields)
+            ),
+            format!("{ok}({})", construction("Self", fields)),
+        ),
+        // An enum of no variants has no value to write.
+        RecordShape::Enum(variants) if variants.is_empty() => (
+            "match *self {}".to_owned(),
+            format!(
+                "match {wire}::decode_variant(input)? {{ index => ::core::result::Result::Err({wire}::Malformed::Variant(index)) }}"
+            ),
+        ),
+        RecordShape::Enum(variants) => {
+            let mut written = String::new();
+            let mut read = String::new();
+            for (index, (variant, fields)) in variants.iter().enumerate() {
+                let path = format!("Self::{variant}");
+                written.push_str(&format!(
+                    "{} => {{ {wire}::encode_variant({index}, output)?; {}{ok}(()) }} ",
+                    pattern(&path, fields),
+                    writes(fields)
+                ));
+                read.push_str(&format!(
+                    "{index} => {ok}({}), ",
+                    construction(&path, fields)
+                ));
+            }
+            (
+                format!("match self {{ {written}}}"),
+                format!(
+                    "match {wire}::decode_variant(input)? {{ {read}index => ::core::result::Result::Err({wire}::Malformed::Variant(index)) }}"
+                ),
+            )
+        }
+    };
+    format!(
+        "impl {wire}::Encode for super::{name} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {encode} }} }} impl {wire}::Decode for super::{name} {{ fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<Self, {wire}::Malformed> {{ {decode} }} }}"
+    )
+}
+
+/// What is written into one module: the exports of its island functions and the codecs of
+/// its structs and enums that cross. It is one line, so that it can be written before the
+/// module's closing brace without moving anything to another line.
+pub fn exports_module(functions: &[Exported<'_>], records: &[&Record]) -> String {
+    // An impl names its type and its trait as its module does, and so does the export of a
+    // method of it: everything the module can name is named here the same way.
+    let mut source = format!("mod {EXPORTS_MODULE} {{ use super::*; ");
+    for exported in functions {
+        source.push_str(&match exported.crossing {
+            Crossing::Direct { params, output } => direct_export(exported, params, *output),
+            Crossing::Bytes { params } => bytes_export(exported, params),
+        });
+        source.push(' ');
+    }
+    for record in records {
+        source.push_str(&record_codec(record));
+        source.push(' ');
     }
     source.push('}');
     source
 }
 
 #[cfg(test)]
-mod tests {
-    use std::path::PathBuf;
-
-    use super::{exports_module, support_module};
-    use crate::ir::island::{Island, IslandParam, IslandSignature, Scalar};
-    use crate::ir::types::{FloatType, IntType};
-    use crate::island::classification::{Home, Safety};
-    use crate::island::manifest::Position;
-
-    fn home(function: &str, safety: Safety) -> Home {
-        Home {
-            file: PathBuf::from("lib.rs"),
-            position: Position::End,
-            function: function.to_owned(),
-            safety,
-        }
-    }
-
-    fn island(export: &str, params: &[Scalar], output: Option<Scalar>) -> Island {
-        Island {
-            export: export.to_owned(),
-            signature: IslandSignature {
-                params: params
-                    .iter()
-                    .map(|scalar| IslandParam {
-                        name: "as the program names it".to_owned(),
-                        scalar: *scalar,
-                    })
-                    .collect(),
-                output,
-            },
-        }
-    }
-
-    #[test]
-    fn an_export_runs_its_function_guarded_and_names_it_through_the_module_above() {
-        let mix = island(
-            "__rydshift_island_7",
-            &[Scalar::Int(IntType::U8), Scalar::Float(FloatType::F64)],
-            Some(Scalar::Bool),
-        );
-        assert_eq!(
-            exports_module([(&mix, &home("mix", Safety::Safe))]),
-            "mod __rydshift_exports { #[unsafe(no_mangle)] pub extern \"C\" fn __rydshift_island_7(argument0: u8, argument1: f64) -> bool { crate::__rydshift_support::guarded(|| super::mix(argument0, argument1)) } }"
-        );
-    }
-
-    #[test]
-    fn a_function_that_returns_nothing_and_an_unsafe_one() {
-        let pulse = island("__rydshift_island_1", &[], None);
-        let poke = island("__rydshift_island_2", &[Scalar::Char], None);
-        assert_eq!(
-            exports_module([
-                (&pulse, &home("pulse", Safety::Safe)),
-                (&poke, &home("r#match", Safety::Unsafe)),
-            ]),
-            "mod __rydshift_exports { #[unsafe(no_mangle)] pub extern \"C\" fn __rydshift_island_1() { crate::__rydshift_support::guarded(|| super::pulse()) } #[unsafe(no_mangle)] pub extern \"C\" fn __rydshift_island_2(argument0: char) { crate::__rydshift_support::guarded(|| unsafe { super::r#match(argument0) }) } }"
-        );
-    }
-
-    #[test]
-    fn the_exports_are_one_line() {
-        let pulse = island("__rydshift_island_1", &[], None);
-        assert!(!exports_module([(&pulse, &home("pulse", Safety::Safe))]).contains('\n'));
-    }
-
-    #[test]
-    fn the_support_is_the_source_the_exports_name() {
-        let support = support_module();
-        assert!(support.starts_with("mod __rydshift_support {\n"));
-        assert!(support.contains("pub fn guarded<"));
-        assert!(support.ends_with('}'));
-    }
-}
+mod tests;

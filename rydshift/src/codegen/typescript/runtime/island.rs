@@ -11,6 +11,25 @@ pub const ISLAND_BINDING: &str = "island";
 pub enum IslandMember {
     Call,
     Load,
+    /// What the arguments of a call in bytes are written into.
+    Begin,
+    /// The call in bytes itself, which gives its answer to read.
+    Send,
+    /// The check that an answer was read to its end.
+    Finish,
+    /// Names the type of a codec written out in place.
+    Of,
+    Text,
+    Unit,
+    Vec,
+    Array,
+    Option,
+    Result,
+    /// An enum of no fields, by the names of its variants.
+    Names,
+    /// An enum, by what reads each of its variants.
+    Variant,
+    WriteVariant,
 }
 
 impl IslandMember {
@@ -18,6 +37,19 @@ impl IslandMember {
         match self {
             Self::Call => "call",
             Self::Load => "load",
+            Self::Begin => "begin",
+            Self::Send => "send",
+            Self::Finish => "finish",
+            Self::Of => "of",
+            Self::Text => "text",
+            Self::Unit => "unit",
+            Self::Vec => "vec",
+            Self::Array => "array",
+            Self::Option => "option",
+            Self::Result => "result",
+            Self::Names => "names",
+            Self::Variant => "variant",
+            Self::WriteVariant => "writeVariant",
         }
     }
 }
@@ -78,11 +110,14 @@ pub fn host_imports() -> Vec<HostImport> {
         .collect()
 }
 
-/// The two halves of a codec: what hands a value to an island, and what reads its answer.
+/// What a codec does: hand a value to an island as itself and read its answer, or write a
+/// value as bytes and read one from them.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum CodecMethod {
     Lower,
     Lift,
+    Encode,
+    Decode,
 }
 
 impl CodecMethod {
@@ -90,13 +125,15 @@ impl CodecMethod {
         match self {
             Self::Lower => "lower",
             Self::Lift => "lift",
+            Self::Encode => "encode",
+            Self::Decode => "decode",
         }
     }
 }
 
 /// The codec of a scalar in the namespace. A value as wide as a pointer has none: it is not
-/// the same value in a WebAssembly island as in the program, and neither is one of 128 bits
-/// a single value there.
+/// the same value in a WebAssembly island as in the program. One of 128 bits has a codec
+/// that writes and reads it as bytes only.
 pub const fn codec(scalar: Scalar) -> Option<&'static str> {
     Some(match scalar {
         Scalar::Bool => "bool",
@@ -111,8 +148,8 @@ pub const fn codec(scalar: Scalar) -> Option<&'static str> {
         Scalar::Int(IntType::U64) => "u64",
         Scalar::Float(FloatType::F32) => "f32",
         Scalar::Float(FloatType::F64) => "f64",
-        Scalar::Int(IntType::I128 | IntType::U128 | IntType::Isize | IntType::Usize) => {
-            return None;
-        }
+        Scalar::Int(IntType::I128) => "i128",
+        Scalar::Int(IntType::U128) => "u128",
+        Scalar::Int(IntType::Isize | IntType::Usize) => return None,
     })
 }

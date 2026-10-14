@@ -12,10 +12,13 @@ use crate::island::manifest::{Manifest, Unit};
 use crate::island::wasm::{Declarations, declarations};
 
 /// The exports every island has beside its own, from what its exports stand on.
-const SUPPORT_EXPORTS: [&str; 3] = [
+const SUPPORT_EXPORTS: [&str; 6] = [
     "__rydshift_outcome",
     "__rydshift_message",
     "__rydshift_message_length",
+    "__rydshift_input",
+    "__rydshift_output",
+    "__rydshift_output_length",
 ];
 
 /// How cargo is run for the package being built.
@@ -255,6 +258,9 @@ mod tests {
                 "__rydshift_outcome",
                 "__rydshift_message",
                 "__rydshift_message_length",
+                "__rydshift_input",
+                "__rydshift_output",
+                "__rydshift_output_length",
             ]
             .map(str::to_owned)
             .to_vec(),

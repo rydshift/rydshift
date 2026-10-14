@@ -6,6 +6,7 @@ use rustc_middle::ty::{GenericParamDefKind, Ty as RustTy, TypingEnv, Unnormalize
 
 use super::Resolver;
 use super::body::BodyResolver;
+use crate::ir::island::{Island, IslandParam};
 use crate::ir::item::{Code, Constant, ConstantKind, ConstantRead, Function, Item, TypeAlias};
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use adts::resolve_adt;
@@ -219,13 +220,33 @@ pub(super) fn constant_read<'tcx>(
 
 fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Function> {
     let tcx = resolver.tcx;
-    if let Some(island) = resolver.island(def_id.to_def_id()) {
+    if let Some(export) = resolver.island(def_id.to_def_id()) {
         // Its body is rustc's to compile. What the IR keeps is what crosses to reach it.
+        let _owner = resolver.enter(def_id.to_def_id());
+        let signature = tcx.instantiate_bound_regions_with_erased(
+            tcx.fn_sig(def_id)
+                .instantiate_identity()
+                .skip_normalization(),
+        );
+        let span = tcx.def_span(def_id);
+        let params = export
+            .params
+            .iter()
+            .zip(signature.inputs())
+            .map(|(name, input)| IslandParam {
+                name: name.clone(),
+                ty: resolver.resolve_type(*input, span),
+            })
+            .collect();
         return Some(Function {
             symbol: resolver.symbol_of(def_id.to_def_id())?,
             generics: resolver.generics(def_id.to_def_id()),
-            output: island.signature.output_type(),
-            code: Code::Island(island.clone()),
+            output: resolver.resolve_type(signature.output(), span),
+            code: Code::Island(Island {
+                export: export.name.clone(),
+                convention: export.convention,
+                params,
+            }),
             reachable: tcx.effective_visibilities(()).is_reachable(def_id),
         });
     }

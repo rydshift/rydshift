@@ -149,12 +149,19 @@ island. A panic in the island unwinds there, with every destructor run, and
 goes on through the TypeScript as the panic it is; what the island prints
 keeps its place in the program's output.
 
-So far an island function is a free function that is not generic and takes and
-returns `bool`, `char`, integers up to 64 bits and floats. Anything else that
-would need an island is an error that says why it cannot be one. `usize` and
-`isize` do not cross, because a pointer is 32 bits in the island, and a layout
-query whose answer is different there stops the build. Islands of a binary and
-of `rydshift compile` are not built yet.
+An island function is a function or a method of an impl that is not generic
+or `async`. What it takes and returns crosses the boundary by value: numbers,
+`bool`, `char`, `String`, `Vec`, arrays, tuples, `Option`, `Result`, `Box`, and
+structs and enums of the crate made of those that have no destructor. A
+parameter may be a shared borrow of any of them (`&str`, `&[T]`, `&T`,
+`Option<&T>`). Mutable borrows, closures, trait objects and other collections
+do not cross yet, and a function that needs an island and takes one is an error
+that says so. A private helper that only island code calls can take anything:
+it is compiled into the island and never called from TypeScript.
+
+`usize` and `isize` do not cross, because a pointer is 32 bits in the island,
+and a layout query whose answer is different there stops the build. Islands of
+a binary and of `rydshift compile` are not built yet.
 
 The first island build of a target directory compiles the standard library for
 the island's target, which takes a minute and fetches its dependencies. The

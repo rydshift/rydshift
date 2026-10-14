@@ -1,15 +1,15 @@
 //! Selection: which items a back end cannot translate, given what it expresses.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use super::classification::{
-    Candidate, CannotCross, Classification, Home, ItemNeeds, Owner, Session,
+    Candidate, CannotCross, Classification, ItemNeeds, Owner, Place, Reach, Record, Session,
 };
 use super::manifest::{Injection, IslandBuild, Position};
-use super::shim::{exports_module, support_module};
+use super::shim::{Exported, exports_module, support_module, wire_module};
 use crate::codegen::traits::{Capabilities, IslandHost, IslandSupport};
-use crate::ir::island::{Island, IslandSignature};
+use crate::ir::island::Convention;
 use crate::ir::need::{Need, NeedSite};
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 
@@ -32,10 +32,19 @@ pub struct Selection {
     pub set_aside: BTreeSet<SymbolId>,
     /// The items set aside that are reached through an export of an island. Each stands for
     /// itself and for every item written in it.
-    pub islands: BTreeMap<SymbolId, Island>,
+    pub islands: BTreeMap<SymbolId, Export>,
     /// How the island those are exports of is built, when there are any.
     pub build: Option<IslandBuild>,
     pub rejections: Vec<Rejection>,
+}
+
+/// An island function as selection leaves it: the export it is reached through, how its
+/// values cross, and the name each parameter was given.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Export {
+    pub name: String,
+    pub convention: Convention,
+    pub params: Vec<String>,
 }
 
 /// The export an island function is reached through.
@@ -43,67 +52,99 @@ fn export_name(symbol: SymbolId) -> String {
     format!("__rydshift_island_{}", symbol.0)
 }
 
-/// The signature as it crosses to the island `host` hosts, where a value as wide as a
-/// pointer is the same value only when the island's pointers are as wide as the ones the
-/// crate was analysed with.
-fn crossing(
-    candidate: &Candidate,
-    host: &IslandHost,
-    session: &Session,
-) -> Result<IslandSignature, CannotCross> {
+/// What keeps `candidate` from crossing to the island `host` hosts, if anything: a value as
+/// wide as a pointer is the same value only when the island's pointers are as wide as the
+/// ones the crate was analysed with.
+fn refusal(candidate: &Candidate, host: &IslandHost, session: &Session) -> Option<CannotCross> {
     // What every export stands on is written into the crate's root.
     if session.root.is_none() {
-        return Err(CannotCross::ModuleWithoutFile);
+        return Some(CannotCross::ModuleWithoutFile);
     }
-    let signature = &candidate.signature;
     let analysed = session.pointer_width;
     let island = host.target.pointer_width();
-    let widths_differ = island != analysed;
-    let pointer_sized = signature
-        .params
-        .iter()
-        .map(|param| param.scalar)
-        .chain(signature.output)
-        .find(|scalar| widths_differ && scalar.is_pointer_sized());
-    match pointer_sized {
-        Some(scalar) => Err(CannotCross::Width {
-            ty: scalar.rust_name().to_owned(),
+    candidate
+        .pointer_sized
+        .as_ref()
+        .filter(|_| island != analysed)
+        .map(|ty| CannotCross::Width {
+            ty: ty.clone(),
             analysed,
             island,
+        })
+}
+
+/// Whether anything that is translated can reach the set-aside item `symbol`: code outside
+/// the crate, or an item that names it and is not itself set aside.
+fn is_reached(
+    symbol: SymbolId,
+    classification: &Classification,
+    set_aside: &BTreeSet<SymbolId>,
+) -> bool {
+    match classification.reach.get(&symbol) {
+        Some(Reach::Named(named)) => named.iter().any(|by| match by {
+            Owner::Item(item) => !set_aside.contains(item),
+            Owner::Module(_) => true,
         }),
-        None => Ok(signature.clone()),
+        Some(Reach::Everywhere) | None => true,
     }
 }
 
+/// What is written into one module.
+#[derive(Default)]
+struct Written<'selection> {
+    functions: Vec<Exported<'selection>>,
+    records: Vec<&'selection Record>,
+}
+
 /// The build of the island `islands` are exports of: an export for each beside the function
-/// it reaches, and what the exports stand on in the crate's root.
+/// it reaches, the codec of each struct and enum that crosses beside its type, and what
+/// those stand on in the crate's root.
 fn build(
     host: &IslandHost,
     classification: &Classification,
     root: &Path,
-    islands: &[(&Island, &Home)],
+    islands: &[(&Export, &Candidate)],
 ) -> IslandBuild {
     let session = &classification.session;
-    let mut modules: BTreeMap<(&PathBuf, Position), Vec<(&Island, &Home)>> = BTreeMap::new();
-    for (island, home) in islands {
+    let mut modules: BTreeMap<&Place, Written<'_>> = BTreeMap::new();
+    let mut crossing: BTreeSet<SymbolId> = BTreeSet::new();
+    for (export, candidate) in islands {
         modules
-            .entry((&home.file, home.position))
+            .entry(&candidate.home.place)
             .or_default()
-            .push((*island, *home));
+            .functions
+            .push(Exported {
+                export: &export.name,
+                crossing: &candidate.crossing,
+                home: &candidate.home,
+            });
+        crossing.extend(&candidate.records);
+    }
+    for record in crossing
+        .iter()
+        .filter_map(|symbol| classification.records.get(symbol))
+    {
+        modules
+            .entry(&record.place)
+            .or_default()
+            .records
+            .push(record);
     }
     let mut injections: Vec<Injection> = modules
         .into_iter()
-        .map(|((file, position), functions)| Injection {
-            file: file.clone(),
-            position,
-            source: exports_module(functions),
+        .map(|(place, written)| Injection {
+            file: place.file.clone(),
+            position: place.position,
+            source: exports_module(&written.functions, &written.records),
         })
         .collect();
-    injections.push(Injection {
-        file: root.to_path_buf(),
-        position: Position::End,
-        source: support_module(),
-    });
+    for source in [support_module(), wire_module()] {
+        injections.push(Injection {
+            file: root.to_path_buf(),
+            position: Position::End,
+            source,
+        });
+    }
     IslandBuild {
         target: host.target,
         provides: host.provides.clone(),
@@ -111,7 +152,7 @@ fn build(
         debug_assertions: session.debug_assertions,
         exports: islands
             .iter()
-            .map(|(island, _)| island.export.clone())
+            .map(|(export, _)| export.name.clone())
             .collect(),
         injections,
         layouts: classification.layouts.clone(),
@@ -183,22 +224,25 @@ pub fn select(
             .iter()
             .map(|symbol| root_of(*symbol))
             .collect();
-        let mut homes: BTreeMap<SymbolId, &Home> = BTreeMap::new();
+        let mut chosen: BTreeMap<SymbolId, &Candidate> = BTreeMap::new();
         for root in roots {
             let crossed = match classification.candidates.get(&root) {
-                Some(Ok(candidate)) => crossing(candidate, host, &classification.session)
-                    .map(|signature| (signature, &candidate.home)),
+                Some(Ok(candidate)) => match refusal(candidate, host, &classification.session) {
+                    Some(reason) => Err(reason),
+                    None => Ok(candidate),
+                },
                 Some(Err(reason)) => Err(reason.clone()),
                 None => Err(CannotCross::NotAFunction),
             };
             match crossed {
-                Ok((signature, home)) => {
-                    homes.insert(root, home);
+                Ok(candidate) => {
+                    chosen.insert(root, candidate);
                     selection.islands.insert(
                         root,
-                        Island {
-                            export: export_name(root),
-                            signature,
+                        Export {
+                            name: export_name(root),
+                            convention: candidate.crossing.convention(),
+                            params: candidate.names.clone(),
                         },
                     );
                 }
@@ -207,10 +251,13 @@ pub fn select(
                 }
             }
         }
-        let exported: Vec<(&Island, &Home)> = selection
+        // What nothing translated reaches needs no export: it is compiled into the island
+        // with whatever names it, and whether it could have crossed is no matter.
+        refused.retain(|root, _| is_reached(*root, classification, &selection.set_aside));
+        let exported: Vec<(&Export, &Candidate)> = selection
             .islands
             .iter()
-            .filter_map(|(symbol, island)| Some((island, *homes.get(symbol)?)))
+            .filter_map(|(symbol, export)| Some((export, *chosen.get(symbol)?)))
             .collect();
         if let (Some(root), false) = (&classification.session.root, exported.is_empty()) {
             selection.build = Some(build(host, classification, root, &exported));

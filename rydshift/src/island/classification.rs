@@ -1,11 +1,11 @@
 //! What classification learns about a crate before any of it is resolved.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::PathBuf;
 
 use super::manifest::{LayoutFact, Position};
-use crate::ir::island::IslandSignature;
+use crate::ir::island::{Convention, Scalar};
 use crate::ir::need::NeedSite;
 use crate::ir::symbol::{ModuleId, SymbolId};
 
@@ -37,6 +37,10 @@ pub struct Classification {
     /// For each item that has a need, and each item one is written in: what it would be as
     /// an island, or why it cannot be one.
     pub candidates: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
+    /// For each of those items, what can reach it.
+    pub reach: BTreeMap<SymbolId, Reach>,
+    /// The structs and enums of the crate that a candidate's values are made of.
+    pub records: BTreeMap<SymbolId, Record>,
     /// The layout of every type the crate asks the layout of.
     pub layouts: Vec<LayoutFact>,
     pub session: Session,
@@ -54,25 +58,107 @@ pub struct Session {
     pub debug_assertions: bool,
 }
 
+/// What can reach an item of the crate.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Reach {
+    /// More than what names it: code outside the crate, or a trait it is a method of.
+    Everywhere,
+    /// Only the items that name it.
+    Named(BTreeSet<Owner>),
+}
+
 /// What an item would be as an island.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Candidate {
-    /// What it takes and gives.
-    pub signature: IslandSignature,
+    /// The name each parameter was given.
+    pub names: Vec<String>,
+    /// How what it takes and gives crosses.
+    pub crossing: Crossing,
     pub home: Home,
+    /// A type in what it takes and gives that is as wide as a pointer, as Rust names it.
+    pub pointer_sized: Option<String>,
+    /// The structs and enums of the crate that what it takes and gives is made of.
+    pub records: BTreeSet<SymbolId>,
 }
 
-/// Where the export of an island function is written: at the end of the module the function
-/// is declared in, which is the one place that can name it whatever its visibility.
+/// How the values of a function cross to an island and back.
 #[derive(Clone, PartialEq, Eq, Debug)]
-pub struct Home {
+pub enum Crossing {
+    /// Each is one value of the machine: the export takes and gives them as they are.
+    Direct {
+        params: Vec<Scalar>,
+        output: Option<Scalar>,
+    },
+    /// The arguments are bytes the export reads, and so is its answer. Each parameter is
+    /// read into a value the export holds, and handed to the function or lent to it.
+    Bytes { params: Vec<Lend> },
+}
+
+impl Crossing {
+    pub fn convention(&self) -> Convention {
+        match self {
+            Crossing::Direct { .. } => Convention::Direct,
+            Crossing::Bytes { .. } => Convention::Bytes,
+        }
+    }
+}
+
+/// How an export hands a function a value it read.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Lend {
+    /// The value itself, which the function takes.
+    Owned,
+    /// What the parameter borrows is held by the export and lent for the call: the
+    /// parameter is a shared reference, or is made of them.
+    Lent,
+}
+
+/// The end of a module, as a place in a source file: where something is written that must
+/// be able to name what the module declares, whatever its visibility.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub struct Place {
     /// The source file the module is written in, as it is found on disk.
     pub file: PathBuf,
     /// Where in the file the module ends.
     pub position: Position,
-    /// The function as its module names it.
+}
+
+/// Where the export of an island function is written, and how it names the function.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Home {
+    /// The end of the module the function is declared in.
+    pub place: Place,
+    /// The function as what is written there names it: through the module for a function
+    /// of the module, and through its impl for a method.
     pub function: String,
     pub safety: Safety,
+}
+
+/// A struct or an enum of plain data whose values cross as bytes: its own half of the codec
+/// is written into the module that declares it.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Record {
+    /// The type as its module names it.
+    pub name: String,
+    /// The end of the module the type is declared in.
+    pub place: Place,
+    pub shape: RecordShape,
+}
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum RecordShape {
+    Struct(Fields),
+    /// The variants in the order they are declared, each by its name.
+    Enum(Vec<(String, Fields)>),
+}
+
+/// The fields of a struct or of a variant, as a pattern names them.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Fields {
+    Unit,
+    /// How many, by position.
+    Tuple(usize),
+    Named(Vec<String>),
 }
 
 /// Whether calling a function takes an `unsafe` block.
@@ -86,7 +172,9 @@ pub enum Safety {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum CannotCross {
     NotAFunction,
-    Method,
+    /// A method a trait provides, which is a function of each type that implements the trait
+    /// and of none by itself.
+    ProvidedMethod,
     Generic,
     Async,
     /// It is declared in something that is not a module, where no export could name it. A
@@ -102,14 +190,19 @@ pub enum CannotCross {
     /// Code follows the module's closing brace on its line, and would move along the line
     /// with the export written before it.
     CodeAfterModule,
+    /// Its impl is not source the export could name it through.
+    ImplFromMacro,
+    /// Its impl names its type or its trait by a path that starts from the impl's own
+    /// module somewhere other than its beginning, or with a lifetime.
+    ImplNamedFromWithin,
     /// It asks where it was called from, and the export is nowhere in the program.
     TrackCaller,
     Parameter {
         name: String,
-        ty: String,
+        ty: Uncrossed,
     },
     Output {
-        ty: String,
+        ty: Uncrossed,
     },
     /// A value as wide as a pointer, where the island's pointers are not as wide as the ones
     /// the crate was analysed with.
@@ -124,7 +217,9 @@ impl fmt::Display for CannotCross {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             CannotCross::NotAFunction => formatter.write_str("it is not a function"),
-            CannotCross::Method => formatter.write_str("it is a method"),
+            CannotCross::ProvidedMethod => {
+                formatter.write_str("it is a method its trait provides")
+            }
             CannotCross::Generic => formatter.write_str("it is generic"),
             CannotCross::Async => formatter.write_str("it is `async`"),
             CannotCross::OutsideModule => {
@@ -142,11 +237,15 @@ impl fmt::Display for CannotCross {
             CannotCross::CodeAfterModule => formatter.write_str(
                 "the closing brace of the module it is declared in has code after it on the same line",
             ),
+            CannotCross::ImplFromMacro => formatter.write_str("its impl is written by a macro"),
+            CannotCross::ImplNamedFromWithin => formatter.write_str(
+                "its impl names a type or a trait with a lifetime, or by a path that starts from its own module inside the name",
+            ),
             CannotCross::TrackCaller => formatter.write_str("it is `#[track_caller]`"),
             CannotCross::Parameter { name, ty } => {
-                write!(formatter, "its parameter `{name}` is a `{ty}`")
+                write!(formatter, "its parameter `{name}` is {ty}")
             }
-            CannotCross::Output { ty } => write!(formatter, "it returns a `{ty}`"),
+            CannotCross::Output { ty } => write!(formatter, "it returns {ty}"),
             CannotCross::Width {
                 ty,
                 analysed,
@@ -155,6 +254,67 @@ impl fmt::Display for CannotCross {
                 formatter,
                 "a `{ty}` is {analysed} bits where the crate is analysed and {island} in the island"
             ),
+        }
+    }
+}
+
+/// A type whose values do not cross to an island.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Uncrossed {
+    /// The type, as Rust prints it.
+    pub ty: String,
+    /// The type it is a part of, when it is not the whole of what would cross.
+    pub within: Option<String>,
+    /// What it is about the type, when that is more than what kind of type it is.
+    pub why: Option<Why>,
+}
+
+/// What keeps a type of the crate from crossing as bytes.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Why {
+    /// Dropping one is something the program can see, and a value that crosses is a copy.
+    Destructor,
+    Generic,
+    /// It holds a value of its own type.
+    Recursive,
+    /// It is declared in a function, where nothing outside can name it.
+    Local,
+    /// Its half of the codec has nowhere to be written.
+    Unplaced(Box<CannotCross>),
+    /// A tuple of more fields than the codec has.
+    LongTuple,
+    /// It is owned, inside a parameter that borrows: the export can lend what it holds and
+    /// cannot give it away.
+    OwnedInBorrow,
+    /// An array whose length is a parameter.
+    UnknownLength,
+}
+
+impl fmt::Display for Why {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Why::Destructor => formatter.write_str("has a destructor"),
+            Why::Generic => formatter.write_str("is generic"),
+            Why::Recursive => formatter.write_str("holds itself"),
+            Why::Local => formatter.write_str("is declared in a function"),
+            Why::Unplaced(reason) => write!(formatter, "has nowhere for its codec: {reason}"),
+            Why::LongTuple => formatter.write_str("has more than eight fields"),
+            Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
+            Why::UnknownLength => formatter.write_str("has a length that is not known"),
+        }
+    }
+}
+
+impl fmt::Display for Uncrossed {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let ty = &self.ty;
+        match (&self.within, &self.why) {
+            (None, None) => write!(formatter, "a `{ty}`"),
+            (None, Some(why)) => write!(formatter, "a `{ty}`, which {why}"),
+            (Some(whole), None) => {
+                write!(formatter, "a `{whole}`, and a `{ty}` does not cross")
+            }
+            (Some(whole), Some(why)) => write!(formatter, "a `{whole}`, and a `{ty}` {why}"),
         }
     }
 }

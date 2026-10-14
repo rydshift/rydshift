@@ -1,6 +1,6 @@
 //! The needs in one type, and in one body.
 
-use rustc_hir::def_id::LocalDefId;
+use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{Expr, ExprKind, Pat, Thir};
 use rustc_middle::ty::{Ty, TyCtxt, TyKind};
@@ -35,6 +35,8 @@ struct BodyScan<'scan, 'tcx> {
     /// Where a function is named as the callee of a call whose need is already charged to
     /// the call.
     called: Vec<Span>,
+    /// The functions, constants and statics of the crate that the body names.
+    named: &'scan mut Vec<DefId>,
 }
 
 impl<'tcx> BodyScan<'_, 'tcx> {
@@ -66,6 +68,16 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
 
     fn visit_expr(&mut self, expr: &'scan Expr<'tcx>) {
         type_needs(expr.ty, expr.span, self.sites);
+        if let TyKind::FnDef(function, _) = expr.ty.kind()
+            && function.is_local()
+        {
+            self.named.push(*function);
+        }
+        if let ExprKind::NamedConst { def_id, .. } | ExprKind::StaticRef { def_id, .. } = &expr.kind
+            && def_id.is_local()
+        {
+            self.named.push(*def_id);
+        }
         match &expr.kind {
             ExprKind::InlineAsm(_) => self.site(Need::InlineAssembly, expr.span),
             ExprKind::StaticRef { def_id, .. } if self.tcx.is_foreign_item(*def_id) => {
@@ -97,8 +109,14 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
 }
 
 /// The needs in the body of `owner`: in the type of each parameter, pattern and expression,
-/// and in what each expression does. A closure in it is a body of its own.
-pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId, sites: &mut Vec<(Need, Span)>) {
+/// and in what each expression does. A closure in it is a body of its own. What the body
+/// names of the crate's own functions, constants and statics is added to `named`.
+pub(super) fn scan_body(
+    tcx: TyCtxt<'_>,
+    owner: LocalDefId,
+    sites: &mut Vec<(Need, Span)>,
+    named: &mut Vec<DefId>,
+) {
     let Ok((thir, root)) = tcx.thir_body(owner) else {
         return;
     };
@@ -108,6 +126,7 @@ pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId, sites: &mut Vec<(Nee
         thir: &thir,
         sites,
         called: Vec::new(),
+        named,
     };
     for param in &thir.params {
         match &param.pat {

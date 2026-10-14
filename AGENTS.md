@@ -35,8 +35,9 @@ code in the parity suite and the vanilla playground.
     - `src/island/`: what classification reports and what is selected from it, given what
       a back end expresses. It knows neither rustc nor any output language. `select.rs`
       decides which items are set aside and which of them an export reaches; `shim.rs`
-      writes the exports as Rust; `manifest.rs` is what the analysis hands the island's
-      build; `wasm.rs` reads what a built island declares.
+      writes the exports as Rust, and the codec of each struct and enum that crosses;
+      `manifest.rs` is what the analysis hands the island's build; `wasm.rs` reads what a
+      built island declares.
     - `src/ir/`: the Rydshift IR. Owned data, independent of rustc and of any output
       language. `ir/std_item/` holds the std library's items as enums, one file per
       family; `ir/std_item/ownership.rs` says what each can drop inside the library.
@@ -73,8 +74,15 @@ code in the parity suite and the vanilla playground.
   `island/` is not a family of `std`: it hosts an island. `Island.load` reads the island
   from the address of its file, `Island.instantiate` gives it a
   WASI host (`wasi.ts`) in place of an operating system and `Island.call` calls one of its
-  exports, throwing a panic that unwound inside it as the `RustPanic` it is. A value crosses
-  through the codec of its type (`codec.ts`: `Island.u32.lower`, `Island.u32.lift`). What
+  exports, throwing a panic that unwound inside it as the `RustPanic` it is. A value that
+  is one value of the machine crosses as itself through the codec of its type (`codec.ts`:
+  `Island.u32.lower`, `Island.u32.lift`). Anything more crosses as bytes (`wire.ts`): the
+  arguments are written into what `Island.begin` gives, `Island.send` calls the export and
+  gives its answer to read, and each value is written and read by the `encode` and `decode`
+  of its codec (`Island.text`, `Island.vec(Island.u8)`, `Island.option(...)`); a tuple, a
+  struct or an enum has its codec written out in place by the back end, over the codecs of
+  its parts. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making
+  room may replace it. What
   the host provides is listed twice, here and as `WasiFunction` in the back end's
   `runtime/island.rs`, which is what a built island's imports are checked against: add to
   both. The host writes
@@ -85,13 +93,16 @@ code in the parity suite and the vanilla playground.
   in a browser, where it unwinds through the island.
 - `mirror/kernel/`: Rust's float math exported for `wasm32`, with the scripts that
   compare the port against it. A test oracle, not part of the runtime.
-- `mirror/island/`: what a crate with islands stands on (`src/support.rs`): it runs an
+- `mirror/island/`: what a crate with islands stands on. `src/support.rs` runs an
   island function for an export, catches a panic with its message and every destructor run,
   and hands the host what was written. Its panic hook prints nothing: the program reports
-  the panic that reaches it, and one the island catches itself is silent. The compiler
-  injects that one source file into the crate an island is compiled from, so the file names
-  nothing but `std`. The crate around it exists to compile and test it, and the fixture
-  probe takes a panic's message the way it does.
+  the panic that reaches it, and one the island catches itself is silent. `src/wire.rs` is
+  the island's half of the byte codec, and how an export lends a function what the function
+  borrows (`Lent`). The compiler injects each of the two source files, as it is, into the
+  crate an island is compiled from, so neither names anything but `std` or the other. The
+  crate around them exists to compile and test them, and the fixture probe takes a panic's
+  message the way the support does. `corpus.txt` is values and the bytes they cross as:
+  the tests of both halves of the codec read it, so a change to the bytes is a change to it.
 - `mirror/island_probe/`: a crate with islands written by hand, the support source included
   as a module of it the way an injected crate has it. `pixi run build:island-probe` builds
   it for `wasm32-wasip1` with a standard library compiled to unwind, which is how an island
@@ -217,17 +228,31 @@ pixi run npm run test:e2e   # build, then the browser spec
   TypeScript, by whether the build opted in to WebAssembly). A need met during resolution
   is a defect of the classifier and is reported as one.
 - **An island function is exactly the function.** The outermost set-aside item is reached
-  through an export when it is a free function, not generic, not `async`, declared directly
-  in a module that is source the export can be written into, and takes and gives values
-  that cross as themselves (`bool`, `char`, integers to 64 bits, floats). Anything else is
-  an error that names the item and the reason (`CannotCross`); a set-aside item is never
-  silently absent. `usize` and `isize` do not cross while the island's pointers are not as
+  through an export when it is a function of a module or a method of an impl, not generic,
+  not `async`, in a module that is source the export can be written into, and takes and
+  gives values that cross. One value of the machine each way crosses as itself (`bool`,
+  `char`, integers to 64 bits, floats). Otherwise everything crosses as bytes: those, 128-bit
+  integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
+  a struct or an enum of the crate that is not generic, has no destructor and is made of
+  the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
+  tuples; the export holds what is borrowed and lends it for the call. What is given back
+  may borrow at any depth. `&mut` does not cross yet. What crosses is decided on rustc's
+  types in `resolve/classify/crossing.rs` and written as a codec from the IR's types in
+  `codegen/typescript/island/wire.rs`: a type added to one is added to the other, to the
+  two halves of the codec and to `corpus.txt`. Anything else is
+  an error that names the item and the reason (`CannotCross`), unless nothing translated
+  can reach the item: a private function, method of a type's own impl, constant or static
+  that only set-aside items name is compiled into the island with them and needs no export
+  (`Reach`). A set-aside item is never
+  silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
   wide as the ones the crate was analysed with. A layout query whose answer in the island
   is not the answer of the analysis stops the island's build at the query: both sessions
   gather what each query learns (`resolve/classify/layout.rs`) and the island's compares.
   What is written into the crate never moves a line of it: an export goes at the end of a
   file, or on the line of a module's closing brace, and a function that reads its caller's
-  location cannot be an island.
+  location cannot be an island. What is written names no type: an export's held values and
+  a codec's fields are whatever the function and the type declare, so a private type in a
+  private module crosses like any other.
 - **No source file over 500 lines.** A file that would pass it becomes a directory
   module with one concern per file. A class is not split: one runtime file is over the limit
   for that reason, `mirror/typescript/src/iter/iter.ts`, the iterator and the adapters that

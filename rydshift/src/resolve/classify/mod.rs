@@ -7,7 +7,7 @@ mod home;
 pub(crate) mod layout;
 mod scan;
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
@@ -18,8 +18,8 @@ use super::Resolver;
 use super::items::free_items;
 use crate::ir::need::{Need, NeedSite};
 use crate::ir::symbol::SymbolId;
-use crate::island::classification::{Classification, ItemNeeds, Owner, Session};
-use crossing::candidate;
+use crate::island::classification::{Classification, ItemNeeds, Owner, Reach, Session};
+use crossing::Crosser;
 use home::{root_file, shared_files};
 use layout::layout_facts;
 use scan::{scan_body, type_needs};
@@ -28,6 +28,8 @@ use scan::{scan_body, type_needs};
 struct Found<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
     sites: BTreeMap<Owner, Vec<(Need, Span)>>,
+    /// For each function, constant and static of the crate, what names it.
+    named: BTreeMap<SymbolId, BTreeSet<Owner>>,
 }
 
 impl<'tcx> Found<'_, 'tcx> {
@@ -46,23 +48,61 @@ impl<'tcx> Found<'_, 'tcx> {
         }
     }
 
+    /// Whether `implementation` is an impl of a type declared in a body. Nothing outside
+    /// that body can name the type, so nothing outside it can reach a method of the impl.
+    fn is_of_a_type_in_a_body(&self, implementation: LocalDefId) -> bool {
+        let tcx = self.resolver.tcx;
+        let implemented = tcx
+            .type_of(implementation)
+            .instantiate_identity()
+            .skip_normalization();
+        implemented
+            .ty_adt_def()
+            .and_then(|adt| adt.did().as_local())
+            .is_some_and(|adt| tcx.def_kind(tcx.local_parent(adt)) != DefKind::Mod)
+    }
+
     /// The item whose body `def` is written in, if it is written in one. An item declared
-    /// in a module, an impl or a trait is at item level and has none. A closure, or the body
-    /// of an `async fn`, stands between an item and the function around it without being an
-    /// item itself, and is passed through.
+    /// in a module or a trait is at item level and has none, and so has a method of an impl,
+    /// unless the impl is of a type that is itself declared in a body. A closure, or the
+    /// body of an `async fn`, stands between an item and the function around it without
+    /// being an item itself, and is passed through.
     fn enclosing(&self, def: LocalDefId) -> Option<SymbolId> {
         let tcx = self.resolver.tcx;
         let mut current = tcx.opt_local_parent(def)?;
         loop {
-            if self.resolver.module_of(current).is_some()
-                || matches!(tcx.def_kind(current), DefKind::Impl { .. } | DefKind::Trait)
-            {
+            let at_item_level = match tcx.def_kind(current) {
+                DefKind::Trait => true,
+                DefKind::Impl { .. } => !self.is_of_a_type_in_a_body(current),
+                _ => self.resolver.module_of(current).is_some(),
+            };
+            if at_item_level {
                 return None;
             }
             if let Some(symbol) = self.resolver.symbol_of(current.to_def_id()) {
                 return Some(symbol);
             }
             current = tcx.opt_local_parent(current)?;
+        }
+    }
+
+    /// What reaches `def`, which `named` names. A function, a constant or a static that
+    /// code outside the crate cannot name is reached only by what names it; a method of a
+    /// trait's impl is also reached through the trait, by whatever is generic over it.
+    fn reach(&self, def: LocalDefId, named: BTreeSet<Owner>) -> Reach {
+        let tcx = self.resolver.tcx;
+        let only_by_name = match tcx.def_kind(def) {
+            DefKind::Fn | DefKind::Const | DefKind::Static { .. } => true,
+            DefKind::AssocFn | DefKind::AssocConst => matches!(
+                tcx.def_kind(tcx.local_parent(def)),
+                DefKind::Impl { of_trait: false }
+            ),
+            _ => false,
+        };
+        if only_by_name && !tcx.effective_visibilities(()).is_reachable(def) {
+            Reach::Named(named)
+        } else {
+            Reach::Everywhere
         }
     }
 
@@ -174,6 +214,7 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
     let mut found = Found {
         resolver,
         sites: BTreeMap::new(),
+        named: BTreeMap::new(),
     };
     for module in modules {
         for def in free_items(resolver, *module) {
@@ -182,8 +223,16 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
     }
     for def in tcx.hir_body_owners() {
         let mut sites = Vec::new();
-        scan_body(tcx, def, &mut sites);
+        let mut named = Vec::new();
+        scan_body(tcx, def, &mut sites, &mut named);
         found.add(def, sites);
+        let by = found.owner(def);
+        for symbol in named
+            .into_iter()
+            .filter_map(|item| resolver.symbol_of(item))
+        {
+            found.named.entry(symbol).or_default().insert(by);
+        }
     }
     let enclosing: BTreeMap<SymbolId, SymbolId> = resolver
         .symbol_ids
@@ -209,13 +258,24 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
             concerned.push(*outer);
         }
     }
+    let reach = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(_, symbol)| concerned.contains(symbol))
+        .filter_map(|(def, symbol)| {
+            let named = found.named.remove(symbol).unwrap_or_default();
+            Some((*symbol, found.reach(def.as_local()?, named)))
+        })
+        .collect();
     let shared = shared_files(tcx, modules);
+    let mut crosser = Crosser::new(resolver, &shared);
     let candidates = resolver
         .symbol_ids
         .borrow()
         .iter()
         .filter(|(_, symbol)| concerned.contains(symbol))
-        .filter_map(|(def, symbol)| Some((*symbol, candidate(tcx, def.as_local()?, &shared))))
+        .filter_map(|(def, symbol)| Some((*symbol, crosser.candidate(def.as_local()?))))
         .collect();
     let needs = found
         .sites
@@ -242,6 +302,8 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         needs,
         enclosing,
         candidates,
+        reach,
+        records: crosser.records,
         layouts: layout_facts(tcx)
             .into_iter()
             .map(|(fact, _)| fact)

@@ -1,0 +1,33 @@
+# Values as the bytes they cross an island's boundary as. Both halves of the codec read
+# this file: each decodes the bytes of a line to the value its own test names for it, and
+# encodes that value back to the same bytes. A line is a name, a type and the bytes in
+# hexadecimal, or `-` for none.
+byte u8 ff
+negative i32 feffffff
+short i16 0080
+wide u64 0000000000000080
+signed_wide i64 0000000000000080
+widest u128 feffffffffffffffffffffffffffffff
+lowest i128 00000000000000000000000000000080
+single f32 0000c03f
+negative_zero f64 0000000000000080
+smallest f64 0100000000000000
+truth bool 01
+falsehood bool 00
+letter char 00f60100
+null_letter char 00000000
+text text 0b00000068c3a96c6c6f20f09f9880
+empty_text text 00000000
+bytes vec_u8 03000000010203
+no_bytes vec_u8 00000000
+nested vec_vec_u16 03000000010000000100000000000200000002000300
+pair tuple_i8_text ff0100000061
+triple array_u16_3 010002000300
+some option_u32 0107000000
+none option_u32 00
+some_none option_option_bool 0100
+some_some option_option_bool 010101
+ok result_u8_text 0009
+err result_u8_text 01020000006e6f
+unit unit -
+texts vec_text 020000000000000003000000e282ac

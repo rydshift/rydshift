@@ -1,0 +1,277 @@
+import type { Option } from "../option/index.ts";
+import { some, unwrapSome } from "../option/option.ts";
+import type { Result } from "../result/index.ts";
+import { err, ok } from "../result/result.ts";
+
+/**
+ * How a value that is more than one value of the machine crosses to an island: as bytes,
+ * little-endian, in the order the island's own half of the codec reads them. A number is
+ * its bytes; a `bool` one byte; a `char` its scalar in four; text its length in bytes and its
+ * UTF-8; a sequence its length and its elements; an array its elements alone; an `Option` or
+ * a `Result` one byte for the case and then the value.
+ */
+export interface Wire<T> {
+	encode(writer: Writer, value: T): undefined;
+	decode(reader: Reader): T;
+}
+
+/** The bytes a call hands an island, written from the front. */
+export class Writer {
+	bytes: Uint8Array<ArrayBuffer> = new Uint8Array(64);
+	view: DataView<ArrayBuffer> = new DataView(this.bytes.buffer);
+	length = 0;
+}
+
+/**
+ * Makes room for `count` more bytes and gives where they start. The room may be a new buffer,
+ * so nothing of the writer is read until this has returned: only the functions below write.
+ */
+function reserve(writer: Writer, count: number): number {
+	const start = writer.length;
+	const needed = start + count;
+	if (needed > writer.bytes.length) {
+		const grown = new Uint8Array(Math.max(needed, writer.bytes.length * 2));
+		grown.set(writer.bytes.subarray(0, start));
+		writer.bytes = grown;
+		writer.view = new DataView(grown.buffer);
+	}
+	writer.length = needed;
+	return start;
+}
+
+/** What has been written so far. */
+export function written(writer: Writer): Uint8Array<ArrayBuffer> {
+	return writer.bytes.subarray(0, writer.length);
+}
+
+/** The bytes an island answered a call with, read from the front. */
+export class Reader {
+	readonly view: DataView;
+	at = 0;
+
+	constructor(readonly bytes: Uint8Array) {
+		this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+	}
+}
+
+/** Steps over `count` bytes and gives where they start. */
+function take(reader: Reader, count: number): number {
+	const start = reader.at;
+	if (start + count > reader.bytes.length) throw new Error("the island's answer ends inside a value");
+	reader.at = start + count;
+	return start;
+}
+
+export function writeU8(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 1);
+	writer.view.setUint8(start, value);
+}
+
+export function writeI8(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 1);
+	writer.view.setInt8(start, value);
+}
+
+export function writeU16(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 2);
+	writer.view.setUint16(start, value, true);
+}
+
+export function writeI16(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 2);
+	writer.view.setInt16(start, value, true);
+}
+
+export function writeU32(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 4);
+	writer.view.setUint32(start, value, true);
+}
+
+export function writeI32(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 4);
+	writer.view.setInt32(start, value, true);
+}
+
+export function writeU64(writer: Writer, value: bigint): undefined {
+	const start = reserve(writer, 8);
+	writer.view.setBigUint64(start, value, true);
+}
+
+export function writeI64(writer: Writer, value: bigint): undefined {
+	const start = reserve(writer, 8);
+	writer.view.setBigInt64(start, value, true);
+}
+
+export function writeF32(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 4);
+	writer.view.setFloat32(start, value, true);
+}
+
+export function writeF64(writer: Writer, value: number): undefined {
+	const start = reserve(writer, 8);
+	writer.view.setFloat64(start, value, true);
+}
+
+function writeBytes(writer: Writer, bytes: Uint8Array): undefined {
+	const start = reserve(writer, bytes.length);
+	writer.bytes.set(bytes, start);
+}
+
+export function readU8(reader: Reader): number { return reader.view.getUint8(take(reader, 1)); }
+export function readI8(reader: Reader): number { return reader.view.getInt8(take(reader, 1)); }
+export function readU16(reader: Reader): number { return reader.view.getUint16(take(reader, 2), true); }
+export function readI16(reader: Reader): number { return reader.view.getInt16(take(reader, 2), true); }
+export function readU32(reader: Reader): number { return reader.view.getUint32(take(reader, 4), true); }
+export function readI32(reader: Reader): number { return reader.view.getInt32(take(reader, 4), true); }
+export function readU64(reader: Reader): bigint { return reader.view.getBigUint64(take(reader, 8), true); }
+export function readI64(reader: Reader): bigint { return reader.view.getBigInt64(take(reader, 8), true); }
+export function readF32(reader: Reader): number { return reader.view.getFloat32(take(reader, 4), true); }
+export function readF64(reader: Reader): number { return reader.view.getFloat64(take(reader, 8), true); }
+
+/** Checks that every byte was read: an answer is the values asked for and nothing more. */
+export function finish(reader: Reader): undefined {
+	const left = reader.bytes.length - reader.at;
+	if (left !== 0) throw new Error(`${left} bytes are left after the last value of the island's answer`);
+}
+
+/**
+ * The codec of a value of several parts, which says itself how each part crosses. This only
+ * names the type, so that what is written in `wire` is checked against it.
+ */
+export function of<T>(wire: Wire<T>): Wire<T> {
+	return wire;
+}
+
+/** The length of a text or a sequence, which goes before it. */
+function writeLength(writer: Writer, length: number): undefined {
+	if (length > 0xFFFF_FFFF) throw new Error(`a length of ${length} is too long to cross to an island`);
+	writeU32(writer, length);
+}
+
+const encoder = new TextEncoder();
+
+/** A `String` or a `str`. */
+export const text: Wire<string> = {
+	encode(writer, value) {
+		// Text in a Rust program is Unicode, and this is not text one can be handed.
+		if (!value.isWellFormed()) throw new Error("a string with half of a surrogate pair is not text an island can read");
+		const bytes = encoder.encode(value);
+		writeLength(writer, bytes.length);
+		writeBytes(writer, bytes);
+	},
+	decode(reader) {
+		const length = readU32(reader);
+		const start = take(reader, length);
+		return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(reader.bytes.subarray(start, start + length));
+	},
+};
+
+/** A value of no bytes. */
+export const unit: Wire<undefined> = {
+	encode() {},
+	decode: () => undefined,
+};
+
+/** A `Vec` or a slice. */
+export function vec<T>(element: Wire<T>): Wire<T[]> {
+	return {
+		encode(writer, value) {
+			writeLength(writer, value.length);
+			for (const item of value) element.encode(writer, item);
+		},
+		decode(reader) {
+			const length = readU32(reader);
+			const value: T[] = [];
+			for (let index = 0; index < length; index += 1) value.push(element.decode(reader));
+			return value;
+		},
+	};
+}
+
+/** An array of `length` elements, which is no part of its bytes. */
+export function array<T>(element: Wire<T>, length: number): Wire<T[]> {
+	return {
+		encode(writer, value) {
+			if (value.length !== length) throw new Error(`an array of ${value.length} elements crosses where one of ${length} does`);
+			for (const item of value) element.encode(writer, item);
+		},
+		decode(reader) {
+			const value: T[] = [];
+			for (let index = 0; index < length; index += 1) value.push(element.decode(reader));
+			return value;
+		},
+	};
+}
+
+export function option<T>(payload: Wire<T>): Wire<Option<T>> {
+	return {
+		encode(writer, value) {
+			if (value === null) {
+				writeU8(writer, 0);
+				return;
+			}
+			writeU8(writer, 1);
+			payload.encode(writer, unwrapSome<T>(value));
+		},
+		decode(reader) {
+			const tag = readU8(reader);
+			if (tag === 0) return null;
+			if (tag === 1) return some(payload.decode(reader));
+			throw new Error(`the byte ${tag} of the island's answer names no case of an Option`);
+		},
+	};
+}
+
+export function result<T, E>(value: Wire<T>, error: Wire<E>): Wire<Result<T, E>> {
+	return {
+		encode(writer, outcome) {
+			if (outcome.ok) {
+				writeU8(writer, 0);
+				value.encode(writer, outcome.value);
+				return;
+			}
+			writeU8(writer, 1);
+			error.encode(writer, outcome.error);
+		},
+		decode(reader) {
+			const tag = readU8(reader);
+			if (tag === 0) return ok(value.decode(reader));
+			if (tag === 1) return err(error.decode(reader));
+			throw new Error(`the byte ${tag} of the island's answer names no case of a Result`);
+		},
+	};
+}
+
+/** An enum whose variants have no fields: its name in the program, its number on the way. */
+export function names<T extends string>(variants: readonly T[]): Wire<T> {
+	return {
+		encode(writer, value) {
+			const index = variants.indexOf(value);
+			if (index < 0) throw new Error(`\`${value}\` is no variant of the enum that crosses here`);
+			writeVariant(writer, index);
+		},
+		decode(reader) {
+			const index = readVariant(reader);
+			const name = variants[index];
+			if (name === undefined) throw new Error(`the island's answer names variant ${index} of an enum that has ${variants.length}`);
+			return name;
+		},
+	};
+}
+
+/** The value of an enum, read by whatever reads the variant the bytes name. */
+export function variant<T>(reader: Reader, variants: readonly ((reader: Reader) => T)[]): T {
+	const index = readVariant(reader);
+	const read = variants[index];
+	if (read === undefined) throw new Error(`the island's answer names variant ${index} of an enum that has ${variants.length}`);
+	return read(reader);
+}
+
+/** The number of an enum's variant, which goes before the variant's fields. */
+export function writeVariant(writer: Writer, index: number): undefined {
+	writeU32(writer, index);
+}
+
+export function readVariant(reader: Reader): number {
+	return readU32(reader);
+}

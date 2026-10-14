@@ -1,0 +1,163 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { bool, char, f32, f64, i128, i16, i32, i64, i8, u128, u16, u32, u64, u8 } from "../src/island/codec.ts";
+import { array, finish, of, option, readVariant, Reader, result, text, unit, vec, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
+import type { Option } from "../src/option/index.ts";
+import { Some, some } from "../src/option/option.ts";
+import { err, ok } from "../src/result/result.ts";
+
+/** The values and their bytes that both halves of the codec are held to. */
+const CORPUS = readFileSync(new URL("../../island/corpus.txt", import.meta.url), "utf-8")
+	.split("\n")
+	.filter((line) => line.length > 0 && !line.startsWith("#"))
+	.map((line) => {
+		const [name, type, hex] = line.split(" ");
+		if (name === undefined || type === undefined || hex === undefined) throw new Error(`a line of the corpus is not three fields: ${line}`);
+		return { name, type, hex };
+	});
+
+function hexOf(bytes: Uint8Array): string {
+	if (bytes.length === 0) return "-";
+	return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function bytesOf(hex: string): Uint8Array {
+	if (hex === "-") return new Uint8Array(0);
+	return Uint8Array.from(hex.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
+}
+
+function encoded<T>(wire: Wire<T>, value: T): string {
+	const writer = new Writer();
+	wire.encode(writer, value);
+	return hexOf(written(writer));
+}
+
+/** The one value the bytes are, with none left over. */
+function decoded<T>(wire: Wire<T>, hex: string): T {
+	const reader = new Reader(bytesOf(hex));
+	const value = wire.decode(reader);
+	finish(reader);
+	return value;
+}
+
+const pair: Wire<[number, string]> = of<[number, string]>({
+	encode(writer, value) {
+		i8.encode(writer, value[0]);
+		text.encode(writer, value[1]);
+	},
+	decode: (reader) => [i8.decode(reader), text.decode(reader)],
+});
+
+/** The lines of the corpus that have been checked. */
+const checked: string[] = [];
+
+/** Checks the corpus line `name` against `value`, both ways. */
+function crosses<T>(name: string, type: string, wire: Wire<T>, value: T): undefined {
+	const line = CORPUS.find((candidate) => candidate.name === name && candidate.type === type);
+	if (line === undefined) throw new Error(`the corpus has no \`${name}\` of type \`${type}\``);
+	expect(encoded(wire, value), `\`${name}\` as bytes`).toBe(line.hex);
+	const read = decoded(wire, line.hex);
+	expect(read, `\`${name}\` from bytes`).toStrictEqual(value);
+	// The bytes of what was read say more than its equality does: a zero keeps its sign.
+	expect(encoded(wire, read), `\`${name}\` read and written again`).toBe(line.hex);
+	checked.push(name);
+}
+
+describe("the program's half of the byte codec", () => {
+	it("reads every line of the corpus as the value it is here", () => {
+		crosses("byte", "u8", u8, 255);
+		crosses("negative", "i32", i32, -2);
+		crosses("short", "i16", i16, -32768);
+		crosses("wide", "u64", u64, 2n ** 63n);
+		crosses("signed_wide", "i64", i64, -(2n ** 63n));
+		crosses("widest", "u128", u128, 2n ** 128n - 2n);
+		crosses("lowest", "i128", i128, -(2n ** 127n));
+		crosses("single", "f32", f32, 1.5);
+		crosses("negative_zero", "f64", f64, -0);
+		crosses("smallest", "f64", f64, 5e-324);
+		crosses("truth", "bool", bool, true);
+		crosses("falsehood", "bool", bool, false);
+		crosses("letter", "char", char, "\u{1F600}");
+		crosses("null_letter", "char", char, "\0");
+		crosses("text", "text", text, "h\u{E9}llo \u{1F600}");
+		crosses("empty_text", "text", text, "");
+		crosses("bytes", "vec_u8", vec(u8), [1, 2, 3]);
+		crosses("no_bytes", "vec_u8", vec(u8), []);
+		crosses("nested", "vec_vec_u16", vec(vec(u16)), [[1], [], [2, 3]]);
+		crosses("pair", "tuple_i8_text", pair, [-1, "a"]);
+		crosses("triple", "array_u16_3", array(u16, 3), [1, 2, 3]);
+		crosses("some", "option_u32", option(u32), 7);
+		crosses("none", "option_u32", option(u32), null);
+		crosses<Option<Option<boolean>>>("some_none", "option_option_bool", option(option(bool)), new Some(null));
+		crosses<Option<Option<boolean>>>("some_some", "option_option_bool", option(option(bool)), true);
+		crosses("ok", "result_u8_text", result(u8, text), ok(9));
+		crosses("err", "result_u8_text", result(u8, text), err("no"));
+		crosses("unit", "unit", unit, undefined);
+		crosses("texts", "vec_text", vec(text), ["", "\u{20AC}"]);
+		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
+	});
+
+	it("keeps every bit of a wide integer on either side of zero", () => {
+		for (const value of [0n, 1n, -1n, 2n ** 64n, -(2n ** 64n), 2n ** 127n - 1n, -(2n ** 127n), 0x0123456789ABCDEF_FEDCBA9876543210n]) {
+			expect(decoded(i128, encoded(i128, value))).toBe(value);
+		}
+		for (const value of [0n, 1n, 2n ** 64n - 1n, 2n ** 64n, 2n ** 128n - 1n]) {
+			expect(decoded(u128, encoded(u128, value))).toBe(value);
+		}
+	});
+
+	it("makes room as it writes", () => {
+		const long = "\u{1F600}".repeat(5000);
+		expect(decoded(text, encoded(text, long))).toBe(long);
+		const many = Array.from({ length: 70_000 }, (_, index) => index % 65_536);
+		expect(decoded(vec(u16), encoded(vec(u16), many))).toStrictEqual(many);
+	});
+
+	it("wraps an option whose payload could be taken for none", () => {
+		const nested = option(option(u8));
+		expect(decoded(nested, "00")).toBe(null);
+		expect(decoded(nested, "0100")).toStrictEqual(some<Option<number>>(null));
+		expect(decoded(nested, "010107")).toBe(7);
+	});
+
+	it("numbers the variants of an enum", () => {
+		const writer = new Writer();
+		writeVariant(writer, 3);
+		writeVariant(writer, 0xFFFF_FFFF);
+		const reader = new Reader(written(writer));
+		expect(readVariant(reader)).toBe(3);
+		expect(readVariant(reader)).toBe(0xFFFF_FFFF);
+		finish(reader);
+	});
+
+	it("refuses an answer that ends early or runs on", () => {
+		expect(() => decoded(u32, "010203")).toThrow("the island's answer ends inside a value");
+		expect(() => decoded(u8, "")).toThrow("the island's answer ends inside a value");
+		expect(() => decoded(i128, "00".repeat(15))).toThrow("the island's answer ends inside a value");
+		expect(() => decoded(text, "05000000616263")).toThrow("the island's answer ends inside a value");
+		expect(() => decoded(vec(u8), "ffffffff01")).toThrow("the island's answer ends inside a value");
+		expect(() => decoded(array(u16, 2), "010002")).toThrow("the island's answer ends inside a value");
+		expect(() => decoded(u8, "0102")).toThrow("1 bytes are left after the last value of the island's answer");
+		expect(() => decoded(unit, "000000")).toThrow("3 bytes are left after the last value of the island's answer");
+	});
+
+	it("refuses bytes that are no value of the type", () => {
+		expect(() => decoded(bool, "02")).toThrow("the byte 2 of the island's answer is not a bool");
+		expect(() => decoded(char, "00d80000")).toThrow("0xd800 in the island's answer is not a char");
+		expect(() => decoded(char, "00001100")).toThrow("0x110000 in the island's answer is not a char");
+		expect(() => decoded(text, "02000000c328")).toThrow();
+		expect(() => decoded(option(u8), "0200")).toThrow("the byte 2 of the island's answer names no case of an Option");
+		expect(() => decoded(result(u8, u8), "0700")).toThrow("the byte 7 of the island's answer names no case of a Result");
+	});
+
+	it("refuses to write what the island could not read", () => {
+		expect(() => encoded(text, "half \uD83D")).toThrow("a string with half of a surrogate pair is not text an island can read");
+		expect(() => encoded(char, "")).toThrow("an empty string is not a char");
+		expect(() => encoded(array(u8, 3), [1, 2])).toThrow("an array of 2 elements crosses where one of 3 does");
+	});
+
+	it("does not take a mark at the start of text for anything but text", () => {
+		// A byte order mark is a character like any other in a Rust string.
+		expect(decoded(text, encoded(text, "﻿marked"))).toBe("﻿marked");
+	});
+});

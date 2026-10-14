@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { writeStdout } from "../src/io/io.ts";
-import { call, instantiate, load, type Island } from "../src/island/island.ts";
+import { bool, f32, f64, u16, u32, u8 } from "../src/island/codec.ts";
+import { begin, call, instantiate, load, send, type Island } from "../src/island/island.ts";
+import { finish, of, option, readVariant, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";
+import type { Option } from "../src/option/index.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 
 /** A crate with islands written by hand, built for the island target by `build:island-probe`. */
@@ -138,3 +141,175 @@ describe("an island", () => {
 		expect(() => call(island, "probe_absent")).toThrow("the island has no function `probe_absent`");
 	});
 });
+
+type Row = [string, number[], Option<boolean>];
+
+const row: Wire<Row> = of<Row>({
+	encode(writer, value) {
+		text.encode(writer, value[0]);
+		vec(u16).encode(writer, value[1]);
+		option(bool).encode(writer, value[2]);
+	},
+	decode: (reader) => [text.decode(reader), vec(u16).decode(reader), option(bool).decode(reader)],
+});
+
+describe("a call into an island whose values cross as bytes", () => {
+	it("hands the island its arguments and reads its answer", async () => {
+		const island = await probe();
+		const writer = begin();
+		for (const byte of [1, 2, 3]) u8.encode(writer, byte);
+		const answer = send(island, "probe_reverse", writer);
+		expect(Array.from(answer.bytes)).toStrictEqual([3, 2, 1]);
+	});
+
+	it("crosses values the island's own half of the codec reads and writes", async () => {
+		const island = await probe();
+		const rows: Row[] = [["caf\u{E9}", [1, 65535], true], ["", [], null], ["\u{1F600}", [7], false]];
+		const writer = begin();
+		vec(row).encode(writer, rows);
+		const answer = send(island, "probe_describe", writer);
+		expect(vec(text).decode(answer)).toStrictEqual([
+			"caf\u{E9}: [1, 65535] Some(true)",
+			": [] None",
+			"\u{1F600}: [7] Some(false)",
+		]);
+		expect(vec(row).decode(answer)).toStrictEqual([
+			["CAF\u{C9}", [2, 65534], true],
+			["", [], null],
+			["\u{1F600}", [14], false],
+		]);
+		finish(answer);
+	});
+
+	it("reads an answer the island had to grow its memory for", async () => {
+		const island = await probe();
+		const before = island.memory.buffer.byteLength;
+		const count = 3 * 1024 * 1024;
+		const writer = begin();
+		u32.encode(writer, count);
+		const answer = send(island, "probe_fill", writer);
+		expect(island.memory.buffer.byteLength).toBeGreaterThan(before);
+		expect(answer.bytes.length).toBe(count);
+		expect(answer.bytes[0]).toBe(0);
+		expect(answer.bytes[250]).toBe(250);
+		expect(answer.bytes[251]).toBe(0);
+		expect(answer.bytes[count - 1]).toBe((count - 1) % 251);
+	});
+
+	it("hands over arguments the island has to grow its memory for", async () => {
+		const island = await probe();
+		const before = island.memory.buffer.byteLength;
+		const length = 3 * 1024 * 1024;
+		const writer = begin();
+		for (let index = 0; index < length; index += 1) u8.encode(writer, index % 256);
+		const answer = send(island, "probe_reverse", writer);
+		expect(island.memory.buffer.byteLength).toBeGreaterThan(before);
+		expect(answer.bytes.length).toBe(length);
+		expect(answer.bytes[0]).toBe((length - 1) % 256);
+		expect(answer.bytes[length - 1]).toBe(0);
+	});
+
+	it("is a failure and no panic when the island cannot read its arguments", async () => {
+		const island = await probe();
+		const refused = thrown(() => send(island, "probe_refuse_bytes", begin()));
+		expect(refused).not.toBeInstanceOf(RustPanic);
+		expect(refused).toHaveProperty("message", "the probe reads none of its 0 bytes");
+		const malformed = thrown(() => send(island, "probe_fill", begin()));
+		expect(malformed).not.toBeInstanceOf(RustPanic);
+		expect(malformed).toHaveProperty("message", "the island was handed arguments it cannot read: the bytes end inside a value");
+	});
+
+	it("throws a panic as the panic it is, and the island answers again after it", async () => {
+		const island = await probe();
+		const streams = written(() => {
+			const panic = thrown(() => send(island, "probe_divide_bytes", begin()));
+			expect(panic).toBeInstanceOf(RustPanic);
+			expect(panic).toHaveProperty("message", "attempt to divide by zero");
+		});
+		expect(streams.output).toBe("guard dropped\n");
+		const writer = begin();
+		u8.encode(writer, 9);
+		expect(Array.from(send(island, "probe_divide_bytes", writer).bytes)).toStrictEqual([1, 100]);
+	});
+});
+
+type Shape =
+	| "Empty"
+	| { readonly tag: "Circle"; 0: number }
+	| { readonly tag: "Rectangle"; width: number; height: number };
+
+/** The codec of an enum as the compiler writes one: the variant's number, then its fields. */
+const shape: Wire<Shape> = of<Shape>({
+	encode(writer, value) {
+		if (value === "Empty") {
+			writeVariant(writer, 0);
+		} else if (value.tag === "Circle") {
+			writeVariant(writer, 1);
+			f64.encode(writer, value[0]);
+		} else {
+			writeVariant(writer, 2);
+			f32.encode(writer, value.width);
+			f32.encode(writer, value.height);
+		}
+	},
+	decode(reader) {
+		const variant = readVariant(reader);
+		if (variant === 0) return "Empty";
+		if (variant === 1) return { tag: "Circle", 0: f64.decode(reader) };
+		if (variant === 2) return { tag: "Rectangle", width: f32.decode(reader), height: f32.decode(reader) };
+		throw new Error(`the island's answer names variant ${variant} of an enum that has three`);
+	},
+});
+
+describe("an enum that crosses to an island", () => {
+	it("is the number of its variant and the variant's fields", async () => {
+		const island = await probe();
+		const writer = begin();
+		vec(shape).encode(writer, ["Empty", { tag: "Circle", 0: 1.5 }, { tag: "Rectangle", width: 2, height: 0.5 }]);
+		f32.encode(writer, 4);
+		const answer = send(island, "probe_scale", writer);
+		expect(vec(shape).decode(answer)).toStrictEqual([
+			"Empty",
+			{ tag: "Circle", 0: 6 },
+			{ tag: "Rectangle", width: 8, height: 2 },
+		]);
+		finish(answer);
+	});
+
+	it("is refused by the island when it names a variant the enum does not have", async () => {
+		const island = await probe();
+		const writer = begin();
+		u32.encode(writer, 1);
+		writeVariant(writer, 9);
+		const refused = thrown(() => send(island, "probe_scale", writer));
+		expect(refused).not.toBeInstanceOf(RustPanic);
+		expect(refused).toHaveProperty("message", "the island was handed arguments it cannot read: the enum has no variant 9");
+	});
+});
+
+describe("a call that lends an island what it borrows", () => {
+	it("hands over each value the parameter borrows, however the parameter borrows it", async () => {
+		const island = await probe();
+		const place: Wire<[string, number]> = of<[string, number]>({
+			encode(writer, value) {
+				text.encode(writer, value[0]);
+				u8.encode(writer, value[1]);
+			},
+			decode: (reader) => [text.decode(reader), u8.decode(reader)],
+		});
+		const labelled = (name: string, numbers: number[], marked: Option<boolean>, at: [string, number]): string => {
+			const writer = begin();
+			text.encode(writer, name);
+			vec(u16).encode(writer, numbers);
+			option(bool).encode(writer, marked);
+			place.encode(writer, at);
+			const answer = send(island, "probe_label", writer);
+			const value = text.decode(answer);
+			finish(answer);
+			return value;
+		};
+		expect(labelled("caf\u{E9}", [1, 2], true, ["here", 7])).toBe("caf\u{E9} [1, 2] Some(true) (\"here\", 7)");
+		expect(labelled("", [], null, ["", 0])).toBe(" [] None (\"\", 0)");
+	});
+});
+

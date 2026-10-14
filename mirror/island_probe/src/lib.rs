@@ -5,6 +5,9 @@
 /// The support source as a module of this crate, which is how a crate with islands has it.
 #[path = "../../island/src/support.rs"]
 mod support;
+/// The island's half of the byte codec, likewise.
+#[path = "../../island/src/wire.rs"]
+mod wire;
 
 use std::cell::Cell;
 use std::hint::black_box;
@@ -99,4 +102,165 @@ pub extern "C" fn probe_split_character() -> i32 {
         let failed = steps.iter().filter(|step| step.is_err()).count();
         i32::try_from(failed).unwrap_or(i32::MAX)
     })
+}
+
+/// Answers with the bytes it was handed, last first.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_reverse() {
+    support::answered(|input, output| -> Result<(), String> {
+        output.extend(input.iter().rev());
+        Ok(())
+    });
+}
+
+/// Refuses whatever it is handed.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_refuse_bytes() {
+    support::answered(|input, _output| -> Result<(), String> {
+        Err(format!("the probe reads none of its {} bytes", input.len()))
+    });
+}
+
+/// Answers with as many bytes as the `u32` it is handed says, each counting up from zero.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_fill() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let count: u32 = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        output.extend((0..count).map(|index| u8::try_from(index % 251).unwrap_or(0)));
+        Ok(())
+    });
+}
+
+/// Writes the start of an answer and then divides by how many bytes it was handed.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_divide_bytes() {
+    support::answered(|input, output| -> Result<(), String> {
+        let _guard = Guard;
+        output.push(1);
+        output.push(u8::try_from(100 / input.len()).unwrap_or(u8::MAX));
+        Ok(())
+    });
+}
+
+/// What a row of a table is: a name, its numbers, and whether it is marked, if that is known.
+type Row = (String, Vec<u16>, Option<bool>);
+
+/// Reads rows with the island's half of the codec and answers with a line for each, and with
+/// the rows themselves, each name upper-cased and its numbers doubled.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_describe() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let rows: Vec<Row> = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let lines: Vec<String> = rows
+            .iter()
+            .map(|(name, numbers, marked)| format!("{name}: {numbers:?} {marked:?}"))
+            .collect();
+        let changed: Vec<Row> = rows
+            .into_iter()
+            .map(|(name, numbers, marked)| {
+                let doubled = numbers
+                    .iter()
+                    .map(|number| number.wrapping_mul(2))
+                    .collect();
+                (name.to_uppercase(), doubled, marked)
+            })
+            .collect();
+        wire::Encode::encode(&lines, output)?;
+        wire::Encode::encode(&changed, output)?;
+        Ok(())
+    });
+}
+
+/// An enum of plain data, with the codec the compiler writes for one: the number of the
+/// variant, and then the variant's fields in order.
+enum Shape {
+    Empty,
+    Circle(f64),
+    Rectangle { width: f32, height: f32 },
+}
+
+impl wire::Encode for Shape {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), wire::TooLong> {
+        match self {
+            Self::Empty => wire::encode_variant(0, output),
+            Self::Circle(field0) => {
+                wire::encode_variant(1, output)?;
+                wire::Encode::encode(field0, output)
+            }
+            Self::Rectangle { width, height } => {
+                wire::encode_variant(2, output)?;
+                wire::Encode::encode(width, output)?;
+                wire::Encode::encode(height, output)
+            }
+        }
+    }
+}
+
+impl wire::Decode for Shape {
+    fn decode(input: &mut wire::Input<'_>) -> Result<Self, wire::Malformed> {
+        match wire::decode_variant(input)? {
+            0 => Ok(Self::Empty),
+            1 => Ok(Self::Circle(wire::Decode::decode(input)?)),
+            2 => Ok(Self::Rectangle {
+                width: wire::Decode::decode(input)?,
+                height: wire::Decode::decode(input)?,
+            }),
+            index => Err(wire::Malformed::Variant(index)),
+        }
+    }
+}
+
+/// Reads shapes and a factor, and answers with each shape that many times as large.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_scale() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let shapes: Vec<Shape> = wire::Decode::decode(&mut input)?;
+        let factor: f32 = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let scaled: Vec<Shape> = shapes
+            .into_iter()
+            .map(|shape| match shape {
+                Shape::Empty => Shape::Empty,
+                Shape::Circle(radius) => Shape::Circle(radius * f64::from(factor)),
+                Shape::Rectangle { width, height } => Shape::Rectangle {
+                    width: width * factor,
+                    height: height * factor,
+                },
+            })
+            .collect();
+        wire::Encode::encode(&scaled, output)?;
+        Ok(())
+    });
+}
+
+/// A function as a crate declares one, borrowing all it takes.
+fn label(name: &str, numbers: &[u16], marked: Option<&bool>, at: (&str, u8)) -> String {
+    format!("{name} {numbers:?} {marked:?} {at:?}")
+}
+
+/// The export the compiler writes for `label`. It names none of the types it holds: each is
+/// whatever the parameter it is lent as borrows.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_label() {
+    support::answered(|input, output| {
+        let mut input = wire::Input::new(input);
+        let held0 = wire::Decode::decode(&mut input)?;
+        let held1 = wire::Decode::decode(&mut input)?;
+        let held2 = wire::Decode::decode(&mut input)?;
+        let held3 = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let answer = label(
+            wire::Lent::lend(&held0),
+            wire::Lent::lend(&held1),
+            wire::Lent::lend(&held2),
+            wire::Lent::lend(&held3),
+        );
+        wire::Encode::encode(&answer, output)?;
+        Result::<(), wire::Fault>::Ok(())
+    });
 }

@@ -24,12 +24,11 @@ use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 
-use crate::ir::island::Island;
 use crate::ir::need::Need;
 use crate::ir::operator::Overflow;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use crate::ir::{Crate, CrateKind, Module};
-use crate::island::select::Rejection;
+use crate::island::select::{Export, Rejection};
 use body::proofs::bounds::termination_proof;
 
 /// The source positions the IR refers to by `SpanId`.
@@ -62,7 +61,7 @@ pub struct Resolver<'tcx> {
     /// The items that are not translated; none of them is resolved.
     set_aside: BTreeSet<SymbolId>,
     /// The items set aside that are reached through an export of an island.
-    islands: BTreeMap<SymbolId, Island>,
+    islands: BTreeMap<SymbolId, Export>,
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
@@ -151,7 +150,7 @@ impl<'tcx> Resolver<'tcx> {
     pub fn setting_aside(
         mut self,
         set_aside: BTreeSet<SymbolId>,
-        islands: BTreeMap<SymbolId, Island>,
+        islands: BTreeMap<SymbolId, Export>,
     ) -> Self {
         self.set_aside = set_aside;
         self.islands = islands;
@@ -159,7 +158,7 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// The export `def_id` is reached through, when it is an island.
-    pub fn island(&self, def_id: DefId) -> Option<&Island> {
+    pub fn island(&self, def_id: DefId) -> Option<&Export> {
         self.islands.get(&self.symbol_of(def_id)?)
     }
 

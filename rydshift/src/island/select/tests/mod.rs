@@ -1,0 +1,286 @@
+//! Selection, on classifications written by hand.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
+
+use super::{Export, Rejection, select};
+use crate::codegen::traits::{
+    Capabilities, HostImport, IslandHost, IslandSupport, IslandTarget, OptInHint,
+};
+use crate::ir::island::{Convention, Scalar};
+use crate::ir::need::{Need, NeedSite};
+use crate::ir::symbol::{ModuleId, SpanId, Symbol, SymbolId, SymbolTable};
+use crate::island::classification::{
+    Candidate, Classification, Crossing, Home, ItemNeeds, Owner, Place, Safety, Session,
+};
+use crate::island::manifest::Position;
+
+pub(super) fn site(need: Need, span: usize) -> NeedSite {
+    NeedSite {
+        need,
+        span: SpanId(span),
+    }
+}
+
+pub(super) fn item(symbol: usize, module: usize, sites: Vec<NeedSite>) -> ItemNeeds {
+    ItemNeeds {
+        owner: Owner::Item(SymbolId(symbol)),
+        module: ModuleId(module),
+        sites,
+    }
+}
+
+pub(super) fn module(module: usize, sites: Vec<NeedSite>) -> ItemNeeds {
+    ItemNeeds {
+        owner: Owner::Module(ModuleId(module)),
+        module: ModuleId(module),
+        sites,
+    }
+}
+
+/// Ten items named `item0` to `item9`.
+pub(super) fn symbols() -> SymbolTable {
+    let mut table = SymbolTable::default();
+    for index in 0..10 {
+        table.add(Symbol {
+            name: format!("item{index}"),
+            module: ModuleId(1),
+            span: SpanId(0),
+        });
+    }
+    table
+}
+
+fn classification() -> Classification {
+    Classification {
+        needs: vec![
+            item(
+                3,
+                1,
+                vec![site(Need::RawPointer, 7), site(Need::Transmute, 8)],
+            ),
+            module(2, vec![site(Need::ForeignItem, 9)]),
+        ],
+        ..Classification::default()
+    }
+}
+
+fn opt_in(expresses: &[Need]) -> Capabilities {
+    Capabilities {
+        expresses: expresses.iter().copied().collect(),
+        islands: IslandSupport::OptIn(OptInHint {
+            error: |need| format!("no {} without the opt-in", need.plural()),
+            help: "opt in",
+        }),
+    }
+}
+
+pub(super) fn enabled() -> Capabilities {
+    Capabilities {
+        expresses: BTreeSet::new(),
+        islands: IslandSupport::Enabled(IslandHost {
+            target: IslandTarget::Wasm32Wasip1,
+            provides: vec![HostImport {
+                module: "host".to_owned(),
+                name: "write".to_owned(),
+            }],
+        }),
+    }
+}
+
+/// A crate analysed where a pointer is 64 bits, with overflow checks and no debug assertions.
+pub(super) fn analysed() -> Session {
+    Session {
+        root: Some(PathBuf::from("lib.rs")),
+        pointer_width: 64,
+        overflow_checks: true,
+        debug_assertions: false,
+    }
+}
+
+pub(super) fn place(file: &str, position: Position) -> Place {
+    Place {
+        file: PathBuf::from(file),
+        position,
+    }
+}
+
+/// A candidate with `crossing` whose module ends at `position` of `file`.
+pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Candidate {
+    Candidate {
+        names: vec!["value".to_owned()],
+        crossing,
+        home: Home {
+            place: place(file, position),
+            function: "super::declared".to_owned(),
+            safety: Safety::Safe,
+        },
+        pointer_sized: None,
+        records: BTreeSet::new(),
+    }
+}
+
+fn rejected(span: usize, module: usize, message: &str, note: Option<&str>) -> Rejection {
+    Rejection {
+        span: SpanId(span),
+        module: ModuleId(module),
+        message: message.to_owned(),
+        help: Some("opt in".to_owned()),
+        note: note.map(str::to_owned),
+    }
+}
+
+pub(super) fn refused(span: usize, message: &str) -> Rejection {
+    Rejection {
+        span: SpanId(span),
+        module: ModuleId(1),
+        message: message.to_owned(),
+        help: None,
+        note: None,
+    }
+}
+
+pub(super) fn ids(ids: &[usize]) -> BTreeSet<SymbolId> {
+    ids.iter().copied().map(SymbolId).collect()
+}
+
+/// A function of one scalar that gives a `bool`, each crossing as itself.
+pub(super) fn takes(scalar: Scalar) -> Crossing {
+    Crossing::Direct {
+        params: vec![scalar],
+        output: Some(Scalar::Bool),
+    }
+}
+
+/// The export selection leaves for the symbol `symbol` when its values cross as themselves.
+pub(super) fn direct(symbol: usize) -> Export {
+    Export {
+        name: format!("__rydshift_island_{symbol}"),
+        convention: Convention::Direct,
+        params: vec!["value".to_owned()],
+    }
+}
+
+#[test]
+fn an_item_with_an_unexpressed_need_is_set_aside_and_each_need_rejected() {
+    let selection = select(&classification(), &opt_in(&[]), &symbols());
+    assert_eq!(selection.set_aside, ids(&[3]));
+    assert!(selection.islands.is_empty());
+    assert_eq!(
+        selection.rejections,
+        vec![
+            rejected(7, 1, "no raw pointers without the opt-in", None),
+            rejected(8, 1, "no `transmute` calls without the opt-in", None),
+            rejected(9, 2, "no foreign items without the opt-in", None),
+        ]
+    );
+}
+
+#[test]
+fn what_the_back_end_expresses_is_left_to_it() {
+    let selection = select(
+        &classification(),
+        &opt_in(&[Need::RawPointer, Need::Transmute, Need::ForeignItem]),
+        &symbols(),
+    );
+    assert!(selection.set_aside.is_empty());
+    assert!(selection.rejections.is_empty());
+    let partly = select(&classification(), &opt_in(&[Need::RawPointer]), &symbols());
+    assert_eq!(partly.set_aside, ids(&[3]));
+    assert_eq!(partly.rejections.len(), 2);
+}
+
+#[test]
+fn a_need_is_reported_once_where_it_first_appears_with_a_count_of_the_rest() {
+    let repeated = Classification {
+        needs: vec![
+            item(
+                4,
+                1,
+                vec![
+                    site(Need::RawPointer, 10),
+                    site(Need::Transmute, 11),
+                    site(Need::RawPointer, 12),
+                    site(Need::RawPointer, 13),
+                ],
+            ),
+            module(
+                5,
+                vec![site(Need::ForeignItem, 20), site(Need::ForeignItem, 21)],
+            ),
+        ],
+        ..Classification::default()
+    };
+    assert_eq!(
+        select(&repeated, &opt_in(&[]), &symbols()).rejections,
+        vec![
+            rejected(
+                10,
+                1,
+                "no raw pointers without the opt-in",
+                Some("2 more uses in this item are not shown")
+            ),
+            rejected(11, 1, "no `transmute` calls without the opt-in", None),
+            rejected(
+                20,
+                5,
+                "no foreign items without the opt-in",
+                Some("1 more use in this module is not shown")
+            ),
+        ]
+    );
+    // What the back end expresses is neither reported nor counted among the rest.
+    assert_eq!(
+        select(&repeated, &opt_in(&[Need::RawPointer]), &symbols()).rejections,
+        vec![
+            rejected(11, 1, "no `transmute` calls without the opt-in", None),
+            rejected(
+                20,
+                5,
+                "no foreign items without the opt-in",
+                Some("1 more use in this module is not shown")
+            ),
+        ]
+    );
+}
+
+/// `1` is written in `2`, which is written in `3`; `7` is written in `8`. Only `1` has a
+/// need, and `9` stands alone with one.
+pub(super) fn nested() -> Classification {
+    Classification {
+        needs: vec![
+            item(1, 1, vec![site(Need::LayoutQuery, 30)]),
+            item(9, 1, vec![site(Need::RawPointer, 31)]),
+        ],
+        enclosing: BTreeMap::from([
+            (SymbolId(1), SymbolId(2)),
+            (SymbolId(2), SymbolId(3)),
+            (SymbolId(7), SymbolId(8)),
+        ]),
+        ..Classification::default()
+    }
+}
+
+#[test]
+fn a_need_in_a_nested_item_sets_aside_every_item_around_it() {
+    let selection = select(&nested(), &opt_in(&[]), &symbols());
+    // `1` for its own need, then `2` and `3` around it. `7` and `8` need nothing, and
+    // being nested alone sets nothing aside.
+    assert_eq!(selection.set_aside, ids(&[1, 2, 3, 9]));
+    // The items around it are not reported again: the need is where it is.
+    assert_eq!(
+        selection.rejections,
+        vec![
+            rejected(30, 1, "no memory layout queries without the opt-in", None),
+            rejected(31, 1, "no raw pointers without the opt-in", None),
+        ]
+    );
+}
+
+#[test]
+fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
+    let selection = select(&nested(), &opt_in(&[Need::LayoutQuery]), &symbols());
+    assert_eq!(selection.set_aside, ids(&[9]));
+}
+
+mod islands;

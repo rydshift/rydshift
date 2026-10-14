@@ -81,10 +81,9 @@ impl Function {
                 .map(|param| Cow::Borrowed(&param.ty))
                 .collect(),
             Code::Island(island) => island
-                .signature
                 .params
                 .iter()
-                .map(|param| Cow::Owned(param.scalar.ty()))
+                .map(|param| Cow::Borrowed(&param.ty))
                 .collect(),
         }
     }

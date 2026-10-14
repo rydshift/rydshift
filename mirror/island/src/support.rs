@@ -4,9 +4,14 @@
 //! An island function is reached through an export that runs it inside `guarded`. A call
 //! either returns, panics or fails, and the host asks which through `__rydshift_outcome`
 //! before it trusts what the export gave back.
+//!
+//! A function whose arguments or answer are more than one value of the machine each is run
+//! inside `answered`: the host writes the arguments as bytes where `__rydshift_input` says,
+//! and reads the answer from `__rydshift_output`.
 
 use std::any::Any;
 use std::cell::RefCell;
+use std::fmt::Display;
 use std::io::Write;
 use std::panic::{self, AssertUnwindSafe, PanicHookInfo};
 use std::sync::Once;
@@ -32,6 +37,10 @@ enum Outcome {
 thread_local! {
     /// How the last call ended, kept until the next one.
     static OUTCOME: RefCell<Outcome> = const { RefCell::new(Outcome::Returned) };
+    /// The bytes of the next call's arguments, which the host writes before it calls.
+    static INPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    /// The bytes of the last call's answer, kept until the next call that has one.
+    static OUTPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
 static HOOK: Once = Once::new();
@@ -83,6 +92,54 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     };
     OUTCOME.with(|slot| slot.replace(outcome));
     value
+}
+
+/// Runs an island function whose arguments or answer cross as bytes. `body` reads the
+/// arguments the host wrote, runs the function, and writes its answer; what it could not
+/// read or write is a failure of the call and never a panic of the program.
+pub fn answered<Failure: Display>(body: impl FnOnce(&[u8], &mut Vec<u8>) -> Result<(), Failure>) {
+    let input = INPUT.take();
+    let mut output = OUTPUT.take();
+    output.clear();
+    let failed = guarded(|| {
+        body(&input, &mut output)
+            .err()
+            .map(|failure| failure.to_string())
+    });
+    // The two buffers are kept for the calls that follow, which need them no larger.
+    INPUT.set(input);
+    OUTPUT.set(output);
+    if let Some(failure) = failed {
+        OUTCOME.with(|slot| slot.replace(Outcome::Failed(failure)));
+    }
+}
+
+/// Makes room for the `length` bytes of the next call's arguments and says where: the host
+/// writes them there. Null when the island has no room for them.
+#[unsafe(no_mangle)]
+pub extern "C" fn __rydshift_input(length: usize) -> *mut u8 {
+    INPUT.with(|slot| {
+        let mut input = slot.borrow_mut();
+        input.clear();
+        if input.try_reserve_exact(length).is_err() {
+            return std::ptr::null_mut();
+        }
+        input.resize(length, 0);
+        input.as_mut_ptr()
+    })
+}
+
+/// Where the bytes of the last call's answer start. They stay where they are until the next
+/// call into the island.
+#[unsafe(no_mangle)]
+pub extern "C" fn __rydshift_output() -> *const u8 {
+    OUTPUT.with(|slot| slot.borrow().as_ptr())
+}
+
+/// How many bytes the last call's answer is.
+#[unsafe(no_mangle)]
+pub extern "C" fn __rydshift_output_length() -> usize {
+    OUTPUT.with(|slot| slot.borrow().len())
 }
 
 /// How the last call into the island ended: `RETURNED`, `PANICKED` or `FAILED`.

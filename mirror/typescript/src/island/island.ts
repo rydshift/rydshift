@@ -1,5 +1,6 @@
 import { RustPanic } from "../lang/panic.ts";
 import { type Host, wasiHost } from "./wasi.ts";
+import { Reader, Writer, written } from "./wire.ts";
 
 // How a call into an island ended, as `__rydshift_outcome` of the island's support says it.
 const RETURNED = 0;
@@ -10,6 +11,9 @@ const FAILED = 2;
 const OUTCOME = "__rydshift_outcome";
 const MESSAGE = "__rydshift_message";
 const MESSAGE_LENGTH = "__rydshift_message_length";
+const INPUT = "__rydshift_input";
+const OUTPUT = "__rydshift_output";
+const OUTPUT_LENGTH = "__rydshift_output_length";
 /** What a WebAssembly module built as a library runs once before anything else in it. */
 const INITIALIZE = "_initialize";
 
@@ -99,4 +103,31 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 	if (outcome === PANICKED) throw new RustPanic(message(island));
 	if (outcome === FAILED) throw new Error(message(island));
 	throw new Error(`the island reported an outcome it has no name for: ${String(outcome)}`);
+}
+
+/** A number the island gave for a place in its memory or a count of bytes there. */
+function address(island: Island, name: string, ...values: Scalar[]): number {
+	const answer: unknown = exported(island.exports, name)(...values);
+	if (typeof answer !== "number") throw new Error(`the island's \`${name}\` gave ${typeof answer} where a number is`);
+	return answer >>> 0;
+}
+
+/** What the arguments of a call that crosses as bytes are written into. */
+export function begin(): Writer {
+	return new Writer();
+}
+
+/**
+ * Calls the export `name` of the island with the bytes written into `writer` as its
+ * arguments, and gives the bytes of its answer to read. They are the island's own, and stay
+ * what they are until the next call into it.
+ */
+export function send(island: Island, name: string, writer: Writer): Reader {
+	const bytes = written(writer);
+	const input = address(island, INPUT, bytes.length);
+	if (input === 0) throw new Error(`the island has no room for the ${bytes.length} bytes of a call's arguments`);
+	// The island may have grown its memory to make the room: the buffer is asked for now.
+	new Uint8Array(island.memory.buffer, input, bytes.length).set(bytes);
+	call(island, name);
+	return new Reader(new Uint8Array(island.memory.buffer, address(island, OUTPUT), address(island, OUTPUT_LENGTH)));
 }

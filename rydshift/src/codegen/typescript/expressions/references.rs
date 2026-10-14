@@ -78,8 +78,11 @@ pub(in crate::codegen::typescript) fn function_symbols(
             }
             body_symbols(body, symbols);
         }
-        // What crosses to an island is a value of the machine, which names no item.
-        Code::Island(_) => {}
+        Code::Island(island) => {
+            for param in &island.params {
+                type_symbols(&param.ty, symbols);
+            }
+        }
     }
 }
 
