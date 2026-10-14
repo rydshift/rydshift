@@ -328,7 +328,10 @@ decision is a configuration error.
   `eager` (array methods, faster, divergent when adapters have side effects or the
   source is infinite).
 - **Current:** `Vec`, arrays and slices are JavaScript arrays operated on by the
-  runtime; maps and sets are runtime classes; iterators are `lazy`.
+  runtime; maps and sets are runtime classes; iterators are `lazy`. A hash map or
+  set iterates in the order of insertion, which is one order its random hasher
+  can give; one with a hasher of its own is rejected, since its order is that
+  hasher's.
 
 ### 5.12 Modules and output layout
 

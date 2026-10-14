@@ -4,7 +4,7 @@ use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Un
 use rustc_span::{Span, sym};
 
 use super::super::Resolver;
-use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
+use super::super::paths::{is_cow, is_random_state, is_transparent_wrapper, std_path};
 use super::super::selection::select_impl;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::web::host_type;
@@ -45,6 +45,13 @@ impl<'tcx> Resolver<'tcx> {
             Some(kind @ (StdType::Peekable | StdType::VecSplice)) => self
                 .std_iterator_type(kind, ty, span)
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
+            Some(std_type) if self.has_own_hasher(std_type, args) => {
+                self.error(
+                    span,
+                    "rydshift: a `HashMap` or `HashSet` with a hasher of its own iterates in an order the runtime does not reproduce",
+                );
+                Type::Never
+            }
             Some(std_type) => {
                 let arity = match std_type {
                     StdType::Option => 1,
@@ -134,6 +141,19 @@ impl<'tcx> Resolver<'tcx> {
                 .std_iterator_type(StdType::Iterator, ty, span)
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
         }
+    }
+
+    /// Whether `std_type` is a hash map or set whose hasher is not the random one: the order it
+    /// iterates in is then the hasher's, which the runtime's insertion order is not.
+    fn has_own_hasher(&self, std_type: StdType, args: GenericArgsRef<'tcx>) -> bool {
+        let hasher = if std_type == StdType::HashMap {
+            args.types().nth(2)
+        } else if std_type == StdType::HashSet {
+            args.types().nth(1)
+        } else {
+            None
+        };
+        hasher.is_some_and(|hasher| !is_random_state(self.tcx, hasher))
     }
 
     /// The type of a standard iterator: what it yields, then what it owns. `None` when `ty`
