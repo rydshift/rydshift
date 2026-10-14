@@ -7,7 +7,7 @@ import {
 	abs as generalAbs, add as generalAdd, binaryRecord, ceil as generalCeil, clamp as generalClamp,
 	cloneRecord, copysign as generalCopysign, debugRecord, defaultRecord, displayRecord,
 	div as generalDiv, expRecord, expect as generalExpect, floor as generalFloor, fract as generalFract,
-	fromBitsF32, fromStr as generalFromStr, hashRecord, isInfinite as generalIsInfinite,
+	fromBigIntF32, fromBitsF32, fromStr as generalFromStr, hashRecord, isInfinite as generalIsInfinite,
 	isNormal as generalIsNormal, isSignNegative as generalIsSignNegative,
 	isSignPositive as generalIsSignPositive, isSubnormal as generalIsSubnormal, lowerHexRecord,
 	max as generalMax, maximum as generalMaximum, min as generalMin, minimum as generalMinimum,
@@ -71,6 +71,7 @@ export function totalCmp(left: number, right: number): Ordering { return general
 export function toBits(value: number): number { return toBitsF32(value); }
 export function fromBits(bits: number): number { return fromBitsF32(bits); }
 export function fromStr(value: string): Result<number, ParseFloatError> { return generalFromStr(true, value); }
+export function fromBigInt(value: bigint): number { return fromBigIntF32(value); }
 export const Add: Members["Add"] = { add };
 export const Sub: Members["Sub"] = { sub };
 export const Mul: Members["Mul"] = { mul };

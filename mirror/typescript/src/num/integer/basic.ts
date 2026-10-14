@@ -6,14 +6,14 @@ import type { IntegerState } from "./state.ts";
 export function add<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   return spec.useBigInt
     ? panicking(spec, bigintValue(spec, left) + bigintValue(spec, right), "add")
-    : numberChecked(spec, Number(left) + Number(right)) ??
+    : numberChecked(spec, Number(left) + Number(right), () => bigintValue(spec, left) + bigintValue(spec, right)) ??
       fail(spec, "add", left, right);
 }
 
 export function sub<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   return spec.useBigInt
     ? panicking(spec, bigintValue(spec, left) - bigintValue(spec, right), "subtract")
-    : numberChecked(spec, Number(left) - Number(right)) ??
+    : numberChecked(spec, Number(left) - Number(right), () => bigintValue(spec, left) - bigintValue(spec, right)) ??
       fail(spec, "subtract", left, right);
 }
 
@@ -22,7 +22,7 @@ export function mul<T extends Integer>(spec: IntegerState<T>, left: T, right: T)
     return panicking(spec, bigintValue(spec, left) * bigintValue(spec, right), "multiply");
   }
   const product = exactNumberProduct(spec, left, right);
-  if (product !== null) return numberPanicking(spec, product, "multiply");
+  if (product !== null) return numberPanicking(spec, product, "multiply", () => BigInt(product));
   // No exact product: the operands are too large for one, or are not integers at all.
   expect(spec, left);
   expect(spec, right);
@@ -64,7 +64,7 @@ export function rem<T extends Integer>(spec: IntegerState<T>, left: T, right: T)
 export function neg<T extends Integer>(spec: IntegerState<T>, value: T): T {
   return spec.useBigInt
     ? panicking(spec, -bigintValue(spec, value), "negate")
-    : numberPanicking(spec, -Number(value), "negate");
+    : numberPanicking(spec, -Number(value), "negate", () => -bigintValue(spec, value));
 }
 
 export function not<T extends Integer>(spec: IntegerState<T>, value: T): T {

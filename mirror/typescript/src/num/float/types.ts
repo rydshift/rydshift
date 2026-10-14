@@ -102,6 +102,8 @@ export interface FloatNamespace<Bits extends number | bigint> {
   toBits(value: number): Bits;
   fromBits(bits: Bits): number;
   fromStr(value: string): Result<number, ParseFloatError>;
+  /** An integer of 64 bits or more cast to the float, rounded once. */
+  fromBigInt(value: bigint): number;
   readonly PartialEq: PartialEq<number>;
   readonly PartialOrd: PartialOrd<number>;
   readonly Hash: Hash<number>;

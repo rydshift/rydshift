@@ -6,7 +6,7 @@ use super::super::TsCodegen;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::{CastSource, JavaScriptGlobal, MathMethod};
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::{CharMethod, RuntimeValue};
+use super::super::runtime::{CharMethod, FloatMethod, RuntimeValue};
 use super::super::types::is_bigint;
 use crate::ir::call::TraitId;
 use crate::ir::std_item::{StdTrait, StdType};
@@ -159,10 +159,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.int_method(*int, IntMethod::Cast),
                 [value, self.js.string(source.as_str())],
             ),
+            // An integer held as a `bigint` is rounded once, to the float it is cast to.
+            Type::Float(target) if matches!(from.peel_references(), Type::Int(int) if is_bigint(*int)) => {
+                self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::of_float(*target),
+                        FloatMethod::FromBigInt.as_str(),
+                    ),
+                    [value],
+                )
+            }
             Type::Float(target) => {
                 let number = match from.peel_references() {
-                    Type::Float(_) => value,
-                    Type::Int(int) if !is_bigint(*int) => value,
+                    Type::Float(_) | Type::Int(_) => value,
                     Type::Unit
                     | Type::Never
                     | Type::Bool
@@ -178,8 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | Type::Adt(_, _)
                     | Type::Std(_, _)
                     | Type::Parameter(_)
-                    | Type::Projection { .. }
-                    | Type::Int(_) => self
+                    | Type::Projection { .. } => self
                         .js
                         .call(self.js.ident(JavaScriptGlobal::Number.as_str()), [value]),
                 };

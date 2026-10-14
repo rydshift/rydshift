@@ -391,6 +391,8 @@ pub enum MemMethod {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum FloatMethod {
     FromStr,
+    /// An integer held as a `bigint` cast to the float.
+    FromBigInt,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

@@ -173,9 +173,12 @@ decision is a configuration error.
 - **Current:** `checked` or `wrapping` according to the crate's `overflow-checks`
   setting, so debug builds panic and release builds wrap exactly as rustc's
   output does. Widths up to 32 bits, `isize` and `usize` are `number`; 64 and 128
-  bit integers are `bigint`; `f32` rounds through `Math.fround`. An `isize` or
-  `usize` value beyond 2^53 other than `MIN` and `MAX` cannot be held exactly by a
-  `number` and panics when it arises.
+  bit integers are `bigint`; `f32` rounds through `Math.fround`, and a 64 or 128
+  bit integer or a decimal read as one rounds once, deciding the rare `f64` that
+  lands on a tie of two `f32`s by the exact value. An `isize` or `usize` value
+  beyond 2^53 other than `MIN` and `MAX` cannot be held exactly by a `number` and
+  panics when it arises, a checked operation included: overflow is only past the
+  type's own range.
 - **Float functions:** `sin`, `exp`, `ln`, `powf`, `hypot`, `mul_add` and the
   rest are a TypeScript port of Rust's own `libm`, for `f64` and `f32`. Native Rust
   calls the host's math library, so its last digit varies by platform; the

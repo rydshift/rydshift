@@ -182,3 +182,8 @@ pub mod vec_slices;
 
 // Names a program chooses that the generated code also has a use for
 pub mod name_collisions;
+
+// The pressure-test campaign
+pub mod float_parsing;
+pub mod integer_wide_casts;
+pub mod usize_limits;

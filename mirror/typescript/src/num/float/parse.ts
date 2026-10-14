@@ -1,6 +1,7 @@
 import type { Debug, Display } from "../../lang/traits.ts";
 import type { Result } from "../../result/index.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
+import { decimalSide, roundToF32 } from "./narrow.ts";
 
 export class ParseFloatError extends Error {
   readonly kind = "Invalid";
@@ -19,9 +20,10 @@ export const DebugParseFloatError: Debug<ParseFloatError> = {
     writeStrFormatter(formatter, "ParseFloatError { kind: Invalid }"),
 };
 
+/** `value` read as an `f32` when `single`, or an `f64`, rounded once to it. */
 export function parseFloatValue(
   value: string,
-  round: (value: number) => number,
+  single: boolean,
 ): Result<number, ParseFloatError> {
   if (value.trim() !== value || value.length === 0) {
     return { ok: false, error: new ParseFloatError() };
@@ -33,5 +35,9 @@ export function parseFloatValue(
   if (!/^[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?$/.test(value)) {
     return { ok: false, error: new ParseFloatError() };
   }
-  return { ok: true, value: round(Number(value)) };
+  const nearest = Number(value);
+  return {
+    ok: true,
+    value: single ? roundToF32(nearest, () => decimalSide(value, nearest)) : nearest,
+  };
 }

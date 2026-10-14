@@ -119,13 +119,21 @@ export function numberInRange<T extends Integer>(spec: IntegerState<T>, value: n
   return value >= spec.minimumNumber && value <= spec.maximumNumber;
 }
 
-export function numberChecked<T extends Integer>(spec: IntegerState<T>, value: number): T | null {
-  if (!Number.isSafeInteger(value) || !numberInRange(spec, value)) return null;
-  return spec.convertNumber(value);
+/**
+ * `value`, a result computed in `number`s, as the type, or `null` past the type's range. A
+ * result that is not a safe integer may be wrong in its last digits, so `exact`, the same
+ * result in `bigint`s, decides: past the range is overflow, and a value in the range that a
+ * `number` cannot hold is an answer this cannot give, which stops the program.
+ */
+export function numberChecked<T extends Integer>(spec: IntegerState<T>, value: number, exact: () => bigint): T | null {
+  // What is no integer at all came of an operand that is none, which the caller names.
+  if (!Number.isInteger(value)) return null;
+  if (!Number.isSafeInteger(value)) return checked(spec, exact());
+  return numberInRange(spec, value) ? spec.convertNumber(value) : null;
 }
 
-export function numberPanicking<T extends Integer>(spec: IntegerState<T>, value: number, operation: string): T {
-  return numberChecked(spec, value) ??
+export function numberPanicking<T extends Integer>(spec: IntegerState<T>, value: number, operation: string, exact: () => bigint): T {
+  return numberChecked(spec, value, exact) ??
     panic(`attempt to ${operation} with overflow`);
 }
 
@@ -171,7 +179,8 @@ export function exactNumberProduct<T extends Integer>(spec: IntegerState<T>, lef
 
 export function checkedNumberProduct<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T | null {
   const product = exactNumberProduct(spec, left, right);
-  return product === null ? null : numberChecked(spec, product);
+  const exact = (): bigint => bigintValue(spec, left) * bigintValue(spec, right);
+  return product === null ? checked(spec, exact()) : numberChecked(spec, product, exact);
 }
 
 export function numberWrapped<T extends Integer>(spec: IntegerState<T>, value: number): T {

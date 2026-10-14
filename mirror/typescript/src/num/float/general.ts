@@ -5,6 +5,7 @@ import type { Clone, Debug, Default, Display, LowerExp, LowerHex, PartialEq, Par
 import type { Ordering } from "../../cmp/index.ts";
 import type { Result } from "../../result/index.ts";
 import { bitsOf, displayFloat, floatFromBits, scientificExact, scientificFromShortest, shortest, special } from "./format.ts";
+import { bigintSide, roundToF32 } from "./narrow.ts";
 import { type ParseFloatError, parseFloatValue } from "./parse.ts";
 import { pad as padFormatter, padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
 import { writeU32 as writeU32Hasher, writeU64 as writeU64Hasher } from "../../hash/hash.ts";
@@ -254,7 +255,18 @@ export function fromBitsF64(bits: bigint): number {
 }
 
 export function fromStr(single: boolean, value: string): Result<number, ParseFloatError> {
-  return parseFloatValue(value, (parsed) => rounded(single, parsed));
+  return parseFloatValue(value, single);
+}
+
+/** An integer of 64 bits or more cast to `f32`: rounded once, to the nearest `f32`. */
+export function fromBigIntF32(value: bigint): number {
+  const nearest = Number(value);
+  return roundToF32(nearest, () => bigintSide(value, nearest));
+}
+
+/** An integer of 64 bits or more cast to `f64`, which `Number` rounds to the nearest. */
+export function fromBigIntF64(value: bigint): number {
+  return Number(value);
 }
 
 export function partialEqRecord(): PartialEq<number> {

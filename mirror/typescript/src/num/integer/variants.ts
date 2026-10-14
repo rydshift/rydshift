@@ -71,13 +71,13 @@ export function wrappingPow<T extends Integer>(spec: IntegerState<T>, value: T, 
 export function checkedAdd<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T | null {
   return spec.useBigInt
     ? checked(spec, bigintValue(spec, left) + bigintValue(spec, right))
-    : numberChecked(spec, Number(left) + Number(right));
+    : numberChecked(spec, Number(left) + Number(right), () => bigintValue(spec, left) + bigintValue(spec, right));
 }
 
 export function checkedSub<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T | null {
   return spec.useBigInt
     ? checked(spec, bigintValue(spec, left) - bigintValue(spec, right))
-    : numberChecked(spec, Number(left) - Number(right));
+    : numberChecked(spec, Number(left) - Number(right), () => bigintValue(spec, left) - bigintValue(spec, right));
 }
 
 export function checkedMul<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T | null {
