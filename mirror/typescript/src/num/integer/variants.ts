@@ -1,6 +1,6 @@
 import { panic } from "../../lang/panic.ts";
 import type { Integer } from "./spec.ts";
-import { bigintValue, bounded, checked, checkedNumberProduct, exactNumberProduct, numberBounded, numberChecked, numberOverflowed, numberShiftModulo, numberShl, numberShr, numberWrapped, overflowed, represented, shiftAmount, shiftModulo, validShift, wrapped } from "./representation.ts";
+import { bigintValue, bounded, checked, checkedNumberProduct, exactNumberProduct, numberBounded, numberChecked, numberOverflowed, numberShiftModulo, numberShl, numberShr, numberWrapped, overflowed, power, represented, shiftAmount, shiftModulo, validShift, wrapped } from "./representation.ts";
 import { divEuclid, remEuclid } from "./bits.ts";
 import type { IntegerState } from "./state.ts";
 
@@ -66,7 +66,7 @@ export function wrappingShr<T extends Integer>(spec: IntegerState<T>, value: T, 
 }
 
 export function wrappingPow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): T {
-  return wrapped(spec, bigintValue(spec, value) ** BigInt(exponent));
+  return wrapped(spec, power(spec, value, exponent));
 }
 
 export function checkedAdd<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T | null {
@@ -145,7 +145,7 @@ export function checkedShr<T extends Integer>(spec: IntegerState<T>, value: T, a
 export function checkedPow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): T | null {
   return exponent < 0 || !Number.isInteger(exponent)
     ? null
-    : checked(spec, bigintValue(spec, value) ** BigInt(exponent));
+    : checked(spec, power(spec, value, exponent));
 }
 
 export function saturatingAdd<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
@@ -204,7 +204,7 @@ export function saturatingShr<T extends Integer>(spec: IntegerState<T>, value: T
 }
 
 export function saturatingPow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): T {
-  return bounded(spec, bigintValue(spec, value) ** BigInt(exponent));
+  return bounded(spec, power(spec, value, exponent));
 }
 
 export function overflowingAdd<T extends Integer>(spec: IntegerState<T>, left: T, right: T): [T, boolean] {
@@ -274,5 +274,5 @@ export function overflowingShr<T extends Integer>(spec: IntegerState<T>, value: 
 }
 
 export function overflowingPow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): [T, boolean] {
-  return overflowed(spec, bigintValue(spec, value) ** BigInt(exponent));
+  return overflowed(spec, power(spec, value, exponent));
 }

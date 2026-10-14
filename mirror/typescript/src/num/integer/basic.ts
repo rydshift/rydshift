@@ -1,6 +1,6 @@
 import { panic } from "../../lang/panic.ts";
 import type { Integer } from "./spec.ts";
-import { bigintValue, bounded, checked, divGuard, exactNumberProduct, expect, fail, numberChecked, numberPanicking, numberShl, numberShr, numberWrapped, overflowed, panicking, remGuard, represented, shiftAmount, truncDiv, validShift, wrapped } from "./representation.ts";
+import { bigintValue, bounded, checked, divGuard, exactNumberProduct, expect, fail, numberChecked, numberPanicking, numberShl, numberShr, numberWrapped, overflowed, panicking, power, remGuard, represented, shiftAmount, truncDiv, validShift, wrapped } from "./representation.ts";
 import type { IntegerState } from "./state.ts";
 
 export function add<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
@@ -125,7 +125,7 @@ export function shr<T extends Integer>(spec: IntegerState<T>, value: T, amount: 
 export function pow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): T {
   return exponent < 0 || !Number.isInteger(exponent)
     ? panic("attempt to exponentiate with overflow")
-    : panicking(spec, bigintValue(spec, value) ** BigInt(exponent), "exponentiate");
+    : panicking(spec, power(spec, value, exponent), "exponentiate");
 }
 
 export function abs<T extends Integer>(spec: IntegerState<T>, value: T): T {

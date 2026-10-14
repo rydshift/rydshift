@@ -84,6 +84,31 @@ export function inRange<T extends Integer>(spec: IntegerState<T>, value: bigint)
   return value >= spec.minimum && value <= spec.maximum;
 }
 
+/**
+ * `value` to the `exponent`. Where that is as large as the width's modulus or larger, it is a
+ * stand-in as far out of range on the same side, with the same low bits: what wraps,
+ * saturates or checks the power answers the same for it, and nothing computes a power that
+ * has billions of digits.
+ */
+export function power<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): bigint {
+  const base = bigintValue(spec, value);
+  const magnitude = base < 0n ? -base : base;
+  const negative = base < 0n && exponent % 2 === 1;
+  let exact = 1n;
+  for (let step = 0; step < exponent && exact < spec.modulus; step += 1) {
+    exact *= magnitude;
+    if (magnitude <= 1n) break;
+  }
+  if (exact < spec.modulus) return negative ? -exact : exact;
+  let residue = 1n;
+  let square = base & spec.mask;
+  for (let remaining = exponent; remaining > 0; remaining = Math.floor(remaining / 2)) {
+    if (remaining % 2 === 1) residue = (residue * square) & spec.mask;
+    square = (square * square) & spec.mask;
+  }
+  return negative ? residue - 2n * spec.modulus : residue + 2n * spec.modulus;
+}
+
 export function checked<T extends Integer>(spec: IntegerState<T>, value: bigint): T | null {
   return inRange(spec, value) ? represented(spec, value) : null;
 }
@@ -462,6 +487,9 @@ export function exponential<T extends Integer>(spec: IntegerState<T>, value: T, 
         digits = digits.slice(0, wanted);
       }
     } else digits = digits.padEnd(wanted, "0");
+  } else {
+    // Without a precision, no zero ends the fraction: 10 is 1e1.
+    digits = digits.replace(/(?<=.)0+$/, "");
   }
   const fraction = digits.slice(1);
   const mantissa = fraction.length === 0
