@@ -152,6 +152,18 @@ impl LayoutFact {
     }
 }
 
+/// A function or a static the crate declares in an `extern` block, which an island takes from
+/// its host: the module and name it is imported by, and where it is declared.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct ForeignImport {
+    pub module: String,
+    pub name: String,
+    pub file: PathBuf,
+    pub line: usize,
+    pub column: usize,
+}
+
 /// What selection knows of the build of a crate's island: everything but what the crate is
 /// and where the back end wants the result.
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -166,10 +178,19 @@ pub struct IslandBuild {
     pub injections: Vec<Injection>,
     pub files: Vec<SourceFile>,
     pub layouts: Vec<LayoutFact>,
+    pub foreign: Vec<ForeignImport>,
 }
 
 impl IslandBuild {
-    pub fn manifest(self, crate_name: String, unit: Unit, artifact: PathBuf) -> Manifest {
+    /// The manifest of the crate `crate_name`, whose island goes to `artifact` and whose
+    /// generated code is the files of `output`.
+    pub fn manifest(
+        self,
+        crate_name: String,
+        unit: Unit,
+        artifact: PathBuf,
+        output: Vec<PathBuf>,
+    ) -> Manifest {
         Manifest {
             crate_name,
             unit,
@@ -183,6 +204,8 @@ impl IslandBuild {
             injections: self.injections,
             files: self.files,
             layouts: self.layouts,
+            foreign: self.foreign,
+            output,
         }
     }
 }
@@ -210,6 +233,11 @@ pub struct Manifest {
     pub files: Vec<SourceFile>,
     /// The layout of every type the crate asks the layout of, as it was analysed.
     pub layouts: Vec<LayoutFact>,
+    /// What the crate declares in `extern` blocks.
+    pub foreign: Vec<ForeignImport>,
+    /// Every file generated for the crate, relative to the output directory: none is left
+    /// when the island cannot be built, since none of the crate could run without it.
+    pub output: Vec<PathBuf>,
 }
 
 impl Manifest {

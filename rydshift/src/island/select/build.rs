@@ -103,5 +103,6 @@ pub(super) fn build<'selection>(
         injections,
         files: wire_files(root),
         layouts: classification.layouts.clone(),
+        foreign: classification.foreign.clone(),
     }
 }

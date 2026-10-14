@@ -88,8 +88,21 @@ fn check(held: &[&Manifest], declared: &Declarations) -> Result<(), String> {
         .iter()
         .find(|import| !built.provides.contains(import))
     {
+        // An import the crate declares is reported where it is declared.
+        let declaration = held
+            .iter()
+            .flat_map(|manifest| &manifest.foreign)
+            .find(|foreign| foreign.module == import.module && foreign.name == import.name)
+            .map_or_else(String::new, |foreign| {
+                format!(
+                    "\n --> {}:{}:{}",
+                    foreign.file.display(),
+                    foreign.line,
+                    foreign.column
+                )
+            });
         return Err(format!(
-            "rydshift: the island of `{name}` takes `{}` from `{}`, which its host does not provide",
+            "rydshift: the island of `{name}` takes `{}` from `{}`, which its host does not provide{declaration}",
             import.name, import.module
         ));
     }
@@ -108,7 +121,7 @@ fn run(mut cargo: Process, what: &str) -> Result<(), String> {
     if status.success() {
         Ok(())
     } else {
-        Err(format!("{what} failed"))
+        Err(format!("rydshift: {what} failed"))
     }
 }
 
@@ -173,10 +186,13 @@ fn build_island(
                 Unwinding::Environment { name, value } => build.env(name, value),
                 Unwinding::Configuration(setting) => build.args(["--config", setting]),
             };
+            // What the crate declares and nothing defines is asked of the host, which the
+            // check of the island's imports then names.
+            build.args(["--", "-Clink-arg=--allow-undefined"]);
             // A binary's island is called into, and does not run its `main`: it is built
             // as one that initialises itself and waits.
             if let Built::Binary(_) = built {
-                build.args(["--", "-Zwasi-exec-model=reactor"]);
+                build.arg("-Zwasi-exec-model=reactor");
             }
         }
     }
@@ -205,6 +221,52 @@ fn build_island(
         .map_err(|error| format!("cannot write {}: {error}", destination.display()))
 }
 
+/// Leaves out every file generated for the crate of `manifest`, whose island could not be
+/// built: none of the crate can run without it. A directory under `out` that this leaves empty
+/// goes too; `out` itself is the caller's.
+fn leave_out(manifest: &Manifest, out: &Path) -> Result<(), String> {
+    for file in &manifest.output {
+        let path = out.join(file);
+        match std::fs::remove_file(&path) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(format!("cannot remove {}: {error}", path.display())),
+        }
+        let mut directory = path.parent();
+        while let Some(current) =
+            directory.filter(|current| *current != out && current.starts_with(out))
+        {
+            let is_empty = std::fs::read_dir(current)
+                .map_err(|error| format!("cannot read {}: {error}", current.display()))?
+                .next()
+                .is_none();
+            if !is_empty {
+                break;
+            }
+            std::fs::remove_dir(current)
+                .map_err(|error| format!("cannot remove {}: {error}", current.display()))?;
+            directory = current.parent();
+        }
+    }
+    Ok(())
+}
+
+/// `build_island`, leaving out what was generated for the crate when its island fails.
+fn build_or_leave_out(
+    cargo: &Cargo<'_>,
+    manifests: &Path,
+    built: &Built<'_>,
+    held: &[&Manifest],
+    out: &Path,
+) -> Result<(), String> {
+    build_island(cargo, manifests, built, held, out).map_err(|failure| {
+        match held.last().map(|manifest| leave_out(manifest, out)) {
+            Some(Err(removal)) => format!("{failure}\n{removal}"),
+            Some(Ok(())) | None => failure,
+        }
+    })
+}
+
 /// Builds the island of every crate the analysis left a manifest for in `manifests`, and
 /// puts each beside the code generated in `out`. A library's island is its own; a binary's
 /// is the program's, and holds the library's island functions too.
@@ -230,7 +292,7 @@ pub(in crate::driver) fn build_islands(
         .collect::<Result<Vec<Manifest>, String>>()?;
     let library = read.iter().find(|manifest| manifest.unit == Unit::Library);
     if let Some(library) = library {
-        build_island(cargo, manifests, &Built::Library, &[library], out)?;
+        build_or_leave_out(cargo, manifests, &Built::Library, &[library], out)?;
     }
     for binary in read.iter().filter(|manifest| manifest.unit == Unit::Binary) {
         let target = cargo
@@ -259,7 +321,7 @@ pub(in crate::driver) fn build_islands(
         }
         let built = linked.as_ref().unwrap_or(binary);
         let held: Vec<&Manifest> = library.into_iter().chain([built]).collect();
-        build_island(cargo, manifests, &Built::Binary(target), &held, out)?;
+        build_or_leave_out(cargo, manifests, &Built::Binary(target), &held, out)?;
     }
     Ok(())
 }
@@ -295,6 +357,8 @@ mod tests {
             root: PathBuf::from("lib.rs"),
             injections: Vec::new(),
             files: Vec::new(),
+            foreign: Vec::new(),
+            output: Vec::new(),
             layouts: Vec::new(),
         }
     }

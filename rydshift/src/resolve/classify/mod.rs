@@ -4,6 +4,7 @@
 
 mod crossing;
 mod forced;
+mod foreign;
 mod handles;
 mod home;
 pub(crate) mod layout;
@@ -25,6 +26,7 @@ use crate::island::manifest::Unit;
 use crate::island::path::Forced;
 use crossing::Crosser;
 use forced::forced_items;
+use foreign::foreign_imports;
 use handles::{destructors, handle_types, trait_impls};
 use home::{root_file, shared_files};
 use layout::layout_facts;
@@ -403,6 +405,7 @@ pub fn classify(
         representations,
         mentions,
         forced: forced.symbols,
+        foreign: foreign_imports(tcx),
         layouts: layout_facts(tcx)
             .into_iter()
             .map(|(fact, _)| fact)

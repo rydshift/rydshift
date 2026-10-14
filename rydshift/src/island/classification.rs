@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::PathBuf;
 
-use super::manifest::{LayoutFact, Position, Unit};
+use super::manifest::{ForeignImport, LayoutFact, Position, Unit};
 use crate::ir::island::{Convention, Scalar};
 use crate::ir::need::NeedSite;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId};
@@ -61,6 +61,8 @@ pub struct Classification {
     pub forced: BTreeSet<SymbolId>,
     /// The layout of every type the crate asks the layout of.
     pub layouts: Vec<LayoutFact>,
+    /// What the crate declares in `extern` blocks.
+    pub foreign: Vec<ForeignImport>,
     pub session: Session,
 }
 

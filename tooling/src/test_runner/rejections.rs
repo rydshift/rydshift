@@ -36,8 +36,8 @@ struct Rejection {
     name: String,
     command: Command,
     expected: Vec<Expectation>,
-    /// The directory the compiler must leave unwritten: a single file is one module, so a
-    /// rejected one has no output at all.
+    /// The directory the compiler must leave without a file: a single file is one module, so
+    /// a rejected one has no output at all.
     unwritten: Option<PathBuf>,
 }
 
@@ -157,6 +157,17 @@ fn matches(diagnostic: &Diagnostic, expectation: &Expectation) -> bool {
         }
 }
 
+/// Whether there is a file at `path` or anywhere under it. What cannot be read is not shown
+/// to be empty, and counts as one.
+fn holds_a_file(path: &Path) -> bool {
+    match std::fs::read_dir(path) {
+        Ok(mut entries) => {
+            entries.any(|entry| entry.map_or(true, |entry| holds_a_file(&entry.path())))
+        }
+        Err(error) => error.kind() != std::io::ErrorKind::NotFound,
+    }
+}
+
 /// What is wrong with how the compiler answered, if anything.
 fn judge(
     expected: &[Expectation],
@@ -176,7 +187,7 @@ fn judge(
     if output.status.code() == Some(101) || stderr.contains("internal compiler error") {
         return Some(format!("the compiler crashed:\n{stderr}"));
     }
-    if unwritten.is_some_and(Path::exists) {
+    if unwritten.is_some_and(holds_a_file) {
         return Some("wrote output despite errors".to_owned());
     }
     let diagnostics = parse_diagnostics(&stderr);
@@ -233,7 +244,7 @@ mod tests {
 
     use super::super::process::finished;
     use super::expectations::{Expectation, Level};
-    use super::judge;
+    use super::{holds_a_file, judge};
 
     fn error_at(line: usize, text: &str) -> Expectation {
         Expectation {
@@ -293,6 +304,27 @@ error: aborting due to 1 previous error
         assert_eq!(
             judge(&[error_at(3, "unions are not supported")], None, &output),
             Some("unexpected `error: rydshift: another problem` at program.rs:9".to_owned())
+        );
+    }
+
+    #[test]
+    fn only_a_file_is_output() {
+        let root = std::env::temp_dir().join(format!("rydshift-holds-{}", std::process::id()));
+        let nested = root.join("bin");
+        assert_eq!(
+            std::fs::create_dir_all(&nested).map_err(|error| error.kind()),
+            Ok(())
+        );
+        assert!(!holds_a_file(&root));
+        assert!(!holds_a_file(&root.join("absent")));
+        assert_eq!(
+            std::fs::write(nested.join("tool.ts"), "").map_err(|error| error.kind()),
+            Ok(())
+        );
+        assert!(holds_a_file(&root));
+        assert_eq!(
+            std::fs::remove_dir_all(&root).map_err(|error| error.kind()),
+            Ok(())
         );
     }
 

@@ -155,7 +155,17 @@ wrapper: the first build of a target directory compiles the standard library and
 network for its dependencies. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
 the build has one, and is a `build.rustflags` configuration otherwise. The result is
 refused unless it exports every island function, takes nothing its host does not provide
-and can unwind.
+and can unwind. It links with `--allow-undefined`, so a function the crate declares in an
+`extern` block and nothing defines becomes an import, and an import its host does not provide
+is reported where the crate declares it (`classify/foreign.rs`). When a crate's island cannot
+be built, every file generated for the crate is removed (`Manifest::output`): none of it can
+run without the island.
+
+Every cargo run of a build, the analysis and the islands, uses the cargo and the rustc of the
+toolchain rydshift links (`driver/toolchain.rs`, from the sysroot of its `rustc_driver`),
+wherever the build is started: a directory with another toolchain, or none, would compile
+dependencies with a compiler the analysis cannot read, and the island's `-Z` flags take a
+nightly cargo.
 
 A binary with functions set aside is compiled the same way with `cargo rustc --bin <name>
 -- -Zwasi-exec-model=reactor`, into `<dir>/bin/<name>.wasm`, with its library linked in and

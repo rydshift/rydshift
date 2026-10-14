@@ -197,7 +197,8 @@ A path that names nothing, names several items, or names a constant, a static
 or a generic function is an error.
 
 The compiler reports anything it cannot translate exactly as an error at the
-offending span. A module with an error is left out of the output and the build
+offending span. A crate whose island cannot be built has no output at all. A
+module with an error is left out of the output and the build
 fails; the modules without one are still written. Generated code
 imports `@rydshift/mirror` (from npm) and type-checks under TypeScript 7 with
 `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.

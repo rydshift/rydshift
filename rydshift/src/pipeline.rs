@@ -128,11 +128,12 @@ impl Resolved<'_> {
             CrateKind::Binary { .. } => Unit::Binary,
         };
         let artifact = backend.island_file(&self.krate);
+        let output = files.iter().map(|file| file.path.clone()).collect();
         Generated {
-            files,
             island: self
                 .island
-                .map(|build| build.manifest(self.krate.name, unit, artifact)),
+                .map(|build| build.manifest(self.krate.name, unit, artifact, output)),
+            files,
             failure,
         }
     }
