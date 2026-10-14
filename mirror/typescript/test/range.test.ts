@@ -30,15 +30,22 @@ describe("range values", () => {
     expect(range.next()).toBe(1);
     const clone = RangeInclusive.Clone(I32.Clone).clone(range);
     expect(clone.next()).toBe(2);
-    expect(clone.exhausted).toBe(true);
+    // As the toolchain's `RangeInclusive` is: stepping past the end is no exhaustion.
+    expect(clone.exhausted).toBe(false);
     expect(range.exhausted).toBe(false);
     expect(RangeInclusive.start(range)).toBe(2);
     expect(RangeInclusive.end(range)).toBe(2);
     expect(RangeInclusive.intoInner(range)).toEqual([2, 2]);
-    expect(debug(clone, RangeInclusive.Debug(I32.Debug))).toBe("3..=2 (exhausted)");
+    expect(debug(clone, RangeInclusive.Debug(I32.Debug))).toBe("3..=2");
     const maximum = RangeInclusive.new(U8.MAX, U8.MAX, U8);
     expect(maximum.next()).toBe(U8.MAX);
     expect(maximum.start).toBe(U8.MIN);
+    // Only stepping past the type's last value is.
+    expect(maximum.exhausted).toBe(true);
+    expect(maximum.next()).toBeNull();
+    const counted = RangeInclusive.new(1, 3, I32);
+    expect(counted.nth(5)).toBeNull();
+    expect(debug(counted, RangeInclusive.Debug(I32.Debug))).toBe("7..=3");
     const minimum = RangeInclusive.new(I8.MIN, I8.MIN, I8);
     expect(minimum.nextBack()).toBe(I8.MIN);
     expect(minimum.end).toBe(I8.MAX);

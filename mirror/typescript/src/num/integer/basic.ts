@@ -124,8 +124,8 @@ export function shr<T extends Integer>(spec: IntegerState<T>, value: T, amount: 
 
 export function pow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): T {
   return exponent < 0 || !Number.isInteger(exponent)
-    ? panic("attempt to multiply with overflow")
-    : panicking(spec, bigintValue(spec, value) ** BigInt(exponent), "multiply");
+    ? panic("attempt to exponentiate with overflow")
+    : panicking(spec, bigintValue(spec, value) ** BigInt(exponent), "exponentiate");
 }
 
 export function abs<T extends Integer>(spec: IntegerState<T>, value: T): T {

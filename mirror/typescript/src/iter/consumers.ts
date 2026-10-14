@@ -17,12 +17,7 @@ export function release<T>(self: Iter<T>, value: T, dropItem: ((value: T) => voi
 }
 
 export function nthBack<T>(self: Iter<T>, index: number, dropItem?: (value: T) => void): Option<T> {
-  for (let offset = 0; offset < index; offset += 1) {
-    const skipped = pullBack(self);
-    if (!isPresent(skipped)) return null;
-    release(self, unwrapSome(skipped), dropItem);
-  }
-  return pullBack(self);
+  return self.nthBack(index, dropItem);
 }
 
 export function count<T>(self: Iter<T>, dropItem?: (value: T) => void): number {
@@ -52,12 +47,7 @@ export function last<T>(self: Iter<T>, dropItem?: (value: T) => void): Option<T>
 }
 
 export function nth<T>(self: Iter<T>, index: number, dropItem?: (value: T) => void): Option<T> {
-  for (let offset = 0; offset < index; offset += 1) {
-    const skipped = self.next();
-    if (!isPresent(skipped)) return null;
-    release(self, unwrapSome(skipped), dropItem);
-  }
-  return self.next();
+  return self.nth(index, dropItem);
 }
 
 export function fold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => U): U {

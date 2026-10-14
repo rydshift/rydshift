@@ -77,6 +77,28 @@ export abstract class Iter<T> implements Iterable<T> {
     throw new TypeError("nextBack requires a DoubleEndedIter");
   }
 
+  /** The item `index` places on, each one before it dropped with `dropItem` or as the source would. */
+  nth(index: number, dropItem?: (value: T) => void): Option<T> {
+    for (let offset = 0; offset < index; offset += 1) {
+      const skipped = this.next();
+      if (!isPresent(skipped)) return null;
+      if (dropItem === undefined) this.discard(unwrapSome(skipped));
+      else dropItem(unwrapSome(skipped));
+    }
+    return this.next();
+  }
+
+  /** As `nth`, from the back. */
+  nthBack(index: number, dropItem?: (value: T) => void): Option<T> {
+    for (let offset = 0; offset < index; offset += 1) {
+      const skipped = this.nextBack();
+      if (!isPresent(skipped)) return null;
+      if (dropItem === undefined) this.discard(unwrapSome(skipped));
+      else dropItem(unwrapSome(skipped));
+    }
+    return this.nextBack();
+  }
+
   [Symbol.iterator](): Iterator<T> {
     return {
       next: (): IteratorResult<T> => {
