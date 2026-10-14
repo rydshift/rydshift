@@ -4,8 +4,10 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use super::expressions;
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
+use super::runtime::javascript::AdtField;
 use super::runtime::{RuntimeType, RuntimeValue};
 use crate::ir::Crate;
+use crate::ir::adt::AdtKind;
 use crate::ir::generics::GenericParamId;
 use crate::ir::item::Item;
 use crate::ir::symbol::{ModuleId, SymbolId};
@@ -299,9 +301,16 @@ impl Naming {
             for item in &module.items {
                 match item {
                     Item::Adt(adt) => {
+                        let is_enum = adt
+                            .fields()
+                            .is_some_and(|fields| fields.kind == AdtKind::Enum);
                         let variants = adt.fields().into_iter().flat_map(|fields| &fields.variants);
                         for (variant_index, variant) in variants.enumerate() {
                             let mut fields = NameScope::default();
+                            // A value of an enum carries the name of its variant under this key.
+                            if is_enum {
+                                fields.reserve(AdtField::Tag.as_str());
+                            }
                             for (field_index, field) in variant.fields.iter().enumerate() {
                                 let wanted = field
                                     .name

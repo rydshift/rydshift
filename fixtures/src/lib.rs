@@ -184,6 +184,9 @@ pub mod vec_slices;
 pub mod name_collisions;
 
 // The pressure-test campaign
+pub mod assignment_order;
 pub mod float_parsing;
 pub mod integer_wide_casts;
+pub mod issue_enum_tag_field;
+pub mod issue_global_names;
 pub mod usize_limits;

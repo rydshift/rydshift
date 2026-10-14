@@ -217,14 +217,31 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// `value`, the value of an assignment to `target`, evaluated now when the place is computed
+    /// by code that can be seen to run: Rust evaluates the value assigned before the place it
+    /// goes to, and so does a compound assignment of a primitive.
+    fn evaluated_first(
+        &self,
+        value: JsExpression<'a>,
+        target: &Expression,
+        ty: &Type,
+    ) -> JsExpression<'a> {
+        if is_total(&value) || matches!(target.place_step(), Some(PlaceStep::Local(_))) {
+            value
+        } else {
+            self.js.ident(&self.spill("value", value, ty))
+        }
+    }
+
     pub(crate) fn assign(&self, target: &Expression, value: &Expression, span: SpanId) {
         let js = &self.js;
-        let value = self.compile_expr(value);
+        let compiled = self.compile_expr(value);
         let target = if let ExpressionKind::Copy { operand: inner, .. } = &target.kind {
             inner.as_ref()
         } else {
             target
         };
+        let value = self.evaluated_first(compiled, target, &value.ty);
         if self.needs_drop(&target.ty) {
             self.assign_dropping(target, value, span);
             return;
@@ -339,12 +356,13 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) {
         let js = &self.js;
-        let value = self.compile_expr(value);
+        let compiled = self.compile_expr(value);
         let target = if let ExpressionKind::Copy { operand: inner, .. } = &target.kind {
             inner.as_ref()
         } else {
             target
         };
+        let value = self.evaluated_first(compiled, target, &value.ty);
         if let ExpressionKind::Index {
             base,
             index,
