@@ -124,6 +124,8 @@ code in the parity suite and the vanilla playground.
   workspace manifest sets for the package: an integer that overflows wraps there, in the
   operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
   operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
+  `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
+  2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
 - `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
   `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
   runtime's numeric modules, from the generators in `numeric-modules/`) and `measure/` (bundle
@@ -185,8 +187,12 @@ writes a package around the file under `RYDSHIFT_COMPILE_DIR` (by default
 to) and builds the island from it the same way, with one target directory for every file, so
 the standard library for the island's target is compiled once.
 
-A library crate's root module is `<dir>/index.ts`. A binary crate's is
-`<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's `Process`.
+A library crate's root module is `<dir>/index.ts` and its module `a::b` is `<dir>/a/b.ts`.
+A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's
+`Process`, with its modules under `<dir>/bin/<name>/`. A library's top-level module whose name,
+without its trailing underscores, is `index` or `bin` takes one more underscore
+(`codegen/typescript/paths.rs`), so the library and the binaries never write the same file. The
+runner's `layout.rs` follows the same rule.
 
 `rust-toolchain.toml` pins the nightly with its `rustc-dev` component. rydshift
 uses `rustc_private`, so bumping the pin can require changes wherever compiler

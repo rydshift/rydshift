@@ -1,0 +1,16 @@
+//! The constants of the standard library that are values of its types.
+
+parsed_items! {
+    /// A constant of the standard library that is a value of one of its types.
+    pub enum StdConstant {
+        DurationZero = "core::time::Duration::ZERO",
+        DurationMax = "core::time::Duration::MAX",
+        DurationSecond = "core::time::Duration::SECOND",
+        DurationMillisecond = "core::time::Duration::MILLISECOND",
+        DurationMicrosecond = "core::time::Duration::MICROSECOND",
+        DurationNanosecond = "core::time::Duration::NANOSECOND",
+        UnixEpoch = "std::time::SystemTime::UNIX_EPOCH" | "std::time::UNIX_EPOCH",
+        ExitSuccess = "std::process::ExitCode::SUCCESS",
+        ExitFailure = "std::process::ExitCode::FAILURE",
+    }
+}

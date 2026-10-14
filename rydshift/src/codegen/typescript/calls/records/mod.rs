@@ -15,7 +15,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
-use crate::ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
+use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
     members::runtime_bound(trait_id)
@@ -239,9 +239,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     )]));
                 }
                 let parameter = RecordParameter::Value.as_str();
-                let converted = self.cast(
+                let Some(source) = bound.trait_ref.arguments.first() else {
+                    self.error(
+                        span,
+                        "rydshift: a `From` proof without the type it converts",
+                    );
+                    return None;
+                };
+                let converted = self.converted(
                     self.js.ident(parameter),
-                    &Type::Int(IntType::I32),
+                    source,
                     &bound.trait_ref.self_ty,
                     span,
                 );
@@ -250,7 +257,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.arrow_expr(
                         vec![JsParam {
                             name: parameter.to_string(),
-                            ty: Some(self.js.ty_number()),
+                            ty: Some(self.compile_type(source)),
                             optional: false,
                         }],
                         converted,

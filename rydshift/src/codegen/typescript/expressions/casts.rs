@@ -119,6 +119,10 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 return self.text_error(value);
             }
+            // An exit code is the status it holds.
+            if *std_type == StdType::ExitCode && matches!(source, Type::Int(IntType::U8)) {
+                return value;
+            }
             let made_from_part = parts.first() == Some(source);
             if *std_type == StdType::Box && made_from_part {
                 return value;

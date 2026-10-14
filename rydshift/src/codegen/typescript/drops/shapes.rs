@@ -62,6 +62,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::SliceIterMut
         | StdType::OptionIter
         | StdType::MaybeUninit
+        | StdType::ManuallyDrop
+        | StdType::ExitCode
         | StdType::FmtArguments
         | StdType::FmtArgument
         | StdType::ParseIntError

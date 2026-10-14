@@ -25,4 +25,9 @@ pub const SUITES: &[Suite] = &[
         package: "fixtures_wrapping",
         directory: "fixtures/wrapping",
     },
+    // Edition 2021, whose temporaries are dropped later than 2024's.
+    Suite {
+        package: "fixtures_edition2021",
+        directory: "fixtures/edition2021",
+    },
 ];

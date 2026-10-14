@@ -233,8 +233,11 @@ decision is a configuration error.
   (a number, a string, a fieldless enum) is one shared value; a `Copy` object is
   copied at each use; an owned value such as a `Vec` is lowered to a function and
   evaluated at each use, including each element of `[CONSTANT; n]`. A `static` is
-  one place. An associated constant whose type would need evaluating again is
-  rejected, since a trait record holds values.
+  one place. Every constant and static is a function declaration that gives its
+  value, the others computing it on first use and keeping it, because a function
+  declaration exists before any code of its module runs: Rust has no order of
+  loading, and a module reached through a cycle of imports finds its constants
+  whole. A trait record holds an associated constant as that function.
 - **Drops:** values are dropped where Rust drops them. A temporary lives until
   the end of the scope rustc assigns it (the enclosing statement, a condition, a
   match arm), so a `RefCell` borrow taken in an `if` condition is released before

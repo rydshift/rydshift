@@ -219,9 +219,17 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .filter_map(|constant| {
                 self.krate.symbols.get(constant.symbol).map(|symbol| {
+                    // The function that gives the constant's value.
                     (
                         value_case(&symbol.name),
-                        self.compile_type(&substitute_trait_type(&constant.ty, trait_item, bound)),
+                        self.js.ty_function(
+                            Vec::new(),
+                            self.compile_type(&substitute_trait_type(
+                                &constant.ty,
+                                trait_item,
+                                bound,
+                            )),
+                        ),
                         true,
                     )
                 })

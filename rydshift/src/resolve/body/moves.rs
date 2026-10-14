@@ -1,25 +1,21 @@
 //! Moves and captures of body locals.
 
 mod initialization;
+pub(super) mod matched;
 mod parts;
 
 use initialization::mark_uninitialized;
+use matched::{PatternMove, alternatives_move, pattern_move};
 use parts::taken_parts;
 
 use crate::ir::body::{
     Block, Local, MoveSite, PartialMove, Statement, UnsupportedMove, UnsupportedMoveKind,
 };
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, PlaceStep};
-use crate::ir::pattern::{BindingRead, Pattern};
+use crate::ir::pattern::Pattern;
+use crate::ir::std_item::StdType;
 use crate::ir::symbol::{LocalId, SpanId};
 use crate::ir::types::{Captures, Type};
-
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum PatternMove {
-    None,
-    Whole,
-    Partial,
-}
 
 /// What a body moves that is not a whole local.
 #[derive(Default)]
@@ -36,85 +32,6 @@ pub(super) fn record_local_usage(expression: &Expression, locals: &mut [Local]) 
 
 pub(super) fn pattern_moves(pattern: &Pattern) -> bool {
     initialization::pattern_moves(pattern)
-}
-
-fn pattern_move(pattern: &Pattern) -> PatternMove {
-    match pattern {
-        Pattern::Binding { read, .. } | Pattern::BindingAt { read, .. }
-            if matches!(read, BindingRead::Move) =>
-        {
-            PatternMove::Whole
-        }
-        Pattern::Binding { .. } => PatternMove::None,
-        Pattern::BindingAt { pattern, .. } | Pattern::Deref { pattern, .. } => {
-            partial_if_moved(pattern)
-        }
-        Pattern::Or(patterns) => alternatives_move(patterns),
-        Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
-            if fields
-                .iter()
-                .any(|(_, field)| pattern_move(field) != PatternMove::None)
-            {
-                PatternMove::Partial
-            } else {
-                PatternMove::None
-            }
-        }
-        Pattern::Slice {
-            prefix,
-            rest,
-            suffix,
-            ..
-        } => {
-            let moves_field = prefix
-                .iter()
-                .chain(suffix)
-                .any(|field| pattern_move(field) != PatternMove::None)
-                || rest
-                    .as_ref()
-                    .is_some_and(|rest| pattern_move(&rest.pattern) != PatternMove::None);
-            if moves_field {
-                PatternMove::Partial
-            } else {
-                PatternMove::None
-            }
-        }
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => PatternMove::None,
-    }
-}
-
-/// What matching one value against alternative patterns moves out of it.
-fn alternatives_move<'pattern>(
-    patterns: impl IntoIterator<Item = &'pattern Pattern>,
-) -> PatternMove {
-    let mut moves = patterns.into_iter().map(pattern_move);
-    match moves.next() {
-        Some(first) => moves.fold(first, merge_alternative_moves),
-        None => PatternMove::None,
-    }
-}
-
-/// Whether matching a value against these alternatives takes all of it, whichever one matches.
-pub(super) fn takes_whole<'pattern>(patterns: impl IntoIterator<Item = &'pattern Pattern>) -> bool {
-    alternatives_move(patterns) == PatternMove::Whole
-}
-
-fn partial_if_moved(pattern: &Pattern) -> PatternMove {
-    match pattern_move(pattern) {
-        PatternMove::None => PatternMove::None,
-        PatternMove::Whole | PatternMove::Partial => PatternMove::Partial,
-    }
-}
-
-fn merge_alternative_moves(left: PatternMove, right: PatternMove) -> PatternMove {
-    match (left, right) {
-        (PatternMove::Partial, _)
-        | (_, PatternMove::Partial)
-        | (PatternMove::Whole, PatternMove::None)
-        | (PatternMove::None, PatternMove::Whole) => PatternMove::Partial,
-        (PatternMove::Whole, PatternMove::Whole) => PatternMove::Whole,
-        (PatternMove::None, PatternMove::None) => PatternMove::None,
-    }
 }
 
 pub(super) fn record_capture(local: LocalId, span: SpanId, locals: &mut [Local]) {
@@ -347,6 +264,9 @@ fn visit_move(expression: &Expression, locals: &mut [Local], moves: &mut Moves) 
             }
             visit_place(expression, locals, moves);
         }
+        Some(PlaceStep::Deref(_)) if let Some((local, span)) = boxed_local(expression) => {
+            record_move(local, span, locals);
+        }
         Some(PlaceStep::Deref(_) | PlaceStep::Index { .. } | PlaceStep::StdField(_)) => {
             moves.unsupported.push(UnsupportedMove {
                 span: expression.span,
@@ -356,6 +276,18 @@ fn visit_move(expression: &Expression, locals: &mut [Local], moves: &mut Moves) 
         }
         Some(PlaceStep::Copy(operand)) => visit_place(operand, locals, moves),
         None => visit_value(expression, locals, moves),
+    }
+}
+
+/// The local whose box, or box of boxes, a move out of `expression` empties, and where that
+/// local is read. A box is the value it holds, so the move takes the local whole.
+fn boxed_local(expression: &Expression) -> Option<(LocalId, SpanId)> {
+    match &expression.kind {
+        ExpressionKind::Local(local) => Some((*local, expression.span)),
+        ExpressionKind::Deref(boxed) if matches!(boxed.ty, Type::Std(StdType::Box, _)) => {
+            boxed_local(boxed)
+        }
+        _ => None,
     }
 }
 
@@ -438,7 +370,9 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
             visit_value(iterable, locals, moves);
             visit_value(body, locals, moves);
         }
-        ExpressionKind::Loop { body, .. } => visit_value(body, locals, moves),
+        ExpressionKind::Loop { body, .. } | ExpressionKind::Labelled { body, .. } => {
+            visit_value(body, locals, moves)
+        }
         ExpressionKind::Break { value, .. } | ExpressionKind::Return(value) => {
             if let Some(value) = value {
                 visit_value(value, locals, moves);
@@ -472,6 +406,7 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
         }
         ExpressionKind::Literal(_)
         | ExpressionKind::Item(_)
+        | ExpressionKind::Static(_)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }

@@ -8,7 +8,7 @@ use super::super::runtime::process::TimeConstant;
 use super::super::types::is_bigint;
 use super::casts::signed_number;
 use crate::ir::expression::Literal;
-use crate::ir::std_item::duration::StdConstant;
+use crate::ir::std_item::constant::StdConstant;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{IntType, Type};
 
@@ -40,6 +40,9 @@ impl<'a> TsCodegen<'_, 'a> {
                         (RuntimeValue::Duration, TimeConstant::Nanosecond)
                     }
                     StdConstant::UnixEpoch => (RuntimeValue::SystemTime, TimeConstant::UnixEpoch),
+                    // An exit code is the status it ends the process with.
+                    StdConstant::ExitSuccess => return js.number(0.0),
+                    StdConstant::ExitFailure => return js.number(1.0),
                 };
                 self.runtime_member(namespace, member.as_str())
             }

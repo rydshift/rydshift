@@ -25,8 +25,17 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
         mut values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
-        if function == MemFunction::Drop {
-            return self.drop_value(arguments.first().copied(), values.next(), span);
+        match function {
+            MemFunction::Drop => {
+                return self.drop_value(arguments.first().copied(), values.next(), span);
+            }
+            MemFunction::Forget => return self.forget_value(values.next(), span),
+            MemFunction::ManuallyDrop => {
+                return values.next().unwrap_or_else(|| {
+                    self.rejected(span, "rydshift: ManuallyDrop without a value")
+                });
+            }
+            MemFunction::Swap | MemFunction::Replace | MemFunction::Take => {}
         }
         let Some(place_type) = arguments.first().and_then(|argument| {
             let Type::Reference { pointee, .. } = &argument.ty else {
@@ -59,8 +68,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     MemMethod::ReplaceObject
                 }
             }
-            MemFunction::Drop => {
-                return self.rejected(span, "rydshift: drop is not an operation on a place");
+            MemFunction::Drop | MemFunction::Forget | MemFunction::ManuallyDrop => {
+                return self.rejected(span, "rydshift: this is not an operation on a place");
             }
         };
         let mut values: Vec<JsExpression<'a>> = values.collect();
@@ -112,6 +121,17 @@ impl<'a> TsCodegen<'_, 'a> {
         js.undefined()
     }
 
+    /// `mem::forget(value)`: the value is taken and nothing is done with it.
+    fn forget_value(&self, value: Option<JsExpression<'a>>, span: SpanId) -> JsExpression<'a> {
+        let Some(value) = value else {
+            return self.rejected(span, "rydshift: forget without a value");
+        };
+        if !is_inert(&value) {
+            self.push(self.js.expr_stmt(value));
+        }
+        self.js.undefined()
+    }
+
     /// `mem::drop(value)`: the value is taken and dropped here.
     fn drop_value(
         &self,
@@ -142,6 +162,7 @@ fn memory_place(expression: &Expression) -> &Expression {
         ExpressionKind::Literal(_)
         | ExpressionKind::Local(_)
         | ExpressionKind::Item(_)
+        | ExpressionKind::Static(_)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }
@@ -164,6 +185,7 @@ fn memory_place(expression: &Expression) -> &Expression {
         | ExpressionKind::Match { .. }
         | ExpressionKind::For { .. }
         | ExpressionKind::Loop { .. }
+        | ExpressionKind::Labelled { .. }
         | ExpressionKind::Break { .. }
         | ExpressionKind::Continue { .. }
         | ExpressionKind::Return(_)

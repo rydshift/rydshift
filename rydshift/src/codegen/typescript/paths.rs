@@ -4,17 +4,36 @@ use std::path::{Component, Path, PathBuf};
 
 use crate::ir::{Crate, CrateKind, Module};
 
+/// The names a library's root module and its binaries take at the top of the output.
+const TAKEN_AT_TOP: [&str; 2] = ["index", "bin"];
+
+/// The name a library's top-level module `segment` has in the output: one more underscore when,
+/// without its trailing ones, it is a name the root module or the binaries take, so `index`
+/// is `index_` and a module that is `index_` in Rust is `index__`.
+pub fn top_level_name(segment: &str) -> String {
+    if TAKEN_AT_TOP.contains(&segment.trim_end_matches('_')) {
+        format!("{segment}_")
+    } else {
+        segment.to_owned()
+    }
+}
+
 /// The output file of a module. A library's root is `index.ts` and `a::b` is `a/b.ts`. A binary
-/// `tool` is `bin/tool.ts` with its modules under `bin/tool/`, so a package's library and
-/// binaries never collide.
+/// `tool` is `bin/tool.ts` with its modules under `bin/tool/`, and a library's top-level
+/// module named as either is renamed (`top_level_name`), so a package's library and binaries
+/// never collide.
 pub fn module_file(krate: &Crate, module: &Module) -> PathBuf {
     let mut path = match krate.kind {
         CrateKind::Binary { .. } => PathBuf::from("bin").join(&krate.name),
         CrateKind::Library if module.path.is_empty() => PathBuf::from("index"),
         CrateKind::Library => PathBuf::new(),
     };
-    for segment in &module.path {
-        path.push(segment);
+    for (index, segment) in module.path.iter().enumerate() {
+        if index == 0 && matches!(krate.kind, CrateKind::Library) {
+            path.push(top_level_name(segment));
+        } else {
+            path.push(segment);
+        }
     }
     path.set_extension("ts");
     path
@@ -75,7 +94,17 @@ pub fn relative_specifier(from: &Path, to: &Path) -> String {
 mod tests {
     use std::path::Path;
 
-    use super::relative_specifier;
+    use super::{relative_specifier, top_level_name};
+
+    #[test]
+    fn a_library_module_named_as_the_root_or_the_binaries_is_renamed_one_to_one() {
+        assert_eq!(top_level_name("index"), "index_");
+        assert_eq!(top_level_name("index_"), "index__");
+        assert_eq!(top_level_name("bin"), "bin_");
+        assert_eq!(top_level_name("bin__"), "bin___");
+        assert_eq!(top_level_name("indexes"), "indexes");
+        assert_eq!(top_level_name("_index"), "_index");
+    }
 
     #[test]
     fn names_siblings_children_and_parents() {

@@ -5,6 +5,7 @@ mod binaries;
 mod compare;
 mod fixtures;
 mod identity;
+mod layout;
 mod pool;
 mod process;
 mod rejections;

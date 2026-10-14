@@ -99,9 +99,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
                 self.runtime_type_with_arguments(RuntimeType::Range, vec![argument])
             }
-            Type::Std(StdType::Box | StdType::MaybeUninit, arguments) => arguments
-                .first()
-                .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner)),
+            Type::Std(StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop, arguments) => {
+                arguments
+                    .first()
+                    .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner))
+            }
             Type::Std(StdType::Cell, arguments) => self.wrapper_type(RuntimeType::Cell, arguments),
             Type::Std(StdType::Weak, arguments) => self.wrapper_type(RuntimeType::Weak, arguments),
             Type::Std(StdType::Mutex, arguments) => {
@@ -146,6 +148,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type(RuntimeType::TryFromIntError)
             }
             Type::Std(StdType::Duration, _) => self.runtime_type(RuntimeType::Duration),
+            Type::Std(StdType::ExitCode, _) => js.ty_number(),
             Type::Std(StdType::ParseFloatError, _) => {
                 self.runtime_type(RuntimeType::ParseFloatError)
             }
@@ -220,6 +223,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Ref
                     | StdType::RefMut
                     | StdType::MaybeUninit
+                    | StdType::ManuallyDrop
+                    | StdType::ExitCode
                     | StdType::FmtArguments
                     | StdType::FmtArgument
                     | StdType::ParseIntError

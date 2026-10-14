@@ -40,7 +40,7 @@ pub struct Constant {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ConstantKind {
     Const(ConstantRead),
-    Static { mutable: bool },
+    Static,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

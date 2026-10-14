@@ -129,6 +129,17 @@ impl<'a> Js<'a> {
         Statement::from(self.variable_declaration(kind, name, ty, init))
     }
 
+    /// `var name: ty;`: a binding that exists, `undefined`, before any code of the module
+    /// runs, so another module that reaches it during a cycle of imports finds it.
+    pub fn var_decl(&self, name: &str, ty: TSType<'a>) -> Statement<'a> {
+        Statement::from(self.variable_declaration(
+            VariableDeclarationKind::Var,
+            name,
+            Some(ty),
+            None,
+        ))
+    }
+
     fn variable_declaration(
         &self,
         kind: VariableDeclarationKind,

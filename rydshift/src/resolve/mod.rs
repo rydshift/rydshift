@@ -27,9 +27,9 @@ use rustc_span::{ErrorGuaranteed, Span};
 use crate::ir::need::Need;
 use crate::ir::operator::Overflow;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
-use crate::ir::{Crate, CrateKind, Module};
+use crate::ir::{Crate, CrateKind, Entry, Module};
 use crate::island::select::{Export, Rejection};
-use body::proofs::bounds::termination_proof;
+use body::proofs::bounds::termination;
 
 /// The source positions the IR refers to by `SpanId`.
 #[derive(Default)]
@@ -266,19 +266,23 @@ pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId])
     }
     resolver.current.set(resolver.module_of(root));
     let kind = match tcx.entry_fn(()) {
-        Some((main, _)) => match resolver.symbol_of(main) {
-            Some(entry) => CrateKind::Binary {
-                entry,
-                failure: termination_proof(&resolver, main).map(Box::new),
-            },
-            None => {
+        Some((main, _)) => {
+            let symbol = resolver.symbol_of(main);
+            if symbol.is_none() {
                 resolver.error(
                     tcx.def_span(main),
                     "rydshift: the entry function is not an item",
                 );
-                CrateKind::Library
             }
-        },
+            // Either failure is reported where `main` is.
+            let entry = symbol
+                .zip(termination(&resolver, main))
+                .map(|(symbol, termination)| Entry {
+                    symbol,
+                    termination,
+                });
+            CrateKind::Binary { entry }
+        }
         None => CrateKind::Library,
     };
     let failed = resolver.failed_modules.borrow().clone();

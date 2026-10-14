@@ -3,7 +3,10 @@
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ProcessMethod {
     Run,
-    RunResult,
+    RunReporting,
+    ReportUnit,
+    ReportExitCode,
+    ReportResult,
     Exit,
 }
 
@@ -11,7 +14,10 @@ impl ProcessMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Run => "run",
-            Self::RunResult => "runResult",
+            Self::RunReporting => "runReporting",
+            Self::ReportUnit => "reportUnit",
+            Self::ReportExitCode => "reportExitCode",
+            Self::ReportResult => "reportResult",
             Self::Exit => "exit",
         }
     }

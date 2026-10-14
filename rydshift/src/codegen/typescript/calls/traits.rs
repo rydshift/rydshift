@@ -89,6 +89,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 ))
             }
             Type::Std(StdType::Box, _) => records.into_iter().next(),
+            // The value it holds, whose impls its derived ones are, but for `Debug`.
+            Type::Std(StdType::ManuallyDrop, _) if member != TraitRecordMember::Debug => {
+                records.into_iter().next()
+            }
             Type::Std(std_type, arguments) => {
                 let namespace = nested_std_namespace(*std_type)?;
                 // A record that takes none of its parts' cannot infer their types.
@@ -150,6 +154,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::RwLock => RuntimeValue::RwLock,
         StdType::RwLockReadGuard => RuntimeValue::RwLockReadGuard,
         StdType::RwLockWriteGuard => RuntimeValue::RwLockWriteGuard,
+        StdType::ManuallyDrop => RuntimeValue::ManuallyDrop,
         StdType::String
         | StdType::Vec
         | StdType::SliceIter
@@ -164,6 +169,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::SystemTime
         | StdType::SystemTimeError
         | StdType::MaybeUninit
+        | StdType::ExitCode
         | StdType::FmtArguments
         | StdType::FmtArgument
         | StdType::ParseIntError

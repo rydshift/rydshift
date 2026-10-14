@@ -1,6 +1,6 @@
 //! The parts of a value a pattern takes out of it.
 
-use super::{PatternMove, pattern_move};
+use super::matched::{PatternMove, pattern_move};
 use crate::ir::body::{PartStep, StdPayload};
 use crate::ir::expression::StdConstructor;
 use crate::ir::pattern::{BindingRead, Pattern};

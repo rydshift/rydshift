@@ -127,7 +127,7 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
                 proof_symbols(own, symbols);
             }
         }
-        ExpressionKind::Item(symbol) => {
+        ExpressionKind::Item(symbol) | ExpressionKind::Static(symbol) => {
             symbols.insert(*symbol);
         }
         ExpressionKind::Function(call) => {
@@ -267,7 +267,9 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
                 proof_symbols(proof, symbols);
             }
         }
-        ExpressionKind::Loop { body, .. } => expression_symbols(body, symbols),
+        ExpressionKind::Loop { body, .. } | ExpressionKind::Labelled { body, .. } => {
+            expression_symbols(body, symbols)
+        }
         ExpressionKind::Break { value, .. } | ExpressionKind::Return(value) => {
             if let Some(value) = value {
                 expression_symbols(value, symbols);

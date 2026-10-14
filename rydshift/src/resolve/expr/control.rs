@@ -99,6 +99,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 ));
                 ExpressionKind::Match { scrutinee, arms }
             }
+            ExprKind::Block { block } if thir[*block].targeted_by_break => {
+                let ty = self.ty(expr.ty, span);
+                self.labelled_block(*block, ty, self.resolver.span(span))
+            }
             ExprKind::Block { block } => ExpressionKind::Block(self.block(*block)),
             ExprKind::Assign { lhs, rhs } => ExpressionKind::Assign {
                 target: Box::new(self.expr(*lhs)),
@@ -116,14 +120,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 ExpressionKind::Return(value.map(|value| Box::new(self.expr(value))))
             }
             ExprKind::Loop { body } => self.loop_expression(None, *body),
-            ExprKind::Break { label, value } => match self.loop_target(*label) {
+            ExprKind::Break { label, value } => match self.break_target(*label) {
                 Some(target) => ExpressionKind::Break {
                     target,
                     value: value.map(|value| Box::new(self.expr(value))),
                 },
                 None => return self.unresolved(id, "a break target"),
             },
-            ExprKind::Continue { label } => match self.loop_target(*label) {
+            ExprKind::Continue { label } => match self.break_target(*label) {
                 Some(target) => ExpressionKind::Continue { target },
                 None => return self.unresolved(id, "a continue target"),
             },

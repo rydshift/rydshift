@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus};
 
 use super::arguments::{Config, RunnerError};
+use super::layout::module_file;
 use super::process::{
     ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory, require_success,
     run_command, text,
@@ -173,7 +174,7 @@ pub(super) fn compile_fixtures(
     for module in modules {
         let failure = target_failure(
             &build,
-            &output_directory.join(format!("{module}.ts")),
+            &module_file(output_directory, module),
             &package_directory.join("src").join(format!("{module}.rs")),
         );
         module_failures.extend(failure.map(|failure| (module.clone(), failure)));

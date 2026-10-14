@@ -17,7 +17,7 @@ use crate::ir::call::{MethodArguments, StdTraitMethod, TraitMethodId};
 use crate::ir::expression::{CoercionKind, Expression, ExpressionKind, Literal};
 use crate::ir::generics::GenericParamId;
 use crate::ir::operator::{BinaryOp, LogicalOp, UnaryOp};
-use crate::ir::std_item::duration::StdConstant;
+use crate::ir::std_item::constant::StdConstant;
 use crate::ir::std_item::{StdItem, StdTrait};
 
 use helpers::{binary_op, contains_dynamic, dynamic_behind_references, index_expression};
@@ -214,7 +214,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 None => return self.unresolved(id, "an unresolved closure capture"),
             },
             ExprKind::StaticRef { def_id, .. } => match self.resolver.symbol_of(*def_id) {
-                Some(symbol) => ExpressionKind::Item(symbol),
+                Some(symbol) => ExpressionKind::Static(symbol),
                 None => return self.unresolved(id, "an unresolved static item"),
             },
             ExprKind::ConstBlock { did, .. } => match self.resolver.symbol_of(*did) {

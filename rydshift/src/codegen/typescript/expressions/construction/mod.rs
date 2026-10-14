@@ -232,6 +232,7 @@ pub(super) fn mutable_slice_source(expression: &Expression) -> bool {
         ExpressionKind::Literal(_)
         | ExpressionKind::Local(_)
         | ExpressionKind::Item(_)
+        | ExpressionKind::Static(_)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }
@@ -253,6 +254,7 @@ pub(super) fn mutable_slice_source(expression: &Expression) -> bool {
         | ExpressionKind::Match { .. }
         | ExpressionKind::For { .. }
         | ExpressionKind::Loop { .. }
+        | ExpressionKind::Labelled { .. }
         | ExpressionKind::Block(_)
         | ExpressionKind::Assign { .. }
         | ExpressionKind::AssignOp { .. }

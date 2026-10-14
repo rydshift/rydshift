@@ -35,7 +35,7 @@ use crate::ir::expression::Expression;
 use crate::ir::generics::{GenericParamId, TraitRef};
 use crate::ir::item::{Constant, Function, Impl, Trait, TypeAlias};
 use crate::ir::pattern::Pattern;
-use crate::ir::symbol::{LocalId, LoopId, SpanId, SymbolId};
+use crate::ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind, Module};
 use drops::temporaries::{Holder, TemporaryFrame, WaitingOperand};
@@ -137,8 +137,8 @@ pub struct TsCodegen<'ir, 'a> {
     parameter_glue: RefCell<HashMap<Type, String>>,
     /// The bounds of the item being generated, in the order of their dictionaries.
     bounds: RefCell<Vec<TraitRef>>,
-    /// Active loops and the destination receiving each loop's break value.
-    loops: RefCell<HashMap<LoopId, (String, body::Dest)>>,
+    /// The loops and labelled blocks a `break` can leave, and where each delivers its value.
+    break_targets: RefCell<HashMap<TargetId, (String, body::Dest)>>,
     /// Where statements go: the innermost open statement list last.
     sinks: RefCell<Vec<Vec<Statement<'a>>>>,
     drop_glue_names: RefCell<HashMap<Type, String>>,
@@ -191,7 +191,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             callable_parameters: RefCell::default(),
             parameter_glue: RefCell::default(),
             bounds: RefCell::default(),
-            loops: RefCell::default(),
+            break_targets: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),
             drop_glue_names: RefCell::default(),
             drop_glue_statements: RefCell::default(),
@@ -327,7 +327,7 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
     }
 
     fn generate_constant(&self, constant: &'ir Constant) -> Vec<Statement<'a>> {
-        self.constant_declaration(constant).into_iter().collect()
+        self.constant_declaration(constant)
     }
 
     fn generate_function(&self, function: &'ir Function) -> Vec<Statement<'a>> {
@@ -359,8 +359,8 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
 
     fn generate_module(&self) -> Program<'a> {
         let mut body: Vec<Statement<'a>> = self.generate_items().into_iter().flatten().collect();
-        if let CrateKind::Binary { entry, failure } = &self.krate.kind {
-            body.extend(self.entry_statement(*entry, failure.as_deref()));
+        if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
+            body.extend(self.entry_statement(entry));
         }
         let mut glue = self.drop_glue_statements.take();
         glue.append(&mut body);

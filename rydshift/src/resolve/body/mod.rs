@@ -20,7 +20,7 @@ use crate::ir::body::{Block, Body, Local, LocalInitialization, LocalUsage, State
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::item::Param;
 use crate::ir::std_item::StdTrait;
-use crate::ir::symbol::{LocalId, LoopId, ScopeId, SpanId};
+use crate::ir::symbol::{LocalId, ScopeId, SpanId, TargetId};
 use crate::ir::types::Type;
 
 pub struct BodyResolver<'r, 'tcx> {
@@ -30,8 +30,8 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(super) owner: DefId,
     pub(super) locals: Vec<Local>,
     pub(super) local_ids: FxHashMap<LocalVarId, LocalId>,
-    loop_ids: FxHashMap<region::Scope, LoopId>,
-    next_loop: usize,
+    targets: FxHashMap<region::Scope, TargetId>,
+    next_target: usize,
     /// The scopes a temporary of this body, or of a closure in it, is dropped at the end of.
     pub(super) temporary_scopes: FxHashMap<region::Scope, ScopeId>,
 }
@@ -45,8 +45,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             owner,
             locals: Vec::new(),
             local_ids: FxHashMap::default(),
-            loop_ids: FxHashMap::default(),
-            next_loop: 0,
+            targets: FxHashMap::default(),
+            next_target: 0,
             temporary_scopes: FxHashMap::default(),
         }
     }
@@ -100,8 +100,14 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         self.local_ids.get(&var).copied()
     }
 
-    pub fn loop_target(&self, scope: region::Scope) -> Option<LoopId> {
-        self.loop_ids.get(&scope).copied()
+    pub fn break_target(&self, scope: region::Scope) -> Option<TargetId> {
+        self.targets.get(&scope).copied()
+    }
+
+    fn new_target(&mut self) -> TargetId {
+        let id = TargetId(self.next_target);
+        self.next_target = self.next_target.saturating_add(1);
+        id
     }
 
     pub fn loop_expression(
@@ -109,16 +115,28 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         scope: Option<region::Scope>,
         body: ExprId,
     ) -> ExpressionKind {
-        let id = LoopId(self.next_loop);
-        self.next_loop = self.next_loop.saturating_add(1);
+        let id = self.new_target();
         if let Some(scope) = scope {
-            self.loop_ids.insert(scope, id);
+            self.targets.insert(scope, id);
         }
         let body = Box::new(self.expr(body));
         if let Some(scope) = scope {
-            self.loop_ids.remove(&scope);
+            self.targets.remove(&scope);
         }
         ExpressionKind::Loop { id, body }
+    }
+
+    /// A labelled block: a `break` names it by the block's own scope.
+    pub fn labelled_block(&mut self, block: BlockId, ty: Type, span: SpanId) -> ExpressionKind {
+        let id = self.new_target();
+        let scope = self.thir[block].region_scope;
+        self.targets.insert(scope, id);
+        let kind = ExpressionKind::Block(self.block(block));
+        self.targets.remove(&scope);
+        ExpressionKind::Labelled {
+            id,
+            body: Box::new(Expression { kind, ty, span }),
+        }
     }
 
     pub fn for_expression(
@@ -128,10 +146,9 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         pattern: &Pat<'tcx>,
         body: ExprId,
     ) -> ExpressionKind {
-        let id = LoopId(self.next_loop);
-        self.next_loop = self.next_loop.saturating_add(1);
+        let id = self.new_target();
         if let Some(scope) = scope {
-            self.loop_ids.insert(scope, id);
+            self.targets.insert(scope, id);
         }
         // The standard library's collections and iterators are looped over as they are. Any
         // other iterator is made by its own `into_iter` and yields through its own `next`.
@@ -154,7 +171,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         let pattern = self.pattern(pattern);
         let body = Box::new(self.expr(body));
         if let Some(scope) = scope {
-            self.loop_ids.remove(&scope);
+            self.targets.remove(&scope);
         }
         ExpressionKind::For {
             id,

@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use oxc_ast::ast::Statement;
+use oxc_ast::ast::{Expression as JsExpression, Statement};
 
 use super::TsCodegen;
 use super::island::has_island;
@@ -10,9 +10,8 @@ use super::paths::{island_loader_file, module_file, relative_specifier};
 use super::runtime::island::ISLAND_BINDING;
 use super::runtime::process::ProcessMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
-use crate::ir::CrateKind;
-use crate::ir::call::Proof;
-use crate::ir::symbol::{ModuleId, SymbolId};
+use crate::ir::symbol::{ModuleId, SpanId};
+use crate::ir::{CrateKind, Entry, Termination};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The module's imports: the runtime's values and types, other modules, then the crate's
@@ -121,28 +120,44 @@ impl<'a> TsCodegen<'_, 'a> {
         statements
     }
 
-    /// `$Process.run(main)`, which a binary's root module ends with. A `main` that returns a
-    /// `Result` is run with the record that prints its error.
-    pub(super) fn entry_statement(
-        &self,
-        entry: SymbolId,
-        failure: Option<&Proof>,
-    ) -> Option<Statement<'a>> {
-        let symbol = self.krate.symbols.get(entry)?;
+    /// `$Process.run(main)`, which a binary's root module ends with. A `main` that returns
+    /// something other than `()` is run with what reports the status it ends the process with.
+    pub(super) fn entry_statement(&self, entry: &Entry) -> Option<Statement<'a>> {
+        let symbol = self.krate.symbols.get(entry.symbol)?;
         if symbol.module != self.module.id {
             return None;
         }
-        let main = self.symbol(entry, symbol.span);
-        let call = match failure {
-            Some(proof) => self.js.call(
-                self.runtime_member(RuntimeValue::Process, ProcessMethod::RunResult.as_str()),
-                [main, self.fmt_record_for_bound(proof, symbol.span)?],
-            ),
-            None => self.js.call(
+        let main = self.symbol(entry.symbol, symbol.span);
+        let call = match &entry.termination {
+            Termination::Unit => self.js.call(
                 self.runtime_member(RuntimeValue::Process, ProcessMethod::Run.as_str()),
                 [main],
             ),
+            termination => self.js.call(
+                self.runtime_member(RuntimeValue::Process, ProcessMethod::RunReporting.as_str()),
+                [main, self.report(termination, symbol.span)?],
+            ),
         };
         Some(self.js.expr_stmt(call))
+    }
+
+    /// The function that gives the status a value `main` returns ends the process with.
+    fn report(&self, termination: &Termination, span: SpanId) -> Option<JsExpression<'a>> {
+        Some(match termination {
+            Termination::Unit => {
+                self.runtime_member(RuntimeValue::Process, ProcessMethod::ReportUnit.as_str())
+            }
+            Termination::ExitCode => self.runtime_member(
+                RuntimeValue::Process,
+                ProcessMethod::ReportExitCode.as_str(),
+            ),
+            Termination::Result { ok, error } => self.js.call(
+                self.runtime_member(RuntimeValue::Process, ProcessMethod::ReportResult.as_str()),
+                [
+                    self.report(ok, span)?,
+                    self.fmt_record_for_bound(error, span)?,
+                ],
+            ),
+        })
     }
 }

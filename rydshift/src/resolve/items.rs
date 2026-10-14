@@ -163,9 +163,7 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
         DefKind::Const | DefKind::AssocConst => {
             ConstantKind::Const(constant_read(resolver, rust_ty, &ty))
         }
-        DefKind::Static { mutability, .. } => ConstantKind::Static {
-            mutable: mutability.is_mut(),
-        },
+        DefKind::Static { .. } => ConstantKind::Static,
         _ => return None,
     };
     Some(Constant {

@@ -14,7 +14,7 @@ import {
 	poll as pollFuture,
 } from "../src/future/future.ts";
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
-import { Process, Option, Result, Str, Closure, RefRecord, I32 } from "../src/index.ts";
+import { ExitCode, Process, Option, Result, Str, Closure, RefRecord, I32 } from "../src/index.ts";
 
 describe("Closure", () => {
 	it("drops what a closure owns once, through whoever holds it", () => {
@@ -38,11 +38,24 @@ describe("core runtime contracts", () => {
 			steps.push("unit");
 			return undefined;
 		});
-		Process.runResult(() => {
+		Process.runReporting((): Result<undefined, number> => {
 			steps.push("result");
-			return { ok: true, value: undefined };
-		}, I32.Debug);
-		expect(steps).toEqual(["unit", "result"]);
+			return ok(undefined);
+		}, Process.reportResult(Process.reportUnit, I32.Debug));
+		Process.runReporting(() => {
+			steps.push("exit code");
+			return 0;
+		}, Process.reportExitCode);
+		expect(steps).toEqual(["unit", "result", "exit code"]);
+	});
+
+	it("reports the status a main's value ends the process with", () => {
+		expect(Process.reportUnit(undefined)).toBe(0);
+		expect(Process.reportExitCode(42)).toBe(42);
+		const nested = Process.reportResult(Process.reportExitCode, I32.Debug);
+		expect(nested({ ok: true, value: 7 })).toBe(7);
+		expect(ExitCode.PartialEq.eq(ExitCode.Default.default(), 0)).toBe(true);
+		expect(ExitCode.Clone.clone(3)).toBe(3);
 	});
 
 	it("throws RustPanic and exposes mutable places", () => {

@@ -8,7 +8,7 @@ use super::item::{ConstantRead, Param};
 use super::operator::{BinaryOp, LogicalOp, UnaryOp};
 use super::pattern::Pattern;
 use super::std_item::StdType;
-use super::symbol::{LocalId, LoopId, ScopeId, SpanId, SymbolId};
+use super::symbol::{LocalId, ScopeId, SpanId, SymbolId, TargetId};
 use super::types::Type;
 
 /// An expression, with the type of the value it produces.
@@ -50,6 +50,7 @@ impl Expression {
             ExpressionKind::Copy { operand, .. } => Some(PlaceStep::Copy(operand)),
             ExpressionKind::Literal(_)
             | ExpressionKind::Item(_)
+            | ExpressionKind::Static(_)
             | ExpressionKind::Function(_)
             | ExpressionKind::Constructor { .. }
             | ExpressionKind::Constant { .. }
@@ -72,6 +73,7 @@ impl Expression {
             | ExpressionKind::Match { .. }
             | ExpressionKind::For { .. }
             | ExpressionKind::Loop { .. }
+            | ExpressionKind::Labelled { .. }
             | ExpressionKind::Break { .. }
             | ExpressionKind::Continue { .. }
             | ExpressionKind::Block(_)
@@ -113,7 +115,7 @@ pub enum Literal {
     },
     Float(f64),
     /// A constant of the standard library that is a value of one of its types.
-    Std(super::std_item::duration::StdConstant),
+    Std(super::std_item::constant::StdConstant),
     /// A const parameter of the item, read as the value it stands for.
     ConstParameter(GenericParamId),
 }
@@ -263,6 +265,8 @@ pub enum ExpressionKind {
     Literal(Literal),
     Local(LocalId),
     Item(SymbolId),
+    /// The place a static is.
+    Static(SymbolId),
     /// A generic function of the crate as a value, with the arguments and proofs that choose
     /// what it is handed.
     Function(Call),
@@ -363,7 +367,7 @@ pub enum ExpressionKind {
         arms: Vec<MatchArm>,
     },
     For {
-        id: LoopId,
+        id: TargetId,
         pattern: Pattern,
         iterable: Box<Expression>,
         body: Box<Expression>,
@@ -372,15 +376,20 @@ pub enum ExpressionKind {
         iterator: Option<Proof>,
     },
     Loop {
-        id: LoopId,
+        id: TargetId,
+        body: Box<Expression>,
+    },
+    /// A block that a `break` leaves with its value.
+    Labelled {
+        id: TargetId,
         body: Box<Expression>,
     },
     Break {
-        target: LoopId,
+        target: TargetId,
         value: Option<Box<Expression>>,
     },
     Continue {
-        target: LoopId,
+        target: TargetId,
     },
     Block(Block),
     Assign {

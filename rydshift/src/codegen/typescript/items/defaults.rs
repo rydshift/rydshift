@@ -143,6 +143,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     }));
                 JsExpression::new_ts_as_expression(SPAN, copied, self.compile_type(ty), &self.js)
             }
+            Type::Std(StdType::ExitCode, _) => value,
+            Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop, arguments) => {
+                match arguments.first() {
+                    Some(held) => self.copy_value(value, held, bound_parts, span),
+                    None => {
+                        self.rejected(span, "rydshift: a copied wrapper without its value's type")
+                    }
+                }
+            }
             Type::Std(StdType::Option, arguments)
                 if arguments
                     .iter()

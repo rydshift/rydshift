@@ -34,8 +34,10 @@ pub const fn is_bigint(int: IntType) -> bool {
 }
 
 pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
-    // A box is the value it holds, so a borrow of one is a borrow of that value.
-    if let Type::Std(StdType::Box, held) = pointee.peel_references()
+    // A box, `MaybeUninit` and `ManuallyDrop` are the value they hold, so a borrow of one is a
+    // borrow of that value.
+    if let Type::Std(StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop, held) =
+        pointee.peel_references()
         && let Some(held) = held.first()
     {
         return boxed_mutable_reference(held, index);

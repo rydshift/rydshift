@@ -134,16 +134,26 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             ExpressionKind::Loop { id, body } => {
                 let label = self.temp("loop");
-                self.loops
+                self.break_targets
                     .borrow_mut()
                     .insert(*id, (label.clone(), dest.clone()));
                 let statements = self.collect(|| self.expression_into(body, &Dest::Discard));
-                self.loops.borrow_mut().remove(id);
+                self.break_targets.borrow_mut().remove(id);
                 let loop_statement = self.js.while_stmt(self.js.bool(true), statements);
                 self.push(self.js.labeled(&label, loop_statement));
             }
+            ExpressionKind::Labelled { id, body } => {
+                let label = self.temp("block");
+                self.break_targets
+                    .borrow_mut()
+                    .insert(*id, (label.clone(), dest.clone()));
+                let statements = self.collect(|| self.expression_into(body, dest));
+                self.break_targets.borrow_mut().remove(id);
+                self.push(self.js.labeled(&label, self.js.block(statements)));
+            }
             ExpressionKind::Break { target, value } => {
-                let Some((label, target_dest)) = self.loops.borrow().get(target).cloned() else {
+                let Some((label, target_dest)) = self.break_targets.borrow().get(target).cloned()
+                else {
                     self.error(expression.span, "rydshift: break target is not active");
                     return;
                 };
@@ -153,7 +163,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.push(self.js.break_stmt(Some(&label)));
             }
             ExpressionKind::Continue { target } => {
-                let Some((label, _)) = self.loops.borrow().get(target).cloned() else {
+                let Some((label, _)) = self.break_targets.borrow().get(target).cloned() else {
                     self.error(expression.span, "rydshift: continue target is not active");
                     return;
                 };
@@ -166,6 +176,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Literal(_)
             | ExpressionKind::Local(_)
             | ExpressionKind::Item(_)
+            | ExpressionKind::Static(_)
             | ExpressionKind::Function(_)
             | ExpressionKind::Constructor { .. }
             | ExpressionKind::Constant { .. }

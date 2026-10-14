@@ -14,12 +14,13 @@ pub(super) mod substitutions;
 
 use std::collections::HashMap;
 
-use oxc_ast::ast::{Expression, Statement};
+use oxc_ast::ast::{BinaryOperator, Expression, Statement};
 
 use super::TsCodegen;
 use super::body::Dest;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::names::{Positional, value_case};
+use super::runtime::javascript::ReferenceField;
 use super::runtime::{RuntimeType, RuntimeValue, ScalarMethod};
 use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
@@ -51,59 +52,74 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         ))
     }
 
-    pub fn constant_declaration(&self, constant: &Constant) -> Option<Statement<'a>> {
-        let name = self.naming.symbols.get(&constant.symbol)?;
+    /// A constant or a static as the function that gives its value. A function declaration is
+    /// there before any code of its module runs, so a module that reaches it during a cycle of
+    /// imports finds it whole: Rust has no order of loading. A constant that is a new value at
+    /// each use is computed by each call; any other, and a static, is computed once and kept in
+    /// a cell that likewise exists before anything runs.
+    pub fn constant_declaration(&self, constant: &Constant) -> Vec<Statement<'a>> {
+        let Some(name) = self.naming.symbols.get(&constant.symbol) else {
+            return Vec::new();
+        };
+        let js = &self.js;
         let exported = self.naming.exports.contains(&constant.symbol);
         let mut value = None;
-        let statements = self.collect(|| value = Some(self.expression(&constant.value)));
-        if constant.kind == ConstantKind::Const(ConstantRead::Fresh) {
-            let value = match value {
-                Some(value) => value,
-                None => self.rejected(constant.value.span, "rydshift: constant value is missing"),
-            };
-            let mut body = statements;
-            body.push(self.js.ret(Some(value)));
-            return Some(self.js.function_decl(
-                &name.binding,
-                if exported {
-                    Visibility::Exported
-                } else {
-                    Visibility::Local
-                },
-                JsFunction {
-                    type_params: Vec::new(),
-                    params: Vec::new(),
-                    return_type: self.compile_type(&constant.ty),
-                    body,
-                },
-            ));
-        }
+        let computed = self.collect(|| value = Some(self.expression(&constant.value)));
         let value = match value {
             Some(value) => value,
             None => self.rejected(constant.value.span, "rydshift: constant value is missing"),
         };
-        let value = if statements.is_empty() {
-            value
+        let visibility = if exported {
+            Visibility::Exported
         } else {
-            let mut body = statements;
-            body.push(self.js.ret(Some(value)));
-            self.js.call(
-                self.js.function_expr(JsFunction {
-                    type_params: Vec::new(),
-                    params: Vec::new(),
-                    return_type: self.compile_type(&constant.ty),
-                    body,
-                }),
-                [],
-            )
+            Visibility::Local
         };
-        let ty = Some(self.compile_type(&constant.ty));
-        let mutable = matches!(constant.kind, ConstantKind::Static { mutable: true });
-        if exported && !mutable {
-            Some(self.js.export_const(&name.binding, ty, value))
+        let mut statements = Vec::new();
+        let body = if constant.kind == ConstantKind::Const(ConstantRead::Fresh) {
+            let mut body = computed;
+            body.push(js.ret(Some(value)));
+            body
         } else {
-            Some(self.js.let_decl(&name.binding, ty, Some(value), !mutable))
-        }
+            let cell = self
+                .names
+                .borrow_mut()
+                .fresh(&format!("{}Cell", name.binding));
+            let held = ReferenceField::Value.as_str();
+            let cell_type = js.ty_object(vec![(
+                held.to_owned(),
+                self.compile_type(&constant.ty),
+                false,
+            )]);
+            statements.push(js.var_decl(&cell, js.ty_union(vec![cell_type, js.ty_undefined()])));
+            let mut fill = computed;
+            fill.push(js.expr_stmt(js.assign(
+                js.target_ident(&cell),
+                js.object([(held.to_owned(), value)]),
+            )));
+            vec![
+                js.if_stmt(
+                    js.binary(
+                        js.ident(&cell),
+                        BinaryOperator::StrictEquality,
+                        js.undefined(),
+                    ),
+                    fill,
+                    None,
+                ),
+                js.ret(Some(js.member(js.ident(&cell), held))),
+            ]
+        };
+        statements.push(js.function_decl(
+            &name.binding,
+            visibility,
+            JsFunction {
+                type_params: Vec::new(),
+                params: Vec::new(),
+                return_type: self.compile_type(&constant.ty),
+                body,
+            },
+        ));
+        statements
     }
 
     pub(in crate::codegen::typescript) fn boundary_namespace(ty: &Type) -> Option<RuntimeValue> {

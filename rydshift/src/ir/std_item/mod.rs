@@ -49,6 +49,7 @@ pub mod clone;
 pub mod cmp;
 pub mod collection;
 pub mod collection_method;
+pub mod constant;
 pub mod duration;
 pub mod fmt;
 pub mod future;
@@ -127,6 +128,10 @@ pub enum StdType {
     /// `core::cell::RefMut`, the guard of a mutable borrow of a `RefCell`.
     RefMut,
     MaybeUninit,
+    /// `mem::ManuallyDrop`: the value it holds, whose drop glue never runs.
+    ManuallyDrop,
+    /// `process::ExitCode`, the status a `main` ends the process with.
+    ExitCode,
     /// `core::fmt::Arguments`, the value `format_args!` builds.
     FmtArguments,
     /// `core::fmt::rt::Argument`, one formatted argument.
@@ -215,6 +220,8 @@ impl StdType {
             "core::cell::Ref" => Self::Ref,
             "core::cell::RefMut" => Self::RefMut,
             "core::mem::maybe_uninit::MaybeUninit" => Self::MaybeUninit,
+            "core::mem::manually_drop::ManuallyDrop" => Self::ManuallyDrop,
+            "std::process::ExitCode" => Self::ExitCode,
             "core::fmt::Arguments" => Self::FmtArguments,
             "core::fmt::rt::Argument" => Self::FmtArgument,
             "core::num::error::ParseIntError" => Self::ParseIntError,

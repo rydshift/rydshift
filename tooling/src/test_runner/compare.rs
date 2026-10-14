@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::RunnerError;
+use super::layout::module_file;
 use super::process::{ProcessOutput, RUN_TIMEOUT, run_command, text};
 
 /// What Rust prints after a panic's message when no backtrace was asked for.
@@ -273,7 +274,7 @@ impl EntryRunner<'_> {
         let mut generated_command = Command::new("deno");
         generated_command
             .args(["run", "-A", "tooling/fixture-driver.ts"])
-            .arg(self.output_directory.join(format!("{module}.ts")))
+            .arg(module_file(self.output_directory, module))
             .arg(camel_case(entry))
             .arg(&generated_panic);
         let generated = self.outcome(generated_command, &generated_panic)?;

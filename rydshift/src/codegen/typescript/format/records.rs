@@ -175,6 +175,13 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        if matches!(ty.peel_references(), Type::Std(StdType::ExitCode, _)) {
+            self.error(
+                span,
+                "rydshift: an `ExitCode` is formatted as the platform holds it, which is not generated",
+            );
+            return None;
+        }
         let Some(namespace) = fixed_namespace(ty) else {
             self.error(
                 span,

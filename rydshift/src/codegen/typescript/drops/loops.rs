@@ -15,13 +15,13 @@ use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::pattern::{BindingRead, Pattern};
 use crate::ir::std_item::StdType;
-use crate::ir::symbol::LoopId;
+use crate::ir::symbol::TargetId;
 use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn for_loop(
         &self,
-        id: LoopId,
+        id: TargetId,
         pattern: &Pattern,
         iterable: &Expression,
         body: &Expression,
@@ -90,14 +90,14 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let element = self.temp("item");
         let label = self.temp("loop");
-        self.loops
+        self.break_targets
             .borrow_mut()
             .insert(id, (label.clone(), Dest::Discard));
         // The bindings are declared ahead of the `try` whose `finally` drops them.
         let mut statements = self.collect(|| self.bind_pattern_value(pattern, js.ident(&element)));
         let body = self.collect(|| self.expression_into(body, &Dest::Discard));
         statements.extend(self.wrap_local_drops(&drop_locals, body));
-        self.loops.borrow_mut().remove(&id);
+        self.break_targets.borrow_mut().remove(&id);
         let Some(element_ty) = owned else {
             if !owning_iterator {
                 self.push(js.labeled(&label, js.for_of(&element, compiled, statements)));

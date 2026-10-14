@@ -38,16 +38,36 @@ export function run(main: () => undefined): undefined {
 	}
 
 /**
-	 * A binary's `fn main() -> Result<(), E>`: an error is printed as `Error: {error:?}` and ends
-	 * the process with status 1, like `Termination` for `Result`.
-	 */
-export function runResult<E>(main: () => Result<undefined, E>, debug: Debug<E>): undefined {
-		mainThread(() => {
-			const result = main();
-			if (result.ok) return;
-			const formatter = new Formatter();
-			debug.fmt(result.error, formatter);
-			writeStderr(`Error: ${toStringFormatter(formatter)}\n`);
-			terminate(1);
-		});
-	}
+ * A binary's `main` that returns a value `report` gives the process's status for, as
+ * `Termination` does: a status other than 0 ends the process with it.
+ */
+export function runReporting<T>(main: () => T, report: (value: T) => number): undefined {
+	mainThread(() => {
+		const status = report(main());
+		if (status !== 0) terminate(status);
+	});
+}
+
+/** The status `()` ends the process with. */
+export function reportUnit(_value: undefined): number {
+	return 0;
+}
+
+/** The status an `ExitCode` ends the process with: the one it holds. */
+export function reportExitCode(code: number): number {
+	return code;
+}
+
+/**
+ * The status a `Result` ends the process with: what `ok` gives for its value, or 1 after the
+ * error is printed as `Error: {error:?}`.
+ */
+export function reportResult<T, E>(ok: (value: T) => number, debug: Debug<E>): (result: Result<T, E>) => number {
+	return (result) => {
+		if (result.ok) return ok(result.value);
+		const formatter = new Formatter();
+		debug.fmt(result.error, formatter);
+		writeStderr(`Error: ${toStringFormatter(formatter)}\n`);
+		return 1;
+	};
+}

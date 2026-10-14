@@ -120,6 +120,8 @@ runtime_names! {
         VecDeque => "VecDeque",
         BinaryHeap => "BinaryHeap",
         Reverse => "Reverse",
+        ManuallyDrop => "ManuallyDrop",
+        ExitCode => "ExitCode",
         RangeTo => "RangeTo",
         RangeToInclusive => "RangeToInclusive",
         Iter => "Iter",

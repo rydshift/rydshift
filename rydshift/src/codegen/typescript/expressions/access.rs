@@ -80,6 +80,7 @@ pub(super) fn without_copy(expression: &Expression) -> &Expression {
         ExpressionKind::Literal(_)
         | ExpressionKind::Local(_)
         | ExpressionKind::Item(_)
+        | ExpressionKind::Static(_)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }
@@ -102,6 +103,7 @@ pub(super) fn without_copy(expression: &Expression) -> &Expression {
         | ExpressionKind::Match { .. }
         | ExpressionKind::For { .. }
         | ExpressionKind::Loop { .. }
+        | ExpressionKind::Labelled { .. }
         | ExpressionKind::Break { .. }
         | ExpressionKind::Continue { .. }
         | ExpressionKind::Block(_)

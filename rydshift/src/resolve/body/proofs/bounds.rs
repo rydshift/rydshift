@@ -2,16 +2,18 @@
 //! associated type, and the supertrait steps from that bound.
 
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::{Clause, GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, TyKind};
+use rustc_middle::ty::{Clause, GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::{Span, sym};
 
 use super::ProofCx;
+use crate::ir::Termination;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::generics::TraitRef;
-use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::fmt::FmtTrait;
+use crate::ir::std_item::{StdTrait, StdType};
 use crate::resolve::Resolver;
 use crate::resolve::items::associated_type_id;
+use crate::resolve::paths::std_key;
 use crate::resolve::selection::type_key;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
@@ -319,27 +321,57 @@ pub(in crate::resolve) fn trait_bound_proofs(
         .collect()
 }
 
-/// The proof that the error `main` returns is printed with `Debug`. `None` for a `main` that
-/// returns nothing.
-pub(in crate::resolve) fn termination_proof(resolver: &Resolver<'_>, main: DefId) -> Option<Proof> {
+/// What `main` returns, which ends the process. `None`, with an error, for a type that ends it
+/// in a way that is not generated.
+pub(in crate::resolve) fn termination(resolver: &Resolver<'_>, main: DefId) -> Option<Termination> {
     let tcx = resolver.tcx;
     let output = tcx
         .instantiate_bound_regions_with_erased(
             tcx.fn_sig(main).instantiate_identity().skip_normalization(),
         )
         .output();
-    let TyKind::Adt(adt, arguments) = output.kind() else {
-        return None;
-    };
-    if !tcx.is_diagnostic_item(sym::Result, adt.did()) {
-        return None;
+    termination_of(resolver, main, output)
+}
+
+fn termination_of<'tcx>(
+    resolver: &Resolver<'tcx>,
+    main: DefId,
+    ty: Ty<'tcx>,
+) -> Option<Termination> {
+    let tcx = resolver.tcx;
+    let span = tcx.def_span(main);
+    match ty.kind() {
+        TyKind::Tuple(fields) if fields.is_empty() => return Some(Termination::Unit),
+        TyKind::Never => return Some(Termination::Unit),
+        TyKind::Adt(adt, arguments) if tcx.is_diagnostic_item(sym::Result, adt.did()) => {
+            let (Some(ok), Some(error)) = (arguments.types().next(), arguments.types().nth(1))
+            else {
+                resolver.error(span, "rydshift: a `Result` without both of its types");
+                return None;
+            };
+            let ok = termination_of(resolver, main, ok)?;
+            let _owner = resolver.enter(main);
+            let error = ProofCx::new(resolver, main).prove(
+                StdTrait::Fmt(FmtTrait::Debug),
+                error,
+                &[],
+                span,
+            );
+            return Some(Termination::Result {
+                ok: Box::new(ok),
+                error: Box::new(error),
+            });
+        }
+        TyKind::Adt(adt, _)
+            if StdType::parse(&std_key(tcx, adt.did())) == Some(StdType::ExitCode) =>
+        {
+            return Some(Termination::ExitCode);
+        }
+        _ => {}
     }
-    let error = arguments.types().nth(1)?;
-    let _owner = resolver.enter(main);
-    Some(ProofCx::new(resolver, main).prove(
-        StdTrait::Fmt(FmtTrait::Debug),
-        error,
-        &[],
-        tcx.def_span(main),
-    ))
+    resolver.error(
+        span,
+        format!("rydshift: a `main` that returns `{ty}` is not generated"),
+    );
+    None
 }

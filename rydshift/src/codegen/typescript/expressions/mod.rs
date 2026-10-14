@@ -53,6 +53,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(expression.span, "rydshift: use of an unbound local"),
             },
             ExpressionKind::Item(symbol) => self.symbol(*symbol, expression.span),
+            // A static is the function that gives its place.
+            ExpressionKind::Static(symbol) => {
+                self.js.call(self.symbol(*symbol, expression.span), [])
+            }
             ExpressionKind::Function(call) => {
                 self.function_value(call, &expression.ty, expression.span)
             }
@@ -71,9 +75,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     let record = self.trait_record(proof, expression.span)?;
                     Some(self.js.member(record, &member))
                 });
-                let value = value.unwrap_or_else(|| self.symbol(*symbol, expression.span));
+                // A constant or a static is the function that gives its value.
+                let value = self.js.call(
+                    value.unwrap_or_else(|| self.symbol(*symbol, expression.span)),
+                    [],
+                );
                 match read {
-                    ConstantRead::Shared => value,
+                    ConstantRead::Shared | ConstantRead::Fresh => value,
                     ConstantRead::Copied
                         if bound_parts.is_empty() && matches!(expression.ty, Type::Tuple(_)) =>
                     {
@@ -88,7 +96,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     ConstantRead::Copied => {
                         self.copy_value(value, &expression.ty, bound_parts, expression.span)
                     }
-                    ConstantRead::Fresh => self.js.call(value, []),
                 }
             }
             ExpressionKind::StdFunction(item) => {
@@ -233,6 +240,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::Match { .. }
             | ExpressionKind::For { .. }
             | ExpressionKind::Loop { .. }
+            | ExpressionKind::Labelled { .. }
             | ExpressionKind::Block(_) => self.through_temporary(expression),
             ExpressionKind::Assign { target, value } => {
                 self.assign(target, value, expression.span);

@@ -56,12 +56,31 @@ use symbol::{ModuleId, SymbolId, SymbolTable};
 #[derive(Clone, Debug)]
 pub enum CrateKind {
     Library,
-    /// A program: `entry` is its `main`.
+    /// A program, with its `main` once that resolved.
     Binary {
-        entry: SymbolId,
-        /// When `main` returns a `Result`: the proof that its error is printed with `Debug`,
-        /// as the process does before it exits with a failure.
-        failure: Option<Box<Proof>>,
+        entry: Option<Entry>,
+    },
+}
+
+/// A program's `main`.
+#[derive(Clone, Debug)]
+pub struct Entry {
+    pub symbol: SymbolId,
+    pub termination: Termination,
+}
+
+/// What a `main` returns, which ends the process.
+#[derive(Clone, Debug)]
+pub enum Termination {
+    /// `()` or `!`: the process succeeds once `main` returns.
+    Unit,
+    /// `process::ExitCode`: the process ends with that status.
+    ExitCode,
+    /// `Result<T, E>`: `Ok` ends the process as `T` does, and `Err` is printed with this proof
+    /// of `Debug` and ends it with status 1.
+    Result {
+        ok: Box<Termination>,
+        error: Box<Proof>,
     },
 }
 

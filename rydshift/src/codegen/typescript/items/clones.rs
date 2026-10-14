@@ -168,7 +168,11 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Std(
-                StdType::String | StdType::Ordering | StdType::Alignment | StdType::FmtArgument,
+                StdType::String
+                | StdType::Ordering
+                | StdType::Alignment
+                | StdType::FmtArgument
+                | StdType::ExitCode,
                 _,
             ) => true,
             Type::Tuple(fields) => fields.iter().all(|field| self.identity_clone(field)),
@@ -176,7 +180,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::Option | StdType::Result, arguments) => arguments
                 .iter()
                 .all(|argument| self.identity_clone(argument)),
-            Type::Std(StdType::Reverse, arguments) => arguments
+            Type::Std(
+                StdType::Reverse | StdType::MaybeUninit | StdType::ManuallyDrop,
+                arguments,
+            ) => arguments
                 .iter()
                 .all(|argument| self.identity_clone(argument)),
             // A value that stays in the island is cloned there, as its impl says.

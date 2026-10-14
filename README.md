@@ -94,7 +94,7 @@ that generic code receives as dictionaries.
 | `&dyn Trait`, `Box<dyn Trait>`, `Rc<RefCell<dyn Trait>>` | a fat pointer `{ data, vtable }`, with supertrait dispatch, upcasting and drop glue |
 | `async` blocks and functions | lazy futures polled by the program, like Rust |
 | `Drop`, `Rc`, `RefCell` guards | drop glue that runs where Rust drops: scope end, the end of a temporary's statement, early return, `break` and `?` |
-| `fn main` of a binary crate | an entry module that runs `main` and exits with Rust's status: 101 after a panic, 1 after printing a returned `Err` |
+| `fn main` of a binary crate | an entry module that runs `main` and exits with Rust's status: 101 after a panic, 1 after printing a returned `Err`, or the `ExitCode` it returns |
 | `panic!`, failed `unwrap`, out-of-bounds indexing | a thrown `RustPanic` with Rust's message |
 | modules | one TypeScript module per Rust module, with relative imports |
 
@@ -121,8 +121,11 @@ Compile a crate, one TypeScript module per Rust module:
 ./target/debug/rydshift build -p my_crate --out out/      # one package of a workspace
 ```
 
-A library's root module is `out/index.ts`. A binary's is `out/bin/<name>.ts`,
-which runs `main` when executed:
+A library's root module is `out/index.ts`, and its module `a::b` is
+`out/a/b.ts`. A top-level library module named `index` or `bin`, followed by
+any underscores, takes one more (`index` is `index_.ts`), so it collides with
+neither. A binary's root module is
+`out/bin/<name>.ts`, which runs `main` when executed:
 
 ```bash
 deno run -A out/bin/my_tool.ts
@@ -234,7 +237,8 @@ mirror/typescript/   @rydshift/mirror, the runtime library
 mirror/island/       the Rust every island is compiled with
 mirror/rust/         Rust declarations of JavaScript and web APIs
 fixtures/            the parity fixtures crate, islands/ for functions set aside,
-                     and fail/ for rejected programs
+                     wrapping/ without overflow checks, edition2021/ for the
+                     older edition, and fail/ for rejected programs
 tooling/             test runner and the native fixture probe
 playground/          SvelteKit and vanilla JavaScript demos
 docs/                whitepaper and design notes

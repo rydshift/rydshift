@@ -45,6 +45,7 @@ export type { Result as ResultType } from "./result/index.ts";
 export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
 export type { Ordering as OrderingType } from "./cmp/index.ts";
 export { Mem } from "./mem/index.ts";
+export { ManuallyDrop } from "./mem/manually-drop/index.ts";
 export { DefaultHasher, Hasher } from "./hash/index.ts";
 export {
 	arg,
@@ -117,6 +118,6 @@ export { Context, Future, Waker } from "./future/index.ts";
 export type { Coroutine, Poll } from "./future/index.ts";
 export { Duration, Instant, SystemTime, SystemTimeError, TryFromFloatSecsError } from "./time/index.ts";
 export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";
-export { Process } from "./process/index.ts";
+export { ExitCode, Process } from "./process/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";

@@ -6,6 +6,11 @@ pub enum MemFunction {
     Replace,
     Take,
     Drop,
+    /// `mem::forget`: the value is never dropped.
+    Forget,
+    /// `ManuallyDrop::new` and `ManuallyDrop::into_inner`: the same value, with or without the
+    /// drop glue that runs for it.
+    ManuallyDrop,
 }
 
 impl MemFunction {
@@ -15,6 +20,9 @@ impl MemFunction {
             "core::mem::replace" => Self::Replace,
             "core::mem::take" => Self::Take,
             "core::mem::drop" => Self::Drop,
+            "core::mem::forget" => Self::Forget,
+            "core::mem::manually_drop::ManuallyDrop::new"
+            | "core::mem::manually_drop::ManuallyDrop::into_inner" => Self::ManuallyDrop,
             _ => return None,
         })
     }
@@ -29,6 +37,10 @@ mod tests {
         assert_eq!(
             MemFunction::parse("core::mem::swap"),
             Some(MemFunction::Swap)
+        );
+        assert_eq!(
+            MemFunction::parse("core::mem::manually_drop::ManuallyDrop::into_inner"),
+            Some(MemFunction::ManuallyDrop)
         );
         assert_eq!(MemFunction::parse("core::mem::unknown"), None);
     }

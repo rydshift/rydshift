@@ -6,7 +6,7 @@ use rustc_middle::thir::{ExprId, ExprKind, Pat, PatKind};
 use rustc_middle::ty::{Ty, TyKind};
 
 use super::BodyResolver;
-use super::moves::takes_whole;
+use super::moves::matched::takes_whole;
 use crate::ir::expression::{Expression, ExpressionKind, TemporaryScope};
 use crate::ir::pattern::Pattern;
 use crate::ir::symbol::ScopeId;

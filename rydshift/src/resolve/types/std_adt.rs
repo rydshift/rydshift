@@ -57,8 +57,12 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::RefCell
                     | StdType::Ref
                     | StdType::RefMut
-                    | StdType::MaybeUninit => 1,
-                    StdType::String | StdType::FmtArguments | StdType::FmtArgument => 0,
+                    | StdType::MaybeUninit
+                    | StdType::ManuallyDrop => 1,
+                    StdType::String
+                    | StdType::FmtArguments
+                    | StdType::FmtArgument
+                    | StdType::ExitCode => 0,
                     StdType::ParseIntError
                     | StdType::TryFromIntError
                     | StdType::Duration

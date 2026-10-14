@@ -101,6 +101,7 @@ impl PatternPlace {
             }
             ExpressionKind::Literal(_)
             | ExpressionKind::Item(_)
+            | ExpressionKind::Static(_)
             | ExpressionKind::Function(_)
             | ExpressionKind::Constant { .. }
             | ExpressionKind::StdFunction(_)
@@ -124,6 +125,7 @@ impl PatternPlace {
             | ExpressionKind::Match { .. }
             | ExpressionKind::For { .. }
             | ExpressionKind::Loop { .. }
+            | ExpressionKind::Labelled { .. }
             | ExpressionKind::Block(_)
             | ExpressionKind::Assign { .. }
             | ExpressionKind::AssignOp { .. }

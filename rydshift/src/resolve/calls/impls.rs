@@ -281,9 +281,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .map(|taken| self.prove(StdTrait::Default, taken, &[], span))
                 .into_iter()
                 .collect(),
-            StdItem::Mem(MemFunction::Swap | MemFunction::Replace | MemFunction::Drop) => {
-                Vec::new()
-            }
+            StdItem::Mem(
+                MemFunction::Swap
+                | MemFunction::Replace
+                | MemFunction::Drop
+                | MemFunction::Forget
+                | MemFunction::ManuallyDrop,
+            ) => Vec::new(),
             StdItem::Range(
                 RangeFunction::Inclusive
                 | RangeFunction::From

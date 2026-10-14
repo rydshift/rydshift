@@ -12,9 +12,9 @@ pub struct SymbolId(pub usize);
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
 pub struct LocalId(pub usize);
 
-/// A loop within one body, used by resolved `break` and `continue` targets.
+/// What a `break` or a `continue` of one body leaves: a loop, or a labelled block.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
-pub struct LoopId(pub usize);
+pub struct TargetId(pub usize);
 
 /// A scope within one body at whose end temporaries are dropped.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]

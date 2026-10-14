@@ -1,6 +1,7 @@
 [workspace]
 members = [
 	"fixtures",
+	"fixtures/edition2021",
 	"fixtures/islands",
 	"fixtures/wrapping",
 	"mirror/island",
@@ -28,6 +29,9 @@ codegen-backend = "llvm"
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_edition2021]
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_islands]
