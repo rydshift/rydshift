@@ -96,6 +96,9 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
 
 pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Option<Impl> {
     let tcx = resolver.tcx;
+    if resolver.is_set_aside(impl_id.to_def_id()) {
+        return None;
+    }
     let rust_self_ty = tcx
         .type_of(impl_id)
         .instantiate_identity()

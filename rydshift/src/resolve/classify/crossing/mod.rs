@@ -10,13 +10,16 @@ use rustc_middle::ty::{
     AdtDef, FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy, VariantDef,
 };
 
+mod given;
+
 use super::home::{home, place};
 use crate::ir::island::Scalar;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SymbolId;
 use crate::ir::types::{FloatType, IntType};
 use crate::island::classification::{
-    Candidate, CannotCross, Crossing, Fields, Lend, Record, RecordShape, Uncrossed, Why,
+    Access, Candidate, CannotCross, Crossing, Fields, HandleType, Lend, Record, RecordShape,
+    Uncrossed, Why,
 };
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
@@ -80,6 +83,7 @@ fn borrows(ty: Ty<'_>) -> bool {
 struct Walked {
     pointer_sized: Option<String>,
     records: BTreeSet<SymbolId>,
+    handles: BTreeSet<SymbolId>,
 }
 
 /// Why a type does not cross, before it is known what it is a part of.
@@ -113,16 +117,23 @@ pub(super) struct Crosser<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
     /// The files that are the source of more than one module.
     shared: &'r BTreeSet<PathBuf>,
+    /// The types whose values stay in an island, and are held by handles.
+    handles: &'r BTreeMap<SymbolId, Result<HandleType, Why>>,
     pub(super) records: BTreeMap<SymbolId, Record>,
     /// The structs and enums whose fields are being walked, outermost first.
     walking: Vec<DefId>,
 }
 
 impl<'r, 'tcx> Crosser<'r, 'tcx> {
-    pub(super) fn new(resolver: &'r Resolver<'tcx>, shared: &'r BTreeSet<PathBuf>) -> Self {
+    pub(super) fn new(
+        resolver: &'r Resolver<'tcx>,
+        shared: &'r BTreeSet<PathBuf>,
+        handles: &'r BTreeMap<SymbolId, Result<HandleType, Why>>,
+    ) -> Self {
         Crosser {
             resolver,
             shared,
+            handles,
             records: BTreeMap::new(),
             walking: Vec::new(),
         }
@@ -216,9 +227,23 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         Ok(())
     }
 
+    /// The type of the standard library `ty` is, when it is one.
+    fn std_type(&self, ty: Ty<'tcx>) -> Option<StdType> {
+        match ty.kind() {
+            TyKind::Adt(adt, _) if !adt.did().is_local() => {
+                StdType::parse(&std_path(self.tcx(), adt.did()))
+            }
+            _ => None,
+        }
+    }
+
     /// Checks that a value of type `ty` crosses as bytes, by itself and not borrowed.
     fn value(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
         let tcx = self.tcx();
+        if let Some(handle) = self.handle(ty, &mut Walked::default()) {
+            handle?;
+            return Err(Refused::of(ty, Some(Why::Held)));
+        }
         match ty.kind() {
             TyKind::Int(IntTy::Isize) | TyKind::Uint(UintTy::Usize) => {
                 walked.pointer_sized.get_or_insert_with(|| ty.to_string());
@@ -245,7 +270,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 // also name what makes room for them, which must be the one the codec's own
                 // boxes and vectors have.
                 let (held, allocated) = match StdType::parse(&std_path(tcx, adt.did())) {
-                    Some(StdType::String) => (0, false),
+                    Some(StdType::String | StdType::FmtError) => (0, false),
                     Some(StdType::Option) => (1, false),
                     Some(StdType::Result) => (2, false),
                     Some(StdType::Vec | StdType::Box) => (1, true),
@@ -296,6 +321,29 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
 
     /// How an export hands the function a parameter of type `ty`.
     fn lend(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<Lend, Refused> {
+        // The export holds what it lends for the call, and no longer.
+        if ty
+            .walk()
+            .filter_map(|part| part.as_region())
+            .any(|region| region.is_static())
+        {
+            return Err(Refused::of(ty, Some(Why::Static)));
+        }
+        let (held, access) = match ty.kind() {
+            TyKind::Ref(_, borrowed, mutability)
+                if mutability.is_mut() && self.std_type(*borrowed) == Some(StdType::Formatter) =>
+            {
+                return Ok(Lend::Formatter);
+            }
+            TyKind::Ref(_, borrowed, mutability) if mutability.is_mut() => {
+                (*borrowed, Access::Mutable)
+            }
+            TyKind::Ref(_, borrowed, _) => (*borrowed, Access::Shared),
+            _ => (ty, Access::Moved),
+        };
+        if let Some(handle) = self.handle(held, walked) {
+            return handle.map(|()| Lend::Handle(access));
+        }
         if let TyKind::Ref(_, borrowed, mutability) = ty.kind()
             && mutability.is_mut()
         {
@@ -311,36 +359,6 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             self.lent(ty, walked).map(|()| Lend::Lent)
         } else {
             self.value(ty, walked).map(|()| Lend::Owned)
-        }
-    }
-
-    /// Checks that what a function gives back crosses: a value, which may borrow from what
-    /// the function was lent at any depth, since it is written out before that is gone.
-    fn given(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
-        let tcx = self.tcx();
-        match ty.kind() {
-            TyKind::Ref(_, _, mutability) if mutability.is_mut() => Err(Refused::of(ty, None)),
-            TyKind::Ref(_, borrowed, _) => match borrowed.kind() {
-                TyKind::Str => Ok(()),
-                TyKind::Slice(element) => self.given(*element, walked),
-                _ => self.given(*borrowed, walked),
-            },
-            TyKind::Tuple(fields) if fields.len() <= LONGEST_TUPLE => fields
-                .iter()
-                .try_for_each(|field| self.given(field, walked)),
-            TyKind::Array(element, _) if borrows(ty) => self.given(*element, walked),
-            TyKind::Adt(adt, arguments) if borrows(ty) => {
-                let held = match StdType::parse(&std_path(tcx, adt.did())) {
-                    Some(StdType::Option | StdType::Vec | StdType::Box) => 1,
-                    Some(StdType::Result) => 2,
-                    _ => return Err(Refused::of(ty, None)),
-                };
-                arguments
-                    .types()
-                    .take(held)
-                    .try_for_each(|argument| self.given(argument, walked))
-            }
-            _ => self.value(ty, walked),
         }
     }
 
@@ -387,7 +405,8 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             lends.push(lend);
         }
         let output = signature.output();
-        self.given(output, &mut walked)
+        let given = self
+            .given(output, &mut walked)
             .map_err(|refused| CannotCross::Output {
                 ty: refused.within(output),
             })?;
@@ -403,7 +422,10 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         };
         let crossing = match (scalars, direct_output) {
             (Some(params), Some(output)) => Crossing::Direct { params, output },
-            _ => Crossing::Bytes { params: lends },
+            _ => Crossing::Bytes {
+                params: lends,
+                output: given,
+            },
         };
         Ok(Candidate {
             names,
@@ -411,6 +433,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             home: home(tcx, def, self.shared)?,
             pointer_sized: walked.pointer_sized,
             records: walked.records,
+            handles: walked.handles,
         })
     }
 }

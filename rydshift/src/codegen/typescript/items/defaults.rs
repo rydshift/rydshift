@@ -12,7 +12,7 @@ use super::super::types::is_bigint;
 use super::super::{TsCodegen, index_number};
 use super::copies::{ResultVariantCopy, bound_part};
 use crate::codegen::traits::Codegen;
-use crate::ir::adt::AdtKind;
+use crate::ir::adt::{Adt, AdtKind};
 use crate::ir::call::Proof;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
@@ -37,10 +37,15 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Projection { .. } => {
                 self.rejected(span, "rydshift: a Copy projection has no proof")
             }
+            // A value that stays in an island is never `Copy`, and is copied by none of these.
             Type::Adt(symbol, _)
-                if self.index.adt(*symbol).is_some_and(|adt| {
-                    adt.variants.iter().all(|variant| variant.fields.is_empty())
-                }) =>
+                if self
+                    .index
+                    .adt(*symbol)
+                    .and_then(Adt::fields)
+                    .is_some_and(|adt| {
+                        adt.variants.iter().all(|variant| variant.fields.is_empty())
+                    }) =>
             {
                 value
             }
@@ -48,10 +53,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 if self
                     .index
                     .adt(*symbol)
+                    .and_then(Adt::fields)
                     .is_some_and(|adt| adt.kind == AdtKind::Struct && adt.variants.len() == 1) =>
             {
                 let name = self.spill("copy", value, ty);
-                let Some(adt) = self.index.adt(*symbol) else {
+                let Some(adt) = self.index.adt(*symbol).and_then(Adt::fields) else {
                     return self.rejected(span, "rydshift: copied type has no declaration");
                 };
                 let Some(variant) = adt.variants.first() else {
@@ -74,13 +80,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.checked_adt_literal(self.js.object(fields), ty, false)
             }
             Type::Adt(symbol, arguments)
-                if self.index.adt(*symbol).is_some_and(|adt| {
-                    adt.kind == AdtKind::Enum
-                        && adt
-                            .variants
-                            .iter()
-                            .any(|variant| !variant.fields.is_empty())
-                }) =>
+                if self
+                    .index
+                    .adt(*symbol)
+                    .and_then(Adt::fields)
+                    .is_some_and(|adt| {
+                        adt.kind == AdtKind::Enum
+                            && adt
+                                .variants
+                                .iter()
+                                .any(|variant| !variant.fields.is_empty())
+                    }) =>
             {
                 match self.copy_enum(value, *symbol, arguments, ty, bound_parts, span) {
                     Some(value) => value,

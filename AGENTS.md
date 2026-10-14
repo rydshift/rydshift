@@ -34,8 +34,10 @@ code in the parity suite and the vanilla playground.
       anything is resolved: it reads each item's needs (`ir/need.rs`) off rustc's types
       and THIR.
     - `src/island/`: what classification reports and what is selected from it, given what
-      a back end expresses. It knows neither rustc nor any output language. `select.rs`
-      decides which items are set aside and which of them an export reaches; `shim.rs`
+      a back end expresses. It knows neither rustc nor any output language. `select/`
+      decides which items are set aside and which of them an export reaches (`kept.rs`: the
+      types whose values stay in the island; `build.rs`: what the island's build is told);
+      `shim.rs`
       writes the exports as Rust, and the codec of each struct and enum that crosses;
       `manifest.rs` is what the analysis hands the island's build; `wasm.rs` reads what a
       built island declares.
@@ -97,12 +99,15 @@ code in the parity suite and the vanilla playground.
 - `mirror/island/`: what a crate with islands stands on. `src/support.rs` runs an
   island function for an export, catches a panic with its message and every destructor run,
   and hands the host what was written. Its panic hook prints nothing: the program reports
-  the panic that reaches it, and one the island catches itself is silent. `src/wire.rs` is
-  the island's half of the byte codec, and how an export lends a function what the function
-  borrows (`Lent`, and `LentMut` for what it borrows to change). The compiler injects each of the two source files, as it is, into the
-  crate an island is compiled from, so neither names anything but `std` or the other. The
-  crate around them exists to compile and test them, and the fixture probe takes a panic's
-  message the way the support does. `corpus.txt` is values and the bytes they cross as:
+  the panic that reaches it, and one the island catches itself is silent. `src/wire/` is
+  the island's half of the byte codec (`mod.rs`), how an export lends a function what the
+  function borrows (`lend.rs`: `Lent`, and `LentMut` for what it borrows to change), and the
+  handles of values that stay in the island (`handle.rs`). The compiler writes the support
+  into the crate an island is compiled from as it is, and serves the codec's files beside
+  the crate's root where the module tree looks for them, so the support names nothing but
+  `std`, and a file of the codec nothing but `std` and its own module tree. The crate around
+  them exists to compile and test them, and the fixture probe takes a panic's message the
+  way the support does. `corpus.txt` is values and the bytes they cross as:
   the tests of both halves of the codec read it, so a change to the bytes is a change to it.
 - `mirror/island_probe/`: a crate with islands written by hand, the support source included
   as a module of it the way an injected crate has it. `pixi run build:island-probe` builds
@@ -254,12 +259,25 @@ pixi run npm run test:e2e   # build, then the browser spec
   integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
   a struct or an enum of the crate that is not generic, has no destructor and is made of
   the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
-  tuples; the export holds what is borrowed and lends it for the call. A parameter may be
+  tuples; the export holds what is borrowed and lends it for the call, so a borrow for
+  `'static` does not cross. A parameter may be
   `&mut T` or `&mut [T]` itself: what it borrows is written back when the call ends, also
   when it ends in a panic, and read into the place that was lent before the panic goes on
-  (`Island.sendChanging`). What is given back
+  (`Island.sendChanging`). A struct, an enum or a union with a need of its own keeps its
+  values in the island when it is not `Copy`, not generic and declared in a module: the
+  generated code holds each by a handle (`Representation::Opaque`, `Island.handle`), and the
+  island drops it through a drop export when the generated code lets go of it (`Island.release`),
+  running its destructor there. Whatever reads or builds its fields or tells its variants
+  apart is set aside with it (`representations`); a handle crosses as `T`, `&T` or `&mut T`,
+  and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A `&mut Formatter`
+  crosses as its options (`wire/format.rs`, `Island.formatter`): the island formats with a
+  formatter made from them, which the standard library offers only with the
+  `formatting_options` feature, so every island session turns it on with `-Zcrate-attr`, and
+  what it wrote is written back after the call, however the call ends (`Island.formatted`). The impls of traits for
+  such a type that nothing translated has a value of, and every such type's destructor, are
+  the island's alone (`select/kept.rs`). What is given back
   may borrow at any depth, and not mutably. What crosses is decided on rustc's
-  types in `resolve/classify/crossing.rs` and written as a codec from the IR's types in
+  types in `resolve/classify/crossing/` and written as a codec from the IR's types in
   `codegen/typescript/island/wire.rs`: a type added to one is added to the other, to the
   two halves of the codec and to `corpus.txt`. Anything else is
   an error that names the item and the reason (`CannotCross`), unless nothing translated

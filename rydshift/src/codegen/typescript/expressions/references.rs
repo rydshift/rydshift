@@ -14,7 +14,7 @@ use crate::ir::types::{AssociatedTypeId, Type};
 pub(in crate::codegen::typescript) fn item_symbols(item: &Item, symbols: &mut BTreeSet<SymbolId>) {
     match item {
         Item::Adt(adt) => {
-            for variant in &adt.variants {
+            for variant in adt.fields().into_iter().flat_map(|fields| &fields.variants) {
                 for field in &variant.fields {
                     type_symbols(&field.ty, symbols);
                 }

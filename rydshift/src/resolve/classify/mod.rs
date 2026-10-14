@@ -3,6 +3,7 @@
 //! that has one never has to be resolved to find it.
 
 mod crossing;
+mod handles;
 mod home;
 pub(crate) mod layout;
 mod scan;
@@ -17,10 +18,11 @@ use rustc_span::Span;
 use super::Resolver;
 use super::items::free_items;
 use crate::ir::need::{Need, NeedSite};
-use crate::ir::symbol::SymbolId;
+use crate::ir::symbol::{SpanId, SymbolId};
 use crate::island::classification::{Classification, ItemNeeds, Owner, Reach, Session};
 use crate::island::manifest::Unit;
 use crossing::Crosser;
+use handles::{destructors, handle_types, trait_impls};
 use home::{root_file, shared_files};
 use layout::layout_facts;
 use scan::{scan_body, type_needs};
@@ -31,6 +33,11 @@ struct Found<'r, 'tcx> {
     sites: BTreeMap<Owner, Vec<(Need, Span)>>,
     /// For each function, constant and static of the crate, what names it.
     named: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    /// For each struct, enum and union of the crate, what reaches its representation, and
+    /// where it first does.
+    touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
+    /// For each struct, enum and union of the crate, what has a value of it.
+    mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
 }
 
 impl<'tcx> Found<'_, 'tcx> {
@@ -229,6 +236,8 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         resolver,
         sites: BTreeMap::new(),
         named: BTreeMap::new(),
+        touched: BTreeMap::new(),
+        mentioned: BTreeMap::new(),
     };
     for module in modules {
         for def in free_items(resolver, *module) {
@@ -236,32 +245,77 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         }
     }
     for def in tcx.hir_body_owners() {
-        let mut sites = Vec::new();
-        let mut named = Vec::new();
-        scan_body(tcx, def, &mut sites, &mut named);
-        found.add(def, sites);
+        let scanned = scan_body(tcx, def);
+        found.add(def, scanned.sites);
         let by = found.owner(def);
-        for symbol in named
+        for symbol in scanned
+            .named
             .into_iter()
             .filter_map(|item| resolver.symbol_of(item))
         {
             found.named.entry(symbol).or_default().insert(by);
         }
+        for (symbol, span) in scanned
+            .touched
+            .into_iter()
+            .filter_map(|(adt, span)| Some((resolver.symbol_of(adt)?, span)))
+        {
+            found
+                .touched
+                .entry(symbol)
+                .or_default()
+                .entry(by)
+                .or_insert(span);
+        }
+        for symbol in scanned
+            .mentioned
+            .into_iter()
+            .filter_map(|adt| resolver.symbol_of(adt))
+        {
+            found.mentioned.entry(symbol).or_default().insert(by);
+        }
     }
+    let shared = shared_files(tcx, modules);
+    let needy: BTreeSet<Owner> = found.sites.keys().copied().collect();
+    let handles = handle_types(resolver, &needy, &shared);
+    // What reaches the representation of a type whose values may stay in an island, and what
+    // has a value of one.
+    let representations: BTreeMap<SymbolId, BTreeMap<Owner, SpanId>> = found
+        .touched
+        .iter()
+        .filter(|(adt, _)| handles.contains_key(adt))
+        .map(|(adt, owners)| {
+            let owners = owners
+                .iter()
+                .map(|(owner, span)| (*owner, resolver.span(*span)))
+                .collect();
+            (*adt, owners)
+        })
+        .collect();
+    let mentions: BTreeMap<SymbolId, BTreeSet<Owner>> = found
+        .mentioned
+        .iter()
+        .filter(|(adt, _)| handles.contains_key(adt))
+        .map(|(adt, owners)| (*adt, owners.clone()))
+        .collect();
     let enclosing: BTreeMap<SymbolId, SymbolId> = resolver
         .symbol_ids
         .borrow()
         .iter()
         .filter_map(|(def, symbol)| Some((*symbol, found.enclosing(def.as_local()?)?)))
         .collect();
-    // Every item that has a need, and every item one of those is written in.
+    // Every item that has a need or reaches the representation of a type that has one, and
+    // every item one of those is written in.
     let mut concerned: Vec<SymbolId> = found
         .sites
         .keys()
+        .chain(representations.values().flat_map(BTreeMap::keys))
         .filter_map(|owner| match owner {
             Owner::Item(symbol) => Some(*symbol),
             Owner::Module(_) => None,
         })
+        .collect::<BTreeSet<SymbolId>>()
+        .into_iter()
         .collect();
     let mut next = 0;
     while let Some(symbol) = concerned.get(next).copied() {
@@ -294,8 +348,7 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
             Some((*symbol, found.reach(def.as_local()?, named)))
         })
         .collect();
-    let shared = shared_files(tcx, modules);
-    let mut crosser = Crosser::new(resolver, &shared);
+    let mut crosser = Crosser::new(resolver, &shared, &handles);
     let candidates = resolver
         .symbol_ids
         .borrow()
@@ -331,6 +384,11 @@ pub fn classify(resolver: &Resolver<'_>, modules: &[LocalDefId]) -> Classificati
         reach,
         stateful,
         records: crosser.records,
+        trait_impls: trait_impls(resolver, &handles),
+        destructors: destructors(resolver, &handles),
+        handles,
+        representations,
+        mentions,
         layouts: layout_facts(tcx)
             .into_iter()
             .map(|(fact, _)| fact)

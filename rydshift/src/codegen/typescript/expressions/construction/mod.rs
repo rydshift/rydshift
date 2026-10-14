@@ -42,9 +42,11 @@ impl<'a> TsCodegen<'_, 'a> {
             ty,
             span,
         } = literal;
-        let definition = self.index.adt(symbol);
-        let Some(definition) = definition else {
+        let Some(adt) = self.index.adt(symbol) else {
             return self.rejected(span, "rydshift: unresolved algebraic data type literal");
+        };
+        let Some(definition) = self.built_fields(adt) else {
+            return self.js.null();
         };
         let Some(variant) = definition.variants.get(variant_index) else {
             return self.rejected(span, "rydshift: unresolved enum variant");

@@ -2,11 +2,13 @@
 //! function, over the support source it injects. The runtime that hosts an island is tested
 //! against this, built for the island target.
 
+#![feature(formatting_options)]
+
 /// The support source as a module of this crate, which is how a crate with islands has it.
 #[path = "../../island/src/support.rs"]
 mod support;
 /// The island's half of the byte codec, likewise.
-#[path = "../../island/src/wire.rs"]
+#[path = "../../island/src/wire/mod.rs"]
 mod wire;
 
 /// What the host reaches of the support, under the names the compiler gives a crate's own:
@@ -289,10 +291,10 @@ pub extern "C" fn probe_label() {
         let held3 = wire::Decode::decode(&mut input)?;
         input.finish()?;
         let answer = label(
-            wire::Lent::lend(&held0),
-            wire::Lent::lend(&held1),
-            wire::Lent::lend(&held2),
-            wire::Lent::lend(&held3),
+            wire::lend::Lent::lend(&held0),
+            wire::lend::Lent::lend(&held1),
+            wire::lend::Lent::lend(&held2),
+            wire::lend::Lent::lend(&held3),
         );
         wire::Encode::encode(&answer, output)?;
         Result::<(), wire::Fault>::Ok(())
@@ -318,9 +320,9 @@ pub extern "C" fn probe_push_checked() {
         input.finish()?;
         let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let answer = push_checked(
-                wire::LentMut::lend(&mut held0),
+                wire::lend::LentMut::lend(&mut held0),
                 held1,
-                wire::Lent::lend(&held2),
+                wire::lend::Lent::lend(&held2),
             );
             let mut written = Vec::new();
             wire::Encode::encode(&answer, &mut written).map(|()| written)
@@ -341,9 +343,123 @@ pub extern "C" fn probe_reverse_lent() {
         let mut input = wire::Input::new(input);
         let mut held0: Vec<u16> = wire::Decode::decode(&mut input)?;
         input.finish()?;
-        let lent: &mut [u16] = wire::LentMut::lend(&mut held0);
+        let lent: &mut [u16] = wire::lend::LentMut::lend(&mut held0);
         lent.reverse();
         wire::Encode::encode(&held0, output)?;
         Result::<(), wire::Fault>::Ok(())
+    });
+}
+
+/// A count the island keeps, which the host holds by a handle.
+struct Tally {
+    name: String,
+    count: u32,
+}
+
+impl Drop for Tally {
+    fn drop(&mut self) {
+        println!("{} dropped at {}", self.name, self.count);
+        // A brittle tally has no parts to share its count between, and dividing by none
+        // panics.
+        let parts = u32::from(self.name != "brittle");
+        println!("{} each", self.count / parts);
+    }
+}
+
+/// Makes a tally of the name it is handed, and gives its handle.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_tally() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let name: String = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        wire::Encode::encode(&wire::handle::give(Tally { name, count: 0 }), output)?;
+        Ok(())
+    });
+}
+
+/// Counts one more on the tally whose handle it is handed, and gives the count.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_count() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let held: wire::handle::Address = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        // SAFETY: the host hands back a handle `probe_tally` gave, which nothing else reaches
+        // during the call.
+        let tally: &mut Tally = unsafe { wire::handle::borrow_mut(held) };
+        tally.count += 1;
+        wire::Encode::encode(&tally.count, output)?;
+        Ok(())
+    });
+}
+
+/// Gives the name of the tally whose handle it is handed, and where the tally is.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_name() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let held: wire::handle::Address = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        // SAFETY: the host hands back a handle `probe_tally` gave, which nothing changes during
+        // the call.
+        let tally: &Tally = unsafe { wire::handle::borrow(held) };
+        wire::Encode::encode(&tally.name, output)?;
+        wire::Encode::encode(&wire::handle::show(tally), output)?;
+        Ok(())
+    });
+}
+
+/// Takes back the tally whose handle it is handed, and gives its count; the tally is dropped.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_finish() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let held: wire::handle::Address = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        // SAFETY: the host gives back a handle `probe_tally` gave, and holds it no more.
+        let tally: Tally = unsafe { wire::handle::take(held) };
+        wire::Encode::encode(&tally.count, output)?;
+        Ok(())
+    });
+}
+
+/// Drops the tally whose handle it is handed, as the compiler's drop export does.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_release_tally(address: usize) {
+    // SAFETY: the host lets go of a handle `probe_tally` gave, and holds it no more.
+    support::guarded(|| unsafe { wire::handle::release::<Tally>(wire::handle::Address(address)) });
+}
+
+/// A value with a `Debug` of several lines when it is pretty.
+struct Corner {
+    x: i32,
+    y: i32,
+}
+
+impl std::fmt::Debug for Corner {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("Corner")
+            .field("x", &self.x)
+            .field("y", &self.y)
+            .finish()
+    }
+}
+
+/// Formats a corner with a formatter of the options it is handed, as a formatter lent to an
+/// island does, and gives what was written and how the formatting ended.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_format() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let spec: wire::format::Spec = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let mut written = String::new();
+        let mut formatter = spec.formatter(&mut written);
+        let ended = std::fmt::Debug::fmt(&Corner { x: 1, y: -2 }, &mut formatter);
+        wire::Encode::encode(&written, output)?;
+        wire::Encode::encode(&ended, output)?;
+        Ok(())
     });
 }

@@ -1,57 +1,16 @@
-import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { writeStdout } from "../src/io/io.ts";
 import { bool, f32, f64, u16, u32, u8 } from "../src/island/codec.ts";
-import { begin, call, instantiate, Island, load, send, sendChanging } from "../src/island/island.ts";
+import { begin, call, type Island, load, send, sendChanging } from "../src/island/island.ts";
 import { finish, of, option, readVariant, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";
 import type { Option } from "../src/option/index.ts";
 import { RustPanic } from "../src/lang/panic.ts";
-
-/** A crate with islands written by hand, built for the island target by `build:island-probe`. */
-const PROBE = process.env.RYDSHIFT_ISLAND_PROBE
-	?? new URL("../../../target/wasm32-wasip1/debug/mirror_island_probe.wasm", import.meta.url);
-
-/** The key the probe's crate exports its support under. */
-const PROBE_KEY = "probe";
-
-async function probe(): Promise<Island> {
-	return new Island(await instantiate(readFileSync(PROBE)), PROBE_KEY);
-}
-
-/** What the program writes to its two streams while `run` runs. */
-function written(run: () => void): { output: string; errors: string } {
-	const streams = { output: "", errors: "" };
-	const output = vi.spyOn(process.stdout, "write").mockImplementation((text) => {
-		streams.output += String(text);
-		return true;
-	});
-	const errors = vi.spyOn(process.stderr, "write").mockImplementation((text) => {
-		streams.errors += String(text);
-		return true;
-	});
-	try {
-		run();
-	} finally {
-		output.mockRestore();
-		errors.mockRestore();
-	}
-	return streams;
-}
-
-/** What `run` throws. */
-function thrown(run: () => void): unknown {
-	try {
-		run();
-	} catch (error) {
-		return error;
-	}
-	throw new Error("nothing was thrown");
-}
+import { PROBE, PROBE_KEY, probe, thrown, written } from "./island-probe.ts";
 
 describe("an island", () => {
 	it("is loaded from the address of its file", async () => {
-		const island = await load(typeof PROBE === "string" ? pathToFileURL(PROBE) : PROBE, PROBE_KEY);
+		const island = await load(PROBE, PROBE_KEY);
 		expect(call(island, "probe_add", 40, 2)).toBe(42);
 	});
 

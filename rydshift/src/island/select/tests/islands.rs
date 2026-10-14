@@ -12,7 +12,7 @@ use crate::ir::need::Need;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::IntType;
 use crate::island::classification::{
-    Candidate, CannotCross, Classification, Crossing, Fields, Lend, Owner, Reach, Record,
+    Candidate, CannotCross, Classification, Crossing, Fields, Given, Lend, Owner, Reach, Record,
     RecordShape, Session,
 };
 use crate::island::manifest::{Injection, LayoutFact, Position};
@@ -79,7 +79,8 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         Some(&crate_facts.layouts),
         "what the crate asks of layouts goes with the build"
     );
-    // The codec and the support's exports are written into the root with the support.
+    // The codec and the support's exports are written into the root with the support, and
+    // the codec's files are put beside the root.
     let last_three: Vec<&str> = build
         .map(|build| {
             build
@@ -87,7 +88,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
                 .iter()
                 .rev()
                 .take(3)
-                .map(|injection| injection.source.get(..22).unwrap_or_default())
+                .map(|injection| injection.source.get(..22).unwrap_or(&injection.source))
                 .collect()
         })
         .unwrap_or_default();
@@ -95,9 +96,19 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         last_three,
         [
             "mod __rydshift_entries",
-            "mod __rydshift_wire {\n",
+            "mod __rydshift_wire;",
             "mod __rydshift_support"
         ]
+    );
+    let files: Vec<PathBuf> = build
+        .into_iter()
+        .flat_map(|build| &build.files)
+        .map(|file| file.path.clone())
+        .collect();
+    assert_eq!(
+        files,
+        ["mod.rs", "format.rs", "handle.rs", "lend.rs"]
+            .map(|name| PathBuf::from("__rydshift_wire").join(name))
     );
     assert_eq!(
         build.map(|build| build.exports.clone()),
@@ -150,7 +161,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             if in_braces.contains("rydshift:lib:fixture:island:9") && in_braces.contains("super::declared(")
                 && at_end.contains("rydshift:lib:fixture:island:3") && at_end.contains("super::declared(")
                 && support.starts_with("mod __rydshift_support {")
-                && wire.starts_with("mod __rydshift_wire {")
+                && *wire == "mod __rydshift_wire;"
                 && entries.contains("rydshift:lib:fixture:outcome")),
         "{sources:?}"
     );
@@ -265,6 +276,7 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Owned],
+                output: Given::Encoded,
             },
             file,
             Position::End,

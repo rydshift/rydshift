@@ -37,8 +37,11 @@ impl<'a> TsCodegen<'_, 'a> {
         variant_index: usize,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let Some(definition) = self.index.adt(symbol) else {
+        let Some(adt) = self.index.adt(symbol) else {
             return self.rejected(span, "rydshift: unresolved constructor type");
+        };
+        let Some(definition) = self.built_fields(adt) else {
+            return self.js.null();
         };
         let Some(variant) = definition.variants.get(variant_index) else {
             return self.rejected(span, "rydshift: unresolved constructor variant");

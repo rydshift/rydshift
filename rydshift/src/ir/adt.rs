@@ -15,13 +15,36 @@ pub struct Adt {
     /// The user `Drop::drop` method, when the type declares one.
     pub destructor: Option<SymbolId>,
     pub generics: super::generics::Generics,
-    pub kind: AdtKind,
-    pub variants: Vec<Variant>,
+    pub representation: Representation,
     /// Whether code outside this crate can name the type.
     pub reachable: bool,
 }
 
-impl Adt {
+/// What generated code knows of a type's values.
+#[derive(Debug)]
+pub enum Representation {
+    /// Generated code builds its values and reads them, field by field.
+    Fields(Fields),
+    /// Its values stay in an island, and generated code holds each by a handle.
+    Opaque(Opaque),
+}
+
+/// A struct or an enum as generated code builds it.
+#[derive(Debug)]
+pub struct Fields {
+    pub kind: AdtKind,
+    pub variants: Vec<Variant>,
+}
+
+/// A type whose values stay in an island.
+#[derive(Debug)]
+pub struct Opaque {
+    /// The export of the island that drops a value generated code lets go of. A type no
+    /// island function gives a value of has none, and generated code never holds one.
+    pub drop: Option<String>,
+}
+
+impl Fields {
     /// Whether the type is an enum none of whose variants holds anything: a value of it is
     /// which variant it is and no more.
     pub fn is_fieldless_enum(&self) -> bool {
@@ -30,6 +53,21 @@ impl Adt {
                 .variants
                 .iter()
                 .all(|variant| variant.fields.is_empty())
+    }
+}
+
+impl Adt {
+    /// The type's fields, when generated code builds its values.
+    pub fn fields(&self) -> Option<&Fields> {
+        match &self.representation {
+            Representation::Fields(fields) => Some(fields),
+            Representation::Opaque(_) => None,
+        }
+    }
+
+    /// Whether the type is an enum none of whose variants holds anything.
+    pub fn is_fieldless_enum(&self) -> bool {
+        self.fields().is_some_and(Fields::is_fieldless_enum)
     }
 }
 

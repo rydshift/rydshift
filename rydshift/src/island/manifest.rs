@@ -60,6 +60,15 @@ pub struct Injection {
     pub source: String,
 }
 
+/// A source file the island is compiled with that is not on disk: a module of what the
+/// exports stand on, which the session serves where the crate's module tree looks for it.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct SourceFile {
+    pub path: PathBuf,
+    pub source: String,
+}
+
 /// Why source could not be written into a file: the file is not the one that was analysed.
 #[derive(PartialEq, Eq, Debug)]
 pub struct Misplaced {
@@ -155,6 +164,7 @@ pub struct IslandBuild {
     /// The source file of the crate's root module.
     pub root: PathBuf,
     pub injections: Vec<Injection>,
+    pub files: Vec<SourceFile>,
     pub layouts: Vec<LayoutFact>,
 }
 
@@ -171,6 +181,7 @@ impl IslandBuild {
             provides: self.provides,
             root: self.root,
             injections: self.injections,
+            files: self.files,
             layouts: self.layouts,
         }
     }
@@ -196,6 +207,7 @@ pub struct Manifest {
     /// The source file of the crate's root module.
     pub root: PathBuf,
     pub injections: Vec<Injection>,
+    pub files: Vec<SourceFile>,
     /// The layout of every type the crate asks the layout of, as it was analysed.
     pub layouts: Vec<LayoutFact>,
 }

@@ -183,6 +183,7 @@ runtime_names! {
         Context => "Context",
         Waker => "Waker",
         Poll => "Poll",
+        Handle => "Handle",
     }
 }
 

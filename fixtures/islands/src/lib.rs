@@ -4,6 +4,7 @@
 pub mod island_bytes;
 pub mod island_enums;
 pub mod island_floats;
+pub mod island_handles;
 pub mod island_helpers;
 pub mod island_layouts;
 pub mod island_methods;

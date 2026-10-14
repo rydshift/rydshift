@@ -2,7 +2,8 @@
 
 use std::fmt::Debug;
 
-use crate::wire::{Decode, Encode, Fault, Input, Lent, Malformed, TooLong};
+use crate::wire::lend::Lent;
+use crate::wire::{Decode, Encode, Fault, Input, Malformed, TooLong};
 
 const CORPUS: &str = include_str!("../../corpus.txt");
 

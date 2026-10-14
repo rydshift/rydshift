@@ -14,6 +14,7 @@ use rustc_span::{BytePos, FileName, Span};
 
 use crate::island::classification::{CannotCross, Home, Place, Safety};
 use crate::island::manifest::Position;
+use crate::resolve::paths::std_path;
 
 /// The file `span` is written in, as it is found on disk.
 pub(super) fn file_of(tcx: TyCtxt<'_>, span: Span) -> Option<PathBuf> {
@@ -132,9 +133,39 @@ fn written(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
     rebased(&source)
 }
 
+/// The type and the trait of an impl a derive of the standard library wrote, as a path a
+/// method of it is named through. Such a derive writes its impl beside the type it is put on,
+/// so the type is named as its module names it, and the trait by its path in the standard
+/// library.
+fn derived_implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
+    let module = tcx.local_parent(implementation);
+    let implemented = tcx
+        .type_of(implementation)
+        .instantiate_identity()
+        .skip_normalization();
+    let adt = implemented
+        .ty_adt_def()
+        .and_then(|adt| adt.did().as_local())
+        .filter(|adt| tcx.local_parent(*adt) == module)
+        .ok_or(CannotCross::ImplFromMacro)?;
+    let derived = tcx
+        .impl_opt_trait_ref(implementation)
+        .ok_or(CannotCross::ImplFromMacro)?
+        .skip_binder()
+        .def_id;
+    Ok(format!(
+        "<super::{} as ::{}>",
+        tcx.item_ident(adt),
+        std_path(tcx, derived)
+    ))
+}
+
 /// The type the impl `implementation` is of, and the trait it is of when it is one, as a
 /// path a method of it is named through.
 fn implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
+    if tcx.is_builtin_derived(implementation.to_def_id()) {
+        return derived_implementor(tcx, implementation);
+    }
     let ItemKind::Impl(header) = &tcx.hir_expect_item(implementation).kind else {
         return Err(CannotCross::OutsideModule);
     };

@@ -119,3 +119,4 @@ export { Duration, Instant, SystemTime, SystemTimeError, TryFromFloatSecsError }
 export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";
 export { Process } from "./process/index.ts";
 export { Island } from "./island/index.ts";
+export type { Handle } from "./island/index.ts";

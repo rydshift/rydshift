@@ -65,7 +65,7 @@ fn classification() -> Classification {
     }
 }
 
-fn opt_in(expresses: &[Need]) -> Capabilities {
+pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
     Capabilities {
         expresses: expresses.iter().copied().collect(),
         islands: IslandSupport::OptIn(OptInHint {
@@ -119,6 +119,7 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
         },
         pointer_sized: None,
         records: BTreeSet::new(),
+        handles: BTreeSet::new(),
     }
 }
 
@@ -286,4 +287,5 @@ fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
     assert_eq!(selection.set_aside, ids(&[9]));
 }
 
+mod handles;
 mod islands;

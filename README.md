@@ -157,8 +157,18 @@ parameter may be a shared borrow of any of them (`&str`, `&[T]`, `&T`,
 `Option<&T>`), or a mutable one (`&mut T`, `&mut [T]`): what the function
 changes through it is changed for the caller, also when the function panics.
 Closures, trait objects and other collections do not cross yet, and a function
-that needs an island and takes one is an error that says so. A private helper that only island code calls can take anything:
-it is compiled into the island and never called from TypeScript.
+that needs an island and takes one is an error that says so. A private helper
+that only island code calls can take anything: it is compiled into the island
+and never called from TypeScript.
+
+A struct, enum or union with a raw pointer or a union in it keeps its values in
+the island. TypeScript holds each by a handle, and the island drops the value,
+running its destructor, when TypeScript lets go of it. Whatever reads or builds
+its fields is an island function; code that only moves the value, lends it or
+keeps it in a collection is translated. A handle crosses as `T`, `&T` or
+`&mut T`, and comes back as `T`, `&T`, or in an `Option` or a `Result`. A type
+like that which is `Copy` or generic keeps its values inside the island. Its
+`Debug` and `Display` run in the island, with the formatter's options.
 
 `usize` and `isize` do not cross, because a pointer is 32 bits in the island,
 and a layout query whose answer is different there stops the build. A binary's

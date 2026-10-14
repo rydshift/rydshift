@@ -40,6 +40,11 @@ pub fn takes_a_mutable_borrow_in_an_option(count: Option<&mut u32>) -> u32 {
     //~^ ERROR rydshift: memory layout queries need an island, and `takes_a_mutable_borrow_in_an_option` cannot be one: its parameter `count` is a `std::option::Option<&mut u32>`, and a `&mut u32` does not cross
 }
 
+pub fn takes_text_for_the_program(text: &'static str) -> u32 {
+    text.len() as u32 + std::mem::size_of::<u32>() as u32
+    //~^ ERROR rydshift: memory layout queries need an island, and `takes_text_for_the_program` cannot be one: its parameter `text` is a `&'static str`, which borrows for as long as the program runs
+}
+
 pub fn takes_a_function(apply: fn(u32) -> u32) -> u32 {
     apply(std::mem::size_of::<u32>() as u32)
     //~^ ERROR rydshift: memory layout queries need an island, and `takes_a_function` cannot be one: its parameter `apply` is a `fn(u32) -> u32`

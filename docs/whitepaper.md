@@ -400,6 +400,20 @@ decision is a configuration error.
   structs and enums of plain data cross as bytes, in one little-endian form both
   sides are tested against. A shared borrow is held by the export and lent for
   the call; a mutable one is written back when the call ends, however it ends.
+  A formatter crosses as its options: the island formats with a formatter of the
+  same fill, alignment, sign, width and precision, and what it wrote is written
+  where the formatter writes, indented as deep as pretty output is there.
+- **Values that stay in the island:** a struct, an enum or a union with a raw
+  pointer or a union in it has no form in TypeScript. Its values live in the
+  island, boxed, and the generated code holds each by a handle: the address of
+  its box. Whatever reads or builds its fields, or tells its variants apart, is
+  set aside with it, so the code that only moves such a value, lends it or keeps
+  it in a collection is translated. A handle crosses by itself, by reference, or
+  given back in an option or a result. When the generated code lets go of one,
+  the island drops the value, destructor and all. A type whose values are copied,
+  or that is generic, has no handles: its values never leave the island, and the
+  impls of its traits are the island's too. So are those of a type nothing
+  translated has a value of.
 - **Exactness:** an island is Rust on a target of its own, and is held to the
   program the crate was analysed as. A panic unwinds inside it, with every
   destructor run, and goes on through the TypeScript as the panic it is, so the
@@ -420,9 +434,10 @@ decision is a configuration error.
   holds state and that both sides reach is rejected.
 - **Current:** islands are built by `rydshift build` for a library and its
   binaries, and by `rydshift compile` for a file: functions of modules and
-  methods of impls, with every kind of value above. Not yet: a type with a raw
-  pointer or a union in it as an opaque handle, items set aside by name in
-  `rydshift.toml`, and runtime kernels in generated code.
+  methods of impls, the methods of a standard derive among them, with every kind
+  of value above and values that stay in the island, formatted by their own
+  `Debug` and `Display`. Not yet: items set aside by name in `rydshift.toml`, and
+  runtime kernels in generated code.
 
 ### 5.17 Callers outside the translated code
 

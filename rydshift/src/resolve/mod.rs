@@ -62,6 +62,8 @@ pub struct Resolver<'tcx> {
     set_aside: BTreeSet<SymbolId>,
     /// The items set aside that are reached through an export of an island.
     islands: BTreeMap<SymbolId, Export>,
+    /// The types set aside whose values stay in the island, and the export that drops one.
+    opaque: BTreeMap<SymbolId, Option<String>>,
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
@@ -146,15 +148,23 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// The resolver with `set_aside` as the items it does not resolve, of which `islands`
-    /// are reached through an export.
+    /// are reached through an export and `opaque` are types whose values stay in the island.
     pub fn setting_aside(
         mut self,
         set_aside: BTreeSet<SymbolId>,
         islands: BTreeMap<SymbolId, Export>,
+        opaque: BTreeMap<SymbolId, Option<String>>,
     ) -> Self {
         self.set_aside = set_aside;
         self.islands = islands;
+        self.opaque = opaque;
         self
+    }
+
+    /// When `def_id` is a type whose values stay in the island: the export that drops one,
+    /// if the island gives any.
+    pub fn opaque(&self, def_id: DefId) -> Option<&Option<String>> {
+        self.opaque.get(&self.symbol_of(def_id)?)
     }
 
     /// The export `def_id` is reached through, when it is an island.
@@ -215,6 +225,7 @@ pub fn declare_crate(tcx: TyCtxt<'_>) -> (Resolver<'_>, Vec<LocalDefId>) {
         tcx,
         set_aside: BTreeSet::new(),
         islands: BTreeMap::new(),
+        opaque: BTreeMap::new(),
         spans: RefCell::default(),
         symbols: RefCell::default(),
         symbol_ids: RefCell::default(),

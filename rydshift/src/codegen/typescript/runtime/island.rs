@@ -34,6 +34,16 @@ pub enum IslandMember {
     /// An enum, by what reads each of its variants.
     Variant,
     WriteVariant,
+    /// A value that stays in the island, as the handle it is held by.
+    Handle,
+    /// The drop of a value that stays in the island.
+    Release,
+    /// A formatter lent to the island, as how it formats.
+    Formatter,
+    /// What the island wrote to a formatter it was lent, written where that formatter writes.
+    Formatted,
+    /// `core::fmt::Error`.
+    FmtError,
 }
 
 impl IslandMember {
@@ -56,6 +66,11 @@ impl IslandMember {
             Self::Names => "names",
             Self::Variant => "variant",
             Self::WriteVariant => "writeVariant",
+            Self::Handle => "handle",
+            Self::Release => "release",
+            Self::Formatter => "formatter",
+            Self::Formatted => "formatted",
+            Self::FmtError => "fmtError",
         }
     }
 }

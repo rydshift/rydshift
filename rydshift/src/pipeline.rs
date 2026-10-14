@@ -68,9 +68,11 @@ impl<'tcx> Classified<'tcx> {
             self.resolver.reject(rejection);
         }
         Selected {
-            resolver: self
-                .resolver
-                .setting_aside(selection.set_aside, selection.islands),
+            resolver: self.resolver.setting_aside(
+                selection.set_aside,
+                selection.islands,
+                selection.opaque,
+            ),
             modules: self.modules,
             island: selection.build,
         }

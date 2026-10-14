@@ -1,8 +1,12 @@
 //! The Rust an island is compiled with that the crate does not have: an export for each
 //! island function, the codec of each struct and enum that crosses, and what those stand on.
 
-use super::classification::{Crossing, Fields, Home, Lend, Record, RecordShape, Safety};
-use super::manifest::export_name;
+use std::path::Path;
+
+use super::classification::{
+    Access, Crossing, Fields, Given, Home, Lend, Record, RecordShape, Safety,
+};
+use super::manifest::{SourceFile, export_name};
 use crate::ir::island::Scalar;
 
 /// The module the support source is written into, at the root of the crate.
@@ -16,16 +20,46 @@ const ENTRIES_MODULE: &str = "__rydshift_entries";
 const EXPORTS_MODULE: &str = "__rydshift_exports";
 
 const SUPPORT_SOURCE: &str = include_str!("../../../mirror/island/src/support.rs");
-const WIRE_SOURCE: &str = include_str!("../../../mirror/island/src/wire.rs");
+/// The island's half of the byte codec, a module tree: each file by its path in the tree.
+const WIRE_FILES: [(&str, &str); 4] = [
+    (
+        "mod.rs",
+        include_str!("../../../mirror/island/src/wire/mod.rs"),
+    ),
+    (
+        "format.rs",
+        include_str!("../../../mirror/island/src/wire/format.rs"),
+    ),
+    (
+        "handle.rs",
+        include_str!("../../../mirror/island/src/wire/handle.rs"),
+    ),
+    (
+        "lend.rs",
+        include_str!("../../../mirror/island/src/wire/lend.rs"),
+    ),
+];
 
 /// What the exports stand on, as a module of the crate.
 pub fn support_module() -> String {
     format!("mod {SUPPORT_MODULE} {{\n{SUPPORT_SOURCE}}}")
 }
 
-/// The island's half of the byte codec, as a module of the crate.
+/// The island's half of the byte codec, as a module of the crate whose files are not on disk.
 pub fn wire_module() -> String {
-    format!("mod {WIRE_MODULE} {{\n{WIRE_SOURCE}}}")
+    format!("mod {WIRE_MODULE};")
+}
+
+/// The files of the codec's module, where the module tree of a crate whose root module is the
+/// file `root` looks for them: beside that file, as for any module the root declares.
+pub fn wire_files(root: &Path) -> Vec<SourceFile> {
+    WIRE_FILES
+        .iter()
+        .map(|(name, source)| SourceFile {
+            path: root.with_file_name(WIRE_MODULE).join(name),
+            source: (*source).to_owned(),
+        })
+        .collect()
 }
 
 /// What the host reaches of the support: the name of each function, which is also the name
@@ -73,6 +107,15 @@ pub struct Exported<'island> {
     pub home: &'island Home,
 }
 
+/// A type whose values stay in the island, and the export that drops one the host lets go.
+pub struct Released<'island> {
+    pub export: &'island str,
+    /// The name of the function that is exported, which is unique in its module.
+    pub function: String,
+    /// The type as its module names it.
+    pub name: &'island str,
+}
+
 /// The call of the function with `arguments`, from the module of its exports.
 fn call(home: &Home, arguments: &[String]) -> String {
     let call = format!("{}({})", home.function, arguments.join(", "));
@@ -102,38 +145,102 @@ fn direct_export(exported: &Exported<'_>, params: &[Scalar], output: Option<Scal
     )
 }
 
+/// The statements that write `value`, which is what a function gave back or a part of it,
+/// to `output` as `given` says. `depth` keeps the names of the parts of one apart.
+fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let encode = |what: &str| format!("{wire}::Encode::encode(&{what}, {output})?; ");
+    // A value of either side of an option or a result, after the byte that says which.
+    let side = |path: &str, tag: u8, inner: Option<&Given>| {
+        let part = format!("given{depth}");
+        match inner {
+            Some(inner) => format!(
+                "{path}({part}) => {{ {}{}}} ",
+                encode(&format!("{tag}_u8")),
+                give(inner, &part, output, depth + 1)
+            ),
+            None => format!("{path} => {{ {}}} ", encode(&format!("{tag}_u8"))),
+        }
+    };
+    match given {
+        Given::Encoded => encode(value),
+        Given::Handle => encode(&format!("{wire}::handle::give({value})")),
+        Given::Shown => encode(&format!("{wire}::handle::show({value})")),
+        Given::Option(inner) => format!(
+            "match {value} {{ {}{}}} ",
+            side("::core::option::Option::None", 0, None),
+            side("::core::option::Option::Some", 1, Some(inner))
+        ),
+        Given::Result(success, failure) => format!(
+            "match {value} {{ {}{}}} ",
+            side("::core::result::Result::Ok", 0, Some(success)),
+            side("::core::result::Result::Err", 1, Some(failure))
+        ),
+    }
+}
+
 /// The export of a function whose values cross as bytes: it reads each argument into a
 /// value it holds, hands the function those or lends them, and writes what the function
 /// gives back, after whatever the function was lent to change.
-fn bytes_export(exported: &Exported<'_>, params: &[Lend]) -> String {
+fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let mut held = String::new();
     let mut arguments = Vec::new();
     let mut changed = String::new();
     for (index, lend) in params.iter().enumerate() {
-        // The type of what is read is the function's to say: the export names none.
-        let mutable = if *lend == Lend::Changed { "mut " } else { "" };
+        // The type of what is read is the function's to say: the export names none, but
+        // that of a handle, which is an address whatever the value is.
+        let (mutable, ty) = match lend {
+            Lend::Changed => ("mut ", String::new()),
+            Lend::Handle(_) => ("", format!(": {wire}::handle::Address")),
+            Lend::Formatter => ("", format!(": {wire}::format::Spec")),
+            Lend::Owned | Lend::Lent => ("", String::new()),
+        };
         held.push_str(&format!(
-            "let {mutable}held{index} = {wire}::Decode::decode(&mut input)?; "
+            "let {mutable}held{index}{ty} = {wire}::Decode::decode(&mut input)?; "
         ));
+        // What a formatter is lent writes into text the export holds, and gives back.
+        if *lend == Lend::Formatter {
+            held.push_str(&format!(
+                "let mut written{index} = ::std::string::String::new(); let mut formatter{index} = held{index}.formatter(&mut written{index}); "
+            ));
+        }
+        let handed =
+            |function: &str| format!("unsafe {{ {wire}::handle::{function}(held{index}) }}");
         arguments.push(match lend {
             Lend::Owned => format!("held{index}"),
-            Lend::Lent => format!("{wire}::Lent::lend(&held{index})"),
-            Lend::Changed => format!("{wire}::LentMut::lend(&mut held{index})"),
+            Lend::Lent => format!("{wire}::lend::Lent::lend(&held{index})"),
+            Lend::Changed => format!("{wire}::lend::LentMut::lend(&mut held{index})"),
+            Lend::Handle(Access::Moved) => handed("take"),
+            Lend::Handle(Access::Shared) => handed("borrow"),
+            Lend::Handle(Access::Mutable) => handed("borrow_mut"),
+            Lend::Formatter => format!("&mut formatter{index}"),
         });
-        if *lend == Lend::Changed {
-            changed.push_str(&format!("{wire}::Encode::encode(&held{index}, output)?; "));
+        match lend {
+            Lend::Changed => {
+                changed.push_str(&format!("{wire}::Encode::encode(&held{index}, output)?; "));
+            }
+            Lend::Formatter => {
+                changed.push_str(&format!(
+                    "{wire}::Encode::encode(&written{index}, output)?; "
+                ));
+            }
+            Lend::Owned | Lend::Lent | Lend::Handle(_) => {}
         }
     }
     let call = call(exported.home, &arguments);
     let run = if changed.is_empty() {
-        format!("let answer = {call}; {wire}::Encode::encode(&answer, output)?; ")
+        format!(
+            "let answer = {call}; {}",
+            give(output, "answer", "output", 0)
+        )
     } else {
         // What the function changed is written first, and whether or not the function
         // returned: a panic leaves it changed too. The answer may borrow from what was
         // lent, so it is written out inside the call, before that is read again.
         format!(
-            "let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| {{ let answer = {call}; let mut written = ::std::vec::Vec::new(); {wire}::Encode::encode(&answer, &mut written).map(|()| written) }})); {changed}match outcome {{ ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) }} "
+            "let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| -> ::core::result::Result<::std::vec::Vec<u8>, {wire}::TooLong> {{ let answer = {call}; let mut written = ::std::vec::Vec::new(); {}::core::result::Result::Ok(written) }})); {changed}match outcome {{ ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) }} ",
+            give(output, "answer", "&mut written", 0)
         )
     };
     format!(
@@ -244,22 +351,43 @@ fn record_codec(record: &Record) -> String {
     )
 }
 
-/// What is written into one module: the exports of its island functions and the codecs of
-/// its structs and enums that cross. It is one line, so that it can be written before the
-/// module's closing brace without moving anything to another line.
-pub fn exports_module(functions: &[Exported<'_>], records: &[&Record]) -> String {
+/// The export that drops a value of the type `released` names, which the host held by a
+/// handle and lets go. A destructor that panics unwinds inside the island, like any.
+fn release_export(released: &Released<'_>) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    format!(
+        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::release::<super::{name}>({wire}::handle::Address(address)) }}) }}",
+        export = released.export,
+        function = released.function,
+        name = released.name,
+    )
+}
+
+/// What is written into one module: the exports of its island functions, the codecs of its
+/// structs and enums that cross, and the exports that drop values of its types that stay in
+/// the island. It is one line, so that it can be written before the module's closing brace
+/// without moving anything to another line.
+pub fn exports_module(
+    functions: &[Exported<'_>],
+    records: &[&Record],
+    released: &[Released<'_>],
+) -> String {
     // An impl names its type and its trait as its module does, and so does the export of a
     // method of it: everything the module can name is named here the same way.
     let mut source = format!("mod {EXPORTS_MODULE} {{ use super::*; ");
     for exported in functions {
         source.push_str(&match exported.crossing {
             Crossing::Direct { params, output } => direct_export(exported, params, *output),
-            Crossing::Bytes { params } => bytes_export(exported, params),
+            Crossing::Bytes { params, output } => bytes_export(exported, params, output),
         });
         source.push(' ');
     }
     for record in records {
         source.push_str(&record_codec(record));
+        source.push(' ');
+    }
+    for type_released in released {
+        source.push_str(&release_export(type_released));
         source.push(' ');
     }
     source.push('}');

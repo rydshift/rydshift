@@ -32,6 +32,7 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
             DefKind::Fn
             | DefKind::Struct
             | DefKind::Enum
+            | DefKind::Union
             | DefKind::Trait
             | DefKind::TyAlias
             | DefKind::Const
@@ -70,7 +71,7 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                 }
             }
             // Classification says what each of these needs; none is an item of the IR.
-            DefKind::Union | DefKind::ForeignMod | DefKind::ForeignTy | DefKind::GlobalAsm => {
+            DefKind::ForeignMod | DefKind::ForeignTy | DefKind::GlobalAsm => {
                 continue;
             }
             DefKind::Use | DefKind::ExternCrate | DefKind::Mod | DefKind::Macro(_) => continue,
@@ -91,7 +92,7 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
         let _owner = resolver.enter(def_id.to_def_id());
         match resolver.tcx.def_kind(def_id) {
             DefKind::Fn => items.extend(resolve_function(resolver, def_id).map(Item::Function)),
-            DefKind::Struct | DefKind::Enum => {
+            DefKind::Struct | DefKind::Enum | DefKind::Union => {
                 items.extend(resolve_adt(resolver, def_id).map(Item::Adt));
             }
             DefKind::TyAlias => {

@@ -1,8 +1,9 @@
 //! The needs in one type, and in one body.
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
-use rustc_middle::thir::{Expr, ExprKind, Pat, Thir};
+use rustc_middle::thir::{Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::{Ty, TyCtxt, TyKind};
 use rustc_span::Span;
 
@@ -10,13 +11,13 @@ use crate::ir::need::Need;
 use crate::resolve::paths::std_key;
 
 /// The needs of having a value of type `ty`: what the type is made of, through its type
-/// arguments, but not through the fields of the structs and enums it names. Those are the
-/// needs of their own declarations.
+/// arguments, but not through the fields of the structs, enums and unions it names. Those are
+/// the needs of their own declarations, and what reads or builds those fields reaches the
+/// type's representation.
 pub(super) fn type_needs(ty: Ty<'_>, span: Span, sites: &mut Vec<(Need, Span)>) {
     for part in ty.walk().filter_map(|argument| argument.as_type()) {
         let need = match part.kind() {
             TyKind::RawPtr(..) => Need::RawPointer,
-            TyKind::Adt(adt, _) if adt.is_union() && adt.did().is_local() => Need::Union,
             // A vector the processor works on whole, whoever declared it.
             TyKind::Adt(..) if part.is_simd() => Need::Simd,
             TyKind::Foreign(_) => Need::ForeignItem,
@@ -28,21 +29,95 @@ pub(super) fn type_needs(ty: Ty<'_>, span: Span, sites: &mut Vec<(Need, Span)>) 
     }
 }
 
+/// The standard functions that read which variant a value is, which is its representation.
+const VARIANT_FUNCTIONS: [&str; 3] = [
+    "core::mem::discriminant",
+    "core::mem::variant_count",
+    "core::intrinsics::discriminant_value",
+];
+
+/// What one body does that classification needs to know.
+#[derive(Default)]
+pub(super) struct Scanned {
+    pub sites: Vec<(Need, Span)>,
+    /// The functions, constants and statics of the crate that the body names.
+    pub named: Vec<DefId>,
+    /// The structs, enums and unions of the crate whose representation the body reaches,
+    /// whose fields it reads or builds a value of, or whose variants it tells apart, each with
+    /// where it first does.
+    pub touched: Vec<(DefId, Span)>,
+    /// The structs, enums and unions of the crate in the type of anything in the body.
+    pub mentioned: Vec<DefId>,
+}
+
 struct BodyScan<'scan, 'tcx> {
     tcx: TyCtxt<'tcx>,
     thir: &'scan Thir<'tcx>,
-    sites: &'scan mut Vec<(Need, Span)>,
+    scanned: Scanned,
     /// Where a function is named as the callee of a call whose need is already charged to
     /// the call.
     called: Vec<Span>,
-    /// The functions, constants and statics of the crate that the body names.
-    named: &'scan mut Vec<DefId>,
 }
 
 impl<'tcx> BodyScan<'_, 'tcx> {
     fn site(&mut self, need: Need, span: Span) {
-        if !self.sites.contains(&(need, span)) {
-            self.sites.push((need, span));
+        if !self.scanned.sites.contains(&(need, span)) {
+            self.scanned.sites.push((need, span));
+        }
+    }
+
+    /// That the body reaches the representation of `adt` at `span`, when the crate declares
+    /// it.
+    fn touch(&mut self, adt: DefId, span: Span) {
+        if adt.is_local() && !self.scanned.touched.iter().any(|(known, _)| *known == adt) {
+            self.scanned.touched.push((adt, span));
+        }
+    }
+
+    /// That the body reaches the representation of `ty` at `span`, when it is a type of the
+    /// crate.
+    fn touch_type(&mut self, ty: Ty<'tcx>, span: Span) {
+        if let TyKind::Adt(adt, _) = ty.kind() {
+            self.touch(adt.did(), span);
+        }
+    }
+
+    /// That something in the body has a value of type `ty`.
+    fn mention(&mut self, ty: Ty<'tcx>) {
+        for part in ty.walk().filter_map(|argument| argument.as_type()) {
+            if let TyKind::Adt(adt, _) = part.kind()
+                && adt.did().is_local()
+                && !self.scanned.mentioned.contains(&adt.did())
+            {
+                self.scanned.mentioned.push(adt.did());
+            }
+        }
+    }
+
+    /// What naming the function `function` with `arguments` reaches of a type's
+    /// representation: a constructor builds a value of its type, and some standard functions
+    /// tell the variants of a type apart.
+    fn touched_by_function(&mut self, ty: Ty<'tcx>, span: Span) {
+        let TyKind::FnDef(function, arguments) = ty.kind() else {
+            return;
+        };
+        if let DefKind::Ctor(..) = self.tcx.def_kind(*function) {
+            let mut current = Some(*function);
+            while let Some(def) = current {
+                if matches!(
+                    self.tcx.def_kind(def),
+                    DefKind::Struct | DefKind::Enum | DefKind::Union
+                ) {
+                    self.touch(def, span);
+                    return;
+                }
+                current = self.tcx.opt_parent(def);
+            }
+        } else if !function.is_local()
+            && VARIANT_FUNCTIONS.contains(&std_key(self.tcx, *function).as_str())
+            && let Some(argument) = arguments.skip_binder().types().next()
+        {
+            self.touch_type(argument, span);
         }
     }
 
@@ -67,18 +142,22 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
     }
 
     fn visit_expr(&mut self, expr: &'scan Expr<'tcx>) {
-        type_needs(expr.ty, expr.span, self.sites);
+        type_needs(expr.ty, expr.span, &mut self.scanned.sites);
+        self.mention(expr.ty);
         if let TyKind::FnDef(function, _) = expr.ty.kind()
             && function.is_local()
         {
-            self.named.push(*function);
+            self.scanned.named.push(*function);
         }
         if let ExprKind::NamedConst { def_id, .. } | ExprKind::StaticRef { def_id, .. } = &expr.kind
             && def_id.is_local()
         {
-            self.named.push(*def_id);
+            self.scanned.named.push(*def_id);
         }
+        self.touched_by_function(expr.ty, expr.span);
         match &expr.kind {
+            ExprKind::Field { lhs, .. } => self.touch_type(self.thir[*lhs].ty, expr.span),
+            ExprKind::Adt(adt) => self.touch(adt.adt_def.did(), expr.span),
             ExprKind::InlineAsm(_) => self.site(Need::InlineAssembly, expr.span),
             ExprKind::StaticRef { def_id, .. } if self.tcx.is_foreign_item(*def_id) => {
                 self.site(Need::ForeignItem, expr.span);
@@ -103,40 +182,44 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
     }
 
     fn visit_pat(&mut self, pat: &'scan Pat<'tcx>) {
-        type_needs(pat.ty, pat.span, self.sites);
+        type_needs(pat.ty, pat.span, &mut self.scanned.sites);
+        self.mention(pat.ty);
+        match &pat.kind {
+            PatKind::Variant { adt_def, .. } => self.touch(adt_def.did(), pat.span),
+            PatKind::Leaf { .. } | PatKind::Constant { .. } => self.touch_type(pat.ty, pat.span),
+            _ => {}
+        }
         walk_pat(self, pat);
     }
 }
 
-/// The needs in the body of `owner`: in the type of each parameter, pattern and expression,
-/// and in what each expression does. A closure in it is a body of its own. What the body
-/// names of the crate's own functions, constants and statics is added to `named`.
-pub(super) fn scan_body(
-    tcx: TyCtxt<'_>,
-    owner: LocalDefId,
-    sites: &mut Vec<(Need, Span)>,
-    named: &mut Vec<DefId>,
-) {
+/// What the body of `owner` does: the needs in the type of each parameter, pattern and
+/// expression and in what each expression does, what it names of the crate, and whose
+/// representation it reaches. A closure in it is a body of its own.
+pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId) -> Scanned {
     let Ok((thir, root)) = tcx.thir_body(owner) else {
-        return;
+        return Scanned::default();
     };
     let thir = thir.borrow();
     let mut scan = BodyScan {
         tcx,
         thir: &thir,
-        sites,
+        scanned: Scanned::default(),
         called: Vec::new(),
-        named,
     };
     for param in &thir.params {
         match &param.pat {
             Some(pat) => scan.visit_pat(pat),
-            None => type_needs(
-                param.ty,
-                param.ty_span.unwrap_or_else(|| tcx.def_span(owner)),
-                scan.sites,
-            ),
+            None => {
+                type_needs(
+                    param.ty,
+                    param.ty_span.unwrap_or_else(|| tcx.def_span(owner)),
+                    &mut scan.scanned.sites,
+                );
+                scan.mention(param.ty);
+            }
         }
     }
     scan.visit_expr(&thir[root]);
+    scan.scanned
 }

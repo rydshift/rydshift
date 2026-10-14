@@ -1,0 +1,254 @@
+//! Values that stay in the island. A type that holds a raw pointer, or a union, has no form in
+//! the generated code: its values live in the island, and translated code holds each by a
+//! handle. Whatever reads or builds its fields is an island function; whatever only moves the
+//! value, lends it or keeps it in a collection is translated, and the island drops the value
+//! when translated code lets go of it. A formatter is lent to the island for what formats such
+//! a value, with its options, and what the island writes is written where it writes.
+
+use std::fmt;
+
+/// A number on the heap, behind a raw pointer, with a label.
+pub struct Cell {
+    value: *mut i64,
+    label: String,
+}
+
+/// Where a cell's number is. Only the island has values of it, so its derived impls are the
+/// island's too.
+#[derive(Clone, Copy)]
+struct Address(*mut i64);
+
+impl Cell {
+    pub fn new(label: &str, value: i64) -> Cell {
+        Cell {
+            value: Box::into_raw(Box::new(value)),
+            label: label.to_owned(),
+        }
+    }
+
+    fn address(&self) -> Address {
+        Address(self.value)
+    }
+
+    pub fn get(&self) -> i64 {
+        let Address(value) = self.address();
+        // SAFETY: `value` is the box `new` made, which only `drop` frees.
+        unsafe { *value }
+    }
+
+    pub fn set(&mut self, value: i64) {
+        // SAFETY: as in `get`.
+        unsafe { *self.value = value };
+    }
+
+    pub fn label(&self) -> String {
+        self.label.clone()
+    }
+
+    /// The number, the cell given up for it.
+    pub fn into_value(self) -> i64 {
+        self.get()
+    }
+}
+
+impl Drop for Cell {
+    fn drop(&mut self) {
+        println!("drop {} holding {}", self.label, self.get());
+        if self.label == "boom" {
+            panic!("the cell called boom will not be dropped quietly");
+        }
+        // SAFETY: as in `get`, and nothing reads the box after this.
+        drop(unsafe { Box::from_raw(self.value) });
+    }
+}
+
+impl fmt::Debug for Cell {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("Cell")
+            .field("label", &self.label)
+            .field("value", &self.get())
+            .finish()
+    }
+}
+
+impl fmt::Display for Cell {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.pad(&format!("{}={}", self.label, self.get()))
+    }
+}
+
+/// Whichever of the two holds more; the island drops the other.
+pub fn larger(left: Cell, right: Cell) -> Cell {
+    if left.get() >= right.get() {
+        left
+    } else {
+        right
+    }
+}
+
+/// A cell for a number in text, or why there is none.
+pub fn parse(label: &str, text: &str) -> Result<Cell, String> {
+    text.parse::<i64>()
+        .map(|value| Cell::new(label, value))
+        .map_err(|error| format!("`{text}` is no number: {error}"))
+}
+
+/// A cell when there is something to hold.
+pub fn holding(label: &str, value: i64) -> Option<Cell> {
+    (value != 0).then(|| Cell::new(label, value))
+}
+
+/// The sum of what the cells hold. Translated: it only lends them on.
+pub fn total(cells: &[Cell]) -> i64 {
+    cells.iter().map(|cell| cell.get()).sum()
+}
+
+/// Puts `with` where `slot` was, which drops what was there.
+pub fn replace(slot: &mut Cell, with: Cell) {
+    *slot = with;
+}
+
+/// The cell holding the most, lent back. Translated.
+pub fn largest(cells: &[Cell]) -> Option<&Cell> {
+    cells.iter().max_by_key(|cell| cell.get())
+}
+
+/// A pair of cells in a struct translated code builds.
+struct Pair {
+    left: Cell,
+    right: Cell,
+}
+
+/// A text and where it starts, compared and cloned as the derives write it.
+#[derive(Clone, PartialEq)]
+pub struct Text {
+    start: *const u8,
+    text: String,
+}
+
+impl Text {
+    pub fn of(text: &str) -> Text {
+        let text = text.to_owned();
+        Text {
+            start: text.as_ptr(),
+            text,
+        }
+    }
+
+    pub fn text(&self) -> String {
+        self.text.clone()
+    }
+}
+
+/// The bits of a number, read as another.
+pub union Bits {
+    float: f32,
+    integer: u32,
+}
+
+impl Bits {
+    pub fn of(float: f32) -> Bits {
+        Bits { float }
+    }
+
+    pub fn integer(&self) -> u32 {
+        // SAFETY: every bit pattern is a `u32`.
+        unsafe { self.integer }
+    }
+}
+
+fn show(cell: &Cell) {
+    println!("{} = {}", cell.label(), cell.get());
+}
+
+pub fn main() {
+    let mut first = Cell::new("first", 10);
+    show(&first);
+    first.set(32);
+    show(&first);
+    {
+        let second = Cell::new("second", 7);
+        show(&second);
+        println!("leaving the block");
+    }
+    println!("after the block");
+
+    let mut cells: Vec<Cell> = (1..=3)
+        .map(|index| Cell::new(&format!("cell{index}"), index * 11))
+        .collect();
+    cells.push(Cell::new("pushed", 5));
+    println!("total {}", total(&cells));
+    if let Some(most) = largest(&cells) {
+        println!("largest is {}", most.label());
+    }
+    cells.sort_by_key(|cell| cell.get());
+    let order: Vec<String> = cells.iter().map(|cell| cell.label()).collect();
+    println!("sorted {order:?}");
+    let removed = cells.remove(1);
+    println!("removed {}", removed.label());
+    drop(cells);
+    println!("cells dropped");
+
+    let kept = larger(removed, Cell::new("small", 1));
+    show(&kept);
+
+    match parse("parsed", "-12") {
+        Ok(cell) => show(&cell),
+        Err(message) => println!("{message}"),
+    }
+    match parse("unparsed", "twelve") {
+        Ok(cell) => show(&cell),
+        Err(message) => println!("{message}"),
+    }
+    for value in [0, 4] {
+        match holding("held", value) {
+            Some(cell) => show(&cell),
+            None => println!("nothing held for {value}"),
+        }
+    }
+
+    let mut slot = Cell::new("slot", 1);
+    replace(&mut slot, Cell::new("replacement", 2));
+    show(&slot);
+    let mut other = Cell::new("other", 3);
+    std::mem::swap(&mut slot, &mut other);
+    show(&slot);
+    show(&other);
+
+    let pair = Pair {
+        left: Cell::new("left", 100),
+        right: Cell::new("right", 200),
+    };
+    println!("pair holds {}", pair.left.get() + pair.right.get());
+    drop(pair);
+
+    let shown = Cell::new("shown", 7);
+    println!("[{shown}] [{shown:>12}] [{shown:*<12}] [{shown:^11.4}]");
+    println!("{shown:?}");
+    println!("{shown:#?}");
+    let several = vec![Cell::new("a", 1), Cell::new("b", -2)];
+    println!("{several:?}");
+    println!("{several:#?}");
+    println!("{:#?}", Some(&shown));
+    drop(several);
+    drop(shown);
+
+    let hello = Text::of("hello");
+    let copy = hello.clone();
+    println!("{} equal {}", copy.text(), copy == hello);
+    println!("hello differs from world {}", hello != Text::of("world"));
+
+    let bits = Bits::of(1.5);
+    println!("1.5 is {:#010x}", bits.integer());
+
+    println!("first gives {}", first.into_value());
+    println!("end of main");
+}
+
+pub fn panic_case_a_destructor_that_panics_in_the_island() {
+    let boom = Cell::new("boom", 1);
+    println!("made {}", boom.label());
+    drop(boom);
+    println!("not reached");
+}

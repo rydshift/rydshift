@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use super::manifest::{LayoutFact, Position, Unit};
 use crate::ir::island::{Convention, Scalar};
 use crate::ir::need::NeedSite;
-use crate::ir::symbol::{ModuleId, SymbolId};
+use crate::ir::symbol::{ModuleId, SpanId, SymbolId};
 
 /// What a need is charged to: the item it is in, or the module for something that is not an
 /// item of the IR.
@@ -43,6 +43,19 @@ pub struct Classification {
     pub stateful: BTreeMap<SymbolId, BTreeSet<Owner>>,
     /// The structs and enums of the crate that a candidate's values are made of.
     pub records: BTreeMap<SymbolId, Record>,
+    /// Each struct, enum and union of the crate that has a need: what it is when its values
+    /// stay in an island and translated code holds them by handles, or why it cannot be.
+    pub handles: BTreeMap<SymbolId, Result<HandleType, Why>>,
+    /// For each of those, every item whose body reaches its representation, reading its
+    /// fields, building a value of it or telling its variants apart, and where it first does.
+    pub representations: BTreeMap<SymbolId, BTreeMap<Owner, SpanId>>,
+    /// For each of those, every item whose body has a value of it.
+    pub mentions: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    /// For each of those, every impl of a trait for it and everything in that impl: what
+    /// reaches one holds a value of the type, or names the type.
+    pub trait_impls: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
+    /// For each of those that has one, its destructor and the impl it is in.
+    pub destructors: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
     /// The layout of every type the crate asks the layout of.
     pub layouts: Vec<LayoutFact>,
     pub session: Session,
@@ -84,6 +97,8 @@ pub struct Candidate {
     pub pointer_sized: Option<String>,
     /// The structs and enums of the crate that what it takes and gives is made of.
     pub records: BTreeSet<SymbolId>,
+    /// The types of the crate whose values it takes or gives by their handles.
+    pub handles: BTreeSet<SymbolId>,
 }
 
 /// How the values of a function cross to an island and back.
@@ -96,7 +111,7 @@ pub enum Crossing {
     },
     /// The arguments are bytes the export reads, and so is its answer. Each parameter is
     /// read into a value the export holds, and handed to the function or lent to it.
-    Bytes { params: Vec<Lend> },
+    Bytes { params: Vec<Lend>, output: Given },
 }
 
 impl Crossing {
@@ -119,6 +134,56 @@ pub enum Lend {
     /// The parameter is a mutable reference: what it borrows is held by the export, lent to
     /// be changed, and written back when the call ends, however it ends.
     Changed,
+    /// The parameter is a value the island keeps, or a reference to one: the export reads
+    /// the handle the host holds it by.
+    Handle(Access),
+    /// The parameter is a formatter: the export reads how it formats, lends a formatter of
+    /// the same options, and writes back what was written to it when the call ends, however
+    /// it ends.
+    Formatter,
+}
+
+/// How a function is handed a value the island keeps.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Access {
+    /// The value itself, which the host gives back.
+    Moved,
+    Shared,
+    Mutable,
+}
+
+/// How what a function gives back is written for the host.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Given {
+    /// As bytes, through its codec.
+    Encoded,
+    /// A value the island keeps, written as the handle the host holds it by from then on.
+    Handle,
+    /// A reference to a value the island keeps, written as where the value is.
+    Shown,
+    /// An option of what is given.
+    Option(Box<Given>),
+    /// A result of what is given on each side.
+    Result(Box<Given>, Box<Given>),
+}
+
+impl Given {
+    /// Whether what is given is bytes and nothing else.
+    pub fn is_encoded(&self) -> bool {
+        *self == Given::Encoded
+    }
+}
+
+/// A struct, an enum or a union of the crate whose values stay in an island: the host holds
+/// each by a handle, and the island drops it when the host lets go.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct HandleType {
+    /// The type as its module names it.
+    pub name: String,
+    /// The end of the module the type is declared in.
+    pub place: Place,
+    /// Whether code outside the crate can name the type.
+    pub exposed: bool,
 }
 
 /// The end of a module, as a place in a source file: where something is written that must
@@ -212,6 +277,11 @@ pub enum CannotCross {
     Output {
         ty: Uncrossed,
     },
+    /// A value it takes or gives would stay in the island, and its type is one translated
+    /// code builds values of itself.
+    Translated {
+        name: String,
+    },
     /// A value as wide as a pointer, where the island's pointers are not as wide as the ones
     /// the crate was analysed with.
     Width {
@@ -254,6 +324,10 @@ impl fmt::Display for CannotCross {
                 write!(formatter, "its parameter `{name}` is {ty}")
             }
             CannotCross::Output { ty } => write!(formatter, "it returns {ty}"),
+            CannotCross::Translated { name } => write!(
+                formatter,
+                "a `{name}` it takes or gives would stay in the island, and translated code has values of its own of that type"
+            ),
             CannotCross::Width {
                 ty,
                 analysed,
@@ -296,6 +370,13 @@ pub enum Why {
     OwnedInBorrow,
     /// An array whose length is a parameter.
     UnknownLength,
+    /// A value of it stays in an island, which is never a copy of anything.
+    Copy,
+    /// A value of it stays in an island, and the handle to it crosses only by itself.
+    Held,
+    /// It borrows for as long as the program runs, and what an export lends lives for the
+    /// call.
+    Static,
 }
 
 impl fmt::Display for Why {
@@ -309,6 +390,13 @@ impl fmt::Display for Why {
             Why::LongTuple => formatter.write_str("has more than eight fields"),
             Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
+            Why::Copy => formatter.write_str(
+                "is `Copy`, and a value that stays in an island is never copied out of it",
+            ),
+            Why::Held => {
+                formatter.write_str("stays in the island, and no value that crosses can hold it")
+            }
+            Why::Static => formatter.write_str("borrows for as long as the program runs"),
         }
     }
 }

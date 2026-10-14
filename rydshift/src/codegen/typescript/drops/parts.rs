@@ -42,8 +42,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(adt) = self.index.adt(*symbol) else {
                     return Vec::new();
                 };
-                let single = adt.variants.len() == 1;
-                adt.variants
+                let Some(fields) = self.built_fields(adt) else {
+                    return Vec::new();
+                };
+                let single = fields.variants.len() == 1;
+                fields
+                    .variants
                     .iter()
                     .enumerate()
                     .map(|(variant, declared)| Parts {

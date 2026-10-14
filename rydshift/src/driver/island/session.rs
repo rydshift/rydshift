@@ -16,10 +16,13 @@ use super::read_manifest;
 use crate::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
 use crate::resolve::classify::layout::layout_facts;
 
-/// Reads source files from disk, and writes into the ones the manifest names.
+/// Reads source files from disk, writes into the ones the manifest names, and serves the
+/// files it lists that are not on disk.
 struct Loader {
     /// What is written into each file, by the file as it is found on disk.
     injections: BTreeMap<PathBuf, Vec<Injection>>,
+    /// The source of each file that is not on disk, by where it would be.
+    files: BTreeMap<PathBuf, String>,
 }
 
 impl Loader {
@@ -31,16 +34,48 @@ impl Loader {
                 .or_default()
                 .push(injection.clone());
         }
-        Loader { injections }
+        let files = manifest
+            .files
+            .iter()
+            .map(|file| (file.path.clone(), file.source.clone()))
+            .collect();
+        Loader { injections, files }
+    }
+
+    /// The source of the file at `path` when it is one of those that are not on disk. Such
+    /// a file is found by the directory that is: rustc names it by the path it was given the
+    /// crate's root by, which need not be the one the manifest has.
+    fn served(&self, path: &Path) -> Option<&String> {
+        let absolute = RealFileLoader.current_directory().ok()?.join(path);
+        let mut missing = Vec::new();
+        let mut existing = absolute.as_path();
+        let found = loop {
+            match std::fs::canonicalize(existing) {
+                Ok(found) => break found,
+                Err(_) => {
+                    missing.push(existing.file_name()?);
+                    existing = existing.parent()?;
+                }
+            }
+        };
+        self.files.get(
+            &missing
+                .iter()
+                .rev()
+                .fold(found, |path, part| path.join(part)),
+        )
     }
 }
 
 impl FileLoader for Loader {
     fn file_exists(&self, path: &Path) -> bool {
-        RealFileLoader.file_exists(path)
+        self.served(path).is_some() || RealFileLoader.file_exists(path)
     }
 
     fn read_file(&self, path: &Path) -> io::Result<String> {
+        if let Some(source) = self.served(path) {
+            return Ok(source.clone());
+        }
         let text = RealFileLoader.read_file(path)?;
         match self.injections.get(&std::fs::canonicalize(path)?) {
             Some(injections) => inject(text, injections)
@@ -153,6 +188,8 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     }
     // The bodies are read again after analysis, for what they ask of layouts.
     args.push("-Zno-steal-thir".to_string());
+    // A formatter lent to the island is made from the options the host hands over.
+    args.push("-Zcrate-attr=feature(formatting_options)".to_string());
     let mut callbacks = Callbacks {
         loader: Some(Loader::new(&manifest)),
         manifest,

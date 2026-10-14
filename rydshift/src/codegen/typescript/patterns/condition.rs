@@ -289,7 +289,11 @@ impl<'a> TsCodegen<'_, 'a> {
         fields: &[(usize, Pattern)],
         place: &PatternPlace,
     ) -> JsExpression<'a> {
-        let Some(definition) = self.index.adt(symbol) else {
+        let Some(definition) = self
+            .index
+            .adt(symbol)
+            .and_then(|adt| self.built_fields(adt))
+        else {
             return self.js.bool(false);
         };
         let Some(named_variant) = definition.variants.get(variant) else {

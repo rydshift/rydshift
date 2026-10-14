@@ -4,11 +4,13 @@ use oxc_ast::ast::{Expression, Statement, TSType};
 use oxc_span::SPAN;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeType;
 use super::super::runtime::javascript::AdtField;
 use crate::codegen::traits::Codegen;
-use crate::ir::adt::{Adt, AdtKind};
+use crate::ir::adt::{Adt, AdtKind, Fields, Representation};
 use crate::ir::generics::GenericParamKind;
 use crate::ir::item::Item;
+use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::Type;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -27,20 +29,44 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
     }
 
-    pub fn adt_declarations(&self, adt: &'ir Adt) -> Vec<Statement<'a>> {
-        let Some(name) = self.naming.symbols.get(&adt.symbol) else {
-            return Vec::new();
-        };
-        let variants: Vec<TSType<'a>> = adt
+    /// The fields of `adt`, whose values generated code builds or reads. A type whose
+    /// values stay in an island has none: whatever reaches its representation is set aside
+    /// with it, so reaching it here is a defect of the classifier, reported at the type.
+    pub(in crate::codegen::typescript) fn built_fields(
+        &self,
+        adt: &'ir Adt,
+    ) -> Option<&'ir Fields> {
+        let fields = adt.fields();
+        if fields.is_none() {
+            let (span, name) = self
+                .krate
+                .symbols
+                .get(adt.symbol)
+                .map_or((SpanId(0), "a type"), |symbol| {
+                    (symbol.span, symbol.name.as_str())
+                });
+            self.error(
+                span,
+                format!("rydshift: translated code reaches the representation of `{name}`, whose values stay in an island: the classifier missed it"),
+            );
+        }
+        fields
+    }
+
+    /// The type of a value of the struct or enum `symbol`: an object of its fields, of its
+    /// variant's fields beside the variant's name for an enum, or only that name for an enum
+    /// whose variants hold nothing.
+    fn fields_type(&self, symbol: SymbolId, declared: &Fields) -> TSType<'a> {
+        let variants: Vec<TSType<'a>> = declared
             .variants
             .iter()
             .enumerate()
             .map(|(variant_index, variant)| {
-                if adt.is_fieldless_enum() {
+                if declared.is_fieldless_enum() {
                     return self.js.ty_string_literal(&variant.name);
                 }
                 let mut fields = Vec::new();
-                if adt.kind == AdtKind::Enum {
+                if declared.kind == AdtKind::Enum {
                     fields.push((
                         AdtField::Tag.as_str().to_string(),
                         self.js.ty_string_literal(&variant.name),
@@ -51,23 +77,33 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     |(field_index, field)| {
                         self.naming
                             .fields
-                            .get(&(adt.symbol, variant_index, field_index))
+                            .get(&(symbol, variant_index, field_index))
                             .map(|key| (key.clone(), self.compile_type(&field.ty), false))
                     },
                 ));
                 self.js.ty_object(fields)
             })
             .collect();
-        let ty = match variants.len() {
+        match variants.len() {
             0 => self.js.ty_never(),
             1 => variants
                 .into_iter()
                 .next()
                 .unwrap_or_else(|| self.js.ty_never()),
             _ => self.js.ty_union(variants),
+        }
+    }
+
+    pub fn adt_declarations(&self, adt: &'ir Adt) -> Vec<Statement<'a>> {
+        let Some(name) = self.naming.symbols.get(&adt.symbol) else {
+            return Vec::new();
+        };
+        let ty = match &adt.representation {
+            Representation::Fields(fields) => self.fields_type(adt.symbol, fields),
+            // A value that stays in an island is the handle generated code holds it by.
+            Representation::Opaque(_) => self.runtime_type(RuntimeType::Handle),
         };
         let exported = self.naming.exports.contains(&adt.symbol);
-        let _has_bounds = !adt.generics.bounds.is_empty();
         let type_params: Vec<String> = adt
             .generics
             .params

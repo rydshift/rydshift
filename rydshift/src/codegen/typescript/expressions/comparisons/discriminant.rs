@@ -23,7 +23,11 @@ impl<'a> TsCodegen<'_, 'a> {
         let Type::Adt(symbol, _) = argument.ty.peel_references() else {
             return self.rejected(span, "rydshift: discriminant query on a non-enum");
         };
-        let Some(adt) = self.index.adt(*symbol) else {
+        let Some(adt) = self
+            .index
+            .adt(*symbol)
+            .and_then(|adt| self.built_fields(adt))
+        else {
             return self.rejected(span, "rydshift: discriminant query on an unknown enum");
         };
         let name = self.spill("enum", value, &argument.ty);

@@ -4,8 +4,10 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 
 use crate::codegen::typescript::TsCodegen;
 use crate::codegen::typescript::calls::records::runtime_bound;
+use crate::codegen::typescript::runtime::RuntimeValue;
+use crate::codegen::typescript::runtime::island::IslandMember;
 use crate::codegen::typescript::runtime::javascript::AdtField;
-use crate::ir::adt::{Adt, AdtKind, Variant};
+use crate::ir::adt::{Adt, AdtKind, Representation, Variant};
 use crate::ir::generics::GenericParamKind;
 use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::Type;
@@ -20,6 +22,28 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(adt) = self.index.adt(symbol) else {
             return Vec::new();
         };
+        let fields = match &adt.representation {
+            Representation::Fields(fields) => fields,
+            // The island runs the destructor and drops the fields, inside itself.
+            Representation::Opaque(opaque) => {
+                return opaque
+                    .drop
+                    .iter()
+                    .map(|export| {
+                        let release = self
+                            .runtime_member(RuntimeValue::Island, IslandMember::Release.as_str());
+                        self.js.expr_stmt(self.js.call(
+                            release,
+                            [
+                                self.island_instance(),
+                                self.js.string(export),
+                                self.js.ident(value),
+                            ],
+                        ))
+                    })
+                    .collect();
+            }
+        };
         let mut body = Vec::new();
         if let Some(destructor) = adt.destructor {
             let span = self
@@ -32,14 +56,14 @@ impl<'a> TsCodegen<'_, 'a> {
             let call = self.js.call(self.symbol(destructor, span), values);
             body.push(self.js.expr_stmt(call));
         }
-        match adt.kind {
+        match fields.kind {
             AdtKind::Struct => {
-                if let Some(variant) = adt.variants.first() {
+                if let Some(variant) = fields.variants.first() {
                     body.extend(self.variant_field_drops(adt, arguments, variant, 0, value));
                 }
             }
             AdtKind::Enum => {
-                for (variant_index, variant) in adt.variants.iter().enumerate() {
+                for (variant_index, variant) in fields.variants.iter().enumerate() {
                     let fields =
                         self.variant_field_drops(adt, arguments, variant, variant_index, value);
                     if !fields.is_empty() {

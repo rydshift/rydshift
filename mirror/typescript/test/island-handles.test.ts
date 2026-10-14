@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { u32 } from "../src/island/codec.ts";
+import { handle, Handle, release } from "../src/island/handle.ts";
+import { begin, send } from "../src/island/island.ts";
+import { finish, text } from "../src/island/wire.ts";
+import { RustPanic } from "../src/lang/panic.ts";
+import { probe, thrown, written } from "./island-probe.ts";
+
+describe("a value that stays in an island", () => {
+	it("is held by its handle, lent by it, and changed where it is", async () => {
+		const island = await probe();
+		const made = begin();
+		text.encode(made, "apples");
+		const answer = send(island, "probe_tally", made);
+		const tally = handle.decode(answer);
+		finish(answer);
+		expect(tally).toBeInstanceOf(Handle);
+		for (const expected of [1, 2, 3]) {
+			const writer = begin();
+			handle.encode(writer, tally);
+			const counted = send(island, "probe_count", writer);
+			expect(u32.decode(counted)).toBe(expected);
+			finish(counted);
+		}
+		const asked = begin();
+		handle.encode(asked, tally);
+		const named = send(island, "probe_name", asked);
+		expect(text.decode(named)).toBe("apples");
+		// What the island lends is where the value it holds is.
+		expect(handle.decode(named).address).toBe(tally.address);
+		finish(named);
+	});
+
+	it("is given back to the island, which drops it", async () => {
+		const island = await probe();
+		const made = begin();
+		text.encode(made, "pears");
+		const tally = handle.decode(send(island, "probe_tally", made));
+		const writer = begin();
+		handle.encode(writer, tally);
+		const { output } = written(() => {
+			const answer = send(island, "probe_finish", writer);
+			expect(u32.decode(answer)).toBe(0);
+			finish(answer);
+		});
+		expect(output).toBe("pears dropped at 0\n0 each\n");
+	});
+
+	it("is dropped by the island when the program lets go of it", async () => {
+		const island = await probe();
+		const made = begin();
+		text.encode(made, "plums");
+		const tally = handle.decode(send(island, "probe_tally", made));
+		const { output } = written(() => release(island, "probe_release_tally", tally));
+		expect(output).toBe("plums dropped at 0\n0 each\n");
+	});
+
+	it("panics where it is dropped when its destructor panics, and the island goes on", async () => {
+		const island = await probe();
+		const made = begin();
+		text.encode(made, "brittle");
+		const brittle = handle.decode(send(island, "probe_tally", made));
+		let error: unknown;
+		const { output } = written(() => {
+			error = thrown(() => release(island, "probe_release_tally", brittle));
+		});
+		expect(output).toBe("brittle dropped at 0\n");
+		expect(error).toBeInstanceOf(RustPanic);
+		expect(error).toHaveProperty("message", "attempt to divide by zero");
+		const again = begin();
+		text.encode(again, "after");
+		expect(handle.decode(send(island, "probe_tally", again))).toBeInstanceOf(Handle);
+	});
+});

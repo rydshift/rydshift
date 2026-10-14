@@ -39,7 +39,7 @@ impl<'a> TsCodegen<'_, 'a> {
         bound_parts: &[Proof],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let adt = self.index.adt(symbol)?;
+        let adt = self.built_fields(self.index.adt(symbol)?)?;
         let name = self.spill("copyEnum", value, ty);
         let mut copied = None;
         for (variant_index, variant) in adt.variants.iter().enumerate().rev() {

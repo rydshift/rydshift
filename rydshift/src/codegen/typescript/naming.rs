@@ -299,7 +299,8 @@ impl Naming {
             for item in &module.items {
                 match item {
                     Item::Adt(adt) => {
-                        for (variant_index, variant) in adt.variants.iter().enumerate() {
+                        let variants = adt.fields().into_iter().flat_map(|fields| &fields.variants);
+                        for (variant_index, variant) in variants.enumerate() {
                             let mut fields = NameScope::default();
                             for (field_index, field) in variant.fields.iter().enumerate() {
                                 let wanted = field

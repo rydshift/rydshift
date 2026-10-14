@@ -10,9 +10,13 @@ import { err, ok } from "../result/result.ts";
  * UTF-8; a sequence its length and its elements; an array its elements alone; an `Option` or
  * a `Result` one byte for the case and then the value.
  */
-export interface Wire<T> {
-	encode(writer: Writer, value: T): undefined;
+export interface Wire<T> extends Encoder<T> {
 	decode(reader: Reader): T;
+}
+
+/** How a value that crosses to an island and never comes back is written. */
+export interface Encoder<T> {
+	encode(writer: Writer, value: T): undefined;
 }
 
 /** The bytes a call hands an island, written from the front. */

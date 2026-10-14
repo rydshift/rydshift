@@ -292,6 +292,7 @@ mod tests {
             provides: vec![import("write")],
             root: PathBuf::from("lib.rs"),
             injections: Vec::new(),
+            files: Vec::new(),
             layouts: Vec::new(),
         }
     }

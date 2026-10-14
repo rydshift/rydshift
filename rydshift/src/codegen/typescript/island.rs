@@ -20,6 +20,7 @@ use super::runtime::{RUNTIME_MODULE, RuntimeValue, ScalarMethod};
 use crate::codegen::traits::{Codegen, OutputFile};
 use crate::ir::island::{Convention, Island, Scalar};
 use crate::ir::item::{Code, Function, Item};
+use crate::ir::std_item::StdType;
 use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
@@ -68,7 +69,7 @@ pub(super) fn island_loader(krate: &Crate) -> OutputFile {
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The crate's island, under the name this module imports it by.
-    fn island_instance(&self) -> JsExpression<'a> {
+    pub(super) fn island_instance(&self) -> JsExpression<'a> {
         let mut local = self.island_local.borrow_mut();
         let name = local.get_or_insert_with(|| self.names.borrow_mut().fresh(ISLAND_BINDING));
         self.js.ident(name)
@@ -182,6 +183,40 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut written_back = Vec::new();
         for (ty, name) in arguments {
             let lent = match ty {
+                // A formatter crosses as how it formats, and what the island wrote to the one
+                // it lent is written to it after the call, however the call ends.
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                } if matches!(**pointee, Type::Std(StdType::Formatter, _)) => Lent {
+                    codec: self
+                        .runtime_member(RuntimeValue::Island, IslandMember::Formatter.as_str()),
+                    value: self.js.ident(name),
+                    back: Some(self.js.expr_stmt(self.js.call(
+                        self.runtime_member(RuntimeValue::Island, IslandMember::Formatted.as_str()),
+                        [
+                            self.js.ident(name),
+                            self.codec_call(
+                                self.runtime_member(
+                                    RuntimeValue::Island,
+                                    IslandMember::Text.as_str(),
+                                ),
+                                CodecMethod::Decode,
+                                [self.js.ident(&changed)],
+                            ),
+                        ],
+                    ))),
+                },
+                // A value that stays in the island is changed where it is: its handle is all
+                // that crosses.
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                } if self.stays_in_island(pointee) => Lent {
+                    codec: self.wire(pointee, span),
+                    value: self.js.ident(name),
+                    back: None,
+                },
                 Type::Reference {
                     mutable: true,
                     pointee,
@@ -233,6 +268,11 @@ impl<'a> TsCodegen<'_, 'a> {
         body.push(self.js.let_decl(&value, None, Some(read), true));
         body.push(finished(&answer));
         body.push(self.js.ret(Some(self.js.ident(&value))));
+    }
+
+    /// Whether a value of type `ty` stays in the island, generated code holding a handle.
+    fn stays_in_island(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Adt(symbol, _) if self.index.adt(*symbol).is_some_and(|adt| adt.fields().is_none()))
     }
 
     /// How the argument `name`, a mutable reference to a `pointee`, is written for the

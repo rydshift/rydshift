@@ -9,6 +9,7 @@ use super::super::runtime::javascript::ArrayMember;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::{TsCodegen, index_number};
 use crate::codegen::traits::Codegen;
+use crate::ir::adt::Adt;
 use crate::ir::call::Proof;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
@@ -178,10 +179,18 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::Reverse, arguments) => arguments
                 .iter()
                 .all(|argument| self.identity_clone(argument)),
-            Type::Adt(symbol, _) => self
-                .index
-                .adt(*symbol)
-                .is_some_and(|adt| adt.variants.iter().all(|variant| variant.fields.is_empty())),
+            // A value that stays in the island is cloned there, as its impl says.
+            Type::Adt(symbol, _) => {
+                self.index
+                    .adt(*symbol)
+                    .and_then(Adt::fields)
+                    .is_some_and(|fields| {
+                        fields
+                            .variants
+                            .iter()
+                            .all(|variant| variant.fields.is_empty())
+                    })
+            }
             Type::Array { .. }
             | Type::Slice(_)
             | Type::TraitObject(_)

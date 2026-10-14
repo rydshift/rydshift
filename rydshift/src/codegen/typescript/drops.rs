@@ -15,7 +15,7 @@ use oxc_ast::ast::Statement;
 
 use super::TsCodegen;
 use super::items::substitutions::substitute_parameters;
-use crate::ir::adt::Adt;
+use crate::ir::adt::{Adt, Representation};
 use crate::ir::body::{LocalInitialization, Statement as IrStatement, UnsupportedMoveKind};
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::generics::GenericParamKind;
@@ -49,7 +49,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(adt) = self.index.adt(*symbol) else {
                     return DropSupport::None;
                 };
-                adt.variants
+                let fields = match &adt.representation {
+                    Representation::Fields(fields) => fields,
+                    // The island drops what it keeps, when generated code may hold any of it.
+                    Representation::Opaque(opaque) => {
+                        return match opaque.drop {
+                            Some(_) => DropSupport::Plain,
+                            None => DropSupport::None,
+                        };
+                    }
+                };
+                fields
+                    .variants
                     .iter()
                     .flat_map(|variant| &variant.fields)
                     .fold(

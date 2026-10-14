@@ -10,7 +10,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::{CodecMethod, IslandMember, codec};
 use super::super::runtime::javascript::AdtField;
 use crate::codegen::traits::Codegen;
-use crate::ir::adt::{Adt, AdtKind, Variant};
+use crate::ir::adt::{Adt, AdtKind, Representation, Variant};
 use crate::ir::island::Scalar;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
@@ -66,6 +66,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Unit => self.island_member(IslandMember::Unit),
             Type::Str | Type::Std(StdType::String, _) => self.island_member(IslandMember::Text),
+            Type::Std(StdType::FmtError, _) => self.island_member(IslandMember::FmtError),
             // What is borrowed crosses as what it borrows, and so does what is boxed.
             Type::Reference {
                 mutable: false,
@@ -258,7 +259,10 @@ impl<'a> TsCodegen<'_, 'a> {
         reader: &str,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let tag = (adt.kind == AdtKind::Enum).then(|| {
+        let is_enum = adt
+            .fields()
+            .is_some_and(|fields| fields.kind == AdtKind::Enum);
+        let tag = is_enum.then(|| {
             (
                 AdtField::Tag.as_str().to_owned(),
                 self.js.string(&variant.name),
@@ -279,20 +283,25 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// A struct is its fields in the order they are declared. An enum is the number of its
     /// variant and then the variant's fields; one whose variants have no fields is the name
-    /// of its variant in the program, and only the number crosses.
+    /// of its variant in the program, and only the number crosses. A value that stays in the
+    /// island is the handle it is held by.
     fn record_wire(&self, ty: &Type, adt: &Adt, span: SpanId) -> JsExpression<'a> {
         let variant_number = |index: usize| {
             self.js
                 .number(f64::from(u32::try_from(index).unwrap_or(u32::MAX)))
         };
-        match (adt.kind, adt.variants.as_slice()) {
+        let fields = match &adt.representation {
+            Representation::Fields(fields) => fields,
+            Representation::Opaque(_) => return self.island_member(IslandMember::Handle),
+        };
+        match (fields.kind, fields.variants.as_slice()) {
             (AdtKind::Struct, [fields]) => self.written_wire(
                 ty,
                 |writer, value| self.write_fields(adt, 0, fields, writer, value, span),
                 |reader| self.read_fields(adt, 0, fields, reader, span),
             ),
             (AdtKind::Struct, _) => self.uncrossed(span, "a struct of other than one shape"),
-            (AdtKind::Enum, variants) if adt.is_fieldless_enum() => {
+            (AdtKind::Enum, variants) if fields.is_fieldless_enum() => {
                 let names = self
                     .js
                     .array(variants.iter().map(|variant| self.js.string(&variant.name)));

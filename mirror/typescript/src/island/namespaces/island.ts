@@ -7,6 +7,8 @@ export {
 	send,
 	sendChanging,
 } from "../island.ts";
+export { handle, release } from "../handle.ts";
+export { fmtError, formatted, formatter } from "../format.ts";
 export {
 	bool,
 	char,
