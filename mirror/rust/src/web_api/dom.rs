@@ -1,13 +1,11 @@
-#![allow(warnings)]
-
 use super::events::Event;
 
 #[derive(Debug, Clone)]
 pub struct EventTarget;
 impl EventTarget {
-    pub fn add_event_listener(&self, type_: &str, listener: fn(Event)) {}
-    pub fn remove_event_listener(&self, type_: &str, listener: fn(Event)) {}
-    pub fn dispatch_event(&self, event: Event) -> bool {
+    pub fn add_event_listener(&self, _type_: &str, _listener: fn(Event)) {}
+    pub fn remove_event_listener(&self, _type_: &str, _listener: fn(Event)) {}
+    pub fn dispatch_event(&self, _event: Event) -> bool {
         true
     }
 }
@@ -33,13 +31,13 @@ impl Node {
     pub fn remove_child(&self, node: Node) -> Node {
         node
     }
-    pub fn replace_child(&self, new_node: Node, old_node: Node) -> Node {
+    pub fn replace_child(&self, _new_node: Node, old_node: Node) -> Node {
         old_node
     }
-    pub fn clone_node(&self, deep: bool) -> Node {
+    pub fn clone_node(&self, _deep: bool) -> Node {
         self.clone()
     }
-    pub fn contains(&self, other: Option<Node>) -> bool {
+    pub fn contains(&self, _other: Option<Node>) -> bool {
         false
     }
 }
@@ -47,12 +45,12 @@ impl Node {
 #[derive(Debug, Clone)]
 pub struct DOMTokenList;
 impl DOMTokenList {
-    pub fn add(&self, token: &str) {}
-    pub fn remove(&self, token: &str) {}
-    pub fn toggle(&self, token: &str, force: Option<bool>) -> bool {
+    pub fn add(&self, _token: &str) {}
+    pub fn remove(&self, _token: &str) {}
+    pub fn toggle(&self, _token: &str, _force: Option<bool>) -> bool {
         false
     }
-    pub fn contains(&self, token: &str) -> bool {
+    pub fn contains(&self, _token: &str) -> bool {
         false
     }
 }
@@ -68,24 +66,24 @@ pub struct Element {
     pub outer_html: String,
 }
 impl Element {
-    pub fn get_attribute(&self, name: &str) -> Option<String> {
+    pub fn get_attribute(&self, _name: &str) -> Option<String> {
         None
     }
-    pub fn set_attribute(&self, name: &str, value: &str) {}
-    pub fn remove_attribute(&self, name: &str) {}
-    pub fn has_attribute(&self, name: &str) -> bool {
+    pub fn set_attribute(&self, _name: &str, _value: &str) {}
+    pub fn remove_attribute(&self, _name: &str) {}
+    pub fn has_attribute(&self, _name: &str) -> bool {
         false
     }
-    pub fn get_elements_by_tag_name(&self, name: &str) -> Vec<Element> {
+    pub fn get_elements_by_tag_name(&self, _name: &str) -> Vec<Element> {
         vec![]
     }
-    pub fn get_elements_by_class_name(&self, name: &str) -> Vec<Element> {
+    pub fn get_elements_by_class_name(&self, _name: &str) -> Vec<Element> {
         vec![]
     }
-    pub fn query_selector(&self, selectors: &str) -> Option<Element> {
+    pub fn query_selector(&self, _selectors: &str) -> Option<Element> {
         None
     }
-    pub fn query_selector_all(&self, selectors: &str) -> Vec<Element> {
+    pub fn query_selector_all(&self, _selectors: &str) -> Vec<Element> {
         vec![]
     }
     pub fn remove(&self) {}
@@ -101,13 +99,13 @@ pub struct Document {
     pub cookie: String,
 }
 impl Document {
-    pub fn get_element_by_id(&self, id: &str) -> Option<Element> {
+    pub fn get_element_by_id(&self, _id: &str) -> Option<Element> {
         None
     }
-    pub fn get_elements_by_tag_name(&self, name: &str) -> Vec<Element> {
+    pub fn get_elements_by_tag_name(&self, _name: &str) -> Vec<Element> {
         vec![]
     }
-    pub fn get_elements_by_class_name(&self, name: &str) -> Vec<Element> {
+    pub fn get_elements_by_class_name(&self, _name: &str) -> Vec<Element> {
         vec![]
     }
     pub fn create_element(&self, tag_name: &str) -> Element {
@@ -148,10 +146,10 @@ impl Document {
             text_content: Some(data.to_string()),
         }
     }
-    pub fn query_selector(&self, selectors: &str) -> Option<Element> {
+    pub fn query_selector(&self, _selectors: &str) -> Option<Element> {
         None
     }
-    pub fn query_selector_all(&self, selectors: &str) -> Vec<Element> {
+    pub fn query_selector_all(&self, _selectors: &str) -> Vec<Element> {
         vec![]
     }
 }

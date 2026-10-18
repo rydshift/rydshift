@@ -1,7 +1,4 @@
-#![allow(warnings)]
-
-use super::dom::{Document, Element, EventTarget};
-use super::events::Event;
+use super::dom::{Document, EventTarget};
 
 #[derive(Debug, Clone)]
 pub struct Window {
@@ -27,19 +24,19 @@ impl Window {
         println!("Prompt: {} ({:?})", msg, default);
         None
     }
-    pub fn set_timeout(&self, handler: fn(), timeout: i32) -> i32 {
+    pub fn set_timeout(&self, _handler: fn(), _timeout: i32) -> i32 {
         1
     }
-    pub fn clear_timeout(&self, id: i32) {}
-    pub fn set_interval(&self, handler: fn(), timeout: i32) -> i32 {
+    pub fn clear_timeout(&self, _id: i32) {}
+    pub fn set_interval(&self, _handler: fn(), _timeout: i32) -> i32 {
         1
     }
-    pub fn clear_interval(&self, id: i32) {}
-    pub fn request_animation_frame(&self, callback: fn(f64)) -> i32 {
+    pub fn clear_interval(&self, _id: i32) {}
+    pub fn request_animation_frame(&self, _callback: fn(f64)) -> i32 {
         1
     }
-    pub fn cancel_animation_frame(&self, id: i32) {}
-    pub fn fetch(&self, url: &str) {} // Simplified
+    pub fn cancel_animation_frame(&self, _id: i32) {}
+    pub fn fetch(&self, _url: &str) {} // Simplified
 }
 
 #[derive(Debug, Clone, Default)]
@@ -55,8 +52,8 @@ pub struct Location {
     pub origin: String,
 }
 impl Location {
-    pub fn assign(&self, url: &str) {}
-    pub fn replace(&self, url: &str) {}
+    pub fn assign(&self, _url: &str) {}
+    pub fn replace(&self, _url: &str) {}
     pub fn reload(&self) {}
 }
 
@@ -74,9 +71,9 @@ pub struct History {
 impl History {
     pub fn back(&self) {}
     pub fn forward(&self) {}
-    pub fn go(&self, delta: i32) {}
-    pub fn push_state(&self, data: &str, title: &str, url: Option<&str>) {}
-    pub fn replace_state(&self, data: &str, title: &str, url: Option<&str>) {}
+    pub fn go(&self, _delta: i32) {}
+    pub fn push_state(&self, _data: &str, _title: &str, _url: Option<&str>) {}
+    pub fn replace_state(&self, _data: &str, _title: &str, _url: Option<&str>) {}
 }
 
 #[derive(Debug, Clone, Default)]
@@ -85,13 +82,13 @@ impl Storage {
     pub fn length(&self) -> i32 {
         0
     }
-    pub fn key(&self, index: i32) -> Option<String> {
+    pub fn key(&self, _index: i32) -> Option<String> {
         None
     }
-    pub fn get_item(&self, key: &str) -> Option<String> {
+    pub fn get_item(&self, _key: &str) -> Option<String> {
         None
     }
-    pub fn set_item(&self, key: &str, value: &str) {}
-    pub fn remove_item(&self, key: &str) {}
+    pub fn set_item(&self, _key: &str, _value: &str) {}
+    pub fn remove_item(&self, _key: &str) {}
     pub fn clear(&self) {}
 }
