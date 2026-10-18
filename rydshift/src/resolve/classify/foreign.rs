@@ -30,7 +30,8 @@ pub(super) fn foreign_imports(tcx: TyCtxt<'_>) -> Vec<ForeignImport> {
                     .to_string(),
                 file: file_of(tcx, span)?,
                 line: place.line,
-                column: place.col.0 + 1,
+                // Counted from one, as a column of text is.
+                column: place.col.0.saturating_add(1),
             })
         })
         .collect()

@@ -81,7 +81,7 @@ fn diagnostic_target(
     binaries: &BTreeSet<String>,
 ) -> Option<DiagnosticTarget> {
     let marker = line.find(".ts(")?;
-    let path = Path::new(line.get(..marker + 3)?);
+    let path = Path::new(line.get(..marker.checked_add(".ts".len())?)?);
     let mut components = path
         .strip_prefix(directory)
         .or_else(|_| path.strip_prefix(root.join(directory)))

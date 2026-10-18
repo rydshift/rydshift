@@ -81,8 +81,8 @@ fn forced_for(rustc_args: &[String]) -> Result<Forced, String> {
         .map_err(|error| format!("cannot read what `[island]` sets aside: {error}"))?;
     let crate_name = rustc_args
         .iter()
-        .position(|argument| argument == "--crate-name")
-        .and_then(|index| rustc_args.get(index + 1))
+        .skip_while(|argument| *argument != "--crate-name")
+        .nth(1)
         .map_or("", String::as_str);
     Ok(forced.of_crate(crate_name))
 }
@@ -93,8 +93,8 @@ fn translates(rustc_args: &[String]) -> bool {
     let value_of = |flag: &str| {
         rustc_args
             .iter()
-            .position(|argument| argument == flag)
-            .and_then(|index| rustc_args.get(index + 1))
+            .skip_while(|argument| *argument != flag)
+            .nth(1)
     };
     let Some(crate_name) = value_of("--crate-name") else {
         return false;

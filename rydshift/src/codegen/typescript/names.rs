@@ -152,7 +152,7 @@ pub fn is_positional(name: &str) -> bool {
 /// camelCase for values (functions, locals, fields, methods), keeping leading underscores.
 pub fn value_case(rust_name: &str) -> String {
     let trimmed = rust_name.trim_start_matches('_');
-    let prefix = &rust_name[..rust_name.len() - trimmed.len()];
+    let prefix = rust_name.strip_suffix(trimmed).unwrap_or_default();
     if trimmed.is_empty() {
         return rust_name.to_string();
     }
@@ -198,7 +198,8 @@ impl NameScope {
             if self.used.insert(candidate.clone()) {
                 return candidate;
             }
-            counter += 1;
+            // The names taken are finitely many, so going round finds a free one.
+            counter = counter.wrapping_add(1);
         }
     }
 

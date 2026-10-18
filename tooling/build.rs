@@ -26,7 +26,7 @@ fn fixture_modules(lib_source: &str, lib_path: &Path) -> io::Result<Vec<String>>
     let mut modules = Vec::new();
     let mut seen = BTreeSet::new();
 
-    for (line_index, line) in lib_source.lines().enumerate() {
+    for (line_number, line) in (1_usize..).zip(lib_source.lines()) {
         let trimmed = line.trim();
         let Some(remainder) = trimmed.strip_prefix("pub mod ") else {
             continue;
@@ -35,21 +35,21 @@ fn fixture_modules(lib_source: &str, lib_path: &Path) -> io::Result<Vec<String>>
             return Err(invalid_data(format!(
                 "{}:{}: fixture module declaration must end with `;`",
                 lib_path.display(),
-                line_index + 1
+                line_number
             )));
         };
         if !is_identifier(name) {
             return Err(invalid_data(format!(
                 "{}:{}: invalid fixture module name `{name}`",
                 lib_path.display(),
-                line_index + 1
+                line_number
             )));
         }
         if !seen.insert(name.to_owned()) {
             return Err(invalid_data(format!(
                 "{}:{}: duplicate fixture module `{name}`",
                 lib_path.display(),
-                line_index + 1
+                line_number
             )));
         }
         modules.push(name.to_owned());
@@ -80,7 +80,7 @@ fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<FixtureEn
     let mut entries = Vec::new();
     let mut seen = BTreeSet::new();
 
-    for (line_index, line) in source.lines().enumerate() {
+    for (line_number, line) in (1_usize..).zip(source.lines()) {
         let trimmed = line.trim_start();
         let (signature, asynchronous) = match trimmed.strip_prefix("pub async fn ") {
             Some(signature) => (signature, Asynchrony::Async),
@@ -100,28 +100,28 @@ fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<FixtureEn
             return Err(invalid_data(format!(
                 "{}:{}: invalid fixture entry name `{name}`",
                 source_path.display(),
-                line_index + 1
+                line_number
             )));
         }
         let Some((parameters, _)) = after_open.split_once(')') else {
             return Err(invalid_data(format!(
                 "{}:{}: fixture entry `{name}` must close its parameter list on the declaration line",
                 source_path.display(),
-                line_index + 1
+                line_number
             )));
         };
         if !parameters.trim().is_empty() {
             return Err(invalid_data(format!(
                 "{}:{}: fixture entry `{name}` must take zero arguments",
                 source_path.display(),
-                line_index + 1
+                line_number
             )));
         }
         if !seen.insert(name.to_owned()) {
             return Err(invalid_data(format!(
                 "{}:{}: duplicate fixture entry `{name}`",
                 source_path.display(),
-                line_index + 1
+                line_number
             )));
         }
         entries.push(FixtureEntry {

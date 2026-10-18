@@ -89,32 +89,36 @@ fn literals(source: &str) -> Vec<String> {
     let mut found = Vec::new();
     let mut rest = source;
     while let Some(start) = rest.find(&opening) {
+        // Inside the literal, past its opening quote.
+        let mut remaining = rest
+            .get(start..)
+            .and_then(|from| from.strip_prefix('"'))
+            .unwrap_or_default();
         let mut text = String::new();
-        let mut characters = rest[start + 1..].char_indices();
-        let mut end = rest.len();
-        while let Some((index, character)) = characters.next() {
-            match character {
-                '"' => {
-                    end = start + 1 + index + 1;
+        loop {
+            let mut characters = remaining.chars();
+            match characters.next() {
+                Some('"') | None => {
+                    remaining = characters.as_str();
                     break;
                 }
-                '\\' => match characters.next() {
+                Some('\\') => match characters.next() {
                     // A line continuation drops the break and the indentation after it.
-                    Some((_, '\n')) => {
-                        let tail = &rest[start + 1 + index + 2..];
-                        let skipped = tail.len() - tail.trim_start().len();
-                        for _ in 0..skipped {
-                            characters.next();
-                        }
+                    Some('\n') => remaining = characters.as_str().trim_start(),
+                    Some(escaped) => {
+                        text.push(escaped);
+                        remaining = characters.as_str();
                     }
-                    Some((_, escaped)) => text.push(escaped),
-                    None => break,
+                    None => remaining = characters.as_str(),
                 },
-                other => text.push(other),
+                Some(other) => {
+                    text.push(other);
+                    remaining = characters.as_str();
+                }
             }
         }
         found.push(text);
-        rest = &rest[end.min(rest.len())..];
+        rest = remaining;
     }
     found
 }

@@ -14,8 +14,20 @@ pub(super) struct ModuleReport {
     pub(super) entries: Vec<EntryReport>,
 }
 
-impl ModuleReport {
-    pub(super) fn passed(&self, no_run: bool) -> bool {
+/// A module or a binary of a suite, as the summary lists it.
+pub(super) trait Verdict {
+    fn name(&self) -> &str;
+    /// Whether it did what was asked of it: with `no_run`, compiling and type-checking is all
+    /// that was.
+    fn passed(&self, no_run: bool) -> bool;
+}
+
+impl Verdict for ModuleReport {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn passed(&self, no_run: bool) -> bool {
         self.compile_failure.is_none()
             && self.type_errors.is_empty()
             && (no_run || self.entries.iter().all(|entry| entry.passed))
@@ -102,6 +114,26 @@ fn print_details(suite: &SuiteReport, config: &Config) {
     }
 }
 
+/// The name of each report `reports` gives of a suite, and whether it passed: a suite with a
+/// failure of its own fails every report in it.
+fn verdicts<'report, Report: Verdict + 'report>(
+    suites: &'report [SuiteReport],
+    reports: impl Fn(&'report SuiteReport) -> &'report [Report],
+    config: &Config,
+) -> Vec<(&'report str, bool)> {
+    suites
+        .iter()
+        .flat_map(|suite| {
+            reports(suite).iter().map(|report| {
+                (
+                    report.name(),
+                    suite.global.is_empty() && report.passed(config.no_run),
+                )
+            })
+        })
+        .collect()
+}
+
 fn verdict(passed: bool) -> &'static str {
     if passed { "PASS" } else { "FAIL" }
 }
@@ -118,35 +150,22 @@ pub(super) fn print_reports(suites: &[SuiteReport], rejections: &[RejectReport],
     println!();
     println!("Module                         Result");
     println!("-----------------------------  ------");
-    let mut passed_modules = 0_usize;
-    let mut failed_modules = 0_usize;
-    for suite in suites {
-        for report in &suite.modules {
-            let passed = suite.global.is_empty() && report.passed(config.no_run);
-            if passed {
-                passed_modules += 1;
-            } else {
-                failed_modules += 1;
-            }
-            println!("{:<29}  {}", report.name, verdict(passed));
-        }
+    let modules = verdicts(suites, |suite| suite.modules.as_slice(), config);
+    for (name, passed) in &modules {
+        println!("{name:<29}  {}", verdict(*passed));
     }
+    let passed_modules = modules.iter().filter(|(_, passed)| *passed).count();
+    let failed_modules = modules.len().saturating_sub(passed_modules);
     for rejection in rejections {
         let name = format!("fail/{}", rejection.name);
         println!("{name:<29}  {}", verdict(rejection.problem.is_none()));
     }
-    let mut passed_binaries = 0_usize;
-    let mut binaries = 0_usize;
-    for suite in suites {
-        for report in &suite.binaries {
-            let passed = suite.global.is_empty() && report.passed(config.no_run);
-            binaries += 1;
-            if passed {
-                passed_binaries += 1;
-            }
-            let name = format!("bin/{}", report.name);
-            println!("{name:<29}  {}", verdict(passed));
-        }
+    let binary_verdicts = verdicts(suites, |suite| suite.binaries.as_slice(), config);
+    let binaries = binary_verdicts.len();
+    let passed_binaries = binary_verdicts.iter().filter(|(_, passed)| *passed).count();
+    for (name, passed) in &binary_verdicts {
+        let name = format!("bin/{name}");
+        println!("{name:<29}  {}", verdict(*passed));
     }
     let entries = || {
         suites

@@ -334,7 +334,8 @@ pub fn classify(
         .collect();
     let mut next = 0;
     while let Some(symbol) = concerned.get(next).copied() {
-        next += 1;
+        // A cursor into a vector, below its length.
+        next = next.saturating_add(1);
         if let Some(outer) = enclosing.get(&symbol)
             && !concerned.contains(outer)
         {

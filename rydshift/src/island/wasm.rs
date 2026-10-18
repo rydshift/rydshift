@@ -91,7 +91,10 @@ impl<'bytes> Reader<'bytes> {
         let mut value: u64 = 0;
         for index in 0..LONGEST_NUMBER {
             let byte = self.byte()?;
-            value |= u64::from(byte & 0x7F) << (index * 7);
+            let shift = index.checked_mul(7).ok_or(Malformed::Number)?;
+            value |= u64::from(byte & 0x7F)
+                .checked_shl(shift)
+                .ok_or(Malformed::Number)?;
             if byte & 0x80 == 0 {
                 return Ok(value);
             }

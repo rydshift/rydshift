@@ -18,9 +18,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         let positions: Box<dyn Iterator<Item = usize>> = match function {
             FmtFunction::DebugStructFinish(fields) => {
-                Box::new((0..usize::from(fields)).map(|index| 3 + index * 2))
+                Box::new((3..).step_by(2).take(usize::from(fields)))
             }
-            FmtFunction::DebugTupleFinish(fields) => Box::new(2..2 + usize::from(fields)),
+            FmtFunction::DebugTupleFinish(fields) => Box::new((2..).take(usize::from(fields))),
             FmtFunction::ArgumentsFromStr
             | FmtFunction::ArgumentNew(_)
             | FmtFunction::ArgumentCount

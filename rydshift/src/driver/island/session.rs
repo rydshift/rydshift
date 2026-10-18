@@ -154,8 +154,8 @@ impl rustc_driver::Callbacks for Callbacks {
 /// The value rustc is given for `flag`.
 fn value_of<'args>(args: &'args [String], flag: &str) -> Option<&'args str> {
     args.iter()
-        .position(|argument| argument == flag)
-        .and_then(|index| args.get(index + 1))
+        .skip_while(|argument| *argument != flag)
+        .nth(1)
         .map(String::as_str)
 }
 

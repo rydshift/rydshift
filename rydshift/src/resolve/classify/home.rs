@@ -44,7 +44,7 @@ fn module_end(tcx: TyCtxt<'_>, module: LocalDefId) -> Result<Place, CannotCross>
         });
     }
     // The contents of a module between braces end with the brace that closes it.
-    let brace = inner.hi() - BytePos(1);
+    let brace = BytePos(inner.hi().0.saturating_sub(1));
     let source = tcx.sess.source_map().lookup_source_file(brace);
     let text = source.src.as_ref().ok_or(CannotCross::ModuleWithoutFile)?;
     let start = usize::try_from(source.relative_position(brace).0)

@@ -9,6 +9,7 @@ use super::arguments::RunnerError;
 use super::compare::{EntryReport, compare_binary};
 use super::fixtures::CompileFailure;
 use super::process::{RUN_TIMEOUT, required_binary, run_command};
+use super::reports::Verdict;
 use super::suites::Suite;
 
 pub(super) struct BinaryReport {
@@ -22,10 +23,14 @@ impl BinaryReport {
     pub(super) fn type_checked(&self) -> bool {
         self.compile_failure.is_none() && self.type_errors.is_empty()
     }
+}
 
-    /// Whether the binary did what was asked of it: with `no_run`, compiling and
-    /// type-checking is all that was.
-    pub(super) fn passed(&self, no_run: bool) -> bool {
+impl Verdict for BinaryReport {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn passed(&self, no_run: bool) -> bool {
         self.type_checked()
             && (no_run
                 || self

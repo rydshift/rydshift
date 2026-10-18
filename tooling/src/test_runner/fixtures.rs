@@ -49,12 +49,11 @@ pub(super) fn list_entries(
         ))
     })?;
     let mut result = Entries::new();
-    for (line_index, line) in listing.lines().enumerate() {
+    for (line_number, line) in (1_usize..).zip(listing.lines()) {
         let fields: Vec<&str> = line.split_whitespace().collect();
         let [package, module, entry] = fields.as_slice() else {
             return Err(RunnerError::Message(format!(
-                "fixture-probe --list line {} is malformed: {line:?}",
-                line_index + 1
+                "fixture-probe --list line {line_number} is malformed: {line:?}"
             )));
         };
         let entries = result

@@ -107,8 +107,7 @@ fn parse_program(
 ) -> Result<(Directives, Vec<Expectation>), RunnerError> {
     let mut directives = Directives::default();
     let mut expected = Vec::new();
-    for (index, content) in text.lines().enumerate() {
-        let line = index + 1;
+    for (line, content) in (1_usize..).zip(text.lines()) {
         if let Some(directive) = content.strip_prefix(DIRECTIVE) {
             match directive.split_once(": ") {
                 Some(("flags", flags)) => directives

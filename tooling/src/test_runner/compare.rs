@@ -75,13 +75,13 @@ fn generated_panic(stderr: &[u8]) -> Result<String, String> {
 fn first_difference(stream: &str, expected: &[u8], actual: &[u8]) -> String {
     let expected_lines: Vec<&[u8]> = expected.split(|byte| *byte == b'\n').collect();
     let actual_lines: Vec<&[u8]> = actual.split(|byte| *byte == b'\n').collect();
-    for line_index in 0..expected_lines.len().max(actual_lines.len()) {
+    let lines = expected_lines.len().max(actual_lines.len());
+    for (line_number, line_index) in (1_usize..).zip(0..lines) {
         let expected_line = expected_lines.get(line_index).copied();
         let actual_line = actual_lines.get(line_index).copied();
         if expected_line != actual_line {
             return format!(
-                "{stream} differs at line {}: expected {:?}, actual {:?}",
-                line_index + 1,
+                "{stream} differs at line {line_number}: expected {:?}, actual {:?}",
                 expected_line.map(text),
                 actual_line.map(text)
             );

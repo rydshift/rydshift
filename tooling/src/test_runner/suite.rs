@@ -12,7 +12,7 @@ use super::fixtures::{FixtureCompilation, compile_fixtures};
 use super::identity::check_wasm_identity;
 use super::pool::run_in_pool;
 use super::process::{remove_directory, text};
-use super::reports::ModuleReport;
+use super::reports::{ModuleReport, Verdict};
 use super::suites::Suite;
 use super::typecheck::{TypeCheckReport, type_check};
 

@@ -157,7 +157,8 @@ fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
             Some(inner) => format!(
                 "{path}({part}) => {{ {}{}}} ",
                 encode(&format!("{tag}_u8")),
-                give(inner, &part, output, depth + 1)
+                // As deep as the type nests, far short of the most a `usize` counts.
+                give(inner, &part, output, depth.saturating_add(1))
             ),
             None => format!("{path} => {{ {}}} ", encode(&format!("{tag}_u8"))),
         }

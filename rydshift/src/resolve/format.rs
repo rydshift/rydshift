@@ -54,26 +54,30 @@ pub fn decode(template: &[u8]) -> Option<Vec<Piece>> {
     let mut next_argument = 0usize;
     loop {
         let head = *template.get(position)?;
-        position += 1;
+        position = position.checked_add(1)?;
         match head {
             0 => return Some(pieces),
             0x80 => {
                 let length = usize::from(read_u16(template, position)?);
-                position += 2;
-                let text = std::str::from_utf8(template.get(position..position + length)?).ok()?;
+                position = position.checked_add(2)?;
+                let text =
+                    std::str::from_utf8(template.get(position..position.checked_add(length)?)?)
+                        .ok()?;
                 pieces.push(Piece::Literal(text.to_string()));
-                position += length;
+                position = position.checked_add(length)?;
             }
             length @ 1..=0x7f => {
                 let length = usize::from(length);
-                let text = std::str::from_utf8(template.get(position..position + length)?).ok()?;
+                let text =
+                    std::str::from_utf8(template.get(position..position.checked_add(length)?)?)
+                        .ok()?;
                 pieces.push(Piece::Literal(text.to_string()));
-                position += length;
+                position = position.checked_add(length)?;
             }
             placeholder if placeholder & 0xc0 == 0xc0 => {
                 let flags = if placeholder & 1 != 0 {
                     let value = read_u32(template, position)?;
-                    position += 4;
+                    position = position.checked_add(4)?;
                     value
                 } else {
                     DEFAULT_FLAGS
@@ -94,12 +98,12 @@ pub fn decode(template: &[u8]) -> Option<Vec<Piece>> {
                 )?;
                 let argument = if placeholder & 8 != 0 {
                     let value = usize::from(read_u16(template, position)?);
-                    position += 2;
+                    position = position.checked_add(2)?;
                     value
                 } else {
                     next_argument
                 };
-                next_argument = argument + 1;
+                next_argument = argument.checked_add(1)?;
                 pieces.push(Piece::Placeholder(Placeholder {
                     argument,
                     fill: char::from_u32(flags & 0x1f_ffff)?,
@@ -142,7 +146,7 @@ fn count(
         return Some((flags & field.flag() != 0).then_some(Count::Literal(0)));
     }
     let value = read_u16(template, *position)?;
-    *position += 2;
+    *position = position.checked_add(2)?;
     Some(Some(if placeholder & field.indirect() != 0 {
         Count::Argument(value)
     } else {
@@ -151,12 +155,12 @@ fn count(
 }
 
 fn read_u16(bytes: &[u8], position: usize) -> Option<u16> {
-    let slice = bytes.get(position..position + 2)?;
+    let slice = bytes.get(position..position.checked_add(2)?)?;
     Some(u16::from_le_bytes([*slice.first()?, *slice.get(1)?]))
 }
 
 fn read_u32(bytes: &[u8], position: usize) -> Option<u32> {
-    let slice = bytes.get(position..position + 4)?;
+    let slice = bytes.get(position..position.checked_add(4)?)?;
     Some(u32::from_le_bytes([
         *slice.first()?,
         *slice.get(1)?,

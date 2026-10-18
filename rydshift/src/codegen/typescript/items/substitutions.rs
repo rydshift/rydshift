@@ -23,10 +23,11 @@ pub(super) fn substitute_trait_type(ty: &Type, declaration: &Trait, selected: &T
             .iter()
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .position(|param| param.id == *parameter)?;
-        if position == 0 {
-            return Some(selected.self_ty.clone());
+        // The first type parameter of a trait is its `Self`.
+        match position.checked_sub(1) {
+            None => Some(selected.self_ty.clone()),
+            Some(argument) => selected.arguments.get(argument).cloned(),
         }
-        selected.arguments.get(position - 1).cloned()
     })
 }
 
