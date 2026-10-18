@@ -8,7 +8,7 @@ traits and generics, formatting, drops and panics all follow Rust. Where
 JavaScript has no equivalent, the generated code calls `@rydshift/mirror`, a typed
 runtime library.
 
-The design, the translation decisions and the roadmap are in
+The design and the translation decisions are in
 [docs/whitepaper.md](docs/whitepaper.md).
 
 > **Status: experimental.** Every construct the test suite covers matches native

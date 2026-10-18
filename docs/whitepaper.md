@@ -13,9 +13,8 @@ translation decision with a set of strategies, a documented default, and a state
 effect on behavioral parity. Constructs that no configured strategy can translate
 are rejected with a diagnostic, never approximated silently.
 
-This document describes the design. Today the compiler implements one strategy
-per decision, chosen for exact parity; section 7 records what is implemented, and
-everything else is the direction the implementation is heading.
+This document describes the design: what each decision is, the strategies it can
+take, and what each costs in parity.
 
 ## 1. Motivation
 
@@ -154,7 +153,8 @@ decision is a configuration error.
 
 ## 5. Decision catalog
 
-"Current" describes the strategy the compiler implements today.
+"Default" is the strategy a build takes where nothing configures the decision: the
+one that keeps exact parity.
 
 ### 5.1 Integers and floats
 
@@ -170,7 +170,7 @@ decision is a configuration error.
     shifts; for code known not to rely on them.
 - **Related:** 64 and 128 bit integers default to `bigint` under every strategy
   except `number-unchecked`. `f32` is `fround` (exact) or `f64` (divergent).
-- **Current:** `checked` or `wrapping` according to the crate's `overflow-checks`
+- **Default:** `checked` or `wrapping` according to the crate's `overflow-checks`
   setting, so debug builds panic and release builds wrap exactly as rustc's
   output does. Widths up to 32 bits, `isize` and `usize` are `number`; 64 and 128
   bit integers are `bigint`; `f32` rounds through `Math.fround`, and a 64 or 128
@@ -194,7 +194,7 @@ decision is a configuration error.
   - `tagged`: `{ tag: "Some", value: T } | { tag: "None" }`. Exact for every `T`.
   - `class`: the `Some` and `None` classes from `@rydshift/mirror`, with Rust's
     combinator methods.
-- **Current:** an exact variant of `nullable`: `T | null`, where a payload that
+- **Default:** an exact variant of `nullable`: `T | null`, where a payload that
   may itself be `null` (`Option<Option<T>>`, `Option<()>`, a type parameter) is
   boxed in a runtime `Some`. Every combinator is lowered.
 
@@ -206,7 +206,7 @@ decision is a configuration error.
   - `throw`: functions return `T` and `Err(e)` becomes a thrown error carrying
     `e`; `?` becomes ordinary propagation. Idiomatic, and only valid where every
     caller handles the error by propagating or matching.
-- **Current:** `tagged`, with `?` lowered as an early return in every position,
+- **Default:** `tagged`, with `?` lowered as an early return in every position,
   applying the `From` conversion of the error type.
 
 ### 5.4 Value semantics
@@ -220,7 +220,7 @@ decision is a configuration error.
     at compile time. Exact where accepted.
   - For `&mut` scalars: `ref-box` (a `{ value }` cell) or `return-values` (the
     function returns the updated values and the caller reassigns).
-- **Current:** `copy-on-move` for `Copy` values, and `ref-box` for `&mut` to
+- **Default:** `copy-on-move` for `Copy` values, and `ref-box` for `&mut` to
   numbers, strings, enums and options; `&mut` to an object is the object, and
   assignment through it replaces its contents in place. A `&mut T` to a type
   parameter is whichever of the two its holder keeps: generic code cannot know,
@@ -253,7 +253,7 @@ decision is a configuration error.
 - **Strategies:** `structural` (a generated or runtime equality for types that
   derive `PartialEq`, and comparison for `PartialOrd`) or `reference` (`===`,
   divergent for structs, tuples and collections).
-- **Current:** `structural`, through the `PartialEq`, `PartialOrd` and `Ord`
+- **Default:** `structural`, through the `PartialEq`, `PartialOrd` and `Ord`
   records of each type.
 
 ### 5.6 Strings
@@ -263,7 +263,7 @@ decision is a configuration error.
   - `utf8`: lengths and indices in UTF-8 bytes, `chars` by code point. Exact.
   - `utf16`: native JavaScript string semantics. Fast, and divergent for any
     non-ASCII text.
-- **Current:** `utf8`. Strings are JavaScript strings; lengths, indices and
+- **Default:** `utf8`. Strings are JavaScript strings; lengths, indices and
   slicing are measured in UTF-8 bytes, slicing inside a character panics like
   Rust, and `chars` iterates code points.
 
@@ -272,7 +272,7 @@ decision is a configuration error.
 - **Strategies:** panics throw a `RustPanic` error (`throw`), or terminate the
   process or worker (`abort`). Indexing, `unwrap` and `expect` are `checked`
   (bounds and presence checked, as in Rust) or `unchecked`.
-- **Current:** `throw` and `checked`, with Rust's panic messages. A binary's
+- **Default:** `throw` and `checked`, with Rust's panic messages. A binary's
   entry module catches a panic that reaches `main`, prints it to standard error
   and exits with status 101; an `Err` returned from `main` prints as
   `Error: {err:?}` and exits with status 1.
@@ -285,7 +285,7 @@ decision is a configuration error.
   configurable, or a class hierarchy.
 - **Fieldless enums:** string literal unions, TypeScript `enum`, or a frozen
   constant object.
-- **Current:** a data type plus an object of functions taking `self`; fieldless
+- **Default:** a data type plus an object of functions taking `self`; fieldless
   enums are string literal unions, others a union tagged by `tag`.
 
 ### 5.9 Traits and generics
@@ -296,7 +296,7 @@ decision is a configuration error.
     each bound.
   - `prototype`: with `class` structs, trait methods become class methods.
 - `dyn Trait` and `impl Trait` resolve to the trait's interface type under both.
-- **Current:** `namespaced`. A generic function takes, after its operands, its
+- **Default:** `namespaced`. A generic function takes, after its operands, its
   const parameters, a dictionary for each bound, and one optional drop function
   for each type parameter whose values may need dropping. A generic impl's
   record is a factory taking the same for the impl, and a trait method takes
@@ -313,7 +313,7 @@ decision is a configuration error.
 - **Strategies:** `camel` (Rust names converted to JavaScript conventions) or
   `preserve`. Under both, a name that collides after conversion, or with a
   reserved word, is a compile error rather than a silent rename.
-- **Current:** `camel`. Every binding is handed out from the names already in
+- **Default:** `camel`. Every binding is handed out from the names already in
   scope: a taken name gets a number (`value2`) and a reserved word an underscore
   (`try_`). The runtime's names are taken in every module, so a local called
   `ok` becomes `ok2`, and a runtime export is imported under a `Mirror` alias
@@ -327,7 +327,7 @@ decision is a configuration error.
 - **Iterators:** `lazy` (generator based, matching Rust's evaluation order) or
   `eager` (array methods, faster, divergent when adapters have side effects or the
   source is infinite).
-- **Current:** `Vec`, arrays and slices are JavaScript arrays operated on by the
+- **Default:** `Vec`, arrays and slices are JavaScript arrays operated on by the
   runtime; maps and sets are runtime classes; iterators are `lazy`. A hash map or
   set iterates in the order of insertion, which is one order its random hasher
   can give; one with a hasher of its own is rejected, since its order is that
@@ -338,7 +338,7 @@ decision is a configuration error.
 - **Strategies:** one ES module per Rust module with relative imports, or a single
   output file with namespaces. The import extension style (`.ts`, `.js` or none)
   and the runtime library specifier are configurable.
-- **Current:** one ES module per Rust module, with `.ts` relative imports and
+- **Default:** one ES module per Rust module, with `.ts` relative imports and
   the runtime imported from `@rydshift/mirror`. A library crate's root is
   `index.ts`; a binary crate's is `bin/<name>.ts`, an entry module that runs
   `main`.
@@ -349,7 +349,7 @@ decision is a configuration error.
 - **Strategies:** `exact` (the runtime implements Rust's format specification,
   including width, precision, alignment, `{:?}` and `{:#?}`) or `template`
   (template literals for plain `{}`, rejecting format specs).
-- **Current:** `exact`.
+- **Default:** `exact`.
 
 ### 5.14 Async and concurrency
 
@@ -358,9 +358,8 @@ decision is a configuration error.
   awaits JavaScript APIs.
 - Threads and data parallelism translate to a worker pool; the design for Rayon
   is in [multithreading.md](multithreading.md).
-- **Current:** futures are generator-backed and polled by the program, so
-  executors written in Rust work unchanged. `Mutex` and `RwLock` work with
-  single-threaded semantics. Threads are not implemented.
+- **Default:** futures are generator-backed and polled by the program, so
+  executors written in Rust work unchanged.
 
 ### 5.15 Dependencies
 
@@ -377,8 +376,6 @@ decision is a configuration error.
   conventions, so the registry is keyed by all three.
 - Procedural macros and build scripts run natively during analysis and are never
   translated.
-- **Current:** not implemented. The compiler translates the selected package
-  only.
 
 ### 5.16 WebAssembly
 
@@ -396,9 +393,8 @@ decision is a configuration error.
   WebAssembly. A build without WebAssembly uses the port; a build with it uses
   the kernel, with identical results and, for the functions where the port is
   slow, less time per call. On a build without it, the compiler notes that
-  enabling WebAssembly would make the code faster. The kernel exists
-  (`mirror/kernel`) and is what the port is verified against; generated code does
-  not use it yet.
+  enabling WebAssembly would make the code faster. The kernel is also the
+  reference the port is verified against.
 - **Islands:** a function the compiler cannot translate, whose signature can
   cross the boundary, is compiled by rustc and called through a generated
   TypeScript function of the same name and signature. The rest of the crate is
@@ -447,12 +443,6 @@ decision is a configuration error.
   so a program has one copy of each static, as it does natively. What only island
   code uses is compiled into the island and never translated; a static that
   holds state and that both sides reach is rejected.
-- **Current:** islands are built by `rydshift build` for a library and its
-  binaries, and by `rydshift compile` for a file: functions of modules and
-  methods of impls, the methods of a standard derive among them, with every kind
-  of value above and values that stay in the island, formatted by their own
-  `Debug` and `Display`, and items set aside by name. Not yet: runtime kernels in
-  generated code.
 
 ### 5.17 Callers outside the translated code
 
@@ -465,17 +455,10 @@ decision is a configuration error.
   `char`, strings) on entry and throws a `TypeError` naming the type and the
   value. Past the entry nothing re-checks, so translated code calling translated
   code pays nothing more than the entry check itself.
-- **Current:** scalar parameters are checked, directly or behind a shared
-  reference. Aggregates built by the caller (an object passed where a struct is
-  expected, an array for a `Vec`) are not, and neither is a field the caller
-  assigns to an object the translated code owns.
-- **Known gap:** the check follows Rust's visibility, but the generated modules
-  export more than that. Every function is exported so that other generated
-  modules can import it, and the methods of trait impls sit in exported records.
-  A caller that imports a crate-private function or calls a record method
-  directly reaches code that checks nothing. Closing it means exporting only what
-  Rust exposes plus what another module actually imports, and checking exactly
-  the first set.
+- **Exports:** a generated module exports what Rust exposes and what another
+  generated module imports, and nothing else, so a caller outside the crate
+  reaches only functions that check what they are given. A method of a trait
+  impl is reached through its record by translated code alone.
 
 ## 6. Non-goals
 
@@ -485,38 +468,3 @@ decision is a configuration error.
 - Lifetimes in the output. They are checked by `rustc` and erased.
 - Complete coverage of `std`. Coverage grows from what real code uses, and
   anything uncovered is rejected.
-
-## 7. Status
-
-Implemented:
-
-- The rustc driver: `rydshift build` for library and binary crates through
-  cargo, `rydshift compile` for single files, and errors reported at their spans.
-- Lowering of the whole expression language: control flow with labels and
-  values, `?`, patterns including slices, bindings by reference and nested
-  options, closures with Rust's capture semantics, const generics, async blocks
-  and functions, hand-written `Future` impls and executors, drop glue for `Drop`,
-  `Rc`, `Arc`, guards and trait objects, and temporaries with Rust's lifetimes.
-- Traits and generics through dictionaries, associated types and constants,
-  default methods, operator traits and generic impls; trait objects with
-  supertrait dispatch, upcasting and shared pointers.
-- The strategies under "Current" in section 5, one per decision.
-- `@rydshift/mirror`: integers and floats, strings, `Option` and `Result`,
-  formatting, `Vec` and slices, `VecDeque`, `HashMap`, `HashSet`, `BTreeMap`,
-  `BTreeSet`, `BinaryHeap`, iterators, `Cell`, `RefCell`, `Rc`, `Weak`, `Mutex`,
-  `RwLock`, futures, `Duration`, `Instant` and `SystemTime`.
-
-Not yet implemented: the `[translation]` configuration and every strategy in
-section 5 other than the current one, attributes, dependencies, WebAssembly,
-threads, and
-the parts of `std` that real code has not needed yet.
-
-Roadmap, in order:
-
-1. **Breadth.** Grow `std` coverage from real crates.
-2. **The decision framework.** `[translation]` configuration, module and item
-   overrides, and the audit report; then alternative strategies for integers,
-   Option and Result, and naming.
-3. **Performance.** Inline JavaScript arithmetic where the types prove it exact.
-4. **Tooling.** A `cargo rydshift` subcommand, translated dependencies with the
-   package registry, and attributes.
