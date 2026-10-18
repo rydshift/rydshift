@@ -86,7 +86,8 @@ pub(super) fn scalar_literal(scalar: ScalarInt, ty: Ty<'_>) -> Option<Literal> {
         TyKind::Char => Literal::Char(u32::try_from(bits).ok().and_then(char::from_u32)?),
         TyKind::Int(_) => {
             let shift = 128_u64.saturating_sub(size);
-            let signed = ((bits << shift) as i128) >> shift;
+            // The value's bits moved to the top, read as signed and moved back: its sign extended.
+            let signed = (bits << shift).cast_signed() >> shift;
             Literal::Int {
                 magnitude: signed.unsigned_abs(),
                 negative: signed < 0,
@@ -96,8 +97,10 @@ pub(super) fn scalar_literal(scalar: ScalarInt, ty: Ty<'_>) -> Option<Literal> {
             magnitude: bits,
             negative: false,
         },
-        TyKind::Float(FloatTy::F32) => Literal::Float(f64::from(f32::from_bits(bits as u32))),
-        TyKind::Float(FloatTy::F64) => Literal::Float(f64::from_bits(bits as u64)),
+        TyKind::Float(FloatTy::F32) => {
+            Literal::Float(f64::from(f32::from_bits(u32::try_from(bits).ok()?)))
+        }
+        TyKind::Float(FloatTy::F64) => Literal::Float(f64::from_bits(u64::try_from(bits).ok()?)),
         _ => return None,
     })
 }

@@ -4,7 +4,7 @@ use rustc_ast::ByRef;
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::{Mutability, RangeEnd};
 use rustc_middle::thir::{Pat, PatKind, PatRangeBoundary};
-use rustc_middle::ty::{FloatTy, Ty, TyKind, Value};
+use rustc_middle::ty::{Ty, TyKind, Value};
 use rustc_span::Span;
 
 use super::super::paths::std_path;
@@ -348,27 +348,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             return Some((Literal::Str(text), Type::Str));
         }
         let scalar = value.try_to_leaf()?;
-        let bits = scalar.to_bits_unchecked();
-        let size = scalar.size().bits();
-        let literal = match value.ty.kind() {
-            TyKind::Bool => Literal::Bool(bits != 0),
-            TyKind::Char => Literal::Char(u32::try_from(bits).ok().and_then(char::from_u32)?),
-            TyKind::Int(_) => {
-                let shift = 128_u64.saturating_sub(size);
-                let signed = ((bits << shift) as i128) >> shift;
-                Literal::Int {
-                    magnitude: signed.unsigned_abs(),
-                    negative: signed < 0,
-                }
-            }
-            TyKind::Uint(_) => Literal::Int {
-                magnitude: bits,
-                negative: false,
-            },
-            TyKind::Float(FloatTy::F32) => Literal::Float(f64::from(f32::from_bits(bits as u32))),
-            TyKind::Float(FloatTy::F64) => Literal::Float(f64::from_bits(bits as u64)),
-            _ => return None,
-        };
+        let literal = super::super::literals::scalar_literal(scalar, value.ty)?;
         Some((literal, self.ty(value.ty, span)))
     }
 
