@@ -13,6 +13,29 @@ members = [
 ]
 resolver = "3"
 
+# What the compiler, its tooling and the translated mirror crate are held to. A fixture is a
+# program whose panics, indexing and unwrapping are what it tests, and the kernel and island
+# crates export through `no_mangle`: those keep tables of their own.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+cast_possible_truncation = "deny"
+cast_possible_wrap = "deny"
+cast_sign_loss = "deny"
+cast_precision_loss = "deny"
+cast_lossless = "deny"
+dbg_macro = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+undocumented_unsafe_blocks = "deny"
+
 # Faster dev compiles; release stays on LLVM. Gated by [unstable] in
 # .cargo/config.toml.
 [profile.dev]

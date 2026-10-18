@@ -5,23 +5,23 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 /// A directory of this test's own, emptied.
-fn scratch(name: &str) -> PathBuf {
+fn scratch(name: &str) -> Result<PathBuf, String> {
     let directory = Path::new(env!("CARGO_TARGET_TMPDIR"))
         .join("cli")
         .join(name);
     match std::fs::remove_dir_all(&directory) {
         Ok(()) => {}
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => panic!("cannot empty {}: {error}", directory.display()),
+        Err(error) => return Err(format!("cannot empty {}: {error}", directory.display())),
     }
     std::fs::create_dir_all(&directory)
-        .unwrap_or_else(|error| panic!("cannot make {}: {error}", directory.display()));
-    directory
+        .map_err(|error| format!("cannot make {}: {error}", directory.display()))?;
+    Ok(directory)
 }
 
 /// Runs the compiler with `arguments`. Every file compiled alone builds its island under one
 /// directory, so the standard library for the island's target is compiled once for all.
-fn rydshift(arguments: &[&str]) -> Output {
+fn rydshift(arguments: &[&str]) -> Result<Output, String> {
     Command::new(env!("CARGO_BIN_EXE_rydshift"))
         .args(arguments)
         .env(
@@ -29,24 +29,24 @@ fn rydshift(arguments: &[&str]) -> Output {
             Path::new(env!("CARGO_TARGET_TMPDIR")).join("compile"),
         )
         .output()
-        .unwrap_or_else(|error| panic!("cannot run rydshift: {error}"))
+        .map_err(|error| format!("cannot run rydshift: {error}"))
 }
 
-fn deno(script: &Path) -> Output {
+fn deno(script: &Path) -> Result<Output, String> {
     Command::new("deno")
         .args(["run", "-A"])
         .arg(script)
         .output()
-        .unwrap_or_else(|error| panic!("cannot run deno: {error}"))
+        .map_err(|error| format!("cannot run deno: {error}"))
 }
 
 fn text(bytes: &[u8]) -> String {
     String::from_utf8_lossy(bytes).into_owned()
 }
 
-fn write(path: &Path, content: &str) {
+fn write(path: &Path, content: &str) -> Result<(), String> {
     std::fs::write(path, content)
-        .unwrap_or_else(|error| panic!("cannot write {}: {error}", path.display()));
+        .map_err(|error| format!("cannot write {}: {error}", path.display()))
 }
 
 const LIBRARY: &str = r#"
@@ -65,10 +65,10 @@ pub fn translated() -> u32 {
 "#;
 
 #[test]
-fn a_library_compiled_alone_has_its_island_built_beside_it() {
-    let directory = scratch("library");
+fn a_library_compiled_alone_has_its_island_built_beside_it() -> Result<(), String> {
+    let directory = scratch("library")?;
     let source = directory.join("measures.rs");
-    write(&source, LIBRARY);
+    write(&source, LIBRARY)?;
     let out = directory.join("out");
     let compiled = rydshift(&[
         "compile",
@@ -76,7 +76,7 @@ fn a_library_compiled_alone_has_its_island_built_beside_it() {
         &source.display().to_string(),
         "--out",
         &out.display().to_string(),
-    ]);
+    ])?;
     assert!(
         compiled.status.success(),
         "rydshift compile failed:\n{}",
@@ -89,15 +89,16 @@ fn a_library_compiled_alone_has_its_island_built_beside_it() {
     write(
         &script,
         "import { width, label, translated } from \"./out/index.ts\";\nconsole.log(width(), label(\"x\"), translated());\n",
-    );
-    let ran = deno(&script);
+    )?;
+    let ran = deno(&script)?;
     assert!(ran.status.success(), "deno failed:\n{}", text(&ran.stderr));
     assert_eq!(text(&ran.stdout), "8 <x> 16\n");
+    Ok(())
 }
 
 #[test]
-fn a_binary_compiled_alone_runs_with_its_island() {
-    let directory = scratch("binary");
+fn a_binary_compiled_alone_runs_with_its_island() -> Result<(), String> {
+    let directory = scratch("binary")?;
     let source = directory.join("tool.rs");
     write(
         &source,
@@ -118,7 +119,7 @@ fn main() {
     checked(30);
 }
 "#,
-    );
+    )?;
     let out = directory.join("out");
     let compiled = rydshift(&[
         "compile",
@@ -127,14 +128,14 @@ fn main() {
         &source.display().to_string(),
         "--out",
         &out.display().to_string(),
-    ]);
+    ])?;
     assert!(
         compiled.status.success(),
         "rydshift compile failed:\n{}",
         text(&compiled.stderr)
     );
     assert!(out.join("bin/tool.wasm").is_file(), "no island was written");
-    let ran = deno(&out.join("bin/tool.ts"));
+    let ran = deno(&out.join("bin/tool.ts"))?;
     assert_eq!(
         text(&ran.stdout),
         "a word is 8 bytes\nchecked: 3\n",
@@ -147,16 +148,17 @@ fn main() {
         "{}",
         text(&ran.stderr)
     );
+    Ok(())
 }
 
 #[test]
-fn a_file_that_needs_no_island_has_none() {
-    let directory = scratch("plain");
+fn a_file_that_needs_no_island_has_none() -> Result<(), String> {
+    let directory = scratch("plain")?;
     let source = directory.join("plain.rs");
     write(
         &source,
         "pub fn doubled(value: u32) -> u32 {\n    value * 2\n}\n",
-    );
+    )?;
     let out = directory.join("out");
     let compiled = rydshift(&[
         "compile",
@@ -164,46 +166,49 @@ fn a_file_that_needs_no_island_has_none() {
         &source.display().to_string(),
         "--out",
         &out.display().to_string(),
-    ]);
+    ])?;
     assert!(compiled.status.success(), "{}", text(&compiled.stderr));
     let mut written: Vec<String> = std::fs::read_dir(&out)
-        .unwrap_or_else(|error| panic!("cannot read {}: {error}", out.display()))
+        .map_err(|error| format!("cannot read {}: {error}", out.display()))?
         .filter_map(|entry| entry.ok())
         .map(|entry| entry.file_name().to_string_lossy().into_owned())
         .collect();
     written.sort();
     assert_eq!(written, ["index.ts"]);
+    Ok(())
 }
 
 #[test]
-fn a_file_with_what_needs_an_island_is_refused_without_the_opt_in() {
-    let directory = scratch("refused");
+fn a_file_with_what_needs_an_island_is_refused_without_the_opt_in() -> Result<(), String> {
+    let directory = scratch("refused")?;
     let source = directory.join("measures.rs");
-    write(&source, LIBRARY);
+    write(&source, LIBRARY)?;
     let compiled = rydshift(&[
         "compile",
         &source.display().to_string(),
         "--out",
         &directory.join("out").display().to_string(),
-    ]);
+    ])?;
     assert_eq!(compiled.status.code(), Some(1));
     assert!(
         text(&compiled.stderr).contains("Rust code too complex to compile without wasm"),
         "{}",
         text(&compiled.stderr)
     );
+    Ok(())
 }
 
 #[test]
-fn an_option_the_command_line_does_not_have_is_refused() {
-    let refused = rydshift(&["compile", "--wsam", "file.rs", "--out", "out"]);
+fn an_option_the_command_line_does_not_have_is_refused() -> Result<(), String> {
+    let refused = rydshift(&["compile", "--wsam", "file.rs", "--out", "out"])?;
     assert_eq!(refused.status.code(), Some(2));
     assert!(text(&refused.stderr).contains("error: unknown option `--wsam`"));
     assert!(text(&refused.stderr).contains("usage:"));
+    Ok(())
 }
 
 #[test]
-fn a_command_line_that_says_too_little_or_too_much_is_refused() {
+fn a_command_line_that_says_too_little_or_too_much_is_refused() -> Result<(), String> {
     let cases: [(&[&str], &str); 7] = [
         (&[], "missing command"),
         (
@@ -223,34 +228,35 @@ fn a_command_line_that_says_too_little_or_too_much_is_refused() {
         ),
     ];
     for (arguments, message) in cases {
-        let refused = rydshift(arguments);
+        let refused = rydshift(arguments)?;
         assert_eq!(refused.status.code(), Some(2), "{arguments:?}");
         let stderr = text(&refused.stderr);
         assert!(stderr.contains(message), "{arguments:?}: {stderr}");
         assert!(stderr.contains("usage:"), "{arguments:?}: {stderr}");
     }
+    Ok(())
 }
 
 /// A package of its own, its library `source`, with `rydshift.toml` beside its manifest when
 /// `settings` is given.
-fn package(directory: &Path, source: &str, settings: Option<&str>) -> PathBuf {
+fn package(directory: &Path, source: &str, settings: Option<&str>) -> Result<PathBuf, String> {
     std::fs::create_dir_all(directory.join("src"))
-        .unwrap_or_else(|error| panic!("cannot make {}: {error}", directory.display()));
+        .map_err(|error| format!("cannot make {}: {error}", directory.display()))?;
     let manifest = directory.join("Cargo.toml");
     write(
         &manifest,
         "[package]\nname = \"measures\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n[workspace]\n",
-    );
-    write(&directory.join("src/lib.rs"), source);
+    )?;
+    write(&directory.join("src/lib.rs"), source)?;
     if let Some(settings) = settings {
-        write(&directory.join("rydshift.toml"), settings);
+        write(&directory.join("rydshift.toml"), settings)?;
     }
-    manifest
+    Ok(manifest)
 }
 
 /// `rydshift build` of the package at `manifest`, with `RYDSHIFT_CONFIG` set when `config` is
 /// given.
-fn build(manifest: &Path, out: &Path, config: Option<&Path>) -> Output {
+fn build(manifest: &Path, out: &Path, config: Option<&Path>) -> Result<Output, String> {
     let mut command = Command::new(env!("CARGO_BIN_EXE_rydshift"));
     command
         .args(["build", "--manifest-path"])
@@ -263,18 +269,19 @@ fn build(manifest: &Path, out: &Path, config: Option<&Path>) -> Output {
     }
     command
         .output()
-        .unwrap_or_else(|error| panic!("cannot run rydshift: {error}"))
+        .map_err(|error| format!("cannot run rydshift: {error}"))
 }
 
 #[test]
-fn the_settings_beside_the_manifest_are_read_and_the_environment_overrides_them() {
-    let directory = scratch("settings");
+fn the_settings_beside_the_manifest_are_read_and_the_environment_overrides_them()
+-> Result<(), String> {
+    let directory = scratch("settings")?;
     let manifest = package(
         &directory.join("package"),
         LIBRARY,
         Some("wasm = true\nwasm_island = 1\n"),
-    );
-    let beside = build(&manifest, &directory.join("out"), None);
+    )?;
+    let beside = build(&manifest, &directory.join("out"), None)?;
     assert_eq!(beside.status.code(), Some(1));
     let stderr = text(&beside.stderr);
     assert!(stderr.contains("rydshift.toml"), "{stderr}");
@@ -283,9 +290,9 @@ fn the_settings_beside_the_manifest_are_read_and_the_environment_overrides_them(
     // The environment's file is read in place of the one beside the manifest, which would
     // have opted in.
     let overriding = directory.join("override.toml");
-    write(&overriding, "");
-    write(&directory.join("package/rydshift.toml"), "wasm = true\n");
-    let overridden = build(&manifest, &directory.join("out"), Some(&overriding));
+    write(&overriding, "")?;
+    write(&directory.join("package/rydshift.toml"), "wasm = true\n")?;
+    let overridden = build(&manifest, &directory.join("out"), Some(&overriding))?;
     assert_eq!(overridden.status.code(), Some(1));
     let stderr = text(&overridden.stderr);
     assert!(
@@ -297,43 +304,45 @@ fn the_settings_beside_the_manifest_are_read_and_the_environment_overrides_them(
         &manifest,
         &directory.join("out"),
         Some(&directory.join("absent.toml")),
-    );
+    )?;
     assert_eq!(missing.status.code(), Some(1));
     let stderr = text(&missing.stderr);
     assert!(
         stderr.contains("cannot read") && stderr.contains("absent.toml"),
         "{stderr}"
     );
+    Ok(())
 }
 
 #[test]
-fn a_library_and_its_binary_are_laid_out_apart() {
-    let directory = scratch("layout");
+fn a_library_and_its_binary_are_laid_out_apart() -> Result<(), String> {
+    let directory = scratch("layout")?;
     let root = directory.join("package");
     let manifest = package(
         &root,
         "pub mod bin;\npub mod index;\n\npub fn greeting() -> &'static str {\n    \"hello\"\n}\n",
         None,
-    );
+    )?;
     write(
         &root.join("src/bin.rs"),
         "pub fn tool() -> u8 {\n    1\n}\n",
-    );
+    )?;
     write(
         &root.join("src/index.rs"),
         "pub fn page() -> u8 {\n    2\n}\n",
-    );
+    )?;
     write(
         &root.join("src/main.rs"),
         "fn main() {\n    println!(\"{} {}\", measures::greeting(), measures::bin::tool() + measures::index::page());\n}\n",
-    );
+    )?;
     let out = directory.join("out");
-    let built = build(&manifest, &out, None);
+    let built = build(&manifest, &out, None)?;
     assert!(built.status.success(), "{}", text(&built.stderr));
     for file in ["index.ts", "bin_.ts", "index_.ts", "bin/measures.ts"] {
         assert!(out.join(file).is_file(), "{file} was not written");
     }
-    let ran = deno(&out.join("bin/measures.ts"));
+    let ran = deno(&out.join("bin/measures.ts"))?;
     assert!(ran.status.success(), "{}", text(&ran.stderr));
     assert_eq!(text(&ran.stdout), "hello 3\n");
+    Ok(())
 }

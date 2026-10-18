@@ -10,11 +10,11 @@ const PREFIX: &str = "rydshift: ";
 const LISTED: &str = "tests/diagnostics.txt";
 
 #[test]
-fn every_diagnostic_is_expected_by_a_program_or_listed() {
+fn every_diagnostic_is_expected_by_a_program_or_listed() -> Result<(), String> {
     let tooling = Path::new(env!("CARGO_MANIFEST_DIR"));
     let root = tooling.join("..");
     let mut messages = BTreeSet::new();
-    for file in files(&root.join("rydshift/src")) {
+    for file in files(&root.join("rydshift/src"))? {
         // A module of unit tests holds their inputs.
         if file.components().any(|part| part.as_os_str() == "tests") {
             continue;
@@ -25,7 +25,7 @@ fn every_diagnostic_is_expected_by_a_program_or_listed() {
         messages.extend(literals(compiled));
     }
     let mut expected = Vec::new();
-    for file in files(&root.join("fixtures/fail")) {
+    for file in files(&root.join("fixtures/fail"))? {
         let source = std::fs::read_to_string(&file).expect("a reject fixture is readable");
         expected.extend(expectations(&source));
     }
@@ -58,15 +58,19 @@ fn every_diagnostic_is_expected_by_a_program_or_listed() {
         }
     }
     assert!(problems.is_empty(), "{}", problems.join("\n"));
+    Ok(())
 }
 
-fn files(directory: &Path) -> Vec<PathBuf> {
+fn files(directory: &Path) -> Result<Vec<PathBuf>, String> {
     let mut found = Vec::new();
     let mut pending = vec![directory.to_path_buf()];
     while let Some(next) = pending.pop() {
-        let entries = std::fs::read_dir(&next).expect("a source directory is readable");
+        let entries = std::fs::read_dir(&next)
+            .map_err(|error| format!("cannot read {}: {error}", next.display()))?;
         for entry in entries {
-            let path = entry.expect("a directory entry is readable").path();
+            let path = entry
+                .map_err(|error| format!("cannot read an entry of {}: {error}", next.display()))?
+                .path();
             if path.is_dir() {
                 pending.push(path);
             } else if path.extension().is_some_and(|extension| extension == "rs") {
@@ -75,7 +79,7 @@ fn files(directory: &Path) -> Vec<PathBuf> {
         }
     }
     found.sort();
-    found
+    Ok(found)
 }
 
 /// The string literals of `source` that start with the prefix, as written: escapes resolved,

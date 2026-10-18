@@ -364,6 +364,12 @@ pixi run npm run test:e2e   # build, then the browser spec
   `mirror/typescript` with its own tests. A family whose members all become the same kind
   of call is one table (`named_methods!`, `parsed_items!`), not a match arm per member.
 - **Rust:** `cargo fmt`, and `cargo clippy --workspace --all-targets
-  --all-features -- -D warnings` must pass, fixtures included.
+  --all-features -- -D warnings` must pass, fixtures included. The compiler, the tooling and
+  the `mirror` crate inherit the workspace's `[workspace.lints]`: no `unsafe`, no `unwrap`,
+  `expect`, `panic!`, `todo!`, `unimplemented!` or indexing outside tests (`clippy.toml`
+  allows those in them), no lossy or sign-changing `as` cast, and no `allow` attribute. A
+  failure a function can meet is returned, a test helper's too. The fixtures, whose panics,
+  indexing and `dbg!` are what they test, and the kernel and island crates, which export
+  through `no_mangle`, keep tables of their own.
 - **TypeScript:** the runtime must build with `pixi run build:mirror` and pass
   `pixi run test:mirror`.
