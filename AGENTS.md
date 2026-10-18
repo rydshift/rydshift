@@ -171,7 +171,9 @@ With the opt-in, a library with functions set aside is compiled a second time, b
 and every module with a binding imports that. The second run is `cargo rustc --lib
 --crate-type cdylib -Zbuild-std=std,panic_unwind` with `-C panic=unwind`, through the same
 wrapper: the first build of a target directory compiles the standard library and needs the
-network for its dependencies. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
+network for its dependencies. An island is always optimized (`opt-level = 3`), the standard
+library compiled for it too, with the overflow checks and debug assertions of the profile the
+crate was analysed with: run time is worth more than build time. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
 the build has one, and is a `build.rustflags` configuration otherwise. The result is
 refused unless it exports every island function, takes nothing its host does not provide
 and can unwind. It links with `--allow-undefined`, so a function the crate declares in an

@@ -172,12 +172,17 @@ fn build_island(
             build.args([
                 "-Zbuild-std=std,panic_unwind",
                 // The island is compiled by LLVM whatever the profile's code generator is,
-                // and carries no debug information to the page that loads it.
+                // carries no debug information to the page that loads it, and is optimized:
+                // what runs in it is code no back end could translate, and runs as fast as
+                // rustc makes it. Optimizing keeps the profile's overflow checks and debug
+                // assertions, which the island's session holds to the analysis's.
                 "-Zcodegen-backend",
                 "--config",
                 "profile.dev.codegen-backend=\"llvm\"",
                 "--config",
                 "profile.dev.debug=false",
+                "--config",
+                "profile.dev.opt-level=3",
             ]);
             match unwinding(
                 std::env::var_os("CARGO_ENCODED_RUSTFLAGS"),
