@@ -185,7 +185,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 values,
             ),
-            Some(Type::Adt(_, _)) => {
+            // Any other type is parsed by its own `FromStr`: one of the program's, one generic
+            // code is handed, and `bool`, `char` and `String`, whose records the runtime has.
+            Some(
+                Type::Adt(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Bool
+                | Type::Char
+                | Type::Std(StdType::String, _),
+            ) => {
                 let Some(record) = impls
                     .first()
                     .and_then(|proof| self.trait_record(proof, span))
@@ -197,8 +206,6 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(
                 Type::Unit
                 | Type::Never
-                | Type::Bool
-                | Type::Char
                 | Type::Str
                 | Type::Reference { .. }
                 | Type::Tuple(_)
@@ -207,11 +214,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Function { .. }
                 | Type::TraitObject(_)
                 | Type::Host(_)
-                | Type::Parameter(_)
-                | Type::Projection { .. }
                 | Type::Std(_, _),
             )
-            | None => self.rejected(span, "rydshift: parsing this type is not generated"),
+            | None => self.rejected(span, "rydshift: str::parse into a type with no FromStr"),
         }
     }
 

@@ -6,6 +6,7 @@ import type {
   Debug,
   Default,
   Display,
+  FromStr,
   Hash,
   LowerExp,
   LowerHex,
@@ -162,6 +163,7 @@ export interface IntegerNamespace<T extends Integer> {
   readonly Hash: Hash<T>;
   readonly Clone: Clone<T>;
   readonly Default: Default<T>;
+  readonly FromStr: FromStr<T, ParseIntError>;
   readonly sumIdentity: T;
   readonly productIdentity: T;
   readonly Display: Display<T>;

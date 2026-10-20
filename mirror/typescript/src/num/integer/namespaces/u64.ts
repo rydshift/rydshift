@@ -30,7 +30,7 @@ import {
 	checkedIsqrt as generalCheckedIsqrt, checkedNextPowerOfTwo as generalCheckedNextPowerOfTwo,
 	clamp as generalClamp, cloneRecord, defaultRecord, fromBeBytes as generalFromBeBytes,
 	fromLeBytes as generalFromLeBytes, fromNeBytes as generalFromNeBytes, fromStr as generalFromStr,
-	ilog as generalIlog, ilog10 as generalIlog10, ilog2 as generalIlog2,
+	fromStrRecord, ilog as generalIlog, ilog10 as generalIlog10, ilog2 as generalIlog2,
 	isMultipleOf as generalIsMultipleOf, isPowerOfTwo as generalIsPowerOfTwo, isqrt as generalIsqrt,
 	lowerExpRecord, max as generalMax, min as generalMin, nextPowerOfTwo as generalNextPowerOfTwo,
 	partialOrdRecord, toBeBytes as generalToBeBytes, toLeBytes as generalToLeBytes,
@@ -314,6 +314,7 @@ export const Ord: Members["Ord"] = /* @__PURE__ */ ord(STATE);
 export const Hash: Members["Hash"] = /* @__PURE__ */ hash(STATE);
 export const Clone: Members["Clone"] = /* @__PURE__ */ cloneRecord();
 export const Default: Members["Default"] = /* @__PURE__ */ defaultRecord(STATE);
+export const FromStr: Members["FromStr"] = /* @__PURE__ */ fromStrRecord(STATE);
 export const sumIdentity: Members["sumIdentity"] = 0n;
 export const productIdentity: Members["productIdentity"] = 1n;
 export const Display: Members["Display"] = /* @__PURE__ */ display(STATE);

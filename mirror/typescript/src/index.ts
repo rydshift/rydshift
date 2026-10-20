@@ -10,6 +10,7 @@ export {
 	deref,
 	Destructor,
 	Dyn,
+	Never,
 	fieldRef,
 	indexRef,
 	isRef,

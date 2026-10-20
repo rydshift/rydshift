@@ -77,15 +77,19 @@ export {
 	splitAt,
 	splitAtChecked,
 	extend,
+} from "../str.ts";
+export {
 	PartialEqStr as PartialEq,
 	PartialOrdStr as PartialOrd,
 	OrdStr as Ord,
 	HashStr as Hash,
 	CloneStr as Clone,
 	DefaultStr as Default,
+	FromStrStr as FromStr,
+	fromStr,
 	DisplayStr as Display,
 	DebugStr as Debug,
-} from "../str.ts";
+} from "../records.ts";
 export {
 	utf8Length as len,
 	isAscii,

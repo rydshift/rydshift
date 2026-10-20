@@ -42,6 +42,7 @@ const RECORDS = new Map(Object.entries({
 	Hash: "hash",
 	Clone: "cloneRecord",
 	Default: "defaultRecord",
+	FromStr: "fromStrRecord",
 	Display: "display",
 	Debug: "display",
 	LowerHex: "lowerHex",

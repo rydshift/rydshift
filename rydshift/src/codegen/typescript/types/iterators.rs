@@ -80,6 +80,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::CharTryFromError
             | StdType::Duration
             | StdType::ParseFloatError
+            | StdType::ParseBoolError
+            | StdType::ParseCharError
             | StdType::Ordering
             | StdType::Alignment
             | StdType::AssertKind
@@ -175,6 +177,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::CharTryFromError
             | StdType::Duration
             | StdType::ParseFloatError
+            | StdType::ParseBoolError
+            | StdType::ParseCharError
             | StdType::Ordering
             | StdType::Alignment
             | StdType::AssertKind

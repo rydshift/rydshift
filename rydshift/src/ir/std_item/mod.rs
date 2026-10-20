@@ -147,6 +147,8 @@ pub enum StdType {
     CharTryFromError,
     Duration,
     ParseFloatError,
+    ParseBoolError,
+    ParseCharError,
     Ordering,
     /// `fmt::Alignment`.
     Alignment,
@@ -247,6 +249,8 @@ impl StdType {
             "core::char::convert::CharTryFromError" => Self::CharTryFromError,
             "core::time::Duration" => Self::Duration,
             "core::num::float_parse::ParseFloatError" => Self::ParseFloatError,
+            "core::str::error::ParseBoolError" => Self::ParseBoolError,
+            "core::char::convert::ParseCharError" => Self::ParseCharError,
             "core::cmp::Ordering" => Self::Ordering,
             "core::fmt::Alignment" | "core::fmt::rt::Alignment" => Self::Alignment,
             "core::panicking::AssertKind" => Self::AssertKind,

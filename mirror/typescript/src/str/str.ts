@@ -2,11 +2,6 @@ import { panic } from "../lang/panic.ts";
 import { invalidArgument } from "../lang/boundary.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Formatter } from "../fmt/fmt.ts";
-import type { Clone, Debug, Default, Display, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
-import type { Hasher } from "../hash/hash.ts";
-import type { Result } from "../result/index.ts";
-import { err, ok } from "../result/result.ts";
 import { codePoint, escapeCharDebug, isAsciiWhitespace, isRustWhitespace } from "../char/char.ts";
 import { inRanges, mapped } from "../char/properties.ts";
 import { CASE_IGNORABLE, CASED, TO_LOWERCASE_EXPANSIONS, TO_LOWERCASE_RUNS, TO_UPPERCASE_EXPANSIONS, TO_UPPERCASE_RUNS } from "../char/unicode.ts";
@@ -15,8 +10,6 @@ import { type ArrayIter, type UncountedIter, Iter } from "../iter/iter.ts";
 import type { RangeBounds } from "../ops/range.ts";
 import { of, uncounted } from "../iter/sources.ts";
 import { chars } from "./iterators.ts";
-import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
-import { writeStr as writeStrHasher } from "../hash/hash.ts";
 import { consume } from "../iter/consume.ts";
 
 export type StrPattern = string | readonly string[] | ((character: string) => boolean);
@@ -481,19 +474,3 @@ export function extend(value: string, values: Iterable<string>): string {
   });
   return result;
 }
-
-export const PartialEqStr = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
-
-export const PartialOrdStr = { partialCmp: compare } satisfies PartialOrd<string>;
-
-export const OrdStr = { cmp: compare } satisfies Ord<string>;
-
-export const HashStr = { hash: (value: string, state: Hasher) => writeStrHasher(state, value), primitiveKey: true } satisfies Hash<string> & { primitiveKey: true };
-
-export const CloneStr = { clone: (value: string) => value } satisfies Clone<string>;
-
-export const DefaultStr = { default: () => "" } satisfies Default<string>;
-
-export const DisplayStr = { fmt: (value: string, formatter: Formatter) => padFormatter(formatter, value) } satisfies Display<string>;
-
-export const DebugStr = { fmt: (value: string, formatter: Formatter) => writeStrFormatter(formatter, `"${[...value].map((character) => escapeCharDebug(character, "\"")).join("")}"`) } satisfies Debug<string>;

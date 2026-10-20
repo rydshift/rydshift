@@ -1,7 +1,7 @@
 import { invalidArgument } from "../../lang/boundary.ts";
 import type { Hasher } from "../../hash/hash.ts";
 import { panic } from "../../lang/panic.ts";
-import type { Clone, Debug, Default, Display, LowerExp, LowerHex, PartialEq, PartialOrd, UpperHex, Binary } from "../../lang/traits.ts";
+import type { Clone, Debug, Default, Display, FromStr, LowerExp, LowerHex, PartialEq, PartialOrd, UpperHex, Binary } from "../../lang/traits.ts";
 import type { Ordering } from "../../cmp/index.ts";
 import type { Result } from "../../result/index.ts";
 import { bitsOf, displayFloat, floatFromBits, scientificExact, scientificFromShortest, shortest, special } from "./format.ts";
@@ -273,6 +273,10 @@ export function fromBitsF64(bits: bigint): number {
 
 export function fromStr(single: boolean, value: string): Result<number, ParseFloatError> {
   return parseFloatValue(value, single);
+}
+
+export function fromStrRecord(single: boolean): FromStr<number, ParseFloatError> {
+  return { fromStr: (value) => fromStr(single, value) };
 }
 
 /** An integer of 64 bits or more cast to `f32`: rounded once, to the nearest `f32`. */

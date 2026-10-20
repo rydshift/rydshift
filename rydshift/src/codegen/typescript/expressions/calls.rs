@@ -240,6 +240,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::FromIterator
                 | StdTraitMethodName::Index
                 | StdTraitMethodName::Hash
+                | StdTraitMethodName::FromStr
                 | StdTraitMethodName::Format(_) => self.standard_trait_call(
                     method.method,
                     &call.proofs,

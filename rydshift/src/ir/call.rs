@@ -59,6 +59,8 @@ pub enum StdTraitMethodName {
     FromIterator,
     Index,
     Hash,
+    /// `FromStr::from_str`, which parses as `str::parse` does.
+    FromStr,
     Format(FmtTrait),
 }
 
@@ -89,6 +91,10 @@ impl StdTraitMethod {
             "core::ops::index::Index::index" => Self {
                 trait_id: StdTrait::Index,
                 method: StdTraitMethodName::Index,
+            },
+            "core::str::traits::FromStr::from_str" => Self {
+                trait_id: StdTrait::FromStr,
+                method: StdTraitMethodName::FromStr,
             },
             "core::hash::Hash::hash" => Self {
                 trait_id: StdTrait::Hash,

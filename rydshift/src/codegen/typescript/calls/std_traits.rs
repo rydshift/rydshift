@@ -47,6 +47,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::FromIterator => TraitMethod::FromIter.as_str(),
                 StdTraitMethodName::Index => TraitMethod::Index.as_str(),
                 StdTraitMethodName::Hash => TraitMethod::Hash.as_str(),
+                StdTraitMethodName::FromStr => TraitMethod::FromStr.as_str(),
                 StdTraitMethodName::Format(_) => TraitMethod::Fmt.as_str(),
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
@@ -108,6 +109,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::FromIterator => from_iterator_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Index => index_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Hash => None,
+            StdTraitMethodName::FromStr => Some(StdItem::String(StringFunction::Parse)),
             StdTraitMethodName::Format(_) => None,
             StdTraitMethodName::Into => None,
         };
@@ -117,7 +119,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: this impl of a standard trait is not generated",
             );
         };
-        if method == StdTraitMethodName::From && matches!(item, StdItem::Num(NumFunction::From)) {
+        // `from_str` parses by the proof of `FromStr` itself, as `str::parse` does.
+        if method == StdTraitMethodName::FromStr
+            || method == StdTraitMethodName::From && matches!(item, StdItem::Num(NumFunction::From))
+        {
             return self.std_call(
                 StdCall {
                     item,

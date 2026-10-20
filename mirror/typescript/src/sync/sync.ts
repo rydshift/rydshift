@@ -11,7 +11,7 @@ import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 import type { Debug, Display } from "../lang/traits.ts";
 import { DebugBool } from "../bool/bool.ts";
-import { DebugStr } from "../str/str.ts";
+import { DebugStr } from "../str/records.ts";
 import type { TryLockError } from "./index.ts";
 
 export class PoisonError<T> {

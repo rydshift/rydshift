@@ -330,7 +330,10 @@ one that keeps exact parity.
   trait object behind `Rc`, `RefCell` or a guard it is those wrappers, so
   `Rc<RefCell<T>>` coerces to `Rc<RefCell<dyn Trait>>` and keeps sharing its
   allocation. The vtable holds the trait's methods, each supertrait's record by
-  name (which makes upcasting a spread), and the concrete type's drop glue.
+  name (which makes upcasting a spread), and the concrete type's drop glue. A
+  standard type has the record of each trait it implements that a bound can ask
+  for, `FromStr` among them, so `text.parse::<T>()` and `T::from_str` in generic
+  code parse through the record of the bound.
 
 ### 5.10 Naming
 

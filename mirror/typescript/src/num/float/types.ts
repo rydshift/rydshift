@@ -5,6 +5,7 @@ import type {
   Debug,
   Default,
   Display,
+  FromStr,
   Hash,
   LowerExp,
   LowerHex,
@@ -111,6 +112,7 @@ export interface FloatNamespace<Bits extends number | bigint> {
   readonly Hash: Hash<number>;
   readonly Clone: Clone<number>;
   readonly Default: Default<number>;
+  readonly FromStr: FromStr<number, ParseFloatError>;
   /** `Sum` starts from `-0.0`, so an empty or all `-0.0` sum is `-0.0` like std. */
   readonly sumIdentity: number;
   readonly productIdentity: number;

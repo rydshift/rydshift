@@ -6,7 +6,7 @@ import type { IntegerState } from "./state.ts";
 import type { Result } from "../../result/index.ts";
 import type { ParseIntError } from "./errors.ts";
 import type { CastSourceKind } from "./types.ts";
-import type { Clone, Default, LowerExp, PartialOrd, UpperExp } from "../../lang/traits.ts";
+import type { Clone, Default, FromStr, LowerExp, PartialOrd, UpperExp } from "../../lang/traits.ts";
 import { padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
 
 export function min<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
@@ -155,6 +155,10 @@ export function toString<T extends Integer>(spec: IntegerState<T>, value: T): st
 
 export function fromStr<T extends Integer>(spec: IntegerState<T>, value: string): Result<T, ParseIntError> {
   return parse(spec, value, 10);
+}
+
+export function fromStrRecord<T extends Integer>(spec: IntegerState<T>): FromStr<T, ParseIntError> {
+  return { fromStr: (value) => fromStr(spec, value) };
 }
 
 export function toLeBytes<T extends Integer>(spec: IntegerState<T>, value: T): number[] {

@@ -42,6 +42,7 @@ const FLOAT_RECORDS = new Map(Object.entries({
 	Hash: "hashRecord(SINGLE)",
 	Clone: "cloneRecord()",
 	Default: "defaultRecord()",
+	FromStr: "fromStrRecord(SINGLE)",
 	Display: "displayRecord(SINGLE)",
 	Debug: "debugRecord(SINGLE)",
 	LowerHex: "lowerHexRecord(SINGLE)",

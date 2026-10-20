@@ -5,6 +5,7 @@ import type {
   Debug,
   Default,
   Display,
+  FromStr,
   Hash,
   Ord,
   PartialEq,
@@ -46,6 +47,8 @@ export function fromStr(value: string): Result<boolean, ParseBoolError> {
     if (value === "false") return { ok: true, value: false };
     return { ok: false, error: new ParseBoolError() };
   }
+
+export const FromStrBool: FromStr<boolean, ParseBoolError> = { fromStr };
 
 export const Not = { not: (value: boolean): boolean => !value };
 

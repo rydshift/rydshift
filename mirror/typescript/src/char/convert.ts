@@ -1,4 +1,4 @@
-import type { Debug, Display } from "../lang/traits.ts";
+import type { Debug, Display, FromStr } from "../lang/traits.ts";
 import type { Result } from "../result/index.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 
@@ -64,3 +64,5 @@ export function tryFromU32(value: number): Result<string, CharTryFromError> {
   ) return { ok: true, value: String.fromCodePoint(value) };
   return { ok: false, error: new CharTryFromError() };
 }
+
+export const FromStrChar: FromStr<string, ParseCharError> = { fromStr };

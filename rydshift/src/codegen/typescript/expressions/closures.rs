@@ -48,6 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::FromIterator
                 | StdTraitMethodName::Index
                 | StdTraitMethodName::Hash
+                | StdTraitMethodName::FromStr
                 | StdTraitMethodName::Format(_) => {
                     return self
                         .rejected(span, "rydshift: this trait function value is not generated");

@@ -7,12 +7,13 @@ import {
 	abs as generalAbs, add as generalAdd, binaryRecord, ceil as generalCeil, clamp as generalClamp,
 	cloneRecord, copysign as generalCopysign, debugRecord, defaultRecord, displayRecord,
 	div as generalDiv, expRecord, expect as generalExpect, floor as generalFloor, fract as generalFract,
-	fromBigIntF32, fromBitsF32, fromStr as generalFromStr, hashRecord, isInfinite as generalIsInfinite,
-	isNormal as generalIsNormal, isSignNegative as generalIsSignNegative,
-	isSignPositive as generalIsSignPositive, isSubnormal as generalIsSubnormal, lowerHexRecord,
-	max as generalMax, maximum as generalMaximum, min as generalMin, minimum as generalMinimum,
-	mul as generalMul, neg as generalNeg, nextDown as generalNextDown, nextUp as generalNextUp,
-	partialEqRecord, partialOrdRecord, recip as generalRecip, rem as generalRem, round as generalRound,
+	fromBigIntF32, fromBitsF32, fromStr as generalFromStr, fromStrRecord, hashRecord,
+	isInfinite as generalIsInfinite, isNormal as generalIsNormal,
+	isSignNegative as generalIsSignNegative, isSignPositive as generalIsSignPositive,
+	isSubnormal as generalIsSubnormal, lowerHexRecord, max as generalMax, maximum as generalMaximum,
+	min as generalMin, minimum as generalMinimum, mul as generalMul, neg as generalNeg,
+	nextDown as generalNextDown, nextUp as generalNextUp, partialEqRecord, partialOrdRecord,
+	recip as generalRecip, rem as generalRem, round as generalRound,
 	roundTiesEven as generalRoundTiesEven, signum as generalSignum, sqrt as generalSqrt,
 	sub as generalSub, toBitsF32, toDegrees as generalToDegrees, toRadians as generalToRadians,
 	totalCmp as generalTotalCmp, trunc as generalTrunc, upperHexRecord,
@@ -99,6 +100,7 @@ export const PartialOrd: Members["PartialOrd"] = /* @__PURE__ */ partialOrdRecor
 export const Hash: Members["Hash"] = /* @__PURE__ */ hashRecord(true);
 export const Clone: Members["Clone"] = /* @__PURE__ */ cloneRecord();
 export const Default: Members["Default"] = /* @__PURE__ */ defaultRecord();
+export const FromStr: Members["FromStr"] = /* @__PURE__ */ fromStrRecord(true);
 export const sumIdentity: Members["sumIdentity"] = -0;
 export const productIdentity: Members["productIdentity"] = 1;
 export const Display: Members["Display"] = /* @__PURE__ */ displayRecord(true);

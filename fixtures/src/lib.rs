@@ -49,6 +49,7 @@ pub mod into_iterator_values;
 pub mod iterators;
 pub mod numerics;
 pub mod option_result;
+pub mod parse_generic;
 pub mod patterns;
 pub mod phantom_markers;
 pub mod range_values;

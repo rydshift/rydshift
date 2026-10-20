@@ -1,6 +1,7 @@
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
+import type { Result } from "../result/index.ts";
 
 /** A type that overrides `ne` hands its own; otherwise `ne` is `!eq`. */
 export interface PartialEq<T> {
@@ -25,6 +26,8 @@ export interface Ord<T> {
 export interface Hash<T> { hash(value: T, state: Hasher): undefined }
 export interface Clone<T> { clone(value: T): T }
 export interface Default<T> { default(): T }
+/** `FromStr`: a value of the type parsed from text, or the error that says why it is not one. */
+export interface FromStr<T, E> { fromStr(value: string): Result<T, E> }
 export interface Display<T> { fmt(value: T, formatter: Formatter): unknown }
 export interface Debug<T> { fmt(value: T, formatter: Formatter): unknown }
 export interface LowerHex<T> { fmt(value: T, formatter: Formatter): unknown }

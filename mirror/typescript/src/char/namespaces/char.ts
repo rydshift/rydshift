@@ -46,6 +46,7 @@ export {
 } from "../../str/utf8.ts";
 export {
 	fromStr,
+	FromStrChar as FromStr,
 	fromU8,
 	tryFromU32,
 } from "../convert.ts";

@@ -189,6 +189,9 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Std(StdType::Utf8Error, _) => RuntimeValue::Utf8Error,
         Type::Std(StdType::FromUtf8Error, _) => RuntimeValue::FromUtf8Error,
         Type::Std(StdType::ParseFloatError, _) => RuntimeValue::ParseFloatError,
+        Type::Std(StdType::ParseBoolError, _) => RuntimeValue::ParseBoolError,
+        Type::Std(StdType::ParseCharError, _) => RuntimeValue::ParseCharError,
+        Type::Never => RuntimeValue::Never,
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
         Type::Std(StdType::CharTryFromError, _) => RuntimeValue::CharTryFromError,
         Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,
@@ -202,8 +205,7 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Std(StdType::CharToLowercase, _) => RuntimeValue::ToLowercase,
         Type::Std(StdType::CharToUppercase, _) => RuntimeValue::ToUppercase,
         Type::Std(StdType::ExitCode, _) => RuntimeValue::ExitCode,
-        Type::Never
-        | Type::Reference { .. }
+        Type::Reference { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

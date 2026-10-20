@@ -72,6 +72,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::IntoIterator
             | StdTraitMethodName::Index
             | StdTraitMethodName::Hash
+            | StdTraitMethodName::FromStr
             | StdTraitMethodName::Format(_) => return None,
         };
         CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))

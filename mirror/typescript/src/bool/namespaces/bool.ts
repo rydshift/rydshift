@@ -2,6 +2,7 @@
 export {
 	expect,
 	fromStr,
+	FromStrBool as FromStr,
 	Not,
 	BitAnd,
 	BitOr,

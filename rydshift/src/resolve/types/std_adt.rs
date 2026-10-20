@@ -103,6 +103,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::CharTryFromError
                     | StdType::Duration
                     | StdType::ParseFloatError
+                    | StdType::ParseBoolError
+                    | StdType::ParseCharError
                     | StdType::Ordering
                     | StdType::Alignment
                     | StdType::AssertKind
