@@ -1,14 +1,17 @@
 //! The glue of a struct or an enum: its destructor, then each field in declaration order.
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement, TSType};
 
-use crate::codegen::typescript::TsCodegen;
-use crate::codegen::typescript::calls::records::members::runtime_bound;
+use crate::codegen::typescript::calls::records::members::runtime_dictionary;
+use crate::codegen::typescript::items::substitutions::substitute_parameters;
 use crate::codegen::typescript::runtime::RuntimeValue;
+use crate::codegen::typescript::runtime::dynamic::DestructorMember;
 use crate::codegen::typescript::runtime::island::IslandMember;
 use crate::codegen::typescript::runtime::javascript::AdtField;
+use crate::codegen::typescript::{TsCodegen, index_number};
 use crate::ir::adt::{Adt, AdtKind, Representation, Variant};
-use crate::ir::generics::GenericParamKind;
+use crate::ir::call::Proof;
+use crate::ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::Type;
 
@@ -49,7 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Some(span) = self.symbol_span(destructor)
         {
             let mut values = vec![self.js.ident(value)];
-            values.extend(self.destructor_glue(destructor, arguments, span));
+            values.extend(self.destructor_arguments(adt, destructor, arguments, value, span));
             let call = self.js.call(self.symbol(destructor, span), values);
             body.push(self.js.expr_stmt(call));
         }
@@ -87,6 +90,101 @@ impl<'a> TsCodegen<'_, 'a> {
         body
     }
 
+    /// The records of the bounds of `destructor`'s impl a value keeps, as the property of a
+    /// literal that builds it: one per bound the destructor is handed a dictionary for, made
+    /// from `proofs`, those of its impl's bounds at the value's type. None where it is handed
+    /// none.
+    pub(in crate::codegen::typescript) fn destructor_records(
+        &self,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<(JsExpression<'a>, JsExpression<'a>)> {
+        let records: Vec<_> = proofs
+            .iter()
+            .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
+            .filter_map(|proof| self.trait_record(proof, span))
+            .collect();
+        (!records.is_empty()).then(|| {
+            (
+                self.runtime_member(RuntimeValue::Destructor, DestructorMember::Records.as_str()),
+                self.js.array(records),
+            )
+        })
+    }
+
+    /// The types of the records a value of `adt` keeps for its destructor, in terms of the
+    /// type's own parameters: the dictionaries the destructor is handed, in order.
+    pub(in crate::codegen::typescript) fn destructor_record_types(
+        &self,
+        adt: &Adt,
+    ) -> Vec<TSType<'a>> {
+        let Some(implementation) = adt
+            .destructor
+            .and_then(|destructor| self.index.implementation_of(destructor))
+        else {
+            return Vec::new();
+        };
+        let Type::Adt(_, declared) = &implementation.self_ty else {
+            return Vec::new();
+        };
+        let own: Vec<Type> = adt
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .map(|param| Type::Parameter(param.id.clone()))
+            .collect();
+        // The impl names the type's parameters by its own.
+        let of_type = |parameter: &GenericParamId| {
+            declared
+                .iter()
+                .position(|ty| *ty == Type::Parameter(parameter.clone()))
+                .and_then(|position| own.get(position))
+                .cloned()
+        };
+        implementation
+            .generics
+            .bounds
+            .iter()
+            .enumerate()
+            .filter_map(|(index, bound)| {
+                let bound = TraitRef {
+                    trait_id: bound.trait_id,
+                    self_ty: substitute_parameters(&bound.self_ty, &of_type),
+                    arguments: bound
+                        .arguments
+                        .iter()
+                        .map(|argument| substitute_parameters(argument, &of_type))
+                        .collect(),
+                };
+                self.bound_dictionary(index, &bound)?.ty
+            })
+            .collect()
+    }
+
+    /// What a destructor is handed for its impl: the records `value` keeps of the impl's
+    /// bounds, then the glue of the arguments the dropped type gives its parameters.
+    fn destructor_arguments(
+        &self,
+        adt: &Adt,
+        destructor: SymbolId,
+        arguments: &[Type],
+        value: &str,
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let kept = || {
+            self.js.index(
+                self.js.ident(value),
+                self.runtime_member(RuntimeValue::Destructor, DestructorMember::Records.as_str()),
+            )
+        };
+        let mut handed: Vec<JsExpression<'a>> = (0..self.destructor_record_types(adt).len())
+            .map(|index| self.js.index(kept(), self.js.number(index_number(index))))
+            .collect();
+        handed.extend(self.destructor_glue(destructor, arguments, span));
+        handed
+    }
+
     /// What a destructor is handed for the type parameters of its impl: the glue of the
     /// arguments the dropped type gives them.
     fn destructor_glue(
@@ -101,18 +199,6 @@ impl<'a> TsCodegen<'_, 'a> {
         ) else {
             return Vec::new();
         };
-        if implementation
-            .generics
-            .bounds
-            .iter()
-            .any(|bound| runtime_bound(bound.trait_id))
-        {
-            self.error(
-                span,
-                "rydshift: the destructor of a type whose parameters have trait bounds is not generated yet",
-            );
-            return Vec::new();
-        }
         let Type::Adt(_, declared) = &implementation.self_ty else {
             return Vec::new();
         };

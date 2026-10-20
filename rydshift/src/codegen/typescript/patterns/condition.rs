@@ -98,10 +98,35 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 self.conjunction(conditions)
             }
-            Pattern::Or(patterns) => patterns.iter().fold(js.bool(false), |left, pattern| {
-                let right = self.pattern_place_condition(pattern, place);
-                js.logical(left, LogicalOperator::Or, right)
-            }),
+            Pattern::Or {
+                id,
+                alternatives: patterns,
+            } => {
+                // Where an alternative moves a part the others do not, which one matched is
+                // kept, for the code it guards to say which parts moved.
+                let matched = self.matched_alternative(*id);
+                patterns
+                    .iter()
+                    .enumerate()
+                    .fold(js.bool(false), |left, (index, pattern)| {
+                        let condition = self.pattern_place_condition(pattern, place);
+                        let right = match &matched {
+                            Some(matched) => js.logical(
+                                condition,
+                                LogicalOperator::And,
+                                js.sequence([
+                                    js.assign(
+                                        js.target_ident(matched),
+                                        js.number(super::super::index_number(index)),
+                                    ),
+                                    js.bool(true),
+                                ]),
+                            ),
+                            None => condition,
+                        };
+                        js.logical(left, LogicalOperator::Or, right)
+                    })
+            }
             Pattern::Tuple(fields) => self.field_conditions(fields, place, |index, place| {
                 place.index(PatternIndex::Number(index))
             }),
@@ -246,14 +271,14 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             let ty = match (kind, &rest.view) {
                 // An array is a value here, and no view of part of one can stand for an array.
-                (SliceKind::Array, SliceRestView::Mutable(_)) => {
+                (SliceKind::Array { .. }, SliceRestView::Mutable(_)) => {
                     conditions.push(self.rejected(
                         rest.span,
                         "rydshift: the rest of an array pattern bound by mutable reference is not supported",
                     ));
                     return self.conjunction(conditions);
                 }
-                (SliceKind::Array, SliceRestView::Shared(ty))
+                (SliceKind::Array { .. }, SliceRestView::Shared(ty))
                 | (SliceKind::Slice, SliceRestView::Shared(ty) | SliceRestView::Mutable(ty)) => ty,
             };
             let name = self.temp("rest");

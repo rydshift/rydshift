@@ -144,11 +144,24 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: &Expression,
         scope: TemporaryScope,
+        local: LocalId,
     ) -> JsExpression<'a> {
         let js = &self.js;
         let compiled = self.compile_expr(value);
         if !self.needs_drop(&value.ty) {
             return compiled;
+        }
+        // A temporary a part of which moves out on its own is held by its local, which drops
+        // what is left of it as a `super let` drops what is left of its own.
+        let parts_move = self
+            .body
+            .get()
+            .is_some_and(|body| !body.moved_parts(local).is_empty());
+        if parts_move {
+            let name = self.bind_local(local, "temporary");
+            self.allocate_part_flags(local);
+            self.extended_local(local, &name, Some(compiled), scope, 0);
+            return js.ident(&name);
         }
         let name = self.spill("t", compiled, &value.ty);
         let holder = self.temp("tmp");
@@ -212,14 +225,16 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// Declares the local of a `super let`, which has drop glue, in the scope that drops it,
-    /// and gives it `value` here.
+    /// Declares the local of a `super let`, or of a temporary a part of which moves out, which
+    /// has drop glue, in the scope that drops it, and gives it `value` here. A holder for the
+    /// rest of a block goes to the statement `outward` statements around the one compiled.
     pub(in crate::codegen::typescript) fn extended_local(
         &self,
         local: LocalId,
         name: &str,
         value: Option<JsExpression<'a>>,
         scope: TemporaryScope,
+        outward: usize,
     ) {
         let js = &self.js;
         let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
@@ -228,8 +243,13 @@ impl<'a> TsCodegen<'_, 'a> {
         // The flag is declared with the local, ahead of the scope, and starts unset.
         let flag = self.temp("live");
         self.drop_flags.borrow_mut().insert(local, flag.clone());
-        // The statement around the block of the `let` is the one that keeps it.
-        self.keep_for_drop(Holder::Local(local), scope, 1, &declared.ty, declared.span);
+        self.keep_for_drop(
+            Holder::Local(local),
+            scope,
+            outward,
+            &declared.ty,
+            declared.span,
+        );
         if let Some(value) = value {
             self.push(js.expr_stmt(js.assign(js.target_ident(name), value)));
             self.push(js.expr_stmt(js.assign(js.target_ident(&flag), js.bool(true))));

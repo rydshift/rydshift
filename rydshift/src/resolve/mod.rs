@@ -14,6 +14,7 @@ mod items;
 mod layouts;
 mod literals;
 mod paths;
+mod reporting;
 mod selection;
 pub mod spans;
 mod types;
@@ -30,13 +31,13 @@ use rustc_span::{ErrorGuaranteed, Span};
 use crate::ir::adt::Representation;
 use crate::ir::island::{IslandHome, has_island_functions};
 use crate::ir::item::Item;
-use crate::ir::need::Need;
 use crate::ir::operator::Overflow;
+use crate::ir::pattern::AlternativesId;
 use crate::ir::std_item::web::is_host_item;
 use crate::ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
 use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin};
 use crate::island::classification::Hosting;
-use crate::island::select::{Export, Rejection};
+use crate::island::select::Export;
 use crate::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
 use body::proofs::bounds::termination;
 use deferred::{Deferred, Errors};
@@ -83,6 +84,8 @@ pub struct Resolver<'tcx> {
     /// Modules with something the IR cannot express; they are left out of the crate.
     failed_modules: RefCell<BTreeSet<ModuleId>>,
     failure: Cell<Option<ErrorGuaranteed>>,
+    /// The or-patterns resolved so far, which names the next one.
+    alternatives: Cell<usize>,
     /// Whether what cannot be translated is reported, or kept with its item.
     errors: Errors,
     deferred: RefCell<Deferred>,
@@ -122,77 +125,18 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// The typing environment of the item being resolved.
+    /// The id of an or-pattern, which no other of the crate has.
+    pub fn alternatives_id(&self) -> AlternativesId {
+        let id = self.alternatives.get();
+        self.alternatives.set(id.saturating_add(1));
+        AlternativesId(id)
+    }
+
     pub fn typing_env(&self) -> TypingEnv<'tcx> {
         match self.owner.get() {
             Some(owner) => TypingEnv::post_analysis(self.tcx, owner),
             None => TypingEnv::fully_monomorphized(),
         }
-    }
-
-    /// Reports something the IR cannot express. The module being resolved is left out of the
-    /// crate, and the build fails once the rest is done.
-    pub fn error(&self, span: Span, message: impl Into<String>) {
-        if self.errors == Errors::Deferred {
-            self.defer(span, self.owner.get(), message.into(), None, None);
-            return;
-        }
-        self.failure
-            .set(Some(self.tcx.dcx().span_err(span, message.into())));
-        if let Some(module) = self.current.get() {
-            self.failed_modules.borrow_mut().insert(module);
-        }
-    }
-
-    /// Reports what is wrong with the crate as a whole, at no place in it.
-    pub fn error_unplaced(&self, message: impl Into<String>) {
-        if self.errors == Errors::Deferred {
-            let root = self.tcx.def_span(CRATE_DEF_ID);
-            self.defer(root, None, message.into(), None, None);
-            return;
-        }
-        self.failure.set(Some(self.tcx.dcx().err(message.into())));
-    }
-
-    /// Reports a need met while resolving. Classification finds every need before anything
-    /// is resolved and the item that has it is set aside or rejected then, so meeting one
-    /// here is a defect of the classifier, and is said as one.
-    pub fn need(&self, span: Span, need: Need) {
-        self.error(
-            span,
-            format!(
-                "rydshift: {} were not classified before resolution; this is a bug in rydshift",
-                need.plural()
-            ),
-        );
-    }
-
-    /// Reports what selection could neither translate nor set aside. Its module is left out
-    /// of the crate.
-    pub fn reject(&self, rejection: &Rejection) {
-        if self.errors == Errors::Deferred {
-            let span = self.spans.borrow().get(rejection.span);
-            self.defer_rejection(
-                rejection.owner,
-                span.unwrap_or_else(|| self.tcx.def_span(CRATE_DEF_ID)),
-                rejection.message.clone(),
-                rejection.help.clone(),
-                rejection.note.clone(),
-            );
-            return;
-        }
-        let dcx = self.tcx.dcx();
-        let mut diagnostic = match self.spans.borrow().get(rejection.span) {
-            Some(span) => dcx.struct_span_err(span, rejection.message.clone()),
-            None => dcx.struct_err(rejection.message.clone()),
-        };
-        if let Some(help) = &rejection.help {
-            diagnostic.help(help.clone());
-        }
-        if let Some(note) = &rejection.note {
-            diagnostic.note(note.clone());
-        }
-        self.failure.set(Some(diagnostic.emit_err()));
-        self.failed_modules.borrow_mut().insert(rejection.module);
     }
 
     /// The resolver with `set_aside` as the items it does not resolve, of which `islands`
@@ -386,6 +330,7 @@ pub fn declare_crate(
         owner: Cell::new(None),
         failed_modules: RefCell::default(),
         failure: Cell::new(None),
+        alternatives: Cell::new(0),
         errors,
         deferred: RefCell::default(),
         linked_failures,

@@ -35,7 +35,7 @@ use crate::ir::body::{Block, Body, PartStep, Statement as IrStatement};
 use crate::ir::expression::Expression;
 use crate::ir::generics::{GenericParamId, TraitRef};
 use crate::ir::item::{Constant, Function, Impl, Trait, TypeAlias};
-use crate::ir::pattern::Pattern;
+use crate::ir::pattern::{AlternativesId, Pattern};
 use crate::ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind, Module};
@@ -154,6 +154,8 @@ pub struct TsCodegen<'ir, 'a> {
     drop_flags: RefCell<HashMap<LocalId, String>>,
     /// Flags that say a part of a local has moved out on its own.
     part_flags: RefCell<HashMap<(LocalId, Vec<PartStep>), String>>,
+    /// The variable each or-pattern a part moves through keeps the alternative that matched in.
+    matched_alternatives: RefCell<HashMap<AlternativesId, String>>,
     /// The dictionary parameter of each bound of the item being generated, by the bound's index.
     proof_dictionaries: RefCell<HashMap<usize, BoundDictionary>>,
     projections: RefCell<HashMap<Type, Type>>,
@@ -214,6 +216,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             locals: RefCell::default(),
             drop_flags: RefCell::default(),
             part_flags: RefCell::default(),
+            matched_alternatives: RefCell::default(),
             proof_dictionaries: RefCell::default(),
             projections: RefCell::default(),
             projection_names: RefCell::default(),

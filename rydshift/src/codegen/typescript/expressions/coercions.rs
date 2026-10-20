@@ -49,7 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
             });
         let vtable = self
             .js
-            .object_with_computed(self.js.ident(&record_name), keyed, glue);
+            .object_with_computed(Some(self.js.ident(&record_name)), keyed, glue);
         self.js.object([
             (DynField::Data.as_str().to_string(), data),
             (DynField::Vtable.as_str().to_string(), vtable),

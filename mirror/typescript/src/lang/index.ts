@@ -3,6 +3,7 @@ export * as Tuple from "./namespaces/tuple.ts";
 export * as Closure from "./namespaces/closure.ts";
 export * as RefRecord from "./namespaces/ref-record.ts";
 export * as Dyn from "./namespaces/dyn.ts";
+export * as Destructor from "./namespaces/destructor.ts";
 /**
  * A pointer to a trait object: the value and its vtable. For `&dyn Trait` and `Box<dyn Trait>`
  * the data is the concrete value; for a trait object behind runtime wrappers

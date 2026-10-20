@@ -4,13 +4,13 @@ use oxc_ast::ast::{Expression, Statement, TSType};
 use oxc_span::SPAN;
 
 use super::super::TsCodegen;
-use super::super::runtime::RuntimeType;
+use super::super::runtime::dynamic::DestructorMember;
 use super::super::runtime::javascript::AdtField;
+use super::super::runtime::{RuntimeType, RuntimeValue};
 use crate::codegen::traits::Codegen;
 use crate::ir::adt::{Adt, AdtKind, Fields, Representation};
 use crate::ir::generics::GenericParamKind;
 use crate::ir::item::Item;
-use crate::ir::symbol::SymbolId;
 use crate::ir::types::Type;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -51,10 +51,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         fields
     }
 
-    /// The type of a value of the struct or enum `symbol`: an object of its fields, of its
+    /// The type of a value of the struct or enum `adt`: an object of its fields, of its
     /// variant's fields beside the variant's name for an enum, or only that name for an enum
-    /// whose variants hold nothing.
-    fn fields_type(&self, symbol: SymbolId, declared: &Fields) -> TSType<'a> {
+    /// whose variants hold nothing. A value whose destructor is handed records keeps them.
+    fn fields_type(&self, adt: &Adt, declared: &Fields) -> TSType<'a> {
+        let symbol = adt.symbol;
+        let keeps_records = !self.destructor_record_types(adt).is_empty();
         let variants: Vec<TSType<'a>> = declared
             .variants
             .iter()
@@ -79,7 +81,21 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                             .map(|key| (key.clone(), self.compile_type(&field.ty), false))
                     },
                 ));
-                self.js.ty_object(fields)
+                if !keeps_records {
+                    return self.js.ty_object(fields);
+                }
+                let mut members: Vec<_> = fields
+                    .into_iter()
+                    .map(|(key, ty, readonly)| self.js.property_signature(&key, ty, readonly))
+                    .collect();
+                members.push(self.js.computed_property_signature(
+                    self.runtime_member(
+                        RuntimeValue::Destructor,
+                        DestructorMember::Records.as_str(),
+                    ),
+                    self.js.ty_tuple(self.destructor_record_types(adt)),
+                ));
+                self.js.ty_literal(members)
             })
             .collect();
         match variants.len() {
@@ -97,7 +113,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             return Vec::new();
         };
         let ty = match &adt.representation {
-            Representation::Fields(fields) => self.fields_type(adt.symbol, fields),
+            Representation::Fields(fields) => self.fields_type(adt, fields),
             // A value that stays in an island is the handle generated code holds it by.
             Representation::Opaque(_) => self.runtime_type(RuntimeType::Handle),
         };

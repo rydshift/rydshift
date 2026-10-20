@@ -39,7 +39,13 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.reject_unsupported_move(expression) {
             return self.js.undefined();
         }
+        // A part moves out once what holds it is computed: a temporary has its flags then.
+        let value = self.expression_value(expression);
         self.mark_moved_parts(MoveSite::Evaluated(expression.span));
+        value
+    }
+
+    fn expression_value(&self, expression: &Expression) -> JsExpression<'a> {
         let js = &self.js;
         match &expression.kind {
             ExpressionKind::Literal(literal) => {
@@ -62,9 +68,11 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Function(call) => {
                 self.function_value(call, &expression.ty, expression.span)
             }
-            ExpressionKind::Constructor { symbol, variant } => {
-                self.constructor(*symbol, *variant, expression.span)
-            }
+            ExpressionKind::Constructor {
+                symbol,
+                variant,
+                destructor,
+            } => self.constructor(*symbol, *variant, destructor, expression.span),
             ExpressionKind::Constant {
                 symbol,
                 read,
@@ -228,7 +236,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 error_conversion,
             } => self.try_expression(operand, error_conversion.as_ref(), expression.span),
             ExpressionKind::Scope { scope, value } => self.scoped(*scope, value),
-            ExpressionKind::Temporary { value, scope } => self.temporary(value, *scope),
+            ExpressionKind::Temporary {
+                value,
+                scope,
+                local,
+            } => self.temporary(value, *scope, *local),
             ExpressionKind::If {
                 scope: None,
                 condition,
@@ -351,6 +363,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Adt {
                 symbol,
                 variant,
+                destructor,
                 fields,
                 base,
                 copied_base_fields,
@@ -359,6 +372,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 AdtParts {
                     symbol,
                     variant,
+                    destructor,
                     fields,
                     base,
                     copied_base_fields,

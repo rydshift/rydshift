@@ -8,6 +8,7 @@ export {
 	Closure,
 	continued,
 	deref,
+	Destructor,
 	Dyn,
 	fieldRef,
 	indexRef,

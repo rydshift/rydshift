@@ -29,7 +29,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Pattern::Wildcard => {}
             Pattern::Literal { .. } => {}
             Pattern::Range { .. } => {}
-            Pattern::Or(patterns) => {
+            Pattern::Or {
+                alternatives: patterns,
+                ..
+            } => {
                 if let Some(pattern) = patterns.first() {
                     self.declare_pattern_bindings(pattern);
                 }

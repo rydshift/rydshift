@@ -243,7 +243,10 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                 for pattern in &mut patterns {
                     replace_pattern_bindings(pattern, &self.locals, &bindings);
                 }
-                Pattern::Or(patterns)
+                Pattern::Or {
+                    id: self.resolver.alternatives_id(),
+                    alternatives: patterns,
+                }
             }
             PatKind::Slice {
                 prefix,
@@ -254,7 +257,28 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                 prefix,
                 slice,
                 suffix,
-            } => self.slice_pattern(prefix, slice.as_deref(), suffix, SliceKind::Array),
+            } => {
+                // An array pattern matches only an array whose length is known.
+                let length = match pattern.ty.kind() {
+                    TyKind::Array(_, length) => length
+                        .try_to_target_usize(self.resolver.tcx)
+                        .and_then(|length| usize::try_from(length).ok()),
+                    _ => None,
+                };
+                let Some(length) = length else {
+                    self.resolver.error(
+                        pattern.span,
+                        "rydshift: an array pattern without the length of its array",
+                    );
+                    return Pattern::Wildcard;
+                };
+                self.slice_pattern(
+                    prefix,
+                    slice.as_deref(),
+                    suffix,
+                    SliceKind::Array { length },
+                )
+            }
             _ => {
                 self.resolver
                     .error(pattern.span, "rydshift: this pattern is not supported");

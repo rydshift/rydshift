@@ -20,7 +20,10 @@ pub(super) fn pattern_move(pattern: &Pattern) -> PatternMove {
         Pattern::BindingAt { pattern, .. } | Pattern::Deref { pattern, .. } => {
             partial_if_moved(pattern)
         }
-        Pattern::Or(patterns) => alternatives_move(patterns),
+        Pattern::Or {
+            alternatives: patterns,
+            ..
+        } => alternatives_move(patterns),
         Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
             if fields
                 .iter()

@@ -110,6 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::RefCell
                 | StdDrop::Lock
                 | StdDrop::Opaque
+                | StdDrop::Ends
                 | StdDrop::VacantKey => {}
             }
         }

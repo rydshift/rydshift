@@ -34,6 +34,21 @@ impl DynDrop {
     }
 }
 
+/// Members of the runtime's `Destructor`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DestructorMember {
+    /// The symbol a value keeps the records of its destructor's bounds under.
+    Records,
+}
+
+impl DestructorMember {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Records => "RECORDS",
+        }
+    }
+}
+
 /// Members of the runtime's `Closure`, which keeps what a closure owns.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ClosureMethod {

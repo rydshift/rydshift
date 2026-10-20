@@ -289,7 +289,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Pattern::Wildcard
                 | Pattern::Literal { .. }
                 | Pattern::Range { .. }
-                | Pattern::Or(_) => {
+                | Pattern::Or { .. } => {
                     if let Some(initializer) = initializer {
                         self.expression_into(initializer, &Dest::Discard);
                     }
@@ -332,8 +332,9 @@ impl<'a> TsCodegen<'_, 'a> {
             && self.needs_drop(&declared.ty)
         {
             // Its part flags are declared with it; here they are only given their names.
-            self.register_part_flags(local);
-            self.extended_local(local, &name, value, scope);
+            self.allocate_part_flags(local);
+            // The statement around the block of the `let` is the one that keeps it.
+            self.extended_local(local, &name, value, scope, 1);
             return;
         }
         let declaration = self.js.let_decl(

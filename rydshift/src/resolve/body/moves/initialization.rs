@@ -17,7 +17,10 @@ pub(super) fn mark_uninitialized(pattern: &Pattern, locals: &mut [Local]) {
             mark_uninitialized(pattern, locals);
         }
         Pattern::Deref { pattern, .. } => mark_uninitialized(pattern, locals),
-        Pattern::Or(patterns) => {
+        Pattern::Or {
+            alternatives: patterns,
+            ..
+        } => {
             if let Some(pattern) = patterns.first() {
                 mark_uninitialized(pattern, locals);
             }

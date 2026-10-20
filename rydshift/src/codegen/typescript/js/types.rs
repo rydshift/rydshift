@@ -168,6 +168,23 @@ impl<'a> Js<'a> {
         )
     }
 
+    /// `readonly [key]: ty`, its key an expression of a unique symbol.
+    pub fn computed_property_signature(
+        &self,
+        key: Expression<'a>,
+        ty: TSType<'a>,
+    ) -> TSSignature<'a> {
+        TSSignature::TSPropertySignature(TSPropertySignature::boxed(
+            SPAN,
+            true,
+            false,
+            true,
+            PropertyKey::from(key),
+            Some(TSTypeAnnotation::boxed(SPAN, ty, self)),
+            self,
+        ))
+    }
+
     /// `[key]?(params): return_type`, its key an expression of a unique symbol.
     pub fn optional_computed_method_signature(
         &self,

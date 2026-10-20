@@ -1,7 +1,7 @@
 //! The proofs a call carries: one for each bound its callee declares.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef};
+use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 
 use crate::ir::call::{Call, CallItem, MethodArguments, Proof, TraitId};
 use crate::ir::std_item::StdTrait;
@@ -61,6 +61,39 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .own_elaborated_trait_refs(def_id, generic_args, span),
             span,
         )
+    }
+
+    /// The proofs a value of the struct or enum `adt` keeps from where it is built, for its
+    /// destructor: of the bounds of its `Drop` impl, at `arguments`, as a call of the
+    /// destructor would be handed them. Empty where it has no destructor.
+    pub(in crate::resolve) fn destructor_proofs(
+        &self,
+        adt: DefId,
+        arguments: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Vec<Proof> {
+        let tcx = self.resolver.tcx;
+        let Some(destructor) = tcx.adt_destructor(adt) else {
+            return Vec::new();
+        };
+        let implementation = tcx.parent(destructor.did);
+        let self_ty = tcx
+            .type_of(implementation)
+            .instantiate_identity()
+            .skip_normalization();
+        let TyKind::Adt(_, declared) = self_ty.kind() else {
+            return Vec::new();
+        };
+        // A `Drop` impl is generic over the type's parameters, in any order.
+        let impl_arguments = GenericArgs::for_item(tcx, implementation, |param, _| {
+            let own = tcx.mk_param_from_def(param);
+            declared
+                .iter()
+                .position(|argument| argument == own)
+                .and_then(|position| arguments.get(position).copied())
+                .unwrap_or(own)
+        });
+        self.call_proofs(destructor.did, impl_arguments, span)
     }
 
     pub(super) fn call_proofs(

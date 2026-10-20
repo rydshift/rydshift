@@ -1,7 +1,7 @@
 //! Function bodies: locals, blocks and statements.
 
 use super::expression::{Expression, TemporaryScope};
-use super::pattern::Pattern;
+use super::pattern::{AlternativesId, Pattern};
 use super::symbol::{LocalId, SpanId};
 use super::types::Type;
 
@@ -54,6 +54,8 @@ pub enum StdPayload {
     Some,
     Ok,
     Err,
+    /// The value of a `Poll` that is ready.
+    Ready,
 }
 
 /// One step from a value to a part of it that can move out on its own.
@@ -67,6 +69,11 @@ pub enum PartStep {
         field: usize,
     },
     Payload(StdPayload),
+    /// A field of a struct of the standard library's: `Reverse`'s value, a range's ends.
+    StdField(super::expression::StdField),
+    /// An element of an array, by its index: a pattern matches only an array of a length it
+    /// knows.
+    Element(usize),
 }
 
 /// When a part of a local moves out.
@@ -83,6 +90,9 @@ pub enum MoveSite {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct PartialMove {
     pub site: MoveSite,
+    /// The alternatives of or-patterns the part moves through: it moves when each of them
+    /// matched through that one. Empty where it moves whichever matched.
+    pub through: Vec<(AlternativesId, usize)>,
     pub local: LocalId,
     pub path: Vec<PartStep>,
 }

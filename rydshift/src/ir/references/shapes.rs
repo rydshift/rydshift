@@ -16,7 +16,10 @@ pub(super) fn pattern_symbols(pattern: &Pattern, symbols: &mut dyn References) {
         }
         // Dereference patterns are transparent to symbol collection.
         Pattern::Deref { pattern, .. } => pattern_symbols(pattern, symbols),
-        Pattern::Or(patterns) => {
+        Pattern::Or {
+            alternatives: patterns,
+            ..
+        } => {
             for pattern in patterns {
                 pattern_symbols(pattern, symbols);
             }

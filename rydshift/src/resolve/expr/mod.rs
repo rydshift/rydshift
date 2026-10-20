@@ -163,6 +163,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             ExpressionKind::Constructor {
                                 symbol,
                                 variant: adt.variant_index_with_ctor_id(*def_id).as_usize(),
+                                destructor: self.destructor_proofs(
+                                    adt.did(),
+                                    arguments.skip_binder(),
+                                    span,
+                                ),
                             }
                         }
                     }

@@ -28,7 +28,10 @@ pub(super) fn collect_pattern_bindings(
                 collect_pattern_bindings(field, locals, bindings);
             }
         }
-        Pattern::Or(patterns) => {
+        Pattern::Or {
+            alternatives: patterns,
+            ..
+        } => {
             for pattern in patterns {
                 collect_pattern_bindings(pattern, locals, bindings);
             }
@@ -81,7 +84,10 @@ pub(super) fn replace_pattern_bindings(
                 replace_pattern_bindings(field, locals, bindings);
             }
         }
-        Pattern::Or(patterns) => {
+        Pattern::Or {
+            alternatives: patterns,
+            ..
+        } => {
             for pattern in patterns {
                 replace_pattern_bindings(pattern, locals, bindings);
             }

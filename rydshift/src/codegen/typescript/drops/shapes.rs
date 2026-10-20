@@ -15,6 +15,8 @@ pub(super) enum StdDrop {
     Boxed,
     /// A `Reverse`, whose one field is the value it holds.
     Field,
+    /// A range, whose ends are values it holds: its start, then its end, those it has.
+    Ends,
     /// An option: its payload, when it has one.
     Payload,
     /// A result: its value or its error.
@@ -120,8 +122,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Range
         | StdType::RangeFrom
         | StdType::RangeTo
-        | StdType::RangeToInclusive
-        | StdType::HashMapIntoIter => StdDrop::Opaque,
+        | StdType::RangeToInclusive => StdDrop::Ends,
+        StdType::HashMapIntoIter => StdDrop::Opaque,
         StdType::HashEntry | StdType::BTreeEntry => StdDrop::VacantKey,
         StdType::Iterator | StdType::Iterated(_) | StdType::Peekable | StdType::Future => {
             StdDrop::Iterator

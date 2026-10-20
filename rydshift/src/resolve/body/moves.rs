@@ -96,8 +96,13 @@ fn record_taken<'pattern>(
         };
         for part in parts {
             let mut path = base.clone();
-            path.extend(part);
-            taken.push(PartialMove { site, local, path });
+            path.extend(part.path);
+            taken.push(PartialMove {
+                site,
+                through: part.through,
+                local,
+                path,
+            });
         }
     }
     moves.partial.extend(taken);
@@ -267,10 +272,11 @@ fn visit_move(expression: &Expression, locals: &mut [Local], moves: &mut Moves) 
     match expression.place_step() {
         Some(PlaceStep::Local(local)) => record_move(local, expression.span, locals),
         // A field of a local moves on its own, and the rest of the local stays.
-        Some(PlaceStep::Field(_)) => {
+        Some(PlaceStep::Field(_) | PlaceStep::StdField(_)) => {
             match expression.part_of_local() {
                 Some((local, path)) => moves.partial.push(PartialMove {
                     site: MoveSite::Evaluated(expression.span),
+                    through: Vec::new(),
                     local,
                     path,
                 }),
@@ -288,7 +294,17 @@ fn visit_move(expression: &Expression, locals: &mut [Local], moves: &mut Moves) 
         Some(PlaceStep::Deref(_)) if let Some((local, span)) = boxed_local(expression) => {
             record_move(local, span, locals);
         }
-        Some(PlaceStep::Deref(_) | PlaceStep::Index { .. } | PlaceStep::StdField(_)) => {
+        // What a box in a part of a local holds moves out as that part does.
+        Some(PlaceStep::Deref(_)) if let Some((local, path)) = expression.part_of_local() => {
+            moves.partial.push(PartialMove {
+                site: MoveSite::Evaluated(expression.span),
+                through: Vec::new(),
+                local,
+                path,
+            });
+            visit_place(expression, locals, moves);
+        }
+        Some(PlaceStep::Deref(_) | PlaceStep::Index { .. }) => {
             moves.unsupported.push(UnsupportedMove {
                 span: expression.span,
                 kind: UnsupportedMoveKind::Place,

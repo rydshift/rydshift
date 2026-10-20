@@ -34,10 +34,16 @@ pub struct SliceRest {
     pub span: SpanId,
 }
 
+/// An or-pattern, among those of the crate.
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash,
+)]
+pub struct AlternativesId(pub usize);
+
 /// Whether a slice pattern matches an array, whose length is in its type, or a slice.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SliceKind {
-    Array,
+    Array { length: usize },
     Slice,
 }
 
@@ -77,7 +83,12 @@ pub enum Pattern {
         ty: super::types::Type,
         span: super::symbol::SpanId,
     },
-    Or(Vec<Pattern>),
+    /// Alternatives, the first that matches binding the names all of them bind. The id is
+    /// what a part one of them moves out says it moved through.
+    Or {
+        id: AlternativesId,
+        alternatives: Vec<Pattern>,
+    },
     /// A tuple pattern's explicitly matched fields, by tuple index.
     Tuple(Vec<(usize, Pattern)>),
     Slice {

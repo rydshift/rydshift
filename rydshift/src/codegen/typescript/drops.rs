@@ -99,6 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Entries
                 | StdDrop::Cell
                 | StdDrop::RefCell
+                | StdDrop::Ends
                 | StdDrop::Lock => self.parts_support(arguments, visiting),
                 StdDrop::Opaque => self.opaque_support(arguments, visiting),
                 StdDrop::VacantKey => {
@@ -278,7 +279,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.pattern_drop_locals(pattern, locals);
             }
             Pattern::Deref { pattern, .. } => self.pattern_drop_locals(pattern, locals),
-            Pattern::Or(patterns) => {
+            Pattern::Or {
+                alternatives: patterns,
+                ..
+            } => {
                 if let Some(pattern) = patterns.first() {
                     self.pattern_drop_locals(pattern, locals);
                 }
@@ -296,11 +300,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 suffix,
                 ..
             } => {
-                for pattern in prefix.iter().chain(suffix) {
+                // In the order the pattern writes them, which is the order they are declared.
+                for pattern in prefix {
                     self.pattern_drop_locals(pattern, locals);
                 }
                 if let Some(rest) = rest {
                     self.pattern_drop_locals(&rest.pattern, locals);
+                }
+                for pattern in suffix {
+                    self.pattern_drop_locals(pattern, locals);
                 }
             }
             Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}

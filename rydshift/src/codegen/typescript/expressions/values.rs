@@ -25,6 +25,7 @@ use crate::ir::types::ArrayLength;
 pub(super) struct AdtParts<'ir> {
     pub symbol: &'ir SymbolId,
     pub variant: &'ir usize,
+    pub destructor: &'ir [Proof],
     pub fields: &'ir [(usize, Expression)],
     pub base: &'ir Option<Box<Expression>>,
     pub copied_base_fields: &'ir [usize],
@@ -36,6 +37,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         symbol: SymbolId,
         variant_index: usize,
+        destructor: &[Proof],
         span: SpanId,
     ) -> JsExpression<'a> {
         let Some(adt) = self.index.adt(symbol) else {
@@ -71,7 +73,11 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             properties.push((name.clone(), self.js.ident(&parameter.name)));
         }
-        self.js.arrow_expr(params, self.js.object(properties))
+        let records = self.destructor_records(destructor, span);
+        self.js.arrow_expr(
+            params,
+            self.js.object_with_computed(None, properties, records),
+        )
     }
 
     pub(super) fn tuple_literal(
@@ -163,6 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let AdtParts {
             symbol,
             variant,
+            destructor,
             fields,
             base,
             copied_base_fields,
@@ -171,6 +178,7 @@ impl<'a> TsCodegen<'_, 'a> {
         self.adt(AdtLiteral {
             symbol: *symbol,
             variant_index: *variant,
+            destructor,
             fields,
             base: base.as_deref(),
             copied_base_fields,

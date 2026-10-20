@@ -22,6 +22,7 @@ use crate::ir::types::{IntType, Type};
 pub(super) struct AdtLiteral<'ir> {
     pub symbol: SymbolId,
     pub variant_index: usize,
+    pub destructor: &'ir [Proof],
     pub fields: &'ir [(usize, Expression)],
     pub base: Option<&'ir Expression>,
     pub copied_base_fields: &'ir [usize],
@@ -35,6 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let AdtLiteral {
             symbol,
             variant_index,
+            destructor,
             fields,
             base,
             copied_base_fields,
@@ -125,7 +127,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 properties.push((key.clone(), value));
             }
         }
-        let literal = self.js.object(properties);
+        let records = self.destructor_records(destructor, span);
+        let literal = self.js.object_with_computed(None, properties, records);
         self.checked_adt_literal(
             literal,
             ty,

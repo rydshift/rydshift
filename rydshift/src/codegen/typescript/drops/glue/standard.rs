@@ -14,9 +14,10 @@ use crate::codegen::typescript::runtime::cells::{CellMember, GuardMember, LockMe
 use crate::codegen::typescript::runtime::collection::CollectionMethod;
 use crate::codegen::typescript::runtime::dynamic::DynField;
 use crate::codegen::typescript::runtime::javascript::{
-    AdtField, PollVariant, RcField, ResultField,
+    AdtField, PollVariant, RcField, ResultField, std_field_member,
 };
 use crate::codegen::typescript::types::dynamic::{dyn_tail, fat_tail};
+use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
 
@@ -179,6 +180,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .into_iter()
                 .collect(),
+            StdDrop::Ends => {
+                let ends: &[StdField] =
+                    if std_type == StdType::Range || std_type == StdType::RangeInclusive {
+                        &[StdField::RangeStart, StdField::RangeEnd]
+                    } else if std_type == StdType::RangeFrom {
+                        &[StdField::RangeStart]
+                    } else {
+                        &[StdField::RangeEnd]
+                    };
+                let Some(held) = first else {
+                    return Vec::new();
+                };
+                self.continuing(
+                    ends.iter()
+                        .filter_map(|end| {
+                            self.drop_call(held, js.member(read(), std_field_member(*end)))
+                        })
+                        .collect(),
+                )
+            }
             StdDrop::Nothing
             | StdDrop::Releases
             | StdDrop::Boxed

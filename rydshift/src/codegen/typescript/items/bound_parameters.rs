@@ -37,7 +37,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The parameter that takes the dictionary of `bound`, the bound with this index among
     /// its item's. None for a bound that has no dictionary.
-    pub(super) fn bound_dictionary(&self, index: usize, bound: &TraitRef) -> Option<JsParam<'a>> {
+    pub(in crate::codegen::typescript) fn bound_dictionary(
+        &self,
+        index: usize,
+        bound: &TraitRef,
+    ) -> Option<JsParam<'a>> {
         match &bound.self_ty {
             Type::Parameter(_) | Type::Projection { .. } => {}
             Type::Unit

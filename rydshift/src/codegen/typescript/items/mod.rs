@@ -227,6 +227,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         *self.locals.borrow_mut() = HashMap::new();
         self.drop_flags.borrow_mut().clear();
         self.part_flags.borrow_mut().clear();
+        self.matched_alternatives.borrow_mut().clear();
         self.proof_dictionaries.borrow_mut().clear();
         *self.bounds.borrow_mut() = parent
             .into_iter()

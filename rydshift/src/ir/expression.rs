@@ -135,7 +135,7 @@ impl Expression {
     /// box is the value it holds, so what it holds is reached with no step. None when the
     /// place is reached through anything else: a dereference of a reference, an index.
     pub fn part_of_local(&self) -> Option<(LocalId, Vec<PartStep>)> {
-        if let ExpressionKind::Local(local) = &self.kind {
+        if let ExpressionKind::Local(local) | ExpressionKind::Temporary { local, .. } = &self.kind {
             return Some((*local, Vec::new()));
         }
         if let ExpressionKind::Deref(boxed) = &self.kind
@@ -165,6 +165,8 @@ impl Expression {
                     field: *field,
                 },
             )
+        } else if let ExpressionKind::StdField { base, field } = &self.kind {
+            (base, PartStep::StdField(*field))
         } else {
             return None;
         };
@@ -174,7 +176,9 @@ impl Expression {
     }
 }
 
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash,
+)]
 pub enum StdField {
     RangeStart,
     RangeEnd,
@@ -197,6 +201,8 @@ pub enum ExpressionKind {
     Constructor {
         symbol: SymbolId,
         variant: usize,
+        /// What a value it builds keeps for its destructor, as `Adt`'s.
+        destructor: Vec<super::call::Proof>,
     },
     Constant {
         symbol: SymbolId,
@@ -282,6 +288,9 @@ pub enum ExpressionKind {
     Temporary {
         value: Box<Expression>,
         scope: TemporaryScope,
+        /// The local that holds it where a part of it moves out on its own, which the rest of
+        /// it is dropped through.
+        local: LocalId,
     },
     If {
         /// The scope of the temporaries of an `if let` condition: the condition and `then`.
@@ -351,6 +360,9 @@ pub enum ExpressionKind {
     Adt {
         symbol: SymbolId,
         variant: usize,
+        /// What the value keeps for its destructor: the proofs of the bounds of its type's
+        /// `Drop` impl, at the type's arguments. Empty where the type has no destructor.
+        destructor: Vec<super::call::Proof>,
         fields: Vec<(usize, Expression)>,
         base: Option<Box<Expression>>,
         copied_base_fields: Vec<usize>,

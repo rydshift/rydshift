@@ -154,8 +154,11 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
                 proof_symbols(proof, symbols);
             }
         }
-        ExpressionKind::Constructor { symbol, .. } => {
+        ExpressionKind::Constructor {
+            symbol, destructor, ..
+        } => {
             symbols.symbol(*symbol);
+            proofs_symbols(destructor, symbols);
         }
         ExpressionKind::Constant {
             symbol,
@@ -327,6 +330,7 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
             fields,
             base,
             bound_parts,
+            destructor,
             ..
         } => {
             symbols.symbol(*symbol);
@@ -337,6 +341,7 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
                 expression_symbols(base, symbols);
             }
             proofs_symbols(bound_parts, symbols);
+            proofs_symbols(destructor, symbols);
         }
         ExpressionKind::StdAdt { fields, .. } => expressions_symbols(fields, symbols),
         ExpressionKind::Range { start, end } => {

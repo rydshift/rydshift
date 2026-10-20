@@ -247,7 +247,16 @@ one that keeps exact parity.
   the body runs; a value nobody takes is dropped where it was produced. Generic
   code drops a value of a type parameter with the drop function its caller hands
   it for that type, and a value of an associated type with the one the bound's
-  record carries.
+  record carries. A value of a type whose `Drop` impl has bounds keeps the records
+  of them from where it is built, as a trait object keeps its vtable, so whatever
+  drops it hands its destructor what the bounds give without knowing the type's
+  arguments. A part moves out on its own and what is left is dropped where the
+  whole would have been: a field of a struct, of `Reverse` or an end of a range,
+  the payload of an option, a result or a ready `Poll`, what a box in a part
+  holds, a part of a temporary, and an element of an array, whose remaining
+  elements drop in the order Rust's drop elaboration gives them. Where the
+  alternatives of an or-pattern move different parts, what moved is what the one
+  that matched moved.
 - **Closures:** a closure that takes a value, whole or a part of one, owns a
   value of its own from where it is made: a copy of a `Copy` value, or what was
   moved in. What it does to its value is not seen outside, nor what is done

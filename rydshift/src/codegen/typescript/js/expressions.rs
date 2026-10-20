@@ -215,14 +215,18 @@ impl<'a> Js<'a> {
         Expression::new_object_expression(SPAN, self.vec(all), self)
     }
 
-    /// `{ ...base, key: value, ..., [computed]: value, ... }`.
+    /// `{ ...base, key: value, ..., [computed]: value, ... }`, without the spread where there
+    /// is no base.
     pub fn object_with_computed(
         &self,
-        base: Expression<'a>,
+        base: Option<Expression<'a>>,
         properties: impl IntoIterator<Item = (String, Expression<'a>)>,
         computed: impl IntoIterator<Item = (Expression<'a>, Expression<'a>)>,
     ) -> Expression<'a> {
-        let mut all = vec![ObjectPropertyKind::new_spread_property(SPAN, base, self)];
+        let mut all: Vec<_> = base
+            .into_iter()
+            .map(|base| ObjectPropertyKind::new_spread_property(SPAN, base, self))
+            .collect();
         all.extend(
             properties
                 .into_iter()

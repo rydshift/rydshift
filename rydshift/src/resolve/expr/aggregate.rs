@@ -136,6 +136,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 ExpressionKind::Adt {
                     symbol,
                     variant: adt.variant_index.as_usize(),
+                    destructor: self.destructor_proofs(adt.adt_def.did(), adt.args, span),
                     fields: adt
                         .fields
                         .iter()

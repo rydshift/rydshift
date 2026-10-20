@@ -26,6 +26,7 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
             | StdDrop::RefCell
             | StdDrop::Lock
             | StdDrop::Opaque
+            | StdDrop::Ends
             | StdDrop::VacantKey => true,
         },
         Type::Adt(_, _) | Type::Tuple(_) | Type::Array { .. } | Type::Slice(_) => true,

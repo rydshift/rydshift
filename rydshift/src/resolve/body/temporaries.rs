@@ -38,12 +38,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let Some(scope) = self.temporary_scope(id) else {
             return value;
         };
+        let span = self.thir[id].span;
+        let local = self.declare(None, "temporary", value.ty.clone(), true, span);
         Expression {
             ty: value.ty.clone(),
             span: value.span,
             kind: ExpressionKind::Temporary {
                 value: Box::new(value),
                 scope,
+                local,
             },
         }
     }

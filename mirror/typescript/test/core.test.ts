@@ -136,6 +136,12 @@ describe("records of a reference object", () => {
 		right.v = 3;
 		expect(RefRecord.partialEq(I32.PartialEq).eq(left, right)).toBe(true);
 	});
+	it("reads an object generic code holds a mutable borrow of as itself", () => {
+		const point = { x: 1 };
+		const record = RefRecord.partialEq<{ x: number }>({ eq: (a, b) => a.x === b.x, ne: (a, b) => a.x !== b.x });
+		expect(record.eq(point, cell({ x: 1 }))).toBe(true);
+		expect(record.eq(point, { x: 2 })).toBe(false);
+	});
 	it("formats what the reference holds", () => {
 		const formatter = new Formatter();
 		RefRecord.fmt(I32.Display).fmt(cell(42), formatter);
