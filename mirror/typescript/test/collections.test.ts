@@ -1,21 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { Formatter, toString as toStringFormatter, writeStrFormatter } from "../src/fmt/fmt.ts";
 import { unwrapSome } from "../src/option/option.ts";
-import type { Debug, Hash, Ord, PartialEq } from "../src/lang/traits.ts";
+import type { Debug, Hash, Ord, PartialEq, PartialOrd } from "../src/lang/traits.ts";
 import { Reverse, OrdReverse } from "../src/cmp/cmp.ts";
 import { cell } from "../src/lang/ref.ts";
 import { Option, Cmp, Mem, Vec, Range, RangeInclusive } from "../src/index.ts";
-import { collectVec } from "../src/iter/collect.ts";
+import { collectBTreeMap, collectBTreeSet, collectHashMap, collectVec } from "../src/iter/collect.ts";
+import { of as iterOf } from "../src/iter/sources.ts";
 import { from as fromBinaryHeap, intoSortedVec as intoSortedVecBinaryHeap } from "../src/collections/binary-heap/binary-heap.ts";
-import { append as appendBTreeMap, clear as clearBTreeMap, extend as extendBTreeMap, from as fromBTreeMap, insert as insertBTreeMap, insertUndropped as insertUndroppedBTreeMap, isEmpty as isEmptyBTreeMap, iter as iterBTreeMap, newBTreeMap, range as rangeBTreeMap, remove as removeBTreeMap, splitOff as splitOffBTreeMap } from "../src/collections/btree-map/btree-map.ts";
+import { append as appendBTreeMap } from "../src/collections/btree-map/append.ts";
+import { clear as clearBTreeMap, extend as extendBTreeMap, insert as insertBTreeMap, insertUndropped as insertUndroppedBTreeMap, isEmpty as isEmptyBTreeMap, iter as iterBTreeMap, newBTreeMap, range as rangeBTreeMap, remove as removeBTreeMap, splitOff as splitOffBTreeMap } from "../src/collections/btree-map/btree-map.ts";
 import { DebugBTreeMap } from "../src/collections/btree-map/records.ts";
+import { from as fromBTreeMap } from "../src/collections/btree-map/building.ts";
 import { append as appendBTreeSet, extend as extendBTreeSet, from as fromBTreeSet, isEmpty as isEmptyBTreeSet, iter as iterBTreeSet, newBTreeSet, splitOff as splitOffBTreeSet } from "../src/collections/btree-set/btree-set.ts";
 import { borrowMut as borrowMutRefCell, borrowRefCell, dropBorrowRef, dropBorrowRefMut, newCell, newRefCell, replaceCell } from "../src/cell/cell.ts";
-import { andModify as andModifyEntry, orInsert as orInsertEntry, orInsertWith as orInsertWithEntry } from "../src/collections/hash-map/entry.ts";
-import { DebugHashMap, entryHashMap, get as getHashMap, indexHashMap, insertUndropped as insertUndroppedHashMap, len as lenHashMap, newHashMap, removeEntry as removeEntryHashMap } from "../src/collections/hash-map/hash-map.ts";
+import { andModify as andModifyEntry, entryHashMap, orInsert as orInsertEntry, orInsertWith as orInsertWithEntry } from "../src/collections/hash-map/entry.ts";
+import { DebugHashMap } from "../src/collections/hash-map/records.ts";
+import { get as getHashMap, indexHashMap, insertUndropped as insertUndroppedHashMap, len as lenHashMap, newHashMap, removeEntry as removeEntryHashMap } from "../src/collections/hash-map/hash-map.ts";
 import { extend as extendHashSet, newHashSet, union as unionHashSet } from "../src/collections/hash-set/hash-set.ts";
 import { clone as cloneRc, newRc, ptrEq as ptrEqRc, strongCountRc } from "../src/rc/rc.ts";
-import { drain as drainVecDeque, from as fromVecDeque, pushBack as pushBackVecDeque, pushFront as pushFrontVecDeque, rotateLeft as rotateLeftVecDeque, rotateRight as rotateRightVecDeque } from "../src/collections/vec-deque/vec-deque.ts";
+import { drain as drainVecDeque, from as fromVecDeque, retain as retainVecDeque, pushBack as pushBackVecDeque, pushFront as pushFrontVecDeque, rotateLeft as rotateLeftVecDeque, rotateRight as rotateRightVecDeque } from "../src/collections/vec-deque/vec-deque.ts";
 import { writeI32 as writeI32Hasher } from "../src/hash/hash.ts";
 
 const NumberOrd: Ord<number> = {
@@ -23,6 +27,10 @@ const NumberOrd: Ord<number> = {
     left < right ? "Less" : left > right ? "Greater" : "Equal",
 };
 const NumberEq: PartialEq<number> = { eq: (left, right) => left === right };
+const NUMBER_LAYOUT = { size: 4, copy: true, freeze: true };
+const NumberPartialOrd: PartialOrd<number> = {
+  partialCmp: (left, right) => NumberOrd.cmp(left, right),
+};
 const NumberHash: Hash<number> = {
   primitiveKey: true,
   hash: (value, state) => writeI32Hasher(state, value),
@@ -82,7 +90,11 @@ describe("Vec and SliceMut", () => {
       key: 1,
       tag: "c",
     }];
-    Vec.sortBy(values, (left, right) => NumberOrd.cmp(left.key, right.key));
+    Vec.sortBy(
+      values,
+      (left, right) => NumberOrd.cmp(left.key, right.key),
+      { size: 16, copy: false, freeze: true },
+    );
     expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
   });
 
@@ -156,7 +168,7 @@ describe("maps and sets", () => {
     insertUndroppedBTreeMap(map, 1, "a");
     insertUndroppedBTreeMap(map, 2, "b");
     expect(Array.from(map)).toEqual([[1, "a"], [2, "b"], [3, "c"]]);
-    expect(collectVec(rangeBTreeMap(map, RangeInclusive.new(2, 3))))
+    expect(collectVec(rangeBTreeMap(map, RangeInclusive.new(2, 3), NumberPartialOrd)))
       .toEqual([[2, "b"], [3, "c"]]);
     expect(debug(map, DebugBTreeMap(NumberDebug, StringDebug))).toBe(
       '{1: "a", 2: "b", 3: "c"}',
@@ -175,6 +187,8 @@ describe("maps and sets", () => {
     const map = fromBTreeMap<number, string>(
       [[1, "a"], [3, "c"], [5, "e"]],
       NumberOrd,
+      NumberEq,
+      NUMBER_LAYOUT,
     );
     const upper = splitOffBTreeMap(map, 3);
     expect(Array.from(map)).toEqual([[1, "a"]]);
@@ -186,12 +200,14 @@ describe("maps and sets", () => {
     const other = fromBTreeMap<number, string>(
       [[0, "z"], [1, "replaced"], [4, "d"]],
       NumberOrd,
+      NumberEq,
+      NUMBER_LAYOUT,
     );
     appendBTreeMap(map, other);
     expect(Array.from(map)).toEqual([[0, "z"], [1, "replaced"], [4, "d"]]);
     expect(isEmptyBTreeMap(other)).toBe(true);
 
-    const set = fromBTreeSet([1, 2, 3, 4], NumberOrd);
+    const set = fromBTreeSet([1, 2, 3, 4], NumberOrd, NumberPartialOrd, NumberEq, NUMBER_LAYOUT);
     const tail = splitOffBTreeSet(set, 3);
     expect(Array.from(set)).toEqual([1, 2]);
     expect(Array.from(tail)).toEqual([3, 4]);
@@ -211,7 +227,7 @@ describe("other collections and ownership helpers", () => {
     expect(
       collectVec(drainVecDeque(deque, Range.new(0, 3))),
     ).toEqual([1, 2, 3]);
-    const heap = fromBinaryHeap([2, 5, 1, 4], NumberOrd);
+    const heap = fromBinaryHeap([2, 5, 1, 4], NumberPartialOrd);
     expect(intoSortedVecBinaryHeap(heap)).toEqual([1, 2, 4, 5]);
   });
 
@@ -240,11 +256,10 @@ describe("other collections and ownership helpers", () => {
     const right = cell(2);
     Mem.swap(left, right);
     expect([left.v, right.v]).toEqual([2, 1]);
-    expect(Cmp.max(1, 1, NumberOrd)).toBe(1);
-    expect(Cmp.maxOrd(1, 1, NumberOrd)).toBe(1);
-    expect(Cmp.minOrd(1, 1, NumberOrd)).toBe(1);
-    expect(Cmp.clampOrd(5, 1, 3, NumberOrd)).toBe(3);
-    expect(() => Cmp.clampOrd(2, 3, 1, NumberOrd)).toThrow(
+    expect(Cmp.max(1, 1, NumberOrd, NumberPartialOrd)).toBe(1);
+    expect(Cmp.min(1, 1, NumberOrd, NumberPartialOrd)).toBe(1);
+    expect(Cmp.clamp(5, 1, 3, NumberOrd, NumberPartialOrd)).toBe(3);
+    expect(() => Cmp.clamp(2, 3, 1, NumberOrd, NumberPartialOrd)).toThrow(
       "assertion failed: min <= max",
     );
     expect(new Reverse(7)[0]).toBe(7);
@@ -259,6 +274,9 @@ describe("collections built from values", () => {
   const TaggedOrd: Ord<Tagged> = {
     cmp: (left, right) => NumberOrd.cmp(left.key, right.key),
   };
+  const TaggedPartialOrd: PartialOrd<Tagged> = { partialCmp: TaggedOrd.cmp };
+  const TaggedEq: PartialEq<Tagged> = { eq: (left, right) => left.key === right.key };
+  const TAGGED_LAYOUT = { size: 24, copy: false, freeze: true };
   it("keeps the last of equal elements of an ordered set and drops the others in order", () => {
     const dropped: string[] = [];
     const set = fromBTreeSet(
@@ -269,6 +287,9 @@ describe("collections built from values", () => {
         { key: 1, tag: "a2" },
       ],
       TaggedOrd,
+      TaggedPartialOrd,
+      TaggedEq,
+      TAGGED_LAYOUT,
       (value) => dropped.push(value.tag),
     );
     expect([...iterBTreeSet(set)].map((value) => value.tag)).toEqual(["a2", "b2"]);
@@ -279,9 +300,69 @@ describe("collections built from values", () => {
     const map = fromBTreeMap<number, string>(
       [[2, "b1"], [1, "a1"], [2, "b2"]],
       NumberOrd,
+      NumberEq,
+      TAGGED_LAYOUT,
       { value: (value) => dropped.push(value) },
     );
     expect([...iterBTreeMap(map)]).toEqual([[1, "a1"], [2, "b2"]]);
     expect(dropped).toEqual(["b1"]);
+  });
+  it("collects an ordered map as it builds one from values, once every entry is gathered", () => {
+    const events: string[] = [];
+    const entries = iterOf<[Tagged, string]>(
+      [[{ key: 2, tag: "k1" }, "b1"], [{ key: 1, tag: "k2" }, "a1"], [{ key: 2, tag: "k3" }, "b2"]],
+    );
+    const map = collectBTreeMap(entries, TaggedOrd, TaggedEq, TAGGED_LAYOUT, {
+      key: (key) => events.push(`key ${key.tag}`),
+      value: (value) => events.push(`value ${value}`),
+    });
+    expect([...iterBTreeMap(map)].map(([key, value]) => `${key.tag} ${value}`)).toEqual(["k2 a1", "k3 b2"]);
+    expect(events).toEqual(["key k1", "value b1"]);
+  });
+  it("collects an ordered set keeping the last of equal values", () => {
+    const dropped: string[] = [];
+    const set = collectBTreeSet(
+      iterOf([{ key: 1, tag: "a1" }, { key: 1, tag: "a2" }]),
+      TaggedOrd,
+      TaggedPartialOrd,
+      TaggedEq,
+      TAGGED_LAYOUT,
+      (value) => dropped.push(value.tag),
+    );
+    expect([...iterBTreeSet(set)].map((value) => value.tag)).toEqual(["a2"]);
+    expect(dropped).toEqual(["a1"]);
+  });
+  it("collects a hash map keeping the first key and the last value of equal keys", () => {
+    const events: string[] = [];
+    const map = collectHashMap<number, string>(
+      iterOf<[number, string]>([[1, "a1"], [1, "a2"]]),
+      NumberHash,
+      NumberEq,
+      { size: 24, copy: true, freeze: true },
+      { key: (key) => events.push(`key ${key}`), value: (value) => events.push(`value ${value}`) },
+    );
+    expect(unwrapSome(getHashMap(map, 1))).toBe("a2");
+    expect(events).toEqual(["key 1", "value a1"]);
+  });
+});
+
+describe("a deque's retain, as Rust's", () => {
+  it("swaps kept values forward and drops the rejected ones once every value is tested", () => {
+    const events: string[] = [];
+    const deque = fromVecDeque([0, 1, 2, 3]);
+    retainVecDeque(deque, (value) => {
+      events.push(`test ${value}`);
+      return value % 2 === 0;
+    }, (value) => events.push(`drop ${value}`));
+    expect([...deque.values]).toEqual([0, 2]);
+    expect(events).toEqual(["test 0", "test 1", "test 2", "test 3", "drop 1", "drop 3"]);
+  });
+  it("is left as the swaps left it when the predicate panics", () => {
+    const deque = fromVecDeque([0, 1, 2, 3, 4]);
+    expect(() => retainVecDeque(deque, (value) => {
+      if (value === 3) throw new Error("panicked");
+      return value % 2 === 0;
+    })).toThrow("panicked");
+    expect([...deque.values]).toEqual([0, 2, 1, 3, 4]);
   });
 });

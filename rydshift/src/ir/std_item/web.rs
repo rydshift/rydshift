@@ -4,6 +4,12 @@
 /// The module of the companion crate that mirrors the browser API.
 const WEB_API: &str = "mirror::web_api::";
 
+/// Whether the item at `path` mirrors the browser API: the platform provides it, whatever crate
+/// declares it.
+pub fn is_host_item(path: &str) -> bool {
+    path.starts_with(WEB_API)
+}
+
 /// The name of the host type a `web_api` type mirrors, which is the type's own name.
 pub fn host_type(path: &str) -> Option<&str> {
     path.strip_prefix(WEB_API)?.rsplit("::").next()

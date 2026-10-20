@@ -3,11 +3,16 @@
 
 pub(in crate::driver) mod build;
 pub(in crate::driver) mod file;
+pub(in crate::driver) mod program;
 pub(super) mod session;
 
 use std::path::Path;
 
 use crate::island::manifest::Manifest;
+
+/// The directory of the manifests where the manifests of the dependencies whose island
+/// functions an island holds are.
+const DEPENDENCIES: &str = "dependencies";
 
 /// The manifest the session that analysed a crate left at `path`.
 fn read_manifest(path: &Path) -> Result<Manifest, String> {

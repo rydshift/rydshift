@@ -124,7 +124,11 @@ describe("slice algorithms", () => {
       key: 1,
       tag: "c",
     }];
-    Vec.sortBy(values, (left, right) => NumberOrd.cmp(left.key, right.key));
+    Vec.sortBy(
+      values,
+      (left, right) => NumberOrd.cmp(left.key, right.key),
+      { size: 16, copy: false, freeze: true },
+    );
     expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
     expect(Vec.binarySearch([1, 3, 5], 3, NumberOrd)).toEqual({
       ok: true,
@@ -163,5 +167,31 @@ describe("slice algorithms", () => {
       3,
     ]);
     expect(values).toEqual([1, 4]);
+  });
+});
+
+describe("a closure that panics while a vector lends it its elements", () => {
+  const panics = () => {
+    throw new Error("panicked");
+  };
+  it("leaves the vector whole when retain's predicate panics", () => {
+    const dropped: number[] = [];
+    const values = [0, 1, 2, 3, 4];
+    expect(() => Vec.retain(values, (value) => value === 3 ? panics() : value % 2 === 0, (value) => { dropped.push(value); })).toThrow("panicked");
+    expect(dropped).toEqual([1]);
+    expect(values).toEqual([0, 2, 3, 4]);
+  });
+  it("drops the keys dedup_by_key makes, the earlier element's first", () => {
+    const dropped: string[] = [];
+    const values = [10, 11, 20];
+    Vec.dedupByKey(
+      values,
+      (value) => ({ v: Math.floor(value.v / 10) }),
+      { eq: (left, right) => left.v === right.v },
+      (value) => { dropped.push(`value ${value}`); },
+      (key) => { dropped.push(`key ${key.v}`); },
+    );
+    expect(values).toEqual([10, 20]);
+    expect(dropped).toEqual(["key 1", "key 1", "value 11", "key 1", "key 2"]);
   });
 });

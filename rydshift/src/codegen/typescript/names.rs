@@ -106,6 +106,8 @@ pub enum Positional {
     DropGlue,
     /// The drop glue of a type parameter, which a generic item is handed.
     Drop,
+    /// A layout a generic item is handed, by its position among what the item needs.
+    Layout,
     /// A type parameter standing for an associated type that is not known.
     Associated,
     /// A type parameter Rust gives no usable name.
@@ -113,12 +115,13 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 7] = [
+    const ALL: [Self; 8] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
         Self::DropGlue,
         Self::Drop,
+        Self::Layout,
         Self::Associated,
         Self::Parameter,
     ];
@@ -130,6 +133,7 @@ impl Positional {
             Self::Argument => "argument",
             Self::DropGlue => "dropGlue",
             Self::Drop => "drop",
+            Self::Layout => "layout",
             Self::Associated => "Associated",
             Self::Parameter => "Parameter",
         }

@@ -9,8 +9,9 @@ use super::super::types::boxed_mutable_reference;
 use super::vec::element_of;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
-use crate::ir::std_item::StdType;
+use crate::ir::layout::LayoutSite;
 use crate::ir::std_item::slice::SliceFunction;
+use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{IntType, Type};
 
@@ -19,6 +20,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         function: SliceFunction,
         impls: &[Proof],
+        layouts: Option<LayoutSite>,
         arguments: &[&Expression],
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
@@ -50,6 +52,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 | SliceFunction::SortByKey
                 | SliceFunction::SortUnstable
                 | SliceFunction::SortUnstableByKey
+                | SliceFunction::SortByCachedKey
+                | SliceFunction::SelectNthUnstable
+                | SliceFunction::SelectNthUnstableByKey
+                | SliceFunction::IsSorted
+                | SliceFunction::IsSortedByKey
                 | SliceFunction::BinarySearch
                 | SliceFunction::BinarySearchByKey
                 | SliceFunction::Contains
@@ -65,6 +72,34 @@ impl<'a> TsCodegen<'_, 'a> {
             .and_then(|bound| self.trait_record(bound, span))
         {
             values.push(record);
+        }
+        // A sort is handed the layout of what it sorts, which decides how it compares.
+        let sorted = sorted_layouts(function);
+        if sorted > 0 {
+            let handed = self.site_layouts(layouts, span);
+            if handed.len() != sorted {
+                return self.rejected(span, "rydshift: a sort without the layout it sorts by");
+            }
+            values.extend(handed);
+        }
+        // A concatenation drops what it built when a clone panics.
+        if matches!(function, SliceFunction::Concat | SliceFunction::Join) {
+            values.extend(
+                element
+                    .and_then(element_of)
+                    .and_then(|part| self.drop_function(part, span)),
+            );
+        }
+        // The keys a method makes of the elements are dropped with the glue it is handed.
+        if matches!(
+            function,
+            SliceFunction::SortByKey
+                | SliceFunction::SortUnstableByKey
+                | SliceFunction::SortByCachedKey
+                | SliceFunction::SelectNthUnstableByKey
+                | SliceFunction::IsSortedByKey
+        ) {
+            values.extend(self.key_glue(impls, StdTrait::PartialOrd, span));
         }
         // A mutable borrow of an element that is an object is the object itself; any other
         // is a reference to its place in the slice.
@@ -86,6 +121,16 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::SortUnstable => VecMethod::SortUnstable,
             SliceFunction::SortUnstableBy => VecMethod::SortUnstableBy,
             SliceFunction::SortUnstableByKey => VecMethod::SortUnstableByKey,
+            SliceFunction::SortByCachedKey => VecMethod::SortByCachedKey,
+            SliceFunction::SelectNthUnstable if boxed => VecMethod::SelectNthUnstable,
+            SliceFunction::SelectNthUnstable => VecMethod::SelectNthUnstableObjects,
+            SliceFunction::SelectNthUnstableBy if boxed => VecMethod::SelectNthUnstableBy,
+            SliceFunction::SelectNthUnstableBy => VecMethod::SelectNthUnstableByObjects,
+            SliceFunction::SelectNthUnstableByKey if boxed => VecMethod::SelectNthUnstableByKey,
+            SliceFunction::SelectNthUnstableByKey => VecMethod::SelectNthUnstableByKeyObjects,
+            SliceFunction::IsSorted => VecMethod::IsSorted,
+            SliceFunction::IsSortedBy => VecMethod::IsSortedBy,
+            SliceFunction::IsSortedByKey => VecMethod::IsSortedByKey,
             SliceFunction::BinarySearchBy => VecMethod::BinarySearchBy,
             SliceFunction::BinarySearchByKey => VecMethod::BinarySearchByKey,
             SliceFunction::RotateLeft => VecMethod::RotateLeft,
@@ -121,5 +166,52 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Vec, method.as_str()),
             values,
         )
+    }
+}
+
+/// How many layouts `function` reads: a sort compares as the layout of what it sorts decides.
+fn sorted_layouts(function: SliceFunction) -> usize {
+    match function {
+        SliceFunction::Sort
+        | SliceFunction::SortBy
+        | SliceFunction::SortByKey
+        | SliceFunction::SortUnstable
+        | SliceFunction::SortUnstableBy
+        | SliceFunction::SortUnstableByKey
+        | SliceFunction::SelectNthUnstable
+        | SliceFunction::SelectNthUnstableBy
+        | SliceFunction::SelectNthUnstableByKey => 1,
+        // The pairs of a key and a `u32` position, and of a key and a `usize` one.
+        SliceFunction::SortByCachedKey => 2,
+        SliceFunction::Len
+        | SliceFunction::SplitAtMut
+        | SliceFunction::SplitAt
+        | SliceFunction::IterMut
+        | SliceFunction::BinarySearchBy
+        | SliceFunction::RotateLeft
+        | SliceFunction::BinarySearch
+        | SliceFunction::Contains
+        | SliceFunction::Windows
+        | SliceFunction::Chunks
+        | SliceFunction::Concat
+        | SliceFunction::Join
+        | SliceFunction::Reverse
+        | SliceFunction::Swap
+        | SliceFunction::Last
+        | SliceFunction::FirstMut
+        | SliceFunction::LastMut
+        | SliceFunction::Get
+        | SliceFunction::GetMut
+        | SliceFunction::Fill
+        | SliceFunction::Repeat
+        | SliceFunction::CloneFromSlice
+        | SliceFunction::StartsWith
+        | SliceFunction::EndsWith
+        | SliceFunction::BinarySearchByKey
+        | SliceFunction::SplitFirstMut
+        | SliceFunction::SplitLastMut
+        | SliceFunction::IsSorted
+        | SliceFunction::IsSortedBy
+        | SliceFunction::IsSortedByKey => 0,
     }
 }

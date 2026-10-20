@@ -9,43 +9,67 @@ use crate::codegen::traits::{
 };
 use crate::ir::island::{Convention, Scalar};
 use crate::ir::need::{Need, NeedSite};
-use crate::ir::symbol::{ModuleId, SpanId, Symbol, SymbolId, SymbolTable};
+use crate::ir::symbol::{CrateKey, ModuleId, SpanId, Symbol, SymbolId, SymbolTable};
 use crate::island::classification::{
-    Candidate, Classification, Crossing, Home, ItemNeeds, Owner, Place, Safety, Session,
+    Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety, Session,
 };
 use crate::island::manifest::{Position, Unit};
+
+/// The crate every id of these tests is of.
+pub(super) const KRATE: CrateKey = CrateKey(0);
+
+pub(super) fn symbol_id(index: usize) -> SymbolId {
+    SymbolId {
+        krate: KRATE,
+        index,
+    }
+}
+
+pub(super) fn module_id(index: usize) -> ModuleId {
+    ModuleId {
+        krate: KRATE,
+        index,
+    }
+}
+
+pub(super) fn span_id(index: usize) -> SpanId {
+    SpanId {
+        krate: KRATE,
+        index,
+    }
+}
 
 pub(super) fn site(need: Need, span: usize) -> NeedSite {
     NeedSite {
         need,
-        span: SpanId(span),
+        span: span_id(span),
     }
 }
 
 pub(super) fn item(symbol: usize, module: usize, sites: Vec<NeedSite>) -> ItemNeeds {
     ItemNeeds {
-        owner: Owner::Item(SymbolId(symbol)),
-        module: ModuleId(module),
+        owner: Owner::Item(symbol_id(symbol)),
+        module: module_id(module),
         sites,
     }
 }
 
 pub(super) fn module(module: usize, sites: Vec<NeedSite>) -> ItemNeeds {
     ItemNeeds {
-        owner: Owner::Module(ModuleId(module)),
-        module: ModuleId(module),
+        owner: Owner::Module(module_id(module)),
+        module: module_id(module),
         sites,
     }
 }
 
 /// Ten items named `item0` to `item9`.
 pub(super) fn symbols() -> SymbolTable {
-    let mut table = SymbolTable::default();
+    let mut table = SymbolTable::new(KRATE);
     for index in 0..10 {
         table.add(Symbol {
             name: format!("item{index}"),
-            module: ModuleId(1),
-            span: SpanId(0),
+            module: module_id(1),
+            span: span_id(0),
         });
     }
     table
@@ -97,6 +121,7 @@ pub(super) fn analysed() -> Session {
         pointer_width: 64,
         overflow_checks: true,
         debug_assertions: false,
+        hosts: Hosting::Itself,
     }
 }
 
@@ -123,20 +148,28 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
     }
 }
 
-fn rejected(span: usize, module: usize, message: &str, note: Option<&str>) -> Rejection {
+fn rejected(
+    owner: Owner,
+    span: usize,
+    module: usize,
+    message: &str,
+    note: Option<&str>,
+) -> Rejection {
     Rejection {
-        span: SpanId(span),
-        module: ModuleId(module),
+        owner,
+        span: span_id(span),
+        module: module_id(module),
         message: message.to_owned(),
         help: Some("opt in".to_owned()),
         note: note.map(str::to_owned),
     }
 }
 
-pub(super) fn refused(span: usize, message: &str) -> Rejection {
+pub(super) fn refused(owner: Owner, span: usize, message: &str) -> Rejection {
     Rejection {
-        span: SpanId(span),
-        module: ModuleId(1),
+        owner,
+        span: span_id(span),
+        module: module_id(1),
         message: message.to_owned(),
         help: None,
         note: None,
@@ -144,7 +177,7 @@ pub(super) fn refused(span: usize, message: &str) -> Rejection {
 }
 
 pub(super) fn ids(ids: &[usize]) -> BTreeSet<SymbolId> {
-    ids.iter().copied().map(SymbolId).collect()
+    ids.iter().copied().map(symbol_id).collect()
 }
 
 /// A function of one scalar that gives a `bool`, each crossing as itself.
@@ -158,7 +191,7 @@ pub(super) fn takes(scalar: Scalar) -> Crossing {
 /// The export selection leaves for the symbol `symbol` when its values cross as themselves.
 pub(super) fn direct(symbol: usize) -> Export {
     Export {
-        symbol: SymbolId(symbol),
+        symbol: symbol_id(symbol),
         name: format!("rydshift:lib:fixture:island:{symbol}"),
         convention: Convention::Direct,
         params: vec!["value".to_owned()],
@@ -173,9 +206,27 @@ fn an_item_with_an_unexpressed_need_is_set_aside_and_each_need_rejected() {
     assert_eq!(
         selection.rejections,
         vec![
-            rejected(7, 1, "no raw pointers without the opt-in", None),
-            rejected(8, 1, "no `transmute` calls without the opt-in", None),
-            rejected(9, 2, "no foreign items without the opt-in", None),
+            rejected(
+                Owner::Item(symbol_id(3)),
+                7,
+                1,
+                "no raw pointers without the opt-in",
+                None
+            ),
+            rejected(
+                Owner::Item(symbol_id(3)),
+                8,
+                1,
+                "no `transmute` calls without the opt-in",
+                None
+            ),
+            rejected(
+                Owner::Module(module_id(2)),
+                9,
+                2,
+                "no foreign items without the opt-in",
+                None
+            ),
         ]
     );
 }
@@ -219,13 +270,21 @@ fn a_need_is_reported_once_where_it_first_appears_with_a_count_of_the_rest() {
         select(&repeated, &opt_in(&[]), &symbols()).rejections,
         vec![
             rejected(
+                Owner::Item(symbol_id(4)),
                 10,
                 1,
                 "no raw pointers without the opt-in",
                 Some("2 more uses in this item are not shown")
             ),
-            rejected(11, 1, "no `transmute` calls without the opt-in", None),
             rejected(
+                Owner::Item(symbol_id(4)),
+                11,
+                1,
+                "no `transmute` calls without the opt-in",
+                None
+            ),
+            rejected(
+                Owner::Module(module_id(5)),
                 20,
                 5,
                 "no foreign items without the opt-in",
@@ -237,8 +296,15 @@ fn a_need_is_reported_once_where_it_first_appears_with_a_count_of_the_rest() {
     assert_eq!(
         select(&repeated, &opt_in(&[Need::RawPointer]), &symbols()).rejections,
         vec![
-            rejected(11, 1, "no `transmute` calls without the opt-in", None),
             rejected(
+                Owner::Item(symbol_id(4)),
+                11,
+                1,
+                "no `transmute` calls without the opt-in",
+                None
+            ),
+            rejected(
+                Owner::Module(module_id(5)),
                 20,
                 5,
                 "no foreign items without the opt-in",
@@ -257,9 +323,9 @@ pub(super) fn nested() -> Classification {
             item(9, 1, vec![site(Need::RawPointer, 31)]),
         ],
         enclosing: BTreeMap::from([
-            (SymbolId(1), SymbolId(2)),
-            (SymbolId(2), SymbolId(3)),
-            (SymbolId(7), SymbolId(8)),
+            (symbol_id(1), symbol_id(2)),
+            (symbol_id(2), symbol_id(3)),
+            (symbol_id(7), symbol_id(8)),
         ]),
         ..Classification::default()
     }
@@ -275,8 +341,20 @@ fn a_need_in_a_nested_item_sets_aside_every_item_around_it() {
     assert_eq!(
         selection.rejections,
         vec![
-            rejected(30, 1, "no memory layout queries without the opt-in", None),
-            rejected(31, 1, "no raw pointers without the opt-in", None),
+            rejected(
+                Owner::Item(symbol_id(1)),
+                30,
+                1,
+                "no memory layout queries without the opt-in",
+                None
+            ),
+            rejected(
+                Owner::Item(symbol_id(9)),
+                31,
+                1,
+                "no raw pointers without the opt-in",
+                None
+            ),
         ]
     );
 }

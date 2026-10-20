@@ -110,6 +110,14 @@ pub fn main() {
         u32::MAX.checked_next_power_of_two(),
         5u64.pow(3)
     );
+    println!(
+        "{} {} {} {} {}",
+        12u32.is_multiple_of(4),
+        7usize.is_multiple_of(2),
+        12u8.is_multiple_of(0),
+        0u64.is_multiple_of(0),
+        u128::MAX.is_multiple_of(5)
+    );
     let x: f64 = 2.5;
     let y: f64 = -0.75;
     println!(

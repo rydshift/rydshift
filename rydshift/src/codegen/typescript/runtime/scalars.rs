@@ -46,6 +46,7 @@ impl OptionResultMethod {
             Self::GetOrInsert => "getOrInsert",
             Self::GetOrInsertDefault => "getOrInsertDefault",
             Self::IterMut => "iterMut",
+            Self::IntoIter => "intoIter",
             Self::TakeIf => "takeIf",
             Self::Unzip => "unzip",
             Self::ExpectErr => "expectErr",

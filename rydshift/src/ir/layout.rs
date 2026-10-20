@@ -1,0 +1,90 @@
+//! The layouts generic code is handed. How Rust sorts depends on the layout of what it sorts,
+//! which a generic function cannot know: the code that calls it, or that builds the record of an
+//! impl, knows the types it is called at and hands each layout the callee needs.
+
+use std::collections::BTreeMap;
+
+use super::symbol::{CrateKey, SymbolId};
+
+/// What Rust's sorts read of the type they sort, which decides how they compare: its size in
+/// bytes, whether it is `Copy`, and whether it is `Freeze`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct TypeLayout {
+    pub size: u64,
+    pub copy: bool,
+    pub freeze: bool,
+}
+
+/// A layout a site hands on, as the item the site is in knows it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ArgumentLayout {
+    Known(TypeLayout),
+    /// One of the layouts the item was handed, by its position among what the item needs.
+    Need(usize),
+    /// A layout nothing can hand on: only a hash map reads one there, to grow, and it grows as
+    /// for entries of four bytes or more.
+    Unknown,
+}
+
+/// Where the layouts a call, a proof or a record's member hands on are kept: in the table of
+/// the crate it is written in.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct LayoutSite {
+    pub krate: CrateKey,
+    pub index: usize,
+}
+
+/// The layouts a crate's items need and hand on.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Default, Debug)]
+pub struct Layouts {
+    /// The layouts each function and each impl's record is handed, when it is any: whether
+    /// each must be, or may be missing where nothing can hand it.
+    #[serde(with = "pairs")]
+    pub needs: BTreeMap<SymbolId, Vec<bool>>,
+    /// What each site hands on, by its index.
+    pub sites: Vec<Vec<ArgumentLayout>>,
+    /// The site of what the record of an impl hands each function a member of it calls: one of
+    /// the impl's methods, or a method its trait provides.
+    #[serde(with = "pairs")]
+    pub members: BTreeMap<(SymbolId, SymbolId), usize>,
+}
+
+impl Layouts {
+    /// The layouts `symbol` is handed: whether each must be.
+    pub fn needs(&self, symbol: SymbolId) -> &[bool] {
+        self.needs.get(&symbol).map_or(&[], Vec::as_slice)
+    }
+
+    pub fn site(&self, index: usize) -> Option<&[ArgumentLayout]> {
+        self.sites.get(index).map(Vec::as_slice)
+    }
+
+    /// The site of what the record of `implementation` hands `function`.
+    pub fn member(&self, implementation: SymbolId, function: SymbolId) -> Option<usize> {
+        self.members.get(&(implementation, function)).copied()
+    }
+}
+
+/// A map written as the sequence of its entries, whose keys a format of string keys cannot
+/// write.
+mod pairs {
+    use std::collections::BTreeMap;
+
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+    pub fn serialize<K: Serialize, V: Serialize, S: Serializer>(
+        map: &BTreeMap<K, V>,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        serializer.collect_seq(map.iter())
+    }
+
+    pub fn deserialize<'de, K, V, D>(deserializer: D) -> Result<BTreeMap<K, V>, D::Error>
+    where
+        K: Deserialize<'de> + Ord,
+        V: Deserialize<'de>,
+        D: Deserializer<'de>,
+    {
+        Vec::<(K, V)>::deserialize(deserializer).map(|entries| entries.into_iter().collect())
+    }
+}

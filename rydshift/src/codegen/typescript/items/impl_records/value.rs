@@ -2,7 +2,7 @@
 
 use crate::codegen::traits::Codegen;
 use crate::codegen::typescript::TsCodegen;
-use crate::codegen::typescript::calls::records::runtime_bound;
+use crate::codegen::typescript::calls::records::members::runtime_bound;
 use crate::codegen::typescript::drops::carries_associated_glue;
 use crate::codegen::typescript::index::CrateIndex;
 use crate::codegen::typescript::items::substitutions::{
@@ -156,6 +156,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map(|(index, _)| self.js.ident(&Positional::Dictionary.name(index))),
             );
             arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
+            arguments.extend(self.member_layouts(implementation.symbol, function.symbol, span));
             arguments.extend(self.forwarded_glue(
                 &implementation.generics,
                 &function.generics,
@@ -260,7 +261,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     arguments.push(self.js.ident(&Positional::Supertrait.name(index)));
                 } else if let Some(Some(proof)) = implementation.trait_bounds.get(position) {
-                    // A bound the trait puts on one of its other parameters.
+                    // Any other bound the trait declares, such as a supertrait of a supertrait.
                     arguments.push(self.trait_record(proof, span)?);
                 } else {
                     self.error(span, "rydshift: a default method bound has no proof");
@@ -268,6 +269,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
+            arguments.extend(self.member_layouts(implementation.symbol, default.symbol, span));
             // The glue of `Self` and of the trait's other parameters is that of the types this
             // impl gives them.
             arguments.extend(self.forwarded_glue(

@@ -5,7 +5,7 @@ mod std_records;
 use oxc_ast::ast::{TSSignature, TSType};
 
 use super::super::TsCodegen;
-use super::super::calls::records::runtime_bound;
+use super::super::calls::records::members::runtime_bound;
 use super::super::drops::carries_associated_glue;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
@@ -19,7 +19,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
 use crate::ir::generics::TraitRef;
 use crate::ir::std_item::{StdTrait, StdType};
-use crate::ir::symbol::{SpanId, SymbolId};
+use crate::ir::symbol::SymbolId;
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -133,11 +133,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
         };
-        let span = self
-            .krate
-            .symbols
-            .get(trait_id)
-            .map_or(SpanId(0), |symbol| symbol.span);
+        let Some(span) = self.symbol_span(trait_id) else {
+            return self.js.ty_never();
+        };
         let own = self.krate.symbols.get(trait_id).map(|symbol| {
             (
                 symbol.name.clone(),

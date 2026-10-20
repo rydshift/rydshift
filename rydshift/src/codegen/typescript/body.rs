@@ -122,12 +122,12 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             ExpressionKind::For {
                 id,
-                pattern,
+                item,
                 iterable,
                 body,
                 iterator,
             } => {
-                self.for_loop(*id, pattern, iterable, body, iterator.as_ref());
+                self.for_loop(*id, item, iterable, body, iterator.as_ref());
                 if !matches!(dest, Dest::Discard) {
                     self.deliver(dest, self.js.undefined(), &Type::Unit);
                 }
@@ -284,7 +284,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 otherwise: None,
             } => match pattern {
                 Pattern::Binding { local, .. } => {
-                    self.let_binding(*local, initializer.as_ref());
+                    self.let_binding(*local, initializer.as_deref());
                 }
                 Pattern::Wildcard
                 | Pattern::Literal { .. }

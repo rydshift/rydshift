@@ -122,6 +122,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::Not
             | TraitRecordMember::Binary
             | TraitRecordMember::Copy
+            | TraitRecordMember::PartialEqIdentity
             | TraitRecordMember::Debug
             | TraitRecordMember::Display
             | TraitRecordMember::Error

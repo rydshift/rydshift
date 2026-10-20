@@ -1,5 +1,6 @@
 //! Scoped drops and live flags.
 
+mod binders;
 mod glue;
 mod loops;
 mod owned;
@@ -8,6 +9,7 @@ pub(super) use parameters::carries_associated_glue;
 mod parts;
 mod shapes;
 pub(super) mod temporaries;
+mod unwinding;
 
 use std::collections::HashSet;
 
@@ -19,7 +21,6 @@ use crate::ir::adt::{Adt, Representation};
 use crate::ir::body::{LocalInitialization, Statement as IrStatement, UnsupportedMoveKind};
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::generics::GenericParamKind;
-use crate::ir::item::Param;
 use crate::ir::pattern::Pattern;
 use crate::ir::symbol::{LocalId, SpanId};
 use crate::ir::types::{ArrayLength, Captures, Type};
@@ -84,7 +85,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdDrop::Releases | StdDrop::Splices => DropSupport::Plain,
                 // What an iterator or a future owns is listed after the type it yields.
                 StdDrop::Iterator => {
-                    self.parts_support(arguments.get(1..).unwrap_or_default(), visiting)
+                    self.parts_support(Type::owned_by_iterator(*std_type, arguments), visiting)
                 }
                 StdDrop::Shared => {
                     merge_support(DropSupport::Plain, self.parts_support(arguments, visiting))
@@ -93,12 +94,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Field
                 | StdDrop::Payload
                 | StdDrop::OkOrError
+                | StdDrop::Ready
                 | StdDrop::Elements
                 | StdDrop::Entries
                 | StdDrop::Cell
                 | StdDrop::RefCell
                 | StdDrop::Lock => self.parts_support(arguments, visiting),
                 StdDrop::Opaque => self.opaque_support(arguments, visiting),
+                StdDrop::VacantKey => {
+                    self.parts_support(arguments.get(..1).unwrap_or_default(), visiting)
+                }
             },
             Type::Unit
             | Type::Never
@@ -198,43 +203,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.drop_type_name(ty)
             ),
         );
-    }
-
-    /// Declares the live flags of the parameters that need one. The body is compiled after
-    /// this, so that its moves find them.
-    pub(super) fn parameter_flags(&self, params: &[Param]) -> Vec<Statement<'a>> {
-        for param in params {
-            if param.pattern.is_some() && self.needs_drop(&param.ty) {
-                self.error(
-                    param.span,
-                    format!(
-                        "rydshift: a parameter pattern that takes apart a value of type `{}`, which has drop glue, is not generated yet",
-                        self.drop_type_name(&param.ty)
-                    ),
-                );
-            }
-        }
-        params
-            .iter()
-            .flat_map(|param| {
-                self.register_drop_flag(param.local, DropFlagState::Live)
-                    .into_iter()
-                    .chain(self.register_part_flags(param.local))
-            })
-            .collect()
-    }
-
-    /// `body` in a `try` whose `finally` drops the parameters, after the declarations of their
-    /// flags, which that `finally` reads.
-    pub(super) fn dropping_parameters(
-        &self,
-        params: &[Param],
-        mut flags: Vec<Statement<'a>>,
-        body: Vec<Statement<'a>>,
-    ) -> Vec<Statement<'a>> {
-        let locals: Vec<LocalId> = params.iter().map(|param| param.local).collect();
-        flags.extend(self.wrap_local_drops(&locals, body));
-        flags
     }
 
     pub(super) fn register_drop_flag(
@@ -377,7 +345,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if finalizer.is_empty() {
             body
         } else {
-            vec![self.js.try_finally(body, finalizer)]
+            vec![self.cleanup(body, finalizer)]
         }
     }
 

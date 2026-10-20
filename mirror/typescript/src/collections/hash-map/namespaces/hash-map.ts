@@ -20,16 +20,19 @@ export {
 	retain,
 	retainValue,
 	extend,
-	entryHashMap as entry,
 	newHashMap as new,
 	withCapacity,
 	from,
 	insert,
-	getOrInsertWith,
-	getOrInsertWithValue,
 	valuesMutValue,
 	iterMutValue,
-	entryKey,
+	DefaultHashMap as Default,
+} from "../hash-map.ts";
+export {
+	entryHashMap as entry,
+	getOrInsertWith,
+	getOrInsertWithValue,
+	keyEntry as entryKey,
 	andModify,
 	andModifyValue,
 	orInsert,
@@ -41,8 +44,10 @@ export {
 	orDefault,
 	orDefaultValue,
 	insertEntry,
+	dropVacant,
+} from "../entry.ts";
+export {
 	PartialEqHashMap as PartialEq,
 	CloneHashMap as Clone,
 	DebugHashMap as Debug,
-	DefaultHashMap as Default,
-} from "../hash-map.ts";
+} from "../records.ts";

@@ -13,6 +13,11 @@ pub enum IterFunction {
     CollectOptionVec,
     CollectResultVec,
     CollectString,
+    CollectOptionString,
+    CollectResultString,
+    CollectUnit,
+    CollectOptionUnit,
+    CollectResultUnit,
     Count,
     Eq,
     Find,
@@ -52,6 +57,13 @@ pub enum IterFunction {
     Cloned,
     MapWhile,
     Fuse,
+    /// `fuse` of a `FusedIterator`, which is kept and asked again once it ends. Named by the
+    /// resolver, from `Fuse`, never by a path.
+    FuseFused,
+    /// `flatten` and `flat_map` of a `FusedIterator`, whose fuse keeps it and asks it again
+    /// once it ends. Named by the resolver, from `Flatten` and `FlatMap`, never by a path.
+    FlattenFused,
+    FlatMapFused,
     ByRef,
     Reduce,
     FindMap,
@@ -83,9 +95,63 @@ pub enum IterFunction {
     Gt,
     Ge,
     IsSorted,
+    IsSortedBy,
+    IsSortedByKey,
 }
 
 impl IterFunction {
+    /// The function as it is of an iterator that is `FusedIterator`: `fuse`, `flatten` and
+    /// `flat_map` keep such a one once it ends. Any other function is itself.
+    pub fn of_fused(self) -> Self {
+        if self == Self::Fuse {
+            Self::FuseFused
+        } else if self == Self::Flatten {
+            Self::FlattenFused
+        } else if self == Self::FlatMap {
+            Self::FlatMapFused
+        } else {
+            self
+        }
+    }
+
+    /// Whether the function is `flatten` or `flat_map`.
+    pub fn flattens(self) -> bool {
+        matches!(
+            self,
+            Self::Flatten | Self::FlattenFused | Self::FlatMap | Self::FlatMapFused
+        )
+    }
+
+    /// Whether the function is `flat_map`, which maps each item before it flattens it.
+    pub fn maps_then_flattens(self) -> bool {
+        matches!(self, Self::FlatMap | Self::FlatMapFused)
+    }
+
+    /// Whether the function holds an iterator through a fuse that keeps it once it ends.
+    pub fn keeps_ended_source(self) -> bool {
+        matches!(
+            self,
+            Self::FuseFused | Self::FlattenFused | Self::FlatMapFused
+        )
+    }
+
+    /// Whether the method takes a second `IntoIterator`, after the iterator it is called on.
+    pub fn takes_other_iterator(self) -> bool {
+        matches!(
+            self,
+            Self::Zip
+                | Self::Chain
+                | Self::Eq
+                | Self::Ne
+                | Self::Cmp
+                | Self::PartialCmp
+                | Self::Lt
+                | Self::Le
+                | Self::Gt
+                | Self::Ge
+        )
+    }
+
     pub fn parse(path: &str) -> Option<Self> {
         Some(match path {
             "core::iter::sources::repeat_n::repeat_n" => Self::RepeatN,
@@ -106,6 +172,8 @@ impl IterFunction {
             "core::iter::traits::iterator::Iterator::gt" => Self::Gt,
             "core::iter::traits::iterator::Iterator::ge" => Self::Ge,
             "core::iter::traits::iterator::Iterator::is_sorted" => Self::IsSorted,
+            "core::iter::traits::iterator::Iterator::is_sorted_by" => Self::IsSortedBy,
+            "core::iter::traits::iterator::Iterator::is_sorted_by_key" => Self::IsSortedByKey,
             "core::iter::traits::collect::IntoIterator::into_iter" => Self::IntoIter,
             "core::iter::traits::iterator::Iterator::enumerate" => Self::Enumerate,
             "core::iter::traits::iterator::Iterator::filter" => Self::Filter,

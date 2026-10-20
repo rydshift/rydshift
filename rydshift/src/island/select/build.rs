@@ -42,7 +42,7 @@ pub(super) fn build<'selection>(
             .functions
             .push(Exported {
                 export: &export.name,
-                function: format!("island_{}", export.symbol.0),
+                function: format!("island_{}", export.symbol.index),
                 crossing: &candidate.crossing,
                 home: &candidate.home,
             });
@@ -68,7 +68,7 @@ pub(super) fn build<'selection>(
                 .released
                 .push(Released {
                     export,
-                    function: format!("drop_{}", symbol.0),
+                    function: format!("drop_{}", symbol.index),
                     name: &handle.name,
                 });
         }

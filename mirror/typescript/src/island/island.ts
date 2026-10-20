@@ -88,13 +88,24 @@ async function fetched(location: URL): Promise<Instance> {
 /** The instance of the program that is running, once a binary has claimed it. */
 let program: Promise<Instance> | undefined;
 
+/** The islands loaded so far, by their address: the crates that load one at one address share it. */
+const loaded = new Map<string, Promise<Instance>>();
+
 /**
  * The island of the library crate `key`, at `location`. When a binary has claimed the
  * program's island, which holds the library's island functions too, it is that one: a
- * program has one of each static and of each thread's state, as it does natively.
+ * program has one of each static and of each thread's state, as it does natively. A
+ * dependency's island functions are in its package's island, which it loads where the
+ * package does.
  */
 export async function load(location: URL, key: string): Promise<Island> {
-	return new Island(await (program ?? fetched(location)), key);
+	if (program !== undefined) return new Island(await program, key);
+	let instance = loaded.get(location.href);
+	if (instance === undefined) {
+		instance = fetched(location);
+		loaded.set(location.href, instance);
+	}
+	return new Island(await instance, key);
 }
 
 /**

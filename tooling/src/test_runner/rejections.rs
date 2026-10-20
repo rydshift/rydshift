@@ -9,7 +9,8 @@
 //! - `//~? ERROR <text>`: the same with no location, for an error that has none.
 //! - `HELP` in place of `ERROR`: a help note with that text on the error found there.
 //!
-//! A single file may start with `//@ flags: <arguments>` and `//@ kind: bin`.
+//! A single file may start with `//@ flags: <arguments>` and `//@ kind: bin`. A package may be
+//! built against some of its dependencies published, or packaged, as `published.rs` says.
 
 mod diagnostics;
 mod expectations;
@@ -21,6 +22,7 @@ use std::process::Command;
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
 use super::process::{ProcessOutput, TOOL_TIMEOUT, remove_directory, run_command, text};
+use super::published::{Rejected, publish, rejected};
 use diagnostics::{Diagnostic, parse_diagnostics};
 use expectations::{Directives, Expectation, Level, read_program};
 
@@ -81,7 +83,12 @@ fn rust_sources(directory: &Path, sources: &mut Vec<PathBuf>) -> Result<(), Runn
     Ok(())
 }
 
-fn rejection(fixture: &Path, root: &Path, rydshift: &Path) -> Result<Rejection, RunnerError> {
+fn rejection(
+    fixture: &Path,
+    root: &Path,
+    rydshift: &Path,
+    verbose: bool,
+) -> Result<Rejection, RunnerError> {
     let name = fixture
         .file_stem()
         .map(|stem| stem.to_string_lossy().into_owned())
@@ -105,9 +112,24 @@ fn rejection(fixture: &Path, root: &Path, rydshift: &Path) -> Result<Rejection, 
             }
             expected.extend(expectations);
         }
+        match rejected(&name) {
+            None => {
+                command.arg("build");
+            }
+            Some(Rejected::Packaged(package)) => {
+                command.args(["package", "--name", package]);
+            }
+            Some(Rejected::Against(packages)) => {
+                let variant = publish(&name, packages, root, rydshift, verbose)?
+                    .map_err(|failure| RunnerError::Message(format!("{name}: {failure}")))?;
+                if let Some(registry) = variant.registry {
+                    command.env("RYDSHIFT_REGISTRY", registry);
+                }
+                command.arg("build");
+            }
+        }
         // A target directory outside the fixture, so building one leaves nothing in the tree.
         command
-            .arg("build")
             .arg("--manifest-path")
             .arg(fixture.join("Cargo.toml"))
             .arg("--out")
@@ -227,7 +249,7 @@ pub(super) fn check_rejections(
             command,
             expected,
             unwritten,
-        } = rejection(&fixture, root, rydshift)?;
+        } = rejection(&fixture, root, rydshift, config.verbose)?;
         let output = run_command(command, root, TOOL_TIMEOUT, config.verbose)?;
         Ok(RejectReport {
             name,

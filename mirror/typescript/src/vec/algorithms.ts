@@ -1,84 +1,11 @@
 import type { Clone, Ord, PartialEq } from "../lang/traits.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { panic } from "../lang/panic.ts";
-import { Iter } from "../iter/iter.ts";
+import { panic, unwinding } from "../lang/panic.ts";
+import { dropEach } from "./element.ts";
+import { type ArrayIter, Iter } from "../iter/iter.ts";
 import { extendFromSlice } from "./basics.ts";
 import { arrayOf, checked, length, set, type Slice } from "./indexing.ts";
 import { of } from "../iter/sources.ts";
-
-function stableSort<T>(
-  values: Slice<T>,
-  compare: (left: T, right: T) => Ordering,
-): undefined {
-  let source = arrayOf(values).slice();
-  let destination = new Array<T>(source.length);
-  for (let width = 1; width < source.length; width *= 2) {
-    for (let start = 0; start < source.length; start += width * 2) {
-      const middle = Math.min(start + width, source.length);
-      const end = Math.min(start + width * 2, source.length);
-      let left = start;
-      let right = middle;
-      for (let output = start; output < end; output += 1) {
-        if (
-          right >= end ||
-          (left < middle &&
-            compare(checked(source, left), checked(source, right)) !==
-              "Greater")
-        ) {
-          destination[output] = checked(source, left);
-          left += 1;
-        } else {
-          destination[output] = checked(source, right);
-          right += 1;
-        }
-      }
-    }
-    const previous = source;
-    source = destination;
-    destination = previous;
-  }
-  for (let index = 0; index < source.length; index += 1) {
-    set(values, index, checked(source, index));
-  }
-}
-
-export function sort<T>(values: Slice<T>, ord: Ord<T>): undefined {
-  stableSort(values, ord.cmp);
-}
-
-export function sortUnstable<T>(values: Slice<T>, ord: Ord<T>): undefined {
-  stableSort(values, ord.cmp);
-}
-
-export function sortBy<T>(
-  values: Slice<T>,
-  compare: (left: T, right: T) => Ordering,
-): undefined {
-  stableSort(values, compare);
-}
-
-export function sortByKey<T, K>(
-  values: Slice<T>,
-  key: (value: T) => K,
-  ord: Ord<K>,
-): undefined {
-  stableSort(values, (left, right) => ord.cmp(key(left), key(right)));
-}
-
-export function sortUnstableBy<T>(
-  values: Slice<T>,
-  compare: (left: T, right: T) => Ordering,
-): undefined {
-  stableSort(values, compare);
-}
-
-export function sortUnstableByKey<T, K>(
-  values: Slice<T>,
-  key: (value: T) => K,
-  ord: Ord<K>,
-): undefined {
-  sortByKey(values, key, ord);
-}
 
 export function binarySearch<T>(
   values: Slice<T>,
@@ -167,7 +94,7 @@ export function rotateRight<T>(values: Slice<T>, amount: number): undefined {
   if (length(values) !== 0) rotateLeft(values, length(values) - amount);
 }
 
-export function windows<T>(values: Slice<T>, size: number): Iter<T[]> {
+export function windows<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
   if (size === 0) panic("window size must be non-zero");
   const result: T[][] = [];
   for (let index = 0; index + size <= length(values); index += 1) {
@@ -176,7 +103,7 @@ export function windows<T>(values: Slice<T>, size: number): Iter<T[]> {
   return of(result);
 }
 
-export function chunks<T>(values: Slice<T>, size: number): Iter<T[]> {
+export function chunks<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
   if (size === 0) panic("chunk size must be non-zero");
   const result: T[][] = [];
   const array = arrayOf(values);
@@ -186,7 +113,7 @@ export function chunks<T>(values: Slice<T>, size: number): Iter<T[]> {
   return of(result);
 }
 
-export function chunksExact<T>(values: Slice<T>, size: number): Iter<T[]> {
+export function chunksExact<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
   if (size === 0) panic("chunk size must be non-zero");
   const result: T[][] = [];
   const array = arrayOf(values);
@@ -196,27 +123,40 @@ export function chunksExact<T>(values: Slice<T>, size: number): Iter<T[]> {
   return of(result);
 }
 
-export function concat<T>(values: Slice<Slice<T>>, clone?: Clone<T>): T[] {
+/** Builds a vector by `fill`; a clone that panics drops what was built, in order. */
+function building<T>(fill: (output: T[]) => void, dropValue?: (value: T) => void): T[] {
   const output: T[] = [];
-  for (const part of values) extendFromSlice(output, part, clone);
+  try {
+    fill(output);
+  } catch (error) {
+    unwinding(error, () => {
+      if (dropValue !== undefined) dropEach(output, dropValue);
+    });
+    throw error;
+  }
   return output;
+}
+
+export function concat<T>(values: Slice<Slice<T>>, clone?: Clone<T>, dropValue?: (value: T) => void): T[] {
+  return building((output) => {
+    for (const part of values) extendFromSlice(output, part, clone);
+  }, dropValue);
 }
 
 export function join<T>(
   values: Slice<Slice<T>>,
   separator: T,
   clone?: Clone<T>,
+  dropValue?: (value: T) => void,
 ): T[] {
-  const output: T[] = [];
-  let index = 0;
-  for (const part of values) {
-    if (index !== 0) {
-      output.push(clone === undefined ? separator : clone.clone(separator));
+  return building((output) => {
+    let index = 0;
+    for (const part of values) {
+      if (index !== 0) output.push(clone === undefined ? separator : clone.clone(separator));
+      extendFromSlice(output, part, clone);
+      index += 1;
     }
-    extendFromSlice(output, part, clone);
-    index += 1;
-  }
-  return output;
+  }, dropValue);
 }
 
 export function startsWith<T>(
@@ -224,9 +164,10 @@ export function startsWith<T>(
   prefix: Slice<T>,
   eq: PartialEq<T>,
 ): boolean {
+  // `needle == &self[..n]`: each of the prefix's elements is the left of its comparison.
   return length(prefix) <= length(values) &&
     arrayOf(prefix).every((value, index) =>
-      eq.eq(checked(values, index), value)
+      eq.eq(value, checked(values, index))
     );
 }
 
@@ -238,6 +179,6 @@ export function endsWith<T>(
   const offset = length(values) - length(suffix);
   return offset >= 0 &&
     arrayOf(suffix).every((value, index) =>
-      eq.eq(checked(values, offset + index), value)
+      eq.eq(value, checked(values, offset + index))
     );
 }

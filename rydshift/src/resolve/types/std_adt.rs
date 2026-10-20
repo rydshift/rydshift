@@ -7,6 +7,7 @@ use super::super::Resolver;
 use super::super::paths::{is_cow, is_random_state, is_transparent_wrapper, std_path};
 use super::super::selection::select_impl;
 use crate::ir::std_item::StdType;
+use crate::ir::std_item::iterator_type::{NamedTypes, StdIterator};
 use crate::ir::std_item::web::host_type;
 use crate::ir::types::Type;
 
@@ -40,6 +41,17 @@ impl<'tcx> Resolver<'tcx> {
         let path = std_path(self.tcx, adt.did());
         if let Some(name) = host_type(&path) {
             return Type::Host(name.to_string());
+        }
+        // `future::ready`'s future is a future of what it holds, which it drops unpolled.
+        if path == "core::future::ready::Ready"
+            && let Some(held) = args.types().next()
+        {
+            let output = self.resolve_type(held, span);
+            let mut arguments = vec![output.clone()];
+            if held.needs_drop(self.tcx, self.typing_env()) {
+                arguments.push(output);
+            }
+            return Type::Std(StdType::Future, arguments);
         }
         match StdType::parse(&path) {
             Some(kind @ (StdType::Peekable | StdType::VecSplice)) => self
@@ -130,11 +142,10 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::MapValues
                     | StdType::MapKeys
                     | StdType::BTreeMapRange => 2,
-                    StdType::HashSetIter => 1,
                     StdType::HashEntry | StdType::BTreeEntry => 2,
                     StdType::RangeTo => 1,
                     StdType::RangeToInclusive => 1,
-                    StdType::Peekable | StdType::Iterator => 1,
+                    StdType::Peekable | StdType::Iterator | StdType::Iterated(_) => 1,
                 };
                 Type::Std(
                     std_type,
@@ -144,8 +155,13 @@ impl<'tcx> Resolver<'tcx> {
                         .collect(),
                 )
             }
+            // An iterator of a type the IR names keeps that name, which says what it is.
             None => self
-                .std_iterator_type(StdType::Iterator, ty, span)
+                .std_iterator_type(
+                    StdIterator::parse(&path).map_or(StdType::Iterator, StdType::Iterated),
+                    ty,
+                    span,
+                )
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
         }
     }
@@ -168,16 +184,61 @@ impl<'tcx> Resolver<'tcx> {
     fn std_iterator_type(&self, kind: StdType, ty: Ty<'tcx>, span: Span) -> Option<Type> {
         let tcx = self.tcx;
         let typing_env = self.typing_env();
+        let item = self.iterator_item(ty)?;
+        let item_type = self.resolve_type(item, span);
+        let mut arguments = vec![item_type.clone()];
+        if let StdType::Iterated(iterator) = kind {
+            arguments.extend(self.named_types(iterator, ty, span)?);
+        }
+        let named = arguments.len();
+        self.owned_by_iterator(ty, span, &mut arguments);
+        // An adapter may hold items it took from what it adapts: a peeked one, the rest of an
+        // inner collection.
+        if ty.needs_drop(tcx, typing_env)
+            && item.needs_drop(tcx, typing_env)
+            && !arguments
+                .get(named..)
+                .unwrap_or_default()
+                .contains(&item_type)
+        {
+            arguments.push(item_type);
+        }
+        Some(Type::Std(kind, arguments))
+    }
+
+    /// What an iterator of type `ty` yields. `None` when `ty` is not an iterator.
+    fn iterator_item(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let tcx = self.tcx;
+        let typing_env = self.typing_env();
         let iterator = tcx.get_diagnostic_item(sym::Iterator)?;
         let item = tcx.get_diagnostic_item(sym::IteratorItem)?;
         select_impl(tcx, typing_env, TraitRef::new(tcx, iterator, [ty]))?;
         let projection = Ty::new_projection(tcx, IsRigid::No, item, [ty]);
-        let item = tcx
-            .try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(projection))
-            .ok()?;
-        let mut arguments = vec![self.resolve_type(item, span)];
-        self.owned_by_iterator(ty, span, &mut arguments);
-        Some(Type::Std(kind, arguments))
+        tcx.try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(projection))
+            .ok()
+    }
+
+    /// The types a back end names a standard iterator `iterator` of type `ty` by beside its
+    /// item: what the iterator it adapts gives, then what its closure gives or what it keeps.
+    fn named_types(&self, iterator: StdIterator, ty: Ty<'tcx>, span: Span) -> Option<Vec<Type>> {
+        let TyKind::Adt(_, args) = ty.kind() else {
+            return None;
+        };
+        let mut types = args.types();
+        let named = match iterator.named_types() {
+            NamedTypes::Item => Vec::new(),
+            NamedTypes::Source => vec![self.iterator_item(types.next()?)?],
+            NamedTypes::SourceAndOutput | NamedTypes::SourceAndState => {
+                let source = self.iterator_item(types.next()?)?;
+                vec![source, types.next()?]
+            }
+        };
+        Some(
+            named
+                .into_iter()
+                .map(|named| self.resolve_type(named, span))
+                .collect(),
+        )
     }
 
     /// The types of the values a standard iterator owns: those of its type arguments that are

@@ -6,6 +6,8 @@ use rustc_middle::ty::{Ty, TyCtxt, TyKind};
 enum ErasedRuntimeType {
     Allocator,
     HashBuilder,
+    /// What searches a string for a pattern: the runtime finds the pieces another way.
+    PatternSearcher,
 }
 
 impl ErasedRuntimeType {
@@ -15,6 +17,13 @@ impl ErasedRuntimeType {
             "std::hash::random::RandomState" | "core::hash::BuildHasherDefault" => {
                 Self::HashBuilder
             }
+            "core::str::pattern::CharSearcher"
+            | "core::str::pattern::StrSearcher"
+            | "core::str::pattern::CharArraySearcher"
+            | "core::str::pattern::CharArrayRefSearcher"
+            | "core::str::pattern::CharSliceSearcher"
+            | "core::str::pattern::CharPredicateSearcher"
+            | "core::str::pattern::MultiCharEqSearcher" => Self::PatternSearcher,
             _ => return None,
         })
     }

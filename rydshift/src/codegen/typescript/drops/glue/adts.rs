@@ -3,7 +3,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 
 use crate::codegen::typescript::TsCodegen;
-use crate::codegen::typescript::calls::records::runtime_bound;
+use crate::codegen::typescript::calls::records::members::runtime_bound;
 use crate::codegen::typescript::runtime::RuntimeValue;
 use crate::codegen::typescript::runtime::island::IslandMember;
 use crate::codegen::typescript::runtime::javascript::AdtField;
@@ -45,12 +45,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         };
         let mut body = Vec::new();
-        if let Some(destructor) = adt.destructor {
-            let span = self
-                .krate
-                .symbols
-                .get(destructor)
-                .map_or(SpanId(0), |symbol| symbol.span);
+        if let Some(destructor) = adt.destructor
+            && let Some(span) = self.symbol_span(destructor)
+        {
             let mut values = vec![self.js.ident(value)];
             values.extend(self.destructor_glue(destructor, arguments, span));
             let call = self.js.call(self.symbol(destructor, span), values);
@@ -61,11 +58,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 if let Some(variant) = fields.variants.first() {
                     body.extend(self.variant_field_drops(adt, arguments, variant, 0, value));
                 }
+                // The fields drop after the destructor however it ends, and each whatever the
+                // ones before it did.
+                body = self.continuing(body);
             }
             AdtKind::Enum => {
                 for (variant_index, variant) in fields.variants.iter().enumerate() {
-                    let fields =
-                        self.variant_field_drops(adt, arguments, variant, variant_index, value);
+                    let fields = self.continuing(self.variant_field_drops(
+                        adt,
+                        arguments,
+                        variant,
+                        variant_index,
+                        value,
+                    ));
                     if !fields.is_empty() {
                         let tag = self.js.member(self.js.ident(value), AdtField::Tag.as_str());
                         let test = self.js.binary(
@@ -76,6 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         body.push(self.js.if_stmt(test, fields, None));
                     }
                 }
+                body = self.continuing(body);
             }
         }
         body

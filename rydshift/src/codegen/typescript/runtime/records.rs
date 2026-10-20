@@ -50,6 +50,8 @@ pub enum RefRecordMethod {
     PartialOrd,
     Ord,
     Hash,
+    /// `Clone` of a shared borrow, which is the borrow itself.
+    CloneShared,
 }
 
 impl RefRecordMethod {
@@ -77,6 +79,7 @@ impl RefRecordMethod {
             Self::PartialOrd => "partialOrd",
             Self::Ord => "ord",
             Self::Hash => "hash",
+            Self::CloneShared => "cloneShared",
         }
     }
 }

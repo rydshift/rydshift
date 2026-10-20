@@ -1,6 +1,7 @@
 //! IR types as TypeScript types.
 
 pub mod dynamic;
+mod iterators;
 mod standard;
 
 use oxc_ast::ast::TSType;
@@ -14,8 +15,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::adt::Adt;
 use crate::ir::call::TraitId;
 use crate::ir::std_item::{StdTrait, StdType};
-use crate::ir::symbol::SpanId;
-use crate::ir::types::{IntType, Type};
+use crate::ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
 use dynamic::fat_tail;
 
 /// Whether an integer type is held as a `bigint`: the widths a JavaScript number cannot hold.
@@ -89,7 +89,7 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::HashMapIntoIter
                     | StdType::MapValues
                     | StdType::MapKeys
-                    | StdType::HashSetIter
+                    | StdType::Iterated(_)
                     | StdType::BTreeMapRange
                     | StdType::CharToLowercase
                     | StdType::CharToUppercase
@@ -132,16 +132,41 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Whether a mutable borrow of `pointee` is a reference object. A type parameter that
-    /// stands for a callable is a function, and one that stands for an iterator is an object:
-    /// a borrow reaches either directly.
+    /// stands for a callable is a function, and a type parameter or an associated type that
+    /// stands for an iterator is an object: what `into_iter` makes, or what a bound says is
+    /// one. A borrow reaches either directly.
     pub(in crate::codegen::typescript) fn reference_is_boxed(&self, pointee: &Type) -> bool {
-        if let Type::Parameter(parameter) = pointee.peel_references()
-            && (self.callable_parameters.borrow().contains_key(parameter)
-                || self.bounds.borrow().iter().any(|bound| {
-                    bound.trait_id == TraitId::Std(StdTrait::Iterator)
-                        && bound.self_ty == Type::Parameter(parameter.clone())
-                }))
-        {
+        let peeled = pointee.peel_references();
+        let callable = matches!(peeled, Type::Parameter(parameter)
+            if self.callable_parameters.borrow().contains_key(parameter));
+        let iterator = match peeled {
+            Type::Projection {
+                trait_ref,
+                associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+            } if trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator) => true,
+            Type::Parameter(_) | Type::Projection { .. } => {
+                self.bounds.borrow().iter().any(|bound| {
+                    bound.trait_id == TraitId::Std(StdTrait::Iterator) && bound.self_ty == *peeled
+                })
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => false,
+        };
+        if callable || iterator {
             return false;
         }
         boxed_mutable_reference(pointee, self.index)
@@ -199,10 +224,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Char | Type::Str => js.ty_string(),
             Type::Int(int) if is_bigint(*int) => js.ty_bigint(),
             Type::Int(_) | Type::Float(_) => js.ty_number(),
-            Type::Parameter(param) => match self.callable_parameters.borrow().get(param).cloned() {
-                Some(callable) => self.compile_type(&callable),
-                None => js.ty_ref(&self.generic_parameter(param), Vec::new()),
-            },
+            Type::Parameter(param) => js.ty_ref(&self.generic_parameter(param), Vec::new()),
             Type::Projection { .. } => match self.projections.borrow().get(ty).cloned() {
                 Some(value) => self.compile_type(&value),
                 None => self
@@ -249,7 +271,12 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             Type::Array { element, .. } => js.ty_array(self.compile_type(element)),
             Type::Slice(element) => js.ty_array(self.compile_type(element)),
-            Type::Function { params, output, .. } => {
+            Type::Function {
+                params,
+                output,
+                cloning,
+                ..
+            } => {
                 let parameters = params
                     .iter()
                     .enumerate()
@@ -260,7 +287,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect();
                 let output = self.compile_type(output);
-                if params.iter().any(|param| self.generic_reference(param)) {
+                let function = if params.iter().any(|param| self.generic_reference(param)) {
                     // A function handed to generic code takes a reference in the one form its
                     // own caller keeps. A method signature checks its parameters both ways, so
                     // it fits a parameter that allows either form.
@@ -276,6 +303,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                 } else {
                     js.ty_function(parameters, output)
+                };
+                match cloning {
+                    Cloning::Shares => function,
+                    Cloning::Remakes => {
+                        self.runtime_type_with_arguments(RuntimeType::Remade, vec![function])
+                    }
                 }
             }
             // Inside the wrappers of a fat pointer the value is the concrete one.
@@ -285,11 +318,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => js.ty_unknown(),
             },
             Type::Adt(symbol, arguments) => {
-                let span = self
-                    .krate
-                    .symbols
-                    .get(*symbol)
-                    .map_or(SpanId(0), |item| item.span);
+                let Some(span) = self.symbol_span(*symbol) else {
+                    return js.ty_never();
+                };
                 js.ty_ref(
                     &self.type_name(*symbol, span),
                     arguments

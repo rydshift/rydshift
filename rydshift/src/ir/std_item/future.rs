@@ -13,6 +13,10 @@ pub enum FutureFunction {
     BoxPin,
     PinAsMut,
     ThreadYield,
+    /// `future::ready`.
+    Ready,
+    PollIsReady,
+    PollIsPending,
 }
 
 impl FutureFunction {
@@ -35,6 +39,9 @@ impl FutureFunction {
             | "core::pin::Pin::get_mut"
             | "core::pin::Pin::get_unchecked_mut" => Some(Self::PinAsMut),
             "std::thread::functions::yield_now" => Some(Self::ThreadYield),
+            "core::future::ready::ready" => Some(Self::Ready),
+            "core::task::poll::Poll::is_ready" => Some(Self::PollIsReady),
+            "core::task::poll::Poll::is_pending" => Some(Self::PollIsPending),
             _ => None,
         }
     }

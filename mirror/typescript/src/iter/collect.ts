@@ -1,21 +1,38 @@
-import { HashMap, extend as extendHashMap, newHashMap } from "../collections/hash-map/hash-map.ts";
-import { HashSet, extend as extendHashSet, newHashSet } from "../collections/hash-set/hash-set.ts";
-import { BTreeMap, extend as extendBTreeMap, newBTreeMap } from "../collections/btree-map/btree-map.ts";
-import { BTreeSet, extend as extendBTreeSet, newBTreeSet } from "../collections/btree-set/btree-set.ts";
+import { HashMap, clear as clearHashMap, extend as extendHashMap, insert as insertHashMap, newHashMap } from "../collections/hash-map/hash-map.ts";
+import { HashSet, clear as clearHashSet, extend as extendHashSet, insert as insertHashSet, newHashSet } from "../collections/hash-set/hash-set.ts";
+import type { BTreeMap } from "../collections/btree-map/btree-map.ts";
+import { from as fromBTreeMap } from "../collections/btree-map/building.ts";
+import { BTreeSet, from as fromBTreeSet } from "../collections/btree-set/btree-set.ts";
+import type { EntryDrops } from "../collections/entry-drops.ts";
 import { VecDeque, from as fromVecDeque } from "../collections/vec-deque/vec-deque.ts";
 import { BinaryHeap, from as fromBinaryHeap } from "../collections/binary-heap/binary-heap.ts";
-import type { Hash, Ord, PartialEq } from "../lang/traits.ts";
+import type { Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import { Iter, isPresent } from "./iter.ts";
 import { fold } from "./consumers.ts";
 import { of } from "./sources.ts";
+import { dropEach } from "../vec/element.ts";
+import { unwinding, withCleanup } from "../lang/panic.ts";
 
-export function collectVec<T>(self: Iter<T>): T[] {
+/**
+ * Gathers every item. When the iterator panics, it is dropped, then what was gathered, in
+ * order, as Rust unwinds out of `Vec::from_iter`.
+ */
+export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void): T[] {
   const values: T[] = [];
   while (true) {
-    const value = self.next();
+    let value: Option<T>;
+    try {
+      value = self.next();
+    } catch (error) {
+      unwinding(error, () => withCleanup(() => self.drop(), () => {
+        if (dropValue !== undefined) dropEach(values, dropValue);
+      }));
+      throw error;
+    }
     if (!isPresent(value)) {
       self.drop();
       return values;
@@ -28,40 +45,72 @@ export function collectString(self: Iter<string>): string {
   return fold(self, "", (text, part) => text + part);
 }
 
-export function collectHashMap<K, V>(self: Iter<[K, V]>, hash: Hash<K>, eq: PartialEq<K>): HashMap<K, V> {
-  const map = newHashMap<K, V>(hash, eq);
-  extendHashMap(map, self);
+/**
+ * Extends an empty map with the entries, as Rust's `FromIterator` does: it reserves for the
+ * iterator's hint, then an equal key keeps the first key and the last value, and drops the
+ * others. When it panics, the iterator is dropped, then the map.
+ */
+export function collectHashMap<K, V>(
+  self: Iter<[K, V]>,
+  hash: Hash<K>,
+  eq: PartialEq<K>,
+  layout: SortLayout | undefined,
+  drops?: EntryDrops<K, V>,
+): HashMap<K, V> {
+  const map = newHashMap<K, V>(hash, eq, layout);
+  withUnwound(() => extendHashMap(map, self, drops), () => clearHashMap(map, drops));
   self.drop();
   return map;
 }
 
-export function collectHashSet<T>(self: Iter<T>, hash: Hash<T>, eq: PartialEq<T>): HashSet<T> {
-  const set = newHashSet(hash, eq);
-  extendHashSet(set, self);
+/** Extends an empty set with the values: an equal value keeps the first and drops the later. */
+export function collectHashSet<T>(
+  self: Iter<T>,
+  hash: Hash<T>,
+  eq: PartialEq<T>,
+  layout: SortLayout | undefined,
+  dropValue?: (value: T) => void,
+): HashSet<T> {
+  const set = newHashSet(hash, eq, layout);
+  withUnwound(() => extendHashSet(set, self, dropValue), () => clearHashSet(set, dropValue));
   self.drop();
   return set;
 }
 
-export function collectBTreeMap<K, V>(self: Iter<[K, V]>, ord: Ord<K>): BTreeMap<K, V> {
-  const map = newBTreeMap<K, V>(ord);
-  extendBTreeMap(map, self);
-  self.drop();
-  return map;
+/** Inserts an entry the way an `extend` with no hint does, dropping the value an equal key held. */
+function insertEntry<K, V>(map: HashMap<K, V>, [key, value]: [K, V], drops?: EntryDrops<K, V>): void {
+  const previous = insertHashMap(map, key, value, drops);
+  if (previous !== null) drops?.value?.(unwrapSome<V>(previous));
 }
 
-export function collectBTreeSet<T>(self: Iter<T>, ord: Ord<T>): BTreeSet<T> {
-  const set = newBTreeSet(ord);
-  extendBTreeSet(set, self);
-  self.drop();
-  return set;
+/** Runs `body`; a panic runs `unwound` as it unwinds. */
+function withUnwound(body: () => void, unwound: () => void): void {
+  try {
+    body();
+  } catch (error) {
+    unwinding(error, unwound);
+    throw error;
+  }
 }
 
-export function collectVecDeque<T>(self: Iter<T>): VecDeque<T> {
-  return fromVecDeque(self);
+/** Gathers every entry, then sorts them, as Rust's `FromIterator` does: of equal keys the last entry is kept and the others are dropped. */
+export function collectBTreeMap<K, V>(self: Iter<[K, V]>, ord: Ord<K>, eq: PartialEq<K>, layout: SortLayout, drops?: EntryDrops<K, V>): BTreeMap<K, V> {
+  const entries = collectVec(self, dropEntry(drops));
+  return fromBTreeMap(entries, ord, eq, layout, drops);
 }
 
-export function collectBinaryHeap<T>(self: Iter<T>, ord: Ord<T>): BinaryHeap<T> {
-  return fromBinaryHeap(self, ord);
+/** Gathers every value, then sorts them: of equal values the last is kept and the others are dropped. */
+export function collectBTreeSet<T>(self: Iter<T>, ord: Ord<T>, order: PartialOrd<T>, eq: PartialEq<T>, layout: SortLayout, dropValue?: (value: T) => void): BTreeSet<T> {
+  const values = collectVec(self, dropValue);
+  return fromBTreeSet(values, ord, order, eq, layout, dropValue);
+}
+
+export function collectVecDeque<T>(self: Iter<T>, dropValue?: (value: T) => void): VecDeque<T> {
+  return fromVecDeque(collectVec(self, dropValue));
+}
+
+export function collectBinaryHeap<T>(self: Iter<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): BinaryHeap<T> {
+  return fromBinaryHeap(collectVec(self, dropValue), order, dropValue);
 }
 
 export function collectUnit<T>(self: Iter<T>): undefined {
@@ -71,32 +120,80 @@ export function collectUnit<T>(self: Iter<T>): undefined {
   return self.drop();
 }
 
+/** An item's payload, or the residual that stops a collection: a `None`, an error. */
+type Step<U, R> = { readonly stops: false; readonly value: U } | { readonly stops: true; readonly residual: R };
+
+const optionStep = <U>(item: Option<U>): Step<U, null> =>
+  isPresent(item) ? { stops: false, value: unwrapSome(item) } : { stops: true, residual: null };
+
+const resultStep = <U, E>(item: Result<U, E>): Step<U, Result<never, E>> =>
+  item.ok ? { stops: false, value: item.value } : { stops: true, residual: item };
+
 /**
- * Collects until an item is `None`. Stopping there drops the rest of the iterator and then
- * what was gathered, in order.
+ * How a collection is built from an iterator: one of the tree, a heap, a deque or a vector
+ * gathers every value first and is built from them; a hash map or set takes each as it comes.
  */
-export function collectOption<U>(self: Iter<Option<U>>, dropItem?: (value: U) => void): Option<U[]> {
-  const values: U[] = [];
-  while (true) {
-    const next = self.next();
-    if (!isPresent(next)) return some(values);
-    const value = unwrapSome(next);
-    if (!isPresent(value)) {
-      stopCollecting(self, values, dropItem);
-      return null;
-    }
-    values.push(unwrapSome(value));
-  }
+interface Collector<U, C> {
+  add(value: U): void;
+  finish(): C;
+  /** Drops what was added, when the iterator panics before the collection is built. */
+  abandon(): void;
 }
 
-export function stopCollecting<T, U>(self: Iter<T>, gathered: U[], dropItem?: (value: U) => void): undefined {
+function gathering<U, C>(build: (values: U[]) => C, dropValue?: (value: U) => void): Collector<U, C> {
+  const values: U[] = [];
+  return {
+    add: (value) => values.push(value),
+    finish: () => build(values),
+    abandon: () => {
+      if (dropValue !== undefined) dropEach(values, dropValue);
+    },
+  };
+}
+
+function inserting<U, C>(collection: C, insert: (collection: C, value: U) => void, dropBuilt?: (built: C) => void): Collector<U, C> {
+  return {
+    add: (value) => insert(collection, value),
+    finish: () => collection,
+    abandon: () => dropBuilt?.(collection),
+  };
+}
+
+/**
+ * `try_process`: the payloads collected until an item stops them, the rest of the iterator
+ * dropped, then the collection finished. When an item stopped them, the collection is then
+ * dropped with `dropBuilt` and the residual given back. A panic of the iterator drops the
+ * iterator, then what was collected.
+ */
+function collectFallible<T, U, R, C>(
+  self: Iter<T>,
+  step: (item: T) => Step<U, R>,
+  collector: Collector<U, C>,
+  dropBuilt?: (built: C) => void,
+): { readonly stopped: false; readonly built: C } | { readonly stopped: true; readonly residual: R } {
+  let stop: { readonly residual: R } | undefined;
   try {
-    self.drop();
-  } finally {
-    if (dropItem !== undefined) {
-      for (const value of gathered) dropItem(value);
+    while (stop === undefined) {
+      const next = self.next();
+      if (!isPresent(next)) break;
+      const item = step(unwrapSome(next));
+      if (item.stops) stop = { residual: item.residual };
+      else collector.add(item.value);
     }
+  } catch (error) {
+    unwinding(error, () => withCleanup(() => self.drop(), () => collector.abandon()));
+    throw error;
   }
+  self.drop();
+  const built = collector.finish();
+  if (stop === undefined) return { stopped: false, built };
+  dropBuilt?.(built);
+  return { stopped: true, residual: stop.residual };
+}
+
+/** Collects until an item is `None`, which drops the rest of the iterator, then what was gathered. */
+export function collectOption<U>(self: Iter<Option<U>>, dropItem?: (value: U) => void): Option<U[]> {
+  return gatheredOption(collectFallible(self, optionStep, gathering((values: U[]) => values, dropItem), dropValues(dropItem)));
 }
 
 export function collectOptionVec<U>(self: Iter<Option<U>>, dropItem?: (value: U) => void): Option<U[]> {
@@ -104,74 +201,40 @@ export function collectOptionVec<U>(self: Iter<Option<U>>, dropItem?: (value: U)
 }
 
 export function collectOptionString(self: Iter<Option<string>>): Option<string> {
-  const values = collectOption(self);
-  return isPresent(values) ? some(unwrapSome(values).join("")) : null;
+  return gatheredOption(collectFallible(self, optionStep, gathering((values: string[]) => values.join(""))));
 }
 
-export function collectOptionHashMap<K, V>(self: Iter<Option<[K, V]>>, hash: Hash<K>, eq: PartialEq<K>): Option<HashMap<K, V>> {
-  const values = collectOption(self);
-  return isPresent(values)
-    ? some(collectHashMap(of(unwrapSome(values)), hash, eq))
-    : null;
+export function collectOptionUnit(self: Iter<Option<undefined>>): Option<undefined> {
+  return gatheredOption(collectFallible(self, optionStep, gathering(() => undefined)));
 }
 
-export function collectOptionHashSet<T>(self: Iter<Option<T>>, hash: Hash<T>, eq: PartialEq<T>): Option<HashSet<T>> {
-  const values = collectOption(self);
-  return isPresent(values)
-    ? some(collectHashSet(of(unwrapSome(values)), hash, eq))
-    : null;
+export function collectOptionHashMap<K, V>(self: Iter<Option<[K, V]>>, hash: Hash<K>, eq: PartialEq<K>, layout: SortLayout | undefined, drops?: EntryDrops<K, V>): Option<HashMap<K, V>> {
+  return gatheredOption(collectFallible(self, optionStep, inserting<[K, V], HashMap<K, V>>(newHashMap<K, V>(hash, eq, layout), (map, entry) => insertEntry(map, entry, drops), dropEntries(drops)), dropEntries(drops)));
 }
 
-export function collectOptionBTreeMap<K, V>(self: Iter<Option<[K, V]>>, ord: Ord<K>): Option<BTreeMap<K, V>> {
-  const values = collectOption(self);
-  return isPresent(values)
-    ? some(collectBTreeMap(of(unwrapSome(values)), ord))
-    : null;
+export function collectOptionHashSet<T>(self: Iter<Option<T>>, hash: Hash<T>, eq: PartialEq<T>, layout: SortLayout | undefined, dropValue?: (value: T) => void): Option<HashSet<T>> {
+  return gatheredOption(collectFallible(self, optionStep, inserting<T, HashSet<T>>(newHashSet<T>(hash, eq, layout), (set, value) => insertHashSet(set, value, dropValue), dropValues(dropValue)), dropValues(dropValue)));
 }
 
-export function collectOptionBTreeSet<T>(self: Iter<Option<T>>, ord: Ord<T>): Option<BTreeSet<T>> {
-  const values = collectOption(self);
-  return isPresent(values)
-    ? some(collectBTreeSet(of(unwrapSome(values)), ord))
-    : null;
+export function collectOptionBTreeMap<K, V>(self: Iter<Option<[K, V]>>, ord: Ord<K>, eq: PartialEq<K>, layout: SortLayout, drops?: EntryDrops<K, V>): Option<BTreeMap<K, V>> {
+  return gatheredOption(collectFallible(self, optionStep, gathering((entries: [K, V][]) => fromBTreeMap(entries, ord, eq, layout, drops), dropEntry(drops)), dropEntries(drops)));
 }
 
-export function collectOptionVecDeque<T>(self: Iter<Option<T>>): Option<VecDeque<T>> {
-  const values = collectOption(self);
-  return isPresent(values) ? some(fromVecDeque(unwrapSome(values))) : null;
+export function collectOptionBTreeSet<T>(self: Iter<Option<T>>, ord: Ord<T>, order: PartialOrd<T>, eq: PartialEq<T>, layout: SortLayout, dropValue?: (value: T) => void): Option<BTreeSet<T>> {
+  return gatheredOption(collectFallible(self, optionStep, gathering((values: T[]) => fromBTreeSet(values, ord, order, eq, layout, dropValue), dropValue), dropValues(dropValue)));
 }
 
-export function collectOptionUnit(self: Iter<Option<void>>): Option<void> {
-  while (true) {
-    const next = self.next();
-    if (!isPresent(next)) return some<void>(undefined);
-    if (!isPresent(unwrapSome(next))) return null;
-  }
+export function collectOptionVecDeque<T>(self: Iter<Option<T>>, dropValue?: (value: T) => void): Option<VecDeque<T>> {
+  return gatheredOption(collectFallible(self, optionStep, gathering((values: T[]) => fromVecDeque(values), dropValue), dropValues(dropValue)));
 }
 
-export function collectOptionBinaryHeap<T>(self: Iter<Option<T>>, ord: Ord<T>): Option<BinaryHeap<T>> {
-  const values = collectOption(self);
-  return isPresent(values)
-    ? some(fromBinaryHeap(unwrapSome(values), ord))
-    : null;
+export function collectOptionBinaryHeap<T>(self: Iter<Option<T>>, order: PartialOrd<T>, dropValue?: (value: T) => void): Option<BinaryHeap<T>> {
+  return gatheredOption(collectFallible(self, optionStep, gathering((values: T[]) => fromBinaryHeap(values, order, dropValue), dropValue), dropValues(dropValue)));
 }
 
-/**
- * Collects until an item is an `Err`. Stopping there drops the rest of the iterator and
- * then what was gathered, in order.
- */
+/** Collects until an item is an `Err`, which drops the rest of the iterator, then what was gathered. */
 export function collectResult<U, E>(self: Iter<Result<U, E>>, dropItem?: (value: U) => void): Result<U[], E> {
-  const values: U[] = [];
-  while (true) {
-    const next = self.next();
-    if (!isPresent(next)) return { ok: true, value: values };
-    const result = unwrapSome(next);
-    if (!result.ok) {
-      stopCollecting(self, values, dropItem);
-      return result;
-    }
-    values.push(result.value);
-  }
+  return gatheredResult(collectFallible(self, resultStep<U, E>, gathering((values: U[]) => values, dropItem), dropValues(dropItem)));
 }
 
 export function collectResultVec<U, E>(self: Iter<Result<U, E>>, dropItem?: (value: U) => void): Result<U[], E> {
@@ -179,57 +242,59 @@ export function collectResultVec<U, E>(self: Iter<Result<U, E>>, dropItem?: (val
 }
 
 export function collectResultString<E>(self: Iter<Result<string, E>>): Result<string, E> {
-  const result = collectResult(self);
-  return result.ok ? { ok: true, value: result.value.join("") } : result;
+  return gatheredResult(collectFallible(self, resultStep<string, E>, gathering((values: string[]) => values.join(""))));
 }
 
-export function collectResultHashMap<K, V, E>(self: Iter<Result<[K, V], E>>, hash: Hash<K>, eq: PartialEq<K>): Result<HashMap<K, V>, E> {
-  const result = collectResult(self);
-  return result.ok
-    ? { ok: true, value: collectHashMap(of(result.value), hash, eq) }
-    : result;
+export function collectResultUnit<E>(self: Iter<Result<undefined, E>>): Result<undefined, E> {
+  return gatheredResult(collectFallible(self, resultStep<undefined, E>, gathering(() => undefined)));
 }
 
-export function collectResultHashSet<T, E>(self: Iter<Result<T, E>>, hash: Hash<T>, eq: PartialEq<T>): Result<HashSet<T>, E> {
-  const result = collectResult(self);
-  return result.ok
-    ? { ok: true, value: collectHashSet(of(result.value), hash, eq) }
-    : result;
+export function collectResultHashMap<K, V, E>(self: Iter<Result<[K, V], E>>, hash: Hash<K>, eq: PartialEq<K>, layout: SortLayout | undefined, drops?: EntryDrops<K, V>): Result<HashMap<K, V>, E> {
+  return gatheredResult(collectFallible(self, resultStep<[K, V], E>, inserting<[K, V], HashMap<K, V>>(newHashMap<K, V>(hash, eq, layout), (map, entry) => insertEntry(map, entry, drops), dropEntries(drops)), dropEntries(drops)));
 }
 
-export function collectResultBTreeMap<K, V, E>(self: Iter<Result<[K, V], E>>, ord: Ord<K>): Result<BTreeMap<K, V>, E> {
-  const result = collectResult(self);
-  return result.ok
-    ? { ok: true, value: collectBTreeMap(of(result.value), ord) }
-    : result;
+export function collectResultHashSet<T, E>(self: Iter<Result<T, E>>, hash: Hash<T>, eq: PartialEq<T>, layout: SortLayout | undefined, dropValue?: (value: T) => void): Result<HashSet<T>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, inserting<T, HashSet<T>>(newHashSet<T>(hash, eq, layout), (set, value) => insertHashSet(set, value, dropValue), dropValues(dropValue)), dropValues(dropValue)));
 }
 
-export function collectResultBTreeSet<T, E>(self: Iter<Result<T, E>>, ord: Ord<T>): Result<BTreeSet<T>, E> {
-  const result = collectResult(self);
-  return result.ok
-    ? { ok: true, value: collectBTreeSet(of(result.value), ord) }
-    : result;
+export function collectResultBTreeMap<K, V, E>(self: Iter<Result<[K, V], E>>, ord: Ord<K>, eq: PartialEq<K>, layout: SortLayout, drops?: EntryDrops<K, V>): Result<BTreeMap<K, V>, E> {
+  return gatheredResult(collectFallible(self, resultStep<[K, V], E>, gathering((entries: [K, V][]) => fromBTreeMap(entries, ord, eq, layout, drops), dropEntry(drops)), dropEntries(drops)));
 }
 
-export function collectResultVecDeque<T, E>(self: Iter<Result<T, E>>): Result<VecDeque<T>, E> {
-  const result = collectResult(self);
-  return result.ok
-    ? { ok: true, value: fromVecDeque(result.value) }
-    : result;
+export function collectResultBTreeSet<T, E>(self: Iter<Result<T, E>>, ord: Ord<T>, order: PartialOrd<T>, eq: PartialEq<T>, layout: SortLayout, dropValue?: (value: T) => void): Result<BTreeSet<T>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, gathering((values: T[]) => fromBTreeSet(values, ord, order, eq, layout, dropValue), dropValue), dropValues(dropValue)));
 }
 
-export function collectResultUnit<E>(self: Iter<Result<void, E>>): Result<void, E> {
-  while (true) {
-    const next = self.next();
-    if (!isPresent(next)) return { ok: true, value: undefined };
-    const result = unwrapSome(next);
-    if (!result.ok) return result;
-  }
+export function collectResultVecDeque<T, E>(self: Iter<Result<T, E>>, dropValue?: (value: T) => void): Result<VecDeque<T>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, gathering((values: T[]) => fromVecDeque(values), dropValue), dropValues(dropValue)));
 }
 
-export function collectResultBinaryHeap<T, E>(self: Iter<Result<T, E>>, ord: Ord<T>): Result<BinaryHeap<T>, E> {
-  const result = collectResult(self);
-  return result.ok
-    ? { ok: true, value: fromBinaryHeap(result.value, ord) }
-    : result;
+export function collectResultBinaryHeap<T, E>(self: Iter<Result<T, E>>, order: PartialOrd<T>, dropValue?: (value: T) => void): Result<BinaryHeap<T>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, gathering((values: T[]) => fromBinaryHeap(values, order, dropValue), dropValue), dropValues(dropValue)));
+}
+
+function gatheredOption<C>(gathered: { readonly stopped: false; readonly built: C } | { readonly stopped: true }): Option<C> {
+  return gathered.stopped ? null : some(gathered.built);
+}
+
+function gatheredResult<C, E>(gathered: { readonly stopped: false; readonly built: C } | { readonly stopped: true; readonly residual: Result<never, E> }): Result<C, E> {
+  return gathered.stopped ? gathered.residual : { ok: true, value: gathered.built };
+}
+
+/** Drops a collection's values in the order it holds them, as its destructor does. */
+function dropValues<T>(dropValue?: (value: T) => void): ((collection: Iterable<T>) => void) | undefined {
+  return dropValue === undefined ? undefined : (collection) => dropEach(Array.from(collection), dropValue);
+}
+
+/** Drops an entry: its key, then its value, however the key's drop ends. */
+function dropEntry<K, V>(drops?: EntryDrops<K, V>): ((entry: [K, V]) => void) | undefined {
+  return drops === undefined ? undefined : (entry) => {
+    withCleanup(() => drops.key?.(entry[0]), () => drops.value?.(entry[1]));
+  };
+}
+
+/** Drops a map's entries in the order it holds them. */
+function dropEntries<K, V>(drops?: EntryDrops<K, V>): ((map: Iterable<[K, V]>) => void) | undefined {
+  const drop = dropEntry(drops);
+  return drop === undefined ? undefined : (map) => dropEach(Array.from(map), drop);
 }

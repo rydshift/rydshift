@@ -1,9 +1,9 @@
 import { format, type Arguments } from "../fmt/fmt.ts";
 
 interface SyncWriter { writeSync(data: Uint8Array): number }
-interface DenoRuntime { stdout: SyncWriter; stderr: SyncWriter; exit(code: number): never }
+interface DenoRuntime { stdout: SyncWriter; stderr: SyncWriter; exit(code: number): never; pid: number; kill(pid: number, signal: "SIGABRT"): void }
 interface ProcessStream { write(data: string): boolean }
-interface ProcessRuntime { stdout: ProcessStream; stderr: ProcessStream; on(event: "exit", listener: () => void): undefined; exit(code: number): never }
+interface ProcessRuntime { stdout: ProcessStream; stderr: ProcessStream; on(event: "exit", listener: () => void): undefined; exit(code: number): never; abort(): never }
 
 declare const Deno: DenoRuntime;
 declare const process: ProcessRuntime;
@@ -85,6 +85,23 @@ export function exit(code: number): never {
 	if (typeof Deno !== "undefined") Deno.exit(code);
 	if (typeof process !== "undefined") process.exit(code);
 	throw new ProcessExit(code);
+}
+
+/** Thrown by `abort` where there is no process to end (a browser): nothing can stop the program there. */
+export class ProcessAbort extends Error {
+	override readonly name = "ProcessAbort";
+
+	constructor() {
+		super("process aborted");
+	}
+}
+
+/** Ends the process at once by `SIGABRT`, as Rust aborts: nothing more of the program runs. */
+export function abort(): never {
+	flushStdout();
+	if (typeof Deno !== "undefined") Deno.kill(Deno.pid, "SIGABRT");
+	if (typeof process !== "undefined") process.abort();
+	throw new ProcessAbort();
 }
 
 /** Writes text to standard error, unbuffered like Rust's. */

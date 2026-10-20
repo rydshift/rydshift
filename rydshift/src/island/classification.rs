@@ -79,6 +79,18 @@ pub struct Session {
     pub pointer_width: u32,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
+    /// Whether a dependency the crate links has island functions, which the crate's island
+    /// holds where the crate reaches them: a program has one island.
+    pub hosts: Hosting,
+}
+
+/// Whether a crate's island may hold island functions of its dependencies.
+#[derive(Default, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Hosting {
+    #[default]
+    Itself,
+    /// A dependency it links has island functions.
+    Dependencies,
 }
 
 /// What can reach an item of the crate.

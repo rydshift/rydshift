@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { copySome, type Some, some, unwrapSome } from "../src/option/option.ts";
+import { copySome, intoIter as intoIterOption, type Some, some, unwrapSome } from "../src/option/option.ts";
 import { cell } from "../src/lang/ref.ts";
 import { Option, type Result } from "../src/index.ts";
 import { collectVec } from "../src/iter/collect.ts";
@@ -92,4 +92,14 @@ describe("Option", () => {
 		expect(Option.unwrapOrDefault(null, { default: () => 11 })).toBe(11);
 		expect(() => Option.expect(null, "wanted a value")).toThrow("wanted a value");
 	});
+  it("iterates an option by value, dropping an unreached payload with the iterator", () => {
+    const dropped: string[] = [];
+    const held = intoIterOption(some("payload"), (value) => { dropped.push(value); });
+    held.drop();
+    expect(dropped).toEqual(["payload"]);
+    const reached = intoIterOption(some("taken"), (value) => { dropped.push(value); });
+    expect(unwrapSome(reached.next())).toBe("taken");
+    reached.drop();
+    expect(dropped).toEqual(["payload"]);
+  });
 });

@@ -1,45 +1,56 @@
 import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
-import { ArrayIter, FromFnIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type DoubleEndedIter, type IteratorRecord } from "./iter.ts";
+import { ArrayIter, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type IteratorRecord } from "./iter.ts";
 
-export function from<T>(iterable: Iterable<T>): Iter<T> {
+/**
+ * `iterable` as an iterator. A collection handed over by value is owned by the iterator, which
+ * drops what it has not yielded with `dropValue`; an iterator already owns what it holds.
+ */
+export function from<T>(iterable: Iterable<T>, dropValue?: (value: T) => void): Iter<T> {
   if (iterable instanceof Iter) return iterable;
-  if (Array.isArray(iterable)) return new ArrayIter(iterable);
-  return new IterableIter(iterable[Symbol.iterator]());
+  if (Array.isArray(iterable)) return new ArrayIter(iterable, dropValue);
+  return new IterableIter(iterable[Symbol.iterator](), dropValue);
 }
 
-export function of<T>(values: readonly T[], dropValue?: (value: T) => void): Iter<T> & DoubleEndedIter<T> {
+export function of<T>(values: readonly T[], dropValue?: (value: T) => void): ArrayIter<T> {
   return new ArrayIter(values, dropValue);
 }
 
-export function splice<T>(values: T[], start: number, removed: T[], replacements: Iterable<T>, dropValue?: (value: T) => void): Iter<T> {
+/** `values` as an iterator whose size hint, as the Rust one it stands for, knows nothing. */
+export function uncounted<T>(values: readonly T[], dropValue?: (value: T) => void): UncountedIter<T> {
+  return new UncountedIter(values, dropValue);
+}
+
+export function splice<T>(values: T[], start: number, removed: T[], replacements: Iterable<T>, dropValue?: (value: T) => void): SpliceIter<T> {
   return new SpliceIter(values, start, removed, replacements, dropValue);
 }
 
-export function once<T>(value: T): Iter<T> & DoubleEndedIter<T> {
+export function once<T>(value: T): ArrayIter<T> {
   return new ArrayIter([value]);
 }
 
-export function repeat<T>(value: T, cloneRecord: Clone<T>): Iter<T> {
+export function repeat<T>(value: T, cloneRecord: Clone<T>): RepeatIter<T> {
   return new RepeatIter(value, cloneRecord);
 }
 
-export function empty<T>(): Iter<T> & DoubleEndedIter<T> {
-  return new ArrayIter([]);
+export function empty<T>(): ArrayIter<T> {
+  return new ArrayIter<T>([]);
 }
 
-export function successors<T>(first: Option<T>, successor: (value: T) => Option<T>): Iter<T> {
-  return new SuccessorsIter(first, successor);
+export function successors<T>(first: Option<T>, successor: (value: T) => Option<T>, dropValue?: (value: T) => void): SuccessorsIter<T> {
+  return new SuccessorsIter(first, successor, dropValue);
 }
 
-export function fromFn<T>(next: () => Option<T>): Iter<T> {
+export function fromFn<T>(next: () => Option<T>): FromFnIter<T> {
   return new FromFnIter(next);
 }
 
-export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, dropIterator?: (iterator: I) => void): Iter<T> {
+export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
   return new RecordIter(iterator, record, dropIterator);
 }
 
-export function repeatN<T>(value: T, amount: number, cloneRecord: Clone<T>, dropValue?: (value: T) => void): Iter<T> {
-  return new RepeatNIter(value, amount, cloneRecord, dropValue);
+export function repeatN<T>(value: T, amount: number, cloneRecord: Clone<T>, dropValue?: (value: T) => void): RepeatNIter<T> {
+  // Asked for no copies, it has nothing to hold the value for.
+  if (amount === 0) dropValue?.(value);
+  return new RepeatNIter(amount === 0 ? null : { value, remaining: amount }, cloneRecord, dropValue);
 }

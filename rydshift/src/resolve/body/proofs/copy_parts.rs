@@ -83,7 +83,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     }
 
     /// A projection with no concrete binding stands as written.
-    fn normalize(&self, ty: Ty<'tcx>) -> Ty<'tcx> {
+    pub(super) fn normalize(&self, ty: Ty<'tcx>) -> Ty<'tcx> {
         match self
             .resolver
             .tcx

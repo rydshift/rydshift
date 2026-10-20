@@ -19,13 +19,18 @@ code in the parity suite and the vanilla playground.
 ## Project structure
 
 - `rydshift/`: the compiler, a pipeline of stages.
-    - `src/driver/`: the command line (`build`, `compile`) in `mod.rs`; the cargo wrapper
-      mode that picks the selected package's targets and the rustc callbacks that run the
-      compiler after analysis in `wrapper.rs`. `island/` builds a crate's island: `build.rs`
-      is the second cargo run and the checks on what it produced, `session.rs` the rustc
-      session inside it, whose file loader writes the exports into the source as it is read,
-      `file.rs` the package written around a file `compile` is given. `link.rs` keeps the
-      IR of the package's library for its binaries and finds it for one.
+    - `src/driver/`: the command line (`build`, `compile`, `package`) in `mod.rs`; the build
+      of a package in `build.rs`; the cargo wrapper mode, which tells a crate of the package
+      from a dependency, in `wrapper.rs`, and the rustc callbacks that run the compiler after
+      analysis in `callbacks.rs`. `dependencies.rs` generates what the package reaches of its
+      dependencies once it is analysed; `registry.rs` reads the registry of published
+      translations and `packaging.rs` finishes a `package` build; `freshness.rs` clears the
+      analysis when the compiler or the build's configuration changes. `island/` builds a
+      crate's island: `build.rs` is the second cargo run and the checks on what it produced,
+      `session.rs` the rustc session inside it, whose file loader writes the exports into the
+      source as it is read, `file.rs` the package written around a file `compile` is given.
+      `link.rs` keeps each crate's IR for the crates that link it and finds it for one, and
+      keeps what each crate of the package reaches of its dependencies.
     - `src/pipeline.rs`: the stages as types, each consumed to make the next:
       `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
       (what is translated) → `Resolved` (the IR) → `Generated` (files).
@@ -33,7 +38,8 @@ code in the parity suite and the vanilla playground.
       decision about what the Rust means is made here: which impl a call selects, what
       a pattern moves, what a closure or a future owns. `classify/` runs first, before
       anything is resolved: it reads each item's needs (`ir/need.rs`) off rustc's types
-      and THIR.
+      and THIR. `deferred.rs` keeps what cannot be translated in a dependency with the item
+      it is in.
     - `src/island/`: what classification reports and what is selected from it, given what
       a back end expresses. It knows neither rustc nor any output language. `select/`
       decides which items are set aside and which of them an export reaches (`kept.rs`: the
@@ -42,8 +48,9 @@ code in the parity suite and the vanilla playground.
       writes the exports as Rust, and the codec of each struct and enum that crosses;
       `manifest.rs` is what the analysis hands the island's build; `wasm.rs` reads what a
       built island declares.
-    - `src/link.rs`: what a package's library hands its binaries: its resolved `Crate`, how
-      many modules and spans it has, and the key of each item (rustc's hash of its path).
+    - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
+      its spans are, the key of each item (rustc's hash of its path), what cannot be
+      translated in it, where its generated code is and how its island is built.
     - `src/ir/`: the Rydshift IR. Owned data, independent of rustc and of any output
       language. `ir/std_item/` holds the std library's items as enums, one file per
       family; `ir/std_item/ownership.rs` says what each can drop inside the library.
@@ -72,7 +79,14 @@ code in the parity suite and the vanilla playground.
   namespace with its name, each taking the value first (`HashMap.insert(map, key, value)`).
   An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
   chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
-  `sizeHint`, `len`, `drop`). No namespace exports a function named `then`: a module with
+  `sizeHint`, `len`, `drop`). Each function gives the exact class it makes (`Iter.map` a
+  `MapIter`), and the back end types an iterator as the class of its Rust type
+  (`types/iterators.rs`). A record of `Clone` of an iterator or a closure is a function of
+  its namespace (`iter/clone.ts`: `Iter.cloneMap(source, mapper)`; `Closure.cloneRemade`),
+  handed the records the Rust type's `Clone` impl asks for, in its order
+  (`StdIterator::clone_parts`). A function that consumes an `impl IntoIterator` (an `extend`, a
+  formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator
+  once it ends. No namespace exports a function named `then`: a module with
   one is a promise to whatever awaits it. The numeric
   modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
   and `f64.ts`) are generated: `pixi run generate:numeric` writes
@@ -106,7 +120,17 @@ code in the parity suite and the vanilla playground.
   operations, casts, formatting and parsing (`integers.ts`), and its floats as text, text as
   floats and every character's case and properties (`text.ts`). Each compares the text Rust's
   `Debug` writes of every result, and a panic on one side must be a panic on the other. A test
-  oracle, and the source of the runtime's Unicode tables, never part of the runtime.
+  oracle, and the source of the runtime's Unicode tables, never part of the runtime. Its binary
+  `sort_oracle` is native: it runs Rust's sorts, selection and `BinaryHeap` on generated cases,
+  for element types of every size and of each `Copy` and `Freeze`, with comparisons that order,
+  answer at random and panic, and writes which elements each case compared, in order, how it
+  ended and where it left them; `sorts.ts` replays every case through the runtime. Native,
+  since what a sort does follows the layout of the host the program stands in for, and a panic
+  must unwind to show what it leaves. Its binary `btree_oracle` runs sequences of operations on
+  `BTreeMap` and `BTreeSet`, with the same comparisons, and writes what each gave, which keys
+  each comparison compared and which values each drop dropped; `btrees.ts` replays them through
+  the runtime's B-tree (`collections/btree-map/tree/`). What both oracles share is in
+  `src/oracle/`, and what their replays share in `comparisons.ts`.
 - `mirror/island/`: what a crate with islands stands on. `src/support.rs` runs an
   island function for an export, catches a panic with its message and every destructor run,
   and hands the host what was written. Its panic hook prints nothing: the program reports
@@ -139,6 +163,12 @@ code in the parity suite and the vanilla playground.
   operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
   `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
   2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
+  `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of
+  which depends on the other; `dependency_base` has an item that cannot be translated and that
+  nothing reaches, and a build script. `dependency_derive/` is a derive both use, which runs on
+  the host. `either_two/` is a crate named `either` of a later major version than the one from
+  crates.io `fixtures_dependent` also uses: two crates of one name in one build. `islands_dependency/` is a dependency of `fixtures_islands` with functions
+  set aside for an island.
 - `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
   `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
   runtime's numeric modules, from the generators in `numeric-modules/`) and `measure/` (bundle
@@ -152,6 +182,7 @@ code in the parity suite and the vanilla playground.
 pixi run build
 ./target/debug/rydshift build --manifest-path <Cargo.toml> [-p <package>] [--wasm] --out <dir>
 ./target/debug/rydshift compile [--bin] [--wasm] <file.rs> --out <dir>
+./target/debug/rydshift package --manifest-path <Cargo.toml> [-p <package>] --name <@scope/name> [--specifier <specifier>] --out <dir>
 ```
 
 `build` reads `rydshift.toml` beside the package manifest, then at the workspace root
@@ -204,18 +235,54 @@ the standard library for the island's target is compiled once.
 
 A library crate's root module is `<dir>/index.ts` and its module `a::b` is `<dir>/a/b.ts`.
 A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's
-`Process`, with its modules under `<dir>/bin/<name>/`. A library's top-level module whose name,
-without its trailing underscores, is `index` or `bin` takes one more underscore
-(`codegen/typescript/paths.rs`), so the library and the binaries never write the same file. The
-runner's `layout.rs` follows the same rule.
+`Process`, with its modules under `<dir>/bin/<name>/`. A dependency's modules are laid out as a
+library's under `<dir>/deps/<crate>-<version>/`. A library's top-level module whose name,
+without its trailing underscores, is `index`, `bin` or `deps` takes one more underscore
+(`codegen/typescript/paths.rs`), so nothing two crates write is the same file. The runner's
+`layout.rs` follows the same rule.
 
-A binary's translated code reaches into the library of its package. The library's session
-writes its resolved IR under the build's target directory (`RYDSHIFT_LINKS`), and the session
-of each binary, which cargo runs after it, starts from it: the library's items keep the ids it
-gave them and are found by their keys, its modules are `Crate.library`, named as the library
-names them and never generated again, and the binary imports them from the library's files.
-Whatever decides between the package's code and the standard library's asks
-`Resolver::is_user`, never `is_local`.
+An id of the IR names the crate it is of by rustc's `StableCrateId` (`CrateKey`), and an
+index in it. Each crate's session writes its resolved IR under the build's target directory
+(`RYDSHIFT_LINKS`, a file per crate key), and the session of each crate that depends on it,
+which cargo runs after it, links every such file of the crates it depends on: their items
+keep their ids and are found by their keys, their modules are `Crate.linked`, named as each
+names them and never generated again, and the crate imports them from where each is generated.
+A binary links its package's library this way. Whatever decides between translated code and
+the standard library's asks `Resolver::is_user`, never `is_local`.
+
+`build` analyses every crate built for the target: cargo runs rydshift as `RUSTC_WRAPPER`
+with `--target` set to the host, so build scripts, proc macros and what only they use are
+compiled for the host without it, and compiled as they are. A dependency's session keeps its
+IR and generates nothing; what cannot be translated in it is kept with the item it is in
+(`resolve/deferred.rs`), and an item that uses one fails with it. Each crate of the package
+writes what it reaches of its dependencies (`RYDSHIFT_REACH`), and once cargo is done the
+driver follows that through the dependencies' IR and generates what is reached, and nothing
+else, into `deps/` (`driver/dependencies.rs`). A crate of the package that uses an item of a
+dependency that cannot be translated is rejected there, with the dependency's diagnostics as
+notes. Items under `mirror::web_api` are the platform's whatever crate declares them. Cargo
+keeps a dependency it compiled for as long as its source is the same, so the analysis under
+the target directory is cleared whenever the rydshift executable, the opt-in, `[island]` or
+the registry changes (`driver/freshness.rs`).
+
+A dependency the registry has a translation of, for its version, its features and
+`CONVENTIONS` (the back end's naming and calling conventions, raised whenever they change),
+is still analysed, and imported from its package by the entry's specifier; an item the entry
+lists as absent fails where it is reached. The entry names an absent item by its `ItemPath`, its
+path from the crate's root with rustc's disambiguators: an item's key is rustc's hash of the
+crate's identity too, which cargo makes differently for each profile and dependency graph. The registry is `registry.toml`, built into
+rydshift, empty; `RYDSHIFT_REGISTRY` names another. `rydshift package` translates a library,
+every item of it that can be, into a package with a `jsr.json` and its registry entry, and
+refuses a library that uses a dependency with no published translation, and one with an island:
+a program that uses it would hold the statics its island functions share both in the package's
+island and in its own.
+
+With the opt-in, a dependency's functions set aside are compiled into the island of the
+package's crate that reaches them, which is the program's island: a crate that links a
+dependency with island functions has an island even with none of its own, the driver hands the
+island build a manifest for each dependency whose island functions are reached, and the island
+session writes its exports into the dependency's source as rustc reads it. A dependency's
+generated code loads the program's island under its own key, and `Island.load` gives every
+crate that loads one address the same instance, so a program has one copy of each static.
 
 `rust-toolchain.toml` pins the nightly with its `rustc-dev` component. rydshift
 uses `rustc_private`, so bumping the pin can require changes wherever compiler
@@ -230,6 +297,8 @@ pixi run test:mirror   # runtime library tests: builds the island probe, type-ch
 pixi run test:float    # the float math port against Rust's own, two million inputs per function
 pixi run test:integers # every width's integer operations against Rust's, at the edges of each
 pixi run test:text     # float formatting and parsing, and every character, against Rust's
+pixi run test:sorts    # the sorts, selection and binary heap against Rust's, comparison by comparison
+pixi run test:btrees   # BTreeMap and BTreeSet against Rust's, comparison by comparison and drop by drop
 pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics)
 ./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]
 ```
@@ -241,7 +310,10 @@ output with TypeScript 7 (`strict`, `noUncheckedIndexedAccess`,
 time, and compares stdout and stderr byte for byte, the exit code, and the message of the
 panic that ended the run, which each side writes to a file of its own. With no modules named,
 it also builds a package that has no `rydshift.toml` again with `--wasm` and requires the
-same files. The type-check is against the language's own library and nothing of a platform;
+same files, and builds `fixtures_dependent` again with `fixtures_dependency_base` packaged by
+`rydshift package` and named by a registry (`test_runner/published.rs`): the type-check finds
+the package through tsconfig `paths` and Deno through an import map, and every entry and
+binary is run again. The type-check is against the language's own library and nothing of a platform;
 the two globals the module that loads an island names are declared in
 `tooling/generated-globals.d.ts`.
 
@@ -253,7 +325,9 @@ exactly the diagnostics its comments name, each at the line of its comment:
 - `//~? ERROR <text>`: an error with no location.
 - `HELP` in place of `ERROR`: a help note on the error found there.
 
-An error nothing expects fails the fixture, and so does a compiler crash. A reject fixture is
+An error nothing expects fails the fixture, and so does a compiler crash. A package that
+`test_runner/published.rs` lists is built against some of its dependencies packaged and named by
+a registry, or is packaged with `rydshift package` in place of being built. A reject fixture is
 a single file, which may start with `//@ flags: --wasm` or `//@ kind: bin` and must leave no
 output, or a package directory built through its manifest and its `rydshift.toml`.
 
@@ -361,6 +435,28 @@ pixi run npm run test:e2e   # build, then the browser spec
 - **Names are enums, not strings.** A std path, a runtime namespace or a member name
   is parsed into an enum variant once, at the boundary, and matched as a variant
   after that. No raw string comparisons after the boundary.
+- **Comparisons are Rust's, call for call.** A standard function calls a type's comparison
+  methods in Rust's order and by the method Rust calls (`lt`, `le`, `partial_cmp`, `cmp`), so a
+  record of `PartialOrd` carries a type's own `lt`, `le`, `gt` and `ge` and one of `Ord` its
+  own `max`, `min` and `clamp`, and the runtime's `Cmp.lt` and the others call them where they
+  are. The sorts are ports of Rust's (`mirror/typescript/src/slice/sort/`), which choose how
+  they compare by the layout of what they sort: its size and whether it is `Copy` and
+  `Freeze` (`ir/layout.rs`). Each call, and each proof of a local impl, names a site of the
+  crate's `Layouts`; once every body is resolved, `resolve/layouts/` settles what each site
+  hands on: the layout where the type is known, and otherwise a layout its function or impl is
+  handed, since a generic item needs the layouts of the types built from its parameters that
+  its sites demand and its callers, or whoever builds its impl's record, hand them. A crate that
+  calls a linked one rebuilds what it needs from what that crate wrote (`PortableType`). A
+  trait's method cannot be handed one built from its own type parameters, nor a destructor any:
+  both are errors where a sort reads it. A hash map reads the size of its entries only to grow
+  as std's does, so where nothing can hand it that need is `Unknown` and the map grows as for
+  entries of four bytes or more.
+- **Cleanup aborts as Rust's does.** Every `finally` the back end writes runs through
+  `TsCodegen::cleanup`: while a panic passes through it, its drops run through the runtime's
+  `unwinding`, and one that panics there aborts the process (`SIGABRT`, after
+  `thread caused non-unwinding panic. aborting.`). A sequence of drops goes on after one that
+  panics (`TsCodegen::continuing`, the runtime's `dropEach`), the rest run as the panic unwinds.
+  The runtime's own cleanup does the same through `withCleanup` and `unwinding`.
 - **Std coverage** is an item in `ir/std_item/`, parsed from its definition path, what the
   back end generates for it in `codegen/typescript/calls/`, and a runtime implementation in
   `mirror/typescript` with its own tests. A family whose members all become the same kind

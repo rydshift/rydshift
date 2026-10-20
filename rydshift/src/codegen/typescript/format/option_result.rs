@@ -220,10 +220,37 @@ impl<'a> TsCodegen<'_, 'a> {
                     values,
                 ),
             },
-            OptionResultFunction::OptionIter => self.js.call(
+            OptionResultFunction::OptionIter => self.js.call_typed(
                 self.runtime_member(RuntimeValue::Option, OptionResultMethod::Iter.as_str()),
+                held.iter().map(|part| self.compile_type(part)).collect(),
                 values,
             ),
+            // The iterator owns what it holds: it is handed the glue of each part.
+            function @ (OptionResultFunction::OptionIntoIter
+            | OptionResultFunction::ResultIntoIter) => {
+                let namespace = if function == OptionResultFunction::ResultIntoIter {
+                    RuntimeValue::Result
+                } else {
+                    RuntimeValue::Option
+                };
+                let mut operands: Vec<JsExpression<'a>> = values.collect();
+                let glue: Vec<Option<JsExpression<'a>>> = held
+                    .iter()
+                    .map(|part| self.drop_function(part, span))
+                    .collect();
+                if glue.iter().any(Option::is_some) {
+                    operands.extend(
+                        glue.into_iter()
+                            .map(|part| part.unwrap_or_else(|| self.js.undefined())),
+                    );
+                }
+                // What it holds is named, since a `None` written out says nothing of it.
+                self.js.call_typed(
+                    self.runtime_member(namespace, OptionResultMethod::IntoIter.as_str()),
+                    held.iter().map(|part| self.compile_type(part)).collect(),
+                    operands,
+                )
+            }
             OptionResultFunction::OptionCloned => {
                 let mut arguments: Vec<_> = values.collect();
                 if let Some(record) = impls

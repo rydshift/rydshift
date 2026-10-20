@@ -34,6 +34,25 @@ pub struct BodyResolver<'r, 'tcx> {
     next_target: usize,
     /// The scopes a temporary of this body, or of a closure in it, is dropped at the end of.
     pub(super) temporary_scopes: FxHashMap<region::Scope, ScopeId>,
+    /// The parts of enclosing locals that this closure body, or one it is in, took by value.
+    pub(in crate::resolve) captured_places: Vec<CapturedPlace>,
+}
+
+/// A part of a local, such as `root.0.1` or `(*root).0`, that a closure took by value into a
+/// local of its own.
+#[derive(Clone)]
+pub(in crate::resolve) struct CapturedPlace {
+    pub root: LocalVarId,
+    pub steps: Vec<CaptureStep>,
+    pub local: LocalId,
+}
+
+/// A step from a local to the part of it a closure took.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(in crate::resolve) enum CaptureStep {
+    Field(usize),
+    /// Into the box the value before it is.
+    Deref,
 }
 
 impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
@@ -48,11 +67,12 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             targets: FxHashMap::default(),
             next_target: 0,
             temporary_scopes: FxHashMap::default(),
+            captured_places: Vec::new(),
         }
     }
 
-    pub fn finish(mut self, value: Expression) -> Body {
-        let moves = moves::record_local_usage(&value, &mut self.locals);
+    pub fn finish(mut self, params: &[Param], value: Expression) -> Body {
+        let moves = moves::record_local_usage(params, &value, &mut self.locals);
         Body {
             locals: self.locals,
             unsupported_moves: moves.unsupported,
@@ -168,14 +188,15 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             (self.expr(iterable.collection), None)
         };
         let iterable = Box::new(iterable);
-        let pattern = self.pattern(pattern);
+        let ty = self.ty(pattern.ty, pattern.span);
+        let item = Box::new(self.binder(Some(pattern), ty, pattern.span, "item"));
         let body = Box::new(self.expr(body));
         if let Some(scope) = scope {
             self.targets.remove(&scope);
         }
         ExpressionKind::For {
             id,
-            pattern,
+            item,
             iterable,
             body,
             iterator,
@@ -194,39 +215,46 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                 .as_deref()
                 .map_or(rustc_span::DUMMY_SP, |pattern| pattern.span);
             let ty = self.ty(param.ty, span);
-            let (local, pattern) = match param.pat.as_deref().map(|pattern| &pattern.kind) {
-                Some(PatKind::Binding {
-                    var,
-                    name,
-                    mode,
-                    subpattern: None,
-                    ..
-                }) if mode.0 == ByRef::No => (
-                    self.declare(Some(*var), name.as_str(), ty.clone(), mode.1.is_mut(), span),
-                    None,
-                ),
-                Some(PatKind::Wild | PatKind::Missing) | None => {
-                    (self.declare(None, "_", ty.clone(), false, span), None)
-                }
-                Some(_) => {
-                    let local = self.declare(None, "parameter", ty.clone(), false, span);
-                    let pattern = param.pat.as_deref().map(|pattern| self.pattern(pattern));
-                    (local, pattern)
-                }
-            };
-            if pattern.as_ref().is_some_and(moves::pattern_moves)
-                && let Some(declared) = self.locals.get_mut(local.0)
-            {
-                declared.usage.moves.push(self.resolver.span(span));
-            }
-            params.push(Param {
-                local,
-                ty,
-                span: self.resolver.span(span),
-                pattern,
-            });
+            params.push(self.binder(param.pat.as_deref(), ty, span, "parameter"));
         }
         params
+    }
+
+    /// The local a parameter or a loop's item is bound to, and the pattern that takes it apart
+    /// when the pattern is more than a name: the local is then one of its own, called
+    /// `synthetic`.
+    fn binder(
+        &mut self,
+        pattern: Option<&Pat<'tcx>>,
+        ty: Type,
+        span: Span,
+        synthetic: &str,
+    ) -> Param {
+        let (local, pattern) = match pattern.map(|pattern| &pattern.kind) {
+            Some(PatKind::Binding {
+                var,
+                name,
+                mode,
+                subpattern: None,
+                ..
+            }) if mode.0 == ByRef::No => (
+                self.declare(Some(*var), name.as_str(), ty.clone(), mode.1.is_mut(), span),
+                None,
+            ),
+            Some(PatKind::Wild | PatKind::Missing) | None => {
+                (self.declare(None, "_", ty.clone(), false, span), None)
+            }
+            Some(_) => {
+                let local = self.declare(None, synthetic, ty.clone(), false, span);
+                (local, pattern.map(|pattern| self.pattern(pattern)))
+            }
+        };
+        Param {
+            local,
+            ty,
+            span: self.resolver.span(span),
+            pattern,
+        }
     }
 
     pub fn block(&mut self, block: BlockId) -> Block {
@@ -262,7 +290,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     let otherwise = else_block.map(|block| self.block(block));
                     statements.push(Statement::Let {
                         pattern,
-                        initializer,
+                        initializer: initializer.map(Box::new),
                         otherwise,
                     });
                 }

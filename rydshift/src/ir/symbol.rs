@@ -1,16 +1,29 @@
 //! The identities the IR refers to things by, and the table that names them.
 
-/// A module of the crate.
+/// A crate of the build: rustc's `StableCrateId` of it, which every session that reads the
+/// crate gives it, so an id of one crate's IR means the same in every crate that links it.
 #[derive(
     serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug,
 )]
-pub struct ModuleId(pub usize);
+pub struct CrateKey(pub u64);
 
-/// An item of the crate: a function, a type, a trait, an impl.
+/// A module of a crate.
 #[derive(
     serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug,
 )]
-pub struct SymbolId(pub usize);
+pub struct ModuleId {
+    pub krate: CrateKey,
+    pub index: usize,
+}
+
+/// An item of a crate: a function, a type, a trait, an impl.
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug,
+)]
+pub struct SymbolId {
+    pub krate: CrateKey,
+    pub index: usize,
+}
 
 /// A local variable or parameter of one body.
 #[derive(
@@ -30,9 +43,29 @@ pub struct TargetId(pub usize);
 )]
 pub struct ScopeId(pub usize);
 
-/// A position in the source, opaque to back ends: they hand it back when reporting an error.
+/// A position in the source of a crate, opaque to back ends: they hand it back when reporting
+/// an error.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct SpanId(pub usize);
+pub struct SpanId {
+    pub krate: CrateKey,
+    pub index: usize,
+}
+
+/// A position in a source file, kept for a span of another session's crate.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct Location {
+    pub file: String,
+    /// From 1.
+    pub line: usize,
+    /// From 1, in characters.
+    pub column: usize,
+}
+
+impl std::fmt::Display for Location {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "{}:{}:{}", self.file, self.line, self.column)
+    }
+}
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Symbol {
@@ -42,19 +75,44 @@ pub struct Symbol {
     pub span: SpanId,
 }
 
-/// Every item of the crate, by `SymbolId`.
-#[derive(serde::Serialize, serde::Deserialize, Default, Debug)]
+/// Every item of a crate and of the crates it links, by `SymbolId`.
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct SymbolTable {
-    symbols: Vec<Symbol>,
+    /// The crate whose items `add` names.
+    own: CrateKey,
+    crates: std::collections::BTreeMap<CrateKey, Vec<Symbol>>,
 }
 
 impl SymbolTable {
+    /// A table of the items of `own`, which has none yet.
+    pub fn new(own: CrateKey) -> Self {
+        SymbolTable {
+            own,
+            crates: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Names an item of the table's own crate.
     pub fn add(&mut self, symbol: Symbol) -> SymbolId {
-        self.symbols.push(symbol);
-        SymbolId(self.symbols.len().saturating_sub(1))
+        let symbols = self.crates.entry(self.own).or_default();
+        symbols.push(symbol);
+        SymbolId {
+            krate: self.own,
+            index: symbols.len().saturating_sub(1),
+        }
+    }
+
+    /// Takes in the items of a crate the table's crate links, as that crate named them.
+    pub fn link(&mut self, krate: CrateKey, symbols: Vec<Symbol>) {
+        self.crates.insert(krate, symbols);
     }
 
     pub fn get(&self, id: SymbolId) -> Option<&Symbol> {
-        self.symbols.get(id.0)
+        self.crates.get(&id.krate)?.get(id.index)
+    }
+
+    /// The items of the table's own crate, in the order they were named.
+    pub fn own(&self) -> &[Symbol] {
+        self.crates.get(&self.own).map_or(&[], Vec::as_slice)
     }
 }

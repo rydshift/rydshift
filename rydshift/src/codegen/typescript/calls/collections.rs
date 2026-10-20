@@ -3,12 +3,15 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
+use super::super::format::StdCall;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::codegen::typescript::index::CrateIndex;
 use crate::ir::call::{Proof, TraitId};
+use crate::ir::expression::Expression;
+use crate::ir::layout::LayoutSite;
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::collection::{CollectionFunction, CollectionKind};
@@ -16,14 +19,89 @@ use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The glue a keyed collection `output` built from values drops the values with that an
+    /// equal key or value replaces.
+    fn replaced_glue(
+        &self,
+        kind: CollectionKind,
+        output: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let Type::Std(_, parts) = output.peel_references() else {
+            return None;
+        };
+        match kind {
+            CollectionKind::HashMap | CollectionKind::BTreeMap => {
+                self.entry_glue(parts.first(), parts.get(1), span)
+            }
+            CollectionKind::HashSet | CollectionKind::BTreeSet => parts
+                .first()
+                .and_then(|element| self.drop_function(element, span)),
+            // A heap drops what it holds when a comparison panics while it is built, and a heap
+            // or a deque what it gathered when the iterator panics.
+            CollectionKind::BinaryHeap | CollectionKind::VecDeque => parts
+                .first()
+                .and_then(|element| self.drop_function(element, span)),
+        }
+    }
+
+    /// The glue of what `collection`, of `kind`, holds: a map's keys and values, the elements
+    /// of any other.
+    fn collection_glue(
+        &self,
+        kind: CollectionKind,
+        collection: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let Type::Std(_, parts) = collection.peel_references() else {
+            return None;
+        };
+        match kind {
+            CollectionKind::HashMap | CollectionKind::BTreeMap => {
+                self.entry_glue(parts.first(), parts.get(1), span)
+            }
+            CollectionKind::HashSet
+            | CollectionKind::BTreeSet
+            | CollectionKind::VecDeque
+            | CollectionKind::BinaryHeap => parts
+                .first()
+                .and_then(|element| self.drop_function(element, span)),
+        }
+    }
+
+    /// The layout a map or a set of the tree sorts the values it is built from by, or the one a
+    /// hash map grows by.
+    pub(in crate::codegen::typescript) fn built_layout(
+        &self,
+        kind: CollectionKind,
+        layouts: Option<LayoutSite>,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let missing = match kind {
+            CollectionKind::BTreeMap | CollectionKind::BTreeSet => {
+                "rydshift: a tree built without the layout it sorts by"
+            }
+            CollectionKind::HashMap | CollectionKind::HashSet => {
+                "rydshift: a hash map built without the layout it grows by"
+            }
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => return None,
+        };
+        Some(match self.site_layouts(layouts, span).into_iter().next() {
+            Some(layout) => layout,
+            None => self.rejected(span, missing),
+        })
+    }
+
     pub(in crate::codegen::typescript) fn collection_call(
         &self,
         function: CollectionFunction,
-        impls: &[Proof],
+        call: StdCall<'_>,
+        arguments: &[&Expression],
         output: &Type,
         span: SpanId,
         values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
+        let StdCall { impls, layouts, .. } = call;
         let mut values: Vec<JsExpression<'a>> = values.collect();
         let (kind, method) = match function {
             CollectionFunction::Collect(collected) => {
@@ -43,9 +121,45 @@ impl<'a> TsCodegen<'_, 'a> {
                     .into_iter()
                     .filter_map(|bound| self.trait_record(bound, span))
                     .collect();
+                let layout = self.built_layout(collected, layouts, span);
+                let glue = self.replaced_glue(collected, output, span);
                 return self.js.call(
                     self.runtime_member(RuntimeValue::Iter, method.as_str()),
-                    std::iter::once(receiver).chain(records),
+                    std::iter::once(receiver)
+                        .chain(records)
+                        .chain(layout)
+                        .chain(glue),
+                );
+            }
+            CollectionFunction::CollectOption(collected)
+            | CollectionFunction::CollectResult(collected) => {
+                let Some(receiver) = values.into_iter().next() else {
+                    return self
+                        .rejected(span, "rydshift: collection conversion without a receiver");
+                };
+                let option = matches!(function, CollectionFunction::CollectOption(_));
+                let records: Vec<_> =
+                    collection_proofs(CollectionFunction::Collect(collected), impls)
+                        .into_iter()
+                        .filter_map(|bound| self.trait_record(bound, span))
+                        .collect();
+                let layout = self.built_layout(collected, layouts, span);
+                // What was gathered is dropped when an item stops the collection.
+                let glue = match output.peel_references() {
+                    Type::Std(_, parts) => parts
+                        .first()
+                        .and_then(|collection| self.collection_glue(collected, collection, span)),
+                    _ => None,
+                };
+                return self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::Iter,
+                        fallible_collect(collected, option).as_str(),
+                    ),
+                    std::iter::once(receiver)
+                        .chain(records)
+                        .chain(layout)
+                        .chain(glue),
                 );
             }
             CollectionFunction::ReverseNew => {
@@ -58,31 +172,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 for bound in collection_proofs(function, impls) {
                     values.extend(self.trait_record(bound, span));
                 }
-                // A keyed collection built from values drops the ones a later one replaces.
-                if let Type::Std(_, parts) = output.peel_references() {
-                    let glue = match kind {
-                        CollectionKind::HashMap | CollectionKind::BTreeMap => {
-                            self.entry_glue(parts.first(), parts.get(1), span)
-                        }
-                        CollectionKind::HashSet | CollectionKind::BTreeSet => parts
-                            .first()
-                            .and_then(|element| self.drop_function(element, span)),
-                        CollectionKind::VecDeque | CollectionKind::BinaryHeap => None,
-                    };
-                    values.extend(glue);
+                values.extend(self.built_layout(kind, layouts, span));
+                // A deque made from a vector or an array drops nothing.
+                if kind != CollectionKind::VecDeque {
+                    values.extend(self.replaced_glue(kind, output, span));
                 }
                 (kind, CollectionMethod::From)
             }
             CollectionFunction::IntoIter(kind) => (kind, CollectionMethod::Iter),
             CollectionFunction::Index(kind) => (kind, CollectionMethod::Index),
-            CollectionFunction::OrInsert(kind) => (
-                kind,
-                if boxed_output(output, self.index) {
-                    CollectionMethod::OrInsert
-                } else {
-                    CollectionMethod::OrInsertValue
-                },
-            ),
+            CollectionFunction::OrInsert(kind) => {
+                values.extend(self.entry_value_glue(arguments, span));
+                (
+                    kind,
+                    if boxed_output(output, self.index) {
+                        CollectionMethod::OrInsert
+                    } else {
+                        CollectionMethod::OrInsertValue
+                    },
+                )
+            }
             CollectionFunction::AndModify(kind) => (
                 kind,
                 if boxed_entry_output(output) {
@@ -123,12 +232,33 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
             ),
             CollectionFunction::EntryKey(kind) => (kind, CollectionMethod::EntryKey),
-            CollectionFunction::InsertEntry(kind) => (kind, CollectionMethod::InsertEntry),
+            CollectionFunction::InsertEntry(kind) => {
+                values.extend(self.entry_value_glue(arguments, span));
+                (kind, CollectionMethod::InsertEntry)
+            }
         };
         self.js.call(
             self.runtime_member(collection_namespace(kind), method.as_str()),
             values,
         )
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The glue of the values of the map an entry, the first of `arguments`, is of.
+    fn entry_value_glue(
+        &self,
+        arguments: &[&Expression],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let Some(Type::Std(StdType::HashEntry | StdType::BTreeEntry, parts)) =
+            arguments.first().map(|entry| entry.ty.peel_references())
+        else {
+            return None;
+        };
+        parts
+            .get(1)
+            .and_then(|value| self.drop_function(value, span))
     }
 }
 
@@ -170,5 +300,24 @@ fn collection_namespace(kind: CollectionKind) -> RuntimeValue {
         CollectionKind::BTreeSet => RuntimeValue::BTreeSet,
         CollectionKind::VecDeque => RuntimeValue::VecDeque,
         CollectionKind::BinaryHeap => RuntimeValue::BinaryHeap,
+    }
+}
+
+/// The runtime function that gathers into `Option<C>` (`option`) or `Result<C, E>`, for a `C`
+/// of `kind`.
+fn fallible_collect(kind: CollectionKind, option: bool) -> IterMethod {
+    match (kind, option) {
+        (CollectionKind::HashMap, true) => IterMethod::CollectOptionHashMap,
+        (CollectionKind::HashSet, true) => IterMethod::CollectOptionHashSet,
+        (CollectionKind::BTreeMap, true) => IterMethod::CollectOptionBTreeMap,
+        (CollectionKind::BTreeSet, true) => IterMethod::CollectOptionBTreeSet,
+        (CollectionKind::VecDeque, true) => IterMethod::CollectOptionVecDeque,
+        (CollectionKind::BinaryHeap, true) => IterMethod::CollectOptionBinaryHeap,
+        (CollectionKind::HashMap, false) => IterMethod::CollectResultHashMap,
+        (CollectionKind::HashSet, false) => IterMethod::CollectResultHashSet,
+        (CollectionKind::BTreeMap, false) => IterMethod::CollectResultBTreeMap,
+        (CollectionKind::BTreeSet, false) => IterMethod::CollectResultBTreeSet,
+        (CollectionKind::VecDeque, false) => IterMethod::CollectResultVecDeque,
+        (CollectionKind::BinaryHeap, false) => IterMethod::CollectResultBinaryHeap,
     }
 }

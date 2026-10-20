@@ -1,17 +1,33 @@
-//! Symbols one generated module references from another.
+//! The items an item of the IR names: by calling, building, matching or reading them, by
+//! naming their types, and through the impls its proofs select.
 
 use std::collections::BTreeSet;
 
 use crate::ir::body::{Block, Body, Statement};
 use crate::ir::call::TraitId;
-use crate::ir::call::{CallItem, Proof, ProofSource};
-use crate::ir::expression::{Expression, ExpressionKind, MatchArm};
+use crate::ir::call::{Call, CallItem, Proof, ProofSource};
+use crate::ir::expression::{CoercionKind, Expression, ExpressionKind, MatchArm};
 use crate::ir::item::{Code, Item};
-use crate::ir::pattern::{BindingRead, Pattern};
 use crate::ir::symbol::SymbolId;
-use crate::ir::types::{AssociatedTypeId, Type};
 
-pub(in crate::codegen::typescript) fn item_symbols(item: &Item, symbols: &mut BTreeSet<SymbolId>) {
+pub mod shapes;
+
+use shapes::{pattern_symbols, type_symbols};
+
+/// What a walk of the IR reports: each item it names, and each call it makes.
+pub trait References {
+    fn symbol(&mut self, symbol: SymbolId);
+
+    fn call(&mut self, _call: &Call) {}
+}
+
+impl References for BTreeSet<SymbolId> {
+    fn symbol(&mut self, symbol: SymbolId) {
+        self.insert(symbol);
+    }
+}
+
+pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
     match item {
         Item::Adt(adt) => {
             for variant in adt.fields().into_iter().flat_map(|fields| &fields.variants) {
@@ -63,10 +79,7 @@ pub(in crate::codegen::typescript) fn item_symbols(item: &Item, symbols: &mut BT
     }
 }
 
-pub(in crate::codegen::typescript) fn function_symbols(
-    function: &crate::ir::item::Function,
-    symbols: &mut BTreeSet<SymbolId>,
-) {
+pub fn function_symbols(function: &crate::ir::item::Function, symbols: &mut dyn References) {
     type_symbols(&function.output, symbols);
     match &function.code {
         Code::Body { params, body } => {
@@ -86,14 +99,14 @@ pub(in crate::codegen::typescript) fn function_symbols(
     }
 }
 
-fn body_symbols(body: &Body, symbols: &mut BTreeSet<SymbolId>) {
+fn body_symbols(body: &Body, symbols: &mut dyn References) {
     for local in &body.locals {
         type_symbols(&local.ty, symbols);
     }
     expression_symbols(&body.value, symbols);
 }
 
-fn block_symbols(block: &Block, symbols: &mut BTreeSet<SymbolId>) {
+fn block_symbols(block: &Block, symbols: &mut dyn References) {
     for statement in &block.statements {
         match statement {
             Statement::Expression(expression) => expression_symbols(expression, symbols),
@@ -117,7 +130,7 @@ fn block_symbols(block: &Block, symbols: &mut BTreeSet<SymbolId>) {
     }
 }
 
-fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>) {
+pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn References) {
     type_symbols(&expression.ty, symbols);
     match &expression.kind {
         ExpressionKind::Literal(_) | ExpressionKind::Local(_) | ExpressionKind::StdFunction(_) => {}
@@ -130,18 +143,19 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
         ExpressionKind::Item(symbol)
         | ExpressionKind::Static(symbol)
         | ExpressionKind::StaticMut(symbol) => {
-            symbols.insert(*symbol);
+            symbols.symbol(*symbol);
         }
         ExpressionKind::Function(call) => {
+            symbols.call(call);
             if let CallItem::Function(symbol) = &call.item {
-                symbols.insert(*symbol);
+                symbols.symbol(*symbol);
             }
             for proof in &call.proofs {
                 proof_symbols(proof, symbols);
             }
         }
         ExpressionKind::Constructor { symbol, .. } => {
-            symbols.insert(*symbol);
+            symbols.symbol(*symbol);
         }
         ExpressionKind::Constant {
             symbol,
@@ -149,7 +163,7 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
             bound_parts,
             ..
         } => {
-            symbols.insert(*symbol);
+            symbols.symbol(*symbol);
             if let Some(proof) = proof {
                 proof_symbols(proof, symbols);
             }
@@ -157,8 +171,11 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
         }
         ExpressionKind::Unary { operand, .. }
         | ExpressionKind::Cast(operand)
-        | ExpressionKind::Coerce { operand, .. }
         | ExpressionKind::Deref(operand) => expression_symbols(operand, symbols),
+        ExpressionKind::Coerce { kind, operand } => {
+            expression_symbols(operand, symbols);
+            coercion_symbols(kind, symbols);
+        }
         ExpressionKind::Copy {
             operand,
             bound_parts,
@@ -202,8 +219,9 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
             pattern_symbols(pattern, symbols);
         }
         ExpressionKind::Call { call, arguments } => {
+            symbols.call(call);
             if let CallItem::Function(symbol) = &call.item {
-                symbols.insert(*symbol);
+                symbols.symbol(*symbol);
             }
             for proof in &call.proofs {
                 proof_symbols(proof, symbols);
@@ -216,7 +234,19 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
             expression_symbols(callee, symbols);
             expressions_symbols(arguments, symbols);
         }
-        ExpressionKind::Closure { params, body, .. } => {
+        ExpressionKind::Closure {
+            params,
+            body,
+            captures,
+            clone,
+            ..
+        } => {
+            for capture in captures {
+                expression_symbols(&capture.value, symbols);
+            }
+            if let Some(clone) = clone {
+                proofs_symbols(clone, symbols);
+            }
             for param in params {
                 type_symbols(&param.ty, symbols);
                 if let Some(pattern) = &param.pattern {
@@ -256,13 +286,16 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
             }
         }
         ExpressionKind::For {
-            pattern,
+            item,
             iterable,
             body,
             iterator,
             ..
         } => {
-            pattern_symbols(pattern, symbols);
+            type_symbols(&item.ty, symbols);
+            if let Some(pattern) = &item.pattern {
+                pattern_symbols(pattern, symbols);
+            }
             expression_symbols(iterable, symbols);
             expression_symbols(body, symbols);
             if let Some(proof) = iterator {
@@ -296,7 +329,7 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
             bound_parts,
             ..
         } => {
-            symbols.insert(*symbol);
+            symbols.symbol(*symbol);
             for (_, field) in fields {
                 expression_symbols(field, symbols);
             }
@@ -325,7 +358,7 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
         }
         ExpressionKind::TupleField { base, .. } => expression_symbols(base, symbols),
         ExpressionKind::Field { base, symbol, .. } => {
-            symbols.insert(*symbol);
+            symbols.symbol(*symbol);
             expression_symbols(base, symbols);
         }
         ExpressionKind::StdField { base, .. } => expression_symbols(base, symbols),
@@ -335,16 +368,43 @@ fn expression_symbols(expression: &Expression, symbols: &mut BTreeSet<SymbolId>)
     }
 }
 
-fn proofs_symbols(proofs: &[Proof], symbols: &mut BTreeSet<SymbolId>) {
+/// A value made a trait object names the impl its vtable is made of.
+fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References) {
+    match kind {
+        CoercionKind::TraitObject {
+            trait_id,
+            proof,
+            owned,
+        } => {
+            if let TraitId::User(symbol) = trait_id {
+                symbols.symbol(*symbol);
+            }
+            proof_symbols(proof, symbols);
+            if let Some(owned) = owned {
+                type_symbols(owned, symbols);
+            }
+        }
+        CoercionKind::TraitObjectUpcast { proof } | CoercionKind::IntoIterator { proof } => {
+            proof_symbols(proof, symbols);
+        }
+        CoercionKind::Unsize
+        | CoercionKind::ReifyFunctionPointer
+        | CoercionKind::ClosureFunctionPointer
+        | CoercionKind::UnsafeFunctionPointer
+        | CoercionKind::FunctionTraitObject => {}
+    }
+}
+
+pub(super) fn proofs_symbols(proofs: &[Proof], symbols: &mut dyn References) {
     for proof in proofs {
         proof_symbols(proof, symbols);
     }
 }
 
-fn proof_symbols(proof: &Proof, symbols: &mut BTreeSet<SymbolId>) {
+fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
     match &proof.source {
         ProofSource::Local(symbol) => {
-            symbols.insert(*symbol);
+            symbols.symbol(*symbol);
         }
         ProofSource::AssociatedTypeBound { source, .. } => proof_symbols(source, symbols),
         ProofSource::Standard
@@ -358,112 +418,8 @@ fn proof_symbols(proof: &Proof, symbols: &mut BTreeSet<SymbolId>) {
     }
 }
 
-fn expressions_symbols(expressions: &[Expression], symbols: &mut BTreeSet<SymbolId>) {
+fn expressions_symbols(expressions: &[Expression], symbols: &mut dyn References) {
     for expression in expressions {
         expression_symbols(expression, symbols);
-    }
-}
-
-fn pattern_symbols(pattern: &Pattern, symbols: &mut BTreeSet<SymbolId>) {
-    match pattern {
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
-        Pattern::Binding { read, .. } => binding_read_symbols(read, symbols),
-        Pattern::BindingAt { read, pattern, .. } => {
-            binding_read_symbols(read, symbols);
-            pattern_symbols(pattern, symbols);
-        }
-        // Dereference patterns are transparent to symbol collection.
-        Pattern::Deref { pattern, .. } => pattern_symbols(pattern, symbols),
-        Pattern::Or(patterns) => {
-            for pattern in patterns {
-                pattern_symbols(pattern, symbols);
-            }
-        }
-        Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
-            for (_, pattern) in fields {
-                pattern_symbols(pattern, symbols);
-            }
-            if let Pattern::Adt { symbol, .. } = pattern {
-                symbols.insert(*symbol);
-            }
-        }
-        Pattern::Slice {
-            kind: _,
-            prefix,
-            rest,
-            suffix,
-        } => {
-            for pattern in prefix.iter().chain(suffix) {
-                pattern_symbols(pattern, symbols);
-            }
-            if let Some(rest) = rest {
-                pattern_symbols(&rest.pattern, symbols);
-            }
-        }
-    }
-}
-
-fn binding_read_symbols(read: &BindingRead, symbols: &mut BTreeSet<SymbolId>) {
-    match read {
-        BindingRead::Move => {}
-        BindingRead::Copy { bound_parts, .. } => proofs_symbols(bound_parts, symbols),
-    }
-}
-
-fn type_symbols(ty: &Type, symbols: &mut BTreeSet<SymbolId>) {
-    match ty {
-        Type::Reference { pointee, .. } | Type::Slice(pointee) => type_symbols(pointee, symbols),
-        Type::Tuple(fields) => {
-            for field in fields {
-                type_symbols(field, symbols);
-            }
-        }
-        Type::Array { element, .. } => type_symbols(element, symbols),
-        Type::Function { params, output, .. } => {
-            for param in params {
-                type_symbols(param, symbols);
-            }
-            type_symbols(output, symbols);
-        }
-        Type::Adt(symbol, arguments) => {
-            symbols.insert(*symbol);
-            for argument in arguments {
-                type_symbols(argument, symbols);
-            }
-        }
-        Type::TraitObject(object) => {
-            if let TraitId::User(symbol) = object.trait_id {
-                symbols.insert(symbol);
-            }
-            for (_, associated) in &object.associated {
-                type_symbols(associated, symbols);
-            }
-        }
-        Type::Std(_, arguments) => {
-            for argument in arguments {
-                type_symbols(argument, symbols);
-            }
-        }
-        Type::Projection {
-            trait_ref,
-            associated,
-        } => {
-            type_symbols(&trait_ref.self_ty, symbols);
-            for argument in &trait_ref.arguments {
-                type_symbols(argument, symbols);
-            }
-            if let AssociatedTypeId::User(symbol) = associated {
-                symbols.insert(*symbol);
-            }
-        }
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Parameter(_)
-        | Type::Host(_) => {}
     }
 }

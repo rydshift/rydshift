@@ -11,11 +11,13 @@ import { codePoint, escapeCharDebug, isAsciiWhitespace, isRustWhitespace } from 
 import { inRanges, mapped } from "../char/properties.ts";
 import { CASE_IGNORABLE, CASED, TO_LOWERCASE_EXPANSIONS, TO_LOWERCASE_RUNS, TO_UPPERCASE_EXPANSIONS, TO_UPPERCASE_RUNS } from "../char/unicode.ts";
 import { byteIndexFromUtf16, isAscii, utf16IndexFromByte, utf8Bytes, utf8Length } from "./utf8.ts";
-import { Iter } from "../iter/iter.ts";
+import { type ArrayIter, type UncountedIter, Iter } from "../iter/iter.ts";
 import type { RangeBounds } from "../ops/range.ts";
-import { empty, from as fromIter, of } from "../iter/sources.ts";
+import { of, uncounted } from "../iter/sources.ts";
+import { chars } from "./iterators.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeStr as writeStrHasher } from "../hash/hash.ts";
+import { consume } from "../iter/consume.ts";
 
 export type StrPattern = string | readonly string[] | ((character: string) => boolean);
 
@@ -143,11 +145,7 @@ export const from = (value: string): string => value;
 
 export const isEmpty = (value: string): boolean => value.length === 0;
 
-export function chars(value: string): Iter<string> { return of([...value]); }
-
-export function charIndices(value: string): Iter<[number, string]> { return of(ranges(value)); }
-
-export function bytes(value: string): Iter<number> { return fromIter(utf8Bytes(value)); }
+export function bytes(value: string): ArrayIter<number> { return of(Array.from(utf8Bytes(value))); }
 
 export const asBytes = (value: string): number[] => Array.from(utf8Bytes(value));
 
@@ -185,10 +183,10 @@ export const find = (value: string, pattern: StrPattern): Option<number> => find
 
 export const rfind = (value: string, pattern: StrPattern): Option<number> => findPattern(value, pattern, true);
 
-export function split(value: string, pattern: StrPattern): Iter<string> { return of(splitPattern(value, pattern)); }
+export function split(value: string, pattern: StrPattern): UncountedIter<string> { return uncounted(splitPattern(value, pattern)); }
 
-export function rsplit(value: string, pattern: StrPattern): Iter<string> {
-		if (typeof pattern !== "string" || pattern === "") return of(splitPattern(value, pattern).reverse());
+export function rsplit(value: string, pattern: StrPattern): UncountedIter<string> {
+		if (typeof pattern !== "string" || pattern === "") return uncounted(splitPattern(value, pattern).reverse());
 		const output: string[] = [];
 		let end = value.length;
 		while (end >= pattern.length) {
@@ -198,13 +196,13 @@ export function rsplit(value: string, pattern: StrPattern): Iter<string> {
 			end = index;
 		}
 		output.push(value.slice(0, end));
-		return of(output);
+		return uncounted(output);
 	}
 
-export function rmatches(value: string, pattern: StrPattern): Iter<string> { return of([...matches(value, pattern)].reverse()); }
+export function rmatches(value: string, pattern: StrPattern): UncountedIter<string> { return uncounted([...matches(value, pattern)].reverse()); }
 
-export function rmatchIndices(value: string, pattern: StrPattern): Iter<[number, string]> {
-		if (typeof pattern !== "string" || pattern === "") return of([...matchIndices(value, pattern)].reverse());
+export function rmatchIndices(value: string, pattern: StrPattern): UncountedIter<[number, string]> {
+		if (typeof pattern !== "string" || pattern === "") return uncounted([...matchIndices(value, pattern)].reverse());
 		const found: Array<[number, string]> = [];
 		let end = value.length;
 		while (end >= pattern.length) {
@@ -213,30 +211,30 @@ export function rmatchIndices(value: string, pattern: StrPattern): Iter<[number,
 			found.push([byteIndexFromUtf16(value, index), pattern]);
 			end = index;
 		}
-		return of(found);
+		return uncounted(found);
 	}
 
-export function splitInclusive(value: string, pattern: StrPattern): Iter<string> { return of(splitInclusivePattern(value, pattern)); }
+export function splitInclusive(value: string, pattern: StrPattern): UncountedIter<string> { return uncounted(splitInclusivePattern(value, pattern)); }
 
-export function splitN(value: string, count: number, pattern: StrPattern): Iter<string> {
-		if (count === 0) return empty();
+export function splitN(value: string, count: number, pattern: StrPattern): UncountedIter<string> {
+		if (count === 0) return uncounted<string>([]);
 		if (typeof pattern === "string") {
-			if (pattern === "") { const pieces = ["", ...value]; return of(pieces.length <= count ? [...pieces, ""] : [...pieces.slice(0, count - 1), pieces.slice(count - 1).join("")]); }
+			if (pattern === "") { const pieces = ["", ...value]; return uncounted(pieces.length <= count ? [...pieces, ""] : [...pieces.slice(0, count - 1), pieces.slice(count - 1).join("")]); }
 			const pieces: string[] = [];
 			let offset = 0;
 			while (pieces.length < count - 1) { const index = value.indexOf(pattern, offset); if (index < 0) break; pieces.push(value.slice(offset, index)); offset = index + pattern.length; }
 			pieces.push(value.slice(offset));
-			return of(pieces);
+			return uncounted(pieces);
 		}
 		const pieces: string[] = [];
 		let current = "";
 		for (const character of value) { if (pieces.length < count - 1 && matchesCharacter(character, pattern)) { pieces.push(current); current = ""; } else current += character; }
 		pieces.push(current);
-		return of(pieces);
+		return uncounted(pieces);
 	}
 
-export function rsplitN(value: string, count: number, pattern: StrPattern): Iter<string> {
-		if (count === 0) return empty();
+export function rsplitN(value: string, count: number, pattern: StrPattern): UncountedIter<string> {
+		if (count === 0) return uncounted<string>([]);
 		if (typeof pattern !== "string") {
 			const output: string[] = [];
 			let end = value.length;
@@ -250,13 +248,13 @@ export function rsplitN(value: string, count: number, pattern: StrPattern): Iter
 				end = utf16Index;
 			}
 			output.push(value.slice(0, end));
-			return of(output);
+			return uncounted(output);
 		}
 		if (pattern === "") {
 			const pieces = splitPattern(value, pattern);
-			if (pieces.length <= count) return of(pieces.reverse());
+			if (pieces.length <= count) return uncounted(pieces.reverse());
 			const tail = pieces.splice(pieces.length - count + 1);
-			return of([...tail.reverse(), pieces.join("")]);
+			return uncounted([...tail.reverse(), pieces.join("")]);
 		}
 		const output: string[] = [];
 		let end = value.length;
@@ -267,22 +265,22 @@ export function rsplitN(value: string, count: number, pattern: StrPattern): Iter
 			end = index;
 		}
 		output.push(value.slice(0, end));
-		return of(output);
+		return uncounted(output);
 	}
 
-export function splitWhitespace(value: string): Iter<string> { return of(splitPattern(value, isRustWhitespace).filter((piece) => piece !== "")); }
+export function splitWhitespace(value: string): UncountedIter<string> { return uncounted(splitPattern(value, isRustWhitespace).filter((piece) => piece !== "")); }
 
-export function splitAsciiWhitespace(value: string): Iter<string> { return of(splitPattern(value, isAsciiWhitespace).filter((piece) => piece !== "")); }
+export function splitAsciiWhitespace(value: string): UncountedIter<string> { return uncounted(splitPattern(value, isAsciiWhitespace).filter((piece) => piece !== "")); }
 
-export function splitTerminator(value: string, pattern: StrPattern): Iter<string> { const pieces = splitPattern(value, pattern); if (pieces.at(-1) === "") pieces.pop(); return of(pieces); }
+export function splitTerminator(value: string, pattern: StrPattern): UncountedIter<string> { const pieces = splitPattern(value, pattern); if (pieces.at(-1) === "") pieces.pop(); return uncounted(pieces); }
 
-export function rsplitTerminator(value: string, pattern: StrPattern): Iter<string> {
+export function rsplitTerminator(value: string, pattern: StrPattern): UncountedIter<string> {
 		const pieces = [...rsplit(value, pattern)];
 		if (pieces[0] === "") pieces.shift();
-		return of(pieces);
+		return uncounted(pieces);
 	}
 
-export function lines(value: string): Iter<string> { const lines = value.split("\n"); if (lines.at(-1) === "") lines.pop(); return of(lines.map((line) => line.endsWith("\r") ? line.slice(0, -1) : line)); }
+export function lines(value: string): UncountedIter<string> { const lines = value.split("\n"); if (lines.at(-1) === "") lines.pop(); return uncounted(lines.map((line) => line.endsWith("\r") ? line.slice(0, -1) : line)); }
 
 export const trim = (value: string): string => trimEndPattern(trimStartPattern(value, isRustWhitespace), isRustWhitespace);
 
@@ -393,13 +391,13 @@ export const repeat = (value: string, count: number): string => value.repeat(cou
 
 export const eqIgnoreAsciiCase = (left: string, right: string): boolean => left.replace(/[A-Z]/g, (character) => character.toLowerCase()) === right.replace(/[A-Z]/g, (character) => character.toLowerCase());
 
-export function matches(value: string, pattern: StrPattern): Iter<string> { if (typeof pattern === "string" && [...pattern].length !== 1) { if (pattern === "") return of(new Array([...value].length + 1).fill("")); const found: string[] = []; let offset = 0; while (offset <= value.length) { const index = value.indexOf(pattern, offset); if (index < 0) break; found.push(pattern); offset = index + pattern.length; } return of(found); } return of(ranges(value).filter((entry) => matchesCharacter(entry[1], pattern)).map((entry) => entry[1])); }
+export function matches(value: string, pattern: StrPattern): UncountedIter<string> { if (typeof pattern === "string" && [...pattern].length !== 1) { if (pattern === "") return uncounted(new Array([...value].length + 1).fill("")); const found: string[] = []; let offset = 0; while (offset <= value.length) { const index = value.indexOf(pattern, offset); if (index < 0) break; found.push(pattern); offset = index + pattern.length; } return uncounted(found); } return uncounted(ranges(value).filter((entry) => matchesCharacter(entry[1], pattern)).map((entry) => entry[1])); }
 
-export function matchIndices(value: string, pattern: StrPattern): Iter<[number, string]> {
+export function matchIndices(value: string, pattern: StrPattern): UncountedIter<[number, string]> {
 		if (typeof pattern === "string" && [...pattern].length !== 1) {
 			if (pattern === "") {
 				const boundaries = ranges(value).map<[number, string]>(([index, character]) => [index + utf8Length(character), ""]);
-				return of([[0, ""], ...boundaries]);
+				return uncounted([[0, ""], ...boundaries]);
 			}
 			const found: Array<[number, string]> = [];
 			let offset = 0;
@@ -409,9 +407,9 @@ export function matchIndices(value: string, pattern: StrPattern): Iter<[number, 
 				found.push([byteIndexFromUtf16(value, index), pattern]);
 				offset = index + pattern.length;
 			}
-			return of(found);
+			return uncounted(found);
 		}
-		return of(ranges(value).filter((entry) => matchesCharacter(entry[1], pattern)));
+		return uncounted(ranges(value).filter((entry) => matchesCharacter(entry[1], pattern)));
 	}
 
 export function splitOnce(value: string, pattern: StrPattern): Option<[string, string]> { const foundOption = findPattern(value, pattern, false); if (foundOption === null) return null; const found = unwrapSome(foundOption); const matchLength = typeof pattern === "string" ? utf8Length(pattern) : utf8Length([...slice(value, found, utf8Length(value))][0] ?? ""); return some([slice(value, 0, found), slice(value, found + matchLength, utf8Length(value))]); }
@@ -449,7 +447,7 @@ export function drainRange(value: string, range: RangeBounds<number>): [string, 
 
 export function drainIterRange(value: string, range: RangeBounds<number>): [string, Iter<string>] {
 		const [remaining, drained] = drainRange(value, range);
-		return [remaining, of([...drained])];
+		return [remaining, chars(drained)];
 	}
 
 export function splitOff(value: string, byteIndex: number): [string, string] {
@@ -476,11 +474,13 @@ export function splitAtChecked(value: string, byteIndex: number): Option<[string
 		return get(value, 0, byteIndex) === null ? null : some([slice(value, 0, byteIndex), slice(value, byteIndex, utf8Length(value))]);
 	}
 
-export function extend(value: string, values: Iterable<string>): string { let result = value; for (const item of values) result += item; return result; }
-
-export function escapeDebug(value: string): Iter<string> {
-		return of([...([...value].map((character) => character === "'" ? "\\'" : escapeCharDebug(character, "\"")).join(""))]);
-	}
+export function extend(value: string, values: Iterable<string>): string {
+  let result = value;
+  consume(values, (item) => {
+    result += item;
+  });
+  return result;
+}
 
 export const PartialEqStr = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
 

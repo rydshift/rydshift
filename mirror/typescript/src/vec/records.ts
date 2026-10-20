@@ -1,3 +1,4 @@
+import { cloneEach } from "./element.ts";
 import type {
   Clone,
   Debug,
@@ -79,8 +80,9 @@ export function Hash<T>(element: Hash<T>): Hash<T[]> {
   };
 }
 
-export function Clone<T>(element: Clone<T>): Clone<T[]> {
-  return { clone: (values) => values.map((value) => element.clone(value)) };
+/** Each element cloned in order; a clone that panics drops the clones already made. */
+export function Clone<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<T[]> {
+  return { clone: (values) => cloneEach(values, (value) => element.clone(value), dropElement) };
 }
 
 export function Debug<T>(element: Debug<T>): Debug<T[]> {

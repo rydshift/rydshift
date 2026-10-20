@@ -14,7 +14,7 @@ import type {
 	PartialEq,
 	PartialOrd,
 } from "../lang/traits.ts";
-import { Iter } from "../iter/iter.ts";
+import { type ArrayIter, Iter } from "../iter/iter.ts";
 import { utf8Length } from "../str/utf8.ts";
 import { CaseMapping } from "./case.ts";
 import { inRanges, mapped } from "./properties.ts";
@@ -171,7 +171,7 @@ export function eqIgnoreAsciiCase(left: string, right: string): boolean {
 
 export const lenUtf16 = (character: string): number => character.length;
 
-export function escapeDebug(character: string): Iter<string> {
+export function escapeDebug(character: string): ArrayIter<string> {
 		return of([...(character === "\"" ? "\\\"" : escapeCharDebug(character, "'"))]);
 	}
 

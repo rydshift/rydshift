@@ -147,7 +147,7 @@ pub struct Block {
 pub enum Statement {
     Let {
         pattern: Pattern,
-        initializer: Option<Expression>,
+        initializer: Option<Box<Expression>>,
         otherwise: Option<Block>,
     },
     /// An expression evaluated for its effects; its value is dropped.

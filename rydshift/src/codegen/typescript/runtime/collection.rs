@@ -18,6 +18,7 @@ pub enum CollectionMethod {
     EntryKey,
     InsertEntry,
     Iter,
+    DropVacant,
 }
 
 impl CollectionMethod {
@@ -39,6 +40,7 @@ impl CollectionMethod {
             Self::EntryKey => "entryKey",
             Self::InsertEntry => "insertEntry",
             Self::Iter => "iter",
+            Self::DropVacant => "dropVacant",
         }
     }
 }

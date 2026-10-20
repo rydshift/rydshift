@@ -2,11 +2,11 @@
 
 mod adts;
 mod mentions;
+mod standard;
 
 use std::collections::HashSet;
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use oxc_span::SPAN;
+use oxc_ast::ast::{Expression as JsExpression, Statement};
 
 use super::shapes::{StdDrop, std_drop};
 use super::{DropSupport, TsCodegen};
@@ -16,13 +16,13 @@ use crate::codegen::typescript::js::{
     Function as JsFunction, Param as JsParam, TypeParam, Visibility,
 };
 use crate::codegen::typescript::names::Positional;
-use crate::codegen::typescript::place::may_be_nullish;
 use crate::codegen::typescript::runtime::RuntimeValue;
-use crate::codegen::typescript::runtime::cells::{CellMember, GuardMember, LockMember};
+use crate::codegen::typescript::runtime::cells::GuardMember;
 use crate::codegen::typescript::runtime::dynamic::{ClosureMethod, DynDrop, DynField};
-use crate::codegen::typescript::runtime::javascript::{RcField, ResultField, std_field_member};
+use crate::codegen::typescript::runtime::javascript::std_field_member;
 use crate::codegen::typescript::runtime::records::RecordParameter;
-use crate::codegen::typescript::types::dynamic::{dyn_tail, fat_tail};
+use crate::codegen::typescript::runtime::vec::VecMethod;
+use crate::codegen::typescript::types::dynamic::fat_tail;
 use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
@@ -103,12 +103,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Shared
                 | StdDrop::Payload
                 | StdDrop::OkOrError
+                | StdDrop::Ready
                 | StdDrop::Elements
                 | StdDrop::Entries
                 | StdDrop::Cell
                 | StdDrop::RefCell
                 | StdDrop::Lock
-                | StdDrop::Opaque => {}
+                | StdDrop::Opaque
+                | StdDrop::VacantKey => {}
             }
         }
         if let Type::TraitObject(_) = ty {
@@ -132,38 +134,57 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// What the glue function of `ty` is handed for the type parameters and associated types
-    /// that `ty` mentions: the glue each has here.
+    /// that `ty` mentions: the glue each has here. Only a type whose glue is generated has its
+    /// glue function called, so a mentioned type whose glue is not generated is one it does not
+    /// drop, and is handed none.
     fn mentioned_glue(&self, ty: &Type) -> Vec<JsExpression<'a>> {
         let glue = opaque_types(ty)
             .iter()
-            .map(|opaque| self.drop_function(opaque, SpanId(0)))
+            .map(
+                |opaque| match self.drop_support(opaque, &mut HashSet::new()) {
+                    DropSupport::Plain => self.glue_function(opaque),
+                    DropSupport::None | DropSupport::Unsupported => None,
+                },
+            )
             .collect();
         self.trailing_optional(glue)
     }
 
     /// A function that drops a value of `ty`, to be called by code that does not know the
-    /// type. `None` when the type has no drop glue.
+    /// type. `None` when the type has no drop glue, and when its glue is not generated, which
+    /// is reported at `span`.
     pub(in crate::codegen::typescript) fn drop_function(
         &self,
         ty: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        match self.drop_support(ty, &mut HashSet::new()) {
+            DropSupport::None => None,
+            DropSupport::Plain => self.glue_function(ty),
+            DropSupport::Unsupported => {
+                self.reject_unsupported_drop(ty, span);
+                None
+            }
+        }
+    }
+
+    /// The function that drops a value of `ty`, whose glue is generated.
+    fn glue_function(&self, ty: &Type) -> Option<JsExpression<'a>> {
         if matches!(ty, Type::Parameter(_) | Type::Projection { .. }) {
             let known = self.projections.borrow().get(ty).cloned();
             return match known {
-                Some(known) => self.drop_function(&known, span),
+                Some(known) => self.glue_function(&known),
                 None => self.held_glue(ty),
             };
         }
-        if self.drop_support(ty, &mut HashSet::new()) == DropSupport::Plain
-            && glue_function_drops(ty)
+        if glue_function_drops(ty)
             && self.mentioned_glue(ty).is_empty()
             && let Some(glue) = self.drop_glue(ty)
         {
             return Some(self.js.ident(&glue));
         }
         let value = RecordParameter::Value.as_str();
-        let drop = self.drop_statement(ty, self.js.ident(value), span)?;
+        let drop = self.drop_call(ty, self.js.ident(value))?;
         Some(self.js.arrow(
             vec![JsParam {
                 name: value.to_string(),
@@ -253,144 +274,19 @@ impl<'a> TsCodegen<'_, 'a> {
         let read = || js.ident(value);
         match ty {
             Type::Adt(symbol, arguments) => self.adt_drops(*symbol, arguments, value),
-            Type::Tuple(fields) => fields
-                .iter()
-                .enumerate()
-                .filter_map(|(index, field)| {
-                    self.drop_call(field, js.index(read(), js.number(index_number(index))))
-                })
-                .collect(),
+            Type::Tuple(fields) => self.continuing(
+                fields
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(index, field)| {
+                        self.drop_call(field, js.index(read(), js.number(index_number(index))))
+                    })
+                    .collect(),
+            ),
             Type::Array { element, .. } | Type::Slice(element) => {
                 self.element_drops(element, read())
             }
-            Type::Std(std_type, arguments) => {
-                let first = arguments.first();
-                // A trait object behind runtime wrappers: the wrappers are the `data` beside
-                // the vtable, and what they hold still points to the trait object.
-                let fat = fat_tail(ty).is_some();
-                let thin = || {
-                    if fat {
-                        js.member(read(), DynField::Data.as_str())
-                    } else {
-                        read()
-                    }
-                };
-                let held = |inner: &Type, value: JsExpression<'a>| {
-                    if fat && dyn_tail(inner).is_some() {
-                        js.object([
-                            (DynField::Data.as_str().to_string(), value),
-                            (
-                                DynField::Vtable.as_str().to_string(),
-                                js.member(read(), DynField::Vtable.as_str()),
-                            ),
-                        ])
-                    } else {
-                        value
-                    }
-                };
-                match std_drop(*std_type) {
-                    StdDrop::Shared => {
-                        // `drop()` reports whether this released the last strong reference.
-                        let released = js.call(
-                            self.runtime_member(RuntimeValue::Rc, GuardMember::Drop.as_str()),
-                            [thin()],
-                        );
-                        let inner = first.and_then(|inner| {
-                            let value = js.member(thin(), RcField::Value.as_str());
-                            self.drop_call(inner, held(inner, value))
-                        });
-                        vec![match inner {
-                            Some(inner) => js.if_stmt(released, vec![inner], None),
-                            None => js.expr_stmt(released),
-                        }]
-                    }
-                    StdDrop::Payload => first
-                        .and_then(|payload| {
-                            let held = if may_be_nullish(payload) {
-                                JsExpression::new_ts_as_expression(
-                                    SPAN,
-                                    js.call(self.runtime(RuntimeValue::UnwrapSome), [read()]),
-                                    self.compile_type(payload),
-                                    js,
-                                )
-                            } else {
-                                read()
-                            };
-                            let inner = self.drop_call(payload, held)?;
-                            let present =
-                                js.binary(read(), BinaryOperator::StrictInequality, js.null());
-                            Some(js.if_stmt(present, vec![inner], None))
-                        })
-                        .into_iter()
-                        .collect(),
-                    StdDrop::OkOrError => {
-                        let part = |index: usize, field: ResultField| -> Vec<Statement<'a>> {
-                            arguments
-                                .get(index)
-                                .and_then(|part| {
-                                    self.drop_call(part, js.member(read(), field.as_str()))
-                                })
-                                .into_iter()
-                                .collect()
-                        };
-                        let ok = part(0, ResultField::Value);
-                        let error = part(1, ResultField::Error);
-                        vec![js.if_stmt(
-                            js.member(read(), ResultField::Ok.as_str()),
-                            ok,
-                            Some(error),
-                        )]
-                    }
-                    StdDrop::Elements => first
-                        .map(|element| self.element_drops(element, read()))
-                        .unwrap_or_default(),
-                    StdDrop::Entries => {
-                        let entry = "entry";
-                        let drops: Vec<Statement<'a>> = arguments
-                            .iter()
-                            .take(2)
-                            .enumerate()
-                            .filter_map(|(index, part)| {
-                                let held =
-                                    js.index(js.ident(entry), js.number(index_number(index)));
-                                self.drop_call(part, held)
-                            })
-                            .collect();
-                        if drops.is_empty() {
-                            Vec::new()
-                        } else {
-                            vec![js.for_of(entry, read(), drops)]
-                        }
-                    }
-                    StdDrop::Cell | StdDrop::RefCell => first
-                        .and_then(|inner| {
-                            let (namespace, method) = if std_drop(*std_type) == StdDrop::Cell {
-                                (RuntimeValue::Cell, CellMember::IntoInner.as_str())
-                            } else {
-                                (RuntimeValue::RefCell, CellMember::IntoInner.as_str())
-                            };
-                            let value = js.call(self.runtime_member(namespace, method), [thin()]);
-                            self.drop_call(inner, held(inner, value))
-                        })
-                        .into_iter()
-                        .collect(),
-                    StdDrop::Lock => first
-                        .and_then(|inner| {
-                            let value =
-                                js.call(js.member(thin(), LockMember::ReadValue.as_str()), []);
-                            self.drop_call(inner, held(inner, value))
-                        })
-                        .into_iter()
-                        .collect(),
-                    StdDrop::Nothing
-                    | StdDrop::Releases
-                    | StdDrop::Boxed
-                    | StdDrop::Field
-                    | StdDrop::Iterator
-                    | StdDrop::Splices
-                    | StdDrop::Opaque => Vec::new(),
-                }
-            }
+            Type::Std(std_type, arguments) => self.std_drops(ty, *std_type, arguments, value),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -411,8 +307,32 @@ impl<'a> TsCodegen<'_, 'a> {
     fn element_drops(&self, element_ty: &Type, value: JsExpression<'a>) -> Vec<Statement<'a>> {
         let element = "element";
         match self.drop_call(element_ty, self.js.ident(element)) {
-            Some(inner) => vec![self.js.for_of(element, value, vec![inner])],
+            Some(inner) => vec![self.each_dropped(value, element, vec![inner])],
             None => Vec::new(),
         }
+    }
+
+    /// `body` run for each of `values`, bound to `binding`, by the runtime's `dropEach`, which
+    /// goes on to the rest when one panics.
+    pub(in crate::codegen::typescript) fn each_dropped(
+        &self,
+        values: JsExpression<'a>,
+        binding: &str,
+        body: Vec<Statement<'a>>,
+    ) -> Statement<'a> {
+        let js = &self.js;
+        let drop = js.arrow(
+            vec![JsParam {
+                name: binding.to_string(),
+                ty: None,
+                optional: false,
+            }],
+            None,
+            body,
+        );
+        js.expr_stmt(js.call(
+            self.runtime_member(RuntimeValue::Vec, VecMethod::DropEach.as_str()),
+            [values, drop],
+        ))
     }
 }

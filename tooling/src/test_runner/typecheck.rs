@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::RunnerError;
+use super::layout::module_file;
 use super::process::{TOOL_TIMEOUT, require_success, run_command, text};
 
 /// The configuration the runner writes beside the generated files.
@@ -20,10 +21,11 @@ fn write_tsconfig(
     directory: &Path,
     modules: &[String],
     binaries: &[String],
+    resolutions: &BTreeMap<String, PathBuf>,
 ) -> Result<PathBuf, RunnerError> {
     let mut files = modules
         .iter()
-        .map(|module| format!("    \"{module}.ts\""))
+        .map(|module| format!("    \"{}\"", module_file(Path::new(""), module).display()))
         .collect::<Vec<String>>();
     files.extend(
         binaries
@@ -35,8 +37,18 @@ fn write_tsconfig(
     }
     files.push(format!("    \"{}\"", root.join(GLOBALS).display()));
     let files = files.join(",\n");
+    // A published package the code imports is the file its specifier names.
+    let paths = if resolutions.is_empty() {
+        String::new()
+    } else {
+        let entries: Vec<String> = resolutions
+            .iter()
+            .map(|(specifier, file)| format!("      \"{specifier}\": [\"{}\"]", file.display()))
+            .collect();
+        format!("    \"paths\": {{\n{}\n    }},\n", entries.join(",\n"))
+    };
     let content = format!(
-        "{{\n  \"compilerOptions\": {{\n    \"strict\": true,\n    \"noEmit\": true,\n    \"target\": \"es2024\",\n    \"lib\": [\"es2024\"],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true,\n    \"verbatimModuleSyntax\": true,\n    \"allowImportingTsExtensions\": true,\n    \"skipLibCheck\": true\n  }},\n  \"files\": [\n{files}\n  ]\n}}\n"
+        "{{\n  \"compilerOptions\": {{\n{paths}    \"strict\": true,\n    \"noEmit\": true,\n    \"target\": \"es2024\",\n    \"lib\": [\"es2024\"],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true,\n    \"verbatimModuleSyntax\": true,\n    \"allowImportingTsExtensions\": true,\n    \"skipLibCheck\": true\n  }},\n  \"files\": [\n{files}\n  ]\n}}\n"
     );
     let path = directory.join(TSCONFIG);
     fs::write(&path, content)
@@ -115,6 +127,7 @@ pub(super) fn type_check(
     directory: &Path,
     modules: &[String],
     binaries: &[String],
+    resolutions: &BTreeMap<String, PathBuf>,
     verbose: bool,
 ) -> Result<TypeCheckReport, RunnerError> {
     let mut attributed: BTreeMap<String, Vec<String>> = modules
@@ -133,7 +146,7 @@ pub(super) fn type_check(
         });
     }
     ensure_mirror_link(root, verbose)?;
-    let config = write_tsconfig(root, &root.join(directory), modules, binaries)?;
+    let config = write_tsconfig(root, &root.join(directory), modules, binaries, resolutions)?;
     let mut command = Command::new("deno");
     command.args(["run", "-A", "npm:typescript@7.0.2/tsc", "-p"]);
     command.arg(config);

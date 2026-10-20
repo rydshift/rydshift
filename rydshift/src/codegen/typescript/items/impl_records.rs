@@ -4,7 +4,7 @@ mod value;
 
 use oxc_ast::ast::Statement;
 
-use super::super::calls::records::runtime_bound;
+use super::super::calls::records::members::runtime_bound;
 use super::super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::super::names::Positional;
 use super::super::{BoundDictionary, TsCodegen};
@@ -136,6 +136,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         params.extend(supertrait_params?);
+        params.extend(self.bind_layouts(implementation.symbol));
         params.extend(glue_params);
         let body = vec![
             self.js.let_decl(&record_name, None, Some(value), true),

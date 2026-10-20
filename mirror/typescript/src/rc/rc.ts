@@ -16,6 +16,7 @@ import type {
   PartialOrd,
 } from "../lang/traits.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
+import { forwardPartialOrd, notEqual } from "../cmp/cmp.ts";
 
 type Allocation<T> = {
   value: T;
@@ -123,17 +124,29 @@ export function makeMutRef<T>(source: Rc<T>, inner: Clone<T>): Ref<T> {
   };
 }
 
+/** `==` of what two `Rc`s hold, by its own `eq` and `ne`. */
 export function PartialEqRc<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
+  return {
+    eq: (left, right) => inner.eq(left.value, right.value),
+    ne: (left, right) => notEqual(inner, left.value, right.value),
+  };
+}
+
+/**
+ * For what is `Eq`, Rust specializes `Rc`'s `==`: one allocation is equal to itself without
+ * what it holds being asked.
+ */
+export function PartialEqRcIdentity<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
   return {
     eq: (left, right) =>
       left.allocation === right.allocation || inner.eq(left.value, right.value),
+    ne: (left, right) =>
+      left.allocation !== right.allocation && notEqual(inner, left.value, right.value),
   };
 }
 
 export function PartialOrdRc<T>(inner: PartialOrd<T>): PartialOrd<Rc<T>> {
-  return {
-    partialCmp: (left, right) => inner.partialCmp(left.value, right.value),
-  };
+  return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value));
 }
 
 export function OrdRc<T>(inner: Ord<T>): Ord<Rc<T>> {

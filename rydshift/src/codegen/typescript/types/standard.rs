@@ -58,35 +58,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(element) => js.ty_array(self.compile_type(element)),
                 None => js.ty_array(js.ty_never()),
             },
-            Type::Std(StdType::SliceIter | StdType::OptionIter | StdType::Iterator, arguments) => {
-                let argument = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![argument])
-            }
-            Type::Std(StdType::VecSplice | StdType::Windows | StdType::Chunks, arguments) => {
-                let argument = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![argument])
-            }
-            Type::Std(StdType::CharIndices, _) => self.runtime_type_with_arguments(
-                RuntimeType::Iter,
-                vec![js.ty_tuple(vec![js.ty_number(), js.ty_string()])],
-            ),
-            Type::Std(StdType::Bytes, _) => {
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![js.ty_number()])
-            }
-            Type::Std(StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines, _) => {
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![js.ty_string()])
-            }
-            Type::Std(StdType::SliceIterMut, arguments) => {
-                let argument = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
-                let reference = self.runtime_type_with_arguments(RuntimeType::Ref, vec![argument]);
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![reference])
-            }
+            Type::Std(
+                StdType::SliceIter
+                | StdType::OptionIter
+                | StdType::Iterator
+                | StdType::VecSplice
+                | StdType::Windows
+                | StdType::Chunks
+                | StdType::CharIndices
+                | StdType::Bytes
+                | StdType::StrSplit
+                | StdType::SplitWhitespace
+                | StdType::Lines
+                | StdType::SliceIterMut,
+                _,
+            ) => self.iterator_type(ty),
             Type::Std(StdType::RangeInclusive, arguments) => {
                 let argument = arguments
                     .first()
@@ -164,9 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_string_literal(AssertKind::Ne.as_str()),
                 js.ty_string_literal(AssertKind::Match.as_str()),
             ]),
-            Type::Std(StdType::Chars, _) => {
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![js.ty_string()])
-            }
+            Type::Std(StdType::Chars, _) => self.iterator_type(ty),
             Type::Std(StdType::CharToLowercase, _) => self.runtime_type(RuntimeType::ToLowercase),
             Type::Std(StdType::CharToUppercase, _) => self.runtime_type(RuntimeType::ToUppercase),
             Type::Std(StdType::RangeFull, _) => self.runtime_type(RuntimeType::RangeFull),
@@ -280,7 +264,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::HashMapIter
                     | StdType::MapValues
                     | StdType::MapKeys
-                    | StdType::HashSetIter
+                    | StdType::Iterated(_)
                     | StdType::BTreeMapRange
                     | StdType::HashEntry
                     | StdType::BTreeEntry
@@ -296,38 +280,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type_with_arguments(runtime, vec![element])
             }
             Type::Std(
-                StdType::HashMapIntoIter | StdType::HashMapIter | StdType::BTreeMapRange,
-                arguments,
-            ) => {
-                let key = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                let value = arguments
-                    .get(1)
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(
-                    RuntimeType::Iter,
-                    vec![js.ty_tuple(vec![key, value])],
-                )
-            }
-            Type::Std(StdType::HashSetIter, arguments) => {
-                let element = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![element])
-            }
-            Type::Std(StdType::MapValues, arguments) => {
-                let value = arguments
-                    .get(1)
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![value])
-            }
-            Type::Std(StdType::MapKeys, arguments) => {
-                let key = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(RuntimeType::Iter, vec![key])
-            }
+                StdType::HashMapIntoIter
+                | StdType::HashMapIter
+                | StdType::BTreeMapRange
+                | StdType::MapValues
+                | StdType::MapKeys,
+                _,
+            ) => self.iterator_type(ty),
+            Type::Std(StdType::Iterated(kind), arguments) => self.iterated_type(*kind, arguments),
             Type::Std(StdType::HashEntry, arguments) => {
                 let key = arguments
                     .first()

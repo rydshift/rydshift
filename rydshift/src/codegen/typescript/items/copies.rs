@@ -5,7 +5,7 @@ use oxc_span::SPAN;
 
 use super::super::TsCodegen;
 use super::super::calls::instantiate::instantiate_type;
-use super::super::js::Function as JsFunction;
+use super::super::js::{Function as JsFunction, Param as JsParam};
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::{AdtField, ResultField};
 use crate::codegen::traits::Codegen;
@@ -16,6 +16,39 @@ use crate::ir::types::Type;
 /// The proof that `ty` is `Copy` through a bound in scope.
 pub(super) fn bound_part<'proof>(parts: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
     parts.iter().find(|proof| proof.trait_ref.self_ty == *ty)
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// A function that copies a value of `ty`, through the proofs of `Copy` of its parts that
+    /// are type parameters, `bound_parts`. None where a copy is the value itself.
+    pub(in crate::codegen::typescript) fn copy_function(
+        &self,
+        ty: &Type,
+        bound_parts: &[Proof],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let value = self.temp("value");
+        let mut copied = None;
+        let statements = self.collect(|| {
+            copied = Some(self.copy_value(js.ident(&value), ty, bound_parts, span));
+        });
+        let copied = copied?;
+        if statements.is_empty() && matches!(&copied, JsExpression::Identifier(_)) {
+            return None;
+        }
+        let mut body = statements;
+        body.push(js.ret(Some(copied)));
+        Some(js.arrow(
+            vec![JsParam {
+                name: value,
+                ty: Some(self.compile_type(ty)),
+                optional: false,
+            }],
+            Some(self.compile_type(ty)),
+            body,
+        ))
+    }
 }
 
 /// One variant of a copied `Result`: which side, its payload, and the proof of that payload.

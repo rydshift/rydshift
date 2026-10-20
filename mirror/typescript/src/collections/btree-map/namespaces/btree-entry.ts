@@ -12,4 +12,4 @@ export {
 	orInsertWithKeyValueBTreeEntry as orInsertWithKeyValue,
 	orDefaultValueBTreeEntry as orDefaultValue,
 	insertEntryBTreeEntry as insertEntry,
-} from "../btree-map.ts";
+} from "../entry.ts";

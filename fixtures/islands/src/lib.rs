@@ -2,6 +2,7 @@
 //! and called from the generated code. Each `pub mod` is a fixture module, as in `fixtures`.
 
 pub mod island_bytes;
+pub mod island_dependency;
 pub mod island_enums;
 pub mod island_floats;
 pub mod island_forced;

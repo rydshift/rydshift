@@ -5,14 +5,17 @@ mod body;
 mod calls;
 pub mod classify;
 mod closures;
+pub mod deferred;
 mod expr;
 mod for_loops;
 pub mod format;
 mod generics;
 mod items;
+mod layouts;
 mod literals;
 mod paths;
 mod selection;
+pub mod spans;
 mod types;
 
 use std::cell::{Cell, Ref, RefCell};
@@ -22,46 +25,23 @@ use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{TyCtxt, TypingEnv};
-use rustc_span::{DUMMY_SP, ErrorGuaranteed, Span};
+use rustc_span::{ErrorGuaranteed, Span};
 
 use crate::ir::adt::Representation;
+use crate::ir::island::{IslandHome, has_island_functions};
 use crate::ir::item::Item;
 use crate::ir::need::Need;
 use crate::ir::operator::Overflow;
-use crate::ir::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
-use crate::ir::{Crate, CrateKind, Entry, Module};
+use crate::ir::std_item::web::is_host_item;
+use crate::ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
+use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin};
+use crate::island::classification::Hosting;
 use crate::island::select::{Export, Rejection};
-use crate::link::{ItemKey, Library};
+use crate::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
 use body::proofs::bounds::termination;
-
-/// The source positions the IR refers to by `SpanId`.
-#[derive(Default)]
-pub struct SpanTable {
-    spans: Vec<Span>,
-}
-
-impl SpanTable {
-    /// A table whose first `count` ids are positions of another session: the library's,
-    /// which are nowhere in this one.
-    fn after(count: usize) -> Self {
-        SpanTable {
-            spans: vec![DUMMY_SP; count],
-        }
-    }
-
-    fn add(&mut self, span: Span) -> SpanId {
-        self.spans.push(span);
-        SpanId(self.spans.len().saturating_sub(1))
-    }
-
-    pub fn get(&self, id: SpanId) -> Option<Span> {
-        self.spans.get(id.0).copied()
-    }
-
-    pub fn len(&self) -> usize {
-        self.spans.len()
-    }
-}
+use deferred::{Deferred, Errors};
+use layouts::{LayoutDemands, LayoutNeed};
+use spans::SpanTable;
 
 /// What resolving a crate produces: the modules that resolved completely, and whether any
 /// did not.
@@ -69,10 +49,15 @@ pub struct Resolution {
     pub krate: Crate,
     pub spans: SpanTable,
     pub failure: Option<ErrorGuaranteed>,
-    /// How many modules the crate has, those left out included.
-    pub module_count: usize,
     /// The key of each item of the crate, by which the crates that use it find it.
     pub keys: Vec<(ItemKey, SymbolId)>,
+    /// What cannot be translated in a dependency, kept with its items.
+    pub failures: Vec<Failure>,
+    /// The items that cannot be translated, and every item declared in one.
+    pub absent: Vec<ItemPath>,
+    /// The types each function and impl of the crate needs the layouts of, for the crates
+    /// that call them.
+    pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
 }
 
 pub struct Resolver<'tcx> {
@@ -86,10 +71,10 @@ pub struct Resolver<'tcx> {
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
-    /// The items of the library the crate links, by their keys.
+    /// The items of the crates the crate links, by their keys.
     linked: FxHashMap<ItemKey, SymbolId>,
-    /// The library's modules, as the library resolved them.
-    library: Vec<Module>,
+    /// The crates the crate links, as each resolved itself.
+    linked_crates: Vec<Linked>,
     module_ids: FxHashMap<LocalDefId, ModuleId>,
     /// The module being resolved, which an error is charged to.
     current: Cell<Option<ModuleId>>,
@@ -98,6 +83,21 @@ pub struct Resolver<'tcx> {
     /// Modules with something the IR cannot express; they are left out of the crate.
     failed_modules: RefCell<BTreeSet<ModuleId>>,
     failure: Cell<Option<ErrorGuaranteed>>,
+    /// Whether what cannot be translated is reported, or kept with its item.
+    errors: Errors,
+    deferred: RefCell<Deferred>,
+    /// The items of linked crates that cannot be translated, by the index of their failure.
+    linked_failures: BTreeMap<SymbolId, usize>,
+    linked_failure_list: Vec<Failure>,
+    /// The items the published translation of the crate does not have.
+    absent: BTreeSet<ItemPath>,
+    /// What each site of the crate demands the layouts of (`layouts/`).
+    layout_demands: RefCell<LayoutDemands<'tcx>>,
+    /// The types each function and impl of a linked crate needs the layouts of, as its crate
+    /// wrote them.
+    linked_needs: FxHashMap<SymbolId, Vec<PortableNeed>>,
+    /// Those rebuilt here, or what of them cannot be.
+    rebuilt_needs: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -132,6 +132,10 @@ impl<'tcx> Resolver<'tcx> {
     /// Reports something the IR cannot express. The module being resolved is left out of the
     /// crate, and the build fails once the rest is done.
     pub fn error(&self, span: Span, message: impl Into<String>) {
+        if self.errors == Errors::Deferred {
+            self.defer(span, self.owner.get(), message.into(), None, None);
+            return;
+        }
         self.failure
             .set(Some(self.tcx.dcx().span_err(span, message.into())));
         if let Some(module) = self.current.get() {
@@ -141,6 +145,11 @@ impl<'tcx> Resolver<'tcx> {
 
     /// Reports what is wrong with the crate as a whole, at no place in it.
     pub fn error_unplaced(&self, message: impl Into<String>) {
+        if self.errors == Errors::Deferred {
+            let root = self.tcx.def_span(CRATE_DEF_ID);
+            self.defer(root, None, message.into(), None, None);
+            return;
+        }
         self.failure.set(Some(self.tcx.dcx().err(message.into())));
     }
 
@@ -160,6 +169,17 @@ impl<'tcx> Resolver<'tcx> {
     /// Reports what selection could neither translate nor set aside. Its module is left out
     /// of the crate.
     pub fn reject(&self, rejection: &Rejection) {
+        if self.errors == Errors::Deferred {
+            let span = self.spans.borrow().get(rejection.span);
+            self.defer_rejection(
+                rejection.owner,
+                span.unwrap_or_else(|| self.tcx.def_span(CRATE_DEF_ID)),
+                rejection.message.clone(),
+                rejection.help.clone(),
+                rejection.note.clone(),
+            );
+            return;
+        }
         let dcx = self.tcx.dcx();
         let mut diagnostic = match self.spans.borrow().get(rejection.span) {
             Some(span) => dcx.struct_span_err(span, rejection.message.clone()),
@@ -215,7 +235,7 @@ impl<'tcx> Resolver<'tcx> {
         self.spans.borrow_mut().add(span)
     }
 
-    /// The item `def_id` is: one of the crate's, or one of the library it links.
+    /// The item `def_id` is: one of the crate's, or one of a crate it links.
     pub fn symbol_of(&self, def_id: DefId) -> Option<SymbolId> {
         let own = self.symbol_ids.borrow().get(&def_id).copied();
         own.or_else(|| self.linked_symbol(def_id))
@@ -225,19 +245,22 @@ impl<'tcx> Resolver<'tcx> {
         if def_id.is_local() || self.linked.is_empty() {
             return None;
         }
-        self.linked.get(&item_key(self.tcx, def_id)).copied()
+        let symbol = self.linked.get(&item_key(self.tcx, def_id)).copied()?;
+        // The platform provides what mirrors the browser API, not the crate that declares it.
+        (!is_host_item(&paths::std_path(self.tcx, def_id))).then_some(symbol)
     }
 
-    /// Reports `def_id` at `span` when it is a type of the library the crate links whose values
-    /// stay in the library's island: only code set aside there reads, builds or matches its
+    /// Reports `def_id` at `span` when it is a type of a crate the crate links whose values
+    /// stay in that crate's island: only code set aside there reads, builds or matches its
     /// fields. Whether it was reported.
     pub fn reject_linked_fields(&self, def_id: DefId, span: Span) -> bool {
         let Some(symbol) = self.linked_symbol(def_id) else {
             return false;
         };
         let opaque = self
-            .library
+            .linked_crates
             .iter()
+            .flat_map(|linked| &linked.modules)
             .flat_map(|module| &module.items)
             .any(|item| {
                 matches!(item, Item::Adt(adt)
@@ -256,8 +279,24 @@ impl<'tcx> Resolver<'tcx> {
         opaque
     }
 
-    /// Whether `def_id` is code the package wrote, translated here or with the library the
-    /// crate links, rather than the standard library's.
+    /// Whether a dependency the crate links has island functions.
+    pub fn hosting(&self) -> Hosting {
+        let hosts = self
+            .linked_crates
+            .iter()
+            .filter(|linked| matches!(linked.origin, Origin::Dependency { .. }))
+            .any(|linked| {
+                has_island_functions(linked.modules.iter().flat_map(|module| &module.items))
+            });
+        if hosts {
+            Hosting::Dependencies
+        } else {
+            Hosting::Itself
+        }
+    }
+
+    /// Whether `def_id` is code that is translated, here or with a crate the crate links,
+    /// rather than the standard library's.
     pub fn is_user(&self, def_id: DefId) -> bool {
         def_id.is_local() || self.linked_symbol(def_id).is_some()
     }
@@ -265,6 +304,11 @@ impl<'tcx> Resolver<'tcx> {
     fn module_of(&self, module: LocalDefId) -> Option<ModuleId> {
         self.module_ids.get(&module).copied()
     }
+}
+
+/// The path of `def_id` that every build of its crate gives it.
+fn item_path(tcx: TyCtxt<'_>, def_id: DefId) -> ItemPath {
+    ItemPath(tcx.def_path(def_id).to_string_no_crate_verbose())
 }
 
 /// The key of `def_id` that every session reading its crate gives it.
@@ -282,9 +326,19 @@ fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Vec<String> {
         .collect()
 }
 
+/// The key of the crate rustc is analysing.
+pub fn local_crate_key(tcx: TyCtxt<'_>) -> CrateKey {
+    CrateKey(tcx.stable_crate_id(LOCAL_CRATE).as_u64())
+}
+
 /// Names the modules and items of the crate rustc has analysed, in the order the modules are
-/// resolved in. Nothing is resolved yet.
-pub fn declare_crate(tcx: TyCtxt<'_>, library: Option<Library>) -> (Resolver<'_>, Vec<LocalDefId>) {
+/// resolved in. Nothing is resolved yet. The items of `linked` keep the ids they were given.
+pub fn declare_crate(
+    tcx: TyCtxt<'_>,
+    linked: Vec<Library>,
+    errors: Errors,
+    absent: BTreeSet<ItemPath>,
+) -> (Resolver<'_>, Vec<LocalDefId>) {
     let root = CRATE_DEF_ID;
     let mut module_defs: Vec<LocalDefId> = vec![root];
     module_defs.extend(
@@ -293,43 +347,53 @@ pub fn declare_crate(tcx: TyCtxt<'_>, library: Option<Library>) -> (Resolver<'_>
             .filter(|def_id| *def_id != root && tcx.def_kind(*def_id) == DefKind::Mod),
     );
     module_defs.sort_by_key(|module| module_path(tcx, *module));
-    // The library's items keep the ids it gave them; the crate's own come after them.
-    let (symbols, spans, linked, library_modules, first_module) = match library {
-        Some(library) => (
-            library.krate.symbols,
-            SpanTable::after(library.spans),
-            library.keys.into_iter().collect(),
-            library.krate.modules,
-            library.modules,
-        ),
-        None => (
-            SymbolTable::default(),
-            SpanTable::default(),
-            FxHashMap::default(),
-            Vec::new(),
-            0,
-        ),
-    };
+    let own = local_crate_key(tcx);
+    let mut symbols = SymbolTable::new(own);
+    let mut keys = FxHashMap::default();
+    let mut linked_crates = Vec::with_capacity(linked.len());
+    let mut linked_failures = BTreeMap::new();
+    let mut linked_failure_list = Vec::new();
+    let mut linked_needs = FxHashMap::default();
+    for library in linked {
+        let parts = library.into_linked();
+        symbols.link(parts.linked.key, parts.symbols);
+        keys.extend(parts.keys);
+        linked_needs.extend(parts.needs);
+        linked_crates.push(parts.linked);
+        for failure in parts.failures {
+            let index = linked_failure_list.len();
+            linked_failures.extend(failure.symbols.iter().map(|symbol| (*symbol, index)));
+            linked_failure_list.push(failure);
+        }
+    }
     let module_ids = module_defs
         .iter()
         .enumerate()
-        .map(|(index, module)| (*module, ModuleId(first_module.saturating_add(index))))
+        .map(|(index, module)| (*module, ModuleId { krate: own, index }))
         .collect();
     let resolver = Resolver {
         tcx,
         set_aside: BTreeSet::new(),
         islands: BTreeMap::new(),
         opaque: BTreeMap::new(),
-        spans: RefCell::new(spans),
+        spans: RefCell::new(SpanTable::new(own)),
         symbols: RefCell::new(symbols),
         symbol_ids: RefCell::default(),
-        linked,
-        library: library_modules,
+        linked: keys,
+        linked_crates,
         module_ids,
         current: Cell::new(None),
         owner: Cell::new(None),
         failed_modules: RefCell::default(),
         failure: Cell::new(None),
+        errors,
+        deferred: RefCell::default(),
+        linked_failures,
+        linked_failure_list,
+        absent,
+        layout_demands: RefCell::default(),
+        linked_needs,
+        rebuilt_needs: RefCell::default(),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));
@@ -340,7 +404,11 @@ pub fn declare_crate(tcx: TyCtxt<'_>, library: Option<Library>) -> (Resolver<'_>
 }
 
 /// Resolves the items the crate translates.
-pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId]) -> Resolution {
+pub fn resolve_crate<'tcx>(
+    resolver: Resolver<'tcx>,
+    module_defs: &[LocalDefId],
+    origin: Origin,
+) -> Resolution {
     let tcx = resolver.tcx;
     let root = CRATE_DEF_ID;
     let mut modules: Vec<Module> = Vec::new();
@@ -376,6 +444,14 @@ pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId])
         }
         None => CrateKind::Library,
     };
+    let settled = resolver.settle_layouts();
+    let failures = match resolver.errors {
+        Errors::Deferred => resolver.settle_failures(&mut modules),
+        Errors::Reported => {
+            resolver.reject_linked_failures(&modules);
+            Vec::new()
+        }
+    };
     let failed = resolver.failed_modules.borrow().clone();
     modules.retain(|module| !failed.contains(&module.id));
     let keys = resolver
@@ -384,13 +460,28 @@ pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId])
         .iter()
         .map(|(def_id, symbol)| (item_key(tcx, *def_id), *symbol))
         .collect();
-    let module_count = resolver.module_ids.len();
+    let failed: BTreeSet<SymbolId> = failures
+        .iter()
+        .flat_map(|failure| failure.symbols.iter().copied())
+        .collect();
+    let absent = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(_, symbol)| failed.contains(symbol))
+        .map(|(def_id, _)| item_path(tcx, *def_id))
+        .collect();
     Resolution {
         failure: resolver.failure.get(),
-        module_count,
         keys,
+        failures,
+        absent,
+        needs: settled.needs,
         krate: Crate {
             name: tcx.crate_name(LOCAL_CRATE).to_string(),
+            key: local_crate_key(tcx),
+            origin,
+            island: IslandHome::None,
             kind,
             overflow: if tcx.sess.overflow_checks() {
                 Overflow::Checked
@@ -398,8 +489,9 @@ pub fn resolve_crate<'tcx>(resolver: Resolver<'tcx>, module_defs: &[LocalDefId])
                 Overflow::Wrapping
             },
             modules,
-            library: resolver.library,
+            linked: resolver.linked_crates,
             symbols: resolver.symbols.into_inner(),
+            layouts: settled.layouts,
         },
         spans: resolver.spans.into_inner(),
     }

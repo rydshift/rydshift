@@ -39,12 +39,15 @@ const DROPPED: unique symbol = Symbol("rydshift.future.dropped");
 export class Future<T> {
 	readonly body: Coroutine<T>;
 	readonly dropUnstarted: (() => void) | undefined;
+	/** What a poll after the future was ready panics with. */
+	readonly exhausted: string;
 	running: Generator<undefined, T, Context> | null = null;
 	finished = false;
 
-	constructor(body: Coroutine<T>, dropUnstarted: (() => void) | undefined) {
+	constructor(body: Coroutine<T>, dropUnstarted: (() => void) | undefined, exhausted = "`async fn` resumed after completion") {
 		this.body = body;
 		this.dropUnstarted = dropUnstarted;
+		this.exhausted = exhausted;
 	}
 }
 
@@ -54,6 +57,17 @@ export class Future<T> {
  */
 export function fromCoroutine<T>(body: Coroutine<T>, dropUnstarted?: () => void): Future<T> {
 	return new Future(body, dropUnstarted);
+}
+
+/** `future::ready`: ready with `value` when first polled, which a later poll panics at. */
+export function ready<T>(value: T, dropValue?: (value: T) => void): Future<T> {
+	return new Future(
+		function* (): Generator<undefined, T, Context> {
+			return value;
+		},
+		dropValue === undefined ? undefined : () => dropValue(value),
+		"`Ready` polled after completion",
+	);
 }
 
 export function poll<T>(future: Future<T>, context: Context): Poll<T> {
@@ -103,7 +117,7 @@ export function drop<T>(self: Future<T>): undefined {
 
 export function stepFuture<T>(self: Future<T>, context: Context): Poll<T> {
 	if (self.finished) {
-		return panic("`async fn` resumed after completion");
+		return panic(self.exhausted);
 	}
 	let step: IteratorResult<undefined, T>;
 	try {

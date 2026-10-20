@@ -5,5 +5,6 @@ export {
 	drop,
 	fromCoroutine,
 	poll,
+	ready,
 	FutureFuture as Future,
 } from "../future.ts";

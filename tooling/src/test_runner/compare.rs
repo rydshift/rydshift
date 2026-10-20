@@ -63,6 +63,54 @@ fn native_panic(stderr: &[u8]) -> Result<String, String> {
         .join("\n"))
 }
 
+/// What a process that aborts prints last, after the panic in a destructor during cleanup.
+const ABORT_LINE: &str = "thread caused non-unwinding panic. aborting.";
+
+/// Whether the process ended by `SIGABRT`, as Rust aborts.
+fn aborted(process: &ProcessOutput) -> bool {
+    use std::os::unix::process::ExitStatusExt;
+
+    process.status.signal() == Some(6)
+}
+
+/// The messages of the panics before an abort, as the native side prints them: each header
+/// names where it panicked, and a backtrace a nested panic forces follows some.
+fn native_panics(stderr: &[u8]) -> Vec<String> {
+    messages(&text(stderr), |line| line.contains(" panicked at "))
+}
+
+/// The messages of the panics before an abort, as the runtime reports them.
+fn generated_panics(stderr: &[u8]) -> Vec<String> {
+    let header = GENERATED_PANIC_HEADER.trim_matches('\n');
+    messages(&text(stderr), |line| line == header)
+}
+
+/// The lines after each header up to a blank line, a note, a backtrace or the next header, and
+/// the abort line when there is one.
+fn messages(output: &str, header: impl Fn(&str) -> bool) -> Vec<String> {
+    let mut found = Vec::new();
+    let mut current: Option<Vec<&str>> = None;
+    for line in output.lines() {
+        let ends = line.is_empty()
+            || line == BACKTRACE_NOTE
+            || line.starts_with("stack backtrace:")
+            || line == ABORT_LINE
+            || header(line);
+        if ends && let Some(lines) = current.take() {
+            found.push(lines.join("\n"));
+        }
+        if header(line) {
+            current = Some(Vec::new());
+        } else if line == ABORT_LINE {
+            found.push(ABORT_LINE.to_owned());
+        } else if let Some(lines) = current.as_mut() {
+            lines.push(line);
+        }
+    }
+    found.extend(current.map(|lines| lines.join("\n")));
+    found
+}
+
 /// The message of a generated binary's panic: what follows the header `Process` prints.
 fn generated_panic(stderr: &[u8]) -> Result<String, String> {
     let output = text(stderr);
@@ -199,6 +247,18 @@ pub(super) fn compare_binary(
             (Err(error), Ok(_)) | (Ok(_), Err(error)) => Err(error),
             (Err(first), Err(second)) => Err(format!("{first}; {second}")),
         }
+    } else if aborted(native) {
+        // An abort ends the panics that led to it: each names its source location, which only
+        // the native side can, so their messages are compared, then the abort itself.
+        let expected = native_panics(&native.stderr);
+        let actual = generated_panics(&generated.stderr);
+        if expected == actual {
+            Ok(())
+        } else {
+            Err(format!(
+                "abort mismatch: expected {expected:?}, actual {actual:?}"
+            ))
+        }
     } else if native.stderr != generated.stderr {
         // A panic names its source location; every other stderr is the program's own output.
         Err(first_difference(
@@ -229,6 +289,8 @@ pub(super) struct EntryRunner<'run> {
     pub(super) output_directory: &'run Path,
     /// Where each side of an entry leaves its panic message.
     pub(super) panic_directory: &'run Path,
+    /// The import map the generated code runs with, when it imports published packages.
+    pub(super) import_map: Option<&'run Path>,
     pub(super) verbose: bool,
 }
 
@@ -272,8 +334,12 @@ impl EntryRunner<'_> {
         let native = self.outcome(native_command, &native_panic)?;
         let generated_panic = self.panic_file(module, entry, "generated")?;
         let mut generated_command = Command::new("deno");
+        generated_command.args(["run", "-A"]);
+        if let Some(import_map) = self.import_map {
+            generated_command.arg("--import-map").arg(import_map);
+        }
         generated_command
-            .args(["run", "-A", "tooling/fixture-driver.ts"])
+            .arg("tooling/fixture-driver.ts")
             .arg(module_file(self.output_directory, module))
             .arg(camel_case(entry))
             .arg(&generated_panic);
@@ -285,7 +351,10 @@ impl EntryRunner<'_> {
 #[cfg(test)]
 mod tests {
     use super::super::process::finished;
-    use super::{Outcome, compare_binary, compare_entry, generated_panic, native_panic};
+    use super::{
+        Outcome, compare_binary, compare_entry, generated_panic, generated_panics, native_panic,
+        native_panics,
+    };
 
     fn outcome(code: i32, stdout: &str, stderr: &str, panic: Option<&str>) -> Outcome {
         Outcome {
@@ -380,5 +449,19 @@ mod tests {
         let quiet = finished(0, "", "");
         let noisy = finished(0, "", "Error: oops\n");
         assert!(!compare_binary("tool", &quiet, &noisy).passed);
+    }
+
+    #[test]
+    fn reads_the_panics_before_an_abort_from_either_side() {
+        let native = "thread 'main' (7) panicked at src/main.rs:13:5:\nfirst\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (7) panicked at src/main.rs:5:26:\nsecond\nstack backtrace:\n   0: frame\n\nthread 'main' (7) panicked at library/core/src/panicking.rs:233:5:\npanic in a destructor during cleanup\nthread caused non-unwinding panic. aborting.\n";
+        let generated = "\nthread 'main' panicked:\nfirst\n\nthread 'main' panicked:\nsecond\n\nthread 'main' panicked:\npanic in a destructor during cleanup\nthread caused non-unwinding panic. aborting.\n";
+        let expected = vec![
+            "first".to_owned(),
+            "second".to_owned(),
+            "panic in a destructor during cleanup".to_owned(),
+            "thread caused non-unwinding panic. aborting.".to_owned(),
+        ];
+        assert_eq!(native_panics(native.as_bytes()), expected);
+        assert_eq!(generated_panics(generated.as_bytes()), expected);
     }
 }

@@ -3,9 +3,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::{analysed, declared, enabled, ids, item, place, site, symbols};
+use super::{analysed, declared, enabled, ids, item, place, site, span_id, symbol_id, symbols};
 use crate::ir::need::Need;
-use crate::ir::symbol::{SpanId, SymbolId};
 use crate::island::classification::{
     Access, Candidate, CannotCross, Classification, Crossing, Given, HandleType, Lend, Owner,
     Reach, Uncrossed, Why,
@@ -17,7 +16,7 @@ use crate::island::select::select;
 /// and `item5` builds: `item4` is lent a value of it, and `item5` gives one.
 fn buffers() -> Classification {
     let lent = Candidate {
-        handles: BTreeSet::from([SymbolId(2)]),
+        handles: BTreeSet::from([symbol_id(2)]),
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Handle(Access::Shared)],
@@ -28,7 +27,7 @@ fn buffers() -> Classification {
         )
     };
     let given = Candidate {
-        handles: BTreeSet::from([SymbolId(2)]),
+        handles: BTreeSet::from([symbol_id(2)]),
         ..declared(
             Crossing::Bytes {
                 params: Vec::new(),
@@ -40,14 +39,14 @@ fn buffers() -> Classification {
     };
     Classification {
         needs: vec![item(2, 1, vec![site(Need::RawPointer, 3)])],
-        candidates: BTreeMap::from([(SymbolId(4), Ok(lent)), (SymbolId(5), Ok(given))]),
+        candidates: BTreeMap::from([(symbol_id(4), Ok(lent)), (symbol_id(5), Ok(given))]),
         reach: BTreeMap::from([
-            (SymbolId(2), Reach::Everywhere),
-            (SymbolId(4), Reach::Everywhere),
-            (SymbolId(5), Reach::Everywhere),
+            (symbol_id(2), Reach::Everywhere),
+            (symbol_id(4), Reach::Everywhere),
+            (symbol_id(5), Reach::Everywhere),
         ]),
         handles: BTreeMap::from([(
-            SymbolId(2),
+            symbol_id(2),
             Ok(HandleType {
                 name: "Buffer".to_owned(),
                 place: place("buffers.rs", Position::Brace(80)),
@@ -55,10 +54,10 @@ fn buffers() -> Classification {
             }),
         )]),
         representations: BTreeMap::from([(
-            SymbolId(2),
+            symbol_id(2),
             BTreeMap::from([
-                (Owner::Item(SymbolId(4)), SpanId(40)),
-                (Owner::Item(SymbolId(5)), SpanId(50)),
+                (Owner::Item(symbol_id(4)), span_id(40)),
+                (Owner::Item(symbol_id(5)), span_id(50)),
             ]),
         )]),
         session: analysed(),
@@ -82,7 +81,7 @@ fn what_reaches_the_representation_of_a_kept_type_is_set_aside_with_it() {
     );
     assert_eq!(
         selection.opaque,
-        BTreeMap::from([(SymbolId(2), Some("rydshift:lib:fixture:drop:2".to_owned()))])
+        BTreeMap::from([(symbol_id(2), Some("rydshift:lib:fixture:drop:2".to_owned()))])
     );
 }
 
@@ -112,13 +111,13 @@ fn the_island_drops_a_kept_value_from_the_module_of_its_type() {
 #[test]
 fn a_kept_type_no_island_gives_a_value_of_has_nothing_to_drop() {
     let mut crate_facts = buffers();
-    crate_facts.candidates.remove(&SymbolId(5));
-    crate_facts.representations = BTreeMap::from([(SymbolId(2), BTreeMap::new())]);
+    crate_facts.candidates.remove(&symbol_id(5));
+    crate_facts.representations = BTreeMap::from([(symbol_id(2), BTreeMap::new())]);
     crate_facts
         .reach
-        .insert(SymbolId(4), Reach::Named(BTreeSet::new()));
+        .insert(symbol_id(4), Reach::Named(BTreeSet::new()));
     let selection = select(&crate_facts, &enabled(), &symbols());
-    assert_eq!(selection.opaque, BTreeMap::from([(SymbolId(2), None)]));
+    assert_eq!(selection.opaque, BTreeMap::from([(symbol_id(2), None)]));
     assert_eq!(selection.build, None);
 }
 
@@ -168,21 +167,21 @@ fn with_a_trait_method(seen: bool) -> Classification {
         .push(item(7, 1, vec![site(Need::RawPointer, 70)]));
     crate_facts
         .candidates
-        .insert(SymbolId(7), Err(CannotCross::ImplFromMacro));
-    crate_facts.reach.insert(SymbolId(7), Reach::Everywhere);
-    crate_facts.trait_impls = BTreeMap::from([(SymbolId(2), BTreeSet::from([SymbolId(7)]))]);
+        .insert(symbol_id(7), Err(CannotCross::ImplFromMacro));
+    crate_facts.reach.insert(symbol_id(7), Reach::Everywhere);
+    crate_facts.trait_impls = BTreeMap::from([(symbol_id(2), BTreeSet::from([symbol_id(7)]))]);
     // `item4` and `item5` are not reached by anything translated, so only `item8` can show
     // translated code a value of the type.
-    crate_facts.candidates.remove(&SymbolId(5));
+    crate_facts.candidates.remove(&symbol_id(5));
     crate_facts
         .reach
-        .insert(SymbolId(4), Reach::Named(BTreeSet::new()));
+        .insert(symbol_id(4), Reach::Named(BTreeSet::new()));
     crate_facts
         .reach
-        .insert(SymbolId(5), Reach::Named(BTreeSet::new()));
+        .insert(symbol_id(5), Reach::Named(BTreeSet::new()));
     if seen {
         crate_facts.mentions =
-            BTreeMap::from([(SymbolId(2), BTreeSet::from([Owner::Item(SymbolId(8))]))]);
+            BTreeMap::from([(symbol_id(2), BTreeSet::from([Owner::Item(symbol_id(8))]))]);
     }
     crate_facts
 }
@@ -195,8 +194,8 @@ fn the_trait_methods_of_a_kept_type_translated_code_never_sees_are_the_island_s(
         "{:?}",
         selection.rejections
     );
-    assert!(selection.set_aside.contains(&SymbolId(7)));
-    assert!(!selection.islands.contains_key(&SymbolId(7)));
+    assert!(selection.set_aside.contains(&symbol_id(7)));
+    assert!(!selection.islands.contains_key(&symbol_id(7)));
 }
 
 #[test]
@@ -209,7 +208,7 @@ fn the_trait_methods_of_a_kept_type_translated_code_sees_must_cross() {
             .map(|rejection| (rejection.span, rejection.message.as_str()))
             .collect::<Vec<_>>(),
         [(
-            SpanId(70),
+            span_id(70),
             "rydshift: raw pointers need an island, and `item7` cannot be one: its impl is written by a macro"
         )]
     );
@@ -224,7 +223,7 @@ fn what_reaches_into_a_kept_value_and_cannot_be_an_island_is_reported_where_it_d
         why: Some(Why::Held),
     };
     crate_facts.candidates.insert(
-        SymbolId(4),
+        symbol_id(4),
         Err(CannotCross::Parameter {
             name: "buffers".to_owned(),
             ty: held,
@@ -238,7 +237,7 @@ fn what_reaches_into_a_kept_value_and_cannot_be_an_island_is_reported_where_it_d
             .map(|rejection| (rejection.span, rejection.message.as_str()))
             .collect::<Vec<_>>(),
         [(
-            SpanId(40),
+            span_id(40),
             "rydshift: the values of `item2` stay in the island, and `item4` cannot be an island function to reach into one: its parameter `buffers` is a `Vec<Buffer>`, and a `Buffer` stays in the island, and no value that crosses can hold it"
         )]
     );
@@ -259,9 +258,9 @@ fn forced(crosses: bool) -> Classification {
         Err(CannotCross::Generic)
     };
     Classification {
-        candidates: BTreeMap::from([(SymbolId(6), candidate)]),
-        reach: BTreeMap::from([(SymbolId(6), Reach::Everywhere)]),
-        forced: BTreeSet::from([SymbolId(6)]),
+        candidates: BTreeMap::from([(symbol_id(6), candidate)]),
+        reach: BTreeMap::from([(symbol_id(6), Reach::Everywhere)]),
+        forced: BTreeSet::from([symbol_id(6)]),
         session: analysed(),
         ..Classification::default()
     }
@@ -271,7 +270,7 @@ fn forced(crosses: bool) -> Classification {
 fn what_is_set_aside_by_name_is_an_island_function_whatever_it_needs() {
     let selection = select(&forced(true), &enabled(), &symbols());
     assert_eq!(selection.set_aside, ids(&[6]));
-    assert!(selection.islands.contains_key(&SymbolId(6)));
+    assert!(selection.islands.contains_key(&symbol_id(6)));
     assert!(
         selection.rejections.is_empty(),
         "{:?}",

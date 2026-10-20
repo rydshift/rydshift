@@ -194,6 +194,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 span: self.resolver.span(span),
             }),
             captures: Vec::new(),
+            clone: None,
         })
     }
 

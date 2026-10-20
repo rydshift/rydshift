@@ -19,6 +19,8 @@ pub(super) enum StdDrop {
     Payload,
     /// A result: its value or its error.
     OkOrError,
+    /// A poll: its value, when it is ready.
+    Ready,
     /// A collection that is iterated element by element.
     Elements,
     /// A map, iterated entry by entry: a key and a value.
@@ -35,8 +37,10 @@ pub(super) enum StdDrop {
     Splices,
     /// A lock, whose value is read out to be dropped.
     Lock,
-    /// It owns values of its type arguments and their drops are not generated: an entry.
+    /// It owns values of its type arguments and their drops are not generated.
     Opaque,
+    /// A map's entry, which holds the key it was made with while it is vacant.
+    VacantKey,
 }
 
 pub(super) fn std_drop(std_type: StdType) -> StdDrop {
@@ -50,6 +54,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::Rc => StdDrop::Shared,
         StdType::Box | StdType::Pin => StdDrop::Boxed,
         StdType::Reverse => StdDrop::Field,
+        StdType::Poll => StdDrop::Ready,
         StdType::Option => StdDrop::Payload,
         StdType::Result => StdDrop::OkOrError,
         StdType::Vec
@@ -103,7 +108,6 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::HashMapIter
         | StdType::MapValues
         | StdType::MapKeys
-        | StdType::HashSetIter
         | StdType::BTreeMapRange
         | StdType::Instant
         | StdType::SystemTime
@@ -117,11 +121,11 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RangeFrom
         | StdType::RangeTo
         | StdType::RangeToInclusive
-        | StdType::Poll
-        | StdType::HashMapIntoIter
-        | StdType::HashEntry
-        | StdType::BTreeEntry => StdDrop::Opaque,
-        StdType::Iterator | StdType::Peekable | StdType::Future => StdDrop::Iterator,
+        | StdType::HashMapIntoIter => StdDrop::Opaque,
+        StdType::HashEntry | StdType::BTreeEntry => StdDrop::VacantKey,
+        StdType::Iterator | StdType::Iterated(_) | StdType::Peekable | StdType::Future => {
+            StdDrop::Iterator
+        }
         StdType::VecSplice => StdDrop::Splices,
         StdType::Mutex | StdType::RwLock => StdDrop::Lock,
     }

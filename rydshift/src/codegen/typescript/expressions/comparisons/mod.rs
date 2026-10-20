@@ -33,12 +33,11 @@ impl<'a> TsCodegen<'_, 'a> {
             CmpFunction::OrderingIsGe => self.ordering_predicate(OrderingMethod::IsGe, values),
             CmpFunction::OrderingIsEq => self.ordering_predicate(OrderingMethod::IsEq, values),
             CmpFunction::OrderingIsNe => self.ordering_predicate(OrderingMethod::IsNe, values),
-            CmpFunction::Max | CmpFunction::Min => {
-                self.ord_bounds(function, impls, arguments, values, span)
-            }
-            CmpFunction::MinMethod | CmpFunction::MaxMethod | CmpFunction::Clamp => {
-                self.ord_method(function, impls, arguments, values, span)
-            }
+            CmpFunction::Max
+            | CmpFunction::Min
+            | CmpFunction::MinMethod
+            | CmpFunction::MaxMethod
+            | CmpFunction::Clamp => self.ord_choice(function, impls, arguments, values, span),
             CmpFunction::PartialLt
             | CmpFunction::PartialLe
             | CmpFunction::PartialGt

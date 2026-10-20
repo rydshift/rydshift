@@ -1,6 +1,7 @@
 import { panic } from "../lang/panic.ts";
 import type { Debug } from "../lang/traits.ts";
 import type { Result } from "../result/index.ts";
+import { consume } from "../iter/consume.ts";
 
 export interface FormatSpec {
 	fill: string;
@@ -287,7 +288,10 @@ export class DebugList {
 
 export function entryDebugList<T>(self: DebugList, value: T, record?: Debug<T>): DebugList { self.entries.push(renderDebugValue(self.formatter, value, record)); return self; }
 
-export function entriesDebugList<T>(self: DebugList, values: Iterable<T>, record?: Debug<T>): DebugList { for (const value of values) entryDebugList(self, value, record); return self; }
+export function entriesDebugList<T>(self: DebugList, values: Iterable<T>, record?: Debug<T>): DebugList {
+	consume(values, (value) => entryDebugList(self, value, record));
+	return self;
+}
 
 export function finishNonExhaustiveDebugList(self: DebugList): FmtResult { return finishWithDebugList(self, true); }
 
@@ -328,7 +332,7 @@ export function valueDebugMap<V>(self: DebugMap, value: V, record?: Debug<V>): D
 }
 
 export function entriesDebugMap<K, V>(self: DebugMap, values: Iterable<readonly [K, V]>, keyRecord: Debug<K>, valueRecord: Debug<V>): DebugMap {
-	for (const entry of values) entryDebugMap(self, entry[0], entry[1], keyRecord, valueRecord);
+	consume(values, (entry) => entryDebugMap(self, entry[0], entry[1], keyRecord, valueRecord));
 	return self;
 }
 

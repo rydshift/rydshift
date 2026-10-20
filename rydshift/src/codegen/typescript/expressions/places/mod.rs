@@ -213,11 +213,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 symbol,
                 variant,
                 field,
-            } => self
-                .naming
-                .fields
-                .get(&(*symbol, *variant, *field))
-                .map(|key| self.js.target_member(self.compile_place(base), key)),
+            } => match self.naming.fields.get(&(*symbol, *variant, *field)) {
+                Some(key) => Some(self.js.target_member(self.compile_place(base), key)),
+                None => {
+                    self.error(span, "rydshift: assignment field has no output name");
+                    None
+                }
+            },
             ExpressionKind::StdField { base, field } => Some(
                 self.js
                     .target_member(self.compile_place(base), std_field_member(*field)),

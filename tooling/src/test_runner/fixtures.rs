@@ -10,6 +10,7 @@ use super::process::{
     ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory, require_success,
     run_command, text,
 };
+use super::suite::Tools;
 use super::suites::{SUITES, Suite};
 
 /// The entries of every fixture module, by package and then by module.
@@ -154,21 +155,24 @@ pub(super) fn compile_fixtures(
     suite: &Suite,
     modules: &[String],
     binaries: &[String],
-    root: &Path,
-    rydshift: &Path,
+    tools: &Tools,
     output_directory: &Path,
+    registry: Option<&Path>,
     verbose: bool,
 ) -> Result<FixtureCompilation, RunnerError> {
     remove_directory(output_directory)?;
     let package_directory = PathBuf::from(suite.directory);
-    let mut command = Command::new(rydshift);
+    let mut command = Command::new(&tools.rydshift);
     command
         .arg("build")
         .arg("--manifest-path")
         .arg(package_directory.join("Cargo.toml"))
         .arg("--out")
         .arg(output_directory);
-    let build = run_command(command, root, TOOL_TIMEOUT, verbose)?;
+    if let Some(registry) = registry {
+        command.env("RYDSHIFT_REGISTRY", registry);
+    }
+    let build = run_command(command, &tools.root, TOOL_TIMEOUT, verbose)?;
     let mut module_failures = BTreeMap::new();
     for module in modules {
         let failure = target_failure(

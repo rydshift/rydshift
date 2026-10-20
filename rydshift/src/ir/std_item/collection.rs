@@ -63,6 +63,11 @@ pub enum CollectionFunction {
     InsertEntry(CollectionKind),
     /// `FromIterator`: the collection gathered from an iterator.
     Collect(CollectionKind),
+    /// `FromIterator` of `Option<C>`: the collection gathered until an item is `None`, and
+    /// dropped then.
+    CollectOption(CollectionKind),
+    /// `FromIterator` of `Result<C, E>`: the same, until an item is an error.
+    CollectResult(CollectionKind),
     /// `Index`: the element at a position or the value of a key, which panics when there is
     /// none.
     Index(CollectionKind),

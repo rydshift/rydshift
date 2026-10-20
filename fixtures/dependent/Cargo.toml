@@ -1,0 +1,19 @@
+[package]
+name = "fixtures_dependent"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+fixtures_dependency = { path = "../dependency" }
+fixtures_dependency_base = { path = "../dependency_base" }
+fixtures_dependency_derive = { path = "../dependency_derive" }
+either = "1.15"
+either_two = { package = "either", path = "../either_two" }
+
+# A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

@@ -20,7 +20,7 @@ use crate::ir::expression::Expression;
 use crate::ir::item::{Constant, Function, Impl, Item, Trait, TypeAlias};
 use crate::ir::need::Need;
 use crate::ir::pattern::Pattern;
-use crate::ir::symbol::SpanId;
+use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, Module};
 
@@ -31,9 +31,29 @@ pub struct OutputFile {
     pub code: String,
 }
 
+/// Which items of a crate are generated.
+#[derive(Clone, Copy, Debug)]
+pub enum Items<'reached> {
+    /// Every one: the crate is the package's.
+    All,
+    /// Those something generated reaches: the crate is a dependency.
+    Reached(&'reached BTreeSet<SymbolId>),
+}
+
+impl Items<'_> {
+    pub fn includes(self, symbol: SymbolId) -> bool {
+        match self {
+            Items::All => true,
+            Items::Reached(reached) => reached.contains(&symbol),
+        }
+    }
+}
+
 /// Where a back end reports what it cannot generate.
 pub trait Diagnostics {
     fn error(&self, span: SpanId, message: String);
+    /// What is wrong at no place in the source: a step met what an earlier one never hands on.
+    fn error_unplaced(&self, message: String);
 }
 
 /// The code generator of one module of the IR, in one output language.
@@ -57,11 +77,15 @@ pub trait Codegen<'ir> {
     /// The module's code: its items in order, with whatever the language puts around them.
     fn generate_module(&self) -> Self::Output;
 
-    /// Every item of the module, in order.
+    /// Which of the module's items are generated.
+    fn items(&self) -> Items<'_>;
+
+    /// Every item of the module that is generated, in order.
     fn generate_items(&self) -> Vec<Self::ItemOutput> {
         self.module()
             .items
             .iter()
+            .filter(|item| self.items().includes(item.symbol()))
             .map(|item| self.generate_item(item))
             .collect()
     }
@@ -180,5 +204,11 @@ pub trait Backend {
     /// crate that has one.
     fn island_file(&self, krate: &Crate) -> PathBuf;
 
-    fn generate_crate(&self, krate: &Crate, diagnostics: &dyn Diagnostics) -> Vec<OutputFile>;
+    /// The files of `items` of `krate`. A module none of whose items is generated has none.
+    fn generate_crate(
+        &self,
+        krate: &Crate,
+        diagnostics: &dyn Diagnostics,
+        items: Items<'_>,
+    ) -> Vec<OutputFile>;
 }

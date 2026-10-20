@@ -8,12 +8,12 @@ use crate::codegen::typescript::body::Dest;
 use crate::codegen::typescript::calls::vec::element_of;
 use crate::codegen::typescript::runtime::RuntimeValue;
 use crate::codegen::typescript::runtime::iterator::IteratorMethod;
-use crate::codegen::typescript::runtime::javascript::ArrayMember;
+use crate::codegen::typescript::runtime::javascript::{ArrayMember, JavaScriptGlobal};
 use crate::codegen::typescript::runtime::vec::VecMethod;
 use crate::codegen::typescript::types::boxed_mutable_reference;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
-use crate::ir::pattern::{BindingRead, Pattern};
+use crate::ir::item::Param;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::TargetId;
 use crate::ir::types::Type;
@@ -22,44 +22,14 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn for_loop(
         &self,
         id: TargetId,
-        pattern: &Pattern,
+        item: &Param,
         iterable: &Expression,
         body: &Expression,
         iterator: Option<&Proof>,
     ) {
         let js = &self.js;
-        let owned = owned_element(&iterable.ty).filter(|element| self.needs_drop(element));
-        let mut drop_locals = Vec::new();
-        self.pattern_drop_locals(pattern, &mut drop_locals);
-        let binds_droppable = drop_locals.iter().any(|local| {
-            self.body
-                .get()
-                .and_then(|body| body.local(*local))
-                .is_some_and(|declared| self.needs_drop(&declared.ty))
-        });
+        let owned = owned_items(&iterable.ty).filter(|owned| self.needs_drop(&owned.element));
         let owning_iterator = owned.is_none() && self.needs_drop(&iterable.ty);
-        if owned.is_none() && binds_droppable && !owning_iterator {
-            // Items with drop glue from an iterator that does not say what it owns: the ones
-            // it still holds when the loop ends early could not be dropped.
-            self.error(
-                iterable.span,
-                "rydshift: a `for` loop over values with drop glue from this iterator is not generated yet",
-            );
-        }
-        if owned.is_some()
-            && !matches!(
-                pattern,
-                Pattern::Binding {
-                    read: BindingRead::Move,
-                    ..
-                }
-            )
-        {
-            self.error(
-                iterable.span,
-                "rydshift: a `for` loop that takes apart values with drop glue is not generated yet",
-            );
-        }
         let compiled = self.compile_expr(iterable);
         let by_reference = matches!(
             &iterable.ty,
@@ -93,12 +63,11 @@ impl<'a> TsCodegen<'_, 'a> {
         self.break_targets
             .borrow_mut()
             .insert(id, (label.clone(), Dest::Discard));
-        // The bindings are declared ahead of the `try` whose `finally` drops them.
-        let mut statements = self.collect(|| self.bind_pattern_value(pattern, js.ident(&element)));
-        let body = self.collect(|| self.expression_into(body, &Dest::Discard));
-        statements.extend(self.wrap_local_drops(&drop_locals, body));
+        let mut statements = self.bind_item(item, js.ident(&element), || {
+            self.expression_into(body, &Dest::Discard);
+        });
         self.break_targets.borrow_mut().remove(&id);
-        let Some(element_ty) = owned else {
+        let Some(owned) = owned else {
             if !owning_iterator {
                 self.push(js.labeled(&label, js.for_of(&element, compiled, statements)));
                 return;
@@ -118,31 +87,39 @@ impl<'a> TsCodegen<'_, 'a> {
                 .drop_statement(&iterable.ty, js.ident(&iterator), iterable.span)
                 .into_iter()
                 .collect();
-            self.push(js.try_finally(vec![looped], finalizer));
+            self.push(self.cleanup(vec![looped], finalizer));
             return;
         };
         // The loop owns the items: those it has not handed to its body when it ends are
-        // dropped, in order, however it ends.
-        let items = self.spill("items", compiled, &iterable.ty);
+        // dropped, in order, however it ends. A collection that is not an array hands them on
+        // in the order it iterates them.
+        let items = if owned.array {
+            self.spill("items", compiled, &iterable.ty)
+        } else {
+            let gathered = js.call(
+                js.path(&[JavaScriptGlobal::Array.as_str(), ArrayMember::From.as_str()]),
+                [compiled],
+            );
+            self.spill(
+                "items",
+                gathered,
+                &Type::Std(StdType::Vec, vec![owned.element.clone()]),
+            )
+        };
         let taken = self.temp("taken");
         self.push(js.let_decl(&taken, None, Some(js.number(0.0)), false));
         statements.insert(0, self.advance(&taken));
         let looped = js.labeled(&label, js.for_of(&element, js.ident(&items), statements));
-        let left = js.binary(
-            js.ident(&taken),
-            BinaryOperator::LessThan,
-            js.member(js.ident(&items), ArrayMember::Length.as_str()),
+        let rest = self.temp("rest");
+        let left = js.call(
+            js.member(js.ident(&items), ArrayMember::Slice.as_str()),
+            [js.ident(&taken)],
         );
-        let rest: Vec<Statement<'a>> = self
-            .drop_statement(
-                element_ty,
-                js.index(js.ident(&items), js.ident(&taken)),
-                iterable.span,
-            )
+        let drops: Vec<Statement<'a>> = self
+            .drop_statement(&owned.element, js.ident(&rest), iterable.span)
             .into_iter()
-            .chain(std::iter::once(self.advance(&taken)))
             .collect();
-        self.push(js.try_finally(vec![looped], vec![js.while_stmt(left, rest)]));
+        self.push(self.cleanup(vec![looped], vec![self.each_dropped(left, &rest, drops)]));
     }
 }
 
@@ -157,11 +134,25 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
-/// The element type of a collection a `for` loop iterates by value as an array.
-fn owned_element(ty: &Type) -> Option<&Type> {
-    match ty {
-        Type::Array { element, .. } => Some(element),
-        Type::Std(StdType::Vec, arguments) => arguments.first(),
+/// What a `for` loop takes out of a collection it iterates by value.
+struct OwnedItems {
+    element: Type,
+    /// Whether the collection is an array already, or has its items gathered into one.
+    array: bool,
+}
+
+/// The items of a collection a `for` loop iterates by value, and so owns.
+fn owned_items(ty: &Type) -> Option<OwnedItems> {
+    let (element, array) = match ty {
+        Type::Array { element, .. } => (element.as_ref().clone(), true),
+        Type::Std(StdType::Vec, arguments) => (arguments.first()?.clone(), true),
+        Type::Std(
+            StdType::VecDeque | StdType::HashSet | StdType::BTreeSet | StdType::BinaryHeap,
+            arguments,
+        ) => (arguments.first()?.clone(), false),
+        Type::Std(StdType::HashMap | StdType::BTreeMap, arguments) => {
+            (Type::Tuple(arguments.get(..2)?.to_vec()), false)
+        }
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -178,6 +169,7 @@ fn owned_element(ty: &Type) -> Option<&Type> {
         | Type::Adt(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. }
-        | Type::Std(_, _) => None,
-    }
+        | Type::Std(_, _) => return None,
+    };
+    Some(OwnedItems { element, array })
 }

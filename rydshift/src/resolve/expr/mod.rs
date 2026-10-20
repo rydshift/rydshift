@@ -1,6 +1,6 @@
 //! Expressions.
 
-mod aggregate;
+pub(in crate::resolve) mod aggregate;
 mod coercions;
 mod control;
 mod helpers;
@@ -121,14 +121,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             let arguments = arguments.skip_binder();
                             ExpressionKind::TraitFunction {
                                 method: TraitMethodId::User(symbol),
-                                proof: self.selected_proof(
+                                proof: Box::new(self.selected_proof(
                                     RustTraitRef::from_assoc(
                                         self.resolver.tcx,
                                         trait_def,
                                         arguments,
                                     ),
                                     span,
-                                ),
+                                )),
                                 own: self.method_arguments(*def_id, arguments, span),
                             }
                         }
@@ -175,14 +175,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         };
                         ExpressionKind::TraitFunction {
                             method: TraitMethodId::Std(method),
-                            proof: self.selected_proof(
+                            proof: Box::new(self.selected_proof(
                                 RustTraitRef::from_assoc(
                                     self.resolver.tcx,
                                     trait_def,
                                     arguments.skip_binder(),
                                 ),
                                 span,
-                            ),
+                            )),
                             own: MethodArguments::default(),
                         }
                     } else {
@@ -340,6 +340,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Some(symbol) => ExpressionKind::StaticMut(symbol),
                     None => return self.unresolved(id, "an unresolved static item"),
                 }
+            }
+            // A part of a local a closure took for its own is that closure's local.
+            ExprKind::Field { .. } | ExprKind::Deref { .. }
+                if let Some(local) = self.captured_place(id) =>
+            {
+                ExpressionKind::Local(local)
             }
             ExprKind::Deref { arg } => ExpressionKind::Deref(Box::new(self.place_operand(*arg))),
             ExprKind::Tuple { .. }

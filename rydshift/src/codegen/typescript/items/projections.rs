@@ -1,7 +1,7 @@
 //! Associated projections appearing in function signatures.
 
 use super::super::TsCodegen;
-use super::super::calls::records::runtime_bound;
+use super::super::calls::records::members::runtime_bound;
 use super::substitutions::substitute_trait_ref;
 use crate::ir::call::TraitId;
 use crate::ir::generics::{Generics, TraitRef};
@@ -81,6 +81,11 @@ impl TsCodegen<'_, '_> {
             returned(StdAssociatedType::Output)
         } else if bound.trait_id == TraitId::Std(StdTrait::Iterator) {
             returned(StdAssociatedType::Item)
+        } else if bound.trait_id == TraitId::Std(StdTrait::IntoIterator) {
+            vec![
+                AssociatedTypeId::Std(StdAssociatedType::Item),
+                AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+            ]
         } else if bound.trait_id == TraitId::Std(StdTrait::FromStr) {
             returned(StdAssociatedType::Err)
         } else {

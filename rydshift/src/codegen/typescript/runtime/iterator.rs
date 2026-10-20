@@ -13,15 +13,35 @@ impl IteratorMethod {
     }
 }
 
+/// What the runtime's fuse does with an iterator once it ends.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FuseEnd {
+    /// Drops it, as `Fuse` drops one that is not `FusedIterator`.
+    Drops,
+    /// Keeps it and asks it again.
+    Keeps,
+}
+
+impl FuseEnd {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Drops => "drops",
+            Self::Keeps => "keeps",
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IteratorRecordMethod {
     Next,
+    SizeHint,
 }
 
 impl IteratorRecordMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Next => "next",
+            Self::SizeHint => "sizeHint",
         }
     }
 }
@@ -40,6 +60,23 @@ pub enum IterMethod {
     CollectOptionVec,
     CollectResultVec,
     CollectString,
+    CollectOptionString,
+    CollectResultString,
+    CollectUnit,
+    CollectOptionUnit,
+    CollectResultUnit,
+    CollectOptionHashMap,
+    CollectOptionHashSet,
+    CollectOptionBTreeMap,
+    CollectOptionBTreeSet,
+    CollectOptionVecDeque,
+    CollectOptionBinaryHeap,
+    CollectResultHashMap,
+    CollectResultHashSet,
+    CollectResultBTreeMap,
+    CollectResultBTreeSet,
+    CollectResultVecDeque,
+    CollectResultBinaryHeap,
     Count,
     Eq,
     Find,
@@ -88,6 +125,7 @@ pub enum IterMethod {
     Cloned,
     MapWhile,
     Fuse,
+    FuseFused,
     ByRef,
     Reduce,
     FindMap,
@@ -118,6 +156,8 @@ pub enum IterMethod {
     PartialGt,
     PartialGe,
     IsSorted,
+    IsSortedBy,
+    IsSortedByKey,
 }
 
 impl IterMethod {
@@ -135,6 +175,23 @@ impl IterMethod {
             Self::CollectOptionVec => "collectOptionVec",
             Self::CollectResultVec => "collectResultVec",
             Self::CollectString => "collectString",
+            Self::CollectOptionString => "collectOptionString",
+            Self::CollectResultString => "collectResultString",
+            Self::CollectUnit => "collectUnit",
+            Self::CollectOptionUnit => "collectOptionUnit",
+            Self::CollectResultUnit => "collectResultUnit",
+            Self::CollectOptionHashMap => "collectOptionHashMap",
+            Self::CollectOptionHashSet => "collectOptionHashSet",
+            Self::CollectOptionBTreeMap => "collectOptionBTreeMap",
+            Self::CollectOptionBTreeSet => "collectOptionBTreeSet",
+            Self::CollectOptionVecDeque => "collectOptionVecDeque",
+            Self::CollectOptionBinaryHeap => "collectOptionBinaryHeap",
+            Self::CollectResultHashMap => "collectResultHashMap",
+            Self::CollectResultHashSet => "collectResultHashSet",
+            Self::CollectResultBTreeMap => "collectResultBTreeMap",
+            Self::CollectResultBTreeSet => "collectResultBTreeSet",
+            Self::CollectResultVecDeque => "collectResultVecDeque",
+            Self::CollectResultBinaryHeap => "collectResultBinaryHeap",
             Self::Count => "count",
             Self::Eq => "eq",
             Self::Find => "find",
@@ -183,6 +240,7 @@ impl IterMethod {
             Self::Cloned => "cloned",
             Self::MapWhile => "mapWhile",
             Self::Fuse => "fuse",
+            Self::FuseFused => "fuseFused",
             Self::ByRef => "byRef",
             Self::Reduce => "reduce",
             Self::FindMap => "findMap",
@@ -213,6 +271,8 @@ impl IterMethod {
             Self::PartialGt => "partialGt",
             Self::PartialGe => "partialGe",
             Self::IsSorted => "isSorted",
+            Self::IsSortedBy => "isSortedBy",
+            Self::IsSortedByKey => "isSortedByKey",
         }
     }
 }

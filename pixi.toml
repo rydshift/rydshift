@@ -16,7 +16,12 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe"] }
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "build:mirror" = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript"
-"build:kernel" = "cargo build -p mirror_kernel --release --target wasm32-unknown-unknown"
+"build:kernel" = "cargo build -p mirror_kernel --lib --release --target wasm32-unknown-unknown"
+# Rust's sorts and binary heap, run natively: what a sort does depends on the host's layout,
+# and a panic in one must unwind to show where it leaves the elements.
+"build:sort-oracle" = "cargo build -p mirror_kernel --release --bin sort_oracle"
+# Rust's B-tree, run natively: which keys a search compares follows the shape of the tree.
+"build:btree-oracle" = "cargo build -p mirror_kernel --release --bin btree_oracle"
 # A hand-written crate with islands, built the way an island is: for the island target, with a
 # standard library compiled to unwind. The unwinding has to be asked of the compiler itself;
 # a profile cannot ask for it on a target whose default is to abort.
@@ -24,6 +29,8 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "test:float" = { cmd = "deno run -A mirror/kernel/oracle.ts", depends-on = ["build:kernel"] }
 "test:integers" = { cmd = "deno run -A mirror/kernel/integers.ts", depends-on = ["build:kernel"] }
 "test:text" = { cmd = "deno run -A mirror/kernel/text.ts", depends-on = ["build:kernel"] }
+"test:sorts" = { cmd = "deno run -A mirror/kernel/sorts.ts", depends-on = ["build:sort-oracle"] }
+"test:btrees" = { cmd = "deno run -A mirror/kernel/btrees.ts", depends-on = ["build:btree-oracle"] }
 "generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
 "test:unit" = "cargo test --workspace"
 

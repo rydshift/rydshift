@@ -311,12 +311,23 @@ pub(in crate::resolve) fn trait_bound_proofs(
     let trait_ref = trait_ref.instantiate_identity().skip_normalization();
     let span = tcx.def_span(impl_id);
     let cx = ProofCx::new(resolver, impl_id.to_def_id());
+    // The record holds the trait itself and the supertraits it carries; any other bound on
+    // `Self` a record is handed for, such as `PartialOrd` below a supertrait `Ord`, is proved
+    // here.
+    let held: Vec<DefId> = std::iter::once(trait_ref.def_id)
+        .chain(
+            cx.record_supertraits(trait_ref)
+                .into_iter()
+                .map(|supertrait| supertrait.def_id),
+        )
+        .collect();
     resolver
         .elaborated_trait_refs(trait_ref.def_id, trait_ref.args, span)
         .into_iter()
         .map(|bound| {
-            (type_key(tcx, bound.self_ty()) != type_key(tcx, trait_ref.self_ty()))
-                .then(|| cx.selected_proof(bound, span))
+            (type_key(tcx, bound.self_ty()) != type_key(tcx, trait_ref.self_ty())
+                || (cx.runtime_trait(bound.def_id) && !held.contains(&bound.def_id)))
+            .then(|| cx.selected_proof(bound, span))
         })
         .collect()
 }

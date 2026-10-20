@@ -12,6 +12,7 @@ use crate::ir::body::{
     Block, Local, MoveSite, PartialMove, Statement, UnsupportedMove, UnsupportedMoveKind,
 };
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, PlaceStep};
+use crate::ir::item::Param;
 use crate::ir::pattern::Pattern;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::{LocalId, SpanId};
@@ -24,14 +25,34 @@ pub(super) struct Moves {
     pub(super) partial: Vec<PartialMove>,
 }
 
-pub(super) fn record_local_usage(expression: &Expression, locals: &mut [Local]) -> Moves {
+pub(super) fn record_local_usage(
+    params: &[Param],
+    expression: &Expression,
+    locals: &mut [Local],
+) -> Moves {
     let mut moves = Moves::default();
+    for param in params {
+        visit_binder(param, locals, &mut moves);
+    }
     visit_value(expression, locals, &mut moves);
     moves
 }
 
-pub(super) fn pattern_moves(pattern: &Pattern) -> bool {
-    initialization::pattern_moves(pattern)
+/// A parameter, or the item of a loop: its pattern takes what it binds out of the local where
+/// it is bound, as a `let` takes it out of its initializer.
+fn visit_binder(binder: &Param, locals: &mut [Local], moves: &mut Moves) {
+    let Some(pattern) = &binder.pattern else {
+        return;
+    };
+    let scrutinee = binder.scrutinee();
+    if !record_taken(
+        &scrutinee,
+        [(pattern, MoveSite::Evaluated(binder.span))],
+        locals,
+        moves,
+    ) {
+        visit_pattern_input(pattern, &scrutinee, locals, moves);
+    }
 }
 
 pub(super) fn record_capture(local: LocalId, span: SpanId, locals: &mut [Local]) {
@@ -337,7 +358,21 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
                 visit_value(argument, locals, moves);
             }
         }
-        ExpressionKind::Closure { body, .. } => visit_value(body, locals, moves),
+        ExpressionKind::Closure {
+            params,
+            body,
+            captures,
+            ..
+        } => {
+            // What it takes is read where it is made.
+            for capture in captures {
+                visit_value(&capture.value, locals, moves);
+            }
+            for param in params {
+                visit_binder(param, locals, moves);
+            }
+            visit_value(body, locals, moves);
+        }
         ExpressionKind::If {
             condition,
             then,
@@ -366,8 +401,14 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
                 visit_value(&arm.body, locals, moves);
             }
         }
-        ExpressionKind::For { iterable, body, .. } => {
+        ExpressionKind::For {
+            item,
+            iterable,
+            body,
+            ..
+        } => {
             visit_value(iterable, locals, moves);
+            visit_binder(item, locals, moves);
             visit_value(body, locals, moves);
         }
         ExpressionKind::Loop { body, .. } | ExpressionKind::Labelled { body, .. } => {

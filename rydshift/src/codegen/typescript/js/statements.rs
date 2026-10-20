@@ -1,12 +1,12 @@
 //! JavaScript statement and declaration constructors.
 
-use oxc_allocator::ArenaBox;
+use oxc_allocator::{ArenaBox, CloneIn, GetAllocator};
 use oxc_ast::ast::{
-    BindingIdentifier, BindingPattern, Declaration, Expression, FormalParameter,
-    FormalParameterKind, FormalParameters, FunctionBody, FunctionType, ImportDeclarationSpecifier,
-    ImportOrExportKind, LabelIdentifier, ModuleExportName, Statement, StringLiteral, TSType,
-    TSTypeAnnotation, TSTypeParameter, TSTypeParameterDeclaration, VariableDeclarationKind,
-    VariableDeclarator,
+    BindingIdentifier, BindingPattern, BlockStatement, CatchClause, CatchParameter, Declaration,
+    Expression, FormalParameter, FormalParameterKind, FormalParameters, FunctionBody, FunctionType,
+    ImportDeclarationSpecifier, ImportOrExportKind, LabelIdentifier, ModuleExportName, Statement,
+    StringLiteral, TSType, TSTypeAnnotation, TSTypeParameter, TSTypeParameterDeclaration,
+    VariableDeclarationKind, VariableDeclarator,
 };
 use oxc_span::SPAN;
 
@@ -75,23 +75,67 @@ impl<'a> Js<'a> {
         Statement::new_for_of_statement(SPAN, false, left, iterable, self.block(body), self)
     }
 
-    /// `try { body } finally { finalizer }`.
-    pub fn try_finally(
+    /// `try { body } catch (param) { handler }`.
+    pub fn try_catch(
         &self,
         body: Vec<Statement<'a>>,
+        param: &str,
+        handler: Vec<Statement<'a>>,
+    ) -> Statement<'a> {
+        Statement::new_try_statement(
+            SPAN,
+            BlockStatement::boxed(SPAN, self.vec(body), self),
+            Some(self.catch_clause(param, handler)),
+            None,
+            self,
+        )
+    }
+
+    /// `try { body } catch (param) { handler } finally { finalizer }`.
+    pub fn try_catch_finally(
+        &self,
+        body: Vec<Statement<'a>>,
+        param: &str,
+        handler: Vec<Statement<'a>>,
         finalizer: Vec<Statement<'a>>,
     ) -> Statement<'a> {
         Statement::new_try_statement(
             SPAN,
-            oxc_ast::ast::BlockStatement::boxed(SPAN, self.vec(body), self),
-            None,
-            Some(oxc_ast::ast::BlockStatement::boxed(
-                SPAN,
-                self.vec(finalizer),
-                self,
-            )),
+            BlockStatement::boxed(SPAN, self.vec(body), self),
+            Some(self.catch_clause(param, handler)),
+            Some(BlockStatement::boxed(SPAN, self.vec(finalizer), self)),
             self,
         )
+    }
+
+    fn catch_clause(
+        &self,
+        param: &str,
+        handler: Vec<Statement<'a>>,
+    ) -> ArenaBox<'a, CatchClause<'a>> {
+        CatchClause::boxed(
+            SPAN,
+            Some(CatchParameter::new(
+                SPAN,
+                BindingPattern::new_binding_identifier(SPAN, self.ident_str(param), self),
+                None,
+                self,
+            )),
+            BlockStatement::boxed(SPAN, self.vec(handler), self),
+            self,
+        )
+    }
+
+    pub fn throw_stmt(&self, argument: Expression<'a>) -> Statement<'a> {
+        Statement::new_throw_statement(SPAN, argument, self)
+    }
+
+    /// A copy of `statements`, for code that is written in two places.
+    pub fn copy_statements(&self, statements: &[Statement<'a>]) -> Vec<Statement<'a>> {
+        statements
+            .iter()
+            .map(|statement| statement.clone_in(self.allocator()))
+            .collect()
     }
 
     pub fn labeled(&self, label: &str, body: Statement<'a>) -> Statement<'a> {

@@ -11,9 +11,9 @@ import type {
 	PartialOrd,
 } from "../lang/traits.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { Iter } from "../iter/iter.ts";
+import { type ArrayIter, Iter } from "../iter/iter.ts";
 import type { Option } from "./index.ts";
-import { empty, once } from "../iter/sources.ts";
+import { empty, of, once } from "../iter/sources.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple, writeStrFormatter } from "../fmt/fmt.ts";
 
 export type Payload<O> = O extends Some<infer T> ? T : Exclude<O, null>;
@@ -192,12 +192,12 @@ export function optionInsert<T>(
 	return boxed ? mutablePayload(place, true) : mutablePayload(place, false);
 }
 
-export function optionIterMut<T>(place: Ref<Option<T>>, boxed: true): Iter<Ref<T>>;
-export function optionIterMut<T>(place: Ref<Option<T>>, boxed: false): Iter<T>;
+export function optionIterMut<T>(place: Ref<Option<T>>, boxed: true): ArrayIter<Ref<T>>;
+export function optionIterMut<T>(place: Ref<Option<T>>, boxed: false): ArrayIter<T>;
 export function optionIterMut<T>(
 	place: Ref<Option<T>>,
 	boxed: boolean,
-): Iter<T | Ref<T>> {
+): ArrayIter<T | Ref<T>> {
 	if (!present(place.v)) return empty();
 	return once(
 		boxed ? mutablePayload(place, true) : mutablePayload(place, false),
@@ -396,7 +396,7 @@ export function transpose<T, E>(
 		return result.ok ? { ok: true, value: some(result.value) } : result;
 	}
 
-export function iter<T>(value: Option<T>): Iter<Present<T>> {
+export function iter<T>(value: Option<T>): ArrayIter<Present<T>> {
 		return present(value) ? once(payload(value)) : empty();
 	}
 
@@ -480,3 +480,8 @@ export function optionCmp<T>(
 			? "Greater"
 			: compare(unwrapSome(left), unwrapSome(right));
 }
+
+/** The iterator of an option taken by value, which owns the payload until it hands it on. */
+export function intoIter<T>(value: Option<T>, dropValue?: (value: Present<T>) => void): ArrayIter<Present<T>> {
+		return of(present(value) ? [payload(value)] : [], dropValue);
+	}

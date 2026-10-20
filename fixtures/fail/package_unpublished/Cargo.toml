@@ -1,0 +1,13 @@
+[package]
+name = "package_unpublished"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+fixtures_dependency_base = { path = "../../dependency_base" }
+
+# A workspace of its own: the fixture is built alone, through its manifest.
+[workspace]

@@ -13,9 +13,9 @@ mod operands;
 mod places;
 pub(crate) mod properties;
 mod ranges;
-pub(super) mod references;
 mod values;
 
+use closures::Closure;
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 
@@ -130,6 +130,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         expression.span,
                     );
                 }
+                if let CoercionKind::IntoIterator { proof } = kind {
+                    return self
+                        .iterated_value(value, proof, expression.span)
+                        .unwrap_or_else(|| self.js.undefined());
+                }
                 if let CoercionKind::TraitObjectUpcast { proof } = kind {
                     return self.trait_object_upcast(value, proof, expression.span);
                 }
@@ -205,7 +210,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 params,
                 body,
                 captures,
-            } => self.closure(*kind, params, body, captures, expression.span),
+                clone,
+            } => self.closure(
+                Closure {
+                    kind: *kind,
+                    params,
+                    body,
+                    captures,
+                    clone: clone.as_deref(),
+                },
+                &expression.ty,
+                expression.span,
+            ),
             ExpressionKind::Yield(value) => self.js.yield_expr(self.compile_expr(value)),
             ExpressionKind::Try {
                 operand,

@@ -4,7 +4,7 @@ import { ref, type Ref } from "../lang/ref.ts";
 import { Hasher, writeU8 as writeU8Hasher } from "../hash/hash.ts";
 import { panic } from "../lang/panic.ts";
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
-import { Iter } from "../iter/iter.ts";
+import { type ArrayIter, Iter } from "../iter/iter.ts";
 
 export type OkPayload<R> = R extends { readonly ok: true; readonly value: infer T } ? T : never;
 export type ErrPayload<R> = R extends { readonly ok: false; readonly error: infer E } ? E : never;
@@ -19,7 +19,7 @@ import {
 	toString as toStringFormatter,
 } from "../fmt/fmt.ts";
 import type { Result } from "./index.ts";
-import { empty, once } from "../iter/sources.ts";
+import { empty, of, once } from "../iter/sources.ts";
 
 function rendered<T>(value: T, record: Debug<T>): string { const formatter = new Formatter(); record.fmt(value, formatter); return toStringFormatter(formatter); }
 
@@ -43,15 +43,15 @@ export function resultAsMut<T, E>(place: Ref<Result<T, E>>, okBoxed: boolean, er
 	}, (replacement) => { place.v = { ok: false, error: replacement }; }) };
 }
 
-export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: true): Iter<Ref<T>>;
-export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: false): Iter<T>;
-export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: boolean): Iter<T | Ref<T>> {
+export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: true): ArrayIter<Ref<T>>;
+export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: false): ArrayIter<T>;
+export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: boolean): ArrayIter<T | Ref<T>> {
 	if (!place.v.ok) return empty();
 	if (!boxed) {
 		const current = place.v;
-		return current.ok ? once(current.value) : empty();
+		return current.ok ? once<T | Ref<T>>(current.value) : empty();
 	}
-	return once(ref(() => {
+	return once<T | Ref<T>>(ref(() => {
 		const current = place.v;
 		return current.ok ? current.value : panic("rydshift: invalidated Result::iter_mut reference");
 	}, (replacement) => { place.v = { ok: true, value: replacement }; }));
@@ -119,7 +119,7 @@ export function okResult<T, E>(value: Result<T, E>): OptionType<T> { return valu
 
 export function errResult<T, E>(value: Result<T, E>): OptionType<E> { return value.ok ? null : some(value.error); }
 
-export function iter<T, E>(value: Result<T, E>): Iter<T> { return value.ok ? once(value.value) : empty(); }
+export function iter<T, E>(value: Result<T, E>): ArrayIter<T> { return value.ok ? once(value.value) : empty(); }
 
 export function copied<T, E>(value: Result<T, E>): Result<T, E> { return value; }
 
@@ -140,3 +140,10 @@ export function Debug<T, E>(okRecord: Debug<T>, errorRecord: Debug<E>): Debug<Re
 export function Clone<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> { return { clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value) } : { ok: false, error: errorRecord.clone(value.error) } }; }
 
 export function Hash<T, E>(okRecord: Hash<T>, errorRecord: Hash<E>): Hash<Result<T, E>> { return { hash: (value, state: Hasher) => { writeU8Hasher(state, value.ok ? 0 : 1); if (value.ok) okRecord.hash(value.value, state); else errorRecord.hash(value.error, state); return undefined; } }; }
+
+/** The iterator of a result taken by value: it owns the value until it hands it on, and an error is dropped at once. */
+export function intoIter<T, E>(value: Result<T, E>, dropValue?: (value: T) => void, dropError?: (error: E) => void): ArrayIter<T> {
+  if (value.ok) return of([value.value], dropValue);
+  dropError?.(value.error);
+  return of<T>([], dropValue);
+}

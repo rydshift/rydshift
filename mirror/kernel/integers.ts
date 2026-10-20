@@ -5,7 +5,8 @@ import { F32, F64, I128, I16, I32, I64, I8, U128, U16, U32, U64, U8 } from "../t
 import { DebugParseIntError, ParseIntError } from "../typescript/src/num/integer/errors.ts";
 import { Formatter } from "../typescript/src/fmt/fmt.ts";
 import { RustPanic } from "../typescript/src/lang/panic.ts";
-import { compare, finish, kernel, rendered } from "./kernel.ts";
+import { kernel, rendered } from "./kernel.ts";
+import { compare, finish } from "./compare.ts";
 
 type Shape =
 	| "int"
@@ -123,6 +124,7 @@ const OPERATIONS: readonly Operation[] = [
 	...["wrapping_abs", "unsigned_abs", "signum"].map((method): Operation => ({ method, arity: "unary", shape: "int", only: "signed" })),
 	{ method: "overflowing_abs", arity: "unary", shape: pair("int"), only: "signed" },
 	{ method: "is_power_of_two", arity: "unary", shape: "bool", only: "unsigned" },
+	{ method: "is_multiple_of", arity: "same", shape: "bool", only: "unsigned" },
 	{ method: "checked_next_power_of_two", arity: "unary", shape: { option: "int" }, only: "unsigned" },
 ];
 

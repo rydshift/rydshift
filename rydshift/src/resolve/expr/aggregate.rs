@@ -1,7 +1,8 @@
 //! Tuples, arrays, algebraic data types and their fields.
 
 use rustc_middle::thir::{ExprId, ExprKind};
-use rustc_middle::ty::{ConstKind, TyKind};
+use rustc_middle::ty::{ConstKind, Ty, TyKind};
+use rustc_span::Span;
 
 use super::super::body::BodyResolver;
 use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
@@ -15,7 +16,68 @@ use crate::ir::std_item::range::RangeFunction;
 use crate::ir::std_item::{StdItem, StdType};
 use crate::ir::types::ArrayLength;
 
+/// Why a field of a value cannot be read.
+pub(in crate::resolve) enum FieldFailure {
+    /// What is not supported, to report.
+    Unsupported(&'static str),
+    /// Already reported.
+    Reported,
+}
+
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// Field `field` of variant `variant` of `base`, a value of type `base_ty`.
+    pub(in crate::resolve) fn field_access(
+        &self,
+        base_ty: Ty<'tcx>,
+        base: Expression,
+        variant: usize,
+        field: usize,
+        span: Span,
+    ) -> Result<ExpressionKind, FieldFailure> {
+        let adt = match base_ty.kind() {
+            TyKind::Tuple(_) => {
+                return Ok(ExpressionKind::TupleField {
+                    base: Box::new(base),
+                    index: field,
+                });
+            }
+            TyKind::Adt(adt, _) => adt,
+            _ => return Err(FieldFailure::Unsupported("this field access")),
+        };
+        let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.did()));
+        let std_field =
+            if field == 0 && matches!(std_type, Some(StdType::Range | StdType::RangeFrom)) {
+                Some(StdField::RangeStart)
+            } else if (field == 1 && std_type == Some(StdType::Range))
+                || (field == 0
+                    && matches!(std_type, Some(StdType::RangeTo | StdType::RangeToInclusive)))
+            {
+                Some(StdField::RangeEnd)
+            } else if field == 0 && std_type == Some(StdType::Reverse) {
+                Some(StdField::ReverseValue)
+            } else {
+                None
+            };
+        if let Some(std_field) = std_field {
+            return Ok(ExpressionKind::StdField {
+                base: Box::new(base),
+                field: std_field,
+            });
+        }
+        if self.resolver.reject_linked_fields(adt.did(), span) {
+            return Err(FieldFailure::Reported);
+        }
+        let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
+            return Err(FieldFailure::Unsupported("a field of an unresolved type"));
+        };
+        Ok(ExpressionKind::Field {
+            base: Box::new(base),
+            symbol,
+            variant,
+            field,
+        })
+    }
+
     pub(super) fn aggregate_expression(&mut self, id: ExprId, copied_place: bool) -> Expression {
         let thir = self.thir;
         let expr = &thir[id];
@@ -138,6 +200,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                     type_arguments: Vec::new(),
                                     const_arguments: Vec::new(),
                                     proofs: Vec::new(),
+                                    layouts: None,
                                 },
                                 arguments: adt
                                     .fields
@@ -169,56 +232,22 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     }
                 }
             }
-            ExprKind::Field { lhs, name, .. }
-                if matches!(thir[*lhs].ty.kind(), TyKind::Tuple(_)) =>
-            {
-                ExpressionKind::TupleField {
-                    base: Box::new(self.place_operand(*lhs)),
-                    index: name.as_usize(),
-                }
-            }
             ExprKind::Field {
                 lhs,
                 variant_index,
                 name,
             } => {
-                let TyKind::Adt(adt, _) = thir[*lhs].ty.kind() else {
-                    return self.unresolved(id, "this field access");
-                };
-                let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.did()));
-                let index = name.as_usize();
-                let std_field = if index == 0
-                    && matches!(std_type, Some(StdType::Range | StdType::RangeFrom))
-                {
-                    Some(StdField::RangeStart)
-                } else if (index == 1 && std_type == Some(StdType::Range))
-                    || (index == 0
-                        && matches!(std_type, Some(StdType::RangeTo | StdType::RangeToInclusive)))
-                {
-                    Some(StdField::RangeEnd)
-                } else if index == 0 && std_type == Some(StdType::Reverse) {
-                    Some(StdField::ReverseValue)
-                } else {
-                    None
-                };
-                if let Some(field) = std_field {
-                    ExpressionKind::StdField {
-                        base: Box::new(self.place_operand(*lhs)),
-                        field,
-                    }
-                } else {
-                    if self.resolver.reject_linked_fields(adt.did(), span) {
-                        return self.unresolved_expression(id);
-                    }
-                    let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
-                        return self.unresolved(id, "a field of an unresolved type");
-                    };
-                    ExpressionKind::Field {
-                        base: Box::new(self.place_operand(*lhs)),
-                        symbol,
-                        variant: variant_index.as_usize(),
-                        field: name.as_usize(),
-                    }
+                let base = self.place_operand(*lhs);
+                match self.field_access(
+                    thir[*lhs].ty,
+                    base,
+                    variant_index.as_usize(),
+                    name.as_usize(),
+                    span,
+                ) {
+                    Ok(kind) => kind,
+                    Err(FieldFailure::Unsupported(what)) => return self.unresolved(id, what),
+                    Err(FieldFailure::Reported) => return self.unresolved_expression(id),
                 }
             }
             _ => return self.unresolved(id, "this expression"),

@@ -2,4 +2,7 @@
 export {
 	owning,
 	drop,
+	remade,
+	cloneRemade,
+	cloneShared,
 } from "../closure.ts";

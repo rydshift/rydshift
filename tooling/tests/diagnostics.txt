@@ -5,11 +5,18 @@
 # guarantees it never hands on.
 # `environment:` what the machine, the toolchain or the build's configuration causes.
 
+environment: rydshift: cannot read the registry at {}: {error}
 environment: rydshift: cannot write {}: {error}
+environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
 environment: rydshift: the island at {} cannot be read: {malformed}
 environment: rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with
 environment: rydshift: the island of {path} is not built: its path has a quote or a line break
+environment: rydshift: the library was not packaged: cannot read {}: {error}
+environment: rydshift: the package `{package}` has no library to package
+environment: rydshift: the published translation of its crate does not have `{}`, which the compiler that published it could not translate
 environment: rydshift: the package has no binary target for the crate `{}`
+environment: rydshift: the registry cannot be read: {error}
+environment: rydshift: the registry's entry of `{}` {} names `{path}` as an absent item, which is not a path from a crate's root
 environment: rydshift: the toolchain rydshift is built with, at {}, has no {name}
 environment: rydshift: there is no cache directory to build the island of {} in: set {COMPILE_DIR_ENV}
 
@@ -57,7 +64,9 @@ internal: rydshift: a `From` proof without the type it converts
 internal: rydshift: a `Result` without both of its types
 internal: rydshift: a `main` that returns `{ty}` is not generated
 internal: rydshift: a `try_` method without its residual
+internal: rydshift: a closure takes by value a part of a local that is not a field of it or of a box it holds
 internal: rydshift: a comparison is not an assignment
+internal: rydshift: a comparison used as an ordered choice
 internal: rydshift: a copied range or `Reverse` has no type of what it holds
 internal: rydshift: a copied wrapper without its value's type
 internal: rydshift: a default method bound has no proof
@@ -66,16 +75,29 @@ internal: rydshift: a field with no name of its own was selected to cross to an 
 internal: rydshift: a formatted argument without its trait
 internal: rydshift: a function value that is not a function
 internal: rydshift: a later operand makes a temporary that outlives this value, and the order of their drops on a panic is not generated yet
+internal: rydshift: a hash map built without the layout it grows by
+internal: rydshift: a layout its item is not handed
+internal: rydshift: a poll test without its value
+internal: rydshift: a range of a tree without its record
+internal: rydshift: a site of layouts its crate does not have
+internal: rydshift: a sort without the layout it sorts by
+internal: rydshift: a standard iterator's clone is not handed what the runtime clones it with
 internal: rydshift: a standard trait cannot be a vtable member
 internal: rydshift: a string mutation without a receiver
 internal: rydshift: a temporary of type `{}` is dropped here, and temporary drops are not generated yet
 internal: rydshift: a text conversion without a value
+internal: rydshift: a tree built without the layout it sorts by
 internal: rydshift: a union is translated only where its values stay in an island
 internal: rydshift: a value of type `{}` is dropped at the end of a scope that is not generated yet
 internal: rydshift: a value that is not one value of the machine was selected to cross to an island as one
 internal: rydshift: a vtable record cannot be used without its trait-object receiver
 internal: rydshift: a write without its operands
+internal: rydshift: an `IntoIterator` proof without the proof of what it makes
+internal: rydshift: an `Into` proof without its `From` proof
+internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift
+internal: rydshift: an item the IR names has no symbol
 internal: rydshift: an operator trait without its method
+internal: rydshift: an ordered choice without a value
 internal: rydshift: arithmetic call without two operands
 internal: rydshift: arithmetic on this type is not generated
 internal: rydshift: array repeat length does not fit an index
@@ -90,9 +112,9 @@ internal: rydshift: black_box without a value
 internal: rydshift: bool::then without two operands
 internal: rydshift: bool::then_some without two operands
 internal: rydshift: break target is not active
+internal: rydshift: cannot keep what was packaged: {error}
 internal: rydshift: cast from this type is not generated
 internal: rydshift: cast to this type is not generated
-internal: rydshift: clamp without two bounds
 internal: rydshift: clone_from without its operands
 internal: rydshift: collection conversion without a receiver
 internal: rydshift: comparison has no trait proof
@@ -147,8 +169,8 @@ internal: rydshift: must_use without a value
 internal: rydshift: mutable borrow of an unbound local
 internal: rydshift: mutable dereference without a value
 internal: rydshift: no implementation satisfies `{selected}`
+internal: rydshift: no layout of `{ty}` to hand on
 internal: rydshift: non-Ordering constructor used as Ordering
-internal: rydshift: non-method comparison used as an ordered method
 internal: rydshift: non-ordering comparison used as PartialOrd
 internal: rydshift: non-ordering operation in comparison
 internal: rydshift: non-range item used as a range comparison
@@ -156,10 +178,6 @@ internal: rydshift: non-range item used as a range edge
 internal: rydshift: operand value is missing
 internal: rydshift: operator call without its operand
 internal: rydshift: operator call without its record
-internal: rydshift: ordered bounds without two operands
-internal: rydshift: ordered method without a receiver
-internal: rydshift: ordered method without a value
-internal: rydshift: ordered method without an argument
 internal: rydshift: partial comparison without two operands
 internal: rydshift: pattern on an unresolved algebraic data type
 internal: rydshift: range comparison without PartialOrd
@@ -173,6 +191,7 @@ internal: rydshift: standard function value without a function type
 internal: rydshift: standard trait method without its proof
 internal: rydshift: str::parse has no FromStr proof
 internal: rydshift: str::parse without a Result output
+internal: rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift
 internal: rydshift: the discriminant of this type is not an integer
 internal: rydshift: the entry function is not an item
 internal: rydshift: the operator proof is unavailable

@@ -78,6 +78,7 @@ pub(super) fn reported(
                 .count()
                 .saturating_sub(1);
             rejections.push(Rejection {
+                owner: item.owner,
                 span: site.span,
                 module: item.module,
                 message,
@@ -101,6 +102,7 @@ pub(super) fn reported(
         };
         if reported.insert(root) {
             rejections.push(Rejection {
+                owner: Owner::Item(root),
                 span: item.span,
                 module: item.module,
                 message: format!(

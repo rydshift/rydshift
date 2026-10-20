@@ -1,0 +1,191 @@
+//! The drops of the standard library's types: what each owns, and how it gives it up.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
+use oxc_span::SPAN;
+
+use super::super::shapes::{StdDrop, std_drop};
+use crate::codegen::traits::Codegen;
+use crate::codegen::typescript::TsCodegen;
+use crate::codegen::typescript::index_number;
+use crate::codegen::typescript::js::Param as JsParam;
+use crate::codegen::typescript::place::may_be_nullish;
+use crate::codegen::typescript::runtime::RuntimeValue;
+use crate::codegen::typescript::runtime::cells::{CellMember, GuardMember, LockMember};
+use crate::codegen::typescript::runtime::collection::CollectionMethod;
+use crate::codegen::typescript::runtime::dynamic::DynField;
+use crate::codegen::typescript::runtime::javascript::{
+    AdtField, PollVariant, RcField, ResultField,
+};
+use crate::codegen::typescript::types::dynamic::{dyn_tail, fat_tail};
+use crate::ir::std_item::StdType;
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// What dropping `value`, of the standard type `ty`, drops of what it owns.
+    pub(super) fn std_drops(
+        &self,
+        ty: &Type,
+        std_type: StdType,
+        arguments: &[Type],
+        value: &str,
+    ) -> Vec<Statement<'a>> {
+        let js = &self.js;
+        let read = || js.ident(value);
+
+        let first = arguments.first();
+        // A trait object behind runtime wrappers: the wrappers are the `data` beside
+        // the vtable, and what they hold still points to the trait object.
+        let fat = fat_tail(ty).is_some();
+        let thin = || {
+            if fat {
+                js.member(read(), DynField::Data.as_str())
+            } else {
+                read()
+            }
+        };
+        let held = |inner: &Type, value: JsExpression<'a>| {
+            if fat && dyn_tail(inner).is_some() {
+                js.object([
+                    (DynField::Data.as_str().to_string(), value),
+                    (
+                        DynField::Vtable.as_str().to_string(),
+                        js.member(read(), DynField::Vtable.as_str()),
+                    ),
+                ])
+            } else {
+                value
+            }
+        };
+        match std_drop(std_type) {
+            StdDrop::Shared => {
+                // `drop()` reports whether this released the last strong reference.
+                let released = js.call(
+                    self.runtime_member(RuntimeValue::Rc, GuardMember::Drop.as_str()),
+                    [thin()],
+                );
+                let inner = first.and_then(|inner| {
+                    let value = js.member(thin(), RcField::Value.as_str());
+                    self.drop_call(inner, held(inner, value))
+                });
+                vec![match inner {
+                    Some(inner) => js.if_stmt(released, vec![inner], None),
+                    None => js.expr_stmt(released),
+                }]
+            }
+            StdDrop::Payload => first
+                .and_then(|payload| {
+                    let held = if may_be_nullish(payload) {
+                        JsExpression::new_ts_as_expression(
+                            SPAN,
+                            js.call(self.runtime(RuntimeValue::UnwrapSome), [read()]),
+                            self.compile_type(payload),
+                            js,
+                        )
+                    } else {
+                        read()
+                    };
+                    let inner = self.drop_call(payload, held)?;
+                    let present = js.binary(read(), BinaryOperator::StrictInequality, js.null());
+                    Some(js.if_stmt(present, vec![inner], None))
+                })
+                .into_iter()
+                .collect(),
+            StdDrop::Ready => first
+                .and_then(|value| {
+                    let inner =
+                        self.drop_call(value, js.index(read(), js.number(index_number(0))))?;
+                    let ready = js.binary(
+                        js.member(read(), AdtField::Tag.as_str()),
+                        BinaryOperator::StrictEquality,
+                        js.string(PollVariant::Ready.as_str()),
+                    );
+                    Some(js.if_stmt(ready, vec![inner], None))
+                })
+                .into_iter()
+                .collect(),
+            StdDrop::OkOrError => {
+                let part = |index: usize, field: ResultField| -> Vec<Statement<'a>> {
+                    arguments
+                        .get(index)
+                        .and_then(|part| self.drop_call(part, js.member(read(), field.as_str())))
+                        .into_iter()
+                        .collect()
+                };
+                let ok = part(0, ResultField::Value);
+                let error = part(1, ResultField::Error);
+                vec![js.if_stmt(js.member(read(), ResultField::Ok.as_str()), ok, Some(error))]
+            }
+            StdDrop::Elements => first
+                .map(|element| self.element_drops(element, read()))
+                .unwrap_or_default(),
+            StdDrop::Entries => {
+                let entry = "entry";
+                let drops: Vec<Statement<'a>> = arguments
+                    .iter()
+                    .take(2)
+                    .enumerate()
+                    .filter_map(|(index, part)| {
+                        let held = js.index(js.ident(entry), js.number(index_number(index)));
+                        self.drop_call(part, held)
+                    })
+                    .collect();
+                if drops.is_empty() {
+                    Vec::new()
+                } else {
+                    vec![self.each_dropped(read(), entry, self.continuing(drops))]
+                }
+            }
+            StdDrop::Cell | StdDrop::RefCell => first
+                .and_then(|inner| {
+                    let (namespace, method) = if std_drop(std_type) == StdDrop::Cell {
+                        (RuntimeValue::Cell, CellMember::IntoInner.as_str())
+                    } else {
+                        (RuntimeValue::RefCell, CellMember::IntoInner.as_str())
+                    };
+                    let value = js.call(self.runtime_member(namespace, method), [thin()]);
+                    self.drop_call(inner, held(inner, value))
+                })
+                .into_iter()
+                .collect(),
+            StdDrop::Lock => first
+                .and_then(|inner| {
+                    let value = js.call(js.member(thin(), LockMember::ReadValue.as_str()), []);
+                    self.drop_call(inner, held(inner, value))
+                })
+                .into_iter()
+                .collect(),
+            StdDrop::VacantKey => first
+                .and_then(|key| {
+                    let held = "key";
+                    let drop = self.drop_call(key, js.ident(held))?;
+                    let namespace = if std_type == StdType::BTreeEntry {
+                        RuntimeValue::BTreeMap
+                    } else {
+                        RuntimeValue::HashMap
+                    };
+                    let dropper = js.arrow(
+                        vec![JsParam {
+                            name: held.to_string(),
+                            ty: Some(self.compile_type(key)),
+                            optional: false,
+                        }],
+                        Some(js.ty_void()),
+                        vec![drop],
+                    );
+                    Some(js.expr_stmt(js.call(
+                        self.runtime_member(namespace, CollectionMethod::DropVacant.as_str()),
+                        [read(), dropper],
+                    )))
+                })
+                .into_iter()
+                .collect(),
+            StdDrop::Nothing
+            | StdDrop::Releases
+            | StdDrop::Boxed
+            | StdDrop::Field
+            | StdDrop::Iterator
+            | StdDrop::Splices
+            | StdDrop::Opaque => Vec::new(),
+        }
+    }
+}

@@ -1,26 +1,12 @@
 // What the resolver has no form for among the standard library's values and the language's:
-// a `Cow` of bytes, an entry matched by its variants, a closure that moves part of a value
-// with a destructor, a trait object of no trait of its own, one held in a struct of the crate,
-// a platform constant, a standard function as a value, an inline constant that is not a
-// scalar, and `PhantomData` formatted in generic code.
+// a `Cow` of bytes, an entry matched by its variants, a trait object of no trait of its own,
+// one held in a struct of the crate, a platform constant, a standard function as a value, an
+// inline constant that is not a scalar, and `PhantomData` formatted in generic code.
 
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::collections::hash_map::Entry;
 use std::marker::PhantomData;
-
-pub struct Noisy(pub u8);
-
-impl Drop for Noisy {
-    fn drop(&mut self) {
-        println!("drop {}", self.0);
-    }
-}
-
-pub struct Pair {
-    pub first: Noisy,
-    pub second: Noisy,
-}
 
 pub trait Show {
     fn show(&self) -> u8;
@@ -49,12 +35,6 @@ pub fn entry() -> bool {
         Entry::Vacant(_) => false,
         //~^ ERROR rydshift: this standard-library pattern is not supported
     }
-}
-
-pub fn captured(pair: Pair) -> u8 {
-    let first = move || pair.first;
-    //~^ ERROR rydshift: a closure that takes part of a value with a destructor is not supported
-    first().0 + pair.second.0
 }
 
 pub fn sendable() -> Box<dyn Send> {

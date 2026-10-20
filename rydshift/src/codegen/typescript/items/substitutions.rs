@@ -60,6 +60,7 @@ pub(in crate::codegen::typescript) fn substitute_parameters(
             params,
             output,
             captures,
+            cloning,
         } => Type::Function {
             params: params
                 .iter()
@@ -76,6 +77,7 @@ pub(in crate::codegen::typescript) fn substitute_parameters(
                 Captures::None => Captures::None,
                 Captures::Unknown => Captures::Unknown,
             },
+            cloning: *cloning,
         },
         Type::Adt(symbol, arguments) => Type::Adt(
             *symbol,

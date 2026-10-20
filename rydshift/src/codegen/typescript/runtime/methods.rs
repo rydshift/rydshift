@@ -27,6 +27,7 @@ impl FutureMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::FromCoroutine => "fromCoroutine",
+            Self::Ready => "ready",
             Self::Record => "Future",
             Self::Noop => "noop",
             Self::FromWaker => "fromWaker",

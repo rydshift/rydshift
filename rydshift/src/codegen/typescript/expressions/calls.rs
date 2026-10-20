@@ -1,8 +1,10 @@
 //! Resolved calls.
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
+use oxc_span::SPAN;
 
 use super::super::TsCodegen;
+use super::super::format::StdCall;
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
 use super::super::names::value_case;
@@ -12,6 +14,7 @@ use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
 use crate::codegen::traits::Codegen;
+use crate::codegen::typescript::calls::records::members::runtime_dictionary;
 use crate::ir::call::{
     Call, CallItem, ConstArgument, Proof, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
 };
@@ -124,7 +127,32 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => called,
                 }
             }
-            CallItem::Std(item) => self.std_call(*item, &call.proofs, &arguments, output, span),
+            CallItem::Std(item) => {
+                let called = self.std_call(
+                    StdCall {
+                        item: *item,
+                        impls: &call.proofs,
+                        layouts: call.layouts,
+                    },
+                    &arguments,
+                    output,
+                    span,
+                );
+                // A call given nothing, such as `Vec::new()`, learns what it holds from the
+                // type it makes wherever nothing around it says.
+                if arguments.is_empty()
+                    && matches!(output, Type::Std(_, parts) if !parts.is_empty())
+                {
+                    JsExpression::new_ts_satisfies_expression(
+                        SPAN,
+                        called,
+                        self.compile_type(output),
+                        &self.js,
+                    )
+                } else {
+                    called
+                }
+            }
             CallItem::TraitMethod {
                 trait_id,
                 method: TraitMethodId::User(method),
@@ -165,6 +193,21 @@ impl<'a> TsCodegen<'_, 'a> {
                     let Some(proof) = call.proofs.first() else {
                         return self.rejected(span, "rydshift: Into::into without its proof");
                     };
+                    // A record of `Into`: a bound's, or an impl of the crate's own.
+                    if matches!(
+                        proof.source,
+                        ProofSource::EnclosingBound { .. }
+                            | ProofSource::AssociatedTypeBound { .. }
+                            | ProofSource::Local(_)
+                    ) {
+                        let Some(record) = self.trait_record(proof, span) else {
+                            return self.js.undefined();
+                        };
+                        return self.js.call(
+                            self.js.member(record, TraitMethod::Into.as_str()),
+                            self.operands(&arguments),
+                        );
+                    }
                     let Some(from) = proof
                         .nested
                         .iter()
@@ -177,6 +220,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         return self.standard_trait_call(
                             StdTraitMethodName::From,
                             std::slice::from_ref(from),
+                            call.layouts,
                             &arguments,
                             output,
                             span,
@@ -196,9 +240,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::FromIterator
                 | StdTraitMethodName::Index
                 | StdTraitMethodName::Hash
-                | StdTraitMethodName::Format(_) => {
-                    self.standard_trait_call(method.method, &call.proofs, &arguments, output, span)
-                }
+                | StdTraitMethodName::Format(_) => self.standard_trait_call(
+                    method.method,
+                    &call.proofs,
+                    call.layouts,
+                    &arguments,
+                    output,
+                    span,
+                ),
             },
         }
     }
@@ -222,6 +271,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
                 .filter_map(|proof| self.trait_record(proof, span)),
         );
+        values.extend(self.site_layouts(call.layouts, span));
         if let Some(callee) = self.index.function(symbol) {
             values.extend(self.glue_arguments(
                 callee.parent_generics,
@@ -423,51 +473,5 @@ fn has_projection(ty: &Type) -> bool {
         | Type::TraitObject(_)
         | Type::Host(_)
         | Type::Parameter(_) => false,
-    }
-}
-
-fn runtime_dictionary(trait_id: TraitId) -> bool {
-    match trait_id {
-        TraitId::User(_) => true,
-        TraitId::Std(
-            StdTrait::Copy
-            | StdTrait::From
-            | StdTrait::FromStr
-            | StdTrait::Iterator
-            | StdTrait::Clone
-            | StdTrait::PartialEq
-            | StdTrait::PartialOrd
-            | StdTrait::Ord
-            | StdTrait::Hash
-            | StdTrait::Default
-            | StdTrait::Binary(_)
-            | StdTrait::Assign(_)
-            | StdTrait::Unary(_)
-            | StdTrait::Index
-            | StdTrait::Future
-            | StdTrait::Fmt(_),
-        ) => true,
-        TraitId::Std(
-            StdTrait::Eq
-            | StdTrait::Hasher
-            | StdTrait::StructuralPartialEq
-            | StdTrait::TrivialClone
-            | StdTrait::Sized
-            | StdTrait::MetaSized
-            | StdTrait::Deref
-            | StdTrait::DerefMut
-            | StdTrait::IndexMut
-            | StdTrait::Into
-            | StdTrait::TryFrom
-            | StdTrait::TryInto
-            | StdTrait::IntoIterator
-            | StdTrait::FromIterator
-            | StdTrait::Drop
-            | StdTrait::Fn
-            | StdTrait::FnMut
-            | StdTrait::FnOnce
-            | StdTrait::Error
-            | StdTrait::Destruct,
-        ) => false,
     }
 }

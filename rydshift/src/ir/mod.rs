@@ -41,17 +41,21 @@ pub mod format;
 pub mod generics;
 pub mod island;
 pub mod item;
+pub mod layout;
 pub mod need;
 pub mod operator;
 pub mod pattern;
+pub mod reach;
+pub mod references;
 pub mod std_item;
 pub mod symbol;
 pub mod types;
 
 use call::Proof;
 use item::Item;
+use layout::Layouts;
 use operator::Overflow;
-use symbol::{ModuleId, SymbolId, SymbolTable};
+use symbol::{CrateKey, Location, ModuleId, SpanId, SymbolId, SymbolTable};
 
 /// What a crate is built as.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -89,27 +93,75 @@ pub enum Termination {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Crate {
     pub name: String,
+    pub key: CrateKey,
+    /// Where the crate's generated code goes.
+    pub origin: Origin,
+    /// Where the island its generated code calls into is.
+    pub island: island::IslandHome,
     pub kind: CrateKind,
     /// What integer arithmetic does on overflow, from the crate's `overflow-checks` setting.
     pub overflow: Overflow,
     /// The crate root first, then its modules in path order.
     pub modules: Vec<Module>,
-    /// The modules of the package's library, which a binary's code reaches into. They are
-    /// generated with the library, and named here as the library names them.
-    pub library: Vec<Module>,
+    /// The crates whose items the crate's code reaches.
+    pub linked: Vec<Linked>,
+    /// The items of the crate and of the crates it links.
     pub symbols: SymbolTable,
+    /// The layouts its items need and hand on.
+    pub layouts: Layouts,
 }
 
 impl Crate {
-    /// The library's modules, then the crate's own.
+    /// The modules of the crates the crate links, then its own.
     pub fn all_modules(&self) -> impl Iterator<Item = &Module> {
-        self.library.iter().chain(&self.modules)
+        self.linked
+            .iter()
+            .flat_map(|linked| &linked.modules)
+            .chain(&self.modules)
     }
 
-    /// Whether `module` is one of the library's.
-    pub fn is_library_module(&self, module: ModuleId) -> bool {
-        self.library.iter().any(|linked| linked.id == module)
+    /// The crate `key` links, when it is not the crate itself.
+    pub fn linked_crate(&self, key: CrateKey) -> Option<&Linked> {
+        self.linked.iter().find(|linked| linked.key == key)
     }
+
+    /// The layouts the items of the crate `key`, this one or one it links, need and hand on.
+    pub fn layouts_of(&self, key: CrateKey) -> Option<&Layouts> {
+        if key == self.key {
+            return Some(&self.layouts);
+        }
+        self.linked_crate(key).map(|linked| &linked.layouts)
+    }
+
+    /// Where `span` is in the source of the linked crate it belongs to.
+    pub fn linked_location(&self, span: SpanId) -> Option<&Location> {
+        self.linked_crate(span.krate)?.spans.get(span.index)
+    }
+}
+
+/// A crate another links: its modules, generated with it and named as it names them, and
+/// where its generated code is.
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Linked {
+    pub key: CrateKey,
+    pub name: String,
+    pub origin: Origin,
+    pub modules: Vec<Module>,
+    /// Where each of its spans is in its source.
+    pub spans: Vec<Location>,
+    /// The layouts its items need and hand on.
+    pub layouts: Layouts,
+}
+
+/// Where the generated code of a linked crate is.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum Origin {
+    /// The library of the package being built, at the root of the output.
+    Package,
+    /// A dependency generated in the build, in a directory of its own in the output.
+    Dependency { directory: String },
+    /// A dependency published as a package of the output language, imported by its name.
+    Published { specifier: String },
 }
 
 /// One Rust module and the items declared directly in it.

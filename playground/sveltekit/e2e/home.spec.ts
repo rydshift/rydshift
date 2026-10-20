@@ -26,25 +26,3 @@ test.describe("Home Page", () => {
 		expect(errors).toEqual([]);
 	});
 });
-
-test.describe("Transpiled Code Integration", () => {
-	// These tests will be expanded once the playground has actual
-	// Svelte components using transpiled Rust code.
-
-	test.skip("should render components using transpiled Rust types", async ({
-		page,
-	}) => {
-		await page.goto("/");
-		// Add assertions once components are implemented
-	});
-
-	test.skip("should handle Result types correctly in UI", async ({ page }) => {
-		await page.goto("/");
-		// Test Result.Ok and Result.Err rendering
-	});
-
-	test.skip("should handle Option types correctly in UI", async ({ page }) => {
-		await page.goto("/");
-		// Test Option.Some and Option.None rendering
-	});
-});

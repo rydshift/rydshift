@@ -1,13 +1,17 @@
 //! Trait implementations required by iterator calls.
 
+use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{GenericArgsRef, TyKind};
+use rustc_middle::ty::{GenericArgs, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
 use rustc_span::{Span, sym};
 
 use super::super::body::BodyResolver;
+use super::super::selection::select_impl;
 use crate::ir::call::Proof;
-use crate::ir::std_item::StdTrait;
+use crate::ir::expression::{CoercionKind, Expression, ExpressionKind};
 use crate::ir::std_item::iter::IterFunction;
+use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::types::Type;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(super) fn iterator_impls(
@@ -35,8 +39,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Gt
             | IterFunction::Ge
             | IterFunction::IsSorted => Some(StdTrait::PartialOrd),
-            IterFunction::Cycle => Some(StdTrait::Clone),
-            IterFunction::RepeatN
+            IterFunction::Cycle
+            | IterFunction::RepeatN
             | IterFunction::IntoIter
             | IterFunction::Enumerate
             | IterFunction::Filter
@@ -47,6 +51,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::CollectOptionVec
             | IterFunction::CollectResultVec
             | IterFunction::CollectString
+            | IterFunction::CollectOptionString
+            | IterFunction::CollectResultString
+            | IterFunction::CollectUnit
+            | IterFunction::CollectOptionUnit
+            | IterFunction::CollectResultUnit
             | IterFunction::Count
             | IterFunction::Find
             | IterFunction::Copied
@@ -65,6 +74,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Next
             | IterFunction::FlatMap
             | IterFunction::Flatten
+            | IterFunction::FlatMapFused
+            | IterFunction::FlattenFused
             | IterFunction::Scan
             | IterFunction::Fold
             | IterFunction::TryFold
@@ -85,6 +96,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Cloned
             | IterFunction::MapWhile
             | IterFunction::Fuse
+            | IterFunction::FuseFused
             | IterFunction::ByRef
             | IterFunction::Reduce
             | IterFunction::FindMap
@@ -105,8 +117,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::NextIf
             | IterFunction::TryForEach
             | IterFunction::TryForEachOption
-            | IterFunction::TryForEachResult => None,
+            | IterFunction::TryForEachResult
+            | IterFunction::IsSortedBy
+            | IterFunction::IsSortedByKey => None,
         };
+        // A cycle keeps a clone of the iterator, and runs a clone of that again each time.
+        if function == IterFunction::Cycle
+            && let Some(iterator) = self.call_argument_source_type(id)
+        {
+            impls.push(self.prove(StdTrait::Clone, iterator, &[], span));
+        }
+        // What `copied` copies its items through, where a part of them is a type parameter:
+        // what it copies is its second type argument.
+        if function == IterFunction::Copied
+            && let Some(item) = generic_args.types().nth(1)
+        {
+            impls.extend(self.copy_bound_parts(item, span));
+        }
         if let Some(needed) = of_items
             && let Some(element) = self.iterator_item_source_type(id)
         {
@@ -115,34 +142,31 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // What `flatten` flattens, and what `flat_map`'s closure gives, is proved
         // `IntoIterator` when it is an option or a result: the proof says which, since neither
         // is an iterator of what it holds without its `iter`.
-        let flattened = if function == IterFunction::Flatten {
+        let flattened = if function.flattens() && !function.maps_then_flattens() {
             self.iterator_item_source_type(id)
-        } else if function == IterFunction::FlatMap {
+        } else if function.maps_then_flattens() {
             generic_args.types().nth(1)
         } else {
             None
         };
         if let Some(flattened) = flattened
-            && let TyKind::Adt(adt, _) = flattened.peel_refs().kind()
-            && [sym::Option, sym::Result]
-                .into_iter()
-                .any(|item| self.resolver.tcx.is_diagnostic_item(item, adt.did()))
+            && (self.program_iterable(flattened)
+                || matches!(flattened.peel_refs().kind(), TyKind::Adt(adt, _)
+                    if [sym::Option, sym::Result]
+                        .into_iter()
+                        .any(|item| self.resolver.tcx.is_diagnostic_item(item, adt.did()))))
         {
             impls.push(self.prove(StdTrait::IntoIterator, flattened, &[], span));
         }
+        // What `cloned` clones is its second type argument.
         if function == IterFunction::Cloned
-            && let Some(element) = self.iterator_item_source_type(id)
+            && let Some(element) = generic_args.types().nth(1)
         {
-            impls.push(self.prove(StdTrait::Clone, element.peel_refs(), &[], span));
+            impls.push(self.prove(StdTrait::Clone, element, &[], span));
         }
         if let Some(receiver) = self.call_argument_source_type(id) {
             let receiver = receiver.peel_refs();
-            let proved = match receiver.kind() {
-                TyKind::Param(_) => true,
-                TyKind::Adt(definition, _) => self.resolver.is_user(definition.did()),
-                _ => false,
-            };
-            if proved {
+            if self.program_iterable(receiver) {
                 impls.push(self.prove(StdTrait::Iterator, receiver, &[], span));
             }
         }
@@ -160,6 +184,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::CollectOptionVec
             | IterFunction::CollectResultVec
             | IterFunction::CollectString
+            | IterFunction::CollectOptionString
+            | IterFunction::CollectResultString
+            | IterFunction::CollectUnit
+            | IterFunction::CollectOptionUnit
+            | IterFunction::CollectResultUnit
             | IterFunction::Count
             | IterFunction::Eq
             | IterFunction::Find
@@ -179,6 +208,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Next
             | IterFunction::FlatMap
             | IterFunction::Flatten
+            | IterFunction::FlatMapFused
+            | IterFunction::FlattenFused
             | IterFunction::Scan
             | IterFunction::Fold
             | IterFunction::TryFold
@@ -196,6 +227,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Cloned
             | IterFunction::MapWhile
             | IterFunction::Fuse
+            | IterFunction::FuseFused
             | IterFunction::ByRef
             | IterFunction::Reduce
             | IterFunction::FindMap
@@ -225,11 +257,124 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Le
             | IterFunction::Gt
             | IterFunction::Ge
-            | IterFunction::IsSorted => None,
+            | IterFunction::IsSorted
+            | IterFunction::IsSortedBy
+            | IterFunction::IsSortedByKey => None,
         };
         if let Some(ty) = ordered {
             impls.push(self.prove(StdTrait::Ord, ty, &[], span));
         }
+        // `is_sorted_by_key` compares the keys by `PartialOrd::le`.
+        if function == IterFunction::IsSortedByKey
+            && let Some(key) = generic_args.types().nth(2)
+        {
+            impls.push(self.prove(StdTrait::PartialOrd, key, &[], span));
+        }
         impls
+    }
+
+    /// The arguments of a call of the standard library's function `def_id`. One it takes as a
+    /// type parameter bound by `IntoIterator` that is the program's or generic code's is made
+    /// an iterator by its own `into_iter`, which the coercion's proof says.
+    pub(super) fn std_arguments(
+        &mut self,
+        def_id: DefId,
+        args: &[ExprId],
+        span: Span,
+    ) -> Vec<Expression> {
+        let tcx = self.resolver.tcx;
+        let into_iterator = tcx.get_diagnostic_item(sym::IntoIterator);
+        // `into_iter` is itself what makes the iterator.
+        if into_iterator.is_some() && tcx.trait_of_assoc(def_id) == into_iterator {
+            return args.iter().map(|argument| self.expr(*argument)).collect();
+        }
+        let identity = GenericArgs::identity_for_item(tcx, def_id);
+        let clauses: Vec<_> = tcx
+            .clauses_of(def_id)
+            .instantiate(tcx, identity)
+            .clauses
+            .into_iter()
+            .filter_map(|clause| clause.skip_normalization().as_trait_clause())
+            .collect();
+        let signature = tcx.instantiate_bound_regions_with_erased(
+            tcx.fn_sig(def_id)
+                .instantiate_identity()
+                .skip_normalization(),
+        );
+        let iterated: Vec<bool> = signature
+            .inputs()
+            .iter()
+            .map(|input| {
+                matches!(input.kind(), TyKind::Param(_))
+                    && clauses.iter().any(|bound| {
+                        Some(bound.def_id()) == into_iterator
+                            && bound.self_ty().skip_binder() == *input
+                    })
+            })
+            .collect();
+        args.iter()
+            .enumerate()
+            .map(|(index, argument)| {
+                let value = self.expr(*argument);
+                let ty = self.thir[*argument].ty;
+                if !iterated.get(index).copied().unwrap_or(false)
+                    || !self.program_iterable(ty.peel_refs())
+                {
+                    return value;
+                }
+                let proof = self.prove(StdTrait::IntoIterator, ty, &[], span);
+                Expression {
+                    ty: self.made_iterator_type(ty, &value.ty, span),
+                    span: value.span,
+                    kind: ExpressionKind::Coerce {
+                        kind: CoercionKind::IntoIterator {
+                            proof: Box::new(proof),
+                        },
+                        operand: Box::new(value),
+                    },
+                }
+            })
+            .collect()
+    }
+
+    /// The type of the runtime's iterator a value of type `ty`, `resolved` in the IR, is made
+    /// by its own `into_iter`: an iterator of its items, which owns the value where it has
+    /// a destructor.
+    fn made_iterator_type(&self, ty: Ty<'tcx>, resolved: &Type, span: Span) -> Type {
+        let tcx = self.resolver.tcx;
+        let item = tcx.get_diagnostic_item(sym::IntoIteratorItem).map(|item| {
+            let projection = Ty::new_projection(tcx, IsRigid::No, item, [ty]);
+            tcx.try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(projection))
+                .unwrap_or(projection)
+        });
+        let item = item.map_or(Type::Never, |item| self.ty(item, span));
+        let owned = ty
+            .needs_drop(tcx, self.typing_env)
+            .then(|| resolved.clone());
+        Type::Std(
+            StdType::Iterator,
+            std::iter::once(item).chain(owned).collect(),
+        )
+    }
+
+    /// Whether a value of type `ty` is iterated through its own impls rather than as a type of
+    /// the standard library's: a type of the program's, a type parameter, or an associated type
+    /// generic code names.
+    fn program_iterable(&self, ty: Ty<'tcx>) -> bool {
+        match ty.kind() {
+            TyKind::Param(_) | TyKind::Alias(..) => true,
+            TyKind::Adt(definition, _) => self.resolver.is_user(definition.did()),
+            _ => false,
+        }
+    }
+
+    /// Whether `iterator` is `FusedIterator`, which `fuse` keeps and asks again once it ends.
+    pub(super) fn is_fused(&self, iterator: Ty<'tcx>) -> bool {
+        let tcx = self.resolver.tcx;
+        tcx.lang_items()
+            .fused_iterator_trait()
+            .is_some_and(|fused| {
+                select_impl(tcx, self.typing_env, TraitRef::new(tcx, fused, [iterator])).is_some()
+            })
     }
 }

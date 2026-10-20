@@ -4,6 +4,9 @@ import { unwrapSome } from "../option/option.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { Iter, isPresent } from "./iter.ts";
 import { from, of } from "./sources.ts";
+import { map } from "./adapters.ts";
+import { lessOrEqual } from "../cmp/cmp.ts";
+import { unwinding, withCleanup } from "../lang/panic.ts";
 
 /**
  * Walks this iterator beside `other`, as the comparisons do: an item of each is handed to
@@ -16,7 +19,7 @@ export function beside<T, U, R>(self: Iter<T>, against: Iterable<U>, decide: (le
   const other: Iter<U> = Array.isArray(against)
     ? of<U>(against, dropOther)
     : from(against);
-  try {
+  return withCleanup(() => {
     while (true) {
       const left = self.next();
       if (!isPresent(left)) {
@@ -30,7 +33,7 @@ export function beside<T, U, R>(self: Iter<T>, against: Iterable<U>, decide: (le
       try {
         right = other.next();
       } catch (error) {
-        dropItem?.(leftValue);
+        unwinding(error, () => dropItem?.(leftValue));
         throw error;
       }
       if (!isPresent(right)) {
@@ -38,25 +41,13 @@ export function beside<T, U, R>(self: Iter<T>, against: Iterable<U>, decide: (le
         return ended("Greater");
       }
       const rightValue = unwrapSome(right);
-      let verdict: R | undefined;
-      try {
-        verdict = decide(leftValue, rightValue);
-      } finally {
-        try {
-          dropOther?.(rightValue);
-        } finally {
-          dropItem?.(leftValue);
-        }
-      }
+      const verdict = withCleanup(
+        () => decide(leftValue, rightValue),
+        () => withCleanup(() => dropOther?.(rightValue), () => dropItem?.(leftValue)),
+      );
       if (verdict !== undefined) return verdict;
     }
-  } finally {
-    try {
-      other.drop();
-    } finally {
-      self.drop();
-    }
-  }
+  }, () => withCleanup(() => other.drop(), () => self.drop()));
 }
 
 export function eq<T, U>(self: Iter<T>, other: Iterable<U>, eq: { eq(left: T, right: U): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
@@ -135,27 +126,30 @@ export function partialGe<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partia
   return ordering === "Greater" || ordering === "Equal";
 }
 
-/** `is_sorted`: each item is dropped when the next one replaces it, and the last at the end. */
-export function isSorted<T>(self: Iter<T>, ord: PartialOrd<T>, dropItem?: (value: T) => void): boolean {
+/**
+ * `is_sorted_by`: each item is compared with the one before it, which it then replaces and
+ * which is dropped. One that is out of order is dropped before the one before it.
+ */
+export function isSortedBy<T>(self: Iter<T>, compare: (left: T, right: T) => boolean, dropItem?: (value: T) => void): boolean {
   const first = self.next();
   if (!isPresent(first)) {
     self.drop();
     return true;
   }
   let previous = unwrapSome(first);
-  try {
+  return withCleanup(() => {
     while (true) {
       const value = self.next();
       if (!isPresent(value)) return true;
       const current = unwrapSome(value);
-      let ordering: Ordering | null;
+      let ordered: boolean;
       try {
-        ordering = ord.partialCmp(previous, current);
+        ordered = compare(previous, current);
       } catch (error) {
-        dropItem?.(current);
+        unwinding(error, () => dropItem?.(current));
         throw error;
       }
-      if (ordering === null || ordering === "Greater") {
+      if (!ordered) {
         dropItem?.(current);
         return false;
       }
@@ -163,11 +157,15 @@ export function isSorted<T>(self: Iter<T>, ord: PartialOrd<T>, dropItem?: (value
       previous = current;
       dropItem?.(replaced);
     }
-  } finally {
-    try {
-      dropItem?.(previous);
-    } finally {
-      self.drop();
-    }
-  }
+  }, () => withCleanup(() => dropItem?.(previous), () => self.drop()));
+}
+
+/** `is_sorted`: `is_sorted_by` with `PartialOrd::le`. */
+export function isSorted<T>(self: Iter<T>, ord: PartialOrd<T>, dropItem?: (value: T) => void): boolean {
+  return isSortedBy(self, (left, right) => lessOrEqual(ord, left, right), dropItem);
+}
+
+/** `is_sorted_by_key`: the keys of the items, `is_sorted`. */
+export function isSortedByKey<T, K>(self: Iter<T>, key: (value: T) => K, ord: PartialOrd<K>, dropKey?: (key: K) => void): boolean {
+  return isSorted(map(self, key), ord, dropKey);
 }

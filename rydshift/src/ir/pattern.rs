@@ -6,25 +6,25 @@ use super::expression::Literal;
 use super::symbol::{LocalId, SpanId, SymbolId};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
-pub enum BindingMode {
-    ByValue,
-    BySharedReference,
-    ByMutableReference,
-}
-
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ReferenceMutability {
     Shared,
     Mutable,
 }
 
+/// How a binding takes what it matches.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum BindingRead {
+    /// Moves it out of the value matched.
     Move,
+    /// Copies it, leaving the value matched whole.
     Copy {
         bound_parts: Vec<Proof>,
         span: SpanId,
     },
+    /// Borrows it, leaving the value matched whole.
+    Shared,
+    /// Borrows it to change it, leaving the value matched whole.
+    Mutable,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -53,12 +53,10 @@ pub enum Pattern {
     Wildcard,
     Binding {
         local: LocalId,
-        mode: BindingMode,
         read: BindingRead,
     },
     BindingAt {
         local: LocalId,
-        mode: BindingMode,
         read: BindingRead,
         pattern: Box<Pattern>,
     },
@@ -70,12 +68,14 @@ pub enum Pattern {
     Literal {
         value: Literal,
         ty: super::types::Type,
+        span: super::symbol::SpanId,
     },
     Range {
         low: Option<Literal>,
         high: Option<Literal>,
         inclusive: bool,
         ty: super::types::Type,
+        span: super::symbol::SpanId,
     },
     Or(Vec<Pattern>),
     /// A tuple pattern's explicitly matched fields, by tuple index.

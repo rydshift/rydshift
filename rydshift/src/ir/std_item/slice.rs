@@ -35,6 +35,13 @@ pub enum SliceFunction {
     BinarySearchByKey,
     SplitFirstMut,
     SplitLastMut,
+    SortByCachedKey,
+    SelectNthUnstable,
+    SelectNthUnstableBy,
+    SelectNthUnstableByKey,
+    IsSorted,
+    IsSortedBy,
+    IsSortedByKey,
 }
 
 impl SliceFunction {
@@ -73,6 +80,13 @@ impl SliceFunction {
             "core::slice::slice::binary_search_by_key" => Some(Self::BinarySearchByKey),
             "core::slice::slice::split_first_mut" => Some(Self::SplitFirstMut),
             "core::slice::slice::split_last_mut" => Some(Self::SplitLastMut),
+            "core::slice::slice::sort_by_cached_key" => Some(Self::SortByCachedKey),
+            "core::slice::slice::select_nth_unstable" => Some(Self::SelectNthUnstable),
+            "core::slice::slice::select_nth_unstable_by" => Some(Self::SelectNthUnstableBy),
+            "core::slice::slice::select_nth_unstable_by_key" => Some(Self::SelectNthUnstableByKey),
+            "core::slice::slice::is_sorted" => Some(Self::IsSorted),
+            "core::slice::slice::is_sorted_by" => Some(Self::IsSortedBy),
+            "core::slice::slice::is_sorted_by_key" => Some(Self::IsSortedByKey),
             _ => None,
         }
     }

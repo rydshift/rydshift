@@ -14,8 +14,8 @@ use crate::codegen::traits::Codegen;
 use crate::ir::adt::AdtKind;
 use crate::ir::constructor::StdConstructor;
 use crate::ir::expression::Expression;
-use crate::ir::pattern::{BindingMode, BindingRead, Pattern, SliceKind, SliceRest, SliceRestView};
-use crate::ir::symbol::{LocalId, SpanId, SymbolId};
+use crate::ir::pattern::{BindingRead, Pattern, SliceKind, SliceRest, SliceRestView};
+use crate::ir::symbol::{LocalId, SymbolId};
 use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -46,16 +46,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         match pattern {
             Pattern::Wildcard => js.bool(true),
-            Pattern::Binding { local, mode, read } => {
-                self.bind_pattern_place(*local, *mode, read, place)
-            }
+            Pattern::Binding { local, read } => self.bind_pattern_place(*local, read, place),
             Pattern::BindingAt {
                 local,
-                mode,
                 read,
                 pattern,
             } => self.conjunction([
-                self.bind_pattern_place(*local, *mode, read, place),
+                self.bind_pattern_place(*local, read, place),
                 self.pattern_place_condition(pattern, place),
             ]),
             Pattern::Deref {
@@ -66,20 +63,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 let inner = place.clone().dereference(*mutability, pointee, self.index);
                 self.pattern_place_condition(pattern, &inner)
             }
-            Pattern::Literal { value, ty } => js.binary(
+            Pattern::Literal { value, ty, span } => js.binary(
                 place.read(self),
                 BinaryOperator::StrictEquality,
-                self.literal(value, ty, SpanId(0)),
+                self.literal(value, ty, *span),
             ),
             Pattern::Range {
                 low,
                 high,
                 inclusive,
                 ty,
+                span,
             } => {
                 let mut conditions = Vec::new();
                 if let Some(low) = low {
-                    let low = self.literal(low, ty, SpanId(0));
+                    let low = self.literal(low, ty, *span);
                     conditions.push(js.binary(
                         self.comparable_pattern_value(low, ty),
                         BinaryOperator::LessEqualThan,
@@ -87,7 +85,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     ));
                 }
                 if let Some(high) = high {
-                    let high = self.literal(high, ty, SpanId(0));
+                    let high = self.literal(high, ty, *span);
                     conditions.push(js.binary(
                         self.comparable_pattern_value(place.read(self), ty),
                         if *inclusive {
@@ -130,7 +128,6 @@ impl<'a> TsCodegen<'_, 'a> {
     fn bind_pattern_place(
         &self,
         local: LocalId,
-        mode: BindingMode,
         read: &BindingRead,
         place: &PatternPlace,
     ) -> JsExpression<'a> {
@@ -140,44 +137,36 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
             return self.js.bool(false);
         };
-        let value = match mode {
-            BindingMode::ByValue => match read {
-                BindingRead::Move => place.read(self),
-                BindingRead::Copy { bound_parts, span } => {
-                    let mut copied = None;
-                    let statements = self.collect(|| {
-                        copied = Some(self.copy_value(
-                            place.read(self),
+        let value = match read {
+            BindingRead::Move | BindingRead::Shared => place.read(self),
+            BindingRead::Copy { bound_parts, span } => {
+                let mut copied = None;
+                let statements = self.collect(|| {
+                    copied =
+                        Some(self.copy_value(place.read(self), &declared.ty, bound_parts, *span));
+                });
+                let Some(copied) = copied else {
+                    return self.rejected(*span, "rydshift: copied pattern binding is missing");
+                };
+                if statements.is_empty() {
+                    copied
+                } else {
+                    let mut closure_copy = None;
+                    let closure_statements = self.collect(|| {
+                        closure_copy = Some(self.copy_value(
+                            place.without_narrowing().read(self),
                             &declared.ty,
                             bound_parts,
                             *span,
                         ));
                     });
-                    let Some(copied) = copied else {
+                    let Some(closure_copy) = closure_copy else {
                         return self.rejected(*span, "rydshift: copied pattern binding is missing");
                     };
-                    if statements.is_empty() {
-                        copied
-                    } else {
-                        let mut closure_copy = None;
-                        let closure_statements = self.collect(|| {
-                            closure_copy = Some(self.copy_value(
-                                place.without_narrowing().read(self),
-                                &declared.ty,
-                                bound_parts,
-                                *span,
-                            ));
-                        });
-                        let Some(closure_copy) = closure_copy else {
-                            return self
-                                .rejected(*span, "rydshift: copied pattern binding is missing");
-                        };
-                        self.wrap_copy_branch(closure_copy, closure_statements, &declared.ty)
-                    }
+                    self.wrap_copy_branch(closure_copy, closure_statements, &declared.ty)
                 }
-            },
-            BindingMode::BySharedReference => place.read(self),
-            BindingMode::ByMutableReference => match &declared.ty {
+            }
+            BindingRead::Mutable => match &declared.ty {
                 Type::Reference { pointee, .. } => place.borrow_mut(self, pointee),
                 Type::Unit
                 | Type::Never

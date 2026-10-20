@@ -1,0 +1,147 @@
+//! The runtime's records of `Clone` of what it holds as functions and iterators of its own,
+//! each a function of the namespace of what it clones.
+
+use super::RuntimeValue;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CloneFunction {
+    Array,
+    Uncounted,
+    Text,
+    Record,
+    Map,
+    Filter,
+    FilterMap,
+    Enumerate,
+    Zip,
+    Chain,
+    Take,
+    Skip,
+    TakeWhile,
+    SkipWhile,
+    MapWhile,
+    StepBy,
+    Rev,
+    FlatMap,
+    Flatten,
+    Scan,
+    Inspect,
+    Fuse,
+    Cycle,
+    Peekable,
+    Successors,
+    FromFn,
+    Repeat,
+    RepeatN,
+    Copied,
+    HashSetDifference,
+    HashSetUnion,
+    HashSetSymmetricDifference,
+    BTreeSetDifference,
+    BTreeSetIntersection,
+    BTreeSetUnion,
+    BTreeSetSymmetricDifference,
+    StrEscapeDebug,
+    Lowercase,
+    Uppercase,
+    /// A closure that holds values a clone copies.
+    Remade,
+    /// What holds nothing a clone copies.
+    Shared,
+}
+
+impl CloneFunction {
+    pub const fn namespace(self) -> RuntimeValue {
+        match self {
+            Self::HashSetDifference | Self::HashSetUnion | Self::HashSetSymmetricDifference => {
+                RuntimeValue::HashSet
+            }
+            Self::BTreeSetDifference
+            | Self::BTreeSetIntersection
+            | Self::BTreeSetUnion
+            | Self::BTreeSetSymmetricDifference => RuntimeValue::BTreeSet,
+            Self::StrEscapeDebug => RuntimeValue::Str,
+            Self::Lowercase => RuntimeValue::ToLowercase,
+            Self::Uppercase => RuntimeValue::ToUppercase,
+            Self::Remade | Self::Shared => RuntimeValue::Closure,
+            Self::Array
+            | Self::Uncounted
+            | Self::Text
+            | Self::Record
+            | Self::Map
+            | Self::Filter
+            | Self::FilterMap
+            | Self::Enumerate
+            | Self::Zip
+            | Self::Chain
+            | Self::Take
+            | Self::Skip
+            | Self::TakeWhile
+            | Self::SkipWhile
+            | Self::MapWhile
+            | Self::StepBy
+            | Self::Rev
+            | Self::FlatMap
+            | Self::Flatten
+            | Self::Scan
+            | Self::Inspect
+            | Self::Fuse
+            | Self::Cycle
+            | Self::Peekable
+            | Self::Successors
+            | Self::FromFn
+            | Self::Repeat
+            | Self::RepeatN
+            | Self::Copied => RuntimeValue::Iter,
+        }
+    }
+
+    /// Whether the record is made by calling the function; a case mapping's is the value.
+    pub const fn is_made(self) -> bool {
+        !matches!(self, Self::Lowercase | Self::Uppercase)
+    }
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Array => "cloneArray",
+            Self::Uncounted => "cloneUncounted",
+            Self::Text => "cloneText",
+            Self::Record => "cloneRecord",
+            Self::Map => "cloneMap",
+            Self::Filter => "cloneFilter",
+            Self::FilterMap => "cloneFilterMap",
+            Self::Enumerate => "cloneEnumerate",
+            Self::Zip => "cloneZip",
+            Self::Chain => "cloneChain",
+            Self::Take => "cloneTake",
+            Self::Skip => "cloneSkip",
+            Self::TakeWhile => "cloneTakeWhile",
+            Self::SkipWhile => "cloneSkipWhile",
+            Self::MapWhile => "cloneMapWhile",
+            Self::StepBy => "cloneStepBy",
+            Self::Rev => "cloneRev",
+            Self::FlatMap => "cloneFlatMap",
+            Self::Flatten => "cloneFlatten",
+            Self::Scan => "cloneScan",
+            Self::Inspect => "cloneInspect",
+            Self::Fuse => "cloneFuse",
+            Self::Cycle => "cloneCycle",
+            Self::Peekable => "clonePeekable",
+            Self::Successors => "cloneSuccessors",
+            Self::FromFn => "cloneFromFn",
+            Self::Repeat => "cloneRepeat",
+            Self::RepeatN => "cloneRepeatN",
+            Self::Copied => "cloneCopied",
+            Self::HashSetDifference | Self::BTreeSetDifference => "cloneDifference",
+            Self::HashSetUnion | Self::BTreeSetUnion => "cloneUnion",
+            Self::HashSetSymmetricDifference | Self::BTreeSetSymmetricDifference => {
+                "cloneSymmetricDifference"
+            }
+            Self::BTreeSetIntersection => "cloneIntersection",
+            Self::StrEscapeDebug => "cloneEscapeDebug",
+            Self::Lowercase | Self::Uppercase => "Clone",
+            Self::Remade => "cloneRemade",
+            Self::Shared => "cloneShared",
+        }
+    }
+}

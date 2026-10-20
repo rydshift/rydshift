@@ -111,6 +111,7 @@ named_methods! {
         FromBeBytes = "from_be_bytes",
         FromNeBytes = "from_ne_bytes",
         IsPowerOfTwo = "is_power_of_two",
+        IsMultipleOf = "is_multiple_of",
         NextPowerOfTwo = "next_power_of_two",
         CheckedNextPowerOfTwo = "checked_next_power_of_two",
         WrappingNextPowerOfTwo = "wrapping_next_power_of_two",

@@ -24,6 +24,11 @@ fn twice<T: Clone>(value: Option<&T>) -> Option<(T, T)> {
     value.map(|inner| (inner.clone(), inner.clone()))
 }
 
+fn first_copied<T: Copy>(values: &[T]) -> Option<T> {
+    let first = *values.first()?;
+    Some(first)
+}
+
 fn is_wanted<T: PartialEq>(value: Option<&T>, wanted: &T) -> bool {
     value.is_some_and(|inner| inner == wanted)
 }
@@ -120,6 +125,7 @@ fn concrete() {
 
 pub fn main() {
     concrete();
+    println!("{:?} {:?}", first_copied(&[7, 8]), first_copied::<f64>(&[]));
     println!("{} {}", unwrap_it(Some(3)), expect_it(Some("text")));
     println!("{} {}", or_fallback(None, 4), or_fallback(Some(5), 4));
     println!(

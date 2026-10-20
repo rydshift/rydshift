@@ -29,7 +29,7 @@ use crate::ir::generics::Generics;
 use crate::ir::item::{Code, Function, TypeAlias};
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::StdType;
-use crate::ir::types::{AssociatedTypeId, Captures, StdAssociatedType, Type};
+use crate::ir::types::{AssociatedTypeId, Captures, Cloning, StdAssociatedType, Type};
 use projections::collect_projections;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -140,6 +140,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             params: params.to_vec(),
             output: Box::new(output.clone()),
             captures: Captures::None,
+            cloning: Cloning::Shares,
         })
     }
 
@@ -290,11 +291,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         if self.hasher_parameter(&param.ty, parent, &function.generics) {
                             self.runtime_type(RuntimeType::Hasher)
                         } else {
-                            self.callable_parameter_type(&param.ty, parent, &function.generics)
-                                .map_or_else(
-                                    || self.receiver_type(&param.ty, &param.ty),
-                                    |ty| self.compile_type(&ty),
-                                )
+                            self.receiver_type(&param.ty, &param.ty)
                         },
                     ),
                     optional: false,
@@ -324,13 +321,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .chain(function.generics.bounds.iter()),
             &mut params,
         );
+        params.extend(self.bind_layouts(function.symbol));
         params.extend(self.bind_parameter_glue(parent, &function.generics));
         let checked = function.reachable
             && parent.is_none_or(|generics| generics.bounds.is_empty())
             && function.generics.bounds.is_empty();
-        let flags = self.parameter_flags(parameters);
-        let body = self.collect(|| {
-            if checked {
+        let body = self.bind_parameters(
+            parameters,
+            || {
+                if !checked {
+                    return;
+                }
                 for (declared, emitted) in parameters.iter().zip(&params) {
                     if let Some(namespace) = Self::boundary_namespace(&declared.ty) {
                         let expect = self.runtime_member(namespace, ScalarMethod::Expect.as_str());
@@ -338,24 +339,23 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         self.push(self.js.expr_stmt(call));
                     }
                 }
-            }
-            for (declared, emitted) in parameters.iter().zip(&params) {
-                if let Some(pattern) = &declared.pattern {
-                    self.bind_pattern_value(pattern, self.js.ident(&emitted.name));
-                }
-            }
-            self.expression_into(&function_body.value, &Dest::Return);
-        });
-        let body = self.dropping_parameters(parameters, flags, body);
+            },
+            || self.expression_into(&function_body.value, &Dest::Return),
+        );
         JsFunction {
             type_params: parent
                 .into_iter()
                 .flat_map(|generics| &generics.params)
                 .chain(&function.generics.params)
                 .filter_map(|param| match param.kind {
+                    // A parameter that stands for a callable is one of its signature.
                     GenericParamKind::Type => Some(TypeParam {
                         name: self.generic_parameter(&param.id),
-                        constraint: None,
+                        constraint: self
+                            .callable_parameters
+                            .borrow()
+                            .get(&param.id)
+                            .map(|callable| self.compile_type(callable)),
                     }),
                     GenericParamKind::Const(_) => None,
                 })

@@ -323,7 +323,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if drops.is_empty() {
             restore
         } else {
-            vec![self.js.try_finally(drops, restore)]
+            vec![self.cleanup(drops, restore)]
         }
     }
 

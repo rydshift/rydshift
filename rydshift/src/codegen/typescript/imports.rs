@@ -6,7 +6,7 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 
 use super::TsCodegen;
 use super::island::has_island;
-use super::paths::{island_loader_file, module_file, relative_specifier};
+use super::paths::{import_specifier, island_loader_file, module_file, relative_specifier};
 use super::runtime::island::ISLAND_BINDING;
 use super::runtime::process::ProcessMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
@@ -99,13 +99,13 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         for (module, names) in by_module {
             if let Some(source) = self.index.module(module) {
-                let specifier = relative_specifier(&own_file, &module_file(self.krate, source));
+                let specifier = import_specifier(&own_file, self.krate, source);
                 statements.push(js.import(&names, &specifier, false));
             }
         }
         for (module, names) in type_by_module {
             if let Some(source) = self.index.module(module) {
-                let specifier = relative_specifier(&own_file, &module_file(self.krate, source));
+                let specifier = import_specifier(&own_file, self.krate, source);
                 statements.push(js.import(&names, &specifier, true));
             }
         }

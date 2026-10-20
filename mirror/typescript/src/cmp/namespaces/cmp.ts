@@ -1,8 +1,6 @@
 // The `Cmp` namespace: exactly the functions and records generated code reaches through it.
 export {
-	maxOrd,
-	minOrd,
-	clampOrd,
+	clamp,
 	Reverse,
 	max,
 	min,
@@ -10,4 +8,9 @@ export {
 	minBy,
 	maxByKey,
 	minByKey,
+	lessThan as lt,
+	lessOrEqual as le,
+	greaterThan as gt,
+	greaterOrEqual as ge,
+	notEqual as ne,
 } from "../cmp.ts";

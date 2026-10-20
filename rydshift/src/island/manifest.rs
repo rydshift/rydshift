@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use crate::codegen::traits::{HostImport, IslandTarget};
 
 /// Which target of a package a crate is.
-#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
 pub enum Unit {
     #[default]
     Library,
@@ -166,7 +166,8 @@ pub struct ForeignImport {
 
 /// What selection knows of the build of a crate's island: everything but what the crate is
 /// and where the back end wants the result.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct IslandBuild {
     pub target: IslandTarget,
     pub provides: Vec<HostImport>,

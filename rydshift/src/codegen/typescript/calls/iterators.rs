@@ -1,24 +1,25 @@
 //! Iterator construction, adapters, and consumers.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{Expression as JsExpression, TSType};
 
 use super::super::TsCodegen;
-use super::super::js::Param as JsParam;
-use super::super::runtime::iterator::IterMethod;
-use super::super::runtime::iterator::{IteratorMethod, IteratorRecordMethod};
+use super::super::index_number;
+use super::super::runtime::iterator::IteratorMethod;
+use super::super::runtime::iterator::{FuseEnd, IterMethod};
 use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{DurationMethod, RuntimeValue};
-use super::instantiate::instantiate_type;
+use super::iterator_functions::{
+    compares_iterators, consumes_iterator, hands_item_glue, is_source, iter_method,
+};
 use super::numeric::Numeric;
 use super::vec::element_of;
 use crate::codegen::traits::Codegen;
-use crate::ir::call::{Proof, ProofSource, TraitId};
+use crate::ir::call::{Proof, TraitId};
 use crate::ir::expression::Expression;
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
-use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use crate::ir::types::{ArrayLength, Type};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn iter_call(
@@ -48,6 +49,14 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 arguments.push(record);
             }
+            // The value a source holds to give next is dropped when it is not taken.
+            if function == IterFunction::Successors {
+                arguments.extend(
+                    output
+                        .iterator_item()
+                        .and_then(|item| self.drop_function(item, span)),
+                );
+            }
             // The value that is repeated is dropped when it is not taken.
             if function == IterFunction::RepeatN {
                 arguments.extend(
@@ -56,17 +65,22 @@ impl<'a> TsCodegen<'_, 'a> {
                         .and_then(|value| self.drop_function(&value.ty, span)),
                 );
             }
-            return self.js.call(
+            // An empty iterator is handed nothing to say what it would yield.
+            let type_arguments = match output.iterator_item() {
+                Some(item) if function == IterFunction::Empty => vec![self.compile_type(item)],
+                Some(_) | None => Vec::new(),
+            };
+            return self.js.call_typed(
                 self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                type_arguments,
                 arguments,
             );
         }
         let Some(mut receiver) = values.next() else {
             return self.rejected(span, "rydshift: iterator call without a receiver");
         };
-        if let Some(bound) = impls
-            .iter()
-            .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator))
+        if let Some(receiver_ty) = source_arguments.first().map(|iterator| &iterator.ty)
+            && let Some(bound) = self.program_iterator(impls, receiver_ty)
             && let Some(record) = self.iterator_record(bound, span)
         {
             // An iterator that is taken by value is dropped by whatever it is wrapped in.
@@ -90,16 +104,35 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let mut arguments: Vec<JsExpression<'a>> = values.collect();
-        // An option or a result is an iterator of what it holds only through its `iter`.
-        if let Some(into) = self.flattened_into(function, impls) {
-            arguments.push(into);
-            let method = if function == IterFunction::Flatten {
-                IterMethod::FlattenInto
+        // A second iterator taken by value that is not an `Iter` of the runtime's becomes one.
+        if function.takes_other_iterator()
+            && let Some(other) = source_arguments.get(1)
+            && let Some(first) = arguments.first_mut()
+        {
+            let value = std::mem::replace(first, self.js.null());
+            *first = self.other_iterator(value, &other.ty, span);
+        }
+        // What `flatten` and `flat_map` flatten is held through a fuse, which keeps a fused
+        // iterator once it ends and drops any other.
+        if function.flattens() {
+            let end = if function.keeps_ended_source() {
+                FuseEnd::Keeps
             } else {
-                IterMethod::FlatMapInto
+                FuseEnd::Drops
             };
-            return self.js.call(
+            arguments.push(self.js.string(end.as_str()));
+        }
+        // An option or a result is an iterator of what it holds only through its `iter`.
+        if let Some(into) = self.flattened_into(function, impls, span) {
+            arguments.push(into);
+            let method = if function.maps_then_flattens() {
+                IterMethod::FlatMapInto
+            } else {
+                IterMethod::FlattenInto
+            };
+            return self.js.call_typed(
                 self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                self.adapter_type_arguments(function, output),
                 std::iter::once(receiver).chain(arguments),
             );
         }
@@ -130,13 +163,32 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => return self.js.undefined(),
             }
         }
-        // Every proof but the iterator's own is a record the method takes for its items: to
-        // copy, compare or order them.
-        for bound in impls
-            .iter()
-            .filter(|bound| bound.trait_ref.trait_id != TraitId::Std(StdTrait::Iterator))
-        {
-            let Some(record) = self.trait_record(bound, span) else {
+        // `copied` copies each item where a copy is not the value itself, through the proofs
+        // of `Copy` of its parts that are type parameters.
+        if function == IterFunction::Copied {
+            let copy = output
+                .iterator_item()
+                .and_then(|item| self.copy_function(item, impls, span));
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                std::iter::once(receiver).chain(copy),
+            );
+        }
+        // Every proof but how the iterators it takes are made and stepped is a record the
+        // method takes for its items: to copy, compare or order them.
+        for bound in impls.iter().filter(|bound| {
+            !matches!(
+                bound.trait_ref.trait_id,
+                TraitId::Std(StdTrait::Iterator | StdTrait::IntoIterator)
+            )
+        }) {
+            // A cycle clones the iterator it holds.
+            let record = if function == IterFunction::Cycle {
+                self.iterator_clone_record(bound, span)
+            } else {
+                self.trait_record(bound, span)
+            };
+            let Some(record) = record else {
                 return self.js.undefined();
             };
             arguments.push(record);
@@ -148,20 +200,40 @@ impl<'a> TsCodegen<'_, 'a> {
         if compares_iterators(function) {
             // Both sides are consumed, each with the glue of its own items.
             let own = item.and_then(|item| self.drop_function(item, span));
-            // The other side is an iterator, or a collection handed over by value.
-            let other = source_arguments
-                .get(1)
-                .and_then(|other| {
-                    other.ty.iterator_item().or_else(|| {
-                        (!matches!(other.ty, Type::Reference { .. }))
-                            .then(|| element_of(&other.ty))
-                            .flatten()
-                    })
-                })
-                .and_then(|item| self.drop_function(item, span));
+            let other = self.other_glue(source_arguments, span);
             if own.is_some() || other.is_some() {
                 arguments.push(own.unwrap_or_else(|| self.js.undefined()));
                 arguments.extend(other);
+            }
+        } else if matches!(function, IterFunction::Zip | IterFunction::Chain) {
+            // A collection handed over by value is the adapter's, which drops what it has not
+            // yielded.
+            arguments.extend(self.other_glue(source_arguments, span));
+        } else if function == IterFunction::Peekable || function.flattens() {
+            // The adapter holds items it yields: a peeked one, the rest of an inner collection.
+            let glue = output
+                .iterator_item()
+                .and_then(|yielded| self.drop_function(yielded, span));
+            // Arrays of one length flattened give their size hint by that length.
+            let inner = if function.maps_then_flattens() {
+                source_arguments.get(1).and_then(|mapper| {
+                    if let Type::Function { output, .. } = &mapper.ty {
+                        Some(output.as_ref())
+                    } else {
+                        None
+                    }
+                })
+            } else if function.flattens() {
+                item
+            } else {
+                None
+            };
+            match inner.and_then(fixed_length) {
+                Some(length) => {
+                    arguments.push(glue.unwrap_or_else(|| self.js.undefined()));
+                    arguments.push(self.js.number(index_number(length)));
+                }
+                None => arguments.extend(glue),
             }
         } else if matches!(
             function,
@@ -174,286 +246,107 @@ impl<'a> TsCodegen<'_, 'a> {
                 None
             };
             arguments.extend(gathered.and_then(|gathered| self.drop_function(gathered, span)));
+        } else if function == IterFunction::IsSortedByKey {
+            // Its items go to the key function; the keys are dropped as `is_sorted` drops items.
+            arguments.extend(self.key_glue(impls, StdTrait::PartialOrd, span));
         } else if hands_item_glue(function) {
-            arguments.extend(item.and_then(|item| self.drop_function(item, span)));
+            let item_glue = item.and_then(|item| self.drop_function(item, span));
+            // A key a method makes of each item is dropped with the item, or once it is not
+            // needed: the key is the type the method orders by.
+            let key_glue = matches!(function, IterFunction::MaxByKey | IterFunction::MinByKey)
+                .then(|| self.key_glue(impls, StdTrait::Ord, span))
+                .flatten();
+            match key_glue {
+                Some(key_glue) => {
+                    arguments.push(item_glue.unwrap_or_else(|| self.js.undefined()));
+                    arguments.push(key_glue);
+                }
+                None => arguments.extend(item_glue),
+            }
         }
         // An iterator method is a function of the runtime's `Iter` that takes the iterator first.
-        self.js.call(
+        self.js.call_typed(
             self.runtime_member(RuntimeValue::Iter, method.as_str()),
+            self.adapter_type_arguments(function, output),
             std::iter::once(receiver).chain(arguments),
         )
     }
 
-    pub(in crate::codegen::typescript) fn iterator_record(
+    /// The type arguments of an adapter whose types its arguments do not say: what `flatten`
+    /// and `flat_map` flatten into, and the state of a `scan`, whose initial value may be a
+    /// literal. They are the class's own, from the type of what it makes.
+    fn adapter_type_arguments(&self, function: IterFunction, output: &Type) -> Vec<TSType<'a>> {
+        if (function.flattens() || function == IterFunction::Scan)
+            && let Type::Std(StdType::Iterated(kind), arguments) = output
+        {
+            self.iterated_class(*kind, arguments).1
+        } else {
+            Vec::new()
+        }
+    }
+
+    /// The glue of the key a method makes of each item: the type `impls` proves `by`, the
+    /// trait it compares keys by, for.
+    pub(super) fn key_glue(
         &self,
-        bound: &Proof,
+        impls: &[Proof],
+        by: StdTrait,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        if matches!(
-            bound.source,
-            ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
-        ) {
-            return self.trait_record(bound, span);
-        }
-        let Type::Adt(symbol, _) = bound.trait_ref.self_ty.peel_references() else {
-            let iterator = RecordParameter::Iterator.as_str();
-            let next = self.js.arrow_expr(
-                vec![JsParam {
-                    name: iterator.to_string(),
-                    ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
-                    optional: false,
-                }],
-                self.js.call(
-                    self.runtime_member(RuntimeValue::Iter, IteratorRecordMethod::Next.as_str()),
-                    [self.js.ident(iterator)],
-                ),
-            );
-            // A standard iterator's first type argument is its item.
-            let item = match bound.trait_ref.self_ty.peel_references() {
-                Type::Std(_, arguments) => arguments.first(),
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Reference { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Host(_)
-                | Type::Adt(_, _)
-                | Type::Parameter(_)
-                | Type::Projection { .. } => None,
-            };
-            return Some(self.iterator_record_value(next, item, span));
-        };
-        let Some(implementation) = self.index.implementation(bound.trait_ref.trait_id, *symbol)
-        else {
-            self.error(span, "rydshift: iterator implementation is unavailable");
-            return None;
-        };
-        let Some(item_type) = implementation
-            .associated_types
+        let key = impls
             .iter()
-            .find(|associated| associated.id == AssociatedTypeId::Std(StdAssociatedType::Item))
-        else {
-            self.error(span, "rydshift: iterator implementation has no Item type");
-            return None;
-        };
-        let Some(function) = implementation.functions.first() else {
-            self.error(span, "rydshift: iterator implementation has no next method");
-            return None;
-        };
-        let iterator = RecordParameter::Iterator.as_str();
-        let next = self.js.arrow_expr(
-            vec![JsParam {
-                name: iterator.to_string(),
-                ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
-                optional: false,
-            }],
-            self.js.call(
-                self.symbol(function.symbol, span),
-                [self.js.ident(iterator)],
-            ),
-        );
-        let item = instantiate_type(&item_type.ty, &bound.type_arguments);
-        Some(self.iterator_record_value(next, Some(&item), span))
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))?;
+        self.drop_function(&key.trait_ref.self_ty, span)
     }
 
-    /// `{ next, Item_drop }`: an `Iterator` record, with the glue of its items where they have
-    /// some.
-    fn iterator_record_value(
+    /// The glue of the items of the second iterator a method takes: an iterator, or a
+    /// collection handed over by value.
+    fn other_glue(
         &self,
-        next: JsExpression<'a>,
-        item: Option<&Type>,
+        source_arguments: &[&Expression],
         span: SpanId,
-    ) -> JsExpression<'a> {
-        let mut members = vec![(IteratorRecordMethod::Next.as_str().to_string(), next)];
-        let glue = item.and_then(|item| self.drop_function(item, span));
-        let member =
-            self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item));
-        if let (Some(glue), Some(member)) = (glue, member) {
-            members.push((member, glue));
-        }
-        self.js.object(members)
+    ) -> Option<JsExpression<'a>> {
+        source_arguments
+            .get(1)
+            .and_then(|other| {
+                other.ty.iterator_item().or_else(|| {
+                    (!matches!(other.ty, Type::Reference { .. }))
+                        .then(|| element_of(&other.ty))
+                        .flatten()
+                })
+            })
+            .and_then(|item| self.drop_function(item, span))
     }
 }
 
-/// The runtime member a function is: of an iterator, or of `Iter` itself for a source. None
-/// for a conversion that leaves the iterator as it is, and for a `try_` method whose residual
-/// was not resolved.
-fn iter_method(function: IterFunction) -> Option<IterMethod> {
-    Some(match function {
-        IterFunction::IntoIter | IterFunction::TryFold | IterFunction::TryForEach => return None,
-        IterFunction::RepeatN => IterMethod::RepeatN,
-        IterFunction::Repeat => IterMethod::Repeat,
-        IterFunction::Once => IterMethod::Once,
-        IterFunction::Empty => IterMethod::Empty,
-        IterFunction::FromFn => IterMethod::FromFn,
-        IterFunction::Successors => IterMethod::Successors,
-        IterFunction::Enumerate => IterMethod::Enumerate,
-        IterFunction::Filter => IterMethod::Filter,
-        IterFunction::Map => IterMethod::Map,
-        IterFunction::Sum => IterMethod::Sum,
-        IterFunction::Rev => IterMethod::Rev,
-        IterFunction::CollectVec => IterMethod::CollectVec,
-        IterFunction::CollectOptionVec => IterMethod::CollectOptionVec,
-        IterFunction::CollectResultVec => IterMethod::CollectResultVec,
-        IterFunction::CollectString => IterMethod::CollectString,
-        IterFunction::Count => IterMethod::Count,
-        IterFunction::Eq => IterMethod::Eq,
-        IterFunction::Find => IterMethod::Find,
-        IterFunction::Copied => IterMethod::Copied,
-        IterFunction::All => IterMethod::All,
-        IterFunction::Inspect => IterMethod::Inspect,
-        IterFunction::Take => IterMethod::Take,
-        IterFunction::FilterMap => IterMethod::FilterMap,
-        IterFunction::Zip => IterMethod::Zip,
-        IterFunction::Chain => IterMethod::Chain,
-        IterFunction::Skip => IterMethod::Skip,
-        IterFunction::TakeWhile => IterMethod::TakeWhile,
-        IterFunction::SkipWhile => IterMethod::SkipWhile,
-        IterFunction::StepBy => IterMethod::StepBy,
-        IterFunction::Peekable => IterMethod::Peekable,
-        IterFunction::Peek => IterMethod::Peek,
-        IterFunction::Next => IterMethod::Next,
-        IterFunction::FlatMap => IterMethod::FlatMap,
-        IterFunction::Flatten => IterMethod::Flatten,
-        IterFunction::Scan => IterMethod::Scan,
-        IterFunction::Fold => IterMethod::Fold,
-        IterFunction::TryFoldOption => IterMethod::TryFoldOption,
-        IterFunction::TryFoldResult => IterMethod::TryFoldResult,
-        IterFunction::Product => IterMethod::Product,
-        IterFunction::Min => IterMethod::Min,
-        IterFunction::Max => IterMethod::Max,
-        IterFunction::MinByKey => IterMethod::MinByKey,
-        IterFunction::MaxBy => IterMethod::MaxBy,
-        IterFunction::Position => IterMethod::Position,
-        IterFunction::Any => IterMethod::Any,
-        IterFunction::Last => IterMethod::Last,
-        IterFunction::Nth => IterMethod::Nth,
-        IterFunction::Len => IterMethod::Len,
-        IterFunction::Unzip => IterMethod::Unzip,
-        IterFunction::Partition => IterMethod::Partition,
-        IterFunction::Cloned => IterMethod::Cloned,
-        IterFunction::MapWhile => IterMethod::MapWhile,
-        IterFunction::Fuse => IterMethod::Fuse,
-        IterFunction::ByRef => IterMethod::ByRef,
-        IterFunction::Reduce => IterMethod::Reduce,
-        IterFunction::FindMap => IterMethod::FindMap,
-        IterFunction::Rposition => IterMethod::Rposition,
-        IterFunction::MinBy => IterMethod::MinBy,
-        IterFunction::MaxByKey => IterMethod::MaxByKey,
-        IterFunction::ForEach => IterMethod::ForEach,
-        IterFunction::SizeHint => IterMethod::SizeHint,
-        IterFunction::NextBack => IterMethod::NextBack,
-        IterFunction::NthBack => IterMethod::NthBack,
-        IterFunction::Rfind => IterMethod::Rfind,
-        IterFunction::Rfold => IterMethod::Rfold,
-        IterFunction::Cycle => IterMethod::Cycle,
-        IterFunction::NextIf => IterMethod::NextIf,
-        IterFunction::NextIfEq => IterMethod::NextIfEq,
-        IterFunction::TryForEachOption => IterMethod::TryForEachOption,
-        IterFunction::TryForEachResult => IterMethod::TryForEachResult,
-        IterFunction::Ne => IterMethod::Ne,
-        IterFunction::Cmp => IterMethod::Cmp,
-        IterFunction::PartialCmp => IterMethod::PartialCmp,
-        IterFunction::Lt => IterMethod::PartialLt,
-        IterFunction::Le => IterMethod::PartialLe,
-        IterFunction::Gt => IterMethod::PartialGt,
-        IterFunction::Ge => IterMethod::PartialGe,
-        IterFunction::IsSorted => IterMethod::IsSorted,
-    })
-}
-
-/// Whether the function makes an iterator from values, where every other one works on an
-/// iterator.
-fn is_source(function: IterFunction) -> bool {
-    matches!(
-        function,
-        IterFunction::RepeatN
-            | IterFunction::Repeat
-            | IterFunction::Once
-            | IterFunction::Empty
-            | IterFunction::FromFn
-            | IterFunction::Successors
-    )
-}
-
-/// Whether the runtime is handed the drop glue of the items this function drops.
-pub(in crate::codegen::typescript) fn hands_item_glue(function: IterFunction) -> bool {
-    matches!(
-        function,
-        IterFunction::Filter
-            | IterFunction::Count
-            | IterFunction::Find
-            | IterFunction::Skip
-            | IterFunction::TakeWhile
-            | IterFunction::SkipWhile
-            | IterFunction::StepBy
-            | IterFunction::Min
-            | IterFunction::Max
-            | IterFunction::MinBy
-            | IterFunction::MinByKey
-            | IterFunction::MaxBy
-            | IterFunction::MaxByKey
-            | IterFunction::Last
-            | IterFunction::Nth
-            | IterFunction::NthBack
-            | IterFunction::Rfind
-            | IterFunction::IsSorted
-            | IterFunction::CollectOptionVec
-            | IterFunction::CollectResultVec
-    ) || compares_iterators(function)
-}
-
-/// Whether the function walks two iterators side by side and consumes the items of both.
-fn compares_iterators(function: IterFunction) -> bool {
-    matches!(
-        function,
-        IterFunction::Eq
-            | IterFunction::Ne
-            | IterFunction::Cmp
-            | IterFunction::PartialCmp
-            | IterFunction::Lt
-            | IterFunction::Le
-            | IterFunction::Gt
-            | IterFunction::Ge
-    )
-}
-
-/// Whether the method takes its iterator by value, and so drops it when it is done.
-fn consumes_iterator(function: IterFunction) -> bool {
-    !matches!(
-        function,
-        IterFunction::Next
-            | IterFunction::NextBack
-            | IterFunction::Nth
-            | IterFunction::NthBack
-            | IterFunction::Find
-            | IterFunction::Rfind
-            | IterFunction::FindMap
-            | IterFunction::All
-            | IterFunction::Any
-            | IterFunction::Position
-            | IterFunction::Rposition
-            | IterFunction::TryFold
-            | IterFunction::TryFoldOption
-            | IterFunction::TryFoldResult
-            | IterFunction::Peek
-            | IterFunction::SizeHint
-            | IterFunction::Len
-            | IterFunction::ByRef
-            | IterFunction::IntoIter
-            | IterFunction::RepeatN
-            | IterFunction::NextIf
-            | IterFunction::NextIfEq
-            | IterFunction::TryForEach
-            | IterFunction::TryForEachOption
-            | IterFunction::TryForEachResult
-    )
+/// The length of an array type, or of the array a reference is to, when it is a constant.
+fn fixed_length(ty: &Type) -> Option<usize> {
+    let array = match ty {
+        Type::Reference { pointee, .. } => pointee.as_ref(),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Host(_) => ty,
+    };
+    if let Type::Array {
+        length: ArrayLength::Constant(length),
+        ..
+    } = array
+    {
+        return usize::try_from(*length).ok();
+    }
+    None
 }

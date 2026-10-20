@@ -17,6 +17,13 @@ describe("an island", () => {
 		expect(call(island, "probe_add", 40, 2)).toBe(42);
 	});
 
+	it("is one instance for every crate that loads it at one address", async () => {
+		const library = await load(PROBE, PROBE_KEY);
+		const dependency = await load(PROBE, "lib:dependency");
+		expect(dependency.instance).toBe(library.instance);
+		expect(dependency.key).toBe("lib:dependency");
+	});
+
 	it("is not loaded from an address nothing answers at", async () => {
 		const missing = new URL("no-such-island.wasm", pathToFileURL(`${import.meta.dirname}/`));
 		await expect(load(missing, PROBE_KEY)).rejects.toThrow();

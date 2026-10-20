@@ -82,8 +82,9 @@ oxc AST ── oxc_codegen ──► TypeScript, one module per Rust module
 
 - **The compiler front end is rustc.** rydshift is a rustc driver built against
   the pinned nightly's compiler crates. `rydshift build` runs `cargo check` with
-  rydshift as the workspace wrapper, so the user's crate is compiled exactly as
-  cargo would compile it: macros, derives, features and dependencies included.
+  rydshift as the rustc wrapper, so the user's crate and every crate it depends on
+  are compiled exactly as cargo would compile them: macros, derives and features
+  included.
   After analysis, rydshift reads each body's THIR (typed high-level IR), where
   every expression carries its type, every method call and operator is resolved
   to its definition, and `for`, `?`, `.await` and `format_args!` are desugared.
@@ -247,6 +248,15 @@ one that keeps exact parity.
   code drops a value of a type parameter with the drop function its caller hands
   it for that type, and a value of an associated type with the one the bound's
   record carries.
+- **Closures:** a closure that takes a value, whole or a part of one, owns a
+  value of its own from where it is made: a copy of a `Copy` value, or what was
+  moved in. What it does to its value is not seen outside, nor what is done
+  outside in it, and two closures made from one local each have their own. A
+  part with a destructor is the closure's to drop, and the rest of its value
+  stays with the owner, which drops only that. A closure that holds values a
+  clone must copy, because it changes them or they are not `Copy`, is made by a
+  function of them, and its clone calls that function again with their clones;
+  any other closure's clone shares it.
 
 ### 5.5 Equality and ordering
 
@@ -254,7 +264,10 @@ one that keeps exact parity.
   derive `PartialEq`, and comparison for `PartialOrd`) or `reference` (`===`,
   divergent for structs, tuples and collections).
 - **Default:** `structural`, through the `PartialEq`, `PartialOrd` and `Ord`
-  records of each type.
+  records of each type. A record carries the methods a type overrides (`ne`, `lt`, `le`,
+  `gt`, `ge`, `max`, `min`, `clamp`), and generic code and the standard library call them
+  where Rust does, so a comparison with side effects runs as it does in Rust. `Rc`'s `==`
+  compares by identity first when what it holds is `Eq`, as Rust specializes it.
 
 ### 5.6 Strings
 
@@ -275,7 +288,9 @@ one that keeps exact parity.
 - **Default:** `throw` and `checked`, with Rust's panic messages. A binary's
   entry module catches a panic that reaches `main`, prints it to standard error
   and exits with status 101; an `Err` returned from `main` prints as
-  `Error: {err:?}` and exits with status 1.
+  `Error: {err:?}` and exits with status 1. A destructor that panics while a panic unwinds
+  aborts the process, as Rust's cleanup does; the destructors after one that panics on a
+  normal exit still run.
 
 ### 5.8 Structs, impls and enums
 
@@ -331,7 +346,37 @@ one that keeps exact parity.
   runtime; maps and sets are runtime classes; iterators are `lazy`. A hash map or
   set iterates in the order of insertion, which is one order its random hasher
   can give; one with a hasher of its own is rejected, since its order is that
-  hasher's.
+  hasher's. It hashes a key once for each operation, as std's does, and every key
+  again when its table grows, at the sizes std's grows at on x86-64, which follow
+  the size of an entry; generic code is handed that size by its callers, and where
+  nothing can hand it (a trait's method generic over the key, a destructor), the
+  table grows as for entries of four bytes or more. A table that loses entries is
+  taken to free their buckets, which std's does unless their group is full. A
+  `BTreeMap` and a `BTreeSet` are a port of std's B-tree: a search compares a key
+  with the keys of the nodes Rust's tree of the same shape holds, in its order,
+  and the tree is split, merged and rebalanced as Rust's is. The sorts, selection and `BinaryHeap` are ports of Rust's: they compare in Rust's
+  order, leave equal elements of an unstable sort where Rust does, and leave a slice as Rust's
+  guards do when a comparison panics. Which small sort and partition they use follows the
+  layout of the element type, which the compiler gives each call. Generic code is handed the
+  layouts of the types built from its parameters that it sorts by whoever calls it, or builds
+  the record of its impl, as it is handed dictionaries; a method of a trait that sorts values
+  built from its own type parameters, and a destructor that sorts any, are rejected, since
+  nothing that calls them knows those types. An iterator gives the size hint Rust's does, which is what a
+  collection reserves by, also through the record generic code is handed. A
+  standard iterator is typed as the runtime's class for its Rust type, and its
+  clone is a function of the runtime's for that class, which the compiler hands
+  the records of `Clone` the type's impl asks for: of the iterator it adapts, the
+  closure it calls, the values it holds. What it borrows is shared. `cycle` keeps
+  such a clone and runs a clone of it again each time it ends, as Rust's does. `fuse` drops an
+  iterator that is not `FusedIterator` when it ends, and so do `flatten` and `flat_map` the
+  iterator they flatten, through the fuse Rust's hold it by; `chain` drops each half when it
+  ends, and `flatten` each inner iterator, as Rust's do. A value that is iterated through
+  `IntoIterator` and is not the standard library's, one of the program's or one generic code
+  is handed, is made an iterator by its own `into_iter` and stepped by that one's `next`,
+  through the record of `IntoIterator` generic code is handed like any other: wherever the
+  standard library takes `impl IntoIterator`, in a `for` loop, and as what `flatten` and
+  `flat_map` flatten. What an `extend` or a formatter's `entries` consumes is dropped once it
+  ends, or as a panic unwinds out of it.
 
 ### 5.12 Modules and output layout
 
@@ -366,6 +411,10 @@ one that keeps exact parity.
 - Every dependency is translated, by the same compiler and to the same standard
   as the user's crate. There is no second mode with different rules for
   third-party code.
+- What is generated of a dependency is what the user's crate reaches of it, and
+  whatever that reaches in turn. An item that cannot be translated fails the build
+  only where something translated reaches it, and the error names the item that
+  reaches it and where in the dependency the cause is.
 - Widely used crates are translated ahead of time and published as packages on
   JSR. A registry records which crate versions and feature sets have a published
   translation; a dependency found there is imported from its package, and one
@@ -373,7 +422,15 @@ one that keeps exact parity.
 - Generic code takes dictionaries instead of being monomorphized, so one
   published translation serves every instantiation. A translation is specific to
   a crate version, a feature set and the compiler's naming and calling
-  conventions, so the registry is keyed by all three.
+  conventions, so the registry is keyed by all three. An entry also lists the
+  items its translation lacks, which a build that reaches one refuses. It names
+  each by its path within its crate, which every build of the crate gives it: the
+  crate's own identity is cargo's, and differs with each profile and dependency
+  graph the crate is built in.
+- A dependency's functions that need an island are compiled into the island of the
+  package that reaches them: a program has one island, and one copy of each static.
+  A crate with an island is therefore never published: the program's island would
+  hold its statics a second time.
 - Procedural macros and build scripts run natively during analysis and are never
   translated.
 

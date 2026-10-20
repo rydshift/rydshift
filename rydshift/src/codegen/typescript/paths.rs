@@ -2,14 +2,15 @@
 
 use std::path::{Component, Path, PathBuf};
 
-use crate::ir::{Crate, CrateKind, Module};
+use crate::ir::{Crate, CrateKind, Module, Origin};
 
-/// The names a library's root module and its binaries take at the top of the output.
-const TAKEN_AT_TOP: [&str; 2] = ["index", "bin"];
+/// The names a library's root module, its binaries and its dependencies take at the top of the
+/// output.
+const TAKEN_AT_TOP: [&str; 3] = ["index", "bin", "deps"];
 
 /// The name a library's top-level module `segment` has in the output: one more underscore when,
-/// without its trailing ones, it is a name the root module or the binaries take, so `index`
-/// is `index_` and a module that is `index_` in Rust is `index__`.
+/// without its trailing ones, it is a name the root module, the binaries or the dependencies
+/// take, so `index` is `index_` and a module that is `index_` in Rust is `index__`.
 pub fn top_level_name(segment: &str) -> String {
     if TAKEN_AT_TOP.contains(&segment.trim_end_matches('_')) {
         format!("{segment}_")
@@ -18,24 +19,40 @@ pub fn top_level_name(segment: &str) -> String {
     }
 }
 
-/// The output file of a module. A library's root is `index.ts` and `a::b` is `a/b.ts`. A binary
-/// `tool` is `bin/tool.ts` with its modules under `bin/tool/`, and a library's top-level
-/// module named as either is renamed (`top_level_name`), so a package's library and binaries
-/// never collide. A module of the library a binary links is where the library writes it.
-pub fn module_file(krate: &Crate, module: &Module) -> PathBuf {
-    let library = match krate.kind {
-        CrateKind::Library => true,
-        CrateKind::Binary { .. } => krate.is_library_module(module.id),
-    };
-    let mut path = if !library {
-        PathBuf::from("bin").join(&krate.name)
-    } else if module.path.is_empty() {
-        PathBuf::from("index")
-    } else {
-        PathBuf::new()
+/// Where a module of a crate, or of a crate it links, is.
+pub enum ModuleLocation {
+    /// A file of the output.
+    File(PathBuf),
+    /// A module of a published package: its root, or the module at `path` in it.
+    Published {
+        specifier: String,
+        path: Option<String>,
+    },
+}
+
+/// The directory of the output a crate's generated code is in: the output itself for the
+/// package's, `deps/<directory>` for a dependency generated in the build, none for one that is
+/// published.
+fn crate_root(origin: &Origin) -> Option<PathBuf> {
+    match origin {
+        Origin::Package => Some(PathBuf::new()),
+        Origin::Dependency { directory } => Some(PathBuf::from("deps").join(directory)),
+        Origin::Published { .. } => None,
+    }
+}
+
+/// Where a module is in its crate's code. A library's root is `index.ts` and `a::b` is `a/b.ts`.
+/// A binary `tool` is `bin/tool.ts` with its modules under `bin/tool/`, and a library's
+/// top-level module named as either is renamed (`top_level_name`), so a package's library and
+/// binaries never collide.
+fn module_path(binary: Option<&str>, module: &Module) -> PathBuf {
+    let mut path = match binary {
+        Some(name) => PathBuf::from("bin").join(name),
+        None if module.path.is_empty() => PathBuf::from("index"),
+        None => PathBuf::new(),
     };
     for (index, segment) in module.path.iter().enumerate() {
-        if index == 0 && library {
+        if index == 0 && binary.is_none() {
             path.push(top_level_name(segment));
         } else {
             path.push(segment);
@@ -45,12 +62,64 @@ pub fn module_file(krate: &Crate, module: &Module) -> PathBuf {
     path
 }
 
+/// Where a module of `krate`, or of a crate it links, is. A linked crate is a library.
+pub fn module_location(krate: &Crate, module: &Module) -> ModuleLocation {
+    let (origin, binary) = if module.id.krate == krate.key {
+        let binary = match krate.kind {
+            CrateKind::Library => None,
+            CrateKind::Binary { .. } => Some(krate.name.as_str()),
+        };
+        (&krate.origin, binary)
+    } else {
+        match krate.linked_crate(module.id.krate) {
+            Some(linked) => (&linked.origin, None),
+            None => (&krate.origin, None),
+        }
+    };
+    let path = module_path(binary, module);
+    match (crate_root(origin), origin) {
+        (Some(root), _) => ModuleLocation::File(root.join(path)),
+        (None, Origin::Published { specifier }) => ModuleLocation::Published {
+            specifier: specifier.clone(),
+            path: (!module.path.is_empty())
+                .then(|| path.with_extension("").to_string_lossy().into_owned()),
+        },
+        (None, Origin::Package | Origin::Dependency { .. }) => ModuleLocation::File(path),
+    }
+}
+
+/// The output file of a module of the crate being generated.
+pub fn module_file(krate: &Crate, module: &Module) -> PathBuf {
+    let root = crate_root(&krate.origin).unwrap_or_default();
+    let binary = match krate.kind {
+        CrateKind::Library => None,
+        CrateKind::Binary { .. } => Some(krate.name.as_str()),
+    };
+    root.join(module_path(binary, module))
+}
+
+/// The specifier the file `from` imports a module of `krate`, or of a crate it links, by.
+pub fn import_specifier(from: &Path, krate: &Crate, module: &Module) -> String {
+    match module_location(krate, module) {
+        ModuleLocation::File(file) => relative_specifier(from, &file),
+        ModuleLocation::Published {
+            specifier,
+            path: None,
+        } => specifier,
+        ModuleLocation::Published {
+            specifier,
+            path: Some(path),
+        } => format!("{specifier}/{path}"),
+    }
+}
+
 /// The module that loads a crate's island: beside the crate's root module, under a name no
 /// Rust module can have.
 pub fn island_loader_file(krate: &Crate) -> PathBuf {
+    let root = crate_root(&krate.origin).unwrap_or_default();
     let directory = match krate.kind {
-        CrateKind::Binary { .. } => PathBuf::from("bin"),
-        CrateKind::Library => PathBuf::new(),
+        CrateKind::Binary { .. } => root.join("bin"),
+        CrateKind::Library => root,
     };
     directory.join(format!("{}.island.ts", krate.name))
 }
@@ -108,6 +177,7 @@ mod tests {
         assert_eq!(top_level_name("index_"), "index__");
         assert_eq!(top_level_name("bin"), "bin_");
         assert_eq!(top_level_name("bin__"), "bin___");
+        assert_eq!(top_level_name("deps"), "deps_");
         assert_eq!(top_level_name("indexes"), "indexes");
         assert_eq!(top_level_name("_index"), "_index");
     }

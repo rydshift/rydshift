@@ -41,6 +41,17 @@ pub enum VecMethod {
     SortByKey,
     SortUnstable,
     SortUnstableBy,
+    SortByCachedKey,
+    DropEach,
+    SelectNthUnstable,
+    SelectNthUnstableObjects,
+    SelectNthUnstableBy,
+    SelectNthUnstableByObjects,
+    SelectNthUnstableByKey,
+    SelectNthUnstableByKeyObjects,
+    IsSorted,
+    IsSortedBy,
+    IsSortedByKey,
     BinarySearchBy,
     RotateLeft,
     BinarySearch,
@@ -122,6 +133,17 @@ impl VecMethod {
             Self::SortByKey => "sortByKey",
             Self::SortUnstable => "sortUnstable",
             Self::SortUnstableBy => "sortUnstableBy",
+            Self::SortByCachedKey => "sortByCachedKey",
+            Self::DropEach => "dropEach",
+            Self::SelectNthUnstable => "selectNthUnstable",
+            Self::SelectNthUnstableObjects => "selectNthUnstableObjects",
+            Self::SelectNthUnstableBy => "selectNthUnstableBy",
+            Self::SelectNthUnstableByObjects => "selectNthUnstableByObjects",
+            Self::SelectNthUnstableByKey => "selectNthUnstableByKey",
+            Self::SelectNthUnstableByKeyObjects => "selectNthUnstableByKeyObjects",
+            Self::IsSorted => "isSorted",
+            Self::IsSortedBy => "isSortedBy",
+            Self::IsSortedByKey => "isSortedByKey",
             Self::BinarySearchBy => "binarySearchBy",
             Self::RotateLeft => "rotateLeft",
             Self::BinarySearch => "binarySearch",
@@ -160,6 +182,24 @@ impl VecMethod {
             Self::SplitLastMutObjects => "splitLastMutObjects",
             Self::From => "from",
             Self::FromStringBytes => "fromStringBytes",
+        }
+    }
+}
+
+/// A field of the runtime's `SortLayout`: what a sort reads of the type it sorts.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SortLayoutField {
+    Size,
+    Copy,
+    Freeze,
+}
+
+impl SortLayoutField {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Size => "size",
+            Self::Copy => "copy",
+            Self::Freeze => "freeze",
         }
     }
 }

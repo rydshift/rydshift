@@ -1,5 +1,5 @@
 import { writeStrFormatter } from "../fmt/fmt.ts";
-import type { Display } from "../lang/traits.ts";
+import type { Clone, Display } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { type DoubleEndedIter, Iter } from "../iter/iter.ts";
@@ -38,7 +38,13 @@ export class CaseMapping extends Iter<string> implements DoubleEndedIter<string>
 	override len(): number {
 		return this.back - this.front;
 	}
+
 }
+
+/** A clone of a case mapping: the characters it has left. */
+export const CloneCaseMapping: Clone<CaseMapping> = {
+	clone: (value) => new CaseMapping(value.characters.slice(value.front, value.back)),
+};
 
 /** The characters a case mapping has left, as Rust's `Display` writes them: one by one, unpadded. */
 export const DisplayCaseMapping: Display<CaseMapping> = {

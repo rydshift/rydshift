@@ -2,13 +2,13 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use super::expressions;
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
 use super::runtime::javascript::AdtField;
 use super::runtime::{RuntimeType, RuntimeValue};
 use crate::ir::adt::AdtKind;
 use crate::ir::generics::GenericParamId;
 use crate::ir::item::Item;
+use crate::ir::references;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind};
@@ -262,10 +262,7 @@ impl Naming {
         let mut referenced: BTreeMap<ModuleId, BTreeSet<SymbolId>> = BTreeMap::new();
         for module in krate.all_modules() {
             for item in &module.items {
-                expressions::references::item_symbols(
-                    item,
-                    referenced.entry(module.id).or_default(),
-                );
+                references::item_symbols(item, referenced.entry(module.id).or_default());
                 let Item::Impl(implementation) = item else {
                     continue;
                 };
@@ -277,7 +274,7 @@ impl Naming {
                 };
                 if let Some(host) = host.filter(|host| host.module != module.id) {
                     for function in &implementation.functions {
-                        expressions::references::function_symbols(
+                        references::function_symbols(
                             function,
                             referenced.entry(host.module).or_default(),
                         );

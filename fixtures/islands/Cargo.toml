@@ -6,6 +6,9 @@ publish = false
 
 [lib]
 
+[dependencies]
+fixtures_islands_dependency = { path = "../islands_dependency" }
+
 # A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
 [lints.clippy]
 allow_attributes = "deny"

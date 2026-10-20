@@ -4,22 +4,22 @@ use std::path::{Path, PathBuf};
 use std::process::{Command as Process, ExitCode};
 
 use rustc_driver::Compilation;
-use rustc_hir::def_id::LOCAL_CRATE;
-use rustc_interface::interface::Compiler;
-use rustc_middle::ty::TyCtxt;
 
+use std::collections::BTreeSet;
+
+use super::callbacks::{Callbacks, Packaging, Role, run_rustc};
 use super::island::file::FileCrate;
-use super::island::{session, write_manifest};
-use super::link::{linked_library, write_library};
+use super::island::session;
+use super::registry::Registry;
 use super::toolchain::Toolchain;
 use super::{
-    CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, WASM_ENV,
+    CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV,
+    PACKAGED_ENV, REACH_ENV, WASM_ENV,
 };
-use crate::codegen::traits::Backend;
-use crate::codegen::typescript::{TypeScript, Wasm};
-use crate::island::manifest::Manifest;
+use crate::codegen::typescript::Wasm;
+use crate::ir::Origin;
 use crate::island::path::Forced;
-use crate::pipeline::Analyzed;
+use crate::link::ItemPath;
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
 pub fn run_as_wrapper(args: &[String]) -> ExitCode {
@@ -37,31 +37,64 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
     } else {
         Wasm::Disabled
     };
-    let translated = translates(rustc_args);
-    if let (true, Some(manifests)) = (translated, std::env::var_os(ISLAND_ENV)) {
+    let compiled = compiled(rustc_args);
+    // An island is compiled with what its manifests write into the package's crates and into
+    // the dependencies whose island functions it holds.
+    if let (Some(_), Some(manifests)) = (&compiled, std::env::var_os(ISLAND_ENV)) {
         return session::run(rustc_and_args.to_vec(), Path::new(&manifests));
     }
-    match (translated, out) {
-        (true, Some(out)) => {
-            let forced = match forced_for(rustc_args) {
-                Ok(forced) => forced,
-                Err(message) => {
-                    eprintln!("error: {message}");
-                    return ExitCode::FAILURE;
-                }
-            };
-            let callbacks = Callbacks {
+    let links = std::env::var_os(LINKS_ENV).map(PathBuf::from);
+    let role = match (compiled, out) {
+        (_, _) if std::env::var_os(ISLAND_ENV).is_some() => None,
+        (
+            Some(Compiled {
+                unit: BuildUnit::Package,
+                crate_name,
+            }),
+            Some(out),
+        ) => match forced_for(crate_name) {
+            Ok(forced) => Some(Role::Package {
                 out,
-                wasm,
-                manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
-                links: std::env::var_os(LINKS_ENV).map(PathBuf::from),
                 forced,
+                manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
+                reach: std::env::var_os(REACH_ENV).map(PathBuf::from),
+                packaging: std::env::var_os(PACKAGED_ENV).map(|kept| Packaging {
+                    kept: PathBuf::from(kept),
+                    features: features(rustc_args),
+                }),
+            }),
+            Err(message) => {
+                eprintln!("error: {message}");
+                return ExitCode::FAILURE;
+            }
+        },
+        (
+            Some(Compiled {
+                unit: BuildUnit::Dependency,
+                crate_name,
+            }),
+            Some(_),
+        ) if links.is_some() => match dependency_origin(rustc_args, crate_name) {
+            Ok((origin, absent)) => Some(Role::Dependency { origin, absent }),
+            Err(message) => {
+                eprintln!("error: {message}");
+                return ExitCode::FAILURE;
+            }
+        },
+        _ => None,
+    };
+    match role {
+        Some(role) => run_rustc(
+            rustc_and_args.to_vec(),
+            Callbacks {
+                role,
+                wasm,
+                links,
                 after: Compilation::Continue,
                 failed: false,
-            };
-            run_rustc(rustc_and_args.to_vec(), callbacks)
-        }
-        _ => match Process::new(rustc).args(rustc_args).status() {
+            },
+        ),
+        None => match Process::new(rustc).args(rustc_args).status() {
             Ok(status) if status.success() => ExitCode::SUCCESS,
             Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
             Err(error) => {
@@ -72,39 +105,105 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
     }
 }
 
-/// What `[island]` sets aside of the crate these rustc arguments compile.
-fn forced_for(rustc_args: &[String]) -> Result<Forced, String> {
+/// What `[island]` sets aside of the crate `crate_name`.
+fn forced_for(crate_name: &str) -> Result<Forced, String> {
     let Some(written) = std::env::var_os(ISLANDS_ENV) else {
         return Ok(Forced::default());
     };
     let forced: Forced = serde_json::from_str(&written.to_string_lossy())
         .map_err(|error| format!("cannot read what `[island]` sets aside: {error}"))?;
-    let crate_name = rustc_args
-        .iter()
-        .skip_while(|argument| *argument != "--crate-name")
-        .nth(1)
-        .map_or("", String::as_str);
     Ok(forced.of_crate(crate_name))
 }
 
-/// Whether this rustc invocation compiles a library or binary of the package being translated.
-/// Its build script and proc macros run at build time and are compiled normally.
-fn translates(rustc_args: &[String]) -> bool {
-    let value_of = |flag: &str| {
-        rustc_args
-            .iter()
-            .skip_while(|argument| *argument != flag)
-            .nth(1)
-    };
-    let Some(crate_name) = value_of("--crate-name") else {
-        return false;
-    };
+/// A crate a rustc invocation of a build compiles, which rydshift analyses.
+struct Compiled<'args> {
+    unit: BuildUnit,
+    crate_name: &'args str,
+}
+
+/// What a rustc invocation of a build compiles, of what rydshift analyses.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum BuildUnit {
+    /// A library or a binary of the package being translated.
+    Package,
+    /// A crate the package depends on, compiled for the build's target.
+    Dependency,
+}
+
+/// The value rustc is given for `flag`.
+fn value_of<'args>(rustc_args: &'args [String], flag: &str) -> Option<&'args String> {
+    rustc_args
+        .iter()
+        .skip_while(|argument| *argument != flag)
+        .nth(1)
+}
+
+/// What these rustc arguments compile, when rydshift analyses it. A build script and a proc
+/// macro run at build time and are compiled normally, and so is whatever only they use, which
+/// cargo compiles for the host and not for the build's target. Source read from standard input
+/// is cargo asking rustc what it knows of a target, and compiles no crate.
+fn compiled(rustc_args: &[String]) -> Option<Compiled<'_>> {
+    let crate_name = value_of(rustc_args, "--crate-name")?;
+    if rustc_args.iter().any(|argument| argument == "-")
+        || crate_name.starts_with("build_script_")
+        || value_of(rustc_args, "--crate-type").is_some_and(|crate_type| crate_type == "proc-macro")
+    {
+        return None;
+    }
     let is_package = std::env::var("CARGO_PRIMARY_PACKAGE").is_ok()
         && std::env::var(PACKAGE_ENV)
             .is_ok_and(|package| std::env::var("CARGO_PKG_NAME").is_ok_and(|name| name == package));
-    is_package
-        && !crate_name.starts_with("build_script_")
-        && value_of("--crate-type").is_none_or(|crate_type| crate_type != "proc-macro")
+    let unit = if is_package {
+        BuildUnit::Package
+    } else if value_of(rustc_args, "--target").is_some() {
+        BuildUnit::Dependency
+    } else {
+        return None;
+    };
+    Some(Compiled { unit, crate_name })
+}
+
+/// Where the generated code of the dependency these rustc arguments compile is: the package
+/// the registry has a translation of it in, with the items that translation does not have, or
+/// else a directory of the output named for the crate and its version.
+fn dependency_origin(
+    rustc_args: &[String],
+    crate_name: &str,
+) -> Result<(Origin, BTreeSet<ItemPath>), String> {
+    let version = std::env::var("CARGO_PKG_VERSION").map_err(|error| {
+        format!(
+            "rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}"
+        )
+    })?;
+    let registry = Registry::load()?;
+    match registry.find(crate_name, &version, &features(rustc_args)) {
+        Some(entry) => Ok((
+            Origin::Published {
+                specifier: entry.specifier.clone(),
+            },
+            entry.absent()?,
+        )),
+        None => Ok((
+            Origin::Dependency {
+                directory: format!("{crate_name}-{version}"),
+            },
+            BTreeSet::new(),
+        )),
+    }
+}
+
+/// The features these rustc arguments enable, which cargo hands rustc as `feature` cfgs.
+pub(super) fn features(rustc_args: &[String]) -> Vec<String> {
+    rustc_args
+        .iter()
+        .zip(rustc_args.iter().skip(1))
+        .filter(|(flag, _)| *flag == "--cfg")
+        .filter_map(|(_, cfg)| {
+            cfg.strip_prefix("feature=\"")?
+                .strip_suffix('"')
+                .map(str::to_owned)
+        })
+        .collect()
 }
 
 /// `rydshift compile`: the file is analysed here, as a crate of its own. When something in
@@ -136,11 +235,15 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
         "2024".to_string(),
     ];
     let callbacks = Callbacks {
-        out: out.to_path_buf(),
+        role: Role::Package {
+            out: out.to_path_buf(),
+            forced: Forced::default(),
+            manifests: Some(alone.manifests()),
+            reach: None,
+            packaging: None,
+        },
         wasm,
-        manifests: Some(alone.manifests()),
         links: None,
-        forced: Forced::default(),
         after: Compilation::Stop,
         failed: false,
     };
@@ -162,114 +265,6 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
         Err(message) => {
             eprintln!("error: {message}");
             ExitCode::FAILURE
-        }
-    }
-}
-
-fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> ExitCode {
-    args.push("-Zno-steal-thir".to_string());
-    let code =
-        rustc_driver::catch_with_exit_code(|| rustc_driver::run_compiler(&args, &mut callbacks));
-    if callbacks.failed {
-        return ExitCode::FAILURE;
-    }
-    code
-}
-
-struct Callbacks {
-    out: PathBuf,
-    wasm: Wasm,
-    /// Where the manifest of a crate with an island is kept for the build that follows, when
-    /// one follows.
-    manifests: Option<PathBuf>,
-    /// Where the package's library leaves its IR for the binaries, when they are built after it.
-    links: Option<PathBuf>,
-    /// What `[island]` sets aside of the crate.
-    forced: Forced,
-    after: Compilation,
-    failed: bool,
-}
-
-impl Callbacks {
-    /// Hands the crate's island on to the build that compiles it.
-    fn keep(&self, manifest: &Manifest) -> Result<(), String> {
-        match &self.manifests {
-            Some(directory) => write_manifest(directory, manifest)
-                .map_err(|message| format!("rydshift: {message}")),
-            None => Err(format!(
-                "rydshift: `{}` has functions that need an island, and this build has nowhere to keep how to build it",
-                manifest.crate_name
-            )),
-        }
-    }
-}
-
-impl rustc_driver::Callbacks for Callbacks {
-    fn after_analysis<'tcx>(&mut self, _compiler: &Compiler, tcx: TyCtxt<'tcx>) -> Compilation {
-        if tcx.dcx().has_errors().is_some() {
-            return Compilation::Stop;
-        }
-        let backend = TypeScript { wasm: self.wasm };
-        let mut analyzed = Analyzed::new(tcx);
-        if let Some(links) = &self.links {
-            match linked_library(links, tcx) {
-                Ok(Some(library)) => analyzed = analyzed.linking(library),
-                Ok(None) => {}
-                Err(message) => {
-                    tcx.dcx().err(format!("rydshift: {message}"));
-                    self.failed = true;
-                    return Compilation::Stop;
-                }
-            }
-        }
-        let resolved = analyzed
-            .classify(&self.forced)
-            .select(&backend.capabilities())
-            .resolve();
-        // A library is handed on to the binaries of its package, which are analysed after it.
-        if let Some(links) = &self.links
-            && tcx.entry_fn(()).is_none()
-            && let Err(message) = write_library(
-                links,
-                tcx.crate_name(LOCAL_CRATE).as_str(),
-                &resolved.library(),
-            )
-        {
-            tcx.dcx().err(format!("rydshift: {message}"));
-            self.failed = true;
-            return Compilation::Stop;
-        }
-        let generated = resolved.generate(&backend);
-        if generated.failure.is_some() {
-            self.failed = true;
-        }
-        // A crate whose island cannot be built is not written: its code would load nothing.
-        if let (false, Some(manifest)) = (self.failed, &generated.island)
-            && let Err(message) = self.keep(manifest)
-        {
-            tcx.dcx().err(message);
-            self.failed = true;
-            return Compilation::Stop;
-        }
-        for file in generated.files {
-            let (relative, code) = (file.path, file.code);
-            let path = self.out.join(&relative);
-            let written = path
-                .parent()
-                .map_or(Ok(()), std::fs::create_dir_all)
-                .and_then(|()| std::fs::write(&path, code));
-            if let Err(error) = written {
-                tcx.dcx().err(format!(
-                    "rydshift: cannot write {}: {error}",
-                    path.display()
-                ));
-                self.failed = true;
-            }
-        }
-        if self.failed {
-            Compilation::Stop
-        } else {
-            self.after
         }
     }
 }

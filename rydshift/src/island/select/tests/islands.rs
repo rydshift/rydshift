@@ -5,12 +5,14 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use super::{
-    analysed, declared, direct, enabled, ids, module, nested, place, refused, site, symbols, takes,
+    analysed, declared, direct, enabled, ids, module, module_id, nested, place, refused, site,
+    symbol_id, symbols, takes,
 };
 use crate::ir::island::{Convention, Scalar};
 use crate::ir::need::Need;
-use crate::ir::symbol::{ModuleId, SymbolId};
+use crate::ir::symbol::SymbolId;
 use crate::ir::types::IntType;
+use crate::island::classification::Hosting;
 use crate::island::classification::{
     Candidate, CannotCross, Classification, Crossing, Fields, Given, Lend, Owner, Reach, Record,
     RecordShape, Session,
@@ -23,9 +25,9 @@ fn the_outermost_item_is_the_island_and_nothing_in_it_is_reported() {
     let mut crate_facts = nested();
     crate_facts.session = analysed();
     crate_facts.candidates = BTreeMap::from([
-        (SymbolId(1), Err(CannotCross::Generic)),
+        (symbol_id(1), Err(CannotCross::Generic)),
         (
-            SymbolId(3),
+            symbol_id(3),
             Ok(declared(
                 takes(Scalar::Int(IntType::I32)),
                 "a.rs",
@@ -33,7 +35,7 @@ fn the_outermost_item_is_the_island_and_nothing_in_it_is_reported() {
             )),
         ),
         (
-            SymbolId(9),
+            symbol_id(9),
             Ok(declared(takes(Scalar::Char), "a.rs", Position::Brace(40))),
         ),
     ]);
@@ -42,7 +44,7 @@ fn the_outermost_item_is_the_island_and_nothing_in_it_is_reported() {
     assert_eq!(selection.set_aside, ids(&[1, 2, 3, 9]));
     assert_eq!(
         selection.islands,
-        BTreeMap::from([(SymbolId(3), direct(3)), (SymbolId(9), direct(9)),])
+        BTreeMap::from([(symbol_id(3), direct(3)), (symbol_id(9), direct(9)),])
     );
     assert!(selection.rejections.is_empty());
 }
@@ -53,7 +55,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
     crate_facts.session = analysed();
     crate_facts.candidates = BTreeMap::from([
         (
-            SymbolId(3),
+            symbol_id(3),
             Ok(declared(
                 takes(Scalar::Int(IntType::I32)),
                 "a.rs",
@@ -61,7 +63,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             )),
         ),
         (
-            SymbolId(9),
+            symbol_id(9),
             Ok(declared(takes(Scalar::Char), "a.rs", Position::Brace(40))),
         ),
     ]);
@@ -175,7 +177,7 @@ fn a_crate_whose_root_is_no_file_has_no_island() {
         ..analysed()
     };
     crate_facts.candidates = BTreeMap::from([(
-        SymbolId(3),
+        symbol_id(3),
         Ok(declared(
             takes(Scalar::Int(IntType::I32)),
             "a.rs",
@@ -201,9 +203,9 @@ fn an_item_that_cannot_be_an_island_has_its_needs_reported_with_the_reason() {
     let mut crate_facts = nested();
     crate_facts.session = analysed();
     crate_facts.candidates = BTreeMap::from([
-        (SymbolId(3), Err(CannotCross::Async)),
+        (symbol_id(3), Err(CannotCross::Async)),
         (
-            SymbolId(9),
+            symbol_id(9),
             Ok(Candidate {
                 pointer_sized: Some("usize".to_owned()),
                 ..declared(takes(Scalar::Int(IntType::Usize)), "a.rs", Position::End)
@@ -217,10 +219,12 @@ fn an_item_that_cannot_be_an_island_has_its_needs_reported_with_the_reason() {
         selection.rejections,
         vec![
             refused(
+                Owner::Item(symbol_id(1)),
                 30,
                 "rydshift: memory layout queries need an island, and `item3` cannot be one: it is `async`"
             ),
             refused(
+                Owner::Item(symbol_id(9)),
                 31,
                 "rydshift: raw pointers need an island, and `item9` cannot be one: a `usize` is 64 bits where the crate is analysed and 32 in the island"
             ),
@@ -270,9 +274,9 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
         place: place("rows.rs", Position::End),
         shape: RecordShape::Struct(Fields::Unit),
     };
-    crate_facts.records = BTreeMap::from([(SymbolId(5), row), (SymbolId(6), unused)]);
+    crate_facts.records = BTreeMap::from([(symbol_id(5), row), (symbol_id(6), unused)]);
     let in_bytes = |file: &str| Candidate {
-        records: BTreeSet::from([SymbolId(5)]),
+        records: BTreeSet::from([symbol_id(5)]),
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Owned],
@@ -283,14 +287,14 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
         )
     };
     crate_facts.candidates = BTreeMap::from([
-        (SymbolId(3), Ok(in_bytes("a.rs"))),
-        (SymbolId(9), Ok(in_bytes("b.rs"))),
+        (symbol_id(3), Ok(in_bytes("a.rs"))),
+        (symbol_id(9), Ok(in_bytes("b.rs"))),
     ]);
     let selection = select(&crate_facts, &enabled(), &symbols());
     assert_eq!(
-        selection.islands.get(&SymbolId(3)),
+        selection.islands.get(&symbol_id(3)),
         Some(&Export {
-            symbol: SymbolId(3),
+            symbol: symbol_id(3),
             name: "rydshift:lib:fixture:island:3".to_owned(),
             convention: Convention::Bytes,
             params: vec!["value".to_owned()],
@@ -329,29 +333,29 @@ fn helper(reach: Reach) -> Classification {
     crate_facts.session = analysed();
     crate_facts.candidates = BTreeMap::from([
         (
-            SymbolId(3),
+            symbol_id(3),
             Ok(declared(
                 takes(Scalar::Int(IntType::I32)),
                 "a.rs",
                 Position::End,
             )),
         ),
-        (SymbolId(9), Err(CannotCross::Generic)),
+        (symbol_id(9), Err(CannotCross::Generic)),
     ]);
-    crate_facts.reach = BTreeMap::from([(SymbolId(9), reach)]);
+    crate_facts.reach = BTreeMap::from([(symbol_id(9), reach)]);
     crate_facts
 }
 
 #[test]
 fn what_only_island_code_names_needs_no_export_and_is_not_reported() {
     // Item 9 is named by item 3, an island, and by item 1, which is written in one.
-    let named = BTreeSet::from([Owner::Item(SymbolId(3)), Owner::Item(SymbolId(1))]);
+    let named = BTreeSet::from([Owner::Item(symbol_id(3)), Owner::Item(symbol_id(1))]);
     let selection = select(&helper(Reach::Named(named)), &enabled(), &symbols());
     assert!(selection.rejections.is_empty());
-    assert!(selection.set_aside.contains(&SymbolId(9)));
+    assert!(selection.set_aside.contains(&symbol_id(9)));
     assert_eq!(
         selection.islands.keys().copied().collect::<Vec<SymbolId>>(),
-        vec![SymbolId(3)]
+        vec![symbol_id(3)]
     );
     // What nothing names at all is reached by nothing.
     let unnamed = select(
@@ -366,13 +370,45 @@ fn what_only_island_code_names_needs_no_export_and_is_not_reported() {
 fn what_translated_code_names_has_to_be_reached_through_an_export() {
     let refusal = "rydshift: raw pointers need an island, and `item9` cannot be one: it is generic";
     // Item 5 is not set aside.
-    let named = BTreeSet::from([Owner::Item(SymbolId(3)), Owner::Item(SymbolId(5))]);
+    let named = BTreeSet::from([Owner::Item(symbol_id(3)), Owner::Item(symbol_id(5))]);
     let selection = select(&helper(Reach::Named(named)), &enabled(), &symbols());
-    assert_eq!(selection.rejections, vec![refused(31, refusal)]);
+    assert_eq!(
+        selection.rejections,
+        vec![refused(Owner::Item(symbol_id(9)), 31, refusal)]
+    );
     // What a module names outside any item is translated with the module.
-    let by_a_module = BTreeSet::from([Owner::Module(ModuleId(1))]);
+    let by_a_module = BTreeSet::from([Owner::Module(module_id(1))]);
     let selection = select(&helper(Reach::Named(by_a_module)), &enabled(), &symbols());
-    assert_eq!(selection.rejections, vec![refused(31, refusal)]);
+    assert_eq!(
+        selection.rejections,
+        vec![refused(Owner::Item(symbol_id(9)), 31, refusal)]
+    );
     let selection = select(&helper(Reach::Everywhere), &enabled(), &symbols());
-    assert_eq!(selection.rejections, vec![refused(31, refusal)]);
+    assert_eq!(
+        selection.rejections,
+        vec![refused(Owner::Item(symbol_id(9)), 31, refusal)]
+    );
+}
+
+#[test]
+fn a_crate_that_links_a_dependency_with_island_functions_has_an_island_of_its_own() {
+    let mut hosting = Classification {
+        session: analysed(),
+        ..Classification::default()
+    };
+    let alone = select(&hosting, &enabled(), &symbols());
+    assert!(alone.build.is_none());
+    hosting.session.hosts = Hosting::Dependencies;
+    let selection = select(&hosting, &enabled(), &symbols());
+    let Some(build) = selection.build else {
+        panic!("a crate that hosts its dependencies' island functions has no island");
+    };
+    // It exports none of its own, and what every export stands on is written into its root.
+    assert!(build.exports.is_empty());
+    assert!(
+        build
+            .injections
+            .iter()
+            .any(|injection| injection.file == std::path::Path::new("lib.rs"))
+    );
 }

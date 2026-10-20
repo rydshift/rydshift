@@ -2,6 +2,8 @@
 
 pub(in crate::resolve) mod bounds;
 mod copy_parts;
+mod specialized;
+mod standard;
 
 use super::super::Resolver;
 use super::super::paths::{is_erased_runtime_type, std_path};
@@ -11,13 +13,12 @@ use super::super::selection::{
 use super::BodyResolver;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::generics::TraitRef;
-use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::std_item::StdTrait;
 use crate::ir::types::Type;
+use crate::resolve::layouts::DemandKind;
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{
-    GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv,
-};
-use rustc_span::{Span, sym};
+use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypingEnv};
+use rustc_span::Span;
 
 struct ProofCx<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
@@ -64,9 +65,18 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let mut const_arguments = Vec::new();
         let mut nested = Vec::new();
         let mut supertraits = Vec::new();
+        let mut layouts = None;
         let source = match select_impl(tcx, self.typing_env, selected) {
             Some(SelectedImpl::Impl { impl_id, arguments }) if self.resolver.is_user(impl_id) => {
                 type_arguments.extend(arguments.types().map(|ty| self.ty(ty, span)));
+                layouts = Some(self.resolver.layout_site(
+                    self.owner,
+                    span,
+                    DemandKind::Impl {
+                        implementation: impl_id,
+                        arguments,
+                    },
+                ));
                 const_arguments = self.resolver.const_arguments(arguments, span);
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
                 supertraits = self.supertrait_proofs(selected, span);
@@ -87,6 +97,10 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             Some(SelectedImpl::Impl { impl_id, arguments }) => {
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
                 nested.extend(self.default_key_proofs(selected, span));
+                layouts = self.default_growth(selected, span);
+                nested.extend(self.identity_proof(selected, span));
+                let made = self.made_iterator_proof(selected, &nested, span);
+                nested.extend(made);
                 supertraits = self.supertrait_proofs(selected, span);
                 ProofSource::Standard
             }
@@ -138,55 +152,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             const_arguments,
             nested,
             supertraits,
+            layouts,
         }
-    }
-
-    /// The proof of `PhantomData<T>: Debug`, which prints the name of `T`. Generic code is not
-    /// given the names of its type parameters, so there `T` must name no parameter.
-    fn phantom_debug(&self, selected: RustTraitRef<'tcx>, span: Span) -> Option<ProofSource> {
-        let tcx = self.resolver.tcx;
-        let TyKind::Adt(adt, arguments) = selected.self_ty().kind() else {
-            return None;
-        };
-        if tcx.get_diagnostic_item(sym::Debug) != Some(selected.def_id)
-            || tcx.lang_items().phantom_data() != Some(adt.did())
-        {
-            return None;
-        }
-        let marked = arguments.type_at(0);
-        if marked.has_param() {
-            self.resolver.error(
-                span,
-                format!("rydshift: formatting `PhantomData<{marked}>` writes the name of `{marked}`, which generic code is not given"),
-            );
-        }
-        Some(ProofSource::TypeName(rustc_const_eval::util::type_name(
-            tcx, marked,
-        )))
-    }
-
-    /// An empty map, set or heap is built with the proofs its keys are hashed or ordered by,
-    /// which `Default` does not ask for.
-    fn default_key_proofs(&self, selected: RustTraitRef<'tcx>, span: Span) -> Vec<Proof> {
-        let tcx = self.resolver.tcx;
-        if tcx.get_diagnostic_item(sym::Default) != Some(selected.def_id) {
-            return Vec::new();
-        }
-        let TyKind::Adt(adt, arguments) = selected.self_ty().kind() else {
-            return Vec::new();
-        };
-        let Some(key) = arguments.types().next() else {
-            return Vec::new();
-        };
-        let traits: &[StdTrait] = match StdType::parse(&std_path(tcx, adt.did())) {
-            Some(StdType::HashMap | StdType::HashSet) => &[StdTrait::Hash, StdTrait::PartialEq],
-            Some(StdType::BTreeMap | StdType::BTreeSet | StdType::BinaryHeap) => &[StdTrait::Ord],
-            Some(_) | None => &[],
-        };
-        traits
-            .iter()
-            .map(|trait_id| self.prove(*trait_id, key, &[], span))
-            .collect()
     }
 
     fn impl_bound_proofs(
@@ -199,7 +166,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         self.resolver
             .elaborated_trait_refs(impl_id, arguments, span)
             .into_iter()
-            .filter(|trait_ref| !is_erased_runtime_type(tcx, trait_ref.self_ty()))
+            .filter(|trait_ref| !is_erased_runtime_type(tcx, self.normalize(trait_ref.self_ty())))
             .filter(|trait_ref| {
                 self.resolver.is_user(trait_ref.def_id)
                     || self.runtime_trait(trait_ref.def_id)
@@ -363,6 +330,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 const_arguments: Vec::new(),
                 nested: Vec::new(),
                 supertraits: Vec::new(),
+                layouts: None,
             };
         };
         self.selected_proof(

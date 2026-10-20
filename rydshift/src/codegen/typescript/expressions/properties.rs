@@ -8,6 +8,7 @@ use super::super::TsCodegen;
 use crate::codegen::traits::Codegen;
 use crate::ir::expression::Expression;
 use crate::ir::operator::LogicalOp;
+use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn logical(
@@ -47,7 +48,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 body.push(statement);
             }
         }
-        body.push(js.expr_stmt(js.assign(js.target_ident(&name), right)));
+        // A right operand that diverges has no value to give, and leaves the branch itself.
+        if !matches!(rhs.ty, Type::Never) {
+            body.push(js.expr_stmt(js.assign(js.target_ident(&name), right)));
+        }
         self.push(js.if_stmt(test, body, None));
         js.ident(&name)
     }

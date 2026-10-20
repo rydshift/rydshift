@@ -45,6 +45,13 @@ export function isPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T)
   return raw > 0n && (raw & (raw - 1n)) === 0n;
 }
 
+/** Whether `divisor` divides `value`: zero divides only zero, where `%` would panic. */
+export function isMultipleOf<T extends Integer>(spec: IntegerState<T>, value: T, divisor: T): boolean {
+  const raw = bigintValue(spec, value);
+  const by = bigintValue(spec, divisor);
+  return by === 0n ? raw === 0n : raw % by === 0n;
+}
+
 export function nextPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T): T {
   const raw = bigintValue(spec, value);
   if (raw <= 1n) return represented(spec, 1n);

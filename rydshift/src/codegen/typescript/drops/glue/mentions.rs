@@ -19,12 +19,14 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
             | StdDrop::Shared
             | StdDrop::Payload
             | StdDrop::OkOrError
+            | StdDrop::Ready
             | StdDrop::Elements
             | StdDrop::Entries
             | StdDrop::Cell
             | StdDrop::RefCell
             | StdDrop::Lock
-            | StdDrop::Opaque => true,
+            | StdDrop::Opaque
+            | StdDrop::VacantKey => true,
         },
         Type::Adt(_, _) | Type::Tuple(_) | Type::Array { .. } | Type::Slice(_) => true,
         Type::Unit
@@ -69,6 +71,7 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
             params,
             output,
             captures,
+            ..
         } => {
             for param in params {
                 collect_opaque(param, found);
@@ -115,6 +118,7 @@ pub(super) fn type_parameters(ty: &Type, found: &mut Vec<GenericParamId>) {
             params,
             output,
             captures,
+            ..
         } => {
             for param in params {
                 type_parameters(param, found);

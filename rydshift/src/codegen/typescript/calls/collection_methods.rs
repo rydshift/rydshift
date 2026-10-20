@@ -6,13 +6,16 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection_method::{EntryGlue, ValueMember, collection_member};
 use super::super::types::boxed_mutable_reference;
-use super::iterators::hands_item_glue;
+use super::iterator_functions::hands_item_glue;
 use super::vec::hands_element_glue;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
+use crate::ir::layout::LayoutSite;
+use crate::ir::std_item::cmp::CmpFunction;
 use crate::ir::std_item::collection::{CollectionFunction, CollectionKind};
 use crate::ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use crate::ir::std_item::iter::IterFunction;
+use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::std_item::option_result::OptionResultFunction;
 use crate::ir::std_item::{StdItem, StdType};
 use crate::ir::symbol::SpanId;
@@ -23,6 +26,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         call: CollectionCall,
         impls: &[Proof],
+        layouts: Option<LayoutSite>,
         arguments: &[&Expression],
         mut values: Vec<JsExpression<'a>>,
         span: SpanId,
@@ -49,6 +53,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .filter_map(|proof| self.trait_record(proof, span)),
             );
+            // An empty hash map grows by the size of its entries.
+            if operation != CollectionOperation::From {
+                values.extend(self.site_layouts(layouts, span));
+            }
             let member = collection_member(operation);
             return js.call(self.runtime_member(namespace, member), values);
         }
@@ -56,7 +64,10 @@ impl<'a> TsCodegen<'_, 'a> {
             call.kind,
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
         );
+        let appends_heap =
+            call.kind == CollectionKind::BinaryHeap && operation == CollectionOperation::Append;
         if !ordered
+            && !appends_heap
             && matches!(
                 operation,
                 CollectionOperation::SplitOff | CollectionOperation::Append
@@ -121,6 +132,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: this method takes a standard range value; other range bounds are not translated",
             );
         }
+        // A range of a tree compares its bounds by the record of what they are of.
+        if ordered && operation == CollectionOperation::Range {
+            let Some(record) = impls
+                .first()
+                .and_then(|proof| self.trait_record(proof, span))
+            else {
+                return self.rejected(span, "rydshift: a range of a tree without its record");
+            };
+            values.push(record);
+        }
         if call.kind == CollectionKind::VecDeque && operation == CollectionOperation::Contains {
             let Some(record) = impls
                 .first()
@@ -142,7 +163,14 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         match call.kind {
             CollectionKind::HashMap | CollectionKind::BTreeMap => {
-                if operation == CollectionOperation::Insert {
+                // An insert drops the key of an occupied entry, and both when a comparison
+                // panics; a removal drops the key it takes out; an entry the key it is given.
+                if matches!(
+                    operation,
+                    CollectionOperation::Insert | CollectionOperation::Remove
+                ) {
+                    values.extend(entry_glue());
+                } else if operation == CollectionOperation::Entry {
                     values.extend(glue(first));
                 } else if operation == CollectionOperation::Drain {
                     if let (Some(key), Some(value)) = (first, second) {
@@ -157,20 +185,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 if removes_entries
                     || matches!(
                         operation,
-                        CollectionOperation::Insert | CollectionOperation::Drain
+                        CollectionOperation::Insert
+                            | CollectionOperation::Remove
+                            | CollectionOperation::Drain
                     )
                 {
                     values.extend(glue(first));
                 }
             }
             CollectionKind::VecDeque | CollectionKind::BinaryHeap => {
-                if matches!(
-                    operation,
-                    CollectionOperation::Clear
-                        | CollectionOperation::Truncate
-                        | CollectionOperation::Drain
-                        | CollectionOperation::Retain
-                ) {
+                // A heap's pop drops the greatest, and `into_sorted_vec` the heap, when a
+                // comparison panics.
+                let heap_drops = call.kind == CollectionKind::BinaryHeap
+                    && matches!(
+                        operation,
+                        CollectionOperation::Pop | CollectionOperation::IntoSortedVec
+                    );
+                if heap_drops
+                    || matches!(
+                        operation,
+                        CollectionOperation::Clear
+                            | CollectionOperation::Truncate
+                            | CollectionOperation::Drain
+                            | CollectionOperation::Retain
+                    )
+                {
                     values.extend(glue(first));
                 }
             }
@@ -182,7 +221,7 @@ impl<'a> TsCodegen<'_, 'a> {
 impl<'a> TsCodegen<'_, 'a> {
     /// The glue of a map's keys and values, for the entries the runtime drops. `None` when
     /// neither has any.
-    pub(super) fn entry_glue(
+    pub(in crate::codegen::typescript) fn entry_glue(
         &self,
         key: Option<&Type>,
         value: Option<&Type>,
@@ -200,32 +239,56 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 /// Whether the runtime is handed the drop glue of what this function drops. A keyed collection
-/// is not, for a key it is asked to remove or for the entries it is built from.
+/// is not for the entries it is built from.
 pub(in crate::codegen::typescript) fn hands_drop_glue(item: StdItem) -> bool {
     match item {
         StdItem::CollectionMethod(call) => {
-            !(call.keyed()
-                && matches!(
-                    call.operation,
-                    CollectionOperation::Remove | CollectionOperation::From
-                ))
+            !(call.keyed() && call.operation == CollectionOperation::From)
         }
         // The payload an insert replaces is dropped with the glue it is handed.
-        StdItem::OptionResult(function) => function == OptionResultFunction::OptionInsert,
+        StdItem::OptionResult(function) => matches!(
+            function,
+            OptionResultFunction::OptionInsert
+                | OptionResultFunction::OptionIntoIter
+                | OptionResultFunction::ResultIntoIter
+        ),
         StdItem::Vec(function) => hands_element_glue(function),
         // The value a `repeat_n` holds is dropped with the glue it is handed too.
         StdItem::Iter(function) => hands_item_glue(function) || function == IterFunction::RepeatN,
-        // A collection built from values drops the ones a later one replaces.
-        StdItem::Collection(function) => matches!(function, CollectionFunction::From(_)),
+        // A collection built from values drops the ones a later one replaces, and an entry
+        // the value it does not keep.
+        StdItem::Collection(function) => matches!(
+            function,
+            CollectionFunction::From(_)
+                | CollectionFunction::Collect(_)
+                | CollectionFunction::CollectOption(_)
+                | CollectionFunction::CollectResult(_)
+                | CollectionFunction::OrInsert(_)
+                | CollectionFunction::InsertEntry(_)
+        ),
+        // The value an ordered choice does not give back is dropped with the glue it is handed.
+        StdItem::Cmp(function) => matches!(
+            function,
+            CmpFunction::Max
+                | CmpFunction::Min
+                | CmpFunction::MaxMethod
+                | CmpFunction::MinMethod
+                | CmpFunction::Clamp
+        ),
+        StdItem::Library(function) => matches!(
+            function,
+            LibraryFunction::CmpMaxBy
+                | LibraryFunction::CmpMinBy
+                | LibraryFunction::CmpMaxByKey
+                | LibraryFunction::CmpMinByKey
+        ),
         StdItem::Cell(_)
         | StdItem::Char(_)
         | StdItem::Clone(_)
-        | StdItem::Cmp(_)
         | StdItem::Duration(_)
         | StdItem::Fmt(_)
         | StdItem::Future(_)
         | StdItem::Hint(_)
-        | StdItem::Library(_)
         | StdItem::Web(_)
         | StdItem::Mem(_)
         | StdItem::Num(_)

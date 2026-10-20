@@ -277,14 +277,12 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
     let params = body.params(false);
     let value = body.expr(root);
+    let body = Box::new(body.finish(&params, value));
     Some(Function {
         symbol,
         generics: resolver.generics(def_id.to_def_id()),
         output,
-        code: Code::Body {
-            params,
-            body: Box::new(body.finish(value)),
-        },
+        code: Code::Body { params, body },
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
     })
 }

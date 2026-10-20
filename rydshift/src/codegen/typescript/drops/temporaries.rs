@@ -357,6 +357,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 Holder::Local(local) => self.local_drop(*local),
             })
             .collect();
-        self.push(js.try_finally(body, finalizer));
+        self.push(self.cleanup(body, finalizer));
     }
 }

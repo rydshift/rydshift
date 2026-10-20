@@ -1,0 +1,13 @@
+[package]
+name = "dependency_reached"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+used = { path = "used" }
+
+# A workspace of its own: the fixture is built alone, through its manifest.
+[workspace]

@@ -3,19 +3,23 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
+use super::super::format::StdCall;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::codegen::typescript::index::CrateIndex;
-use crate::ir::call::{Proof, ProofSource, StdTraitMethodName};
+use crate::ir::call::{Proof, ProofSource, StdTraitMethodName, TraitId};
 use crate::ir::expression::Expression;
+use crate::ir::layout::LayoutSite;
 use crate::ir::std_item::cell::CellFunction;
 use crate::ir::std_item::collection::{CollectionFunction, CollectionKind};
 use crate::ir::std_item::iter::IterFunction;
+use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::std_item::num::NumFunction;
 use crate::ir::std_item::ops::OpsFunction;
+use crate::ir::std_item::option_result::OptionResultFunction;
 use crate::ir::std_item::string::StringFunction;
 use crate::ir::std_item::vec::VecFunction;
-use crate::ir::std_item::{StdItem, StdType};
+use crate::ir::std_item::{StdItem, StdTrait, StdType};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 
@@ -24,6 +28,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         method: StdTraitMethodName,
         proofs: &[Proof],
+        layouts: Option<LayoutSite>,
         arguments: &[&Expression],
         output: &Type,
         span: SpanId,
@@ -69,14 +74,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.operands(arguments),
             );
         }
-        // Every iterator is `IntoIterator` as itself. A type parameter that is one has no other
-        // impl to select, and the only one of the standard library a type of the package has,
-        // or a mutable borrow of one, is that one.
+        // What a bound proves is made by the record it is handed.
+        if matches!(
+            proof.source,
+            ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
+        ) && method == StdTraitMethodName::IntoIterator
+        {
+            let Some(record) = self.trait_record(proof, span) else {
+                return self.js.undefined();
+            };
+            return self.js.call(
+                self.js.member(record, TraitMethod::IntoIter.as_str()),
+                self.operands(arguments),
+            );
+        }
+        // Every iterator is `IntoIterator` as itself: the impl's bound proves the type it is
+        // for an iterator.
         if method == StdTraitMethodName::IntoIterator
-            && matches!(
-                proof.trait_ref.self_ty.peel_references(),
-                Type::Parameter(_) | Type::Projection { .. } | Type::Adt(_, _)
-            )
+            && proof.nested.iter().any(|bound| {
+                bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                    && bound.trait_ref.self_ty == proof.trait_ref.self_ty
+            })
         {
             return match self.operands(arguments).into_iter().next() {
                 Some(iterator) => iterator,
@@ -100,7 +118,16 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         };
         if method == StdTraitMethodName::From && matches!(item, StdItem::Num(NumFunction::From)) {
-            return self.std_call(item, proofs, arguments, output, span);
+            return self.std_call(
+                StdCall {
+                    item,
+                    impls: proofs,
+                    layouts,
+                },
+                arguments,
+                output,
+                span,
+            );
         }
         // What the impl is bound by, then what the call itself needs.
         let implementations: Vec<Proof> = proof
@@ -109,7 +136,16 @@ impl<'a> TsCodegen<'_, 'a> {
             .chain(proofs.get(1..).unwrap_or_default())
             .cloned()
             .collect();
-        self.std_call(item, &implementations, arguments, output, span)
+        self.std_call(
+            StdCall {
+                item,
+                impls: &implementations,
+                layouts,
+            },
+            arguments,
+            output,
+            span,
+        )
     }
 }
 
@@ -142,25 +178,61 @@ fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
     })
 }
 
-fn into_iterator_item(ty: &Type) -> Option<StdItem> {
+pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
     if let Some(kind) = CollectionKind::of(ty) {
-        Some(StdItem::Collection(CollectionFunction::IntoIter(kind)))
-    } else {
-        Some(StdItem::Vec(VecFunction::IntoIter))
+        return Some(StdItem::Collection(CollectionFunction::IntoIter(kind)));
     }
+    // An option or a result is iterated as its payload: owned by value, borrowed through a
+    // reference.
+    let (borrowed, mutable, held) = match ty {
+        Type::Reference { mutable, pointee } => (true, *mutable, pointee.as_ref()),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => (false, false, ty),
+    };
+    let is_option = matches!(held, Type::Std(StdType::Option, _));
+    let is_result = matches!(held, Type::Std(StdType::Result, _));
+    let option_result = match (is_option, is_result, borrowed, mutable) {
+        (true, _, false, _) => Some(OptionResultFunction::OptionIntoIter),
+        (true, _, true, false) => Some(OptionResultFunction::OptionIter),
+        (true, _, true, true) => Some(OptionResultFunction::OptionIterMut),
+        (false, true, false, _) => Some(OptionResultFunction::ResultIntoIter),
+        (false, true, true, false) => return Some(StdItem::Library(LibraryFunction::ResultIter)),
+        (false, true, true, true) => Some(OptionResultFunction::ResultIterMut),
+        (false, false, _, _) => None,
+    };
+    Some(match option_result {
+        Some(function) => StdItem::OptionResult(function),
+        None => StdItem::Vec(VecFunction::IntoIter),
+    })
 }
 
 fn from_iterator_item(ty: &Type) -> Option<StdItem> {
     if let Some(kind) = CollectionKind::of(ty) {
         return Some(StdItem::Collection(CollectionFunction::Collect(kind)));
     }
-    Some(StdItem::Iter(match ty.peel_references() {
+    let gathered = match ty.peel_references() {
+        Type::Std(residual @ (StdType::Option | StdType::Result), parts) => {
+            return fallible_collect_item(*residual == StdType::Option, parts.first()?);
+        }
         Type::Std(StdType::String, _) => IterFunction::CollectString,
-        Type::Std(StdType::Option, _) => IterFunction::CollectOptionVec,
-        Type::Std(StdType::Result, _) => IterFunction::CollectResultVec,
         Type::Std(StdType::Vec, _) => IterFunction::CollectVec,
-        Type::Unit
-        | Type::Never
+        Type::Unit => IterFunction::CollectUnit,
+        Type::Never
         | Type::Bool
         | Type::Char
         | Type::Str
@@ -177,7 +249,48 @@ fn from_iterator_item(ty: &Type) -> Option<StdItem> {
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => return None,
-    }))
+    };
+    Some(StdItem::Iter(gathered))
+}
+
+/// `FromIterator` of `Option<C>` (`option`) or `Result<C, E>`, by what `C` is.
+fn fallible_collect_item(option: bool, gathered: &Type) -> Option<StdItem> {
+    if let Some(kind) = CollectionKind::of(gathered) {
+        return Some(StdItem::Collection(if option {
+            CollectionFunction::CollectOption(kind)
+        } else {
+            CollectionFunction::CollectResult(kind)
+        }));
+    }
+    let function = match (gathered.peel_references(), option) {
+        (Type::Std(StdType::Vec, _), true) => IterFunction::CollectOptionVec,
+        (Type::Std(StdType::Vec, _), false) => IterFunction::CollectResultVec,
+        (Type::Std(StdType::String, _), true) => IterFunction::CollectOptionString,
+        (Type::Std(StdType::String, _), false) => IterFunction::CollectResultString,
+        (Type::Unit, true) => IterFunction::CollectOptionUnit,
+        (Type::Unit, false) => IterFunction::CollectResultUnit,
+        (
+            Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. },
+            _,
+        ) => return None,
+    };
+    Some(StdItem::Iter(function))
 }
 
 fn index_item(ty: &Type) -> Option<StdItem> {

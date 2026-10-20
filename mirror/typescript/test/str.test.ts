@@ -85,3 +85,22 @@ describe("UTF-8 strings and chars", () => {
 		expect(toStringFormatter(controlFormatter)).toBe("'\\u{7f}'");
 	});
 });
+
+describe("string iterators' size hints, as Rust's", () => {
+  it("bounds the characters left by the bytes left", () => {
+    const characters = Str.chars("aé€😀");
+    expect(characters.sizeHint()).toEqual([3, 10]);
+    characters.next();
+    characters.nextBack();
+    expect(characters.sizeHint()).toEqual([2, 5]);
+    expect(Str.charIndices("ab").sizeHint()).toEqual([1, 2]);
+  });
+  it("knows the bytes exactly and nothing of what a search finds", () => {
+    expect(Str.bytes("é").sizeHint()).toEqual([2, 2]);
+    expect(Str.split("a,b", ",").sizeHint()).toEqual([0, null]);
+    expect(Str.lines("a\nb").sizeHint()).toEqual([0, null]);
+  });
+  it("escapes each character as char::escape_debug does, quotes included", () => {
+    expect([...Str.escapeDebug("'\"\ń")].join("")).toBe("\\'\\\"\\n\\u{301}");
+  });
+});

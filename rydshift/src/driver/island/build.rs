@@ -2,14 +2,13 @@
 //! is put beside the generated code.
 
 use std::ffi::OsString;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command as Process;
 
 use super::super::toolchain::Toolchain;
-use super::{read_manifest, write_manifest};
 use crate::codegen::traits::IslandTarget;
 use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
-use crate::island::manifest::{Injection, Manifest, Position, Unit, crate_key};
+use crate::island::manifest::{Manifest, crate_key};
 use crate::island::shim::entry_exports;
 use crate::island::wasm::{Declarations, declarations};
 
@@ -25,6 +24,9 @@ pub(in crate::driver) struct Cargo<'build> {
     pub target_dir: &'build Path,
     /// The package's binary targets, by the names cargo knows them by.
     pub binaries: &'build [String],
+    /// The dependencies whose island functions an island holds, by the specifications cargo
+    /// knows them by.
+    pub dependencies: &'build [String],
 }
 
 /// Where the flag that makes panics unwind is put for cargo to pass on.
@@ -125,8 +127,26 @@ fn run(mut cargo: Process, what: &str) -> Result<(), String> {
     }
 }
 
+/// Cleans what cargo kept of the dependencies the islands hold, for the islands' target `triple`:
+/// cargo does not know what is written into their source. Every island of a build writes the
+/// same into a dependency, so the first island compiles it for all of them.
+pub(super) fn clean_dependencies(cargo: &Cargo<'_>, triple: &str) -> Result<(), String> {
+    if cargo.dependencies.is_empty() {
+        return Ok(());
+    }
+    let mut clean = cargo.toolchain.cargo();
+    clean
+        .arg("clean")
+        .args(cargo.common)
+        .args(["--target", triple]);
+    for package in cargo.dependencies {
+        clean.args(["-p", package]);
+    }
+    run(clean, "`cargo clean` for the islands' dependencies")
+}
+
 /// Which target of the package an island is built from.
-enum Built<'target> {
+pub(super) enum Built<'target> {
     Library,
     /// A binary, by the name cargo knows it by.
     Binary(&'target str),
@@ -146,8 +166,8 @@ fn build_island(
     };
     let name = &manifest.crate_name;
     let triple = manifest.target.triple();
-    // Cargo does not know what is written into the crate, so nothing it kept of an earlier
-    // island is the one this manifest describes.
+    // Cargo does not know what is written into a crate, so nothing it kept of an earlier
+    // island is the one these manifests describe.
     let mut clean = cargo.toolchain.cargo();
     clean
         .arg("clean")
@@ -201,8 +221,11 @@ fn build_island(
             }
         }
     }
+    // Every crate of the island goes through the wrapper, a dependency with island functions
+    // the package reaches too.
     build
-        .env("RUSTC_WORKSPACE_WRAPPER", cargo.exe)
+        .env("RUSTC_WRAPPER", cargo.exe)
+        .env_remove("RUSTC_WORKSPACE_WRAPPER")
         .env(PACKAGE_ENV, cargo.package)
         .env(ISLAND_ENV, manifests)
         .env_remove(OUT_ENV)
@@ -257,7 +280,7 @@ fn leave_out(manifest: &Manifest, out: &Path) -> Result<(), String> {
 }
 
 /// `build_island`, leaving out what was generated for the crate when its island fails.
-fn build_or_leave_out(
+pub(super) fn build_or_leave_out(
     cargo: &Cargo<'_>,
     manifests: &Path,
     built: &Built<'_>,
@@ -270,65 +293,6 @@ fn build_or_leave_out(
             Some(Ok(())) | None => failure,
         }
     })
-}
-
-/// Builds the island of every crate the analysis left a manifest for in `manifests`, and
-/// puts each beside the code generated in `out`. A library's island is its own; a binary's
-/// is the program's, and holds the library's island functions too.
-pub(in crate::driver) fn build_islands(
-    cargo: &Cargo<'_>,
-    manifests: &Path,
-    out: &Path,
-) -> Result<(), String> {
-    let entries = match std::fs::read_dir(manifests) {
-        Ok(entries) => entries,
-        // No crate of the package has an island.
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
-        Err(error) => return Err(format!("cannot read {}: {error}", manifests.display())),
-    };
-    let mut paths = entries
-        .map(|entry| entry.map(|entry| entry.path()))
-        .collect::<Result<Vec<PathBuf>, std::io::Error>>()
-        .map_err(|error| format!("cannot read {}: {error}", manifests.display()))?;
-    paths.sort();
-    let read = paths
-        .iter()
-        .map(|path| read_manifest(path))
-        .collect::<Result<Vec<Manifest>, String>>()?;
-    let library = read.iter().find(|manifest| manifest.unit == Unit::Library);
-    if let Some(library) = library {
-        build_or_leave_out(cargo, manifests, &Built::Library, &[library], out)?;
-    }
-    for binary in read.iter().filter(|manifest| manifest.unit == Unit::Binary) {
-        let target = cargo
-            .binaries
-            .iter()
-            .find(|target| target.replace('-', "_") == binary.crate_name)
-            .ok_or_else(|| {
-                format!(
-                    "rydshift: the package has no binary target for the crate `{}`",
-                    binary.crate_name
-                )
-            })?;
-        // The library is linked into the binary's island whether or not the binary uses
-        // it: a program's island holds every island function of the program.
-        let linked = library.map(|library| {
-            let mut linked = binary.clone();
-            linked.injections.push(Injection {
-                file: linked.root.clone(),
-                position: Position::End,
-                source: format!("extern crate {} as _;", library.crate_name),
-            });
-            linked
-        });
-        if let Some(linked) = &linked {
-            write_manifest(manifests, linked)?;
-        }
-        let built = linked.as_ref().unwrap_or(binary);
-        let held: Vec<&Manifest> = library.into_iter().chain([built]).collect();
-        build_or_leave_out(cargo, manifests, &Built::Binary(target), &held, out)?;
-    }
-    Ok(())
 }
 
 #[cfg(test)]

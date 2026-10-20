@@ -1,5 +1,6 @@
 //! Dictionary parameters for generic bounds.
 
+use super::super::calls::records::members::runtime_dictionary;
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
 use super::super::runtime::ordering::TraitMethod;
@@ -74,44 +75,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 )])
             }
             TraitId::User(symbol) => self.user_dictionary_type(symbol, bound),
-            TraitId::Std(StdTrait::From | StdTrait::FromStr) => self.std_dictionary_type(bound),
-            TraitId::Std(StdTrait::Iterator) => self.std_dictionary_type(bound),
-            TraitId::Std(
-                StdTrait::Fmt(_)
-                | StdTrait::Clone
-                | StdTrait::PartialEq
-                | StdTrait::PartialOrd
-                | StdTrait::Ord
-                | StdTrait::Hash
-                | StdTrait::Default
-                | StdTrait::Binary(_)
-                | StdTrait::Assign(_)
-                | StdTrait::Unary(_)
-                | StdTrait::Index
-                | StdTrait::Future,
-            ) => self.std_dictionary_type(bound),
-            TraitId::Std(
-                StdTrait::Eq
-                | StdTrait::Hasher
-                | StdTrait::StructuralPartialEq
-                | StdTrait::TrivialClone
-                | StdTrait::Sized
-                | StdTrait::MetaSized
-                | StdTrait::Deref
-                | StdTrait::DerefMut
-                | StdTrait::IndexMut
-                | StdTrait::IntoIterator
-                | StdTrait::Into
-                | StdTrait::TryFrom
-                | StdTrait::TryInto
-                | StdTrait::FromIterator
-                | StdTrait::Drop
-                | StdTrait::Fn
-                | StdTrait::FnMut
-                | StdTrait::FnOnce
-                | StdTrait::Error
-                | StdTrait::Destruct,
-            ) => return None,
+            TraitId::Std(_) if runtime_dictionary(bound.trait_id) => {
+                self.std_dictionary_type(bound)
+            }
+            TraitId::Std(_) => return None,
         };
         Some(JsParam {
             name,

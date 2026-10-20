@@ -31,12 +31,13 @@ pub extern "C" fn kernel_float_parse() -> u32 {
     ))
 }
 
-/// What `char::from_u32(code)` lowercases and uppercases to.
+/// What `char::from_u32(code)` lowercases and uppercases to, its properties, how `Debug` writes
+/// it, and how `escape_debug` writes it alone and twice in a string.
 #[unsafe(no_mangle)]
 pub extern "C" fn kernel_char_case(code: u32) -> u32 {
     match char::from_u32(code) {
         Some(character) => answer(format!(
-            "{} {} {} {} {} {} {} {:?} {} {} {}",
+            "{} {} {} {} {} {} {} {:?} {} {} {} {} {}",
             character.to_lowercase(),
             character.to_uppercase(),
             character.is_alphabetic(),
@@ -48,6 +49,8 @@ pub extern "C" fn kernel_char_case(code: u32) -> u32 {
             format!("A{character}Σ").to_lowercase(),
             format!("Σ{character}Σ{character}").to_lowercase(),
             format!("{character}ß").to_uppercase(),
+            character.escape_debug(),
+            format!("{character}{character}").escape_debug(),
         )),
         None => answer(String::from("none")),
     }

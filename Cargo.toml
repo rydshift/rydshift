@@ -1,8 +1,14 @@
 [workspace]
 members = [
 	"fixtures",
+	"fixtures/dependency",
+	"fixtures/dependency_base",
+	"fixtures/dependency_derive",
+	"fixtures/dependent",
 	"fixtures/edition2021",
+	"fixtures/either_two",
 	"fixtures/islands",
+	"fixtures/islands_dependency",
 	"fixtures/wrapping",
 	"mirror/island",
 	"mirror/island_probe",
@@ -55,10 +61,22 @@ codegen-backend = "llvm"
 [profile.dev.package.fixtures]
 codegen-backend = "llvm"
 
+[profile.dev.package.fixtures_dependency]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_dependency_base]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_dependent]
+codegen-backend = "llvm"
+
 [profile.dev.package.fixtures_edition2021]
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_islands]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_islands_dependency]
 codegen-backend = "llvm"
 
 # What a release build is: an integer that overflows wraps.

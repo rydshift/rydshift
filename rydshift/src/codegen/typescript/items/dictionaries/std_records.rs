@@ -11,8 +11,8 @@ use crate::ir::call::TraitId;
 use crate::ir::generics::TraitRef;
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::{StdTrait, StdType};
-use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
-use oxc_ast::ast::TSType;
+use crate::ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
+use oxc_ast::ast::{TSSignature, TSType};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn std_record_type(&self, bound: &TraitRef) -> TSType<'a> {
@@ -59,6 +59,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitMethod::From,
                 bound.arguments.first().unwrap_or(self_ty),
                 self_ty,
+            ),
+            TraitId::Std(StdTrait::Into) => self.unary_record(
+                TraitMethod::Into,
+                self_ty,
+                bound.arguments.first().unwrap_or(self_ty),
             ),
             TraitId::Std(StdTrait::FromStr) => {
                 let error = Type::Projection {
@@ -184,24 +189,64 @@ impl<'a> TsCodegen<'_, 'a> {
                 true,
             )]),
             TraitId::Std(StdTrait::Hasher) => self.js.ty_object(Vec::new()),
-            TraitId::Std(StdTrait::Iterator) => {
-                let item = Type::Projection {
+            TraitId::Std(StdTrait::Iterator) => self.js.ty_literal(self.iterator_record_members(
+                self_ty,
+                Type::Projection {
                     trait_ref: Box::new(bound.clone()),
                     associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+                },
+            )),
+            // `into_iter`, and the record of `Iterator` of what it makes, which yields `Item`.
+            TraitId::Std(StdTrait::IntoIterator) => {
+                let projection = |associated: StdAssociatedType| Type::Projection {
+                    trait_ref: Box::new(bound.clone()),
+                    associated: AssociatedTypeId::Std(associated),
                 };
-                let next_ty = self.js.ty_function(
-                    vec![JsParam {
-                        name: RecordParameter::Iterator.as_str().to_string(),
-                        ty: Some(self.compile_type(self_ty)),
-                        optional: false,
-                    }],
-                    self.compile_type(&Type::Std(StdType::Option, vec![item])),
-                );
-                self.js.ty_object(vec![(
-                    IteratorRecordMethod::Next.as_str().to_string(),
-                    next_ty,
+                let made = projection(StdAssociatedType::IntoIter);
+                let into_iter = self.js.property_signature(
+                    TraitMethod::IntoIter.as_str(),
+                    self.js.ty_function(
+                        vec![JsParam {
+                            name: RecordParameter::Value.as_str().to_string(),
+                            ty: Some(self.compile_type(self_ty)),
+                            optional: false,
+                        }],
+                        self.compile_type(&made),
+                    ),
                     true,
-                )])
+                );
+                let stepped = self
+                    .associated_bound_member_name(
+                        &AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+                        0,
+                    )
+                    .map(|member| {
+                        let item = projection(StdAssociatedType::Item);
+                        // The record carries the glue of the items, as an `Iterator` bound's does.
+                        let mut members = self.iterator_record_members(&made, item.clone());
+                        members.extend(
+                            self.associated_drop_member_name(&AssociatedTypeId::Std(
+                                StdAssociatedType::Item,
+                            ))
+                            .map(|glue| {
+                                self.js.optional_property_signature(
+                                    &glue,
+                                    self.js.ty_function(
+                                        vec![JsParam {
+                                            name: RecordParameter::Value.as_str().to_string(),
+                                            ty: Some(self.compile_type(&item)),
+                                            optional: false,
+                                        }],
+                                        self.js.ty_void(),
+                                    ),
+                                )
+                            }),
+                        );
+                        self.js
+                            .property_signature(&member, self.js.ty_literal(members), true)
+                    });
+                self.js
+                    .ty_literal(std::iter::once(into_iter).chain(stepped).collect())
             }
             TraitId::Std(StdTrait::Future) => {
                 let output = Type::Projection {
@@ -248,10 +293,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::MetaSized
                 | StdTrait::Deref
                 | StdTrait::DerefMut
-                | StdTrait::Into
                 | StdTrait::TryFrom
                 | StdTrait::TryInto
-                | StdTrait::IntoIterator
                 | StdTrait::FromIterator
                 | StdTrait::Drop
                 | StdTrait::Fn
@@ -263,6 +306,32 @@ impl<'a> TsCodegen<'_, 'a> {
             // This function only types standard dictionaries.
             TraitId::User(_) => self.js.ty_never(),
         }
+    }
+
+    /// The members of the record of `Iterator` of `iterator`, which yields `item`: its `next`,
+    /// and its own `size_hint` where it overrides it.
+    fn iterator_record_members(&self, iterator: &Type, item: Type) -> Vec<TSSignature<'a>> {
+        let taking_iterator = |output: TSType<'a>| {
+            self.js.ty_function(
+                vec![JsParam {
+                    name: RecordParameter::Iterator.as_str().to_string(),
+                    ty: Some(self.compile_type(iterator)),
+                    optional: false,
+                }],
+                output,
+            )
+        };
+        vec![
+            self.js.property_signature(
+                IteratorRecordMethod::Next.as_str(),
+                taking_iterator(self.compile_type(&Type::Std(StdType::Option, vec![item]))),
+                true,
+            ),
+            self.js.optional_property_signature(
+                IteratorRecordMethod::SizeHint.as_str(),
+                taking_iterator(self.compile_type(&size_hint_type())),
+            ),
+        ]
     }
 
     fn unary_record(&self, method: TraitMethod, input: &Type, output: &Type) -> TSType<'a> {
@@ -286,4 +355,10 @@ impl<'a> TsCodegen<'_, 'a> {
             associated: AssociatedTypeId::Std(StdAssociatedType::Output),
         }
     }
+}
+
+/// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
+pub(in crate::codegen::typescript) fn size_hint_type() -> Type {
+    let usize = Type::Int(IntType::Usize);
+    Type::Tuple(vec![usize.clone(), Type::Std(StdType::Option, vec![usize])])
 }

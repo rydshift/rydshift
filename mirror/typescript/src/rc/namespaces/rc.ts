@@ -16,6 +16,7 @@ export {
 	makeMut,
 	makeMutRef,
 	PartialEqRc as PartialEq,
+	PartialEqRcIdentity as PartialEqIdentity,
 	PartialOrdRc as PartialOrd,
 	OrdRc as Ord,
 	HashRc as Hash,

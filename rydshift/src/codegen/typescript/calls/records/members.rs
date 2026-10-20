@@ -136,14 +136,64 @@ pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::Hasher
                     | StdTrait::Default
                     | StdTrait::Iterator
+                    | StdTrait::IntoIterator
                     | StdTrait::Binary(_)
                     | StdTrait::Assign(_)
                     | StdTrait::Unary(_)
                     | StdTrait::Index
                     | StdTrait::From
+                    | StdTrait::Into
                     | StdTrait::FromStr
                     | StdTrait::Error
                     | StdTrait::Future
             )
     )
+}
+
+/// Whether a bound by `trait_id` on a type parameter is handed as a dictionary: what a
+/// generic item is called with, and what it declares a parameter for.
+pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> bool {
+    match trait_id {
+        TraitId::User(_) => true,
+        TraitId::Std(
+            StdTrait::Copy
+            | StdTrait::From
+            | StdTrait::Into
+            | StdTrait::FromStr
+            | StdTrait::Iterator
+            | StdTrait::IntoIterator
+            | StdTrait::Clone
+            | StdTrait::PartialEq
+            | StdTrait::PartialOrd
+            | StdTrait::Ord
+            | StdTrait::Hash
+            | StdTrait::Default
+            | StdTrait::Binary(_)
+            | StdTrait::Assign(_)
+            | StdTrait::Unary(_)
+            | StdTrait::Index
+            | StdTrait::Future
+            | StdTrait::Fmt(_),
+        ) => true,
+        TraitId::Std(
+            StdTrait::Eq
+            | StdTrait::Hasher
+            | StdTrait::StructuralPartialEq
+            | StdTrait::TrivialClone
+            | StdTrait::Sized
+            | StdTrait::MetaSized
+            | StdTrait::Deref
+            | StdTrait::DerefMut
+            | StdTrait::IndexMut
+            | StdTrait::TryFrom
+            | StdTrait::TryInto
+            | StdTrait::FromIterator
+            | StdTrait::Drop
+            | StdTrait::Fn
+            | StdTrait::FnMut
+            | StdTrait::FnOnce
+            | StdTrait::Error
+            | StdTrait::Destruct,
+        ) => false,
+    }
 }

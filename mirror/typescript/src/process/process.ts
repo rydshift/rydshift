@@ -1,6 +1,6 @@
 import { Formatter, toString as toStringFormatter } from "../fmt/fmt.ts";
 import { exit, ProcessExit, writeStderr } from "../io/io.ts";
-import { RustPanic } from "../lang/panic.ts";
+import { panicReport, reportPanics, RustPanic } from "../lang/panic.ts";
 import type { Result } from "../result/index.ts";
 import type { Debug } from "../lang/traits.ts";
 
@@ -22,12 +22,13 @@ function terminate(status: number): undefined {
  * code does not carry.
  */
 function mainThread(body: () => undefined): undefined {
+	reportPanics();
 	try {
 		body();
 	} catch (error: unknown) {
 		if (error instanceof ProcessExit) return;
 		if (!(error instanceof RustPanic)) throw error;
-		writeStderr(`\nthread 'main' panicked:\n${error.message}\n`);
+		writeStderr(panicReport(error.message));
 		terminate(PANIC_STATUS);
 	}
 }

@@ -7,7 +7,7 @@ mod report;
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::classification::{
-    Candidate, CannotCross, Classification, ItemNeeds, Owner, Reach, Session,
+    Candidate, CannotCross, Classification, Hosting, ItemNeeds, Owner, Reach, Session,
 };
 use super::manifest::{IslandBuild, crate_key, export_name};
 use crate::codegen::traits::{Capabilities, IslandHost, IslandSupport};
@@ -21,6 +21,8 @@ use report::reported;
 /// Something in the crate the back end can neither express nor set aside.
 #[derive(PartialEq, Eq, Debug)]
 pub struct Rejection {
+    /// The item rejected, or the module a need of no item of the IR is in.
+    pub owner: Owner,
     pub span: SpanId,
     /// The module that is left out of the crate for it.
     pub module: ModuleId,
@@ -61,7 +63,7 @@ pub struct Export {
 fn island_export(session: &Session, symbol: SymbolId) -> String {
     export_name(
         &crate_key(session.unit, &session.crate_name),
-        &format!("island:{}", symbol.0),
+        &format!("island:{}", symbol.index),
     )
 }
 
@@ -69,7 +71,7 @@ fn island_export(session: &Session, symbol: SymbolId) -> String {
 fn release_export(session: &Session, symbol: SymbolId) -> String {
     export_name(
         &crate_key(session.unit, &session.crate_name),
-        &format!("drop:{}", symbol.0),
+        &format!("drop:{}", symbol.index),
     )
 }
 
@@ -95,7 +97,7 @@ fn refusal(
     {
         let name = match classification.handles.get(translated) {
             Some(Ok(handle)) => handle.name.clone(),
-            Some(Err(_)) | None => format!("the type {}", translated.0),
+            Some(Err(_)) | None => format!("the type {}", translated.index),
         };
         return Some(CannotCross::Translated { name });
     }
@@ -180,6 +182,7 @@ fn shared_state(
         .filter_map(|(static_item, _)| {
             let symbol = symbols.get(*static_item)?;
             Some(Rejection {
+                owner: Owner::Item(*static_item),
                 span: symbol.span,
                 module: symbol.module,
                 message: format!(
@@ -307,8 +310,9 @@ pub fn select(
                 classification
                     .forced
                     .iter()
-                    .filter_map(|symbol| symbols.get(*symbol))
-                    .map(|symbol| Rejection {
+                    .filter_map(|symbol| Some((*symbol, symbols.get(*symbol)?)))
+                    .map(|(forced, symbol)| Rejection {
+                        owner: Owner::Item(forced),
                         span: symbol.span,
                         module: symbol.module,
                         message: format!(
@@ -407,7 +411,13 @@ pub fn select(
         selection
             .rejections
             .extend(shared_state(classification, &selection.set_aside, symbols));
-        if let (Some(root), false) = (&classification.session.root, exported.is_empty()) {
+        // A crate that links a dependency with island functions has an island to hold them,
+        // even with none of its own.
+        let hosting = classification.session.hosts == Hosting::Dependencies;
+        if let (Some(root), true) = (
+            &classification.session.root,
+            hosting || !exported.is_empty(),
+        ) {
             selection.build = Some(build(
                 host,
                 classification,

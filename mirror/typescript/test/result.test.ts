@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { some, unwrapSome } from "../src/option/option.ts";
 import { cell } from "../src/lang/ref.ts";
-import { err, ok } from "../src/result/result.ts";
+import { err, intoIter as intoIterResult, ok } from "../src/result/result.ts";
 import { Result, type ResultType, Str } from "../src/index.ts";
 import { collectVec } from "../src/iter/collect.ts";
 
@@ -65,4 +65,14 @@ describe("Result", () => {
 		expect(() => Result.unwrapErr(ok("yes"), Str.Debug)).toThrow('called `Result::unwrap_err()` on an `Ok` value: "yes"');
 		expect(() => Result.expectErr(ok("yes"), "wrong", Str.Debug)).toThrow('wrong: "yes"');
 	});
+  it("iterates a result by value, dropping an error at once and an unreached value with the iterator", () => {
+    const dropped: string[] = [];
+    const drop = (value: string) => { dropped.push(value); };
+    const failed = intoIterResult<string, string>(err("e"), drop, drop);
+    expect(dropped).toEqual(["e"]);
+    expect(collectVec(failed)).toEqual([]);
+    const held = intoIterResult<string, string>(ok("v"), drop, drop);
+    held.drop();
+    expect(dropped).toEqual(["e", "v"]);
+  });
 });

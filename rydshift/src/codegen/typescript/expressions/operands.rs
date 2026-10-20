@@ -97,14 +97,12 @@ impl<'a> TsCodegen<'_, 'a> {
         statements: Vec<Statement<'a>>,
     ) -> Vec<JsExpression<'a>> {
         let js = &self.js;
-        let Some(drop) = self.drop_statement(&owner.ty, js.ident(held), owner.span) else {
+        if !self.needs_drop(&owner.ty) {
             for statement in statements {
                 self.push(statement);
             }
             return values;
-        };
-        let flag = self.temp("live");
-        self.push(js.let_decl(&flag, None, Some(js.bool(true)), false));
+        }
         let mut body = statements;
         let mut results = Vec::with_capacity(values.len());
         for (expression, value) in later.iter().zip(values) {
@@ -117,9 +115,11 @@ impl<'a> TsCodegen<'_, 'a> {
             body.push(js.expr_stmt(js.assign(js.target_ident(&slot), value)));
             results.push(js.ident(&slot));
         }
-        body.push(js.expr_stmt(js.assign(js.target_ident(&flag), js.bool(false))));
-        let finalizer = vec![js.if_stmt(js.ident(&flag), vec![drop], None)];
-        self.push(js.try_finally(body, finalizer));
+        for statement in
+            self.dropped_unless_completed(held, &owner.ty, owner.span, body, Vec::new())
+        {
+            self.push(statement);
+        }
         results
     }
 }

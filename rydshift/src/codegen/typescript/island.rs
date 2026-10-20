@@ -11,15 +11,15 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 use super::TsCodegen;
 use super::js::{Function as JsFunction, Param as JsParam};
 use super::names::value_case;
-use super::paths::{island_file_name, island_loader_file};
+use super::paths::{island_file_name, island_loader_file, relative_specifier};
 use super::runtime::island::{CodecMethod, ISLAND_BINDING, IslandMember};
 use super::runtime::javascript::ReferenceField;
 use super::runtime::library::library_member;
 use super::runtime::vec::VecMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue, ScalarMethod};
 use crate::codegen::traits::{Codegen, OutputFile};
-use crate::ir::island::{Convention, Island, Scalar};
-use crate::ir::item::{Code, Function, Item};
+use crate::ir::island::{Convention, Island, IslandHome, Scalar};
+use crate::ir::item::Function;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::symbol::SpanId;
@@ -27,41 +27,32 @@ use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind};
 use crate::island::manifest::{Unit, crate_key};
 
-/// Whether any function of the crate is reached through an island.
+/// Whether the crate's generated code has an island to load.
 pub(super) fn has_island(krate: &Crate) -> bool {
-    let is_island = |function: &Function| matches!(function.code, Code::Island(_));
-    krate
-        .modules
-        .iter()
-        .flat_map(|module| &module.items)
-        .any(|item| match item {
-            Item::Function(function) => is_island(function),
-            Item::Impl(implementation) => implementation.functions.iter().any(is_island),
-            Item::Trait(trait_item) => trait_item
-                .methods
-                .iter()
-                .filter_map(|method| method.default.as_ref())
-                .any(is_island),
-            Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => false,
-        })
+    !matches!(krate.island, IslandHome::None)
 }
 
 /// The module that loads the crate's island and exports it. The island is a file beside the
 /// module, and is there before anything that imports the module runs. A binary's island is
-/// the program's, and holds the island functions of its library too: the binary claims it,
-/// and its library's module loads that in place of its own.
+/// the program's, and holds the island functions of its library and its dependencies too: the
+/// binary claims it, and every other crate's module loads that in place of its own. A
+/// dependency has no island of its own: its island functions are the program's.
 pub(super) fn island_loader(krate: &Crate) -> OutputFile {
     let namespace = RuntimeValue::Island.as_str();
     let (unit, load) = match krate.kind {
         CrateKind::Library => (Unit::Library, IslandMember::Load),
         CrateKind::Binary { .. } => (Unit::Binary, IslandMember::Claim),
     };
+    let loader = island_loader_file(krate);
+    let file = match &krate.island {
+        IslandHome::Program(file) => relative_specifier(&loader, file),
+        IslandHome::None | IslandHome::Own => format!("./{}", island_file_name(krate)),
+    };
     OutputFile {
-        path: island_loader_file(krate),
+        path: loader,
         code: format!(
-            "import {{ {namespace} }} from \"{RUNTIME_MODULE}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"./{file}\", import.meta.url), \"{key}\");\n",
+            "import {{ {namespace} }} from \"{RUNTIME_MODULE}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"{file}\", import.meta.url), \"{key}\");\n",
             load = load.as_str(),
-            file = island_file_name(krate),
             key = crate_key(unit, &krate.name),
         ),
     }
@@ -77,11 +68,15 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The function generated for one that is reached through an export of the island.
     pub(super) fn island_binding(&self, function: &Function, island: &Island) -> JsFunction<'a> {
-        let span = self
-            .krate
-            .symbols
-            .get(function.symbol)
-            .map_or(SpanId(0), |symbol| symbol.span);
+        // A function with no symbol is reported, and the build that generated it fails.
+        let Some(span) = self.symbol_span(function.symbol) else {
+            return JsFunction {
+                type_params: Vec::new(),
+                params: Vec::new(),
+                return_type: self.js.ty_never(),
+                body: Vec::new(),
+            };
+        };
         let mut params = Vec::new();
         let mut body = Vec::new();
         for param in &island.params {

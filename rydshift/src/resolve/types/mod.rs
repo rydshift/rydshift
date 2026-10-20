@@ -1,10 +1,12 @@
 //! rustc types to IR types.
 
+use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, FloatTy, IntTy, Ty, TyKind, TypingEnv, UintTy};
 use rustc_span::{Span, kw};
 
 use super::Resolver;
 use super::items::associated_type_id;
+use super::selection::select_impl;
 use crate::ir::call::ConstArgument;
 use crate::ir::call::TraitId;
 use crate::ir::generics::{GenericParamId, TraitRef};
@@ -12,8 +14,8 @@ use crate::ir::need::Need;
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::StdType;
 use crate::ir::types::{
-    ArrayLength, AssociatedTypeId, Captures, FloatType, IntType, StdAssociatedType, TraitObject,
-    Type,
+    ArrayLength, AssociatedTypeId, Captures, Cloning, FloatType, IntType, StdAssociatedType,
+    TraitObject, Type,
 };
 
 mod std_adt;
@@ -143,9 +145,10 @@ impl<'tcx> Resolver<'tcx> {
                         .collect(),
                     output: Box::new(self.resolve_type(signature.output(), span)),
                     captures: Captures::None,
+                    cloning: Cloning::Shares,
                 }
             }
-            TyKind::Closure(_, closure_args) => {
+            TyKind::Closure(definition, closure_args) => {
                 let signature = self
                     .tcx
                     .instantiate_bound_regions_with_erased(closure_args.as_closure().sig());
@@ -174,6 +177,7 @@ impl<'tcx> Resolver<'tcx> {
                     } else {
                         Captures::Owned(owned)
                     },
+                    cloning: self.closure_cloning(ty, *definition, closure_args.as_closure()),
                 }
             }
             TyKind::Coroutine(definition, coroutine_args) => {
@@ -243,6 +247,7 @@ impl<'tcx> Resolver<'tcx> {
                         params,
                         output: Box::new(output),
                         captures: Captures::Unknown,
+                        cloning: Cloning::Shares,
                     }
                 } else {
                     let trait_id = if self.is_user(principal.def_id) {
@@ -340,6 +345,39 @@ impl<'tcx> Resolver<'tcx> {
                 }
             }
             _ => self.unresolved_type(ty, span),
+        }
+    }
+
+    /// How a clone of the closure `definition`, of type `ty`, is made: from clones of what it
+    /// holds where it is `Clone` and holds what a clone must copy, because it is not `Copy`
+    /// or the closure may change it; and as the closure itself otherwise. A closure's kind
+    /// follows what it is handed to, so whether it changes what it holds is read from its
+    /// captures where they are known.
+    fn closure_cloning(
+        &self,
+        ty: Ty<'tcx>,
+        definition: DefId,
+        closure: ty::ClosureArgs<ty::TyCtxt<'tcx>>,
+    ) -> Cloning {
+        let tcx = self.tcx;
+        let typing_env = self.typing_env();
+        let cloned = tcx.lang_items().clone_trait().is_some_and(|clone| {
+            select_impl(tcx, typing_env, ty::TraitRef::new(tcx, clone, [ty])).is_some()
+        });
+        let copied = closure.upvar_tys().iter().all(|held| {
+            tcx.type_is_copy_modulo_regions(typing_env, held) && held.is_freeze(tcx, typing_env)
+        });
+        let unchanged = match definition.as_local() {
+            Some(local) => tcx
+                .closure_captures(local)
+                .iter()
+                .all(|capture| !capture.mutability.is_mut()),
+            None => closure.kind() == ty::ClosureKind::Fn,
+        };
+        if cloned && !(copied && unchanged) {
+            Cloning::Remakes
+        } else {
+            Cloning::Shares
         }
     }
 

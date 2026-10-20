@@ -7,6 +7,7 @@ use crate::ir::call::{Call, CallItem, MethodArguments, Proof, TraitId};
 use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::SymbolId;
 use crate::resolve::body::BodyResolver;
+use crate::resolve::layouts::DemandKind;
 use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -23,6 +24,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
             const_arguments: self.resolver.const_arguments(generic_args, span),
             proofs: self.call_proofs(def_id, generic_args, span),
+            layouts: Some(self.resolver.layout_site(
+                self.owner,
+                span,
+                DemandKind::Function {
+                    callee: def_id,
+                    arguments: generic_args,
+                },
+            )),
         }
     }
 

@@ -2,9 +2,26 @@ import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
 
-export interface PartialEq<T> { eq(left: T, right: T): boolean }
-export interface PartialOrd<T> { partialCmp(left: T, right: T): Ordering | null }
-export interface Ord<T> { cmp(left: T, right: T): Ordering }
+/** A type that overrides `ne` hands its own; otherwise `ne` is `!eq`. */
+export interface PartialEq<T> {
+  eq(left: T, right: T): boolean;
+  ne?(left: T, right: T): boolean;
+}
+/** A type that overrides `lt`, `le`, `gt` or `ge` hands its own; the rest follow `partial_cmp`. */
+export interface PartialOrd<T> {
+  partialCmp(left: T, right: T): Ordering | null;
+  lt?(left: T, right: T): boolean;
+  le?(left: T, right: T): boolean;
+  gt?(left: T, right: T): boolean;
+  ge?(left: T, right: T): boolean;
+}
+/** A type that overrides `max`, `min` or `clamp` hands its own. */
+export interface Ord<T> {
+  cmp(left: T, right: T): Ordering;
+  max?(left: T, right: T): T;
+  min?(left: T, right: T): T;
+  clamp?(value: T, min: T, max: T): T;
+}
 export interface Hash<T> { hash(value: T, state: Hasher): undefined }
 export interface Clone<T> { clone(value: T): T }
 export interface Default<T> { default(): T }

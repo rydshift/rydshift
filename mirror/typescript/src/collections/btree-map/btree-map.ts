@@ -1,97 +1,47 @@
-import type { Default, Ord } from "../../lang/traits.ts";
+// `BTreeMap`, over a port of Rust's B-tree (`tree/`): a key is compared with the keys a search
+// in Rust's tree of the same shape compares it with, in the same order, so a key type's `cmp`
+// is called exactly as Rust calls it.
+
+import type { Ord, PartialOrd } from "../../lang/traits.ts";
 import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
-import { Iter } from "../../iter/iter.ts";
+import type { ArrayIter, UncountedIter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
-import { panic } from "../../lang/panic.ts";
-import { filter, map } from "../../iter/adapters.ts";
-import { of } from "../../iter/sources.ts";
-
-type EntryDrops<K, V> = {
-  readonly key?: (key: K) => void;
-  readonly value?: (value: V) => void;
-};
-
-type Node<K, V> = { key: K; value: V };
-
-export class BTreeEntry<K, V> {
-  constructor(
-    public readonly map: BTreeMap<K, V>,
-    public readonly entryKey: K,
-  ) {}
-}
-
-export function keyBTreeEntry<K, V>(self: BTreeEntry<K, V>): K {
-  const stored = storedKey(self.map, self.entryKey);
-  return stored === null ? self.entryKey : unwrapSome<K>(stored);
-}
-
-export function andModifyBTreeEntry<K, V>(self: BTreeEntry<K, V>, modifier: (value: Ref<V>) => void): BTreeEntry<K, V> {
-  const place = getMut(self.map, self.entryKey);
-  if (place !== null) modifier(unwrapSome<Ref<V>>(place));
-  return self;
-}
-
-export function andModifyValueBTreeEntry<K, V>(self: BTreeEntry<K, V>, modifier: (value: V) => void): BTreeEntry<K, V> {
-  const value = get(self.map, self.entryKey);
-  if (value !== null) modifier(unwrapSome<V>(value));
-  return self;
-}
-
-export function orInsertBTreeEntry<K, V>(self: BTreeEntry<K, V>, value: V): Ref<V> {
-  const place = getMut(self.map, self.entryKey);
-  return place === null
-    ? insertPlace(self.map, self.entryKey, value)
-    : unwrapSome(place);
-}
-
-export function orInsertWithBTreeEntry<K, V>(self: BTreeEntry<K, V>, producer: () => V): Ref<V> {
-  const place = getMut(self.map, self.entryKey);
-  return place === null
-    ? insertPlace(self.map, self.entryKey, producer())
-    : unwrapSome(place);
-}
-
-export function orInsertWithKeyBTreeEntry<K, V>(self: BTreeEntry<K, V>, producer: (key: K) => V): Ref<V> {
-  const place = getMut(self.map, self.entryKey);
-  return place === null
-    ? insertPlace(self.map, self.entryKey, producer(self.entryKey))
-    : unwrapSome(place);
-}
-
-export function orDefaultBTreeEntry<K, V>(self: BTreeEntry<K, V>, defaultRecord: Default<V>): Ref<V> {
-  return orInsertWithBTreeEntry(self, defaultRecord.default);
-}
-
-export function orInsertValueBTreeEntry<K, V>(self: BTreeEntry<K, V>, value: V): V {
-  return orInsertBTreeEntry(self, value).v;
-}
-
-export function orInsertWithValueBTreeEntry<K, V>(self: BTreeEntry<K, V>, producer: () => V): V {
-  return orInsertWithBTreeEntry(self, producer).v;
-}
-
-export function orInsertWithKeyValueBTreeEntry<K, V>(self: BTreeEntry<K, V>, producer: (key: K) => V): V {
-  return orInsertWithKeyBTreeEntry(self, producer).v;
-}
-
-export function orDefaultValueBTreeEntry<K, V>(self: BTreeEntry<K, V>, defaultRecord: Default<V>): V {
-  return orDefaultBTreeEntry(self, defaultRecord).v;
-}
-
-export function insertEntryBTreeEntry<K, V>(self: BTreeEntry<K, V>, value: V): BTreeEntry<K, V> {
-  insertUndropped(self.map, self.entryKey, value);
-  return self;
-}
+import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
+import { greaterThan } from "../../cmp/cmp.ts";
+import { of, uncounted } from "../../iter/sources.ts";
+import { dropEach } from "../../vec/element.ts";
+import type { EntryDrops } from "../entry-drops.ts";
+import {
+  type Handle,
+  Node,
+  at,
+  firstLeafEdge,
+  insertRecursing,
+  keyAt,
+  lastLeafEdge,
+  len as nodeLen,
+  nextBackKv,
+  nextKv,
+  nextLeafEdge,
+  popInternalLevel,
+  push,
+  pushInternalLevel,
+  valueAt,
+} from "./tree/node.ts";
+import { removeKvTracking } from "./tree/remove.ts";
+import { type Compare, type SearchBound, leafEdgesSpanning, searchTree } from "./tree/search.ts";
+import { countPairs, splitOff as splitTree } from "./tree/bulk.ts";
+import { consume } from "../../iter/consume.ts";
 
 export class BTreeMap<K, V> implements Iterable<[K, V]> {
-  readonly entries: Node<K, V>[] = [];
+  root: Node<K, V> | null = null;
+  length = 0;
   constructor(public readonly keyOrd: Ord<K>) {}
   [Symbol.iterator](): Iterator<[K, V]> {
-    return this.entries.map((node): [K, V] => [node.key, node.value])
-      [Symbol.iterator]();
+    return pairs(this)[Symbol.iterator]();
   }
 }
 
@@ -99,175 +49,162 @@ export function newBTreeMap<K, V>(keyOrd: Ord<K>): BTreeMap<K, V> {
   return new BTreeMap(keyOrd);
 }
 
-export function from<K, V>(entries: Iterable<[K, V]>, keyOrd: Ord<K>, drops?: EntryDrops<K, V>): BTreeMap<K, V> {
-  const map = newBTreeMap<K, V>(keyOrd);
-  // Rust sorts the entries by key and keeps the last of each run of equal keys.
-  const sorted = Array.from(entries).sort((left, right) => {
-    const ordering = keyOrd.cmp(left[0], right[0]);
-    return ordering === "Less" ? -1 : ordering === "Greater" ? 1 : 0;
+/** How a key sought compares with a stored one: Rust's `key.cmp(stored)`. */
+export function compareOf<K, V>(self: BTreeMap<K, V>): Compare<K> {
+  return (sought, stored) => self.keyOrd.cmp(sought, stored);
+}
+
+/** The pairs right of `from` up to the edge `to`, in order. */
+function between<K, V>(from: Handle<K, V>, to: Handle<K, V> | null): Handle<K, V>[] {
+  const found: Handle<K, V>[] = [];
+  let edge = from;
+  while (to === null || edge.node !== to.node || edge.index !== to.index) {
+    const kv = nextKv(edge);
+    if (kv === null) break;
+    found.push(kv);
+    edge = nextLeafEdge(kv);
+  }
+  return found;
+}
+
+/** Every pair of the map, in order. */
+export function handles<K, V>(self: BTreeMap<K, V>): Handle<K, V>[] {
+  return self.root === null ? [] : between(firstLeafEdge(self.root), null);
+}
+
+export function pairs<K, V>(self: BTreeMap<K, V>): [K, V][] {
+  return handles(self).map((kv): [K, V] => [keyAt(kv), valueAt(kv)]);
+}
+
+export function place<K, V>(kv: Handle<K, V>): Ref<V> {
+  return ref(() => at(kv.node.values, kv.index), (value) => {
+    kv.node.values[kv.index] = value;
   });
-  let pending: [K, V] | undefined;
-  for (const entry of sorted) {
-    if (pending !== undefined) {
-      if (keyOrd.cmp(pending[0], entry[0]) === "Equal") {
-        drops?.key?.(pending[0]);
-        drops?.value?.(pending[1]);
-      } else insertUndropped(map, pending[0], pending[1]);
-    }
-    pending = entry;
+}
+
+/** The pair of `key`, or the leaf edge it would go at; null for a map with no tree yet. */
+export function search<K, V>(
+  self: BTreeMap<K, V>,
+  key: K,
+): { found: true; kv: Handle<K, V> } | { found: false; edge: Handle<K, V> | null } {
+  if (self.root === null) return { found: false, edge: null };
+  return searchTree(self.root, key, compareOf(self));
+}
+
+/** Inserts a pair at the leaf edge `edge`, or into a new root where there is no tree. */
+export function insertAtEdge<K, V>(self: BTreeMap<K, V>, edge: Handle<K, V> | null, key: K, value: V): Handle<K, V> {
+  self.length += 1;
+  if (edge === null || self.root === null) {
+    const leaf = new Node<K, V>(0);
+    self.root = leaf;
+    return push(leaf, key, value);
   }
-  if (pending !== undefined) insertUndropped(map, pending[0], pending[1]);
-  return map;
+  return insertRecursing(edge, key, value, (split) => {
+    const root = pushInternalLevel(split.left);
+    push(root, split.key, split.value, split.right);
+    self.root = root;
+  });
 }
 
-export function insert<K, V>(map: BTreeMap<K, V>, key: K, value: V, dropKey?: (key: K) => void): Option<V> {
-  const existing = containsKey(map, key);
-  const previous = insertUndropped(map, key, value);
-  if (existing) dropKey?.(key);
-  return previous;
-}
-
-export function getOrInsertWith<K, V>(map: BTreeMap<K, V>, key: K, producer: () => V): Ref<V> {
-  return orInsertWithBTreeEntry(entryBTreeMap(map, key), producer);
-}
-
-export function getOrInsertWithValue<K, V>(map: BTreeMap<K, V>, key: K, producer: () => V): V {
-  return orInsertWithValueBTreeEntry(entryBTreeMap(map, key), producer);
-}
-
-export function valuesMutValue<K, V>(map: BTreeMap<K, V>): Iter<V> {
-  return valuesBTreeMap(map);
-}
-
-export function iterMutValue<K, V>(map: BTreeMap<K, V>): Iter<[K, V]> {
-  return iter(map);
-}
-
-export function entryKeyBTreeMap<K, V>(entry: BTreeEntry<K, V>): K {
-  return keyBTreeEntry(entry);
-}
-
-export function andModifyBTreeMap<K, V>(entry: BTreeEntry<K, V>, modifier: (value: Ref<V>) => void): BTreeEntry<K, V> {
-  return andModifyBTreeEntry(entry, modifier);
-}
-
-export function andModifyValueBTreeMap<K, V>(entry: BTreeEntry<K, V>, modifier: (value: V) => void): BTreeEntry<K, V> {
-  return andModifyValueBTreeEntry(entry, modifier);
-}
-
-export function orInsertBTreeMap<K, V>(entry: BTreeEntry<K, V>, value: V): Ref<V> {
-  return orInsertBTreeEntry(entry, value);
-}
-
-export function orInsertValueBTreeMap<K, V>(entry: BTreeEntry<K, V>, value: V): V {
-  return orInsertValueBTreeEntry(entry, value);
-}
-
-export function orInsertWithBTreeMap<K, V>(entry: BTreeEntry<K, V>, producer: () => V): Ref<V> {
-  return orInsertWithBTreeEntry(entry, producer);
-}
-
-export function orInsertWithValueBTreeMap<K, V>(entry: BTreeEntry<K, V>, producer: () => V): V {
-  return orInsertWithValueBTreeEntry(entry, producer);
-}
-
-export function orInsertWithKeyBTreeMap<K, V>(entry: BTreeEntry<K, V>, producer: (key: K) => V): Ref<V> {
-  return orInsertWithKeyBTreeEntry(entry, producer);
-}
-
-export function orInsertWithKeyValueBTreeMap<K, V>(entry: BTreeEntry<K, V>, producer: (key: K) => V): V {
-  return orInsertWithKeyValueBTreeEntry(entry, producer);
-}
-
-export function orDefaultBTreeMap<K, V>(entry: BTreeEntry<K, V>, defaultRecord: Default<V>): Ref<V> {
-  return orDefaultBTreeEntry(entry, defaultRecord);
-}
-
-export function orDefaultValueBTreeMap<K, V>(entry: BTreeEntry<K, V>, defaultRecord: Default<V>): V {
-  return orDefaultValueBTreeEntry(entry, defaultRecord);
-}
-
-export function insertEntryBTreeMap<K, V>(entry: BTreeEntry<K, V>, value: V): BTreeEntry<K, V> {
-  return insertEntryBTreeEntry(entry, value);
-}
-
-export function search<K, V>(self: BTreeMap<K, V>, key: K): { found: boolean; index: number } {
-  let low = 0;
-  let high = self.entries.length;
-  while (low < high) {
-    const middle = low + Math.floor((high - low) / 2);
-    const node = self.entries[middle];
-    if (node === undefined) throw new Error("invalid BTreeMap storage");
-    if (self.keyOrd.cmp(node.key, key) === "Less") low = middle + 1;
-    else high = middle;
-  }
-  const node = self.entries[low];
-  return {
-    found: node !== undefined && self.keyOrd.cmp(node.key, key) === "Equal",
-    index: low,
-  };
+/** Removes the pair `kv`, and says where the leaf edge it leaves is. */
+export function removeAt<K, V>(self: BTreeMap<K, V>, kv: Handle<K, V>): { key: K; value: V; position: Handle<K, V> } {
+  let emptied = false;
+  const removed = removeKvTracking(kv, () => {
+    emptied = true;
+  });
+  self.length -= 1;
+  if (emptied && self.root !== null) self.root = popInternalLevel(self.root);
+  return removed;
 }
 
 export function storedKey<K, V>(self: BTreeMap<K, V>, key: K): Option<K> {
-  const position = search(self, key);
-  const node = self.entries[position.index];
-  return position.found && node !== undefined ? some(node.key) : null;
+  const result = search(self, key);
+  return result.found ? some(keyAt(result.kv)) : null;
 }
 
+/** Inserts the pair, or replaces the value of an equal key, which keeps its key. */
 export function insertUndropped<K, V>(self: BTreeMap<K, V>, key: K, value: V): Option<V> {
-  const position = search(self, key);
-  if (position.found) {
-    const node = self.entries[position.index];
-    if (node === undefined) throw new Error("invalid BTreeMap storage");
-    const previous = node.value;
-    node.value = value;
+  const result = search(self, key);
+  if (result.found) {
+    const previous = valueAt(result.kv);
+    result.kv.node.values[result.kv.index] = value;
     return some(previous);
   }
-  self.entries.splice(position.index, 0, { key, value });
+  insertAtEdge(self, result.edge, key, value);
   return null;
 }
 
+/**
+ * Inserts the pair, or replaces the value of an equal key, which keeps its key: the key given
+ * is dropped when the entry is made, before the value is set. A comparison that panics drops
+ * the key given, then the value.
+ */
+export function insert<K, V>(self: BTreeMap<K, V>, key: K, value: V, drops?: EntryDrops<K, V>): Option<V> {
+  const result = searching(self, key, () => {
+    withCleanup(() => drops?.key?.(key), () => drops?.value?.(value));
+  });
+  if (result.found) {
+    drops?.key?.(key);
+    const previous = valueAt(result.kv);
+    result.kv.node.values[result.kv.index] = value;
+    return some(previous);
+  }
+  insertAtEdge(self, result.edge, key, value);
+  return null;
+}
+
+/** Searches for `key`; a comparison that panics runs `unwound` as it unwinds. */
+export function searching<K, V>(self: BTreeMap<K, V>, key: K, unwound: () => void): ReturnType<typeof search<K, V>> {
+  try {
+    return search(self, key);
+  } catch (error) {
+    unwinding(error, unwound);
+    throw error;
+  }
+}
+
 export function insertPlace<K, V>(self: BTreeMap<K, V>, key: K, value: V): Ref<V> {
-  insertUndropped(self, key, value);
-  const place = getMut(self, key);
-  if (place === null) throw new Error("inserted BTreeMap entry is missing");
-  return unwrapSome(place);
+  const result = search(self, key);
+  if (result.found) {
+    result.kv.node.values[result.kv.index] = value;
+    return place(result.kv);
+  }
+  return place(insertAtEdge(self, result.edge, key, value));
 }
 
 export function get<K, V>(self: BTreeMap<K, V>, key: K): Option<V> {
-  const position = search(self, key);
-  const node = self.entries[position.index];
-  return position.found && node !== undefined ? some(node.value) : null;
+  const result = search(self, key);
+  return result.found ? some(valueAt(result.kv)) : null;
 }
 
 export function getMut<K, V>(self: BTreeMap<K, V>, key: K): Option<Ref<V>> {
-  const position = search(self, key);
-  const node = self.entries[position.index];
-  return position.found && node !== undefined
-    ? some(ref(() => node.value, (value) => {
-      node.value = value;
-    }))
-    : null;
-}
-
-export function remove<K, V>(self: BTreeMap<K, V>, key: K): Option<V> {
-  const position = search(self, key);
-  if (!position.found) return null;
-  const node = self.entries.splice(position.index, 1)[0];
-  return node === undefined ? null : some(node.value);
+  const result = search(self, key);
+  return result.found ? some(place(result.kv)) : null;
 }
 
 export function removeEntry<K, V>(self: BTreeMap<K, V>, key: K): Option<[K, V]> {
-  const position = search(self, key);
-  if (!position.found) return null;
-  const node = self.entries.splice(position.index, 1)[0];
-  return node === undefined ? null : some([node.key, node.value]);
+  const result = search(self, key);
+  if (!result.found) return null;
+  const removed = removeAt(self, result.kv);
+  return some([removed.key, removed.value]);
+}
+
+/**
+ * Removes the pair of `key`, dropping its key, and gives back its value. A key whose destructor
+ * panics loses the value with it, as Rust's closure that drops it loses its return.
+ */
+export function remove<K, V>(self: BTreeMap<K, V>, key: K, drops?: EntryDrops<K, V>): Option<V> {
+  const result = search(self, key);
+  if (!result.found) return null;
+  const removed = removeAt(self, result.kv);
+  drops?.key?.(removed.key);
+  return some(removed.value);
 }
 
 export function indexBTreeMap<K, V>(self: BTreeMap<K, V>, key: K): V {
-  const value = get(self, key);
-  if (value === null) panic("no entry found for key");
-  return unwrapSome<V>(value);
+  const result = search(self, key);
+  if (!result.found) panic("no entry found for key");
+  return valueAt(result.kv);
 }
 
 export function containsKey<K, V>(self: BTreeMap<K, V>, key: K): boolean {
@@ -275,170 +212,184 @@ export function containsKey<K, V>(self: BTreeMap<K, V>, key: K): boolean {
 }
 
 export function len<K, V>(self: BTreeMap<K, V>): number {
-  return self.entries.length;
+  return self.length;
 }
 
 export function isEmpty<K, V>(self: BTreeMap<K, V>): boolean {
-  return self.entries.length === 0;
+  return self.length === 0;
 }
 
+/** Drops a pair as Rust drops a tuple: its value goes even when its key's destructor panics. */
+export function dropPair<K, V>(drops: EntryDrops<K, V> | undefined): ((pair: [K, V]) => void) | undefined {
+  if (drops === undefined) return undefined;
+  return ([key, value]) => withCleanup(() => drops.key?.(key), () => drops.value?.(value));
+}
+
+/** Empties the map, dropping its pairs in order as Rust's iterator over them does. */
 export function clear<K, V>(self: BTreeMap<K, V>, drops?: EntryDrops<K, V>): undefined {
-  if (drops !== undefined) {
-    for (const node of self.entries) {
-      drops.key?.(node.key);
-      drops.value?.(node.value);
+  const taken = pairs(self);
+  self.root = null;
+  self.length = 0;
+  const dropped = dropPair(drops);
+  if (dropped !== undefined) dropEach(taken, dropped);
+}
+
+export function keys<K, V>(self: BTreeMap<K, V>): ArrayIter<K> {
+  return of(handles(self).map(keyAt));
+}
+
+export function valuesBTreeMap<K, V>(self: BTreeMap<K, V>): ArrayIter<V> {
+  return of(handles(self).map(valueAt));
+}
+
+export function valuesMut<K, V>(self: BTreeMap<K, V>): ArrayIter<Ref<V>> {
+  return of(handles(self).map(place));
+}
+
+export function iter<K, V>(self: BTreeMap<K, V>): ArrayIter<[K, V]> {
+  return of(pairs(self));
+}
+
+export function iterMut<K, V>(self: BTreeMap<K, V>): ArrayIter<[K, Ref<V>]> {
+  return of(handles(self).map((kv): [K, Ref<V>] => [keyAt(kv), place(kv)]));
+}
+
+export function valuesMutValue<K, V>(self: BTreeMap<K, V>): ArrayIter<V> {
+  return valuesBTreeMap(self);
+}
+
+export function iterMutValue<K, V>(self: BTreeMap<K, V>): ArrayIter<[K, V]> {
+  return iter(self);
+}
+
+export function drain<K, V>(self: BTreeMap<K, V>, dropEntry?: (entry: [K, V]) => void): ArrayIter<[K, V]> {
+  const taken = pairs(self);
+  self.root = null;
+  self.length = 0;
+  return of(taken, dropEntry);
+}
+
+/**
+ * Removes the pairs `keep` says not to keep, front to back, as `extract_if` over the whole map
+ * does, and drops each as it goes. A panic of `keep` or of a destructor stops it there.
+ */
+function extracting<K, V>(
+  self: BTreeMap<K, V>,
+  keep: (kv: Handle<K, V>) => boolean,
+  drops?: EntryDrops<K, V>,
+): undefined {
+  if (self.root === null) return;
+  const dropped = dropPair(drops);
+  let edge: Handle<K, V> | null = firstLeafEdge(self.root);
+  while (edge !== null) {
+    const kv: Handle<K, V> | null = nextKv(edge);
+    if (kv === null) return;
+    if (keep(kv)) {
+      edge = nextLeafEdge(kv);
+      continue;
     }
+    const removed: { key: K; value: V; position: Handle<K, V> } = removeAt(self, kv);
+    edge = removed.position;
+    dropped?.([removed.key, removed.value]);
   }
-  self.entries.length = 0;
-}
-
-export function keys<K, V>(self: BTreeMap<K, V>): Iter<K> {
-  return map(iter(self), (pair) => pair[0]);
-}
-
-export function valuesBTreeMap<K, V>(self: BTreeMap<K, V>): Iter<V> {
-  return map(iter(self), (pair) => pair[1]);
-}
-
-export function valuesMut<K, V>(self: BTreeMap<K, V>): Iter<Ref<V>> {
-  return of(self.entries.map((node) =>
-    ref(() => node.value, (value) => {
-      node.value = value;
-    })
-  ));
-}
-
-export function iter<K, V>(self: BTreeMap<K, V>): Iter<[K, V]> {
-  return of(Array.from(self));
-}
-
-export function iterMut<K, V>(self: BTreeMap<K, V>): Iter<[K, Ref<V>]> {
-  return of(
-    self.entries.map((node): [K, Ref<V>] => [
-      node.key,
-      ref(() => node.value, (value) => {
-        node.value = value;
-      }),
-    ]),
-  );
-}
-
-export function drain<K, V>(self: BTreeMap<K, V>, dropEntry?: (entry: [K, V]) => void): Iter<[K, V]> {
-  const values = Array.from(self);
-  self.entries.length = 0;
-  return of(values, dropEntry);
 }
 
 export function retain<K, V>(self: BTreeMap<K, V>, predicate: (key: K, value: Ref<V>) => boolean, drops?: EntryDrops<K, V>): undefined {
-  let index = 0;
-  while (index < self.entries.length) {
-    const node = self.entries[index];
-    if (node === undefined) throw new Error("invalid BTreeMap storage");
-    if (
-      predicate(
-        node.key,
-        ref(() => node.value, (value) => {
-          node.value = value;
-        }),
-      )
-    ) index += 1;
-    else {
-      const removed = self.entries.splice(index, 1)[0];
-      if (removed !== undefined) {
-        drops?.key?.(removed.key);
-        drops?.value?.(removed.value);
-      }
-    }
-  }
+  extracting(self, (kv) => predicate(keyAt(kv), place(kv)), drops);
 }
 
 export function retainValue<K, V>(self: BTreeMap<K, V>, predicate: (key: K, value: V) => boolean, drops?: EntryDrops<K, V>): undefined {
-  let index = 0;
-  while (index < self.entries.length) {
-    const node = self.entries[index];
-    if (node === undefined) throw new Error("invalid BTreeMap storage");
-    if (predicate(node.key, node.value)) index += 1;
-    else {
-      const removed = self.entries.splice(index, 1)[0];
-      if (removed !== undefined) {
-        drops?.key?.(removed.key);
-        drops?.value?.(removed.value);
-      }
-    }
-  }
+  extracting(self, (kv) => predicate(keyAt(kv), valueAt(kv)), drops);
 }
 
+/**
+ * Inserts each pair in turn; one whose key is there replaces its value, which is dropped. A
+ * comparison that panics drops the pair it was inserting, then the pairs left in `entries`.
+ */
 export function extend<K, V>(self: BTreeMap<K, V>, entries: Iterable<[K, V]>, drops?: EntryDrops<K, V>): undefined {
-  for (const [key, value] of entries) {
-    const existing = containsKey(self, key);
-    const previous = insertUndropped(self, key, value);
-    if (existing) drops?.key?.(key);
-    if (previous !== null) drops?.value?.(unwrapSome<V>(previous));
-  }
+  return consume(entries, ([key, value]) => {
+    const previous = insert(self, key, value, drops);
+    if (previous !== null && drops?.value !== undefined) drops.value(unwrapSome<V>(previous));
+  });
 }
 
-export function entryBTreeMap<K, V>(self: BTreeMap<K, V>, key: K): BTreeEntry<K, V> {
-  return new BTreeEntry(self, key);
+/**
+ * The pairs in `bounds`. A start past the end panics, as `PartialOrd::gt` of the bounds says;
+ * then the tree is searched for both ends at once, comparing nothing once they part.
+ */
+export function range<K, V>(self: BTreeMap<K, V>, bounds: RangeBounds<K>, order: PartialOrd<K>): UncountedIter<[K, V]> {
+  return rangeIn(self, bounds, "BTreeMap", order);
 }
 
-export function range<K, V>(self: BTreeMap<K, V>, bounds: RangeBounds<K>, collectionName: "BTreeMap" | "BTreeSet" = "BTreeMap"): Iter<[K, V]> {
-  if (
-    bounds.start !== null && bounds.end !== null &&
-    self.keyOrd.cmp(bounds.start, bounds.end) === "Greater"
-  ) {
-    panic(`range start is greater than range end in ${collectionName}`);
+/** `range` of the map, or of the set it holds the elements of, whose name a panic says. */
+export function rangeIn<K, V>(
+  self: BTreeMap<K, V>,
+  bounds: RangeBounds<K>,
+  collectionName: "BTreeMap" | "BTreeSet",
+  order: PartialOrd<K>,
+): UncountedIter<[K, V]> {
+  // A map that has never held a pair has no tree, and its range checks nothing.
+  if (self.root === null) return uncounted<[K, V]>([]);
+  if (bounds.start !== null && bounds.end !== null) {
+    if (greaterThan(order, bounds.start, bounds.end)) panic(`range start is greater than range end in ${collectionName}`);
   }
-  return filter(iter(self), ([key]) =>
-    (bounds.start === null ||
-      self.keyOrd.cmp(key, bounds.start) !== "Less") &&
-    (bounds.end === null ||
-      (bounds.inclusive
-        ? self.keyOrd.cmp(key, bounds.end) !== "Greater"
-        : self.keyOrd.cmp(key, bounds.end) === "Less"))
-  );
+  const lower: SearchBound<K> = bounds.start === null
+    ? { kind: "all included" }
+    : { kind: "included", key: bounds.start };
+  const upper: SearchBound<K> = bounds.end === null
+    ? { kind: "all included" }
+    : bounds.inclusive
+    ? { kind: "included", key: bounds.end }
+    : { kind: "excluded", key: bounds.end };
+  const edges = leafEdgesSpanning(self.root, lower, upper, compareOf(self));
+  if (edges === null) return uncounted<[K, V]>([]);
+  return uncounted(between(edges[0], edges[1]).map((kv): [K, V] => [keyAt(kv), valueAt(kv)]));
+}
+
+function firstKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {
+  if (self.root === null) return null;
+  const edge = firstLeafEdge(self.root);
+  return edge.index < nodeLen(edge.node) ? edge : null;
+}
+
+function lastKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {
+  if (self.root === null) return null;
+  return nextBackKv(lastLeafEdge(self.root));
 }
 
 export function firstKeyValue<K, V>(self: BTreeMap<K, V>): Option<[K, V]> {
-  const node = self.entries[0];
-  return node === undefined ? null : some([node.key, node.value]);
+  const kv = firstKv(self);
+  return kv === null ? null : some([keyAt(kv), valueAt(kv)]);
 }
 
 export function lastKeyValue<K, V>(self: BTreeMap<K, V>): Option<[K, V]> {
-  const node = self.entries[self.entries.length - 1];
-  return node === undefined ? null : some([node.key, node.value]);
+  const kv = lastKv(self);
+  return kv === null ? null : some([keyAt(kv), valueAt(kv)]);
 }
 
 export function popFirst<K, V>(self: BTreeMap<K, V>): Option<[K, V]> {
-  const node = self.entries.shift();
-  return node === undefined ? null : some([node.key, node.value]);
+  const kv = firstKv(self);
+  if (kv === null) return null;
+  const removed = removeAt(self, kv);
+  return some([removed.key, removed.value]);
 }
 
 export function popLast<K, V>(self: BTreeMap<K, V>): Option<[K, V]> {
-  const node = self.entries.pop();
-  return node === undefined ? null : some([node.key, node.value]);
+  const kv = lastKv(self);
+  if (kv === null) return null;
+  const removed = removeAt(self, kv);
+  return some([removed.key, removed.value]);
 }
 
-/** Moves every entry whose key is at or after `key` into a new map. */
+/** Moves the pairs from `key` on into a new map. */
 export function splitOff<K, V>(self: BTreeMap<K, V>, key: K): BTreeMap<K, V> {
   const upper = new BTreeMap<K, V>(self.keyOrd);
-  upper.entries.push(...self.entries.splice(search(self, key).index));
+  if (self.root === null || self.length === 0) return upper;
+  const total = self.length;
+  const [left, right] = splitTree(self.root, key, compareOf(self));
+  self.root = left;
+  upper.root = right;
+  upper.length = countPairs(right);
+  self.length = total - upper.length;
   return upper;
-}
-
-/** Moves every entry of `other` into this map; an entry of `other` replaces one with an equal key. */
-export function append<K, V>(self: BTreeMap<K, V>, other: BTreeMap<K, V>, drops?: EntryDrops<K, V>): undefined {
-  for (const node of other.entries.splice(0)) {
-    const position = search(self, node.key);
-    if (position.found) {
-      const existing = self.entries[position.index];
-      if (existing === undefined) throw new Error("invalid BTreeMap storage");
-      const previous = existing.value;
-      existing.value = node.value;
-      drops?.value?.(previous);
-      drops?.key?.(node.key);
-    } else {
-      self.entries.splice(position.index, 0, node);
-    }
-  }
-  return undefined;
 }

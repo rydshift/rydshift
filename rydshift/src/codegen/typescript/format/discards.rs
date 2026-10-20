@@ -6,8 +6,8 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator, 
 use super::super::TsCodegen;
 use super::super::place::PatternPlace;
 use super::super::runtime::javascript::ResultField;
+use super::StdCall;
 use crate::codegen::traits::Codegen;
-use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::std_item::option_result::OptionResultFunction;
 use crate::ir::std_item::{StdItem, StdType};
@@ -78,12 +78,12 @@ impl<'a> TsCodegen<'_, 'a> {
     /// function is not one whose discarded part is known here.
     pub(super) fn discarding_call(
         &self,
-        item: StdItem,
-        impls: &[Proof],
+        call: StdCall<'_>,
         arguments: &[&Expression],
         output: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let item = call.item;
         let StdItem::OptionResult(function) = item else {
             return None;
         };
@@ -146,8 +146,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Discard::ValueOrFallback => None,
         };
         let call = self.std_call_with(
-            item,
-            impls,
+            call,
             arguments,
             output,
             span,
@@ -201,7 +200,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.push(statement);
             }
         } else {
-            self.push(js.try_finally(body, finalizer));
+            self.push(self.cleanup(body, finalizer));
         }
         Some(js.ident(&slot))
     }

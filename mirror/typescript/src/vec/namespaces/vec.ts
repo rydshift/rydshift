@@ -75,6 +75,18 @@ export {
 	sortByKey,
 	sortUnstableBy,
 	sortUnstableByKey,
+	sortByCachedKey,
+	selectNthUnstable,
+	selectNthUnstableObjects,
+	selectNthUnstableBy,
+	selectNthUnstableByObjects,
+	selectNthUnstableByKey,
+	selectNthUnstableByKeyObjects,
+	isSorted,
+	isSortedBy,
+	isSortedByKey,
+} from "../sorting.ts";
+export {
 	binarySearch,
 	binarySearchBy,
 	binarySearchByKey,
@@ -102,3 +114,4 @@ export {
 	Debug,
 	Default,
 } from "../records.ts";
+export { dropEach } from "../element.ts";

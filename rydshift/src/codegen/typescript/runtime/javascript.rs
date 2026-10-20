@@ -112,6 +112,22 @@ impl AdtField {
     }
 }
 
+/// The variant of `Poll` a value's tag names.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum PollVariant {
+    Ready,
+    Pending,
+}
+
+impl PollVariant {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Ready => "Ready",
+            Self::Pending => "Pending",
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ArrayMember {
     From,

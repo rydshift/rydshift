@@ -28,6 +28,7 @@ export {
 	okResult as ok,
 	errResult as err,
 	iter,
+	intoIter,
 	resultIterMut as iterMut,
 	copied,
 	cloned,

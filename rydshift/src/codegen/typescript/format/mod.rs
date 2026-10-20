@@ -2,6 +2,7 @@
 
 mod calls;
 mod discards;
+mod futures;
 mod helpers;
 mod option_result;
 mod ranges;
@@ -17,16 +18,14 @@ use super::runtime::methods::member_case;
 use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
 use super::runtime::vec::VecMethod;
-use super::runtime::{
-    CharMethod, DurationMethod, FmtMethod, FutureMethod, RuntimeValue, StrMethod,
-};
+use super::runtime::{CharMethod, DurationMethod, FmtMethod, RuntimeValue, StrMethod};
 use super::types::dynamic::{dyn_tail, fat_tail};
-use crate::ir::call::{Proof, ProofSource, TraitId};
+use crate::ir::call::{Proof, TraitId};
 use crate::ir::expression::Expression;
+use crate::ir::layout::LayoutSite;
 use crate::ir::operator::BinaryOp;
 use crate::ir::std_item::clone::CloneFunction;
 use crate::ir::std_item::duration::DurationFunction;
-use crate::ir::std_item::future::FutureFunction;
 use crate::ir::std_item::hint::HintFunction;
 use crate::ir::std_item::num::NumFunction;
 use crate::ir::std_item::ops::OpsFunction;
@@ -38,15 +37,24 @@ use crate::ir::symbol::SpanId;
 use crate::ir::types::{IntType, Type};
 use helpers::wrapper_method;
 
+/// A call of a standard item: the item, the proof of each bound it is called with, and the
+/// layouts of what it sorts.
+#[derive(Clone, Copy)]
+pub struct StdCall<'c> {
+    pub item: StdItem,
+    pub impls: &'c [Proof],
+    pub layouts: Option<LayoutSite>,
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     pub fn std_call(
         &self,
-        item: StdItem,
-        impls: &[Proof],
+        call: StdCall<'_>,
         arguments: &[&Expression],
         output: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let item = call.item;
         let js = &self.js;
         // A function that can drop a value it is given is generated for values with drop glue
         // only where the runtime is handed that glue.
@@ -76,7 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
             },
         };
         if drops_glue && !hands_drop_glue(item) {
-            if let Some(result) = self.discarding_call(item, impls, arguments, output, span) {
+            if let Some(result) = self.discarding_call(call, arguments, output, span) {
                 return result;
             }
             return self.rejected(
@@ -91,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let on_fat_pointer =
             receiver_ty.is_some_and(|ty| fat_tail(ty).is_some()) && wrapper_method(item);
         if !on_fat_pointer {
-            return self.std_call_with(item, impls, arguments, output, span, values);
+            return self.std_call_with(call, arguments, output, span, values);
         }
         // A method of a fat pointer works on the wrapper it holds. What comes back still
         // points to the trait object, so it takes the vtable along.
@@ -109,7 +117,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         let outer = self.erase_dyn.replace(true);
-        let result = self.std_call_with(item, impls, arguments, output, span, values);
+        let result = self.std_call_with(call, arguments, output, span, values);
         self.erase_dyn.set(outer);
         match (dyn_tail(output), vtable) {
             (Some(_), Some(holder)) => js.object([
@@ -124,15 +132,19 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `item` called on operand values that are already computed.
-    fn std_call_with(
+    pub(in crate::codegen::typescript) fn std_call_with(
         &self,
-        item: StdItem,
-        impls: &[Proof],
+        call: StdCall<'_>,
         arguments: &[&Expression],
         output: &Type,
         span: SpanId,
         values: Vec<JsExpression<'a>>,
     ) -> JsExpression<'a> {
+        let StdCall {
+            item,
+            impls,
+            layouts,
+        } = call;
         let js = &self.js;
         let mut values = values.into_iter();
         match item {
@@ -140,7 +152,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.cell_call(function, impls, arguments, output, values, span)
             }
             StdItem::CollectionMethod(call) => {
-                self.collection_method(call, impls, arguments, values.collect(), span)
+                self.collection_method(call, impls, layouts, arguments, values.collect(), span)
             }
             StdItem::Web(function) => self.web_call(function, values.collect()),
             StdItem::Library(function) => {
@@ -152,10 +164,31 @@ impl<'a> TsCodegen<'_, 'a> {
                     };
                     operands.push(record);
                 }
+                // An ordered choice drops the value it does not give back, and the keys it
+                // makes.
+                if hands_drop_glue(item) {
+                    let value_glue = arguments
+                        .first()
+                        .and_then(|value| self.drop_function(&value.ty, span));
+                    let key_glue = impls
+                        .first()
+                        .and_then(|key| self.drop_function(&key.trait_ref.self_ty, span));
+                    if key_glue.is_some() {
+                        operands.push(value_glue.unwrap_or_else(|| js.undefined()));
+                        operands.extend(key_glue);
+                    } else {
+                        operands.extend(value_glue);
+                    }
+                }
                 js.call(self.runtime_member(namespace, member), operands)
             }
             StdItem::Collection(function) => {
-                self.collection_call(function, impls, output, span, values)
+                let call = StdCall {
+                    item,
+                    impls,
+                    layouts,
+                };
+                self.collection_call(function, call, arguments, output, span, values)
             }
             StdItem::Duration(function) => {
                 let method = match function {
@@ -170,79 +203,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     values,
                 )
             }
-            StdItem::Future(FutureFunction::IntoFuture) => match values.next() {
-                Some(value) => value,
-                None => self.rejected(span, "rydshift: IntoFuture::into_future without a value"),
-            },
-            StdItem::Future(FutureFunction::Poll)
-                if impls
-                    .first()
-                    .is_some_and(|proof| matches!(proof.source, ProofSource::Vtable { .. })) =>
-            {
-                let (Some(future), Some(receiver)) = (values.next(), arguments.first()) else {
-                    return self.rejected(span, "rydshift: Future::poll without a future");
-                };
-                let object = self.spill("dyn", future, &receiver.ty);
-                let poll = js.member(
-                    js.member(js.ident(&object), DynField::Vtable.as_str()),
-                    TraitMethod::Poll.as_str(),
-                );
-                js.call(
-                    poll,
-                    std::iter::once(js.member(js.ident(&object), DynField::Data.as_str()))
-                        .chain(values),
-                )
-            }
-            StdItem::Future(FutureFunction::Poll) => {
-                let record = match impls
-                    .first()
-                    .and_then(|proof| self.trait_record(proof, span))
-                {
-                    Some(record) => record,
-                    None => {
-                        self.runtime_member(RuntimeValue::Future, FutureMethod::Record.as_str())
-                    }
-                };
-                self.js
-                    .call(self.js.member(record, TraitMethod::Poll.as_str()), values)
-            }
-            StdItem::Future(FutureFunction::PinNewUnchecked | FutureFunction::GetContext) => {
-                match values.next_back() {
-                    Some(value) => value,
-                    None => self.rejected(
-                        span,
-                        "rydshift: transparent future operation without a value",
-                    ),
-                }
-            }
-            StdItem::Future(FutureFunction::BoxPin | FutureFunction::PinAsMut) => {
-                match values.next_back() {
-                    Some(value) => value,
-                    None => {
-                        self.rejected(span, "rydshift: transparent pin operation without a value")
-                    }
-                }
-            }
-            StdItem::Future(FutureFunction::WakerNoop) => self.js.call(
-                self.runtime_member(RuntimeValue::Waker, FutureMethod::Noop.as_str()),
-                [],
-            ),
-            StdItem::Future(FutureFunction::ContextFromWaker) => self.js.call(
-                self.runtime_member(RuntimeValue::Context, FutureMethod::FromWaker.as_str()),
-                values,
-            ),
-            StdItem::Future(FutureFunction::ContextWaker) => values.next().map_or_else(
-                || self.rejected(span, "rydshift: Context::waker without a context"),
-                |context| {
-                    let context = self.js.call(self.runtime(RuntimeValue::Deref), [context]);
-                    self.js.member(context, FutureMethod::Waker.as_str())
-                },
-            ),
-            StdItem::Future(FutureFunction::WakerWake) => self.js.call(
-                self.runtime_member(RuntimeValue::Waker, FutureMethod::Wake.as_str()),
-                values.map(|waker| self.js.call(self.runtime(RuntimeValue::Deref), [waker])),
-            ),
-            StdItem::Future(FutureFunction::ThreadYield) => self.js.undefined(),
+            StdItem::Future(function) => self.future_call(function, impls, arguments, values, span),
             StdItem::Char(function) => {
                 let method = CharMethod::of(function);
                 js.call(
@@ -310,9 +271,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 js.call(self.runtime(RuntimeValue::Panic), [message])
             }
-            StdItem::Clone(CloneFunction::Clone) => {
-                self.clone_call(impls, arguments, output, span, values)
-            }
+            StdItem::Clone(CloneFunction::Clone) => self.clone_call(impls, arguments, span, values),
             StdItem::Clone(CloneFunction::CloneFrom) => {
                 self.clone_from_call(impls, arguments, values, span)
             }
@@ -473,7 +432,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Range(
                 RangeFunction::Start | RangeFunction::End | RangeFunction::IntoInner,
             ) => self.range_edge(item, values, span),
-            StdItem::Slice(function) => self.slice_call(function, impls, arguments, values, span),
+            StdItem::Slice(function) => {
+                self.slice_call(function, impls, layouts, arguments, values, span)
+            }
             StdItem::OptionResult(function) => {
                 self.option_result_std_call(function, impls, arguments, output, span, values)
             }

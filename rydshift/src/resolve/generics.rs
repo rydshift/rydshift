@@ -244,6 +244,9 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Vec<RustTraitRef<'tcx>> {
         self.with_implied_records(clauses, self.is_user(def_id))
             .into_iter()
+            // A bound on a concrete type is proved where it is written: the item is handed
+            // nothing for it, as it declares nothing for it.
+            .filter(|(clause, _)| trait_ref_of(self.tcx, *clause).is_some_and(dictionary_self))
             .filter_map(|(clause, _clause_span)| {
                 let trait_clause = clause.as_trait_clause()?;
                 let trait_ref = self

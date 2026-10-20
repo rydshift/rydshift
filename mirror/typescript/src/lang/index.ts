@@ -12,10 +12,11 @@ export * as Dyn from "./namespaces/dyn.ts";
  */
 export interface Dyn<Vtable, Data = unknown> { readonly data: Data; readonly vtable: Vtable; }
 
-export { panic, RustPanic } from "./panic.ts";
+export { continued, panic, RustPanic, unwinding } from "./panic.ts";
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";
 export type { Ref } from "./ref.ts";
 export type { DynVtable } from "./dyn.ts";
+export type { Remade } from "./closure.ts";
 export type {
 	Binary,
 	Clone,

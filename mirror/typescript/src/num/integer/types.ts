@@ -129,6 +129,7 @@ export interface IntegerNamespace<T extends Integer> {
   clamp(value: T, minimum: T, maximum: T): T;
   absDiff(left: T, right: T): T;
   isPowerOfTwo(value: T): boolean;
+  isMultipleOf(value: T, divisor: T): boolean;
   nextPowerOfTwo(value: T): T;
   checkedNextPowerOfTwo(value: T): T | null;
   wrappingNextPowerOfTwo(value: T): T;

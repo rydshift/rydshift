@@ -10,6 +10,7 @@ export {
 	drain,
 	retain,
 	extend,
+	append,
 	intoSortedVec,
 	intoVec,
 	newBinaryHeap as new,

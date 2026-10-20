@@ -67,6 +67,7 @@ pub enum Type {
         params: Vec<Type>,
         output: Box<Type>,
         captures: Captures,
+        cloning: Cloning,
     },
     /// A dynamically dispatched value.
     TraitObject(TraitObject),
@@ -91,6 +92,16 @@ pub enum AssociatedTypeId {
 pub struct TraitObject {
     pub trait_id: TraitId,
     pub associated: Vec<(AssociatedTypeId, Type)>,
+}
+
+/// How a clone of a callable value is made.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Cloning {
+    /// It holds nothing a clone copies: a function, a closure that borrows, or one that holds
+    /// only `Copy` values it never changes. A clone is the value.
+    Shares,
+    /// A closure that holds values a clone copies: a clone is made again from clones of them.
+    Remakes,
 }
 
 /// What a callable value owns, and so drops when it is dropped.
@@ -143,11 +154,106 @@ impl Type {
     /// The type of the items of a standard iterator that says what it yields.
     pub fn iterator_item(&self) -> Option<&Type> {
         match self.peel_references() {
-            Type::Std(StdType::Iterator | StdType::Peekable | StdType::VecSplice, arguments) => {
-                arguments.first()
-            }
+            Type::Std(
+                StdType::Iterator | StdType::Iterated(_) | StdType::Peekable | StdType::VecSplice,
+                arguments,
+            ) => arguments.first(),
             _ => None,
         }
+    }
+
+    /// What an iterator or a future of the standard library owns, which is dropped with it:
+    /// the types after what it yields and what names it.
+    pub fn owned_by_iterator(std_type: StdType, arguments: &[Type]) -> &[Type] {
+        let named = match std_type {
+            StdType::Iterated(iterator) => iterator.named_types().count(),
+            StdType::Option
+            | StdType::Result
+            | StdType::String
+            | StdType::Vec
+            | StdType::SliceIter
+            | StdType::SliceIterMut
+            | StdType::OptionIter
+            | StdType::RangeInclusive
+            | StdType::Range
+            | StdType::RangeFrom
+            | StdType::Box
+            | StdType::Rc
+            | StdType::Weak
+            | StdType::Mutex
+            | StdType::MutexGuard
+            | StdType::RwLock
+            | StdType::RwLockReadGuard
+            | StdType::RwLockWriteGuard
+            | StdType::PoisonError
+            | StdType::TryLockError
+            | StdType::Instant
+            | StdType::SystemTime
+            | StdType::SystemTimeError
+            | StdType::Cell
+            | StdType::RefCell
+            | StdType::Ref
+            | StdType::RefMut
+            | StdType::MaybeUninit
+            | StdType::ManuallyDrop
+            | StdType::ExitCode
+            | StdType::FmtArguments
+            | StdType::FmtArgument
+            | StdType::ParseIntError
+            | StdType::Utf8Error
+            | StdType::FromUtf8Error
+            | StdType::TryFromIntError
+            | StdType::CharTryFromError
+            | StdType::Duration
+            | StdType::ParseFloatError
+            | StdType::Ordering
+            | StdType::Alignment
+            | StdType::AssertKind
+            | StdType::Chars
+            | StdType::CharToLowercase
+            | StdType::CharToUppercase
+            | StdType::RangeFull
+            | StdType::PhantomData
+            | StdType::Future
+            | StdType::Context
+            | StdType::Waker
+            | StdType::Poll
+            | StdType::Pin
+            | StdType::VecSplice
+            | StdType::Windows
+            | StdType::Chunks
+            | StdType::CharIndices
+            | StdType::Bytes
+            | StdType::StrSplit
+            | StdType::SplitWhitespace
+            | StdType::Lines
+            | StdType::FmtError
+            | StdType::Formatter
+            | StdType::DebugStruct
+            | StdType::DebugTuple
+            | StdType::DebugList
+            | StdType::DebugSet
+            | StdType::DebugMap
+            | StdType::HashMap
+            | StdType::HashSet
+            | StdType::BTreeMap
+            | StdType::BTreeSet
+            | StdType::VecDeque
+            | StdType::BinaryHeap
+            | StdType::Reverse
+            | StdType::HashMapIntoIter
+            | StdType::HashMapIter
+            | StdType::MapValues
+            | StdType::MapKeys
+            | StdType::BTreeMapRange
+            | StdType::HashEntry
+            | StdType::BTreeEntry
+            | StdType::RangeTo
+            | StdType::RangeToInclusive
+            | StdType::Peekable
+            | StdType::Iterator => 0,
+        };
+        arguments.get(named.saturating_add(1)..).unwrap_or_default()
     }
 
     /// The type behind any references.

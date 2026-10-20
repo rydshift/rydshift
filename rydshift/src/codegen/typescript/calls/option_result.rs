@@ -59,6 +59,9 @@ pub(in crate::codegen::typescript) fn option_result_method(
         OptionResultFunction::OptionCopied => OptionResultMethod::Copied,
         OptionResultFunction::OptionCloned => OptionResultMethod::Cloned,
         OptionResultFunction::OptionIter => OptionResultMethod::Iter,
+        OptionResultFunction::OptionIntoIter | OptionResultFunction::ResultIntoIter => {
+            OptionResultMethod::IntoIter
+        }
         OptionResultFunction::OptionInsert => OptionResultMethod::Insert,
         OptionResultFunction::OptionGetOrInsert => OptionResultMethod::GetOrInsert,
         OptionResultFunction::OptionGetOrInsertDefault => OptionResultMethod::GetOrInsertDefault,

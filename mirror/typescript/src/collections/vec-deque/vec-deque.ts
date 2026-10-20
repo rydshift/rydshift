@@ -7,19 +7,21 @@ import type {
   PartialEq,
   PartialOrd,
 } from "../../lang/traits.ts";
-import { hasElement } from "../../vec/element.ts";
+import { cloneEach, hasElement } from "../../vec/element.ts";
+import { checked } from "../../vec/indexing.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/index.ts";
 import { some } from "../../option/option.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
-import { Iter } from "../../iter/iter.ts";
+import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { Hash as hashVec, Ord as ordVec, PartialOrd as partialOrdVec } from "../../vec/records.ts";
 import { SliceMut } from "../../vec/slice-mut.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
+import { consume } from "../../iter/consume.ts";
 
 export class VecDeque<T> implements Iterable<T> {
   values: T[];
@@ -43,7 +45,7 @@ export function from<T>(values: Iterable<T>): VecDeque<T> {
   return new VecDeque(Array.from(values));
 }
 
-export function iterMutValue<T>(deque: VecDeque<T>): Iter<T> {
+export function iterMutValue<T>(deque: VecDeque<T>): ArrayIter<T> {
   return iter(deque);
 }
 
@@ -102,11 +104,11 @@ export function isEmpty<T>(self: VecDeque<T>): boolean {
   return self.values.length === 0;
 }
 
-export function iter<T>(self: VecDeque<T>): Iter<T> {
+export function iter<T>(self: VecDeque<T>): ArrayIter<T> {
   return of(self.values);
 }
 
-export function iterMut<T>(self: VecDeque<T>): Iter<Ref<T>> {
+export function iterMut<T>(self: VecDeque<T>): ArrayIter<Ref<T>> {
   return of(
     self.values.map((_value, index) =>
       ref(() => indexVecDeque(self, index), (value) => {
@@ -148,22 +150,36 @@ export function truncate<T>(self: VecDeque<T>, length: number, dropValue?: (valu
   if (dropValue !== undefined) for (const value of removed) dropValue(value);
 }
 
+/**
+ * Rust's: the values kept are swapped toward the front past the first one rejected, and the
+ * rejected ones are dropped together once every value is tested. A panic of `predicate` leaves
+ * the deque as the swaps have left it.
+ */
 export function retain<T>(self: VecDeque<T>, predicate: (value: T) => boolean, dropValue?: (value: T) => void): undefined {
-  let destination = 0;
-  for (const value of self.values) {
-    if (predicate(value)) {
-      self.values[destination] = value;
-      destination += 1;
-    } else dropValue?.(value);
+  const values = self.values;
+  let kept = 0;
+  let current = 0;
+  while (current < values.length) {
+    const keep = predicate(checked(values, current));
+    current += 1;
+    if (!keep) break;
+    kept += 1;
   }
-  self.values.length = destination;
+  for (; current < values.length; current += 1) {
+    if (!predicate(checked(values, current))) continue;
+    const moved = checked(values, current);
+    values[current] = checked(values, kept);
+    values[kept] = moved;
+    kept += 1;
+  }
+  for (const rejected of values.splice(kept)) dropValue?.(rejected);
 }
 
 export function extend<T>(self: VecDeque<T>, values: Iterable<T>): undefined {
-  self.values.push(...values);
+  return consume(values, (value) => self.values.push(value));
 }
 
-export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropValue?: (value: T) => void): Iter<T> {
+export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropValue?: (value: T) => void): ArrayIter<T> {
   const start = bounds.start ?? 0;
   const end = bounds.end === null
     ? self.values.length
@@ -206,9 +222,10 @@ export function HashVecDeque<T>(element: Hash<T>): Hash<VecDeque<T>> {
   };
 }
 
-export function CloneVecDeque<T>(element: Clone<T>): Clone<VecDeque<T>> {
+/** Each element cloned in order; a clone that panics drops the clones already made. */
+export function CloneVecDeque<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<VecDeque<T>> {
   return {
-    clone: (source) => from(source.values.map(element.clone)),
+    clone: (source) => from(cloneEach(source.values, (value) => element.clone(value), dropElement)),
   };
 }
 

@@ -1,20 +1,28 @@
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../../lang/traits.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Hasher } from "../../hash/hash.ts";
-import { unwrapSome } from "../../option/option.ts";
-import { map } from "../../iter/adapters.ts";
-import { of } from "../../iter/sources.ts";
 import { debugMap as debugMapFormatter, entryDebugMap, finishDebugMap } from "../../fmt/fmt.ts";
 import { writeUsize as writeUsizeHasher } from "../../hash/hash.ts";
-import { BTreeMap, get, insertUndropped, len, newBTreeMap } from "./btree-map.ts";
+import { unwinding, withCleanup } from "../../lang/panic.ts";
+import { dropEach } from "../../vec/element.ts";
+import type { EntryDrops } from "../entry-drops.ts";
+import { BTreeMap, dropPair, len, newBTreeMap } from "./btree-map.ts";
+import { Node, at, child, len as nodeLen, push, pushInternalLevel } from "./tree/node.ts";
 
-export function PartialEqBTreeMap<K, V>(_keyEq: PartialEq<K>, valueEq: PartialEq<V>): PartialEq<BTreeMap<K, V>> {
+/** Equal lengths, then each pair of one equal to the pair of the other in its place, in order. */
+export function PartialEqBTreeMap<K, V>(keyEq: PartialEq<K>, valueEq: PartialEq<V>): PartialEq<BTreeMap<K, V>> {
   return {
-    eq: (left, right) =>
-      len(left) === len(right) && Array.from(left).every(([key, value]) => {
-        const other = get(right, key);
-        return other !== null && valueEq.eq(value, unwrapSome<V>(other));
-      }),
+    eq: (left, right) => {
+      if (len(left) !== len(right)) return false;
+      const others = Array.from(right);
+      let index = 0;
+      for (const [key, value] of left) {
+        const [otherKey, otherValue] = at(others, index);
+        if (!keyEq.eq(key, otherKey) || !valueEq.eq(value, otherValue)) return false;
+        index += 1;
+      }
+      return true;
+    },
   };
 }
 
@@ -78,13 +86,79 @@ export function HashBTreeMap<K, V>(keyHash: Hash<K>, valueHash: Hash<V>): Hash<B
   };
 }
 
-export function CloneBTreeMap<K, V>(keyClone: Clone<K>, valueClone: Clone<V>): Clone<BTreeMap<K, V>> {
+/** Runs `step`; a panic in it runs `unwound` as it unwinds. */
+function guarded<R>(step: () => R, unwound: () => void): R {
+  try {
+    return step();
+  } catch (error) {
+    unwinding(error, unwound);
+    throw error;
+  }
+}
+
+/** The pairs of the tree under `node`, in order. */
+function pairsOf<K, V>(node: Node<K, V>): [K, V][] {
+  if (node.edges === null) return node.keys.map((key, index): [K, V] => [key, at(node.values, index)]);
+  const pairs = pairsOf(child(node, 0));
+  for (let index = 0; index < nodeLen(node); index += 1) {
+    pairs.push([at(node.keys, index), at(node.values, index)], ...pairsOf(child(node, index + 1)));
+  }
+  return pairs;
+}
+
+/** Drops the pairs of a tree, in order, the rest after one panics. */
+function dropTree<K, V>(node: Node<K, V>, drops: EntryDrops<K, V> | undefined): undefined {
+  const dropped = dropPair(drops);
+  if (dropped !== undefined) dropEach(pairsOf(node), dropped);
+}
+
+/**
+ * A tree of the same shape, its pairs cloned in order, key before value (`clone_subtree`). A
+ * clone that panics drops what each level holds as it unwinds, the deepest first: the subtree
+ * it was building, the pair it had cloned for the level above, value then key, and that level.
+ */
+function cloneSubtree<K, V>(
+  node: Node<K, V>,
+  keyClone: Clone<K>,
+  valueClone: Clone<V>,
+  drops: EntryDrops<K, V> | undefined,
+): Node<K, V> {
+  const pair = (index: number): [K, V] => {
+    const key = keyClone.clone(at(node.keys, index));
+    const value = guarded(() => valueClone.clone(at(node.values, index)), () => drops?.key?.(key));
+    return [key, value];
+  };
+  if (node.edges === null) {
+    const leaf = new Node<K, V>(0);
+    guarded(() => {
+      for (let index = 0; index < nodeLen(node); index += 1) {
+        const [key, value] = pair(index);
+        push(leaf, key, value);
+      }
+    }, () => dropTree(leaf, drops));
+    return leaf;
+  }
+  const cloned = pushInternalLevel(cloneSubtree(child(node, 0), keyClone, valueClone, drops));
+  guarded(() => {
+    for (let index = 0; index < nodeLen(node); index += 1) {
+      const [key, value] = pair(index);
+      const subtree = guarded(
+        () => cloneSubtree(child(node, index + 1), keyClone, valueClone, drops),
+        () => withCleanup(() => drops?.value?.(value), () => drops?.key?.(key)),
+      );
+      push(cloned, key, value, subtree);
+    }
+  }, () => dropTree(cloned, drops));
+  return cloned;
+}
+
+export function CloneBTreeMap<K, V>(keyClone: Clone<K>, valueClone: Clone<V>, drops?: EntryDrops<K, V>): Clone<BTreeMap<K, V>> {
   return {
     clone: (source) => {
       const result = newBTreeMap<K, V>(source.keyOrd);
-      for (const [key, value] of source) {
-        insertUndropped(result, keyClone.clone(key), valueClone.clone(value));
-      }
+      if (source.root === null || len(source) === 0) return result;
+      result.root = cloneSubtree(source.root, keyClone, valueClone, drops);
+      result.length = len(source);
       return result;
     },
   };

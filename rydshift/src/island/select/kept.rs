@@ -102,6 +102,7 @@ pub(super) fn representation_rejections(
                 .get(*adt)
                 .map_or("a type", |symbol| symbol.name.as_str());
             rejections.push(Rejection {
+                owner: Owner::Item(root),
                 span: *span,
                 module: item.module,
                 message: format!(

@@ -12,7 +12,7 @@ use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
 
-use super::read_manifest;
+use super::{DEPENDENCIES, read_manifest};
 use crate::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
 use crate::resolve::classify::layout::layout_facts;
 
@@ -170,10 +170,16 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         _ => Unit::Library,
     };
     let crate_name = value_of(rustc_args, "--crate-name").unwrap_or_default();
-    let path = manifests.join(manifest_file_name(unit, crate_name));
-    if !path.is_file() {
+    let name = manifest_file_name(unit, crate_name);
+    // A crate of the package's manifest, or else a dependency's.
+    let Some(path) = [
+        manifests.join(&name),
+        manifests.join(DEPENDENCIES).join(&name),
+    ]
+    .into_iter()
+    .find(|path| path.is_file()) else {
         return compiled_as_it_is(args);
-    }
+    };
     let manifest = match read_manifest(&path) {
         Ok(manifest) => manifest,
         Err(message) => {

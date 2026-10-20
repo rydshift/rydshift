@@ -4,17 +4,23 @@ import type { Ord, PartialEq, PartialOrd } from "../src/lang/traits.ts";
 import type { Result } from "../src/result/index.ts";
 import { BTreeSet, iter as iterBTreeSet, len as lenBTreeSet } from "../src/collections/btree-set/btree-set.ts";
 import { I8, F64 } from "../src/index.ts";
-import { byRef, cycle, filter, flatMap, flatten, inspect, map, mapWhile, peekable, rev, scan, skip, take, zip } from "../src/iter/adapters.ts";
+import { cloneFromFn } from "../src/iter/clone.ts";
+import type { ArrayIter } from "../src/iter/iter.ts";
+import { cloneRemade, remade, type Remade } from "../src/lang/closure.ts";
+import { byRef, chain, cycle, filter, flatMap, flatten, inspect, map, mapWhile, peekable, rev, scan, skip, take, zip } from "../src/iter/adapters.ts";
 import { collectBTreeSet, collectOption, collectOptionVec, collectResult, collectResultVec, collectVec } from "../src/iter/collect.ts";
 import { cmp, eq, isSorted, partialCmp, partialLt } from "../src/iter/compare.ts";
 import {
   any,
   count,
+  fold,
   last,
   max,
+  maxBy,
+  maxByKey,
   min,
   nthBack,
-  partitionWith,
+  partition,
   product,
   productOptions,
   productResults,
@@ -88,6 +94,52 @@ describe("Iter ownership", () => {
     expect(collectVec(take(endless, 2))).toEqual([1, 2]);
     expect(steps).toBe(2);
   });
+  it("drops a peeked item with the glue it is handed", () => {
+    const dropped: string[] = [];
+    const iterator = peekable(map(of([1, 2]), (value) => `v${value}`), (value) => dropped.push(value));
+    expect(iterator.peek()).toBe("v1");
+    iterator.drop();
+    expect(dropped).toEqual(["v1"]);
+  });
+  it("drops the item whose partner ran out, from the front and from the back", () => {
+    const dropped: number[] = [];
+    const dropValue = (value: number) => dropped.push(value);
+    const forward = zip(of([1, 2, 3], dropValue), [10]);
+    expect(forward.next()).toEqual([1, 10]);
+    expect(forward.next()).toBe(null);
+    expect(dropped).toEqual([2]);
+    dropped.length = 0;
+    const backward = zip(of([1, 2, 3], dropValue), of([10]));
+    expect(rev(backward).next()).toEqual([1, 10]);
+    expect(dropped).toEqual([3, 2]);
+  });
+  it("drops what is left of a collection handed over by value", () => {
+    const dropped: number[] = [];
+    const dropValue = (value: number) => dropped.push(value);
+    const chained = chain(of([1]), [2, 3], dropValue);
+    expect(chained.next()).toBe(1);
+    expect(chained.next()).toBe(2);
+    chained.drop();
+    expect(dropped).toEqual([3]);
+    dropped.length = 0;
+    const zipped = zip(of([1]), new Set([4, 5]), dropValue);
+    expect(zipped.next()).toEqual([1, 4]);
+    zipped.drop();
+    expect(dropped).toEqual([5]);
+  });
+  it("drops the rest of an inner collection with the adapter", () => {
+    const dropped: number[] = [];
+    const dropValue = (value: number) => dropped.push(value);
+    const mapped = flatMap(of([1, 2]), (value) => [value, value * 10], "keeps", dropValue);
+    expect(mapped.next()).toBe(1);
+    mapped.drop();
+    expect(dropped).toEqual([10]);
+    dropped.length = 0;
+    const flattened = flatten(of([[1, 2], [3]]), "keeps", dropValue);
+    expect(flattened.next()).toBe(1);
+    flattened.drop();
+    expect(dropped).toEqual([2]);
+  });
   it("drops the value of a repeat that is not taken", () => {
     const dropped: string[] = [];
     const clone = { clone: (value: string) => `${value}'` };
@@ -144,7 +196,7 @@ describe("Iter adapters", () => {
   it("implements adapters and double-ended reversal", () => {
     expect(collectVec(take(rev(of([1, 2, 3, 4])), 2))).toEqual([4, 3]);
     expect(
-      collectVec(flatMap(of([1, 2]), (value) => of([value, value]))),
+      collectVec(flatMap<number, ArrayIter<number>, number>(of([1, 2]), (value) => of([value, value]), "keeps")),
     ).toEqual([1, 1, 2, 2]);
     const peeking = peekable(of([1, 2]));
     expect(unwrapSome(peeking.peek())).toBe(1);
@@ -159,16 +211,18 @@ describe("Iter adapters", () => {
     ).toEqual([1, 3, 6]);
   });
 
-  it("cycles lazily", () => {
-    let pulls = 0;
-    const source = fromFn(() => {
-      pulls += 1;
-      return pulls <= 2 ? pulls : null;
-    });
-    const cycling = cycle(source, { clone: (value) => value });
-    expect(pulls).toBe(0);
+  it("cycles lazily, each round a clone of the iterator as it was made", () => {
+    let calls = 0;
+    const make = (pulls: number): Remade<() => number | null> =>
+      remade(() => {
+        calls += 1;
+        pulls += 1;
+        return pulls <= 2 ? pulls : null;
+      }, () => make(pulls));
+    const cycling = cycle(fromFn(make(0)), cloneFromFn(cloneRemade<() => number | null>()));
+    expect(calls).toBe(0);
     expect(collectVec(take(cycling, 5))).toEqual([1, 2, 1, 2, 1]);
-    expect(pulls).toBe(3);
+    expect(calls).toBe(7);
   });
 
   it("supports record iterators, repeat_n, and peek equality", () => {
@@ -204,7 +258,7 @@ describe("Iter adapters", () => {
     expect(scanning.next()).toBeNull();
     expect(scanning.next()).toBe(6);
     expect(
-      collectVec(rev(flatten(of([[1, 2], [3, 4]])))),
+      collectVec(rev(flatten<number[], number>(of([[1, 2], [3, 4]]), "keeps"))),
     ).toEqual([4, 3, 2, 1]);
   });
 });
@@ -291,15 +345,9 @@ describe("Iter consumers", () => {
   });
 
   it("collects ordered collections", () => {
-    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd);
+    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd, NumberOrd, NumberOrd, { size: 4, copy: true, freeze: true });
     expect(lenBTreeSet(set)).toBe(3);
     expect(collectVec(iterBTreeSet(set))).toEqual([1, 2, 3]);
-    const partitioned = partitionWith(of([1, 2, 3]),
-      (value) => value % 2 === 1,
-      (values) => collectBTreeSet(values, NumberOrd),
-    );
-    expect(collectVec(iterBTreeSet(partitioned[0]))).toEqual([1, 3]);
-    expect(collectVec(iterBTreeSet(partitioned[1]))).toEqual([2]);
   });
 });
 
@@ -365,5 +413,51 @@ describe("Iter comparisons and fallible collection that own their items", () => 
       error: "bad",
     });
     expect(dropped).toEqual(["gathered 1"]);
+  });
+});
+
+describe("a closure that panics while the runtime holds items", () => {
+  const panics = () => {
+    throw new Error("panicked");
+  };
+  it("drops the item a filter lent it, and leaves the rest to the iterator", () => {
+    const dropped: number[] = [];
+    const filtered = filter(of([1, 2], (value) => dropped.push(value)), (value) => value === 2 || panics());
+    expect(() => filtered.next()).toThrow("panicked");
+    expect(dropped).toEqual([1]);
+    filtered.drop();
+    expect(dropped).toEqual([1, 2]);
+  });
+  it("drops what a consumer that took the iterator still holds", () => {
+    const dropped: number[] = [];
+    expect(() => fold(of([1, 2, 3], (value) => dropped.push(value)), 0, (total, value) => value === 2 ? panics() : total + value)).toThrow("panicked");
+    expect(dropped).toEqual([3]);
+  });
+  it("drops both compared items, the newer first, then the rest", () => {
+    const dropped: number[] = [];
+    const drop = (value: number) => { dropped.push(value); };
+    expect(() => maxBy(of([1, 2, 3, 4], drop), (left, right) => right === 3 ? panics() : NumberOrd.cmp(left, right), drop)).toThrow("panicked");
+    expect(dropped).toEqual([1, 3, 2, 4]);
+  });
+  it("drops the tested item, the rest, then the second collection and the first", () => {
+    const dropped: number[] = [];
+    const drop = (value: number) => { dropped.push(value); };
+    expect(() => partition(of([0, 1, 2, 3, 4], drop), (value) => value === 3 ? panics() : value % 2 === 0, drop)).toThrow("panicked");
+    expect(dropped).toEqual([3, 4, 1, 0, 2]);
+  });
+});
+
+describe("the keys a method makes of its items", () => {
+  it("drops a losing item's key with it, and the winner's key once the method returns", () => {
+    const dropped: string[] = [];
+    const largest = maxByKey(
+      of([1, 3, 2]),
+      (value) => ({ key: value }),
+      { cmp: (left, right) => NumberOrd.cmp(left.key, right.key) },
+      (value) => { dropped.push(`value ${value}`); },
+      (key) => { dropped.push(`key ${key.key}`); },
+    );
+    expect(unwrapSome(largest)).toBe(3);
+    expect(dropped).toEqual(["key 1", "value 1", "key 2", "value 2", "key 3"]);
   });
 });

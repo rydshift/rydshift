@@ -12,6 +12,7 @@ use super::fixtures::{FixtureCompilation, compile_fixtures};
 use super::identity::check_wasm_identity;
 use super::pool::run_in_pool;
 use super::process::{remove_directory, text};
+use super::published::Variant;
 use super::reports::{ModuleReport, Verdict};
 use super::suites::Suite;
 use super::typecheck::{TypeCheckReport, type_check};
@@ -39,9 +40,17 @@ impl SuiteReport {
     }
 }
 
+/// What a suite's output is named, in `target/`.
+fn output_name(suite: &Suite, variant: &Variant) -> String {
+    match variant.suffix {
+        Some(suffix) => format!("rydshift-{}-{suffix}", suite.package),
+        None => format!("rydshift-{}", suite.package),
+    }
+}
+
 /// Where a suite's generated code goes, relative to the workspace root.
-fn output_directory(suite: &Suite) -> PathBuf {
-    Path::new("target").join(format!("rydshift-{}", suite.package))
+fn output_directory(suite: &Suite, variant: &Variant) -> PathBuf {
+    Path::new("target").join(output_name(suite, variant))
 }
 
 pub(super) fn run_suite(
@@ -50,6 +59,7 @@ pub(super) fn run_suite(
     entries: &BTreeMap<String, Vec<String>>,
     tools: &Tools,
     config: &Config,
+    variant: &Variant,
 ) -> Result<SuiteReport, RunnerError> {
     let root = tools.root.as_path();
     let binary_names = if config.is_full() {
@@ -57,7 +67,7 @@ pub(super) fn run_suite(
     } else {
         Vec::new()
     };
-    let generated_directory = output_directory(suite);
+    let generated_directory = output_directory(suite, variant);
     let FixtureCompilation {
         modules: mut failures,
         binaries: mut binary_failures,
@@ -66,9 +76,9 @@ pub(super) fn run_suite(
         suite,
         &modules,
         &binary_names,
-        root,
-        &tools.rydshift,
+        tools,
         &root.join(&generated_directory),
+        variant.registry.as_deref(),
         config.verbose,
     )?;
     let mut global: Vec<String> = unattributed
@@ -124,6 +134,7 @@ pub(super) fn run_suite(
         &generated_directory,
         &compiled,
         &compiled_binaries,
+        &variant.resolutions,
         config.verbose,
     )?;
     global.extend(global_type_errors);
@@ -134,7 +145,7 @@ pub(super) fn run_suite(
         report.type_errors = binary_type_errors.remove(&report.name).unwrap_or_default();
     }
     if global.is_empty() && !config.no_run {
-        run_entries(suite, &mut reports, entries, tools, config)?;
+        run_entries(suite, &mut reports, entries, tools, config, variant)?;
         let names: Vec<(usize, String)> = binary_reports
             .iter()
             .enumerate()
@@ -148,6 +159,7 @@ pub(super) fn run_suite(
                     &name,
                     root,
                     &root.join(&generated_directory),
+                    variant.import_map.as_deref(),
                     config.verbose,
                 ),
             )
@@ -167,7 +179,8 @@ pub(super) fn run_suite(
     // A suite with no settings of its own has nothing that needs an island, so the opt-in
     // must leave what it generates unchanged.
     let has_settings = root.join(suite.directory).join("rydshift.toml").is_file();
-    if !has_settings && config.is_full() && global.is_empty() && compiled_everything {
+    let plain = variant.suffix.is_none();
+    if plain && !has_settings && config.is_full() && global.is_empty() && compiled_everything {
         global.extend(check_wasm_identity(
             suite,
             root,
@@ -190,9 +203,12 @@ fn run_entries(
     entries: &BTreeMap<String, Vec<String>>,
     tools: &Tools,
     config: &Config,
+    variant: &Variant,
 ) -> Result<(), RunnerError> {
     let root = tools.root.as_path();
-    let panic_directory = root.join("target/rydshift-run").join(suite.package);
+    let panic_directory = root
+        .join("target/rydshift-run")
+        .join(output_name(suite, variant));
     remove_directory(&panic_directory)?;
     fs::create_dir_all(&panic_directory).map_err(|error| {
         RunnerError::io(
@@ -200,13 +216,14 @@ fn run_entries(
             error,
         )
     })?;
-    let generated_directory = root.join(output_directory(suite));
+    let generated_directory = root.join(output_directory(suite, variant));
     let runner = EntryRunner {
         root,
         fixture_probe: &tools.fixture_probe,
         package: suite.package,
         output_directory: &generated_directory,
         panic_directory: &panic_directory,
+        import_map: variant.import_map.as_deref(),
         verbose: config.verbose,
     };
     let mut jobs = Vec::new();

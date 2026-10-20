@@ -1,11 +1,11 @@
 //! Where the compiler writes a fixture module, as the output layout documented in AGENTS.md
 //! says: a library's top-level module `a` is `a.ts`, unless, without its trailing
-//! underscores, its name is one the root module (`index`) or the binaries (`bin`) take, when
-//! it has one more underscore.
+//! underscores, its name is one the root module (`index`), the binaries (`bin`) or the
+//! dependencies (`deps`) take, when it has one more underscore.
 
 use std::path::{Path, PathBuf};
 
-const TAKEN_AT_TOP: [&str; 2] = ["index", "bin"];
+const TAKEN_AT_TOP: [&str; 3] = ["index", "bin", "deps"];
 
 /// The file the top-level library module `module` is written to under `output_directory`.
 pub(super) fn module_file(output_directory: &Path, module: &str) -> PathBuf {
@@ -29,5 +29,6 @@ mod tests {
         assert_eq!(module_file(out, "numbers"), PathBuf::from("out/numbers.ts"));
         assert_eq!(module_file(out, "index"), PathBuf::from("out/index_.ts"));
         assert_eq!(module_file(out, "bin_"), PathBuf::from("out/bin__.ts"));
+        assert_eq!(module_file(out, "deps"), PathBuf::from("out/deps_.ts"));
     }
 }

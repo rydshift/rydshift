@@ -39,6 +39,8 @@ impl DynDrop {
 pub enum ClosureMethod {
     Owning,
     Drop,
+    /// A closure that holds values a clone copies, with how it is made again.
+    Remade,
 }
 
 impl ClosureMethod {
@@ -46,6 +48,7 @@ impl ClosureMethod {
         match self {
             Self::Owning => "owning",
             Self::Drop => "drop",
+            Self::Remade => "remade",
         }
     }
 }

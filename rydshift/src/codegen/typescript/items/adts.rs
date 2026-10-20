@@ -10,7 +10,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::adt::{Adt, AdtKind, Fields, Representation};
 use crate::ir::generics::GenericParamKind;
 use crate::ir::item::Item;
-use crate::ir::symbol::{SpanId, SymbolId};
+use crate::ir::symbol::SymbolId;
 use crate::ir::types::Type;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -37,18 +37,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         adt: &'ir Adt,
     ) -> Option<&'ir Fields> {
         let fields = adt.fields();
-        if fields.is_none() {
-            let (span, name) = self
-                .krate
-                .symbols
-                .get(adt.symbol)
-                .map_or((SpanId(0), "a type"), |symbol| {
-                    (symbol.span, symbol.name.as_str())
-                });
+        if fields.is_none()
+            && let Some(symbol) = self.krate.symbols.get(adt.symbol)
+        {
+            let name = &symbol.name;
             self.error(
-                span,
+                symbol.span,
                 format!("rydshift: translated code reaches the representation of `{name}`, whose values stay in an island: the classifier missed it"),
             );
+        } else if fields.is_none() {
+            self.error_unplaced("rydshift: an item the IR names has no symbol");
         }
         fields
     }
@@ -134,7 +132,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 if implementation.trait_ref.is_some() || *host != adt.symbol {
                     return None;
                 }
-                Some(implementation.functions.iter().filter_map(|function| {
+                // A dependency's inherent impl is generated as far as it is reached.
+                let reached = implementation
+                    .functions
+                    .iter()
+                    .filter(|function| self.items().includes(function.symbol));
+                Some(reached.filter_map(|function| {
                     let member = self.naming.symbols.get(&function.symbol)?.member.clone()?;
                     self.generate_function_value(function, Some(&implementation.generics))
                         .map(|value| (member, value))

@@ -5,7 +5,8 @@
 import { Char, F32, F64, Str, ToLowercase, ToUppercase } from "../typescript/src/index.ts";
 import { DebugParseFloatError, ParseFloatError } from "../typescript/src/num/float/parse.ts";
 import { type FormatSpec } from "../typescript/src/fmt/fmt.ts";
-import { compare, finish, kernel, rendered } from "./kernel.ts";
+import { kernel, rendered } from "./kernel.ts";
+import { compare, finish } from "./compare.ts";
 
 interface Float {
 	readonly name: "f32" | "f64";
@@ -121,6 +122,8 @@ for (let code = 0; code <= 0x10_ffff; code += 1) {
 		Str.toLowercase(`A${character}\u03a3`),
 		Str.toLowercase(`\u03a3${character}\u03a3${character}`),
 		Str.toUppercase(`${character}\u00df`),
+		[...Char.escapeDebug(character)].join(""),
+		[...Str.escapeDebug(`${character}${character}`)].join(""),
 	].join(" ");
 	compare(`char ${code.toString(16)}`, await kernel("kernel_char_case", [code]), actual);
 }

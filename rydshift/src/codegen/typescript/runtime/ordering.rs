@@ -69,6 +69,8 @@ pub enum TraitRecordMember {
     FromStr,
     Future,
     PartialEq,
+    /// `Rc`'s `PartialEq` of what is `Eq`.
+    PartialEqIdentity,
     PartialOrd,
     Ord,
     Hash,
@@ -105,6 +107,7 @@ impl TraitRecordMember {
             Self::FromStr => "FromStr",
             Self::Future => "Future",
             Self::PartialEq => "PartialEq",
+            Self::PartialEqIdentity => "PartialEqIdentity",
             Self::PartialOrd => "PartialOrd",
             Self::Ord => "Ord",
             Self::Hash => "Hash",
@@ -148,6 +151,7 @@ pub enum TraitMethod {
     Hash,
     Index,
     IndexMut,
+    Into,
     IntoIter,
     Mul,
     Neg,
@@ -161,6 +165,46 @@ pub enum TraitMethod {
     BitXor,
     Shl,
     Shr,
+}
+
+/// A comparison of the runtime's `Cmp`, which calls the record's own method where it has one.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CmpRelation {
+    Lt,
+    Le,
+    Gt,
+    Ge,
+    Ne,
+}
+
+/// A choice between values of the runtime's `Cmp`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CmpChoice {
+    Max,
+    Min,
+    Clamp,
+}
+
+impl CmpChoice {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Max => "max",
+            Self::Min => "min",
+            Self::Clamp => "clamp",
+        }
+    }
+}
+
+impl CmpRelation {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Lt => "lt",
+            Self::Le => "le",
+            Self::Gt => "gt",
+            Self::Ge => "ge",
+            Self::Ne => "ne",
+        }
+    }
 }
 
 impl TraitMethod {
@@ -190,6 +234,7 @@ impl TraitMethod {
             Self::Hash => "hash",
             Self::Index => "index",
             Self::IndexMut => "indexMut",
+            Self::Into => "into",
             Self::IntoIter => "intoIter",
             Self::Mul => "mul",
             Self::Neg => "neg",

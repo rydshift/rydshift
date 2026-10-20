@@ -5,6 +5,7 @@ use std::borrow::Cow;
 use super::adt::Adt;
 use super::body::Body;
 use super::call::Proof;
+use super::expression::{Expression, ExpressionKind};
 use super::generics::{Generics, TraitRef};
 use super::island::Island;
 use super::symbol::{LocalId, SpanId, SymbolId};
@@ -139,9 +140,9 @@ pub struct Impl {
     pub associated_constants: Vec<Constant>,
     /// Parts of `Self` that a `Copy` impl copies through a bound. Empty for every other impl.
     pub copy_parts: Vec<Proof>,
-    /// The bounds the trait declares on its other parameters, proved for this impl, in the
-    /// order the trait lists its bounds. A default method is called with them. A bound on
-    /// `Self` has none: the impl and its supertraits' are that proof.
+    /// The bounds the trait declares, proved for this impl, in the order the trait lists them.
+    /// A default method is called with them. The bound of `Self` by the trait itself has none:
+    /// the impl is that proof.
     pub trait_bounds: Vec<Option<Proof>>,
 }
 
@@ -153,6 +154,66 @@ pub struct AssociatedTypeValue {
 }
 
 impl Item {
+    /// The item's own symbol.
+    pub fn symbol(&self) -> SymbolId {
+        match self {
+            Item::Adt(adt) => adt.symbol,
+            Item::TypeAlias(alias) => alias.symbol,
+            Item::Constant(constant) => constant.symbol,
+            Item::Function(function) => function.symbol,
+            Item::Trait(trait_item) => trait_item.symbol,
+            Item::Impl(implementation) => implementation.symbol,
+        }
+    }
+
+    /// The item's own symbol and those of what is declared in it: an impl's functions and
+    /// associated items, a trait's methods and associated items.
+    pub fn declared_symbols(&self) -> Vec<SymbolId> {
+        let mut symbols = vec![self.symbol()];
+        match self {
+            Item::Trait(trait_item) => {
+                for method in &trait_item.methods {
+                    symbols.push(method.symbol);
+                    symbols.extend(method.default.as_ref().map(|function| function.symbol));
+                }
+                for constant in &trait_item.associated_constants {
+                    symbols.push(constant.symbol);
+                    symbols.extend(constant.default.as_ref().map(|value| value.symbol));
+                }
+                symbols.extend(trait_item.associated_types.iter().filter_map(|associated| {
+                    match associated.id {
+                        AssociatedTypeId::User(symbol) => Some(symbol),
+                        AssociatedTypeId::Std(_) => None,
+                    }
+                }));
+            }
+            Item::Impl(implementation) => {
+                symbols.extend(
+                    implementation
+                        .functions
+                        .iter()
+                        .map(|function| function.symbol),
+                );
+                symbols.extend(
+                    implementation
+                        .associated_constants
+                        .iter()
+                        .map(|constant| constant.symbol),
+                );
+                symbols.extend(
+                    implementation.associated_types.iter().filter_map(
+                        |associated| match associated.id {
+                            AssociatedTypeId::User(symbol) => Some(symbol),
+                            AssociatedTypeId::Std(_) => None,
+                        },
+                    ),
+                );
+            }
+            Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) | Item::Function(_) => {}
+        }
+        symbols
+    }
+
     pub fn function(&self, symbol: SymbolId) -> Option<&Function> {
         match self {
             Item::Function(function) if function.symbol == symbol => Some(function),
@@ -179,4 +240,16 @@ pub struct Param {
     pub span: SpanId,
     /// An irrefutable pattern destructured from the temporary parameter binding.
     pub pattern: Option<super::pattern::Pattern>,
+}
+
+impl Param {
+    /// What the pattern is matched against: the local, read where the parameter is bound. The
+    /// parts the pattern takes move out of it there.
+    pub fn scrutinee(&self) -> Expression {
+        Expression {
+            kind: ExpressionKind::Local(self.local),
+            ty: self.ty.clone(),
+            span: self.span,
+        }
+    }
 }

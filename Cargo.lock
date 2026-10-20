@@ -103,6 +103,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
 
 [[package]]
+name = "either"
+version = "2.0.0"
+
+[[package]]
 name = "escape-simd"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -119,11 +123,45 @@ name = "fixtures"
 version = "0.1.0"
 
 [[package]]
+name = "fixtures_dependency"
+version = "0.1.0"
+dependencies = [
+ "fixtures_dependency_base",
+ "fixtures_dependency_derive",
+]
+
+[[package]]
+name = "fixtures_dependency_base"
+version = "0.1.0"
+
+[[package]]
+name = "fixtures_dependency_derive"
+version = "0.1.0"
+
+[[package]]
+name = "fixtures_dependent"
+version = "0.1.0"
+dependencies = [
+ "either 1.15.0",
+ "either 2.0.0",
+ "fixtures_dependency",
+ "fixtures_dependency_base",
+ "fixtures_dependency_derive",
+]
+
+[[package]]
 name = "fixtures_edition2021"
 version = "0.1.0"
 
 [[package]]
 name = "fixtures_islands"
+version = "0.1.0"
+dependencies = [
+ "fixtures_islands_dependency",
+]
+
+[[package]]
+name = "fixtures_islands_dependency"
 version = "0.1.0"
 
 [[package]]
@@ -232,7 +270,7 @@ version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
 dependencies = [
- "either",
+ "either 1.15.0",
 ]
 
 [[package]]
@@ -846,10 +884,13 @@ name = "tooling"
 version = "0.1.0"
 dependencies = [
  "fixtures",
+ "fixtures_dependent",
  "fixtures_edition2021",
  "fixtures_islands",
  "fixtures_wrapping",
  "mirror_island",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

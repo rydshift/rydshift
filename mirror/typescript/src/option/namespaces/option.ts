@@ -39,6 +39,7 @@ export {
 	optionGetOrInsertDefault as getOrInsertDefault,
 	optionInsert as insert,
 	iter,
+	intoIter,
 	optionIterMut as iterMut,
 	PartialEq,
 	Ord,

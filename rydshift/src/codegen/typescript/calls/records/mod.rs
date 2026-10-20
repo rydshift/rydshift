@@ -1,7 +1,8 @@
 //! Trait records and runtime dictionaries.
 
+mod clones;
 pub(in crate::codegen::typescript) mod fixed;
-mod members;
+pub(in crate::codegen::typescript) mod members;
 mod operators;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -16,10 +17,7 @@ use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
-
-pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
-    members::runtime_bound(trait_id)
-}
+use members::runtime_bound;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of a reference to `pointee`, given the record of `pointee`. A shared borrow
@@ -85,17 +83,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 bound_index,
                 ref supertraits,
             } => {
-                let declared = self
-                    .index
-                    .user_trait(source.trait_ref.trait_id)
-                    .and_then(|declaration| {
-                        declaration
-                            .associated_types
-                            .iter()
-                            .find(|declared| declared.id == *associated)
-                    })
-                    .and_then(|declared| declared.bounds.get(bound_index));
-                if declared.is_none() {
+                let declared = match source.trait_ref.trait_id {
+                    // What `into_iter` makes is an iterator, whose record the dictionary keeps.
+                    TraitId::Std(StdTrait::IntoIterator) => {
+                        *associated == AssociatedTypeId::Std(StdAssociatedType::IntoIter)
+                            && bound_index == 0
+                    }
+                    TraitId::Std(_) => false,
+                    TraitId::User(_) => self
+                        .index
+                        .user_trait(source.trait_ref.trait_id)
+                        .and_then(|declaration| {
+                            declaration
+                                .associated_types
+                                .iter()
+                                .find(|declared| declared.id == *associated)
+                        })
+                        .is_some_and(|declared| declared.bounds.get(bound_index).is_some()),
+                };
+                if !declared {
                     self.error(span, "rydshift: this associated type bound is not declared");
                     return None;
                 }
@@ -136,6 +142,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         arguments.push(self.trait_record(proof, span)?);
                     }
                 }
+                arguments.extend(self.site_layouts(bound.layouts, span));
                 if let Some(implementation) = self.index.implementation_of(symbol) {
                     arguments.extend(self.glue_arguments(
                         None,
@@ -161,6 +168,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 });
             }
             ProofSource::Standard | ProofSource::Builtin | ProofSource::TypeName(_) => {}
+        }
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+            && let Some(record) = self.runtime_clone_record(bound, span)
+        {
+            return record;
+        }
+        // A clone of a shared borrow is the borrow, whatever it refers to.
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+            && matches!(
+                bound.trait_ref.self_ty,
+                Type::Reference { mutable: false, .. }
+            )
+        {
+            return Some(self.js.call_typed(
+                self.runtime_member(
+                    RuntimeValue::RefRecord,
+                    RefRecordMethod::CloneShared.as_str(),
+                ),
+                vec![self.compile_type(&bound.trait_ref.self_ty)],
+                [],
+            ));
         }
         if let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
             && let [nested] = bound.nested.as_slice()
@@ -264,9 +292,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                 )]));
             }
+            TraitId::Std(StdTrait::Into) => return self.conversion_record(bound, span),
             TraitId::Std(StdTrait::FromStr) => TraitRecordMember::FromStr,
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future,
             TraitId::Std(StdTrait::Iterator) => return self.iterator_record(bound, span),
+            TraitId::Std(StdTrait::IntoIterator) => {
+                return self.iterable_record(bound, span);
+            }
             TraitId::Std(StdTrait::Error) => return Some(self.js.object(Vec::new())),
             TraitId::Std(
                 StdTrait::Eq
@@ -282,10 +314,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::DerefMut
                 | StdTrait::Index
                 | StdTrait::IndexMut
-                | StdTrait::Into
                 | StdTrait::TryFrom
                 | StdTrait::TryInto
-                | StdTrait::IntoIterator
                 | StdTrait::FromIterator
                 | StdTrait::Drop
                 | StdTrait::Fn
@@ -316,9 +346,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             );
         }
-        if let Some(record) =
-            self.nested_std_record(&bound.trait_ref.self_ty, member, &bound.nested, span)
-        {
+        if let Some(record) = self.nested_std_record(bound, member, span) {
             return Some(record);
         }
         if member == TraitRecordMember::Default {
@@ -382,5 +410,46 @@ impl<'a> TsCodegen<'_, 'a> {
                 .member(record, &self.trait_record_member(*step, span)?);
         }
         Some(record)
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The record of the standard library's `Into`, which converts through the `From` of the
+    /// type it converts to.
+    fn conversion_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        let Some(from) = bound
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::From))
+        else {
+            self.error(span, "rydshift: an `Into` proof without its `From` proof");
+            return None;
+        };
+        let parameter = RecordParameter::Value.as_str();
+        let converted = match (&from.source, from.trait_ref.arguments.first()) {
+            // A `From` of the standard library is a conversion the back end knows.
+            (ProofSource::Standard | ProofSource::Builtin, Some(source)) => self.converted(
+                self.js.ident(parameter),
+                source,
+                &from.trait_ref.self_ty,
+                span,
+            ),
+            _ => self.js.call(
+                self.js
+                    .member(self.trait_record(from, span)?, TraitMethod::From.as_str()),
+                [self.js.ident(parameter)],
+            ),
+        };
+        Some(self.js.object([(
+            TraitMethod::Into.as_str().to_string(),
+            self.js.arrow_expr(
+                vec![JsParam {
+                    name: parameter.to_string(),
+                    ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
+                    optional: false,
+                }],
+                converted,
+            ),
+        )]))
     }
 }

@@ -3,8 +3,10 @@
 use std::path::{Path, PathBuf};
 
 use super::super::toolchain::Toolchain;
-use super::build::{Cargo, build_islands};
+use super::build::Cargo;
+use super::program::build_islands;
 use crate::driver::CrateKind;
+use crate::driver::dependencies::DependencyIslands;
 
 /// Where a file compiled alone has its island built; `rydshift/compile` in the user's cache
 /// directory when it is not set.
@@ -141,8 +143,10 @@ impl FileCrate {
             package: &self.crate_name,
             target_dir: &target_dir,
             binaries: &binaries,
+            dependencies: &[],
         };
-        build_islands(&cargo, &manifests, out)
+        // A single file has no dependencies.
+        build_islands(&cargo, &manifests, out, &DependencyIslands::default())
     }
 }
 

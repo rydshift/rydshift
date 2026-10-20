@@ -1,0 +1,12 @@
+[package]
+name = "either"
+version = "2.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+# A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

@@ -2,113 +2,150 @@ import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
-import { ByRefIter, ChainIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter } from "./iter.ts";
+import { ByRefIter, ChainIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd } from "./iter.ts";
 import { from } from "./sources.ts";
 
-export function map<T, U>(self: Iter<T>, mapper: (value: T) => U): Iter<U> {
+/** An iterable the runtime iterates as it is. */
+function iterable<V extends Iterable<U>, U>(value: V): Iterable<U> {
+  return value;
+}
+
+export function map<T, U>(self: Iter<T>, mapper: (value: T) => U): MapIter<T, U> {
   return new MapIter(self, mapper);
 }
 
-export function filter<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Iter<T> {
+export function filter<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): FilterIter<T> {
   return new FilterIter(self, predicate, dropItem);
 }
 
-export function filterMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): Iter<U> {
+export function filterMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): FilterMapIter<T, U> {
   return new FilterMapIter(self, mapper);
 }
 
-export function enumerate<T>(self: Iter<T>): Iter<[number, T]> {
+export function enumerate<T>(self: Iter<T>): EnumerateIter<T> {
   return new EnumerateIter(self);
 }
 
-export function zip<T, U>(self: Iter<T>, other: Iterable<U>): Iter<[T, U]> {
-  return new ZipIter(self, from(other));
+export function zip<T, U>(self: Iter<T>, other: Iterable<U>, dropOther?: (value: U) => void): ZipIter<T, U> {
+  return new ZipIter(self, from(other, dropOther));
 }
 
-export function chain<T>(self: Iter<T>, other: Iterable<T>): Iter<T> {
-  return new ChainIter(self, from(other));
+export function chain<T>(self: Iter<T>, other: Iterable<T>, dropOther?: (value: T) => void): ChainIter<T> {
+  return new ChainIter(self, from(other, dropOther));
 }
 
-export function take<T>(self: Iter<T>, amount: number): Iter<T> {
+export function take<T>(self: Iter<T>, amount: number): TakeIter<T> {
   return new TakeIter(self, amount);
 }
 
-export function skip<T>(self: Iter<T>, amount: number, dropItem?: (value: T) => void): Iter<T> {
+export function skip<T>(self: Iter<T>, amount: number, dropItem?: (value: T) => void): SkipIter<T> {
   return new SkipIter(self, amount, dropItem);
 }
 
-export function takeWhile<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Iter<T> {
+export function takeWhile<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): TakeWhileIter<T> {
   return new TakeWhileIter(self, predicate, dropItem);
 }
 
-export function skipWhile<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Iter<T> {
+export function skipWhile<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): SkipWhileIter<T> {
   return new SkipWhileIter(self, predicate, dropItem);
 }
 
-export function mapWhile<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): Iter<U> {
+export function mapWhile<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): MapWhileIter<T, U> {
   return new MapWhileIter(self, mapper);
 }
 
-export function stepBy<T>(self: Iter<T>, step: number, dropItem?: (value: T) => void): Iter<T> {
+export function stepBy<T>(self: Iter<T>, step: number, dropItem?: (value: T) => void): StepByIter<T> {
   if (!Number.isInteger(step) || step <= 0) {
     panic("assertion failed: step != 0");
   }
   return new StepByIter(self, step, dropItem);
 }
 
-export function rev<T>(self: Iter<T>): Iter<T> {
+export function rev<T>(self: Iter<T>): RevIter<T> {
   if (!isDoubleEnded(self)) {
     throw new TypeError("rev requires a DoubleEndedIter");
   }
   return new RevIter(self);
 }
 
-export function peekable<T>(self: Iter<T>): Peekable<T> {
-  return new Peekable(self);
+export function peekable<T>(self: Iter<T>, dropItem?: (value: T) => void): Peekable<T> {
+  return new Peekable(self, dropItem);
 }
 
-export function flatMap<T, U>(self: Iter<T>, mapper: (value: T) => Iterable<U>): Iter<U> {
-  return new FlatMapIter(self, mapper);
+/**
+ * `flat_map`; `end` says whether the source is dropped once it ends, and `fixedSize` is the
+ * length of the arrays the mapper gives, when it gives arrays.
+ */
+export function flatMap<T, V extends Iterable<U>, U>(
+  self: Iter<T>,
+  mapper: (value: T) => V,
+  end: FuseEnd,
+  dropInner?: (value: U) => void,
+  fixedSize?: number,
+): FlatMapIter<T, V, U> {
+  return new FlatMapIter(map(self, mapper), end, iterable<V, U>, dropInner, fixedSize);
 }
 
-export function flatten<U>(self: Iter<Iterable<U>>): Iter<U> {
-  return new FlattenIter(self);
+/**
+ * `flatten`; `end` says whether the source is dropped once it ends, and `fixedSize` is the
+ * length of the arrays the source gives, when it gives arrays.
+ */
+export function flatten<S extends Iterable<U>, U>(
+  self: Iter<S>,
+  end: FuseEnd,
+  dropInner?: (value: U) => void,
+  fixedSize?: number,
+): FlattenIter<S, U> {
+  return new FlattenIter(self, end, iterable<S, U>, dropInner, fixedSize);
 }
 
-/** `flatten` of items that are iterators only through `into`: options and results. */
-export function flattenInto<T, U>(self: Iter<T>, into: (value: T) => Iterable<U>): Iter<U> {
-  return new FlattenIter(map(self, into));
+/** `flatten` of items that are iterators only through `into`: options, results, and values of the program's. */
+export function flattenInto<T, U>(self: Iter<T>, end: FuseEnd, into: (value: T) => Iterable<U>): FlattenIter<T, U> {
+  return new FlattenIter(self, end, into);
 }
 
 /** `flat_map` with a closure that gives what is an iterator only through `into`. */
-export function flatMapInto<T, V, U>(self: Iter<T>, mapper: (value: T) => V, into: (value: V) => Iterable<U>): Iter<U> {
-  return new FlatMapIter(self, (value: T) => into(mapper(value)));
+export function flatMapInto<T, V, U>(
+  self: Iter<T>,
+  mapper: (value: T) => V,
+  end: FuseEnd,
+  into: (value: V) => Iterable<U>,
+): FlatMapIter<T, V, U> {
+  return new FlatMapIter(map(self, mapper), end, into);
 }
 
-export function scan<T, S, U>(self: Iter<T>, state: S, mapper: (state: Ref<S>, value: T) => Option<U>): Iter<U> {
+export function scan<T, S, U>(self: Iter<T>, state: S, mapper: (state: Ref<S>, value: T) => Option<U>): ScanIter<T, S, U> {
   return new ScanIter(self, state, mapper);
 }
 
-export function inspect<T>(self: Iter<T>, inspector: (value: T) => void): Iter<T> {
+export function inspect<T>(self: Iter<T>, inspector: (value: T) => void): InspectIter<T> {
   return new InspectIter(self, inspector);
 }
 
-export function fuse<T>(self: Iter<T>): Iter<T> {
-  return new FuseIter(self);
+/** `fuse` of an iterator Rust does not know to be fused: it is dropped when it ends. */
+export function fuse<T>(self: Iter<T>): FuseIter<T> {
+  return new FuseIter(self, "drops");
 }
 
-export function cycle<T>(self: Iter<T>, cloneRecord: Clone<T>): Iter<T> {
-  return new CycleIter(self, cloneRecord);
+/** `fuse` of an iterator that is `FusedIterator`, which Rust keeps and asks again. */
+export function fuseFused<T>(self: Iter<T>): FuseIter<T> {
+  return new FuseIter(self, "keeps");
 }
 
-export function cloned<U>(self: Iter<U>, cloneRecord: Clone<U>): Iter<U> {
+/** `cycle`, given the record of `Clone` of the iterator's type. */
+export function cycle<T>(self: Iter<T>, cloneIterator: Clone<Iter<T>>): CycleIter<T> {
+  return new CycleIter(cloneIterator.clone(self), self, cloneIterator);
+}
+
+export function cloned<U>(self: Iter<U>, cloneRecord: Clone<U>): MapIter<U, U> {
   return map(self, (value) => cloneRecord.clone(value));
 }
 
-export function copied<T>(self: Iter<T>): Iter<T> {
-  return self;
+/** `copied`: each item copied by `copy`, where a copy of it is not the value itself. */
+export function copied<T>(self: Iter<T>, copy?: (value: T) => T): MapIter<T, T> {
+  return map(self, copy ?? ((value: T) => value));
 }
 
-export function byRef<T>(self: Iter<T>): Iter<T> {
+export function byRef<T>(self: Iter<T>): ByRefIter<T> {
   return new ByRefIter(self);
 }

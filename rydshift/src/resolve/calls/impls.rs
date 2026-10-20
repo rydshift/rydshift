@@ -17,7 +17,6 @@ use crate::ir::std_item::num::NumFunction;
 use crate::ir::std_item::option_result::OptionResultFunction;
 use crate::ir::std_item::panic::PanicFunction;
 use crate::ir::std_item::range::RangeFunction;
-use crate::ir::std_item::slice::SliceFunction;
 use crate::ir::std_item::string::StringFunction;
 use crate::ir::std_item::vec::VecFunction;
 use crate::ir::std_item::{StdItem, StdTrait};
@@ -49,9 +48,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FutureFunction::WakerWake
                 | FutureFunction::BoxPin
                 | FutureFunction::PinAsMut
-                | FutureFunction::ThreadYield,
+                | FutureFunction::ThreadYield
+                | FutureFunction::Ready
+                | FutureFunction::PollIsReady
+                | FutureFunction::PollIsPending,
             ) => Vec::new(),
-            StdItem::Collection(function) => self.collection_impls(function, id, span),
+            StdItem::Collection(function) => {
+                self.collection_impls(function, self.thir[id].ty, span)
+            }
             StdItem::CollectionMethod(call) => {
                 self.collection_method_impls(call, generic_args, id, span)
             }
@@ -85,13 +89,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Clone(CloneFunction::Default) => {
                 vec![self.prove(StdTrait::Default, self.thir[id].ty, &[], span)]
             }
+            // An ordered choice calls the type's own method by `Ord`, and compares by
+            // `PartialOrd` otherwise.
             StdItem::Cmp(
                 CmpFunction::Max
                 | CmpFunction::Min
                 | CmpFunction::MinMethod
                 | CmpFunction::MaxMethod
-                | CmpFunction::Clamp
-                | CmpFunction::PartialLt
+                | CmpFunction::Clamp,
+            ) => {
+                let mut proofs = self.call_proofs(def_id, generic_args, span);
+                proofs.extend(
+                    generic_args
+                        .types()
+                        .next()
+                        .map(|value| self.prove(StdTrait::PartialOrd, value, &[], span)),
+                );
+                proofs
+            }
+            StdItem::Cmp(
+                CmpFunction::PartialLt
                 | CmpFunction::PartialLe
                 | CmpFunction::PartialGt
                 | CmpFunction::PartialGe
@@ -112,11 +129,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ) => self.call_proofs(def_id, generic_args, span),
             StdItem::Hint(HintFunction::BlackBox) | StdItem::Web(_) => Vec::new(),
             // These take nothing but their operands, and a record to order a key by.
+            // `max_by_key` and `min_by_key` compare the keys by `PartialOrd::lt`.
             StdItem::Library(function) => generic_args
                 .types()
                 .nth(2)
                 .filter(|_| function.orders_by_key())
-                .map(|key| self.prove(StdTrait::Ord, key, &[], span))
+                .map(|key| self.prove(StdTrait::PartialOrd, key, &[], span))
                 .into_iter()
                 .collect(),
             // `Argument::new_debug<T: Debug>(&T)`: the bound is on `T`, which a
@@ -221,7 +239,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::Clear
                 | VecFunction::First
                 | VecFunction::IsEmpty
-                | VecFunction::ToVec
                 | VecFunction::AsSlice,
             ) => Vec::new(),
             StdItem::Vec(
@@ -238,7 +255,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::RetainMut
                 | VecFunction::DedupBy,
             ) => Vec::new(),
-            StdItem::Vec(VecFunction::ExtendFromSlice | VecFunction::Resize) => generic_args
+            StdItem::Vec(
+                VecFunction::ExtendFromSlice | VecFunction::Resize | VecFunction::ToVec,
+            ) => generic_args
                 .types()
                 .next()
                 .map(|element| self.prove(StdTrait::Clone, element, &[], span))
@@ -319,66 +338,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .take(2)
                 .map(|self_ty| self.prove(StdTrait::Fmt(FmtTrait::Debug), self_ty, &[], span))
                 .collect(),
-            StdItem::Slice(
-                SliceFunction::Len
-                | SliceFunction::SplitAtMut
-                | SliceFunction::SplitAt
-                | SliceFunction::IterMut
-                | SliceFunction::SortBy
-                | SliceFunction::SortUnstableBy
-                | SliceFunction::BinarySearchBy
-                | SliceFunction::RotateLeft
-                | SliceFunction::Windows
-                | SliceFunction::Chunks
-                | SliceFunction::Reverse
-                | SliceFunction::Swap
-                | SliceFunction::Last
-                | SliceFunction::FirstMut
-                | SliceFunction::LastMut
-                | SliceFunction::SplitFirstMut
-                | SliceFunction::SplitLastMut
-                | SliceFunction::Get
-                | SliceFunction::GetMut,
-            ) => Vec::new(),
-            StdItem::Slice(
-                SliceFunction::Fill | SliceFunction::Repeat | SliceFunction::CloneFromSlice,
-            ) => generic_args
-                .types()
-                .next()
-                .map(|element| self.prove(StdTrait::Clone, element, &[], span))
-                .into_iter()
-                .collect(),
-            StdItem::Slice(
-                SliceFunction::Sort | SliceFunction::SortUnstable | SliceFunction::BinarySearch,
-            ) => generic_args
-                .types()
-                .next()
-                .map(|element| self.prove(StdTrait::Ord, element, &[], span))
-                .into_iter()
-                .collect(),
-            StdItem::Slice(
-                SliceFunction::SortByKey
-                | SliceFunction::SortUnstableByKey
-                | SliceFunction::BinarySearchByKey,
-            ) => generic_args
-                .types()
-                .nth(1)
-                .map(|key| self.prove(StdTrait::Ord, key, &[], span))
-                .into_iter()
-                .collect(),
-            StdItem::Slice(
-                SliceFunction::Contains | SliceFunction::StartsWith | SliceFunction::EndsWith,
-            ) => generic_args
-                .types()
-                .next()
-                .map(|element| self.prove(StdTrait::PartialEq, element, &[], span))
-                .into_iter()
-                .collect(),
-            StdItem::Slice(SliceFunction::Concat | SliceFunction::Join) => self
-                .container_element(self.thir[id].ty)
-                .map(|element| self.prove(StdTrait::Clone, element, &[], span))
-                .into_iter()
-                .collect(),
+            StdItem::Slice(function) => self.slice_impls(function, generic_args, id, span),
             StdItem::OptionResult(
                 OptionResultFunction::BoolThenSome
                 | OptionResultFunction::BoolThen
@@ -412,6 +372,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | OptionResultFunction::OptionInsert
                 | OptionResultFunction::OptionGetOrInsert
                 | OptionResultFunction::OptionIterMut
+                | OptionResultFunction::OptionIntoIter
+                | OptionResultFunction::ResultIntoIter
                 | OptionResultFunction::OptionTakeIf
                 | OptionResultFunction::OptionUnzip
                 | OptionResultFunction::ResultIterMut

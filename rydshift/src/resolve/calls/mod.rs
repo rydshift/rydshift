@@ -4,8 +4,10 @@ mod cells;
 mod collection;
 mod impls;
 mod iterator;
+mod layouts;
 mod option_deref;
 mod proofs;
+mod slices;
 mod std_traits;
 
 use rustc_ast::LitKind;
@@ -19,6 +21,7 @@ use rustc_span::sym;
 
 use super::body::BodyResolver;
 use super::format::decode;
+use super::layouts::DemandKind;
 use super::paths::std_key;
 use crate::ir::call::{
     Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
@@ -26,7 +29,7 @@ use crate::ir::call::{
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use crate::ir::generics::TraitRef;
 use crate::ir::need::Need;
-use crate::ir::std_item::collection::{CollectionFunction, CollectionKind};
+use crate::ir::std_item::collection::CollectionFunction;
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::special::SpecialCall;
@@ -70,6 +73,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     type_arguments: selected_args.types().map(|ty| self.ty(ty, span)).collect(),
                     const_arguments: self.resolver.const_arguments(selected_args, span),
                     proofs: self.call_proofs(target, selected_args, span),
+                    layouts: Some(self.resolver.layout_site(
+                        self.owner,
+                        span,
+                        DemandKind::Function {
+                            callee: target,
+                            arguments: selected_args,
+                        },
+                    )),
                 },
                 arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
             }
@@ -95,6 +106,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     ))
                     .chain(self.own_proofs(*def_id, generic_args, span))
                     .collect(),
+                    layouts: None,
                 },
                 arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
             }
@@ -159,12 +171,44 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     proof.source = ProofSource::Standard;
                 }
                 proof.trait_ref = trait_ref.clone();
-                if method.method == StdTraitMethodName::FromIterator {
-                    let collection =
-                        CollectionKind::of(&trait_ref.self_ty).map(CollectionFunction::Collect);
-                    proof.nested = collection.map_or_else(Vec::new, |collection| {
-                        self.collection_impls(collection, id, span)
-                    });
+                // A collection built from values is handed what it builds itself with, and a
+                // map or a set of the tree the layout it sorts them by.
+                let built = self.built_collection(method.method, thir[id].ty, span);
+                let layouts = built
+                    .and_then(|(kind, collection)| self.collection_layouts(kind, collection, span));
+                match (method.method, built) {
+                    (StdTraitMethodName::FromIterator, Some((kind, collection))) => {
+                        proof.nested = self.collection_impls(
+                            CollectionFunction::Collect(kind),
+                            collection,
+                            span,
+                        );
+                    }
+                    (StdTraitMethodName::FromIterator, None) => proof.nested = Vec::new(),
+                    (StdTraitMethodName::From, Some((kind, collection))) => {
+                        proof.nested =
+                            self.collection_impls(CollectionFunction::From(kind), collection, span);
+                    }
+                    // `Into` is the `From` it holds.
+                    (StdTraitMethodName::Into, Some((kind, collection))) => {
+                        let nested =
+                            self.collection_impls(CollectionFunction::From(kind), collection, span);
+                        for from in &mut proof.nested {
+                            if from.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
+                                from.nested.clone_from(&nested);
+                            }
+                        }
+                    }
+                    (
+                        StdTraitMethodName::From
+                        | StdTraitMethodName::Into
+                        | StdTraitMethodName::Deref
+                        | StdTraitMethodName::IntoIterator
+                        | StdTraitMethodName::Index
+                        | StdTraitMethodName::Hash
+                        | StdTraitMethodName::Format(_),
+                        _,
+                    ) => {}
                 }
                 ExpressionKind::Call {
                     call: Call {
@@ -177,8 +221,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             .collect(),
                         const_arguments: self.resolver.const_arguments(generic_args, span),
                         proofs: std::iter::once(proof).chain(yields).collect(),
+                        layouts,
                     },
-                    arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
+                    arguments: self.std_arguments(*def_id, args, span),
                 }
             } else {
                 match StdItem::parse(&path) {
@@ -223,8 +268,38 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 type_arguments: Vec::new(),
                                 const_arguments: Vec::new(),
                                 proofs: self.std_impls(item, *def_id, generic_args, id),
+                                layouts: None,
                             },
-                            arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
+                            arguments: self.std_arguments(*def_id, args, span),
+                        }
+                    }
+                    // A fuse keeps a fused iterator once it ends, and drops any other: `fuse`'s,
+                    // and the one `flatten` and `flat_map` hold what they flatten through.
+                    Some(StdItem::Iter(
+                        function @ (IterFunction::Fuse
+                        | IterFunction::Flatten
+                        | IterFunction::FlatMap),
+                    )) => {
+                        let item = StdItem::Iter(
+                            if generic_args
+                                .types()
+                                .next()
+                                .is_some_and(|iterator| self.is_fused(iterator))
+                            {
+                                function.of_fused()
+                            } else {
+                                function
+                            },
+                        );
+                        ExpressionKind::Call {
+                            call: Call {
+                                item: CallItem::Std(item),
+                                type_arguments: Vec::new(),
+                                const_arguments: Vec::new(),
+                                proofs: self.std_impls(item, *def_id, generic_args, id),
+                                layouts: None,
+                            },
+                            arguments: self.std_arguments(*def_id, args, span),
                         }
                     }
                     Some(item) => ExpressionKind::Call {
@@ -233,8 +308,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             type_arguments: Vec::new(),
                             const_arguments: Vec::new(),
                             proofs: self.std_impls(item, *def_id, generic_args, id),
+                            layouts: self.std_layouts(item, generic_args, span),
                         },
-                        arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
+                        arguments: self.std_arguments(*def_id, args, span),
                     },
                     None => {
                         self.resolver.error(
@@ -343,10 +419,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     fn call_argument_source_type(&self, id: ExprId) -> Option<Ty<'tcx>> {
+        self.call_argument_type(id, 0)
+    }
+
+    /// The type of the call's argument at `index`, under the borrows and coercions around it.
+    fn call_argument_type(&self, id: ExprId, index: usize) -> Option<Ty<'tcx>> {
         let ExprKind::Call { args, .. } = &self.thir[id].kind else {
             return None;
         };
-        let mut argument = *args.first()?;
+        let mut argument = *args.get(index)?;
         loop {
             match &self.thir[argument].kind {
                 ExprKind::Scope { value, .. }

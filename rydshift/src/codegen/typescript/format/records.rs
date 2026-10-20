@@ -115,12 +115,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.js.arrow_expr(vec![value, formatter], body),
                     )]));
                 }
-                if let Some(record) = self.nested_std_record(
-                    &bound.trait_ref.self_ty,
-                    fmt_record(formatting),
-                    &bound.nested,
-                    span,
-                ) {
+                if let Some(record) = self.nested_std_record(bound, fmt_record(formatting), span) {
                     return Some(record);
                 }
                 self.fixed_fmt_record(formatting, &bound.trait_ref.self_ty, span)

@@ -15,11 +15,12 @@ use crate::ir::types::Type;
 impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn nested_std_record(
         &self,
-        ty: &Type,
+        bound: &Proof,
         member: TraitRecordMember,
-        nested: &[Proof],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let ty = &bound.trait_ref.self_ty;
+        let nested = bound.nested.as_slice();
         // A collection is empty by default whatever it holds; any other record is built from
         // the records of its parts.
         if nested.is_empty()
@@ -31,8 +32,20 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return None;
         }
+        // `Rc`'s `==` of what is `Eq` compares by identity first: the proof that it is says so.
+        let identity = member == TraitRecordMember::PartialEq
+            && matches!(ty.peel_references(), Type::Std(StdType::Rc, _))
+            && nested
+                .iter()
+                .any(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Eq));
+        let member = if identity {
+            TraitRecordMember::PartialEqIdentity
+        } else {
+            member
+        };
         let records: Option<Vec<_>> = nested
             .iter()
+            .filter(|proof| !(identity && proof.trait_ref.trait_id == TraitId::Std(StdTrait::Eq)))
             .map(|proof| match proof.trait_ref.trait_id {
                 TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(proof, span),
                 TraitId::Std(
@@ -76,18 +89,38 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         let records = records?;
+        // A clone that panics drops the clones already made, with their glue.
+        let cloning = member == TraitRecordMember::Clone;
+        let glue = |part: Option<&Type>| part.and_then(|part| self.drop_function(part, span));
         match ty.peel_references() {
-            Type::Tuple(_) => Some(self.js.call(
-                self.runtime_member(RuntimeValue::Tuple, member.as_str()),
-                [self.js.array(records)],
-            )),
-            Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _) => {
-                let record = records.into_iter().next()?;
-                Some(self.js.call(
-                    self.runtime_member(RuntimeValue::Vec, member.as_str()),
-                    [record],
+            Type::Tuple(parts) => {
+                let mut arguments = vec![self.js.array(records)];
+                if cloning && parts.iter().any(|part| self.needs_drop(part)) {
+                    arguments.push(
+                        self.js.array(
+                            parts.iter().map(|part| {
+                                glue(Some(part)).unwrap_or_else(|| self.js.undefined())
+                            }),
+                        ),
+                    );
+                }
+                // The record is of the tuple it is given, which its parts' cannot name.
+                Some(self.js.call_typed(
+                    self.runtime_member(RuntimeValue::Tuple, member.as_str()),
+                    vec![self.compile_type(ty.peel_references())],
+                    arguments,
                 ))
             }
+            Type::Array { element, .. } | Type::Slice(element) => self.sequence_record(
+                member,
+                records,
+                cloning.then(|| glue(Some(element))).flatten(),
+            ),
+            Type::Std(StdType::Vec, arguments) => self.sequence_record(
+                member,
+                records,
+                cloning.then(|| glue(arguments.first())).flatten(),
+            ),
             Type::Std(StdType::Box, _) => records.into_iter().next(),
             // The value it holds, whose impls its derived ones are, but for `Debug`.
             Type::Std(StdType::ManuallyDrop, _) if member != TraitRecordMember::Debug => {
@@ -104,6 +137,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     Vec::new()
                 };
+                // An empty hash map grows by the size of its entries.
+                let mut records = records;
+                records.extend(self.site_layouts(bound.layouts, span));
+                if cloning && matches!(std_type, StdType::HashMap | StdType::BTreeMap) {
+                    records.extend(self.entry_glue(arguments.first(), arguments.get(1), span));
+                } else if cloning
+                    && matches!(
+                        std_type,
+                        StdType::VecDeque
+                            | StdType::BinaryHeap
+                            | StdType::HashSet
+                            | StdType::BTreeSet
+                    )
+                {
+                    records.extend(glue(arguments.first()));
+                }
                 Some(self.js.call_typed(
                     self.runtime_member(namespace, member.as_str()),
                     types,
@@ -125,6 +174,23 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Host(_)
             | Type::Adt(_, _) => None,
         }
+    }
+
+    /// The record of an array, a slice or a vector, from its element's, with the glue a clone
+    /// that panics drops the clones already made with.
+    fn sequence_record(
+        &self,
+        member: TraitRecordMember,
+        records: Vec<JsExpression<'a>>,
+        element_glue: Option<JsExpression<'a>>,
+    ) -> Option<JsExpression<'a>> {
+        let record = records.into_iter().next()?;
+        let mut arguments = vec![record];
+        arguments.extend(element_glue);
+        Some(self.js.call(
+            self.runtime_member(RuntimeValue::Vec, member.as_str()),
+            arguments,
+        ))
     }
 }
 
@@ -210,7 +276,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::HashMapIter
         | StdType::MapValues
         | StdType::MapKeys
-        | StdType::HashSetIter
+        | StdType::Iterated(_)
         | StdType::BTreeMapRange
         | StdType::HashEntry
         | StdType::BTreeEntry

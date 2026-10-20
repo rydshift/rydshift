@@ -55,6 +55,7 @@ pub mod fmt;
 pub mod future;
 pub mod hint;
 pub mod iter;
+pub mod iterator_type;
 pub mod library;
 pub mod mem;
 pub mod num;
@@ -187,16 +188,19 @@ pub enum StdType {
     HashMapIter,
     MapValues,
     MapKeys,
-    HashSetIter,
     BTreeMapRange,
     HashEntry,
     BTreeEntry,
     RangeTo,
     RangeToInclusive,
     Peekable,
-    /// Any other iterator of the standard library: an adapter, a draining or an owning
-    /// iterator. Its first argument is the type of its items; the rest are the types of the
-    /// values it owns, which are dropped with it.
+    /// An iterator of the standard library that has no type of its own here. Its first
+    /// argument is the type of its items, then the types `StdIterator::named_types` names,
+    /// then the types of the values it owns, which are dropped with it.
+    Iterated(iterator_type::StdIterator),
+    /// Any other iterator of the standard library, which cannot be cloned: a draining or a
+    /// mutably borrowing one. Its first argument is the type of its items; the rest are the
+    /// types of the values it owns.
     Iterator,
 }
 
@@ -298,14 +302,6 @@ impl StdType {
             | "std::collections::hash::map::IntoKeys"
             | "alloc::collections::btree::map::Keys"
             | "alloc::collections::btree::map::IntoKeys" => Self::MapKeys,
-            "std::collections::hash::set::Union"
-            | "std::collections::hash::set::Intersection"
-            | "std::collections::hash::set::Difference"
-            | "std::collections::hash::set::SymmetricDifference"
-            | "alloc::collections::btree::set::Union"
-            | "alloc::collections::btree::set::Intersection"
-            | "alloc::collections::btree::set::Difference"
-            | "alloc::collections::btree::set::SymmetricDifference" => Self::HashSetIter,
             "alloc::collections::btree::map::Range" => Self::BTreeMapRange,
             "std::collections::hash::map::Entry" => Self::HashEntry,
             "alloc::collections::btree::map::entry::Entry" => Self::BTreeEntry,

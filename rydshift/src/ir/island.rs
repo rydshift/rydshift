@@ -1,7 +1,61 @@
 //! A function that is not translated, as the IR carries it: rustc compiles it for a target of
 //! the back end's choosing, and generated code reaches it through an export.
 
+use std::collections::BTreeSet;
+
+use super::item::{Code, Function, Item};
+use super::symbol::SymbolId;
 use super::types::{FloatType, IntType, Type};
+
+/// Whether any function of `items` is reached through an island.
+pub fn has_island_functions<'item>(items: impl IntoIterator<Item = &'item Item>) -> bool {
+    let is_island = |function: &Function| matches!(function.code, Code::Island(_));
+    items.into_iter().any(|item| match item {
+        Item::Function(function) => is_island(function),
+        Item::Impl(implementation) => implementation.functions.iter().any(is_island),
+        Item::Trait(trait_item) => trait_item
+            .methods
+            .iter()
+            .filter_map(|method| method.default.as_ref())
+            .any(is_island),
+        Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => false,
+    })
+}
+
+/// Whether any of `items` that `reached` names is an island function or holds one, counting
+/// only the members `reached` names of an inherent impl.
+pub fn reaches_island_functions<'item>(
+    items: impl IntoIterator<Item = &'item Item>,
+    reached: &BTreeSet<SymbolId>,
+) -> bool {
+    items.into_iter().any(|item| match item {
+        Item::Impl(implementation) if implementation.trait_ref.is_none() => {
+            implementation.functions.iter().any(|function| {
+                reached.contains(&function.symbol) && matches!(function.code, Code::Island(_))
+            })
+        }
+        Item::Adt(_)
+        | Item::TypeAlias(_)
+        | Item::Constant(_)
+        | Item::Function(_)
+        | Item::Trait(_)
+        | Item::Impl(_) => {
+            reached.contains(&item.symbol()) && has_island_functions(std::iter::once(item))
+        }
+    })
+}
+
+/// Where the island a crate's generated code calls into is.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum IslandHome {
+    /// It has none.
+    None,
+    /// Its own, beside its root module: it has island functions, or a crate it links does.
+    Own,
+    /// The program's, at this path of the output: the crate is a dependency, whose island
+    /// functions are compiled into the island of the package that uses them.
+    Program(std::path::PathBuf),
+}
 
 /// A value that crosses an island's boundary as one value of the machine.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]

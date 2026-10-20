@@ -9,7 +9,8 @@ import type {
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "./index.ts";
-import { panic } from "../lang/panic.ts";
+import { panic, unwinding, withCleanup } from "../lang/panic.ts";
+import { dropEach } from "../vec/element.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/fmt.ts";
 
 export class Reverse<T> {
@@ -27,10 +28,9 @@ export function PartialEqReverse<T>(inner: PartialEq<T>): PartialEq<Reverse<T>> 
   return { eq: (left, right) => inner.eq(left[0], right[0]) };
 }
 
+/** `Reverse` compares the other way, each method by the wrapped type's own. */
 export function PartialOrdReverse<T>(inner: PartialOrd<T>): PartialOrd<Reverse<T>> {
-  return {
-    partialCmp: (left, right) => inner.partialCmp(right[0], left[0]),
-  };
+  return forwardPartialOrd(inner, (left, right, compare) => compare(right[0], left[0]));
 }
 
 export function OrdReverse<T>(inner: Ord<T>): Ord<Reverse<T>> {
@@ -55,51 +55,141 @@ export function DebugReverse<T>(inner: Debug<T>): Debug<Reverse<T>> {
   };
 }
 
-export function maxOrd<T>(left: T, right: T, ord: Ord<T>): T {
-    return ord.cmp(left, right) === "Greater" ? left : right;
-  }
+/** `PartialEq::ne` of the record's type: its own, or `!eq`. */
+export function notEqual<T>(record: PartialEq<T>, left: T, right: T): boolean {
+  return record.ne !== undefined ? record.ne(left, right) : !record.eq(left, right);
+}
 
-export function minOrd<T>(left: T, right: T, ord: Ord<T>): T {
-    return ord.cmp(left, right) === "Greater" ? right : left;
-  }
+/** `PartialOrd::lt` of the record's type: its own, or `partial_cmp` giving `Less`. */
+export function lessThan<T>(record: PartialOrd<T>, left: T, right: T): boolean {
+  return record.lt !== undefined ? record.lt(left, right) : record.partialCmp(left, right) === "Less";
+}
 
-export function clampOrd<T>(value: T, min: T, max: T, ord: Ord<T>): T {
-    if (ord.cmp(min, max) === "Greater") {
-      panic("assertion failed: min <= max");
-    }
-    if (ord.cmp(value, min) === "Less") return min;
-    if (ord.cmp(value, max) === "Greater") return max;
-    return value;
-  }
+/** `PartialOrd::le`: its own, or `partial_cmp` giving `Less` or `Equal`. */
+export function lessOrEqual<T>(record: PartialOrd<T>, left: T, right: T): boolean {
+  if (record.le !== undefined) return record.le(left, right);
+  const ordering = record.partialCmp(left, right);
+  return ordering === "Less" || ordering === "Equal";
+}
 
-export function max<T>(left: T, right: T, ord: Ord<T>): T {
-    return maxOrd(left, right, ord);
-  }
+/** `PartialOrd::gt`: its own, or `partial_cmp` giving `Greater`. */
+export function greaterThan<T>(record: PartialOrd<T>, left: T, right: T): boolean {
+  return record.gt !== undefined ? record.gt(left, right) : record.partialCmp(left, right) === "Greater";
+}
 
-export function min<T>(left: T, right: T, ord: Ord<T>): T {
-    return minOrd(left, right, ord);
-  }
+/** `PartialOrd::ge`: its own, or `partial_cmp` giving `Greater` or `Equal`. */
+export function greaterOrEqual<T>(record: PartialOrd<T>, left: T, right: T): boolean {
+  if (record.ge !== undefined) return record.ge(left, right);
+  const ordering = record.partialCmp(left, right);
+  return ordering === "Greater" || ordering === "Equal";
+}
 
-export function maxBy<T>(left: T, right: T, compare: (left: T, right: T) => Ordering): T {
-    return compare(left, right) === "Greater" ? left : right;
-  }
+/**
+ * The `PartialOrd` record of a wrapper that compares as what `read` gives of it, as `Rc`,
+ * `Cell` and references do: every method forwards, so the wrapped type's own `lt` is the
+ * wrapper's.
+ */
+export function forwardPartialOrd<W, T>(inner: PartialOrd<T>, read: <R>(left: W, right: W, compare: (left: T, right: T) => R) => R): PartialOrd<W> {
+  return {
+    partialCmp: (left, right) => read(left, right, inner.partialCmp),
+    lt: (left, right) => read(left, right, (leftValue, rightValue) => lessThan(inner, leftValue, rightValue)),
+    le: (left, right) => read(left, right, (leftValue, rightValue) => lessOrEqual(inner, leftValue, rightValue)),
+    gt: (left, right) => read(left, right, (leftValue, rightValue) => greaterThan(inner, leftValue, rightValue)),
+    ge: (left, right) => read(left, right, (leftValue, rightValue) => greaterOrEqual(inner, leftValue, rightValue)),
+  };
+}
 
-export function minBy<T>(left: T, right: T, compare: (left: T, right: T) => Ordering): T {
-    return compare(left, right) === "Greater" ? right : left;
-  }
+/**
+ * Drops `dropped` in order, as a function drops the parameters it does not give back. The value
+ * it gives back is not dropped when one of these panics: Rust leaks it.
+ */
+function dropRest<T>(dropped: readonly T[], dropValue?: (value: T) => void): void {
+  if (dropValue !== undefined) dropEach(dropped, dropValue);
+}
 
-export function maxByKey<T, K>(left: T, right: T, key: (value: T) => K, ord: Ord<K>): T {
-    return maxBy(
-      left,
-      right,
-      (first, second) => ord.cmp(key(first), key(second)),
-    );
+/** Runs `decide`; a panic in it drops `held`, in that order, before it goes on. */
+function holding<T, R>(held: readonly T[], decide: () => R, dropValue?: (value: T) => void): R {
+  try {
+    return decide();
+  } catch (error) {
+    unwinding(error, () => dropRest(held, dropValue));
+    throw error;
   }
+}
 
-export function minByKey<T, K>(left: T, right: T, key: (value: T) => K, ord: Ord<K>): T {
-    return minBy(
-      left,
-      right,
-      (first, second) => ord.cmp(key(first), key(second)),
-    );
+/** `Ord::max`: the type's own, or `other < self` keeping `self`, so of equal values the second. */
+export function max<T>(left: T, right: T, ord: Ord<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): T {
+  if (ord.max !== undefined) return ord.max(left, right);
+  const keepLeft = holding([right, left], () => lessThan(order, right, left), dropValue);
+  dropRest([keepLeft ? right : left], dropValue);
+  return keepLeft ? left : right;
+}
+
+/** `Ord::min`: the type's own, or `other < self` keeping `other`, so of equal values the first. */
+export function min<T>(left: T, right: T, ord: Ord<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): T {
+  if (ord.min !== undefined) return ord.min(left, right);
+  const keepRight = holding([right, left], () => lessThan(order, right, left), dropValue);
+  dropRest([keepRight ? left : right], dropValue);
+  return keepRight ? right : left;
+}
+
+/** `Ord::clamp`: the type's own, or `min <= max` asserted, then `self < min` and `self > max`. */
+export function clamp<T>(value: T, low: T, high: T, ord: Ord<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): T {
+  if (ord.clamp !== undefined) return ord.clamp(value, low, high);
+  const all = [high, low, value];
+  if (!holding(all, () => lessOrEqual(order, low, high), dropValue)) {
+    holding(all, () => panic("assertion failed: min <= max"), dropValue);
   }
+  if (holding(all, () => lessThan(order, value, low), dropValue)) {
+    dropRest([high, value], dropValue);
+    return low;
+  }
+  if (holding(all, () => greaterThan(order, value, high), dropValue)) {
+    dropRest([low, value], dropValue);
+    return high;
+  }
+  dropRest([high, low], dropValue);
+  return value;
+}
+
+/** `cmp::max_by`: the first when `compare` finds it greater, else the second. */
+export function maxBy<T>(left: T, right: T, compare: (left: T, right: T) => Ordering, dropValue?: (value: T) => void): T {
+  const keepLeft = holding([right, left], () => compare(left, right) === "Greater", dropValue);
+  dropRest([keepLeft ? right : left], dropValue);
+  return keepLeft ? left : right;
+}
+
+/** `cmp::min_by`: the first unless `compare` finds it greater. */
+export function minBy<T>(left: T, right: T, compare: (left: T, right: T) => Ordering, dropValue?: (value: T) => void): T {
+  const keepRight = holding([right, left], () => compare(left, right) === "Greater", dropValue);
+  dropRest([keepRight ? left : right], dropValue);
+  return keepRight ? right : left;
+}
+
+/**
+ * `f(&v2) < f(&v1)`: the second's key made first, then the first's, compared by `lt`, and both
+ * dropped, the first's first, before either value is.
+ */
+function secondKeyLess<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, dropValue?: (value: T) => void, dropKey?: (key: K) => void): boolean {
+  return holding([right, left], () => {
+    const rightKey = key(right);
+    return withCleanup(() => {
+      const leftKey = key(left);
+      return withCleanup(() => lessThan(order, rightKey, leftKey), () => dropKey?.(leftKey));
+    }, () => dropKey?.(rightKey));
+  }, dropValue);
+}
+
+/** `cmp::max_by_key`: the second unless its key is less than the first's. */
+export function maxByKey<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, dropValue?: (value: T) => void, dropKey?: (key: K) => void): T {
+  const keepLeft = secondKeyLess(left, right, key, order, dropValue, dropKey);
+  dropRest([keepLeft ? right : left], dropValue);
+  return keepLeft ? left : right;
+}
+
+/** `cmp::min_by_key`: the first unless the second's key is less. */
+export function minByKey<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, dropValue?: (value: T) => void, dropKey?: (key: K) => void): T {
+  const keepRight = secondKeyLess(left, right, key, order, dropValue, dropKey);
+  dropRest([keepRight ? left : right], dropValue);
+  return keepRight ? right : left;
+}

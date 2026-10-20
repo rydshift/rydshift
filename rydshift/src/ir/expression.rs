@@ -210,7 +210,7 @@ pub enum ExpressionKind {
     /// A trait method named as a value: the method of the impl `proof` selects.
     TraitFunction {
         method: super::call::TraitMethodId,
-        proof: super::call::Proof,
+        proof: Box<super::call::Proof>,
         /// What the method is handed for the generics it declares itself.
         own: super::call::MethodArguments,
     },
@@ -259,8 +259,12 @@ pub enum ExpressionKind {
         kind: ClosureKind,
         params: Vec<Param>,
         body: Box<Expression>,
-        /// The locals the closure takes by value, in the order it captures them.
-        captures: Vec<LocalId>,
+        /// What the closure takes by value, in the order it captures it.
+        captures: Vec<Capture>,
+        /// How a clone of the closure copies what it took: the proof of `Clone` of each
+        /// capture's value, in order. None where a clone may share it: the closure is not
+        /// `Clone`, takes nothing, or takes only `Copy` values it never changes.
+        clone: Option<Vec<Proof>>,
     },
     Yield(Box<Expression>),
     Try {
@@ -292,7 +296,9 @@ pub enum ExpressionKind {
     },
     For {
         id: TargetId,
-        pattern: Pattern,
+        /// What each iteration binds: the item the iterator yields, held as a parameter of
+        /// the loop's body is, and the pattern that takes it apart.
+        item: Box<Param>,
         iterable: Box<Expression>,
         body: Box<Expression>,
         /// How the iterator yields its items, when it is not one of the standard library: a
@@ -397,6 +403,14 @@ pub enum CallReceiver {
     Consumed,
 }
 
+/// A value a closure takes for its own when it is made: the local its body reads it through,
+/// and the value that local starts as, read where the closure is made.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct Capture {
+    pub local: LocalId,
+    pub value: Expression,
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ClosureKind {
     Function,
@@ -417,6 +431,11 @@ pub enum CoercionKind {
         owned: Option<Type>,
     },
     TraitObjectUpcast {
+        proof: Box<Proof>,
+    },
+    /// A value the standard library takes as `impl IntoIterator` that is not its own: made an
+    /// iterator by the `into_iter` of the impl `proof` selects.
+    IntoIterator {
         proof: Box<Proof>,
     },
 }

@@ -39,6 +39,8 @@ pub enum OptionResultFunction {
     OptionGetOrInsert,
     OptionGetOrInsertDefault,
     OptionIterMut,
+    /// `IntoIterator` of an option by value: an iterator that owns the payload.
+    OptionIntoIter,
     OptionTakeIf,
     OptionUnzip,
     ResultUnwrap,
@@ -57,6 +59,9 @@ pub enum OptionResultFunction {
     ResultExpect,
     ResultExpectErr,
     ResultIterMut,
+    /// `IntoIterator` of a result by value: an iterator that owns the value, and drops the
+    /// error at once.
+    ResultIntoIter,
     ResultCloned,
 }
 

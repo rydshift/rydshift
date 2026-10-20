@@ -9,10 +9,10 @@ use super::super::runtime::vec::VecMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
-use crate::ir::std_item::StdType;
 use crate::ir::std_item::collection::CollectionKind;
 use crate::ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use crate::ir::std_item::vec::VecFunction;
+use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 
@@ -44,7 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 kind,
                 operation: CollectionOperation::Extend,
             };
-            return self.collection_method(call, impls, arguments, values, span);
+            return self.collection_method(call, impls, None, arguments, values, span);
         }
         if function == VecFunction::WithCapacity {
             return self.js.call(
@@ -63,7 +63,12 @@ impl<'a> TsCodegen<'_, 'a> {
             let taken = std::mem::replace(receiver, self.js.null());
             *receiver = self.js.member(taken, ReferenceField::Value.as_str());
         }
-        let element = receiver_ty.and_then(element_of);
+        // `from_elem` is given the element itself.
+        let element = if function == VecFunction::FromElem {
+            receiver_ty
+        } else {
+            receiver_ty.and_then(element_of)
+        };
         // A mutable borrow of an element that is an object is the object itself.
         let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
         let method = match function {
@@ -125,6 +130,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | VecFunction::ExtendFromSlice
                 | VecFunction::FromElem
                 | VecFunction::Resize
+                | VecFunction::ToVec
         ) && let Some(record) = impls
             .first()
             .and_then(|bound| self.trait_record(bound, span))
@@ -137,7 +143,17 @@ impl<'a> TsCodegen<'_, 'a> {
             && method != VecMethod::IterMut
             && method != VecMethod::IterMutObjects
         {
-            values.extend(element.and_then(|element| self.drop_function(element, span)));
+            let element_glue = element.and_then(|element| self.drop_function(element, span));
+            let key_glue = (function == VecFunction::DedupByKey)
+                .then(|| self.key_glue(impls, StdTrait::PartialEq, span))
+                .flatten();
+            match key_glue {
+                Some(key_glue) => {
+                    values.push(element_glue.unwrap_or_else(|| self.js.undefined()));
+                    values.push(key_glue);
+                }
+                None => values.extend(element_glue),
+            }
         }
         self.js.call(
             self.runtime_member(RuntimeValue::Vec, method.as_str()),
@@ -160,7 +176,10 @@ pub(in crate::codegen::typescript) fn hands_element_glue(function: VecFunction) 
         | VecFunction::Drain
         | VecFunction::Splice
         | VecFunction::Resize
-        | VecFunction::ResizeWith => true,
+        | VecFunction::ResizeWith
+        // What a clone that panics leaves behind is dropped.
+        | VecFunction::ToVec
+        | VecFunction::FromElem => true,
         VecFunction::New
         | VecFunction::WithCapacity
         | VecFunction::BoxIntoVec
@@ -173,14 +192,12 @@ pub(in crate::codegen::typescript) fn hands_element_glue(function: VecFunction) 
         | VecFunction::Pop
         | VecFunction::First
         | VecFunction::IsEmpty
-        | VecFunction::ToVec
         | VecFunction::AsSlice
         | VecFunction::Insert
         | VecFunction::Remove
         | VecFunction::SwapRemove
         | VecFunction::Extend
         | VecFunction::ExtendFromSlice
-        | VecFunction::SplitOff
-        | VecFunction::FromElem => false,
+        | VecFunction::SplitOff => false,
     }
 }

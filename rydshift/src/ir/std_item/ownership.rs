@@ -144,8 +144,9 @@ fn keyed(kind: CollectionKind) -> bool {
 impl CollectionFunction {
     fn keeps_values(self) -> bool {
         match self {
-            // A keyed collection drops the key or the element a later one replaces.
-            Self::From(kind) => !keyed(kind),
+            // A keyed collection drops the key or the element a later one replaces, and a heap
+            // what it holds when a comparison panics while it is built.
+            Self::From(kind) => !keyed(kind) && kind != CollectionKind::BinaryHeap,
             // The value is dropped when the entry is occupied.
             Self::OrInsert(_) => false,
             // The iterator drops the entries that are left when it is dropped.
@@ -157,7 +158,10 @@ impl CollectionFunction {
                 | CollectionKind::BTreeMap
                 | CollectionKind::BTreeSet,
             ) => false,
-            Self::Collect(CollectionKind::VecDeque | CollectionKind::BinaryHeap) => true,
+            // What a deque or a heap gathered is dropped when the iterator panics.
+            Self::Collect(CollectionKind::BinaryHeap | CollectionKind::VecDeque) => false,
+            // What was gathered is dropped when an item stops the collection.
+            Self::CollectOption(_) | Self::CollectResult(_) => false,
             // `insert_entry` drops the value the entry held.
             Self::InsertEntry(_) => false,
             Self::AndModify(_)
@@ -206,6 +210,9 @@ impl IterFunction {
             | Self::Gt
             | Self::Ge
             | Self::IsSorted
+            | Self::IsSortedBy
+            // What it gathered is dropped when the iterator panics.
+            | Self::CollectVec
             | Self::CollectOptionVec
             | Self::CollectResultVec => Drops::Items,
             // The value it repeats is dropped when fewer copies are taken than asked for.
@@ -215,8 +222,12 @@ impl IterFunction {
             | Self::Enumerate
             | Self::Map
             | Self::Rev
-            | Self::CollectVec
             | Self::CollectString
+            | Self::CollectOptionString
+            | Self::CollectResultString
+            | Self::CollectUnit
+            | Self::CollectOptionUnit
+            | Self::CollectResultUnit
             | Self::Copied
             | Self::Cloned
             | Self::All
@@ -231,9 +242,13 @@ impl IterFunction {
             | Self::NextBack
             | Self::FlatMap
             | Self::Flatten
+            | Self::FlatMapFused
+            | Self::FlattenFused
             | Self::Scan
             | Self::Fold
             | Self::Rfold
+            // Its key function takes each item; the keys it makes are dropped with the glue it is handed.
+            | Self::IsSortedByKey
             | Self::Reduce
             | Self::TryFold
             | Self::TryFoldOption
@@ -244,6 +259,7 @@ impl IterFunction {
             | Self::FindMap
             | Self::MapWhile
             | Self::Fuse
+            | Self::FuseFused
             | Self::ByRef
             | Self::ForEach
             | Self::SizeHint
@@ -287,6 +303,9 @@ impl OptionResultFunction {
             }
             // Either side: the one that has no partner, the error or the fallback.
             Self::OptionZip | Self::OptionXor | Self::ResultUnwrapOr => Drops::Anything,
+            // The payload the loop does not reach, and a result's error.
+            Self::OptionIntoIter => Drops::ReceiverPart(0),
+            Self::ResultIntoIter => Drops::Anything,
             Self::BoolThen
             | Self::OptionUnwrap
             | Self::OptionExpect

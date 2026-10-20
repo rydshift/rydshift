@@ -26,4 +26,7 @@ export {
 	CloneHashSet as Clone,
 	DebugHashSet as Debug,
 	DefaultHashSet as Default,
+	cloneDifference,
+	cloneUnion,
+	cloneSymmetricDifference,
 } from "../hash-set.ts";

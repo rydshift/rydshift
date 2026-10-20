@@ -65,6 +65,31 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// `until`, then `then`, in a `try` whose `finally` drops `held` when `until` did not run to
+    /// its end: until then the value is this code's to drop, and after it, it is where `then`
+    /// puts it.
+    pub(in crate::codegen::typescript) fn dropped_unless_completed(
+        &self,
+        held: &str,
+        ty: &Type,
+        span: SpanId,
+        until: Vec<Statement<'a>>,
+        then: Vec<Statement<'a>>,
+    ) -> Vec<Statement<'a>> {
+        let js = &self.js;
+        let Some(drop) = self.drop_statement(ty, js.ident(held), span) else {
+            return until.into_iter().chain(then).collect();
+        };
+        let flag = self.temp("live");
+        let mut body = until;
+        body.push(js.expr_stmt(js.assign(js.target_ident(&flag), js.bool(false))));
+        body.extend(then);
+        vec![
+            js.let_decl(&flag, None, Some(js.bool(true)), false),
+            self.cleanup(body, vec![js.if_stmt(js.ident(&flag), vec![drop], None)]),
+        ]
+    }
+
     /// Stores `value` in a local with drop glue. The old value is dropped once the new one is in
     /// place, so a panic in its `drop` leaves the local holding the new value.
     pub(in crate::codegen::typescript) fn assign_dropping_local(

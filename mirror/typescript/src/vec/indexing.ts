@@ -5,7 +5,7 @@ import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
 import { hasElement } from "./element.ts";
 import { panic } from "../lang/panic.ts";
-import { Iter } from "../iter/iter.ts";
+import { type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { of } from "../iter/sources.ts";
 
@@ -200,11 +200,11 @@ export function contains<T>(
   return false;
 }
 
-export function iter<T>(values: Slice<T>): Iter<T> {
+export function iter<T>(values: Slice<T>): ArrayIter<T> {
   return of(arrayOf(values));
 }
 
-export function iterMut<T>(values: T[] | SliceMut<T>): Iter<Ref<T>> {
+export function iterMut<T>(values: T[] | SliceMut<T>): ArrayIter<Ref<T>> {
   return of(
     Array.from(
       { length: length(values) },
@@ -216,14 +216,14 @@ export function iterMut<T>(values: T[] | SliceMut<T>): Iter<Ref<T>> {
   );
 }
 
-export function iterMutObjects<T extends object>(values: Slice<T>): Iter<T> {
+export function iterMutObjects<T extends object>(values: Slice<T>): ArrayIter<T> {
   return of(arrayOf(values));
 }
 
 export function intoIter<T>(
   values: T[],
   dropValue?: (value: T) => void,
-): Iter<T> {
+): ArrayIter<T> {
   const moved = values.splice(0);
   return of(moved, dropValue);
 }

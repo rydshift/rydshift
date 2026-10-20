@@ -3,26 +3,47 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
+use super::super::js::Param as JsParam;
+use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{OptionResultMethod, RuntimeValue};
+use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What turns the items `flatten` or `flat_map` flattens into iterators, when they are not
-    /// iterators themselves: the `iter` of an option or a result.
+    /// iterators of the runtime's themselves: the `iter` of an option or a result, and the
+    /// `into_iter` of a value of the program's or of one generic code is handed.
     pub(super) fn flattened_into(
         &self,
         function: IterFunction,
         impls: &[Proof],
+        span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        if !matches!(function, IterFunction::Flatten | IterFunction::FlatMap) {
+        if !function.flattens() {
             return None;
         }
         let flattened = impls
             .iter()
             .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator))?;
+        if matches!(
+            flattened.trait_ref.self_ty,
+            Type::Adt(..) | Type::Parameter(_) | Type::Projection { .. }
+        ) {
+            let value = RecordParameter::Value.as_str();
+            let made = self.iterated_value(self.js.ident(value), flattened, span)?;
+            return Some(self.js.arrow_expr(
+                vec![JsParam {
+                    name: value.to_string(),
+                    ty: Some(self.compile_type(&flattened.trait_ref.self_ty)),
+                    optional: false,
+                }],
+                made,
+            ));
+        }
         let namespace = match flattened.trait_ref.self_ty.peel_references() {
             Type::Std(StdType::Option, _) => RuntimeValue::Option,
             Type::Std(StdType::Result, _) => RuntimeValue::Result,

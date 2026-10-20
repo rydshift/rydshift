@@ -1,6 +1,7 @@
 //! Resolved call targets, generic arguments, and the proof of each declared bound.
 
 use super::generics::TraitRef;
+use super::layout::LayoutSite;
 use super::std_item::fmt::FmtTrait;
 use super::std_item::{StdItem, StdTrait};
 use super::symbol::SymbolId;
@@ -12,6 +13,9 @@ pub struct Call {
     pub type_arguments: Vec<Type>,
     pub const_arguments: Vec<ConstArgument>,
     pub proofs: Vec<Proof>,
+    /// The layouts the callee is handed: what a standard sort sorts, or what a function of a
+    /// crate needs.
+    pub layouts: Option<LayoutSite>,
 }
 
 /// What a trait method used as a value is handed for the generics it declares itself.
@@ -111,6 +115,8 @@ pub struct Proof {
     pub const_arguments: Vec<ConstArgument>,
     pub nested: Vec<Proof>,
     pub supertraits: Vec<Proof>,
+    /// What the record of a local impl is handed for the layouts its methods need.
+    pub layouts: Option<LayoutSite>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

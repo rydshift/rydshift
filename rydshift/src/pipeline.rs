@@ -10,51 +10,93 @@
 //! and the failure travels with the stages so the build still fails at the end.
 
 use std::cell::Cell;
+use std::collections::{BTreeMap, BTreeSet};
+use std::convert::Infallible;
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
 
-use crate::codegen::traits::{Backend, Capabilities, Diagnostics, OutputFile};
-use crate::ir::symbol::{SpanId, SymbolId};
-use crate::ir::{Crate, CrateKind};
-use crate::island::classification::Classification;
+use crate::codegen::traits::{Backend, Capabilities, Diagnostics, Items, OutputFile};
+use crate::ir::island::{IslandHome, has_island_functions, reaches_island_functions};
+use crate::ir::reach::{UnitIndex, reach_from};
+use crate::ir::references::item_symbols;
+use crate::ir::symbol::{CrateKey, Location, SpanId, SymbolId};
+use crate::ir::{Crate, CrateKind, Linked, Origin};
+use crate::island::classification::{Classification, Hosting};
 use crate::island::manifest::{IslandBuild, Manifest, Unit};
 use crate::island::path::Forced;
 use crate::island::select::select;
-use crate::link::{ItemKey, Library, LibraryRef};
+use crate::link::{Failure, ItemKey, ItemPath, Library, LibraryRef, PackageId, PortableNeed};
 use crate::resolve::classify::classify;
-use crate::resolve::{Resolver, SpanTable, declare_crate, resolve_crate};
+use crate::resolve::deferred::Errors;
+use crate::resolve::spans::SpanTable;
+use crate::resolve::{Resolver, declare_crate, resolve_crate};
 
 /// A crate rustc has parsed, expanded and type-checked.
 pub struct Analyzed<'tcx> {
     tcx: TyCtxt<'tcx>,
-    library: Option<Library>,
+    linked: Vec<Library>,
+    origin: Origin,
+    errors: Errors,
+    /// The items a published translation of the crate does not have.
+    absent: BTreeSet<ItemPath>,
 }
 
 impl<'tcx> Analyzed<'tcx> {
+    /// A crate of the package being built, all of which is translated.
     pub fn new(tcx: TyCtxt<'tcx>) -> Self {
-        Analyzed { tcx, library: None }
+        Analyzed {
+            tcx,
+            linked: Vec::new(),
+            origin: Origin::Package,
+            errors: Errors::Reported,
+            absent: BTreeSet::new(),
+        }
     }
 
-    /// The crate reaches into `library`, the package's library a binary links.
-    pub fn linking(self, library: Library) -> Self {
+    /// A library packaged to publish: what cannot be translated in it is kept with its items,
+    /// which the package does not have, and the rest is generated.
+    pub fn packaged(tcx: TyCtxt<'tcx>) -> Self {
         Analyzed {
-            library: Some(library),
-            ..self
+            tcx,
+            linked: Vec::new(),
+            origin: Origin::Package,
+            errors: Errors::Deferred,
+            absent: BTreeSet::new(),
         }
+    }
+
+    /// A dependency, whose generated code is at `origin`. What cannot be translated in it is
+    /// kept with its items, and fails only where something translated reaches it, as do the
+    /// items in `absent`, which the published translation of it does not have.
+    pub fn dependency(tcx: TyCtxt<'tcx>, origin: Origin, absent: BTreeSet<ItemPath>) -> Self {
+        Analyzed {
+            tcx,
+            linked: Vec::new(),
+            origin,
+            errors: Errors::Deferred,
+            absent,
+        }
+    }
+
+    /// The crate reaches into `linked`, the crates it depends on that were analysed in the
+    /// build.
+    pub fn linking(self, linked: Vec<Library>) -> Self {
+        Analyzed { linked, ..self }
     }
 
     /// Names every item and finds what each needs that an output language may not express.
     /// Nothing is resolved yet.
     /// What `forced` names is set aside whatever it needs.
     pub fn classify(self, forced: &Forced) -> Classified<'tcx> {
-        let (resolver, modules) = declare_crate(self.tcx, self.library);
+        let (resolver, modules) = declare_crate(self.tcx, self.linked, self.errors, self.absent);
         let classification = classify(&resolver, &modules, forced);
         Classified {
             resolver,
             modules,
             classification,
+            origin: self.origin,
         }
     }
 }
@@ -65,6 +107,7 @@ pub struct Classified<'tcx> {
     resolver: Resolver<'tcx>,
     modules: Vec<LocalDefId>,
     classification: Classification,
+    origin: Origin,
 }
 
 impl<'tcx> Classified<'tcx> {
@@ -87,6 +130,8 @@ impl<'tcx> Classified<'tcx> {
             ),
             modules: self.modules,
             island: selection.build,
+            hosts: self.classification.session.hosts,
+            origin: self.origin,
         }
     }
 }
@@ -97,21 +142,42 @@ pub struct Selected<'tcx> {
     modules: Vec<LocalDefId>,
     /// How the crate's island is built, when something was set aside for one.
     island: Option<IslandBuild>,
+    /// Whether the crate's island holds its dependencies' island functions.
+    hosts: Hosting,
+    origin: Origin,
 }
 
 impl<'tcx> Selected<'tcx> {
     /// Builds the IR of what is translated. What has no IR form is reported at its span.
     pub fn resolve(self) -> Resolved<'tcx> {
         let tcx = self.resolver.tcx;
-        let resolution = resolve_crate(self.resolver, &self.modules);
+        let mut resolution = resolve_crate(self.resolver, &self.modules, self.origin);
+        // A module whose island function was rejected is left out, and leaves nothing to load.
+        let has_functions = has_island_functions(
+            resolution
+                .krate
+                .modules
+                .iter()
+                .flat_map(|module| &module.items),
+        );
+        let island = self.island.filter(|_| {
+            has_functions
+                || (self.hosts == Hosting::Dependencies
+                    && reaches_dependency_islands(&resolution.krate))
+        });
+        if island.is_some() {
+            resolution.krate.island = IslandHome::Own;
+        }
         Resolved {
             tcx,
             krate: resolution.krate,
             spans: resolution.spans,
-            island: self.island,
+            island,
             failure: resolution.failure,
-            module_count: resolution.module_count,
             keys: resolution.keys,
+            failures: resolution.failures,
+            absent: resolution.absent,
+            needs: resolution.needs,
         }
     }
 }
@@ -124,19 +190,62 @@ pub struct Resolved<'tcx> {
     spans: SpanTable,
     island: Option<IslandBuild>,
     failure: Option<ErrorGuaranteed>,
-    module_count: usize,
     keys: Vec<(ItemKey, SymbolId)>,
+    failures: Vec<Failure>,
+    /// The items that cannot be translated, and every item declared in one.
+    absent: Vec<ItemPath>,
+    /// The types each function and impl needs the layouts of, for the crates that call them.
+    needs: Vec<(SymbolId, Vec<PortableNeed>)>,
 }
 
 impl Resolved<'_> {
-    /// The crate as the binaries of its package link it.
-    pub fn library(&self) -> LibraryRef<'_> {
+    /// Where each span of the crate is in its source.
+    pub fn locations(&self) -> Vec<Location> {
+        self.spans.locations(self.tcx)
+    }
+
+    /// The crate as the crates that link it read it, its spans at `locations`, of `package`.
+    pub fn library<'r>(
+        &'r self,
+        locations: &'r [Location],
+        package: Option<PackageId>,
+    ) -> LibraryRef<'r> {
         LibraryRef {
-            krate: &self.krate,
-            modules: self.module_count,
-            spans: self.spans.len(),
+            key: self.krate.key,
+            name: &self.krate.name,
+            origin: &self.krate.origin,
+            overflow: self.krate.overflow,
+            links: self.krate.linked.iter().map(|linked| linked.key).collect(),
+            modules: &self.krate.modules,
+            spans: locations,
+            symbols: self.krate.symbols.own(),
             keys: &self.keys,
+            failures: &self.failures,
+            package,
+            island: self.island.as_ref(),
+            layouts: &self.krate.layouts,
+            needs: &self.needs,
         }
+    }
+
+    /// What cannot be translated in the crate, when it is kept with its items.
+    /// Whether the crate has an island: functions of its own set aside, or of its dependencies.
+    pub fn has_island(&self) -> bool {
+        self.island.is_some()
+    }
+
+    pub fn failures(&self) -> &[Failure] {
+        &self.failures
+    }
+
+    /// The items that cannot be translated, and every item declared in one.
+    pub fn absent_paths(&self) -> &[ItemPath] {
+        &self.absent
+    }
+
+    /// The items of the dependencies generated after the build that the crate reaches.
+    pub fn reached_dependencies(&self) -> BTreeSet<SymbolId> {
+        dependency_roots(&self.krate)
     }
 
     /// Runs a back end over the crate.
@@ -145,7 +254,7 @@ impl Resolved<'_> {
             resolved: &self,
             failure: Cell::new(None),
         };
-        let files = backend.generate_crate(&self.krate, &reporter);
+        let files = backend.generate_crate(&self.krate, &reporter, Items::All);
         let failure = self.failure.or(reporter.failure.get());
         let unit = match self.krate.kind {
             CrateKind::Library => Unit::Library,
@@ -172,11 +281,19 @@ struct Reporter<'r, 'tcx> {
 impl Diagnostics for Reporter<'_, '_> {
     fn error(&self, span: SpanId, message: String) {
         let dcx = self.resolved.tcx.dcx();
-        let guarantee = match self.resolved.spans.get(span) {
-            Some(span) => dcx.span_err(span, message),
-            None => dcx.err(message),
+        let guarantee = match (
+            self.resolved.spans.get(span),
+            self.resolved.krate.linked_location(span),
+        ) {
+            (Some(span), _) => dcx.span_err(span, message),
+            (None, Some(location)) => dcx.err(format!("{message}\n  --> {location}")),
+            (None, None) => dcx.err(message),
         };
         self.failure.set(Some(guarantee));
+    }
+
+    fn error_unplaced(&self, message: String) {
+        self.failure.set(Some(self.resolved.tcx.dcx().err(message)));
     }
 }
 
@@ -187,4 +304,41 @@ pub struct Generated {
     /// The build of the crate's island, when the crate has one.
     pub island: Option<Manifest>,
     pub failure: Option<ErrorGuaranteed>,
+}
+
+/// What the crate's items use of the dependencies it links.
+fn dependency_roots(krate: &Crate) -> BTreeSet<SymbolId> {
+    let mut used = BTreeSet::new();
+    for item in krate.modules.iter().flat_map(|module| &module.items) {
+        item_symbols(item, &mut used);
+    }
+    used.retain(|symbol| {
+        krate
+            .linked_crate(symbol.krate)
+            .is_some_and(|linked| linked.origin != Origin::Package)
+    });
+    used
+}
+
+/// Whether the crate reaches, through the dependencies generated in the build, a function one
+/// of them sets aside for an island, which the crate's island then holds.
+fn reaches_dependency_islands(krate: &Crate) -> bool {
+    let generated: BTreeMap<CrateKey, (UnitIndex, &Linked)> = krate
+        .linked
+        .iter()
+        .filter(|linked| matches!(linked.origin, Origin::Dependency { .. }))
+        .map(|linked| (linked.key, (UnitIndex::new(&linked.modules), linked)))
+        .collect();
+    let Ok(reached) = reach_from::<Infallible>(dependency_roots(krate), |symbol| {
+        Ok(generated
+            .get(&symbol.krate)
+            .and_then(|(units, _)| units.unit(symbol))
+            .map(|unit| (unit.symbol, unit.uses.iter().copied().collect())))
+    });
+    generated.values().any(|(_, linked)| {
+        reaches_island_functions(
+            linked.modules.iter().flat_map(|module| &module.items),
+            &reached,
+        )
+    })
 }

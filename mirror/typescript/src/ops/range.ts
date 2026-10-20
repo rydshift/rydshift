@@ -4,7 +4,7 @@ import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { panic } from "../lang/panic.ts";
 import type { Clone, Debug, Default, Hash, PartialEq, PartialOrd } from "../lang/traits.ts";
-import { type DoubleEndedIter, Iter } from "../iter/iter.ts";
+import { type DoubleEndedIter, Iter, USIZE_MAX } from "../iter/iter.ts";
 import type { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./index.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
@@ -141,6 +141,10 @@ class RangeFromImpl<T> extends Iter<T> implements RangeFrom<T> {
     private readonly forward: ((value: T) => T) | null,
     private readonly overflowMessage: string,
   ) { super(); }
+  /** Endless, as Rust's says. */
+  override sizeHint(): [number, Option<number>] {
+    return [USIZE_MAX, null];
+  }
   next(): Option<T> {
     if (this.forward === null) throw new TypeError("this range is not an iterator");
     if (this.maximum !== undefined && this.start === this.maximum) panic(this.overflowMessage);

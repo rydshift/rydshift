@@ -1,4 +1,5 @@
 import { type Formatter, placeholder, debugStruct as debugStructFormatter, fieldDebugStruct, finishDebugStruct } from "../fmt/fmt.ts";
+import { forwardPartialOrd } from "../cmp/cmp.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
@@ -51,17 +52,16 @@ export function swapCell<T>(left: Cell<T>, right: Cell<T>): undefined {
   right.value = value;
 }
 
-export function PartialEqCell<T>(inner: PartialEq<T>): PartialEq<Cell<T>> {
+/** `impl<T: PartialEq + Copy>`: handed the records of both bounds, it compares by the first. */
+export function PartialEqCell<T>(inner: PartialEq<T>, _copy: Clone<T>, _clone: Clone<T>): PartialEq<Cell<T>> {
   return { eq: (left, right) => inner.eq(left.value, right.value) };
 }
 
-export function PartialOrdCell<T>(inner: PartialOrd<T>): PartialOrd<Cell<T>> {
-  return {
-    partialCmp: (left, right) => inner.partialCmp(left.value, right.value),
-  };
+export function PartialOrdCell<T>(inner: PartialOrd<T>, _copy: Clone<T>, _clone: Clone<T>): PartialOrd<Cell<T>> {
+  return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value));
 }
 
-export function OrdCell<T>(inner: Ord<T>): Ord<Cell<T>> {
+export function OrdCell<T>(inner: Ord<T>, _copy: Clone<T>, _clone: Clone<T>): Ord<Cell<T>> {
   return { cmp: (left, right) => inner.cmp(left.value, right.value) };
 }
 
@@ -332,9 +332,7 @@ export function PartialEqRefCell<T>(inner: PartialEq<T>): PartialEq<RefCell<T>> 
 }
 
 export function PartialOrdRefCell<T>(inner: PartialOrd<T>): PartialOrd<RefCell<T>> {
-  return {
-    partialCmp: (left, right) => compare(left, right, inner.partialCmp),
-  };
+  return forwardPartialOrd(inner, (left, right, operation) => compare(left, right, operation));
 }
 
 export function OrdRefCell<T>(inner: Ord<T>): Ord<RefCell<T>> {
@@ -419,7 +417,7 @@ export function releaseMutable(self: BorrowOwner): undefined {
   self.mutableBorrowed = false;
 }
 
-export function compare<T, R extends Ordering | null>(left: RefCell<T>, right: RefCell<T>, operation: (leftValue: T, rightValue: T) => R): R {
+export function compare<T, R>(left: RefCell<T>, right: RefCell<T>, operation: (leftValue: T, rightValue: T) => R): R {
   const leftGuard = borrowRefCell(left);
   try {
     const rightGuard = borrowRefCell(right);

@@ -3,8 +3,10 @@ import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
-import { panic } from "../lang/panic.ts";
-import { Iter } from "../iter/iter.ts";
+import { panic, unwinding, withCleanup } from "../lang/panic.ts";
+import { cloneEach, dropEach } from "./element.ts";
+import type { ArrayIter, SpliceIter } from "../iter/iter.ts";
+import { consume } from "../iter/consume.ts";
 import {
   arrayOf,
   checked,
@@ -108,7 +110,7 @@ export function clear<T>(
 }
 
 export function extend<T>(values: T[], iterable: Iterable<T>): undefined {
-  for (const value of iterable) values.push(value);
+  return consume(iterable, (value) => values.push(value));
 }
 
 export function extendFromSlice<T>(
@@ -126,17 +128,28 @@ export function append<T>(values: T[], other: T[]): undefined {
   other.length = 0;
 }
 
+/**
+ * Keeps the values `predicate` accepts, in place. When it panics, the vector is left whole, as
+ * Rust's leaves it: what was kept, then the value being tested and every one after it.
+ */
 export function retain<T>(
   values: T[],
   predicate: (value: T) => boolean,
   dropValue?: (value: T) => void,
 ): undefined {
   let output = 0;
-  for (const value of values) {
-    if (predicate(value)) {
-      values[output] = value;
-      output += 1;
-    } else dropValue?.(value);
+  let index = 0;
+  try {
+    for (; index < values.length; index += 1) {
+      const value = checked(values, index);
+      if (predicate(value)) {
+        values[output] = value;
+        output += 1;
+      } else dropValue?.(value);
+    }
+  } catch (error) {
+    values.splice(output, index - output);
+    throw error;
   }
   values.length = output;
 }
@@ -201,17 +214,32 @@ export function dedupByObjects<T extends object>(
   }
 }
 
+/**
+ * Whether the keys of `left` and `right` are equal. The keys are temporaries of the comparison,
+ * dropped as it ends, the later one made first, however it ends.
+ */
+function sameKey<T, K>(
+  left: T,
+  right: T,
+  key: (value: T) => K,
+  eq: PartialEq<K>,
+  dropKey: ((key: K) => void) | undefined,
+): boolean {
+  const leftKey = key(left);
+  return withCleanup(() => {
+    const rightKey = key(right);
+    return withCleanup(() => eq.eq(leftKey, rightKey), () => dropKey?.(rightKey));
+  }, () => dropKey?.(leftKey));
+}
+
 export function dedupByKey<T, K>(
   values: T[],
   key: (value: Ref<T>) => K,
   eq: PartialEq<K>,
   dropValue?: (value: T) => void,
+  dropKey?: (key: K) => void,
 ): undefined {
-  dedupBy(
-    values,
-    (left, right) => eq.eq(key(left), key(right)),
-    dropValue,
-  );
+  dedupBy(values, (left, right) => sameKey(left, right, key, eq, dropKey), dropValue);
 }
 
 export function dedupByKeyObjects<T extends object, K>(
@@ -219,19 +247,16 @@ export function dedupByKeyObjects<T extends object, K>(
   key: (value: T) => K,
   eq: PartialEq<K>,
   dropValue?: (value: T) => void,
+  dropKey?: (key: K) => void,
 ): undefined {
-  dedupByObjects(
-    values,
-    (left, right) => eq.eq(key(left), key(right)),
-    dropValue,
-  );
+  dedupByObjects(values, (left, right) => sameKey(left, right, key, eq, dropKey), dropValue);
 }
 
 export function drain<T>(
   values: T[],
   range: SliceRange,
   dropValue?: (value: T) => void,
-): Iter<T> {
+): ArrayIter<T> {
   const [start, end] = rangeBounds(range, values.length);
   return of(values.splice(start, end - start), dropValue);
 }
@@ -241,7 +266,7 @@ export function splice<T>(
   range: SliceRange,
   replacements: Iterable<T>,
   dropValue?: (value: T) => void,
-): Iter<T> {
+): SpliceIter<T> {
   const [start, end] = rangeBounds(range, values.length);
   const removed = values.splice(start, end - start);
   return spliceIter(values, start, removed, replacements, dropValue);
@@ -267,8 +292,14 @@ export function resize<T>(
     truncate(values, newLength, dropValue);
     dropValue?.(value);
   } else {
-    while (values.length + 1 < newLength) {
-      values.push(clone === undefined ? value : clone.clone(value));
+    // A clone that panics drops the value; the clones already made stay in the vector.
+    try {
+      while (values.length + 1 < newLength) {
+        values.push(clone === undefined ? value : clone.clone(value));
+      }
+    } catch (error) {
+      unwinding(error, () => dropValue?.(value));
+      throw error;
     }
     if (values.length < newLength) values.push(value);
   }
@@ -284,17 +315,29 @@ export function resizeWith<T>(
   else while (values.length < newLength) values.push(makeValue());
 }
 
-export function fromElem<T>(value: T, count: number, clone: Clone<T>): T[] {
+/**
+ * `vec![value; count]`: clones of `value`, then `value`. A clone that panics drops `value`, then
+ * the clones already made.
+ */
+export function fromElem<T>(value: T, count: number, clone: Clone<T>, dropValue?: (value: T) => void): T[] {
   const values: T[] = [];
-  while (values.length + 1 < count) values.push(clone.clone(value));
+  try {
+    while (values.length + 1 < count) values.push(clone.clone(value));
+  } catch (error) {
+    unwinding(error, () => withCleanup(() => dropValue?.(value), () => {
+      if (dropValue !== undefined) dropEach(values, dropValue);
+    }));
+    throw error;
+  }
   if (count !== 0) values.push(value);
+  else dropValue?.(value);
   return values;
 }
 
-export function toVec<T>(values: Slice<T>, clone?: Clone<T>): T[] {
-  const result: T[] = [];
-  extendFromSlice(result, arrayOf(values), clone);
-  return result;
+/** The elements cloned in order; a clone that panics drops the clones already made. */
+export function toVec<T>(values: Slice<T>, clone?: Clone<T>, dropValue?: (value: T) => void): T[] {
+  const array = arrayOf(values);
+  return clone === undefined ? [...array] : cloneEach(array, (value) => clone.clone(value), dropValue);
 }
 
 export function repeat<T>(

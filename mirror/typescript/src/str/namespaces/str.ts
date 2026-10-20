@@ -5,8 +5,6 @@ export {
 	withCapacity,
 	from,
 	isEmpty,
-	chars,
-	charIndices,
 	bytes,
 	asBytes,
 	intoBytes,
@@ -79,7 +77,6 @@ export {
 	splitAt,
 	splitAtChecked,
 	extend,
-	escapeDebug,
 	PartialEqStr as PartialEq,
 	PartialOrdStr as PartialOrd,
 	OrdStr as Ord,
@@ -94,3 +91,4 @@ export {
 	isAscii,
 } from "../utf8.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Lossy } from "../utf8-error.ts";
+export { chars, charIndices, escapeDebug, cloneEscapeDebug } from "../iterators.ts";

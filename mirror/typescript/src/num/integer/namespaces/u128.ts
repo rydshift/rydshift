@@ -31,11 +31,12 @@ import {
 	clamp as generalClamp, cloneRecord, defaultRecord, fromBeBytes as generalFromBeBytes,
 	fromLeBytes as generalFromLeBytes, fromNeBytes as generalFromNeBytes, fromStr as generalFromStr,
 	ilog as generalIlog, ilog10 as generalIlog10, ilog2 as generalIlog2,
-	isPowerOfTwo as generalIsPowerOfTwo, isqrt as generalIsqrt, lowerExpRecord, max as generalMax,
-	min as generalMin, nextPowerOfTwo as generalNextPowerOfTwo, partialOrdRecord,
-	toBeBytes as generalToBeBytes, toLeBytes as generalToLeBytes, toNeBytes as generalToNeBytes,
-	toString as generalToString, tryCast as generalTryCast, unsignedAbs as generalUnsignedAbs,
-	upperExpRecord, wrappingNextPowerOfTwo as generalWrappingNextPowerOfTwo,
+	isMultipleOf as generalIsMultipleOf, isPowerOfTwo as generalIsPowerOfTwo, isqrt as generalIsqrt,
+	lowerExpRecord, max as generalMax, min as generalMin, nextPowerOfTwo as generalNextPowerOfTwo,
+	partialOrdRecord, toBeBytes as generalToBeBytes, toLeBytes as generalToLeBytes,
+	toNeBytes as generalToNeBytes, toString as generalToString, tryCast as generalTryCast,
+	unsignedAbs as generalUnsignedAbs, upperExpRecord,
+	wrappingNextPowerOfTwo as generalWrappingNextPowerOfTwo,
 } from "../utility.ts";
 import {
 	checkedAdd as generalCheckedAdd, checkedDiv as generalCheckedDiv,
@@ -264,6 +265,7 @@ export function max(left: bigint, right: bigint): bigint { return generalMax(STA
 export function clamp(value: bigint, minimum: bigint, maximum: bigint): bigint { return generalClamp(STATE, value, minimum, maximum); }
 export function absDiff(left: bigint, right: bigint): bigint { return generalAbsDiff(STATE, left, right); }
 export function isPowerOfTwo(value: bigint): boolean { return generalIsPowerOfTwo(STATE, value); }
+export function isMultipleOf(value: bigint, divisor: bigint): boolean { return generalIsMultipleOf(STATE, value, divisor); }
 export function nextPowerOfTwo(value: bigint): bigint { return generalNextPowerOfTwo(STATE, value); }
 export function checkedNextPowerOfTwo(value: bigint): bigint | null { return generalCheckedNextPowerOfTwo(STATE, value); }
 export function wrappingNextPowerOfTwo(value: bigint): bigint { return generalWrappingNextPowerOfTwo(STATE, value); }

@@ -6,6 +6,7 @@ export {
 	assignThrough,
 	cell,
 	Closure,
+	continued,
 	deref,
 	Dyn,
 	fieldRef,
@@ -18,6 +19,7 @@ export {
 	RustPanic,
 	Tuple,
 	Unit,
+	unwinding,
 } from "./lang/index.ts";
 export type {
 	Binary,
@@ -34,6 +36,7 @@ export type {
 	PartialEq,
 	PartialOrd,
 	Ref,
+	Remade,
 	UpperExp,
 	UpperHex,
 } from "./lang/index.ts";
@@ -89,7 +92,38 @@ export { F32, F64, ParseFloatError } from "./num/float/index.ts";
 export type { FloatNamespace } from "./num/float/index.ts";
 
 export { Iter, Peekable } from "./iter/index.ts";
-export type { DoubleEndedIter } from "./iter/index.ts";
+export type {
+	DoubleEndedIter,
+	ArrayIter,
+	UncountedIter,
+	TextIter,
+	SpliceIter,
+	ByRefIter,
+	RecordIter,
+	FromFnIter,
+	RepeatIter,
+	RepeatNIter,
+	SuccessorsIter,
+	MapIter,
+	FilterIter,
+	FilterMapIter,
+	EnumerateIter,
+	ZipIter,
+	ChainIter,
+	TakeIter,
+	SkipIter,
+	TakeWhileIter,
+	SkipWhileIter,
+	MapWhileIter,
+	StepByIter,
+	RevIter,
+	FlatMapIter,
+	FlattenIter,
+	ScanIter,
+	InspectIter,
+	FuseIter,
+	CycleIter,
+} from "./iter/index.ts";
 export { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./ops/index.ts";
 export type { RangeBounds } from "./ops/index.ts";
 
@@ -99,6 +133,12 @@ export { Entry, HashMap } from "./collections/hash-map/index.ts";
 export { HashSet } from "./collections/hash-set/index.ts";
 export { BTreeEntry, BTreeMap } from "./collections/btree-map/index.ts";
 export { BTreeSet } from "./collections/btree-set/index.ts";
+export type {
+	BTreeSetDifference,
+	BTreeSetIntersection,
+	BTreeSetSymmetricDifference,
+	BTreeSetUnion,
+} from "./collections/btree-set/index.ts";
 export { VecDeque } from "./collections/vec-deque/index.ts";
 export { BinaryHeap } from "./collections/binary-heap/index.ts";
 
@@ -121,3 +161,4 @@ export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";
 export { ExitCode, Process } from "./process/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
+export type { SortLayout } from "./slice/index.ts";

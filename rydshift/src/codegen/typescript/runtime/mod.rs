@@ -8,6 +8,7 @@ mod scalars;
 mod values;
 
 pub mod cells;
+pub mod clones;
 pub mod dynamic;
 
 /// The module specifier generated code imports the runtime from.
@@ -80,6 +81,8 @@ runtime_names! {
         Err => "err",
         UnwrapSome => "unwrapSome",
         Panic => "panic",
+        Unwinding => "unwinding",
+        Continued => "continued",
         Option => "Option",
         Result => "Result",
         Tuple => "Tuple",
@@ -204,6 +207,39 @@ runtime_names! {
         Handle => "Handle",
         ToLowercase => "ToLowercase",
         ToUppercase => "ToUppercase",
+        SortLayout => "SortLayout",
+        ArrayIter => "ArrayIter",
+        UncountedIter => "UncountedIter",
+        TextIter => "TextIter",
+        SpliceIter => "SpliceIter",
+        FromFnIter => "FromFnIter",
+        RepeatIter => "RepeatIter",
+        RepeatNIter => "RepeatNIter",
+        SuccessorsIter => "SuccessorsIter",
+        MapIter => "MapIter",
+        FilterIter => "FilterIter",
+        FilterMapIter => "FilterMapIter",
+        EnumerateIter => "EnumerateIter",
+        ZipIter => "ZipIter",
+        ChainIter => "ChainIter",
+        TakeIter => "TakeIter",
+        SkipIter => "SkipIter",
+        TakeWhileIter => "TakeWhileIter",
+        SkipWhileIter => "SkipWhileIter",
+        MapWhileIter => "MapWhileIter",
+        StepByIter => "StepByIter",
+        RevIter => "RevIter",
+        FlatMapIter => "FlatMapIter",
+        FlattenIter => "FlattenIter",
+        ScanIter => "ScanIter",
+        InspectIter => "InspectIter",
+        FuseIter => "FuseIter",
+        CycleIter => "CycleIter",
+        BTreeSetDifference => "BTreeSetDifference",
+        BTreeSetIntersection => "BTreeSetIntersection",
+        BTreeSetUnion => "BTreeSetUnion",
+        BTreeSetSymmetricDifference => "BTreeSetSymmetricDifference",
+        Remade => "Remade",
     }
 }
 
@@ -215,6 +251,7 @@ pub enum ScalarMethod {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum FutureMethod {
     FromCoroutine,
+    Ready,
     Record,
     Noop,
     FromWaker,
@@ -273,6 +310,7 @@ pub enum OptionResultMethod {
     GetOrInsert,
     GetOrInsertDefault,
     IterMut,
+    IntoIter,
     TakeIf,
     Unzip,
     ExpectErr,

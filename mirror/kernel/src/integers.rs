@@ -115,6 +115,7 @@ macro_rules! signed {
 macro_rules! unsigned {
     ($int:ident) => {
         unary!($int, is_power_of_two, checked_next_power_of_two);
+        same!($int, is_multiple_of);
     };
 }
 

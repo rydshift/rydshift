@@ -6,10 +6,13 @@ description = "Test runner, scripts, and tooling for rydshift"
 
 [dependencies]
 fixtures = { path = "../fixtures" }
+fixtures_dependent = { path = "../fixtures/dependent" }
 fixtures_edition2021 = { path = "../fixtures/edition2021" }
 fixtures_islands = { path = "../fixtures/islands" }
 fixtures_wrapping = { path = "../fixtures/wrapping" }
 mirror_island = { path = "../mirror/island" }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
 
 [[bin]]
 name = "fixture-probe"

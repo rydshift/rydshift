@@ -1,9 +1,10 @@
 //! `PartialOrd` and `PartialEq` calls.
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
+use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::super::TsCodegen;
-use super::super::super::runtime::ordering::{OrderingMember, TraitMethod};
+use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::ordering::{CmpRelation, TraitMethod};
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::expression::Expression;
 use crate::ir::std_item::StdTrait;
@@ -28,17 +29,12 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return js.undefined();
         };
-        let ordering = js.call(
-            js.member(record, TraitMethod::PartialCmp.as_str()),
-            [left, right],
-        );
-        let name = self.temp("ordering");
-        self.push(js.let_decl(&name, None, Some(ordering), true));
-        let (expected, operator) = match function {
-            CmpFunction::PartialLt => (OrderingMember::Less, BinaryOperator::StrictEquality),
-            CmpFunction::PartialLe => (OrderingMember::Greater, BinaryOperator::StrictInequality),
-            CmpFunction::PartialGt => (OrderingMember::Greater, BinaryOperator::StrictEquality),
-            CmpFunction::PartialGe => (OrderingMember::Less, BinaryOperator::StrictInequality),
+        // The relation is the type's own method when it has one, as Rust calls it.
+        let relation = match function {
+            CmpFunction::PartialLt => CmpRelation::Lt,
+            CmpFunction::PartialLe => CmpRelation::Le,
+            CmpFunction::PartialGt => CmpRelation::Gt,
+            CmpFunction::PartialGe => CmpRelation::Ge,
             CmpFunction::Max
             | CmpFunction::Min
             | CmpFunction::MinMethod
@@ -61,9 +57,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.rejected(span, "rydshift: non-ordering comparison used as PartialOrd");
             }
         };
-        let ordered = js.binary(js.ident(&name), BinaryOperator::StrictInequality, js.null());
-        let relation = js.binary(js.ident(&name), operator, js.string(expected.as_str()));
-        js.logical(ordered, LogicalOperator::And, relation)
+        js.call(
+            self.runtime_member(RuntimeValue::Cmp, relation.as_str()),
+            [record, left, right],
+        )
     }
 
     pub(super) fn partial_eq(
@@ -83,11 +80,13 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return js.undefined();
         };
-        let equal = js.call(js.member(record, TraitMethod::Eq.as_str()), [left, right]);
         if function == CmpFunction::PartialEq {
-            equal
+            js.call(js.member(record, TraitMethod::Eq.as_str()), [left, right])
         } else {
-            js.not(equal)
+            js.call(
+                self.runtime_member(RuntimeValue::Cmp, CmpRelation::Ne.as_str()),
+                [record, left, right],
+            )
         }
     }
 

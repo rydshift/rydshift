@@ -37,6 +37,7 @@ pub(in crate::codegen::typescript) fn carries_associated_glue(trait_id: TraitId)
         TraitId::User(_)
         | TraitId::Std(
             StdTrait::Iterator
+            | StdTrait::IntoIterator
             | StdTrait::Future
             | StdTrait::Binary(_)
             | StdTrait::Unary(_)
@@ -66,7 +67,6 @@ pub(in crate::codegen::typescript) fn carries_associated_glue(trait_id: TraitId)
             | StdTrait::Into
             | StdTrait::TryFrom
             | StdTrait::TryInto
-            | StdTrait::IntoIterator
             | StdTrait::FromIterator
             | StdTrait::Drop
             | StdTrait::Fn

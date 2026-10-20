@@ -13,7 +13,7 @@ use super::bindings::{collect_pattern_bindings, replace_pattern_bindings};
 use crate::ir::constructor::StdConstructor;
 use crate::ir::expression::{Expression, ExpressionKind, Literal};
 use crate::ir::pattern::{
-    BindingMode, BindingRead, Pattern, ReferenceMutability, SliceKind, SliceRest, SliceRestView,
+    BindingRead, Pattern, ReferenceMutability, SliceKind, SliceRest, SliceRestView,
 };
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
@@ -36,7 +36,6 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     self.declare(Some(*var), name.as_str(), ty, mode.1.is_mut(), pattern.span);
                 Pattern::Binding {
                     local,
-                    mode: binding_mode(mode.0),
                     read: self.binding_read(mode.0, rust_ty, pattern.span),
                 }
             }
@@ -54,7 +53,6 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     self.declare(Some(*var), name.as_str(), ty, mode.1.is_mut(), pattern.span);
                 Pattern::BindingAt {
                     local,
-                    mode: binding_mode(mode.0),
                     read: self.binding_read(mode.0, rust_ty, pattern.span),
                     pattern: Box::new(self.pattern(subpattern)),
                 }
@@ -232,6 +230,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     high: value(range.hi),
                     inclusive: range.end == RangeEnd::Included,
                     ty: self.ty(pattern.ty, pattern.span),
+                    span: self.resolver.span(pattern.span),
                 }
             }
             PatKind::Or { pats } => {
@@ -321,8 +320,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             );
             return Pattern::Binding {
                 local,
-                mode: binding_mode(mode.0),
-                read: BindingRead::Move,
+                read: self.binding_read(mode.0, pattern.ty, pattern.span),
             };
         }
         self.pattern(pattern)
@@ -330,7 +328,11 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
 
     fn constant_pattern(&self, value: Value<'tcx>, span: Span) -> Option<Pattern> {
         let (literal, ty) = self.constant_literal(value, span)?;
-        Some(Pattern::Literal { value: literal, ty })
+        Some(Pattern::Literal {
+            value: literal,
+            ty,
+            span: self.resolver.span(span),
+        })
     }
 
     fn constant_literal(&self, value: Value<'tcx>, span: Span) -> Option<(Literal, Type)> {
@@ -353,13 +355,14 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
     }
 
     fn binding_read(&self, mode: ByRef, ty: Ty<'tcx>, span: Span) -> BindingRead {
-        if mode == ByRef::No && self.type_is_copy(ty) {
-            BindingRead::Copy {
+        match mode {
+            ByRef::Yes(_, Mutability::Not) => BindingRead::Shared,
+            ByRef::Yes(_, Mutability::Mut) => BindingRead::Mutable,
+            ByRef::No if self.type_is_copy(ty) => BindingRead::Copy {
                 bound_parts: self.copy_bound_parts(ty, span),
                 span: self.resolver.span(span),
-            }
-        } else {
-            BindingRead::Move
+            },
+            ByRef::No => BindingRead::Move,
         }
     }
 }
@@ -384,13 +387,5 @@ fn mutable_rest_type<'tcx>(rest: &Pat<'tcx>) -> Option<Ty<'tcx>> {
         | PatKind::DerefPattern { .. }
         | PatKind::Guard { .. }
         | PatKind::Error(_) => None,
-    }
-}
-
-fn binding_mode(mode: ByRef) -> BindingMode {
-    match mode {
-        ByRef::No => BindingMode::ByValue,
-        ByRef::Yes(_, Mutability::Not) => BindingMode::BySharedReference,
-        ByRef::Yes(_, Mutability::Mut) => BindingMode::ByMutableReference,
     }
 }

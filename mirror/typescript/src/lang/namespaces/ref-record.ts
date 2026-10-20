@@ -5,4 +5,5 @@ export {
 	partialOrd,
 	ord,
 	hash,
+	cloneShared,
 } from "../ref-record.ts";

@@ -107,7 +107,7 @@ impl CollectionCall {
                 | CollectionOperation::Drain
         );
         // A keyed collection drops the key or element it already holds, or the one it is
-        // given.
+        // given: an entry the key of an occupied one.
         let replaces = self.keyed()
             && matches!(
                 self.operation,
@@ -116,6 +116,7 @@ impl CollectionCall {
                     | CollectionOperation::Extend
                     | CollectionOperation::From
                     | CollectionOperation::Append
+                    | CollectionOperation::Entry
             );
         !(removes || replaces)
     }

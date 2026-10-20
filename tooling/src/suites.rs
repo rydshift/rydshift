@@ -30,4 +30,9 @@ pub const SUITES: &[Suite] = &[
         package: "fixtures_edition2021",
         directory: "fixtures/edition2021",
     },
+    // Reaches into two crates it depends on, one of which depends on the other.
+    Suite {
+        package: "fixtures_dependent",
+        directory: "fixtures/dependent",
+    },
 ];
