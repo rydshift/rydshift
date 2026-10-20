@@ -1,10 +1,10 @@
 //! Trait implementations required by collection calls.
 
-use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::{Span, sym};
 
 use super::super::body::BodyResolver;
+use super::site::CallSite;
 use crate::ir::call::{Proof, StdTraitMethodName};
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::collection::{CollectionFunction, CollectionKind};
@@ -131,7 +131,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &mut self,
         call: CollectionCall,
         generic_args: GenericArgsRef<'tcx>,
-        id: ExprId,
+        site: &CallSite<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
         if matches!(
@@ -140,7 +140,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | CollectionOperation::WithCapacity
                 | CollectionOperation::From
         ) {
-            return match self.container_element(self.thir[id].ty) {
+            return match self.container_element(site.output) {
                 Some(element) => self.construction_impls(call.kind, element, span),
                 None => Vec::new(),
             };

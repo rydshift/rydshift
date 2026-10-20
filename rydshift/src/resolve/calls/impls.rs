@@ -1,10 +1,10 @@
 //! Trait implementations selected by standard-library calls.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::thir::ExprId;
 use rustc_middle::ty::GenericArgsRef;
 
 use super::super::body::BodyResolver;
+use super::site::CallSite;
 use crate::ir::call::Proof;
 use crate::ir::std_item::char::CharFunction;
 use crate::ir::std_item::clone::CloneFunction;
@@ -28,9 +28,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         item: StdItem,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
-        id: ExprId,
+        site: &CallSite<'tcx>,
     ) -> Vec<Proof> {
-        let span = self.thir[id].span;
+        let span = site.span;
         match item {
             StdItem::Future(FutureFunction::Poll) => generic_args
                 .types()
@@ -53,11 +53,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FutureFunction::PollIsReady
                 | FutureFunction::PollIsPending,
             ) => Vec::new(),
-            StdItem::Collection(function) => {
-                self.collection_impls(function, self.thir[id].ty, span)
-            }
+            StdItem::Collection(function) => self.collection_impls(function, site.output, span),
             StdItem::CollectionMethod(call) => {
-                self.collection_method_impls(call, generic_args, id, span)
+                self.collection_method_impls(call, generic_args, site, span)
             }
             StdItem::Duration(_) => Vec::new(),
             StdItem::Cell(function) => self.cell_impls(function, generic_args, span),
@@ -87,7 +85,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .into_iter()
                 .collect(),
             StdItem::Clone(CloneFunction::Default) => {
-                vec![self.prove(StdTrait::Default, self.thir[id].ty, &[], span)]
+                vec![self.prove(StdTrait::Default, site.output, &[], span)]
             }
             // An ordered choice calls the type's own method by `Ord`, and compares by
             // `PartialOrd` otherwise.
@@ -140,7 +138,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             // `Argument::new_debug<T: Debug>(&T)`: the bound is on `T`, which a
             // coercion to a trait object can hide behind the argument type.
             StdItem::Fmt(FmtFunction::ArgumentNew(_)) => {
-                self.argument_new_proofs(def_id, generic_args, id, span)
+                self.argument_new_proofs(def_id, generic_args, site, span)
             }
             StdItem::Fmt(
                 FmtFunction::ArgumentsFromStr
@@ -163,7 +161,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Fmt(FmtFunction::Builder(_, _)) => Vec::new(),
             StdItem::Fmt(
                 function @ (FmtFunction::DebugStructFinish(_) | FmtFunction::DebugTupleFinish(_)),
-            ) => self.format_field_impls(function, id),
+            ) => self.format_field_impls(function, site),
             StdItem::String(
                 StringFunction::Contains
                 | StringFunction::New
@@ -281,7 +279,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .map(|element| self.prove(StdTrait::Clone, element, &[], span))
                 .into_iter()
                 .collect(),
-            StdItem::Iter(function) => self.iterator_impls(function, generic_args, id, span),
+            StdItem::Iter(function) => self.iterator_impls(function, generic_args, site, span),
             StdItem::Num(
                 NumFunction::Method(..)
                 | NumFunction::Ascii(_)
@@ -338,7 +336,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .take(2)
                 .map(|self_ty| self.prove(StdTrait::Fmt(FmtTrait::Debug), self_ty, &[], span))
                 .collect(),
-            StdItem::Slice(function) => self.slice_impls(function, generic_args, id, span),
+            StdItem::Slice(function) => self.slice_impls(function, generic_args, site, span),
             StdItem::OptionResult(
                 OptionResultFunction::BoolThenSome
                 | OptionResultFunction::BoolThen
@@ -421,7 +419,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::OptionResult(
                 OptionResultFunction::OptionCloned | OptionResultFunction::ResultCloned,
             ) => self
-                .container_element(self.thir[id].ty)
+                .container_element(site.output)
                 .map(|self_ty| self.prove(StdTrait::Clone, self_ty, &[], span))
                 .into_iter()
                 .collect(),

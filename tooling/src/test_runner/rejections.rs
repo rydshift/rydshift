@@ -21,7 +21,7 @@ use std::process::Command;
 
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
-use super::process::{ProcessOutput, TOOL_TIMEOUT, remove_directory, run_command, text};
+use super::process::{BUILD_TIMEOUT, ProcessOutput, remove_directory, run_command, text};
 use super::published::{Rejected, publish, rejected};
 use diagnostics::{Diagnostic, parse_diagnostics};
 use expectations::{Directives, Expectation, Level, read_program};
@@ -250,7 +250,7 @@ pub(super) fn check_rejections(
             expected,
             unwritten,
         } = rejection(&fixture, root, rydshift, config.verbose)?;
-        let output = run_command(command, root, TOOL_TIMEOUT, config.verbose)?;
+        let output = run_command(command, root, BUILD_TIMEOUT, config.verbose)?;
         Ok(RejectReport {
             name,
             problem: judge(&expected, unwritten.as_deref(), &output),

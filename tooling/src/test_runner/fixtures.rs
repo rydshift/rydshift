@@ -7,8 +7,8 @@ use std::process::{Command, ExitStatus};
 use super::arguments::{Config, RunnerError};
 use super::layout::module_file;
 use super::process::{
-    ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory, require_success,
-    run_command, text,
+    BUILD_TIMEOUT, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory,
+    require_success, run_command, text,
 };
 use super::suite::Tools;
 use super::suites::{SUITES, Suite};
@@ -172,7 +172,7 @@ pub(super) fn compile_fixtures(
     if let Some(registry) = registry {
         command.env("RYDSHIFT_REGISTRY", registry);
     }
-    let build = run_command(command, &tools.root, TOOL_TIMEOUT, verbose)?;
+    let build = run_command(command, &tools.root, BUILD_TIMEOUT, verbose)?;
     let mut module_failures = BTreeMap::new();
     for module in modules {
         let failure = target_failure(

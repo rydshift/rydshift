@@ -133,7 +133,7 @@ fn block_symbols(block: &Block, symbols: &mut dyn References) {
 pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn References) {
     type_symbols(&expression.ty, symbols);
     match &expression.kind {
-        ExpressionKind::Literal(_) | ExpressionKind::Local(_) | ExpressionKind::StdFunction(_) => {}
+        ExpressionKind::Literal(_) | ExpressionKind::Local(_) => {}
         ExpressionKind::TraitFunction { proof, own, .. } => {
             proof_symbols(proof, symbols);
             for own in &own.proofs {

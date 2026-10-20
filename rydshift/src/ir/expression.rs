@@ -56,7 +56,6 @@ impl Expression {
             | ExpressionKind::Function(_)
             | ExpressionKind::Constructor { .. }
             | ExpressionKind::Constant { .. }
-            | ExpressionKind::StdFunction(_)
             | ExpressionKind::TraitFunction { .. }
             | ExpressionKind::Unary { .. }
             | ExpressionKind::Cast(_)
@@ -212,10 +211,10 @@ pub enum ExpressionKind {
         /// Parts of a copied constant that are `Copy` through a bound in scope.
         bound_parts: Vec<super::call::Proof>,
     },
-    StdFunction(super::std_item::StdItem),
-    /// A trait method named as a value: the method of the impl `proof` selects.
+    /// A method of a trait of the crate's, named as a value: the method of the impl `proof`
+    /// selects.
     TraitFunction {
-        method: super::call::TraitMethodId,
+        method: SymbolId,
         proof: Box<super::call::Proof>,
         /// What the method is handed for the generics it declares itself.
         own: super::call::MethodArguments,

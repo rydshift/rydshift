@@ -1,12 +1,12 @@
 //! Trait implementations required by iterator calls.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
 use rustc_span::{Span, sym};
 
 use super::super::body::BodyResolver;
 use super::super::selection::select_impl;
+use super::site::{CallOperands, CallSite};
 use crate::ir::call::Proof;
 use crate::ir::expression::{CoercionKind, Expression, ExpressionKind};
 use crate::ir::std_item::iter::IterFunction;
@@ -18,7 +18,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &mut self,
         function: IterFunction,
         generic_args: GenericArgsRef<'tcx>,
-        id: ExprId,
+        site: &CallSite<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
         let mut impls = Vec::new();
@@ -123,7 +123,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         // A cycle keeps a clone of the iterator, and runs a clone of that again each time.
         if function == IterFunction::Cycle
-            && let Some(iterator) = self.call_argument_source_type(id)
+            && let Some(iterator) = self.call_argument_source_type(site)
         {
             impls.push(self.prove(StdTrait::Clone, iterator, &[], span));
         }
@@ -135,7 +135,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             impls.extend(self.copy_bound_parts(item, span));
         }
         if let Some(needed) = of_items
-            && let Some(element) = self.iterator_item_source_type(id)
+            && let Some(element) = self.iterator_item_source_type(site)
         {
             impls.push(self.prove(needed, element, &[], span));
         }
@@ -143,7 +143,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // `IntoIterator` when it is an option or a result: the proof says which, since neither
         // is an iterator of what it holds without its `iter`.
         let flattened = if function.flattens() && !function.maps_then_flattens() {
-            self.iterator_item_source_type(id)
+            self.iterator_item_source_type(site)
         } else if function.maps_then_flattens() {
             generic_args.types().nth(1)
         } else {
@@ -164,14 +164,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             impls.push(self.prove(StdTrait::Clone, element, &[], span));
         }
-        if let Some(receiver) = self.call_argument_source_type(id) {
+        if let Some(receiver) = self.call_argument_source_type(site) {
             let receiver = receiver.peel_refs();
             if self.program_iterable(receiver) {
                 impls.push(self.prove(StdTrait::Iterator, receiver, &[], span));
             }
         }
         let ordered = match function {
-            IterFunction::Min | IterFunction::Max => self.iterator_item_source_type(id),
+            IterFunction::Min | IterFunction::Max => self.iterator_item_source_type(site),
             IterFunction::MinByKey | IterFunction::MaxByKey => generic_args.types().nth(1),
             IterFunction::RepeatN
             | IterFunction::IntoIter
@@ -279,14 +279,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(super) fn std_arguments(
         &mut self,
         def_id: DefId,
-        args: &[ExprId],
-        span: Span,
+        site: &CallSite<'tcx>,
+        operands: CallOperands<'_>,
     ) -> Vec<Expression> {
         let tcx = self.resolver.tcx;
+        let span = site.span;
         let into_iterator = tcx.get_diagnostic_item(sym::IntoIterator);
+        let values = self.resolved_operands(operands);
         // `into_iter` is itself what makes the iterator.
         if into_iterator.is_some() && tcx.trait_of_assoc(def_id) == into_iterator {
-            return args.iter().map(|argument| self.expr(*argument)).collect();
+            return values;
         }
         let identity = GenericArgs::identity_for_item(tcx, def_id);
         let clauses: Vec<_> = tcx
@@ -312,11 +314,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     })
             })
             .collect();
-        args.iter()
+        values
+            .into_iter()
+            .zip(site.operands.iter().copied())
             .enumerate()
-            .map(|(index, argument)| {
-                let value = self.expr(*argument);
-                let ty = self.thir[*argument].ty;
+            .map(|(index, (value, ty))| {
                 if !iterated.get(index).copied().unwrap_or(false)
                     || !self.program_iterable(ty.peel_refs())
                 {

@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::RunnerError;
-use super::process::{TOOL_TIMEOUT, process_failure, remove_directory, run_command};
+use super::process::{BUILD_TIMEOUT, process_failure, remove_directory, run_command};
 use super::suites::Suite;
 use super::typecheck::TSCONFIG;
 
@@ -80,7 +80,7 @@ pub(super) fn check_wasm_identity(
         .arg("--wasm")
         .arg("--out")
         .arg(&opted_directory);
-    let build = run_command(command, root, TOOL_TIMEOUT, verbose)?;
+    let build = run_command(command, root, BUILD_TIMEOUT, verbose)?;
     if !build.status.success() || build.timed_out {
         return Ok(Some(format!(
             "the build of `{}` with --wasm failed\n{}",

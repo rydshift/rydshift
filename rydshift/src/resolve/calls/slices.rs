@@ -1,10 +1,10 @@
 //! Trait implementations selected by slice calls.
 
-use rustc_middle::thir::ExprId;
 use rustc_middle::ty::GenericArgsRef;
 use rustc_span::Span;
 
 use super::super::body::BodyResolver;
+use super::site::CallSite;
 use crate::ir::call::Proof;
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::slice::SliceFunction;
@@ -15,7 +15,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &mut self,
         function: SliceFunction,
         generic_args: GenericArgsRef<'tcx>,
-        id: ExprId,
+        site: &CallSite<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
         let element = generic_args.types().next();
@@ -65,7 +65,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 element.map(|element| (StdTrait::PartialEq, element))
             }
             SliceFunction::Concat | SliceFunction::Join => self
-                .container_element(self.thir[id].ty)
+                .container_element(site.output)
                 .map(|element| (StdTrait::Clone, element)),
         };
         proved

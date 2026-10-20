@@ -10,7 +10,7 @@ use std::process::Command;
 use serde::Deserialize;
 
 use super::arguments::RunnerError;
-use super::process::{TOOL_TIMEOUT, process_failure, remove_directory, run_command};
+use super::process::{BUILD_TIMEOUT, process_failure, remove_directory, run_command};
 use super::suites::Suite;
 
 /// A dependency packaged with `rydshift package`, which the registry a build reads names.
@@ -136,7 +136,7 @@ pub(super) fn publish(
             .args(["--name", published.name, "--specifier", published.name])
             .arg("--out")
             .arg(&out);
-        let packaged = run_command(command, root, TOOL_TIMEOUT, verbose)?;
+        let packaged = run_command(command, root, BUILD_TIMEOUT, verbose)?;
         if !packaged.status.success() || packaged.timed_out {
             return Ok(Err(format!(
                 "packaging `{}` failed\n{}",

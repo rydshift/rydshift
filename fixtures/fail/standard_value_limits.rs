@@ -1,7 +1,7 @@
 // What the resolver has no form for among the standard library's values and the language's:
 // a `Cow` of bytes, an entry matched by its variants, a trait object of no trait of its own,
-// one held in a struct of the crate, a platform constant, a standard function as a value, an
-// inline constant that is not a scalar, and `PhantomData` formatted in generic code.
+// one held in a struct of the crate, a platform constant, a standard function with no form
+// taken as a value, an inline constant that is not a scalar, and `PhantomData` formatted in generic code.
 
 use std::borrow::Cow;
 use std::collections::HashMap;
@@ -57,7 +57,7 @@ pub fn platform() -> &'static str {
 
 pub fn process() -> u32 {
     let id = std::process::id;
-    //~^ ERROR rydshift: `std::process::id` as a function value is not supported
+    //~^ ERROR rydshift: `std::process::id` is not supported
     id()
     //~^ ERROR rydshift: `std::process::id` is not supported
 }

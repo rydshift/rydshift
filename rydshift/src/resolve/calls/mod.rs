@@ -7,8 +7,10 @@ mod iterator;
 mod layouts;
 mod option_deref;
 mod proofs;
+mod site;
 mod slices;
 mod std_traits;
+mod values;
 
 use rustc_ast::LitKind;
 use rustc_hir::def_id::DefId;
@@ -36,6 +38,7 @@ use crate::ir::std_item::special::SpecialCall;
 use crate::ir::std_item::{StdItem, StdTrait, StdType};
 use crate::ir::symbol::SymbolId;
 use crate::ir::types::Type;
+use site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub fn call(&mut self, id: ExprId, fun: ExprId, args: &[ExprId]) -> Expression {
@@ -53,9 +56,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
         };
         let generic_args = generic_args.skip_binder();
-        let external_path =
-            (!self.resolver.is_user(*def_id)).then(|| std_key(self.resolver.tcx, *def_id));
-        if external_path.as_deref().and_then(SpecialCall::parse) == Some(SpecialCall::ClosureCall) {
+        if !self.resolver.is_user(*def_id)
+            && SpecialCall::parse(&std_key(self.resolver.tcx, *def_id))
+                == Some(SpecialCall::ClosureCall)
+        {
             let receiver = if self.resolver.tcx.lang_items().fn_once_trait()
                 == self.resolver.tcx.trait_of_assoc(*def_id)
             {
@@ -65,7 +69,22 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
             return self.call_function_value(id, args, receiver);
         }
-        let resolved_trait_method = self.resolved_trait_method(*def_id, generic_args);
+        let site = self.thir_call_site(id, args);
+        self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args))
+    }
+
+    /// The call of `def_id` at `generic_args` made at `site` with `operands`.
+    pub(in crate::resolve) fn call_item(
+        &mut self,
+        site: &CallSite<'tcx>,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        operands: CallOperands<'_>,
+    ) -> Expression {
+        let span = site.span;
+        let external_path =
+            (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
+        let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);
         let kind = if let Some((symbol, target, selected_args)) = resolved_trait_method {
             ExpressionKind::Call {
                 call: Call {
@@ -82,13 +101,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         },
                     )),
                 },
-                arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
+                arguments: self.resolved_operands(operands),
             }
-        } else if self.resolver.is_user(*def_id)
-            && let Some(trait_def) = self.resolver.tcx.trait_of_assoc(*def_id)
+        } else if self.resolver.is_user(def_id)
+            && let Some(trait_def) = self.resolver.tcx.trait_of_assoc(def_id)
             && let (Some(trait_symbol), Some(method_symbol)) = (
                 self.resolver.symbol_of(trait_def),
-                self.resolver.symbol_of(*def_id),
+                self.resolver.symbol_of(def_id),
             )
         {
             ExpressionKind::Call {
@@ -104,39 +123,43 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
                         span,
                     ))
-                    .chain(self.own_proofs(*def_id, generic_args, span))
+                    .chain(self.own_proofs(def_id, generic_args, span))
                     .collect(),
                     layouts: None,
                 },
-                arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
+                arguments: self.resolved_operands(operands),
             }
-        } else if self.resolver.is_user(*def_id) {
-            match self.resolver.symbol_of(*def_id) {
+        } else if self.resolver.is_user(def_id) {
+            match self.resolver.symbol_of(def_id) {
                 Some(symbol) => ExpressionKind::Call {
-                    call: self.function_call(symbol, *def_id, generic_args, span),
-                    arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
+                    call: self.function_call(symbol, def_id, generic_args, span),
+                    arguments: self.resolved_operands(operands),
                 },
-                None => return self.unresolved(id, "a call to an unresolved item"),
+                None => return self.unsupported_call(site, "a call to an unresolved item"),
             }
         } else {
-            let path = external_path.unwrap_or_else(|| std_key(self.resolver.tcx, *def_id));
+            let path = external_path.unwrap_or_else(|| std_key(self.resolver.tcx, def_id));
             if let Some(need) = Need::of_std_function(&path) {
                 self.resolver.need(span, need);
-                return self.unresolved_expression(id);
+                return self.unsupported_value(site);
             }
             if SpecialCall::parse(&path) == Some(SpecialCall::FormatArguments) {
-                match self.format_arguments(args) {
+                let template = match operands {
+                    CallOperands::Thir(args) => self.format_arguments(args),
+                    CallOperands::Resolved(_) => None,
+                };
+                match template {
                     Some(kind) => kind,
-                    None => return self.unresolved(id, "this format template"),
+                    None => return self.unsupported_call(site, "this format template"),
                 }
             } else if let Some(method) = StdTraitMethod::parse(&path) {
                 let mut types = generic_args.types();
                 let Some(self_ty) = types.next() else {
-                    return self.unresolved(id, "a standard trait call without Self");
+                    return self.unsupported_call(site, "a standard trait call without Self");
                 };
                 let self_ty = match method.method {
                     StdTraitMethodName::From | StdTraitMethodName::FromIterator => {
-                        self.ty(thir[id].ty, span)
+                        self.ty(site.output, span)
                     }
                     StdTraitMethodName::Into
                     | StdTraitMethodName::Deref
@@ -151,8 +174,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     self_ty,
                     arguments: types.map(|ty| self.ty(ty, span)).collect(),
                 };
-                let Some(trait_def) = self.resolver.tcx.trait_of_assoc(*def_id) else {
-                    return self.unresolved(id, "a trait method without its trait");
+                let Some(trait_def) = self.resolver.tcx.trait_of_assoc(def_id) else {
+                    return self.unsupported_call(site, "a trait method without its trait");
                 };
                 let trait_arguments = self.resolver.tcx.mk_args_from_iter(
                     generic_args
@@ -174,7 +197,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 proof.trait_ref = trait_ref.clone();
                 // A collection built from values is handed what it builds itself with, and a
                 // map or a set of the tree the layout it sorts them by.
-                let built = self.built_collection(method.method, thir[id].ty, span);
+                let built = self.built_collection(method.method, site.output, span);
                 let layouts = built
                     .and_then(|(kind, collection)| self.collection_layouts(kind, collection, span));
                 match (method.method, built) {
@@ -225,7 +248,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         proofs: std::iter::once(proof).chain(yields).collect(),
                         layouts,
                     },
-                    arguments: self.std_arguments(*def_id, args, span),
+                    arguments: self.std_arguments(def_id, site, operands),
                 }
             } else {
                 match StdItem::parse(&path) {
@@ -233,7 +256,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         general @ (IterFunction::TryFold | IterFunction::TryForEach),
                     )) => {
                         let folds = general == IterFunction::TryFold;
-                        let function = match self.ty(thir[id].ty, span).peel_references() {
+                        let function = match self.ty(site.output, span).peel_references() {
                             Type::Std(StdType::Option, _) if folds => IterFunction::TryFoldOption,
                             Type::Std(StdType::Result, _) if folds => IterFunction::TryFoldResult,
                             Type::Std(StdType::Option, _) => IterFunction::TryForEachOption,
@@ -269,10 +292,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 item: CallItem::Std(item),
                                 type_arguments: Vec::new(),
                                 const_arguments: Vec::new(),
-                                proofs: self.std_impls(item, *def_id, generic_args, id),
+                                proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
                             },
-                            arguments: self.std_arguments(*def_id, args, span),
+                            arguments: self.std_arguments(def_id, site, operands),
                         }
                     }
                     // A fuse keeps a fused iterator once it ends, and drops any other: `fuse`'s,
@@ -298,10 +321,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 item: CallItem::Std(item),
                                 type_arguments: Vec::new(),
                                 const_arguments: Vec::new(),
-                                proofs: self.std_impls(item, *def_id, generic_args, id),
+                                proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
                             },
-                            arguments: self.std_arguments(*def_id, args, span),
+                            arguments: self.std_arguments(def_id, site, operands),
                         }
                     }
                     Some(item) => ExpressionKind::Call {
@@ -309,27 +332,27 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             item: CallItem::Std(item),
                             type_arguments: Vec::new(),
                             const_arguments: Vec::new(),
-                            proofs: self.std_impls(item, *def_id, generic_args, id),
+                            proofs: self.std_impls(item, def_id, generic_args, site),
                             layouts: self.std_layouts(item, generic_args, span),
                         },
-                        arguments: self.std_arguments(*def_id, args, span),
+                        arguments: self.std_arguments(def_id, site, operands),
                     },
                     None => {
                         self.resolver.error(
                             span,
                             format!(
                                 "rydshift: `{}` is not supported",
-                                self.resolver.tcx.def_path_str(*def_id)
+                                self.resolver.tcx.def_path_str(def_id)
                             ),
                         );
-                        return self.unresolved_expression(id);
+                        return self.unsupported_value(site);
                     }
                 }
             }
         };
         Expression {
             kind,
-            ty: self.ty(thir[id].ty, span),
+            ty: self.ty(site.output, span),
             span: self.resolver.span(span),
         }
     }
@@ -420,29 +443,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         id
     }
 
-    fn call_argument_source_type(&self, id: ExprId) -> Option<Ty<'tcx>> {
-        self.call_argument_type(id, 0)
+    /// The type of the call's receiver, under the borrows and coercions around it.
+    fn call_argument_source_type(&self, site: &CallSite<'tcx>) -> Option<Ty<'tcx>> {
+        site.underlying.first().copied()
     }
 
-    /// The type of the call's argument at `index`, under the borrows and coercions around it.
-    fn call_argument_type(&self, id: ExprId, index: usize) -> Option<Ty<'tcx>> {
-        let ExprKind::Call { args, .. } = &self.thir[id].kind else {
-            return None;
-        };
-        let mut argument = *args.get(index)?;
-        loop {
-            match &self.thir[argument].kind {
-                ExprKind::Scope { value, .. }
-                | ExprKind::Borrow { arg: value, .. }
-                | ExprKind::Deref { arg: value }
-                | ExprKind::PointerCoercion { source: value, .. } => argument = *value,
-                _ => return Some(self.thir[argument].ty),
-            }
-        }
-    }
-
-    fn iterator_item_source_type(&self, id: ExprId) -> Option<Ty<'tcx>> {
-        let self_ty = self.call_argument_source_type(id)?.peel_refs();
+    fn iterator_item_source_type(&self, site: &CallSite<'tcx>) -> Option<Ty<'tcx>> {
+        let self_ty = self.call_argument_source_type(site)?.peel_refs();
         let tcx = self.resolver.tcx;
         let iterator_trait = tcx.get_diagnostic_item(sym::Iterator)?;
         let item = tcx

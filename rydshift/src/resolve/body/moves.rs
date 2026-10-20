@@ -468,7 +468,6 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }
-        | ExpressionKind::StdFunction(_)
         | ExpressionKind::TraitFunction { .. }
         | ExpressionKind::Continue { .. } => {}
     }

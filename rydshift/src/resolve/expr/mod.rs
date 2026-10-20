@@ -14,12 +14,11 @@ use super::body::BodyResolver;
 use super::classify::scan::static_mut_place;
 use super::for_loops::scoped_loop_body;
 use super::paths::std_key;
-use crate::ir::call::{MethodArguments, StdTraitMethod, TraitMethodId};
 use crate::ir::expression::{CoercionKind, Expression, ExpressionKind, Literal};
 use crate::ir::generics::GenericParamId;
 use crate::ir::operator::{BinaryOp, LogicalOp, UnaryOp};
+use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::constant::StdConstant;
-use crate::ir::std_item::{StdItem, StdTrait};
 
 use helpers::{binary_op, contains_dynamic, dynamic_behind_references, index_expression};
 
@@ -120,7 +119,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         {
                             let arguments = arguments.skip_binder();
                             ExpressionKind::TraitFunction {
-                                method: TraitMethodId::User(symbol),
+                                method: symbol,
                                 proof: Box::new(self.selected_proof(
                                     RustTraitRef::from_assoc(
                                         self.resolver.tcx,
@@ -172,36 +171,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         }
                     }
                 }
+                // A constructor of the standard library's builds its value; any other function
+                // is a closure that calls it.
                 TyKind::FnDef(def_id, arguments) if !self.resolver.is_user(*def_id) => {
                     let path = super::paths::std_key(self.resolver.tcx, *def_id);
-                    if let Some(method) = StdTraitMethod::parse(&path) {
-                        let Some(trait_def) = self.resolver.tcx.trait_of_assoc(*def_id) else {
-                            return self.unresolved(id, "a trait function without its trait");
-                        };
-                        ExpressionKind::TraitFunction {
-                            method: TraitMethodId::Std(method),
-                            proof: Box::new(self.selected_proof(
-                                RustTraitRef::from_assoc(
-                                    self.resolver.tcx,
-                                    trait_def,
-                                    arguments.skip_binder(),
-                                ),
-                                span,
-                            )),
-                            own: MethodArguments::default(),
-                        }
-                    } else {
-                        match StdItem::parse(&path) {
-                            Some(item) => ExpressionKind::StdFunction(item),
-                            None => match self.constructor_function(&path, expr.ty, span) {
-                                Some(closure) => closure,
-                                None => {
-                                    let named = self.resolver.tcx.def_path_str(*def_id);
-                                    return self
-                                        .unresolved(id, &format!("`{named}` as a function value"));
-                                }
-                            },
-                        }
+                    match self.constructor_function(&path, expr.ty, span) {
+                        Some(constructor) => constructor,
+                        None => self.function_value(id, *def_id, arguments.skip_binder()),
                     }
                 }
                 _ => return self.unresolved(id, "this zero-sized value"),

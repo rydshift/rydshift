@@ -181,7 +181,6 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::Function(_)
             | ExpressionKind::Constructor { .. }
             | ExpressionKind::Constant { .. }
-            | ExpressionKind::StdFunction(_)
             | ExpressionKind::TraitFunction { .. }
             | ExpressionKind::Unary { .. }
             | ExpressionKind::Cast(_)

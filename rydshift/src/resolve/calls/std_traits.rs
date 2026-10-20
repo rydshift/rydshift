@@ -7,12 +7,20 @@ use rustc_span::Span;
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
+use super::site::CallSite;
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::fmt::{FmtFunction, FmtTrait};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    pub(super) fn format_field_impls(&self, function: FmtFunction, id: ExprId) -> Vec<Proof> {
+    pub(super) fn format_field_impls(
+        &self,
+        function: FmtFunction,
+        site: &CallSite<'tcx>,
+    ) -> Vec<Proof> {
+        let Some(id) = site.thir else {
+            return Vec::new();
+        };
         let ExprKind::Call { args, .. } = &self.thir[id].kind else {
             return Vec::new();
         };
@@ -65,7 +73,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &self,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
-        id: ExprId,
+        site: &CallSite<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
         let clauses = self.argument_trait_clauses(def_id, generic_args);
@@ -74,7 +82,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 && type_contains_trait_object(trait_ref.self_ty())
         });
         let concrete = object_bound
-            .then(|| self.concrete_format_operand(id))
+            .then(|| site.thir.and_then(|id| self.concrete_format_operand(id)))
             .flatten()
             .filter(|ty| !type_contains_trait_object(*ty));
         clauses

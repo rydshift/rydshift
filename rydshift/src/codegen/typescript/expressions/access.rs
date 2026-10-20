@@ -83,7 +83,6 @@ pub(super) fn without_copy(expression: &Expression) -> &Expression {
         | ExpressionKind::Function(_)
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }
-        | ExpressionKind::StdFunction(_)
         | ExpressionKind::TraitFunction { .. }
         | ExpressionKind::Unary { .. }
         | ExpressionKind::Cast(_)

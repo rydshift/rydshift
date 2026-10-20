@@ -266,6 +266,11 @@ one that keeps exact parity.
   clone must copy, because it changes them or they are not `Copy`, is made by a
   function of them, and its clone calls that function again with their clones;
   any other closure's clone shares it.
+- **Functions as values:** a function of the crate, or a method of one of its
+  traits, is the function itself, the method of the impl its arguments select. A
+  function of the standard library, or a method of one of its traits, is a
+  closure that calls it with its parameters, the call resolved as any call to it
+  is, so whatever cannot be called cannot be taken as a value either.
 
 ### 5.5 Equality and ordering
 

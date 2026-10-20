@@ -105,7 +105,6 @@ impl PatternPlace {
             | ExpressionKind::StaticMut(_)
             | ExpressionKind::Function(_)
             | ExpressionKind::Constant { .. }
-            | ExpressionKind::StdFunction(_)
             | ExpressionKind::TraitFunction { .. }
             | ExpressionKind::Unary { .. }
             | ExpressionKind::Cast(_)

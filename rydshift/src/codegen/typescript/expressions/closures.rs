@@ -8,22 +8,19 @@ use super::super::names::value_case;
 use super::super::runtime::dynamic::ClosureMethod;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::ordering::TraitRecordMember;
-use super::super::runtime::{CharMethod, FutureMethod, RuntimeType, RuntimeValue, StrMethod};
+use super::super::runtime::{FutureMethod, RuntimeType, RuntimeValue};
 use super::super::{TsCodegen, index_number};
 use crate::codegen::traits::Codegen;
-use crate::ir::call::{MethodArguments, Proof, StdTraitMethodName, TraitMethodId};
+use crate::ir::call::{MethodArguments, Proof};
 use crate::ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
 use crate::ir::item::Param;
-use crate::ir::std_item::StdItem;
-use crate::ir::std_item::num::NumFunction;
-use crate::ir::std_item::string::StringFunction;
-use crate::ir::symbol::{LocalId, SpanId};
+use crate::ir::symbol::{LocalId, SpanId, SymbolId};
 use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn trait_function(
         &self,
-        method: &TraitMethodId,
+        method: SymbolId,
         proof: &Proof,
         own: &MethodArguments,
         ty: &Type,
@@ -35,25 +32,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: trait function value without a function type",
             );
         };
-        let member = match method {
-            TraitMethodId::User(symbol) => match self.krate.symbols.get(*symbol) {
-                Some(symbol) => value_case(&symbol.name),
-                None => return self.rejected(span, "rydshift: trait method without its name"),
-            },
-            TraitMethodId::Std(method) => match method.method {
-                StdTraitMethodName::From => TraitMethod::From.as_str().to_string(),
-                StdTraitMethodName::Into
-                | StdTraitMethodName::Deref
-                | StdTraitMethodName::IntoIterator
-                | StdTraitMethodName::FromIterator
-                | StdTraitMethodName::Index
-                | StdTraitMethodName::Hash
-                | StdTraitMethodName::FromStr
-                | StdTraitMethodName::Format(_) => {
-                    return self
-                        .rejected(span, "rydshift: this trait function value is not generated");
-                }
-            },
+        let member = match self.krate.symbols.get(method) {
+            Some(symbol) => value_case(&symbol.name),
+            None => return self.rejected(span, "rydshift: trait method without its name"),
         };
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
@@ -71,80 +52,15 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .map(|parameter| self.js.ident(&parameter.name))
             .collect();
-        if let TraitMethodId::User(symbol) = method {
-            arguments.extend(self.method_generic_arguments(
-                proof.trait_ref.trait_id,
-                *symbol,
-                &own.const_arguments,
-                &own.proofs,
-                &own.type_arguments,
-                span,
-            ));
-        }
+        arguments.extend(self.method_generic_arguments(
+            proof.trait_ref.trait_id,
+            method,
+            &own.const_arguments,
+            &own.proofs,
+            &own.type_arguments,
+            span,
+        ));
         let value = self.js.call(self.js.member(record, &member), arguments);
-        self.js.arrow(
-            parameters,
-            Some(self.compile_type(output)),
-            vec![self.js.ret(Some(value))],
-        )
-    }
-
-    pub(crate) fn std_function(&self, item: StdItem, ty: &Type, span: SpanId) -> JsExpression<'a> {
-        let Type::Function { params, output, .. } = ty else {
-            return self.rejected(
-                span,
-                "rydshift: standard function value without a function type",
-            );
-        };
-        let names: Vec<String> = params.iter().map(|_| self.temp("argument")).collect();
-        let arguments = || names.iter().map(|name| self.js.ident(name));
-        let value = match (item, params.as_slice(), names.as_slice()) {
-            // A numeric method takes what its function type says, `self` first.
-            (StdItem::Num(NumFunction::Method(numeric, method)), _, _) => self
-                .js
-                .call(self.numeric_member(numeric, method), arguments()),
-            (_, [input], [name]) => {
-                let input_ty = input.peel_references();
-                if item == StdItem::String(StringFunction::ToString) && input_ty == &Type::Str {
-                    self.js.ident(name)
-                } else if item == StdItem::String(StringFunction::Trim) && input_ty == &Type::Str {
-                    self.js.call(
-                        self.runtime_member(RuntimeValue::Str, StrMethod::Trim.as_str()),
-                        [self.js.ident(name)],
-                    )
-                } else if item == StdItem::String(StringFunction::Len) && input_ty == &Type::Str {
-                    self.js.call(
-                        self.runtime_member(RuntimeValue::Str, StrMethod::Len.as_str()),
-                        [self.js.ident(name)],
-                    )
-                } else if let (StdItem::Char(function), Type::Char) = (item, input_ty) {
-                    self.js.call(
-                        self.runtime_member(RuntimeValue::Char, CharMethod::of(function).as_str()),
-                        [self.js.ident(name)],
-                    )
-                } else {
-                    return self.rejected(
-                        span,
-                        "rydshift: this standard function value is not generated",
-                    );
-                }
-            }
-            _ => {
-                return self.rejected(
-                    span,
-                    "rydshift: this standard function value is not generated",
-                );
-            }
-        };
-        let parameters = params
-            .iter()
-            .zip(&names)
-            .map(|(param, name)| JsParam {
-                name: name.clone(),
-                ty: Some(self.compile_type(param)),
-                optional: false,
-            })
-            .collect();
         self.js.arrow(
             parameters,
             Some(self.compile_type(output)),

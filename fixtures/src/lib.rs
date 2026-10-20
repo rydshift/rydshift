@@ -223,6 +223,7 @@ pub mod float_parsing;
 pub mod float_precision_ties;
 pub mod float_single_precision;
 pub mod formatter_debug_builders;
+pub mod function_values;
 pub mod generic_sorts;
 pub mod hash_growth;
 pub mod heap_order;

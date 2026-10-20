@@ -108,11 +108,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 }
             }
-            ExpressionKind::StdFunction(item) => {
-                self.std_function(*item, &expression.ty, expression.span)
-            }
             ExpressionKind::TraitFunction { method, proof, own } => {
-                self.trait_function(method, proof, own, &expression.ty, expression.span)
+                self.trait_function(*method, proof, own, &expression.ty, expression.span)
             }
             ExpressionKind::Unary { op, operand } => {
                 let value = self.compile_expr(operand);
