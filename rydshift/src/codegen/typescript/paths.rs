@@ -98,6 +98,17 @@ pub fn module_file(krate: &Crate, module: &Module) -> PathBuf {
     root.join(module_path(binary, module))
 }
 
+/// The module a worker running `entry`, a function of `module`, loads: beside the module, which
+/// it imports `entry` from. Named for the module's file and the function.
+pub fn worker_file(krate: &Crate, module: &Module, entry: &str) -> PathBuf {
+    let file = module_file(krate, module);
+    let stem = file
+        .file_stem()
+        .map(|stem| stem.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    file.with_file_name(format!("{stem}.worker.{entry}.ts"))
+}
+
 /// The specifier the file `from` imports a module of `krate`, or of a crate it links, by.
 pub fn import_specifier(from: &Path, krate: &Crate, module: &Module) -> String {
     match module_location(krate, module) {

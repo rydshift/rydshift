@@ -213,24 +213,23 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             };
             owners.push(parent);
         }
-        let clauses = owners
+        // Each item's own clauses, outermost first, with the records they imply: the bounds of
+        // the item and of the items it is in, in the order the IR declares them.
+        owners
             .into_iter()
             .rev()
             .flat_map(|owner| {
                 let span = tcx.def_span(owner);
-                tcx.clauses_of(owner)
-                    .instantiate_identity(tcx)
-                    .clauses
-                    .into_iter()
-                    .map(|clause| clause.skip_normalization())
+                let identity = GenericArgs::identity_for_item(tcx, owner);
+                let clauses = tcx
+                    .clauses_of(owner)
+                    .instantiate_own(tcx, identity)
+                    .map(|(clause, _)| clause.skip_normalization())
                     .filter(|clause| clause.as_trait_clause().is_some())
-                    .map(move |clause| (clause, span))
-                    .collect::<Vec<_>>()
+                    .map(|clause| (clause, span))
+                    .collect();
+                self.resolver.with_implied_records(clauses, true)
             })
-            .collect();
-        self.resolver
-            .with_implied_records(clauses, true)
-            .into_iter()
             .map(|(clause, _clause_span)| clause)
             .collect()
     }

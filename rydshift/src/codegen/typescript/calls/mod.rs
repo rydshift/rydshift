@@ -19,4 +19,3 @@ mod std_traits;
 mod string;
 mod traits;
 pub(in crate::codegen::typescript) mod vec;
-pub(in crate::codegen::typescript) mod web;

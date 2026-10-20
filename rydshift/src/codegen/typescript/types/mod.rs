@@ -218,8 +218,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Unit => js.ty_undefined(),
             Type::Never => js.ty_never(),
-            // A host type is the global type of the same name.
-            Type::Host(name) => js.ty_ref(name, Vec::new()),
+            Type::Host(host) => self.host_type(host),
             Type::Bool => js.ty_boolean(),
             Type::Char | Type::Str => js.ty_string(),
             Type::Int(int) if is_bigint(*int) => js.ty_bigint(),

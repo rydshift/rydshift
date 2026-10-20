@@ -1,6 +1,7 @@
 [workspace]
 members = [
 	"fixtures",
+	"fixtures/browser",
 	"fixtures/dependency",
 	"fixtures/dependency_base",
 	"fixtures/dependency_derive",
@@ -13,17 +14,20 @@ members = [
 	"mirror/island",
 	"mirror/island_probe",
 	"mirror/kernel",
-	"mirror/rust",
 	"rydshift",
+	"rydshift_browser",
 	"tooling",
 ]
 resolver = "3"
 
-# What the compiler, its tooling and the translated mirror crate are held to. A fixture is a
+# What the compiler, its tooling and the browser crate are held to. A fixture is a
 # program whose panics, indexing and unwrapping are what it tests, and the kernel and island
 # crates export through `no_mangle`: those keep tables of their own.
 [workspace.lints.rust]
 unsafe_code = "forbid"
+# rydshift compiles every crate it analyses with `--cfg rydshift`, under which a crate's host
+# bindings are attributes (`#[cfg_attr(rydshift, rydshift::host(..))]`).
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }
 
 [workspace.lints.clippy]
 unwrap_used = "deny"

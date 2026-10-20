@@ -160,7 +160,6 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdItem::OptionResult(_)
             | StdItem::Panic(_)
             | StdItem::Library(_)
-            | StdItem::Web(_)
             | StdItem::CollectionMethod(_)
             | StdItem::Range(
                 RangeFunction::Inclusive
@@ -209,7 +208,6 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdItem::OptionResult(_)
             | StdItem::Panic(_)
             | StdItem::Library(_)
-            | StdItem::Web(_)
             | StdItem::CollectionMethod(_)
             | StdItem::Range(
                 RangeFunction::Inclusive

@@ -416,10 +416,13 @@ one that keeps exact parity.
 ### 5.14 Async and concurrency
 
 - `async fn` and async blocks translate to lazy futures that make progress only
-  when polled, as in Rust. Bridging them to `Promise` is a strategy for code that
-  awaits JavaScript APIs.
-- Threads and data parallelism translate to a worker pool; the design for Rayon
-  is in [multithreading.md](multithreading.md).
+  when polled, as in Rust. A platform operation that gives a promise gives a
+  future over it (§5.18), and the browser crate's `spawn_local` polls a future on
+  the event loop, again whenever its waker is woken.
+- Threads are WebAssembly: an island compiled with wasm threads over shared
+  memory, never workers, which share no memory and would give each thread a copy
+  of what it captures. Workers are the browser crate's, for running code off the
+  page's thread with messages both ways.
 - **Default:** futures are generator-backed and polled by the program, so
   executors written in Rust work unchanged.
 
@@ -533,6 +536,55 @@ one that keeps exact parity.
   generated module imports, and nothing else, so a caller outside the crate
   reaches only functions that check what they are given. A method of a trait
   impl is reached through its record by translated code alone.
+
+### 5.18 The browser
+
+- **Scope:** Rust that drives a page: the DOM, events, timers, `fetch`, storage,
+  and every other API of the platform.
+- **Bindings:** `rydshift_browser` is ordinary Rust, generated from webref's
+  WebIDL. Each item carries `#[rydshift::host(..)]`, which only rydshift reads: a
+  handle type per interface, a function per way a member can be called, a struct
+  per dictionary, an enum per enumeration, union and set of exceptions. A call of a
+  binding is the platform's own operation in the generated code
+  (`element.textContent = text`), each value converted where its representation
+  and the platform's differ. An operation of more arguments than a Rust function
+  takes in the tree takes a struct of them by name, handed as the arguments in
+  order. Without a browser no value of a handle exists, so nothing reached from
+  one runs natively.
+- **Engines:** browser-compat-data decides what is generated. What is Baseline
+  widely available is plain; what only some engines ship takes a token that only
+  `detect` gives, `Option` of it, so rustc makes the program handle the engine
+  that lacks it; what no engine ships, or what the data do not know, is left out.
+  A member of a dictionary or a value of an enumeration only some engines take is
+  held with its token. Its detection calls each operation that takes it, stopped
+  before the operation runs: the platform converts every argument first, reading a
+  dictionary's members in a fixed order, so a probe hands objects that report what
+  is read and throw at whatever is read after the probed place. Where nothing is
+  read after it, nothing can detect it: such a member is a plain field, which an
+  engine that does not know it ignores, and such a value is taken only from one
+  the platform gave, since an engine rejects a value it does not know.
+  A difference only in behaviour is typed to what every engine does: a promise
+  only newer engines give is `Option` of its future, an event an engine still
+  dispatches as a parent interface is typed as the parent, and so is what a member
+  gives where an engine shipped the member before the subclass the specification
+  now names. What the data cannot say and the engines were seen to do, such as a
+  member of a dictionary an engine leaves out, is a table the playground's tests
+  check in each engine.
+- **Throwing:** a member returns `Result` of what its specification's algorithm
+  throws or rejects with, read from webref's extracted algorithms through what
+  they call. Where there is no algorithm, Gecko's IDL says whether it throws but
+  not what, and a promise may reject with anything. Any other exception is a
+  panic.
+- **Types:** the TypeScript declarations of every bound interface are generated
+  from the same IDL, so generated code type-checks against exactly what is bound,
+  without `lib.dom`. A member only some engines ship is optional in them. What
+  the platform takes is declared as broadly as it takes it (any function where it
+  calls back, any iterable for a sequence, a `URL` for the text of one), and a
+  scope's constructors are globals rather than members of its interface, so a
+  value TypeScript's own library types is one of the bindings' where the two
+  agree on the platform.
+- **Islands:** an island has no browser. Island code that calls a binding is an
+  error where it does.
 
 ## 6. Non-goals
 

@@ -1,23 +1,24 @@
-// Vanilla Playground - Library generated from Rust
-// Data models and business logic transpiled by rydshift
+//! The vanilla playground: data and logic in Rust, and the page that shows them, built and
+//! driven from Rust through `rydshift_browser`.
 
-// Import web API modules from mirror library for DOM interaction
-use mirror::web_api::{console, document, window};
+mod browser;
+mod cards;
+pub mod counting;
+mod page;
 
-/// Initialize the application - called from JavaScript
-pub fn init_app() {
-    console::log("App initialized!");
-}
+use page::Page;
 
-/// Show a greeting alert
-pub fn show_alert(message: &str) {
-    window::alert(message);
-}
-
-/// Get an element by ID and log it
-pub fn get_element_and_log(id: &str) {
-    let _element = document::get_element_by_id(id);
-    console::log("Got element");
+/// Wires every control of the page. Without a browser there is no page, and nothing to do.
+pub fn start() {
+    let Some(page) = Page::find() else {
+        return;
+    };
+    if let Err(error) = cards::wire(&page)
+        .and_then(|()| browser::wire(&page))
+        .and_then(|()| counting::wire(&page))
+    {
+        rydshift_browser::console::error(page.scope(), &error.to_string());
+    }
 }
 
 /// A simple user struct
@@ -115,6 +116,11 @@ pub fn factorial(n: u32) -> u32 {
     } else {
         n * factorial(n - 1)
     }
+}
+
+/// `n!`, or `None` where it does not fit a `u32`.
+pub fn checked_factorial(n: u32) -> Option<u32> {
+    (1..=n).try_fold(1_u32, |product, factor| product.checked_mul(factor))
 }
 
 pub fn is_even(n: i32) -> bool {

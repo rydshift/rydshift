@@ -10,6 +10,7 @@ mod expr;
 mod for_loops;
 pub mod format;
 mod generics;
+mod host;
 mod items;
 mod layouts;
 mod literals;
@@ -33,7 +34,6 @@ use crate::ir::island::{IslandHome, has_island_functions};
 use crate::ir::item::Item;
 use crate::ir::operator::Overflow;
 use crate::ir::pattern::AlternativesId;
-use crate::ir::std_item::web::is_host_item;
 use crate::ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
 use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin};
 use crate::island::classification::Hosting;
@@ -72,6 +72,8 @@ pub struct Resolver<'tcx> {
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
+    /// The item each symbol of the crate names: `symbol_ids` the other way.
+    def_ids: RefCell<FxHashMap<SymbolId, DefId>>,
     /// The items of the crates the crate links, by their keys.
     linked: FxHashMap<ItemKey, SymbolId>,
     /// The crates the crate links, as each resolved itself.
@@ -101,6 +103,8 @@ pub struct Resolver<'tcx> {
     linked_needs: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_needs: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
+    /// What `#[rydshift::host(..)]` says of each item read so far.
+    host_items: RefCell<FxHashMap<DefId, Option<host::HostItem>>>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -164,6 +168,12 @@ impl<'tcx> Resolver<'tcx> {
         self.islands.get(&self.symbol_of(def_id)?)
     }
 
+    /// Names `def_id` by `symbol`, both ways.
+    fn name_symbol(&self, def_id: DefId, symbol: SymbolId) {
+        self.symbol_ids.borrow_mut().insert(def_id, symbol);
+        self.def_ids.borrow_mut().insert(symbol, def_id);
+    }
+
     /// The items named so far.
     pub fn symbol_table(&self) -> Ref<'_, SymbolTable> {
         self.symbols.borrow()
@@ -189,9 +199,7 @@ impl<'tcx> Resolver<'tcx> {
         if def_id.is_local() || self.linked.is_empty() {
             return None;
         }
-        let symbol = self.linked.get(&item_key(self.tcx, def_id)).copied()?;
-        // The platform provides what mirrors the browser API, not the crate that declares it.
-        (!is_host_item(&paths::std_path(self.tcx, def_id))).then_some(symbol)
+        self.linked.get(&item_key(self.tcx, def_id)).copied()
     }
 
     /// Reports `def_id` at `span` when it is a type of a crate the crate links whose values
@@ -323,6 +331,7 @@ pub fn declare_crate(
         spans: RefCell::new(SpanTable::new(own)),
         symbols: RefCell::new(symbols),
         symbol_ids: RefCell::default(),
+        def_ids: RefCell::default(),
         linked: keys,
         linked_crates,
         module_ids,
@@ -339,6 +348,7 @@ pub fn declare_crate(
         layout_demands: RefCell::default(),
         linked_needs,
         rebuilt_needs: RefCell::default(),
+        host_items: RefCell::default(),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));
@@ -356,6 +366,7 @@ pub fn resolve_crate<'tcx>(
 ) -> Resolution {
     let tcx = resolver.tcx;
     let root = CRATE_DEF_ID;
+    resolver.read_host_attributes();
     let mut modules: Vec<Module> = Vec::new();
     for module in module_defs {
         let Some(id) = resolver.module_of(*module) else {
@@ -397,6 +408,7 @@ pub fn resolve_crate<'tcx>(
             Vec::new()
         }
     };
+    resolver.leave_out_dependents(&modules);
     let failed = resolver.failed_modules.borrow().clone();
     modules.retain(|module| !failed.contains(&module.id));
     let keys = resolver

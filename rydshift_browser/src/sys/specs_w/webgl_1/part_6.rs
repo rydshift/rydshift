@@ -1,0 +1,166 @@
+// What `webgl1` defines and adds to the platform's interfaces.
+//
+// Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
+// again; never edit it.
+
+impl WebGl2RenderingContext {
+    /// `WebGL2RenderingContext.uniform4f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform4f"))]
+    pub fn uniform_4_f(
+        &self,
+        location: Option<&WebGlUniformLocation>,
+        x: f32,
+        y: f32,
+        z: f32,
+        w: f32,
+    ) {
+        let _ = (location, x, y, z, w);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.uniform1i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform1i"))]
+    pub fn uniform_1_i(&self, location: Option<&WebGlUniformLocation>, x: i32) {
+        let _ = (location, x);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.uniform2i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform2i"))]
+    pub fn uniform_2_i(&self, location: Option<&WebGlUniformLocation>, x: i32, y: i32) {
+        let _ = (location, x, y);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.uniform3i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform3i"))]
+    pub fn uniform_3_i(&self, location: Option<&WebGlUniformLocation>, x: i32, y: i32, z: i32) {
+        let _ = (location, x, y, z);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.uniform4i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform4i"))]
+    pub fn uniform_4_i(
+        &self,
+        location: Option<&WebGlUniformLocation>,
+        x: i32,
+        y: i32,
+        z: i32,
+        w: i32,
+    ) {
+        let _ = (location, x, y, z, w);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.useProgram`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "useProgram"))]
+    pub fn use_program(&self, program: Option<&WebGlProgram>) {
+        let _ = program;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.validateProgram`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "validateProgram"))]
+    pub fn validate_program(&self, program: &WebGlProgram) {
+        let _ = program;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttrib1f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib1f"))]
+    pub fn vertex_attrib_1_f(&self, index: u32, x: f32) {
+        let _ = (index, x);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttrib2f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib2f"))]
+    pub fn vertex_attrib_2_f(&self, index: u32, x: f32, y: f32) {
+        let _ = (index, x, y);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttrib3f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib3f"))]
+    pub fn vertex_attrib_3_f(&self, index: u32, x: f32, y: f32, z: f32) {
+        let _ = (index, x, y, z);
+        match self.absent {}
+    }
+}
+
+impl WebGl2RenderingContext {
+    /// `WebGL2RenderingContext.vertexAttrib4f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4f"))]
+    pub fn vertex_attrib_4_f(&self, index: u32, x: f32, y: f32, z: f32, w: f32) {
+        let _ = (index, x, y, z, w);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttrib1fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib1fv"))]
+    pub fn vertex_attrib_1_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttrib2fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib2fv"))]
+    pub fn vertex_attrib_2_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttrib3fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib3fv"))]
+    pub fn vertex_attrib_3_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttrib4fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4fv"))]
+    pub fn vertex_attrib_4_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.vertexAttribPointer`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttribPointer"))]
+    pub fn vertex_attrib_pointer(
+        &self,
+        index: u32,
+        size: i32,
+        type_: u32,
+        normalized: bool,
+        stride: i32,
+        offset: i64,
+    ) {
+        let _ = (index, size, type_, normalized, stride, offset);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.viewport`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "viewport"))]
+    pub fn viewport(&self, x: i32, y: i32, width: i32, height: i32) {
+        let _ = (x, y, width, height);
+        match self.absent {}
+    }
+}

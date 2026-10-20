@@ -1,10 +1,12 @@
 //! Fixture discovery, selection, runtime building, and compilation.
 
 use std::collections::BTreeMap;
+use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus};
 
 use super::arguments::{Config, RunnerError};
+use super::fixture_modules::fixture_modules;
 use super::layout::module_file;
 use super::process::{
     BUILD_TIMEOUT, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory,
@@ -75,6 +77,23 @@ pub(super) fn list_entries(
         ));
     }
     Ok(result)
+}
+
+/// The modules of a suite whose entries never run, each with no entries.
+pub(super) fn declared_modules(
+    root: &Path,
+    suite: &Suite,
+) -> Result<BTreeMap<String, Vec<String>>, RunnerError> {
+    let lib_path = root.join(suite.directory).join("src/lib.rs");
+    let source = fs::read_to_string(&lib_path).map_err(|error| {
+        RunnerError::Message(format!("cannot read {}: {error}", lib_path.display()))
+    })?;
+    let modules = fixture_modules(&source, &lib_path)
+        .map_err(|error| RunnerError::Message(error.to_string()))?;
+    Ok(modules
+        .into_iter()
+        .map(|module| (module, Vec::new()))
+        .collect())
 }
 
 /// Checks that every suite and module named on the command line exists.

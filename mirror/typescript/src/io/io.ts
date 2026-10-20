@@ -79,11 +79,22 @@ export class ProcessExit extends Error {
 	}
 }
 
+/**
+ * Whether the program has ended where there is no process to end (a browser): nothing of it
+ * runs after, whatever calls into it.
+ */
+let ended = false;
+
+export function programEnded(): boolean {
+	return ended;
+}
+
 /** `std::process::exit`: flushes standard output and ends the process with `code`. */
 export function exit(code: number): never {
 	flushStdout();
 	if (typeof Deno !== "undefined") Deno.exit(code);
 	if (typeof process !== "undefined") process.exit(code);
+	ended = true;
 	throw new ProcessExit(code);
 }
 
@@ -101,6 +112,7 @@ export function abort(): never {
 	flushStdout();
 	if (typeof Deno !== "undefined") Deno.kill(Deno.pid, "SIGABRT");
 	if (typeof process !== "undefined") process.abort();
+	ended = true;
 	throw new ProcessAbort();
 }
 

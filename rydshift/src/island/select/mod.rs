@@ -196,6 +196,34 @@ fn shared_state(
         .collect()
 }
 
+/// Island code that calls the platform. An island is WebAssembly, where there is no browser: a
+/// binding there would run what it runs in a native build, where there is no platform either.
+fn platform_calls(
+    classification: &Classification,
+    set_aside: &BTreeSet<SymbolId>,
+    symbols: &SymbolTable,
+) -> Vec<Rejection> {
+    classification
+        .platform
+        .iter()
+        .filter(|(item, _)| set_aside.contains(item))
+        .filter_map(|(item, call)| {
+            let symbol = symbols.get(*item)?;
+            Some(Rejection {
+                owner: Owner::Item(*item),
+                span: call.span,
+                module: symbol.module,
+                message: format!(
+                    "rydshift: `{}` is compiled into the island, where there is no browser, and it calls `{}`",
+                    symbol.name, call.binding
+                ),
+                help: None,
+                note: None,
+            })
+        })
+        .collect()
+}
+
 /// The island functions chosen among the outermost items set aside, and why each of the rest
 /// cannot be one.
 struct Chosen<'classification> {
@@ -411,6 +439,11 @@ pub fn select(
         selection
             .rejections
             .extend(shared_state(classification, &selection.set_aside, symbols));
+        selection.rejections.extend(platform_calls(
+            classification,
+            &selection.set_aside,
+            symbols,
+        ));
         // A crate that links a dependency with island functions has an island to hold them,
         // even with none of its own.
         let hosting = classification.session.hosts == Hosting::Dependencies;

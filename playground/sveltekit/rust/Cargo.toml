@@ -1,0 +1,13 @@
+[package]
+name = "sveltekit-playground"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+rydshift_browser = { path = "../../../rydshift_browser" }
+
+# Keep this crate standalone (not part of parent workspace)
+[workspace]

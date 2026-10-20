@@ -12,10 +12,7 @@ pub(super) fn declare_symbol(resolver: &Resolver<'_>, module: ModuleId, def_id: 
         module,
         span: resolver.span(tcx.def_span(def_id)),
     });
-    resolver
-        .symbol_ids
-        .borrow_mut()
-        .insert(def_id.to_def_id(), symbol);
+    resolver.name_symbol(def_id.to_def_id(), symbol);
 }
 
 pub(super) fn declare_impl_symbol(resolver: &Resolver<'_>, module: ModuleId, def_id: LocalDefId) {
@@ -24,8 +21,5 @@ pub(super) fn declare_impl_symbol(resolver: &Resolver<'_>, module: ModuleId, def
         module,
         span: resolver.span(resolver.tcx.def_span(def_id)),
     });
-    resolver
-        .symbol_ids
-        .borrow_mut()
-        .insert(def_id.to_def_id(), symbol);
+    resolver.name_symbol(def_id.to_def_id(), symbol);
 }

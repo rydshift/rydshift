@@ -4,15 +4,25 @@ import { deref, type Ref } from "../lang/ref.ts";
 /** `std::task::Poll<T>`, shaped like any other Rust enum with a payload. */
 export type Poll<T> = { readonly tag: "Ready"; readonly 0: T } | { readonly tag: "Pending" };
 
-/** `std::task::Waker`. Polling is driven by the program itself, so waking has no effect. */
+/**
+ * `std::task::Waker`: what tells the executor polling a task to poll it again. One made by
+ * `Waker::noop`, or by a program that drives its futures itself, does nothing.
+ */
 export class Waker {
+	readonly wakeup: (() => void) | undefined;
+
+	constructor(wakeup?: () => void) {
+		this.wakeup = wakeup;
+	}
 }
 
 export function noop(): Waker {
 	return NOOP_WAKER;
 }
 
-export function wake(_waker: Waker): undefined {}
+export function wake(waker: Waker): undefined {
+	waker.wakeup?.();
+}
 
 const NOOP_WAKER = new Waker();
 

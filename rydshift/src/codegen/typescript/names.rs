@@ -78,6 +78,8 @@ const RESERVED: &[&str] = &[
     "Promise",
     "Reflect",
     "Iterator",
+    "URL",
+    "Worker",
     "any",
     "unknown",
     "never",

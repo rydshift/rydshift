@@ -125,7 +125,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | CmpFunction::OrderingIsNe
                 | CmpFunction::DiscriminantValue,
             ) => self.call_proofs(def_id, generic_args, span),
-            StdItem::Hint(HintFunction::BlackBox) | StdItem::Web(_) => Vec::new(),
+            StdItem::Hint(HintFunction::BlackBox) => Vec::new(),
             // These take nothing but their operands, and a record to order a key by.
             // `max_by_key` and `min_by_key` compare the keys by `PartialOrd::lt`.
             StdItem::Library(function) => generic_args

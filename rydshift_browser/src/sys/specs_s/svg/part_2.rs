@@ -1,0 +1,151 @@
+// What `SVG` defines and adds to the platform's interfaces.
+//
+// Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
+// again; never edit it.
+
+impl SvgLength {
+    /// `SVGLength.unitType`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "unitType"))]
+    pub fn unit_type(&self) -> u16 {
+        match self.absent {}
+    }
+
+    /// `SVGLength.value`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "value", throws))]
+    pub fn value(&self) -> Result<f32, JsError> {
+        match self.absent {}
+    }
+
+    /// `SVGLength.value`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "value", throws))]
+    pub fn set_value(&self, value: f32) -> Result<(), JsError> {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SVGLength.valueInSpecifiedUnits`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "valueInSpecifiedUnits"))]
+    pub fn value_in_specified_units(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `SVGLength.valueInSpecifiedUnits`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "valueInSpecifiedUnits"))]
+    pub fn set_value_in_specified_units(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SVGLength.valueAsString`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsString"))]
+    pub fn value_as_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `SVGLength.valueAsString`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsString"))]
+    pub fn set_value_as_string(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SVGLength.newValueSpecifiedUnits`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "newValueSpecifiedUnits", throws))]
+    pub fn new_value_specified_units(
+        &self,
+        unit_type: u16,
+        value_in_specified_units: f32,
+    ) -> Result<(), JsError> {
+        let _ = (unit_type, value_in_specified_units);
+        match self.absent {}
+    }
+
+    /// `SVGLength.convertToSpecifiedUnits`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "convertToSpecifiedUnits", throws))]
+    pub fn convert_to_specified_units(&self, unit_type: u16) -> Result<(), JsError> {
+        let _ = unit_type;
+        match self.absent {}
+    }
+}
+
+impl SvgLength {
+    /// `SVGLength.SVG_LENGTHTYPE_UNKNOWN`.
+    pub const SVG_LENGTHTYPE_UNKNOWN: u16 = 0;
+
+    /// `SVGLength.SVG_LENGTHTYPE_NUMBER`.
+    pub const SVG_LENGTHTYPE_NUMBER: u16 = 1;
+
+    /// `SVGLength.SVG_LENGTHTYPE_PERCENTAGE`.
+    pub const SVG_LENGTHTYPE_PERCENTAGE: u16 = 2;
+
+    /// `SVGLength.SVG_LENGTHTYPE_EMS`.
+    pub const SVG_LENGTHTYPE_EMS: u16 = 3;
+
+    /// `SVGLength.SVG_LENGTHTYPE_EXS`.
+    pub const SVG_LENGTHTYPE_EXS: u16 = 4;
+
+    /// `SVGLength.SVG_LENGTHTYPE_PX`.
+    pub const SVG_LENGTHTYPE_PX: u16 = 5;
+
+    /// `SVGLength.SVG_LENGTHTYPE_CM`.
+    pub const SVG_LENGTHTYPE_CM: u16 = 6;
+
+    /// `SVGLength.SVG_LENGTHTYPE_MM`.
+    pub const SVG_LENGTHTYPE_MM: u16 = 7;
+
+    /// `SVGLength.SVG_LENGTHTYPE_IN`.
+    pub const SVG_LENGTHTYPE_IN: u16 = 8;
+
+    /// `SVGLength.SVG_LENGTHTYPE_PT`.
+    pub const SVG_LENGTHTYPE_PT: u16 = 9;
+
+    /// `SVGLength.SVG_LENGTHTYPE_PC`.
+    pub const SVG_LENGTHTYPE_PC: u16 = 10;
+}
+
+/// `SVGAngle`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAngle).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGAngle"))]
+pub struct SvgAngle {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for SvgAngle {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for SvgAngle {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for SvgAngle {}
+
+impl Handle for SvgAngle {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for SvgAngle {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAngle"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}

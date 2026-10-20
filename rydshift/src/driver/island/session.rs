@@ -12,6 +12,7 @@ use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
 
+use super::super::tool::{declare_tool, for_target};
 use super::{DEPENDENCIES, read_manifest};
 use crate::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
 use crate::resolve::classify::layout::layout_facts;
@@ -196,6 +197,8 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     args.push("-Zno-steal-thir".to_string());
     // A formatter lent to the island is made from the options the host hands over.
     args.push("-Zcrate-attr=feature(formatting_options)".to_string());
+    // The island compiles the code the analysis read.
+    declare_tool(&mut args);
     let mut callbacks = Callbacks {
         loader: Some(Loader::new(&manifest)),
         manifest,
@@ -209,8 +212,12 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     code
 }
 
-/// Runs rustc on `args` as cargo asked, with nothing written into the crate.
-fn compiled_as_it_is(args: Vec<String>) -> ExitCode {
+/// Runs rustc on `args` as cargo asked, with nothing written into the crate: the code the
+/// analysis read, so a crate for the target is told of the tool as the analysis told it.
+fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
+    if for_target(&args) {
+        declare_tool(&mut args);
+    }
     let Some((rustc, rustc_args)) = args.split_first() else {
         eprintln!("error: the rustc wrapper was run without a compiler");
         return ExitCode::FAILURE;

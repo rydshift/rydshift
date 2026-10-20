@@ -1,8 +1,8 @@
 //! Type substitution for selected trait references.
 
-use crate::ir::generics::{GenericParamId, GenericParamKind, TraitRef};
+use crate::ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use crate::ir::item::Trait;
-use crate::ir::types::{Captures, Type};
+use crate::ir::types::{Captures, HostType, Type};
 
 pub(super) fn substitute_trait_ref(
     trait_ref: &TraitRef,
@@ -100,6 +100,13 @@ pub(in crate::codegen::typescript) fn substitute_parameters(
             trait_ref: Box::new(trait_ref.map_types(|ty| substitute_parameters(ty, replace))),
             associated: associated.clone(),
         },
+        Type::Host(HostType::Runtime { class, arguments }) => Type::Host(HostType::Runtime {
+            class: *class,
+            arguments: arguments
+                .iter()
+                .map(|argument| substitute_parameters(argument, replace))
+                .collect(),
+        }),
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -127,6 +134,7 @@ pub(super) fn mentions_self(ty: &Type) -> bool {
         Type::Projection { trait_ref, .. } => {
             mentions_self(&trait_ref.self_ty) || trait_ref.arguments.iter().any(mentions_self)
         }
+        Type::Host(HostType::Runtime { arguments, .. }) => arguments.iter().any(mentions_self),
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -137,4 +145,70 @@ pub(super) fn mentions_self(ty: &Type) -> bool {
         | Type::TraitObject(_)
         | Type::Host(_) => false,
     }
+}
+
+/// `own`, the generics of a method, with each of its type parameters whose name `outer`
+/// already gives a parameter renamed apart, and the renaming: a member of a record whose types
+/// name the parameters around it must not declare one that hides them.
+pub(super) fn renamed_apart(
+    own: &Generics,
+    outer: &[GenericParamId],
+) -> (Generics, Vec<(GenericParamId, GenericParamId)>) {
+    let mut taken: Vec<String> = outer
+        .iter()
+        .map(|parameter| parameter.name.clone())
+        .chain(own.params.iter().map(|param| param.id.name.clone()))
+        .collect();
+    let mut renaming = Vec::new();
+    for param in &own.params {
+        if !matches!(param.kind, GenericParamKind::Type)
+            || !outer
+                .iter()
+                .any(|parameter| parameter.name == param.id.name)
+        {
+            continue;
+        }
+        let mut name = param.id.name.clone();
+        while taken.contains(&name) {
+            name.push('_');
+        }
+        taken.push(name.clone());
+        renaming.push((
+            param.id.clone(),
+            GenericParamId {
+                name,
+                ..param.id.clone()
+            },
+        ));
+    }
+    let renamed = Generics {
+        params: own
+            .params
+            .iter()
+            .map(|param| GenericParam {
+                id: renaming
+                    .iter()
+                    .find(|(from, _)| *from == param.id)
+                    .map_or_else(|| param.id.clone(), |(_, to)| to.clone()),
+                ..param.clone()
+            })
+            .collect(),
+        bounds: own
+            .bounds
+            .iter()
+            .map(|bound| bound.map_types(|ty| renamed(ty, &renaming)))
+            .collect(),
+        projections: own.projections.clone(),
+    };
+    (renamed, renaming)
+}
+
+/// `ty` with the parameters `renaming` renames.
+pub(super) fn renamed(ty: &Type, renaming: &[(GenericParamId, GenericParamId)]) -> Type {
+    substitute_parameters(ty, &|parameter| {
+        renaming
+            .iter()
+            .find(|(from, _)| from == parameter)
+            .map(|(_, to)| Type::Parameter(to.clone()))
+    })
 }

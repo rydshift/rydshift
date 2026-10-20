@@ -30,8 +30,8 @@
 		"transpiler"
 	],
 	"scripts": {
-		"build": "tsc -p .",
-		"test": "tsc -p tsconfig.test.json && vitest run"
+		"build": "deno run -A npm:typescript@7.0.2/tsc -p .",
+		"test": "deno run -A npm:typescript@7.0.2/tsc -p tsconfig.test.json && vitest run"
 	},
 	"devDependencies": {
 		"vitest": "^5.0.4"

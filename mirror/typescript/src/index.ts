@@ -157,6 +157,8 @@ export {
 } from "./sync/index.ts";
 
 export { Context, Future, Waker } from "./future/index.ts";
+export { Browser, host } from "./browser/index.ts";
+export type { Host, HostFunction, PromiseFuture, SpawnedWorker, WorkerScope } from "./browser/index.ts";
 export type { Coroutine, Poll } from "./future/index.ts";
 export { Duration, Instant, SystemTime, SystemTimeError, TryFromFloatSecsError } from "./time/index.ts";
 export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";

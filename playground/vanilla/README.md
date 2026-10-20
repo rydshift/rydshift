@@ -1,15 +1,15 @@
-# vanilla
+# Vanilla playground
 
-To install dependencies:
-
-```bash
-deno install
-```
-
-To run:
+A page wired by Rust. The crate in `rust/` keeps the data and logic, and its `start` finds the
+page's controls and listens to them through `rydshift_browser`: listeners, a timer, `fetch`,
+`localStorage`, an exception the platform throws, features only some engines ship, and a panic
+that ends the program. Its island is compiled to WebAssembly. `public/app.js` calls `start`, and
+runs self-tests that call the generated functions from JavaScript.
 
 ```bash
-deno run -A index.ts
+pixi run deno run -A scripts/transpile.ts   # build the runtime, translate the crate, bundle it
+pixi run deno run -A index.ts               # serve the page
+pixi run npx playwright test                # the page in Chromium, Firefox and WebKit
 ```
 
-This project runs on [Deno](https://deno.com), provided by the pixi env at the repo root.
+The server answers on port 3000; `PLAYGROUND_PORT=<port>` moves it and the tests together.

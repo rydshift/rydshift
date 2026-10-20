@@ -72,6 +72,11 @@ impl<'a> Js<'a> {
         Expression::new_string_literal(SPAN, self.str(value), None, self)
     }
 
+    /// `import.meta.url`: where the module that runs was loaded from.
+    pub fn import_meta_url(&self) -> Expression<'a> {
+        self.member(Expression::new_import_meta(SPAN, self), "url")
+    }
+
     pub fn member(&self, object: Expression<'a>, property: &str) -> Expression<'a> {
         if let Ok(index) = property.parse::<u32>() {
             return Expression::new_computed_member_expression(
@@ -139,6 +144,32 @@ impl<'a> Js<'a> {
         Expression::new_call_expression(SPAN, callee, types, arguments, false, self)
     }
 
+    /// `callee(arguments, ...spread)`: the elements of `spread` are separate arguments.
+    pub fn call_spreading(
+        &self,
+        callee: Expression<'a>,
+        arguments: impl IntoIterator<Item = Expression<'a>>,
+        spread: Expression<'a>,
+    ) -> Expression<'a> {
+        let arguments = self.vec(
+            arguments
+                .into_iter()
+                .map(Argument::from)
+                .chain([Argument::new_spread_element(SPAN, spread, self)]),
+        );
+        Expression::new_call_expression(SPAN, callee, None, arguments, false, self)
+    }
+
+    /// `new callee(arguments)`.
+    pub fn construct(
+        &self,
+        callee: Expression<'a>,
+        arguments: impl IntoIterator<Item = Expression<'a>>,
+    ) -> Expression<'a> {
+        let arguments = self.vec(arguments.into_iter().map(Argument::from));
+        Expression::new_new_expression(SPAN, callee, None, arguments, self)
+    }
+
     pub fn binary(
         &self,
         left: Expression<'a>,
@@ -159,6 +190,11 @@ impl<'a> Js<'a> {
 
     pub fn unary(&self, operator: UnaryOperator, argument: Expression<'a>) -> Expression<'a> {
         Expression::new_unary_expression(SPAN, operator, argument, self)
+    }
+
+    /// `typeof argument`.
+    pub fn type_of(&self, argument: Expression<'a>) -> Expression<'a> {
+        Expression::new_unary_expression(SPAN, UnaryOperator::Typeof, argument, self)
     }
 
     pub fn not(&self, argument: Expression<'a>) -> Expression<'a> {

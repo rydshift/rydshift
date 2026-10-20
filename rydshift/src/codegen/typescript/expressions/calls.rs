@@ -127,6 +127,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => called,
                 }
             }
+            CallItem::Host(host) => self.host_call(host, &call.proofs, &arguments, output, span),
             CallItem::Std(item) => {
                 let called = self.std_call(
                     StdCall {

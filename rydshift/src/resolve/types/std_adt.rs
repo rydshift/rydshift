@@ -8,7 +8,6 @@ use super::super::paths::{is_cow, is_random_state, is_transparent_wrapper, std_p
 use super::super::selection::select_impl;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::iterator_type::{NamedTypes, StdIterator};
-use crate::ir::std_item::web::host_type;
 use crate::ir::types::Type;
 
 impl<'tcx> Resolver<'tcx> {
@@ -39,9 +38,6 @@ impl<'tcx> Resolver<'tcx> {
             return Type::Never;
         }
         let path = std_path(self.tcx, adt.did());
-        if let Some(name) = host_type(&path) {
-            return Type::Host(name.to_string());
-        }
         // `future::ready`'s future is a future of what it holds, which it drops unpolled.
         if path == "core::future::ready::Ready"
             && let Some(held) = args.types().next()

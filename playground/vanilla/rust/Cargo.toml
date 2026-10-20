@@ -1,13 +1,13 @@
 [package]
 name = "vanilla-playground"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [lib]
 path = "src/lib.rs"
 
 [dependencies]
-mirror = { path = "../../../mirror/rust" }
+rydshift_browser = { path = "../../../rydshift_browser" }
 
 # Keep this crate standalone (not part of parent workspace)
 [workspace]

@@ -23,7 +23,7 @@ use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::generics::GenericParamKind;
 use crate::ir::pattern::Pattern;
 use crate::ir::symbol::{LocalId, SpanId};
-use crate::ir::types::{ArrayLength, Captures, Type};
+use crate::ir::types::{ArrayLength, Captures, HostClass, HostType, Type};
 use shapes::{StdDrop, std_drop};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -434,7 +434,15 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Projection { .. } => "associated type".to_string(),
             Type::Function { .. } => "fn".to_string(),
             Type::TraitObject(_) => "dyn Trait".to_string(),
-            Type::Host(name) => name.clone(),
+            Type::Host(HostType::Interface(name)) => name.clone(),
+            Type::Host(HostType::Value) => "value".to_string(),
+            Type::Host(HostType::Function) => "function".to_string(),
+            Type::Host(HostType::Runtime { class, .. }) => match class {
+                HostClass::Promise => "promise",
+                HostClass::Worker => "worker",
+                HostClass::WorkerScope => "worker_scope",
+            }
+            .to_string(),
         }
     }
 

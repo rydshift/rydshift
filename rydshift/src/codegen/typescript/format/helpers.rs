@@ -135,7 +135,6 @@ pub(super) fn wrapper_method(item: StdItem) -> bool {
         | StdItem::Iter(_)
         | StdItem::Mem(_)
         | StdItem::Num(_)
-        | StdItem::Web(_)
         | StdItem::Ops(_)
         | StdItem::OptionResult(_)
         | StdItem::Panic(_)

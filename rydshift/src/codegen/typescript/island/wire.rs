@@ -57,7 +57,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The codec of a value of type `ty`.
-    pub(super) fn wire(&self, ty: &Type, span: SpanId) -> JsExpression<'a> {
+    pub(in crate::codegen::typescript) fn wire(&self, ty: &Type, span: SpanId) -> JsExpression<'a> {
         if let Some(scalar) = Scalar::of(ty) {
             return self.scalar_wire(scalar, span);
         }
@@ -213,20 +213,6 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// The key a field of `adt` has in the object that is a value of the type.
-    fn field_key(&self, adt: &Adt, variant: usize, field: usize, span: SpanId) -> String {
-        match self.naming.fields.get(&(adt.symbol, variant, field)) {
-            Some(key) => key.clone(),
-            None => {
-                self.error(
-                    span,
-                    "rydshift: a field with no name of its own was selected to cross to an island",
-                );
-                field.to_string()
-            }
-        }
-    }
-
     /// The statements that write the fields of a variant of `adt`, read off `value`.
     fn write_fields(
         &self,
@@ -242,7 +228,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .enumerate()
             .map(|(field_index, field)| {
-                let key = self.field_key(adt, index, field_index, span);
+                let key = self.field_key(adt.symbol, index, field_index, span);
                 let part = self.js.member(self.js.ident(value), &key);
                 self.write_part(&field.ty, writer, part, span)
             })
@@ -274,7 +260,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .enumerate()
             .map(|(field_index, field)| {
                 (
-                    self.field_key(adt, index, field_index, span),
+                    self.field_key(adt.symbol, index, field_index, span),
                     self.read_part(&field.ty, reader, span),
                 )
             });

@@ -21,7 +21,9 @@ use super::Resolver;
 use super::items::free_items;
 use crate::ir::need::{Need, NeedSite};
 use crate::ir::symbol::{SpanId, SymbolId};
-use crate::island::classification::{Classification, ItemNeeds, Owner, Reach, Session};
+use crate::island::classification::{
+    Classification, ItemNeeds, Owner, PlatformCall, Reach, Session,
+};
 use crate::island::manifest::Unit;
 use crate::island::path::Forced;
 use crossing::Crosser;
@@ -258,10 +260,17 @@ pub fn classify(
             found.declaration(def);
         }
     }
+    let mut platform = BTreeMap::new();
     for def in tcx.hir_body_owners() {
         let scanned = scan_body(tcx, def);
         found.add(def, scanned.sites);
         let by = found.owner(def);
+        if let (Owner::Item(item), Some((binding, span))) = (by, scanned.platform.first()) {
+            platform.entry(item).or_insert_with(|| PlatformCall {
+                binding: tcx.def_path_str(*binding),
+                span: resolver.span(*span),
+            });
+        }
         for symbol in scanned
             .named
             .into_iter()
@@ -407,6 +416,7 @@ pub fn classify(
         mentions,
         forced: forced.symbols,
         foreign: foreign_imports(tcx),
+        platform,
         layouts: layout_facts(tcx)
             .into_iter()
             .map(|(fact, _)| fact)

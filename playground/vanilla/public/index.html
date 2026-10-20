@@ -141,6 +141,53 @@
 		</div>
 
 		<div class="card">
+			<h2>Browser</h2>
+			<div>
+				<button id="ping">Ping</button>
+				<button id="ping-detach">Stop listening</button>
+			</div>
+			<div class="result" id="ping-result">Pings: 0</div>
+			<div class="result" id="ping-status">Listening</div>
+			<div style="margin-top: 1rem">
+				<button id="timer-start">Start timer</button>
+				<button id="timer-cancel">Cancel timer</button>
+			</div>
+			<div class="result" id="timer-result">Timer: idle</div>
+			<div style="margin-top: 1rem">
+				<button id="fetch-run">Fetch /api/test</button>
+			</div>
+			<div class="result" id="fetch-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="text" id="note" placeholder="Note" />
+				<button id="note-save">Save note</button>
+				<button id="note-clear">Clear note</button>
+			</div>
+			<div class="result" id="note-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="text" id="tag-name" placeholder="Element name" value="li" />
+				<button id="tag-create">Create element</button>
+			</div>
+			<ul id="tag-list"></ul>
+			<div class="result" id="tag-result">-</div>
+			<div style="margin-top: 1rem">
+				<button id="pick-color">Pick a color</button>
+				<button id="share">Share</button>
+			</div>
+			<div class="result" id="eye-dropper-result">-</div>
+			<div class="result" id="share-result">-</div>
+			<div class="result" id="options-target">Options of operations only some engines read</div>
+			<div class="result" id="options-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="text" id="worker-text" placeholder="Words" value="one two three" />
+				<button id="worker-count">Count in a worker</button>
+			</div>
+			<div class="result" id="worker-result">-</div>
+			<div style="margin-top: 1rem">
+				<button id="panic-button">Panic</button>
+			</div>
+		</div>
+
+		<div class="card">
 			<h2>Test Results</h2>
 			<div id="test-results">Running tests...</div>
 		</div>

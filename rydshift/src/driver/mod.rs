@@ -9,6 +9,7 @@ mod island;
 mod link;
 mod packaging;
 mod registry;
+mod tool;
 mod toolchain;
 pub(super) mod wrapper;
 

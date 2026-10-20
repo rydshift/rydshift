@@ -14,7 +14,9 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynDrop;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
-use super::substitutions::{mentions_self, substitute_trait_ref, substitute_trait_type};
+use super::substitutions::{
+    mentions_self, renamed, renamed_apart, substitute_trait_ref, substitute_trait_type,
+};
 use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
 use crate::ir::generics::TraitRef;
@@ -179,25 +181,49 @@ impl<'a> TsCodegen<'_, 'a> {
         ])
     }
 
+    /// The type of a record of `bound`. A record of a trait met again inside its own record
+    /// type, as the bound of one of the trait's generic methods, is an `object` there: the
+    /// record type is otherwise endless, and a method's parameters are checked both ways, so
+    /// every record of the trait fits.
     pub(super) fn user_dictionary_type(&self, trait_id: SymbolId, bound: &TraitRef) -> TSType<'a> {
+        if self.expanding_records.borrow().contains(&trait_id) {
+            return self.js.ty_object_keyword();
+        }
+        self.expanding_records.borrow_mut().push(trait_id);
+        let record = self.expanded_dictionary_type(trait_id, bound);
+        let _expanded = self.expanding_records.borrow_mut().pop();
+        record
+    }
+
+    fn expanded_dictionary_type(&self, trait_id: SymbolId, bound: &TraitRef) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
         };
+        // The parameters the bound names, which a method's own must not hide.
+        let mut outer = Vec::new();
+        bound.self_ty.collect_parameters(&mut outer);
+        for argument in &bound.arguments {
+            argument.collect_parameters(&mut outer);
+        }
         let methods = trait_item.methods.iter().filter_map(|method| {
             let symbol = self.krate.symbols.get(method.symbol)?;
+            let (generics, renaming) = renamed_apart(&method.generics, &outer);
             let mut params: Vec<JsParam<'a>> = method
                 .params
                 .iter()
+                .map(|ty| renamed(ty, &renaming))
                 .enumerate()
                 .map(|(index, ty)| JsParam {
                     name: format!("arg{index}"),
-                    ty: Some(self.receiver_type(ty, &substitute_trait_type(ty, trait_item, bound))),
+                    ty: Some(
+                        self.receiver_type(&ty, &substitute_trait_type(&ty, trait_item, bound)),
+                    ),
                     optional: false,
                 })
                 .collect();
             // What the method takes for the generics it declares itself.
             let own = self.member_generics(
-                &method.generics,
+                &generics,
                 &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
                 trait_item.generics.bounds.len(),
                 Self::glue_parameter_count(&trait_item.generics),
@@ -210,7 +236,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 &value_case(&symbol.name),
                 type_params,
                 params,
-                self.compile_type(&substitute_trait_type(&method.output, trait_item, bound)),
+                self.compile_type(&substitute_trait_type(
+                    &renamed(&method.output, &renaming),
+                    trait_item,
+                    bound,
+                )),
             ))
         });
         let constants = trait_item

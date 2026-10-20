@@ -68,6 +68,7 @@ pub(super) struct Callbacks {
 /// Runs rustc with `callbacks`, which are told what it analyses.
 pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> ExitCode {
     args.push("-Zno-steal-thir".to_string());
+    super::tool::declare_tool(&mut args);
     let code =
         rustc_driver::catch_with_exit_code(|| rustc_driver::run_compiler(&args, &mut callbacks));
     if callbacks.failed {

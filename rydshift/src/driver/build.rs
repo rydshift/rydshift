@@ -98,6 +98,17 @@ pub(super) enum Purpose {
     },
 }
 
+impl Purpose {
+    /// What the analysis is for, as the stamp of a build tells it: a library packaged is analysed
+    /// whole and laid out as the package, which a later build must not link as its dependency.
+    fn setting(&self) -> String {
+        match self {
+            Purpose::Generate => "generate".to_owned(),
+            Purpose::Package { name, specifier } => format!("package {name} {specifier:?}"),
+        }
+    }
+}
+
 /// A build: cargo runs this binary as rustc for every crate of the target, which analyses the
 /// package's crates and its dependencies. A crate with functions set aside for an island is
 /// then compiled once more, for the island's target.
@@ -173,7 +184,10 @@ pub(super) fn build(
         Wasm::Disabled => "typescript",
     };
     let registry = registry::Registry::text()?;
-    let stamp = freshness::analysis_stamp(&exe, &[wasm_setting, &forced, &registry])?;
+    let stamp = freshness::analysis_stamp(
+        &exe,
+        &[wasm_setting, &forced, &registry, &purpose.setting()],
+    )?;
     freshness::refresh(&target_dir, host, &links, &stamp)?;
     let mut common = vec![
         "-p".to_string(),
@@ -289,4 +303,33 @@ pub(super) fn build(
     };
     island::program::build_islands(&cargo, &manifests, &out, &dependency_islands)?;
     Ok(ExitCode::SUCCESS)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Purpose;
+
+    #[test]
+    fn a_package_is_analysed_apart_from_a_build_and_from_another_package() {
+        let package = |name: &str, specifier: Option<&str>| Purpose::Package {
+            name: name.to_owned(),
+            specifier: specifier.map(str::to_owned),
+        };
+        let settings = [
+            Purpose::Generate.setting(),
+            package("@scope/base", None).setting(),
+            package("@scope/base", Some("")).setting(),
+            package("@scope/base", Some("npm:@scope/base")).setting(),
+            package("@scope/other", None).setting(),
+        ];
+        for (index, setting) in settings.iter().enumerate() {
+            assert!(
+                settings
+                    .iter()
+                    .skip(index + 1)
+                    .all(|other| other != setting),
+                "{setting} is told apart from every other"
+            );
+        }
+    }
 }

@@ -24,15 +24,25 @@ Deno.serve({ port: PORT }, async (request) => {
 	if (pathname === "/api/test") {
 		return Response.json({ status: "ok", message: "API is working" });
 	}
+	// A worker's module, which the program names by its `.ts` path, is answered with its bundle.
+	const worker = /^\/generated\/(.+\.worker\.[^/]+)\.ts$/.exec(pathname);
+	if (worker !== null) {
+		return serve(`generated/workers/${worker[1]}.js`, "text/javascript; charset=utf-8");
+	}
 	const file = FILES.get(pathname);
 	if (file === undefined) {
 		return new Response("Not found", { status: 404 });
 	}
-	try {
-		const body = await Deno.readFile(join(PLAYGROUND_DIR, file.path));
-		return new Response(body, { headers: { "content-type": file.contentType } });
-	} catch (error) {
-		console.error(`cannot serve ${file.path}:`, error);
-		return new Response(`cannot read ${file.path}`, { status: 500 });
-	}
+	return serve(file.path, file.contentType);
 });
+
+/** The file at `path` in the playground, as `contentType`. */
+async function serve(path: string, contentType: string): Promise<Response> {
+	try {
+		const body = await Deno.readFile(join(PLAYGROUND_DIR, path));
+		return new Response(body, { headers: { "content-type": contentType } });
+	} catch (error) {
+		console.error(`cannot serve ${path}:`, error);
+		return new Response(`cannot read ${path}`, { status: 500 });
+	}
+}

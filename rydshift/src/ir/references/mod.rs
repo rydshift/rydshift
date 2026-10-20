@@ -7,6 +7,7 @@ use crate::ir::body::{Block, Body, Statement};
 use crate::ir::call::TraitId;
 use crate::ir::call::{Call, CallItem, Proof, ProofSource};
 use crate::ir::expression::{CoercionKind, Expression, ExpressionKind, MatchArm};
+use crate::ir::host::Conversion;
 use crate::ir::item::{Code, Item};
 use crate::ir::symbol::SymbolId;
 
@@ -147,9 +148,7 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
         }
         ExpressionKind::Function(call) => {
             symbols.call(call);
-            if let CallItem::Function(symbol) = &call.item {
-                symbols.symbol(*symbol);
-            }
+            call_item_symbols(&call.item, symbols);
             for proof in &call.proofs {
                 proof_symbols(proof, symbols);
             }
@@ -223,9 +222,7 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
         }
         ExpressionKind::Call { call, arguments } => {
             symbols.call(call);
-            if let CallItem::Function(symbol) = &call.item {
-                symbols.symbol(*symbol);
-            }
+            call_item_symbols(&call.item, symbols);
             for proof in &call.proofs {
                 proof_symbols(proof, symbols);
             }
@@ -426,5 +423,20 @@ fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
 fn expressions_symbols(expressions: &[Expression], symbols: &mut dyn References) {
     for expression in expressions {
         expression_symbols(expression, symbols);
+    }
+}
+
+/// What a call's item names: the function it calls, and the function a worker it spawns runs.
+fn call_item_symbols(item: &CallItem, symbols: &mut dyn References) {
+    match item {
+        CallItem::Function(symbol) => symbols.symbol(*symbol),
+        CallItem::Host(host) => {
+            for operand in &host.operands {
+                if let Conversion::Entry(entry) = operand {
+                    symbols.symbol(entry.entry);
+                }
+            }
+        }
+        CallItem::TraitMethod { .. } | CallItem::Std(_) => {}
     }
 }

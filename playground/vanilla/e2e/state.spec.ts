@@ -4,17 +4,17 @@
  * These tests verify that transpiled Rust code works correctly
  * when bundled for the browser and served by `index.ts`.
  */
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("State Consistency Tests", () => {
 	test("should maintain correct state through complex counter sequence", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.make();
 			const states: number[] = [];
 
@@ -45,11 +45,10 @@ test.describe("State Consistency Tests", () => {
 	test("should maintain correct user state through workflow", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user = User.make(42, "Workflow Test", "workflow@test.com");
 			const states: { step: string; active: boolean; displayName: string }[] =
 				[];
@@ -88,19 +87,15 @@ test.describe("State Consistency Tests", () => {
 			return states;
 		});
 
-		expect(result[0].active).toBe(true);
-		expect(result[1].active).toBe(false);
-		expect(result[2].active).toBe(true);
-		expect(result[3].active).toBe(false);
-		expect(result[0].displayName).toBe("Workflow Test (workflow@test.com)");
+		expect(result.map((state) => state.active)).toEqual([true, false, true, false]);
+		expect(result[0]?.displayName).toBe("Workflow Test (workflow@test.com)");
 	});
 
 	test("should isolate multiple counter instances", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter1 = Counter.make();
 			const counter2 = Counter.withValue(100);
 			const counter3 = Counter.withValue(-50);
@@ -123,11 +118,10 @@ test.describe("State Consistency Tests", () => {
 	});
 
 	test("should isolate multiple user instances", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user1 = User.make(1, "User One", "one@test.com");
 			const user2 = User.make(2, "User Two", "two@test.com");
 			const user3 = User.make(3, "User Three", "three@test.com");
@@ -156,8 +150,7 @@ test.describe("State Consistency Tests", () => {
 
 test.describe("Status Enum Tests (Direct API)", () => {
 	test("should create Success status variant", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
 			// Status is a discriminated union in the generated code
@@ -169,8 +162,7 @@ test.describe("Status Enum Tests (Direct API)", () => {
 	});
 
 	test("should create Pending status variant", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
 			const status: { tag: "Pending" } = { tag: "Pending" };
@@ -181,8 +173,7 @@ test.describe("Status Enum Tests (Direct API)", () => {
 	});
 
 	test("should create Failed status variant with message", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
 			const status: { tag: "Failed"; 0: string } = {
@@ -197,8 +188,7 @@ test.describe("Status Enum Tests (Direct API)", () => {
 	});
 
 	test("should handle all status variants in a loop", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
 			type Status =

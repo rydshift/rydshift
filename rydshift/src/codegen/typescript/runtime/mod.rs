@@ -142,6 +142,8 @@ runtime_names! {
         Future => "Future",
         Waker => "Waker",
         Context => "Context",
+        Browser => "Browser",
+        HostGlobal => "host",
     }
 }
 
@@ -211,6 +213,11 @@ runtime_names! {
         Waker => "Waker",
         Poll => "Poll",
         Handle => "Handle",
+        Host => "Host",
+        HostFunction => "HostFunction",
+        PromiseFuture => "PromiseFuture",
+        SpawnedWorker => "SpawnedWorker",
+        WorkerScope => "WorkerScope",
         ToLowercase => "ToLowercase",
         ToUppercase => "ToUppercase",
         SortLayout => "SortLayout",

@@ -146,6 +146,15 @@ pub struct Impl {
     pub trait_bounds: Vec<Option<Proof>>,
 }
 
+impl Impl {
+    /// Whether its functions are members of its type's object: an impl of no trait for a type
+    /// of a crate. A type of the platform's has no object, and the functions of an impl of it
+    /// are functions of the impl's module, as a trait impl's are.
+    pub fn on_its_type(&self) -> bool {
+        self.trait_ref.is_none() && matches!(self.self_ty.peel_references(), Type::Adt(..))
+    }
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct AssociatedTypeValue {
     pub id: AssociatedTypeId,

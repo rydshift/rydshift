@@ -238,11 +238,13 @@ rydshift/            the compiler: a rustc driver
   src/codegen/       back ends; typescript/ prints the IR through an oxc AST
 mirror/typescript/   @rydshift/mirror, the runtime library
 mirror/island/       the Rust every island is compiled with
-mirror/rust/         Rust declarations of JavaScript and web APIs
+rydshift_browser/    the browser for translated Rust: the platform's API, generated
+                     from its WebIDL, with listeners, timers, fetch and storage
 fixtures/            the parity fixtures crate, islands/ for functions set aside,
                      wrapping/ without overflow checks, edition2021/ for the
                      older edition, and fail/ for rejected programs
-tooling/             test runner and the native fixture probe
+tooling/             test runner, the native fixture probe, and browser/, the
+                     generator of rydshift_browser's bindings
 playground/          SvelteKit and vanilla JavaScript demos
 docs/                whitepaper and design notes
 ```

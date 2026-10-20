@@ -14,7 +14,7 @@ use super::pool::run_in_pool;
 use super::process::{remove_directory, text};
 use super::published::Variant;
 use super::reports::{ModuleReport, Verdict};
-use super::suites::Suite;
+use super::suites::{Run, Suite};
 use super::typecheck::{TypeCheckReport, type_check};
 
 /// The programs every suite is run with.
@@ -144,7 +144,7 @@ pub(super) fn run_suite(
     for report in &mut binary_reports {
         report.type_errors = binary_type_errors.remove(&report.name).unwrap_or_default();
     }
-    if global.is_empty() && !config.no_run {
+    if global.is_empty() && !config.no_run && suite.run == Run::Compared {
         run_entries(suite, &mut reports, entries, tools, config, variant)?;
         let names: Vec<(usize, String)> = binary_reports
             .iter()
@@ -180,7 +180,13 @@ pub(super) fn run_suite(
     // must leave what it generates unchanged.
     let has_settings = root.join(suite.directory).join("rydshift.toml").is_file();
     let plain = variant.suffix.is_none();
-    if plain && !has_settings && config.is_full() && global.is_empty() && compiled_everything {
+    if plain
+        && !has_settings
+        && suite.run == Run::Compared
+        && config.is_full()
+        && global.is_empty()
+        && compiled_everything
+    {
         global.extend(check_wasm_identity(
             suite,
             root,

@@ -4,15 +4,15 @@
  * These tests verify that transpiled Rust code works correctly
  * when bundled for the browser and served by `index.ts`.
  */
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Edge Cases - Strings", () => {
 	test("should handle user with empty name and email", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user = User.make(1, "", "");
 			return {
 				name: user.name,
@@ -29,12 +29,11 @@ test.describe("Edge Cases - Strings", () => {
 	});
 
 	test("should handle user with special characters", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const specialChars = "!@#$%^&*()_+-=[]{}|;':\",./<>?";
 		const result = await page.evaluate((chars) => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user = User.make(1, chars, `test${chars}@example.com`);
 			return {
 				name: user.name,
@@ -48,11 +47,10 @@ test.describe("Edge Cases - Strings", () => {
 	});
 
 	test("should handle user with Unicode characters", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const testCases = [
 				{ name: "你好世界", email: "chinese@test.com" },
 				{ name: "Привет", email: "russian@test.com" },
@@ -77,11 +75,10 @@ test.describe("Edge Cases - Strings", () => {
 	});
 
 	test("should handle user with emoji", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user = User.make(1, "👨‍💻 Developer 🚀", "emoji@🎉.com");
 			return {
 				name: user.name,
@@ -97,12 +94,11 @@ test.describe("Edge Cases - Strings", () => {
 	test("should handle user with very long name (500 chars)", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const longName = "A".repeat(500);
 		const result = await page.evaluate((name) => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user = User.make(1, name, "long@test.com");
 			return {
 				nameLength: user.name.length,
@@ -115,11 +111,10 @@ test.describe("Edge Cases - Strings", () => {
 	});
 
 	test("should greet with empty string", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { greet } = (window as any).__rydshiftTests;
+			const { greet } = window.__rydshiftTests;
 			return greet("");
 		});
 
@@ -127,11 +122,10 @@ test.describe("Edge Cases - Strings", () => {
 	});
 
 	test("should greet with whitespace only", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { greet } = (window as any).__rydshiftTests;
+			const { greet } = window.__rydshiftTests;
 			return {
 				spaces: greet("   "),
 				tabs: greet("\t\t"),
@@ -145,11 +139,10 @@ test.describe("Edge Cases - Strings", () => {
 	});
 
 	test("should greet with newlines and tabs", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { greet } = (window as any).__rydshiftTests;
+			const { greet } = window.__rydshiftTests;
 			return greet("Line1\nLine2\tTabbed");
 		});
 

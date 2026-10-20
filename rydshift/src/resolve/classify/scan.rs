@@ -5,8 +5,8 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{Expr, ExprKind, Pat, PatKind, Thir};
-use rustc_middle::ty::{Ty, TyCtxt, TyKind};
-use rustc_span::Span;
+use rustc_middle::ty::{Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv};
+use rustc_span::{Span, Symbol};
 
 use crate::ir::need::Need;
 use crate::resolve::paths::std_key;
@@ -49,10 +49,14 @@ pub(super) struct Scanned {
     pub touched: Vec<(DefId, Span)>,
     /// The structs, enums and unions of the crate in the type of anything in the body.
     pub mentioned: Vec<DefId>,
+    /// The host bindings, of any crate, that the body calls or names, each with where it first
+    /// does: operations on a platform an island does not have.
+    pub platform: Vec<(DefId, Span)>,
 }
 
 struct BodyScan<'scan, 'tcx> {
     tcx: TyCtxt<'tcx>,
+    typing_env: TypingEnv<'tcx>,
     thir: &'scan Thir<'tcx>,
     scanned: Scanned,
     /// Where a function is named as the callee of a call whose need is already charged to
@@ -122,6 +126,31 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
+    /// The host binding that naming the function `ty` is the type of reaches, when it is one:
+    /// the function itself, or the method of the impl a trait's method selects.
+    fn binding(&self, ty: Ty<'tcx>) -> Option<DefId> {
+        let TyKind::FnDef(function, arguments) = ty.kind() else {
+            return None;
+        };
+        let path = [Symbol::intern("rydshift"), Symbol::intern("host")];
+        let is_binding = |def: DefId| self.tcx.get_attrs_by_path(def, &path).next().is_some();
+        if is_binding(*function) {
+            return Some(*function);
+        }
+        self.tcx.trait_of_assoc(*function)?;
+        let instance = Instance::try_resolve(
+            self.tcx,
+            self.typing_env,
+            *function,
+            arguments.skip_binder(),
+        )
+        .ok()??;
+        match instance.def {
+            InstanceKind::Item(target) if is_binding(target) => Some(target),
+            _ => None,
+        }
+    }
+
     /// The need of naming the function that `ty` is the type of, called or not.
     fn function_need(&self, ty: Ty<'tcx>) -> Option<Need> {
         let TyKind::FnDef(function, _) = ty.kind() else {
@@ -166,6 +195,15 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             self.scanned.named.push(*def_id);
         }
         self.touched_by_function(expr.ty, expr.span);
+        if let Some(binding) = self.binding(expr.ty)
+            && !self
+                .scanned
+                .platform
+                .iter()
+                .any(|(known, _)| *known == binding)
+        {
+            self.scanned.platform.push((binding, expr.span));
+        }
         match &expr.kind {
             ExprKind::Field { lhs, .. } => self.touch_type(self.thir[*lhs].ty, expr.span),
             ExprKind::Adt(adt) => self.touch(adt.adt_def.did(), expr.span),
@@ -231,6 +269,7 @@ pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId) -> Scanned {
     let thir = thir.borrow();
     let mut scan = BodyScan {
         tcx,
+        typing_env: TypingEnv::post_analysis(tcx, owner),
         thir: &thir,
         scanned: Scanned::default(),
         called: Vec::new(),

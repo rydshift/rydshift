@@ -6,6 +6,8 @@ use rustc_middle::ty::{GenericParamDefKind, Ty as RustTy, TypingEnv, Unnormalize
 
 use super::Resolver;
 use super::body::BodyResolver;
+use super::host::HostItem;
+use crate::ir::host::{HostOperation, RuntimeOperation};
 use crate::ir::island::{Island, IslandParam};
 use crate::ir::item::{Code, Constant, ConstantKind, ConstantRead, Function, Item, TypeAlias};
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -37,6 +39,10 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
             | DefKind::TyAlias
             | DefKind::Const
             | DefKind::Static { .. } => {
+                // The platform's types are its own, and no item of the crate.
+                if resolver.is_host_type(def_id.to_def_id()) {
+                    continue;
+                }
                 declare_symbol(resolver, module_id, def_id);
                 if tcx.def_kind(def_id) == DefKind::Trait {
                     for associated in tcx.associated_item_def_ids(def_id) {
@@ -96,7 +102,9 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
         let _owner = resolver.enter(def_id.to_def_id());
         match resolver.tcx.def_kind(def_id) {
             DefKind::Fn => items.extend(resolve_function(resolver, def_id).map(Item::Function)),
-            DefKind::Struct | DefKind::Enum | DefKind::Union => {
+            DefKind::Struct | DefKind::Enum | DefKind::Union
+                if !resolver.is_host_type(def_id.to_def_id()) =>
+            {
                 items.extend(resolve_adt(resolver, def_id).map(Item::Adt));
             }
             DefKind::TyAlias => {
@@ -255,7 +263,19 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
             reachable: tcx.effective_visibilities(()).is_reachable(def_id),
         });
     }
-    if resolver.is_set_aside(def_id.to_def_id()) {
+    // A binding whose attribute was reported as meaning nothing has nothing to resolve, and
+    // one that spawns a worker is only a call, which names the worker's function.
+    if resolver.is_set_aside(def_id.to_def_id())
+        || matches!(
+            resolver.host_item(def_id.to_def_id()),
+            Some(HostItem::Rejected)
+        )
+        || matches!(
+            resolver.host_item(def_id.to_def_id()),
+            Some(HostItem::Binding(binding))
+                if matches!(binding.operation, HostOperation::Runtime(RuntimeOperation::SpawnWorker))
+        )
+    {
         return None;
     }
     let _owner = resolver.enter(def_id.to_def_id());
@@ -276,7 +296,11 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     let output = resolver.resolve_type(output_ty, tcx.def_span(def_id));
     let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
     let params = body.params(false);
-    let value = body.expr(root);
+    // A host binding's body is the operation on the platform, over its parameters.
+    let value = match resolver.host_item(def_id.to_def_id()) {
+        Some(HostItem::Binding(binding)) => body.host_body(def_id.to_def_id(), binding, &params),
+        _ => body.expr(root),
+    };
     let body = Box::new(body.finish(&params, value));
     Some(Function {
         symbol,

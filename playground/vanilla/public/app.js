@@ -1,130 +1,18 @@
-// Minimal DOM glue - imports the generated Rust library
-import { User, Counter, add, multiply, factorial, isEven, greet, checksum, byteAt, byteCounts } from "../generated/lib.js";
+// The page is wired by the Rust crate's `start`. What stays here: the self-tests, which call
+// the generated functions from JavaScript, and a handler that shows a panic in the island as text.
+import { User, Counter, add, multiply, factorial, isEven, greet, checksum, byteAt, byteCounts, start } from "../generated/lib.js";
 
-// Test runner function for e2e tests
-function runTests() {
-	const testCases = [
-		["User.make creates user", () => User.make(1, "Test", "test@test.com").name === "Test"],
-		["User.isActive returns true for new user", () => User.isActive(User.make(1, "A", "a@a.com"))],
-		["Counter starts at 0", () => Counter.get(Counter.make()) === 0],
-		["Counter.increment works", () => { const c = Counter.make(); Counter.increment(c); return Counter.get(c) === 1; }],
-		["add(2,3) = 5", () => add(2, 3) === 5],
-		["multiply(4,5) = 20", () => multiply(4, 5) === 20],
-		["factorial(5) = 120", () => factorial(5) === 120],
-		["isEven(4) = true", () => isEven(4)],
-		["isEven(3) = false", () => !isEven(3)],
-		["greet('World')", () => greet("World") === "Hello, World!"],
-		["checksum('hello') in the island", () => checksum("hello") === 1335831723],
-		["byteAt('abc', 1) in the island", () => byteAt("abc", 1) === 98],
-	];
-	let passed = 0, failed = 0;
-	for (const [, fn] of testCases) {
-		try { if (fn()) passed++; else failed++; } catch { failed++; }
-	}
-	return { passed, failed };
-}
+start();
 
-// Expose for e2e tests
-window.__rydshiftTests = { User, Counter, add, multiply, factorial, isEven, greet, checksum, byteAt, byteCounts, runTests };
-
-// State
-let currentUser = null;
-const counter = Counter.make();
-
-// DOM elements
-const $ = (id) => document.getElementById(id);
-
-// User handlers
-$("create-user").onclick = () => {
-	const name = $("user-name").value;
-	const email = $("user-email").value;
-	currentUser = User.make(1, name, email);
-	updateUserDisplay();
-};
-
-$("toggle-active").onclick = () => {
-	if (currentUser) {
-		if (User.isActive(currentUser)) {
-			User.deactivate(currentUser);
-		} else {
-			currentUser.active = true;
-		}
-		updateUserDisplay();
-	}
-};
-
-function updateUserDisplay() {
-	if (currentUser) {
-		const active = User.isActive(currentUser);
-		$("user-result").textContent = `${User.displayName(currentUser)} - active: ${active}`;
-	}
-}
-
-// Counter handlers
-$("counter-increment").onclick = () => { Counter.increment(counter); updateCounter(); };
-$("counter-decrement").onclick = () => { Counter.decrement(counter); updateCounter(); };
-$("counter-add-5").onclick = () => { Counter.add(counter, 5); updateCounter(); };
-$("counter-reset").onclick = () => { Counter.reset(counter); updateCounter(); };
-
-function updateCounter() {
-	$("counter-result").textContent = `Counter: ${Counter.get(counter)}`;
-}
-
-// Math handlers
-$("calc-add").onclick = () => {
-	const a = parseInt($("num-a").value);
-	const b = parseInt($("num-b").value);
-	$("math-result").textContent = `Result: ${add(a, b)}`;
-};
-
-$("calc-multiply").onclick = () => {
-	const a = parseInt($("num-a").value);
-	const b = parseInt($("num-b").value);
-	$("math-result").textContent = `Result: ${multiply(a, b)}`;
-};
-
-$("calc-factorial").onclick = () => {
-	const n = parseInt($("factorial-input").value);
-	$("factorial-result").textContent = `Result: ${factorial(n)}`;
-};
-
-$("check-even").onclick = () => {
-	const n = parseInt($("factorial-input").value);
-	$("factorial-result").textContent = `Result: ${isEven(n) ? "Yes, even" : "No, odd"}`;
-};
-
-// Greet handler
-$("greet-btn").onclick = () => {
-	const name = $("greet-name").value;
-	$("greet-result").textContent = greet(name);
-};
-
-// Island handlers: each calls into the crate's WebAssembly
-$("island-checksum").onclick = () => {
-	$("island-result").textContent = `Checksum: ${checksum($("island-text").value)}`;
-};
-
-$("island-counts").onclick = () => {
-	const counts = byteCounts($("island-text").value);
-	$("island-result").textContent = `Bytes: ${counts.map(([byte, count]) => `${byte}x${count}`).join(" ")}`;
-};
-
-$("island-byte").onclick = () => {
-	const index = parseInt($("island-index").value);
-	try {
-		$("island-byte-result").textContent = `Byte: ${byteAt($("island-text").value, index)}`;
-	} catch (error) {
-		// A panic in the island arrives here as the panic it is.
-		$("island-byte-result").textContent = `Panicked: ${error.message}`;
-	}
-};
-
-// Run initial tests and display results
 const tests = [
 	["User.make creates user", () => User.make(1, "Test", "test@test.com").name === "Test"],
 	["User.isActive returns true for new user", () => User.isActive(User.make(1, "A", "a@a.com"))],
 	["Counter starts at 0", () => Counter.get(Counter.make()) === 0],
-	["Counter.increment works", () => { const c = Counter.make(); Counter.increment(c); return Counter.get(c) === 1; }],
+	["Counter.increment works", () => {
+		const counter = Counter.make();
+		Counter.increment(counter);
+		return Counter.get(counter) === 1;
+	}],
 	["add(2,3) = 5", () => add(2, 3) === 5],
 	["multiply(4,5) = 20", () => multiply(4, 5) === 20],
 	["factorial(5) = 120", () => factorial(5) === 120],
@@ -135,14 +23,38 @@ const tests = [
 	["byteAt('abc', 1) in the island", () => byteAt("abc", 1) === 98],
 ];
 
-let passed = 0, failed = 0;
-const results = tests.map(([name, fn]) => {
-	try {
-		if (fn()) { passed++; return `passed: ${name}`; }
-		else { failed++; return `failed: ${name}`; }
-	} catch (e) { failed++; return `failed: ${name} - ${e.message}`; }
-});
+/** Each test's outcome, and the counts. */
+function runTests() {
+	const outcomes = tests.map(([name, test]) => {
+		try {
+			return test() ? { name, passed: true } : { name, passed: false, reason: "" };
+		} catch (error) {
+			return { name, passed: false, reason: ` - ${error.message}` };
+		}
+	});
+	const passed = outcomes.filter((outcome) => outcome.passed).length;
+	return { outcomes, passed, failed: outcomes.length - passed };
+}
 
-$("test-results").innerHTML = results.map(r =>
-	`<div class="${r.startsWith("passed") ? "success" : "error"}">${r}</div>`
-).join("") + `<div><strong>${passed} passed, ${failed} failed</strong></div>`;
+window.__rydshiftTests = { User, Counter, add, multiply, factorial, isEven, greet, checksum, byteAt, byteCounts, runTests };
+
+const element = (id) => document.getElementById(id);
+
+element("island-byte").onclick = () => {
+	const index = parseInt(element("island-index").value);
+	try {
+		element("island-byte-result").textContent = `Byte: ${byteAt(element("island-text").value, index)}`;
+	} catch (error) {
+		// A panic in the island arrives here as the panic it is.
+		element("island-byte-result").textContent = `Panicked: ${error.message}`;
+	}
+};
+
+const { outcomes, passed, failed } = runTests();
+element("test-results").innerHTML = outcomes
+	.map((outcome) =>
+		outcome.passed
+			? `<div class="success">passed: ${outcome.name}</div>`
+			: `<div class="error">failed: ${outcome.name}${outcome.reason}</div>`
+	)
+	.join("") + `<div><strong>${passed} passed, ${failed} failed</strong></div>`;

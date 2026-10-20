@@ -12,9 +12,10 @@
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
     "declaration": true,
+    "allowJs": true,
     "outDir": "./dist",
     "rootDir": "./src"
   },
-  "include": ["./src/**/*.ts"],
+  "include": ["./src/**/*.ts", "./src/browser/host.js"],
   "exclude": ["dist", "node_modules", "test"]
 }

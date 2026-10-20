@@ -4,15 +4,15 @@
  * These tests verify that transpiled Rust code works correctly
  * when bundled for the browser and served by `index.ts`.
  */
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Loop & Stress Tests", () => {
 	test("should increment counter 100 times in a loop", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.make();
 			for (let i = 0; i < 100; i++) {
 				Counter.increment(counter);
@@ -24,11 +24,10 @@ test.describe("Loop & Stress Tests", () => {
 	});
 
 	test("should decrement counter from 50 to 0 in a loop", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.withValue(50);
 			for (let i = 0; i < 50; i++) {
 				Counter.decrement(counter);
@@ -42,11 +41,10 @@ test.describe("Loop & Stress Tests", () => {
 	test("should handle alternating increment/decrement 100 times", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.make();
 			for (let i = 0; i < 100; i++) {
 				Counter.increment(counter);
@@ -61,11 +59,10 @@ test.describe("Loop & Stress Tests", () => {
 	test("should create and toggle user active status 20 times", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user = User.make(1, "ToggleTest", "toggle@test.com");
 			const states: boolean[] = [];
 
@@ -93,22 +90,16 @@ test.describe("Loop & Stress Tests", () => {
 	});
 
 	test("should calculate factorial for 0-12 in a loop", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { factorial } = (window as any).__rydshiftTests;
+			const { factorial } = window.__rydshiftTests;
 			const expected = [1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600];
 			const results: { n: number; expected: number; actual: number; match: boolean }[] = [];
 
-			for (let n = 0; n <= 12; n++) {
-				const actual = factorial(n);
-				results.push({
-					n,
-					expected: expected[n],
-					actual,
-					match: actual === expected[n],
-				});
+			for (const [input, value] of expected.entries()) {
+				const actual = factorial(input);
+				results.push({ n: input, expected: value, actual, match: actual === value });
 			}
 
 			return results;
@@ -120,11 +111,10 @@ test.describe("Loop & Stress Tests", () => {
 	});
 
 	test("should handle 1000 add operations", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.make();
 			for (let i = 0; i < 1000; i++) {
 				Counter.add(counter, 1);
@@ -156,11 +146,10 @@ test.describe("Rapid Operations (Concurrency Stress)", () => {
 	});
 
 	test("should handle rapid factorial calculations", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { factorial } = (window as any).__rydshiftTests;
+			const { factorial } = window.__rydshiftTests;
 			const results: number[] = [];
 
 			// Calculate factorials 0-10 as fast as possible
@@ -175,11 +164,10 @@ test.describe("Rapid Operations (Concurrency Stress)", () => {
 	});
 
 	test("should handle rapid user operations", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const users: { name: string; active: boolean }[] = [];
 
 			// Create 50 users rapidly
@@ -206,11 +194,10 @@ test.describe("Rapid Operations (Concurrency Stress)", () => {
 	test("should handle interleaved operations on multiple counters", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counters = [
 				Counter.make(),
 				Counter.make(),
@@ -221,12 +208,10 @@ test.describe("Rapid Operations (Concurrency Stress)", () => {
 
 			// Interleaved operations
 			for (let round = 0; round < 100; round++) {
-				for (let c = 0; c < counters.length; c++) {
-					Counter.increment(counters[c]);
-				}
+				for (const counter of counters) Counter.increment(counter);
 			}
 
-			return counters.map((c) => Counter.get(c));
+			return counters.map((counter) => Counter.get(counter));
 		});
 
 		// Each counter should have 100
@@ -234,13 +219,10 @@ test.describe("Rapid Operations (Concurrency Stress)", () => {
 	});
 
 	test("should handle mixed rapid operations", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter, User, add, multiply, factorial, isEven, greet } = (
-				window as any
-			).__rydshiftTests;
+			const { Counter, User, add, multiply, factorial, isEven, greet } = window.__rydshiftTests;
 			const results: string[] = [];
 
 			for (let i = 0; i < 50; i++) {

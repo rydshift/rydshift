@@ -1,0 +1,179 @@
+// The tokens of what not every engine ships, each from detecting it.
+//
+// Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
+// again; never edit it.
+
+/// Proof that the scope has `HTMLElement.onkeypress`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlElementOnkeypress {
+    _detected: (),
+}
+
+impl HtmlElementOnkeypress {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onkeypress"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLElement.onscrollend`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlElementOnscrollend {
+    _detected: (),
+}
+
+impl HtmlElementOnscrollend {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onscrollend"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLElement.onwheel`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlElementOnwheel {
+    _detected: (),
+}
+
+impl HtmlElementOnwheel {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onwheel"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLElement.virtualKeyboardPolicy`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLElement.virtualKeyboardPolicy`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlElementVirtualKeyboardPolicy {
+    _detected: (),
+}
+
+impl HtmlElementVirtualKeyboardPolicy {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "HTMLElement.virtualKeyboardPolicy")
+    )]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLLinkElement.blocking`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.blocking`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlLinkElementBlocking {
+    _detected: (),
+}
+
+impl HtmlLinkElementBlocking {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLLinkElement.blocking"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLLinkElement.fetchPriority`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.fetchPriority`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlLinkElementFetchPriority {
+    _detected: (),
+}
+
+impl HtmlLinkElementFetchPriority {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "HTMLLinkElement.fetchPriority")
+    )]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLStyleElement.blocking`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLStyleElement.blocking`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlStyleElementBlocking {
+    _detected: (),
+}
+
+impl HtmlStyleElementBlocking {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLStyleElement.blocking"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLBodyElement.onorientationchange`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.orientationchange_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlBodyElementOnorientationchange {
+    _detected: (),
+}
+
+impl HtmlBodyElementOnorientationchange {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "HTMLBodyElement.onorientationchange")
+    )]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLBodyElement.onbeforeunload`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlBodyElementOnbeforeunload {
+    _detected: (),
+}
+
+impl HtmlBodyElementOnbeforeunload {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "HTMLBodyElement.onbeforeunload")
+    )]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLBodyElement.onpagereveal`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlBodyElementOnpagereveal {
+    _detected: (),
+}
+
+impl HtmlBodyElementOnpagereveal {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "HTMLBodyElement.onpagereveal")
+    )]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}

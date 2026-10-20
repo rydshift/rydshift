@@ -68,7 +68,6 @@ pub mod slice;
 pub mod special;
 pub mod string;
 pub mod vec;
-pub mod web;
 
 use super::operator::{BinaryOp, UnaryOp};
 use cell::CellFunction;
@@ -92,7 +91,6 @@ use range::RangeFunction;
 use slice::SliceFunction;
 use string::StringFunction;
 use vec::VecFunction;
-use web::WebFunction;
 
 /// A type of the standard library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -455,8 +453,6 @@ pub enum StdItem {
     Vec(VecFunction),
     Library(LibraryFunction),
     CollectionMethod(CollectionCall),
-    /// A function of the browser, which the `mirror` crate declares.
-    Web(WebFunction),
 }
 
 impl StdItem {
@@ -486,7 +482,6 @@ impl StdItem {
                     .or_else(|| SliceFunction::parse(path).map(Self::Slice))
                     .or_else(|| LibraryFunction::parse(path).map(Self::Library))
                     .or_else(|| CollectionCall::parse(path).map(Self::CollectionMethod))
-                    .or_else(|| WebFunction::parse(path).map(Self::Web))
             })
     }
 }

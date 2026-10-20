@@ -1,0 +1,296 @@
+// Host bindings whose Rust types do not say what the platform's operation takes or gives.
+
+pub enum Absent {}
+
+#[cfg_attr(rydshift, rydshift::host(interface = "Thing"))]
+pub struct Thing {
+    absent: Absent,
+}
+
+#[cfg_attr(rydshift, rydshift::host(promise))]
+pub struct Promised<T> {
+    pub absent: Absent,
+    settles: std::marker::PhantomData<T>,
+}
+
+#[cfg_attr(rydshift, rydshift::host(promise))]
+pub struct Unsettled {
+    pub absent: Absent,
+}
+
+pub fn hold(promise: &Unsettled) -> bool {
+//~^ ERROR rydshift: the crate's promise future names what it settles to
+    let _ = promise;
+    //~^ ERROR rydshift: the crate's promise future names what it settles to
+    true
+}
+
+#[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+pub struct SyntaxError(pub Thing);
+
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+pub struct Options {
+    pub mode: Option<String>,
+    //~^ ERROR rydshift: a field of a dictionary names its member: `rydshift::host(member = "..")`
+}
+
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+pub struct Point {
+    #[cfg_attr(rydshift, rydshift::host(member = "x"))]
+    pub x: f64,
+}
+
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+pub enum Mode {
+    #[cfg_attr(rydshift, rydshift::host(value = "fast"))]
+    Fast,
+    Slow,
+    //~^ ERROR rydshift: a variant of an enumeration names its string: `rydshift::host(value = "..")`
+}
+
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+pub enum Speed {
+    #[cfg_attr(rydshift, rydshift::host(value = "fast"))]
+    Fast(u8),
+    //~^ ERROR rydshift: `u8` is not a feature's token
+}
+
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+pub enum Pace {
+    #[cfg_attr(rydshift, rydshift::host(value = "steady"))]
+    Steady(Proof, Proof),
+    //~^ ERROR rydshift: a variant of an enumeration holds nothing, or the token of the feature its string is
+}
+
+#[cfg_attr(rydshift, rydshift::host(detected))]
+pub struct Lone<T> {
+//~^ ERROR rydshift: a detected value is a struct of the feature's token and the value
+    pub value: T,
+}
+
+#[cfg_attr(rydshift, rydshift::host(detected))]
+pub struct Unproven<T> {
+    pub feature: u8,
+    pub value: T,
+}
+
+#[cfg_attr(rydshift, rydshift::host(arguments))]
+pub struct Corner {
+    pub x: f64,
+    pub y: f64,
+}
+
+#[cfg_attr(rydshift, rydshift::host(union))]
+pub enum Either {
+    #[cfg_attr(rydshift, rydshift::host(value = "thing"))]
+    Thing(Thing),
+    //~^ ERROR rydshift: a variant of a union says how it is told: `rydshift::host(instance_of = "..")` or `type_of`
+    Text(String),
+}
+
+#[cfg_attr(rydshift, rydshift::host(union))]
+pub enum Pair {
+    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    Both(String, String),
+    //~^ ERROR rydshift: a variant of a union holds one value
+}
+
+#[cfg_attr(rydshift, rydshift::host(union))]
+pub enum Untold {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "Thing"))]
+    Thing(Thing),
+    Text(String),
+}
+
+#[cfg_attr(rydshift, rydshift::host(exceptions))]
+pub enum Failures {
+    Syntax(Thing),
+    //~^ ERROR rydshift: a variant of exceptions holds the exception and says how it is told: `rydshift::host(dom_exception = "..")` or `error`
+}
+
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy)]
+pub struct Proof {
+    _detected: (),
+}
+
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+pub struct Handlers {
+    #[cfg_attr(rydshift, rydshift::host(member = "onload"))]
+    pub onload: Option<Box<dyn FnMut()>>,
+}
+
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+pub struct Proven {
+    #[cfg_attr(rydshift, rydshift::host(member = "proof"))]
+    pub proof: Proof,
+}
+
+#[cfg_attr(rydshift, rydshift::host(function))]
+pub struct JsFunction {
+    pub absent: Absent,
+}
+
+impl Thing {
+    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    pub fn size() -> u32 {
+    //~^ ERROR rydshift: this host binding does not take the parameters its operation does
+        0
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "log", variadic))]
+    pub fn log(&self, last: u32) {
+    //~^ ERROR rydshift: a variadic host binding takes a slice last
+        let _ = last;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "parse", throws))]
+    pub fn parse(&self) -> u32 {
+    //~^ ERROR rydshift: a host binding that throws gives a `Result`
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "load", promise))]
+    pub fn load(&self) -> u32 {
+    //~^ ERROR rydshift: a host binding of a promise gives the crate's promise future
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "check", throws))]
+    pub fn check(&self) -> Result<u32, u32> {
+    //~^ ERROR rydshift: `u32` is not what a binding that throws gives: exceptions, one exception or `JsError`
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "settle", promise))]
+    pub fn settle(&self) -> Promised<()> {
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "Thing"))]
+    pub fn detect(&self) -> bool {
+    //~^ ERROR rydshift: feature detection gives `Option` of a token whose fields are all `()`
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "letter"))]
+    pub fn letter(&self, letter: char) {
+    //~^ ERROR rydshift: a value of `char` does not cross to the platform
+        let _ = letter;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "configure"))]
+    pub fn configure(&self, options: &Options) {
+        let _ = options;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "run"))]
+    pub fn run(&self, mode: Mode) {
+        let _ = mode;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "run"))]
+    pub fn speed(&self, speed: Speed) {
+        let _ = speed;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "run"))]
+    pub fn pace(&self, pace: Pace) {
+        let _ = pace;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "run"))]
+    pub fn alone(&self, mode: Lone<String>) {
+        let _ = mode;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "run"))]
+    pub fn unproven(&self, mode: Unproven<String>) {
+    //~^ ERROR rydshift: `u8` is not a feature's token
+        let _ = mode;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "place"))]
+    pub fn place(&self, corner: Corner, scale: f64) {
+    //~^ ERROR rydshift: an operation's arguments are the last parameter of its binding, and nothing else holds them
+        let _ = (corner, scale);
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "corner"))]
+    pub fn corner(&self) -> Corner {
+    //~^ ERROR rydshift: an operation's arguments are the last parameter of its binding, and nothing else holds them
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "take"))]
+    pub fn take(&self, either: Either) {
+        let _ = either;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "pair"))]
+    pub fn pair(&self, pair: Pair) {
+        let _ = pair;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "give"))]
+    pub fn give(&self) -> Untold {
+    //~^ ERROR rydshift: the platform gives `Untold`, which holds a union with a variant that cannot be told apart
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "raise"))]
+    pub fn raise(&self, error: SyntaxError) {
+    //~^ ERROR rydshift: an exception crosses only as what a binding that throws gives
+        let _ = error;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "fail", throws))]
+    pub fn fail(&self) -> Result<(), Failures> {
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(runtime = "callback"))]
+    pub fn listen(&self, closure: Box<dyn FnMut(Point)>) -> JsFunction {
+    //~^ ERROR rydshift: a closure the platform calls cannot take `Point`, which holds a dictionary
+        let _ = closure;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(runtime = "callback"))]
+    pub fn receive(&self, closure: Box<dyn FnMut(Untold)>) -> JsFunction {
+    //~^ ERROR rydshift: the platform gives `Untold`, which holds a union with a variant that cannot be told apart
+        let _ = closure;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "handlers"))]
+    pub fn handlers(&self) -> Handlers {
+    //~^ ERROR rydshift: the platform gives `Handlers`, which holds a closure: a function of the platform's is a host function
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "proven"))]
+    pub fn proven(&self) -> Proven {
+    //~^ ERROR rydshift: the platform gives `Proven`, which holds a feature's token: only detection makes one
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift::host(method = "prove"))]
+    pub fn prove(&self, proven: &Proven) {
+    //~^ ERROR rydshift: `&Proven` holds a feature's token, which is never handed to the platform
+        let _ = proven;
+        match self.absent {}
+    }
+}

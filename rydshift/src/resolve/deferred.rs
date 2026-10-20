@@ -13,7 +13,7 @@ use super::Resolver;
 use crate::ir::Module;
 use crate::ir::item::Item;
 use crate::ir::reach::{ReachUnit, reach_units};
-use crate::ir::symbol::{Location, SymbolId};
+use crate::ir::symbol::{Location, ModuleId, SymbolId};
 use crate::island::classification::Owner;
 use crate::link::{Diagnostic, Failure};
 
@@ -125,10 +125,7 @@ impl Resolver<'_> {
     }
 
     fn def_id_of(&self, symbol: SymbolId) -> Option<DefId> {
-        self.symbol_ids
-            .borrow()
-            .iter()
-            .find_map(|(def_id, id)| (*id == symbol).then_some(*def_id))
+        self.def_ids.borrow().get(&symbol).copied()
     }
 
     /// Where `span` is, in the source the code it is in was written in.
@@ -287,6 +284,33 @@ impl Resolver<'_> {
                 self.failure.set(Some(diagnostic.emit_err()));
                 self.failed_modules.borrow_mut().insert(module.id);
             }
+        }
+    }
+
+    /// Leaves out every module that names an item of a module left out, until none does: the
+    /// build has failed with the cause, and what names a missing item cannot be generated.
+    pub(super) fn leave_out_dependents(&self, modules: &[Module]) {
+        let symbols = self.symbols.borrow();
+        let mut failed = self.failed_modules.borrow_mut();
+        loop {
+            let newly: Vec<ModuleId> = modules
+                .iter()
+                .filter(|module| !failed.contains(&module.id))
+                .filter(|module| {
+                    module.items.iter().flat_map(reach_units).any(|unit| {
+                        unit.uses.iter().any(|used| {
+                            symbols
+                                .get(*used)
+                                .is_some_and(|symbol| failed.contains(&symbol.module))
+                        })
+                    })
+                })
+                .map(|module| module.id)
+                .collect();
+            if newly.is_empty() {
+                return;
+            }
+            failed.extend(newly);
         }
     }
 

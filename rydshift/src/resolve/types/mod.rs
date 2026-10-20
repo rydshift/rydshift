@@ -276,6 +276,9 @@ impl<'tcx> Resolver<'tcx> {
                     })
                 }
             }
+            TyKind::Adt(adt, args) if let Some(host) = self.host_type(adt.did(), args, span) => {
+                host
+            }
             TyKind::Adt(adt, args) if self.is_user(adt.did()) => match self.symbol_of(adt.did()) {
                 Some(symbol) => Type::Adt(
                     symbol,

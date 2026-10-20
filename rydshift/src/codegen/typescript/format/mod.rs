@@ -154,7 +154,6 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::CollectionMethod(call) => {
                 self.collection_method(call, impls, layouts, arguments, values.collect(), span)
             }
-            StdItem::Web(function) => self.web_call(function, values.collect()),
             StdItem::Library(function) => {
                 let (namespace, member) = library_member(function);
                 let mut operands: Vec<_> = values.collect();

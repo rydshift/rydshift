@@ -96,7 +96,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.call_proofs(destructor.did, impl_arguments, span)
     }
 
-    pub(super) fn call_proofs(
+    pub(in crate::resolve) fn call_proofs(
         &self,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,

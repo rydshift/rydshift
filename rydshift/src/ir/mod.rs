@@ -39,6 +39,7 @@ pub mod constructor;
 pub mod expression;
 pub mod format;
 pub mod generics;
+pub mod host;
 pub mod island;
 pub mod item;
 pub mod layout;

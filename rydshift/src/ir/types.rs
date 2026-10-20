@@ -75,9 +75,38 @@ pub enum Type {
     Adt(SymbolId, Vec<Type>),
     /// A type of the standard library, with its type arguments.
     Std(StdType, Vec<Type>),
-    /// A type the host platform provides, by the name the platform gives it: a DOM `Element`.
-    /// It is opaque here, and a back end either has it or rejects it.
-    Host(String),
+    /// A type the host platform provides: a struct a crate declares with
+    /// `#[rydshift::host(..)]`, whose values are the platform's own. Nothing of the crate
+    /// drops one.
+    Host(HostType),
+}
+
+/// What a host type is on the platform.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub enum HostType {
+    /// An object of an interface, by the platform's name for it: `Element`.
+    Interface(String),
+    /// Any value of the platform.
+    Value,
+    /// A function of the platform, which a callback is.
+    Function,
+    /// A class of the runtime's that stands for the platform, over Rust types: the future of a
+    /// promise over what it settles to, a worker over the messages it is sent and sends.
+    Runtime {
+        class: HostClass,
+        arguments: Vec<Type>,
+    },
+}
+
+/// A class of the runtime's that a host type is.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum HostClass {
+    /// The platform's promise, as a future that settles to its argument.
+    Promise,
+    /// A worker the program spawned, sent its first argument and sending its second.
+    Worker,
+    /// A worker's own side: sent its first argument, sending its second.
+    WorkerScope,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
@@ -125,32 +154,65 @@ pub enum StdAssociatedType {
     Target,
 }
 
-impl StdAssociatedType {
-    pub fn parse(name: &str) -> Option<Self> {
-        match name {
-            "Err" => Some(Self::Err),
-            "Error" => Some(Self::Error),
-            "IntoIter" => Some(Self::IntoIter),
-            "Item" => Some(Self::Item),
-            "Output" => Some(Self::Output),
-            "Target" => Some(Self::Target),
-            _ => None,
-        }
-    }
-
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Err => "Err",
-            Self::Error => "Error",
-            Self::IntoIter => "IntoIter",
-            Self::Item => "Item",
-            Self::Output => "Output",
-            Self::Target => "Target",
-        }
-    }
-}
-
 impl Type {
+    /// The type parameters the type mentions, in the order it mentions them, after `found`.
+    pub fn collect_parameters(&self, found: &mut Vec<GenericParamId>) {
+        match self {
+            Type::Parameter(parameter) => {
+                if !found.contains(parameter) {
+                    found.push(parameter.clone());
+                }
+            }
+            Type::Reference { pointee, .. } => pointee.collect_parameters(found),
+            Type::Slice(element) | Type::Array { element, .. } => element.collect_parameters(found),
+            Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+                for part in parts {
+                    part.collect_parameters(found);
+                }
+            }
+            Type::Function {
+                params,
+                output,
+                captures,
+                ..
+            } => {
+                for param in params {
+                    param.collect_parameters(found);
+                }
+                output.collect_parameters(found);
+                if let Captures::Owned(owned) = captures {
+                    for owned in owned {
+                        owned.collect_parameters(found);
+                    }
+                }
+            }
+            Type::TraitObject(object) => {
+                for (_, associated) in &object.associated {
+                    associated.collect_parameters(found);
+                }
+            }
+            Type::Projection { trait_ref, .. } => {
+                trait_ref.self_ty.collect_parameters(found);
+                for argument in &trait_ref.arguments {
+                    argument.collect_parameters(found);
+                }
+            }
+            Type::Host(HostType::Runtime { arguments, .. }) => {
+                for argument in arguments {
+                    argument.collect_parameters(found);
+                }
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Host(_) => {}
+        }
+    }
+
     /// The type of the items of a standard iterator that says what it yields.
     pub fn iterator_item(&self) -> Option<&Type> {
         match self.peel_references() {
@@ -284,6 +346,9 @@ impl Type {
             Type::Adt(_, arguments) | Type::Std(_, arguments) => {
                 arguments.iter().any(Type::contains_trait_object)
             }
+            Type::Host(HostType::Runtime { arguments, .. }) => {
+                arguments.iter().any(Type::contains_trait_object)
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -293,6 +358,31 @@ impl Type {
             | Type::Float(_)
             | Type::Parameter(_)
             | Type::Host(_) => false,
+        }
+    }
+}
+
+impl StdAssociatedType {
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "Err" => Some(Self::Err),
+            "Error" => Some(Self::Error),
+            "IntoIter" => Some(Self::IntoIter),
+            "Item" => Some(Self::Item),
+            "Output" => Some(Self::Output),
+            "Target" => Some(Self::Target),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Err => "Err",
+            Self::Error => "Error",
+            Self::IntoIter => "IntoIter",
+            Self::Item => "Item",
+            Self::Output => "Output",
+            Self::Target => "Target",
         }
     }
 }

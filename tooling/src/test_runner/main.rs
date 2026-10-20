@@ -3,6 +3,8 @@
 mod arguments;
 mod binaries;
 mod compare;
+#[path = "../fixture_modules.rs"]
+mod fixture_modules;
 mod fixtures;
 mod identity;
 mod layout;
@@ -19,14 +21,14 @@ mod typecheck;
 use std::time::Instant;
 
 use arguments::{Arguments, Config, RunnerError, USAGE, parse_arguments};
-use fixtures::{build_mirror, check_requests, list_entries, select_modules};
+use fixtures::{build_mirror, check_requests, declared_modules, list_entries, select_modules};
 use process::{required_binary, workspace_root};
 use published::Variant;
 use rejections::check_rejections;
 use reports::print_reports;
 use suite::{SuiteReport, Tools, run_suite};
-use suites::SUITES;
 use suites::Suite;
+use suites::{Run, SUITES};
 
 fn run(config: Config) -> Result<bool, RunnerError> {
     let started = Instant::now();
@@ -36,7 +38,14 @@ fn run(config: Config) -> Result<bool, RunnerError> {
         fixture_probe: required_binary(&root, "fixture-probe")?,
         root,
     };
-    let entries = list_entries(&tools.fixture_probe, &tools.root, config.verbose)?;
+    let mut entries = list_entries(&tools.fixture_probe, &tools.root, config.verbose)?;
+    // The probe lists what it runs; a suite that never runs has its modules and no entries.
+    for suite in SUITES.iter().filter(|suite| suite.run == Run::Never) {
+        entries.insert(
+            suite.package.to_string(),
+            declared_modules(&tools.root, suite)?,
+        );
+    }
     check_requests(&config, &entries)?;
     build_mirror(&tools.root, config.verbose)?;
     let mut reports = Vec::new();

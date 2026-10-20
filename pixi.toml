@@ -15,6 +15,9 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe"] }
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
+"generate:browser" = "deno run -A tooling/browser/generate.ts"
+# The generator's rules on small samples of IDL and specification text.
+"test:generator" = "deno check tooling/browser && npx vitest run --root tooling/browser"
 "build:mirror" = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript"
 "build:kernel" = "cargo build -p mirror_kernel --lib --release --target wasm32-unknown-unknown"
 # Rust's sorts and binary heap, run natively: what a sort does depends on the host's layout,

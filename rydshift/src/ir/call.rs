@@ -36,6 +36,8 @@ pub enum CallItem {
         method: TraitMethodId,
     },
     Std(StdItem),
+    /// An operation on the platform.
+    Host(Box<super::host::HostCall>),
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]

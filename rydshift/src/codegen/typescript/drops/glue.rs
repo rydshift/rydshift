@@ -27,7 +27,7 @@ use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
-use mentions::{glue_function_drops, opaque_types, type_parameters};
+use mentions::{glue_function_drops, opaque_types};
 
 /// The namespace whose `drop` gives back what a value of the type holds: the type's own for a
 /// guard, a pointer or a future, and `Iter` for everything that is an iterator.
@@ -215,7 +215,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // has a record: it takes the parameters its type mentions as its own, stands each
         // associated type for one more, and takes the glue of each of them.
         let mut mentioned = Vec::new();
-        type_parameters(ty, &mut mentioned);
+        ty.collect_parameters(&mut mentioned);
         let opaque = opaque_types(ty);
         let handed: Vec<(Type, String)> = opaque
             .iter()

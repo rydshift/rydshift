@@ -188,9 +188,10 @@ impl Naming {
                                 naming.exports.insert(implementation.symbol);
                             }
                         }
-                        let inherent = implementation.trait_ref.is_none();
+                        let on_its_type = implementation.on_its_type();
                         for function in &implementation.functions {
-                            if !inherent && let Some(symbol) = krate.symbols.get(function.symbol) {
+                            if !on_its_type && let Some(symbol) = krate.symbols.get(function.symbol)
+                            {
                                 let binding = scope.fresh(&value_case(&symbol.name));
                                 naming.symbols.insert(
                                     function.symbol,

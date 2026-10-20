@@ -35,6 +35,10 @@ fn write_tsconfig(
     if directory.join(ROOT_MODULE).is_file() {
         files.push(format!("    \"{ROOT_MODULE}\""));
     }
+    // The module a worker loads is beside the module of its function, and nothing imports it.
+    for worker in worker_modules(directory, directory)? {
+        files.push(format!("    \"{}\"", worker.display()));
+    }
     files.push(format!("    \"{}\"", root.join(GLOBALS).display()));
     let files = files.join(",\n");
     // A published package the code imports is the file its specifier names.
@@ -54,6 +58,33 @@ fn write_tsconfig(
     fs::write(&path, content)
         .map_err(|error| RunnerError::io(format!("failed to write {}", path.display()), error))?;
     Ok(path)
+}
+
+/// The worker modules under `directory`, relative to `root`: `<module>.worker.<function>.ts`.
+fn worker_modules(root: &Path, directory: &Path) -> Result<Vec<PathBuf>, RunnerError> {
+    let entries = fs::read_dir(directory).map_err(|error| {
+        RunnerError::io(format!("failed to read {}", directory.display()), error)
+    })?;
+    let mut found = Vec::new();
+    for entry in entries {
+        let path = entry
+            .map_err(|error| {
+                RunnerError::io(format!("failed to read {}", directory.display()), error)
+            })?
+            .path();
+        if path.is_dir() {
+            found.extend(worker_modules(root, &path)?);
+        } else if path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.contains(".worker.") && name.ends_with(".ts"))
+            && let Ok(relative) = path.strip_prefix(root)
+        {
+            found.push(relative.to_path_buf());
+        }
+    }
+    found.sort();
+    Ok(found)
 }
 
 fn ensure_mirror_link(root: &Path, verbose: bool) -> Result<(), RunnerError> {

@@ -4,7 +4,8 @@
  * These tests verify that transpiled Rust code works correctly
  * when bundled for the browser and served by `index.ts`.
  */
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Page Load", () => {
 	test("should load the application", async ({ page }) => {
@@ -20,8 +21,7 @@ test.describe("Page Load", () => {
 			}
 		});
 
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		expect(errors).toEqual([]);
 	});
@@ -42,7 +42,7 @@ test.describe("Self-tests in Browser", () => {
 
 		// Check that no tests failed
 		const failedCount = await page.evaluate(() => {
-			const results = (window as any).__rydshiftTests?.runTests();
+			const results = window.__rydshiftTests?.runTests();
 			return results?.failed ?? -1;
 		});
 
@@ -54,7 +54,7 @@ test.describe("Self-tests in Browser", () => {
 		await page.waitForSelector("#test-results");
 
 		const passedCount = await page.evaluate(() => {
-			const results = (window as any).__rydshiftTests?.runTests();
+			const results = window.__rydshiftTests?.runTests();
 			return results?.passed ?? 0;
 		});
 
@@ -217,11 +217,10 @@ test.describe("Greet Function UI", () => {
 
 test.describe("Transpiled Code Direct Access", () => {
 	test("should be able to call User.make from browser", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { User } = (window as any).__rydshiftTests;
+			const { User } = window.__rydshiftTests;
 			const user = User.make(123, "E2EUser", "e2e@test.com");
 			return {
 				id: user.id,
@@ -238,11 +237,10 @@ test.describe("Transpiled Code Direct Access", () => {
 	});
 
 	test("should be able to use Counter from browser", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.withValue(50);
 			Counter.add(counter, 25);
 			Counter.decrement(counter);
@@ -255,12 +253,10 @@ test.describe("Transpiled Code Direct Access", () => {
 	test("should be able to call math functions from browser", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { add, multiply, factorial, isEven } = (window as any)
-				.__rydshiftTests;
+			const { add, multiply, factorial, isEven } = window.__rydshiftTests;
 			return {
 				sum: add(10, 20),
 				product: multiply(6, 7),

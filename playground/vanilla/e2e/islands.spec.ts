@@ -4,7 +4,8 @@
  * The functions under test are compiled to WebAssembly, loaded by the generated library from
  * beside itself, and called from the page like any other function of the crate.
  */
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Island", () => {
 	test("should load the island with the page and report no errors", async ({ page }) => {
@@ -76,11 +77,9 @@ test.describe("Island", () => {
 	});
 
 	test("should call the island many times over", async ({ page }) => {
-		await page.goto("/");
-		// The page's script waits for the island, and shows its results once it has run.
-		await expect(page.locator("#test-results")).toContainText("0 failed");
+		await openPage(page);
 		const sum = await page.evaluate(() => {
-			const { checksum } = (window as any).__rydshiftTests;
+			const { checksum } = window.__rydshiftTests;
 			let total = 0;
 			for (let index = 0; index < 2000; index += 1) total = (total + checksum(`text ${index}`)) >>> 0;
 			return total;

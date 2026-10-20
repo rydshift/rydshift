@@ -1,47 +1,24 @@
 /**
- * Unit tests for transpiled TypeScript bindings
- *
- * These tests verify that the Rust-to-TypeScript transpiler
- * generates correct, usable TypeScript code.
- *
- * Run `npm run transpile` first to generate the bindings.
+ * The playground's Rust crate, translated into `src/ts-bindings` (`npm run transpile`), run
+ * against jsdom's DOM.
  */
-import { describe, it, expect, beforeAll } from "vitest";
-import * as fs from "node:fs";
-import * as path from "node:path";
+import { describe, expect, it } from "vitest";
+import { Tally } from "../ts-bindings/index";
 
-const TS_BINDINGS_DIR = path.resolve(import.meta.dirname, "..", "ts-bindings");
+describe("Tally", () => {
+	it("builds its elements inside the root, counts clicks, and takes them down", () => {
+		const root = document.createElement("section");
+		document.body.append(root);
+		const tally = Tally.mount(root);
 
-describe("Transpiled TypeScript Bindings", () => {
-	describe("Generated Files", () => {
-		it("should have generated ts-bindings directory after transpile", () => {
-			const exists = fs.existsSync(TS_BINDINGS_DIR);
-			// This test validates the transpile step ran - it's expected to fail
-			// if you run `npm run test` without `npm run transpile` first
-			expect(exists).toBe(true);
-		});
+		const output = root.querySelector("output");
+		expect(output?.textContent).toBe("Clicks: 0");
+		root.querySelector("button")?.click();
+		root.querySelector("button")?.click();
+		expect(output?.textContent).toBe("Clicks: 2");
 
-		it("should contain TypeScript files after transpile", () => {
-			if (!fs.existsSync(TS_BINDINGS_DIR)) {
-				return; // Skip if directory doesn't exist
-			}
-
-			const files = fs.readdirSync(TS_BINDINGS_DIR);
-			const tsFiles = files.filter(
-				(f) => f.endsWith(".ts") || f.endsWith(".js"),
-			);
-			expect(tsFiles.length).toBeGreaterThan(0);
-		});
+		Tally.unmount(tally);
+		expect(root.childNodes.length).toBe(0);
+		root.remove();
 	});
-
-	// Add more specific tests once bindings are generated
-	// Example structure for testing generated types:
-	//
-	// describe('LoadResult Enum', () => {
-	//   it('should create Ok variant', async () => {
-	//     const { LoadResult } = await import('../ts-bindings');
-	//     const result = LoadResult.Ok({ data: 'test' });
-	//     expect(result.isOk()).toBe(true);
-	//   });
-	// });
 });

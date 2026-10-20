@@ -4,25 +4,18 @@
  * These tests verify that transpiled Rust code works correctly
  * when bundled for the browser and served by `index.ts`.
  */
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Type Coercion & NaN Tests", () => {
 	test("should reject NaN, which is not an i32", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { add } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
+			const { add } = window.__rydshiftTests;
 			return {
-				first: attempt(() => add(NaN, 5)),
-				second: attempt(() => add(5, NaN)),
+				first: window.__attempt(() => add(NaN, 5)),
+				second: window.__attempt(() => add(5, NaN)),
 			};
 		});
 
@@ -35,21 +28,13 @@ test.describe("Type Coercion & NaN Tests", () => {
 	});
 
 	test("should reject Infinity, which is not an i32", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { multiply } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
+			const { multiply } = window.__rydshiftTests;
 			return {
-				positive: attempt(() => multiply(Infinity, 2)),
-				negative: attempt(() => multiply(2, -Infinity)),
+				positive: window.__attempt(() => multiply(Infinity, 2)),
+				negative: window.__attempt(() => multiply(2, -Infinity)),
 			};
 		});
 
@@ -64,22 +49,14 @@ test.describe("Type Coercion & NaN Tests", () => {
 	});
 
 	test("should reject fractions, which are not i32s", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { add, multiply } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
+			const { add, multiply } = window.__rydshiftTests;
 			return {
 				// 3.7 + 2.3 is 6 in JavaScript; neither operand is an i32.
-				add: attempt(() => add(3.7, 2.3)),
-				multiply: attempt(() => multiply(2.5, 4)),
+				add: window.__attempt(() => add(3.7, 2.3)),
+				multiply: window.__attempt(() => multiply(2.5, 4)),
 			};
 		});
 
@@ -93,44 +70,34 @@ test.describe("Type Coercion & NaN Tests", () => {
 		});
 	});
 
-	test("should leave the result alone when the inputs are empty", async ({
-		page,
-	}) => {
+	test("should show why empty inputs are not numbers", async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(`${error.name}: ${error.message}`));
 		await page.goto("/");
 
-		// parseInt("") is NaN, which the generated function rejects.
+		// The handler is Rust: `"".parse::<i32>()` fails, and the page shows the error.
 		await page.fill("#num-a", "");
 		await page.fill("#num-b", "");
 		await page.click("#calc-add");
 
-		await expect(page.locator("#math-result")).toHaveText("Result: -");
-		expect(errors).toEqual(["TypeError: expected a value of type i32, found NaN"]);
+		await expect(page.locator("#math-result")).toHaveText("Result: cannot parse integer from empty string");
+		expect(errors).toEqual([]);
 	});
 
 	test("should reject values of other JavaScript types", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		// Rust checks argument types at compile time. A JavaScript caller is checked on entry.
 		const result = await page.evaluate(() => {
-			const { add, multiply, greet } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
+			const { add, multiply, greet } = window.__rydshiftTests;
 			return {
-				string: attempt(() => add("abc" as any, 5)),
-				numericString: attempt(() => multiply("3" as any, 2)),
-				emptyString: attempt(() => add("" as any, 5)),
-				object: attempt(() => add({} as any, 5)),
-				null: attempt(() => add(null as any, 5)),
-				undefined: attempt(() => add(undefined as any, 5)),
-				numberAsString: attempt(() => greet(7 as any)),
+				string: window.__attempt(() => Reflect.apply(add, undefined, ["abc", 5])),
+				numericString: window.__attempt(() => Reflect.apply(multiply, undefined, ["3", 2])),
+				emptyString: window.__attempt(() => Reflect.apply(add, undefined, ["", 5])),
+				object: window.__attempt(() => Reflect.apply(add, undefined, [{}, 5])),
+				null: window.__attempt(() => Reflect.apply(add, undefined, [null, 5])),
+				undefined: window.__attempt(() => Reflect.apply(add, undefined, [undefined, 5])),
+				numberAsString: window.__attempt(() => Reflect.apply(greet, undefined, [7])),
 			};
 		});
 
@@ -148,28 +115,20 @@ test.describe("Type Coercion & NaN Tests", () => {
 	});
 
 	test("should count up to i32::MAX and panic past it", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.withValue(2147483646);
 			Counter.increment(counter);
 			const atMax = Counter.get(counter);
-			const pastMax = attempt(() => Counter.increment(counter));
+			const pastMax = window.__attempt(() => Counter.increment(counter));
 			return {
 				atMax,
 				pastMax,
 				// The failed increment left the counter as it was.
 				afterPanic: Counter.get(counter),
-				notAnI32: attempt(() => Counter.withValue(Number.MAX_SAFE_INTEGER - 1)),
+				notAnI32: window.__attempt(() => Counter.withValue(Number.MAX_SAFE_INTEGER - 1)),
 			};
 		});
 

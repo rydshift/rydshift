@@ -4,7 +4,7 @@
 use super::{References, proofs_symbols};
 use crate::ir::call::TraitId;
 use crate::ir::pattern::{BindingRead, Pattern};
-use crate::ir::types::{AssociatedTypeId, Type};
+use crate::ir::types::{AssociatedTypeId, HostType, Type};
 
 pub(super) fn pattern_symbols(pattern: &Pattern, symbols: &mut dyn References) {
     match pattern {
@@ -99,6 +99,11 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
             }
             if let AssociatedTypeId::User(symbol) = associated {
                 symbols.symbol(*symbol);
+            }
+        }
+        Type::Host(HostType::Runtime { arguments, .. }) => {
+            for argument in arguments {
+                type_symbols(argument, symbols);
             }
         }
         Type::Unit

@@ -10,9 +10,9 @@ mod proofs;
 mod site;
 mod slices;
 mod std_traits;
+mod templates;
 mod values;
 
-use rustc_ast::LitKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{
@@ -22,7 +22,7 @@ use rustc_middle::ty::{
 use rustc_span::sym;
 
 use super::body::BodyResolver;
-use super::format::decode;
+use super::host::HostItem;
 use super::layouts::DemandKind;
 use super::paths::std_key;
 use crate::ir::call::{
@@ -38,7 +38,7 @@ use crate::ir::std_item::special::SpecialCall;
 use crate::ir::std_item::{StdItem, StdTrait, StdType};
 use crate::ir::symbol::SymbolId;
 use crate::ir::types::Type;
-use site::{CallOperands, CallSite};
+pub(in crate::resolve) use site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub fn call(&mut self, id: ExprId, fun: ExprId, args: &[ExprId]) -> Expression {
@@ -85,6 +85,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
         let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);
+        // A host binding is the operation on the platform, whether it is called by its name or
+        // as the method of an impl a trait call selects.
+        let (callee, callee_args) = match &resolved_trait_method {
+            Some((_, target, selected)) => (*target, *selected),
+            None => (def_id, generic_args),
+        };
+        if let Some(HostItem::Binding(binding)) = self.resolver.host_item(callee) {
+            return self.host_call(site, callee, callee_args, binding, operands);
+        }
         let kind = if let Some((symbol, target, selected_args)) = resolved_trait_method {
             ExpressionKind::Call {
                 call: Call {
@@ -467,33 +476,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     fn container_element(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
         match ty.peel_refs().kind() {
             TyKind::Adt(_, arguments) => arguments.types().next(),
-            _ => None,
-        }
-    }
-
-    /// `Arguments::new(template, &[arguments])` with its template decoded.
-    fn format_arguments(&mut self, args: &[ExprId]) -> Option<ExpressionKind> {
-        let (template, arguments) = match args {
-            [template, arguments] => (*template, *arguments),
-            _ => return None,
-        };
-        let template = decode(&self.byte_string(template)?)?;
-        Some(ExpressionKind::FormatArguments {
-            template,
-            arguments: Box::new(self.expr(arguments)),
-        })
-    }
-
-    /// The bytes of a byte-string literal, through scopes, borrows and derefs.
-    fn byte_string(&self, id: ExprId) -> Option<Vec<u8>> {
-        match &self.thir[id].kind {
-            ExprKind::Scope { value, .. }
-            | ExprKind::Borrow { arg: value, .. }
-            | ExprKind::Deref { arg: value } => self.byte_string(*value),
-            ExprKind::Literal { lit, .. } => match &lit.node {
-                LitKind::ByteStr(bytes, _) => Some(bytes.as_byte_str().to_vec()),
-                _ => None,
-            },
             _ => None,
         }
     }

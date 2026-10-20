@@ -7,6 +7,7 @@ mod capabilities;
 mod drops;
 pub(crate) mod expressions;
 mod format;
+mod host;
 mod imports;
 mod index;
 mod island;
@@ -40,6 +41,7 @@ use crate::ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind, Module};
 use drops::temporaries::{Holder, TemporaryFrame, WaitingOperand};
+use host::worker_modules;
 use index::CrateIndex;
 use island::{has_island, island_loader};
 use js::Js;
@@ -110,6 +112,7 @@ impl Backend for TypeScript {
         if has_island(krate) {
             files.push(island_loader(krate));
         }
+        files.extend(worker_modules(krate, &naming, &index, diagnostics, items));
         files
     }
 }
@@ -185,6 +188,11 @@ pub struct TsCodegen<'ir, 'a> {
     /// The binding that formats the trait object inside the wrappers of a fat pointer, while
     /// the record of those wrappers is being built.
     dyn_record: RefCell<Option<String>>,
+    /// The traits whose record types are being written, outermost first.
+    expanding_records: RefCell<Vec<SymbolId>>,
+    /// The code is written into a file beside the module's own, a worker's module, which
+    /// imports what the module declares as any other module does.
+    beside: Cell<bool>,
 }
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -232,6 +240,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             block_temporaries: RefCell::default(),
             waiting_operands: RefCell::default(),
             erase_dyn: Cell::new(false),
+            expanding_records: RefCell::default(),
+            beside: Cell::new(false),
             dyn_record: RefCell::default(),
         }
     }
@@ -304,6 +314,20 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.js.ty_ref(self.runtime_local(ty.as_str()), arguments)
     }
 
+    /// The key a field of the type `adt` has in the object that is a value of the type.
+    fn field_key(&self, adt: SymbolId, variant: usize, field: usize, span: SpanId) -> String {
+        match self.naming.fields.get(&(adt, variant, field)) {
+            Some(key) => key.clone(),
+            None => {
+                self.error(
+                    span,
+                    "rydshift: a field of a type whose fields are not named",
+                );
+                field.to_string()
+            }
+        }
+    }
+
     /// The expression naming an item of the crate from this module.
     fn symbol(&self, id: SymbolId, span: SpanId) -> JsExpression<'a> {
         let (Some(symbol), Some(name)) = (self.krate.symbols.get(id), self.naming.symbols.get(&id))
@@ -314,7 +338,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             );
         };
         let binding = &name.binding;
-        if symbol.module == self.module.id {
+        if symbol.module == self.module.id && !self.beside.get() {
             let base = self.js.ident(binding);
             return match name.member.as_deref() {
                 Some(member) => self.js.member(base, member),
@@ -339,7 +363,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             self.error(span, "rydshift: reference to a type that was not generated");
             return "never".to_string();
         };
-        if symbol.module == self.module.id {
+        if symbol.module == self.module.id && !self.beside.get() {
             return name.binding.clone();
         }
         if let Some(local) = self.imports.borrow().get(&name.host) {
@@ -396,8 +420,11 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
 
     fn generate_impl(&self, implementation: &'ir Impl) -> Vec<Statement<'a>> {
         let mut statements = Vec::new();
-        if implementation.trait_ref.is_some() {
-            for function in &implementation.functions {
+        if !implementation.on_its_type() {
+            // A dependency's impl of a platform type is generated as far as it is reached.
+            for function in implementation.functions.iter().filter(|function| {
+                implementation.trait_ref.is_some() || self.items().includes(function.symbol)
+            }) {
                 statements.extend(self.generate_impl_function(function, &implementation.generics));
             }
         }

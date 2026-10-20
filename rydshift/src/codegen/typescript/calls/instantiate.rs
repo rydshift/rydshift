@@ -1,6 +1,6 @@
 //! Substitution of concrete arguments into generic implementation types.
 
-use crate::ir::types::Type;
+use crate::ir::types::{HostType, Type};
 
 pub(in crate::codegen::typescript) fn instantiate_type(ty: &Type, arguments: &[Type]) -> Type {
     match ty {
@@ -37,6 +37,16 @@ pub(in crate::codegen::typescript) fn instantiate_type(ty: &Type, arguments: &[T
                 .map(|value| instantiate_type(value, arguments))
                 .collect(),
         ),
+        Type::Host(HostType::Runtime {
+            class,
+            arguments: held,
+        }) => Type::Host(HostType::Runtime {
+            class: *class,
+            arguments: held
+                .iter()
+                .map(|argument| instantiate_type(argument, arguments))
+                .collect(),
+        }),
         Type::Unit
         | Type::Never
         | Type::Bool

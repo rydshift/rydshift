@@ -6,7 +6,7 @@ use super::substitutions::substitute_trait_ref;
 use crate::ir::call::TraitId;
 use crate::ir::generics::{Generics, TraitRef};
 use crate::ir::std_item::StdTrait;
-use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use crate::ir::types::{AssociatedTypeId, HostType, StdAssociatedType, Type};
 
 /// How far a dictionary's type is followed through the bounds a trait declares on its
 /// associated types. A trait whose associated type is bound by the trait itself never ends.
@@ -39,6 +39,11 @@ pub(super) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
                 collect_projections(param, output);
             }
             collect_projections(result, output);
+        }
+        Type::Host(HostType::Runtime { arguments, .. }) => {
+            for argument in arguments {
+                collect_projections(argument, output);
+            }
         }
         Type::Unit
         | Type::Never

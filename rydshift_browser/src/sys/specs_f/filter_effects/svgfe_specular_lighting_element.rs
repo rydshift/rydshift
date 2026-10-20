@@ -1,0 +1,179 @@
+// What `filter-effects` defines and adds to the platform's interfaces.
+//
+// Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
+// again; never edit it.
+
+/// `SVGFESpecularLightingElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFESpecularLightingElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGFESpecularLightingElement"))]
+pub struct SvgfeSpecularLightingElement {
+    pub(in crate::sys) parent: SvgElement,
+}
+
+impl std::ops::Deref for SvgfeSpecularLightingElement {
+    type Target = SvgElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &SvgElement {
+        &self.parent
+    }
+}
+
+impl Clone for SvgfeSpecularLightingElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for SvgfeSpecularLightingElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for SvgfeSpecularLightingElement {}
+
+impl Handle for SvgfeSpecularLightingElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for SvgfeSpecularLightingElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFESpecularLightingElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl SvgfeSpecularLightingElement {
+    /// `SVGFESpecularLightingElement.in1`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    pub fn in_1(&self) -> SvgAnimatedString {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.surfaceScale`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "surfaceScale"))]
+    pub fn surface_scale(&self) -> SvgAnimatedNumber {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.specularConstant`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "specularConstant"))]
+    pub fn specular_constant(&self) -> SvgAnimatedNumber {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.specularExponent`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "specularExponent"))]
+    pub fn specular_exponent(&self) -> SvgAnimatedNumber {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.kernelUnitLengthX`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "kernelUnitLengthX"))]
+    pub fn kernel_unit_length_x(&self) -> SvgAnimatedNumber {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.kernelUnitLengthY`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "kernelUnitLengthY"))]
+    pub fn kernel_unit_length_y(&self) -> SvgAnimatedNumber {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.x`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    pub fn x(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.y`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    pub fn y(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.width`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    pub fn width(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGFESpecularLightingElement.height`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    pub fn height(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+}
+
+impl SvgfeSpecularLightingElement {
+    /// `SVGFESpecularLightingElement.result`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    pub fn result(&self) -> SvgAnimatedString {
+        match self.absent {}
+    }
+}
+
+/// `SVGFETileElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFETileElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGFETileElement"))]
+pub struct SvgfeTileElement {
+    pub(in crate::sys) parent: SvgElement,
+}
+
+impl std::ops::Deref for SvgfeTileElement {
+    type Target = SvgElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &SvgElement {
+        &self.parent
+    }
+}
+
+impl Clone for SvgfeTileElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for SvgfeTileElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for SvgfeTileElement {}
+
+impl Handle for SvgfeTileElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for SvgfeTileElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFETileElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}

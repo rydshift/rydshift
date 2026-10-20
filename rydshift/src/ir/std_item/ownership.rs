@@ -59,7 +59,6 @@ impl StdItem {
             | Self::Hint(_)
             | Self::Mem(_)
             | Self::Num(_)
-            | Self::Web(_)
             | Self::Ops(_)
             | Self::Panic(_)
             | Self::Range(_)

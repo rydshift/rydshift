@@ -4,15 +4,15 @@
  * These tests verify that transpiled Rust code works correctly
  * when bundled for the browser and served by `index.ts`.
  */
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Boundary Conditions - Numbers", () => {
 	test("should decrement counter below 0", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.make(); // starts at 0
 			for (let i = 0; i < 5; i++) {
 				Counter.decrement(counter);
@@ -24,11 +24,10 @@ test.describe("Boundary Conditions - Numbers", () => {
 	});
 
 	test("should handle counter with large values", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { Counter } = (window as any).__rydshiftTests;
+			const { Counter } = window.__rydshiftTests;
 			const counter = Counter.withValue(1000000);
 			Counter.add(counter, 1000000);
 			return Counter.get(counter);
@@ -38,11 +37,10 @@ test.describe("Boundary Conditions - Numbers", () => {
 	});
 
 	test("should handle add with zero and negative numbers", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { add } = (window as any).__rydshiftTests;
+			const { add } = window.__rydshiftTests;
 			return {
 				zeroZero: add(0, 0),
 				negativeNegative: add(-5, -3),
@@ -60,11 +58,10 @@ test.describe("Boundary Conditions - Numbers", () => {
 	test("should handle multiply with zero and negative numbers", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { multiply } = (window as any).__rydshiftTests;
+			const { multiply } = window.__rydshiftTests;
 			return {
 				zeroMultiply: multiply(0, 100),
 				negativeNegative: multiply(-3, -4),
@@ -80,11 +77,10 @@ test.describe("Boundary Conditions - Numbers", () => {
 	});
 
 	test("should handle factorial edge cases (0 and 1)", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { factorial } = (window as any).__rydshiftTests;
+			const { factorial } = window.__rydshiftTests;
 			return {
 				factorial0: factorial(0),
 				factorial1: factorial(1),
@@ -98,11 +94,10 @@ test.describe("Boundary Conditions - Numbers", () => {
 	test("should handle factorial(12) - largest safe integer factorial", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { factorial } = (window as any).__rydshiftTests;
+			const { factorial } = window.__rydshiftTests;
 			return factorial(12);
 		});
 
@@ -110,19 +105,11 @@ test.describe("Boundary Conditions - Numbers", () => {
 	});
 
 	test("should panic on factorial(13), which overflows u32", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { factorial } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
-			return attempt(() => factorial(13));
+			const { factorial } = window.__rydshiftTests;
+			return window.__attempt(() => factorial(13));
 		});
 
 		// 13! = 6227020800 exceeds u32::MAX, and Rust panics on overflow in a checked build.
@@ -133,19 +120,11 @@ test.describe("Boundary Conditions - Numbers", () => {
 	});
 
 	test("should panic on factorial(20), far past u32", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { factorial } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
-			return attempt(() => factorial(20));
+			const { factorial } = window.__rydshiftTests;
+			return window.__attempt(() => factorial(20));
 		});
 
 		expect(result).toEqual({
@@ -157,11 +136,10 @@ test.describe("Boundary Conditions - Numbers", () => {
 	test("should handle isEven with zero and negative numbers", async ({
 		page,
 	}) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { isEven } = (window as any).__rydshiftTests;
+			const { isEven } = window.__rydshiftTests;
 			return {
 				zero: isEven(0),
 				negativeTwoEven: isEven(-2),
@@ -179,24 +157,16 @@ test.describe("Boundary Conditions - Numbers", () => {
 	});
 
 	test("should add up to i32::MAX and panic past it", async ({ page }) => {
-		await page.goto("/");
-		await page.waitForLoadState("networkidle");
+		await openPage(page);
 
 		const result = await page.evaluate(() => {
-			const { add } = (window as any).__rydshiftTests;
-			const attempt = (run: () => unknown) => {
-				try {
-					return { value: run() };
-				} catch (error) {
-					return { name: (error as Error).name, message: (error as Error).message };
-				}
-			};
+			const { add } = window.__rydshiftTests;
 			return {
-				atMax: attempt(() => add(2147483646, 1)),
-				overMax: attempt(() => add(2147483647, 1)),
-				underMin: attempt(() => add(-2147483648, -1)),
+				atMax: window.__attempt(() => add(2147483646, 1)),
+				overMax: window.__attempt(() => add(2147483647, 1)),
+				underMin: window.__attempt(() => add(-2147483648, -1)),
 				// A JavaScript number that no i32 holds is rejected before any arithmetic.
-				notAnI32: attempt(() => add(Number.MAX_SAFE_INTEGER - 10, 5)),
+				notAnI32: window.__attempt(() => add(Number.MAX_SAFE_INTEGER - 10, 5)),
 			};
 		});
 

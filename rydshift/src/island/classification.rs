@@ -63,7 +63,17 @@ pub struct Classification {
     pub layouts: Vec<LayoutFact>,
     /// What the crate declares in `extern` blocks.
     pub foreign: Vec<ForeignImport>,
+    /// For each item whose body calls or names a host binding, the first it does.
+    pub platform: BTreeMap<SymbolId, PlatformCall>,
     pub session: Session,
+}
+
+/// A host binding an item calls or names: an operation on the platform.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct PlatformCall {
+    /// The binding's path.
+    pub binding: String,
+    pub span: SpanId,
 }
 
 /// How the crate was compiled when it was analysed. An island is the same program only when
