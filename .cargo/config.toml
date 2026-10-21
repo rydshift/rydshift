@@ -7,7 +7,49 @@ rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 [target.x86_64-apple-darwin]
 rustflags = ["-C", "link-arg=-ld_new"]
 
-# Enables the `codegen-backend` profile key used by [profile.dev] in Cargo.toml.
-# Nightly-only.
+# The code generator is chosen here and not in Cargo.toml: the key is nightly's, and a crate
+# outside the repository that depends on one of its crates by path or git reads the manifest
+# with whatever cargo it has.
 [unstable]
 codegen-backend = true
+
+# Faster dev compiles; release stays on LLVM.
+[profile.dev]
+codegen-backend = "cranelift"
+
+# Panics must unwind with Rust's exit status and message: rustc's diagnostics
+# unwind through the driver, fixture panics are compared against the generated
+# code's, and what an island stands on catches the panics of the code it runs.
+# Cranelift does not emit unwind tables.
+[profile.dev.package.rydshift]
+codegen-backend = "llvm"
+
+[profile.dev.package.mirror_island]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_dependency]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_dependency_base]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_dependent]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_edition2021]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_islands]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_islands_dependency]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_wrapping]
+codegen-backend = "llvm"
+
+[profile.dev.package.tooling]
+codegen-backend = "llvm"

@@ -47,46 +47,6 @@ allow_attributes = "deny"
 allow_attributes_without_reason = "deny"
 undocumented_unsafe_blocks = "deny"
 
-# Faster dev compiles; release stays on LLVM. Gated by [unstable] in
-# .cargo/config.toml.
-[profile.dev]
-codegen-backend = "cranelift"
-
-# Panics must unwind with Rust's exit status and message: rustc's diagnostics
-# unwind through the driver, fixture panics are compared against the generated
-# code's, and what an island stands on catches the panics of the code it runs.
-# Cranelift does not emit unwind tables.
-[profile.dev.package.rydshift]
-codegen-backend = "llvm"
-
-[profile.dev.package.mirror_island]
-codegen-backend = "llvm"
-
-[profile.dev.package.fixtures]
-codegen-backend = "llvm"
-
-[profile.dev.package.fixtures_dependency]
-codegen-backend = "llvm"
-
-[profile.dev.package.fixtures_dependency_base]
-codegen-backend = "llvm"
-
-[profile.dev.package.fixtures_dependent]
-codegen-backend = "llvm"
-
-[profile.dev.package.fixtures_edition2021]
-codegen-backend = "llvm"
-
-[profile.dev.package.fixtures_islands]
-codegen-backend = "llvm"
-
-[profile.dev.package.fixtures_islands_dependency]
-codegen-backend = "llvm"
-
 # What a release build is: an integer that overflows wraps.
 [profile.dev.package.fixtures_wrapping]
-codegen-backend = "llvm"
 overflow-checks = false
-
-[profile.dev.package.tooling]
-codegen-backend = "llvm"
