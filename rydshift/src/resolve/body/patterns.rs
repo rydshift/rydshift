@@ -113,7 +113,9 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::Alignment(_)
                             | StdConstructor::PhantomData
                             | StdConstructor::PollReady
-                            | StdConstructor::PollPending),
+                            | StdConstructor::PollPending
+                            | StdConstructor::EntryOccupied(_)
+                            | StdConstructor::EntryVacant(_)),
                         ) => Pattern::StdAdt {
                             constructor,
                             fields,
@@ -278,6 +280,9 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     suffix,
                     SliceKind::Array { length },
                 )
+            }
+            PatKind::DerefPattern { subpattern, borrow } => {
+                self.deref_pattern(pattern, subpattern, *borrow)
             }
             _ => {
                 self.resolver

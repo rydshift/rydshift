@@ -3,7 +3,8 @@
 
 import type { Default } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
-import { type HashMap, type Pair, guarded, insertNoGrow, locate, placeOf, reserveFor } from "./hash-map.ts";
+import { panic } from "../../lang/panic.ts";
+import { type HashMap, type Pair, guarded, insertNoGrow, locate, placeOf, reserveFor, unstore } from "./hash-map.ts";
 
 export class Entry<K, V> {
   constructor(
@@ -111,4 +112,50 @@ export function getOrInsertWithValue<K, V>(map: HashMap<K, V>, key: K, producer:
 export function dropVacant<K, V>(self: Entry<K, V>, dropKey: (key: K) => void): undefined {
   if (self.pair === null) dropKey(self.entryKey);
   return undefined;
+}
+
+/** `Entry::Occupied`: whether the entry holds a pair, which a vacant one does not. */
+export function isOccupied<K, V>(self: Entry<K, V>): boolean {
+  return self.pair !== null;
+}
+
+/** The pair of an `OccupiedEntry`, which only a pattern that saw it occupied makes. */
+function occupiedPair<K, V>(self: Entry<K, V>): Pair<K, V> {
+  if (self.pair === null) panic("internal error: an occupied entry holds no pair");
+  return self.pair;
+}
+
+export function occupiedGet<K, V>(self: Entry<K, V>): V {
+  return occupiedPair(self).value;
+}
+
+export function occupiedGetMut<K, V>(self: Entry<K, V>): Ref<V> {
+  return placeOf(occupiedPair(self));
+}
+
+/** Sets the value, and gives back the one it held, which is not dropped. */
+export function occupiedInsert<K, V>(self: Entry<K, V>, value: V): V {
+  const pair = occupiedPair(self);
+  const previous = pair.value;
+  pair.value = value;
+  return previous;
+}
+
+/** Takes the pair out of the map with no search, as Rust's does, and drops its key. */
+export function occupiedRemove<K, V>(self: Entry<K, V>, dropKey?: (key: K) => void): V {
+  const pair = occupiedPair(self);
+  unstore(self.map, pair);
+  dropKey?.(pair.key);
+  return pair.value;
+}
+
+export function occupiedRemoveEntry<K, V>(self: Entry<K, V>): [K, V] {
+  const pair = occupiedPair(self);
+  unstore(self.map, pair);
+  return [pair.key, pair.value];
+}
+
+/** The key a vacant entry was made with, given back with the entry. */
+export function vacantIntoKey<K, V>(self: Entry<K, V>): K {
+  return self.entryKey;
 }

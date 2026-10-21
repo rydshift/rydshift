@@ -221,7 +221,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::PhantomData
                     | StdConstructor::PollReady
                     | StdConstructor::Alignment(_)
-                    | StdConstructor::PollPending => {
+                    | StdConstructor::PollPending
+                    | StdConstructor::EntryOccupied(_)
+                    | StdConstructor::EntryVacant(_) => {
                         return self
                             .rejected(span, "rydshift: non-Ordering constructor used as Ordering");
                     }
@@ -252,6 +254,13 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdConstructor::PollPending => {
                 js.object([(AdtField::Tag.as_str().to_string(), js.string("Pending"))])
+            }
+            // An entry's variant holds the entry, which is the value of both.
+            StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => {
+                match values.into_iter().next() {
+                    Some(entry) => entry,
+                    None => self.rejected(span, "rydshift: an entry's variant without its entry"),
+                }
             }
         }
     }

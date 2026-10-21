@@ -98,7 +98,7 @@ function store<K, V>(self: HashMap<K, V>, hash: bigint, key: K, value: V): Pair<
   return pair;
 }
 
-function unstore<K, V>(self: HashMap<K, V>, pair: Pair<K, V>): undefined {
+export function unstore<K, V>(self: HashMap<K, V>, pair: Pair<K, V>): undefined {
   self.native?.delete(pair.key);
   const bucket = self.buckets.get(pair.hash);
   if (bucket !== undefined) {

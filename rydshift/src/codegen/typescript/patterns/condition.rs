@@ -5,14 +5,10 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use super::super::TsCodegen;
 use super::super::place::{PatternIndex, PatternPlace};
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::format_spec::AlignmentName;
-use super::super::runtime::javascript::{AdtField, ArrayMember, ResultField};
-use super::super::runtime::ordering::OrderingMember;
-use super::super::runtime::records::AssertKind;
+use super::super::runtime::javascript::{AdtField, ArrayMember};
 use super::super::runtime::vec::VecMethod;
 use crate::codegen::traits::Codegen;
 use crate::ir::adt::AdtKind;
-use crate::ir::constructor::StdConstructor;
 use crate::ir::expression::Expression;
 use crate::ir::pattern::{BindingRead, Pattern, SliceKind, SliceRest, SliceRestView};
 use crate::ir::symbol::{LocalId, SymbolId};
@@ -63,6 +59,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 let inner = place.clone().dereference(*mutability, pointee, self.index);
                 self.pattern_place_condition(pattern, &inner)
             }
+            Pattern::DerefCall {
+                operand,
+                call,
+                mutability,
+                target,
+                pattern,
+            } => self.deref_call_condition(*operand, call, *mutability, target, pattern, place),
             Pattern::Literal { value, ty, span } => js.binary(
                 place.read(self),
                 BinaryOperator::StrictEquality,
@@ -269,24 +272,13 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(rest) = rest
             && !matches!(rest.pattern.as_ref(), Pattern::Wildcard)
         {
-            let ty = match (kind, &rest.view) {
-                // An array is a value here, and no view of part of one can stand for an array.
-                (SliceKind::Array { .. }, SliceRestView::Mutable(_)) => {
-                    conditions.push(self.rejected(
-                        rest.span,
-                        "rydshift: the rest of an array pattern bound by mutable reference is not supported",
-                    ));
-                    return self.conjunction(conditions);
-                }
-                (SliceKind::Array { .. }, SliceRestView::Shared(ty))
-                | (SliceKind::Slice, SliceRestView::Shared(ty) | SliceRestView::Mutable(ty)) => ty,
-            };
+            let (SliceRestView::Shared(ty) | SliceRestView::Mutable(ty)) = &rest.view;
             let name = self.temp("rest");
             self.push(
                 self.js
                     .let_decl(&name, Some(self.compile_type(ty)), None, false),
             );
-            let value = self.slice_rest_value(place, &rest.view, prefix.len(), suffix.len());
+            let value = self.slice_rest_value(kind, place, &rest.view, prefix.len(), suffix.len());
             conditions.push(self.js.sequence([
                 self.js.assign(self.js.target_ident(&name), value),
                 self.js.bool(true),
@@ -343,136 +335,9 @@ impl<'a> TsCodegen<'_, 'a> {
         self.conjunction(conditions)
     }
 
-    fn std_pattern_conditions(
-        &self,
-        constructor: StdConstructor,
-        fields: &[(usize, Pattern)],
-        ty: &Type,
-        place: &PatternPlace,
-    ) -> JsExpression<'a> {
-        let variant = self.std_variant_condition(constructor, place);
-        let mut conditions = vec![variant];
-        for (_, pattern) in fields {
-            if matches!(pattern, Pattern::Tuple(fields) if fields.is_empty()) {
-                continue;
-            }
-            let payload = match constructor {
-                StdConstructor::OptionSome => {
-                    let Type::Std(_, arguments) = ty else {
-                        continue;
-                    };
-                    let Some(payload_ty) = arguments.first() else {
-                        continue;
-                    };
-                    place.clone().some_payload(payload_ty.clone())
-                }
-                StdConstructor::ResultOk => place.clone().field(ResultField::Value.as_str()),
-                StdConstructor::ResultErr => place.clone().field(ResultField::Error.as_str()),
-                StdConstructor::Reverse => place.clone().index(PatternIndex::Number(0)),
-                StdConstructor::PollReady => place.clone().index(PatternIndex::Number(0)),
-                StdConstructor::OptionNone
-                | StdConstructor::OrderingLess
-                | StdConstructor::OrderingEqual
-                | StdConstructor::OrderingGreater
-                | StdConstructor::Alignment(_)
-                | StdConstructor::AssertEq
-                | StdConstructor::AssertNe
-                | StdConstructor::AssertMatch
-                | StdConstructor::RangeFull
-                | StdConstructor::PhantomData
-                | StdConstructor::PollPending => continue,
-            };
-            conditions.push(self.pattern_place_condition(pattern, &payload));
-        }
-        self.conjunction(conditions)
-    }
-
-    fn std_variant_condition(
-        &self,
-        constructor: StdConstructor,
-        place: &PatternPlace,
-    ) -> JsExpression<'a> {
-        let js = &self.js;
-        match constructor {
-            StdConstructor::OptionNone => {
-                js.binary(place.read(self), BinaryOperator::StrictEquality, js.null())
-            }
-            StdConstructor::OptionSome => js.binary(
-                place.read(self),
-                BinaryOperator::StrictInequality,
-                js.null(),
-            ),
-            StdConstructor::ResultOk => js.member(place.read(self), ResultField::Ok.as_str()),
-            StdConstructor::ResultErr => {
-                js.not(js.member(place.read(self), ResultField::Ok.as_str()))
-            }
-            StdConstructor::OrderingLess
-            | StdConstructor::OrderingEqual
-            | StdConstructor::OrderingGreater => {
-                let member = match constructor {
-                    StdConstructor::OrderingLess => OrderingMember::Less,
-                    StdConstructor::OrderingEqual => OrderingMember::Equal,
-                    StdConstructor::OrderingGreater => OrderingMember::Greater,
-                    StdConstructor::OptionNone
-                    | StdConstructor::OptionSome
-                    | StdConstructor::ResultOk
-                    | StdConstructor::ResultErr
-                    | StdConstructor::AssertEq
-                    | StdConstructor::AssertNe
-                    | StdConstructor::AssertMatch
-                    | StdConstructor::Reverse
-                    | StdConstructor::RangeFull
-                    | StdConstructor::PhantomData
-                    | StdConstructor::PollReady
-                    | StdConstructor::Alignment(_)
-                    | StdConstructor::PollPending => return js.bool(false),
-                };
-                js.binary(
-                    place.read(self),
-                    BinaryOperator::StrictEquality,
-                    self.runtime_member(RuntimeValue::Ordering, member.as_str()),
-                )
-            }
-            StdConstructor::Alignment(align) => js.binary(
-                place.read(self),
-                BinaryOperator::StrictEquality,
-                js.string(AlignmentName::of(align).as_str()),
-            ),
-            StdConstructor::AssertEq => js.binary(
-                place.read(self),
-                BinaryOperator::StrictEquality,
-                js.string(AssertKind::Eq.as_str()),
-            ),
-            StdConstructor::AssertNe => js.binary(
-                place.read(self),
-                BinaryOperator::StrictEquality,
-                js.string(AssertKind::Ne.as_str()),
-            ),
-            StdConstructor::AssertMatch => js.binary(
-                place.read(self),
-                BinaryOperator::StrictEquality,
-                js.string(AssertKind::Match.as_str()),
-            ),
-            StdConstructor::Reverse => js.bool(true),
-            StdConstructor::RangeFull => js.bool(false),
-            StdConstructor::PhantomData => js.bool(true),
-            StdConstructor::PollReady | StdConstructor::PollPending => {
-                let tag = if constructor == StdConstructor::PollReady {
-                    "Ready"
-                } else {
-                    "Pending"
-                };
-                js.binary(
-                    js.member(place.read(self), AdtField::Tag.as_str()),
-                    BinaryOperator::StrictEquality,
-                    js.string(tag),
-                )
-            }
-        }
-    }
-
     fn slice_rest_value(
         &self,
+        kind: SliceKind,
         place: &PatternPlace,
         view: &SliceRestView,
         prefix: usize,
@@ -484,9 +349,14 @@ impl<'a> TsCodegen<'_, 'a> {
             BinaryOperator::Subtraction,
             self.js.number(super::super::index_number(suffix)),
         );
-        let method = match view {
-            SliceRestView::Shared(_) => VecMethod::Slice,
-            SliceRestView::Mutable(_) => VecMethod::SliceMut,
+        let method = match (kind, view) {
+            (SliceKind::Array { .. } | SliceKind::Slice, SliceRestView::Shared(_)) => {
+                VecMethod::Slice
+            }
+            // An array is an array wherever generated code reads one, so the rest of one that
+            // borrows its elements mutably is an array over them.
+            (SliceKind::Array { .. }, SliceRestView::Mutable(_)) => VecMethod::ArrayViewMut,
+            (SliceKind::Slice, SliceRestView::Mutable(_)) => VecMethod::SliceMut,
         };
         self.js.call(
             self.runtime_member(RuntimeValue::Vec, method.as_str()),

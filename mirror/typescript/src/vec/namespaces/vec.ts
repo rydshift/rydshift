@@ -68,6 +68,7 @@ export {
 	copyFromSlice,
 	cloneFromSlice,
 } from "../indexing.ts";
+export { arrayViewMut } from "../array-view.ts";
 export {
 	sort,
 	sortUnstable,

@@ -104,7 +104,8 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::BTreeSet
                     | StdType::VecDeque
                     | StdType::BinaryHeap
-                    | StdType::HashEntry
+                    | StdType::HashEntry(_)
+                    | StdType::BTreeEntry(_)
                     | StdType::Rc
                     | StdType::Weak
                     | StdType::Mutex

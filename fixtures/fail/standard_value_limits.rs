@@ -1,11 +1,9 @@
 // What the resolver has no form for among the standard library's values and the language's:
-// a `Cow` of bytes, an entry matched by its variants, a trait object held in a struct of the
+// a `Cow` of bytes, an address matched by its variants, a trait object held in a struct of the
 // crate with a destructor, a platform constant, a standard function with no form taken as a
 // value, and an inline constant that is not a scalar.
 
 use std::borrow::Cow;
-use std::collections::HashMap;
-use std::collections::hash_map::Entry;
 
 pub trait Show {
     fn show(&self) -> u8;
@@ -26,12 +24,13 @@ pub fn bytes(bytes: Cow<'_, [u8]>) -> usize {
     //~^^ ERROR rydshift: a `Cow` of anything but `str` is not supported
 }
 
-pub fn entry() -> bool {
-    let mut map: HashMap<u8, u8> = HashMap::new();
-    match map.entry(1) {
-        Entry::Occupied(_) => true,
+pub fn version(address: std::net::IpAddr) -> u8 {
+//~^ ERROR rydshift: the type `std::net::IpAddr` is not supported
+    match address {
+    //~^ ERROR rydshift: the type `std::net::IpAddr` is not supported
+        std::net::IpAddr::V4(_) => 4,
         //~^ ERROR rydshift: this standard-library pattern is not supported
-        Entry::Vacant(_) => false,
+        std::net::IpAddr::V6(_) => 6,
         //~^ ERROR rydshift: this standard-library pattern is not supported
     }
 }

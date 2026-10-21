@@ -2,7 +2,7 @@
 
 use super::call::Proof;
 use super::constructor::StdConstructor;
-use super::expression::Literal;
+use super::expression::{Expression, Literal};
 use super::symbol::{LocalId, SpanId, SymbolId};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
@@ -108,5 +108,16 @@ pub enum Pattern {
         constructor: StdConstructor,
         fields: Vec<(usize, Pattern)>,
         ty: super::types::Type,
+    },
+    /// A deref pattern on a type that is not a box: `pattern` matches what `Deref::deref`, or
+    /// `DerefMut::deref_mut`, gives a reference to. The value matched is borrowed into
+    /// `operand`, which `call` is handed. A deref pattern on a box is the pattern on what the
+    /// box holds, which the box is.
+    DerefCall {
+        operand: LocalId,
+        call: Box<Expression>,
+        mutability: ReferenceMutability,
+        target: super::types::Type,
+        pattern: Box<Pattern>,
     },
 }

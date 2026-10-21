@@ -16,7 +16,9 @@ pub(super) fn mark_uninitialized(pattern: &Pattern, locals: &mut [Local]) {
             }
             mark_uninitialized(pattern, locals);
         }
-        Pattern::Deref { pattern, .. } => mark_uninitialized(pattern, locals),
+        Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
+            mark_uninitialized(pattern, locals);
+        }
         Pattern::Or {
             alternatives: patterns,
             ..

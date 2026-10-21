@@ -4,6 +4,7 @@ use oxc_ast::ast::{Expression as JsExpression, LogicalOperator};
 
 use super::super::TsCodegen;
 use super::super::runtime::{CharMethod, RuntimeValue};
+use crate::ir::pattern::{BindingRead, Pattern};
 use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -31,5 +32,30 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             value
         }
+    }
+}
+
+/// Whether matching `pattern` moves anything out of the value it matches.
+pub(super) fn moves_out(pattern: &Pattern) -> bool {
+    match pattern {
+        Pattern::Binding { read, .. } => matches!(read, BindingRead::Move),
+        Pattern::BindingAt { read, pattern, .. } => {
+            matches!(read, BindingRead::Move) || moves_out(pattern)
+        }
+        Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => moves_out(pattern),
+        Pattern::Or { alternatives, .. } => alternatives.iter().any(moves_out),
+        Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
+            fields.iter().any(|(_, field)| moves_out(field))
+        }
+        Pattern::Slice {
+            prefix,
+            rest,
+            suffix,
+            ..
+        } => {
+            prefix.iter().chain(suffix).any(moves_out)
+                || rest.as_ref().is_some_and(|rest| moves_out(&rest.pattern))
+        }
+        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => false,
     }
 }

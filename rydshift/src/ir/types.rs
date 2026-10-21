@@ -359,8 +359,8 @@ impl Type {
             | StdType::MapValues
             | StdType::MapKeys
             | StdType::BTreeMapRange
-            | StdType::HashEntry
-            | StdType::BTreeEntry
+            | StdType::HashEntry(_)
+            | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive
             | StdType::Peekable

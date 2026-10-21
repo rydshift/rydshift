@@ -1,0 +1,164 @@
+//! The conditions of patterns of the standard library's enums, and of a map's entry.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+
+use super::super::TsCodegen;
+use super::super::calls::collections::collection_namespace;
+use super::super::place::{PatternIndex, PatternPlace};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::collection::CollectionMethod;
+use super::super::runtime::format_spec::AlignmentName;
+use super::super::runtime::javascript::{AdtField, ResultField};
+use super::super::runtime::ordering::OrderingMember;
+use super::super::runtime::records::AssertKind;
+use crate::ir::constructor::StdConstructor;
+use crate::ir::pattern::Pattern;
+use crate::ir::std_item::collection::CollectionKind;
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(super) fn std_pattern_conditions(
+        &self,
+        constructor: StdConstructor,
+        fields: &[(usize, Pattern)],
+        ty: &Type,
+        place: &PatternPlace,
+    ) -> JsExpression<'a> {
+        let variant = self.std_variant_condition(constructor, place);
+        let mut conditions = vec![variant];
+        for (_, pattern) in fields {
+            if matches!(pattern, Pattern::Tuple(fields) if fields.is_empty()) {
+                continue;
+            }
+            let payload = match constructor {
+                StdConstructor::OptionSome => {
+                    let Type::Std(_, arguments) = ty else {
+                        continue;
+                    };
+                    let Some(payload_ty) = arguments.first() else {
+                        continue;
+                    };
+                    place.clone().some_payload(payload_ty.clone())
+                }
+                StdConstructor::ResultOk => place.clone().field(ResultField::Value.as_str()),
+                StdConstructor::ResultErr => place.clone().field(ResultField::Error.as_str()),
+                StdConstructor::Reverse => place.clone().index(PatternIndex::Number(0)),
+                StdConstructor::PollReady => place.clone().index(PatternIndex::Number(0)),
+                // The entry a variant holds is the entry itself.
+                StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => place.clone(),
+                StdConstructor::OptionNone
+                | StdConstructor::OrderingLess
+                | StdConstructor::OrderingEqual
+                | StdConstructor::OrderingGreater
+                | StdConstructor::Alignment(_)
+                | StdConstructor::AssertEq
+                | StdConstructor::AssertNe
+                | StdConstructor::AssertMatch
+                | StdConstructor::RangeFull
+                | StdConstructor::PhantomData
+                | StdConstructor::PollPending => continue,
+            };
+            conditions.push(self.pattern_place_condition(pattern, &payload));
+        }
+        self.conjunction(conditions)
+    }
+
+    fn std_variant_condition(
+        &self,
+        constructor: StdConstructor,
+        place: &PatternPlace,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        match constructor {
+            StdConstructor::OptionNone => {
+                js.binary(place.read(self), BinaryOperator::StrictEquality, js.null())
+            }
+            StdConstructor::OptionSome => js.binary(
+                place.read(self),
+                BinaryOperator::StrictInequality,
+                js.null(),
+            ),
+            StdConstructor::ResultOk => js.member(place.read(self), ResultField::Ok.as_str()),
+            StdConstructor::ResultErr => {
+                js.not(js.member(place.read(self), ResultField::Ok.as_str()))
+            }
+            StdConstructor::OrderingLess
+            | StdConstructor::OrderingEqual
+            | StdConstructor::OrderingGreater => {
+                let member = match constructor {
+                    StdConstructor::OrderingLess => OrderingMember::Less,
+                    StdConstructor::OrderingEqual => OrderingMember::Equal,
+                    StdConstructor::OrderingGreater => OrderingMember::Greater,
+                    StdConstructor::OptionNone
+                    | StdConstructor::OptionSome
+                    | StdConstructor::ResultOk
+                    | StdConstructor::ResultErr
+                    | StdConstructor::AssertEq
+                    | StdConstructor::AssertNe
+                    | StdConstructor::AssertMatch
+                    | StdConstructor::Reverse
+                    | StdConstructor::RangeFull
+                    | StdConstructor::PhantomData
+                    | StdConstructor::PollReady
+                    | StdConstructor::Alignment(_)
+                    | StdConstructor::PollPending
+                    | StdConstructor::EntryOccupied(_)
+                    | StdConstructor::EntryVacant(_) => return js.bool(false),
+                };
+                js.binary(
+                    place.read(self),
+                    BinaryOperator::StrictEquality,
+                    self.runtime_member(RuntimeValue::Ordering, member.as_str()),
+                )
+            }
+            StdConstructor::Alignment(align) => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(AlignmentName::of(align).as_str()),
+            ),
+            StdConstructor::AssertEq => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(AssertKind::Eq.as_str()),
+            ),
+            StdConstructor::AssertNe => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(AssertKind::Ne.as_str()),
+            ),
+            StdConstructor::AssertMatch => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(AssertKind::Match.as_str()),
+            ),
+            StdConstructor::Reverse => js.bool(true),
+            StdConstructor::RangeFull => js.bool(false),
+            StdConstructor::PhantomData => js.bool(true),
+            StdConstructor::EntryOccupied(map) => self.entry_occupied(map, place),
+            StdConstructor::EntryVacant(map) => js.not(self.entry_occupied(map, place)),
+            StdConstructor::PollReady | StdConstructor::PollPending => {
+                let tag = if constructor == StdConstructor::PollReady {
+                    "Ready"
+                } else {
+                    "Pending"
+                };
+                js.binary(
+                    js.member(place.read(self), AdtField::Tag.as_str()),
+                    BinaryOperator::StrictEquality,
+                    js.string(tag),
+                )
+            }
+        }
+    }
+
+    /// Whether the entry of a map of `map` at `place` holds a pair.
+    fn entry_occupied(&self, map: CollectionKind, place: &PatternPlace) -> JsExpression<'a> {
+        self.js.call(
+            self.runtime_member(
+                collection_namespace(map),
+                CollectionMethod::IsOccupied.as_str(),
+            ),
+            [place.read(self)],
+        )
+    }
+}

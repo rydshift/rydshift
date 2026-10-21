@@ -49,6 +49,13 @@ export {
 	orDefaultValueBTreeEntry as orDefaultValue,
 	insertEntryBTreeEntry as insertEntry,
 	dropVacant,
+	isOccupiedBTreeEntry as isOccupied,
+	occupiedGetBTreeEntry as occupiedGet,
+	occupiedGetMutBTreeEntry as occupiedGetMut,
+	occupiedInsertBTreeEntry as occupiedInsert,
+	occupiedRemoveBTreeEntry as occupiedRemove,
+	occupiedRemoveEntryBTreeEntry as occupiedRemoveEntry,
+	vacantIntoKeyBTreeEntry as vacantIntoKey,
 } from "../entry.ts";
 export {
 	PartialEqBTreeMap as PartialEq,

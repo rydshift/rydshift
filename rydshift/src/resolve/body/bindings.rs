@@ -51,7 +51,9 @@ pub(super) fn collect_pattern_bindings(
             }
         }
         // Dereference patterns are transparent to binding reconciliation.
-        Pattern::Deref { pattern, .. } => collect_pattern_bindings(pattern, locals, bindings),
+        Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
+            collect_pattern_bindings(pattern, locals, bindings);
+        }
         Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
     }
 }
@@ -107,7 +109,9 @@ pub(super) fn replace_pattern_bindings(
             }
         }
         // Dereference patterns are transparent to binding reconciliation.
-        Pattern::Deref { pattern, .. } => replace_pattern_bindings(pattern, locals, bindings),
+        Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
+            replace_pattern_bindings(pattern, locals, bindings);
+        }
         Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
     }
 }

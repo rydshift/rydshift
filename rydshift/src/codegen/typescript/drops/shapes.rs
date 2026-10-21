@@ -127,7 +127,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RangeTo
         | StdType::RangeToInclusive => StdDrop::Ends,
         StdType::HashMapIntoIter => StdDrop::Opaque,
-        StdType::HashEntry | StdType::BTreeEntry => StdDrop::VacantKey,
+        StdType::HashEntry(_) | StdType::BTreeEntry(_) => StdDrop::VacantKey,
         StdType::Iterator | StdType::Iterated(_) | StdType::Peekable | StdType::Future => {
             StdDrop::Iterator
         }

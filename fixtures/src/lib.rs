@@ -1,7 +1,13 @@
-#![feature(adt_const_params, trait_alias, generic_const_items)]
+#![feature(
+    adt_const_params,
+    trait_alias,
+    generic_const_items,
+    deref_patterns,
+    deref_pure_trait
+)]
 #![expect(
     incomplete_features,
-    reason = "generic constants, an incomplete feature, are what `generic_items` tests"
+    reason = "generic constants and deref patterns, incomplete features, are what `generic_items` and `standard_patterns` test"
 )]
 
 // Basic features test modules
@@ -256,6 +262,7 @@ pub mod pointer_identity;
 pub mod radix_formatting;
 pub mod size_hints;
 pub mod sort_order;
+pub mod standard_patterns;
 pub mod static_mut_state;
 pub mod std_bounds;
 pub mod std_durations;

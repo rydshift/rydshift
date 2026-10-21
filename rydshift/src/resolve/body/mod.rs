@@ -1,6 +1,7 @@
 //! One body: its locals, blocks, statements and patterns.
 
 mod bindings;
+mod deref_patterns;
 mod moves;
 mod patterns;
 pub(in crate::resolve) mod proofs;

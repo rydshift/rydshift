@@ -96,6 +96,15 @@ use string::StringFunction;
 use traits::ViewTrait;
 use vec::VecFunction;
 
+/// Which of a map's entry types a value is of: `Entry`, or the entry one of its variants holds.
+/// The three are one value in the runtime, which an entry's pattern binds as it is.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum EntryVariant {
+    Entry,
+    Occupied,
+    Vacant,
+}
+
 /// A type of the standard library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdType {
@@ -193,8 +202,8 @@ pub enum StdType {
     MapValues,
     MapKeys,
     BTreeMapRange,
-    HashEntry,
-    BTreeEntry,
+    HashEntry(EntryVariant),
+    BTreeEntry(EntryVariant),
     RangeTo,
     RangeToInclusive,
     Peekable,
@@ -312,8 +321,16 @@ impl StdType {
             | "alloc::collections::btree::map::Keys"
             | "alloc::collections::btree::map::IntoKeys" => Self::MapKeys,
             "alloc::collections::btree::map::Range" => Self::BTreeMapRange,
-            "std::collections::hash::map::Entry" => Self::HashEntry,
-            "alloc::collections::btree::map::entry::Entry" => Self::BTreeEntry,
+            "std::collections::hash::map::Entry" => Self::HashEntry(EntryVariant::Entry),
+            "std::collections::hash::map::OccupiedEntry" => Self::HashEntry(EntryVariant::Occupied),
+            "std::collections::hash::map::VacantEntry" => Self::HashEntry(EntryVariant::Vacant),
+            "alloc::collections::btree::map::entry::Entry" => Self::BTreeEntry(EntryVariant::Entry),
+            "alloc::collections::btree::map::entry::OccupiedEntry" => {
+                Self::BTreeEntry(EntryVariant::Occupied)
+            }
+            "alloc::collections::btree::map::entry::VacantEntry" => {
+                Self::BTreeEntry(EntryVariant::Vacant)
+            }
             "core::ops::range::RangeTo" => Self::RangeTo,
             "core::ops::range::RangeToInclusive" => Self::RangeToInclusive,
             "core::iter::adapters::peekable::Peekable" => Self::Peekable,
@@ -370,6 +387,8 @@ pub enum StdTrait {
     Any,
     /// `ConstParamTy_`: what a type of const parameters is.
     ConstParamTy,
+    /// `DerefPure`: a `Deref` a deref pattern may call, which says nothing at run time.
+    DerefPure,
     /// A trait that borrows one type as another: `AsRef`, `Borrow` and their mutable kin.
     View(ViewTrait),
     ToString,

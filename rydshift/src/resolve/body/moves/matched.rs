@@ -53,7 +53,12 @@ pub(super) fn pattern_move(pattern: &Pattern) -> PatternMove {
                 PatternMove::None
             }
         }
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => PatternMove::None,
+        // Nothing moves out of what a `deref` gives a reference to: only a box's pattern
+        // moves, and it is the pattern of what the box holds.
+        Pattern::Wildcard
+        | Pattern::Literal { .. }
+        | Pattern::Range { .. }
+        | Pattern::DerefCall { .. } => PatternMove::None,
     }
 }
 

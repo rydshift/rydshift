@@ -158,7 +158,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .and_then(|key| {
                     let held = "key";
                     let drop = self.drop_call(key, js.ident(held))?;
-                    let namespace = if std_type == StdType::BTreeEntry {
+                    let namespace = if matches!(std_type, StdType::BTreeEntry(_)) {
                         RuntimeValue::BTreeMap
                     } else {
                         RuntimeValue::HashMap

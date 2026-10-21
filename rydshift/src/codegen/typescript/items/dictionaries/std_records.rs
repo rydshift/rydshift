@@ -361,6 +361,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Sync
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
+                | StdTrait::DerefPure
                 | StdTrait::Deref
                 | StdTrait::DerefMut
                 | StdTrait::TryFrom

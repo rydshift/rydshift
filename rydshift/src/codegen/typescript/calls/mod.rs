@@ -4,7 +4,7 @@ mod accumulation;
 mod any;
 mod cells;
 pub(super) mod collection_methods;
-mod collections;
+pub(in crate::codegen::typescript) mod collections;
 mod flatten;
 pub(in crate::codegen::typescript) mod instantiate;
 mod into_iterator;

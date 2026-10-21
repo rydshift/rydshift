@@ -1,7 +1,8 @@
 //! The constructors of the standard library's types that the IR builds and matches by name.
 
 use super::format::Align;
-use super::std_item::StdType;
+use super::std_item::collection::CollectionKind;
+use super::std_item::{EntryVariant, StdType};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum StdConstructor {
@@ -22,6 +23,10 @@ pub enum StdConstructor {
     PhantomData,
     PollReady,
     PollPending,
+    /// `Entry::Occupied` of a map's entry: the entry itself, which holds a pair.
+    EntryOccupied(CollectionKind),
+    /// `Entry::Vacant`: the entry itself, which holds the key it was made with.
+    EntryVacant(CollectionKind),
 }
 
 impl StdConstructor {
@@ -72,6 +77,18 @@ impl StdConstructor {
         }
         if ty == StdType::PhantomData && variant == "PhantomData" {
             return Some(Self::PhantomData);
+        }
+        let map = match ty {
+            StdType::HashEntry(EntryVariant::Entry) => Some(CollectionKind::HashMap),
+            StdType::BTreeEntry(EntryVariant::Entry) => Some(CollectionKind::BTreeMap),
+            _ => None,
+        };
+        if let Some(map) = map {
+            return match variant {
+                "Occupied" => Some(Self::EntryOccupied(map)),
+                "Vacant" => Some(Self::EntryVacant(map)),
+                _ => None,
+            };
         }
         if ty == StdType::Poll {
             return match variant {

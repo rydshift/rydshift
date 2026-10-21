@@ -89,6 +89,8 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 StdConstructor::ResultErr => Some(PartStep::Payload(StdPayload::Err)),
                 StdConstructor::Reverse => Some(PartStep::StdField(StdField::ReverseValue)),
                 StdConstructor::PollReady => Some(PartStep::Payload(StdPayload::Ready)),
+                StdConstructor::EntryOccupied(_) => Some(PartStep::Payload(StdPayload::Occupied)),
+                StdConstructor::EntryVacant(_) => Some(PartStep::Payload(StdPayload::Vacant)),
                 StdConstructor::OptionNone
                 | StdConstructor::OrderingLess
                 | StdConstructor::OrderingEqual
@@ -176,6 +178,7 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
             front && back && rest
         }
         Pattern::Deref { .. }
+        | Pattern::DerefCall { .. }
         | Pattern::Slice {
             kind: SliceKind::Slice,
             ..
@@ -211,6 +214,7 @@ fn collect_rest(
         | Pattern::Binding { .. }
         | Pattern::BindingAt { .. }
         | Pattern::Deref { .. }
+        | Pattern::DerefCall { .. }
         | Pattern::Literal { .. }
         | Pattern::Range { .. }
         | Pattern::Or { .. }

@@ -109,8 +109,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::VecDeque
             | StdType::BinaryHeap
             | StdType::Reverse
-            | StdType::HashEntry
-            | StdType::BTreeEntry
+            | StdType::HashEntry(_)
+            | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive => return None,
         })
@@ -207,8 +207,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::VecDeque
             | StdType::BinaryHeap
             | StdType::Reverse
-            | StdType::HashEntry
-            | StdType::BTreeEntry
+            | StdType::HashEntry(_)
+            | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive => RuntimeType::Iter,
             StdType::Peekable => RuntimeType::Peekable,

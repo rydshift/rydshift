@@ -232,6 +232,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
             ),
             CollectionFunction::EntryKey(kind) => (kind, CollectionMethod::EntryKey),
+            CollectionFunction::OccupiedGet(kind) => (kind, CollectionMethod::OccupiedGet),
+            // A value the program can only change through a box is given in one; any other is
+            // its own place.
+            CollectionFunction::OccupiedGetMut(kind) => (
+                kind,
+                if boxed_output(output, self.index) {
+                    CollectionMethod::OccupiedGetMut
+                } else {
+                    CollectionMethod::OccupiedGet
+                },
+            ),
+            CollectionFunction::OccupiedInsert(kind) => (kind, CollectionMethod::OccupiedInsert),
+            CollectionFunction::OccupiedRemove(kind) => {
+                values.extend(self.entry_key_glue(arguments, span));
+                (kind, CollectionMethod::OccupiedRemove)
+            }
+            CollectionFunction::OccupiedRemoveEntry(kind) => {
+                (kind, CollectionMethod::OccupiedRemoveEntry)
+            }
+            CollectionFunction::VacantIntoKey(kind) => (kind, CollectionMethod::VacantIntoKey),
             CollectionFunction::InsertEntry(kind) => {
                 values.extend(self.entry_value_glue(arguments, span));
                 (kind, CollectionMethod::InsertEntry)
@@ -251,14 +271,29 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &[&Expression],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let Some(Type::Std(StdType::HashEntry | StdType::BTreeEntry, parts)) =
+        self.entry_part_glue(arguments, 1, span)
+    }
+
+    /// The glue of the keys of the map an entry, the first of `arguments`, is of.
+    fn entry_key_glue(&self, arguments: &[&Expression], span: SpanId) -> Option<JsExpression<'a>> {
+        self.entry_part_glue(arguments, 0, span)
+    }
+
+    /// The glue of the entry's type argument at `position`: its key's, then its value's.
+    fn entry_part_glue(
+        &self,
+        arguments: &[&Expression],
+        position: usize,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let Some(Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts)) =
             arguments.first().map(|entry| entry.ty.peel_references())
         else {
             return None;
         };
         parts
-            .get(1)
-            .and_then(|value| self.drop_function(value, span))
+            .get(position)
+            .and_then(|part| self.drop_function(part, span))
     }
 }
 
@@ -292,7 +327,7 @@ fn boxed_entry_output(output: &Type) -> bool {
     !matches!(output.peel_references(), Type::Std(StdType::HashMap, _))
 }
 
-fn collection_namespace(kind: CollectionKind) -> RuntimeValue {
+pub(in crate::codegen::typescript) fn collection_namespace(kind: CollectionKind) -> RuntimeValue {
     match kind {
         CollectionKind::HashMap => RuntimeValue::HashMap,
         CollectionKind::HashSet => RuntimeValue::HashSet,

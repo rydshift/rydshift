@@ -1,7 +1,7 @@
-// Nightly forms the IR has none for: a const argument that is a borrow, and a deref pattern;
+// Nightly forms the IR has none for: a const argument that is a borrow, and a guard pattern;
 // and standard items it lacks: a range given by its bounds, and `Poll::map`.
 
-#![feature(adt_const_params, unsized_const_params, deref_patterns)]
+#![feature(adt_const_params, unsized_const_params, guard_patterns)]
 #![expect(incomplete_features)]
 
 use std::ops::Bound;
@@ -16,9 +16,9 @@ pub fn hello() -> usize {
     //~^ ERROR rydshift: the const argument `"hello"` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them
 }
 
-pub fn greeting(text: String) -> bool {
-    match text {
-        deref!("hello") => true,
+pub fn positive(value: Option<i32>) -> bool {
+    match value {
+        Some(number if number > 0) => true,
         //~^ ERROR rydshift: this pattern is not supported
         _ => false,
     }

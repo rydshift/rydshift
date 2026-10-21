@@ -37,6 +37,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | CollectionFunction::OrInsertWithKey(_)
             | CollectionFunction::EntryKey(_)
             | CollectionFunction::InsertEntry(_)
+            | CollectionFunction::OccupiedGet(_)
+            | CollectionFunction::OccupiedGetMut(_)
+            | CollectionFunction::OccupiedInsert(_)
+            | CollectionFunction::OccupiedRemove(_)
+            | CollectionFunction::OccupiedRemoveEntry(_)
+            | CollectionFunction::VacantIntoKey(_)
             | CollectionFunction::AndModify(_)
             | CollectionFunction::Index(_)
             | CollectionFunction::ReverseNew => None,

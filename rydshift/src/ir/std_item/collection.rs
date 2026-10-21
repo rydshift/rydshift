@@ -58,9 +58,20 @@ pub enum CollectionFunction {
     OrDefault(CollectionKind),
     OrInsertWith(CollectionKind),
     OrInsertWithKey(CollectionKind),
-    /// `Entry::key`.
+    /// `Entry::key`, and the key of an occupied or a vacant entry.
     EntryKey(CollectionKind),
+    /// `Entry::insert_entry`, and `VacantEntry::insert_entry`.
     InsertEntry(CollectionKind),
+    /// `OccupiedEntry::get`.
+    OccupiedGet(CollectionKind),
+    /// `OccupiedEntry::get_mut` and `into_mut`.
+    OccupiedGetMut(CollectionKind),
+    /// `OccupiedEntry::insert`: the value replaced, given back.
+    OccupiedInsert(CollectionKind),
+    /// `OccupiedEntry::remove`, which drops the key it takes out.
+    OccupiedRemove(CollectionKind),
+    OccupiedRemoveEntry(CollectionKind),
+    VacantIntoKey(CollectionKind),
     /// `FromIterator`: the collection gathered from an iterator.
     Collect(CollectionKind),
     /// `FromIterator` of `Option<C>`: the collection gathered until an item is `None`, and
@@ -99,6 +110,48 @@ impl CollectionFunction {
             "alloc::collections::btree::map::entry::Entry::or_default" => Self::OrDefault(BTreeMap),
             "alloc::collections::btree::map::entry::Entry::or_insert_with" => {
                 Self::OrInsertWith(BTreeMap)
+            }
+            "std::collections::hash::map::OccupiedEntry::key" => Self::EntryKey(HashMap),
+            "std::collections::hash::map::OccupiedEntry::get" => Self::OccupiedGet(HashMap),
+            "std::collections::hash::map::OccupiedEntry::get_mut" => Self::OccupiedGetMut(HashMap),
+            "std::collections::hash::map::OccupiedEntry::into_mut" => Self::OccupiedGetMut(HashMap),
+            "std::collections::hash::map::OccupiedEntry::insert" => Self::OccupiedInsert(HashMap),
+            "std::collections::hash::map::OccupiedEntry::remove" => Self::OccupiedRemove(HashMap),
+            "std::collections::hash::map::OccupiedEntry::remove_entry" => {
+                Self::OccupiedRemoveEntry(HashMap)
+            }
+            "std::collections::hash::map::VacantEntry::key" => Self::EntryKey(HashMap),
+            "std::collections::hash::map::VacantEntry::into_key" => Self::VacantIntoKey(HashMap),
+            "std::collections::hash::map::VacantEntry::insert" => Self::OrInsert(HashMap),
+            "std::collections::hash::map::VacantEntry::insert_entry" => Self::InsertEntry(HashMap),
+            "alloc::collections::btree::map::entry::OccupiedEntry::key" => Self::EntryKey(BTreeMap),
+            "alloc::collections::btree::map::entry::OccupiedEntry::get" => {
+                Self::OccupiedGet(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::OccupiedEntry::get_mut" => {
+                Self::OccupiedGetMut(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::OccupiedEntry::into_mut" => {
+                Self::OccupiedGetMut(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::OccupiedEntry::insert" => {
+                Self::OccupiedInsert(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::OccupiedEntry::remove" => {
+                Self::OccupiedRemove(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::OccupiedEntry::remove_entry" => {
+                Self::OccupiedRemoveEntry(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::VacantEntry::key" => Self::EntryKey(BTreeMap),
+            "alloc::collections::btree::map::entry::VacantEntry::into_key" => {
+                Self::VacantIntoKey(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::VacantEntry::insert" => {
+                Self::OrInsert(BTreeMap)
+            }
+            "alloc::collections::btree::map::entry::VacantEntry::insert_entry" => {
+                Self::InsertEntry(BTreeMap)
             }
             _ => return None,
         })

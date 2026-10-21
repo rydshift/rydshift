@@ -334,6 +334,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Sync
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
+                | StdTrait::DerefPure
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)

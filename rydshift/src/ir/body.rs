@@ -56,6 +56,9 @@ pub enum StdPayload {
     Err,
     /// The value of a `Poll` that is ready.
     Ready,
+    /// The entry an `Entry::Occupied` or an `Entry::Vacant` holds, which is the entry itself.
+    Occupied,
+    Vacant,
 }
 
 /// One step from a value to a part of it that can move out on its own.

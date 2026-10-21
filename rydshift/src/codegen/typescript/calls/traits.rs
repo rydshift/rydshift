@@ -67,6 +67,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Sync
                     | StdTrait::Unpin
                     | StdTrait::ConstParamTy
+                    | StdTrait::DerefPure
                     | StdTrait::Any
                     | StdTrait::Binary(_)
                     | StdTrait::Assign(_)
@@ -294,8 +295,8 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::MapKeys
         | StdType::Iterated(_)
         | StdType::BTreeMapRange
-        | StdType::HashEntry
-        | StdType::BTreeEntry
+        | StdType::HashEntry(_)
+        | StdType::BTreeEntry(_)
         | StdType::Peekable
         | StdType::Iterator => return None,
     })

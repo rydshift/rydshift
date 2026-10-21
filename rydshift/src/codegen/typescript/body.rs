@@ -303,16 +303,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 Pattern::Tuple(_)
                 | Pattern::Slice { .. }
                 | Pattern::BindingAt { .. }
-                | Pattern::Deref { .. } => {
+                | Pattern::Deref { .. }
+                | Pattern::DerefCall { .. }
+                | Pattern::Adt { .. }
+                | Pattern::StdAdt { .. } => {
                     if let Some(initializer) = initializer {
-                        let value = self.compile_expr(initializer);
-                        self.bind_pattern_value(pattern, value);
-                    }
-                }
-                Pattern::Adt { .. } | Pattern::StdAdt { .. } => {
-                    if let Some(initializer) = initializer {
-                        let value = self.compile_expr(initializer);
-                        self.bind_pattern_value(pattern, value);
+                        self.bind_pattern_initializer(pattern, initializer);
                     }
                 }
             },

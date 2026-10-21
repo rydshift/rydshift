@@ -16,6 +16,17 @@ pub(super) fn pattern_symbols(pattern: &Pattern, symbols: &mut dyn References) {
         }
         // Dereference patterns are transparent to symbol collection.
         Pattern::Deref { pattern, .. } => pattern_symbols(pattern, symbols),
+        // A deref pattern names the `deref` it calls, and what that gives a reference to.
+        Pattern::DerefCall {
+            call,
+            target,
+            pattern,
+            ..
+        } => {
+            super::expression_symbols(call, symbols);
+            type_symbols(target, symbols);
+            pattern_symbols(pattern, symbols);
+        }
         Pattern::Or {
             alternatives: patterns,
             ..

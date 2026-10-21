@@ -73,6 +73,8 @@ internal: rydshift: a comparison used as an ordered choice
 internal: rydshift: a copied range or `Reverse` has no type of what it holds
 internal: rydshift: a copied wrapper without its value's type
 internal: rydshift: a default method bound has no proof
+internal: rydshift: a deref pattern's call is missing
+internal: rydshift: a deref pattern's operand is undeclared
 internal: rydshift: a displayed panic without its value
 internal: rydshift: a downcast without its trait object
 internal: rydshift: a formatted argument without its trait
@@ -101,6 +103,7 @@ internal: rydshift: an `Into` proof without its `From` proof
 internal: rydshift: an accumulation of another trait
 internal: rydshift: an accumulation without its proofs
 internal: rydshift: an array pattern without the length of its array
+internal: rydshift: an entry's variant without its entry
 internal: rydshift: an identity read as a downcast
 internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift
 internal: rydshift: an item the IR names has no symbol
@@ -205,6 +208,7 @@ internal: rydshift: the discriminant of this type is not an integer
 internal: rydshift: the entry function is not an item
 internal: rydshift: the operator proof is unavailable
 internal: rydshift: the selected `Deref` impl is unavailable
+internal: rydshift: the standard library has no method of `Deref` for a deref pattern
 internal: rydshift: this associated item is not local
 internal: rydshift: this associated type bound is not declared
 internal: rydshift: this call can drop a value with drop glue inside the standard library, and that is not generated yet

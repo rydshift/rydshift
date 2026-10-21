@@ -3,13 +3,16 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::super::TsCodegen;
+use super::super::super::calls::collections::collection_namespace;
 use super::super::super::place::{PatternIndex, PatternPlace};
+use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::javascript::{
     AdtField, PollVariant, ResultField, std_field_member,
 };
 use crate::ir::body::{PartStep, StdPayload};
 use crate::ir::expression::StdField;
-use crate::ir::std_item::StdType;
+use crate::ir::std_item::collection::CollectionKind;
+use crate::ir::std_item::{EntryVariant, StdType};
 use crate::ir::types::Type;
 
 /// A group of parts that exist together: the fields of one variant, or one payload.
@@ -20,6 +23,44 @@ pub(super) struct Parts<'a> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The parts of an entry of a map of `map` at `place`: the occupied entry or the vacant one
+    /// it is, of the entry type `entry` makes of each.
+    fn entry_parts(
+        &self,
+        map: CollectionKind,
+        entry: fn(EntryVariant) -> StdType,
+        arguments: &[Type],
+        place: &PatternPlace,
+    ) -> Vec<Parts<'a>> {
+        let occupied = || {
+            self.js.call(
+                self.runtime_member(
+                    collection_namespace(map),
+                    CollectionMethod::IsOccupied.as_str(),
+                ),
+                [place.read(self)],
+            )
+        };
+        vec![
+            Parts {
+                when: Some(self.js.not(occupied())),
+                parts: vec![(
+                    PartStep::Payload(StdPayload::Vacant),
+                    place.clone(),
+                    Type::Std(entry(EntryVariant::Vacant), arguments.to_vec()),
+                )],
+            },
+            Parts {
+                when: Some(occupied()),
+                parts: vec![(
+                    PartStep::Payload(StdPayload::Occupied),
+                    place.clone(),
+                    Type::Std(entry(EntryVariant::Occupied), arguments.to_vec()),
+                )],
+            },
+        ]
+    }
+
     /// The parts of a value of type `ty` at `place` that can move on their own, in the order
     /// they are dropped, grouped by the variant they belong to.
     pub(super) fn parts_of(&self, ty: &Type, place: &PatternPlace) -> Vec<Parts<'a>> {
@@ -92,6 +133,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .into_iter()
                 .collect(),
+            // An entry's variant holds the entry itself, occupied or vacant.
+            Type::Std(StdType::HashEntry(EntryVariant::Entry), arguments) => self.entry_parts(
+                CollectionKind::HashMap,
+                StdType::HashEntry,
+                arguments,
+                place,
+            ),
+            Type::Std(StdType::BTreeEntry(EntryVariant::Entry), arguments) => self.entry_parts(
+                CollectionKind::BTreeMap,
+                StdType::BTreeEntry,
+                arguments,
+                place,
+            ),
             // `Reverse` holds its value, and a range its two ends.
             Type::Std(StdType::Reverse, arguments) => {
                 self.std_field_parts(&[StdField::ReverseValue], arguments, place)

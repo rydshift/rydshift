@@ -278,7 +278,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 locals.push(*local);
                 self.pattern_drop_locals(pattern, locals);
             }
-            Pattern::Deref { pattern, .. } => self.pattern_drop_locals(pattern, locals),
+            Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
+                self.pattern_drop_locals(pattern, locals);
+            }
             Pattern::Or {
                 alternatives: patterns,
                 ..

@@ -45,6 +45,13 @@ export {
 	orDefaultValue,
 	insertEntry,
 	dropVacant,
+	isOccupied,
+	occupiedGet,
+	occupiedGetMut,
+	occupiedInsert,
+	occupiedRemove,
+	occupiedRemoveEntry,
+	vacantIntoKey,
 } from "../entry.ts";
 export {
 	PartialEqHashMap as PartialEq,

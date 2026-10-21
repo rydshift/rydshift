@@ -271,8 +271,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::MapKeys
                     | StdType::Iterated(_)
                     | StdType::BTreeMapRange
-                    | StdType::HashEntry
-                    | StdType::BTreeEntry
+                    | StdType::HashEntry(_)
+                    | StdType::BTreeEntry(_)
                     | StdType::RangeTo
                     | StdType::RangeToInclusive
                     | StdType::RangeFrom
@@ -293,7 +293,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 _,
             ) => self.iterator_type(ty),
             Type::Std(StdType::Iterated(kind), arguments) => self.iterated_type(*kind, arguments),
-            Type::Std(StdType::HashEntry, arguments) => {
+            Type::Std(StdType::HashEntry(_), arguments) => {
                 let key = arguments
                     .first()
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
@@ -302,7 +302,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
                 self.runtime_type_with_arguments(RuntimeType::Entry, vec![key, value])
             }
-            Type::Std(StdType::BTreeEntry, arguments) => {
+            Type::Std(StdType::BTreeEntry(_), arguments) => {
                 let key = arguments
                     .first()
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));

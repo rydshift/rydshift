@@ -169,6 +169,12 @@ impl CollectionFunction {
             | Self::OrInsertWith(_)
             | Self::OrInsertWithKey(_)
             | Self::EntryKey(_)
+            | Self::OccupiedGet(_)
+            | Self::OccupiedGetMut(_)
+            | Self::OccupiedInsert(_)
+            | Self::OccupiedRemove(_)
+            | Self::OccupiedRemoveEntry(_)
+            | Self::VacantIntoKey(_)
             | Self::Index(_)
             | Self::ReverseNew => true,
         }

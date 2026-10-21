@@ -3,7 +3,8 @@
 
 import type { Default } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
-import { type BTreeMap, insertAtEdge, place, searching } from "./btree-map.ts";
+import { panic } from "../../lang/panic.ts";
+import { type BTreeMap, insertAtEdge, place, removeAt, searching } from "./btree-map.ts";
 import { type Handle, keyAt, valueAt } from "./tree/node.ts";
 
 export class BTreeEntry<K, V> {
@@ -107,4 +108,48 @@ export function getOrInsertWithValue<K, V>(map: BTreeMap<K, V>, key: K, producer
 export function dropVacant<K, V>(self: BTreeEntry<K, V>, dropKey: (key: K) => void): undefined {
   if (self.kv === null) dropKey(self.entryKey);
   return undefined;
+}
+
+/** `Entry::Occupied`: whether the entry holds a pair, which a vacant one does not. */
+export function isOccupiedBTreeEntry<K, V>(self: BTreeEntry<K, V>): boolean {
+  return self.kv !== null;
+}
+
+/** The pair of an `OccupiedEntry`, which only a pattern that saw it occupied makes. */
+function occupiedKv<K, V>(self: BTreeEntry<K, V>): Handle<K, V> {
+  if (self.kv === null) panic("internal error: an occupied entry holds no pair");
+  return self.kv;
+}
+
+export function occupiedGetBTreeEntry<K, V>(self: BTreeEntry<K, V>): V {
+  return valueAt(occupiedKv(self));
+}
+
+export function occupiedGetMutBTreeEntry<K, V>(self: BTreeEntry<K, V>): Ref<V> {
+  return place(occupiedKv(self));
+}
+
+/** Sets the value, and gives back the one it held, which is not dropped. */
+export function occupiedInsertBTreeEntry<K, V>(self: BTreeEntry<K, V>, value: V): V {
+  const kv = occupiedKv(self);
+  const previous = valueAt(kv);
+  kv.node.values[kv.index] = value;
+  return previous;
+}
+
+/** Takes the pair out of the tree where the entry found it, and drops its key. */
+export function occupiedRemoveBTreeEntry<K, V>(self: BTreeEntry<K, V>, dropKey?: (key: K) => void): V {
+  const removed = removeAt(self.map, occupiedKv(self));
+  dropKey?.(removed.key);
+  return removed.value;
+}
+
+export function occupiedRemoveEntryBTreeEntry<K, V>(self: BTreeEntry<K, V>): [K, V] {
+  const removed = removeAt(self.map, occupiedKv(self));
+  return [removed.key, removed.value];
+}
+
+/** The key a vacant entry was made with, given back with the entry. */
+export function vacantIntoKeyBTreeEntry<K, V>(self: BTreeEntry<K, V>): K {
+  return self.entryKey;
 }

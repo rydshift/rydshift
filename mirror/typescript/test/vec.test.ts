@@ -195,3 +195,35 @@ describe("a closure that panics while a vector lends it its elements", () => {
     expect(dropped).toEqual(["key 1", "key 1", "value 11", "key 1", "key 2"]);
   });
 });
+
+describe("the rest of an array bound by mutable reference", () => {
+  it("is an array that reads and writes the elements it stands for", () => {
+    const values = [1, 2, 3, 4, 5];
+    const rest = Vec.arrayViewMut(values, 1, 4);
+    expect(Array.isArray(rest)).toBe(true);
+    expect(rest.length).toBe(3);
+    expect([...rest]).toEqual([2, 3, 4]);
+    rest[0] = 20;
+    rest[2] = (rest[2] ?? 0) + 40;
+    expect(values).toEqual([1, 20, 3, 44, 5]);
+    expect(rest[3]).toBeUndefined();
+  });
+
+  it("is sorted, reversed and swapped in place, and views of it compose", () => {
+    const values = [9, 5, 7, 1, 3];
+    const tail = Vec.arrayViewMut(values, 1, 5);
+    Vec.sortUnstableBy(tail, (left, right) => (left < right ? "Less" : left > right ? "Greater" : "Equal"), {
+      size: 4,
+      copy: true,
+      freeze: true,
+      name: "i32",
+    });
+    expect(values).toEqual([9, 1, 3, 5, 7]);
+    tail.reverse();
+    expect(values).toEqual([9, 7, 5, 3, 1]);
+    const inner = Vec.arrayViewMut(tail, 1, 3);
+    inner[0] = 50;
+    expect(values).toEqual([9, 7, 50, 3, 1]);
+    expect(Object.keys(inner)).toEqual(["0", "1"]);
+  });
+});

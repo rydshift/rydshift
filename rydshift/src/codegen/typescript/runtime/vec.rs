@@ -20,6 +20,8 @@ pub enum VecMethod {
     IndexMutRange,
     Slice,
     SliceMut,
+    /// The rest of an array bound by mutable reference: an array over the array's elements.
+    ArrayViewMut,
     SplitAtMut,
     SplitAt,
     IterMut,
@@ -112,6 +114,7 @@ impl VecMethod {
             Self::IndexMutRange => "indexMutRange",
             Self::Slice => "slice",
             Self::SliceMut => "sliceMut",
+            Self::ArrayViewMut => "arrayViewMut",
             Self::SplitAtMut => "splitAtMut",
             Self::SplitAt => "splitAt",
             Self::IterMut => "iterMut",

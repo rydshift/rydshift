@@ -265,6 +265,7 @@ pub(in crate::codegen::typescript) fn hands_drop_glue(item: StdItem) -> bool {
                 | CollectionFunction::CollectResult(_)
                 | CollectionFunction::OrInsert(_)
                 | CollectionFunction::InsertEntry(_)
+                | CollectionFunction::OccupiedRemove(_)
         ),
         // The value an ordered choice does not give back is dropped with the glue it is handed.
         StdItem::Cmp(function) => matches!(
