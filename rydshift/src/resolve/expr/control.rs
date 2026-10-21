@@ -119,7 +119,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ExprKind::Return { value } => {
                 ExpressionKind::Return(value.map(|value| Box::new(self.expr(value))))
             }
-            ExprKind::Loop { body } => self.loop_expression(None, *body),
+            ExprKind::Loop { .. } => self.loop_expression(None, id),
             ExprKind::Break { label, value } => match self.break_target(*label) {
                 Some(target) => ExpressionKind::Break {
                     target,

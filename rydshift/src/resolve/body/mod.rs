@@ -10,14 +10,14 @@ use rustc_ast::ByRef;
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
 use rustc_middle::middle::region;
-use rustc_middle::thir::{BlockId, ExprId, LocalVarId, Pat, PatKind, StmtKind, Thir};
+use rustc_middle::thir::{BlockId, ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind, Thir};
 use rustc_middle::ty::{Ty, TyKind, TypingEnv};
-use rustc_span::Span;
+use rustc_span::{DesugaringKind, Span};
 
 use super::Resolver;
 use super::for_loops::ForIterable;
 use crate::ir::body::{Block, Body, Local, LocalInitialization, LocalUsage, Statement};
-use crate::ir::expression::{Expression, ExpressionKind};
+use crate::ir::expression::{Expression, ExpressionKind, LoopSource};
 use crate::ir::item::Param;
 use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::{LocalId, ScopeId, SpanId, TargetId};
@@ -130,11 +130,20 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         id
     }
 
+    /// The `loop` `looped`, which a `break` names by `scope` where it has one. One rustc wrote
+    /// for an `.await` says so.
     pub fn loop_expression(
         &mut self,
         scope: Option<region::Scope>,
-        body: ExprId,
+        looped: ExprId,
     ) -> ExpressionKind {
+        let ExprKind::Loop { body } = self.thir[looped].kind else {
+            return self.unresolved(looped, "a loop").kind;
+        };
+        let source = match self.thir[looped].span.desugaring_kind() {
+            Some(DesugaringKind::Await) => LoopSource::Await,
+            _ => LoopSource::Loop,
+        };
         let id = self.new_target();
         if let Some(scope) = scope {
             self.targets.insert(scope, id);
@@ -143,7 +152,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         if let Some(scope) = scope {
             self.targets.remove(&scope);
         }
-        ExpressionKind::Loop { id, body }
+        ExpressionKind::Loop { id, body, source }
     }
 
     /// A labelled block: a `break` names it by the block's own scope.

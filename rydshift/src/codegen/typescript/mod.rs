@@ -1,6 +1,7 @@
 //! The TypeScript back end: the only code that builds an oxc tree, and the only code that
 //! knows what generated TypeScript looks like or what `@rydshift/mirror` calls things.
 
+mod awaits;
 mod body;
 mod calls;
 mod capabilities;

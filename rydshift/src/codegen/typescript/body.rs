@@ -8,7 +8,7 @@ use super::expressions::properties::is_inert;
 use super::names::value_case;
 use crate::codegen::traits::Codegen;
 use crate::ir::body::{Block, MoveSite, Statement as IrStatement};
-use crate::ir::expression::{Expression, ExpressionKind};
+use crate::ir::expression::{Expression, ExpressionKind, LoopSource};
 use crate::ir::pattern::Pattern;
 use crate::ir::symbol::LocalId;
 use crate::ir::types::Type;
@@ -132,7 +132,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.deliver(dest, self.js.undefined(), &Type::Unit);
                 }
             }
-            ExpressionKind::Loop { id, body } => {
+            ExpressionKind::Loop {
+                id,
+                body,
+                source: LoopSource::Await,
+            } if let Some((poll, resume)) = Self::awaited(*id, body) => {
+                self.await_into(poll, resume, expression, dest);
+            }
+            ExpressionKind::Loop { id, body, .. } => {
                 let label = self.temp("loop");
                 self.break_targets
                     .borrow_mut()

@@ -316,6 +316,7 @@ pub enum ExpressionKind {
     Loop {
         id: TargetId,
         body: Box<Expression>,
+        source: LoopSource,
     },
     /// A block that a `break` leaves with its value.
     Labelled {
@@ -462,4 +463,12 @@ mod float_bits {
     pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<f64, D::Error> {
         u64::deserialize(deserializer).map(f64::from_bits)
     }
+}
+
+/// What wrote a `loop`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum LoopSource {
+    Loop,
+    /// rustc's `.await`: the future polled until it is ready, yielding while it is not.
+    Await,
 }

@@ -12,7 +12,7 @@ use rustc_middle::ty::{TraitRef as RustTraitRef, TyKind};
 
 use super::body::BodyResolver;
 use super::classify::scan::static_mut_place;
-use super::for_loops::scoped_loop_body;
+use super::for_loops::looped_under_scopes;
 use super::paths::std_key;
 use crate::ir::expression::{CoercionKind, Expression, ExpressionKind, Literal};
 use crate::ir::generics::GenericParamId;
@@ -44,8 +44,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 region_scope,
                 value,
                 ..
-            } if let Some(body) = scoped_loop_body(thir, *value) => {
-                self.loop_expression(Some(*region_scope), body)
+            } if let Some(looped) = looped_under_scopes(thir, *value) => {
+                self.loop_expression(Some(*region_scope), looped)
             }
             ExprKind::Scope {
                 region_scope,

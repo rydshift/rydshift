@@ -423,6 +423,8 @@ one that keeps exact parity.
   memory, never workers, which share no memory and would give each thread a copy
   of what it captures. Workers are the browser crate's, for running code off the
   page's thread with messages both ways.
+- An `.await` is the future's poll, looped while it is pending, yielding between
+  polls: the loop rustc writes for it, without the `match` around each poll.
 - **Default:** futures are generator-backed and polled by the program, so
   executors written in Rust work unchanged.
 

@@ -37,11 +37,12 @@ fn scoped_loop(
     }
 }
 
-pub(super) fn scoped_loop_body(thir: &Thir<'_>, id: ExprId) -> Option<ExprId> {
+/// The `loop` under the scopes and coercions around it.
+pub(super) fn looped_under_scopes(thir: &Thir<'_>, id: ExprId) -> Option<ExprId> {
     match &thir[id].kind {
-        ExprKind::Loop { body } => Some(*body),
+        ExprKind::Loop { .. } => Some(id),
         ExprKind::Scope { value, .. } | ExprKind::NeverToAny { source: value } => {
-            scoped_loop_body(thir, *value)
+            looped_under_scopes(thir, *value)
         }
         _ => None,
     }
