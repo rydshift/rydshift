@@ -132,7 +132,10 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_) => Some(member(self.associated_drop_member_name(&made)?)),
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_) => {
+                Some(member(self.associated_drop_member_name(&made)?))
+            }
         };
         Some(
             js.call(

@@ -1,12 +1,14 @@
 /**
  * What Rust's sorts read of the element type, which decides how they compare: its size in
  * bytes, whether it is `Copy`, and whether it is `Freeze` (holds no interior mutability
- * outside a pointer). The compiler writes it from the type's layout in the program.
+ * outside a pointer); and its name, as rustc writes it, which `PhantomData`'s `Debug` writes.
+ * The compiler writes it from the type's layout in the program.
  */
 export interface SortLayout {
   readonly size: number;
   readonly copy: boolean;
   readonly freeze: boolean;
+  readonly name: string;
 }
 
 /** `SMALL_SORT_GENERAL_SCRATCH_LEN`: what the general small sort needs beside the slice. */

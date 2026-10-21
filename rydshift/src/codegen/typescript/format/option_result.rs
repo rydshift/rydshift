@@ -406,7 +406,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_) => None,
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_) => None,
         };
         match implementation {
             Some(implementation) if implementation.generics.bounds.is_empty() => implementation

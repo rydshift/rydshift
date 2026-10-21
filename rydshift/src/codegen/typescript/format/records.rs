@@ -1,6 +1,6 @@
 //! Formatting trait records selected for concrete types.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use oxc_span::SPAN;
 
 use super::super::TsCodegen;
@@ -8,6 +8,7 @@ use super::super::calls::records::fixed::fixed_namespace;
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::vec::SortLayoutField;
 use super::super::runtime::{RuntimeType, RuntimeValue, WriterMethod, fmt_record};
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::fmt::FmtTrait;
@@ -91,7 +92,21 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Fmt(formatting)) => {
                 // `PhantomData` writes its own name and the name of the type it marks, whatever
                 // the formatter's options.
-                if let ProofSource::TypeName(name) = &bound.source {
+                // In generic code the name is that of the layout the site hands on.
+                let name = match &bound.source {
+                    ProofSource::TypeName(name) => Some(self.js.string(name)),
+                    ProofSource::HandedTypeName(site) => {
+                        let handed = self.site_layouts(Some(*site), span).into_iter().next()?;
+                        Some(self.js.member(handed, SortLayoutField::Name.as_str()))
+                    }
+                    ProofSource::Local(_)
+                    | ProofSource::Standard
+                    | ProofSource::Builtin
+                    | ProofSource::EnclosingBound { .. }
+                    | ProofSource::AssociatedTypeBound { .. }
+                    | ProofSource::Vtable { .. } => None,
+                };
+                if let Some(name) = name {
                     let value = JsParam {
                         name: "value".to_string(),
                         ty: Some(self.js.ty_undefined()),
@@ -106,7 +121,15 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.runtime_member(RuntimeValue::Formatter, WriterMethod::Text.as_str()),
                         [
                             self.js.ident(&formatter.name),
-                            self.js.string(&format!("PhantomData<{name}>")),
+                            self.js.binary(
+                                self.js.binary(
+                                    self.js.string("PhantomData<"),
+                                    BinaryOperator::Addition,
+                                    name,
+                                ),
+                                BinaryOperator::Addition,
+                                self.js.string(">"),
+                            ),
                         ],
                     );
                     return Some(self.js.object([(

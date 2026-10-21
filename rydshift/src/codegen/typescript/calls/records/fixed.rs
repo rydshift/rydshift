@@ -164,7 +164,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 ProofSource::Vtable { .. } => {
                     return self.rejected(span, "rydshift: vtable trait proof is not generated");
                 }
-                ProofSource::Standard | ProofSource::Builtin | ProofSource::TypeName(_) => {}
+                ProofSource::Standard
+                | ProofSource::Builtin
+                | ProofSource::TypeName(_)
+                | ProofSource::HandedTypeName(_) => {}
             }
         }
         self.js.call(

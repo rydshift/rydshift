@@ -165,7 +165,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     record
                 });
             }
-            ProofSource::Standard | ProofSource::Builtin | ProofSource::TypeName(_) => {}
+            ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_) => {}
         }
         if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
             && let Some(record) = self.runtime_clone_record(bound, span)

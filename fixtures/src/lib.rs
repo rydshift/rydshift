@@ -243,6 +243,7 @@ pub mod module_visibility;
 pub mod object_traits;
 pub mod operand_order_places;
 pub mod option_result_rest;
+pub mod phantom_names;
 pub mod pointer_identity;
 pub mod radix_formatting;
 pub mod size_hints;

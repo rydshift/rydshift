@@ -127,7 +127,7 @@ describe("slice algorithms", () => {
     Vec.sortBy(
       values,
       (left, right) => NumberOrd.cmp(left.key, right.key),
-      { size: 16, copy: false, freeze: true },
+      { size: 16, copy: false, freeze: true, name: "alloc::string::String" },
     );
     expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
     expect(Vec.binarySearch([1, 3, 5], 3, NumberOrd)).toEqual({

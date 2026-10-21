@@ -121,7 +121,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_) => Some(
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_) => Some(
                 self.js
                     .member(self.trait_record(proof, span)?, AnyMember::TypeId.as_str()),
             ),

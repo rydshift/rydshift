@@ -27,7 +27,7 @@ const NumberOrd: Ord<number> = {
     left < right ? "Less" : left > right ? "Greater" : "Equal",
 };
 const NumberEq: PartialEq<number> = { eq: (left, right) => left === right };
-const NUMBER_LAYOUT = { size: 4, copy: true, freeze: true };
+const NUMBER_LAYOUT = { size: 4, copy: true, freeze: true, name: "i32" };
 const NumberPartialOrd: PartialOrd<number> = {
   partialCmp: (left, right) => NumberOrd.cmp(left, right),
 };
@@ -93,7 +93,7 @@ describe("Vec and SliceMut", () => {
     Vec.sortBy(
       values,
       (left, right) => NumberOrd.cmp(left.key, right.key),
-      { size: 16, copy: false, freeze: true },
+      { size: 16, copy: false, freeze: true, name: "alloc::string::String" },
     );
     expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
   });
@@ -276,7 +276,7 @@ describe("collections built from values", () => {
   };
   const TaggedPartialOrd: PartialOrd<Tagged> = { partialCmp: TaggedOrd.cmp };
   const TaggedEq: PartialEq<Tagged> = { eq: (left, right) => left.key === right.key };
-  const TAGGED_LAYOUT = { size: 24, copy: false, freeze: true };
+  const TAGGED_LAYOUT = { size: 24, copy: false, freeze: true, name: "(u64, alloc::string::String)" };
   it("keeps the last of equal elements of an ordered set and drops the others in order", () => {
     const dropped: string[] = [];
     const set = fromBTreeSet(
@@ -338,7 +338,7 @@ describe("collections built from values", () => {
       iterOf<[number, string]>([[1, "a1"], [1, "a2"]]),
       NumberHash,
       NumberEq,
-      { size: 24, copy: true, freeze: true },
+      { size: 24, copy: true, freeze: true, name: "(u64, u64, u64)" },
       { key: (key) => events.push(`key ${key}`), value: (value) => events.push(`value ${value}`) },
     );
     expect(unwrapSome(getHashMap(map, 1))).toBe("a2");

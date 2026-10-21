@@ -192,6 +192,7 @@ pub enum SortLayoutField {
     Size,
     Copy,
     Freeze,
+    Name,
 }
 
 impl SortLayoutField {
@@ -200,6 +201,7 @@ impl SortLayoutField {
             Self::Size => "size",
             Self::Copy => "copy",
             Self::Freeze => "freeze",
+            Self::Name => "name",
         }
     }
 }

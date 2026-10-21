@@ -316,6 +316,7 @@ impl<'tcx> Resolver<'tcx> {
             size: layout.size.bytes(),
             copy: tcx.type_is_copy_modulo_regions(typing_env, ty),
             freeze: ty.is_freeze(tcx, typing_env),
+            name: rustc_const_eval::util::type_name(tcx, ty),
         }))
     }
 }

@@ -360,7 +360,7 @@ describe("Iter consumers", () => {
   });
 
   it("collects ordered collections", () => {
-    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd, NumberOrd, NumberOrd, { size: 4, copy: true, freeze: true });
+    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd, NumberOrd, NumberOrd, { size: 4, copy: true, freeze: true, name: "i32" });
     expect(lenBTreeSet(set)).toBe(3);
     expect(collectVec(iterBTreeSet(set))).toEqual([1, 2, 3]);
   });

@@ -494,7 +494,8 @@ pixi run npm run test:e2e   # build, then the browser spec
   own `max`, `min` and `clamp`, and the runtime's `Cmp.lt` and the others call them where they
   are. The sorts are ports of Rust's (`mirror/typescript/src/slice/sort/`), which choose how
   they compare by the layout of what they sort: its size and whether it is `Copy` and
-  `Freeze` (`ir/layout.rs`). Each call, and each proof of a local impl, names a site of the
+  `Freeze` (`ir/layout.rs`). A layout also carries the type's name, as rustc writes it, which
+  `PhantomData`'s `Debug` writes, so generic code is handed it the same way. Each call, and each proof of a local impl, names a site of the
   crate's `Layouts`; once every body is resolved, `resolve/layouts/` settles what each site
   hands on: the layout where the type is known, and otherwise a layout its function or impl is
   handed, since a generic item needs the layouts of the types built from its parameters that

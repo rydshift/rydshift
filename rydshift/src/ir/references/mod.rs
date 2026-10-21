@@ -413,7 +413,8 @@ fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
         | ProofSource::Builtin
         | ProofSource::EnclosingBound { .. }
         | ProofSource::Vtable { .. }
-        | ProofSource::TypeName(_) => {}
+        | ProofSource::TypeName(_)
+        | ProofSource::HandedTypeName(_) => {}
     }
     for nested in proof.nested.iter().chain(&proof.supertraits) {
         proof_symbols(nested, symbols);

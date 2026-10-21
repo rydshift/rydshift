@@ -59,7 +59,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         handed
             .iter()
-            .map(|layout| self.layout_value(*layout))
+            .map(|layout| self.layout_value(layout))
             .collect()
     }
 
@@ -81,15 +81,15 @@ impl<'a> TsCodegen<'_, 'a> {
         self.site_layouts(site, span)
     }
 
-    fn layout_value(&self, layout: ArgumentLayout) -> JsExpression<'a> {
+    fn layout_value(&self, layout: &ArgumentLayout) -> JsExpression<'a> {
         match layout {
             ArgumentLayout::Known(known) => self.known_layout(known),
-            ArgumentLayout::Need(index) => self.js.ident(&Positional::Layout.name(index)),
+            ArgumentLayout::Need(index) => self.js.ident(&Positional::Layout.name(*index)),
             ArgumentLayout::Unknown => self.js.undefined(),
         }
     }
 
-    fn known_layout(&self, layout: TypeLayout) -> JsExpression<'a> {
+    fn known_layout(&self, layout: &TypeLayout) -> JsExpression<'a> {
         let js = &self.js;
         js.object([
             (
@@ -103,6 +103,10 @@ impl<'a> TsCodegen<'_, 'a> {
             (
                 SortLayoutField::Freeze.as_str().to_string(),
                 js.bool(layout.freeze),
+            ),
+            (
+                SortLayoutField::Name.as_str().to_string(),
+                js.string(&layout.name),
             ),
         ])
     }

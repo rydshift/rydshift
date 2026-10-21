@@ -1,12 +1,11 @@
 // What the resolver has no form for among the standard library's values and the language's:
 // a `Cow` of bytes, an entry matched by its variants, a trait object held in a struct of the
 // crate with a destructor, a platform constant, a standard function with no form taken as a
-// value, an inline constant that is not a scalar, and `PhantomData` formatted in generic code.
+// value, and an inline constant that is not a scalar.
 
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::collections::hash_map::Entry;
-use std::marker::PhantomData;
 
 pub trait Show {
     fn show(&self) -> u8;
@@ -64,7 +63,3 @@ pub fn constant_block() -> String {
     //~^ ERROR rydshift: a constant block whose value is not a number, a `bool` or a `char` is not supported
 }
 
-pub fn marked<T>(marker: PhantomData<T>) -> String {
-    format!("{marker:?}")
-    //~^ ERROR rydshift: formatting `PhantomData<T>` writes the name of `T`, which generic code is not given
-}

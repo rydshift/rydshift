@@ -178,6 +178,8 @@ pub enum ProofSource {
     /// The standard library's `Debug` of `PhantomData`, which writes `PhantomData<` and the name
     /// of the type it marks: that name, as rustc writes it.
     TypeName(String),
+    /// The same in generic code, where the name is that of the layout the site hands on.
+    HandedTypeName(super::layout::LayoutSite),
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

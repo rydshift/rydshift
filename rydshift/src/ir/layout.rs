@@ -7,16 +7,18 @@ use std::collections::BTreeMap;
 use super::symbol::{CrateKey, SymbolId};
 
 /// What Rust's sorts read of the type they sort, which decides how they compare: its size in
-/// bytes, whether it is `Copy`, and whether it is `Freeze`.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+/// bytes, whether it is `Copy`, and whether it is `Freeze`; and its name, as rustc writes it,
+/// which `PhantomData`'s `Debug` writes.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TypeLayout {
     pub size: u64,
     pub copy: bool,
     pub freeze: bool,
+    pub name: String,
 }
 
 /// A layout a site hands on, as the item the site is in knows it.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum ArgumentLayout {
     Known(TypeLayout),
     /// One of the layouts the item was handed, by its position among what the item needs.

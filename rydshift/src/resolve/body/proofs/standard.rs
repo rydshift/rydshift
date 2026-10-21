@@ -11,6 +11,7 @@ use crate::ir::call::{Proof, ProofSource};
 use crate::ir::layout::LayoutSite;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::types::StdAssociatedType;
+use crate::resolve::layouts::DemandKind;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
     /// The proof of `PhantomData<T>: Debug`, which prints the name of `T`. Generic code is not
@@ -30,11 +31,13 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             return None;
         }
         let marked = arguments.type_at(0);
+        // Generic code is handed the name with the layout of what it marks.
         if marked.has_param() {
-            self.resolver.error(
+            return Some(ProofSource::HandedTypeName(self.resolver.layout_site(
+                self.owner,
                 span,
-                format!("rydshift: formatting `PhantomData<{marked}>` writes the name of `{marked}`, which generic code is not given"),
-            );
+                DemandKind::Standard(vec![marked]),
+            )));
         }
         Some(ProofSource::TypeName(rustc_const_eval::util::type_name(
             tcx, marked,
