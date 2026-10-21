@@ -240,6 +240,7 @@ pub mod iterator_consumers_rest;
 pub mod iterator_protocol;
 pub mod library_api;
 pub mod module_visibility;
+pub mod object_traits;
 pub mod operand_order_places;
 pub mod option_result_rest;
 pub mod pointer_identity;

@@ -16,51 +16,94 @@ use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 use super::substitutions::{
     mentions_self, renamed, renamed_apart, substitute_trait_ref, substitute_trait_type,
+    substitute_types,
 };
 use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
-use crate::ir::generics::TraitRef;
+use crate::ir::generics::{GenericParamKind, TraitRef};
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SymbolId;
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The methods a trait object of `trait_id` calls through its vtable, with the associated
+    /// types the object names. What else names `Self` is the concrete type, which only the
+    /// vtable knows. A method generic of its own is bound `Self: Sized`, as Rust asks of a
+    /// trait that has objects, and is no method of an object.
     pub(in crate::codegen::typescript) fn user_dyn_dictionary_type(
         &self,
         trait_id: SymbolId,
+        associated: &[(AssociatedTypeId, Type)],
     ) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
         };
-        let methods = trait_item.methods.iter().filter_map(|method| {
-            let symbol = self.krate.symbols.get(method.symbol)?;
-            let params = method
-                .params
-                .iter()
-                .enumerate()
-                .map(|(index, ty)| JsParam {
-                    name: format!("arg{index}"),
-                    ty: Some(if mentions_self(ty) {
-                        self.js.ty_unknown()
-                    } else {
-                        self.compile_type(ty)
-                    }),
-                    optional: false,
-                })
-                .collect();
-            let output = if mentions_self(&method.output) {
+        let known = |ty: &Type| {
+            substitute_types(ty, &|ty| match ty {
+                Type::Projection {
+                    trait_ref,
+                    associated: id,
+                } if mentions_self(&trait_ref.self_ty) => associated
+                    .iter()
+                    .find(|(named, _)| named == id)
+                    .map(|(_, value)| value.clone()),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(_, _)
+                | Type::Std(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. } => None,
+            })
+        };
+        let erased = |ty: &Type| {
+            let ty = known(ty);
+            if mentions_self(&ty) {
                 self.js.ty_unknown()
             } else {
-                self.compile_type(&method.output)
-            };
-            let own = self.member_generics(&method.generics, &TraitRef::clone, 0, 0);
-            Some(self.js.method_signature(
-                &value_case(&symbol.name),
-                TypeParam::unconstrained(&own.type_params),
-                params,
-                output,
-            ))
-        });
+                self.compile_type(&ty)
+            }
+        };
+        let methods = trait_item
+            .methods
+            .iter()
+            .filter(|method| {
+                !method
+                    .generics
+                    .params
+                    .iter()
+                    .any(|param| matches!(param.kind, GenericParamKind::Type))
+            })
+            .filter_map(|method| {
+                let symbol = self.krate.symbols.get(method.symbol)?;
+                let params = method
+                    .params
+                    .iter()
+                    .enumerate()
+                    .map(|(index, ty)| JsParam {
+                        name: format!("arg{index}"),
+                        ty: Some(erased(ty)),
+                        optional: false,
+                    })
+                    .collect();
+                Some(self.js.method_signature(
+                    &value_case(&symbol.name),
+                    Vec::new(),
+                    params,
+                    erased(&method.output),
+                ))
+            });
         self.js.ty_literal(methods.collect())
     }
 
@@ -71,7 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
         object: &TraitObject,
     ) -> Option<TSType<'a>> {
         match object.trait_id {
-            TraitId::User(symbol) => Some(self.user_dyn_vtable_type(symbol)),
+            TraitId::User(symbol) => Some(self.user_dyn_vtable_type(symbol, &object.associated)),
             TraitId::Std(StdTrait::Future) => Some(self.future_vtable_type(object)),
             TraitId::Std(_) => None,
         }
@@ -131,6 +174,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(in crate::codegen::typescript) fn user_dyn_vtable_type(
         &self,
         trait_id: SymbolId,
+        associated: &[(AssociatedTypeId, Type)],
     ) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
@@ -141,7 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let own = self.krate.symbols.get(trait_id).map(|symbol| {
             (
                 symbol.name.clone(),
-                self.user_dyn_dictionary_type(trait_id),
+                self.user_dyn_dictionary_type(trait_id, associated),
                 true,
             )
         });
@@ -153,7 +197,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 let name = self.vtable_member(supertrait.trait_id, span)?;
                 let record = match supertrait.trait_id {
-                    TraitId::User(symbol) => self.user_dyn_dictionary_type(symbol),
+                    TraitId::User(symbol) => self.user_dyn_dictionary_type(symbol, associated),
                     // The record of the concrete type, whose values the vtable alone knows.
                     TraitId::Std(_) => self.std_dictionary_type(&TraitRef {
                         trait_id: supertrait.trait_id,
@@ -175,7 +219,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.ty_void(),
         );
         self.js.ty_intersection(vec![
-            self.user_dyn_dictionary_type(trait_id),
+            self.user_dyn_dictionary_type(trait_id, associated),
             self.js.ty_object(keyed),
             self.js.ty_literal(vec![drop]),
         ])

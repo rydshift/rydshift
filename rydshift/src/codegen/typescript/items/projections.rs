@@ -114,6 +114,31 @@ impl TsCodegen<'_, '_> {
         (before, names)
     }
 
+    /// The associated types a function's signature names that no equality of its generics or
+    /// of those around it binds, in the order the function declares a type parameter for each.
+    pub(super) fn unresolved_projections<'t>(
+        &self,
+        parent: Option<&Generics>,
+        own: &Generics,
+        signature: impl IntoIterator<Item = &'t Type>,
+    ) -> Vec<Type> {
+        let bound: Vec<&Type> = parent
+            .into_iter()
+            .flat_map(|generics| &generics.projections)
+            .chain(&own.projections)
+            .map(|equality| &equality.projection)
+            .collect();
+        let mut unresolved = Vec::new();
+        for ty in signature {
+            collect_projections(ty, &mut unresolved);
+        }
+        unresolved.extend(self.bound_projections(parent, own));
+        unresolved.retain(|projection| !bound.contains(&projection));
+        unresolved.sort_by_key(|projection| format!("{projection:?}"));
+        unresolved.dedup();
+        unresolved
+    }
+
     /// Restores what was bound before `bind_own_projections`.
     pub(super) fn restore_projections(&self, before: BoundProjections) {
         *self.projections.borrow_mut() = before.values;

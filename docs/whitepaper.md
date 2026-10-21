@@ -339,7 +339,10 @@ one that keeps exact parity.
   last field is a pair of that field and the vtable. A generic function that
   holds a type parameter in a struct reads the struct as its own, so a trait
   object as that parameter is rejected; one that takes `&T` is handed the object,
-  and a record of `T`'s bound that calls through the object's vtable. The vtable holds the trait's methods, each supertrait's record by
+  and a record of `T`'s bound that calls through the object's vtable. A trait
+  object names its trait's associated types (`dyn Source<Item = u8>`), which its
+  vtable's methods give; a method generic of its own is bound `Self: Sized`, as
+  Rust asks of a trait with objects, and is no method of the object. The vtable holds the trait's methods, each supertrait's record by
   name (which makes upcasting a spread), and the concrete type's drop glue. A
   standard type has the record of each trait it implements that a bound can ask
   for, `FromStr` among them, so `text.parse::<T>()` and `T::from_str` in generic

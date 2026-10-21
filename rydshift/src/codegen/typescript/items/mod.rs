@@ -29,7 +29,6 @@ use crate::ir::generics::Generics;
 use crate::ir::item::{Code, Function, TypeAlias};
 use crate::ir::std_item::StdTrait;
 use crate::ir::types::{AssociatedTypeId, Captures, Cloning, StdAssociatedType, Type};
-use projections::collect_projections;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub fn type_alias_declaration(&self, alias: &TypeAlias) -> Option<Statement<'a>> {
@@ -216,18 +215,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .map(|equality| (equality.projection.clone(), equality.value.clone())),
         );
         self.projection_names.borrow_mut().clear();
-        let mut unresolved = Vec::new();
-        for ty in parameters
-            .iter()
-            .map(|param| &param.ty)
-            .chain(std::iter::once(&function.output))
-        {
-            collect_projections(ty, &mut unresolved);
-        }
-        unresolved.extend(self.bound_projections(parent, &function.generics));
-        unresolved.retain(|projection| !self.projections.borrow().contains_key(projection));
-        unresolved.sort_by_key(|projection| format!("{projection:?}"));
-        unresolved.dedup();
+        let unresolved = self.unresolved_projections(
+            parent,
+            &function.generics,
+            parameters
+                .iter()
+                .map(|param| &param.ty)
+                .chain(std::iter::once(&function.output)),
+        );
         self.projection_names.borrow_mut().extend(
             unresolved.iter().enumerate().map(|(index, projection)| {
                 (projection.clone(), Positional::Associated.name(index))

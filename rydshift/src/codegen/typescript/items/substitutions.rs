@@ -43,23 +43,40 @@ pub(in crate::codegen::typescript) fn substitute_parameters(
     ty: &Type,
     replace: &impl Fn(&GenericParamId) -> Option<Type>,
 ) -> Type {
+    substitute_types(ty, &|ty| {
+        if let Type::Parameter(parameter) = ty {
+            replace(parameter)
+        } else {
+            None
+        }
+    })
+}
+
+/// `ty` with each type in it that `replace` gives a replacement for replaced, outermost first.
+pub(in crate::codegen::typescript) fn substitute_types(
+    ty: &Type,
+    replace: &impl Fn(&Type) -> Option<Type>,
+) -> Type {
+    if let Some(replaced) = replace(ty) {
+        return replaced;
+    }
     match ty {
-        Type::Parameter(parameter) => replace(parameter).unwrap_or_else(|| ty.clone()),
+        Type::Parameter(_) => ty.clone(),
         Type::Reference { mutable, pointee } => Type::Reference {
             mutable: *mutable,
-            pointee: Box::new(substitute_parameters(pointee, replace)),
+            pointee: Box::new(substitute_types(pointee, replace)),
         },
         Type::Tuple(fields) => Type::Tuple(
             fields
                 .iter()
-                .map(|field| substitute_parameters(field, replace))
+                .map(|field| substitute_types(field, replace))
                 .collect(),
         ),
         Type::Array { element, length } => Type::Array {
-            element: Box::new(substitute_parameters(element, replace)),
+            element: Box::new(substitute_types(element, replace)),
             length: length.clone(),
         },
-        Type::Slice(element) => Type::Slice(Box::new(substitute_parameters(element, replace))),
+        Type::Slice(element) => Type::Slice(Box::new(substitute_types(element, replace))),
         Type::Function {
             params,
             output,
@@ -68,14 +85,14 @@ pub(in crate::codegen::typescript) fn substitute_parameters(
         } => Type::Function {
             params: params
                 .iter()
-                .map(|param| substitute_parameters(param, replace))
+                .map(|param| substitute_types(param, replace))
                 .collect(),
-            output: Box::new(substitute_parameters(output, replace)),
+            output: Box::new(substitute_types(output, replace)),
             captures: match captures {
                 Captures::Owned(owned) => Captures::Owned(
                     owned
                         .iter()
-                        .map(|owned| substitute_parameters(owned, replace))
+                        .map(|owned| substitute_types(owned, replace))
                         .collect(),
                 ),
                 Captures::None => Captures::None,
@@ -87,28 +104,28 @@ pub(in crate::codegen::typescript) fn substitute_parameters(
             *symbol,
             arguments
                 .iter()
-                .map(|argument| substitute_parameters(argument, replace))
+                .map(|argument| substitute_types(argument, replace))
                 .collect(),
         ),
         Type::Std(std_type, arguments) => Type::Std(
             *std_type,
             arguments
                 .iter()
-                .map(|argument| substitute_parameters(argument, replace))
+                .map(|argument| substitute_types(argument, replace))
                 .collect(),
         ),
         Type::Projection {
             trait_ref,
             associated,
         } => Type::Projection {
-            trait_ref: Box::new(trait_ref.map_types(|ty| substitute_parameters(ty, replace))),
+            trait_ref: Box::new(trait_ref.map_types(|ty| substitute_types(ty, replace))),
             associated: associated.clone(),
         },
         Type::Host(HostType::Runtime { class, arguments }) => Type::Host(HostType::Runtime {
             class: *class,
             arguments: arguments
                 .iter()
-                .map(|argument| substitute_parameters(argument, replace))
+                .map(|argument| substitute_types(argument, replace))
                 .collect(),
         }),
         Type::Unit

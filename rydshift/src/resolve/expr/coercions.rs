@@ -1,6 +1,6 @@
 //! Coercions to trait objects.
 
-use rustc_middle::ty::{ExistentialPredicate, GenericParamDefKind, Ty, TyKind};
+use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::Span;
 
 use super::super::body::BodyResolver;
@@ -176,37 +176,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     "rydshift: standard trait object `dyn {}` is not supported",
                     self.resolver.tcx.item_name(principal.def_id)
                 ),
-            );
-            return CoercionKind::Unsize;
-        }
-        if self
-            .resolver
-            .tcx
-            .associated_items(principal.def_id)
-            .in_definition_order()
-            .filter(|item| item.is_fn())
-            .any(|item| {
-                self.resolver
-                    .tcx
-                    .generics_of(item.def_id)
-                    .own_params
-                    .iter()
-                    .any(|param| !matches!(param.kind, GenericParamDefKind::Lifetime))
-            })
-        {
-            self.resolver.error(
-                span,
-                "rydshift: a generic method on a trait object is not supported",
-            );
-            return CoercionKind::Unsize;
-        }
-        if predicates
-            .iter()
-            .any(|predicate| matches!(predicate.skip_binder(), ExistentialPredicate::Projection(_)))
-        {
-            self.resolver.error(
-                span,
-                "rydshift: an associated type on a trait object is not supported",
             );
             return CoercionKind::Unsize;
         }

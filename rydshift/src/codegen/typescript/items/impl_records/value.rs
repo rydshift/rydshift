@@ -6,7 +6,7 @@ use crate::codegen::typescript::calls::records::members::runtime_bound;
 use crate::codegen::typescript::drops::carries_associated_glue;
 use crate::codegen::typescript::index::CrateIndex;
 use crate::codegen::typescript::items::substitutions::{
-    substitute_self, substitute_trait_ref, substitute_trait_type,
+    mentions_self, substitute_self, substitute_trait_ref, substitute_trait_type,
 };
 use crate::codegen::typescript::js::Param as JsParam;
 use crate::codegen::typescript::names::{Positional, value_case};
@@ -323,6 +323,36 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .map(|name| self.js.ty_ref(name, Vec::new())),
             );
+            // The default method declares a type parameter for each associated type it names,
+            // which is the type this impl gives it.
+            let parameter_types = default.parameter_types();
+            for projection in self.unresolved_projections(
+                Some(&declaration.generics),
+                &default.generics,
+                parameter_types
+                    .iter()
+                    .map(AsRef::as_ref)
+                    .chain(std::iter::once(&default.output)),
+            ) {
+                let given = if let Type::Projection {
+                    trait_ref: projected,
+                    associated,
+                } = &projection
+                    && projected.trait_id == trait_ref.trait_id
+                    && mentions_self(&projected.self_ty)
+                {
+                    implementation
+                        .associated_types
+                        .iter()
+                        .find(|value| value.id == *associated)
+                        .map(|value| value.ty.clone())
+                } else {
+                    None
+                };
+                let given = given
+                    .unwrap_or_else(|| substitute_trait_type(&projection, declaration, trait_ref));
+                type_arguments.push(self.compile_type(&given));
+            }
             let call =
                 self.js
                     .call_typed(self.symbol(default.symbol, span), type_arguments, arguments);
