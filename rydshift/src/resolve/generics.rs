@@ -15,6 +15,7 @@ use crate::ir::generics::{
     GenericParam, GenericParamId, GenericParamKind, Generics, ProjectionEquality, TraitRef,
 };
 use crate::ir::std_item::StdTrait;
+use crate::ir::std_item::traits::ViewTrait;
 
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn generics(&self, def_id: DefId) -> Generics {
@@ -185,7 +186,14 @@ impl<'tcx> Resolver<'tcx> {
     fn record_supertrait(&self, trait_id: DefId) -> bool {
         matches!(
             StdTrait::parse(&super::paths::std_path(self.tcx, trait_id)),
-            Some(StdTrait::Clone | StdTrait::PartialEq | StdTrait::PartialOrd | StdTrait::Fmt(_))
+            Some(
+                StdTrait::Clone
+                    | StdTrait::PartialEq
+                    | StdTrait::PartialOrd
+                    | StdTrait::Fmt(_)
+                    | StdTrait::View(ViewTrait::Borrow)
+                    | StdTrait::Iterator
+            )
         )
     }
 

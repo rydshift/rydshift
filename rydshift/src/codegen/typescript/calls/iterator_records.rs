@@ -102,6 +102,23 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// A member of an `Iterator` record: a function of the iterator.
+    /// The record of a standard impl of `DoubleEndedIterator` or `ExactSizeIterator` for an
+    /// iterator of the runtime: its `next_back`, or its `len`.
+    pub(in crate::codegen::typescript) fn iterator_extension_record(
+        &self,
+        bound: &Proof,
+        member: IteratorRecordMethod,
+        method: IterMethod,
+    ) -> JsExpression<'a> {
+        let stepped = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                [iterator],
+            )
+        });
+        self.js.object([(member.as_str().to_string(), stepped)])
+    }
+
     fn iterator_member(
         &self,
         self_ty: &Type,

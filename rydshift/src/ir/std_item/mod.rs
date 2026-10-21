@@ -67,6 +67,7 @@ pub mod range;
 pub mod slice;
 pub mod special;
 pub mod string;
+pub mod traits;
 pub mod vec;
 
 use super::operator::{BinaryOp, UnaryOp};
@@ -90,6 +91,7 @@ use panic::PanicFunction;
 use range::RangeFunction;
 use slice::SliceFunction;
 use string::StringFunction;
+use traits::ViewTrait;
 use vec::VecFunction;
 
 /// A type of the standard library.
@@ -357,76 +359,19 @@ pub enum StdTrait {
     FnOnce,
     Error,
     Destruct,
-}
-
-impl StdTrait {
-    pub fn parse(path: &str) -> Option<Self> {
-        Some(match path {
-            "core::fmt::Display" => Self::Fmt(FmtTrait::Display),
-            "core::fmt::Debug" => Self::Fmt(FmtTrait::Debug),
-            "core::fmt::Octal" => Self::Fmt(FmtTrait::Octal),
-            "core::fmt::LowerHex" => Self::Fmt(FmtTrait::LowerHex),
-            "core::fmt::UpperHex" => Self::Fmt(FmtTrait::UpperHex),
-            "core::fmt::Binary" => Self::Fmt(FmtTrait::Binary),
-            "core::fmt::LowerExp" => Self::Fmt(FmtTrait::LowerExp),
-            "core::fmt::UpperExp" => Self::Fmt(FmtTrait::UpperExp),
-            "core::clone::Clone" => Self::Clone,
-            "core::marker::Copy" => Self::Copy,
-            "core::cmp::PartialEq" => Self::PartialEq,
-            "core::cmp::Eq" => Self::Eq,
-            "core::cmp::PartialOrd" => Self::PartialOrd,
-            "core::cmp::Ord" => Self::Ord,
-            "core::hash::Hash" => Self::Hash,
-            "core::hash::Hasher" => Self::Hasher,
-            "core::default::Default" => Self::Default,
-            "core::marker::StructuralPartialEq" => Self::StructuralPartialEq,
-            "core::clone::TrivialClone" => Self::TrivialClone,
-            "core::iter::traits::iterator::Iterator" => Self::Iterator,
-            "core::marker::Sized" => Self::Sized,
-            "core::marker::MetaSized" => Self::MetaSized,
-            "core::ops::arith::Add" => Self::Binary(BinaryOp::Add),
-            "core::ops::arith::Sub" => Self::Binary(BinaryOp::Sub),
-            "core::ops::arith::Mul" => Self::Binary(BinaryOp::Mul),
-            "core::ops::arith::Div" => Self::Binary(BinaryOp::Div),
-            "core::ops::arith::Rem" => Self::Binary(BinaryOp::Rem),
-            "core::ops::bit::BitAnd" => Self::Binary(BinaryOp::BitAnd),
-            "core::ops::bit::BitOr" => Self::Binary(BinaryOp::BitOr),
-            "core::ops::bit::BitXor" => Self::Binary(BinaryOp::BitXor),
-            "core::ops::bit::Shl" => Self::Binary(BinaryOp::Shl),
-            "core::ops::bit::Shr" => Self::Binary(BinaryOp::Shr),
-            "core::ops::arith::AddAssign" => Self::Assign(BinaryOp::Add),
-            "core::ops::arith::SubAssign" => Self::Assign(BinaryOp::Sub),
-            "core::ops::arith::MulAssign" => Self::Assign(BinaryOp::Mul),
-            "core::ops::arith::DivAssign" => Self::Assign(BinaryOp::Div),
-            "core::ops::arith::RemAssign" => Self::Assign(BinaryOp::Rem),
-            "core::ops::bit::BitAndAssign" => Self::Assign(BinaryOp::BitAnd),
-            "core::ops::bit::BitOrAssign" => Self::Assign(BinaryOp::BitOr),
-            "core::ops::bit::BitXorAssign" => Self::Assign(BinaryOp::BitXor),
-            "core::ops::bit::ShlAssign" => Self::Assign(BinaryOp::Shl),
-            "core::ops::bit::ShrAssign" => Self::Assign(BinaryOp::Shr),
-            "core::ops::arith::Neg" => Self::Unary(UnaryOp::Neg),
-            "core::ops::bit::Not" => Self::Unary(UnaryOp::Not),
-            "core::ops::deref::Deref" => Self::Deref,
-            "core::ops::deref::DerefMut" => Self::DerefMut,
-            "core::ops::index::Index" => Self::Index,
-            "core::ops::index::IndexMut" => Self::IndexMut,
-            "core::convert::From" => Self::From,
-            "core::str::traits::FromStr" => Self::FromStr,
-            "core::convert::TryFrom" => Self::TryFrom,
-            "core::convert::Into" => Self::Into,
-            "core::convert::TryInto" => Self::TryInto,
-            "core::iter::traits::collect::IntoIterator" => Self::IntoIterator,
-            "core::iter::traits::collect::FromIterator" => Self::FromIterator,
-            "core::ops::drop::Drop" => Self::Drop,
-            "core::future::future::Future" => Self::Future,
-            "core::ops::function::Fn" => Self::Fn,
-            "core::ops::function::FnMut" => Self::FnMut,
-            "core::ops::function::FnOnce" => Self::FnOnce,
-            "core::error::Error" => Self::Error,
-            "core::marker::Destruct" => Self::Destruct,
-            _ => return None,
-        })
-    }
+    Send,
+    Sync,
+    Unpin,
+    Any,
+    /// A trait that borrows one type as another: `AsRef`, `Borrow` and their mutable kin.
+    View(ViewTrait),
+    ToString,
+    ToOwned,
+    DoubleEndedIterator,
+    ExactSizeIterator,
+    Sum,
+    Product,
+    Extend,
 }
 
 /// A function, method or constructor of the standard library.

@@ -3,6 +3,7 @@
 use super::generics::TraitRef;
 use super::layout::LayoutSite;
 use super::std_item::fmt::FmtTrait;
+use super::std_item::traits::ViewTrait;
 use super::std_item::{StdItem, StdTrait};
 use super::symbol::SymbolId;
 use super::types::{AssociatedTypeId, Type};
@@ -64,6 +65,15 @@ pub enum StdTraitMethodName {
     /// `FromStr::from_str`, which parses as `str::parse` does.
     FromStr,
     Format(FmtTrait),
+    /// `as_ref`, `borrow` and their mutable kin.
+    View(ViewTrait),
+    ToString,
+    ToOwned,
+    /// `Iterator::sum` and `product` into a type, and `Extend::extend` of one, where a bound
+    /// or an impl of the crate's makes them: the resolver makes these calls itself.
+    Sum,
+    Product,
+    Extend,
 }
 
 impl StdTraitMethod {
@@ -106,11 +116,25 @@ impl StdTraitMethod {
                 trait_id: StdTrait::Fmt(FmtTrait::Display),
                 method: StdTraitMethodName::Format(FmtTrait::Display),
             },
+            "alloc::string::ToString::to_string" => Self {
+                trait_id: StdTrait::ToString,
+                method: StdTraitMethodName::ToString,
+            },
+            "alloc::borrow::ToOwned::to_owned" => Self {
+                trait_id: StdTrait::ToOwned,
+                method: StdTraitMethodName::ToOwned,
+            },
             "core::fmt::Debug::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Debug),
                 method: StdTraitMethodName::Format(FmtTrait::Debug),
             },
-            _ => return None,
+            _ => {
+                let view = ViewTrait::of_method(path)?;
+                Self {
+                    trait_id: StdTrait::View(view),
+                    method: StdTraitMethodName::View(view),
+                }
+            }
         })
     }
 }

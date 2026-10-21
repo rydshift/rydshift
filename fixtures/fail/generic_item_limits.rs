@@ -4,7 +4,7 @@
 pub type Bytes<const N: usize> = [u8; N];
 //~^ ERROR rydshift: const-generic type aliases are not supported
 
-pub fn keep<T: std::borrow::Borrow<str>>(value: T) -> T {
-    //~^ ERROR rydshift: trait `std::borrow::Borrow` is not supported
+pub fn keep<T: std::ops::RangeBounds<usize>>(value: T) -> T {
+    //~^ ERROR rydshift: trait `std::ops::RangeBounds` is not supported
     value
 }

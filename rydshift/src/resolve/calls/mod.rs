@@ -1,5 +1,6 @@
 //! Calls: the callee is resolved to a function of the crate or to a std item.
 
+mod accumulation;
 mod cells;
 mod collection;
 mod impls;
@@ -16,8 +17,7 @@ mod values;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{
-    GenericArgsRef, Instance, InstanceKind, IsRigid, TraitRef as RustTraitRef, Ty, TyKind,
-    TypingEnv, Unnormalized,
+    GenericArgsRef, Instance, InstanceKind, TraitRef as RustTraitRef, Ty, TyKind,
 };
 use rustc_span::sym;
 
@@ -176,7 +176,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | StdTraitMethodName::Index
                     | StdTraitMethodName::Hash
                     | StdTraitMethodName::FromStr
-                    | StdTraitMethodName::Format(_) => self.ty(self_ty, span),
+                    | StdTraitMethodName::Format(_)
+                    | StdTraitMethodName::View(_)
+                    | StdTraitMethodName::ToString
+                    | StdTraitMethodName::ToOwned
+                    | StdTraitMethodName::Sum
+                    | StdTraitMethodName::Product
+                    | StdTraitMethodName::Extend => self.ty(self_ty, span),
                 };
                 let trait_ref = TraitRef {
                     trait_id: TraitId::Std(method.trait_id),
@@ -240,7 +246,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         | StdTraitMethodName::Index
                         | StdTraitMethodName::Hash
                         | StdTraitMethodName::FromStr
-                        | StdTraitMethodName::Format(_),
+                        | StdTraitMethodName::Format(_)
+                        | StdTraitMethodName::View(_)
+                        | StdTraitMethodName::ToString
+                        | StdTraitMethodName::ToOwned
+                        | StdTraitMethodName::Sum
+                        | StdTraitMethodName::Product
+                        | StdTraitMethodName::Extend,
                         _,
                     ) => {}
                 }
@@ -261,6 +273,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             } else {
                 match StdItem::parse(&path) {
+                    Some(item)
+                        if let Some(call) =
+                            self.recorded_accumulation(item, generic_args, site) =>
+                    {
+                        ExpressionKind::Call {
+                            call,
+                            arguments: self.std_arguments(def_id, site, operands),
+                        }
+                    }
                     Some(StdItem::Iter(
                         general @ (IterFunction::TryFold | IterFunction::TryForEach),
                     )) => {
@@ -455,22 +476,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The type of the call's receiver, under the borrows and coercions around it.
     fn call_argument_source_type(&self, site: &CallSite<'tcx>) -> Option<Ty<'tcx>> {
         site.underlying.first().copied()
-    }
-
-    fn iterator_item_source_type(&self, site: &CallSite<'tcx>) -> Option<Ty<'tcx>> {
-        let self_ty = self.call_argument_source_type(site)?.peel_refs();
-        let tcx = self.resolver.tcx;
-        let iterator_trait = tcx.get_diagnostic_item(sym::Iterator)?;
-        let item = tcx
-            .associated_items(iterator_trait)
-            .in_definition_order()
-            .find(|item| item.name() == sym::Item)?;
-        let projection = Ty::new_projection(tcx, IsRigid::No, item.def_id, [self_ty]);
-        tcx.try_normalize_erasing_regions(
-            TypingEnv::fully_monomorphized(),
-            Unnormalized::new_wip(projection),
-        )
-        .ok()
     }
 
     fn container_element(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {

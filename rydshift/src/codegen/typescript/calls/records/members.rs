@@ -36,6 +36,10 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Iterator
                 | StdTrait::Sized
                 | StdTrait::MetaSized
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::Unpin
+                | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -54,7 +58,15 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
-                | StdTrait::Destruct,
+                | StdTrait::Destruct
+                | StdTrait::View(_)
+                | StdTrait::ToString
+                | StdTrait::ToOwned
+                | StdTrait::DoubleEndedIterator
+                | StdTrait::ExactSizeIterator
+                | StdTrait::Sum
+                | StdTrait::Product
+                | StdTrait::Extend,
             ) => {
                 self.error(span, "rydshift: a standard trait cannot be a vtable member");
                 None
@@ -94,6 +106,10 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Iterator
                 | StdTrait::Sized
                 | StdTrait::MetaSized
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::Unpin
+                | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -111,7 +127,15 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
-                | StdTrait::Destruct,
+                | StdTrait::Destruct
+                | StdTrait::View(_)
+                | StdTrait::ToString
+                | StdTrait::ToOwned
+                | StdTrait::DoubleEndedIterator
+                | StdTrait::ExactSizeIterator
+                | StdTrait::Sum
+                | StdTrait::Product
+                | StdTrait::Extend,
             ) => {
                 self.error(span, "rydshift: trait has no runtime record member");
                 return None;
@@ -146,6 +170,14 @@ pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::FromStr
                     | StdTrait::Error
                     | StdTrait::Future
+                    | StdTrait::View(_)
+                    | StdTrait::ToString
+                    | StdTrait::ToOwned
+                    | StdTrait::DoubleEndedIterator
+                    | StdTrait::ExactSizeIterator
+                    | StdTrait::Sum
+                    | StdTrait::Product
+                    | StdTrait::Extend
             )
     )
 }
@@ -173,7 +205,15 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::Unary(_)
             | StdTrait::Index
             | StdTrait::Future
-            | StdTrait::Fmt(_),
+            | StdTrait::Fmt(_)
+            | StdTrait::View(_)
+            | StdTrait::ToString
+            | StdTrait::ToOwned
+            | StdTrait::DoubleEndedIterator
+            | StdTrait::ExactSizeIterator
+            | StdTrait::Sum
+            | StdTrait::Product
+            | StdTrait::Extend,
         ) => true,
         TraitId::Std(
             StdTrait::Eq
@@ -182,6 +222,10 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::TrivialClone
             | StdTrait::Sized
             | StdTrait::MetaSized
+            | StdTrait::Send
+            | StdTrait::Sync
+            | StdTrait::Unpin
+            | StdTrait::Any
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut

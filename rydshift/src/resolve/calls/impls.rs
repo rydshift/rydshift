@@ -174,7 +174,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::StripPrefix
                 | StringFunction::Push
                 | StringFunction::Chars
-                | StringFunction::ToOwned
                 | StringFunction::PushStr
                 | StringFunction::Insert
                 | StringFunction::CharIndices
@@ -210,12 +209,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::TrimStartMatches
                 | StringFunction::TrimEndMatches,
             ) => Vec::new(),
-            StdItem::String(StringFunction::ToString) => generic_args
-                .types()
-                .next()
-                .map(|value| self.prove(StdTrait::Fmt(FmtTrait::Display), value, &[], span))
-                .into_iter()
-                .collect(),
             StdItem::String(StringFunction::Parse) => generic_args
                 .types()
                 .next()

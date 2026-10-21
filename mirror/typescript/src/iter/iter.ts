@@ -37,6 +37,10 @@ export interface IteratorRecord<I, T> {
   next(iterator: I): Option<T>;
   /** An iterator that overrides `size_hint` hands its own. */
   readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+  /** A double-ended iterator hands its `next_back`. */
+  readonly nextBack?: ((iterator: I) => Option<T>) | undefined;
+  /** An exact-size iterator that overrides `len` hands its own. */
+  readonly len?: ((iterator: I) => number) | undefined;
 }
 
 /** How the runtime holds `usize::MAX`. */
@@ -335,6 +339,19 @@ export class RecordIter<I, T> extends Iter<T> {
   }
   next(): Option<T> {
     return this.record.next(this.iterator);
+  }
+  override nextBack(): Option<T> {
+    return this.record.nextBack === undefined ? super.nextBack() : this.record.nextBack(this.iterator);
+  }
+  /** The iterator's own `len`, or Rust's: the hint, which must be exact. */
+  override len(): number {
+    if (this.record.len !== undefined) return this.record.len(this.iterator);
+    const [lower, upper] = this.sizeHint();
+    if (!isPresent(upper) || unwrapSome(upper) !== lower) {
+      const left = isPresent(upper) ? `Some(${unwrapSome(upper)})` : "None";
+      panic(`assertion \`left == right\` failed\n  left: ${left}\n right: Some(${lower})`);
+    }
+    return lower;
   }
   override drop(): undefined {
     this.dropIterator?.(this.iterator);

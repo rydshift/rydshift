@@ -14,6 +14,7 @@ use rustc_trait_selection::traits::SelectionContext;
 use crate::ir::operator::{BinaryOp, UnaryOp};
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::fmt::FmtTrait;
+use crate::ir::std_item::traits::ViewTrait;
 
 pub(super) enum SelectedImpl<'tcx> {
     /// An impl written in some crate, with the arguments it is selected with.
@@ -125,6 +126,20 @@ impl<'tcx> TypeFolder<TyCtxt<'tcx>> for NonRigid<'tcx> {
     }
 }
 
+/// A trait of `core` found by its path among the crate's traits, for one with no item that
+/// names it.
+fn core_trait(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> {
+    let path = trait_id.core_path()?;
+    let core = tcx
+        .crates(())
+        .iter()
+        .find(|krate| tcx.crate_name(**krate) == sym::core)?;
+    tcx.traits(*core)
+        .iter()
+        .find(|definition| super::paths::std_path(tcx, **definition) == path)
+        .copied()
+}
+
 /// The definition rustc knows for a standard trait, when selection can name it.
 pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> {
     let lang = tcx.lang_items();
@@ -198,6 +213,24 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::FnOnce => lang.fn_once_trait(),
         StdTrait::Error => None,
         StdTrait::Destruct => lang.destruct_trait(),
+        StdTrait::Send => tcx.get_diagnostic_item(sym::Send),
+        StdTrait::Sync => tcx.get_diagnostic_item(sym::Sync),
+        StdTrait::Unpin => lang.unpin_trait(),
+        StdTrait::Any => tcx.get_diagnostic_item(Symbol::intern("Any")),
+        StdTrait::ToString => tcx.get_diagnostic_item(Symbol::intern("ToString")),
+        StdTrait::DoubleEndedIterator => {
+            tcx.get_diagnostic_item(Symbol::intern("DoubleEndedIterator"))
+        }
+        StdTrait::ExactSizeIterator | StdTrait::Sum | StdTrait::Product | StdTrait::Extend => {
+            core_trait(tcx, trait_id)
+        }
+        StdTrait::ToOwned => tcx.get_diagnostic_item(Symbol::intern("ToOwned")),
+        StdTrait::View(ViewTrait::AsRef) => tcx.get_diagnostic_item(sym::AsRef),
+        StdTrait::View(ViewTrait::AsMut) => tcx.get_diagnostic_item(sym::AsMut),
+        StdTrait::View(ViewTrait::Borrow) => tcx.get_diagnostic_item(sym::Borrow),
+        StdTrait::View(ViewTrait::BorrowMut) => {
+            tcx.get_diagnostic_item(Symbol::intern("BorrowMut"))
+        }
         StdTrait::TrivialClone => lang.trivial_clone_trait(),
         StdTrait::StructuralPartialEq => lang.structural_peq_trait(),
         StdTrait::Fmt(FmtTrait::Debug) => tcx.get_diagnostic_item(sym::Debug),

@@ -1,11 +1,13 @@
 //! Trait implementations required by iterator calls.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgs, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
+use rustc_middle::ty::{
+    GenericArgs, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, TypingEnv, Unnormalized,
+};
 use rustc_span::{Span, sym};
 
 use super::super::body::BodyResolver;
-use super::super::selection::select_impl;
+use super::super::selection::{select_impl, std_trait_def};
 use super::site::{CallOperands, CallSite};
 use crate::ir::call::Proof;
 use crate::ir::expression::{CoercionKind, Expression, ExpressionKind};
@@ -168,6 +170,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             let receiver = receiver.peel_refs();
             if self.program_iterable(receiver) {
                 impls.push(self.prove(StdTrait::Iterator, receiver, &[], span));
+                // Whatever wraps the iterator steps it from the back and asks its length
+                // through these, where it has them.
+                for extension in [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator] {
+                    if self.implements(extension, receiver) {
+                        impls.push(self.prove(extension, receiver, &[], span));
+                    }
+                }
             }
         }
         let ordered = match function {
@@ -368,6 +377,36 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(definition, _) => self.resolver.is_user(definition.did()),
             _ => false,
         }
+    }
+
+    pub(super) fn iterator_item_source_type(&self, site: &CallSite<'tcx>) -> Option<Ty<'tcx>> {
+        let iterator = self.call_argument_source_type(site)?.peel_refs();
+        self.iterator_item(iterator, TypingEnv::fully_monomorphized())
+    }
+
+    /// What `iterator` yields, as `typing_env` normalizes it.
+    pub(super) fn iterator_item(
+        &self,
+        iterator: Ty<'tcx>,
+        typing_env: TypingEnv<'tcx>,
+    ) -> Option<Ty<'tcx>> {
+        let tcx = self.resolver.tcx;
+        let iterator_trait = tcx.get_diagnostic_item(sym::Iterator)?;
+        let item = tcx
+            .associated_items(iterator_trait)
+            .in_definition_order()
+            .find(|item| item.name() == sym::Item)?;
+        let projection = Ty::new_projection(tcx, IsRigid::No, item.def_id, [iterator]);
+        tcx.try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(projection))
+            .ok()
+    }
+
+    /// Whether `ty` implements the standard trait `trait_id`.
+    fn implements(&self, trait_id: StdTrait, ty: Ty<'tcx>) -> bool {
+        let tcx = self.resolver.tcx;
+        std_trait_def(tcx, trait_id).is_some_and(|definition| {
+            select_impl(tcx, self.typing_env, TraitRef::new(tcx, definition, [ty])).is_some()
+        })
     }
 
     /// Whether `iterator` is `FusedIterator`, which `fuse` keeps and asks again once it ends.

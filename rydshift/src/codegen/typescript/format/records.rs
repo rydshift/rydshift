@@ -135,6 +135,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Iterator
                 | StdTrait::Sized
                 | StdTrait::MetaSized
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::Unpin
+                | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -155,7 +159,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
                 | StdTrait::Error
-                | StdTrait::Destruct,
+                | StdTrait::Destruct
+                | StdTrait::View(_)
+                | StdTrait::ToString
+                | StdTrait::ToOwned
+                | StdTrait::DoubleEndedIterator
+                | StdTrait::ExactSizeIterator
+                | StdTrait::Sum
+                | StdTrait::Product
+                | StdTrait::Extend,
             ) => {
                 self.error(span, "rydshift: this trait is not a formatting trait");
                 None

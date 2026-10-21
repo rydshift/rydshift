@@ -6,7 +6,7 @@ use super::super::TsCodegen;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
-use super::super::runtime::{FloatMethod, FmtMethod, RuntimeValue, StrMethod};
+use super::super::runtime::{FloatMethod, RuntimeValue, StrMethod};
 use super::records::fixed::fixed_namespace;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
@@ -29,16 +29,13 @@ enum StrCall {
     Empty,
     /// One text value seen as another: the operand itself.
     Identity,
-    /// `ToString::to_string`, through the value's `Display`.
-    Display,
     Parse,
 }
 
 fn str_call(function: StringFunction) -> StrCall {
     match function {
         StringFunction::New => StrCall::Empty,
-        StringFunction::Deref | StringFunction::ToOwned => StrCall::Identity,
-        StringFunction::ToString => StrCall::Display,
+        StringFunction::Deref => StrCall::Identity,
         StringFunction::Parse => StrCall::Parse,
         StringFunction::Contains => StrCall::Value(StrMethod::Contains),
         StringFunction::Trim => StrCall::Value(StrMethod::Trim),
@@ -130,17 +127,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(value) => value,
                 None => self.rejected(span, "rydshift: a text conversion without a value"),
             },
-            StrCall::Display => {
-                let (Some(value), Some(formatter)) = (
-                    values.next(),
-                    impls
-                        .first()
-                        .and_then(|bound| self.fmt_formatter(bound, span)),
-                ) else {
-                    return self.rejected(span, "rydshift: ToString without its Display impl");
-                };
-                self.fmt_call(FmtMethod::Display, vec![value, formatter])
-            }
             StrCall::Parse => self.string_parse(impls, output, span, values),
         }
     }

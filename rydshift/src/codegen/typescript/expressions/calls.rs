@@ -242,7 +242,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::Index
                 | StdTraitMethodName::Hash
                 | StdTraitMethodName::FromStr
-                | StdTraitMethodName::Format(_) => self.standard_trait_call(
+                | StdTraitMethodName::Format(_)
+                | StdTraitMethodName::View(_)
+                | StdTraitMethodName::ToString
+                | StdTraitMethodName::ToOwned
+                | StdTraitMethodName::Sum
+                | StdTraitMethodName::Product
+                | StdTraitMethodName::Extend => self.standard_trait_call(
                     method.method,
                     &call.proofs,
                     call.layouts,

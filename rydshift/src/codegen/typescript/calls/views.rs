@@ -1,0 +1,161 @@
+//! `AsRef`, `AsMut`, `Borrow` and `BorrowMut`: a borrow of one type as another that shares it.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::TsCodegen;
+use super::super::js::Param as JsParam;
+use super::super::runtime::javascript::{RcField, ReferenceField};
+use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::records::RecordParameter;
+use super::super::runtime::{RuntimeValue, StrMethod};
+use crate::codegen::traits::Codegen;
+use crate::ir::call::{Proof, ProofSource};
+use crate::ir::expression::Expression;
+use crate::ir::std_item::StdType;
+use crate::ir::std_item::traits::ViewTrait;
+use crate::ir::symbol::SpanId;
+use crate::ir::types::{IntType, Type};
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// A call of the method of `view`: written out where the standard library's impl is the
+    /// one selected, and through the record otherwise.
+    pub(super) fn view_call(
+        &self,
+        view: ViewTrait,
+        proof: &Proof,
+        arguments: &[&Expression],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if standard_view(proof) {
+            let Some(value) = self.operands(arguments).into_iter().next() else {
+                return self.rejected(span, "rydshift: a borrow without the value it borrows");
+            };
+            return match self.viewed(value, proof, view) {
+                Some(viewed) => viewed,
+                None => self.rejected(
+                    span,
+                    "rydshift: this impl of a standard trait is not generated",
+                ),
+            };
+        }
+        let Some(record) = self.trait_record(proof, span) else {
+            return self.js.undefined();
+        };
+        self.js.call(
+            self.js.member(record, TraitMethod::of_view(view).as_str()),
+            self.operands(arguments),
+        )
+    }
+
+    /// The record of a standard impl of `view`.
+    pub(in crate::codegen::typescript) fn view_record(
+        &self,
+        bound: &Proof,
+        view: ViewTrait,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let parameter = RecordParameter::Value.as_str();
+        // Generic code borrows its value mutably as a reference object whatever the value is,
+        // and an object borrowed mutably is the object, which the reference holds.
+        let value = if view.mutable() && !self.reference_is_boxed(&bound.trait_ref.self_ty) {
+            self.js.call(
+                self.runtime(RuntimeValue::Deref),
+                [self.js.ident(parameter)],
+            )
+        } else {
+            self.js.ident(parameter)
+        };
+        let Some(viewed) = self.viewed(value, bound, view) else {
+            self.error(
+                span,
+                "rydshift: this impl of a standard trait is not generated",
+            );
+            return None;
+        };
+        let borrowed = Type::Reference {
+            mutable: view.mutable(),
+            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+        };
+        Some(self.js.object([(
+            TraitMethod::of_view(view).as_str().to_string(),
+            self.js.arrow_expr(
+                vec![JsParam {
+                    name: parameter.to_string(),
+                    ty: Some(self.compile_type(&borrowed)),
+                    optional: false,
+                }],
+                viewed,
+            ),
+        )]))
+    }
+
+    /// `value`, a borrow of the impl's `Self`, as a borrow of the type the impl views it as.
+    /// Each standard impl views a value as one that shares its representation, or reads it out
+    /// of the value: what the borrow reaches is the same either way.
+    fn viewed(
+        &self,
+        value: JsExpression<'a>,
+        bound: &Proof,
+        view: ViewTrait,
+    ) -> Option<JsExpression<'a>> {
+        let from = &bound.trait_ref.self_ty;
+        let to = bound.trait_ref.arguments.first()?;
+        let mutable = view.mutable();
+        if from == to {
+            return Some(value);
+        }
+        let same = match (from, to) {
+            // A shared borrow is the value it borrows, and a mutable one of a value-like type a
+            // reference object that holds it, which is read for what it holds.
+            (
+                Type::Reference {
+                    mutable: borrowed_mutably,
+                    pointee,
+                },
+                _,
+            ) if pointee.as_ref() == to => {
+                let boxed = if mutable {
+                    self.reference_is_boxed(from)
+                } else {
+                    *borrowed_mutably && self.reference_is_boxed(pointee)
+                };
+                if boxed {
+                    return Some(self.js.member(value, ReferenceField::Value.as_str()));
+                }
+                true
+            }
+            // A string and the text it holds, a vector, an array and a boxed slice and the
+            // slice of their elements, and a box and what it holds, are one value.
+            (Type::Std(StdType::String, _), Type::Str) => true,
+            (Type::Std(StdType::Vec, held), Type::Slice(element)) => {
+                held.first() == Some(element.as_ref())
+            }
+            (Type::Std(StdType::Box, held), _) => held.first() == Some(to),
+            (Type::Array { element: held, .. }, Type::Slice(element)) => held == element,
+            (Type::Std(StdType::Rc, held), _) if !mutable && held.first() == Some(to) => {
+                return Some(self.js.member(value, RcField::Value.as_str()));
+            }
+            (Type::Std(StdType::String, _) | Type::Str, Type::Slice(element))
+                if !mutable && element.as_ref() == &Type::Int(IntType::U8) =>
+            {
+                return Some(self.js.call(
+                    self.runtime_member(RuntimeValue::Str, StrMethod::AsBytes.as_str()),
+                    [value],
+                ));
+            }
+            _ => false,
+        };
+        same.then_some(value)
+    }
+}
+
+/// Whether `proof` is of an impl of the standard library's own, rather than one a bound hands
+/// in, one of the crate's, or one that forwards to the impl of what a reference refers to.
+fn standard_view(proof: &Proof) -> bool {
+    matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
+        && !(matches!(proof.trait_ref.self_ty, Type::Reference { .. })
+            && proof
+                .nested
+                .iter()
+                .any(|nested| nested.trait_ref.trait_id == proof.trait_ref.trait_id))
+}

@@ -36,6 +36,23 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(proof) = proofs.first() else {
             return self.rejected(span, "rydshift: standard trait method without its proof");
         };
+        match method {
+            StdTraitMethodName::View(view) => return self.view_call(view, proof, arguments, span),
+            StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
+            StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
+            StdTraitMethodName::Sum | StdTraitMethodName::Product | StdTraitMethodName::Extend => {
+                return self.accumulation_call(method, proofs, arguments, span);
+            }
+            StdTraitMethodName::From
+            | StdTraitMethodName::Into
+            | StdTraitMethodName::Deref
+            | StdTraitMethodName::IntoIterator
+            | StdTraitMethodName::FromIterator
+            | StdTraitMethodName::Index
+            | StdTraitMethodName::Hash
+            | StdTraitMethodName::FromStr
+            | StdTraitMethodName::Format(_) => {}
+        }
         if matches!(proof.source, ProofSource::Local(_)) {
             let Some(record) = self.trait_record(proof, span) else {
                 return self.js.undefined();
@@ -49,6 +66,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Hash => TraitMethod::Hash.as_str(),
                 StdTraitMethodName::FromStr => TraitMethod::FromStr.as_str(),
                 StdTraitMethodName::Format(_) => TraitMethod::Fmt.as_str(),
+                StdTraitMethodName::View(view) => TraitMethod::of_view(view).as_str(),
+                StdTraitMethodName::ToString => TraitMethod::ToString.as_str(),
+                StdTraitMethodName::ToOwned => TraitMethod::ToOwned.as_str(),
+                StdTraitMethodName::Sum => TraitMethod::Sum.as_str(),
+                StdTraitMethodName::Product => TraitMethod::Product.as_str(),
+                StdTraitMethodName::Extend => TraitMethod::Extend.as_str(),
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
@@ -110,8 +133,14 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::Index => index_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Hash => None,
             StdTraitMethodName::FromStr => Some(StdItem::String(StringFunction::Parse)),
-            StdTraitMethodName::Format(_) => None,
-            StdTraitMethodName::Into => None,
+            StdTraitMethodName::Format(_)
+            | StdTraitMethodName::Into
+            | StdTraitMethodName::View(_)
+            | StdTraitMethodName::ToString
+            | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::Sum
+            | StdTraitMethodName::Product
+            | StdTraitMethodName::Extend => None,
         };
         let Some(item) = item else {
             return self.rejected(

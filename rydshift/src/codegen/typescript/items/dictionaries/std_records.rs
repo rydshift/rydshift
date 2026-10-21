@@ -7,6 +7,7 @@ use crate::codegen::typescript::runtime::RuntimeType;
 use crate::codegen::typescript::runtime::iterator::IteratorRecordMethod;
 use crate::codegen::typescript::runtime::ordering::TraitMethod;
 use crate::codegen::typescript::runtime::records::RecordParameter;
+use crate::codegen::typescript::types::size_hint_type;
 use crate::ir::call::TraitId;
 use crate::ir::generics::TraitRef;
 use crate::ir::std_item::fmt::FmtTrait;
@@ -284,6 +285,64 @@ impl<'a> TsCodegen<'_, 'a> {
                     true,
                 )])
             }
+            // `next_back` and `len`, which join the record of `Iterator` of the same iterator.
+            TraitId::Std(StdTrait::DoubleEndedIterator) => {
+                let item = Type::Projection {
+                    trait_ref: Box::new(TraitRef {
+                        trait_id: TraitId::Std(StdTrait::Iterator),
+                        self_ty: self_ty.clone(),
+                        arguments: Vec::new(),
+                    }),
+                    associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+                };
+                self.iterator_method_record(
+                    IteratorRecordMethod::NextBack,
+                    self_ty,
+                    &Type::Std(StdType::Option, vec![item]),
+                )
+            }
+            TraitId::Std(StdTrait::Sum | StdTrait::Product | StdTrait::Extend) => {
+                self.accumulation_record_type(bound)
+            }
+            TraitId::Std(StdTrait::ExactSizeIterator) => self.iterator_method_record(
+                IteratorRecordMethod::Len,
+                self_ty,
+                &Type::Int(IntType::Usize),
+            ),
+            TraitId::Std(StdTrait::ToString) => self.unary_record(
+                TraitMethod::ToString,
+                self_ty,
+                &Type::Std(StdType::String, Vec::new()),
+            ),
+            TraitId::Std(StdTrait::ToOwned) => self.unary_record(
+                TraitMethod::ToOwned,
+                self_ty,
+                &Type::Projection {
+                    trait_ref: Box::new(bound.clone()),
+                    associated: AssociatedTypeId::Std(StdAssociatedType::Owned),
+                },
+            ),
+            // The method borrows `Self` and gives a borrow of the type it views it as. A mutable
+            // borrow of a type parameter is a reference object or the value, so the method is a
+            // signature, which checks its parameter both ways and takes the record of either.
+            TraitId::Std(StdTrait::View(view)) => {
+                let borrow = |pointee: &Type| {
+                    self.compile_type(&Type::Reference {
+                        mutable: view.mutable(),
+                        pointee: Box::new(pointee.clone()),
+                    })
+                };
+                self.js.ty_literal(vec![self.js.method_signature(
+                    TraitMethod::of_view(view).as_str(),
+                    Vec::new(),
+                    vec![JsParam {
+                        name: RecordParameter::Value.as_str().to_string(),
+                        ty: Some(borrow(self_ty)),
+                        optional: false,
+                    }],
+                    borrow(bound.arguments.first().unwrap_or(self_ty)),
+                )])
+            }
             // These traits have no runtime dictionary.
             TraitId::Std(
                 StdTrait::Eq
@@ -291,6 +350,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::TrivialClone
                 | StdTrait::Sized
                 | StdTrait::MetaSized
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::Unpin
+                | StdTrait::Any
                 | StdTrait::Deref
                 | StdTrait::DerefMut
                 | StdTrait::TryFrom
@@ -334,6 +397,31 @@ impl<'a> TsCodegen<'_, 'a> {
         ]
     }
 
+    /// The record of a trait an iterator has beside `Iterator`, of its one method. An exact
+    /// size iterator's `len` is Rust's where the impl does not write its own.
+    fn iterator_method_record(
+        &self,
+        method: IteratorRecordMethod,
+        iterator: &Type,
+        output: &Type,
+    ) -> TSType<'a> {
+        let stepping = self.js.ty_function(
+            vec![JsParam {
+                name: RecordParameter::Iterator.as_str().to_string(),
+                ty: Some(self.compile_type(iterator)),
+                optional: false,
+            }],
+            self.compile_type(output),
+        );
+        let member = method.as_str();
+        self.js.ty_literal(vec![match method {
+            IteratorRecordMethod::Len => self.js.optional_property_signature(member, stepping),
+            IteratorRecordMethod::Next
+            | IteratorRecordMethod::SizeHint
+            | IteratorRecordMethod::NextBack => self.js.property_signature(member, stepping, true),
+        }])
+    }
+
     fn unary_record(&self, method: TraitMethod, input: &Type, output: &Type) -> TSType<'a> {
         self.js.ty_object(vec![(
             method.as_str().to_string(),
@@ -355,10 +443,4 @@ impl<'a> TsCodegen<'_, 'a> {
             associated: AssociatedTypeId::Std(StdAssociatedType::Output),
         }
     }
-}
-
-/// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
-pub(in crate::codegen::typescript) fn size_hint_type() -> Type {
-    let usize = Type::Int(IntType::Usize);
-    Type::Tuple(vec![usize.clone(), Type::Std(StdType::Option, vec![usize])])
 }

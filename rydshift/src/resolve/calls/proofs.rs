@@ -122,17 +122,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let Some(trait_ref) = self.resolver.resolve_trait_ref(*trait_ref, span) else {
                     return false;
                 };
-                !matches!(
-                    trait_ref.trait_id,
-                    TraitId::Std(
-                        StdTrait::Sized
-                            | StdTrait::MetaSized
-                            | StdTrait::Eq
-                            | StdTrait::StructuralPartialEq
-                            | StdTrait::TrivialClone
-                            | StdTrait::Destruct
-                    )
-                )
+                !matches!(trait_ref.trait_id, TraitId::Std(trait_id) if trait_id.is_marker())
             })
             .map(|trait_ref| self.selected_proof(trait_ref, span))
             .collect()

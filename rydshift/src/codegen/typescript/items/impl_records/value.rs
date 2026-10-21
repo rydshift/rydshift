@@ -30,7 +30,12 @@ fn object_reference(declared: &Type, concrete: &Type, index: &CrateIndex<'_>) ->
         declared,
         Type::Reference { mutable: true, pointee }
             if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
-    ) && matches!(
+    ) && held_object(concrete, index)
+}
+
+/// Whether `concrete` is a mutable reference to an object, which the reference is.
+fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
+    matches!(
         concrete,
         Type::Reference { mutable: true, pointee }
             if !matches!(
@@ -66,15 +71,37 @@ impl<'a> TsCodegen<'_, 'a> {
             // Generic code hands a reference to a type parameter in whichever form it holds,
             // and this impl keeps its value as the object itself: the member takes either.
             let parameter_types = function.parameter_types();
+            // A standard trait's method borrows its receiver from generic code as that holds it.
             let object_behind_generic: Vec<bool> = parameter_types
                 .iter()
                 .enumerate()
-                .map(|(index, ty)| {
-                    declared
-                        .and_then(|method| method.params.get(index))
-                        .is_some_and(|declared| object_reference(declared, ty, self.index))
+                .map(|(index, ty)| match declared {
+                    Some(method) => method
+                        .params
+                        .get(index)
+                        .is_some_and(|declared| object_reference(declared, ty, self.index)),
+                    None => {
+                        index == 0
+                            && matches!(ty.as_ref(), Type::Reference { mutable: true, pointee }
+                                if **pointee == implementation.self_ty)
+                            && held_object(ty, self.index)
+                    }
                 })
                 .collect();
+            // A method generic of its own binds the associated types its signature mentions,
+            // as a function does, while its member is written.
+            let own_parameters = function
+                .generics
+                .params
+                .iter()
+                .any(|param| matches!(param.kind, GenericParamKind::Type));
+            let (before, associated) = self.bind_own_projections(
+                &function.generics,
+                parameter_types
+                    .iter()
+                    .map(AsRef::as_ref)
+                    .chain(std::iter::once(&function.output)),
+            );
             // What the function takes for the generics it declares itself. A caller follows the
             // trait's declaration, so the two have to ask for the same things.
             let impl_glue = Self::glue_parameter_count(&implementation.generics);
@@ -99,7 +126,10 @@ impl<'a> TsCodegen<'_, 'a> {
             let own_consts = own.const_names();
             let own_dictionaries = own.dictionary_names();
             let own_glue = own.glue_names();
-            let own_type_params = own.type_params.clone();
+            let mut own_type_params = own.type_params.clone();
+            if own_parameters {
+                own_type_params.extend(associated);
+            }
             let mut params: Vec<_> = parameter_types
                 .iter()
                 .zip(&object_behind_generic)
@@ -169,11 +199,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
             ));
             // A method with type parameters of its own leaves them all to be inferred.
-            let own_parameters = function
-                .generics
-                .params
-                .iter()
-                .any(|param| matches!(param.kind, GenericParamKind::Type));
             let type_arguments = implementation
                 .generics
                 .params
@@ -198,6 +223,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js
                     .typed_arrow_expr(&own_type_params, params, output, call),
             ));
+            self.restore_projections(before);
         }
 
         for method in trait_item

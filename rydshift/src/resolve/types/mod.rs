@@ -253,7 +253,9 @@ impl<'tcx> Resolver<'tcx> {
                     let trait_id = if self.is_user(principal.def_id) {
                         self.symbol_of(principal.def_id).map(TraitId::User)
                     } else {
+                        // A trait no record stands for has no vtable to make an object of.
                         StdTrait::parse(&super::paths::std_path(self.tcx, principal.def_id))
+                            .filter(|trait_id| !trait_id.is_marker())
                             .map(TraitId::Std)
                     };
                     let Some(trait_id) = trait_id else {

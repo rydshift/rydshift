@@ -90,17 +90,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .filter_map(|trait_ref| {
                 let trait_ref = self.operand_trait_ref(trait_ref, concrete)?;
                 let resolved = self.resolver.resolve_trait_ref(trait_ref, span)?;
-                if matches!(
-                    resolved.trait_id,
-                    TraitId::Std(
-                        StdTrait::Sized
-                            | StdTrait::MetaSized
-                            | StdTrait::Eq
-                            | StdTrait::StructuralPartialEq
-                            | StdTrait::TrivialClone
-                            | StdTrait::Destruct
-                    )
-                ) {
+                if matches!(resolved.trait_id, TraitId::Std(trait_id) if trait_id.is_marker()) {
                     return None;
                 }
                 Some(self.selected_proof(trait_ref, span))

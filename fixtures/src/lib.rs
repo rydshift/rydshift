@@ -246,6 +246,7 @@ pub mod radix_formatting;
 pub mod size_hints;
 pub mod sort_order;
 pub mod static_mut_state;
+pub mod std_bounds;
 pub mod std_durations;
 pub mod text_boundaries;
 pub mod text_case_mapping;

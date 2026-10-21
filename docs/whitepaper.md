@@ -338,7 +338,13 @@ one that keeps exact parity.
   name (which makes upcasting a spread), and the concrete type's drop glue. A
   standard type has the record of each trait it implements that a bound can ask
   for, `FromStr` among them, so `text.parse::<T>()` and `T::from_str` in generic
-  code parse through the record of the bound.
+  code parse through the record of the bound. A bound by a trait nothing calls a
+  method of (`Send`, `Sync`, `Unpin`, `Any`) hands nothing on, and a standard
+  supertrait's record is handed beside its bound's (`Clone` beside `Copy`,
+  `Borrow` beside `BorrowMut`, `Iterator` beside `DoubleEndedIterator`). A
+  standard method generic over an iterator or an iterable (`Sum::sum`,
+  `Extend::extend`) takes it, its record and its glue, as a trait method of the
+  crate takes its own generics.
 
 ### 5.10 Naming
 

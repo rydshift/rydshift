@@ -42,7 +42,8 @@ pub(in crate::codegen::typescript) fn carries_associated_glue(trait_id: TraitId)
             | StdTrait::Binary(_)
             | StdTrait::Unary(_)
             | StdTrait::Index
-            | StdTrait::FromStr,
+            | StdTrait::FromStr
+            | StdTrait::ToOwned,
         ) => true,
         TraitId::Std(
             StdTrait::Copy
@@ -61,6 +62,10 @@ pub(in crate::codegen::typescript) fn carries_associated_glue(trait_id: TraitId)
             | StdTrait::TrivialClone
             | StdTrait::Sized
             | StdTrait::MetaSized
+            | StdTrait::Send
+            | StdTrait::Sync
+            | StdTrait::Unpin
+            | StdTrait::Any
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut
@@ -73,7 +78,14 @@ pub(in crate::codegen::typescript) fn carries_associated_glue(trait_id: TraitId)
             | StdTrait::FnMut
             | StdTrait::FnOnce
             | StdTrait::Error
-            | StdTrait::Destruct,
+            | StdTrait::Destruct
+            | StdTrait::View(_)
+            | StdTrait::ToString
+            | StdTrait::DoubleEndedIterator
+            | StdTrait::ExactSizeIterator
+            | StdTrait::Sum
+            | StdTrait::Product
+            | StdTrait::Extend,
         ) => false,
     }
 }

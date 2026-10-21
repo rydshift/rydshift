@@ -45,6 +45,7 @@ internal: rydshift: Result without both payload types
 internal: rydshift: Result::expect without its Debug impl
 internal: rydshift: Result::unwrap without its Debug impl
 internal: rydshift: Result::unwrap_err without its Debug impl
+internal: rydshift: ToOwned without its Clone impl
 internal: rydshift: ToString without its Display impl
 internal: rydshift: TryFrom conversion without an argument
 internal: rydshift: TryFrom result has no success type
@@ -64,6 +65,8 @@ internal: rydshift: a `From` proof without the type it converts
 internal: rydshift: a `Result` without both of its types
 internal: rydshift: a `main` that returns `{ty}` is not generated
 internal: rydshift: a `try_` method without its residual
+internal: rydshift: a borrow without the value it borrows
+internal: rydshift: a call without the value it borrows
 internal: rydshift: a closure takes by value a part of a local that is not a field of it or of a box it holds
 internal: rydshift: a comparison is not an assignment
 internal: rydshift: a comparison used as an ordered choice
@@ -93,6 +96,8 @@ internal: rydshift: a vtable record cannot be used without its trait-object rece
 internal: rydshift: a write without its operands
 internal: rydshift: an `IntoIterator` proof without the proof of what it makes
 internal: rydshift: an `Into` proof without its `From` proof
+internal: rydshift: an accumulation of another trait
+internal: rydshift: an accumulation without its proofs
 internal: rydshift: an array pattern without the length of its array
 internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift
 internal: rydshift: an item the IR names has no symbol

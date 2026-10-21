@@ -18,6 +18,12 @@ use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
 use dynamic::fat_tail;
 
+/// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
+pub(in crate::codegen::typescript) fn size_hint_type() -> Type {
+    let usize = Type::Int(IntType::Usize);
+    Type::Tuple(vec![usize.clone(), Type::Std(StdType::Option, vec![usize])])
+}
+
 /// Whether an integer type is held as a `bigint`: the widths a JavaScript number cannot hold.
 pub const fn is_bigint(int: IntType) -> bool {
     match int {

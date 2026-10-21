@@ -242,6 +242,21 @@ describe("Iter adapters", () => {
     expect(peeking.next()).toBe(3);
   });
 
+  it("steps a record iterator from the back, and asks its length", () => {
+    const span = () => ({ low: 0, high: 4 });
+    const stepping = {
+      next: (state: { low: number; high: number }) => state.low < state.high ? state.low++ : null,
+      nextBack: (state: { low: number; high: number }) => state.low < state.high ? --state.high : null,
+      sizeHint: (state: { low: number; high: number }): [number, number] => [state.high - state.low, state.high - state.low],
+    };
+    expect(collectVec(rev(fromRecord(span(), stepping)))).toEqual([3, 2, 1, 0]);
+    // Rust's `len` is the hint, which must be exact; a record's own `len` is the iterator's.
+    expect(fromRecord(span(), stepping).len()).toBe(4);
+    expect(fromRecord(span(), { ...stepping, len: () => 9 }).len()).toBe(9);
+    const inexact = fromRecord(span(), { ...stepping, sizeHint: (): [number, null] => [1, null] });
+    expect(() => inexact.len()).toThrow("assertion `left == right` failed\n  left: None\n right: Some(1)");
+  });
+
   it("preserves non-fused adapters and double-ended flattening", () => {
     const mapping = mapWhile(of([1, 2, 3]), (value) =>
       value === 2 ? null : some(value)

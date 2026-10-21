@@ -1,6 +1,7 @@
 //! Ordering values and trait record members.
 
 use crate::ir::operator::{BinaryOp, UnaryOp};
+use crate::ir::std_item::traits::ViewTrait;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum OrderingMember {
@@ -128,6 +129,10 @@ impl TraitRecordMember {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TraitMethod {
     Add,
+    AsMut,
+    AsRef,
+    Borrow,
+    BorrowMut,
     AddAssign,
     SubAssign,
     MulAssign,
@@ -165,6 +170,11 @@ pub enum TraitMethod {
     BitXor,
     Shl,
     Shr,
+    ToOwned,
+    ToString,
+    Sum,
+    Product,
+    Extend,
 }
 
 /// A comparison of the runtime's `Cmp`, which calls the record's own method where it has one.
@@ -211,6 +221,10 @@ impl TraitMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Add => "add",
+            Self::AsMut => "asMut",
+            Self::AsRef => "asRef",
+            Self::Borrow => "borrow",
+            Self::BorrowMut => "borrowMut",
             Self::AddAssign => "addAssign",
             Self::SubAssign => "subAssign",
             Self::MulAssign => "mulAssign",
@@ -248,6 +262,11 @@ impl TraitMethod {
             Self::BitXor => "bitxor",
             Self::Shl => "shl",
             Self::Shr => "shr",
+            Self::ToOwned => "toOwned",
+            Self::ToString => "toString",
+            Self::Sum => "sum",
+            Self::Product => "product",
+            Self::Extend => "extend",
         }
     }
 }
@@ -332,6 +351,18 @@ impl TraitMethod {
         match op {
             UnaryOp::Neg => Self::Neg,
             UnaryOp::Not => Self::Not,
+        }
+    }
+}
+
+impl TraitMethod {
+    /// The method of a trait that borrows a value as another type.
+    pub const fn of_view(view: ViewTrait) -> Self {
+        match view {
+            ViewTrait::AsRef => Self::AsRef,
+            ViewTrait::AsMut => Self::AsMut,
+            ViewTrait::Borrow => Self::Borrow,
+            ViewTrait::BorrowMut => Self::BorrowMut,
         }
     }
 }

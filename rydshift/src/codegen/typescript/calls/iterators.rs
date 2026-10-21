@@ -83,6 +83,23 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Some(bound) = self.program_iterator(impls, receiver_ty)
             && let Some(record) = self.iterator_record(bound, span)
         {
+            // What it is beside an iterator, a double-ended or an exact-size one, joins the
+            // record, so whatever wraps it steps it from the back and asks its length.
+            let extensions: Vec<_> = impls
+                .iter()
+                .filter(|proof| {
+                    matches!(
+                        proof.trait_ref.trait_id,
+                        TraitId::Std(StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator)
+                    ) && proof.trait_ref.self_ty == bound.trait_ref.self_ty
+                })
+                .filter_map(|proof| self.trait_record(proof, span))
+                .collect();
+            let record = if extensions.is_empty() {
+                record
+            } else {
+                self.js.spread(std::iter::once(record).chain(extensions))
+            };
             // An iterator that is taken by value is dropped by whatever it is wrapped in.
             let glue = source_arguments
                 .first()
@@ -179,7 +196,12 @@ impl<'a> TsCodegen<'_, 'a> {
         for bound in impls.iter().filter(|bound| {
             !matches!(
                 bound.trait_ref.trait_id,
-                TraitId::Std(StdTrait::Iterator | StdTrait::IntoIterator)
+                TraitId::Std(
+                    StdTrait::Iterator
+                        | StdTrait::IntoIterator
+                        | StdTrait::DoubleEndedIterator
+                        | StdTrait::ExactSizeIterator
+                )
             )
         }) {
             // A cycle clones the iterator it holds.

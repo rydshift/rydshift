@@ -276,33 +276,23 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Drop
                     | StdTrait::Future
                     | StdTrait::Error
+                    | StdTrait::View(_)
+                    | StdTrait::ToString
+                    | StdTrait::ToOwned
+                    | StdTrait::DoubleEndedIterator
+                    | StdTrait::ExactSizeIterator
+                    | StdTrait::Sum
+                    | StdTrait::Product
+                    | StdTrait::Extend
             )
         ) || self.resolver.is_user(trait_id)
-            && !matches!(
-                StdTrait::parse(&path),
-                Some(
-                    StdTrait::Sized
-                        | StdTrait::MetaSized
-                        | StdTrait::Eq
-                        | StdTrait::StructuralPartialEq
-                        | StdTrait::TrivialClone
-                        | StdTrait::Destruct
-                )
-            )
     }
 
     fn runtime_trait_id(&self, trait_id: TraitId) -> bool {
-        !matches!(
-            trait_id,
-            TraitId::Std(
-                StdTrait::Sized
-                    | StdTrait::MetaSized
-                    | StdTrait::Eq
-                    | StdTrait::StructuralPartialEq
-                    | StdTrait::TrivialClone
-                    | StdTrait::Destruct
-            )
-        )
+        match trait_id {
+            TraitId::Std(trait_id) => !trait_id.is_marker(),
+            TraitId::User(_) => true,
+        }
     }
 
     fn prove(

@@ -35,6 +35,8 @@ impl FuseEnd {
 pub enum IteratorRecordMethod {
     Next,
     SizeHint,
+    NextBack,
+    Len,
 }
 
 impl IteratorRecordMethod {
@@ -42,6 +44,8 @@ impl IteratorRecordMethod {
         match self {
             Self::Next => "next",
             Self::SizeHint => "sizeHint",
+            Self::NextBack => "nextBack",
+            Self::Len => "len",
         }
     }
 }

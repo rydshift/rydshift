@@ -10,6 +10,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::{RecordParameter, RefRecordMethod};
 use crate::codegen::traits::Codegen;
@@ -300,6 +301,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.iterable_record(bound, span);
             }
             TraitId::Std(StdTrait::Error) => return Some(self.js.object(Vec::new())),
+            TraitId::Std(StdTrait::View(view)) => return self.view_record(bound, view, span),
+            TraitId::Std(StdTrait::ToString) => return self.text_record(bound, span),
+            TraitId::Std(StdTrait::ToOwned) => return self.owned_record(bound, span),
+            TraitId::Std(StdTrait::DoubleEndedIterator) => {
+                return Some(self.iterator_extension_record(
+                    bound,
+                    IteratorRecordMethod::NextBack,
+                    IterMethod::NextBack,
+                ));
+            }
+            TraitId::Std(StdTrait::Sum | StdTrait::Product) => {
+                return self.accumulated_record(bound, span);
+            }
+            TraitId::Std(StdTrait::Extend) => return self.extension_record(bound, span),
+            TraitId::Std(StdTrait::ExactSizeIterator) => {
+                return Some(self.iterator_extension_record(
+                    bound,
+                    IteratorRecordMethod::Len,
+                    IterMethod::Len,
+                ));
+            }
             TraitId::Std(
                 StdTrait::Eq
                 | StdTrait::Hasher
@@ -307,6 +329,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::TrivialClone
                 | StdTrait::Sized
                 | StdTrait::MetaSized
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::Unpin
+                | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)

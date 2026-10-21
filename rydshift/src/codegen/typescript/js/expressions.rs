@@ -251,6 +251,15 @@ impl<'a> Js<'a> {
         Expression::new_object_expression(SPAN, self.vec(all), self)
     }
 
+    /// `{ ...first, ...second, ... }`: one object of the members of each.
+    pub fn spread(&self, bases: impl IntoIterator<Item = Expression<'a>>) -> Expression<'a> {
+        let all: Vec<_> = bases
+            .into_iter()
+            .map(|base| ObjectPropertyKind::new_spread_property(SPAN, base, self))
+            .collect();
+        Expression::new_object_expression(SPAN, self.vec(all), self)
+    }
+
     /// `{ ...base, key: value, ..., [computed]: value, ... }`, without the spread where there
     /// is no base.
     pub fn object_with_computed(
@@ -341,6 +350,25 @@ impl<'a> Js<'a> {
         body: Expression<'a>,
     ) -> Expression<'a> {
         self.typed_arrow_expr(type_params, params, None, body)
+    }
+
+    /// `<T, ...>(params): return_type => { body }`.
+    pub fn generic_arrow(
+        &self,
+        type_params: &[String],
+        params: Vec<Param<'a>>,
+        return_type: TSType<'a>,
+        body: Vec<Statement<'a>>,
+    ) -> Expression<'a> {
+        Expression::new_arrow_function_expression(
+            SPAN,
+            false,
+            self.type_parameters(type_params),
+            self.formal_parameters(params),
+            Some(TSTypeAnnotation::boxed(SPAN, return_type, self)),
+            ArrowFunctionBody::new_function_body(SPAN, [], self.vec(body), self),
+            self,
+        )
     }
 
     /// `<T, ...>(params): return_type => body`.

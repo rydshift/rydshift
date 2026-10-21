@@ -1,0 +1,195 @@
+//! `ToString` and `ToOwned`: a value written as text, and an owned value made from a borrow.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::TsCodegen;
+use super::super::js::Param as JsParam;
+use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::records::RecordParameter;
+use super::super::runtime::vec::VecMethod;
+use super::super::runtime::{FmtMethod, RuntimeValue};
+use crate::codegen::traits::Codegen;
+use crate::ir::call::{Proof, ProofSource, TraitId};
+use crate::ir::expression::Expression;
+use crate::ir::std_item::fmt::FmtTrait;
+use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::symbol::SpanId;
+use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// A call of `to_string`: written out for the standard library's impl, which writes the
+    /// value through its `Display`, and through the record otherwise.
+    pub(super) fn text_call(
+        &self,
+        proof: &Proof,
+        arguments: &[&Expression],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        self.owning_call(proof, arguments, TraitMethod::ToString, span, |value| {
+            self.displayed(value, proof, span)
+        })
+    }
+
+    /// A call of `to_owned`: written out for the standard library's impls, and through the
+    /// record otherwise.
+    pub(super) fn owned_call(
+        &self,
+        proof: &Proof,
+        arguments: &[&Expression],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        self.owning_call(proof, arguments, TraitMethod::ToOwned, span, |value| {
+            self.owned(value, proof, span)
+        })
+    }
+
+    /// The record of the standard impl of `ToString`.
+    pub(in crate::codegen::typescript) fn text_record(
+        &self,
+        bound: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let parameter = RecordParameter::Value.as_str();
+        let text = self.displayed(self.js.ident(parameter), bound, span)?;
+        Some(self.js.object([(
+            TraitMethod::ToString.as_str().to_string(),
+            self.js.arrow_expr(vec![self.value_parameter(bound)], text),
+        )]))
+    }
+
+    /// The record of a standard impl of `ToOwned`, with the glue of what it makes where that
+    /// needs dropping.
+    pub(in crate::codegen::typescript) fn owned_record(
+        &self,
+        bound: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let parameter = RecordParameter::Value.as_str();
+        let owned = self.owned(self.js.ident(parameter), bound, span)?;
+        let mut members = vec![(
+            TraitMethod::ToOwned.as_str().to_string(),
+            self.js.arrow_expr(vec![self.value_parameter(bound)], owned),
+        )];
+        let glue = self.drop_function(&owned_type(&bound.trait_ref.self_ty), span);
+        let member =
+            self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Owned));
+        if let (Some(glue), Some(member)) = (glue, member) {
+            members.push((member, glue));
+        }
+        Some(self.js.object(members))
+    }
+
+    fn owning_call(
+        &self,
+        proof: &Proof,
+        arguments: &[&Expression],
+        method: TraitMethod,
+        span: SpanId,
+        standard: impl FnOnce(JsExpression<'a>) -> Option<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin) {
+            let Some(value) = self.operands(arguments).into_iter().next() else {
+                return self.rejected(span, "rydshift: a call without the value it borrows");
+            };
+            return standard(value).unwrap_or_else(|| self.js.undefined());
+        }
+        let Some(record) = self.trait_record(proof, span) else {
+            return self.js.undefined();
+        };
+        self.js.call(
+            self.js.member(record, method.as_str()),
+            self.operands(arguments),
+        )
+    }
+
+    /// The parameter of a record's method, a shared borrow of the impl's `Self`.
+    fn value_parameter(&self, bound: &Proof) -> JsParam<'a> {
+        JsParam {
+            name: RecordParameter::Value.as_str().to_string(),
+            ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
+            optional: false,
+        }
+    }
+
+    /// `value` written through its `Display`, which the impl is bound by.
+    fn displayed(
+        &self,
+        value: JsExpression<'a>,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let formatter = proof
+            .nested
+            .iter()
+            .find(|nested| {
+                nested.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Display))
+            })
+            .and_then(|display| self.fmt_formatter(display, span));
+        let Some(formatter) = formatter else {
+            self.error(span, "rydshift: ToString without its Display impl");
+            return None;
+        };
+        Some(self.fmt_call(FmtMethod::Display, vec![value, formatter]))
+    }
+
+    /// An owned value made from `value`, a borrow of the impl's `Self`: a string is its text,
+    /// a slice's is a vector of clones of its elements, and anything else is its clone.
+    fn owned(
+        &self,
+        value: JsExpression<'a>,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let self_ty = &proof.trait_ref.self_ty;
+        if *self_ty == Type::Str {
+            return Some(value);
+        }
+        let Some(clone) = proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))
+        else {
+            self.error(span, "rydshift: ToOwned without its Clone impl");
+            return None;
+        };
+        if let Type::Slice(element) = self_ty {
+            let mut operands = vec![value, self.trait_record(clone, span)?];
+            operands.extend(self.drop_function(element, span));
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Vec, VecMethod::ToVec.as_str()),
+                operands,
+            ));
+        }
+        match self.trait_record(clone, span) {
+            Some(record) => Some(
+                self.js
+                    .call(self.js.member(record, TraitMethod::Clone.as_str()), [value]),
+            ),
+            None => self.clone_value(value, self_ty, Some(clone), span),
+        }
+    }
+}
+
+/// What the standard impl of `ToOwned` for `self_ty` makes.
+fn owned_type(self_ty: &Type) -> Type {
+    match self_ty {
+        Type::Str => Type::Std(StdType::String, Vec::new()),
+        Type::Slice(element) => Type::Std(StdType::Vec, vec![element.as_ref().clone()]),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => self_ty.clone(),
+    }
+}
