@@ -38,6 +38,21 @@ function placeholder(overrides: Partial<PlaceholderSpec> = {}): PlaceholderSpec 
 }
 
 describe("trait objects", () => {
+	it("tells a dyn Any's value apart by the identity of its type", () => {
+		const object = { data: 41, vtable: { typeId: "u32" } };
+		expect(Dyn.holds<number>(object.data, object.vtable, "u32")).toBe(true);
+		expect(Dyn.holds<string>(object.data, object.vtable, "String")).toBe(false);
+	});
+
+	it("borrows a dyn Any's value-like value mutably, writing into the object", () => {
+		const object = { data: 41, vtable: { typeId: "u32" } };
+		const borrowed = Dyn.downcastMut<number>(object, "u32");
+		expect(borrowed).not.toBeNull();
+		if (borrowed !== null) borrowed.v += 1;
+		expect(object.data).toBe(42);
+		expect(Dyn.downcastMut<string>(object, "String")).toBeNull();
+	});
+
 	it("drops the value a trait object owns through its vtable, once per call", () => {
 		const dropped: unknown[] = [];
 		const owning = { data: "owned", vtable: { [Dyn.DROP_GLUE]: (data: unknown) => dropped.push(data) } };

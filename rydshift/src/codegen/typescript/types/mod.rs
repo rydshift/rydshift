@@ -316,6 +316,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             // Inside the wrappers of a fat pointer the value is the concrete one.
+            // An object of an iterator trait is the runtime's iterator of its items.
+            Type::TraitObject(object) if let Some(item) = object.iterator_item() => {
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![self.compile_type(item)])
+            }
             Type::TraitObject(_) if self.erase_dyn.get() => js.ty_unknown(),
             Type::TraitObject(object) => match self.dyn_vtable_type(object) {
                 Some(vtable) => self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable]),

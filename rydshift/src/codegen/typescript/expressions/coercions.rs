@@ -5,8 +5,10 @@ use oxc_ast::ast::Expression as JsExpression;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynDrop, DynField};
+use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::ordering::TraitRecordMember;
 use crate::ir::call::{Proof, ProofSource, TraitId};
+use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 
@@ -19,6 +21,34 @@ impl<'a> TsCodegen<'_, 'a> {
         owned: Option<&Type>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        if matches!(
+            trait_id,
+            TraitId::Std(
+                StdTrait::Iterator | StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator
+            )
+        ) {
+            return self.iterator_object(data, proof, owned, span);
+        }
+        // An object of auto traits alone has no record: its vtable holds the drop glue.
+        if let TraitId::Std(marker) = trait_id
+            && marker.is_marker()
+        {
+            let glue = owned
+                .and_then(|owned| self.drop_function(owned, span))
+                .map(|glue| {
+                    (
+                        self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
+                        glue,
+                    )
+                });
+            return self.js.object([
+                (DynField::Data.as_str().to_string(), data),
+                (
+                    DynField::Vtable.as_str().to_string(),
+                    self.js.object_with_computed(None, Vec::new(), glue),
+                ),
+            ]);
+        }
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };
@@ -54,6 +84,48 @@ impl<'a> TsCodegen<'_, 'a> {
             (DynField::Data.as_str().to_string(), data),
             (DynField::Vtable.as_str().to_string(), vtable),
         ])
+    }
+
+    /// An object of an iterator trait: the runtime's iterator. One of the runtime's is itself;
+    /// any other is wrapped by its record, with the records of what else the object steps it
+    /// by, and dropped by the object where the object owns it.
+    fn iterator_object(
+        &self,
+        iterator: JsExpression<'a>,
+        proof: &Proof,
+        owned: Option<&Type>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let concrete = proof.trait_ref.self_ty.peel_references();
+        if !matches!(
+            concrete,
+            Type::Adt(..) | Type::Parameter(_) | Type::Projection { .. }
+        ) {
+            return iterator;
+        }
+        // The record of `Iterator` is the proof's own, or the supertrait's beside it.
+        let stepped = std::iter::once(proof)
+            .chain(&proof.supertraits)
+            .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator));
+        let Some(record) = stepped.and_then(|bound| self.iterator_record(bound, span)) else {
+            return self.rejected(
+                span,
+                "rydshift: an iterator object without its Iterator proof",
+            );
+        };
+        let record = if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator) {
+            record
+        } else {
+            let Some(own) = self.trait_record(proof, span) else {
+                return self.js.undefined();
+            };
+            self.js.spread([record, own])
+        };
+        let glue = owned.and_then(|owned| self.drop_function(owned, span));
+        self.js.call(
+            self.runtime_member(RuntimeValue::Iter, IteratorMethod::FromRecord.as_str()),
+            [iterator, record].into_iter().chain(glue),
+        )
     }
 
     /// `Box<dyn Error>` made from text. The standard library wraps it in a private error whose

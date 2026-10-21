@@ -64,6 +64,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             StdItem::Slice(_)
             | StdItem::Cell(_)
+            | StdItem::Any(_)
             | StdItem::Char(_)
             | StdItem::Clone(_)
             | StdItem::Cmp(_)

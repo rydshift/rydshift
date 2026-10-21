@@ -6,7 +6,7 @@
 
 use super::call::TraitId;
 use super::generics::{GenericParamId, TraitRef};
-use super::std_item::StdType;
+use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -123,6 +123,25 @@ pub struct TraitObject {
     pub associated: Vec<(AssociatedTypeId, Type)>,
 }
 
+impl TraitObject {
+    /// What an object of an iterator trait yields: its `Item`. `None` for an object of any
+    /// other trait.
+    pub fn iterator_item(&self) -> Option<&Type> {
+        if !matches!(
+            self.trait_id,
+            TraitId::Std(
+                StdTrait::Iterator | StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator
+            )
+        ) {
+            return None;
+        }
+        self.associated
+            .iter()
+            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
+            .map(|(_, item)| item)
+    }
+}
+
 /// How a clone of a callable value is made.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Cloning {
@@ -215,12 +234,40 @@ impl Type {
     }
 
     /// The type of the items of a standard iterator that says what it yields.
+    /// Whether `self` is one type whatever generic code it is in: no type parameter or associated
+    /// type names part of it, and no closure, each of which is a type of its own.
+    pub fn is_one_type(&self) -> bool {
+        match self {
+            Type::Parameter(_) | Type::Projection { .. } | Type::Function { .. } => false,
+            Type::Reference { pointee, .. } | Type::Slice(pointee) => pointee.is_one_type(),
+            Type::Array { element, .. } => element.is_one_type(),
+            Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+                parts.iter().all(Type::is_one_type)
+            }
+            Type::TraitObject(object) => object.associated.iter().all(|(_, ty)| ty.is_one_type()),
+            Type::Host(HostType::Runtime { arguments, .. }) => {
+                arguments.iter().all(Type::is_one_type)
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Host(_) => true,
+        }
+    }
+
     pub fn iterator_item(&self) -> Option<&Type> {
         match self.peel_references() {
             Type::Std(
                 StdType::Iterator | StdType::Iterated(_) | StdType::Peekable | StdType::VecSplice,
                 arguments,
             ) => arguments.first(),
+            // An iterator trait object, behind a box or not, yields what it names.
+            Type::Std(StdType::Box, arguments) => arguments.first()?.iterator_item(),
+            Type::TraitObject(object) => object.iterator_item(),
             _ => None,
         }
     }
@@ -272,6 +319,7 @@ impl Type {
             | StdType::ParseBoolError
             | StdType::ParseCharError
             | StdType::Ordering
+            | StdType::TypeId
             | StdType::Alignment
             | StdType::AssertKind
             | StdType::Chars

@@ -21,6 +21,7 @@ impl TsCodegen<'_, '_> {
             }
             TraitId::Std(StdTrait::Error) => Some(TraitRecordMember::Error.as_str().to_string()),
             TraitId::Std(StdTrait::Future) => Some(TraitRecordMember::Future.as_str().to_string()),
+            TraitId::Std(StdTrait::Any) => Some(TraitRecordMember::Any.as_str().to_string()),
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
@@ -39,7 +40,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
-                | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -98,6 +98,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Default) => TraitRecordMember::Default.as_str(),
             TraitId::Std(StdTrait::FromStr) => TraitRecordMember::FromStr.as_str(),
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future.as_str(),
+            TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
             TraitId::Std(
                 StdTrait::Eq
                 | StdTrait::Hasher
@@ -109,7 +110,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
-                | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -170,6 +170,7 @@ pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::FromStr
                     | StdTrait::Error
                     | StdTrait::Future
+                    | StdTrait::Any
                     | StdTrait::View(_)
                     | StdTrait::ToString
                     | StdTrait::ToOwned
@@ -206,6 +207,7 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::Index
             | StdTrait::Future
             | StdTrait::Fmt(_)
+            | StdTrait::Any
             | StdTrait::View(_)
             | StdTrait::ToString
             | StdTrait::ToOwned
@@ -225,7 +227,6 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::Send
             | StdTrait::Sync
             | StdTrait::Unpin
-            | StdTrait::Any
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut

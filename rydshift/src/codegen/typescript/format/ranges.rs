@@ -145,6 +145,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Range(RangeFunction::Contains(_)) => RangeMethod::ContainsWith,
             StdItem::Range(RangeFunction::IsEmpty(_)) => RangeMethod::IsEmptyWith,
             StdItem::Cell(_)
+            | StdItem::Any(_)
             | StdItem::Char(_)
             | StdItem::Clone(_)
             | StdItem::Collection(_)
@@ -193,6 +194,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Range(RangeFunction::End) => RangeMethod::End,
             StdItem::Range(RangeFunction::IntoInner) => RangeMethod::IntoInner,
             StdItem::Cell(_)
+            | StdItem::Any(_)
             | StdItem::Char(_)
             | StdItem::Clone(_)
             | StdItem::Collection(_)

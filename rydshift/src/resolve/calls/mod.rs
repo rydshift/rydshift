@@ -183,7 +183,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | StdTraitMethodName::ToOwned
                     | StdTraitMethodName::Sum
                     | StdTraitMethodName::Product
-                    | StdTraitMethodName::Extend => self.ty(self_ty, span),
+                    | StdTraitMethodName::Extend
+                    | StdTraitMethodName::TypeId => self.ty(self_ty, span),
                 };
                 let trait_ref = TraitRef {
                     trait_id: TraitId::Std(method.trait_id),
@@ -253,7 +254,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         | StdTraitMethodName::ToOwned
                         | StdTraitMethodName::Sum
                         | StdTraitMethodName::Product
-                        | StdTraitMethodName::Extend,
+                        | StdTraitMethodName::Extend
+                        | StdTraitMethodName::TypeId,
                         _,
                     ) => {}
                 }

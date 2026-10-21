@@ -1,5 +1,8 @@
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Dyn } from "./index.ts";
+import type { Option } from "../option/index.ts";
+import { some } from "../option/option.ts";
+import { type Ref, ref } from "./ref.ts";
 
 interface FormatRecord { fmt(value: unknown, formatter: Formatter): unknown }
 
@@ -45,6 +48,31 @@ function owns(value: unknown): value is Owning {
  */
 export function drop(object: unknown): undefined {
 	if (owns(object)) object.vtable[DROP_GLUE](object.data);
+}
+
+/** The vtable of `dyn Any`: the identity of the type of the value beside it. */
+export interface AnyVtable { readonly typeId: string }
+
+/**
+ * Whether the value of a `dyn Any`, beside `vtable`, is of the type `identity` names: then it is a
+ * value of that type.
+ */
+export function holds<T>(data: unknown, vtable: AnyVtable, identity: string): data is T {
+	return vtable.typeId === identity;
+}
+
+/**
+ * `downcast_mut` of a `dyn Any` whose value is of a value-like type, which `identity` names: a
+ * reference object onto that value, which writes into the trait object.
+ */
+export function downcastMut<T>(object: { data: unknown; readonly vtable: AnyVtable }, identity: string): Option<Ref<T>> {
+	const data = object.data;
+	if (!holds<T>(data, object.vtable, identity)) return null;
+	let current: T = data;
+	return some(ref(() => current, (value: T) => {
+		current = value;
+		object.data = value;
+	}));
 }
 
 export const Debug = through("Debug");

@@ -2,6 +2,8 @@
 export {
 	wrapped,
 	drop,
+	holds,
+	downcastMut,
 	DROP_GLUE,
 	Debug,
 	Display,

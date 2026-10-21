@@ -51,7 +51,8 @@ impl StdItem {
             // The target drops what it held.
             Self::Clone(CloneFunction::CloneFrom) => Drops::Anything,
             // These work on references, on values without drop glue, or move what they take.
-            Self::Char(_)
+            Self::Any(_)
+            | Self::Char(_)
             | Self::Clone(CloneFunction::Clone | CloneFunction::Default)
             | Self::Duration(_)
             | Self::Fmt(_)

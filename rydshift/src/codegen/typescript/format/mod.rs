@@ -147,6 +147,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let mut values = values.into_iter();
         match item {
+            StdItem::Any(function) => self.any_call(function, impls, arguments, values, span),
             StdItem::Cell(function) => {
                 self.cell_call(function, impls, arguments, output, values, span)
             }

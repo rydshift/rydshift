@@ -11,7 +11,7 @@ use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::DynDrop;
+use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 use super::substitutions::{
@@ -116,6 +116,29 @@ impl<'a> TsCodegen<'_, 'a> {
         match object.trait_id {
             TraitId::User(symbol) => Some(self.user_dyn_vtable_type(symbol, &object.associated)),
             TraitId::Std(StdTrait::Future) => Some(self.future_vtable_type(object)),
+            // The identity of the value's type, which the vtable spreads and holds by name.
+            TraitId::Std(StdTrait::Any) => {
+                let identity = || {
+                    self.js.ty_object(vec![(
+                        AnyMember::TypeId.as_str().to_string(),
+                        self.js.ty_string(),
+                        true,
+                    )])
+                };
+                Some(self.js.ty_intersection(vec![
+                    identity(),
+                    self.js.ty_object(vec![(
+                        TraitRecordMember::Any.as_str().to_string(),
+                        identity(),
+                        true,
+                    )]),
+                    self.js.ty_literal(vec![self.dyn_drop_signature()]),
+                ]))
+            }
+            // An object of auto traits alone is only dropped.
+            TraitId::Std(marker) if marker.is_marker() => {
+                Some(self.js.ty_literal(vec![self.dyn_drop_signature()]))
+            }
             TraitId::Std(_) => None,
         }
     }
@@ -208,8 +231,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some((name, record, true))
             }))
             .collect();
-        // The glue that drops the value, on a trait object that owns one with drop glue.
-        let drop = self.js.optional_computed_method_signature(
+        self.js.ty_intersection(vec![
+            self.user_dyn_dictionary_type(trait_id, associated),
+            self.js.ty_object(keyed),
+            self.js.ty_literal(vec![self.dyn_drop_signature()]),
+        ])
+    }
+
+    /// The glue that drops the value, on a trait object that owns one with drop glue.
+    fn dyn_drop_signature(&self) -> TSSignature<'a> {
+        self.js.optional_computed_method_signature(
             self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
@@ -217,12 +248,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             }],
             self.js.ty_void(),
-        );
-        self.js.ty_intersection(vec![
-            self.user_dyn_dictionary_type(trait_id, associated),
-            self.js.ty_object(keyed),
-            self.js.ty_literal(vec![drop]),
-        ])
+        )
     }
 
     /// The type of a record of `bound`. A record of a trait met again inside its own record

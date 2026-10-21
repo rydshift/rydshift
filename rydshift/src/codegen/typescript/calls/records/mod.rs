@@ -312,6 +312,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.accumulated_record(bound, span);
             }
             TraitId::Std(StdTrait::Extend) => return self.extension_record(bound, span),
+            TraitId::Std(StdTrait::Any) => return self.any_record(bound, span),
             TraitId::Std(StdTrait::ExactSizeIterator) => {
                 return Some(self.iterator_extension_record(
                     bound,
@@ -329,7 +330,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
-                | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)

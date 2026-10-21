@@ -6,7 +6,7 @@ use crate::ir::operator::{BinaryOp, UnaryOp};
 
 impl StdTrait {
     /// A trait no record stands for: nothing translated calls a method of it, so a bound by it
-    /// hands nothing on. `Any`'s one method gives a `TypeId`, which no program here has.
+    /// hands nothing on.
     pub const fn is_marker(self) -> bool {
         match self {
             Self::Sized
@@ -17,8 +17,7 @@ impl StdTrait {
             | Self::Destruct
             | Self::Send
             | Self::Sync
-            | Self::Unpin
-            | Self::Any => true,
+            | Self::Unpin => true,
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy
@@ -49,6 +48,7 @@ impl StdTrait {
             | Self::FnMut
             | Self::FnOnce
             | Self::Error
+            | Self::Any
             | Self::View(_)
             | Self::ToString
             | Self::ToOwned

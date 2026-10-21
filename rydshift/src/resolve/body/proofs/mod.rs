@@ -13,7 +13,7 @@ use super::super::selection::{
 use super::BodyResolver;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::generics::TraitRef;
-use crate::ir::std_item::StdTrait;
+use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::types::Type;
 use crate::resolve::layouts::DemandKind;
 use rustc_hir::def_id::DefId;
@@ -61,6 +61,21 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 self_ty: Type::Never,
                 arguments: Vec::new(),
             });
+        // A `TypeId` is the text that names its type, which hashes, orders and writes otherwise
+        // than Rust's does.
+        if trait_ref.self_ty.peel_references() == &Type::Std(StdType::TypeId, Vec::new())
+            && matches!(
+                trait_ref.trait_id,
+                TraitId::Std(
+                    StdTrait::Hash | StdTrait::PartialOrd | StdTrait::Ord | StdTrait::Fmt(_)
+                )
+            )
+        {
+            self.resolver.error(
+                span,
+                "rydshift: a `TypeId` is compared for equality alone: its hash, its order and its formatting are not supported",
+            );
+        }
         let mut type_arguments = Vec::new();
         let mut const_arguments = Vec::new();
         let mut nested = Vec::new();
@@ -145,6 +160,17 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 ProofSource::Standard
             }
         };
+        // The standard library's `Any` of a type is its identity, which generic code knows only
+        // through a bound that hands it, and which a closure has of its own alone.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Any)
+            && matches!(source, ProofSource::Standard | ProofSource::Builtin)
+            && !trait_ref.self_ty.is_one_type()
+        {
+            self.resolver.error(
+                span,
+                "rydshift: the `TypeId` of a type parameter with no `Any` bound, or of a closure, is not supported",
+            );
+        }
         Proof {
             trait_ref,
             source,
@@ -276,6 +302,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Drop
                     | StdTrait::Future
                     | StdTrait::Error
+                    | StdTrait::Any
                     | StdTrait::View(_)
                     | StdTrait::ToString
                     | StdTrait::ToOwned

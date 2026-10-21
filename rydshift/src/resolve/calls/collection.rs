@@ -79,7 +79,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::ToOwned
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
-            | StdTraitMethodName::Extend => return None,
+            | StdTraitMethodName::Extend
+            | StdTraitMethodName::TypeId => return None,
         };
         CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))
     }

@@ -123,7 +123,8 @@ pub(super) fn wrapper_method(item: StdItem) -> bool {
                 | RuntimeValue::Mutex
                 | RuntimeValue::RwLock
         ),
-        StdItem::Char(_)
+        StdItem::Any(_)
+        | StdItem::Char(_)
         | StdItem::Clone(CloneFunction::CloneFrom | CloneFunction::Default)
         | StdItem::Collection(_)
         | StdItem::CollectionMethod(_)

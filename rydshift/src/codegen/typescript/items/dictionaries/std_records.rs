@@ -4,6 +4,7 @@ use crate::codegen::traits::Codegen;
 use crate::codegen::typescript::TsCodegen;
 use crate::codegen::typescript::js::Param as JsParam;
 use crate::codegen::typescript::runtime::RuntimeType;
+use crate::codegen::typescript::runtime::dynamic::AnyMember;
 use crate::codegen::typescript::runtime::iterator::IteratorRecordMethod;
 use crate::codegen::typescript::runtime::ordering::TraitMethod;
 use crate::codegen::typescript::runtime::records::RecordParameter;
@@ -301,6 +302,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     &Type::Std(StdType::Option, vec![item]),
                 )
             }
+            // The identity of the type.
+            TraitId::Std(StdTrait::Any) => self.js.ty_object(vec![(
+                AnyMember::TypeId.as_str().to_string(),
+                self.js.ty_string(),
+                true,
+            )]),
             TraitId::Std(StdTrait::Sum | StdTrait::Product | StdTrait::Extend) => {
                 self.accumulation_record_type(bound)
             }
@@ -353,7 +360,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
-                | StdTrait::Any
                 | StdTrait::Deref
                 | StdTrait::DerefMut
                 | StdTrait::TryFrom

@@ -1,6 +1,6 @@
 //! Coercions to trait objects.
 
-use rustc_middle::ty::{Ty, TyKind};
+use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
 
 use super::super::body::BodyResolver;
@@ -90,6 +90,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
+    /// Whether the trait object `ty` ends in is behind boxes, pins and references alone.
+    fn transparently_held(&self, ty: Ty<'tcx>) -> bool {
+        match ty.kind() {
+            TyKind::Dynamic(..) => true,
+            TyKind::Ref(_, pointee, _) => self.transparently_held(*pointee),
+            TyKind::Adt(adt, arguments)
+                if matches!(
+                    StdType::parse(&std_path(self.resolver.tcx, adt.did())),
+                    Some(StdType::Box | StdType::Pin)
+                ) =>
+            {
+                arguments
+                    .types()
+                    .next()
+                    .is_some_and(|inner| self.transparently_held(inner))
+            }
+            _ => false,
+        }
+    }
+
     pub(super) fn trait_object_coercion(
         &self,
         source: Ty<'tcx>,
@@ -113,10 +133,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             );
             return CoercionKind::Unsize;
         };
+        // An object of auto traits alone is only dropped: its vtable holds the drop glue.
         let Some(principal) = predicates.principal() else {
-            self.resolver
-                .error(span, "rydshift: trait object has no principal trait");
-            return CoercionKind::Unsize;
+            let Some(auto) = predicates.auto_traits().next() else {
+                self.resolver
+                    .error(span, "rydshift: trait object has no principal trait");
+                return CoercionKind::Unsize;
+            };
+            let proof =
+                self.selected_proof(RustTraitRef::new(self.resolver.tcx, auto, [concrete]), span);
+            return CoercionKind::TraitObject {
+                trait_id: proof.trait_ref.trait_id,
+                proof: Box::new(proof),
+                owned: boxed.then(|| self.ty(concrete, span)),
+            };
         };
         let principal = self
             .resolver
@@ -130,14 +160,28 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             return CoercionKind::FunctionTraitObject;
         }
+        let iterating = |trait_id| {
+            matches!(
+                StdTrait::parse(&std_path(self.resolver.tcx, trait_id)),
+                Some(
+                    StdTrait::Iterator
+                        | StdTrait::DoubleEndedIterator
+                        | StdTrait::ExactSizeIterator
+                )
+            )
+        };
         if let TyKind::Dynamic(source_predicates, ..) = concrete.kind() {
-            if source_predicates.principal_def_id() == Some(principal.def_id) {
+            // An object of an iterator trait is an iterator of the runtime's, whichever it is.
+            if source_predicates.principal_def_id() == Some(principal.def_id)
+                || source_predicates.principal_def_id().is_some_and(iterating)
+                    && iterating(principal.def_id)
+            {
                 return CoercionKind::Unsize;
             }
             if !self.resolver.is_user(principal.def_id)
                 && !matches!(
                     StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
-                    Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future)
+                    Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future | StdTrait::Any)
                 )
             {
                 self.resolver.error(
@@ -158,10 +202,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             if span.from_expansion() {
                 return CoercionKind::Unsize;
             }
-            if matches!(
-                StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
-                Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future)
-            ) {
+            // An object of an iterator trait is the iterator, which a wrapper of the runtime's
+            // would hold as it is: such a wrapper of one of the program's could not wrap it.
+            if iterating(principal.def_id) && !self.transparently_held(target) {
+                self.resolver.error(
+                    span,
+                    format!("rydshift: a `dyn Iterator` held in `{target}` is not supported"),
+                );
+                return CoercionKind::Unsize;
+            }
+            if iterating(principal.def_id)
+                || matches!(
+                    StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
+                    Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future | StdTrait::Any)
+                )
+            {
                 let selected = principal.with_self_ty(self.resolver.tcx, concrete);
                 let proof = self.selected_proof(selected, span);
                 return CoercionKind::TraitObject {

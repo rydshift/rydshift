@@ -118,6 +118,11 @@ fn self_type_key(tcx: TyCtxt<'_>, self_ty: Ty<'_>) -> String {
         TyKind::Char => "core::char::char".to_string(),
         TyKind::Bool => "core::bool::bool".to_string(),
         TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => format!("core::num::{self_ty}"),
+        // A trait object by its trait, whatever auto traits it adds: an impl for each is one.
+        TyKind::Dynamic(predicates, ..) => match predicates.principal_def_id() {
+            Some(principal) => format!("dyn {}", std_path(tcx, principal)),
+            None => self_ty.to_string(),
+        },
         _ => self_ty.to_string(),
     }
 }

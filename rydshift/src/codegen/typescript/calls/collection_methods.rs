@@ -283,6 +283,7 @@ pub(in crate::codegen::typescript) fn hands_drop_glue(item: StdItem) -> bool {
                 | LibraryFunction::CmpMinByKey
         ),
         StdItem::Cell(_)
+        | StdItem::Any(_)
         | StdItem::Char(_)
         | StdItem::Clone(_)
         | StdItem::Duration(_)

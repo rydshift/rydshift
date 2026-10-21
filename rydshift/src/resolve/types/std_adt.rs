@@ -102,6 +102,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::ParseBoolError
                     | StdType::ParseCharError
                     | StdType::Ordering
+                    | StdType::TypeId
                     | StdType::Alignment
                     | StdType::AssertKind
                     | StdType::Chars

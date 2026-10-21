@@ -6,6 +6,7 @@ use rustc_middle::ty::GenericArgsRef;
 use super::super::body::BodyResolver;
 use super::site::CallSite;
 use crate::ir::call::Proof;
+use crate::ir::std_item::any::AnyFunction;
 use crate::ir::std_item::char::CharFunction;
 use crate::ir::std_item::clone::CloneFunction;
 use crate::ir::std_item::cmp::CmpFunction;
@@ -32,6 +33,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Vec<Proof> {
         let span = site.span;
         match item {
+            // What a type's identity is read of: `TypeId::of`'s and a downcast's type argument,
+            // the last of `Box::downcast`'s, after its allocator.
+            StdItem::Any(function) => match function {
+                AnyFunction::BoxDowncast => generic_args.types().last(),
+                AnyFunction::TypeOf
+                | AnyFunction::Is
+                | AnyFunction::DowncastRef
+                | AnyFunction::DowncastMut => generic_args.types().next(),
+            }
+            .map(|named| self.prove(StdTrait::Any, named, &[], span))
+            .into_iter()
+            .collect(),
             StdItem::Future(FutureFunction::Poll) => generic_args
                 .types()
                 .next()

@@ -209,8 +209,21 @@ impl<'tcx> Resolver<'tcx> {
                 Type::Std(StdType::Future, arguments)
             }
             TyKind::Dynamic(predicates, ..) => {
+                // An object of auto traits alone has nothing to call: it is named by the first.
                 let Some(principal) = predicates.principal() else {
-                    return self.unresolved_type(ty, span);
+                    return predicates
+                        .auto_traits()
+                        .next()
+                        .and_then(|auto| StdTrait::parse(&super::paths::std_path(self.tcx, auto)))
+                        .map_or_else(
+                            || self.unresolved_type(ty, span),
+                            |auto| {
+                                Type::TraitObject(TraitObject {
+                                    trait_id: TraitId::Std(auto),
+                                    associated: Vec::new(),
+                                })
+                            },
+                        );
                 };
                 let principal = self.tcx.instantiate_bound_regions_with_erased(principal);
                 if self

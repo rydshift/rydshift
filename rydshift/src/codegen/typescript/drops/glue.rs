@@ -113,7 +113,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::VacantKey => {}
             }
         }
-        if let Type::TraitObject(_) = ty {
+        if let Type::TraitObject(object) = ty {
+            // An object of an iterator trait is an iterator of the runtime's, which drops what
+            // it owns itself.
+            if object.iterator_item().is_some() {
+                let release = self.runtime_member(RuntimeValue::Iter, GuardMember::Drop.as_str());
+                return Some(self.js.expr_stmt(self.js.call(release, [value])));
+            }
             let run = self.runtime_member(RuntimeValue::Dyn, DynDrop::Run.as_str());
             return Some(self.js.expr_stmt(self.js.call(run, [value])));
         }

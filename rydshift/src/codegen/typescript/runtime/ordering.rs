@@ -53,6 +53,7 @@ impl OrderingMember {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TraitRecordMember {
     Add,
+    Any,
     Sub,
     Div,
     BitAnd,
@@ -91,6 +92,7 @@ impl TraitRecordMember {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Add => "Add",
+            Self::Any => "Any",
             Self::Sub => "Sub",
             Self::Div => "Div",
             Self::BitAnd => "BitAnd",

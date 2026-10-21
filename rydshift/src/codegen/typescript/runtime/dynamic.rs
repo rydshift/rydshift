@@ -68,6 +68,24 @@ impl ClosureMethod {
     }
 }
 
+/// What tells a `dyn Any` apart: the identity its record holds, and the runtime's test of it.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum AnyMember {
+    TypeId,
+    Holds,
+    DowncastMut,
+}
+
+impl AnyMember {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::TypeId => "typeId",
+            Self::Holds => "holds",
+            Self::DowncastMut => "downcastMut",
+        }
+    }
+}
+
 /// The runtime function that builds the formatting record of a trait object behind wrappers.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DynRecord {

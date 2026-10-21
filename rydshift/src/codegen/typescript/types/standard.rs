@@ -21,7 +21,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn ts_std_type(&self, ty: &Type) -> TSType<'a> {
         let js = &self.js;
         match ty {
-            Type::Std(StdType::String, _) => js.ty_string(),
+            Type::Std(StdType::String | StdType::TypeId, _) => js.ty_string(),
             Type::Std(StdType::PhantomData, _) => js.ty_undefined(),
             Type::Std(StdType::Future | StdType::Poll, arguments) => {
                 let output = arguments
@@ -235,6 +235,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::ParseBoolError
                     | StdType::ParseCharError
                     | StdType::Ordering
+                    | StdType::TypeId
                     | StdType::Alignment
                     | StdType::AssertKind
                     | StdType::Chars

@@ -74,6 +74,8 @@ pub enum StdTraitMethodName {
     Sum,
     Product,
     Extend,
+    /// `Any::type_id`.
+    TypeId,
 }
 
 impl StdTraitMethod {
@@ -115,6 +117,10 @@ impl StdTraitMethod {
             "core::fmt::Display::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Display),
                 method: StdTraitMethodName::Format(FmtTrait::Display),
+            },
+            "core::any::Any::type_id" => Self {
+                trait_id: StdTrait::Any,
+                method: StdTraitMethodName::TypeId,
             },
             "alloc::string::ToString::to_string" => Self {
                 trait_id: StdTrait::ToString,

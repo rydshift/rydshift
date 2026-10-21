@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
 use super::super::format::StdCall;
+use super::super::runtime::dynamic::AnyMember;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::codegen::typescript::index::CrateIndex;
@@ -40,6 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::View(view) => return self.view_call(view, proof, arguments, span),
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
+            StdTraitMethodName::TypeId => return self.type_id_call(proof, arguments, span),
             StdTraitMethodName::Sum | StdTraitMethodName::Product | StdTraitMethodName::Extend => {
                 return self.accumulation_call(method, proofs, arguments, span);
             }
@@ -72,6 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Sum => TraitMethod::Sum.as_str(),
                 StdTraitMethodName::Product => TraitMethod::Product.as_str(),
                 StdTraitMethodName::Extend => TraitMethod::Extend.as_str(),
+                StdTraitMethodName::TypeId => AnyMember::TypeId.as_str(),
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
@@ -140,7 +143,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::ToOwned
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
-            | StdTraitMethodName::Extend => None,
+            | StdTraitMethodName::Extend
+            | StdTraitMethodName::TypeId => None,
         };
         let Some(item) = item else {
             return self.rejected(

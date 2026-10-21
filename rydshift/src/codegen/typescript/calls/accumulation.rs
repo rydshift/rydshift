@@ -70,7 +70,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Format(_)
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::ToString
-            | StdTraitMethodName::ToOwned => {
+            | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::TypeId => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
         };

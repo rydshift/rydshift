@@ -1,6 +1,7 @@
 //! Standard-library call generation by family.
 
 mod accumulation;
+mod any;
 mod cells;
 pub(super) mod collection_methods;
 mod collections;

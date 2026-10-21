@@ -1,7 +1,7 @@
 // What the resolver has no form for among the standard library's values and the language's:
-// a `Cow` of bytes, an entry matched by its variants, a trait object of no trait of its own,
-// one held in a struct of the crate with a destructor, a platform constant, a standard function with no form
-// taken as a value, an inline constant that is not a scalar, and `PhantomData` formatted in generic code.
+// a `Cow` of bytes, an entry matched by its variants, a trait object held in a struct of the
+// crate with a destructor, a platform constant, a standard function with no form taken as a
+// value, an inline constant that is not a scalar, and `PhantomData` formatted in generic code.
 
 use std::borrow::Cow;
 use std::collections::HashMap;
@@ -35,13 +35,6 @@ pub fn entry() -> bool {
         Entry::Vacant(_) => false,
         //~^ ERROR rydshift: this standard-library pattern is not supported
     }
-}
-
-pub fn sendable() -> Box<dyn Send> {
-//~^ ERROR rydshift: the type `dyn std::marker::Send` is not supported
-    Box::new(1u8)
-    //~^ ERROR rydshift: trait object has no principal trait
-    //~^^ ERROR rydshift: the type `dyn std::marker::Send` is not supported
 }
 
 pub fn wrapped() -> u8 {

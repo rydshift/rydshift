@@ -248,7 +248,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::ToOwned
                 | StdTraitMethodName::Sum
                 | StdTraitMethodName::Product
-                | StdTraitMethodName::Extend => self.standard_trait_call(
+                | StdTraitMethodName::Extend
+                | StdTraitMethodName::TypeId => self.standard_trait_call(
                     method.method,
                     &call.proofs,
                     call.layouts,

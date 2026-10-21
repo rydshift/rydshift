@@ -112,6 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             TraitRecordMember::Default => (TraitMethod::Default, Vec::new(), js.undefined()),
             TraitRecordMember::Add
+            | TraitRecordMember::Any
             | TraitRecordMember::Sub
             | TraitRecordMember::Div
             | TraitRecordMember::BitAnd
@@ -181,7 +182,8 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Float(float) => RuntimeValue::of_float(*float),
         Type::Bool => RuntimeValue::Bool,
         Type::Char => RuntimeValue::Char,
-        Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,
+        // A `TypeId` is the text that names its type, compared and copied as text.
+        Type::Str | Type::Std(StdType::String | StdType::TypeId, _) => RuntimeValue::Str,
         Type::Unit => RuntimeValue::Unit,
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
         Type::Std(StdType::RangeFull, _) => RuntimeValue::RangeFull,

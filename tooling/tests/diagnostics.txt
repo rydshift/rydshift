@@ -74,6 +74,7 @@ internal: rydshift: a copied range or `Reverse` has no type of what it holds
 internal: rydshift: a copied wrapper without its value's type
 internal: rydshift: a default method bound has no proof
 internal: rydshift: a displayed panic without its value
+internal: rydshift: a downcast without its trait object
 internal: rydshift: a formatted argument without its trait
 internal: rydshift: a function value that is not a function
 internal: rydshift: a later operand makes a temporary that outlives this value, and the order of their drops on a panic is not generated yet
@@ -94,13 +95,16 @@ internal: rydshift: a value of type `{}` is dropped at the end of a scope that i
 internal: rydshift: a value that is not one value of the machine was selected to cross to an island as one
 internal: rydshift: a vtable record cannot be used without its trait-object receiver
 internal: rydshift: a write without its operands
+internal: rydshift: an `Any` proof of no one type
 internal: rydshift: an `IntoIterator` proof without the proof of what it makes
 internal: rydshift: an `Into` proof without its `From` proof
 internal: rydshift: an accumulation of another trait
 internal: rydshift: an accumulation without its proofs
 internal: rydshift: an array pattern without the length of its array
+internal: rydshift: an identity read as a downcast
 internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift
 internal: rydshift: an item the IR names has no symbol
+internal: rydshift: an iterator object without its Iterator proof
 internal: rydshift: an operator trait without its method
 internal: rydshift: an ordered choice without a value
 internal: rydshift: arithmetic call without two operands
@@ -224,6 +228,7 @@ internal: rydshift: trait has no runtime record member
 internal: rydshift: trait method without its name
 internal: rydshift: trait method without its proof
 internal: rydshift: trait object coercion has no dynamic target
+internal: rydshift: trait object has no principal trait
 internal: rydshift: trait record member has no declaration
 internal: rydshift: trait-object upcast lacks vtable proof
 internal: rydshift: translated code reaches the representation of `{name}`, whose values stay in an island: the classifier missed it

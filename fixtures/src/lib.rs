@@ -250,6 +250,7 @@ pub mod sort_order;
 pub mod static_mut_state;
 pub mod std_bounds;
 pub mod std_durations;
+pub mod std_objects;
 pub mod text_boundaries;
 pub mod text_case_mapping;
 pub mod text_literal_patterns;

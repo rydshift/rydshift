@@ -43,6 +43,7 @@ macro_rules! named_methods {
     };
 }
 
+pub mod any;
 pub mod cell;
 pub mod char;
 pub mod clone;
@@ -71,6 +72,7 @@ pub mod traits;
 pub mod vec;
 
 use super::operator::{BinaryOp, UnaryOp};
+use any::AnyFunction;
 use cell::CellFunction;
 use char::CharFunction;
 use clone::CloneFunction;
@@ -196,6 +198,8 @@ pub enum StdType {
     RangeTo,
     RangeToInclusive,
     Peekable,
+    /// `TypeId`: the identity of a type, as the text that names it.
+    TypeId,
     /// An iterator of the standard library that has no type of its own here. Its first
     /// argument is the type of its items, then the types `StdIterator::named_types` names,
     /// then the types of the values it owns, which are dropped with it.
@@ -213,6 +217,7 @@ impl StdType {
             "core::option::Option" => Self::Option,
             "core::result::Result" => Self::Result,
             "alloc::string::String" => Self::String,
+            "core::any::TypeId" => Self::TypeId,
             "alloc::vec::Vec" => Self::Vec,
             "core::slice::iter::Iter" => Self::SliceIter,
             "core::slice::iter::IterMut" => Self::SliceIterMut,
@@ -377,6 +382,7 @@ pub enum StdTrait {
 /// A function, method or constructor of the standard library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdItem {
+    Any(AnyFunction),
     Cell(CellFunction),
     Char(CharFunction),
     Clone(CloneFunction),
@@ -403,8 +409,9 @@ pub enum StdItem {
 impl StdItem {
     /// The item a definition path names.
     pub fn parse(path: &str) -> Option<Self> {
-        CellFunction::parse(path)
-            .map(Self::Cell)
+        AnyFunction::parse(path)
+            .map(Self::Any)
+            .or_else(|| CellFunction::parse(path).map(Self::Cell))
             .or_else(|| CharFunction::parse(path).map(Self::Char))
             .or_else(|| {
                 FmtFunction::parse(path)
