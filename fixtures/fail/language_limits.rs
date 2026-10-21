@@ -1,23 +1,11 @@
-// Nightly forms the IR has none for: a trait alias, a generic constant, a const argument that
-// is a borrow, and a deref pattern; and standard items it lacks: a
-// range given by its bounds, and `Poll::map`.
+// Nightly forms the IR has none for: a const argument that is a borrow, and a deref pattern;
+// and standard items it lacks: a range given by its bounds, and `Poll::map`.
 
-#![feature(trait_alias, generic_const_items, adt_const_params, unsized_const_params, deref_patterns)]
+#![feature(adt_const_params, unsized_const_params, deref_patterns)]
 #![expect(incomplete_features)]
 
-use std::fmt::Display;
 use std::ops::Bound;
 use std::task::Poll;
-
-pub trait Shown = Display;
-//~^ ERROR rydshift: a trait alias is not supported
-
-pub const NOTHING<T>: Option<T> = None;
-//~^ ERROR rydshift: generic constants are not supported
-
-pub fn nothing() -> Option<u8> {
-    NOTHING::<u8>
-}
 
 pub fn named<const NAME: &'static str>() -> usize {
     NAME.len()

@@ -127,7 +127,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         method: TraitMethodId::User(method_symbol),
                     },
                     type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
-                    const_arguments: self.resolver.const_arguments(generic_args, span),
+                    const_arguments: self
+                        .resolver
+                        .own_const_arguments(def_id, generic_args, span),
                     // The proof of the trait, then of each bound the method declares itself.
                     proofs: std::iter::once(self.selected_proof(
                         RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),

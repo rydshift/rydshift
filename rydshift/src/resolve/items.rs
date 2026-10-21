@@ -2,14 +2,16 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId, LocalModId};
-use rustc_middle::ty::{GenericParamDefKind, Ty as RustTy, TypingEnv, Unnormalized};
+use rustc_middle::ty::{Ty as RustTy, TypingEnv, Unnormalized};
 
 use super::Resolver;
 use super::body::BodyResolver;
 use super::host::HostItem;
 use crate::ir::host::{HostOperation, RuntimeOperation};
 use crate::ir::island::{Island, IslandParam};
-use crate::ir::item::{Code, Constant, ConstantKind, ConstantRead, Function, Item, TypeAlias};
+use crate::ir::item::{
+    Code, Constant, ConstantKind, ConstantRead, Function, FunctionKind, Item, TypeAlias,
+};
 use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use adts::resolve_adt;
 use declarations::{declare_impl_symbol, declare_symbol};
@@ -51,18 +53,6 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                         }
                     }
                 }
-                if tcx.def_kind(def_id) == DefKind::Trait
-                    && tcx
-                        .generics_of(def_id)
-                        .own_params
-                        .iter()
-                        .any(|param| matches!(param.kind, GenericParamDefKind::Const { .. }))
-                {
-                    resolver.error(
-                        tcx.def_span(def_id),
-                        "rydshift: const parameters on traits are not supported",
-                    );
-                }
             }
             DefKind::Impl { .. } => {
                 declare_impl_symbol(resolver, module_id, def_id);
@@ -80,7 +70,12 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
             DefKind::ForeignMod | DefKind::ForeignTy | DefKind::GlobalAsm => {
                 continue;
             }
-            DefKind::Use | DefKind::ExternCrate | DefKind::Mod | DefKind::Macro(_) => continue,
+            // A trait alias is expanded wherever it is named, and is nothing of its own.
+            DefKind::Use
+            | DefKind::ExternCrate
+            | DefKind::Mod
+            | DefKind::Macro(_)
+            | DefKind::TraitAlias => continue,
             other => {
                 resolver.error(
                     tcx.def_span(def_id),
@@ -110,6 +105,9 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
             DefKind::TyAlias => {
                 items.extend(resolve_type_alias(resolver, def_id).map(Item::TypeAlias));
             }
+            DefKind::Const if resolver.tcx.generics_of(def_id).count() != 0 => {
+                items.extend(resolve_generic_constant(resolver, def_id).map(Item::Function));
+            }
             DefKind::Const | DefKind::Static { .. } => {
                 items.extend(resolve_constant(resolver, def_id).map(Item::Constant));
             }
@@ -123,19 +121,6 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
 
 fn resolve_type_alias(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<TypeAlias> {
     let tcx = resolver.tcx;
-    if tcx
-        .generics_of(def_id)
-        .own_params
-        .iter()
-        .any(|param| matches!(param.kind, GenericParamDefKind::Const { .. }))
-        && tcx.impl_of_assoc(def_id.to_def_id()).is_none()
-    {
-        resolver.error(
-            tcx.def_span(def_id),
-            "rydshift: const-generic type aliases are not supported",
-        );
-        return None;
-    }
     Some(TypeAlias {
         symbol: resolver.symbol_of(def_id.to_def_id())?,
         generics: resolver.generics(def_id.to_def_id()),
@@ -152,13 +137,6 @@ fn resolve_type_alias(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Typ
 fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Constant> {
     let tcx = resolver.tcx;
     if resolver.is_set_aside(def_id.to_def_id()) {
-        return None;
-    }
-    if tcx.generics_of(def_id).count() != 0 {
-        resolver.error(
-            tcx.def_span(def_id),
-            "rydshift: generic constants are not supported",
-        );
         return None;
     }
     let (thir, root) = tcx.thir_body(def_id).ok()?;
@@ -185,6 +163,37 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
         ty,
         value: Box::new(value),
         kind,
+        reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+    })
+}
+
+/// A generic constant, as the function of its generics that gives its value.
+fn resolve_generic_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Function> {
+    let tcx = resolver.tcx;
+    if resolver.is_set_aside(def_id.to_def_id()) {
+        return None;
+    }
+    let symbol = resolver.symbol_of(def_id.to_def_id())?;
+    let (thir, root) = tcx.thir_body(def_id).ok()?;
+    let thir = thir.borrow();
+    let output = resolver.resolve_type(
+        tcx.type_of(def_id)
+            .instantiate_identity()
+            .skip_normalization(),
+        tcx.def_span(def_id),
+    );
+    let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
+    let value = body.expr(root);
+    let body = Box::new(body.finish(&[], value));
+    Some(Function {
+        symbol,
+        kind: FunctionKind::Constant,
+        generics: resolver.generics(def_id.to_def_id()),
+        output,
+        code: Code::Body {
+            params: Vec::new(),
+            body,
+        },
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
     })
 }
@@ -253,6 +262,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
             .collect();
         return Some(Function {
             symbol: resolver.symbol_of(def_id.to_def_id())?,
+            kind: FunctionKind::Function,
             generics: resolver.generics(def_id.to_def_id()),
             output: resolver.resolve_type(signature.output(), span),
             code: Code::Island(Island {
@@ -304,6 +314,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     let body = Box::new(body.finish(&params, value));
     Some(Function {
         symbol,
+        kind: FunctionKind::Function,
         generics: resolver.generics(def_id.to_def_id()),
         output,
         code: Code::Body { params, body },

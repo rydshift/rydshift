@@ -1,5 +1,6 @@
 //! A trait object as a type parameter that a struct of the crate holds in a generic signature.
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgKind, GenericArgsRef, Ty, TyKind};
 
@@ -17,11 +18,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         span: rustc_span::Span,
     ) {
         let tcx = self.resolver.tcx;
-        let signature = tcx.fn_sig(def_id).instantiate_identity().skip_binder();
-        let held = signature
-            .inputs()
+        // A generic constant is called as a function of no parameters that gives its type.
+        let named: Vec<Ty<'tcx>> = if tcx.def_kind(def_id) == DefKind::Const {
+            vec![
+                tcx.type_of(def_id)
+                    .instantiate_identity()
+                    .skip_normalization(),
+            ]
+        } else {
+            let signature = tcx.fn_sig(def_id).instantiate_identity().skip_binder();
+            signature.inputs_and_output.iter().collect()
+        };
+        let held = named
             .iter()
-            .chain(std::iter::once(&signature.output()))
             .flat_map(|ty| ty.walk())
             .filter_map(|argument| match argument.kind() {
                 GenericArgKind::Type(ty) => Some(ty),

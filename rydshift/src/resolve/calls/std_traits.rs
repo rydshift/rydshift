@@ -104,11 +104,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
     ) -> Vec<RustTraitRef<'tcx>> {
         let tcx = self.resolver.tcx;
-        tcx.clauses_of(def_id)
-            .instantiate(tcx, generic_args)
-            .clauses
+        self.resolver
+            .clauses(def_id, generic_args)
             .into_iter()
-            .filter_map(|clause| clause.skip_normalization().as_trait_clause())
+            .filter_map(|clause| clause.as_trait_clause())
             .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
             .filter(|trait_ref| {
                 self.resolver.is_user(trait_ref.def_id)

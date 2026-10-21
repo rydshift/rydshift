@@ -4,6 +4,7 @@
 mod body;
 mod calls;
 pub mod classify;
+mod clauses;
 mod closures;
 pub mod deferred;
 mod expr;

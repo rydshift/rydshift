@@ -5,6 +5,7 @@ mod coercions;
 mod control;
 mod helpers;
 
+use rustc_hir::def::DefKind;
 use rustc_middle::mir::{BorrowKind, UnOp};
 use rustc_middle::thir::{ExprId, ExprKind, LogicalOp as ThirLogicalOp};
 use rustc_middle::ty::adjustment::PointerCoercion;
@@ -75,6 +76,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     name: param.name.to_string(),
                     is_self: false,
                 }))
+            }
+            // A generic constant is the function of its generics that gives its value.
+            ExprKind::NamedConst { def_id, args, .. }
+                if self.resolver.is_user(*def_id)
+                    && self.resolver.tcx.def_kind(*def_id) == DefKind::Const
+                    && self.resolver.tcx.generics_of(*def_id).count() != 0 =>
+            {
+                match self.resolver.symbol_of(*def_id) {
+                    Some(symbol) => ExpressionKind::Call {
+                        call: self.function_call(symbol, *def_id, args, span),
+                        arguments: Vec::new(),
+                    },
+                    None => return self.unresolved(id, "an unresolved constant item"),
+                }
             }
             ExprKind::NamedConst { def_id, args, .. } if self.resolver.is_user(*def_id) => {
                 match self.resolver.symbol_of(*def_id) {

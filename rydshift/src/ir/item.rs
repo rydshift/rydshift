@@ -4,7 +4,7 @@ use std::borrow::Cow;
 
 use super::adt::Adt;
 use super::body::Body;
-use super::call::Proof;
+use super::call::{ConstArgument, Proof};
 use super::expression::{Expression, ExpressionKind};
 use super::generics::{Generics, TraitRef};
 use super::island::Island;
@@ -54,11 +54,21 @@ pub enum ConstantRead {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Function {
     pub symbol: SymbolId,
+    pub kind: FunctionKind,
     pub generics: Generics,
     pub output: Type,
     pub code: Code,
     /// Whether code outside this crate can call the function.
     pub reachable: bool,
+}
+
+/// What Rust declared a function as.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FunctionKind {
+    Function,
+    /// A generic constant: Rust evaluates it again wherever it is read, so it is a function
+    /// of its generics, of no parameters, called at each read. It keeps the name Rust gives it.
+    Constant,
 }
 
 /// What a function is made of: a body to translate, or an export of an island to reach.
@@ -144,6 +154,9 @@ pub struct Impl {
     /// A default method is called with them. The bound of `Self` by the trait itself has none:
     /// the impl is that proof.
     pub trait_bounds: Vec<Option<Proof>>,
+    /// The const arguments the impl gives the trait, which a default method is handed before
+    /// its own. Empty for an impl of no trait.
+    pub trait_consts: Vec<ConstArgument>,
 }
 
 impl Impl {

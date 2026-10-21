@@ -300,12 +300,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return values;
         }
         let identity = GenericArgs::identity_for_item(tcx, def_id);
-        let clauses: Vec<_> = tcx
-            .clauses_of(def_id)
-            .instantiate(tcx, identity)
-            .clauses
+        let clauses: Vec<_> = self
+            .resolver
+            .clauses(def_id, identity)
             .into_iter()
-            .filter_map(|clause| clause.skip_normalization().as_trait_clause())
+            .filter_map(|clause| clause.as_trait_clause())
             .collect();
         let signature = tcx.instantiate_bound_regions_with_erased(
             tcx.fn_sig(def_id)

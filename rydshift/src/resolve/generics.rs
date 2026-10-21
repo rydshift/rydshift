@@ -54,18 +54,11 @@ impl<'tcx> Resolver<'tcx> {
             })
             .collect();
         let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
-        let clauses: Vec<_> = self
-            .tcx
-            .clauses_of(def_id)
-            .instantiate_own(self.tcx, identity)
-            .collect();
+        let clauses = self.own_clauses(def_id, identity);
         let trait_clauses = clauses
             .iter()
-            .filter_map(|(clause, span)| {
-                let normalized = clause.skip_normalization();
-                normalized.as_trait_clause()?;
-                Some((normalized, *span))
-            })
+            .filter(|(clause, _span)| clause.as_trait_clause().is_some())
+            .copied()
             .collect();
         let bounds = self
             .with_implied_records(trait_clauses, true)
@@ -82,9 +75,9 @@ impl<'tcx> Resolver<'tcx> {
         let projections = clauses
             .into_iter()
             .filter_map(|(clause, span)| {
-                let projection = self.tcx.instantiate_bound_regions_with_erased(
-                    clause.skip_normalization().as_projection_clause()?,
-                );
+                let projection = self
+                    .tcx
+                    .instantiate_bound_regions_with_erased(clause.as_projection_clause()?);
                 let value = projection.term.as_type()?;
                 let ty = ty::Ty::new_projection(
                     self.tcx,
@@ -208,16 +201,10 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Vec<RustTraitRef<'tcx>> {
         let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
         let clauses = self
-            .tcx
-            .clauses_of(def_id)
-            .instantiate(self.tcx, identity)
-            .clauses
+            .clauses(def_id, identity)
             .into_iter()
-            .filter_map(|clause| {
-                let clause = clause.skip_normalization();
-                clause.as_trait_clause()?;
-                Some((clause, span))
-            })
+            .filter(|clause| clause.as_trait_clause().is_some())
+            .map(|clause| (clause, span))
             .collect();
         self.instantiated_trait_refs(def_id, clauses, generic_args)
     }
@@ -232,14 +219,10 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Vec<RustTraitRef<'tcx>> {
         let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
         let clauses = self
-            .tcx
-            .clauses_of(def_id)
-            .instantiate_own(self.tcx, identity)
-            .filter_map(|(clause, _)| {
-                let clause = clause.skip_normalization();
-                clause.as_trait_clause()?;
-                Some((clause, span))
-            })
+            .own_clauses(def_id, identity)
+            .into_iter()
+            .filter(|(clause, _clause_span)| clause.as_trait_clause().is_some())
+            .map(|(clause, _clause_span)| (clause, span))
             .collect();
         self.instantiated_trait_refs(def_id, clauses, generic_args)
     }

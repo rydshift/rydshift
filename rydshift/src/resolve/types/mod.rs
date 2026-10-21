@@ -22,6 +22,21 @@ use crate::ir::types::{
 mod std_adt;
 
 impl<'tcx> Resolver<'tcx> {
+    /// The const arguments `def_id` declares itself, of `arguments`: what a method called
+    /// through a record is handed, the record holding those of its trait.
+    pub(in crate::resolve) fn own_const_arguments(
+        &self,
+        def_id: DefId,
+        arguments: ty::GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<ConstArgument> {
+        let parents = self.tcx.generics_of(def_id).parent_count;
+        self.const_arguments(
+            self.tcx.mk_args_from_iter(arguments.iter().skip(parents)),
+            span,
+        )
+    }
+
     pub(in crate::resolve) fn const_arguments(
         &self,
         arguments: ty::GenericArgsRef<'tcx>,

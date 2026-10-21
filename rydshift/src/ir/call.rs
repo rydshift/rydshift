@@ -24,6 +24,7 @@ pub struct Call {
 pub struct MethodArguments {
     /// The type arguments of the trait, then of the method.
     pub type_arguments: Vec<Type>,
+    /// The method's own const arguments: the record holds the trait's.
     pub const_arguments: Vec<ConstArgument>,
     /// The proof of each bound the method declares.
     pub proofs: Vec<Proof>,

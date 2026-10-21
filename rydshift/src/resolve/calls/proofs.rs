@@ -45,7 +45,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> MethodArguments {
         MethodArguments {
             type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
-            const_arguments: self.resolver.const_arguments(generic_args, span),
+            const_arguments: self
+                .resolver
+                .own_const_arguments(def_id, generic_args, span),
             proofs: self.own_proofs(def_id, generic_args, span),
         }
     }

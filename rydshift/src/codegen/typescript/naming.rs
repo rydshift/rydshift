@@ -7,7 +7,7 @@ use super::runtime::javascript::AdtField;
 use super::runtime::{RuntimeType, RuntimeValue};
 use crate::ir::adt::AdtKind;
 use crate::ir::generics::GenericParamId;
-use crate::ir::item::Item;
+use crate::ir::item::{FunctionKind, Item};
 use crate::ir::references;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::Type;
@@ -136,8 +136,8 @@ impl Naming {
         for module in krate.all_modules() {
             let scope = naming.scopes.entry(module.id).or_default();
             for item in &module.items {
-                // A type, a trait and a constant keep the name Rust gives them; a function
-                // takes the case of a value.
+                // A type, a trait and a constant, a generic one too, keep the name Rust gives
+                // them; a function takes the case of a value.
                 let (id, reachable, case) = match item {
                     Item::Adt(adt) => (Some(adt.symbol), adt.reachable, NameCase::Kept),
                     Item::TypeAlias(alias) => (Some(alias.symbol), alias.reachable, NameCase::Kept),
@@ -145,7 +145,11 @@ impl Naming {
                         (Some(constant.symbol), constant.reachable, NameCase::Kept)
                     }
                     Item::Function(function) => {
-                        (Some(function.symbol), function.reachable, NameCase::Value)
+                        let case = match function.kind {
+                            FunctionKind::Function => NameCase::Value,
+                            FunctionKind::Constant => NameCase::Kept,
+                        };
+                        (Some(function.symbol), function.reachable, case)
                     }
                     Item::Trait(trait_item) => {
                         for function in trait_item

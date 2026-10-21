@@ -1,4 +1,8 @@
-#![feature(adt_const_params)]
+#![feature(adt_const_params, trait_alias, generic_const_items)]
+#![expect(
+    incomplete_features,
+    reason = "generic constants, an incomplete feature, are what `generic_items` tests"
+)]
 
 // Basic features test modules
 pub mod console_test;
@@ -227,6 +231,7 @@ pub mod float_precision_ties;
 pub mod float_single_precision;
 pub mod formatter_debug_builders;
 pub mod function_values;
+pub mod generic_items;
 pub mod generic_sorts;
 pub mod hash_growth;
 pub mod heap_order;

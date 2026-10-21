@@ -191,11 +191,10 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     /// by a bound on the trait.
     fn direct_supertraits(&self, trait_ref: RustTraitRef<'tcx>) -> Vec<RustTraitRef<'tcx>> {
         let tcx = self.resolver.tcx;
-        tcx.clauses_of(trait_ref.def_id)
-            .instantiate(tcx, trait_ref.args)
-            .clauses
+        self.resolver
+            .clauses(trait_ref.def_id, trait_ref.args)
             .into_iter()
-            .filter_map(|clause| clause.skip_normalization().as_trait_clause())
+            .filter_map(|clause| clause.as_trait_clause())
             .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
             .filter(|supertrait| {
                 supertrait.def_id != trait_ref.def_id
@@ -221,12 +220,12 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             .flat_map(|owner| {
                 let span = tcx.def_span(owner);
                 let identity = GenericArgs::identity_for_item(tcx, owner);
-                let clauses = tcx
-                    .clauses_of(owner)
-                    .instantiate_own(tcx, identity)
-                    .map(|(clause, _)| clause.skip_normalization())
-                    .filter(|clause| clause.as_trait_clause().is_some())
-                    .map(|clause| (clause, span))
+                let clauses = self
+                    .resolver
+                    .own_clauses(owner, identity)
+                    .into_iter()
+                    .filter(|(clause, _clause_span)| clause.as_trait_clause().is_some())
+                    .map(|(clause, _clause_span)| (clause, span))
                     .collect();
                 self.resolver.with_implied_records(clauses, true)
             })

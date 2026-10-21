@@ -269,6 +269,12 @@ impl<'a> TsCodegen<'_, 'a> {
             let own_dictionaries = own.dictionary_names();
             let own_glue = own.glue_names();
             let own_type_params = own.type_params.clone();
+            arguments.extend(
+                implementation
+                    .trait_consts
+                    .iter()
+                    .map(|argument| self.const_argument(argument, span)),
+            );
             arguments.extend(own.const_names().iter().map(|name| self.js.ident(name)));
             params.extend(own.into_params());
             for (position, bound) in trait_item
