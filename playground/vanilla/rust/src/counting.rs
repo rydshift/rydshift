@@ -22,7 +22,10 @@ pub fn wire(page: &Page) -> Result<(), PageError> {
     let worker: Worker<String, u32> = match Worker::spawn(page.scope(), count_words) {
         Ok(worker) => worker,
         Err(error) => {
-            show(&result, &format!("Worker: {}", rydshift_browser::Error::from(error)));
+            show(
+                &result,
+                &format!("Worker: {}", rydshift_browser::Error::from(error)),
+            );
             return Ok(());
         }
     };

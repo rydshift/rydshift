@@ -61,6 +61,19 @@
 			.error {
 				color: #c62828;
 			}
+			#signup-form label {
+				display: block;
+				margin-top: 0.75rem;
+				font-weight: 600;
+			}
+			#signup-form label.inline {
+				font-weight: normal;
+			}
+			.field-error {
+				color: #c62828;
+				font-size: 0.9rem;
+				min-height: 1.2em;
+			}
 		</style>
 	</head>
 	<body>
@@ -185,6 +198,37 @@
 			<div style="margin-top: 1rem">
 				<button id="panic-button">Panic</button>
 			</div>
+		</div>
+
+		<div class="card">
+			<h2>Sign-up Form</h2>
+			<form id="signup-form" novalidate>
+				<label for="signup-name">Name</label>
+				<input type="text" id="signup-name" name="name" autocomplete="off" />
+				<div class="field-error" id="signup-name-error" role="alert"></div>
+				<label for="signup-email">Email</label>
+				<input type="email" id="signup-email" name="email" autocomplete="off" />
+				<div class="field-error" id="signup-email-error" role="alert"></div>
+				<label for="signup-tickets">Tickets</label>
+				<input type="text" id="signup-tickets" name="tickets" value="1" />
+				<div class="field-error" id="signup-tickets-error" role="alert"></div>
+				<label for="signup-track">Track</label>
+				<select id="signup-track" name="track">
+					<option value="">Choose one</option>
+					<option value="rust">Rust</option>
+					<option value="web">Web</option>
+					<option value="tools">Tools</option>
+				</select>
+				<div class="field-error" id="signup-track-error" role="alert"></div>
+				<label class="inline">
+					<input type="checkbox" id="signup-newsletter" name="newsletter" />
+					Send me the newsletter
+				</label>
+				<button type="submit" id="signup-submit">Sign up</button>
+			</form>
+			<div class="result" id="signup-status" role="status">-</div>
+			<div class="result" id="signup-summary">-</div>
+			<ul id="signup-attendees"></ul>
 		</div>
 
 		<div class="card">

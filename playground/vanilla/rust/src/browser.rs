@@ -6,8 +6,7 @@ use std::rc::Rc;
 
 use rydshift_browser::events::EventListener;
 use rydshift_browser::sys::{
-    DocumentCreateElementError, EyeDropper, Global, HtmlButtonElement, HtmlInputElement,
-    ShareData,
+    DocumentCreateElementError, EyeDropper, Global, HtmlButtonElement, HtmlInputElement, ShareData,
 };
 use rydshift_browser::timers::Timeout;
 use rydshift_browser::{Detected, Error, features, net, storage, task};
@@ -205,7 +204,8 @@ fn sharing(page: &Page) -> Result<(), PageError> {
     page.on_click("share", move || {
         let data = ShareData {
             title: Some("Rydshift".to_string()),
-            text: texts.map(|feature| Detected::new(feature, "Rust, running as TypeScript".to_string())),
+            text: texts
+                .map(|feature| Detected::new(feature, "Rust, running as TypeScript".to_string())),
             ..ShareData::default()
         };
         let (shared, result) = (navigator.share_with_data(feature, &data), result.clone());

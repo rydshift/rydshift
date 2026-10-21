@@ -5,6 +5,7 @@ mod browser;
 mod cards;
 pub mod counting;
 mod page;
+mod signup;
 
 use page::Page;
 
@@ -16,6 +17,7 @@ pub fn start() {
     if let Err(error) = cards::wire(&page)
         .and_then(|()| browser::wire(&page))
         .and_then(|()| counting::wire(&page))
+        .and_then(|()| signup::wire(&page))
     {
         rydshift_browser::console::error(page.scope(), &error.to_string());
     }
@@ -111,11 +113,7 @@ pub fn multiply(a: i32, b: i32) -> i32 {
 }
 
 pub fn factorial(n: u32) -> u32 {
-    if n <= 1 {
-        1
-    } else {
-        n * factorial(n - 1)
-    }
+    if n <= 1 { 1 } else { n * factorial(n - 1) }
 }
 
 /// `n!`, or `None` where it does not fit a `u32`.
@@ -179,4 +177,3 @@ pub fn byte_counts(text: &str) -> Vec<(u8, u32)> {
     println!("island counted {} distinct bytes", found.len());
     found
 }
-

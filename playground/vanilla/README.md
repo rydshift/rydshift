@@ -2,9 +2,10 @@
 
 A page wired by Rust. The crate in `rust/` keeps the data and logic, and its `start` finds the
 page's controls and listens to them through `rydshift_browser`: listeners, a timer, `fetch`,
-`localStorage`, an exception the platform throws, features only some engines ship, and a panic
-that ends the program. Its island is compiled to WebAssembly. `public/app.js` calls `start`, and
-runs self-tests that call the generated functions from JavaScript.
+`localStorage`, an exception the platform throws, features only some engines ship, a panic
+that ends the program, and a sign-up form it checks and lists on submit. Its island is
+compiled to WebAssembly. `public/app.js` calls `start`, and runs self-tests that call the
+generated functions from JavaScript.
 
 ```bash
 pixi run deno run -A scripts/transpile.ts   # build the runtime, translate the crate, bundle it

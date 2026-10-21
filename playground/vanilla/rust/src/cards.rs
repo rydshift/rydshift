@@ -13,6 +13,12 @@ use crate::{
 
 const INPUT: &str = "an <input>";
 
+/// What a button of the counter card does to the counter.
+type CounterAction = fn(&mut Counter);
+
+/// What a button of the math card computes from its two numbers.
+type Operation = fn(i32, i32) -> i32;
+
 pub fn wire(page: &Page) -> Result<(), PageError> {
     user(page)?;
     counter(page)?;
@@ -53,7 +59,7 @@ fn described(user: &User) -> String {
 fn counter(page: &Page) -> Result<(), PageError> {
     let counter = Rc::new(RefCell::new(Counter::new()));
     let result = page.element("counter-result")?;
-    let actions: [(&str, fn(&mut Counter)); 4] = [
+    let actions: [(&str, CounterAction); 4] = [
         ("counter-increment", Counter::increment),
         ("counter-decrement", Counter::decrement),
         ("counter-add-5", |counter| counter.add(5)),
@@ -74,8 +80,7 @@ fn math(page: &Page) -> Result<(), PageError> {
     let first: HtmlInputElement = page.get("num-a", INPUT)?;
     let second: HtmlInputElement = page.get("num-b", INPUT)?;
     let result = page.element("math-result")?;
-    let operations: [(&str, fn(i32, i32) -> i32); 2] =
-        [("calc-add", add), ("calc-multiply", multiply)];
+    let operations: [(&str, Operation); 2] = [("calc-add", add), ("calc-multiply", multiply)];
     for (id, operation) in operations {
         let (first, second, result) = (first.clone(), second.clone(), result.clone());
         page.on_click(id, move || {
