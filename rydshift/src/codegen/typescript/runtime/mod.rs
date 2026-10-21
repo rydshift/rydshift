@@ -257,11 +257,6 @@ runtime_names! {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum ScalarMethod {
-    Expect,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum FutureMethod {
     FromCoroutine,
     Ready,

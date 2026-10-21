@@ -3,7 +3,6 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { panic } from "../lang/panic.ts";
-import { invalidArgument } from "../lang/boundary.ts";
 import type {
 	Clone,
 	Debug,
@@ -64,15 +63,6 @@ export function escapeCharDebug(character: string, quote: "'" | "\""): string {
 	if (character === "\0") return "\\0";
 	return mustEscapeDebug(character) ? `\\u{${codePoint(character).toString(16)}}` : character;
 }
-
-/** Rejects a value from outside generated code that is not one Unicode scalar value. */
-export function expect(value: unknown): undefined {
-		const scalar = typeof value === "string" ? value.codePointAt(0) : undefined;
-		const valid = typeof value === "string" && scalar !== undefined &&
-			value.length === String.fromCodePoint(scalar).length &&
-			!(scalar >= 0xd800 && scalar <= 0xdfff);
-		if (!valid) invalidArgument("char", value);
-	}
 
 export function fromU32(value: number): Option<string> {
 		return Number.isInteger(value) && value >= 0 && value <= 0x10ffff && !(value >= 0xd800 && value <= 0xdfff)

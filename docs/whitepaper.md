@@ -523,21 +523,18 @@ one that keeps exact parity.
   code uses is compiled into the island and never translated; a static that
   holds state and that both sides reach is rejected.
 
-### 5.17 Callers outside the translated code
+### 5.17 Callers of the translated code
 
-- **Scope:** values that reach generated code from hand-written JavaScript or
-  TypeScript. Rust checks argument types at compile time; TypeScript's `number`,
-  `string` and `boolean` are wider than `i32`, `u8`, `f32` or `char`, so a caller
-  can pass a value no Rust program could.
-- **Rule:** a value is checked once, where it enters. A function reachable from
-  outside the crate checks each scalar argument (integers, floats, `bool`,
-  `char`, strings) on entry and throws a `TypeError` naming the type and the
-  value. Past the entry nothing re-checks, so translated code calling translated
-  code pays nothing more than the entry check itself.
+- **Scope:** who calls generated code. A program is Rust from end to end: it is
+  started by its entry point, and JavaScript calls into it only where the
+  platform calls a closure the program handed it through `rydshift_browser`,
+  whose binding converts each value.
+- **Rule:** nothing is checked on entry. rustc checked the type of every
+  argument at every call, and the generated code takes that as given, as the
+  Rust does. What hand-written JavaScript passes to a generated function is
+  outside what the translation is defined for.
 - **Exports:** a generated module exports what Rust exposes and what another
-  generated module imports, and nothing else, so a caller outside the crate
-  reaches only functions that check what they are given. A method of a trait
-  impl is reached through its record by translated code alone.
+  generated module imports.
 
 ### 5.18 The browser
 

@@ -6,14 +6,13 @@ import type { FloatNamespace } from "../types.ts";
 import {
 	abs as generalAbs, add as generalAdd, binaryRecord, ceil as generalCeil, clamp as generalClamp,
 	cloneRecord, copysign as generalCopysign, debugRecord, defaultRecord, displayRecord,
-	div as generalDiv, expRecord, expect as generalExpect, floor as generalFloor, fract as generalFract,
-	fromBigIntF32, fromBitsF32, fromStr as generalFromStr, fromStrRecord, hashRecord,
-	isInfinite as generalIsInfinite, isNormal as generalIsNormal,
-	isSignNegative as generalIsSignNegative, isSignPositive as generalIsSignPositive,
-	isSubnormal as generalIsSubnormal, lowerHexRecord, max as generalMax, maximum as generalMaximum,
-	min as generalMin, minimum as generalMinimum, mul as generalMul, neg as generalNeg,
-	nextDown as generalNextDown, nextUp as generalNextUp, partialEqRecord, partialOrdRecord,
-	recip as generalRecip, rem as generalRem, round as generalRound,
+	div as generalDiv, expRecord, floor as generalFloor, fract as generalFract, fromBigIntF32,
+	fromBitsF32, fromStr as generalFromStr, fromStrRecord, hashRecord, isInfinite as generalIsInfinite,
+	isNormal as generalIsNormal, isSignNegative as generalIsSignNegative,
+	isSignPositive as generalIsSignPositive, isSubnormal as generalIsSubnormal, lowerHexRecord,
+	max as generalMax, maximum as generalMaximum, min as generalMin, minimum as generalMinimum,
+	mul as generalMul, neg as generalNeg, nextDown as generalNextDown, nextUp as generalNextUp,
+	partialEqRecord, partialOrdRecord, recip as generalRecip, rem as generalRem, round as generalRound,
 	roundTiesEven as generalRoundTiesEven, signum as generalSignum, sqrt as generalSqrt,
 	sub as generalSub, toBitsF32, toDegrees as generalToDegrees, toRadians as generalToRadians,
 	totalCmp as generalTotalCmp, trunc as generalTrunc, upperHexRecord,
@@ -56,7 +55,6 @@ export function max(left: number, right: number): number { return generalMax(tru
 export function minimum(left: number, right: number): number { return generalMinimum(true, left, right); }
 export function maximum(left: number, right: number): number { return generalMaximum(true, left, right); }
 export function clamp(value: number, minimum: number, maximum: number): number { return generalClamp(true, value, minimum, maximum); }
-export function expect(value: unknown): undefined { return generalExpect(true, value); }
 export function toDegrees(value: number): number { return generalToDegrees(true, value); }
 export function toRadians(value: number): number { return generalToRadians(true, value); }
 export function isNan(value: number): boolean { return Number.isNaN(value); }

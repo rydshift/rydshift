@@ -1,6 +1,5 @@
 // The `Str` namespace: exactly the functions and records generated code reaches through it.
 export {
-	expect,
 	newStr as new,
 	withCapacity,
 	from,

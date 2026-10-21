@@ -165,8 +165,6 @@ test.describe("Boundary Conditions - Numbers", () => {
 				atMax: window.__attempt(() => add(2147483646, 1)),
 				overMax: window.__attempt(() => add(2147483647, 1)),
 				underMin: window.__attempt(() => add(-2147483648, -1)),
-				// A JavaScript number that no i32 holds is rejected before any arithmetic.
-				notAnI32: window.__attempt(() => add(Number.MAX_SAFE_INTEGER - 10, 5)),
 			};
 		});
 
@@ -179,9 +177,44 @@ test.describe("Boundary Conditions - Numbers", () => {
 			name: "RustPanic",
 			message: "attempt to add with overflow",
 		});
-		expect(result.notAnI32).toEqual({
-			name: "TypeError",
-			message: "expected a value of type i32, found 9007199254740981",
+	});
+
+	test("should count up to i32::MAX and panic past it", async ({ page }) => {
+		await openPage(page);
+
+		const result = await page.evaluate(() => {
+			const { Counter } = window.__rydshiftTests;
+			const counter = Counter.withValue(2147483646);
+			Counter.increment(counter);
+			const atMax = Counter.get(counter);
+			const pastMax = window.__attempt(() => Counter.increment(counter));
+			return {
+				atMax,
+				pastMax,
+				// The failed increment left the counter as it was.
+				afterPanic: Counter.get(counter),
+			};
 		});
+
+		expect(result.atMax).toBe(2147483647);
+		expect(result.pastMax).toEqual({
+			name: "RustPanic",
+			message: "attempt to add with overflow",
+		});
+		expect(result.afterPanic).toBe(2147483647);
+	});
+
+	test("should show why empty inputs are not numbers", async ({ page }) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(`${error.name}: ${error.message}`));
+		await page.goto("/");
+
+		// The handler is Rust: `"".parse::<i32>()` fails, and the page shows the error.
+		await page.fill("#num-a", "");
+		await page.fill("#num-b", "");
+		await page.click("#calc-add");
+
+		await expect(page.locator("#math-result")).toHaveText("Result: cannot parse integer from empty string");
+		expect(errors).toEqual([]);
 	});
 });

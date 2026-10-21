@@ -85,8 +85,6 @@ export interface FloatNamespace<Bits extends number | bigint> {
   maximum(left: number, right: number): number;
   clamp(value: number, minimum: number, maximum: number): number;
   mulAdd(value: number, multiplier: number, addend: number): number;
-  /** Rejects a value from outside generated code that is not a value of this type. */
-  expect(value: unknown): undefined;
   hypot(value: number, other: number): number;
   toDegrees(value: number): number;
   toRadians(value: number): number;

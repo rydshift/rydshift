@@ -52,8 +52,6 @@ export interface IntegerNamespace<T extends Integer> {
   readonly BITS: number;
   readonly kind: IntKindName;
   readonly signed: boolean;
-  /** Rejects a value from outside generated code that is not a value of this type. */
-  expect(value: unknown): undefined;
   add(left: T, right: T): T;
   sub(left: T, right: T): T;
   mul(left: T, right: T): T;

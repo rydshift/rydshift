@@ -1,6 +1,5 @@
 // The `Bool` namespace: exactly the functions and records generated code reaches through it.
 export {
-	expect,
 	fromStr,
 	FromStrBool as FromStr,
 	Not,

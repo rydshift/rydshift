@@ -21,14 +21,13 @@ use super::TsCodegen;
 use super::body::Dest;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::names::{Positional, value_case};
-use super::runtime::{RuntimeType, RuntimeValue, ScalarMethod};
+use super::runtime::RuntimeType;
 use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
 use crate::ir::generics::GenericParamKind;
 use crate::ir::generics::Generics;
 use crate::ir::item::{Code, Function, TypeAlias};
 use crate::ir::std_item::StdTrait;
-use crate::ir::std_item::StdType;
 use crate::ir::types::{AssociatedTypeId, Captures, Cloning, StdAssociatedType, Type};
 use projections::collect_projections;
 
@@ -50,33 +49,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             &type_params,
             self.compile_type(&alias.ty),
         ))
-    }
-
-    pub(in crate::codegen::typescript) fn boundary_namespace(ty: &Type) -> Option<RuntimeValue> {
-        match ty {
-            Type::Reference {
-                mutable: false,
-                pointee,
-            } => Self::boundary_namespace(pointee),
-            Type::Bool => Some(RuntimeValue::Bool),
-            Type::Char => Some(RuntimeValue::Char),
-            Type::Str | Type::Std(StdType::String, _) => Some(RuntimeValue::Str),
-            Type::Int(int) => Some(RuntimeValue::of_int(*int)),
-            Type::Float(float) => Some(RuntimeValue::of_float(*float)),
-            Type::Unit
-            | Type::Never
-            | Type::Reference { mutable: true, .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Adt(_, _)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Std(_, _) => None,
-        }
     }
 
     fn callable_parameter_type(
@@ -324,25 +296,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         );
         params.extend(self.bind_layouts(function.symbol));
         params.extend(self.bind_parameter_glue(parent, &function.generics));
-        let checked = function.reachable
-            && parent.is_none_or(|generics| generics.bounds.is_empty())
-            && function.generics.bounds.is_empty();
-        let body = self.bind_parameters(
-            parameters,
-            || {
-                if !checked {
-                    return;
-                }
-                for (declared, emitted) in parameters.iter().zip(&params) {
-                    if let Some(namespace) = Self::boundary_namespace(&declared.ty) {
-                        let expect = self.runtime_member(namespace, ScalarMethod::Expect.as_str());
-                        let call = self.js.call(expect, [self.js.ident(&emitted.name)]);
-                        self.push(self.js.expr_stmt(call));
-                    }
-                }
-            },
-            || self.expression_into(&function_body.value, &Dest::Return),
-        );
+        let body = self.bind_parameters(parameters, || {
+            self.expression_into(&function_body.value, &Dest::Return);
+        });
         JsFunction {
             type_params: parent
                 .into_iter()

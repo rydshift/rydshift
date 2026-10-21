@@ -1,4 +1,3 @@
-import { invalidArgument } from "../lang/boundary.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import type {
   Clone,
@@ -36,11 +35,6 @@ const display = {
   fmt: (value: boolean, formatter: Formatter) =>
     padFormatter(formatter, value ? "true" : "false"),
 };
-
-/** Rejects a value from outside generated code that is not a `bool`. */
-export function expect(value: unknown): undefined {
-    if (typeof value !== "boolean") invalidArgument("bool", value);
-  }
 
 export function fromStr(value: string): Result<boolean, ParseBoolError> {
     if (value === "true") return { ok: true, value: true };

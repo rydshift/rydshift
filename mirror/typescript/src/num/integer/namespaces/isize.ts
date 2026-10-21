@@ -19,7 +19,7 @@ import {
 	trailingOnes as generalTrailingOnes, trailingZeros as generalTrailingZeros,
 } from "../bits.ts";
 import {
-	binary, display, expect as generalExpect, hash, lowerHex, octal, ord, parse, partialEq, upperHex,
+	binary, display, hash, lowerHex, octal, ord, parse, partialEq, upperHex,
 } from "../representation.ts";
 import {
 	pointerState,
@@ -63,7 +63,6 @@ import {
 type Members = IntegerNamespace<number>;
 const STATE = /* @__PURE__ */ pointerState("isize", true);
 
-export function expect(value: unknown): undefined { return generalExpect(STATE, value); }
 export function add(left: number, right: number): number {
 	const result = left + right;
 	if (

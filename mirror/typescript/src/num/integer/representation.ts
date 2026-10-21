@@ -1,4 +1,3 @@
-import { invalidArgument } from "../../lang/boundary.ts";
 import { Formatter, alternate as alternateFormatter, padIntegral as padIntegralFormatter } from "../../fmt/fmt.ts";
 import {
 	Hasher,
@@ -151,8 +150,6 @@ export function numberInRange<T extends Integer>(spec: IntegerState<T>, value: n
  * `number` cannot hold is an answer this cannot give, which stops the program.
  */
 export function numberChecked<T extends Integer>(spec: IntegerState<T>, value: number, exact: () => bigint): T | null {
-  // What is no integer at all came of an operand that is none, which the caller names.
-  if (!Number.isInteger(value)) return null;
   if (!Number.isSafeInteger(value)) return checked(spec, exact());
   return numberInRange(spec, value) ? spec.convertNumber(value) : null;
 }
@@ -160,29 +157,6 @@ export function numberChecked<T extends Integer>(spec: IntegerState<T>, value: n
 export function numberPanicking<T extends Integer>(spec: IntegerState<T>, value: number, operation: string, exact: () => bigint): T {
   return numberChecked(spec, value, exact) ??
     panic(`attempt to ${operation} with overflow`);
-}
-
-export function isValue<T extends Integer>(spec: IntegerState<T>, value: unknown): boolean {
-  if (spec.useBigInt) return typeof value === "bigint" && inRange(spec, value);
-  if (typeof value !== "number" || !Number.isInteger(value)) return false;
-  if (value === spec.exposedMaximum || value === spec.exposedMinimum) {
-    return true;
-  }
-  return Number.isSafeInteger(value) && numberInRange(spec, value);
-}
-
-export function expect<T extends Integer>(spec: IntegerState<T>, value: unknown): undefined {
-  if (!isValue(spec, value)) invalidArgument(spec.kind, value);
-}
-
-/**
-   * Why an operation on numbers has no result: an operand that is not a value of the type,
-   * which only a caller outside generated code can supply, or overflow.
-   */
-export function fail<T extends Integer>(spec: IntegerState<T>, operation: string, left: unknown, right: unknown): never {
-  expect(spec, left);
-  expect(spec, right);
-  return panic(`attempt to ${operation} with overflow`);
 }
 
 export function exactNumberProduct<T extends Integer>(spec: IntegerState<T>, left: T, right: T): number | null {

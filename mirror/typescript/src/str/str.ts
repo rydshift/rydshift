@@ -1,5 +1,4 @@
 import { panic } from "../lang/panic.ts";
-import { invalidArgument } from "../lang/boundary.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { codePoint, escapeCharDebug, isAsciiWhitespace, isRustWhitespace } from "../char/char.ts";
@@ -124,11 +123,6 @@ export function compare(left: string, right: string): "Less" | "Equal" | "Greate
 	for (let index = 0; index < length; index += 1) { const leftByte = leftBytes[index] ?? 0; const rightByte = rightBytes[index] ?? 0; if (leftByte < rightByte) return "Less"; if (leftByte > rightByte) return "Greater"; }
 	return leftBytes.length < rightBytes.length ? "Less" : leftBytes.length > rightBytes.length ? "Greater" : "Equal";
 }
-
-/** Rejects a value from outside generated code that is not a string. */
-export function expect(value: unknown): undefined {
-		if (typeof value !== "string") invalidArgument("str", value);
-	}
 
 export const newStr = (): string => "";
 

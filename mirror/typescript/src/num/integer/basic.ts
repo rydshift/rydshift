@@ -1,20 +1,18 @@
 import { panic } from "../../lang/panic.ts";
 import type { Integer } from "./spec.ts";
-import { bigintValue, bounded, checked, divGuard, exactNumberProduct, expect, fail, numberChecked, numberPanicking, numberShl, numberShr, numberWrapped, overflowed, panicking, power, remGuard, represented, shiftAmount, truncDiv, validShift, wrapped } from "./representation.ts";
+import { bigintValue, bounded, checked, divGuard, exactNumberProduct, numberPanicking, numberShl, numberShr, numberWrapped, overflowed, panicking, power, remGuard, represented, shiftAmount, truncDiv, validShift, wrapped } from "./representation.ts";
 import type { IntegerState } from "./state.ts";
 
 export function add<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   return spec.useBigInt
     ? panicking(spec, bigintValue(spec, left) + bigintValue(spec, right), "add")
-    : numberChecked(spec, Number(left) + Number(right), () => bigintValue(spec, left) + bigintValue(spec, right)) ??
-      fail(spec, "add", left, right);
+    : numberPanicking(spec, Number(left) + Number(right), "add", () => bigintValue(spec, left) + bigintValue(spec, right));
 }
 
 export function sub<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   return spec.useBigInt
     ? panicking(spec, bigintValue(spec, left) - bigintValue(spec, right), "subtract")
-    : numberChecked(spec, Number(left) - Number(right), () => bigintValue(spec, left) - bigintValue(spec, right)) ??
-      fail(spec, "subtract", left, right);
+    : numberPanicking(spec, Number(left) - Number(right), "subtract", () => bigintValue(spec, left) - bigintValue(spec, right));
 }
 
 export function mul<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
@@ -23,9 +21,7 @@ export function mul<T extends Integer>(spec: IntegerState<T>, left: T, right: T)
   }
   const product = exactNumberProduct(spec, left, right);
   if (product !== null) return numberPanicking(spec, product, "multiply", () => BigInt(product));
-  // No exact product: the operands are too large for one, or are not integers at all.
-  expect(spec, left);
-  expect(spec, right);
+  // No exact product: the operands are too large for one.
   return panicking(spec, bigintValue(spec, left) * bigintValue(spec, right), "multiply");
 }
 

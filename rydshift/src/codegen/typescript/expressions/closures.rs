@@ -347,8 +347,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             })
             .collect();
-        let statements =
-            self.bind_parameters(params, || {}, || self.expression_into(body, &Dest::Return));
+        let statements = self.bind_parameters(params, || self.expression_into(body, &Dest::Return));
         let statements = if finally.is_empty() {
             statements
         } else {

@@ -19,7 +19,7 @@ import {
 	trailingOnes as generalTrailingOnes, trailingZeros as generalTrailingZeros,
 } from "../bits.ts";
 import {
-	binary, display, expect as generalExpect, hash, lowerHex, octal, ord, parse, partialEq, upperHex,
+	binary, display, hash, lowerHex, octal, ord, parse, partialEq, upperHex,
 } from "../representation.ts";
 import {
 	bigintState,
@@ -65,7 +65,6 @@ const STATE = /* @__PURE__ */ bigintState("i64", 64, true);
 const MINIMUM = -9223372036854775808n;
 const MAXIMUM = 9223372036854775807n;
 
-export function expect(value: unknown): undefined { return generalExpect(STATE, value); }
 export function add(left: bigint, right: bigint): bigint {
 	if (
 		typeof left === "bigint" && left >= MINIMUM && left <= MAXIMUM &&

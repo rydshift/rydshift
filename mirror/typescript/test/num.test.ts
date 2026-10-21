@@ -6,8 +6,6 @@ import {
   TryFromIntError,
   Bool,
   Ascii,
-  Char,
-  Str,
   I32,
   I64,
   I8,
@@ -182,44 +180,10 @@ describe("float namespaces", () => {
   });
 });
 
-describe("values arriving from outside generated code", () => {
-  it("accepts values of the type and rejects everything else with a TypeError", () => {
-    expect(I32.expect(-2147483648)).toBeUndefined();
-    expect(Usize.expect(Usize.MAX)).toBeUndefined();
-    expect(I64.expect(5n)).toBeUndefined();
-    expect(() => I32.expect(2.5)).toThrow(TypeError);
-    expect(() => I32.expect(2.5)).toThrow("expected a value of type i32, found 2.5");
-    expect(() => I32.expect("3")).toThrow('expected a value of type i32, found "3"');
-    expect(() => I32.expect(2147483648)).toThrow("expected a value of type i32, found 2147483648");
-    expect(() => U8.expect(-1)).toThrow("expected a value of type u8, found -1");
-    expect(() => I64.expect(5)).toThrow("expected a value of type i64, found 5");
-    expect(() => I64.expect(1n << 63n)).toThrow("expected a value of type i64, found 9223372036854775808n");
-    expect(() => I32.expect(null)).toThrow("expected a value of type i32, found null");
-  });
-
-  it("checks floats, bools, chars and strings", () => {
-    expect(F32.expect(0.5)).toBeUndefined();
-    expect(F32.expect(Number.NaN)).toBeUndefined();
-    expect(() => F32.expect(0.1)).toThrow("expected a value of type f32, found 0.1");
-    expect(F64.expect(0.1)).toBeUndefined();
-    expect(() => F64.expect("1")).toThrow('expected a value of type f64, found "1"');
-    expect(Bool.expect(false)).toBeUndefined();
-    expect(() => Bool.expect(0)).toThrow("expected a value of type bool, found 0");
-    expect(Char.expect("a")).toBeUndefined();
-    expect(Char.expect("\u{1f600}")).toBeUndefined();
-    expect(() => Char.expect("ab")).toThrow('expected a value of type char, found "ab"');
-    expect(() => Char.expect("")).toThrow('expected a value of type char, found ""');
-    expect(() => Char.expect("\ud800")).toThrow(TypeError);
-    expect(Str.expect("")).toBeUndefined();
-    expect(() => Str.expect(7)).toThrow("expected a value of type str, found 7");
-  });
-
-  it("names a bad operand instead of calling it overflow", () => {
-    expect(() => I32.add(Number.NaN, 5)).toThrow("expected a value of type i32, found NaN");
-    expect(() => I32.sub(1, 0.5)).toThrow("expected a value of type i32, found 0.5");
-    expect(() => I32.mul(Infinity, 2)).toThrow("expected a value of type i32, found Infinity");
-    expect(() => I32.mul(2.5, 4)).toThrow("expected a value of type i32, found 2.5");
+describe("overflow on numbers", () => {
+  it("panics past the type's range", () => {
     expect(() => I32.add(2147483647, 1)).toThrow("attempt to add with overflow");
+    expect(() => I32.sub(-2147483648, 1)).toThrow("attempt to subtract with overflow");
     expect(() => I32.mul(65536, 65536)).toThrow("attempt to multiply with overflow");
   });
 });

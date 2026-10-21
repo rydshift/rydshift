@@ -11,13 +11,12 @@ use crate::ir::symbol::LocalId;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The statements of a function or a closure whose parameters are bound to their output
-    /// names: their flags and the patterns that take them apart, then `prologue` and `body`.
+    /// names: their flags and the patterns that take them apart, then `body`.
     /// Each parameter's pattern's bindings are dropped before what is left of the parameter,
     /// and the parameters from the last to the first.
     pub(in crate::codegen::typescript) fn bind_parameters(
         &self,
         params: &[Param],
-        prologue: impl FnOnce(),
         body: impl FnOnce(),
     ) -> Vec<Statement<'a>> {
         // The flags are declared before anything is compiled, so that every move finds them.
@@ -33,8 +32,7 @@ impl<'a> TsCodegen<'_, 'a> {
             statements.extend(self.collect(|| locals = self.destructure(param)));
             bound.push((param.local, locals));
         }
-        let mut inner = self.collect(prologue);
-        inner.extend(self.collect(body));
+        let mut inner = self.collect(body);
         for (local, locals) in bound.into_iter().rev() {
             inner = self.wrap_local_drops(&locals, inner);
             inner = self.wrap_local_drops(&[local], inner);

@@ -16,7 +16,7 @@ use super::runtime::island::{CodecMethod, ISLAND_BINDING, IslandMember};
 use super::runtime::javascript::ReferenceField;
 use super::runtime::library::library_member;
 use super::runtime::vec::VecMethod;
-use super::runtime::{RUNTIME_MODULE, RuntimeValue, ScalarMethod};
+use super::runtime::{RUNTIME_MODULE, RuntimeValue};
 use crate::codegen::traits::{Codegen, OutputFile};
 use crate::ir::island::{Convention, Island, IslandHome, Scalar};
 use crate::ir::item::Function;
@@ -81,17 +81,6 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut body = Vec::new();
         for param in &island.params {
             let name = self.names.borrow_mut().fresh(&value_case(&param.name));
-            // What code outside the crate hands in is checked here, as a function with a body
-            // checks it: the island would take anything for a number.
-            if function.reachable
-                && let Some(namespace) = Self::boundary_namespace(&param.ty)
-            {
-                let expect = self.runtime_member(namespace, ScalarMethod::Expect.as_str());
-                body.push(
-                    self.js
-                        .expr_stmt(self.js.call(expect, [self.js.ident(&name)])),
-                );
-            }
             params.push(JsParam {
                 name,
                 ty: Some(self.compile_type(&param.ty)),

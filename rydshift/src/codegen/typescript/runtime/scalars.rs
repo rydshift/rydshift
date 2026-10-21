@@ -2,7 +2,7 @@
 
 use crate::ir::std_item::char::CharFunction;
 
-use super::{CharMethod, OptionResultMethod, RangeMethod, ScalarMethod};
+use super::{CharMethod, OptionResultMethod, RangeMethod};
 
 impl OptionResultMethod {
     pub const fn as_str(self) -> &'static str {
@@ -114,14 +114,6 @@ impl RangeMethod {
             Self::Start => "start",
             Self::End => "end",
             Self::IntoInner => "intoInner",
-        }
-    }
-}
-
-impl ScalarMethod {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Expect => "expect",
         }
     }
 }

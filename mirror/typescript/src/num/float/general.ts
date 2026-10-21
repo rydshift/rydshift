@@ -1,4 +1,3 @@
-import { invalidArgument } from "../../lang/boundary.ts";
 import type { Hasher } from "../../hash/hash.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Clone, Debug, Default, Display, FromStr, LowerExp, LowerHex, PartialEq, PartialOrd, UpperHex, Binary } from "../../lang/traits.ts";
@@ -70,13 +69,6 @@ export function hashRecord(single: boolean) {
         : writeU64Hasher(state, bitsOf(value)),
     primitiveKey: true,
   };
-}
-
-export function expect(single: boolean, value: unknown): undefined {
-  // An `f32` is a number that survives rounding to single precision.
-  const valid = typeof value === "number" &&
-    (!single || Number.isNaN(value) || Math.fround(value) === value);
-  if (!valid) invalidArgument(single ? "f32" : "f64", value);
 }
 
 export function add(single: boolean, left: number, right: number): number {
