@@ -4,6 +4,7 @@ mod clones;
 pub(in crate::codegen::typescript) mod fixed;
 pub(in crate::codegen::typescript) mod members;
 mod operators;
+mod vtables;
 
 use oxc_ast::ast::Expression as JsExpression;
 
@@ -114,12 +115,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 let record = self.js.member(self.trait_record(source, span)?, &member);
                 return self.supertrait_record(record, supertraits, span);
             }
-            ProofSource::Vtable { .. } => {
-                self.error(
-                    span,
-                    "rydshift: a vtable record cannot be used without its trait-object receiver",
-                );
-                return None;
+            ProofSource::Vtable { ref supertraits } => {
+                return self.vtable_record(bound, supertraits, span);
             }
             ProofSource::Local(symbol) => {
                 let mut arguments: Vec<_> = bound

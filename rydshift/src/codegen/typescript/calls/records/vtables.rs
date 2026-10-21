@@ -1,0 +1,176 @@
+//! The record of a trait of the crate whose `Self` is a trait object of it.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::super::TsCodegen;
+use super::super::super::items::substitutions::substitute_trait_type;
+use super::super::super::js::Param as JsParam;
+use super::super::super::names::value_case;
+use super::super::super::runtime::dynamic::DynField;
+use super::super::super::runtime::ordering::TraitMethod;
+use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::{RuntimeType, RuntimeValue};
+use crate::codegen::traits::Codegen;
+use crate::ir::call::{Proof, TraitId};
+use crate::ir::generics::{GenericParamKind, TraitRef};
+use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::symbol::SpanId;
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The record of `bound`, a trait of the crate proved for a trait object by its vtable: each
+    /// method calls the object's own, through the vtable the object carries, which holds the
+    /// record of the trait at `steps` from the object's own trait. A supertrait's record is its
+    /// member, made the same way. A method generic of its own has no entry in a vtable, and no
+    /// generic code calls it on a trait object.
+    pub(super) fn vtable_record(
+        &self,
+        bound: &Proof,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        match bound.trait_ref.trait_id {
+            TraitId::User(_) => self.forwarding_record(&bound.trait_ref, steps, span),
+            TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(bound, span),
+            // No method of `Error` is called through a record, whatever implements it.
+            TraitId::Std(StdTrait::Error) => Some(self.js.object(Vec::new())),
+            TraitId::Std(StdTrait::Future) => self.forwarding_poll(bound, steps, span),
+            TraitId::Std(_) => {
+                self.error(
+                    span,
+                    "rydshift: a vtable record cannot be used without its trait-object receiver",
+                );
+                None
+            }
+        }
+    }
+
+    /// `{ poll }` for a future that is a trait object: the object's own, through its vtable.
+    /// Generic code hands it a mutable borrow of its type parameter, which may be a reference
+    /// object around the pair.
+    fn forwarding_poll(
+        &self,
+        bound: &Proof,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let pinned = RecordParameter::Value.as_str();
+        let context = RecordParameter::Right.as_str();
+        let object = self.temp("object");
+        // A vtable spreads its own trait's record, and holds a supertrait's by name.
+        let mut holder = js.member(js.ident(&object), DynField::Vtable.as_str());
+        if let Some(step) = steps.last() {
+            holder = js.member(holder, &self.vtable_member(*step, span)?);
+        }
+        let polled = js.call(
+            js.member(holder, TraitMethod::Poll.as_str()),
+            [
+                js.member(js.ident(&object), DynField::Data.as_str()),
+                js.ident(context),
+            ],
+        );
+        let future = self.compile_type(&bound.trait_ref.self_ty);
+        let body = vec![
+            js.let_decl(
+                &object,
+                None,
+                Some(js.call(self.runtime(RuntimeValue::Deref), [js.ident(pinned)])),
+                true,
+            ),
+            js.ret(Some(polled)),
+        ];
+        Some(js.object([(
+            TraitMethod::Poll.as_str().to_string(),
+            js.arrow(
+                vec![
+                    JsParam {
+                        name: pinned.to_string(),
+                        ty: Some(js.ty_union(vec![
+                            self.compile_type(&bound.trait_ref.self_ty),
+                            self.runtime_type_with_arguments(RuntimeType::Ref, vec![future]),
+                        ])),
+                        optional: false,
+                    },
+                    JsParam {
+                        name: context.to_string(),
+                        ty: Some(self.compile_type(&Type::Reference {
+                            mutable: true,
+                            pointee: Box::new(Type::Std(StdType::Context, Vec::new())),
+                        })),
+                        optional: false,
+                    },
+                ],
+                None,
+                body,
+            ),
+        )]))
+    }
+
+    fn forwarding_record(
+        &self,
+        trait_ref: &TraitRef,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let Some(declaration) = self.index.user_trait(trait_ref.trait_id) else {
+            self.error(
+                span,
+                "rydshift: a vtable record cannot be used without its trait-object receiver",
+            );
+            return None;
+        };
+        let mut members = Vec::new();
+        for method in &declaration.methods {
+            let own_types = method
+                .generics
+                .params
+                .iter()
+                .any(|param| matches!(param.kind, GenericParamKind::Type));
+            if own_types || method.params.is_empty() {
+                continue;
+            }
+            let name = value_case(&self.krate.symbols.get(method.symbol)?.name);
+            let params: Vec<JsParam<'a>> = method
+                .params
+                .iter()
+                .enumerate()
+                .map(|(index, ty)| JsParam {
+                    name: format!("arg{index}"),
+                    ty: Some(self.compile_type(&substitute_trait_type(ty, declaration, trait_ref))),
+                    optional: false,
+                })
+                .collect();
+            let receiver_name = params.first()?.name.clone();
+            let receiver = || js.ident(&receiver_name);
+            let mut holder = js.member(receiver(), DynField::Vtable.as_str());
+            if let Some(step) = steps.last() {
+                holder = js.member(holder, &self.vtable_member(*step, span)?);
+            }
+            let arguments: Vec<_> = std::iter::once(js.member(receiver(), DynField::Data.as_str()))
+                .chain(params.iter().skip(1).map(|param| js.ident(&param.name)))
+                .collect();
+            let output = self.compile_type(&substitute_trait_type(
+                &method.output,
+                declaration,
+                trait_ref,
+            ));
+            let call = js.call(js.member(holder, &name), arguments);
+            members.push((name, js.typed_arrow_expr(&[], params, Some(output), call)));
+        }
+        for supertrait in &declaration.supertraits {
+            if !matches!(supertrait.trait_id, TraitId::User(_)) {
+                continue;
+            }
+            let selected =
+                supertrait.map_types(|ty| substitute_trait_type(ty, declaration, trait_ref));
+            let path: Vec<TraitId> = steps.iter().copied().chain([supertrait.trait_id]).collect();
+            members.push((
+                self.trait_record_member(supertrait.trait_id, span)?,
+                self.forwarding_record(&selected, &path, span)?,
+            ));
+        }
+        Some(js.object(members))
+    }
+}

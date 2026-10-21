@@ -65,6 +65,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     };
                     (source, target) = (inner_source, inner_target);
                 }
+                // A struct of the crate whose last field is unsized is unsized through the one
+                // type argument its source differs in, which that field holds. Its destructor
+                // would be handed the pair of the struct and the vtable in place of the struct.
+                (TyKind::Adt(source_adt, source_args), TyKind::Adt(target_adt, target_args))
+                    if source_adt.did() == target_adt.did()
+                        && source_adt.is_struct()
+                        && self.resolver.is_user(target_adt.did())
+                        && source_adt.destructor(tcx).is_none() =>
+                {
+                    let mut differing = source_args
+                        .types()
+                        .zip(target_args.types())
+                        .filter(|(inner_source, inner_target)| inner_source != inner_target);
+                    let (Some((inner_source, inner_target)), None) =
+                        (differing.next(), differing.next())
+                    else {
+                        return Err(target);
+                    };
+                    (source, target) = (inner_source, inner_target);
+                }
                 _ => return Err(target),
             }
         }

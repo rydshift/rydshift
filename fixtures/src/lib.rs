@@ -227,6 +227,7 @@ pub mod function_values;
 pub mod generic_sorts;
 pub mod hash_growth;
 pub mod heap_order;
+pub mod held_trait_objects;
 pub mod inclusive_ranges;
 pub mod index;
 pub mod integer_boundaries;

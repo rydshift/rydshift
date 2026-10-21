@@ -16,7 +16,6 @@ use crate::ir::adt::Adt;
 use crate::ir::call::TraitId;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
-use dynamic::fat_tail;
 
 /// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
 pub(in crate::codegen::typescript) fn size_hint_type() -> Type {
@@ -208,9 +207,9 @@ impl<'a> TsCodegen<'_, 'a> {
         // A trait object behind a runtime wrapper: the vtable travels with the outermost
         // pointer, beside the wrapper that holds the value.
         if !self.erase_dyn.get()
-            && let Some(object) = fat_tail(ty)
+            && let Some(object) = self.fat_tail(ty)
         {
-            let vtable = if let Type::TraitObject(object) = object {
+            let vtable = if let Type::TraitObject(object) = &object {
                 self.dyn_vtable_type(object)
             } else {
                 None

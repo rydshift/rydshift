@@ -1,6 +1,6 @@
 // What the resolver has no form for among the standard library's values and the language's:
 // a `Cow` of bytes, an entry matched by its variants, a trait object of no trait of its own,
-// one held in a struct of the crate, a platform constant, a standard function with no form
+// one held in a struct of the crate with a destructor, a platform constant, a standard function with no form
 // taken as a value, an inline constant that is not a scalar, and `PhantomData` formatted in generic code.
 
 use std::borrow::Cow;
@@ -48,6 +48,10 @@ pub fn wrapped() -> u8 {
     let shown: Box<Wrap<dyn Show>> = Box::new(Wrap(1u8));
     //~^ ERROR rydshift: a trait object held in `Wrap<dyn Show>` is not supported
     shown.0.show()
+}
+
+impl<T: ?Sized> Drop for Wrap<T> {
+    fn drop(&mut self) {}
 }
 
 pub fn platform() -> &'static str {

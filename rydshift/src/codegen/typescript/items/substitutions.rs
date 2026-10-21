@@ -12,7 +12,11 @@ pub(super) fn substitute_trait_ref(
     trait_ref.map_types(|ty| substitute_trait_type(ty, declaration, selected))
 }
 
-pub(super) fn substitute_trait_type(ty: &Type, declaration: &Trait, selected: &TraitRef) -> Type {
+pub(in crate::codegen::typescript) fn substitute_trait_type(
+    ty: &Type,
+    declaration: &Trait,
+    selected: &TraitRef,
+) -> Type {
     substitute_parameters(ty, &|parameter| {
         if parameter.is_self {
             return Some(selected.self_ty.clone());

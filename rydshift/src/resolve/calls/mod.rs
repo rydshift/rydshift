@@ -3,6 +3,7 @@
 mod accumulation;
 mod cells;
 mod collection;
+mod held_objects;
 mod impls;
 mod iterator;
 mod layouts;

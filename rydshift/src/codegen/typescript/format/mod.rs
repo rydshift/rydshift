@@ -19,7 +19,6 @@ use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
 use super::runtime::vec::VecMethod;
 use super::runtime::{CharMethod, DurationMethod, FmtMethod, RuntimeValue, StrMethod};
-use super::types::dynamic::{dyn_tail, fat_tail};
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::expression::Expression;
 use crate::ir::layout::LayoutSite;
@@ -97,7 +96,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .first()
             .map(|receiver| receiver.ty.peel_references());
         let on_fat_pointer =
-            receiver_ty.is_some_and(|ty| fat_tail(ty).is_some()) && wrapper_method(item);
+            receiver_ty.is_some_and(|ty| self.fat_tail(ty).is_some()) && wrapper_method(item);
         if !on_fat_pointer {
             return self.std_call_with(call, arguments, output, span, values);
         }
@@ -119,7 +118,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let outer = self.erase_dyn.replace(true);
         let result = self.std_call_with(call, arguments, output, span, values);
         self.erase_dyn.set(outer);
-        match (dyn_tail(output), vtable) {
+        match (self.dyn_tail(output), vtable) {
             (Some(_), Some(holder)) => js.object([
                 (DynField::Data.as_str().to_string(), result),
                 (

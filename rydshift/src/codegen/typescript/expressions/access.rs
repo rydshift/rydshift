@@ -3,6 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::dynamic::DynField;
 use super::super::runtime::javascript::std_field_member;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::vec::VecMethod;
@@ -11,6 +12,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, ProofSource};
 use crate::ir::expression::{Expression, ExpressionKind, StdField};
 use crate::ir::symbol::SymbolId;
+use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn index_read(
@@ -54,11 +56,71 @@ impl<'a> TsCodegen<'_, 'a> {
         field: &usize,
         expression: &Expression,
     ) -> JsExpression<'a> {
-        let js = &self.js;
+        let base_ty = &without_copy(base).ty;
         let base = self.compile_expr(without_copy(base));
         match self.naming.fields.get(&(*symbol, *variant, *field)) {
-            Some(key) => js.member(base, key),
+            Some(key) => self.struct_field(base, base_ty, key, &expression.ty),
             None => self.rejected(expression.span, "rydshift: unresolved field name"),
+        }
+    }
+
+    /// The field `key`, of type `field_ty`, of `base`, a value of `base_ty`. A struct that holds a
+    /// trait object in its last field is the data of a pair with the vtable: its fields are read
+    /// out of that, and the last one is a pair of its own, with the vtable.
+    pub(in crate::codegen::typescript) fn struct_field(
+        &self,
+        base: JsExpression<'a>,
+        base_ty: &Type,
+        key: &str,
+        field_ty: &Type,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let base_ty = base_ty.peel_references();
+        let Some(unsized_field) = self.unsized_field(base_ty) else {
+            return js.member(base, key);
+        };
+        if *field_ty != unsized_field {
+            return js.member(js.member(base, DynField::Data.as_str()), key);
+        }
+        let pair = self.spill("held", base, base_ty);
+        js.object([
+            (
+                DynField::Data.as_str().to_string(),
+                js.member(js.member(js.ident(&pair), DynField::Data.as_str()), key),
+            ),
+            (
+                DynField::Vtable.as_str().to_string(),
+                js.member(js.ident(&pair), DynField::Vtable.as_str()),
+            ),
+        ])
+    }
+
+    /// `holder`, what `field_holder` gives for a value of `base_ty`, held in a binding of the
+    /// type it is: the struct itself, its trait object erased where it is a pair's data.
+    pub(in crate::codegen::typescript) fn spill_holder(
+        &self,
+        holder: JsExpression<'a>,
+        base_ty: &Type,
+    ) -> String {
+        let data = self.unsized_field(base_ty.peel_references()).is_some();
+        let erased = self.erase_dyn.replace(data || self.erase_dyn.get());
+        let name = self.spill("place", holder, base_ty);
+        self.erase_dyn.set(erased);
+        name
+    }
+
+    /// The object whose field `field` is: `base` itself, or the data of its pair where it holds
+    /// a trait object. `None` where the field is that trait object, which is no place of its own.
+    pub(in crate::codegen::typescript) fn field_holder(
+        &self,
+        base: JsExpression<'a>,
+        base_ty: &Type,
+        field_ty: &Type,
+    ) -> Option<JsExpression<'a>> {
+        match self.unsized_field(base_ty.peel_references()) {
+            None => Some(base),
+            Some(unsized_field) if *field_ty == unsized_field => None,
+            Some(_) => Some(self.js.member(base, DynField::Data.as_str())),
         }
     }
 

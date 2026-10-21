@@ -64,7 +64,12 @@ impl<'a> TsCodegen<'_, 'a> {
         } = &place.kind
             && let Some(key) = self.naming.fields.get(&(*symbol, *variant, *field))
         {
-            let base_name = self.spill("place", self.compile_place(base), &base.ty);
+            // A mutable borrow of the trait object a struct holds is the pair it is read as.
+            let Some(holder) = self.field_holder(self.compile_place(base), &base.ty, &place.ty)
+            else {
+                return self.struct_field(self.compile_place(base), &base.ty, key, &place.ty);
+            };
+            let base_name = self.spill_holder(holder, &base.ty);
             let replacement = self.temp("value");
             let getter = self
                 .js
@@ -341,7 +346,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.error(span, "rydshift: assignment field has no output name");
                 return None;
             };
-            let held = self.held_base(self.compile_place(base), &base.ty);
+            let holder = self.field_holder(self.compile_place(base), &base.ty, &target.ty)?;
+            let held = match &holder {
+                JsExpression::Identifier(identifier) => identifier.name.to_string(),
+                _ => self.spill_holder(holder, &base.ty),
+            };
             return Some(self.member_place(&held, key));
         }
         if let ExpressionKind::StdField { base, field } = &target.kind {

@@ -334,7 +334,12 @@ one that keeps exact parity.
   for `&dyn Trait` and `Box<dyn Trait>` the data is the concrete value, and for a
   trait object behind `Rc`, `RefCell` or a guard it is those wrappers, so
   `Rc<RefCell<T>>` coerces to `Rc<RefCell<dyn Trait>>` and keeps sharing its
-  allocation. The vtable holds the trait's methods, each supertrait's record by
+  allocation. A struct of the crate whose last field is the trait object is such a
+  wrapper: the struct is the data, its other fields are read out of it, and its
+  last field is a pair of that field and the vtable. A generic function that
+  holds a type parameter in a struct reads the struct as its own, so a trait
+  object as that parameter is rejected; one that takes `&T` is handed the object,
+  and a record of `T`'s bound that calls through the object's vtable. The vtable holds the trait's methods, each supertrait's record by
   name (which makes upcasting a spread), and the concrete type's drop glue. A
   standard type has the record of each trait it implements that a bound can ask
   for, `FromStr` among them, so `text.parse::<T>()` and `T::from_str` in generic

@@ -49,14 +49,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 symbol,
                 variant,
                 field,
-            } => self
-                .naming
-                .fields
-                .get(&(*symbol, *variant, *field))
-                .map_or_else(
-                    || self.rejected(place.span, "rydshift: assignment field has no output name"),
-                    |key| self.js.member(self.compile_place(base), key),
-                ),
+            } => match self.naming.fields.get(&(*symbol, *variant, *field)) {
+                Some(key) => self.struct_field(self.compile_place(base), &base.ty, key, &place.ty),
+                None => self.rejected(place.span, "rydshift: assignment field has no output name"),
+            },
             ExpressionKind::Index {
                 base,
                 index,
@@ -213,7 +209,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 variant,
                 field,
             } => match self.naming.fields.get(&(*symbol, *variant, *field)) {
-                Some(key) => Some(self.js.target_member(self.compile_place(base), key)),
+                // What is assigned to is sized, so it is never a trait object a struct holds.
+                Some(key) => self
+                    .field_holder(self.compile_place(base), &base.ty, &target.ty)
+                    .map(|holder| self.js.target_member(holder, key)),
                 None => {
                     self.error(span, "rydshift: assignment field has no output name");
                     None

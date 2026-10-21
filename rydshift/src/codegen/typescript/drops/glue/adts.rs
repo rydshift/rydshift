@@ -5,7 +5,7 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement, TSType
 use crate::codegen::typescript::calls::records::members::runtime_dictionary;
 use crate::codegen::typescript::items::substitutions::substitute_parameters;
 use crate::codegen::typescript::runtime::RuntimeValue;
-use crate::codegen::typescript::runtime::dynamic::DestructorMember;
+use crate::codegen::typescript::runtime::dynamic::{DestructorMember, DynField};
 use crate::codegen::typescript::runtime::island::IslandMember;
 use crate::codegen::typescript::runtime::javascript::AdtField;
 use crate::codegen::typescript::{TsCodegen, index_number};
@@ -233,6 +233,10 @@ impl<'a> TsCodegen<'_, 'a> {
         variant_index: usize,
         value: &str,
     ) -> Vec<Statement<'a>> {
+        let js = &self.js;
+        // A struct that holds a trait object is the data of its pair with the vtable, and that
+        // trait object a pair of its own.
+        let unsized_field = self.unsized_field(&Type::Adt(adt.symbol, arguments.to_vec()));
         variant
             .fields
             .iter()
@@ -243,7 +247,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     .naming
                     .fields
                     .get(&(adt.symbol, variant_index, field_index))?;
-                self.drop_call(&ty, self.js.member(self.js.ident(value), key))
+                let data = || js.member(js.ident(value), DynField::Data.as_str());
+                let read = match &unsized_field {
+                    None => js.member(js.ident(value), key),
+                    Some(held) if *held == ty => js.object([
+                        (DynField::Data.as_str().to_string(), js.member(data(), key)),
+                        (
+                            DynField::Vtable.as_str().to_string(),
+                            js.member(js.ident(value), DynField::Vtable.as_str()),
+                        ),
+                    ]),
+                    Some(_) => js.member(data(), key),
+                };
+                self.drop_call(&ty, read)
             })
             .collect()
     }

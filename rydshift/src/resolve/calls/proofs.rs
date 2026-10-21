@@ -19,6 +19,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
     ) -> Call {
+        self.refuse_held_objects(def_id, generic_args, span);
         Call {
             item: CallItem::Function(symbol),
             type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),

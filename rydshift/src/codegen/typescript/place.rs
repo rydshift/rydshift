@@ -4,6 +4,7 @@ use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 
 use super::js::Param as JsParam;
 use super::runtime::RuntimeValue;
+use super::runtime::dynamic::DynField;
 use super::runtime::javascript::ReferenceField;
 use super::runtime::vec::VecMethod;
 use super::types::boxed_mutable_reference;
@@ -60,14 +61,20 @@ impl PatternPlace {
                 symbol,
                 variant,
                 field,
-            } => codegen
-                .naming
-                .fields
-                .get(&(*symbol, *variant, *field))
-                .map_or_else(
-                    || Self::temporary(codegen, expression),
-                    |key| Self::of_expression(codegen, base).field(key),
-                ),
+            } => match codegen.naming.fields.get(&(*symbol, *variant, *field)) {
+                // A struct that holds a trait object is the data of its pair, and the trait
+                // object a pair of its own, which is made, not placed.
+                Some(key) => match codegen.unsized_field(base.ty.peel_references()) {
+                    None => Self::of_expression(codegen, base).field(key),
+                    Some(unsized_field) if unsized_field == expression.ty => {
+                        Self::temporary(codegen, expression)
+                    }
+                    Some(_) => Self::of_expression(codegen, base)
+                        .field(DynField::Data.as_str())
+                        .field(key),
+                },
+                None => Self::temporary(codegen, expression),
+            },
             ExpressionKind::Deref(inner) => {
                 let base = Self::of_expression(codegen, inner);
                 match &inner.ty {

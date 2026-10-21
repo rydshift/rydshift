@@ -16,7 +16,6 @@ use crate::codegen::typescript::runtime::dynamic::DynField;
 use crate::codegen::typescript::runtime::javascript::{
     AdtField, PollVariant, RcField, ResultField, std_field_member,
 };
-use crate::codegen::typescript::types::dynamic::{dyn_tail, fat_tail};
 use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
@@ -36,7 +35,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let first = arguments.first();
         // A trait object behind runtime wrappers: the wrappers are the `data` beside
         // the vtable, and what they hold still points to the trait object.
-        let fat = fat_tail(ty).is_some();
+        let fat = self.fat_tail(ty).is_some();
         let thin = || {
             if fat {
                 js.member(read(), DynField::Data.as_str())
@@ -45,7 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         };
         let held = |inner: &Type, value: JsExpression<'a>| {
-            if fat && dyn_tail(inner).is_some() {
+            if fat && self.dyn_tail(inner).is_some() {
                 js.object([
                     (DynField::Data.as_str().to_string(), value),
                     (

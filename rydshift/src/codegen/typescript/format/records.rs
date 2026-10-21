@@ -9,7 +9,6 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::{RuntimeType, RuntimeValue, WriterMethod, fmt_record};
-use super::super::types::dynamic::fat_tail;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::{StdTrait, StdType};
@@ -35,7 +34,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // A trait object behind runtime wrappers is the wrappers beside a vtable: the wrappers'
         // record is built over a binding the runtime points at that vtable.
         if let TraitId::Std(StdTrait::Fmt(formatting)) = bound.trait_ref.trait_id
-            && fat_tail(&bound.trait_ref.self_ty).is_some()
+            && self.fat_tail(&bound.trait_ref.self_ty).is_some()
             && self.dyn_record.borrow().is_none()
         {
             let inner = self.temp("inner");

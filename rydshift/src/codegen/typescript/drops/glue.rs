@@ -22,7 +22,6 @@ use crate::codegen::typescript::runtime::dynamic::{ClosureMethod, DynDrop, DynFi
 use crate::codegen::typescript::runtime::javascript::std_field_member;
 use crate::codegen::typescript::runtime::records::RecordParameter;
 use crate::codegen::typescript::runtime::vec::VecMethod;
-use crate::codegen::typescript::types::dynamic::fat_tail;
 use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
@@ -71,7 +70,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 // A guard or a weak pointer gives back what it holds itself. One that guards a
                 // trait object is the wrapper half of its pair.
                 StdDrop::Releases | StdDrop::Splices => {
-                    let guard = if fat_tail(ty).is_some() {
+                    let guard = if self.fat_tail(ty).is_some() {
                         self.js.member(value, DynField::Data.as_str())
                     } else {
                         value
