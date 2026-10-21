@@ -40,6 +40,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
+                | StdTrait::ConstParamTy
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -110,6 +111,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
+                | StdTrait::ConstParamTy
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -227,6 +229,7 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::Send
             | StdTrait::Sync
             | StdTrait::Unpin
+            | StdTrait::ConstParamTy
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut

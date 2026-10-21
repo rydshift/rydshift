@@ -1,3 +1,5 @@
+#![feature(adt_const_params)]
+
 // Basic features test modules
 pub mod console_test;
 pub mod constructor_fix_test;
@@ -208,6 +210,7 @@ pub mod collection_keys;
 pub mod collection_option_values;
 pub mod collection_panics;
 pub mod comparison_order;
+pub mod const_values;
 pub mod cycle_repeats;
 pub mod destructor_panics;
 pub mod drop_array_moves;

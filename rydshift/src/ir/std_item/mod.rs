@@ -368,6 +368,8 @@ pub enum StdTrait {
     Sync,
     Unpin,
     Any,
+    /// `ConstParamTy_`: what a type of const parameters is.
+    ConstParamTy,
     /// A trait that borrows one type as another: `AsRef`, `Borrow` and their mutable kin.
     View(ViewTrait),
     ToString,

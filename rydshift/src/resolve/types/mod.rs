@@ -9,6 +9,7 @@ use super::items::associated_type_id;
 use super::selection::select_impl;
 use crate::ir::call::ConstArgument;
 use crate::ir::call::TraitId;
+use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::generics::{GenericParamId, TraitRef};
 use crate::ir::need::Need;
 use crate::ir::std_item::StdTrait;
@@ -38,23 +39,83 @@ impl<'tcx> Resolver<'tcx> {
                 _ => constant
                     .try_to_value()
                     .and_then(|value| {
-                        let literal = super::literals::scalar_literal(value.try_to_leaf()?, value.ty)?;
-                        Some(ConstArgument::Value {
-                            value: literal,
-                            ty: self.resolve_type(value.ty, span),
-                        })
+                        if let Some(leaf) = value.try_to_leaf() {
+                            let literal = super::literals::scalar_literal(leaf, value.ty)?;
+                            return Some(ConstArgument::Value {
+                                value: literal,
+                                ty: self.resolve_type(value.ty, span),
+                            });
+                        }
+                        self.built_const(value, span)
+                            .map(|built| ConstArgument::Built(Box::new(built)))
                     })
                     .or_else(|| {
                         self.error(
                             span,
                             format!(
-                                "rydshift: the const argument `{constant}` is not a number, a `bool` or a `char`"
+                                "rydshift: the const argument `{constant}` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them"
                             ),
                         );
                         None
                     }),
             })
             .collect()
+    }
+
+    /// A const value made of parts, as the expression that builds it: a struct or an enum of the
+    /// crate with no destructor, a tuple or an array, of such values and of scalars.
+    fn built_const(&self, value: ty::Value<'tcx>, span: Span) -> Option<Expression> {
+        let part = |constant: &ty::Const<'tcx>| {
+            let value = constant.try_to_value()?;
+            match value.try_to_leaf() {
+                Some(leaf) => Some(Expression {
+                    kind: ExpressionKind::Literal(super::literals::scalar_literal(leaf, value.ty)?),
+                    ty: self.resolve_type(value.ty, span),
+                    span: self.span(span),
+                }),
+                None => self.built_const(value, span),
+            }
+        };
+        let kind = match value.ty.kind() {
+            TyKind::Adt(adt, _) if self.is_user(adt.did()) && !adt.has_dtor(self.tcx) => {
+                let destructured = value.destructure_adt_const();
+                let fields = destructured
+                    .fields
+                    .iter()
+                    .enumerate()
+                    .map(|(index, constant)| Some((index, part(constant)?)))
+                    .collect::<Option<Vec<_>>>()?;
+                ExpressionKind::Adt {
+                    symbol: self.symbol_of(adt.did())?,
+                    variant: destructured.variant.as_usize(),
+                    destructor: Vec::new(),
+                    fields,
+                    base: None,
+                    copied_base_fields: Vec::new(),
+                    bound_parts: Vec::new(),
+                }
+            }
+            TyKind::Tuple(_) => ExpressionKind::Tuple(
+                value
+                    .try_to_branch()?
+                    .iter()
+                    .map(part)
+                    .collect::<Option<_>>()?,
+            ),
+            TyKind::Array(..) => ExpressionKind::Array(
+                value
+                    .try_to_branch()?
+                    .iter()
+                    .map(part)
+                    .collect::<Option<_>>()?,
+            ),
+            _ => return None,
+        };
+        Some(Expression {
+            kind,
+            ty: self.resolve_type(value.ty, span),
+            span: self.span(span),
+        })
     }
 
     /// The IR type of `ty`. `span` is where an unsupported type is reported.

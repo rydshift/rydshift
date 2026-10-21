@@ -66,6 +66,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Send
                     | StdTrait::Sync
                     | StdTrait::Unpin
+                    | StdTrait::ConstParamTy
                     | StdTrait::Any
                     | StdTrait::Binary(_)
                     | StdTrait::Assign(_)

@@ -65,6 +65,7 @@ pub(in crate::codegen::typescript) fn carries_associated_glue(trait_id: TraitId)
             | StdTrait::Send
             | StdTrait::Sync
             | StdTrait::Unpin
+            | StdTrait::ConstParamTy
             | StdTrait::Any
             | StdTrait::Deref
             | StdTrait::DerefMut

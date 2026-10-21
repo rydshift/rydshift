@@ -1,12 +1,11 @@
 // Nightly forms the IR has none for: a trait alias, a generic constant, a const argument that
-// is a value of a type of the crate, and a deref pattern; and standard items it lacks: a
+// is a borrow, and a deref pattern; and standard items it lacks: a
 // range given by its bounds, and `Poll::map`.
 
-#![feature(trait_alias, generic_const_items, adt_const_params, deref_patterns)]
+#![feature(trait_alias, generic_const_items, adt_const_params, unsized_const_params, deref_patterns)]
 #![expect(incomplete_features)]
 
 use std::fmt::Display;
-use std::marker::ConstParamTy;
 use std::ops::Bound;
 use std::task::Poll;
 
@@ -20,19 +19,13 @@ pub fn nothing() -> Option<u8> {
     NOTHING::<u8>
 }
 
-#[derive(PartialEq, Eq, ConstParamTy)]
-//~^ ERROR rydshift: trait `std::marker::ConstParamTy_` is not supported
-pub enum Mode {
-    Fast,
+pub fn named<const NAME: &'static str>() -> usize {
+    NAME.len()
 }
 
-pub fn moded<const MODE: Mode>() -> u8 {
-    1
-}
-
-pub fn fast() -> u8 {
-    moded::<{ Mode::Fast }>()
-    //~^ ERROR rydshift: the const argument `Mode::Fast` is not a number, a `bool` or a `char`
+pub fn hello() -> usize {
+    named::<"hello">()
+    //~^ ERROR rydshift: the const argument `"hello"` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them
 }
 
 pub fn greeting(text: String) -> bool {

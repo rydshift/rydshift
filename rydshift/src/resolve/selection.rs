@@ -216,6 +216,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::Send => tcx.get_diagnostic_item(sym::Send),
         StdTrait::Sync => tcx.get_diagnostic_item(sym::Sync),
         StdTrait::Unpin => lang.unpin_trait(),
+        StdTrait::ConstParamTy => lang.const_param_ty_trait(),
         StdTrait::Any => tcx.get_diagnostic_item(Symbol::intern("Any")),
         StdTrait::ToString => tcx.get_diagnostic_item(Symbol::intern("ToString")),
         StdTrait::DoubleEndedIterator => {

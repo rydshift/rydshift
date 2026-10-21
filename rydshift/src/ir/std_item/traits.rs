@@ -17,7 +17,8 @@ impl StdTrait {
             | Self::Destruct
             | Self::Send
             | Self::Sync
-            | Self::Unpin => true,
+            | Self::Unpin
+            | Self::ConstParamTy => true,
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy
@@ -128,6 +129,7 @@ impl StdTrait {
             "core::marker::Sync" => Self::Sync,
             "core::marker::Unpin" => Self::Unpin,
             "core::any::Any" => Self::Any,
+            "core::marker::ConstParamTy_" => Self::ConstParamTy,
             "alloc::string::ToString" => Self::ToString,
             "alloc::borrow::ToOwned" => Self::ToOwned,
             "core::iter::traits::double_ended::DoubleEndedIterator" => Self::DoubleEndedIterator,
@@ -227,6 +229,7 @@ impl StdTrait {
             | Self::Send
             | Self::Sync
             | Self::Unpin
+            | Self::ConstParamTy
             | Self::Any
             | Self::View(_)
             | Self::ToString

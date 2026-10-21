@@ -190,6 +190,9 @@ pub enum ConstArgument {
         value: super::expression::Literal,
         ty: Type,
     },
+    /// A value built of parts: a struct or an enum of the crate, a tuple or an array, of such
+    /// values and of scalars.
+    Built(Box<super::expression::Expression>),
 }
 
 /// A trait.

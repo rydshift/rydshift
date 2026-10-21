@@ -449,6 +449,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match argument {
             ConstArgument::Parameter(parameter) => self.js.ident(&self.const_parameter(parameter)),
             ConstArgument::Value { value, ty } => self.literal(value, ty, span),
+            ConstArgument::Built(built) => self.compile_expr(built),
         }
     }
 }

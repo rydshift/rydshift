@@ -360,6 +360,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
+                | StdTrait::ConstParamTy
                 | StdTrait::Deref
                 | StdTrait::DerefMut
                 | StdTrait::TryFrom

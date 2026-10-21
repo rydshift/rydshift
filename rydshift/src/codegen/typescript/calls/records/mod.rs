@@ -333,6 +333,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Send
                 | StdTrait::Sync
                 | StdTrait::Unpin
+                | StdTrait::ConstParamTy
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
