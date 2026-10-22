@@ -9,8 +9,8 @@ use super::super::runtime::javascript::AdtField;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use crate::codegen::traits::Codegen;
 use crate::ir::adt::{Adt, AdtKind, Fields, Representation};
-use crate::ir::generics::GenericParamKind;
-use crate::ir::item::Item;
+use crate::ir::generics::{GenericParamKind, Generics};
+use crate::ir::item::{Function, Item};
 use crate::ir::types::Type;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -153,10 +153,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .functions
                     .iter()
                     .filter(|function| self.items().includes(function.symbol));
-                Some(reached.filter_map(|function| {
-                    let member = self.naming.symbols.get(&function.symbol)?.member.clone()?;
-                    self.generate_function_value(function, Some(&implementation.generics))
-                        .map(|value| (member, value))
+                Some(reached.flat_map(|function| {
+                    self.method_members(function, &implementation.generics, &name.binding)
                 }))
             })
             .flatten()
@@ -170,5 +168,38 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             });
         }
         statements
+    }
+}
+
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    /// The members of a type's object a method is: the method, and for one that gives a
+    /// future, the member a JavaScript caller gets a promise from.
+    fn method_members(
+        &self,
+        function: &'ir Function,
+        generics: &Generics,
+        object: &str,
+    ) -> Vec<(String, Expression<'a>)> {
+        let Some(member) = self
+            .naming
+            .symbols
+            .get(&function.symbol)
+            .and_then(|name| name.member.clone())
+        else {
+            return Vec::new();
+        };
+        let generated = self.function(function, Some(generics));
+        let promised = self
+            .naming
+            .promised
+            .get(&function.symbol)
+            .and_then(|public| {
+                let callee = self.js.member(self.js.ident(object), &member);
+                let wrapper = self.promised_function(function, &generated, callee)?;
+                Some((public.clone(), self.js.function_expr(wrapper)))
+            });
+        let mut members = vec![(member, self.js.function_expr(generated))];
+        members.extend(promised);
+        members
     }
 }

@@ -459,6 +459,12 @@ one that keeps exact parity.
   page's thread with messages both ways.
 - An `.await` is the future's poll, looped while it is pending, yielding between
   polls: the loop rustc writes for it, without the `match` around each poll.
+- A function reachable from outside its crate that gives a future, such as a
+  public `async fn` or an async method of a public type, is exported twice: under
+  its own name it gives a JavaScript caller a promise, which the runtime drives on
+  the event loop, polling on a microtask and again whenever the future's waker is
+  woken, and which a panic rejects; under `<name>Future` it gives the future, which
+  every Rust caller, in its crate or another, calls.
 - **Default:** futures are generator-backed and polled by the program, so
   executors written in Rust work unchanged.
 

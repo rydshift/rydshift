@@ -407,7 +407,7 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
     }
 
     fn generate_function(&self, function: &'ir Function) -> Vec<Statement<'a>> {
-        self.function_declaration(function).into_iter().collect()
+        self.function_declarations(function)
     }
 
     fn generate_trait(&self, trait_item: &'ir Trait) -> Vec<Statement<'a>> {

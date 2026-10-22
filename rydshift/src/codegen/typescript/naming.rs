@@ -7,8 +7,9 @@ use super::runtime::javascript::AdtField;
 use super::runtime::{RuntimeType, RuntimeValue};
 use crate::ir::adt::AdtKind;
 use crate::ir::generics::GenericParamId;
-use crate::ir::item::{FunctionKind, Item};
+use crate::ir::item::{Function, FunctionKind, Item};
 use crate::ir::references;
+use crate::ir::std_item::StdType;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind};
@@ -115,6 +116,9 @@ pub(super) struct Naming {
     /// The runtime exports a module binds under another name, because an item of its own has
     /// the export's name.
     pub(super) runtime_aliases: HashMap<(ModuleId, &'static str), String>,
+    /// The name, or the member of its type's object, of the promise a JavaScript caller gets
+    /// from a function that gives a future; the function itself is named for Rust's callers.
+    pub(super) promised: HashMap<SymbolId, String>,
 }
 
 pub(super) struct ItemName {
@@ -131,6 +135,7 @@ impl Naming {
             scopes: HashMap::new(),
             exports: BTreeSet::new(),
             runtime_aliases: HashMap::new(),
+            promised: HashMap::new(),
         };
         let runtime = runtime_names();
         for module in krate.all_modules() {
@@ -228,10 +233,18 @@ impl Naming {
                 if let Some(id) = id
                     && let Some(symbol) = krate.symbols.get(id)
                 {
-                    let binding = scope.fresh(&match case {
+                    let wanted = match case {
                         NameCase::Kept => symbol.name.clone(),
                         NameCase::Value => value_case(&symbol.name),
-                    });
+                    };
+                    // A JavaScript caller gets a promise under the function's own name.
+                    let binding = if matches!(item, Item::Function(function) if promises(function))
+                    {
+                        naming.promised.insert(id, scope.fresh(&wanted));
+                        scope.fresh(&format!("{wanted}Future"))
+                    } else {
+                        scope.fresh(&wanted)
+                    };
                     naming.symbols.insert(
                         id,
                         ItemName {
@@ -345,7 +358,13 @@ impl Naming {
                             };
                             let wanted =
                                 InherentMemberName::parse(&symbol.name).output(&symbol.name);
-                            let member = member_scopes.entry(*host_id).or_default().fresh(&wanted);
+                            let scope = member_scopes.entry(*host_id).or_default();
+                            let member = if promises(function) {
+                                self.promised.insert(function.symbol, scope.fresh(&wanted));
+                                scope.fresh(&format!("{wanted}Future"))
+                            } else {
+                                scope.fresh(&wanted)
+                            };
                             self.symbols.insert(
                                 function.symbol,
                                 ItemName {
@@ -362,4 +381,10 @@ impl Naming {
             }
         }
     }
+}
+
+/// Whether a JavaScript caller of `function` gets a promise: it is reachable from outside its
+/// crate and gives a future of the runtime's.
+fn promises(function: &Function) -> bool {
+    function.reachable && matches!(function.output, Type::Std(StdType::Future, _))
 }

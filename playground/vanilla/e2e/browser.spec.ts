@@ -41,6 +41,18 @@ test.describe("Browser card", () => {
 		);
 	});
 
+	test("a crate's async fn gives the page's script a promise", async ({ page }) => {
+		await page.goto("/");
+		await page.locator("#promise-run").click();
+		await expect(page.locator("#promise-result")).toHaveText(
+			'Awaited: {"status":"ok","message":"API is working"}',
+		);
+		await page.locator("#promise-method").click();
+		await expect(page.locator("#promise-result")).toHaveText(
+			'Promise: 7 with {"status":"ok","message":"API is working"}',
+		);
+	});
+
 	test("a note is kept in storage across a reload", async ({ page }) => {
 		await page.goto("/");
 		await expect(page.locator("#note-result")).toHaveText("Saved: nothing");

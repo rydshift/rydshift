@@ -279,6 +279,8 @@ pub enum FutureMethod {
     FromWaker,
     Waker,
     Wake,
+    /// What drives a future to the promise a JavaScript caller gets.
+    Promise,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

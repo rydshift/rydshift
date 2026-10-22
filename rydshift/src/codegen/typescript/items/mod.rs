@@ -11,11 +11,12 @@ mod dictionaries;
 mod impl_records;
 mod method_generics;
 mod projections;
+mod promised;
 pub(super) mod substitutions;
 
 use std::collections::HashMap;
 
-use oxc_ast::ast::{Expression, Statement};
+use oxc_ast::ast::Statement;
 
 use super::TsCodegen;
 use super::body::Dest;
@@ -322,26 +323,31 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
     }
 
-    pub fn generate_function_value(
-        &self,
-        function: &'ir Function,
-        parent: Option<&Generics>,
-    ) -> Option<Expression<'a>> {
-        Some(self.js.function_expr(self.function(function, parent)))
-    }
-
-    /// A free function declaration. Associated functions are emitted on their host object.
-    pub fn function_declaration(&self, function: &'ir Function) -> Option<Statement<'a>> {
-        let name = self.naming.symbols.get(&function.symbol)?;
+    /// A free function declaration, and for one that gives a future, the function a
+    /// JavaScript caller gets a promise from. Associated functions are emitted on their host
+    /// object.
+    pub fn function_declarations(&self, function: &'ir Function) -> Vec<Statement<'a>> {
+        let Some(name) = self.naming.symbols.get(&function.symbol) else {
+            return Vec::new();
+        };
         let visibility = if self.naming.exports.contains(&function.symbol) {
             Visibility::Exported
         } else {
             Visibility::Local
         };
-        Some(
-            self.js
-                .function_decl(&name.binding, visibility, self.function(function, None)),
-        )
+        let generated = self.function(function, None);
+        let promised = self
+            .naming
+            .promised
+            .get(&function.symbol)
+            .and_then(|public| {
+                let wrapper =
+                    self.promised_function(function, &generated, self.js.ident(&name.binding))?;
+                Some(self.js.function_decl(public, Visibility::Exported, wrapper))
+            });
+        let mut statements = vec![self.js.function_decl(&name.binding, visibility, generated)];
+        statements.extend(promised);
+        statements
     }
 
     pub fn generate_impl_function(

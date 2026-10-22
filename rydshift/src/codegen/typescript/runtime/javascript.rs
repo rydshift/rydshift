@@ -50,6 +50,7 @@ pub enum JavaScriptGlobal {
     Array,
     Math,
     Number,
+    Promise,
 }
 
 impl JavaScriptGlobal {
@@ -58,6 +59,7 @@ impl JavaScriptGlobal {
             Self::Array => "Array",
             Self::Math => "Math",
             Self::Number => "Number",
+            Self::Promise => "Promise",
         }
     }
 }

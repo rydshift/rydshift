@@ -23,6 +23,21 @@ pub fn start() {
     }
 }
 
+/// What `/api/test` answers. The page's own script calls it, and gets a promise.
+pub async fn api_message() -> String {
+    answered().await
+}
+
+async fn answered() -> String {
+    let Some(scope) = rydshift_browser::global() else {
+        return "no browser".to_string();
+    };
+    match rydshift_browser::net::get_text(&scope, "/api/test").await {
+        Ok(text) => text,
+        Err(error) => format!("Fetch failed: {error}"),
+    }
+}
+
 /// A simple user struct
 #[derive(Debug, Clone)]
 pub struct User {
@@ -80,6 +95,11 @@ impl Counter {
 
     pub fn get(&self) -> i32 {
         self.value
+    }
+
+    /// The value, beside what `/api/test` answers. A script that calls it gets a promise.
+    pub async fn reported(&self) -> String {
+        format!("{} with {}", self.value, answered().await)
     }
 
     pub fn increment(&mut self) {

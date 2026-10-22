@@ -31,6 +31,7 @@ impl FutureMethod {
             Self::FromWaker => "fromWaker",
             Self::Waker => "waker",
             Self::Wake => "wake",
+            Self::Promise => "promise",
         }
     }
 }

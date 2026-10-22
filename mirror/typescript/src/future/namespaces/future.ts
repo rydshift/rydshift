@@ -8,3 +8,4 @@ export {
 	ready,
 	FutureFuture as Future,
 } from "../future.ts";
+export { promise } from "../promise.ts";
