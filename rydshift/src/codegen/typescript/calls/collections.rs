@@ -9,6 +9,7 @@ use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::codegen::typescript::index::CrateIndex;
+use crate::ir::TableGroup;
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::expression::Expression;
 use crate::ir::layout::LayoutSite;
@@ -70,13 +71,13 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The layout a map or a set of the tree sorts the values it is built from by, or the one a
-    /// hash map grows by.
+    /// hash map grows by, with the group its table reads on the target.
     pub(in crate::codegen::typescript) fn built_layout(
         &self,
         kind: CollectionKind,
         layouts: Option<LayoutSite>,
         span: SpanId,
-    ) -> Option<JsExpression<'a>> {
+    ) -> Vec<JsExpression<'a>> {
         let missing = match kind {
             CollectionKind::BTreeMap | CollectionKind::BTreeSet => {
                 "rydshift: a tree built without the layout it sorts by"
@@ -84,12 +85,24 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::HashMap | CollectionKind::HashSet => {
                 "rydshift: a hash map built without the layout it grows by"
             }
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => return None,
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => return Vec::new(),
         };
-        Some(match self.site_layouts(layouts, span).into_iter().next() {
+        let mut built = vec![match self.site_layouts(layouts, span).into_iter().next() {
             Some(layout) => layout,
             None => self.rejected(span, missing),
-        })
+        }];
+        if matches!(kind, CollectionKind::HashMap | CollectionKind::HashSet) {
+            built.push(self.table_group());
+        }
+        built
+    }
+
+    /// How the target's hash tables read their control bytes, which a hash map is built with.
+    pub(in crate::codegen::typescript) fn table_group(&self) -> JsExpression<'a> {
+        self.runtime_member(
+            RuntimeValue::HashMap,
+            table_group_member(self.krate.table_group),
+        )
     }
 
     pub(in crate::codegen::typescript) fn collection_call(
@@ -179,7 +192,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 (kind, CollectionMethod::From)
             }
-            CollectionFunction::IntoIter(kind) => (kind, CollectionMethod::Iter),
+            CollectionFunction::IntoIter(kind) => match arguments
+                .first()
+                .and_then(|table| self.hasher_state_glue(kind, &table.ty, span))
+            {
+                // Turning a hash map or set into an iterator drops what made its hashers.
+                Some(glue) => {
+                    values.push(glue);
+                    (kind, CollectionMethod::IntoIter)
+                }
+                None => (kind, CollectionMethod::Iter),
+            },
             CollectionFunction::Index(kind) => (kind, CollectionMethod::Index),
             CollectionFunction::OrInsert(kind) => {
                 values.extend(self.entry_value_glue(arguments, span));
@@ -265,6 +288,28 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The glue of the state that makes the hashers of `table`, a hash map or set of `kind`,
+    /// when it has any.
+    fn hasher_state_glue(
+        &self,
+        kind: CollectionKind,
+        table: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let position = match kind {
+            CollectionKind::HashMap => 2,
+            CollectionKind::HashSet => 1,
+            CollectionKind::BTreeMap
+            | CollectionKind::BTreeSet
+            | CollectionKind::VecDeque
+            | CollectionKind::BinaryHeap => return None,
+        };
+        let Type::Std(_, parts) = table.peel_references() else {
+            return None;
+        };
+        self.drop_function(parts.get(position)?, span)
+    }
+
     /// The glue of the values of the map an entry, the first of `arguments`, is of.
     fn entry_value_glue(
         &self,
@@ -297,24 +342,27 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
+/// The records a hash map or set is built with: its keys' `Hash`, then their `PartialEq`, then
+/// what makes its hasher's state and its hashers, whatever order the impl's bounds name them in.
 fn collection_proofs(function: CollectionFunction, proofs: &[Proof]) -> Vec<&Proof> {
     if matches!(
         function,
         CollectionFunction::From(CollectionKind::HashMap | CollectionKind::HashSet)
             | CollectionFunction::Collect(CollectionKind::HashMap | CollectionKind::HashSet)
     ) {
-        let mut ordered = Vec::new();
-        ordered.extend(
+        return [
+            StdTrait::Hash,
+            StdTrait::PartialEq,
+            StdTrait::Default,
+            StdTrait::BuildHasher,
+        ]
+        .into_iter()
+        .flat_map(|trait_id| {
             proofs
                 .iter()
-                .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hash)),
-        );
-        ordered.extend(
-            proofs
-                .iter()
-                .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq)),
-        );
-        return ordered;
+                .filter(move |proof| proof.trait_ref.trait_id == TraitId::Std(trait_id))
+        })
+        .collect();
     }
     proofs.iter().collect()
 }
@@ -325,6 +373,16 @@ fn boxed_output(output: &Type, index: &CrateIndex<'_>) -> bool {
 
 fn boxed_entry_output(output: &Type) -> bool {
     !matches!(output.peel_references(), Type::Std(StdType::HashMap, _))
+}
+
+/// The runtime's constant for a group of control bytes.
+const fn table_group_member(group: TableGroup) -> &'static str {
+    match group {
+        TableGroup::Wide => "WIDE",
+        TableGroup::Neon => "NEON",
+        TableGroup::Generic => "GENERIC",
+        TableGroup::GenericNarrow => "GENERIC_NARROW",
+    }
 }
 
 pub(in crate::codegen::typescript) fn collection_namespace(kind: CollectionKind) -> RuntimeValue {

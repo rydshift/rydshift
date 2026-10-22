@@ -3,9 +3,10 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::fmt::{FmtMethod, WriterMethod};
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::methods::member_case;
-use super::super::runtime::{FmtMethod, RuntimeValue, WriterMethod};
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::std_item::fmt::{DebugBuilder, FmtFunction, Written};

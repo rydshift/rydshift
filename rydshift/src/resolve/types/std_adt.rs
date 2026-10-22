@@ -4,7 +4,7 @@ use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Un
 use rustc_span::{Span, sym};
 
 use super::super::Resolver;
-use super::super::paths::{is_cow, is_random_state, is_transparent_wrapper, std_path};
+use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
 use super::super::selection::{select_impl, std_trait_def};
 use crate::ir::std_item::iterator_type::{NamedTypes, StdIterator};
 use crate::ir::std_item::{StdTrait, StdType};
@@ -52,13 +52,6 @@ impl<'tcx> Resolver<'tcx> {
             Some(kind @ (StdType::Peekable | StdType::VecSplice)) => self
                 .std_iterator_type(kind, ty, span)
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
-            Some(std_type) if self.has_own_hasher(std_type, args) => {
-                self.error(
-                    span,
-                    "rydshift: a `HashMap` or `HashSet` with a hasher of its own iterates in an order the runtime does not reproduce",
-                );
-                Type::Never
-            }
             Some(std_type) => {
                 let arity = match std_type {
                     StdType::Option => 1,
@@ -111,7 +104,9 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::SystemTime
                     | StdType::SystemTimeError
                     | StdType::DefaultHasher
+                    | StdType::RandomState
                     | StdType::RangeFull => 0,
+                    StdType::BuildHasherDefault => 1,
                     StdType::PhantomData => 1,
                     StdType::Future => 1,
                     StdType::Context => 0,
@@ -132,9 +127,11 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::DebugList
                     | StdType::DebugSet
                     | StdType::DebugMap => 0,
-                    StdType::HashMap | StdType::BTreeMap => 2,
-                    StdType::HashSet
-                    | StdType::BTreeSet
+                    // A hash map or set keeps what builds its hashers.
+                    StdType::HashMap => 3,
+                    StdType::HashSet => 2,
+                    StdType::BTreeMap => 2,
+                    StdType::BTreeSet
                     | StdType::VecDeque
                     | StdType::BinaryHeap
                     | StdType::Reverse => 1,
@@ -165,19 +162,6 @@ impl<'tcx> Resolver<'tcx> {
                 )
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
         }
-    }
-
-    /// Whether `std_type` is a hash map or set whose hasher is not the random one: the order it
-    /// iterates in is then the hasher's, which the runtime's insertion order is not.
-    fn has_own_hasher(&self, std_type: StdType, args: GenericArgsRef<'tcx>) -> bool {
-        let hasher = if std_type == StdType::HashMap {
-            args.types().nth(2)
-        } else if std_type == StdType::HashSet {
-            args.types().nth(1)
-        } else {
-            None
-        };
-        hasher.is_some_and(|hasher| !is_random_state(self.tcx, hasher))
     }
 
     /// The type of a standard iterator: what it yields, then what it owns. `None` when `ty`

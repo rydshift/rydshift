@@ -1,0 +1,45 @@
+// `BuildHasher`: what a hash map hashes its keys with. Its record makes a hasher from the state it
+// is of, as the runtime's: a hasher of the program's comes wrapped (`forwarding.ts`).
+
+import type { Hash } from "../lang/traits.ts";
+import type { Formatter } from "../fmt/fmt.ts";
+import { debugStruct, finishDebugStruct } from "../fmt/fmt.ts";
+import type { Hasher } from "./hash.ts";
+
+export interface BuildHasher<S> {
+	buildHasher(state: S): Hasher;
+	/**
+	 * Whether no program can rely on the order its hashes give a map: `RandomState`'s, whose map
+	 * keeps its entries in the order they were inserted, one order that hasher gives.
+	 */
+	readonly random?: boolean;
+}
+
+/** `BuildHasher::hash_one`: the hash of `value` by a hasher `state` makes. */
+export function hashOne<S, T>(build: BuildHasher<S>, state: S, value: T, hash: Hash<T>): bigint {
+	const hasher = build.buildHasher(state);
+	hash.hash(value, hasher);
+	return hasher.finish();
+}
+
+/** `BuildHasherDefault<H>`, which makes each hasher with `H::default()` and holds nothing. */
+export class BuildHasherDefault {}
+
+/** The record of a `BuildHasherDefault` whose hasher `make` makes. */
+export function BuildHasherBuildHasherDefault(make: () => Hasher): BuildHasher<BuildHasherDefault> {
+	return { buildHasher: make };
+}
+
+export function newBuildHasherDefault(): BuildHasherDefault {
+	return new BuildHasherDefault();
+}
+
+export const DefaultBuildHasherDefault = { default: newBuildHasherDefault };
+
+export const CloneBuildHasherDefault = { clone: newBuildHasherDefault };
+
+export const PartialEqBuildHasherDefault = { eq: (_left: BuildHasherDefault, _right: BuildHasherDefault): boolean => true };
+
+export const DebugBuildHasherDefault = {
+	fmt: (_value: BuildHasherDefault, formatter: Formatter): unknown => finishDebugStruct(debugStruct(formatter, "BuildHasherDefault")),
+};

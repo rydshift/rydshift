@@ -164,14 +164,6 @@ export function searching<K, V>(self: BTreeMap<K, V>, key: K, unwound: () => voi
   }
 }
 
-export function insertPlace<K, V>(self: BTreeMap<K, V>, key: K, value: V): Ref<V> {
-  const result = search(self, key);
-  if (result.found) {
-    result.kv.node.values[result.kv.index] = value;
-    return place(result.kv);
-  }
-  return place(insertAtEdge(self, result.edge, key, value));
-}
 
 export function get<K, V>(self: BTreeMap<K, V>, key: K): Option<V> {
   const result = search(self, key);

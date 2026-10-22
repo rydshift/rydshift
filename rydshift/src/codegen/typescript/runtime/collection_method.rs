@@ -6,6 +6,13 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
     match operation {
         CollectionOperation::New => "new",
         CollectionOperation::WithCapacity => "withCapacity",
+        CollectionOperation::WithHasher => "withHasher",
+        CollectionOperation::WithCapacityAndHasher => "withCapacityAndHasher",
+        CollectionOperation::Capacity => "capacity",
+        CollectionOperation::Reserve => "reserve",
+        CollectionOperation::ShrinkTo => "shrinkTo",
+        CollectionOperation::ShrinkToFit => "shrinkToFit",
+        CollectionOperation::Hasher => "hasher",
         CollectionOperation::From => "from",
         CollectionOperation::Insert => "insert",
         CollectionOperation::Get => "get",

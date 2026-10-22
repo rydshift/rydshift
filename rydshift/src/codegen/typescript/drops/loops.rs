@@ -7,6 +7,7 @@ use crate::codegen::traits::Codegen;
 use crate::codegen::typescript::body::Dest;
 use crate::codegen::typescript::calls::vec::element_of;
 use crate::codegen::typescript::runtime::RuntimeValue;
+use crate::codegen::typescript::runtime::collection_method::collection_member;
 use crate::codegen::typescript::runtime::iterator::IteratorMethod;
 use crate::codegen::typescript::runtime::javascript::{ArrayMember, JavaScriptGlobal};
 use crate::codegen::typescript::runtime::vec::VecMethod;
@@ -15,6 +16,7 @@ use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::item::Param;
 use crate::ir::std_item::StdType;
+use crate::ir::std_item::collection_method::CollectionOperation;
 use crate::ir::symbol::TargetId;
 use crate::ir::types::Type;
 
@@ -29,8 +31,25 @@ impl<'a> TsCodegen<'_, 'a> {
     ) {
         let js = &self.js;
         let owned = owned_items(&iterable.ty).filter(|owned| self.needs_drop(&owned.element));
-        let owning_iterator = owned.is_none() && self.needs_drop(&iterable.ty);
+        let table = hasher_state(&iterable.ty);
+        // A hash map or set the loop takes drops what made its hashers there; what is left to
+        // drop is its items.
+        let owning_iterator = owned.is_none() && table.is_none() && self.needs_drop(&iterable.ty);
         let compiled = self.compile_expr(iterable);
+        let compiled = match table.filter(|(_, state)| self.needs_drop(state)) {
+            Some((namespace, state)) => {
+                let name = self.spill("table", compiled, &iterable.ty);
+                let held = js.call(
+                    self.runtime_member(namespace, collection_member(CollectionOperation::Hasher)),
+                    [js.ident(&name)],
+                );
+                if let Some(drop) = self.drop_statement(state, held, iterable.span) {
+                    self.push(drop);
+                }
+                js.ident(&name)
+            }
+            None => compiled,
+        };
         let by_reference = matches!(
             &iterable.ty,
             Type::Reference { mutable: true, pointee }
@@ -119,7 +138,13 @@ impl<'a> TsCodegen<'_, 'a> {
             .drop_statement(&owned.element, js.ident(&rest), iterable.span)
             .into_iter()
             .collect();
-        self.push(self.cleanup(vec![looped], vec![self.each_dropped(left, &rest, drops)]));
+        // A hash table drops the items left in order until one panics, which leaves the rest.
+        let left_dropped = if table.is_some() {
+            js.for_of(&rest, left, drops)
+        } else {
+            self.each_dropped(left, &rest, drops)
+        };
+        self.push(self.cleanup(vec![looped], vec![left_dropped]));
     }
 }
 
@@ -131,6 +156,32 @@ impl<'a> TsCodegen<'_, 'a> {
             js.target_ident(counter),
             js.binary(js.ident(counter), BinaryOperator::Addition, js.number(1.0)),
         ))
+    }
+}
+
+/// The state a hash map or set `ty` makes its hashers with, and the namespace that reads it.
+fn hasher_state(ty: &Type) -> Option<(RuntimeValue, &Type)> {
+    match ty {
+        Type::Std(StdType::HashMap, arguments) => Some((RuntimeValue::HashMap, arguments.get(2)?)),
+        Type::Std(StdType::HashSet, arguments) => Some((RuntimeValue::HashSet, arguments.get(1)?)),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Std(_, _) => None,
     }
 }
 

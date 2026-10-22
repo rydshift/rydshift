@@ -4,67 +4,69 @@
 import type { Default } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { panic } from "../../lang/panic.ts";
-import { type HashMap, type Pair, guarded, insertNoGrow, locate, placeOf, reserveFor, unstore } from "./hash-map.ts";
+import type { EntryDrops } from "../entry-drops.ts";
+import { type HashMap, type Pair, guarded, locate, placeOf, reserveFor } from "./hash-map.ts";
+import type { Located, Store } from "./store/store.ts";
 
+/** An entry holds what Rust's holds: where the map keeps its entries, not the map. */
 export class Entry<K, V> {
   constructor(
-    public readonly map: HashMap<K, V>,
+    public readonly store: Store<K, V>,
     public readonly entryKey: K,
     /** The hash of the key, which a vacant entry inserts with. */
     public readonly hash: bigint,
-    /** The entry an occupied one is. */
-    public pair: Pair<K, V> | null,
+    /** The entry an occupied one is, and where it is. */
+    public found: Located<K, V> | null,
   ) {}
 }
 
 /**
  * The entry of `key`: the key is hashed and searched for, and a vacant entry makes room for one
- * more, hashing every key again when the table grows. An occupied entry drops `key`, as does a
+ * more, hashing every key again when entries move. An occupied entry drops `key`, as does a
  * panic.
  */
-export function entryHashMap<K, V>(self: HashMap<K, V>, key: K, dropKey?: (key: K) => void): Entry<K, V> {
-  const { hash, pair } = guarded(() => {
-    const found = locate(self, key);
-    if (found.pair === null) reserveFor(self, 1);
-    return found;
-  }, () => dropKey?.(key));
-  if (pair !== null) dropKey?.(key);
-  return new Entry(self, key, hash, pair);
+export function entryHashMap<K, V, S>(self: HashMap<K, V, S>, key: K, drops?: EntryDrops<K, V>): Entry<K, V> {
+  const { hash, found } = guarded(() => {
+    const located = locate(self, key);
+    if (located.found === null) reserveFor(self, 1, drops);
+    return located;
+  }, () => drops?.key?.(key));
+  if (found !== null) drops?.key?.(key);
+  return new Entry(self.store, key, hash, found);
 }
 
 export function keyEntry<K, V>(self: Entry<K, V>): K {
-  return self.pair === null ? self.entryKey : self.pair.key;
+  return self.found === null ? self.entryKey : self.found.pair.key;
 }
 
 function inserted<K, V>(self: Entry<K, V>, value: V): Ref<V> {
-  const pair = insertNoGrow(self.map, self.hash, self.entryKey, value);
-  self.pair = pair;
-  return placeOf(pair);
+  self.found = self.store.insertNoGrow(self.hash, { key: self.entryKey, value, hash: self.hash });
+  return placeOf(self.found.pair);
 }
 
 export function andModify<K, V>(self: Entry<K, V>, modifier: (value: Ref<V>) => void): Entry<K, V> {
-  if (self.pair !== null) modifier(placeOf(self.pair));
+  if (self.found !== null) modifier(placeOf(self.found.pair));
   return self;
 }
 
 export function andModifyValue<K, V>(self: Entry<K, V>, modifier: (value: V) => void): Entry<K, V> {
-  if (self.pair !== null) modifier(self.pair.value);
+  if (self.found !== null) modifier(self.found.pair.value);
   return self;
 }
 
 /** The entry's value, or `value` inserted; an occupied entry drops `value`. */
 export function orInsert<K, V>(self: Entry<K, V>, value: V, dropValue?: (value: V) => void): Ref<V> {
-  if (self.pair === null) return inserted(self, value);
+  if (self.found === null) return inserted(self, value);
   dropValue?.(value);
-  return placeOf(self.pair);
+  return placeOf(self.found.pair);
 }
 
 export function orInsertWith<K, V>(self: Entry<K, V>, producer: () => V): Ref<V> {
-  return self.pair === null ? inserted(self, producer()) : placeOf(self.pair);
+  return self.found === null ? inserted(self, producer()) : placeOf(self.found.pair);
 }
 
 export function orInsertWithKey<K, V>(self: Entry<K, V>, producer: (key: K) => V): Ref<V> {
-  return self.pair === null ? inserted(self, producer(self.entryKey)) : placeOf(self.pair);
+  return self.found === null ? inserted(self, producer(self.entryKey)) : placeOf(self.found.pair);
 }
 
 export function orDefault<K, V>(self: Entry<K, V>, defaultRecord: Default<V>): Ref<V> {
@@ -89,40 +91,44 @@ export function orDefaultValue<K, V>(self: Entry<K, V>, defaultRecord: Default<V
 
 /** Sets the entry's value, inserting it when the entry is vacant, and drops the one it held. */
 export function insertEntry<K, V>(self: Entry<K, V>, value: V, dropValue?: (value: V) => void): Entry<K, V> {
-  if (self.pair === null) {
+  if (self.found === null) {
     inserted(self, value);
     return self;
   }
-  const previous = self.pair.value;
-  self.pair.value = value;
+  const previous = self.found.pair.value;
+  self.found.pair.value = value;
   dropValue?.(previous);
   return self;
 }
 
 /** A value for `key`: the one there, or `producer`'s, inserted. */
-export function getOrInsertWith<K, V>(map: HashMap<K, V>, key: K, producer: () => V): Ref<V> {
+export function getOrInsertWith<K, V, S>(map: HashMap<K, V, S>, key: K, producer: () => V): Ref<V> {
   return orInsertWith(entryHashMap(map, key), producer);
 }
 
-export function getOrInsertWithValue<K, V>(map: HashMap<K, V>, key: K, producer: () => V): V {
+export function getOrInsertWithValue<K, V, S>(map: HashMap<K, V, S>, key: K, producer: () => V): V {
   return orInsertWithValue(entryHashMap(map, key), producer);
 }
 
 /** Drops an entry: a vacant one holds the key it was made with. */
 export function dropVacant<K, V>(self: Entry<K, V>, dropKey: (key: K) => void): undefined {
-  if (self.pair === null) dropKey(self.entryKey);
+  if (self.found === null) dropKey(self.entryKey);
   return undefined;
 }
 
 /** `Entry::Occupied`: whether the entry holds a pair, which a vacant one does not. */
 export function isOccupied<K, V>(self: Entry<K, V>): boolean {
-  return self.pair !== null;
+  return self.found !== null;
 }
 
-/** The pair of an `OccupiedEntry`, which only a pattern that saw it occupied makes. */
+/** Where the pair of an `OccupiedEntry` is, which only a pattern that saw it occupied makes. */
+function occupied<K, V>(self: Entry<K, V>): Located<K, V> {
+  if (self.found === null) panic("internal error: an occupied entry holds no pair");
+  return self.found;
+}
+
 function occupiedPair<K, V>(self: Entry<K, V>): Pair<K, V> {
-  if (self.pair === null) panic("internal error: an occupied entry holds no pair");
-  return self.pair;
+  return occupied(self).pair;
 }
 
 export function occupiedGet<K, V>(self: Entry<K, V>): V {
@@ -143,16 +149,15 @@ export function occupiedInsert<K, V>(self: Entry<K, V>, value: V): V {
 
 /** Takes the pair out of the map with no search, as Rust's does, and drops its key. */
 export function occupiedRemove<K, V>(self: Entry<K, V>, dropKey?: (key: K) => void): V {
-  const pair = occupiedPair(self);
-  unstore(self.map, pair);
-  dropKey?.(pair.key);
-  return pair.value;
+  const [key, value] = occupiedRemoveEntry(self);
+  dropKey?.(key);
+  return value;
 }
 
 export function occupiedRemoveEntry<K, V>(self: Entry<K, V>): [K, V] {
-  const pair = occupiedPair(self);
-  unstore(self.map, pair);
-  return [pair.key, pair.value];
+  const found = occupied(self);
+  self.store.remove(found);
+  return [found.pair.key, found.pair.value];
 }
 
 /** The key a vacant entry was made with, given back with the entry. */

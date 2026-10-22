@@ -157,6 +157,8 @@ parsed_items! {
         SystemTimeCheckedSub = "std::time::SystemTime::checked_sub",
         SystemTimeErrorDuration = "std::time::SystemTimeError::duration",
         DefaultHasherNew = "std::hash::random::DefaultHasher::new",
+        RandomStateNew = "std::hash::random::RandomState::new",
+        BuildHasherDefaultNew = "core::hash::BuildHasherDefault::new",
         // Bounds
         BoundMap = "core::ops::range::Bound::map",
         BoundAsRef = "core::ops::range::Bound::as_ref",

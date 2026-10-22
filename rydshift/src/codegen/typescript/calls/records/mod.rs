@@ -234,6 +234,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd,
             TraitId::Std(StdTrait::Ord) => TraitRecordMember::Ord,
             TraitId::Std(StdTrait::Hash) => TraitRecordMember::Hash,
+            TraitId::Std(StdTrait::BuildHasher) => TraitRecordMember::BuildHasher,
             TraitId::Std(StdTrait::Default) => TraitRecordMember::Default,
             TraitId::Std(StdTrait::From) => {
                 if let Type::Std(StdType::Box, arguments) = &bound.trait_ref.self_ty

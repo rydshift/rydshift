@@ -26,6 +26,8 @@ pub enum CollectionMethod {
     OccupiedRemoveEntry,
     VacantIntoKey,
     Iter,
+    /// A hash map or set turned into an iterator, which drops the state that made its hashers.
+    IntoIter,
     DropVacant,
 }
 
@@ -56,6 +58,7 @@ impl CollectionMethod {
             Self::OccupiedRemoveEntry => "occupiedRemoveEntry",
             Self::VacantIntoKey => "vacantIntoKey",
             Self::Iter => "iter",
+            Self::IntoIter => "intoIter",
             Self::DropVacant => "dropVacant",
         }
     }

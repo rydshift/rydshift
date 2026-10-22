@@ -157,6 +157,8 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::SystemTimeCheckedSub => (RuntimeValue::SystemTime, "checkedSub"),
         LibraryFunction::SystemTimeErrorDuration => (RuntimeValue::SystemTimeError, "duration"),
         LibraryFunction::DefaultHasherNew => (RuntimeValue::DefaultHasher, "new"),
+        LibraryFunction::RandomStateNew => (RuntimeValue::RandomState, "new"),
+        LibraryFunction::BuildHasherDefaultNew => (RuntimeValue::BuildHasherDefault, "new"),
         LibraryFunction::BoundMap => (RuntimeValue::Bound, "map"),
         LibraryFunction::BoundAsRef => (RuntimeValue::Bound, "asRef"),
         LibraryFunction::BoundCloned => (RuntimeValue::Bound, "cloned"),

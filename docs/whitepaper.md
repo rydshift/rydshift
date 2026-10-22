@@ -382,14 +382,21 @@ one that keeps exact parity.
   source is infinite).
 - **Default:** `Vec`, arrays and slices are JavaScript arrays operated on by the
   runtime; maps and sets are runtime classes; iterators are `lazy`. A hash map or
-  set iterates in the order of insertion, which is one order its random hasher
-  can give; one with a hasher of its own is rejected, since its order is that
-  hasher's. It hashes a key once for each operation, as std's does, and every key
-  again when its table grows, at the sizes std's grows at on x86-64, which follow
-  the size of an entry; generic code is handed that size by its callers, and where
-  nothing can hand it (a trait's method generic over the key, a destructor), the
-  table grows as for entries of four bytes or more. A table that loses entries is
-  taken to free their buckets, which std's does unless their group is full.
+  set of `RandomState` iterates in the order of insertion, which is one order its
+  random hasher can give. One with a hasher of its own keeps its entries in a port
+  of hashbrown's table, control byte for control byte: each key goes where its
+  hash puts it, a probe compares keys in the order Rust's does, a bucket freed
+  inside a full group becomes a tombstone, and a table of tombstones rehashes in
+  place, so the map iterates in Rust's order. The table reads its control bytes in
+  the groups of the target the crate is compiled for (sixteen with SSE2, eight with
+  NEON or hashbrown's generic word, whose arithmetic also matches the byte above a
+  match). Either map hashes a key once for each operation, as std's does, nothing
+  to look one up in an empty map, and every key again when its table grows or
+  rehashes, at the sizes std's grows at, which follow the size of an entry;
+  generic code is handed that size by its callers, and where nothing can hand it
+  (a trait's method generic over the key, a destructor), the table grows as for
+  entries of four bytes or more. The state a map makes its hashers with is kept,
+  cloned and dropped as Rust's is, before the entries it hashes.
   A value's `Hash` makes the calls on its hasher that Rust's makes, call for
   call, so a hasher sees what Rust's would: `DefaultHasher` is SipHash-1-3 with
   the keys `new` gives it, and its `finish` is Rust's. A hasher of the program's

@@ -136,6 +136,10 @@ pub enum StdType {
     SystemTimeError,
     /// `std::hash::DefaultHasher`, SipHash-1-3 with the keys `DefaultHasher::new` gives it.
     DefaultHasher,
+    /// `std::hash::RandomState`, whose maps keep their entries in the order they were inserted.
+    RandomState,
+    /// `core::hash::BuildHasherDefault<H>`, which makes each hasher with `H::default()`.
+    BuildHasherDefault,
     Cell,
     RefCell,
     /// `core::cell::Ref`, the guard of a shared borrow of a `RefCell`.
@@ -259,6 +263,8 @@ impl StdType {
             "std::time::SystemTime" => Self::SystemTime,
             "std::time::SystemTimeError" => Self::SystemTimeError,
             "std::hash::random::DefaultHasher" => Self::DefaultHasher,
+            "std::hash::random::RandomState" => Self::RandomState,
+            "core::hash::BuildHasherDefault" => Self::BuildHasherDefault,
             "core::cell::Cell" => Self::Cell,
             "core::cell::RefCell" => Self::RefCell,
             "core::cell::Ref" => Self::Ref,
@@ -365,6 +371,8 @@ pub enum StdTrait {
     Ord,
     Hash,
     Hasher,
+    /// `BuildHasher`: what a hash map makes its hashers with.
+    BuildHasher,
     Default,
     StructuralPartialEq,
     TrivialClone,

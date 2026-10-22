@@ -1,7 +1,5 @@
 // The `HashMap` namespace: exactly the functions and records generated code reaches through it.
 export {
-	storedKeyHashMap as storedKey,
-	insertPlace,
 	get,
 	getMut,
 	remove,
@@ -15,6 +13,7 @@ export {
 	values,
 	valuesMut,
 	iter,
+	intoIter,
 	iterMut,
 	drain,
 	retain,
@@ -22,6 +21,13 @@ export {
 	extend,
 	newHashMap as new,
 	withCapacity,
+	withHasher,
+	withCapacityAndHasher,
+	capacity,
+	hasher,
+	reserve,
+	shrinkTo,
+	shrinkToFit,
 	from,
 	insert,
 	valuesMutValue,
@@ -58,3 +64,4 @@ export {
 	CloneHashMap as Clone,
 	DebugHashMap as Debug,
 } from "../records.ts";
+export { WIDE, NEON, GENERIC, GENERIC_NARROW } from "../raw/group.ts";

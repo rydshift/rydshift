@@ -210,6 +210,7 @@ impl Crates<'_> {
         let origin = own.origin.clone();
         let overflow = own.overflow;
         let target_family = own.target_family;
+        let table_group = own.table_group;
         let built = own.island.clone().map(|build| (own.package.clone(), build));
         let parts = own.into_linked();
         symbols.link(key, parts.symbols);
@@ -221,6 +222,7 @@ impl Crates<'_> {
             kind: CrateKind::Library,
             overflow,
             target_family,
+            table_group,
             modules: parts.linked.modules,
             linked,
             symbols,

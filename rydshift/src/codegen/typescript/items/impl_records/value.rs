@@ -220,6 +220,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 type_arguments,
                 arguments,
             );
+            // A hasher of the crate's that its `BuildHasher` makes is the runtime's wrapper of it.
+            let call = if trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) {
+                self.build_hasher_member(implementation, &symbol.name, call, span)?
+            } else {
+                call
+            };
             // A member that declares type parameters says what it returns: its record is
             // often an argument of the call it makes, which leaves nothing to infer from.
             let output = (!own_type_params.is_empty()).then(|| self.compile_type(&function.output));
@@ -412,7 +418,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 properties.push((self.associated_drop_member_name(&associated.id)?, glue));
             }
             for (bound_index, proof) in associated.proofs.iter().enumerate() {
-                if !runtime_bound(proof.trait_ref.trait_id) {
+                // Generic code holds a hasher as the runtime's, so nothing reads the record of
+                // an associated type's `Hasher`.
+                if !runtime_bound(proof.trait_ref.trait_id)
+                    || proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
+                {
                     continue;
                 }
                 properties.push((

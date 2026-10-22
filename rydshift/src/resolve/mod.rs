@@ -19,6 +19,7 @@ mod paths;
 mod reporting;
 mod selection;
 pub mod spans;
+mod target;
 mod types;
 
 use std::cell::{Cell, Ref, RefCell};
@@ -457,6 +458,7 @@ pub fn resolve_crate<'tcx>(
             } else {
                 TargetFamily::Other
             },
+            table_group: target::table_group(tcx),
             modules,
             linked: resolver.linked_crates,
             symbols: resolver.symbols.into_inner(),

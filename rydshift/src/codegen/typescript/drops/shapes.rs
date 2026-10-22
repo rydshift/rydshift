@@ -27,6 +27,9 @@ pub(super) enum StdDrop {
     Elements,
     /// A map, iterated entry by entry: a key and a value.
     Entries,
+    /// A hash map or set: the state that makes its hashers, then its entries in the order it
+    /// iterates, the rest left undropped once one panics, as hashbrown's table drops them.
+    Table,
     /// A cell, whose value is taken out to be dropped.
     Cell,
     /// A `RefCell`, whose value is taken out to be dropped.
@@ -59,12 +62,11 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::Poll | StdType::Bound | StdType::Cow => StdDrop::Tagged,
         StdType::Option => StdDrop::Payload,
         StdType::Result => StdDrop::OkOrError,
-        StdType::Vec
-        | StdType::VecDeque
-        | StdType::HashSet
-        | StdType::BTreeSet
-        | StdType::BinaryHeap => StdDrop::Elements,
-        StdType::HashMap | StdType::BTreeMap => StdDrop::Entries,
+        StdType::Vec | StdType::VecDeque | StdType::BTreeSet | StdType::BinaryHeap => {
+            StdDrop::Elements
+        }
+        StdType::BTreeMap => StdDrop::Entries,
+        StdType::HashMap | StdType::HashSet => StdDrop::Table,
         StdType::Cell => StdDrop::Cell,
         StdType::RefCell => StdDrop::RefCell,
         StdType::String
@@ -119,6 +121,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::SystemTime
         | StdType::SystemTimeError
         | StdType::DefaultHasher
+        | StdType::RandomState
+        | StdType::BuildHasherDefault
         // A lock on one thread is never poisoned and never held by another: these errors are
         // never made with a guard inside.
         | StdType::PoisonError

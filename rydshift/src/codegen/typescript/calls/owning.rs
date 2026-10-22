@@ -4,10 +4,11 @@ use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::{FmtMethod, RuntimeValue};
 use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::expression::Expression;

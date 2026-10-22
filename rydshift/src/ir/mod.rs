@@ -99,6 +99,20 @@ pub enum TargetFamily {
     Other,
 }
 
+/// How hashbrown reads a group of a hash table's control bytes on the target the crate is
+/// compiled for. A map whose hasher a program sees iterates in an order that follows it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TableGroup {
+    /// SSE2 on x86, and LSX on LoongArch: sixteen bytes, matched exactly.
+    Wide,
+    /// NEON on little-endian AArch64: eight bytes, matched exactly.
+    Neon,
+    /// The generic implementation over a 64-bit word, which matches a tag by word arithmetic.
+    Generic,
+    /// The generic implementation over a 32-bit word.
+    GenericNarrow,
+}
+
 /// A whole resolved crate.
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Crate {
@@ -113,6 +127,8 @@ pub struct Crate {
     pub overflow: Overflow,
     /// The family of the target the crate is compiled for.
     pub target_family: TargetFamily,
+    /// How the target's hash tables read their control bytes.
+    pub table_group: TableGroup,
     /// The crate root first, then its modules in path order.
     pub modules: Vec<Module>,
     /// The crates whose items the crate's code reaches.

@@ -26,7 +26,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if let StdItem::CollectionMethod(call) = item
             && matches!(
                 call.operation,
-                CollectionOperation::New | CollectionOperation::WithCapacity
+                CollectionOperation::New
+                    | CollectionOperation::WithCapacity
+                    | CollectionOperation::WithHasher
+                    | CollectionOperation::WithCapacityAndHasher
             )
         {
             let mut parts = generic_args.types();

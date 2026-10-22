@@ -113,6 +113,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitRecordMember::Default => (TraitMethod::Default, Vec::new(), js.undefined()),
             TraitRecordMember::Add
             | TraitRecordMember::Any
+            | TraitRecordMember::BuildHasher
             | TraitRecordMember::Sub
             | TraitRecordMember::Div
             | TraitRecordMember::BitAnd
@@ -192,6 +193,8 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
         Type::Std(StdType::RangeFull, _) => RuntimeValue::RangeFull,
         Type::Std(StdType::DefaultHasher, _) => RuntimeValue::DefaultHasher,
+        Type::Std(StdType::RandomState, _) => RuntimeValue::RandomState,
+        Type::Std(StdType::BuildHasherDefault, _) => RuntimeValue::BuildHasherDefault,
         Type::Std(StdType::ParseIntError, _) => RuntimeValue::ParseIntError,
         Type::Std(StdType::Utf8Error, _) => RuntimeValue::Utf8Error,
         Type::Std(StdType::FromUtf8Error, _) => RuntimeValue::FromUtf8Error,

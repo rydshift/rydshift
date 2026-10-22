@@ -58,6 +58,7 @@ pub(in crate::codegen::typescript) fn carries_associated_glue(trait_id: TraitId)
             | StdTrait::Fmt(_)
             | StdTrait::Eq
             | StdTrait::Hasher
+            | StdTrait::BuildHasher
             | StdTrait::StructuralPartialEq
             | StdTrait::TrivialClone
             | StdTrait::Sized

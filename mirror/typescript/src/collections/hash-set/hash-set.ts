@@ -8,14 +8,19 @@ import type { Option } from "../../option/index.ts";
 import type { ArrayIter, ChainIter, FilterIter, Iter } from "../../iter/iter.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import { panic } from "../../lang/panic.ts";
+import type { BuildHasher } from "../../hash/build.ts";
+import type { RandomState } from "../../hash/random.ts";
+import type { Group } from "../hash-map/raw/group.ts";
 import {
   HashMap,
+  capacity as capacityHashMap,
   clear as clearHashMap,
   containsKey as containsKeyHashMap,
   extendFrom,
   guarded,
+  hasher as hasherHashMap,
   insert as insertHashMap,
-  insertNoGrow,
+  insertGrowing,
   keys as keysHashMap,
   len as lenHashMap,
   locate,
@@ -23,8 +28,12 @@ import {
   remove as removeHashMap,
   reserveFor,
   retainValue as retainHashMap,
+  shrinkTo as shrinkToHashMap,
   storedKeyHashMap,
   withCapacity as withCapacityHashMap,
+  withCapacityAndHasher as withCapacityAndHasherHashMap,
+  withDefaultHasher,
+  withHasher as withHasherHashMap,
 } from "../hash-map/hash-map.ts";
 import { CloneHashMap } from "../hash-map/records.ts";
 import { chain, filter } from "../../iter/adapters.ts";
@@ -34,19 +43,60 @@ import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
 import { cloneShared } from "../../lang/closure.ts";
 import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
 
-export class HashSet<T> implements Iterable<T> {
-  constructor(public readonly map: HashMap<T, true>) {}
+export class HashSet<T, S> implements Iterable<T> {
+  constructor(public readonly map: HashMap<T, true, S>) {}
   [Symbol.iterator](): Iterator<T> {
     return keysHashMap(this.map)[Symbol.iterator]();
   }
 }
 
-export function newHashSet<T>(hash: Hash<T>, eq: PartialEq<T>, layout?: SortLayout): HashSet<T> {
-  return new HashSet(newHashMap(hash, eq, layout));
+export function newHashSet<T>(hash: Hash<T>, eq: PartialEq<T>, layout: SortLayout | undefined, group: Group): HashSet<T, RandomState> {
+  return new HashSet(newHashMap(hash, eq, layout, group));
 }
 
-export function withCapacity<T>(capacity: number, hash: Hash<T>, eq: PartialEq<T>, layout?: SortLayout): HashSet<T> {
-  return new HashSet(withCapacityHashMap(capacity, hash, eq, layout));
+export function withCapacity<T>(
+  capacity: number,
+  hash: Hash<T>,
+  eq: PartialEq<T>,
+  layout: SortLayout | undefined,
+  group: Group,
+): HashSet<T, RandomState> {
+  return new HashSet(withCapacityHashMap(capacity, hash, eq, layout, group));
+}
+
+export function withHasher<T, S>(
+  state: S,
+  hash: Hash<T>,
+  eq: PartialEq<T>,
+  build: BuildHasher<S>,
+  layout: SortLayout | undefined,
+  group: Group,
+): HashSet<T, S> {
+  return new HashSet(withHasherHashMap(state, hash, eq, build, layout, group));
+}
+
+export function withCapacityAndHasher<T, S>(
+  capacity: number,
+  state: S,
+  hash: Hash<T>,
+  eq: PartialEq<T>,
+  build: BuildHasher<S>,
+  layout: SortLayout | undefined,
+  group: Group,
+): HashSet<T, S> {
+  return new HashSet(withCapacityAndHasherHashMap(capacity, state, hash, eq, build, layout, group));
+}
+
+/** A set of a hasher `S::default()` makes. */
+export function withDefaultHasherHashSet<T, S>(
+  hash: Hash<T>,
+  eq: PartialEq<T>,
+  stateDefault: Default<S>,
+  build: BuildHasher<S>,
+  layout: SortLayout | undefined,
+  group: Group,
+): HashSet<T, S> {
+  return new HashSet(withDefaultHasher(hash, eq, stateDefault, build, layout, group));
 }
 
 export function from<T>(
@@ -54,129 +104,160 @@ export function from<T>(
   hash: Hash<T>,
   eq: PartialEq<T>,
   layout: SortLayout | undefined,
+  group: Group,
   dropValue?: (value: T) => void,
-): HashSet<T> {
-  const set = newHashSet(hash, eq, layout);
+): HashSet<T, RandomState> {
+  const set = newHashSet(hash, eq, layout, group);
   extend(set, values, dropValue);
   return set;
 }
 
+export function capacity<T, S>(self: HashSet<T, S>): number {
+  return capacityHashMap(self.map);
+}
+
+export function hasher<T, S>(self: HashSet<T, S>): S {
+  return hasherHashMap(self.map);
+}
+
+export function reserve<T, S>(self: HashSet<T, S>, additional: number, dropValue?: (value: T) => void): undefined {
+  reserveFor(self.map, additional, dropValue === undefined ? undefined : { key: dropValue });
+}
+
+export function shrinkTo<T, S>(self: HashSet<T, S>, minimum: number): undefined {
+  shrinkToHashMap(self.map, minimum);
+}
+
+export function shrinkToFit<T, S>(self: HashSet<T, S>): undefined {
+  shrinkToHashMap(self.map, 0);
+}
+
 /** Inserts `value`; one equal to an element is dropped, and the element stays. */
-export function insert<T>(set: HashSet<T>, value: T, dropValue?: (value: T) => void): boolean {
+export function insert<T, S>(set: HashSet<T, S>, value: T, dropValue?: (value: T) => void): boolean {
   return insertHashMap(set.map, value, true, dropValue === undefined ? undefined : { key: dropValue }) === null;
 }
 
-export function get<T>(self: HashSet<T>, value: T): Option<T> {
+export function get<T, S>(self: HashSet<T, S>, value: T): Option<T> {
   return storedKeyHashMap(self.map, value);
 }
 
 /**
- * The element equal to `value`, or `producer`'s, inserted with the hash of `value`. One the
- * producer makes that is not equal to `value` panics, and is dropped.
+ * The element equal to `value`, or `producer`'s, inserted with the hash of `value`, making room
+ * only when its bucket would take room the set lacks. One the producer makes that is not equal
+ * to `value` panics, and is dropped.
  */
-export function getOrInsertWith<T>(
-  self: HashSet<T>,
+export function getOrInsertWith<T, S>(
+  self: HashSet<T, S>,
   value: T,
   producer: (value: T) => T,
   dropValue?: (value: T) => void,
 ): T {
-  const { hash, pair } = locate(self.map, value);
-  if (pair !== null) return pair.key;
+  const { hash, found } = locate(self.map, value);
+  if (found !== null) return found.pair.key;
   const made = producer(value);
   guarded(() => {
     if (!self.map.keyEq.eq(value, made)) {
       panic("key used for Entry creation is not equivalent to the one used for insertion");
     }
-    reserveFor(self.map, 1);
+    insertGrowing(self.map, hash, made, true, dropValue === undefined ? undefined : { key: dropValue });
   }, () => dropValue?.(made));
-  insertNoGrow(self.map, hash, made, true);
   return made;
 }
 
 /** Removes the element equal to `value`, and drops it. */
-export function remove<T>(self: HashSet<T>, value: T, dropValue?: (value: T) => void): boolean {
+export function remove<T, S>(self: HashSet<T, S>, value: T, dropValue?: (value: T) => void): boolean {
   return removeHashMap(self.map, value, dropValue === undefined ? undefined : { key: dropValue }) !== null;
 }
 
-export function contains<T>(self: HashSet<T>, value: T): boolean {
+export function contains<T, S>(self: HashSet<T, S>, value: T): boolean {
   return containsKeyHashMap(self.map, value);
 }
 
-export function len<T>(self: HashSet<T>): number {
+export function len<T, S>(self: HashSet<T, S>): number {
   return lenHashMap(self.map);
 }
 
-export function isEmpty<T>(self: HashSet<T>): boolean {
+export function isEmpty<T, S>(self: HashSet<T, S>): boolean {
   return len(self) === 0;
 }
 
-export function clear<T>(self: HashSet<T>, dropValue?: (value: T) => void): undefined {
+export function clear<T, S>(self: HashSet<T, S>, dropValue?: (value: T) => void): undefined {
   clearHashMap(self.map, dropValue === undefined ? undefined : { key: dropValue });
 }
 
-export function iter<T>(self: HashSet<T>): ArrayIter<T> {
+export function iter<T, S>(self: HashSet<T, S>): ArrayIter<T> {
   return keysHashMap(self.map);
 }
 
-export function drain<T>(self: HashSet<T>, dropValue?: (value: T) => void): ArrayIter<T> {
+/** Takes every element out, in the order the set iterates; the set keeps its room. */
+export function drain<T, S>(self: HashSet<T, S>, dropValue?: (value: T) => void): ArrayIter<T> {
   const values = Array.from(self);
-  clearHashMap(self.map);
+  self.map.store.clearNoDrop();
   return of(values, dropValue);
 }
 
-export function retain<T>(self: HashSet<T>, predicate: (value: T) => boolean, dropValue?: (value: T) => void): undefined {
+export function retain<T, S>(self: HashSet<T, S>, predicate: (value: T) => boolean, dropValue?: (value: T) => void): undefined {
   retainHashMap(self.map, (key) => predicate(key), dropValue === undefined ? undefined : { key: dropValue });
 }
 
-export function extend<T>(self: HashSet<T>, values: Iterable<T>, dropValue?: (value: T) => void): undefined {
+export function extend<T, S>(self: HashSet<T, S>, values: Iterable<T>, dropValue?: (value: T) => void): undefined {
   extendFrom(self.map, values, (value): [T, true] => [value, true], dropValue === undefined ? undefined : { key: dropValue });
 }
 
 /** The larger set's elements, then those of the smaller it does not have. */
-export function union<T>(self: HashSet<T>, other: HashSet<T>): ChainIter<T> {
+export function union<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): ChainIter<T> {
   const [larger, smaller] = len(self) >= len(other) ? [self, other] : [other, self];
   return chain(iter(larger), difference(smaller, larger));
 }
 
 /** The smaller set's elements the larger has. */
-export function intersection<T>(self: HashSet<T>, other: HashSet<T>): FilterIter<T> {
+export function intersection<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): FilterIter<T> {
   const [smaller, larger] = len(self) <= len(other) ? [self, other] : [other, self];
   return filter(iter(smaller), (value) => contains(larger, value));
 }
 
-export function difference<T>(self: HashSet<T>, other: HashSet<T>): FilterIter<T> {
+export function difference<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): FilterIter<T> {
   return filter(iter(self), (value) => !contains(other, value));
 }
 
-export function symmetricDifference<T>(self: HashSet<T>, other: HashSet<T>): ChainIter<T> {
+export function symmetricDifference<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): ChainIter<T> {
   return chain(difference(self, other), difference(other, self));
 }
 
-export function isSubset<T>(self: HashSet<T>, other: HashSet<T>): boolean {
+export function isSubset<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): boolean {
   return len(self) <= len(other) && all(iter(self), (value) => contains(other, value));
 }
 
-export function isSuperset<T>(self: HashSet<T>, other: HashSet<T>): boolean {
+export function isSuperset<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): boolean {
   return isSubset(other, self);
 }
 
-export function isDisjoint<T>(self: HashSet<T>, other: HashSet<T>): boolean {
+export function isDisjoint<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): boolean {
   return len(self) <= len(other)
     ? all(iter(self), (value) => !contains(other, value))
     : all(iter(other), (value) => !contains(self, value));
 }
 
-export function PartialEqHashSet<T>(_element: PartialEq<T>): PartialEq<HashSet<T>> {
+/**
+ * Equal lengths, then each element in the other. Its bounds are `T: Eq + Hash` and
+ * `S: BuildHasher`; the set carries how it hashes and compares, so none is read.
+ */
+export function PartialEqHashSet<T, S>(_element: PartialEq<T>, _hash: Hash<T>, _build: BuildHasher<S>): PartialEq<HashSet<T, S>> {
   return { eq: (left, right) => len(left) === len(right) && all(iter(left), (value) => contains(right, value)) };
 }
 
-/** A set of the same table, its elements cloned; a clone that panics drops those made. */
-export function CloneHashSet<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<HashSet<T>> {
-  const maps = CloneHashMap<T, true>(element, { clone: (value) => value }, dropElement === undefined ? undefined : { key: dropElement });
+/** The hasher's state cloned, then a set of the same buckets, its elements cloned; a clone that panics drops those made. */
+export function CloneHashSet<T, S>(element: Clone<T>, stateClone: Clone<S>, dropElement?: (value: T) => void): Clone<HashSet<T, S>> {
+  const maps = CloneHashMap<T, true, S>(
+    element,
+    { clone: (value) => value },
+    stateClone,
+    dropElement === undefined ? undefined : { key: dropElement },
+  );
   return { clone: (source) => new HashSet(maps.clone(source.map)) };
 }
 
-export function DebugHashSet<T>(element: Debug<T>): Debug<HashSet<T>> {
+export function DebugHashSet<T, S>(element: Debug<T>): Debug<HashSet<T, S>> {
   return {
     fmt: (set, formatter: Formatter) => {
       const builder = debugSetFormatter(formatter);
@@ -186,8 +267,16 @@ export function DebugHashSet<T>(element: Debug<T>): Debug<HashSet<T>> {
   };
 }
 
-export function DefaultHashSet<T>(hash: Hash<T>, eq: PartialEq<T>, layout?: SortLayout): Default<HashSet<T>> {
-  return { default: () => newHashSet(hash, eq, layout) };
+/** Its impl's bound, `S: Default`, then what an empty set is built with. */
+export function DefaultHashSet<T, S>(
+  stateDefault: Default<S>,
+  hash: Hash<T>,
+  eq: PartialEq<T>,
+  build: BuildHasher<S>,
+  layout: SortLayout | undefined,
+  group: Group,
+): Default<HashSet<T, S>> {
+  return { default: () => withDefaultHasherHashSet(hash, eq, stateDefault, build, layout, group) };
 }
 
 /** `hash_set::Difference` and `Intersection`, which borrow: their `Clone` asks for nothing. */
@@ -203,4 +292,11 @@ export function cloneUnion<T>(): Clone<ChainIter<T>> {
 /** `hash_set::SymmetricDifference`, which borrows: two differences. */
 export function cloneSymmetricDifference<T>(): Clone<ChainIter<T>> {
   return cloneChain(cloneDifference<T>(), cloneDifference<T>());
+}
+
+/** The set turned into an iterator of its elements, which drops the state that made its hashers. */
+export function intoIter<T, S>(self: HashSet<T, S>, dropState: (state: S) => void): ArrayIter<T> {
+  const values = iter(self);
+  dropState(self.map.state);
+  return values;
 }

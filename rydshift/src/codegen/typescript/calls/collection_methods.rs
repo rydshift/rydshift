@@ -46,6 +46,8 @@ impl<'a> TsCodegen<'_, 'a> {
             operation,
             CollectionOperation::New
                 | CollectionOperation::WithCapacity
+                | CollectionOperation::WithHasher
+                | CollectionOperation::WithCapacityAndHasher
                 | CollectionOperation::From
         ) {
             values.extend(
@@ -53,9 +55,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .filter_map(|proof| self.trait_record(proof, span)),
             );
-            // An empty hash map grows by the size of its entries.
+            // An empty hash map grows by the size of its entries, in groups of the target's.
             if operation != CollectionOperation::From {
                 values.extend(self.site_layouts(layouts, span));
+                if matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet) {
+                    values.push(self.table_group());
+                }
             }
             let member = collection_member(operation);
             return js.call(self.runtime_member(namespace, member), values);
@@ -150,21 +155,30 @@ impl<'a> TsCodegen<'_, 'a> {
         // The runtime drops what a method removes with the glue it is handed.
         let glue = |ty: Option<&Type>| ty.and_then(|ty| self.drop_function(ty, span));
         let entry_glue = || self.entry_glue(first, second, span);
+        // A hash map that makes room may move its entries, and drops those a hash that panics
+        // leaves unplaced.
         let removes_entries = matches!(
             operation,
             CollectionOperation::Clear
                 | CollectionOperation::Retain
                 | CollectionOperation::Extend
                 | CollectionOperation::Append
+                | CollectionOperation::Reserve
         );
         match call.kind {
             CollectionKind::HashMap | CollectionKind::BTreeMap => {
                 // An insert drops the key of an occupied entry, and both when a comparison
                 // panics; a removal drops the key it takes out; an entry the key it is given.
-                if matches!(
-                    operation,
-                    CollectionOperation::Insert | CollectionOperation::Remove
-                ) {
+                // A hash map's entry makes room, which drops the entries a hash that panics
+                // leaves unplaced.
+                let hashed_entry =
+                    call.kind == CollectionKind::HashMap && operation == CollectionOperation::Entry;
+                if hashed_entry
+                    || matches!(
+                        operation,
+                        CollectionOperation::Insert | CollectionOperation::Remove
+                    )
+                {
                     values.extend(entry_glue());
                 } else if operation == CollectionOperation::Entry {
                     values.extend(glue(first));

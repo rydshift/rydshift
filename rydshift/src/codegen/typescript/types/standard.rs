@@ -147,6 +147,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(StdType::Instant, _) => self.runtime_type(RuntimeType::Instant),
             Type::Std(StdType::DefaultHasher, _) => self.runtime_type(RuntimeType::DefaultHasher),
+            Type::Std(StdType::RandomState, _) => self.runtime_type(RuntimeType::RandomState),
+            Type::Std(StdType::BuildHasherDefault, _) => {
+                self.runtime_type(RuntimeType::BuildHasherDefault)
+            }
             Type::Std(StdType::SystemTime, _) => self.runtime_type(RuntimeType::SystemTime),
             Type::Std(StdType::SystemTimeError, _) => {
                 self.runtime_type(RuntimeType::SystemTimeError)
@@ -210,7 +214,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let value = arguments
                     .get(1)
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(runtime, vec![key, value])
+                let mut parts = vec![key, value];
+                // A hash map's type names what builds its hashers.
+                parts.extend(arguments.get(2).map(|state| self.compile_type(state)));
+                self.runtime_type_with_arguments(runtime, parts)
             }
             Type::Std(
                 kind @ (StdType::HashSet
@@ -250,6 +257,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::SystemTime
                     | StdType::SystemTimeError
                     | StdType::DefaultHasher
+                    | StdType::RandomState
+                    | StdType::BuildHasherDefault
                     | StdType::Cell
                     | StdType::RefCell
                     | StdType::Ref
@@ -319,7 +328,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 let element = arguments
                     .first()
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(runtime, vec![element])
+                let mut parts = vec![element];
+                // A hash set's type names what builds its hashers.
+                if *kind == StdType::HashSet {
+                    parts.extend(arguments.get(1).map(|state| self.compile_type(state)));
+                }
+                self.runtime_type_with_arguments(runtime, parts)
             }
             Type::Std(
                 StdType::HashMapIntoIter

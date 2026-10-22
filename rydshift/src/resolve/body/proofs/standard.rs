@@ -80,7 +80,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     }
 
     /// An empty map, set or heap is built with the proofs its keys are hashed or ordered by,
-    /// which `Default` does not ask for.
+    /// which `Default` does not ask for, and a hash map or set with what makes hashers of its
+    /// state, after the state's own `Default` its impl asks for.
     pub(super) fn default_key_proofs(
         &self,
         selected: RustTraitRef<'tcx>,
@@ -102,10 +103,12 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             Some(StdType::BinaryHeap) => &[StdTrait::PartialOrd],
             Some(_) | None => &[],
         };
-        traits
+        let mut proofs: Vec<Proof> = traits
             .iter()
             .map(|trait_id| self.prove(*trait_id, key, &[], span))
-            .collect()
+            .collect();
+        proofs.extend(self.hasher_proofs(selected.self_ty(), &[StdTrait::BuildHasher], span));
+        proofs
     }
 
     /// What an empty hash map or set that `Default` makes reads of its entries: their size,

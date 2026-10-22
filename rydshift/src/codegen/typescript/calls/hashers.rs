@@ -7,13 +7,14 @@ use oxc_ast::ast::Expression as JsExpression;
 use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::records::members::runtime_bound;
 use crate::ir::call::{Call, Proof, ProofSource, TraitId};
 use crate::ir::expression::Expression;
 use crate::ir::generics::GenericParamKind;
+use crate::ir::item::Impl;
 use crate::ir::std_item::StdTrait;
-use crate::ir::std_item::hasher::HasherMethod;
+use crate::ir::std_item::hasher::{BuildHasherMethod, HasherMethod};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 
@@ -238,5 +239,88 @@ fn wraps(proof: &Proof) -> bool {
         | ProofSource::Vtable { .. }
         | ProofSource::TypeName(_)
         | ProofSource::HandedTypeName(_) => false,
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The `BuildHasher` of a `BuildHasherDefault<H>`, `bound`, whose nested proofs are `H`'s
+    /// `Default` and `Hasher`: each hasher is `H::default()`, as the runtime's.
+    pub(in crate::codegen::typescript) fn build_hasher_default_record(
+        &self,
+        bound: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let nested = |trait_id: StdTrait| {
+            bound
+                .nested
+                .iter()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(trait_id))
+        };
+        let (Some(default), Some(hasher)) = (nested(StdTrait::Default), nested(StdTrait::Hasher))
+        else {
+            self.error(
+                span,
+                "rydshift: a `BuildHasherDefault` without the proofs of its hasher",
+            );
+            return None;
+        };
+        let made = self.js.call(
+            self.js.member(
+                self.trait_record(default, span)?,
+                TraitMethod::Default.as_str(),
+            ),
+            [],
+        );
+        let runtime = self.runtime_hasher(made, hasher, span)?;
+        Some(self.js.call(
+            self.runtime_member(
+                RuntimeValue::BuildHasherDefault,
+                TraitRecordMember::BuildHasher.as_str(),
+            ),
+            [self.js.arrow_expr(Vec::new(), runtime)],
+        ))
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The member `name` of the record of `implementation`, a crate's impl of `BuildHasher`,
+    /// whose body is `call`: `build_hasher` gives the hasher it makes as the runtime's, which is
+    /// what a map and generic code hash with. A `hash_one` of its own is rejected, since a map
+    /// hashes as the trait's does.
+    pub(in crate::codegen::typescript) fn build_hasher_member(
+        &self,
+        implementation: &Impl,
+        name: &str,
+        call: JsExpression<'a>,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        match BuildHasherMethod::parse(name) {
+            Some(BuildHasherMethod::BuildHasher) => {
+                let Some(proof) = implementation
+                    .associated_types
+                    .iter()
+                    .flat_map(|associated| &associated.proofs)
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher))
+                else {
+                    self.error(
+                        span,
+                        "rydshift: a `BuildHasher` whose hasher has no proof of `Hasher`",
+                    );
+                    return None;
+                };
+                self.runtime_hasher(call, proof, span)
+            }
+            Some(BuildHasherMethod::HashOne) => {
+                self.error(
+                    span,
+                    "rydshift: a `BuildHasher` that writes its own `hash_one` is not supported: a hash map hashes with the hasher `build_hasher` makes",
+                );
+                None
+            }
+            None => {
+                self.error(span, "rydshift: a method `BuildHasher` does not declare");
+                None
+            }
+        }
     }
 }

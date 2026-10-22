@@ -31,6 +31,7 @@ impl StdTrait {
             | Self::Ord
             | Self::Hash
             | Self::Hasher
+            | Self::BuildHasher
             | Self::Default
             | Self::Iterator
             | Self::Binary(_)
@@ -84,6 +85,7 @@ impl StdTrait {
             "core::cmp::Ord" => Self::Ord,
             "core::hash::Hash" => Self::Hash,
             "core::hash::Hasher" => Self::Hasher,
+            "core::hash::BuildHasher" => Self::BuildHasher,
             "core::default::Default" => Self::Default,
             "core::marker::StructuralPartialEq" => Self::StructuralPartialEq,
             "core::clone::TrivialClone" => Self::TrivialClone,
@@ -207,6 +209,7 @@ impl StdTrait {
             | Self::PartialOrd
             | Self::Ord
             | Self::Hash
+            | Self::BuildHasher
             | Self::Default
             | Self::StructuralPartialEq
             | Self::TrivialClone

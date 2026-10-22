@@ -47,10 +47,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | CollectionFunction::Index(_)
             | CollectionFunction::ReverseNew => None,
         };
-        match (kind, self.container_element(ty)) {
+        let mut proofs = match (kind, self.container_element(ty)) {
             (Some(kind), Some(element)) => self.building_proofs(kind, element, span),
-            (None, _) | (_, None) => Vec::new(),
+            (None, _) | (_, None) => return Vec::new(),
+        };
+        // A hash map or set gathered from values makes its hasher's state with `Default`.
+        if matches!(
+            function,
+            CollectionFunction::Collect(_)
+                | CollectionFunction::CollectOption(_)
+                | CollectionFunction::CollectResult(_)
+        ) {
+            proofs.extend(self.gathered_hasher_proofs(ty.peel_refs(), span));
         }
+        proofs
     }
 
     /// The collection a conversion to `output` builds from values: `output` itself, or the
@@ -115,6 +125,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(element) => self.construction_proofs(call.kind, element, span),
                 None => Vec::new(),
             };
+        }
+        // A map given the state it makes hashers of is built with what makes them.
+        if matches!(
+            call.operation,
+            CollectionOperation::WithHasher | CollectionOperation::WithCapacityAndHasher
+        ) {
+            let Some(element) = self.container_element(site.output) else {
+                return Vec::new();
+            };
+            let mut proofs = self.construction_proofs(call.kind, element, span);
+            proofs.extend(self.hasher_proofs(site.output, &[StdTrait::BuildHasher], span));
+            return proofs;
         }
         // A range of a tree checks that ends both excluded are not equal, by `PartialEq::eq`,
         // and that its start is not past its end, by `PartialOrd::gt`, of what its bounds are

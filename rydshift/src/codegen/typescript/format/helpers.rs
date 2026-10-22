@@ -3,9 +3,10 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::format_spec::{FormatField, FormatValue};
 use super::super::runtime::library::library_member;
-use super::super::runtime::{FmtMethod, RuntimeValue};
 use crate::codegen::traits::Codegen;
 use crate::ir::expression::Expression;
 use crate::ir::format::{Align, Count, DebugHex, Piece};

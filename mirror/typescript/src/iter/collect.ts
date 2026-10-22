@@ -1,12 +1,14 @@
-import { HashMap, clear as clearHashMap, extend as extendHashMap, insert as insertHashMap, newHashMap } from "../collections/hash-map/hash-map.ts";
-import { HashSet, clear as clearHashSet, extend as extendHashSet, insert as insertHashSet, newHashSet } from "../collections/hash-set/hash-set.ts";
+import { HashMap, clear as clearHashMap, extend as extendHashMap, insert as insertHashMap, withDefaultHasher } from "../collections/hash-map/hash-map.ts";
+import { HashSet, clear as clearHashSet, extend as extendHashSet, insert as insertHashSet, withDefaultHasherHashSet } from "../collections/hash-set/hash-set.ts";
+import type { BuildHasher } from "../hash/build.ts";
+import type { Group } from "../collections/hash-map/raw/group.ts";
 import type { BTreeMap } from "../collections/btree-map/btree-map.ts";
 import { from as fromBTreeMap } from "../collections/btree-map/building.ts";
 import { BTreeSet, from as fromBTreeSet } from "../collections/btree-set/btree-set.ts";
 import type { EntryDrops } from "../collections/entry-drops.ts";
 import { VecDeque, from as fromVecDeque } from "../collections/vec-deque/vec-deque.ts";
 import { BinaryHeap, from as fromBinaryHeap } from "../collections/binary-heap/binary-heap.ts";
-import type { Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
+import type { Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
@@ -50,35 +52,41 @@ export function collectString(self: Iter<string>): string {
  * iterator's hint, then an equal key keeps the first key and the last value, and drops the
  * others. When it panics, the iterator is dropped, then the map.
  */
-export function collectHashMap<K, V>(
+export function collectHashMap<K, V, S>(
   self: Iter<[K, V]>,
   hash: Hash<K>,
   eq: PartialEq<K>,
+  stateDefault: Default<S>,
+  build: BuildHasher<S>,
   layout: SortLayout | undefined,
+  group: Group,
   drops?: EntryDrops<K, V>,
-): HashMap<K, V> {
-  const map = newHashMap<K, V>(hash, eq, layout);
+): HashMap<K, V, S> {
+  const map = withDefaultHasher<K, V, S>(hash, eq, stateDefault, build, layout, group);
   withUnwound(() => extendHashMap(map, self, drops), () => clearHashMap(map, drops));
   self.drop();
   return map;
 }
 
 /** Extends an empty set with the values: an equal value keeps the first and drops the later. */
-export function collectHashSet<T>(
+export function collectHashSet<T, S>(
   self: Iter<T>,
   hash: Hash<T>,
   eq: PartialEq<T>,
+  stateDefault: Default<S>,
+  build: BuildHasher<S>,
   layout: SortLayout | undefined,
+  group: Group,
   dropValue?: (value: T) => void,
-): HashSet<T> {
-  const set = newHashSet(hash, eq, layout);
+): HashSet<T, S> {
+  const set = withDefaultHasherHashSet(hash, eq, stateDefault, build, layout, group);
   withUnwound(() => extendHashSet(set, self, dropValue), () => clearHashSet(set, dropValue));
   self.drop();
   return set;
 }
 
 /** Inserts an entry the way an `extend` with no hint does, dropping the value an equal key held. */
-function insertEntry<K, V>(map: HashMap<K, V>, [key, value]: [K, V], drops?: EntryDrops<K, V>): void {
+function insertEntry<K, V, S>(map: HashMap<K, V, S>, [key, value]: [K, V], drops?: EntryDrops<K, V>): void {
   const previous = insertHashMap(map, key, value, drops);
   if (previous !== null) drops?.value?.(unwrapSome<V>(previous));
 }
@@ -208,12 +216,12 @@ export function collectOptionUnit(self: Iter<Option<undefined>>): Option<undefin
   return gatheredOption(collectFallible(self, optionStep, gathering(() => undefined)));
 }
 
-export function collectOptionHashMap<K, V>(self: Iter<Option<[K, V]>>, hash: Hash<K>, eq: PartialEq<K>, layout: SortLayout | undefined, drops?: EntryDrops<K, V>): Option<HashMap<K, V>> {
-  return gatheredOption(collectFallible(self, optionStep, inserting<[K, V], HashMap<K, V>>(newHashMap<K, V>(hash, eq, layout), (map, entry) => insertEntry(map, entry, drops), dropEntries(drops)), dropEntries(drops)));
+export function collectOptionHashMap<K, V, S>(self: Iter<Option<[K, V]>>, hash: Hash<K>, eq: PartialEq<K>, stateDefault: Default<S>, build: BuildHasher<S>, layout: SortLayout | undefined, group: Group, drops?: EntryDrops<K, V>): Option<HashMap<K, V, S>> {
+  return gatheredOption(collectFallible(self, optionStep, inserting<[K, V], HashMap<K, V, S>>(withDefaultHasher<K, V, S>(hash, eq, stateDefault, build, layout, group), (map, entry) => insertEntry(map, entry, drops), dropEntries(drops)), dropEntries(drops)));
 }
 
-export function collectOptionHashSet<T>(self: Iter<Option<T>>, hash: Hash<T>, eq: PartialEq<T>, layout: SortLayout | undefined, dropValue?: (value: T) => void): Option<HashSet<T>> {
-  return gatheredOption(collectFallible(self, optionStep, inserting<T, HashSet<T>>(newHashSet<T>(hash, eq, layout), (set, value) => insertHashSet(set, value, dropValue), dropValues(dropValue)), dropValues(dropValue)));
+export function collectOptionHashSet<T, S>(self: Iter<Option<T>>, hash: Hash<T>, eq: PartialEq<T>, stateDefault: Default<S>, build: BuildHasher<S>, layout: SortLayout | undefined, group: Group, dropValue?: (value: T) => void): Option<HashSet<T, S>> {
+  return gatheredOption(collectFallible(self, optionStep, inserting<T, HashSet<T, S>>(withDefaultHasherHashSet(hash, eq, stateDefault, build, layout, group), (set, value) => insertHashSet(set, value, dropValue), dropValues(dropValue)), dropValues(dropValue)));
 }
 
 export function collectOptionBTreeMap<K, V>(self: Iter<Option<[K, V]>>, ord: Ord<K>, eq: PartialEq<K>, layout: SortLayout, drops?: EntryDrops<K, V>): Option<BTreeMap<K, V>> {
@@ -249,12 +257,12 @@ export function collectResultUnit<E>(self: Iter<Result<undefined, E>>): Result<u
   return gatheredResult(collectFallible(self, resultStep<undefined, E>, gathering(() => undefined)));
 }
 
-export function collectResultHashMap<K, V, E>(self: Iter<Result<[K, V], E>>, hash: Hash<K>, eq: PartialEq<K>, layout: SortLayout | undefined, drops?: EntryDrops<K, V>): Result<HashMap<K, V>, E> {
-  return gatheredResult(collectFallible(self, resultStep<[K, V], E>, inserting<[K, V], HashMap<K, V>>(newHashMap<K, V>(hash, eq, layout), (map, entry) => insertEntry(map, entry, drops), dropEntries(drops)), dropEntries(drops)));
+export function collectResultHashMap<K, V, S, E>(self: Iter<Result<[K, V], E>>, hash: Hash<K>, eq: PartialEq<K>, stateDefault: Default<S>, build: BuildHasher<S>, layout: SortLayout | undefined, group: Group, drops?: EntryDrops<K, V>): Result<HashMap<K, V, S>, E> {
+  return gatheredResult(collectFallible(self, resultStep<[K, V], E>, inserting<[K, V], HashMap<K, V, S>>(withDefaultHasher<K, V, S>(hash, eq, stateDefault, build, layout, group), (map, entry) => insertEntry(map, entry, drops), dropEntries(drops)), dropEntries(drops)));
 }
 
-export function collectResultHashSet<T, E>(self: Iter<Result<T, E>>, hash: Hash<T>, eq: PartialEq<T>, layout: SortLayout | undefined, dropValue?: (value: T) => void): Result<HashSet<T>, E> {
-  return gatheredResult(collectFallible(self, resultStep<T, E>, inserting<T, HashSet<T>>(newHashSet<T>(hash, eq, layout), (set, value) => insertHashSet(set, value, dropValue), dropValues(dropValue)), dropValues(dropValue)));
+export function collectResultHashSet<T, S, E>(self: Iter<Result<T, E>>, hash: Hash<T>, eq: PartialEq<T>, stateDefault: Default<S>, build: BuildHasher<S>, layout: SortLayout | undefined, group: Group, dropValue?: (value: T) => void): Result<HashSet<T, S>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, inserting<T, HashSet<T, S>>(withDefaultHasherHashSet(hash, eq, stateDefault, build, layout, group), (set, value) => insertHashSet(set, value, dropValue), dropValues(dropValue)), dropValues(dropValue)));
 }
 
 export function collectResultBTreeMap<K, V, E>(self: Iter<Result<[K, V], E>>, ord: Ord<K>, eq: PartialEq<K>, layout: SortLayout, drops?: EntryDrops<K, V>): Result<BTreeMap<K, V>, E> {

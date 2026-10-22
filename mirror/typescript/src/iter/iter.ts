@@ -1,5 +1,4 @@
 import { unwinding } from "../lang/panic.ts";
-import { HashMap } from "../collections/hash-map/hash-map.ts";
 import { HashSet } from "../collections/hash-set/hash-set.ts";
 import { BTreeMap } from "../collections/btree-map/btree-map.ts";
 import { BTreeSet } from "../collections/btree-set/btree-set.ts";

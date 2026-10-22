@@ -7,9 +7,10 @@ use super::super::TsCodegen;
 use super::super::calls::records::fixed::fixed_namespace;
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
+use super::super::runtime::fmt::{WriterMethod, fmt_record};
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::vec::SortLayoutField;
-use super::super::runtime::{RuntimeType, RuntimeValue, WriterMethod, fmt_record};
+use super::super::runtime::{RuntimeType, RuntimeValue};
 use crate::ir::TargetFamily;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::fmt::FmtTrait;
@@ -152,6 +153,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Ord
                 | StdTrait::Hash
                 | StdTrait::Hasher
+                | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone

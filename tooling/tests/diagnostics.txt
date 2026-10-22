@@ -238,6 +238,9 @@ internal: rydshift: a `TryInto` proof without the type it converts to
 internal: rydshift: what this impl borrows has no type
 internal: rydshift: a call of `Hasher` without its hasher
 internal: rydshift: this hasher is not supported
+internal: rydshift: a `BuildHasherDefault` without the proofs of its hasher
+internal: rydshift: a `BuildHasher` whose hasher has no proof of `Hasher`
+internal: rydshift: a method `BuildHasher` does not declare
 internal: rydshift: this method dispatches before its impl
 internal: rydshift: `ToOwned` has no `Owned`
 internal: rydshift: `to_mut` without its `Cow`

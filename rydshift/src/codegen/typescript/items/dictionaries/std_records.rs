@@ -206,6 +206,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 RuntimeType::HasherRecord,
                 vec![self.compile_type(self_ty)],
             ),
+            // What makes a hasher, as the runtime's, from the state.
+            TraitId::Std(StdTrait::BuildHasher) => self.runtime_type_with_arguments(
+                RuntimeType::BuildHasher,
+                vec![self.compile_type(self_ty)],
+            ),
             TraitId::Std(StdTrait::Iterator) => self.js.ty_literal(self.iterator_record_members(
                 self_ty,
                 Type::Projection {

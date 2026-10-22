@@ -291,6 +291,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Ord
                     | StdTrait::Hash
                     | StdTrait::Hasher
+                    | StdTrait::BuildHasher
                     | StdTrait::Default
                     | StdTrait::Iterator
                     | StdTrait::Binary(_)

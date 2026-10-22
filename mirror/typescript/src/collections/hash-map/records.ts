@@ -1,16 +1,26 @@
 // The records of `HashMap`'s traits.
 
-import type { Clone, Debug, PartialEq } from "../../lang/traits.ts";
+import type { Clone, Debug, Hash, PartialEq } from "../../lang/traits.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import { debugMap as debugMapFormatter, entryDebugMap, finishDebugMap } from "../../fmt/fmt.ts";
 import { unwrapSome } from "../../option/option.ts";
-import { withCleanup } from "../../lang/panic.ts";
+import { unwinding, withCleanup } from "../../lang/panic.ts";
+import type { BuildHasher } from "../../hash/build.ts";
 import type { EntryDrops } from "../entry-drops.ts";
-import { HashMap, clear, get, guarded, insertNoGrow, len } from "./hash-map.ts";
-import { copyTable } from "./table.ts";
+import { HashMap, get, len } from "./hash-map.ts";
+import type { Pair } from "./store/store.ts";
 
-/** Equal lengths, then each entry's value equal to the value the other has for its key. */
-export function PartialEqHashMap<K, V>(_keyEq: PartialEq<K>, valueEq: PartialEq<V>): PartialEq<HashMap<K, V>> {
+/**
+ * Equal lengths, then each entry's value equal to the value the other has for its key, looked up
+ * with the other's hasher. Its bounds are `K: Eq + Hash`, `V: PartialEq` and `S: BuildHasher`;
+ * the map carries how it hashes and compares keys, so only the values' record is read.
+ */
+export function PartialEqHashMap<K, V, S>(
+  _keyEq: PartialEq<K>,
+  _keyHash: Hash<K>,
+  valueEq: PartialEq<V>,
+  _build: BuildHasher<S>,
+): PartialEq<HashMap<K, V, S>> {
   return {
     eq: (left, right) =>
       len(left) === len(right) && Array.from(left).every(([key, value]) => {
@@ -21,31 +31,37 @@ export function PartialEqHashMap<K, V>(_keyEq: PartialEq<K>, valueEq: PartialEq<
 }
 
 /**
- * A map of the same table, each entry cloned, key before value, and hashed with nothing. A
- * clone that panics drops the key it cloned for the entry, then the entries already cloned.
+ * The hasher's state cloned, then a map of the same buckets, each entry cloned, key before value,
+ * in the order the map iterates. A value's clone that panics drops the key cloned for it, then
+ * the entries already cloned.
  */
-export function CloneHashMap<K, V>(keyClone: Clone<K>, valueClone: Clone<V>, drops?: EntryDrops<K, V>): Clone<HashMap<K, V>> {
+export function CloneHashMap<K, V, S>(
+  keyClone: Clone<K>,
+  valueClone: Clone<V>,
+  stateClone: Clone<S>,
+  drops?: EntryDrops<K, V>,
+): Clone<HashMap<K, V, S>> {
+  const copy = (pair: Pair<K, V>): Pair<K, V> => {
+    const key = keyClone.clone(pair.key);
+    try {
+      return { key, value: valueClone.clone(pair.value), hash: pair.hash };
+    } catch (error) {
+      unwinding(error, () => drops?.key?.(key));
+      throw error;
+    }
+  };
+  const dropped = drops === undefined
+    ? undefined
+    : (pair: Pair<K, V>) => withCleanup(() => drops.key?.(pair.key), () => drops.value?.(pair.value));
   return {
     clone: (source) => {
-      // The copy starts with the source's buckets, all of them free, and fills as many.
-      const table = copyTable(source.table);
-      table.growthLeft += table.items;
-      table.items = 0;
-      const result = new HashMap<K, V>(source.keyHash, source.keyEq, table);
-      for (const pair of source.pairs) {
-        const key = guarded(() => keyClone.clone(pair.key), () => clear(result, drops));
-        const value = guarded(
-          () => valueClone.clone(pair.value),
-          () => withCleanup(() => drops?.key?.(key), () => clear(result, drops)),
-        );
-        insertNoGrow(result, pair.hash, key, value);
-      }
-      return result;
+      const state = stateClone.clone(source.state);
+      return new HashMap(source.keyHash, source.keyEq, state, source.build, source.store.clone(copy, dropped));
     },
   };
 }
 
-export function DebugHashMap<K, V>(keyDebug: Debug<K>, valueDebug: Debug<V>): Debug<HashMap<K, V>> {
+export function DebugHashMap<K, V, S>(keyDebug: Debug<K>, valueDebug: Debug<V>): Debug<HashMap<K, V, S>> {
   return {
     fmt: (map, formatter: Formatter) => {
       const builder = debugMapFormatter(formatter);

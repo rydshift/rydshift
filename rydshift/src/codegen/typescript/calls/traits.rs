@@ -21,6 +21,14 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<JsExpression<'a>> {
         let ty = &bound.trait_ref.self_ty;
         let nested = bound.nested.as_slice();
+        if member == TraitRecordMember::BuildHasher
+            && matches!(
+                ty.peel_references(),
+                Type::Std(StdType::BuildHasherDefault, _)
+            )
+        {
+            return self.build_hasher_default_record(bound, span);
+        }
         // A collection is empty by default whatever it holds; any other record is built from
         // the records of its parts.
         if nested.is_empty()
@@ -57,6 +65,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Ord
                     | StdTrait::Hash
                     | StdTrait::Hasher
+                    | StdTrait::BuildHasher
                     | StdTrait::Default
                     | StdTrait::StructuralPartialEq
                     | StdTrait::TrivialClone
@@ -152,9 +161,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     Vec::new()
                 };
-                // An empty hash map grows by the size of its entries.
+                // An empty hash map grows by the size of its entries, in groups of the target's.
                 let mut records = records;
                 records.extend(self.site_layouts(bound.layouts, span));
+                if member == TraitRecordMember::Default
+                    && matches!(std_type, StdType::HashMap | StdType::HashSet)
+                {
+                    records.push(self.table_group());
+                }
                 if cloning && matches!(std_type, StdType::HashMap | StdType::BTreeMap) {
                     records.extend(self.entry_glue(arguments.first(), arguments.get(1), span));
                 } else if cloning
@@ -253,6 +267,8 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::SystemTime
         | StdType::SystemTimeError
         | StdType::DefaultHasher
+        | StdType::RandomState
+        | StdType::BuildHasherDefault
         | StdType::MaybeUninit
         | StdType::ExitCode
         | StdType::FmtArguments

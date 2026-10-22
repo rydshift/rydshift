@@ -116,6 +116,8 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::Instant
                     | StdType::SystemTime
                     | StdType::DefaultHasher
+                    | StdType::RandomState
+                    | StdType::BuildHasherDefault
                     | StdType::Cow
                     | StdType::RefCell
                     | StdType::Ref

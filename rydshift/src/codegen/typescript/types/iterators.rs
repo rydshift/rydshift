@@ -65,6 +65,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::SystemTime
             | StdType::SystemTimeError
             | StdType::DefaultHasher
+            | StdType::RandomState
+            | StdType::BuildHasherDefault
             | StdType::Cell
             | StdType::RefCell
             | StdType::Ref
@@ -167,6 +169,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::SystemTime
             | StdType::SystemTimeError
             | StdType::DefaultHasher
+            | StdType::RandomState
+            | StdType::BuildHasherDefault
             | StdType::Cell
             | StdType::RefCell
             | StdType::Ref

@@ -167,6 +167,8 @@ pub enum Captures {
 pub enum StdAssociatedType {
     Err,
     Error,
+    /// `BuildHasher::Hasher`: the hasher a state makes.
+    Hasher,
     IntoIter,
     Item,
     Output,
@@ -301,6 +303,8 @@ impl Type {
             | StdType::SystemTime
             | StdType::SystemTimeError
             | StdType::DefaultHasher
+            | StdType::RandomState
+            | StdType::BuildHasherDefault
             | StdType::Cell
             | StdType::RefCell
             | StdType::Ref
@@ -420,6 +424,7 @@ impl StdAssociatedType {
         match name {
             "Err" => Some(Self::Err),
             "Error" => Some(Self::Error),
+            "Hasher" => Some(Self::Hasher),
             "IntoIter" => Some(Self::IntoIter),
             "Item" => Some(Self::Item),
             "Output" => Some(Self::Output),
@@ -433,6 +438,7 @@ impl StdAssociatedType {
         match self {
             Self::Err => "Err",
             Self::Error => "Error",
+            Self::Hasher => "Hasher",
             Self::IntoIter => "IntoIter",
             Self::Item => "Item",
             Self::Output => "Output",

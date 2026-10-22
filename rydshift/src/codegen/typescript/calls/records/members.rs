@@ -2,7 +2,7 @@
 
 use super::super::super::TsCodegen;
 use super::super::super::names::value_case;
-use super::super::super::runtime::fmt_record;
+use super::super::super::runtime::fmt::fmt_record;
 use super::super::super::runtime::ordering::TraitRecordMember;
 use crate::ir::call::TraitId;
 use crate::ir::std_item::StdTrait;
@@ -31,6 +31,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Ord
                 | StdTrait::Hash
                 | StdTrait::Hasher
+                | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
@@ -98,6 +99,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd.as_str(),
             TraitId::Std(StdTrait::Ord) => TraitRecordMember::Ord.as_str(),
             TraitId::Std(StdTrait::Hash) => TraitRecordMember::Hash.as_str(),
+            TraitId::Std(StdTrait::BuildHasher) => TraitRecordMember::BuildHasher.as_str(),
             TraitId::Std(StdTrait::Deref) => TraitRecordMember::Deref.as_str(),
             TraitId::Std(StdTrait::Index) => TraitRecordMember::Index.as_str(),
             TraitId::Std(StdTrait::Default) => TraitRecordMember::Default.as_str(),
@@ -164,6 +166,7 @@ pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::Ord
                     | StdTrait::Hash
                     | StdTrait::Hasher
+                    | StdTrait::BuildHasher
                     | StdTrait::Default
                     | StdTrait::Iterator
                     | StdTrait::IntoIterator
@@ -213,6 +216,7 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::PartialOrd
             | StdTrait::Ord
             | StdTrait::Hash
+            | StdTrait::BuildHasher
             | StdTrait::Default
             | StdTrait::Binary(_)
             | StdTrait::Assign(_)

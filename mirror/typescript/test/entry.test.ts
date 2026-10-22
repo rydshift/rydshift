@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Hash, Ord, PartialEq } from "../src/lang/traits.ts";
 import { BTreeMap, HashMap } from "../src/index.ts";
 import { insert as insertBTreeMap, iter as iterBTreeMap, newBTreeMap } from "../src/collections/btree-map/btree-map.ts";
-import { insertUndropped as insertHashMap, iter as iterHashMap, newHashMap } from "../src/collections/hash-map/hash-map.ts";
+import { insert as insertHashMap, iter as iterHashMap, newHashMap } from "../src/collections/hash-map/hash-map.ts";
+import { WIDE } from "../src/collections/hash-map/raw/group.ts";
 import { writeI32 as writeI32Hasher } from "../src/hash/hash.ts";
 
 const NumberEq: PartialEq<number> = { eq: (left, right) => left === right };
@@ -16,11 +17,11 @@ const NumberOrd: Ord<number> = {
 
 describe("hash map entries by their variants", () => {
   it("reads, replaces and removes an occupied entry where it found it", () => {
-    const map = newHashMap<number, string>(NumberHash, NumberEq);
+    const map = newHashMap<number, string>(NumberHash, NumberEq, undefined, WIDE);
     insertHashMap(map, 1, "one");
     insertHashMap(map, 2, "two");
     const dropped: number[] = [];
-    const occupied = HashMap.entry(map, 1, (key) => dropped.push(key));
+    const occupied = HashMap.entry(map, 1, { key: (key) => dropped.push(key) });
     expect(HashMap.isOccupied(occupied)).toBe(true);
     expect(HashMap.occupiedGet(occupied)).toBe("one");
     HashMap.occupiedGetMut(occupied).v = "uno";
@@ -35,7 +36,7 @@ describe("hash map entries by their variants", () => {
   });
 
   it("gives back the key of a vacant entry, or inserts with it", () => {
-    const map = newHashMap<number, string>(NumberHash, NumberEq);
+    const map = newHashMap<number, string>(NumberHash, NumberEq, undefined, WIDE);
     const vacant = HashMap.entry(map, 3);
     expect(HashMap.isOccupied(vacant)).toBe(false);
     expect(HashMap.vacantIntoKey(vacant)).toBe(3);

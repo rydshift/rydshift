@@ -1,9 +1,7 @@
 //! Runtime methods grouped by their exported namespace.
 
-use super::{
-    DurationMethod, FloatMethod, FmtMethod, FutureMethod, MemMethod, StrMethod, TupleMethod,
-    WriterMethod,
-};
+use super::fmt::{FmtMethod, WriterMethod};
+use super::{DurationMethod, FloatMethod, FutureMethod, MemMethod, StrMethod, TupleMethod};
 
 /// The runtime's name for a method Rust names `rust_name`: the same words in camel case. A
 /// digit never starts a word, so `ln_1p` is `ln1p`.

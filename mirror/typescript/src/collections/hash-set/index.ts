@@ -1,4 +1,4 @@
 import type { HashSet as HashSetObject } from "./hash-set.ts";
 
 export * as HashSet from "./namespaces/hash-set.ts";
-export type HashSet<T> = HashSetObject<T>;
+export type HashSet<T, S> = HashSetObject<T, S>;

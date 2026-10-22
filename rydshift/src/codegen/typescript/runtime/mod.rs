@@ -1,8 +1,5 @@
 //! The names of `@rydshift/mirror`, the runtime library generated TypeScript imports.
 
-use crate::ir::std_item::fmt::FmtTrait;
-use ordering::TraitRecordMember;
-
 pub mod methods;
 mod scalars;
 mod values;
@@ -147,6 +144,8 @@ runtime_names! {
         Cow => "Cow",
         Hasher => "Hasher",
         DefaultHasher => "DefaultHasher",
+        RandomState => "RandomState",
+        BuildHasherDefault => "BuildHasherDefault",
         Browser => "Browser",
         HostGlobal => "host",
     }
@@ -215,6 +214,9 @@ runtime_names! {
         Hasher => "Hasher",
         HasherRecord => "HasherRecord",
         DefaultHasher => "DefaultHasher",
+        RandomState => "RandomState",
+        BuildHasherDefault => "BuildHasherDefault",
+        BuildHasher => "BuildHasher",
         Peekable => "Peekable",
         Future => "Future",
         Context => "Context",
@@ -376,6 +378,7 @@ pub enum CharMethod {
 
 pub mod collection;
 pub mod collection_method;
+pub mod fmt;
 pub mod format_spec;
 pub mod integer;
 pub mod island;
@@ -387,27 +390,6 @@ pub mod poll;
 pub mod process;
 pub mod records;
 pub mod vec;
-
-/// A function of the `Fmt` namespace.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum FmtMethod {
-    Compose,
-    Arg,
-    Count,
-    Display,
-    AsStr,
-    DebugStructFieldsFinish,
-    DebugTupleFieldsFinish,
-    AssertFailed,
-    OkUnit,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum WriterMethod {
-    Arguments,
-    Text,
-    Char,
-}
 
 /// A function of the `Str` namespace.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -480,18 +462,4 @@ pub enum FloatMethod {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TupleMethod {
     Copy,
-}
-
-/// The member of a type's namespace that holds its record for a formatting trait.
-pub const fn fmt_record(formatting: FmtTrait) -> TraitRecordMember {
-    match formatting {
-        FmtTrait::Display => TraitRecordMember::Display,
-        FmtTrait::Debug => TraitRecordMember::Debug,
-        FmtTrait::Octal => TraitRecordMember::Octal,
-        FmtTrait::LowerHex => TraitRecordMember::LowerHex,
-        FmtTrait::UpperHex => TraitRecordMember::UpperHex,
-        FmtTrait::Binary => TraitRecordMember::Binary,
-        FmtTrait::LowerExp => TraitRecordMember::LowerExp,
-        FmtTrait::UpperExp => TraitRecordMember::UpperExp,
-    }
 }

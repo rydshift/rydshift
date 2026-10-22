@@ -5,7 +5,6 @@ use rustc_middle::ty::{Ty, TyCtxt, TyKind};
 
 enum ErasedRuntimeType {
     Allocator,
-    HashBuilder,
     /// What searches a string for a pattern: the runtime finds the pieces another way.
     PatternSearcher,
 }
@@ -14,9 +13,6 @@ impl ErasedRuntimeType {
     fn parse(path: &str) -> Option<Self> {
         Some(match path {
             "alloc::alloc::Global" => Self::Allocator,
-            "std::hash::random::RandomState" | "core::hash::BuildHasherDefault" => {
-                Self::HashBuilder
-            }
             "core::str::pattern::CharSearcher"
             | "core::str::pattern::StrSearcher"
             | "core::str::pattern::CharArraySearcher"
@@ -59,14 +55,6 @@ pub(super) fn is_text_cow<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
 }
 
 const COW_PATH: &str = "alloc::borrow::Cow";
-
-/// Whether `hasher` is the standard library's random one, whose iteration order no program can
-/// rely on.
-pub(super) fn is_random_state(tcx: TyCtxt<'_>, hasher: Ty<'_>) -> bool {
-    matches!(hasher.kind(), TyKind::Adt(adt, _) if std_path(tcx, adt.did()) == RANDOM_STATE_PATH)
-}
-
-const RANDOM_STATE_PATH: &str = "std::hash::random::RandomState";
 
 pub(super) fn is_transparent_wrapper(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
     TransparentWrapper::parse(&std_path(tcx, def_id)).is_some()

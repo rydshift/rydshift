@@ -16,7 +16,9 @@ import { append as appendBTreeSet, extend as extendBTreeSet, from as fromBTreeSe
 import { borrowMut as borrowMutRefCell, borrowRefCell, dropBorrowRef, dropBorrowRefMut, newCell, newRefCell, replaceCell } from "../src/cell/cell.ts";
 import { andModify as andModifyEntry, entryHashMap, orInsert as orInsertEntry, orInsertWith as orInsertWithEntry } from "../src/collections/hash-map/entry.ts";
 import { DebugHashMap } from "../src/collections/hash-map/records.ts";
-import { get as getHashMap, indexHashMap, insertUndropped as insertUndroppedHashMap, len as lenHashMap, newHashMap, removeEntry as removeEntryHashMap } from "../src/collections/hash-map/hash-map.ts";
+import { get as getHashMap, indexHashMap, insert as insertHashMap, len as lenHashMap, newHashMap, removeEntry as removeEntryHashMap } from "../src/collections/hash-map/hash-map.ts";
+import { WIDE } from "../src/collections/hash-map/raw/group.ts";
+import { BuildHasherRandomState, DefaultRandomState, type RandomState } from "../src/hash/random.ts";
 import { extend as extendHashSet, newHashSet, union as unionHashSet } from "../src/collections/hash-set/hash-set.ts";
 import { clone as cloneRc, newRc, ptrEq as ptrEqRc, strongCountRc } from "../src/rc/rc.ts";
 import { drain as drainVecDeque, from as fromVecDeque, retain as retainVecDeque, pushBack as pushBackVecDeque, pushFront as pushFrontVecDeque, rotateLeft as rotateLeftVecDeque, rotateRight as rotateRightVecDeque } from "../src/collections/vec-deque/vec-deque.ts";
@@ -118,7 +120,7 @@ describe("maps and sets", () => {
     expect(dropped).toEqual(["k1", "old", "k1", "new"]);
   });
   it("supports entry places and insertion order", () => {
-    const map = newHashMap<number, number>(NumberHash, NumberEq);
+    const map = newHashMap<number, number>(NumberHash, NumberEq, undefined, WIDE);
     orInsertEntry(entryHashMap(map, 2), 4).v += 1;
     orInsertWithEntry(entryHashMap(map, 1), () => 8);
     andModifyEntry(entryHashMap(map, 2), (place) => {
@@ -138,20 +140,20 @@ describe("maps and sets", () => {
       hash: (value, state) => writeI32Hasher(state, value.id),
     };
     const eq: PartialEq<Key> = { eq: (left, right) => left.id === right.id };
-    const map = newHashMap<Key, string>(hash, eq);
-    insertUndroppedHashMap(map, { id: 3 }, "first");
-    expect(unwrapSome(insertUndroppedHashMap(map, { id: 3 }, "second"))).toBe("first");
+    const map = newHashMap<Key, string>(hash, eq, undefined, WIDE);
+    insertHashMap(map, { id: 3 }, "first");
+    expect(unwrapSome(insertHashMap(map, { id: 3 }, "second"))).toBe("first");
     expect(unwrapSome(getHashMap(map, { id: 3 }))).toBe("second");
     expect(lenHashMap(map)).toBe(1);
   });
 
   it("boxes nested option payloads stored in maps", () => {
-    const hashMap = newHashMap<number, number | null>(NumberHash, NumberEq);
-    insertUndroppedHashMap(hashMap, 1, null);
+    const hashMap = newHashMap<number, number | null>(NumberHash, NumberEq, undefined, WIDE);
+    insertHashMap(hashMap, 1, null);
     const hashValue = getHashMap(hashMap, 1);
     expect(Option.isSome(hashValue)).toBe(true);
     expect(unwrapSome(hashValue)).toBeNull();
-    const previous = insertUndroppedHashMap(hashMap, 1, 3);
+    const previous = insertHashMap(hashMap, 1, 3);
     expect(Option.isSome(previous)).toBe(true);
     expect(unwrapSome(previous)).toBeNull();
 
@@ -173,9 +175,9 @@ describe("maps and sets", () => {
     expect(debug(map, DebugBTreeMap(NumberDebug, StringDebug))).toBe(
       '{1: "a", 2: "b", 3: "c"}',
     );
-    const left = newHashSet(NumberHash, NumberEq);
+    const left = newHashSet(NumberHash, NumberEq, undefined, WIDE);
     extendHashSet(left, [1, 2]);
-    const right = newHashSet(NumberHash, NumberEq);
+    const right = newHashSet(NumberHash, NumberEq, undefined, WIDE);
     extendHashSet(right, [2, 3]);
     expect(collectVec(unionHashSet(left, right))).toEqual([1, 2, 3]);
     const sorted = newBTreeSet(NumberOrd);
@@ -334,11 +336,14 @@ describe("collections built from values", () => {
   });
   it("collects a hash map keeping the first key and the last value of equal keys", () => {
     const events: string[] = [];
-    const map = collectHashMap<number, string>(
+    const map = collectHashMap<number, string, RandomState>(
       iterOf<[number, string]>([[1, "a1"], [1, "a2"]]),
       NumberHash,
       NumberEq,
+      DefaultRandomState,
+      BuildHasherRandomState,
       { size: 24, copy: true, freeze: true, name: "(u64, u64, u64)" },
+      WIDE,
       { key: (key) => events.push(`key ${key}`), value: (value) => events.push(`value ${value}`) },
     );
     expect(unwrapSome(getHashMap(map, 1))).toBe("a2");

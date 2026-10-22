@@ -220,6 +220,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::DerefPure => lang.deref_pure_trait(),
         StdTrait::Any => tcx.get_diagnostic_item(Symbol::intern("Any")),
         StdTrait::ToString => tcx.get_diagnostic_item(Symbol::intern("ToString")),
+        StdTrait::BuildHasher => tcx.get_diagnostic_item(Symbol::intern("BuildHasher")),
         StdTrait::DoubleEndedIterator => {
             tcx.get_diagnostic_item(Symbol::intern("DoubleEndedIterator"))
         }

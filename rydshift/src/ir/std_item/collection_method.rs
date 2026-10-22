@@ -13,6 +13,16 @@ pub struct CollectionCall {
 pub enum CollectionOperation {
     New,
     WithCapacity,
+    /// A hash map or set given the state that makes its hashers.
+    WithHasher,
+    WithCapacityAndHasher,
+    /// What a hash map or set holds before it grows, and what changes it.
+    Capacity,
+    Reserve,
+    ShrinkTo,
+    ShrinkToFit,
+    /// The state a hash map or set makes its hashers with.
+    Hasher,
     From,
     Insert,
     Get,
@@ -79,10 +89,14 @@ impl CollectionCall {
             "alloc::collections::binary_heap::BinaryHeap" => CollectionKind::BinaryHeap,
             _ => return None,
         };
-        Some(Self {
-            kind,
-            operation: CollectionOperation::parse(operation)?,
-        })
+        let operation = CollectionOperation::parse(operation)?;
+        // Only a hash map or set models how much room it has.
+        if operation.of_hash_tables()
+            && !matches!(kind, CollectionKind::HashMap | CollectionKind::HashSet)
+        {
+            return None;
+        }
+        Some(Self { kind, operation })
     }
 
     /// Whether the collection keeps one entry per key, so that a second one is dropped.
@@ -98,13 +112,15 @@ impl CollectionCall {
 
     /// Whether the method never drops a value it is given or holds.
     pub(super) fn keeps_values(self) -> bool {
-        // These remove values without returning them.
+        // These remove values without returning them; a reserve drops those a hash that
+        // panics leaves unplaced.
         let removes = matches!(
             self.operation,
             CollectionOperation::Clear
                 | CollectionOperation::Retain
                 | CollectionOperation::Truncate
                 | CollectionOperation::Drain
+                | CollectionOperation::Reserve
         );
         // A keyed collection drops the key or element it already holds, or the one it is
         // given: an entry the key of an occupied one.
@@ -123,10 +139,31 @@ impl CollectionCall {
 }
 
 impl CollectionOperation {
+    /// Whether it is an operation only a hash map or set has here.
+    const fn of_hash_tables(self) -> bool {
+        matches!(
+            self,
+            Self::WithHasher
+                | Self::WithCapacityAndHasher
+                | Self::Capacity
+                | Self::Reserve
+                | Self::ShrinkTo
+                | Self::ShrinkToFit
+                | Self::Hasher
+        )
+    }
+
     fn parse(name: &str) -> Option<Self> {
         Some(match name {
             "new" => Self::New,
             "with_capacity" => Self::WithCapacity,
+            "with_hasher" => Self::WithHasher,
+            "with_capacity_and_hasher" => Self::WithCapacityAndHasher,
+            "capacity" => Self::Capacity,
+            "reserve" => Self::Reserve,
+            "shrink_to" => Self::ShrinkTo,
+            "shrink_to_fit" => Self::ShrinkToFit,
+            "hasher" => Self::Hasher,
             "from" => Self::From,
             "insert" => Self::Insert,
             "get" => Self::Get,

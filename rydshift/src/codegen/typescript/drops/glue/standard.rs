@@ -12,11 +12,13 @@ use crate::codegen::typescript::place::may_be_nullish;
 use crate::codegen::typescript::runtime::RuntimeValue;
 use crate::codegen::typescript::runtime::cells::{CellMember, GuardMember, LockMember};
 use crate::codegen::typescript::runtime::collection::CollectionMethod;
+use crate::codegen::typescript::runtime::collection_method::collection_member;
 use crate::codegen::typescript::runtime::dynamic::DynField;
 use crate::codegen::typescript::runtime::javascript::{RcField, ResultField, std_field_member};
 use crate::ir::constructor::TaggedVariant;
 use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
+use crate::ir::std_item::collection_method::CollectionOperation;
 use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -114,6 +116,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdDrop::Elements => first
                 .map(|element| self.element_drops(element, read()))
                 .unwrap_or_default(),
+            StdDrop::Table => self.table_drops(std_type, arguments, &read),
             StdDrop::Entries => {
                 let entry = "entry";
                 let drops: Vec<Statement<'a>> = arguments
@@ -203,5 +206,60 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdDrop::Splices
             | StdDrop::Opaque => Vec::new(),
         }
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// What dropping `table`, a hash map or set of `arguments`, drops: the state that makes its
+    /// hashers, its first field, then each entry in the order the table iterates. A destructor
+    /// that panics leaves the entries after it undropped, as hashbrown's loop does; a key's
+    /// leaves its value to be dropped, as a tuple's does.
+    fn table_drops(
+        &self,
+        std_type: StdType,
+        arguments: &[Type],
+        table: &dyn Fn() -> JsExpression<'a>,
+    ) -> Vec<Statement<'a>> {
+        let js = &self.js;
+        let entry = "entry";
+        let (entries, state) = if std_type == StdType::HashMap {
+            (arguments.get(..2).unwrap_or_default(), arguments.get(2))
+        } else {
+            (arguments.get(..1).unwrap_or_default(), arguments.get(1))
+        };
+        let entry_drops: Vec<Statement<'a>> = if std_type == StdType::HashMap {
+            entries
+                .iter()
+                .enumerate()
+                .filter_map(|(index, part)| {
+                    let held = js.index(js.ident(entry), js.number(index_number(index)));
+                    self.drop_call(part, held)
+                })
+                .collect()
+        } else {
+            entries
+                .iter()
+                .filter_map(|element| self.drop_call(element, js.ident(entry)))
+                .collect()
+        };
+        let namespace = if std_type == StdType::HashMap {
+            RuntimeValue::HashMap
+        } else {
+            RuntimeValue::HashSet
+        };
+        let mut drops: Vec<Statement<'a>> = state
+            .and_then(|state| {
+                let held = js.call(
+                    self.runtime_member(namespace, collection_member(CollectionOperation::Hasher)),
+                    [table()],
+                );
+                self.drop_call(state, held)
+            })
+            .into_iter()
+            .collect();
+        if !entry_drops.is_empty() {
+            drops.push(js.for_of(entry, table(), self.continuing(entry_drops)));
+        }
+        self.continuing(drops)
     }
 }

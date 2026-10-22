@@ -1,6 +1,7 @@
 //! What a standard collection built from values is handed beside its values: the proofs its
-//! keys or elements hash and compare by, and the layouts it sorts them or grows by. A call that
-//! builds one and the record of its `FromIterator` both carry them.
+//! keys or elements hash and compare by, those of what makes a hash map's hashers, and the
+//! layouts it sorts them or grows by. A call that builds one and the record of its
+//! `FromIterator` both carry them.
 
 use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::{Span, sym};
@@ -8,10 +9,11 @@ use rustc_span::{Span, sym};
 use super::ProofCx;
 use crate::ir::call::Proof;
 use crate::ir::layout::LayoutSite;
-use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::collection::CollectionKind;
+use crate::ir::std_item::{StdTrait, StdType};
 use crate::resolve::body::BodyResolver;
 use crate::resolve::layouts::DemandKind;
+use crate::resolve::paths::std_path;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
     /// The records a collection is built with: how its keys or elements hash and compare.
@@ -35,6 +37,41 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             }
             CollectionKind::VecDeque => Vec::new(),
         }
+    }
+
+    /// Proofs of `traits` for what makes the hashers of `collection`, a hash map or set: the
+    /// state it keeps, its `S`.
+    pub(super) fn hasher_proofs(
+        &self,
+        collection: Ty<'tcx>,
+        traits: &[StdTrait],
+        span: Span,
+    ) -> Vec<Proof> {
+        let TyKind::Adt(adt, arguments) = collection.kind() else {
+            return Vec::new();
+        };
+        let position = match StdType::parse(&std_path(self.resolver.tcx, adt.did())) {
+            Some(StdType::HashMap) => 2,
+            Some(StdType::HashSet) => 1,
+            Some(_) | None => return Vec::new(),
+        };
+        let Some(state) = arguments.types().nth(position) else {
+            return Vec::new();
+        };
+        traits
+            .iter()
+            .map(|trait_id| self.prove(*trait_id, state, &[], span))
+            .collect()
+    }
+
+    /// What a hash map or set gathered from values is built with beside its keys' records: its
+    /// state, `S::default()`, and what makes hashers of it.
+    pub(super) fn gathered_hasher_proofs(&self, collection: Ty<'tcx>, span: Span) -> Vec<Proof> {
+        self.hasher_proofs(
+            collection,
+            &[StdTrait::Default, StdTrait::BuildHasher],
+            span,
+        )
     }
 
     /// The records a collection built from values is handed: how it orders or hashes them,
@@ -133,10 +170,9 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         let Some(element) = arguments.types().next() else {
             return Some((Vec::new(), None));
         };
-        Some((
-            self.building_proofs(kind, element, span),
-            self.building_layouts(kind, collection, span),
-        ))
+        let mut proofs = self.building_proofs(kind, element, span);
+        proofs.extend(self.gathered_hasher_proofs(collection, span));
+        Some((proofs, self.building_layouts(kind, collection, span)))
     }
 }
 
@@ -158,6 +194,25 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         span: Span,
     ) -> Vec<Proof> {
         ProofCx::of(self.resolver, self.typing_env, self.owner).building_proofs(kind, element, span)
+    }
+
+    pub(in crate::resolve) fn hasher_proofs(
+        &self,
+        collection: Ty<'tcx>,
+        traits: &[StdTrait],
+        span: Span,
+    ) -> Vec<Proof> {
+        ProofCx::of(self.resolver, self.typing_env, self.owner)
+            .hasher_proofs(collection, traits, span)
+    }
+
+    pub(in crate::resolve) fn gathered_hasher_proofs(
+        &self,
+        collection: Ty<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        ProofCx::of(self.resolver, self.typing_env, self.owner)
+            .gathered_hasher_proofs(collection, span)
     }
 
     pub(in crate::resolve) fn building_layouts(

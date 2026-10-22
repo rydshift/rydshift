@@ -28,3 +28,11 @@ impl HasherMethod {
         Self::parse(path.strip_prefix("core::hash::Hasher::")?)
     }
 }
+
+named_methods! {
+    /// A method of `BuildHasher`.
+    pub enum BuildHasherMethod {
+        BuildHasher = "build_hasher",
+        HashOne = "hash_one",
+    }
+}

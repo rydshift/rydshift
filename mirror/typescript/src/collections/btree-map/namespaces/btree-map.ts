@@ -1,7 +1,6 @@
 // The `BTreeMap` namespace: exactly the functions and records generated code reaches through it.
 export {
 	storedKey,
-	insertPlace,
 	get,
 	getMut,
 	remove,
