@@ -70,6 +70,7 @@ parsed_items! {
         FromUtf8ErrorIntoBytes = "alloc::string::FromUtf8Error::into_bytes",
         FromUtf8ErrorAsBytes = "alloc::string::FromUtf8Error::as_bytes",
         CowIntoOwned = "alloc::borrow::Cow::into_owned",
+        CowToMut = "alloc::borrow::Cow::to_mut",
         StringAsBytes = "alloc::string::String::as_bytes",
         StringIntoBytes = "alloc::string::String::into_bytes",
         StrIsCharBoundary = "core::str::str::is_char_boundary",

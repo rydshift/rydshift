@@ -152,7 +152,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 let record = self.symbol(symbol, span);
                 let factory = !bound.type_arguments.is_empty() || !arguments.is_empty();
-                return Some(if factory {
+                // A factory that declares the associated types its bounds name leaves its type
+                // arguments to be inferred, as a generic function's call does.
+                let inferred = self
+                    .index
+                    .implementation_of(symbol)
+                    .is_some_and(|implementation| {
+                        !self
+                            .bound_projections(None, &implementation.generics)
+                            .is_empty()
+                    });
+                return Some(if !factory {
+                    record
+                } else if inferred {
+                    self.js.call(record, arguments)
+                } else {
                     self.js.call_typed(
                         record,
                         bound
@@ -162,8 +176,6 @@ impl<'a> TsCodegen<'_, 'a> {
                             .collect(),
                         arguments,
                     )
-                } else {
-                    record
                 });
             }
             ProofSource::Standard

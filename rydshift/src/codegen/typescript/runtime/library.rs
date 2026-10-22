@@ -69,6 +69,7 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::FromUtf8ErrorAsBytes => (RuntimeValue::FromUtf8Error, "asBytes"),
         // Text, borrowed or owned, is a `String` as a value.
         LibraryFunction::CowIntoOwned => (RuntimeValue::Str, "from"),
+        LibraryFunction::CowToMut => (RuntimeValue::Cow, "toMut"),
         LibraryFunction::StringAsBytes => (RuntimeValue::Str, "asBytes"),
         LibraryFunction::StringIntoBytes => (RuntimeValue::Str, "intoBytes"),
         LibraryFunction::StrIsCharBoundary => (RuntimeValue::Str, "isCharBoundary"),

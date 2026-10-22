@@ -8,6 +8,7 @@ use super::super::super::place::{PatternIndex, PatternPlace};
 use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::javascript::{AdtField, ResultField, std_field_member};
 use crate::ir::body::{PartStep, StdPayload};
+use crate::ir::constructor::TaggedVariant;
 use crate::ir::expression::StdField;
 use crate::ir::std_item::collection::CollectionKind;
 use crate::ir::std_item::{EntryVariant, StdType};
@@ -115,18 +116,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     .collect()
             }
             // A tagged enum holds its value in the variants that hold one.
-            Type::Std(std_type @ (StdType::Poll | StdType::Bound), arguments) => arguments
-                .first()
-                .map(|value| Parts {
-                    when: Some(self.tagged_holding(&|| place.read(self), *std_type)),
-                    parts: vec![(
-                        PartStep::Payload(StdPayload::Tagged),
-                        place.clone().index(PatternIndex::Number(0)),
-                        value.clone(),
-                    )],
-                })
-                .into_iter()
-                .collect(),
+            Type::Std(std_type @ (StdType::Poll | StdType::Bound | StdType::Cow), arguments) => {
+                arguments
+                    .get(TaggedVariant::held_argument(*std_type))
+                    .map(|value| Parts {
+                        when: Some(self.tagged_holding(&|| place.read(self), *std_type)),
+                        parts: vec![(
+                            PartStep::Payload(StdPayload::Tagged),
+                            place.clone().index(PatternIndex::Number(0)),
+                            value.clone(),
+                        )],
+                    })
+                    .into_iter()
+                    .collect()
+            }
             // An entry's variant holds the entry itself, occupied or vacant.
             Type::Std(StdType::HashEntry(EntryVariant::Entry), arguments) => self.entry_parts(
                 CollectionKind::HashMap,

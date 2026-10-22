@@ -139,6 +139,7 @@ pub mod generic_options;
 
 // Copies by shape with a leaf that is Copy through a supertrait
 pub mod copy_shapes;
+pub mod cows;
 
 // Copies by shape of generic structs and enums with nested fields
 pub mod copy_nested;

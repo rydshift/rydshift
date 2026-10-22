@@ -8,6 +8,7 @@ mod option_result;
 mod ranges;
 mod records;
 
+use super::calls::cows::CowMember;
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::TsCodegen;
@@ -26,7 +27,6 @@ use crate::ir::operator::BinaryOp;
 use crate::ir::std_item::clone::CloneFunction;
 use crate::ir::std_item::duration::DurationFunction;
 use crate::ir::std_item::hint::HintFunction;
-use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::std_item::num::NumFunction;
 use crate::ir::std_item::ops::OpsFunction;
 use crate::ir::std_item::ownership::Drops;
@@ -156,15 +156,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.collection_method(call, impls, layouts, arguments, values.collect(), span)
             }
             StdItem::Library(function) => {
-                // A `Cow` of a slice is the slice, which `into_owned` copies into a vector.
-                let (namespace, member) = if function == LibraryFunction::CowIntoOwned
-                    && arguments
-                        .first()
-                        .is_some_and(|cow| matches!(cow.ty.peel_references(), Type::Slice(_)))
-                {
-                    (RuntimeValue::Vec, VecMethod::ToVec.as_str())
-                } else {
-                    library_member(function)
+                let mut values = values.peekable();
+                let (namespace, member) = match self.cow_member(function, arguments) {
+                    Some(CowMember::Runtime(member)) => (RuntimeValue::Cow, member),
+                    // `to_mut` of a `Cow` of `str` is the borrow of its text.
+                    Some(CowMember::Itself) => {
+                        return values.next().unwrap_or_else(|| {
+                            self.rejected(span, "rydshift: `to_mut` without its `Cow`")
+                        });
+                    }
+                    None => library_member(function),
                 };
                 let mut operands: Vec<_> = values.collect();
                 for proof in impls {

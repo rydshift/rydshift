@@ -14,6 +14,7 @@ use crate::codegen::typescript::runtime::cells::{CellMember, GuardMember, LockMe
 use crate::codegen::typescript::runtime::collection::CollectionMethod;
 use crate::codegen::typescript::runtime::dynamic::DynField;
 use crate::codegen::typescript::runtime::javascript::{RcField, ResultField, std_field_member};
+use crate::ir::constructor::TaggedVariant;
 use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
@@ -88,7 +89,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .into_iter()
                 .collect(),
-            StdDrop::Tagged => first
+            StdDrop::Tagged => arguments
+                .get(TaggedVariant::held_argument(std_type))
                 .and_then(|value| {
                     let inner =
                         self.drop_call(value, js.index(read(), js.number(index_number(0))))?;

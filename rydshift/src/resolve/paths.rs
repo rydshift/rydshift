@@ -45,10 +45,17 @@ impl TransparentWrapper {
     }
 }
 
-/// `borrow::Cow`, which the IR has of `str` and of slices of `Copy` values: what it borrows or
-/// owns, which nothing translated tells apart.
+/// `borrow::Cow`.
 pub(super) fn is_cow(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
     std_path(tcx, def_id) == COW_PATH
+}
+
+/// Whether `ty` is a `Cow` of `str`, which the IR has as its text: what it borrows or owns,
+/// which nothing translated tells apart.
+pub(super) fn is_text_cow<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
+    matches!(ty.kind(), TyKind::Adt(adt, args)
+        if is_cow(tcx, adt.did())
+            && args.types().next().is_some_and(|borrowed| matches!(borrowed.kind(), TyKind::Str)))
 }
 
 const COW_PATH: &str = "alloc::borrow::Cow";

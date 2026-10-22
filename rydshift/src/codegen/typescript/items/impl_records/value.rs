@@ -198,13 +198,18 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|(_, name)| self.js.ident(name))
                 },
             ));
-            // A method with type parameters of its own leaves them all to be inferred.
+            // A method with type parameters of its own leaves them all to be inferred, and so
+            // does one of an impl whose bounds name associated types, which it declares.
+            let inferred = own_parameters
+                || !self
+                    .bound_projections(None, &implementation.generics)
+                    .is_empty();
             let type_arguments = implementation
                 .generics
                 .params
                 .iter()
                 .filter_map(|param| match param.kind {
-                    GenericParamKind::Type if !own_parameters => {
+                    GenericParamKind::Type if !inferred => {
                         Some(self.compile_type(&Type::Parameter(param.id.clone())))
                     }
                     GenericParamKind::Type | GenericParamKind::Const(_) => None,

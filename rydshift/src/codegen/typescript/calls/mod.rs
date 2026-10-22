@@ -5,6 +5,7 @@ mod any;
 mod cells;
 pub(super) mod collection_methods;
 pub(in crate::codegen::typescript) mod collections;
+pub(in crate::codegen::typescript) mod cows;
 mod errors;
 mod flatten;
 mod hashers;

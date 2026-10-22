@@ -97,6 +97,13 @@ impl StdConstructor {
                 _ => None,
             };
         }
+        if ty == StdType::Cow {
+            return match variant {
+                "Borrowed" => Some(Self::Tagged(TaggedVariant::CowBorrowed)),
+                "Owned" => Some(Self::Tagged(TaggedVariant::CowOwned)),
+                _ => None,
+            };
+        }
         if ty == StdType::Bound {
             return match variant {
                 "Included" => Some(Self::Tagged(TaggedVariant::BoundIncluded)),
@@ -118,6 +125,8 @@ pub enum TaggedVariant {
     BoundIncluded,
     BoundExcluded,
     BoundUnbounded,
+    CowBorrowed,
+    CowOwned,
 }
 
 impl TaggedVariant {
@@ -129,25 +138,40 @@ impl TaggedVariant {
             Self::BoundIncluded => "Included",
             Self::BoundExcluded => "Excluded",
             Self::BoundUnbounded => "Unbounded",
+            Self::CowBorrowed => "Borrowed",
+            Self::CowOwned => "Owned",
         }
     }
 
     /// Whether the variant holds a value.
     pub const fn holds(self) -> bool {
         match self {
-            Self::PollReady | Self::BoundIncluded | Self::BoundExcluded => true,
+            Self::PollReady
+            | Self::BoundIncluded
+            | Self::BoundExcluded
+            | Self::CowBorrowed
+            | Self::CowOwned => true,
             Self::PollPending | Self::BoundUnbounded => false,
         }
     }
 
-    /// The variants of `ty` that hold a value, where its values are tagged.
+    /// The variants of `ty` that hold a value it drops, where its values are tagged: a `Cow`
+    /// drops what it owns and not what it borrows.
     pub fn holding(ty: StdType) -> &'static [Self] {
         if ty == StdType::Poll {
             &[Self::PollReady]
         } else if ty == StdType::Bound {
             &[Self::BoundIncluded, Self::BoundExcluded]
+        } else if ty == StdType::Cow {
+            &[Self::CowOwned]
         } else {
             &[]
         }
+    }
+
+    /// Which of the type arguments of `ty` is the type of the value it drops: the owned type of
+    /// a `Cow`, the first of any other.
+    pub fn held_argument(ty: StdType) -> usize {
+        usize::from(ty == StdType::Cow)
     }
 }

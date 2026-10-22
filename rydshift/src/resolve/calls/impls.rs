@@ -1,7 +1,7 @@
 //! Trait implementations selected by standard-library calls.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::GenericArgsRef;
+use rustc_middle::ty::{GenericArgsRef, TyKind};
 
 use super::super::body::BodyResolver;
 use super::site::CallSite;
@@ -145,6 +145,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Hint(HintFunction::BlackBox) => Vec::new(),
             // These take nothing but their operands, and a record to order a key by.
             // `max_by_key` and `min_by_key` compare the keys by `PartialOrd::lt`.
+            // A `Cow` that is not text owns by the `ToOwned` of what it borrows.
+            StdItem::Library(LibraryFunction::CowIntoOwned | LibraryFunction::CowToMut) => {
+                generic_args
+                    .types()
+                    .next()
+                    .filter(|borrowed| !matches!(borrowed.kind(), TyKind::Str))
+                    .map(|borrowed| self.prove(StdTrait::ToOwned, borrowed, &[], span))
+                    .into_iter()
+                    .collect()
+            }
             // `Bound::cloned` clones what its bound borrows.
             StdItem::Library(LibraryFunction::BoundCloned) => generic_args
                 .types()

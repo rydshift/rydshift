@@ -5,7 +5,7 @@ use rustc_middle::ty::{ConstKind, Ty, TyKind};
 use rustc_span::Span;
 
 use super::super::body::BodyResolver;
-use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
+use super::super::paths::{is_text_cow, is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
 use crate::ir::call::{Call, CallItem};
 use crate::ir::constructor::StdConstructor;
@@ -161,7 +161,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             // A `Cow` of `str` is its text, borrowed or owned alike.
             ExprKind::Adt(adt)
-                if is_cow(self.resolver.tcx, adt.adt_def.did())
+                if is_text_cow(self.resolver.tcx, expr.ty)
                     && let [text] = &*adt.fields =>
             {
                 let text = self.expr(text.expr);

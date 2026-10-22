@@ -216,6 +216,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::Reverse => RuntimeValue::Reverse,
         StdType::Poll => RuntimeValue::Poll,
         StdType::Bound => RuntimeValue::Bound,
+        StdType::Cow => RuntimeValue::Cow,
         StdType::HashMap => RuntimeValue::HashMap,
         StdType::HashSet => RuntimeValue::HashSet,
         StdType::BTreeMap => RuntimeValue::BTreeMap,

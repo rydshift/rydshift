@@ -97,6 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RangeView
             | StdType::Poll
             | StdType::Bound
+            | StdType::Cow
             | StdType::Pin
             | StdType::FmtError
             | StdType::Formatter
@@ -198,6 +199,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RangeView
             | StdType::Poll
             | StdType::Bound
+            | StdType::Cow
             | StdType::Pin
             | StdType::FmtError
             | StdType::Formatter

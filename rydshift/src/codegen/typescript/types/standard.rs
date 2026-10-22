@@ -30,6 +30,24 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map(|argument| self.compile_type(argument))
                     .collect(),
             ),
+            // What it borrows, borrowed, and what owns one.
+            Type::Std(StdType::Cow, arguments) => self.runtime_type_with_arguments(
+                RuntimeType::Cow,
+                arguments
+                    .iter()
+                    .enumerate()
+                    .map(|(index, argument)| {
+                        if index == 0 {
+                            self.compile_type(&Type::Reference {
+                                mutable: false,
+                                pointee: Box::new(argument.clone()),
+                            })
+                        } else {
+                            self.compile_type(argument)
+                        }
+                    })
+                    .collect(),
+            ),
             Type::Std(StdType::Bound, arguments) => self.runtime_type_with_arguments(
                 RuntimeType::Bound,
                 arguments
@@ -265,6 +283,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::RangeView
                     | StdType::Poll
                     | StdType::Bound
+                    | StdType::Cow
                     | StdType::Pin
                     | StdType::VecSplice
                     | StdType::Windows

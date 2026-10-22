@@ -169,6 +169,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: IntoIterator call without a value"),
             };
         }
+        // A `Cow` is made from what it borrows or owns, and dereferences to it.
+        if let Type::Std(StdType::Cow, _) = proof.trait_ref.self_ty.peel_references() {
+            if method == StdTraitMethodName::Deref {
+                return self.cow_deref(arguments, span);
+            }
+            if method == StdTraitMethodName::From
+                && let Some(source) = proof.trait_ref.arguments.first()
+            {
+                return self.cow_from(source, arguments, span);
+            }
+        }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self.index),

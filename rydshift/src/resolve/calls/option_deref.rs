@@ -4,7 +4,7 @@ use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::Span;
 
 use super::super::body::BodyResolver;
-use super::super::paths::{is_cow, std_path};
+use super::super::paths::{is_text_cow, std_path};
 use crate::ir::call::Proof;
 use crate::ir::std_item::option_result::OptionResultFunction;
 use crate::ir::std_item::{StdTrait, StdType};
@@ -16,7 +16,7 @@ fn deref_is_erased<'tcx>(resolver: &BodyResolver<'_, 'tcx>, ty: Ty<'tcx>) -> boo
         TyKind::Ref(..) => true,
         // `Cow<str>` is a `String` in the IR.
         TyKind::Adt(adt, _) => {
-            is_cow(resolver.resolver.tcx, adt.did())
+            is_text_cow(resolver.resolver.tcx, ty)
                 || matches!(
                     StdType::parse(&std_path(resolver.resolver.tcx, adt.did())),
                     Some(StdType::String | StdType::Vec | StdType::Box | StdType::Rc)

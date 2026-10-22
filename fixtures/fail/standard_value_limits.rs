@@ -1,7 +1,7 @@
-// What the resolver has no form for among the standard library's values and the language's:
-// a `Cow` of values that are not `Copy`, an address matched by its variants, `?` on a value
-// whose `Try` is not one the translation makes, a trait object held in a struct of the crate
-// with a destructor, and a standard function with no form taken as a value.
+// What the resolver has no form for among the standard library's values and the language's: an
+// address matched by its variants, a `Cow` of `str` matched by its variants, which is its text,
+// `?` on a value whose `Try` is not one the translation makes, a trait object held in a struct of
+// the crate with a destructor, and a standard function with no form taken as a value.
 
 use std::borrow::Cow;
 use std::ops::ControlFlow;
@@ -18,13 +18,6 @@ impl Show for u8 {
 
 pub struct Wrap<T: ?Sized>(pub T);
 
-pub fn names(names: Cow<'_, [String]>) -> usize {
-//~^ ERROR rydshift: a `Cow` of anything but `str` or a slice of `Copy` values is not supported
-    names.len()
-    //~^ ERROR rydshift: a `Cow` of anything but `str` or a slice of `Copy` values is not supported
-    //~^^ ERROR rydshift: a `Cow` of anything but `str` or a slice of `Copy` values is not supported
-}
-
 pub fn version(address: std::net::IpAddr) -> u8 {
 //~^ ERROR rydshift: the type `std::net::IpAddr` is not supported
     match address {
@@ -34,6 +27,11 @@ pub fn version(address: std::net::IpAddr) -> u8 {
         std::net::IpAddr::V6(_) => 6,
         //~^ ERROR rydshift: this standard-library pattern is not supported
     }
+}
+
+pub fn replaced(bytes: &[u8]) -> bool {
+    matches!(String::from_utf8_lossy(bytes), Cow::Owned(_))
+    //~^ ERROR rydshift: this standard-library pattern is not supported
 }
 
 pub fn flow(value: ControlFlow<u8, u8>) -> ControlFlow<u8, u8> {

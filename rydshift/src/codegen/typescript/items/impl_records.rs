@@ -11,7 +11,7 @@ use super::super::{BoundDictionary, TsCodegen};
 use super::substitutions::substitute_trait_ref;
 use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
-use crate::ir::generics::GenericParamKind;
+use crate::ir::generics::{GenericParamKind, TraitRef};
 use crate::ir::item::Impl;
 use crate::ir::types::Type;
 
@@ -48,6 +48,24 @@ impl<'a> TsCodegen<'_, 'a> {
                     associated.ty.clone(),
                 )
             }));
+        // Each associated type of its own parameters that the records of its bounds name is a
+        // type parameter of the record's factory, as of a generic function.
+        let (before, associated) = self.bind_own_projections(&implementation.generics, []);
+        let statement =
+            self.impl_record_statement(implementation, trait_ref, glue_params, &associated);
+        self.restore_projections(before);
+        statement
+    }
+
+    /// The declaration of the record of `implementation`, an impl of `trait_ref`: the record, or
+    /// the factory that makes it from the records of its bounds, which declares `associated`.
+    fn impl_record_statement(
+        &self,
+        implementation: &Impl,
+        trait_ref: &TraitRef,
+        glue_params: Vec<JsParam<'a>>,
+        associated: &[String],
+    ) -> Option<Statement<'a>> {
         let trait_item = self.index.user_trait(trait_ref.trait_id);
         let name = &self.naming.symbols.get(&implementation.symbol)?.binding;
         let span = self.krate.symbols.get(implementation.symbol)?.span;
@@ -166,6 +184,10 @@ impl<'a> TsCodegen<'_, 'a> {
                             }),
                             GenericParamKind::Const(_) => None,
                         })
+                        .chain(associated.iter().map(|name| TypeParam {
+                            name: name.clone(),
+                            constraint: None,
+                        }))
                         .collect(),
                     params,
                     return_type,

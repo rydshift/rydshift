@@ -334,6 +334,7 @@ impl Type {
             | StdType::RangeView
             | StdType::Poll
             | StdType::Bound
+            | StdType::Cow
             | StdType::Pin
             | StdType::VecSplice
             | StdType::Windows

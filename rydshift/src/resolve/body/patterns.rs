@@ -7,7 +7,7 @@ use rustc_middle::thir::{Pat, PatKind, PatRangeBoundary};
 use rustc_middle::ty::{Ty, TyKind, Value};
 use rustc_span::Span;
 
-use super::super::paths::std_path;
+use super::super::paths::{is_text_cow, std_path};
 use super::BodyResolver;
 use super::bindings::{collect_pattern_bindings, replace_pattern_bindings};
 use crate::ir::constructor::StdConstructor;
@@ -98,7 +98,9 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     }
                 } else {
                     let variant = adt_def.variant(*variant_index).name.as_str();
+                    // A `Cow` of `str` is its text, whose variant nothing can tell.
                     let constructor = StdType::parse(&std_path(self.resolver.tcx, adt_def.did()))
+                        .filter(|_| !is_text_cow(self.resolver.tcx, pattern.ty))
                         .and_then(|ty| StdConstructor::parse(ty, variant));
                     match constructor {
                         Some(

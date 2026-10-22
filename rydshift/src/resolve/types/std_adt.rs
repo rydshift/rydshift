@@ -1,15 +1,14 @@
 //! Standard library algebraic data types.
 
-use rustc_middle::ty::{
-    AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, TypingEnv, Unnormalized,
-};
+use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
 use rustc_span::{Span, sym};
 
 use super::super::Resolver;
 use super::super::paths::{is_cow, is_random_state, is_transparent_wrapper, std_path};
-use super::super::selection::select_impl;
-use crate::ir::std_item::StdType;
+use super::super::selection::{select_impl, std_trait_def};
 use crate::ir::std_item::iterator_type::{NamedTypes, StdIterator};
+use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::types::StdAssociatedType;
 use crate::ir::types::Type;
 
 impl<'tcx> Resolver<'tcx> {
@@ -25,31 +24,17 @@ impl<'tcx> Resolver<'tcx> {
         {
             return self.resolve_type(wrapped, span);
         }
-        // A `Cow` is what it borrows or owns, which nothing translated tells apart: its
-        // variants are not matched, and a slice of `Copy` values is cloned and dropped alike
-        // either way.
+        // A `Cow` of `str` is its text, which nothing translated tells borrowed from owned: its
+        // variants are not matched. Any other borrows or owns, which the runtime tells apart.
         if is_cow(self.tcx, adt.did()) {
-            let borrowed = args.types().next();
-            if borrowed.is_some_and(|borrowed| matches!(borrowed.kind(), TyKind::Str)) {
+            let Some(borrowed) = args.types().next() else {
+                return self.unresolved_type(ty, span);
+            };
+            if matches!(borrowed.kind(), TyKind::Str) {
                 return Type::Std(StdType::String, Vec::new());
             }
-            if let Some(element) = borrowed.and_then(|borrowed| match borrowed.kind() {
-                TyKind::Slice(element) => Some(*element),
-                _ => None,
-            }) && self
-                .tcx
-                .type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), element)
-            {
-                return Type::Reference {
-                    mutable: false,
-                    pointee: Box::new(Type::Slice(Box::new(self.resolve_type(element, span)))),
-                };
-            }
-            self.error(
-                span,
-                "rydshift: a `Cow` of anything but `str` or a slice of `Copy` values is not supported",
-            );
-            return Type::Never;
+            let owned = self.owned_type(borrowed, span);
+            return Type::Std(StdType::Cow, vec![self.resolve_type(borrowed, span), owned]);
         }
         let path = std_path(self.tcx, adt.did());
         // `future::ready`'s future is a future of what it holds, which it drops unpolled.
@@ -133,6 +118,7 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::Waker => 0,
                     StdType::Poll => 1,
                     StdType::Bound | StdType::RangeView => 1,
+                    StdType::Cow => 2,
                     StdType::Pin => 1,
                     StdType::CharIndices
                     | StdType::Bytes
@@ -284,5 +270,28 @@ impl<'tcx> Resolver<'tcx> {
                 _ => {}
             }
         }
+    }
+
+    /// `<borrowed as ToOwned>::Owned`: the type that owns a `borrowed`.
+    fn owned_type(&self, borrowed: Ty<'tcx>, span: Span) -> Type {
+        let tcx = self.tcx;
+        let owned = std_trait_def(tcx, StdTrait::ToOwned).and_then(|to_owned| {
+            tcx.associated_item_def_ids(to_owned)
+                .iter()
+                .copied()
+                .find(|item| {
+                    StdAssociatedType::parse(tcx.item_name(*item).as_str())
+                        == Some(StdAssociatedType::Owned)
+                })
+        });
+        let Some(owned) = owned else {
+            self.error(span, "rydshift: `ToOwned` has no `Owned`");
+            return Type::Never;
+        };
+        let projection = Ty::new_projection(tcx, IsRigid::No, owned, [borrowed]);
+        let normalized = tcx
+            .try_normalize_erasing_regions(self.typing_env(), Unnormalized::new_wip(projection))
+            .unwrap_or(projection);
+        self.resolve_type(normalized, span)
     }
 }
