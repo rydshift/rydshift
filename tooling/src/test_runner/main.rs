@@ -8,6 +8,7 @@ mod fixture_modules;
 mod fixtures;
 mod identity;
 mod layout;
+mod layouts;
 mod pool;
 mod process;
 mod published;
@@ -17,11 +18,13 @@ mod suite;
 #[path = "../suites.rs"]
 mod suites;
 mod typecheck;
+mod written;
 
 use std::time::Instant;
 
 use arguments::{Arguments, Config, RunnerError, USAGE, parse_arguments};
 use fixtures::{build_mirror, check_requests, declared_modules, list_entries, select_modules};
+use layouts::check_layouts;
 use process::{required_binary, workspace_root};
 use published::Variant;
 use rejections::check_rejections;
@@ -74,13 +77,20 @@ fn run(config: Config) -> Result<bool, RunnerError> {
             )?);
         }
     }
-    // The rejection suite runs with everything, not for a subset of modules or suites.
-    let rejections = if config.is_full() && config.requested_suites.is_empty() {
+    // The rejection and layout suites run with everything, not for a subset of modules or
+    // suites.
+    let everything = config.is_full() && config.requested_suites.is_empty();
+    let rejections = if everything {
         check_rejections(&tools.root, &tools.rydshift, &config)?
     } else {
         Vec::new()
     };
-    print_reports(&reports, &rejections, &config);
+    let layouts = if everything {
+        check_layouts(&tools.root, &tools.rydshift, &config)?
+    } else {
+        Vec::new()
+    };
+    print_reports(&reports, &rejections, &layouts, &config);
     println!(
         "Ran in {:.1}s with {} jobs",
         started.elapsed().as_secs_f64(),
@@ -89,7 +99,8 @@ fn run(config: Config) -> Result<bool, RunnerError> {
     Ok(reports.iter().all(|report| report.passed(config.no_run))
         && rejections
             .iter()
-            .all(|rejection| rejection.problem.is_none()))
+            .all(|rejection| rejection.problem.is_none())
+        && layouts.iter().all(|layout| layout.problem.is_none()))
 }
 
 /// Runs `suite` again against its dependencies published, with every report named for it.

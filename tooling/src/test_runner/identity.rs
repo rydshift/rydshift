@@ -2,7 +2,6 @@
 //! build opted in to WebAssembly.
 
 use std::collections::BTreeMap;
-use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -10,34 +9,7 @@ use super::arguments::RunnerError;
 use super::process::{BUILD_TIMEOUT, process_failure, remove_directory, run_command};
 use super::suites::Suite;
 use super::typecheck::TSCONFIG;
-
-/// Every file under `directory`, by its path from there.
-fn files(directory: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>, RunnerError> {
-    let mut found = BTreeMap::new();
-    let mut pending = vec![directory.to_path_buf()];
-    while let Some(current) = pending.pop() {
-        let listing = fs::read_dir(&current).map_err(|error| {
-            RunnerError::io(format!("failed to list {}", current.display()), error)
-        })?;
-        for entry in listing {
-            let path = entry
-                .map_err(|error| {
-                    RunnerError::io(format!("failed to list {}", current.display()), error)
-                })?
-                .path();
-            if path.is_dir() {
-                pending.push(path);
-                continue;
-            }
-            let content = fs::read(&path).map_err(|error| {
-                RunnerError::io(format!("failed to read {}", path.display()), error)
-            })?;
-            let relative = path.strip_prefix(directory).unwrap_or(&path).to_path_buf();
-            found.insert(relative, content);
-        }
-    }
-    Ok(found)
-}
+use super::written::files;
 
 /// How the two sets of generated files differ, or `None` when they are the same.
 fn difference(

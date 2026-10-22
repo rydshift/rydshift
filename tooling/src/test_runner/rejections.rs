@@ -43,7 +43,8 @@ struct Rejection {
     unwritten: Option<PathBuf>,
 }
 
-fn list_fixtures(directory: &Path) -> Result<Vec<PathBuf>, RunnerError> {
+/// The fixtures in `directory`: each program in a file of its own, and each package.
+pub(super) fn list_fixtures(directory: &Path) -> Result<Vec<PathBuf>, RunnerError> {
     let listing = fs::read_dir(directory).map_err(|error| {
         RunnerError::io(format!("failed to list {}", directory.display()), error)
     })?;

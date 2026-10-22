@@ -3,6 +3,7 @@
 use super::arguments::Config;
 use super::compare::EntryReport;
 use super::fixtures::CompileFailure;
+use super::layouts::LayoutReport;
 use super::process::text;
 use super::rejections::RejectReport;
 use super::suite::SuiteReport;
@@ -138,13 +139,23 @@ fn verdict(passed: bool) -> &'static str {
     if passed { "PASS" } else { "FAIL" }
 }
 
-pub(super) fn print_reports(suites: &[SuiteReport], rejections: &[RejectReport], config: &Config) {
+pub(super) fn print_reports(
+    suites: &[SuiteReport],
+    rejections: &[RejectReport],
+    layouts: &[LayoutReport],
+    config: &Config,
+) {
     for suite in suites {
         print_details(suite, config);
     }
     for rejection in rejections {
         if let Some(problem) = &rejection.problem {
             println!("fail/{}: {problem}", rejection.name);
+        }
+    }
+    for layout in layouts {
+        if let Some(problem) = &layout.problem {
+            println!("crates/{}: {problem}", layout.name);
         }
     }
     println!();
@@ -159,6 +170,10 @@ pub(super) fn print_reports(suites: &[SuiteReport], rejections: &[RejectReport],
     for rejection in rejections {
         let name = format!("fail/{}", rejection.name);
         println!("{name:<29}  {}", verdict(rejection.problem.is_none()));
+    }
+    for layout in layouts {
+        let name = format!("crates/{}", layout.name);
+        println!("{name:<29}  {}", verdict(layout.problem.is_none()));
     }
     let binary_verdicts = verdicts(suites, |suite| suite.binaries.as_slice(), config);
     let binaries = binary_verdicts.len();
@@ -186,6 +201,13 @@ pub(super) fn print_reports(suites: &[SuiteReport], rejections: &[RejectReport],
     );
     if binaries != 0 {
         totals.push_str(&format!(", {passed_binaries}/{binaries} binaries"));
+    }
+    if !layouts.is_empty() {
+        let laid_out = layouts
+            .iter()
+            .filter(|layout| layout.problem.is_none())
+            .count();
+        totals.push_str(&format!(", {laid_out}/{} layouts", layouts.len()));
     }
     println!("{totals}");
 }

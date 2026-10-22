@@ -188,6 +188,8 @@ code in the parity suite and the vanilla playground.
   an `async fn`: the fixture probe polls its future with a waker that does nothing until it is
   ready, and the Deno driver does the same through the runtime's `Future.drive`.
   `fail/` holds programs the compiler must reject, each a single file or a package directory.
+  `crates/` holds packages that pin the output layout: each lists in its `layout.txt` every file
+  its build writes.
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
   in to WebAssembly: its modules have functions set aside for an island. `wrapping/` is one
   (`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the
@@ -387,6 +389,12 @@ or listed in `tooling/tests/diagnostics.txt`, as `internal` (a step met what an 
 hands on) or `environment` (the machine, the toolchain or the build's configuration); the gate in
 `tooling/tests/diagnostics.rs` fails on any other, and on a listed one a fixture expects or the
 compiler no longer has. A new diagnostic a program can reach gets a reject fixture.
+
+With no modules named, it also builds each package in `fixtures/crates/` through its manifest and
+requires the files it writes to be exactly those its `layout.txt` lists, one path per line from
+the output directory: a crate opted in to WebAssembly with nothing set aside, modules in files of
+their own, top-level modules named as the root, the binaries and the dependencies, and a library
+with binaries.
 
 Each program in `fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
 runner runs each natively and under Deno and compares stdout and stderr byte for byte and the

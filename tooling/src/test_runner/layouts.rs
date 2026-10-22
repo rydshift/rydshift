@@ -1,0 +1,117 @@
+//! The layout suite: each crate under `fixtures/crates/` is built through its manifest, and must
+//! write exactly the files its `layout.txt` lists, one path per line from the output directory.
+
+use std::collections::BTreeSet;
+use std::fs;
+use std::path::Path;
+use std::process::Command;
+
+use super::arguments::{Config, RunnerError};
+use super::pool::run_in_pool;
+use super::process::{BUILD_TIMEOUT, process_failure, remove_directory, run_command};
+use super::rejections::list_fixtures;
+use super::written::files;
+
+/// The file a crate fixture lists what its build writes in.
+const LAYOUT: &str = "layout.txt";
+
+pub(super) struct LayoutReport {
+    pub(super) name: String,
+    /// What the build wrote that its layout does not list, or the other way about, or why it
+    /// failed; `None` when it wrote what the layout lists.
+    pub(super) problem: Option<String>,
+}
+
+pub(super) fn check_layouts(
+    root: &Path,
+    rydshift: &Path,
+    config: &Config,
+) -> Result<Vec<LayoutReport>, RunnerError> {
+    let crates = list_fixtures(&root.join("fixtures/crates"))?;
+    run_in_pool(crates, config.jobs, |fixture| {
+        let name = fixture
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let output_directory = root.join("target/rydshift-layout").join(&name);
+        remove_directory(&output_directory)?;
+        let layout = fixture.join(LAYOUT);
+        let listed = fs::read_to_string(&layout).map_err(|error| {
+            RunnerError::io(format!("failed to read {}", layout.display()), error)
+        })?;
+        let expected: BTreeSet<String> = listed
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .map(str::to_owned)
+            .collect();
+        // A target directory outside the fixture, so building one leaves nothing in the tree.
+        let mut command = Command::new(rydshift);
+        command
+            .arg("build")
+            .arg("--manifest-path")
+            .arg(fixture.join("Cargo.toml"))
+            .arg("--out")
+            .arg(&output_directory)
+            .env(
+                "CARGO_TARGET_DIR",
+                root.join("target/rydshift-layout-build").join(&name),
+            );
+        let output = run_command(command, root, BUILD_TIMEOUT, config.verbose)?;
+        let problem = if !output.status.success() || output.timed_out {
+            Some(format!("the build failed\n{}", process_failure(&output)))
+        } else {
+            let written: BTreeSet<String> = files(&output_directory)?
+                .into_keys()
+                .map(|path| {
+                    path.components()
+                        .map(|part| part.as_os_str().to_string_lossy().into_owned())
+                        .collect::<Vec<_>>()
+                        .join("/")
+                })
+                .collect();
+            difference(&expected, &written)
+        };
+        Ok(LayoutReport { name, problem })
+    })?
+    .into_iter()
+    .collect()
+}
+
+/// What the layout lists that the build did not write, and what it wrote that the layout does
+/// not list; `None` when they are the same.
+fn difference(expected: &BTreeSet<String>, written: &BTreeSet<String>) -> Option<String> {
+    let missing: Vec<_> = expected.difference(written).cloned().collect();
+    let unexpected: Vec<_> = written.difference(expected).cloned().collect();
+    if missing.is_empty() && unexpected.is_empty() {
+        return None;
+    }
+    let mut problem = Vec::new();
+    if !missing.is_empty() {
+        problem.push(format!("not written: {}", missing.join(", ")));
+    }
+    if !unexpected.is_empty() {
+        problem.push(format!("not listed: {}", unexpected.join(", ")));
+    }
+    Some(problem.join("; "))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+
+    use super::difference;
+
+    fn set(paths: &[&str]) -> BTreeSet<String> {
+        paths.iter().map(|path| (*path).to_owned()).collect()
+    }
+
+    #[test]
+    fn a_layout_is_the_files_written_exactly() {
+        assert_eq!(difference(&set(&["index.ts"]), &set(&["index.ts"])), None);
+        assert_eq!(
+            difference(&set(&["index.ts", "a.ts"]), &set(&["index.ts", "b.ts"])),
+            Some("not written: a.ts; not listed: b.ts".to_owned())
+        );
+    }
+}
