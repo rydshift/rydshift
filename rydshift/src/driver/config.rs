@@ -232,7 +232,7 @@ mod tests {
     fn config_refuses_a_decision_or_strategy_it_does_not_know_and_says_where() {
         assert_eq!(
             Config::parse("[translation]\nintegers = \"saturating\"\n"),
-            Err("`translation`: `saturating` is no strategy of `integers`: its strategies are `wrapping` and `checked`".to_owned())
+            Err("`translation`: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked` and `bigint`".to_owned())
         );
         assert_eq!(
             Config::parse("[translation.modules.\"codec::money\"]\nnumbers = \"wrapping\"\n"),

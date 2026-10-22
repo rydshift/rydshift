@@ -14,6 +14,14 @@ use crate::translation::{Integers, Settings};
 /// The path of the attribute: `rydshift::translate`.
 const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
 
+/// Why `written`, a decision that decides how values are held, is set in no scope narrower than
+/// the build.
+fn only_for_the_build(written: &str) -> String {
+    format!(
+        "rydshift: `{written}` decides how values are held, which every crate of the program shares: it is set in `[translation]` alone"
+    )
+}
+
 /// The path a module is named by after its crate's name, as `[translation.modules]` names it.
 fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Vec<String> {
     let mut names: Vec<String> =
@@ -51,6 +59,13 @@ impl<'tcx> Resolver<'tcx> {
         }
         self.current.set(current);
         for scoped in &self.translation.modules {
+            if let Some(written) = scoped.settings.representation() {
+                self.error_unplaced(format!(
+                    "{} (`[translation.modules.\"{}\"]`)",
+                    only_for_the_build(&written),
+                    scoped.module
+                ));
+            }
             let names = |module: &LocalDefId| module_path(tcx, *module) == scoped.module.segments;
             let is_module = self.module_ids.keys().any(names);
             if !is_module {
@@ -81,6 +96,9 @@ impl<'tcx> Resolver<'tcx> {
             for entry in &list {
                 if let Err(message) = self.set_from(&mut settings, entry) {
                     self.error(entry.span(), format!("rydshift: {message}"));
+                } else if let Some(written) = settings.representation() {
+                    self.error(entry.span(), only_for_the_build(&written));
+                    settings.integers = None;
                 }
             }
         }
@@ -97,16 +115,22 @@ impl<'tcx> Resolver<'tcx> {
         settings.set(key.as_str(), value.as_str())
     }
 
-    /// What `[translation.modules]` sets for `module`.
+    /// What `[translation.modules]` sets for `module`, but what decides how values are held,
+    /// which is reported.
     fn table_settings(&self, module: LocalDefId) -> Settings {
         let path = module_path(self.tcx, module);
-        self.translation
+        let mut settings = self
+            .translation
             .modules
             .iter()
             .filter(|scoped| scoped.module.segments == path)
             .fold(Settings::default(), |settings, scoped| {
                 settings.within(&scoped.settings)
-            })
+            });
+        if settings.representation().is_some() {
+            settings.integers = None;
+        }
+        settings
     }
 
     /// What decides the translation of `def`: its own attribute, then that of each item and
@@ -135,6 +159,7 @@ impl<'tcx> Resolver<'tcx> {
         let overflow = match self.settings_at(def).integers? {
             Integers::Wrapping => Overflow::Wrapping,
             Integers::Checked => Overflow::Checked,
+            Integers::Bigint => return None,
         };
         (overflow != crate_overflow).then_some(overflow)
     }

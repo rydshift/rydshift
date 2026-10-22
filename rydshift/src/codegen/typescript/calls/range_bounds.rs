@@ -122,9 +122,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };
-        self.js.call(
+        let range = self.js.call(
             self.runtime_member(RuntimeValue::Bound, "range"),
             [value, record],
-        )
+        );
+        // The standard library reads the ends of a range of `usize`s as numbers.
+        let ends = proof.trait_ref.arguments.first().cloned();
+        let ty = Type::Std(StdType::Range, ends.into_iter().collect());
+        self.runtime_index(range, &ty)
     }
 }

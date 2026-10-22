@@ -2,7 +2,25 @@
 //! same operands.
 
 use super::RuntimeValue;
+use crate::ir::PointerSized;
 use crate::ir::std_item::library::LibraryFunction;
+
+/// `library_member`, the iterators whose items hold a byte offset counting in bigints for a
+/// crate whose `usize` is one.
+pub fn library_member_held(
+    function: LibraryFunction,
+    pointer_sized: PointerSized,
+) -> (RuntimeValue, &'static str) {
+    match (function, pointer_sized) {
+        (LibraryFunction::StrMatchIndices, PointerSized::Bigint) => {
+            (RuntimeValue::Str, "matchIndicesWide")
+        }
+        (LibraryFunction::StrRmatchIndices, PointerSized::Bigint) => {
+            (RuntimeValue::Str, "rmatchIndicesWide")
+        }
+        _ => library_member(function),
+    }
+}
 
 pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str) {
     match function {

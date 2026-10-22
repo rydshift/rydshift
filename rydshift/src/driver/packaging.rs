@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use super::link::{read_library, read_reach};
 use super::registry::entry_text;
 use crate::ir::Origin;
+use crate::ir::PointerSized;
 use crate::ir::symbol::CrateKey;
 use crate::link::{Failure, ItemPath};
 
@@ -40,6 +41,8 @@ pub(super) struct Packaged<'build> {
     /// Where the library's session kept what it says of the package.
     pub packaged: &'build Path,
     pub out: &'build Path,
+    /// How the translation holds `isize` and `usize`.
+    pub pointer_sized: PointerSized,
 }
 
 /// `jsr.json`.
@@ -90,6 +93,7 @@ pub(super) fn finish(packaged: &Packaged<'_>) -> Result<(), String> {
         &kept.features,
         packaged.specifier,
         &kept.absent,
+        packaged.pointer_sized,
     )?;
     write(&packaged.out.join("registry.toml"), &entry)?;
     print!("{entry}");

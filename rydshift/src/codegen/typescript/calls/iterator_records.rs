@@ -34,10 +34,11 @@ impl<'a> TsCodegen<'_, 'a> {
             });
             // The runtime's iterator gives the hint the standard one does.
             let size_hint = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
-                self.js.call(
+                let hint = self.js.call(
                     self.runtime_member(RuntimeValue::Iter, IterMethod::SizeHint.as_str()),
                     [iterator],
-                )
+                );
+                self.size_hint_held(hint, span)
             });
             // A standard iterator's first type argument is its item.
             let item = match bound.trait_ref.self_ty.peel_references() {
@@ -111,10 +112,17 @@ impl<'a> TsCodegen<'_, 'a> {
         method: IterMethod,
     ) -> JsExpression<'a> {
         let stepped = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
-            self.js.call(
+            let stepped = self.js.call(
                 self.runtime_member(RuntimeValue::Iter, method.as_str()),
                 [iterator],
-            )
+            );
+            // An exact size iterator's length is a `usize`, which the crate holds its own way.
+            match member {
+                IteratorRecordMethod::Len => self.runtime_index_held(stepped),
+                IteratorRecordMethod::Next
+                | IteratorRecordMethod::NextBack
+                | IteratorRecordMethod::SizeHint => stepped,
+            }
         });
         self.js.object([(member.as_str().to_string(), stepped)])
     }

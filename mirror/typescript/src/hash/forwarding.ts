@@ -1,10 +1,29 @@
 import { Hasher } from "./hash.ts";
 
+/** How the program holds an `isize` or a `usize`, made from its 64 bits. */
+export interface PointerSized<P> {
+	unsigned(bits: bigint): P;
+	signed(bits: bigint): P;
+}
+
+/** As numbers, which hold a value up to 2^53 exactly, and `usize::MAX` as 2^64. */
+export const NUMBERS: PointerSized<number> = {
+	unsigned: (bits) => Number(bits),
+	signed: (bits) => Number(BigInt.asIntN(64, bits)),
+};
+
+/** As bigints, for a build whose `integers` decision is `bigint`. */
+export const BIGINTS: PointerSized<bigint> = {
+	unsigned: (bits) => bits,
+	signed: (bits) => BigInt.asIntN(64, bits),
+};
+
 /**
  * The record of a program's own `Hasher`: the methods its impl writes, each taking the hasher
- * first. Each it leaves out is Rust's default.
+ * first. Each it leaves out is Rust's default. `P` is how the program holds an `isize` or a
+ * `usize`.
  */
-export interface HasherRecord<T> {
+export interface HasherRecord<T, P extends number | bigint = number> {
 	write(target: T, bytes: readonly number[]): undefined;
 	finish(target: T): bigint;
 	writeU8?(target: T, value: number): undefined;
@@ -12,22 +31,23 @@ export interface HasherRecord<T> {
 	writeU32?(target: T, value: number): undefined;
 	writeU64?(target: T, value: bigint): undefined;
 	writeU128?(target: T, value: bigint): undefined;
-	writeUsize?(target: T, value: number): undefined;
+	writeUsize?(target: T, value: P): undefined;
 	writeI8?(target: T, value: number): undefined;
 	writeI16?(target: T, value: number): undefined;
 	writeI32?(target: T, value: number): undefined;
 	writeI64?(target: T, value: bigint): undefined;
 	writeI128?(target: T, value: bigint): undefined;
-	writeIsize?(target: T, value: number): undefined;
-	writeLengthPrefix?(target: T, length: number): undefined;
+	writeIsize?(target: T, value: P): undefined;
+	writeLengthPrefix?(target: T, length: P): undefined;
 	writeStr?(target: T, value: string): undefined;
 }
 
 /** A program's own hasher, where the runtime hashes into one: each call is its impl's method or Rust's default. */
-class ForwardingHasher<T> extends Hasher {
+class ForwardingHasher<T, P extends number | bigint> extends Hasher {
 	constructor(
 		readonly target: T,
-		readonly record: HasherRecord<T>,
+		readonly record: HasherRecord<T, P>,
+		readonly pointer: PointerSized<P>,
 	) {
 		super();
 	}
@@ -60,8 +80,10 @@ class ForwardingHasher<T> extends Hasher {
 		return this.record.writeU128 ? this.record.writeU128(this.target, value) : super.writeU128(value);
 	}
 
-	override writeUsize(value: number): undefined {
-		return this.record.writeUsize ? this.record.writeUsize(this.target, value) : super.writeUsize(value);
+	override writeUsize(value: number | bigint): undefined {
+		return this.record.writeUsize
+			? this.record.writeUsize(this.target, this.pointer.unsigned(BigInt.asUintN(64, BigInt(value))))
+			: super.writeUsize(value);
 	}
 
 	override writeI8(value: number): undefined {
@@ -84,13 +106,15 @@ class ForwardingHasher<T> extends Hasher {
 		return this.record.writeI128 ? this.record.writeI128(this.target, value) : super.writeI128(value);
 	}
 
-	override writeIsize(value: number): undefined {
-		return this.record.writeIsize ? this.record.writeIsize(this.target, value) : super.writeIsize(value);
+	override writeIsize(value: number | bigint): undefined {
+		return this.record.writeIsize
+			? this.record.writeIsize(this.target, this.pointer.signed(BigInt.asUintN(64, BigInt(value))))
+			: super.writeIsize(value);
 	}
 
 	override writeLengthPrefix(length: number): undefined {
 		return this.record.writeLengthPrefix
-			? this.record.writeLengthPrefix(this.target, length)
+			? this.record.writeLengthPrefix(this.target, this.pointer.unsigned(BigInt(length)))
 			: super.writeLengthPrefix(length);
 	}
 
@@ -98,15 +122,23 @@ class ForwardingHasher<T> extends Hasher {
 		return this.record.writeStr ? this.record.writeStr(this.target, value) : super.writeStr(value);
 	}
 
-	/** An `isize` or a length written as a `usize` reaches the impl's `write_usize` as the number the program holds. */
+	/** An `isize` or a length written as a `usize` reaches the impl's `write_usize` as the program holds it. */
 	protected override usizeBits(bits: bigint): undefined {
 		return this.record.writeUsize
-			? this.record.writeUsize(this.target, Number(bits))
+			? this.record.writeUsize(this.target, this.pointer.unsigned(bits))
 			: super.usizeBits(bits);
 	}
 }
 
-/** `target`, a hasher of the program's, as the runtime's: what its impl's `record` writes, it writes. */
+/**
+ * `target`, a hasher of the program's, as the runtime's: what its impl's `record` writes, it
+ * writes, handing it an `isize` or a `usize` as `pointer` says the program holds one.
+ */
 export function of<T>(target: T, record: HasherRecord<T>): Hasher {
-	return new ForwardingHasher(target, record);
+	return new ForwardingHasher(target, record, NUMBERS);
+}
+
+/** `of`, for a build whose `isize` and `usize` are bigints. */
+export function ofWide<T>(target: T, record: HasherRecord<T, bigint>): Hasher {
+	return new ForwardingHasher(target, record, BIGINTS);
 }

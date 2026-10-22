@@ -461,6 +461,7 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
         ExpressionKind::FormatArguments { arguments, .. } => {
             visit_value(arguments, locals, moves);
         }
+        ExpressionKind::PointerCrossing { value, .. } => visit_value(value, locals, moves),
         ExpressionKind::Literal(_)
         | ExpressionKind::Item(_)
         | ExpressionKind::Static(_)

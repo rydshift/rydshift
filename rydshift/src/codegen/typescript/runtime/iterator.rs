@@ -3,12 +3,23 @@
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IteratorMethod {
     FromRecord,
+    /// `fromRecord` of a record whose `usize`s are bigints.
+    FromRecordWide,
 }
 
 impl IteratorMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::FromRecord => "fromRecord",
+            Self::FromRecordWide => "fromRecordWide",
+        }
+    }
+
+    /// The function that makes an iterator of a record, as the crate holds a `usize`.
+    pub const fn from_record(pointer_sized: crate::ir::PointerSized) -> Self {
+        match pointer_sized {
+            crate::ir::PointerSized::Number => Self::FromRecord,
+            crate::ir::PointerSized::Bigint => Self::FromRecordWide,
         }
     }
 }
@@ -54,6 +65,8 @@ impl IteratorRecordMethod {
 pub enum IterMethod {
     RepeatN,
     Enumerate,
+    /// `enumerate` for a crate whose `usize` is a bigint.
+    EnumerateWide,
     Filter,
     Map,
     Sum,
@@ -169,6 +182,7 @@ impl IterMethod {
         match self {
             Self::RepeatN => "repeatN",
             Self::Enumerate => "enumerate",
+            Self::EnumerateWide => "enumerateWide",
             Self::Filter => "filter",
             Self::Map => "map",
             Self::Sum => "sum",

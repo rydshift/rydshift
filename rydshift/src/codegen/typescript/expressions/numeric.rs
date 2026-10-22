@@ -17,7 +17,7 @@ impl<'a> TsCodegen<'_, 'a> {
         method: NumMethod,
     ) -> JsExpression<'a> {
         let namespace = match numeric {
-            Numeric::Int(int) => RuntimeValue::of_int(int),
+            Numeric::Int(int) => RuntimeValue::of_int(int, self.krate.pointer_sized),
             Numeric::Float(float) => RuntimeValue::of_float(float),
         };
         // These inherit the crate's overflow checks: without them, they wrap.

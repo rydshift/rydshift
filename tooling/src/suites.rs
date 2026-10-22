@@ -38,6 +38,12 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/threads",
         run: Run::Compared,
     },
+    // `isize` and `usize` as bigints, which hold their values past 2^53.
+    Suite {
+        package: "fixtures_bigint",
+        directory: "fixtures/bigint",
+        run: Run::Compared,
+    },
     // What `[translation]`, its module tables and `#[rydshift::translate(..)]` decide.
     Suite {
         package: "fixtures_translation",

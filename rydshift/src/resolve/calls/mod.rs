@@ -275,11 +275,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             }
         };
-        Expression {
+        let expression = Expression {
             kind,
             ty: self.ty(site.output, span),
             span: self.resolver.span(span),
-        }
+        };
+        self.resolver.crossing_pointers(expression, def_id)
     }
 
     /// Resolves static dispatch through a trait to the selected local impl method.

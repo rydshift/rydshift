@@ -1,11 +1,18 @@
 //! The runtime namespace of each numeric type.
 
 use super::RuntimeValue;
+use crate::ir::PointerSized;
 use crate::ir::types::{FloatType, IntType};
 
 impl RuntimeValue {
-    /// The namespace of an integer type's operations.
-    pub const fn of_int(int: IntType) -> Self {
+    /// The namespace of an integer type's operations, `isize` and `usize` as the crate holds
+    /// them.
+    pub const fn of_int(int: IntType, pointer_sized: PointerSized) -> Self {
+        match (int, pointer_sized) {
+            (IntType::Isize, PointerSized::Bigint) => return Self::IsizeWide,
+            (IntType::Usize, PointerSized::Bigint) => return Self::UsizeWide,
+            _ => {}
+        }
         match int {
             IntType::I8 => Self::I8,
             IntType::I16 => Self::I16,

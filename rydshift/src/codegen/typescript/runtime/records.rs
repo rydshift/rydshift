@@ -83,3 +83,28 @@ impl RefRecordMethod {
         }
     }
 }
+
+/// The functions of `Hasher` that make the runtime's hasher of a hasher of the program's.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum HasherForwarding {
+    Of,
+    /// For a program whose `isize` and `usize` are bigints, which its impl's methods take.
+    OfWide,
+}
+
+impl HasherForwarding {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Of => "of",
+            Self::OfWide => "ofWide",
+        }
+    }
+
+    /// The one for a crate that holds `isize` and `usize` as `pointer_sized` says.
+    pub const fn held(pointer_sized: crate::ir::PointerSized) -> Self {
+        match pointer_sized {
+            crate::ir::PointerSized::Number => Self::Of,
+            crate::ir::PointerSized::Bigint => Self::OfWide,
+        }
+    }
+}

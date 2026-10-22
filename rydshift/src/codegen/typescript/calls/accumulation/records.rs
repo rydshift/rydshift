@@ -37,7 +37,10 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let item = bound.trait_ref.arguments.first()?;
         let stepped = self.js.call(
-            self.runtime_member(RuntimeValue::Iter, IteratorMethod::FromRecord.as_str()),
+            self.runtime_member(
+                RuntimeValue::Iter,
+                IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+            ),
             [
                 self.js.ident(RecordParameter::Iterator.as_str()),
                 self.js.ident(TAKEN_RECORD),
@@ -212,7 +215,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let taken_record = || self.js.ident(TAKEN_RECORD);
         Some(
             self.js.call(
-                self.runtime_member(RuntimeValue::Iter, IteratorMethod::FromRecord.as_str()),
+                self.runtime_member(
+                    RuntimeValue::Iter,
+                    IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                ),
                 [
                     self.js.call(
                         self.js

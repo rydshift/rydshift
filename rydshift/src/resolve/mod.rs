@@ -16,6 +16,7 @@ mod items;
 mod layouts;
 mod literals;
 mod paths;
+mod pointer;
 mod reporting;
 mod selection;
 pub mod spans;
@@ -37,6 +38,7 @@ use crate::ir::island::{IslandHome, has_island_functions};
 use crate::ir::item::Item;
 use crate::ir::operator::{Overflow, Overflows};
 use crate::ir::pattern::AlternativesId;
+use crate::ir::pointer::{PointerSites, StdCallee};
 use crate::ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
 use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin, TargetFamily};
 use crate::island::classification::Hosting;
@@ -113,6 +115,9 @@ pub struct Resolver<'tcx> {
     translation: Translation,
     /// What `#[rydshift::translate(..)]` sets on each item read so far.
     attribute_settings: RefCell<FxHashMap<LocalDefId, Settings>>,
+    /// Where each standard function called so far has pointer-sized integers of its own, for
+    /// a crate that holds them as bigints.
+    pointer_sites: RefCell<FxHashMap<StdCallee, PointerSites>>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -360,6 +365,7 @@ pub fn declare_crate(
         host_items: RefCell::default(),
         translation,
         attribute_settings: RefCell::default(),
+        pointer_sites: RefCell::default(),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));
@@ -395,8 +401,8 @@ pub fn resolve_crate<'tcx>(
     let crate_wide = match resolver.translation.build.integers {
         Some(Integers::Wrapping) => Overflow::Wrapping,
         Some(Integers::Checked) => Overflow::Checked,
-        None if tcx.sess.overflow_checks() => Overflow::Checked,
-        None => Overflow::Wrapping,
+        Some(Integers::Bigint) | None if tcx.sess.overflow_checks() => Overflow::Checked,
+        Some(Integers::Bigint) | None => Overflow::Wrapping,
     };
     let overflow = Overflows::new(
         crate_wide,
@@ -469,6 +475,8 @@ pub fn resolve_crate<'tcx>(
             island: IslandHome::None,
             kind,
             overflow,
+            pointer_sized: resolver.pointer_sized(),
+            pointer_sites: resolver.pointer_sites.take().into_iter().collect(),
             target_family: if tcx
                 .sess
                 .target

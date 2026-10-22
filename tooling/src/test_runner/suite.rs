@@ -33,6 +33,16 @@ pub(super) struct SuiteReport {
 }
 
 impl SuiteReport {
+    /// Names each module and binary of the report for the variant of the suite it ran in.
+    pub(super) fn name_for(&mut self, variant: &str) {
+        for module in &mut self.modules {
+            module.name = format!("{} ({variant})", module.name);
+        }
+        for binary in &mut self.binaries {
+            binary.name = format!("{} ({variant})", binary.name);
+        }
+    }
+
     pub(super) fn passed(&self, no_run: bool) -> bool {
         self.global.is_empty()
             && self.modules.iter().all(|report| report.passed(no_run))
@@ -78,7 +88,7 @@ pub(super) fn run_suite(
         &binary_names,
         tools,
         &root.join(&generated_directory),
-        variant.registry.as_deref(),
+        variant,
         config.verbose,
     )?;
     let mut global: Vec<String> = unattributed

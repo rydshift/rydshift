@@ -14,6 +14,7 @@ mod process;
 mod published;
 mod rejections;
 mod reports;
+mod strategies;
 mod suite;
 #[path = "../suites.rs"]
 mod suites;
@@ -70,11 +71,26 @@ fn run(config: Config) -> Result<bool, RunnerError> {
         if let Some(modules) = named {
             reports.push(run_published(
                 suite,
-                modules,
+                modules.clone(),
                 suite_entries,
                 &tools,
                 &config,
             )?);
+        }
+        if config.is_full() {
+            for strategy in strategies::strategies_of(suite) {
+                let variant = strategies::variant(strategy, &tools.root)?;
+                let mut report = run_suite(
+                    suite,
+                    select_modules(&config, suite, &entries),
+                    suite_entries,
+                    &tools,
+                    &config,
+                    &variant,
+                )?;
+                report.name_for(strategy.suffix);
+                reports.push(report);
+            }
         }
     }
     // The rejection and layout suites run with everything, not for a subset of modules or
@@ -120,12 +136,7 @@ fn run_published(
                 global: vec![failure],
             },
         };
-    for module in &mut report.modules {
-        module.name = format!("{} (published)", module.name);
-    }
-    for binary in &mut report.binaries {
-        binary.name = format!("{} (published)", binary.name);
-    }
+    report.name_for("published");
     Ok(report)
 }
 

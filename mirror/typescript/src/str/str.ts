@@ -213,6 +213,16 @@ export function rmatchIndices(value: string, pattern: StrPattern): UncountedIter
 		return uncounted(found);
 	}
 
+/** `str::match_indices`, for a crate whose `usize` is a bigint. */
+export function matchIndicesWide(value: string, pattern: StrPattern): UncountedIter<[bigint, string]> {
+	return uncounted([...matchIndices(value, pattern)].map<[bigint, string]>(([index, found]) => [BigInt(index), found]));
+}
+
+/** `str::rmatch_indices`, for a crate whose `usize` is a bigint. */
+export function rmatchIndicesWide(value: string, pattern: StrPattern): UncountedIter<[bigint, string]> {
+	return uncounted([...rmatchIndices(value, pattern)].map<[bigint, string]>(([index, found]) => [BigInt(index), found]));
+}
+
 export function splitInclusive(value: string, pattern: StrPattern): UncountedIter<string> { return uncounted(splitInclusivePattern(value, pattern)); }
 
 export function splitN(value: string, count: number, pattern: StrPattern): UncountedIter<string> {

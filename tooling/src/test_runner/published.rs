@@ -82,6 +82,8 @@ pub(super) struct Variant {
     pub(super) resolutions: BTreeMap<String, PathBuf>,
     /// The import map the generated code runs with, which names those files.
     pub(super) import_map: Option<PathBuf>,
+    /// The settings the build reads, in place of the package's `rydshift.toml`.
+    pub(super) config: Option<PathBuf>,
 }
 
 impl Variant {
@@ -92,6 +94,7 @@ impl Variant {
             registry: None,
             resolutions: BTreeMap::new(),
             import_map: None,
+            config: None,
         }
     }
 }
@@ -171,6 +174,7 @@ pub(super) fn publish(
         registry: Some(registry_path),
         resolutions,
         import_map: Some(import_map),
+        config: None,
     }))
 }
 

@@ -4,8 +4,10 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::ir::PointerSized;
 use crate::ir::layout::Layouts;
 use crate::ir::operator::Overflows;
+use crate::ir::pointer::{PointerSites, StdCallee};
 use crate::ir::symbol::{CrateKey, Location, Symbol, SymbolId};
 use crate::ir::types::{FloatType, IntType};
 use crate::ir::{Linked, Module, Origin, TableGroup, TargetFamily};
@@ -132,6 +134,8 @@ pub struct Library {
     pub origin: Origin,
     /// What its integer arithmetic does on overflow.
     pub overflow: Overflows,
+    pub pointer_sized: PointerSized,
+    pub pointer_sites: Vec<(StdCallee, PointerSites)>,
     pub target_family: TargetFamily,
     pub table_group: TableGroup,
     /// The crates it links.
@@ -191,6 +195,8 @@ pub struct LibraryRef<'ir> {
     pub name: &'ir str,
     pub origin: &'ir Origin,
     pub overflow: &'ir Overflows,
+    pub pointer_sized: PointerSized,
+    pub pointer_sites: &'ir [(StdCallee, PointerSites)],
     pub target_family: TargetFamily,
     pub table_group: TableGroup,
     pub links: Vec<CrateKey>,

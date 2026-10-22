@@ -125,7 +125,10 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let glue = owned.and_then(|owned| self.drop_function(owned, span));
         self.js.call(
-            self.runtime_member(RuntimeValue::Iter, IteratorMethod::FromRecord.as_str()),
+            self.runtime_member(
+                RuntimeValue::Iter,
+                IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+            ),
             [iterator, record].into_iter().chain(glue),
         )
     }

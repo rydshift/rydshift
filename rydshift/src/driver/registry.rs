@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use serde::Deserialize;
 
 use crate::codegen::typescript::CONVENTIONS;
+use crate::ir::PointerSized;
 use crate::link::ItemPath;
 
 /// Names a registry to read in place of the one built into rydshift.
@@ -39,6 +40,10 @@ pub(super) struct Entry {
     /// published it could not translate, by their paths.
     #[serde(default)]
     absent: Vec<String>,
+    /// How the translation holds `isize` and `usize`: a program imports one only where it
+    /// holds them alike, since their values cross between the two.
+    #[serde(default)]
+    pointer_sized: PointerSized,
 }
 
 impl Entry {
@@ -92,12 +97,19 @@ impl Registry {
 
     /// The published translation of version `version` of the crate `name`, built with
     /// `features`, by code that is named and called as this compiler's is.
-    pub(super) fn find(&self, name: &str, version: &str, features: &[String]) -> Option<&Entry> {
+    pub(super) fn find(
+        &self,
+        name: &str,
+        version: &str,
+        features: &[String],
+        pointer_sized: PointerSized,
+    ) -> Option<&Entry> {
         let wanted: BTreeSet<&str> = features.iter().map(String::as_str).collect();
         self.crates.iter().find(|entry| {
             entry.name == name
                 && entry.version == version
                 && entry.conventions == CONVENTIONS
+                && entry.pointer_sized == pointer_sized
                 && entry
                     .features
                     .iter()
@@ -121,6 +133,7 @@ pub(super) fn entry_text(
     features: &[String],
     specifier: &str,
     absent: &[ItemPath],
+    pointer_sized: PointerSized,
 ) -> Result<String, String> {
     let quoted = |text: &str| {
         serde_json::to_string(text).map_err(|error| format!("cannot write the entry: {error}"))
@@ -129,8 +142,13 @@ pub(super) fn entry_text(
         let quoted: Vec<String> = items.map(|item| quoted(&item)).collect::<Result<_, _>>()?;
         Ok(format!("[{}]", quoted.join(", ")))
     };
+    // Numbers are what an entry that says nothing holds them as.
+    let held = match pointer_sized {
+        PointerSized::Number => String::new(),
+        PointerSized::Bigint => "pointer_sized = \"bigint\"\n".to_owned(),
+    };
     Ok(format!(
-        "[[crate]]\nname = {}\nversion = {}\nfeatures = {}\nconventions = {CONVENTIONS}\nspecifier = {}\nabsent = {}\n",
+        "[[crate]]\nname = {}\nversion = {}\nfeatures = {}\nconventions = {CONVENTIONS}\nspecifier = {}\nabsent = {}\n{held}",
         quoted(name)?,
         quoted(version)?,
         list(&mut features.iter().cloned())?,
@@ -143,6 +161,7 @@ pub(super) fn entry_text(
 mod tests {
     use super::{Registry, entry_text, parse_path};
     use crate::codegen::typescript::CONVENTIONS;
+    use crate::ir::PointerSized;
     use crate::link::ItemPath;
 
     #[test]
@@ -159,12 +178,18 @@ mod tests {
             &["std".to_owned(), "alloc".to_owned()],
             "jsr:@scope/codec@1.2.0",
             std::slice::from_ref(&key),
+            PointerSized::Number,
         );
         let registry = text.and_then(|text| Registry::parse(&text));
         let Ok(registry) = registry else {
             panic!("the entry does not read back");
         };
-        let found = registry.find("codec", "1.2.0", &["alloc".to_owned(), "std".to_owned()]);
+        let found = registry.find(
+            "codec",
+            "1.2.0",
+            &["alloc".to_owned(), "std".to_owned()],
+            PointerSized::Number,
+        );
         assert_eq!(
             found.map(|entry| entry.specifier.as_str()),
             Some("jsr:@scope/codec@1.2.0")
@@ -175,12 +200,17 @@ mod tests {
         );
         assert!(
             registry
-                .find("codec", "1.2.0", &["std".to_owned()])
+                .find("codec", "1.2.0", &["std".to_owned()], PointerSized::Number)
                 .is_none()
         );
         assert!(
             registry
-                .find("codec", "1.3.0", &["alloc".to_owned(), "std".to_owned()])
+                .find(
+                    "codec",
+                    "1.3.0",
+                    &["alloc".to_owned(), "std".to_owned()],
+                    PointerSized::Number
+                )
                 .is_none()
         );
     }
@@ -205,7 +235,36 @@ mod tests {
         let Ok(registry) = Registry::parse(&text) else {
             panic!("the registry does not read");
         };
-        assert!(registry.find("codec", "1.0.0", &[]).is_none());
+        assert!(
+            registry
+                .find("codec", "1.0.0", &[], PointerSized::Number)
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn a_translation_holds_pointer_sized_integers_as_the_program_does() {
+        let text = entry_text(
+            "codec",
+            "1.2.0",
+            &[],
+            "jsr:@scope/codec@1.2.0",
+            &[],
+            PointerSized::Bigint,
+        );
+        let Ok(registry) = text.and_then(|text| Registry::parse(&text)) else {
+            panic!("the entry does not read back");
+        };
+        assert!(
+            registry
+                .find("codec", "1.2.0", &[], PointerSized::Bigint)
+                .is_some()
+        );
+        assert!(
+            registry
+                .find("codec", "1.2.0", &[], PointerSized::Number)
+                .is_none()
+        );
     }
 
     #[test]

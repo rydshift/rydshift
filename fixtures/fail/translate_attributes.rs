@@ -20,7 +20,7 @@ pub fn unknown_decision(value: u8) -> u8 {
 }
 
 #[rydshift::translate(integers = "saturating")]
-//~^ ERROR rydshift: `saturating` is no strategy of `integers`: its strategies are `wrapping` and `checked`
+//~^ ERROR rydshift: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked` and `bigint`
 pub fn unknown_strategy(value: u8) -> u8 {
     value
 }
@@ -28,5 +28,12 @@ pub fn unknown_strategy(value: u8) -> u8 {
 #[rydshift::translate(integers = "wrapping", integers = "checked")]
 //~^ ERROR rydshift: `integers` is set twice
 pub fn twice(value: u8) -> u8 {
+    value
+}
+
+// How values are held is one decision for the whole program, which a scope cannot narrow.
+#[rydshift::translate(integers = "bigint")]
+//~^ ERROR rydshift: `integers = "bigint"` decides how values are held, which every crate of the program shares: it is set in `[translation]` alone
+pub fn held(value: usize) -> usize {
     value
 }

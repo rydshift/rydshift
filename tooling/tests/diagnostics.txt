@@ -299,3 +299,7 @@ internal: rydshift: what only a binding gives is handed to the platform
 internal: rydshift: an operation's arguments are handed other than as a call's last operand
 internal: rydshift: a worker spawned without its function
 internal: rydshift: a worker's function is in no module of the crate
+internal: rydshift: a closure the runtime calls whose answer alone is a pointer-sized integer is not generated where its integers are bigints
+internal: rydshift: a range of pointer-sized integers the runtime gives is not generated where its integers are bigints
+internal: rydshift: a tuple of this many fields with a pointer-sized integer the runtime gives is not generated
+internal: rydshift: an iterator whose items hold a pointer-sized integer the runtime counts is not generated where its integers are bigints

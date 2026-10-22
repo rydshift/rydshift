@@ -31,6 +31,12 @@ export function charIndices(value: string): TextIter<[number, string]> {
   return new TextIter(indexed, widths);
 }
 
+/** `str::char_indices`, for a crate whose `usize` is a bigint. */
+export function charIndicesWide(value: string): TextIter<[bigint, string]> {
+  const counted = charIndices(value);
+  return new TextIter(counted.items.map<[bigint, string]>(([index, character]) => [BigInt(index), character]), counted.widths);
+}
+
 /** `str::escape_debug`: each character as `char::escape_debug` writes it. */
 export function escapeDebug(value: string): FlatMapIter<string, Iterable<string>, string> {
   return flatMap<string, Iterable<string>, string>(chars(value), escapeCharacterDebug, "keeps");

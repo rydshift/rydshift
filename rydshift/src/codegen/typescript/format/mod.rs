@@ -15,7 +15,7 @@ use super::TsCodegen;
 use super::calls::collection_methods::hands_drop_glue;
 use super::runtime::dynamic::DynField;
 use super::runtime::fmt::FmtMethod;
-use super::runtime::library::library_member;
+use super::runtime::library::library_member_held;
 use super::runtime::methods::member_case;
 use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
@@ -166,7 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             self.rejected(span, "rydshift: `to_mut` without its `Cow`")
                         });
                     }
-                    None => library_member(function),
+                    None => library_member_held(function, self.krate.pointer_sized),
                 };
                 let mut operands: Vec<_> = values.collect();
                 for proof in impls {
@@ -351,7 +351,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.js.call(
                     self.runtime_member(RuntimeValue::Vec, method.as_str()),
-                    values,
+                    self.indexed_operands(values, arguments),
                 )
             }
             StdItem::Ops(OpsFunction::IndexMut) => {
@@ -359,7 +359,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     .first()
                     .and_then(|receiver| self.index_function(&receiver.ty, output))
                 {
-                    Some(function) => self.js.call(function, values),
+                    Some(function) => {
+                        let operands = self.indexed_operands(values, arguments);
+                        self.js.call(function, operands)
+                    }
                     None => self.rejected(
                         span,
                         "rydshift: this impl of a standard trait is not generated",

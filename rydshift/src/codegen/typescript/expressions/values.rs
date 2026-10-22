@@ -19,7 +19,7 @@ use crate::ir::call::Proof;
 use crate::ir::constructor::StdConstructor;
 use crate::ir::expression::{Expression, RepeatedValue};
 use crate::ir::symbol::{SpanId, SymbolId};
-use crate::ir::types::ArrayLength;
+use crate::ir::types::{ArrayLength, IntType, Type};
 
 pub(super) struct AdtParts<'ir> {
     pub symbol: &'ir SymbolId,
@@ -152,7 +152,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.number(0.0)
                 }
             },
-            ArrayLength::Parameter(parameter) => self.js.ident(&self.const_parameter(parameter)),
+            // A const parameter is a `usize` as the crate holds it; a length is a number.
+            ArrayLength::Parameter(parameter) => self.runtime_index(
+                self.js.ident(&self.const_parameter(parameter)),
+                &Type::Int(IntType::Usize),
+            ),
         };
         let shape = self
             .js

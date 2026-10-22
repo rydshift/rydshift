@@ -89,7 +89,8 @@ impl Expression {
             | ExpressionKind::Adt { .. }
             | ExpressionKind::StdAdt { .. }
             | ExpressionKind::Range { .. }
-            | ExpressionKind::FormatArguments { .. } => None,
+            | ExpressionKind::FormatArguments { .. }
+            | ExpressionKind::PointerCrossing { .. } => None,
         }
     }
 }
@@ -428,6 +429,13 @@ pub enum ExpressionKind {
     FormatArguments {
         template: Vec<Piece>,
         arguments: Box<Expression>,
+    },
+    /// `value`, crossing between a crate that holds `isize` and `usize` as bigints and the
+    /// runtime, which takes and gives them as numbers, at `sites`.
+    PointerCrossing {
+        value: Box<Expression>,
+        sites: Vec<super::pointer::PointerSite>,
+        crossing: super::pointer::Crossing,
     },
 }
 

@@ -9,6 +9,7 @@ use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::vec::VecMethod;
 use super::super::super::runtime::{FutureMethod, RuntimeValue};
 use crate::codegen::traits::Codegen;
+use crate::ir::PointerSized;
 use crate::ir::call::{Proof, ProofSource};
 use crate::ir::expression::Expression;
 use crate::ir::std_item::StdType;
@@ -29,7 +30,10 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.future_record(arguments);
         }
-        Some(self.runtime_member(fixed_namespace(ty)?, member.as_str()))
+        Some(self.runtime_member(
+            fixed_namespace(ty, self.krate.pointer_sized)?,
+            member.as_str(),
+        ))
     }
 
     fn future_record(&self, arguments: &[Type]) -> Option<JsExpression<'a>> {
@@ -174,16 +178,22 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         self.js.call(
             self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
-            [self.compile_place(base), self.compile_expr(index)],
+            [
+                self.compile_place(base),
+                self.runtime_index(self.compile_expr(index), &index.ty),
+            ],
         )
     }
 }
 
 /// The runtime namespace that holds the records of a type that takes none from its parts: a
 /// primitive, text, or a standard type the runtime models as a class of its own.
-pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<RuntimeValue> {
+pub(in crate::codegen::typescript) fn fixed_namespace(
+    ty: &Type,
+    pointer_sized: PointerSized,
+) -> Option<RuntimeValue> {
     Some(match ty.peel_references() {
-        Type::Int(int) => RuntimeValue::of_int(*int),
+        Type::Int(int) => RuntimeValue::of_int(*int, pointer_sized),
         Type::Float(float) => RuntimeValue::of_float(*float),
         Type::Bool => RuntimeValue::Bool,
         Type::Char => RuntimeValue::Char,

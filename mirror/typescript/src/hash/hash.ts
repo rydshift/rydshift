@@ -28,7 +28,8 @@ export abstract class Hasher {
 		return this.write(littleEndian(value, 16));
 	}
 
-	writeUsize(value: number): undefined {
+	/** A `usize` as the program holds it: a number, or a bigint for a build of bigint `usize`. */
+	writeUsize(value: number | bigint): undefined {
 		return this.usizeBits(BigInt.asUintN(64, BigInt(value)));
 	}
 
@@ -53,7 +54,7 @@ export abstract class Hasher {
 	}
 
 	/** `write_usize(value as usize)`, whose bits a number may not hold: they are written from the bigint. */
-	writeIsize(value: number): undefined {
+	writeIsize(value: number | bigint): undefined {
 		return this.usizeBits(BigInt.asUintN(64, BigInt(value)));
 	}
 
@@ -97,7 +98,7 @@ export function writeU64(self: Hasher, value: bigint): undefined { return self.w
 
 export function writeU128(self: Hasher, value: bigint): undefined { return self.writeU128(value); }
 
-export function writeUsize(self: Hasher, value: number): undefined { return self.writeUsize(value); }
+export function writeUsize(self: Hasher, value: number | bigint): undefined { return self.writeUsize(value); }
 
 export function writeI8(self: Hasher, value: number): undefined { return self.writeI8(value); }
 
@@ -109,7 +110,7 @@ export function writeI64(self: Hasher, value: bigint): undefined { return self.w
 
 export function writeI128(self: Hasher, value: bigint): undefined { return self.writeI128(value); }
 
-export function writeIsize(self: Hasher, value: number): undefined { return self.writeIsize(value); }
+export function writeIsize(self: Hasher, value: number | bigint): undefined { return self.writeIsize(value); }
 
 export function writeLengthPrefix(self: Hasher, length: number): undefined { return self.writeLengthPrefix(length); }
 

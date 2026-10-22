@@ -14,6 +14,7 @@ use super::iterator_functions::{
 use super::numeric::Numeric;
 use super::vec::element_of;
 use crate::codegen::traits::Codegen;
+use crate::ir::PointerSized;
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::expression::Expression;
 use crate::ir::std_item::iter::IterFunction;
@@ -37,8 +38,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: IntoIterator call without a value"),
             };
         }
-        let Some(method) = iter_method(function) else {
-            return self.rejected(span, "rydshift: a `try_` method without its residual");
+        let method = match (iter_method(function), self.krate.pointer_sized) {
+            (Some(IterMethod::Enumerate), PointerSized::Bigint) => IterMethod::EnumerateWide,
+            (Some(method), _) => method,
+            (None, _) => {
+                return self.rejected(span, "rydshift: a `try_` method without its residual");
+            }
         };
         // A source is a function of the runtime's `Iter`. One that repeats a value clones it.
         if is_source(function) {
@@ -105,7 +110,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 .first()
                 .and_then(|iterator| self.drop_function(&iterator.ty, span));
             receiver = self.js.call(
-                self.runtime_member(RuntimeValue::Iter, IteratorMethod::FromRecord.as_str()),
+                self.runtime_member(
+                    RuntimeValue::Iter,
+                    IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                ),
                 [receiver, record].into_iter().chain(glue),
             );
         }

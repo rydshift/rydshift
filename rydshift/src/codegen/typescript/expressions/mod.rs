@@ -34,6 +34,7 @@ use crate::ir::body::MoveSite;
 use crate::ir::coercion::CoercionKind;
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::item::ConstantRead;
+use crate::ir::pointer::{PointerSite, PointerStep};
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
 
@@ -413,6 +414,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 template,
                 arguments,
             } => self.format_arguments(template, arguments),
+            ExpressionKind::PointerCrossing {
+                value,
+                sites,
+                crossing,
+            } => {
+                let compiled = self.compile_expr(value);
+                // An iterator whose items hold a pointer-sized integer is made counting in
+                // bigints by the function that makes it.
+                let sites: Vec<&PointerSite> = sites
+                    .iter()
+                    .filter(|site| site.steps.first() != Some(&PointerStep::Item))
+                    .collect();
+                self.crossed(compiled, &sites, 0, *crossing, expression.span)
+            }
         }
     }
 }

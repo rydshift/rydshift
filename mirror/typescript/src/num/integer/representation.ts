@@ -359,7 +359,7 @@ export function hashValue<T extends Integer>(spec: IntegerState<T>, value: T, st
       writeI128Hasher(state, raw);
       break;
     case "isize":
-      writeIsizeHasher(state, Number(raw));
+      writeIsizeHasher(state, spec.useBigInt ? raw : Number(raw));
       break;
     case "u8":
       writeU8Hasher(state, Number(raw));
@@ -377,7 +377,7 @@ export function hashValue<T extends Integer>(spec: IntegerState<T>, value: T, st
       writeU128Hasher(state, raw);
       break;
     case "usize":
-      writeUsizeHasher(state, Number(raw));
+      writeUsizeHasher(state, spec.useBigInt ? raw : Number(raw));
       break;
   }
   return undefined;

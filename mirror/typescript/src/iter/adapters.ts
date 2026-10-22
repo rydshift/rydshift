@@ -23,7 +23,12 @@ export function filterMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>):
 }
 
 export function enumerate<T>(self: Iter<T>): EnumerateIter<T> {
-  return new EnumerateIter(self);
+  return new EnumerateIter(self, (index: number): number => index);
+}
+
+/** `enumerate`, for a crate whose `usize` is a bigint. */
+export function enumerateWide<T>(self: Iter<T>): EnumerateIter<T, bigint> {
+  return new EnumerateIter(self, BigInt);
 }
 
 export function zip<T, U>(self: Iter<T>, other: Iterable<U>, dropOther?: (value: U) => void): ZipIter<T, U> {

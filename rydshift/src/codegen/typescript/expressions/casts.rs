@@ -175,7 +175,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 [value, self.js.string(source.as_str())],
             ),
             // An integer held as a `bigint` is rounded once, to the float it is cast to.
-            Type::Float(target) if matches!(from.peel_references(), Type::Int(int) if is_bigint(*int)) => {
+            Type::Float(target) if matches!(from.peel_references(), Type::Int(int) if is_bigint(*int, self.krate.pointer_sized)) => {
                 self.js.call(
                     self.runtime_member(
                         RuntimeValue::of_float(*target),

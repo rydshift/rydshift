@@ -4,6 +4,7 @@ export {
 	filter,
 	filterMap,
 	enumerate,
+	enumerateWide,
 	zip,
 	chain,
 	take,
@@ -162,5 +163,6 @@ export {
 	successors,
 	fromFn,
 	fromRecord,
+	fromRecordWide,
 	repeatN,
 } from "../sources.ts";

@@ -166,7 +166,13 @@ one that keeps exact parity.
     width (`| 0`, `>>> 0`, `Math.imul`), truncating integer division and logical
     shifts for unsigned types. Exact for release-mode Rust.
   - `checked`: as `wrapping`, but overflow panics. Exact for debug-mode Rust.
-  - `bigint`: `bigint` for every integer. Exact, and slower.
+  - `bigint`: `isize` and `usize` are `bigint`s as the wider integers are, so every
+    integer is exact, past 2^53 too; an overflow does what the crate's profile says. It
+    decides how values are held, which every crate of the program shares, so it is set in
+    `[translation]` alone. The runtime counts in numbers: a pointer-sized integer of a
+    standard function's own signature crosses at each call, into a number and back, and
+    one past 2^53 that reaches the runtime as a count or an index panics, `usize::MAX`
+    aside, since no collection holds that many elements.
   - `number-unchecked`: plain `number`. Divergent on overflow, division and
     shifts; for code known not to rely on them.
 - **Related:** 64 and 128 bit integers default to `bigint` under every strategy

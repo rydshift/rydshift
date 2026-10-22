@@ -8,6 +8,7 @@ use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::{FloatMethod, RuntimeValue, StrMethod};
 use super::records::fixed::fixed_namespace;
+use crate::ir::PointerSized;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::operator::BinaryOp;
@@ -94,7 +95,18 @@ impl<'a> TsCodegen<'_, 'a> {
         mut values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        match str_call(function) {
+        let call = match (str_call(function), self.krate.pointer_sized) {
+            (StrCall::Value(StrMethod::CharIndices), PointerSized::Bigint) => {
+                StrCall::Value(StrMethod::CharIndicesWide)
+            }
+            (call, _) => call,
+        };
+        match call {
+            // A slice of text is read at the range it is indexed by.
+            StrCall::Value(StrMethod::SliceRange) => js.call(
+                self.runtime_member(RuntimeValue::Str, StrMethod::SliceRange.as_str()),
+                self.indexed_operands(values, arguments),
+            ),
             StrCall::Value(method) => js.call(
                 self.runtime_member(RuntimeValue::Str, method.as_str()),
                 values,
@@ -250,7 +262,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             (_, Type::Std(StdType::Duration | StdType::Instant | StdType::SystemTime, _)) => {
                 let (Some(namespace), Some(record), Some(method)) = (
-                    fixed_namespace(target_ty),
+                    fixed_namespace(target_ty, self.krate.pointer_sized),
                     TraitRecordMember::of_binary(op),
                     TraitMethod::of_binary(op),
                 ) else {

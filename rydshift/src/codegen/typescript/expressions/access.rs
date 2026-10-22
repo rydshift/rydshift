@@ -35,7 +35,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.operands(&[base, index]),
             );
         }
-        let values = self.operands(&[base, index]);
+        let mut values = self.operands(&[base, index]);
+        if let Some(position) = values.pop() {
+            values.push(self.runtime_index(position, &index.ty));
+        }
         self.js.call(
             self.runtime_member(RuntimeValue::Vec, VecMethod::Index.as_str()),
             values,
@@ -182,6 +185,7 @@ pub(super) fn without_copy(expression: &Expression) -> &Expression {
         | ExpressionKind::TupleField { .. }
         | ExpressionKind::Field { .. }
         | ExpressionKind::StdField { .. }
-        | ExpressionKind::FormatArguments { .. } => expression,
+        | ExpressionKind::FormatArguments { .. }
+        | ExpressionKind::PointerCrossing { .. } => expression,
     }
 }

@@ -64,19 +64,21 @@ impl<'a> TsCodegen<'_, 'a> {
             compiled
         };
         // An iterator of this crate is held by the loop, which steps it through its record.
-        let (compiled, held) = match iterator
-            .and_then(|proof| self.iterator_record(proof, iterable.span))
-        {
-            Some(record) => {
-                let name = self.spill("iterator", compiled, &iterable.ty);
-                let stepped = js.call(
-                    self.runtime_member(RuntimeValue::Iter, IteratorMethod::FromRecord.as_str()),
-                    [js.ident(&name), record],
-                );
-                (stepped, Some(name))
-            }
-            None => (compiled, None),
-        };
+        let (compiled, held) =
+            match iterator.and_then(|proof| self.iterator_record(proof, iterable.span)) {
+                Some(record) => {
+                    let name = self.spill("iterator", compiled, &iterable.ty);
+                    let stepped = js.call(
+                        self.runtime_member(
+                            RuntimeValue::Iter,
+                            IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                        ),
+                        [js.ident(&name), record],
+                    );
+                    (stepped, Some(name))
+                }
+                None => (compiled, None),
+            };
         let element = self.temp("item");
         let label = self.temp("loop");
         self.break_targets

@@ -203,7 +203,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 None => (kind, CollectionMethod::Iter),
             },
-            CollectionFunction::Index(kind) => (kind, CollectionMethod::Index),
+            // A deque reads the position it is indexed at as a number.
+            CollectionFunction::Index(kind) => {
+                values = self.indexed_operands(std::mem::take(&mut values), arguments);
+                (kind, CollectionMethod::Index)
+            }
             CollectionFunction::OrInsert(kind) => {
                 values.extend(self.entry_value_glue(arguments, span));
                 (

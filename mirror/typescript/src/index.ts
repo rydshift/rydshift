@@ -84,7 +84,9 @@ export {
 	I64,
 	I8,
 	Isize,
+	IsizeWide,
 	ParseIntError,
+	PointerSized,
 	TryFromIntError,
 	U128,
 	U16,
@@ -92,6 +94,7 @@ export {
 	U64,
 	U8,
 	Usize,
+	UsizeWide,
 } from "./num/integer/index.ts";
 export type { CastSourceKind, IntegerNamespace, IntKindName, ParseIntErrorKind } from "./num/integer/index.ts";
 export { F32, F64, ParseFloatError } from "./num/float/index.ts";

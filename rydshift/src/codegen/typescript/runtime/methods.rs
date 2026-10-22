@@ -106,6 +106,7 @@ impl StrMethod {
             Self::PushStr => "pushStr",
             Self::Insert => "insert",
             Self::CharIndices => "charIndices",
+            Self::CharIndicesWide => "charIndicesWide",
             Self::Bytes => "bytes",
             Self::GetRange => "getRange",
             Self::Find => "find",

@@ -152,6 +152,8 @@ pub struct TsCodegen<'ir, 'a> {
     body: Cell<Option<&'ir Body>>,
     /// The item being generated, whose translation decides what its code does.
     item: Cell<Option<SymbolId>>,
+    /// Whether types are written as the runtime holds a value: a pointer-sized integer a number.
+    runtime_numbers: Cell<bool>,
     /// The names bound in the function being generated, on top of the module's.
     names: RefCell<NameScope>,
     /// The name each local of the function being generated is emitted under.
@@ -224,6 +226,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             island_local: RefCell::default(),
             body: Cell::new(None),
             item: Cell::new(None),
+            runtime_numbers: Cell::new(false),
             names: RefCell::new(naming.scopes.get(&module.id).cloned().unwrap_or_default()),
             locals: RefCell::default(),
             drop_flags: RefCell::default(),

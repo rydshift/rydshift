@@ -42,12 +42,15 @@ runtime_names! {
         I64 => "I64",
         I128 => "I128",
         Isize => "Isize",
+        IsizeWide => "IsizeWide",
         U8 => "U8",
         U16 => "U16",
         U32 => "U32",
         U64 => "U64",
         U128 => "U128",
         Usize => "Usize",
+        UsizeWide => "UsizeWide",
+        PointerSized => "PointerSized",
         F32 => "F32",
         F64 => "F64",
         Bool => "Bool",
@@ -388,6 +391,7 @@ pub mod iterator;
 pub mod javascript;
 pub mod library;
 pub mod ordering;
+pub mod pointer;
 pub mod poll;
 pub mod process;
 pub mod records;
@@ -408,6 +412,8 @@ pub enum StrMethod {
     PushStr,
     Insert,
     CharIndices,
+    /// `char_indices` for a crate whose `usize` is a bigint.
+    CharIndicesWide,
     Bytes,
     GetRange,
     Find,

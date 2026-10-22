@@ -1,3 +1,4 @@
+import { narrow } from "../num/integer/crossing.ts";
 import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { ArrayIter, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type IteratorRecord } from "./iter.ts";
@@ -47,6 +48,26 @@ export function fromFn<T>(next: () => Option<T>): FromFnIter<T> {
 
 export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
   return new RecordIter(iterator, record, dropIterator);
+}
+
+/**
+ * `fromRecord`, for a program whose `usize` is a bigint: what its record's `size_hint` and
+ * `len` give is counted in numbers here.
+ */
+export function fromRecordWide<I, T>(iterator: I, record: IteratorRecord<I, T, bigint>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
+  const { sizeHint, len } = record;
+  const counted: IteratorRecord<I, T> = {
+    next: (target) => record.next(target),
+    nextBack: record.nextBack,
+    sizeHint: sizeHint === undefined
+      ? undefined
+      : (target) => {
+        const [lower, upper] = sizeHint(target);
+        return [narrow(lower), upper === null ? null : narrow(upper)];
+      },
+    len: len === undefined ? undefined : (target) => narrow(len(target)),
+  };
+  return new RecordIter(iterator, counted, dropIterator);
 }
 
 export function repeatN<T>(value: T, amount: number, cloneRecord: Clone<T>, dropValue?: (value: T) => void): RepeatNIter<T> {

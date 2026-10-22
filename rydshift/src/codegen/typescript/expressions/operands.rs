@@ -46,7 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 values.append(&mut later_values);
             } else {
                 self.hold(expressions, &mut values);
-                let held = self.spill("held", value, &expression.ty);
+                let held = self.as_value(expression, || self.spill("held", value, &expression.ty));
                 values.push(self.js.ident(&held));
                 values.extend(self.guarded(
                     expression,
@@ -111,7 +111,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             }
             let slot = self.temp("s");
-            self.push(js.let_decl(&slot, Some(self.compile_type(&expression.ty)), None, false));
+            let ty = self.as_value(expression, || self.compile_type(&expression.ty));
+            self.push(js.let_decl(&slot, Some(ty), None, false));
             body.push(js.expr_stmt(js.assign(js.target_ident(&slot), value)));
             results.push(js.ident(&slot));
         }

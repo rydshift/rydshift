@@ -47,6 +47,7 @@ pub mod layout;
 pub mod need;
 pub mod operator;
 pub mod pattern;
+pub mod pointer;
 pub mod reach;
 pub mod references;
 pub mod std_item;
@@ -91,6 +92,17 @@ pub enum Termination {
     },
 }
 
+/// How a crate holds `isize` and `usize`: as numbers, exact up to 2^53, or as bigints, which a
+/// build whose `integers` decision is `bigint` asks for. Every crate of a program holds them
+/// alike.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum PointerSized {
+    #[default]
+    Number,
+    Bigint,
+}
+
 /// The family of the target a crate is compiled for, where what the standard library writes
 /// depends on it: an `ExitCode`'s `Debug` is a Unix exit status on a Unix target.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -125,6 +137,11 @@ pub struct Crate {
     pub kind: CrateKind,
     /// What integer arithmetic does on overflow, in the crate and in each item.
     pub overflow: Overflows,
+    /// How the crate holds `isize` and `usize`.
+    pub pointer_sized: PointerSized,
+    /// Where each standard function the crate calls has pointer-sized integers of its own, for
+    /// a crate that holds them as bigints, which converts them at each call.
+    pub pointer_sites: Vec<(pointer::StdCallee, pointer::PointerSites)>,
     /// The family of the target the crate is compiled for.
     pub target_family: TargetFamily,
     /// How the target's hash tables read their control bytes.

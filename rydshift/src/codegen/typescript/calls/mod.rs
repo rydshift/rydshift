@@ -20,6 +20,7 @@ mod numeric;
 pub(super) mod option_result;
 mod owning;
 mod places;
+mod pointer;
 mod range_bounds;
 pub(in crate::codegen::typescript) mod records;
 mod slices;

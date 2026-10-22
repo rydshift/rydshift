@@ -21,6 +21,7 @@ export {
 	rsplit,
 	rmatches,
 	rmatchIndices,
+	rmatchIndicesWide,
 	splitInclusive,
 	splitN,
 	rsplitN,
@@ -54,6 +55,7 @@ export {
 	eqIgnoreAsciiCase,
 	matches,
 	matchIndices,
+	matchIndicesWide,
 	splitOnce,
 	rsplitOnce,
 	concat,
@@ -94,4 +96,4 @@ export {
 	isAscii,
 } from "../utf8.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Lossy } from "../utf8-error.ts";
-export { chars, charIndices, escapeDebug, cloneEscapeDebug } from "../iterators.ts";
+export { chars, charIndices, charIndicesWide, escapeDebug, cloneEscapeDebug } from "../iterators.ts";

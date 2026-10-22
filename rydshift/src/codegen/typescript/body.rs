@@ -216,7 +216,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::TupleField { .. }
             | ExpressionKind::Field { .. }
             | ExpressionKind::StdField { .. }
-            | ExpressionKind::FormatArguments { .. } => {
+            | ExpressionKind::FormatArguments { .. }
+            | ExpressionKind::PointerCrossing { .. } => {
                 let value = self.compile_expr(expression);
                 self.deliver(dest, value, &expression.ty);
             }

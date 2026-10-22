@@ -79,12 +79,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     let reference = self.js.call(
                         self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
-                        [self.compile_place(base), self.compile_expr(index)],
+                        [
+                            self.compile_place(base),
+                            self.runtime_index(self.compile_expr(index), &index.ty),
+                        ],
                     );
                     self.js.member(reference, ReferenceField::Value.as_str())
                 } else {
-                    self.js
-                        .index(self.compile_place(base), self.compile_expr(index))
+                    self.js.index(
+                        self.compile_place(base),
+                        self.runtime_index(self.compile_expr(index), &index.ty),
+                    )
                 }
             }
             ExpressionKind::Literal(_)
@@ -126,7 +131,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::StdAdt { .. }
             | ExpressionKind::StdField { .. }
             | ExpressionKind::Range { .. }
-            | ExpressionKind::FormatArguments { .. } => self.compile_expr(place),
+            | ExpressionKind::FormatArguments { .. }
+            | ExpressionKind::PointerCrossing { .. } => self.compile_expr(place),
         }
     }
 
@@ -190,17 +196,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 ) {
                     let reference = self.js.call(
                         self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
-                        [self.compile_place(base), self.compile_expr(index)],
+                        [
+                            self.compile_place(base),
+                            self.runtime_index(self.compile_expr(index), &index.ty),
+                        ],
                     );
                     Some(
                         self.js
                             .target_member(reference, ReferenceField::Value.as_str()),
                     )
                 } else {
-                    Some(
-                        self.js
-                            .target_index(self.compile_place(base), self.compile_expr(index)),
-                    )
+                    Some(self.js.target_index(
+                        self.compile_place(base),
+                        self.runtime_index(self.compile_expr(index), &index.ty),
+                    ))
                 }
             }
             ExpressionKind::Field {
@@ -264,7 +273,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::Adt { .. }
             | ExpressionKind::StdAdt { .. }
             | ExpressionKind::Range { .. }
-            | ExpressionKind::FormatArguments { .. } => {
+            | ExpressionKind::FormatArguments { .. }
+            | ExpressionKind::PointerCrossing { .. } => {
                 self.error(span, "rydshift: assignment to this place is not generated");
                 None
             }

@@ -201,6 +201,7 @@ fn memory_place(expression: &Expression) -> &Expression {
         | ExpressionKind::TupleField { .. }
         | ExpressionKind::Field { .. }
         | ExpressionKind::StdField { .. }
-        | ExpressionKind::FormatArguments { .. } => expression,
+        | ExpressionKind::FormatArguments { .. }
+        | ExpressionKind::PointerCrossing { .. } => expression,
     }
 }

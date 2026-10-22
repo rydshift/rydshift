@@ -12,6 +12,7 @@ use super::process::{
     BUILD_TIMEOUT, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory,
     require_success, run_command, text,
 };
+use super::published::Variant;
 use super::suite::Tools;
 use super::suites::{SUITES, Suite};
 
@@ -176,7 +177,7 @@ pub(super) fn compile_fixtures(
     binaries: &[String],
     tools: &Tools,
     output_directory: &Path,
-    registry: Option<&Path>,
+    variant: &Variant,
     verbose: bool,
 ) -> Result<FixtureCompilation, RunnerError> {
     remove_directory(output_directory)?;
@@ -188,8 +189,11 @@ pub(super) fn compile_fixtures(
         .arg(package_directory.join("Cargo.toml"))
         .arg("--out")
         .arg(output_directory);
-    if let Some(registry) = registry {
+    if let Some(registry) = &variant.registry {
         command.env("RYDSHIFT_REGISTRY", registry);
+    }
+    if let Some(config) = &variant.config {
+        command.env("RYDSHIFT_CONFIG", config);
     }
     let build = run_command(command, &tools.root, BUILD_TIMEOUT, verbose)?;
     let mut module_failures = BTreeMap::new();

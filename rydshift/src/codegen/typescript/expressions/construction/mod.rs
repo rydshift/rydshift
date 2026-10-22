@@ -217,7 +217,10 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `$Int.method`.
     pub(crate) fn int_method(&self, int: IntType, method: IntMethod) -> JsExpression<'a> {
-        self.runtime_member(RuntimeValue::of_int(int), method.as_str())
+        self.runtime_member(
+            RuntimeValue::of_int(int, self.krate.pointer_sized),
+            method.as_str(),
+        )
     }
 }
 
@@ -276,6 +279,7 @@ pub(super) fn mutable_slice_source(expression: &Expression) -> bool {
         | ExpressionKind::TupleField { .. }
         | ExpressionKind::Field { .. }
         | ExpressionKind::StdField { .. }
-        | ExpressionKind::FormatArguments { .. } => false,
+        | ExpressionKind::FormatArguments { .. }
+        | ExpressionKind::PointerCrossing { .. } => false,
     }
 }

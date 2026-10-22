@@ -8,6 +8,7 @@ use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::records::HasherForwarding;
 use super::records::members::runtime_bound;
 use crate::ir::call::{Call, Proof, ProofSource, TraitId};
 use crate::ir::expression::Expression;
@@ -73,7 +74,10 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<JsExpression<'a>> {
         match &proof.source {
             ProofSource::Local(_) => Some(self.js.call(
-                self.runtime_member(RuntimeValue::Hasher, "of"),
+                self.runtime_member(
+                    RuntimeValue::Hasher,
+                    HasherForwarding::held(self.krate.pointer_sized).as_str(),
+                ),
                 [hasher, self.trait_record(proof, span)?],
             )),
             // A borrow of a hasher is the hasher it borrows.

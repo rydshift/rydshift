@@ -206,6 +206,8 @@ code in the parity suite and the vanilla playground.
   workspace manifest sets for the package: an integer that overflows wraps there, in the
   operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
   operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
+  `bigint/` (`fixtures_bigint`) holds `isize` and `usize` as bigints, and has values of
+  them past 2^53.
   `translation/` (`fixtures_translation`) is built
   natively with overflow checks and translated with `integers = "wrapping"`, which a module
   table, a module attribute and item attributes set back to `checked`: an overflow panics on
@@ -275,7 +277,22 @@ decision or strategy that does not exist, a decision set twice in one scope, and
 names no module of a crate of the package are errors. The build notes what `rydshift.toml`
 decides away from the defaults, and each session each attribute that does, at its item. The
 decisions so far: `integers`, `wrapping` or `checked`, which the crate's overflow mode
-(`Overflows`) carries for every item that differs from the rest of the crate.
+(`Overflows`) carries for every item that differs from the rest of the crate, or `bigint`. A
+strategy that decides how values are held (`bigint`) is the program's and is set in
+`[translation]` alone: a value made in one scope is read in another.
+
+Under `bigint`, `isize` and `usize` are bigints (`ir::PointerSized`, the runtime's `UsizeWide`
+and `IsizeWide`), and the runtime still counts in numbers. The resolver notes where the
+signature of each standard function a call reaches has a pointer-sized integer of its own
+(`resolve/pointer.rs`: in its parameters, its output, the closures it calls and the items of
+the iterator it makes) and wraps the call's arguments and value in `PointerCrossing`, which the
+back end converts through the runtime's `PointerSized` (`codegen/typescript/calls/pointer.rs`).
+A `usize` that reaches a standard function as a type parameter is the crate's own and crosses
+as it is. What no signature shows is handled where it is generated: an index the runtime reads
+(`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
+crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
+A registry entry says how its translation holds them, and a program imports only one held alike.
+The runner builds `fixtures` a second time under `bigint` (`test_runner/strategies.rs`).
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
 `wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs threads (an island

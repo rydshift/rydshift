@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 magnitude,
                 negative,
             } => match ty {
-                Type::Int(int) if is_bigint(*int) => {
+                Type::Int(int) if is_bigint(*int, self.krate.pointer_sized) => {
                     js.bigint(&format!("{}{magnitude}", if *negative { "-" } else { "" }))
                 }
                 Type::Int(int) => {

@@ -148,7 +148,8 @@ impl PatternPlace {
             | ExpressionKind::Range { .. }
             | ExpressionKind::Index { .. }
             | ExpressionKind::StdField { .. }
-            | ExpressionKind::FormatArguments { .. } => Self::temporary(codegen, expression),
+            | ExpressionKind::FormatArguments { .. }
+            | ExpressionKind::PointerCrossing { .. } => Self::temporary(codegen, expression),
         }
     }
 

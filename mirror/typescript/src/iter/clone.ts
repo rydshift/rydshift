@@ -112,10 +112,10 @@ export function cloneFilterMap<T, U>(
 }
 
 /** `Enumerate<I>`: `I: Clone`. */
-export function cloneEnumerate<T>(source: Clone<Iter<T>>): Clone<EnumerateIter<T>> {
+export function cloneEnumerate<T, C extends number | bigint = number>(source: Clone<Iter<T>>): Clone<EnumerateIter<T, C>> {
   return {
     clone: (iterator) => {
-      const made = new EnumerateIter(source.clone(iterator.source));
+      const made = new EnumerateIter(source.clone(iterator.source), iterator.counted);
       made.index = iterator.index;
       return made;
     },

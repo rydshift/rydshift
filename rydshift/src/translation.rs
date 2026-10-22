@@ -6,24 +6,38 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::ir::PointerSized;
 use crate::island::path::ItemPath;
 
-/// What an integer operation that overflows does.
+/// What an integer operation that overflows does, or how integers are held.
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Integers {
     /// It wraps around, as a release build's does.
     Wrapping,
     /// It panics, as a debug build's does.
     Checked,
+    /// `isize` and `usize` are bigints, as the wider integers are, so every integer is exact;
+    /// an overflow does what the crate's profile says.
+    Bigint,
 }
 
 impl Integers {
-    const ALL: [Integers; 2] = [Integers::Wrapping, Integers::Checked];
+    const ALL: [Integers; 3] = [Integers::Wrapping, Integers::Checked, Integers::Bigint];
 
     pub const fn as_str(self) -> &'static str {
         match self {
             Integers::Wrapping => "wrapping",
             Integers::Checked => "checked",
+            Integers::Bigint => "bigint",
+        }
+    }
+
+    /// Whether it decides how values are held, which every crate of a program shares: it is
+    /// set in `[translation]` alone, since a value made in one scope is read in another.
+    pub const fn is_representation(self) -> bool {
+        match self {
+            Integers::Wrapping | Integers::Checked => false,
+            Integers::Bigint => true,
         }
     }
 }
@@ -111,6 +125,19 @@ impl Settings {
         self == &Settings::default()
     }
 
+    /// The first decision these settings set that decides how values are held, as written.
+    pub fn representation(&self) -> Option<String> {
+        self.integers
+            .filter(|integers| integers.is_representation())
+            .map(|integers| {
+                format!(
+                    "{} = \"{}\"",
+                    Decision::Integers.as_str(),
+                    integers.as_str()
+                )
+            })
+    }
+
     /// Each decision these settings set, as a scope writes it.
     pub fn written(&self) -> Vec<String> {
         self.integers
@@ -155,6 +182,14 @@ pub struct Translation {
 }
 
 impl Translation {
+    /// How every crate of the build holds `isize` and `usize`.
+    pub fn pointer_sized(&self) -> PointerSized {
+        match self.build.integers {
+            Some(Integers::Bigint) => PointerSized::Bigint,
+            Some(Integers::Wrapping | Integers::Checked) | None => PointerSized::Number,
+        }
+    }
+
     /// What decides the translation of the crate called `crate_name`.
     pub fn of_crate(&self, crate_name: &str) -> Translation {
         Translation {
@@ -213,7 +248,7 @@ mod tests {
         );
         assert_eq!(
             settings.set("integers", "saturating"),
-            Err("`saturating` is no strategy of `integers`: its strategies are `wrapping` and `checked`".to_owned())
+            Err("`saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked` and `bigint`".to_owned())
         );
         assert_eq!(settings.set("integers", "checked"), Ok(()));
         assert_eq!(

@@ -17,4 +17,4 @@ export {
 	writeStr,
 	finish,
 } from "../hash.ts";
-export { of } from "../forwarding.ts";
+export { of, ofWide } from "../forwarding.ts";

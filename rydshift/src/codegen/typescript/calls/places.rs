@@ -153,7 +153,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         optional: false,
                     },
                 ],
-                self.js.call(function, [value, self.js.ident(position)]),
+                self.js.call(
+                    function,
+                    [value, self.runtime_index(self.js.ident(position), index)],
+                ),
             ),
         )]))
     }

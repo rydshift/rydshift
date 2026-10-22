@@ -37,14 +37,15 @@ export interface ProductOps<T> {
   mul(left: T, right: T): T;
 }
 
-export interface IteratorRecord<I, T> {
+/** The record of an iterator of the program's; `P` is how the program holds a `usize`. */
+export interface IteratorRecord<I, T, P extends number | bigint = number> {
   next(iterator: I): Option<T>;
   /** An iterator that overrides `size_hint` hands its own. */
-  readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+  readonly sizeHint?: ((iterator: I) => [P, Option<P>]) | undefined;
   /** A double-ended iterator hands its `next_back`. */
   readonly nextBack?: ((iterator: I) => Option<T>) | undefined;
   /** An exact-size iterator that overrides `len` hands its own. */
-  readonly len?: ((iterator: I) => number) | undefined;
+  readonly len?: ((iterator: I) => P) | undefined;
 }
 
 /** How the runtime holds `usize::MAX`. */
@@ -574,24 +575,28 @@ export class FilterMapIter<T, U> extends Iter<U> {
   }
 }
 
-export class EnumerateIter<T> extends Iter<[number, T]> {
+/**
+ * `enumerate`, counting with `counted`: a number, or a bigint for a crate that holds `usize`
+ * as one.
+ */
+export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[C, T]> {
   index = 0;
-  constructor(readonly source: Iter<T>) {
+  constructor(readonly source: Iter<T>, readonly counted: (index: number) => C) {
     super();
   }
-  next(): Option<[number, T]> {
+  next(): Option<[C, T]> {
     const value = this.source.next();
     if (!isPresent(value)) return null;
-    const pair: [number, T] = [this.index, unwrapSome(value)];
+    const pair: [C, T] = [this.counted(this.index), unwrapSome(value)];
     this.index += 1;
     return some(pair);
   }
-  override nextBack(): Option<[number, T]> {
+  override nextBack(): Option<[C, T]> {
     const remaining = this.source.len();
     const value = pullBack(this.source);
-    return isPresent(value)
-      ? some([this.index + remaining - 1, unwrapSome(value)])
-      : null;
+    if (!isPresent(value)) return null;
+    const pair: [C, T] = [this.counted(this.index + remaining - 1), unwrapSome(value)];
+    return some(pair);
   }
   override sizeHint(): [number, Option<number>] {
     return this.source.sizeHint();
