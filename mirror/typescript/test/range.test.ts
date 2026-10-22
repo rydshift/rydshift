@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
-import { Hasher } from "../src/hash/hash.ts";
+import { DefaultHasher } from "../src/hash/sip.ts";
 import type { Debug, PartialOrd } from "../src/lang/traits.ts";
 import { Char, Str, Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive, I8, I32, U8, U64 } from "../src/index.ts";
 import { rev } from "../src/iter/adapters.ts";
@@ -109,12 +109,12 @@ describe("range values", () => {
     expect(RangeFull.Clone.clone(RangeFull.new())).toEqual(RangeFull.new());
 
     const hashes = [
-      Range.Hash(I32.Hash).hash(Range.new(1, 2), new Hasher()),
-      RangeInclusive.Hash(I32.Hash).hash(RangeInclusive.new(1, 2), new Hasher()),
-      RangeFrom.Hash(I32.Hash).hash(RangeFrom.new(1, 2), new Hasher()),
-      RangeTo.Hash(I32.Hash).hash(RangeTo.new(2), new Hasher()),
-      RangeToInclusive.Hash(I32.Hash).hash(RangeToInclusive.new(2), new Hasher()),
-      RangeFull.Hash.hash(RangeFull.new(), new Hasher()),
+      Range.Hash(I32.Hash).hash(Range.new(1, 2), new DefaultHasher()),
+      RangeInclusive.Hash(I32.Hash).hash(RangeInclusive.new(1, 2), new DefaultHasher()),
+      RangeFrom.Hash(I32.Hash).hash(RangeFrom.new(1, 2), new DefaultHasher()),
+      RangeTo.Hash(I32.Hash).hash(RangeTo.new(2), new DefaultHasher()),
+      RangeToInclusive.Hash(I32.Hash).hash(RangeToInclusive.new(2), new DefaultHasher()),
+      RangeFull.Hash.hash(RangeFull.new(), new DefaultHasher()),
     ];
     expect(hashes).toEqual([undefined, undefined, undefined, undefined, undefined, undefined]);
     expect(debug(Range.new(1n, 3n), Range.Debug(U64.Debug))).toBe("1..3");

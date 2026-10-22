@@ -211,7 +211,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::Fn => lang.fn_trait(),
         StdTrait::FnMut => lang.fn_mut_trait(),
         StdTrait::FnOnce => lang.fn_once_trait(),
-        StdTrait::Error => None,
+        StdTrait::Error => tcx.get_diagnostic_item(Symbol::intern("Error")),
         StdTrait::Destruct => lang.destruct_trait(),
         StdTrait::Send => tcx.get_diagnostic_item(sym::Send),
         StdTrait::Sync => tcx.get_diagnostic_item(sym::Sync),
@@ -223,9 +223,11 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::DoubleEndedIterator => {
             tcx.get_diagnostic_item(Symbol::intern("DoubleEndedIterator"))
         }
-        StdTrait::ExactSizeIterator | StdTrait::Sum | StdTrait::Product | StdTrait::Extend => {
-            core_trait(tcx, trait_id)
-        }
+        StdTrait::ExactSizeIterator
+        | StdTrait::Sum
+        | StdTrait::Product
+        | StdTrait::Extend
+        | StdTrait::Hasher => core_trait(tcx, trait_id),
         StdTrait::ToOwned => tcx.get_diagnostic_item(Symbol::intern("ToOwned")),
         StdTrait::View(ViewTrait::AsRef) => tcx.get_diagnostic_item(sym::AsRef),
         StdTrait::View(ViewTrait::AsMut) => tcx.get_diagnostic_item(sym::AsMut),
@@ -244,8 +246,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
             | FmtTrait::Binary
             | FmtTrait::LowerExp
             | FmtTrait::UpperExp,
-        )
-        | StdTrait::Hasher => None,
+        ) => None,
     }
 }
 

@@ -1,4 +1,3 @@
-import type { Hasher } from "../../hash/hash.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Clone, Debug, Default, Display, FromStr, LowerExp, LowerHex, PartialEq, PartialOrd, UpperHex, Binary } from "../../lang/traits.ts";
 import type { Ordering } from "../../cmp/index.ts";
@@ -7,7 +6,6 @@ import { bitsOf, displayFloat, floatFromBits, scientificExact, scientificFromSho
 import { bigintSide, roundToF32 } from "./narrow.ts";
 import { type ParseFloatError, parseFloatValue } from "./parse.ts";
 import { pad as padFormatter, padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
-import { writeU32 as writeU32Hasher, writeU64 as writeU64Hasher } from "../../hash/hash.ts";
 
 export function rounded(single: boolean, value: number): number {
   return single ? Math.fround(value) : value;
@@ -58,16 +56,6 @@ export function expRecord(single: boolean, upper: boolean): LowerExp<number> {
         : special(value) ?? "NaN";
       padNumericFormatter(formatter, rendered);
     },
-  };
-}
-
-export function hashRecord(single: boolean) {
-  return {
-    hash: (value: number, state: Hasher) =>
-      single
-        ? writeU32Hasher(state, Number(bitsOf(value, true)))
-        : writeU64Hasher(state, bitsOf(value)),
-    primitiveKey: true,
   };
 }
 

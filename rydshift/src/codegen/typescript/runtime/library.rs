@@ -155,6 +155,7 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::SystemTimeCheckedAdd => (RuntimeValue::SystemTime, "checkedAdd"),
         LibraryFunction::SystemTimeCheckedSub => (RuntimeValue::SystemTime, "checkedSub"),
         LibraryFunction::SystemTimeErrorDuration => (RuntimeValue::SystemTimeError, "duration"),
+        LibraryFunction::DefaultHasherNew => (RuntimeValue::DefaultHasher, "new"),
         LibraryFunction::SliceCopyFromSlice => (RuntimeValue::Vec, "copyFromSlice"),
         LibraryFunction::VecFrom => (RuntimeValue::Vec, "from"),
         LibraryFunction::ArrayLen => (RuntimeValue::Vec, "len"),

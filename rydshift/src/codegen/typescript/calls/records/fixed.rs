@@ -191,6 +191,7 @@ pub(in crate::codegen::typescript) fn fixed_namespace(ty: &Type) -> Option<Runti
         Type::Unit => RuntimeValue::Unit,
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
         Type::Std(StdType::RangeFull, _) => RuntimeValue::RangeFull,
+        Type::Std(StdType::DefaultHasher, _) => RuntimeValue::DefaultHasher,
         Type::Std(StdType::ParseIntError, _) => RuntimeValue::ParseIntError,
         Type::Std(StdType::Utf8Error, _) => RuntimeValue::Utf8Error,
         Type::Std(StdType::FromUtf8Error, _) => RuntimeValue::FromUtf8Error,

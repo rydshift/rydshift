@@ -17,4 +17,5 @@ export {
 	partialOrdRecord as PartialOrd,
 	debugRecord as Debug,
 	cloneRecord as Clone,
+	hashRecord as Hash,
 } from "../ordering.ts";

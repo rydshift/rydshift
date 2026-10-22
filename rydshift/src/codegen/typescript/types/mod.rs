@@ -115,6 +115,7 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::RwLockWriteGuard
                     | StdType::Instant
                     | StdType::SystemTime
+                    | StdType::DefaultHasher
                     | StdType::RefCell
                     | StdType::Ref
                     | StdType::RefMut,

@@ -1,5 +1,6 @@
 import type { Formatter } from "../fmt/fmt.ts";
-import type { Clone, Debug, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
+import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
+import { writeI8 as writeI8Hasher } from "../hash/hash.ts";
 import type { Ordering } from "./index.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 
@@ -21,6 +22,10 @@ export const debugRecord: Debug<Ordering> = {
   fmt: (value, formatter: Formatter) => writeStrFormatter(formatter, value),
 };
 export const cloneRecord: Clone<Ordering> = { clone: (value) => value };
+/** `Ordering` is `repr(i8)`, so its derived `Hash` writes its discriminant as an `i8`. */
+export const hashRecord: Hash<Ordering> = {
+  hash: (value, state) => writeI8Hasher(state, value === "Less" ? -1 : value === "Equal" ? 0 : 1),
+};
 
 export const LESS: "Less" = "Less";
 export const EQUAL: "Equal" = "Equal";

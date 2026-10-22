@@ -42,6 +42,10 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
             StdTraitMethodName::TypeId => return self.type_id_call(proof, arguments, span),
+            StdTraitMethodName::Hash => return self.hash_call(proofs, arguments, span),
+            StdTraitMethodName::Hasher(method) => {
+                return self.hasher_call(method, proof, arguments, span);
+            }
             // Every proof of `Error` hands its record, a trait object's through its vtable.
             StdTraitMethodName::Source => {
                 let Some(record) = self.trait_record(proof, span) else {
@@ -72,7 +76,6 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::IntoIterator
             | StdTraitMethodName::FromIterator
             | StdTraitMethodName::Index
-            | StdTraitMethodName::Hash
             | StdTraitMethodName::FromStr
             | StdTraitMethodName::Format(_) => {}
         }
@@ -104,6 +107,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
+                StdTraitMethodName::Hasher(_) => {
+                    return self.rejected(
+                        span,
+                        "rydshift: a method of `Hasher` must dispatch through the runtime's hasher",
+                    );
+                }
             };
             return self
                 .js
@@ -121,15 +130,6 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             return self.js.call(
                 self.js.member(record, member.as_str()),
-                self.operands(arguments),
-            );
-        }
-        if method == StdTraitMethodName::Hash {
-            let Some(record) = self.trait_record(proof, span) else {
-                return self.js.undefined();
-            };
-            return self.js.call(
-                self.js.member(record, TraitMethod::Hash.as_str()),
                 self.operands(arguments),
             );
         }
@@ -190,7 +190,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
-            | StdTraitMethodName::Source => None,
+            | StdTraitMethodName::Source
+            | StdTraitMethodName::Hasher(_) => None,
         };
         let Some(item) = item else {
             return self.rejected(
@@ -257,7 +258,8 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Product
         | StdTraitMethodName::Extend
         | StdTraitMethodName::TypeId
-        | StdTraitMethodName::Source => None,
+        | StdTraitMethodName::Source
+        | StdTraitMethodName::Hasher(_) => None,
     }
 }
 

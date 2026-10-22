@@ -91,7 +91,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
-            | StdTraitMethodName::Source => return None,
+            | StdTraitMethodName::Source
+            | StdTraitMethodName::Hasher(_) => return None,
         };
         CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))
     }

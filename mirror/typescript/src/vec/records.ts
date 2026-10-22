@@ -13,7 +13,7 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { checked } from "./indexing.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/fmt.ts";
-import { writeUsize as writeUsizeHasher } from "../hash/hash.ts";
+import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
 
 function lexCmp<T>(
   left: readonly T[],
@@ -73,7 +73,8 @@ export function Ord<T>(element: Ord<T>): Ord<T[]> {
 export function Hash<T>(element: Hash<T>): Hash<T[]> {
   return {
     hash: (values, state: Hasher) => {
-      writeUsizeHasher(state, values.length);
+      writeLengthPrefixHasher(state, values.length);
+      if (element.hashSlice) return element.hashSlice(values, state);
       for (const value of values) element.hash(value, state);
       return undefined;
     },

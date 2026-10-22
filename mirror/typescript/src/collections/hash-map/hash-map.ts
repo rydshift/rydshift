@@ -3,7 +3,7 @@
 // again (`table.ts`). A map of keys whose hash nothing can see is a JavaScript `Map`.
 
 import type { Default, Hash, PartialEq } from "../../lang/traits.ts";
-import { Hasher, finish as finishHasher } from "../../hash/hash.ts";
+import { KeyHasher } from "../../hash/key.ts";
 import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
@@ -66,9 +66,9 @@ export function withCapacity<K, V>(capacity: number, keyHash: Hash<K>, keyEq: Pa
 /** The hash of `key`: for a map of primitive keys, none, which nothing can see. */
 export function hashOf<K, V>(self: HashMap<K, V>, key: K): bigint {
   if (self.native !== null) return 0n;
-  const hasher = new Hasher();
+  const hasher = new KeyHasher();
   self.keyHash.hash(key, hasher);
-  return finishHasher(hasher);
+  return hasher.finish();
 }
 
 /** The entry of `key` among those of `hash`, comparing it with each in turn. */

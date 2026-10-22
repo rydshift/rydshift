@@ -117,6 +117,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Instant
         | StdType::SystemTime
         | StdType::SystemTimeError
+        | StdType::DefaultHasher
         // A lock on one thread is never poisoned and never held by another: these errors are
         // never made with a guard inside.
         | StdType::PoisonError

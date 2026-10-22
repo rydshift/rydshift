@@ -6,7 +6,6 @@ import type {
   Default,
   Display,
   FromStr,
-  Hash,
   LowerExp,
   LowerHex,
   PartialEq,
@@ -107,7 +106,6 @@ export interface FloatNamespace<Bits extends number | bigint> {
   fromBigInt(value: bigint): number;
   readonly PartialEq: PartialEq<number>;
   readonly PartialOrd: PartialOrd<number>;
-  readonly Hash: Hash<number>;
   readonly Clone: Clone<number>;
   readonly Default: Default<number>;
   readonly FromStr: FromStr<number, ParseFloatError>;

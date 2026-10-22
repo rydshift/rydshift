@@ -1,54 +1,118 @@
-const MASK_64 = (1n << 64n) - 1n;
-const OFFSET = 0xcbf29ce484222325n;
-const PRIME = 0x100000001b3n;
+/**
+ * A hasher. What a hasher overrides of Rust's `Hasher` is a method of its class, and each other
+ * method writes as Rust's default does: a signed integer as the unsigned one of its width, an
+ * unsigned one as its bytes in little-endian order, text as its bytes and `0xff`, a length as a
+ * `usize`. So a hasher sees the calls Rust's would see.
+ */
+export abstract class Hasher {
+	abstract write(bytes: readonly number[]): undefined;
+	abstract finish(): bigint;
 
-export class Hasher {
-	state = OFFSET;
-}
+	writeU8(value: number): undefined {
+		return this.write([value & 0xff]);
+	}
 
-export function writeByte(self: Hasher, value: number): undefined {
-	self.state ^= BigInt(value & 0xff);
-	self.state = (self.state * PRIME) & MASK_64;
-}
+	writeU16(value: number): undefined {
+		return this.write(littleEndian(BigInt(value), 2));
+	}
 
-export function writeBig(self: Hasher, value: bigint, bytes: number): undefined {
-	let remaining = BigInt.asUintN(bytes * 8, value);
-	for (let index = 0; index < bytes; index += 1) {
-		writeByte(self, Number(remaining & 0xffn));
-		remaining >>= 8n;
+	writeU32(value: number): undefined {
+		return this.write(littleEndian(BigInt(value), 4));
+	}
+
+	writeU64(value: bigint): undefined {
+		return this.write(littleEndian(value, 8));
+	}
+
+	writeU128(value: bigint): undefined {
+		return this.write(littleEndian(value, 16));
+	}
+
+	writeUsize(value: number): undefined {
+		return this.usizeBits(BigInt.asUintN(64, BigInt(value)));
+	}
+
+	writeI8(value: number): undefined {
+		return this.writeU8(value & 0xff);
+	}
+
+	writeI16(value: number): undefined {
+		return this.writeU16(value & 0xffff);
+	}
+
+	writeI32(value: number): undefined {
+		return this.writeU32(value >>> 0);
+	}
+
+	writeI64(value: bigint): undefined {
+		return this.writeU64(BigInt.asUintN(64, value));
+	}
+
+	writeI128(value: bigint): undefined {
+		return this.writeU128(BigInt.asUintN(128, value));
+	}
+
+	/** `write_usize(value as usize)`, whose bits a number may not hold: they are written from the bigint. */
+	writeIsize(value: number): undefined {
+		return this.usizeBits(BigInt.asUintN(64, BigInt(value)));
+	}
+
+	writeLengthPrefix(length: number): undefined {
+		return this.writeUsize(length);
+	}
+
+	writeStr(value: string): undefined {
+		this.write(Array.from(ENCODER.encode(value)));
+		return this.writeU8(0xff);
+	}
+
+	/** `write_usize` of the 64 bits `bits`. */
+	protected usizeBits(bits: bigint): undefined {
+		return this.write(littleEndian(bits, 8));
 	}
 }
 
-export function writeU8(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 1); return undefined; }
+const ENCODER = new TextEncoder();
 
-export function writeU16(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 2); return undefined; }
-
-export function writeU32(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 4); return undefined; }
-
-export function writeU64(self: Hasher, value: bigint): undefined { writeBig(self, value, 8); return undefined; }
-
-export function writeU128(self: Hasher, value: bigint): undefined { writeBig(self, value, 16); return undefined; }
-
-export function writeUsize(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 8); return undefined; }
-
-export function writeI8(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 1); return undefined; }
-
-export function writeI16(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 2); return undefined; }
-
-export function writeI32(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 4); return undefined; }
-
-export function writeI64(self: Hasher, value: bigint): undefined { writeBig(self, value, 8); return undefined; }
-
-export function writeI128(self: Hasher, value: bigint): undefined { writeBig(self, value, 16); return undefined; }
-
-export function writeIsize(self: Hasher, value: number): undefined { writeBig(self, BigInt(value), 8); return undefined; }
-
-export function writeStr(self: Hasher, value: string): undefined {
-	for (const byte of new TextEncoder().encode(value)) writeByte(self, byte);
-	writeByte(self, 0xff);
-	return undefined;
+/** The `count` low bytes of `value`, least significant first. */
+export function littleEndian(value: bigint, count: number): number[] {
+	const bytes: number[] = [];
+	let remaining = BigInt.asUintN(count * 8, value);
+	for (let index = 0; index < count; index += 1) {
+		bytes.push(Number(remaining & 0xffn));
+		remaining >>= 8n;
+	}
+	return bytes;
 }
 
-export function finish(self: Hasher): bigint { return self.state; }
+export function write(self: Hasher, bytes: readonly number[]): undefined { return self.write(bytes); }
 
-export const DefaultHasher = Hasher;
+export function writeU8(self: Hasher, value: number): undefined { return self.writeU8(value); }
+
+export function writeU16(self: Hasher, value: number): undefined { return self.writeU16(value); }
+
+export function writeU32(self: Hasher, value: number): undefined { return self.writeU32(value); }
+
+export function writeU64(self: Hasher, value: bigint): undefined { return self.writeU64(value); }
+
+export function writeU128(self: Hasher, value: bigint): undefined { return self.writeU128(value); }
+
+export function writeUsize(self: Hasher, value: number): undefined { return self.writeUsize(value); }
+
+export function writeI8(self: Hasher, value: number): undefined { return self.writeI8(value); }
+
+export function writeI16(self: Hasher, value: number): undefined { return self.writeI16(value); }
+
+export function writeI32(self: Hasher, value: number): undefined { return self.writeI32(value); }
+
+export function writeI64(self: Hasher, value: bigint): undefined { return self.writeI64(value); }
+
+export function writeI128(self: Hasher, value: bigint): undefined { return self.writeI128(value); }
+
+export function writeIsize(self: Hasher, value: number): undefined { return self.writeIsize(value); }
+
+export function writeLengthPrefix(self: Hasher, length: number): undefined { return self.writeLengthPrefix(length); }
+
+export function writeStr(self: Hasher, value: string): undefined { return self.writeStr(value); }
+
+export function finish(self: Hasher): bigint { return self.finish(); }

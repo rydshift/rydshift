@@ -114,6 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.wrapper_type(RuntimeType::TryLockError, arguments)
             }
             Type::Std(StdType::Instant, _) => self.runtime_type(RuntimeType::Instant),
+            Type::Std(StdType::DefaultHasher, _) => self.runtime_type(RuntimeType::DefaultHasher),
             Type::Std(StdType::SystemTime, _) => self.runtime_type(RuntimeType::SystemTime),
             Type::Std(StdType::SystemTimeError, _) => {
                 self.runtime_type(RuntimeType::SystemTimeError)
@@ -216,6 +217,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Instant
                     | StdType::SystemTime
                     | StdType::SystemTimeError
+                    | StdType::DefaultHasher
                     | StdType::Cell
                     | StdType::RefCell
                     | StdType::Ref

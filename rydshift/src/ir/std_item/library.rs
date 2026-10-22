@@ -155,6 +155,7 @@ parsed_items! {
         SystemTimeCheckedAdd = "std::time::SystemTime::checked_add",
         SystemTimeCheckedSub = "std::time::SystemTime::checked_sub",
         SystemTimeErrorDuration = "std::time::SystemTimeError::duration",
+        DefaultHasherNew = "std::hash::random::DefaultHasher::new",
         // Vectors, slices and arrays
         SliceCopyFromSlice = "core::slice::slice::copy_from_slice",
         VecFrom = "alloc::vec::Vec::from",

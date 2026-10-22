@@ -1,6 +1,7 @@
 import { Formatter, alternate as alternateFormatter, padIntegral as padIntegralFormatter } from "../../fmt/fmt.ts";
 import {
 	Hasher,
+	littleEndian,
 	writeI128 as writeI128Hasher,
 	writeI16 as writeI16Hasher,
 	writeI32 as writeI32Hasher,
@@ -424,8 +425,17 @@ export function binary<T extends Integer>(spec: IntegerState<T>): Binary<T> {
   };
 }
 
+/** An integer hashes a slice of them as one write of all their bytes, as Rust's does. */
 export function hash<T extends Integer>(spec: IntegerState<T>) {
-  return { hash: (value: T, hasher: Hasher) => hashValue(spec, value, hasher), primitiveKey: true };
+  return {
+    hash: (value: T, hasher: Hasher) => hashValue(spec, value, hasher),
+    hashSlice: (values: readonly T[], hasher: Hasher) => {
+      const bytes: number[] = [];
+      for (const value of values) bytes.push(...littleEndian(bigintValue(spec, value), spec.bits / 8));
+      return hasher.write(bytes);
+    },
+    primitiveKey: true,
+  };
 }
 
 export function namespaceCountOnes<T extends Integer>(spec: IntegerState<T>, value: T): number {

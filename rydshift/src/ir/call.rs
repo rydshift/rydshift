@@ -3,6 +3,7 @@
 use super::generics::TraitRef;
 use super::layout::LayoutSite;
 use super::std_item::fmt::FmtTrait;
+use super::std_item::hasher::HasherMethod;
 use super::std_item::traits::ViewTrait;
 use super::std_item::{StdItem, StdTrait};
 use super::symbol::SymbolId;
@@ -83,6 +84,8 @@ pub enum StdTraitMethodName {
     TypeId,
     /// `Error::source`.
     Source,
+    /// A method of `Hasher`.
+    Hasher(HasherMethod),
 }
 
 impl StdTraitMethod {
@@ -160,6 +163,10 @@ impl StdTraitMethod {
             "core::fmt::Debug::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Debug),
                 method: StdTraitMethodName::Format(FmtTrait::Debug),
+            },
+            _ if let Some(method) = HasherMethod::of_path(path) => Self {
+                trait_id: StdTrait::Hasher,
+                method: StdTraitMethodName::Hasher(method),
             },
             _ => {
                 let view = ViewTrait::of_method(path)?;

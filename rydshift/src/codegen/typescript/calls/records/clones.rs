@@ -164,6 +164,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Instant
                 | StdType::SystemTime
                 | StdType::SystemTimeError
+                | StdType::DefaultHasher
                 | StdType::Cell
                 | StdType::RefCell
                 | StdType::Ref

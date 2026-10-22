@@ -11,8 +11,6 @@ use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::ordering::TraitMethod;
-use super::super::runtime::vec::VecMethod;
-use super::construction::mutable_slice_source;
 use crate::codegen::traits::Codegen;
 use crate::codegen::typescript::calls::records::members::runtime_dictionary;
 use crate::ir::call::{
@@ -20,7 +18,7 @@ use crate::ir::call::{
 };
 use crate::ir::expression::Expression;
 use crate::ir::generics::GenericParamKind;
-use crate::ir::std_item::{StdTrait, StdType};
+use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::Type;
 
@@ -39,43 +37,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 let mut values: Vec<_> = self
                     .operands(&arguments)
                     .into_iter()
+                    .zip(&arguments)
                     .enumerate()
-                    .map(|(index, value)| {
-                        let Some(declared) = callee
-                            .as_ref()
-                            .and_then(|callee| callee.function.parameter_type(index))
-                        else {
-                            return value;
-                        };
-                        let Some(argument) = arguments.get(index) else {
-                            return value;
-                        };
-                        if matches!(
-                            declared.as_ref(),
-                            Type::Reference { mutable: true, pointee }
-                                if matches!(pointee.peel_references(), Type::Slice(_))
-                        ) && (matches!(
-                            argument.ty.peel_references(),
-                            Type::Std(StdType::Vec, _) | Type::Array { .. }
-                        ) || mutable_slice_source(argument))
-                        {
-                            let name = self.spill("slice", value, &argument.ty);
-                            let length = self.js.call(
-                                self.runtime_member(RuntimeValue::Vec, VecMethod::Len.as_str()),
-                                [self.js.ident(&name)],
-                            );
-                            self.js.call(
-                                self.runtime_member(
-                                    RuntimeValue::Vec,
-                                    VecMethod::SliceMut.as_str(),
-                                ),
-                                [self.js.ident(&name), self.js.number(0.0), length],
-                            )
-                        } else {
-                            value
+                    .map(|(index, (value, argument))| match &callee {
+                        Some(callee) => {
+                            self.function_argument(value, index, argument, call, callee, span)
                         }
+                        None => value,
                     })
                     .collect();
+                if let Some(callee) = &callee {
+                    self.check_hasher_parameters(call, callee, span);
+                }
                 values.extend(self.generic_arguments(call, *symbol, span));
                 let type_arguments = self.explicit_type_arguments(call, *symbol);
                 let called = self
@@ -254,7 +227,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::Product
                 | StdTraitMethodName::Extend
                 | StdTraitMethodName::TypeId
-                | StdTraitMethodName::Source => self.standard_trait_call(
+                | StdTraitMethodName::Source
+                | StdTraitMethodName::Hasher(_) => self.standard_trait_call(
                     method.method,
                     &call.proofs,
                     call.layouts,

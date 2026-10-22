@@ -1,0 +1,53 @@
+//! The arguments of a call of a function of the crate, as the function takes them.
+
+use oxc_ast::ast::Expression as JsExpression;
+
+use super::super::TsCodegen;
+use super::super::index::FunctionDeclaration;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::vec::VecMethod;
+use super::construction::mutable_slice_source;
+use crate::ir::call::Call;
+use crate::ir::expression::Expression;
+use crate::ir::std_item::StdType;
+use crate::ir::symbol::SpanId;
+use crate::ir::types::Type;
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// `value`, the argument at `index` of a call of `callee`: a hasher of the crate's as the
+    /// runtime's, and a vector or an array borrowed mutably as a slice as a view of all of it.
+    pub(super) fn function_argument(
+        &self,
+        value: JsExpression<'a>,
+        index: usize,
+        argument: &Expression,
+        call: &Call,
+        callee: &FunctionDeclaration<'_>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(declared) = callee.function.parameter_type(index) else {
+            return value;
+        };
+        let value = self.hasher_argument(value, &declared, argument, call, callee, span);
+        if !matches!(
+            declared.as_ref(),
+            Type::Reference { mutable: true, pointee }
+                if matches!(pointee.peel_references(), Type::Slice(_))
+        ) || !(matches!(
+            argument.ty.peel_references(),
+            Type::Std(StdType::Vec, _) | Type::Array { .. }
+        ) || mutable_slice_source(argument))
+        {
+            return value;
+        }
+        let name = self.spill("slice", value, &argument.ty);
+        let length = self.js.call(
+            self.runtime_member(RuntimeValue::Vec, VecMethod::Len.as_str()),
+            [self.js.ident(&name)],
+        );
+        self.js.call(
+            self.runtime_member(RuntimeValue::Vec, VecMethod::SliceMut.as_str()),
+            [self.js.ident(&name), self.js.number(0.0), length],
+        )
+    }
+}

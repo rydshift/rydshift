@@ -39,7 +39,6 @@ const FLOAT_BUILTINS = new Map([["isNan", "Number.isNaN"], ["isFinite", "Number.
 const FLOAT_RECORDS = new Map(Object.entries({
 	PartialEq: "partialEqRecord()",
 	PartialOrd: "partialOrdRecord()",
-	Hash: "hashRecord(SINGLE)",
 	Clone: "cloneRecord()",
 	Default: "defaultRecord()",
 	FromStr: "fromStrRecord(SINGLE)",

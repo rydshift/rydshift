@@ -143,6 +143,8 @@ runtime_names! {
         Waker => "Waker",
         Context => "Context",
         Poll => "Poll",
+        Hasher => "Hasher",
+        DefaultHasher => "DefaultHasher",
         Browser => "Browser",
         HostGlobal => "host",
     }
@@ -209,6 +211,8 @@ runtime_names! {
         RangeTo => "RangeTo",
         RangeToInclusive => "RangeToInclusive",
         Hasher => "Hasher",
+        HasherRecord => "HasherRecord",
+        DefaultHasher => "DefaultHasher",
         Peekable => "Peekable",
         Future => "Future",
         Context => "Context",

@@ -23,7 +23,11 @@ export interface Ord<T> {
   min?(left: T, right: T): T;
   clamp?(value: T, min: T, max: T): T;
 }
-export interface Hash<T> { hash(value: T, state: Hasher): undefined }
+/** A type that hashes a slice of its values otherwise than one by one, as an integer does, hands its own `hashSlice`. */
+export interface Hash<T> {
+  hash(value: T, state: Hasher): undefined;
+  hashSlice?(values: readonly T[], state: Hasher): undefined;
+}
 export interface Clone<T> { clone(value: T): T }
 export interface Default<T> { default(): T }
 /** `FromStr`: a value of the type parsed from text, or the error that says why it is not one. */

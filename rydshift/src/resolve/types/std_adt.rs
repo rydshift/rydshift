@@ -125,6 +125,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::Instant
                     | StdType::SystemTime
                     | StdType::SystemTimeError
+                    | StdType::DefaultHasher
                     | StdType::RangeFull => 0,
                     StdType::PhantomData => 1,
                     StdType::Future => 1,

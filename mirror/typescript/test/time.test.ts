@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Formatter, type FormatSpec, toString as toStringFormatter } from "../src/fmt/fmt.ts";
-import { Hasher, finish as finishHasher, writeU32 as writeU32Hasher, writeU64 as writeU64Hasher } from "../src/hash/hash.ts";
+import { finish as finishHasher, writeU32 as writeU32Hasher, writeU64 as writeU64Hasher } from "../src/hash/hash.ts";
+import { DefaultHasher } from "../src/hash/sip.ts";
 import {
 	Duration,
 	TryFromFloatSecsError,
@@ -292,9 +293,9 @@ describe("Duration", () => {
     expect(MulDuration.mul(one, 2)).toEqual(two);
     expect(DivDuration.div(two, 2)).toEqual(one);
     expect(SumDuration.sum([one, two])).toEqual(fromSecsDuration(3n));
-    const actual = new Hasher();
+    const actual = new DefaultHasher();
     HashDuration.hash(new Duration(3n, 4), actual);
-    const expected = new Hasher();
+    const expected = new DefaultHasher();
     writeU64Hasher(expected, 3n);
     writeU32Hasher(expected, 4);
     expect(finishHasher(actual)).toBe(finishHasher(expected));
@@ -342,7 +343,7 @@ describe("Instant", () => {
     expect(OrdInstant.cmp(late, early)).toBe("Greater");
     expect(AddInstant.add(early, SECONDDuration)).toEqual(new Instant(2_000_000_002n));
     expect(SubInstant.sub(late, early)).toEqual(new Duration(1n, 1));
-    const hasher = new Hasher();
+    const hasher = new DefaultHasher();
     expect(HashInstant.hash(early, hasher)).toBeUndefined();
   });
 });
@@ -397,7 +398,7 @@ describe("SystemTime", () => {
     expect(OrdSystemTime.cmp(epoch, beforeEpoch)).toBe("Greater");
     expect(AddSystemTime.add(epoch, SECONDDuration)).toEqual(new SystemTime(1_000_000_000n));
     expect(SubSystemTime.sub(epoch, SECONDDuration)).toEqual(new SystemTime(-1_000_000_000n));
-    const hasher = new Hasher();
+    const hasher = new DefaultHasher();
     expect(HashSystemTime.hash(epoch, hasher)).toBeUndefined();
   });
 });

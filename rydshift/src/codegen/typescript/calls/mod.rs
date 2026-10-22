@@ -7,6 +7,7 @@ pub(super) mod collection_methods;
 pub(in crate::codegen::typescript) mod collections;
 mod errors;
 mod flatten;
+mod hashers;
 pub(in crate::codegen::typescript) mod instantiate;
 mod into_iterator;
 mod iterator_arguments;

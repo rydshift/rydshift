@@ -54,6 +54,7 @@ pub mod constant;
 pub mod duration;
 pub mod fmt;
 pub mod future;
+pub mod hasher;
 pub mod hint;
 pub mod iter;
 pub mod iterator_type;
@@ -133,6 +134,8 @@ pub enum StdType {
     Instant,
     SystemTime,
     SystemTimeError,
+    /// `std::hash::DefaultHasher`, SipHash-1-3 with the keys `DefaultHasher::new` gives it.
+    DefaultHasher,
     Cell,
     RefCell,
     /// `core::cell::Ref`, the guard of a shared borrow of a `RefCell`.
@@ -247,6 +250,7 @@ impl StdType {
             "std::time::Instant" => Self::Instant,
             "std::time::SystemTime" => Self::SystemTime,
             "std::time::SystemTimeError" => Self::SystemTimeError,
+            "std::hash::random::DefaultHasher" => Self::DefaultHasher,
             "core::cell::Cell" => Self::Cell,
             "core::cell::RefCell" => Self::RefCell,
             "core::cell::Ref" => Self::Ref,

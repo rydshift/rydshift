@@ -1,0 +1,112 @@
+import { Hasher } from "./hash.ts";
+
+/**
+ * The record of a program's own `Hasher`: the methods its impl writes, each taking the hasher
+ * first. Each it leaves out is Rust's default.
+ */
+export interface HasherRecord<T> {
+	write(target: T, bytes: readonly number[]): undefined;
+	finish(target: T): bigint;
+	writeU8?(target: T, value: number): undefined;
+	writeU16?(target: T, value: number): undefined;
+	writeU32?(target: T, value: number): undefined;
+	writeU64?(target: T, value: bigint): undefined;
+	writeU128?(target: T, value: bigint): undefined;
+	writeUsize?(target: T, value: number): undefined;
+	writeI8?(target: T, value: number): undefined;
+	writeI16?(target: T, value: number): undefined;
+	writeI32?(target: T, value: number): undefined;
+	writeI64?(target: T, value: bigint): undefined;
+	writeI128?(target: T, value: bigint): undefined;
+	writeIsize?(target: T, value: number): undefined;
+	writeLengthPrefix?(target: T, length: number): undefined;
+	writeStr?(target: T, value: string): undefined;
+}
+
+/** A program's own hasher, where the runtime hashes into one: each call is its impl's method or Rust's default. */
+class ForwardingHasher<T> extends Hasher {
+	constructor(
+		readonly target: T,
+		readonly record: HasherRecord<T>,
+	) {
+		super();
+	}
+
+	write(bytes: readonly number[]): undefined {
+		return this.record.write(this.target, bytes);
+	}
+
+	finish(): bigint {
+		return this.record.finish(this.target);
+	}
+
+	override writeU8(value: number): undefined {
+		return this.record.writeU8 ? this.record.writeU8(this.target, value) : super.writeU8(value);
+	}
+
+	override writeU16(value: number): undefined {
+		return this.record.writeU16 ? this.record.writeU16(this.target, value) : super.writeU16(value);
+	}
+
+	override writeU32(value: number): undefined {
+		return this.record.writeU32 ? this.record.writeU32(this.target, value) : super.writeU32(value);
+	}
+
+	override writeU64(value: bigint): undefined {
+		return this.record.writeU64 ? this.record.writeU64(this.target, value) : super.writeU64(value);
+	}
+
+	override writeU128(value: bigint): undefined {
+		return this.record.writeU128 ? this.record.writeU128(this.target, value) : super.writeU128(value);
+	}
+
+	override writeUsize(value: number): undefined {
+		return this.record.writeUsize ? this.record.writeUsize(this.target, value) : super.writeUsize(value);
+	}
+
+	override writeI8(value: number): undefined {
+		return this.record.writeI8 ? this.record.writeI8(this.target, value) : super.writeI8(value);
+	}
+
+	override writeI16(value: number): undefined {
+		return this.record.writeI16 ? this.record.writeI16(this.target, value) : super.writeI16(value);
+	}
+
+	override writeI32(value: number): undefined {
+		return this.record.writeI32 ? this.record.writeI32(this.target, value) : super.writeI32(value);
+	}
+
+	override writeI64(value: bigint): undefined {
+		return this.record.writeI64 ? this.record.writeI64(this.target, value) : super.writeI64(value);
+	}
+
+	override writeI128(value: bigint): undefined {
+		return this.record.writeI128 ? this.record.writeI128(this.target, value) : super.writeI128(value);
+	}
+
+	override writeIsize(value: number): undefined {
+		return this.record.writeIsize ? this.record.writeIsize(this.target, value) : super.writeIsize(value);
+	}
+
+	override writeLengthPrefix(length: number): undefined {
+		return this.record.writeLengthPrefix
+			? this.record.writeLengthPrefix(this.target, length)
+			: super.writeLengthPrefix(length);
+	}
+
+	override writeStr(value: string): undefined {
+		return this.record.writeStr ? this.record.writeStr(this.target, value) : super.writeStr(value);
+	}
+
+	/** An `isize` or a length written as a `usize` reaches the impl's `write_usize` as the number the program holds. */
+	protected override usizeBits(bits: bigint): undefined {
+		return this.record.writeUsize
+			? this.record.writeUsize(this.target, Number(bits))
+			: super.usizeBits(bits);
+	}
+}
+
+/** `target`, a hasher of the program's, as the runtime's: what its impl's `record` writes, it writes. */
+export function of<T>(target: T, record: HasherRecord<T>): Hasher {
+	return new ForwardingHasher(target, record);
+}

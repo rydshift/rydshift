@@ -7,7 +7,7 @@ import {
 	abs as generalAbs, add as generalAdd, binaryRecord, ceil as generalCeil, clamp as generalClamp,
 	cloneRecord, copysign as generalCopysign, debugRecord, defaultRecord, displayRecord,
 	div as generalDiv, expRecord, floor as generalFloor, fract as generalFract, fromBigIntF64,
-	fromBitsF64, fromStr as generalFromStr, fromStrRecord, hashRecord, isInfinite as generalIsInfinite,
+	fromBitsF64, fromStr as generalFromStr, fromStrRecord, isInfinite as generalIsInfinite,
 	isNormal as generalIsNormal, isSignNegative as generalIsSignNegative,
 	isSignPositive as generalIsSignPositive, isSubnormal as generalIsSubnormal, lowerHexRecord,
 	max as generalMax, maximum as generalMaximum, min as generalMin, minimum as generalMinimum,
@@ -95,7 +95,6 @@ export const INFINITY: Members["INFINITY"] = Infinity;
 export const NEG_INFINITY: Members["NEG_INFINITY"] = -Infinity;
 export const PartialEq: Members["PartialEq"] = /* @__PURE__ */ partialEqRecord();
 export const PartialOrd: Members["PartialOrd"] = /* @__PURE__ */ partialOrdRecord();
-export const Hash: Members["Hash"] = /* @__PURE__ */ hashRecord(false);
 export const Clone: Members["Clone"] = /* @__PURE__ */ cloneRecord();
 export const Default: Members["Default"] = /* @__PURE__ */ defaultRecord();
 export const FromStr: Members["FromStr"] = /* @__PURE__ */ fromStrRecord(false);

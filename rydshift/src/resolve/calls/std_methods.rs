@@ -63,7 +63,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
-            | StdTraitMethodName::Source => self.ty(self_ty, span),
+            | StdTraitMethodName::Source
+            | StdTraitMethodName::Hasher(_) => self.ty(self_ty, span),
         };
         let trait_ref = TraitRef {
             trait_id: TraitId::Std(method.trait_id),
@@ -137,10 +138,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::Product
                 | StdTraitMethodName::Extend
                 | StdTraitMethodName::TypeId
-                | StdTraitMethodName::Source,
+                | StdTraitMethodName::Source
+                | StdTraitMethodName::Hasher(_),
                 _,
             ) => {}
         }
+        // `hash` is handed the proof of its hasher's `Hasher`, by which one of the crate's is
+        // made the runtime's.
+        let hasher = (method.method == StdTraitMethodName::Hash)
+            .then(|| generic_args.types().nth(1))
+            .flatten()
+            .map(|hasher| self.prove(StdTrait::Hasher, hasher, &[], span));
         Ok(ExpressionKind::Call {
             call: Call {
                 item: CallItem::TraitMethod {
@@ -151,7 +159,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .chain(trait_ref.arguments.iter().cloned())
                     .collect(),
                 const_arguments: self.resolver.const_arguments(generic_args, span),
-                proofs: std::iter::once(proof).chain(yields).collect(),
+                proofs: std::iter::once(proof).chain(yields).chain(hasher).collect(),
                 layouts,
             },
             arguments: self.std_arguments(def_id, site, operands),

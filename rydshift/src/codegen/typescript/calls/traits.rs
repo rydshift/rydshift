@@ -249,6 +249,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Instant
         | StdType::SystemTime
         | StdType::SystemTimeError
+        | StdType::DefaultHasher
         | StdType::MaybeUninit
         | StdType::ExitCode
         | StdType::FmtArguments

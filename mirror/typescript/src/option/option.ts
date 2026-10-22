@@ -1,4 +1,4 @@
-import { Hasher, writeU8 as writeU8Hasher } from "../hash/hash.ts";
+import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
 import { panic } from "../lang/panic.ts";
 import { type Ref, ref } from "../lang/ref.ts";
 import type {
@@ -456,7 +456,7 @@ export function Clone<T>(inner: Clone<T>): Clone<Option<T>> {
 export function Hash<T>(inner: Hash<T>): Hash<Option<T>> {
 		return {
 			hash: (value, state: Hasher) => {
-				writeU8Hasher(state, present(value) ? 1 : 0);
+				writeIsizeHasher(state, present(value) ? 1 : 0);
 				if (present(value)) inner.hash(unwrapSome(value), state);
 				return undefined;
 			},

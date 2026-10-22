@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { of } from "../src/hash/forwarding.ts";
+import type { Hasher } from "../src/hash/hash.ts";
+import { cloneDefaultHasher, DefaultHasher } from "../src/hash/sip.ts";
+
+/** A hasher that records each `write` and each `write_u32`, as the fixtures' `Recorder` does. */
+function recorder(): { calls: string[]; hasher: Hasher } {
+	const calls: string[] = [];
+	const hasher = of(calls, {
+		write: (target, bytes) => { target.push(`[${bytes.join(", ")}]`); return undefined; },
+		finish: (target) => BigInt(target.length),
+		writeU32: (target, value) => { target.push(`u32 ${value}`); return undefined; },
+	});
+	return { calls, hasher };
+}
+
+describe("DefaultHasher", () => {
+	// Each value is what Rust's `DefaultHasher` gives for the same writes.
+	it("hashes nothing as Rust's does", () => {
+		expect(new DefaultHasher().finish()).toBe(15130871412783076140n);
+	});
+
+	it("hashes integers as their bytes", () => {
+		const byte = new DefaultHasher();
+		byte.writeU8(0);
+		expect(byte.finish()).toBe(7541581120933061747n);
+		const word = new DefaultHasher();
+		word.writeU64(1n);
+		expect(word.finish()).toBe(2206609067086327257n);
+	});
+
+	it("hashes text with its terminator", () => {
+		const text = new DefaultHasher();
+		text.writeStr("hello");
+		expect(text.finish()).toBe(16156531084128653017n);
+	});
+
+	it("takes its message as one stream however it is cut", () => {
+		const message = Array.from(new TextEncoder().encode("a longer message that spans several words"));
+		const whole = new DefaultHasher();
+		whole.write([...message, 1, 2, 3]);
+		const cut = new DefaultHasher();
+		cut.write(message.slice(0, 5));
+		cut.write(message.slice(5));
+		cut.write([1, 2, 3]);
+		expect(whole.finish()).toBe(16774654565325357621n);
+		expect(cut.finish()).toBe(whole.finish());
+	});
+
+	it("clones what it has taken, and each goes on alone", () => {
+		const source = new DefaultHasher();
+		source.write([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+		const copy = cloneDefaultHasher(source);
+		copy.writeU8(1);
+		expect(copy.finish()).not.toBe(source.finish());
+		source.writeU8(1);
+		expect(copy.finish()).toBe(source.finish());
+	});
+});
+
+describe("a hasher of the program's", () => {
+	it("writes through its own methods, and Rust's defaults for the rest", () => {
+		const { calls, hasher } = recorder();
+		hasher.writeU8(1);
+		hasher.writeUsize(2);
+		hasher.writeI32(-3);
+		hasher.writeU16(5);
+		hasher.writeStr("ab");
+		expect(calls).toEqual(["[1]", "[2, 0, 0, 0, 0, 0, 0, 0]", "u32 4294967293", "[5, 0]", "[97, 98]", "[255]"]);
+		expect(hasher.finish()).toBe(6n);
+	});
+
+	it("writes a negative isize as its bits when it has no write_usize", () => {
+		const { calls, hasher } = recorder();
+		hasher.writeIsize(-2);
+		hasher.writeI64(-2n);
+		expect(calls).toEqual(["[254, 255, 255, 255, 255, 255, 255, 255]", "[254, 255, 255, 255, 255, 255, 255, 255]"]);
+	});
+});

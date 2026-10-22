@@ -195,6 +195,7 @@ impl StdTrait {
             Self::Sum => "core::iter::traits::accum::Sum",
             Self::Product => "core::iter::traits::accum::Product",
             Self::Extend => "core::iter::traits::collect::Extend",
+            Self::Hasher => "core::hash::Hasher",
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy
@@ -203,7 +204,6 @@ impl StdTrait {
             | Self::PartialOrd
             | Self::Ord
             | Self::Hash
-            | Self::Hasher
             | Self::Default
             | Self::StructuralPartialEq
             | Self::TrivialClone

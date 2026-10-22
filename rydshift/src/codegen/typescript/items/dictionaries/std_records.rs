@@ -193,7 +193,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 true,
             )]),
-            TraitId::Std(StdTrait::Hasher) => self.js.ty_object(Vec::new()),
+            // The methods its impl writes; the runtime's defaults stand for the rest.
+            TraitId::Std(StdTrait::Hasher) => self.runtime_type_with_arguments(
+                RuntimeType::HasherRecord,
+                vec![self.compile_type(self_ty)],
+            ),
             TraitId::Std(StdTrait::Iterator) => self.js.ty_literal(self.iterator_record_members(
                 self_ty,
                 Type::Projection {

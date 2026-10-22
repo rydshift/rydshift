@@ -17,7 +17,8 @@ import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
-import { Hash as hashVec, Ord as ordVec, PartialOrd as partialOrdVec } from "../../vec/records.ts";
+import { Ord as ordVec, PartialOrd as partialOrdVec } from "../../vec/records.ts";
+import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
 import { SliceMut } from "../../vec/slice-mut.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
@@ -239,9 +240,14 @@ export function OrdVecDeque<T>(element: Ord<T>): Ord<VecDeque<T>> {
   };
 }
 
+/** Its length, then each element by itself: a deque's halves can split equal deques differently, so it hashes no slice at once. */
 export function HashVecDeque<T>(element: Hash<T>): Hash<VecDeque<T>> {
   return {
-    hash: (deque, state) => hashVec(element).hash(deque.values, state),
+    hash: (deque, state) => {
+      writeLengthPrefixHasher(state, deque.values.length);
+      for (const value of deque.values) element.hash(value, state);
+      return undefined;
+    },
   };
 }
 

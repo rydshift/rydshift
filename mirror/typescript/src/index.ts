@@ -53,6 +53,7 @@ export type { Ordering as OrderingType } from "./cmp/index.ts";
 export { Mem } from "./mem/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
 export { DefaultHasher, Hasher } from "./hash/index.ts";
+export type { HasherRecord } from "./hash/index.ts";
 export {
 	arg,
 	DebugList,

@@ -2,7 +2,7 @@ import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "..
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Hasher } from "../../hash/hash.ts";
 import { debugMap as debugMapFormatter, entryDebugMap, finishDebugMap } from "../../fmt/fmt.ts";
-import { writeUsize as writeUsizeHasher } from "../../hash/hash.ts";
+import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
 import { unwinding, withCleanup } from "../../lang/panic.ts";
 import { dropEach } from "../../vec/element.ts";
 import type { EntryDrops } from "../entry-drops.ts";
@@ -76,7 +76,7 @@ export function OrdBTreeMap<K, V>(keyOrd: Ord<K>, valueOrd: Ord<V>): Ord<BTreeMa
 export function HashBTreeMap<K, V>(keyHash: Hash<K>, valueHash: Hash<V>): Hash<BTreeMap<K, V>> {
   return {
     hash: (map, state: Hasher) => {
-      writeUsizeHasher(state, len(map));
+      writeLengthPrefixHasher(state, len(map));
       for (const [key, value] of map) {
         keyHash.hash(key, state);
         valueHash.hash(value, state);

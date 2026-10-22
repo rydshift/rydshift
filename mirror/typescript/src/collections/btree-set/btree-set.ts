@@ -38,7 +38,7 @@ import { keyAt } from "../btree-map/tree/node.ts";
 import { map } from "../../iter/adapters.ts";
 import { of, uncounted } from "../../iter/sources.ts";
 import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
-import { writeUsize as writeUsizeHasher } from "../../hash/hash.ts";
+import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
 import { consume } from "../../iter/consume.ts";
 
 export class BTreeSet<T> implements Iterable<T> {
@@ -214,7 +214,7 @@ export function OrdBTreeSet<T>(element: Ord<T>): Ord<BTreeSet<T>> {
 export function HashBTreeSet<T>(element: Hash<T>): Hash<BTreeSet<T>> {
   return {
     hash: (set, state: Hasher) => {
-      writeUsizeHasher(state, len(set));
+      writeLengthPrefixHasher(state, len(set));
       for (const value of set) element.hash(value, state);
       return undefined;
     },

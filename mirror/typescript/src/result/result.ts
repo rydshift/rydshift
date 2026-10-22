@@ -1,7 +1,7 @@
 import type { Option as OptionType } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { ref, type Ref } from "../lang/ref.ts";
-import { Hasher, writeU8 as writeU8Hasher } from "../hash/hash.ts";
+import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
 import { panic } from "../lang/panic.ts";
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
@@ -139,7 +139,7 @@ export function Debug<T, E>(okRecord: Debug<T>, errorRecord: Debug<E>): Debug<Re
 
 export function Clone<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> { return { clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value) } : { ok: false, error: errorRecord.clone(value.error) } }; }
 
-export function Hash<T, E>(okRecord: Hash<T>, errorRecord: Hash<E>): Hash<Result<T, E>> { return { hash: (value, state: Hasher) => { writeU8Hasher(state, value.ok ? 0 : 1); if (value.ok) okRecord.hash(value.value, state); else errorRecord.hash(value.error, state); return undefined; } }; }
+export function Hash<T, E>(okRecord: Hash<T>, errorRecord: Hash<E>): Hash<Result<T, E>> { return { hash: (value, state: Hasher) => { writeIsizeHasher(state, value.ok ? 0 : 1); if (value.ok) okRecord.hash(value.value, state); else errorRecord.hash(value.error, state); return undefined; } }; }
 
 /** The iterator of a result taken by value: it owns the value until it hands it on, and an error is dropped at once. */
 export function intoIter<T, E>(value: Result<T, E>, dropValue?: (value: T) => void, dropError?: (error: E) => void): ArrayIter<T> {

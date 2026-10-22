@@ -389,8 +389,14 @@ one that keeps exact parity.
   the size of an entry; generic code is handed that size by its callers, and where
   nothing can hand it (a trait's method generic over the key, a destructor), the
   table grows as for entries of four bytes or more. A table that loses entries is
-  taken to free their buckets, which std's does unless their group is full. A
-  `BTreeMap` and a `BTreeSet` are a port of std's B-tree: a search compares a key
+  taken to free their buckets, which std's does unless their group is full.
+  A value's `Hash` makes the calls on its hasher that Rust's makes, call for
+  call, so a hasher sees what Rust's would: `DefaultHasher` is SipHash-1-3 with
+  the keys `new` gives it, and its `finish` is Rust's. A hasher of the program's
+  is wrapped where generic code takes it, its impl's methods called and Rust's
+  defaults written for the rest; generic code may take one only as a hasher, by
+  itself or borrowed, and never give it back, since what it holds is the wrapper.
+  A `BTreeMap` and a `BTreeSet` are a port of std's B-tree: a search compares a key
   with the keys of the nodes Rust's tree of the same shape holds, in its order,
   and the tree is split, merged and rebalanced as Rust's is. The sorts, selection and `BinaryHeap` are ports of Rust's: they compare in Rust's
   order, leave equal elements of an unstable sort where Rust does, and leave a slice as Rust's
