@@ -2,7 +2,7 @@
 //! by the size of the type they sort and by whether it is `Copy` and `Freeze`, so the order they
 //! compare in, and where an unstable sort leaves equal elements, follow it.
 
-use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
+use rustc_middle::ty::{GenericArgsRef, Ty};
 use rustc_span::Span;
 
 use crate::ir::layout::LayoutSite;
@@ -88,48 +88,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Some(
             self.resolver
                 .layout_site(self.owner, span, DemandKind::Standard(sorted)),
-        )
-    }
-
-    /// What a collection built from values reads the layout of: a map of a tree sorts its
-    /// entries, and a set its elements, before it builds its tree; a hash map grows by the size
-    /// of its entries.
-    pub(super) fn collection_layouts(
-        &self,
-        kind: CollectionKind,
-        collection: Ty<'tcx>,
-        span: Span,
-    ) -> Option<LayoutSite> {
-        let TyKind::Adt(_, arguments) = collection.kind() else {
-            return None;
-        };
-        let mut parts = arguments.types();
-        let sorted = match kind {
-            CollectionKind::BTreeMap => {
-                let (key, value) = parts.next().zip(parts.next())?;
-                Ty::new_tup(self.resolver.tcx, &[key, value])
-            }
-            CollectionKind::BTreeSet => parts.next()?,
-            // A hash map reads the size of its entries, to grow as Rust's does.
-            CollectionKind::HashMap => {
-                let (key, value) = parts.next().zip(parts.next())?;
-                return Some(self.resolver.growth_layout_site(
-                    self.owner,
-                    span,
-                    Ty::new_tup(self.resolver.tcx, &[key, value]),
-                ));
-            }
-            CollectionKind::HashSet => {
-                return Some(
-                    self.resolver
-                        .growth_layout_site(self.owner, span, parts.next()?),
-                );
-            }
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => return None,
-        };
-        Some(
-            self.resolver
-                .layout_site(self.owner, span, DemandKind::Standard(vec![sorted])),
         )
     }
 }

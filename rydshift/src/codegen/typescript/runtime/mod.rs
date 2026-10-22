@@ -152,6 +152,7 @@ runtime_names! {
     /// A type the runtime exports.
     RuntimeType {
         Dyn => "Dyn",
+        ErrorVtable => "ErrorVtable",
         Option => "Option",
         Result => "Result",
         Arguments => "Arguments",

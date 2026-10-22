@@ -97,6 +97,8 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd.as_str(),
             TraitId::Std(StdTrait::Ord) => TraitRecordMember::Ord.as_str(),
             TraitId::Std(StdTrait::Hash) => TraitRecordMember::Hash.as_str(),
+            TraitId::Std(StdTrait::Deref) => TraitRecordMember::Deref.as_str(),
+            TraitId::Std(StdTrait::Index) => TraitRecordMember::Index.as_str(),
             TraitId::Std(StdTrait::Default) => TraitRecordMember::Default.as_str(),
             TraitId::Std(StdTrait::FromStr) => TraitRecordMember::FromStr.as_str(),
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future.as_str(),
@@ -117,9 +119,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
-                | StdTrait::Deref
                 | StdTrait::DerefMut
-                | StdTrait::Index
                 | StdTrait::IndexMut
                 | StdTrait::From
                 | StdTrait::TryFrom
@@ -183,6 +183,12 @@ pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::Sum
                     | StdTrait::Product
                     | StdTrait::Extend
+                    | StdTrait::Deref
+                    | StdTrait::DerefMut
+                    | StdTrait::IndexMut
+                    | StdTrait::TryFrom
+                    | StdTrait::TryInto
+                    | StdTrait::FromIterator
             )
     )
 }
@@ -219,7 +225,14 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::ExactSizeIterator
             | StdTrait::Sum
             | StdTrait::Product
-            | StdTrait::Extend,
+            | StdTrait::Extend
+            | StdTrait::Deref
+            | StdTrait::DerefMut
+            | StdTrait::IndexMut
+            | StdTrait::TryFrom
+            | StdTrait::TryInto
+            | StdTrait::FromIterator
+            | StdTrait::Error,
         ) => true,
         TraitId::Std(
             StdTrait::Eq
@@ -233,17 +246,10 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::Unpin
             | StdTrait::ConstParamTy
             | StdTrait::DerefPure
-            | StdTrait::Deref
-            | StdTrait::DerefMut
-            | StdTrait::IndexMut
-            | StdTrait::TryFrom
-            | StdTrait::TryInto
-            | StdTrait::FromIterator
             | StdTrait::Drop
             | StdTrait::Fn
             | StdTrait::FnMut
             | StdTrait::FnOnce
-            | StdTrait::Error
             | StdTrait::Destruct,
         ) => false,
     }

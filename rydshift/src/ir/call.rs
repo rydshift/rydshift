@@ -59,6 +59,10 @@ pub enum StdTraitMethodName {
     From,
     Into,
     Deref,
+    DerefMut,
+    IndexMut,
+    TryFrom,
+    TryInto,
     IntoIterator,
     FromIterator,
     Index,
@@ -77,6 +81,8 @@ pub enum StdTraitMethodName {
     Extend,
     /// `Any::type_id`.
     TypeId,
+    /// `Error::source`.
+    Source,
 }
 
 impl StdTraitMethod {
@@ -90,9 +96,21 @@ impl StdTraitMethod {
                 trait_id: StdTrait::Into,
                 method: StdTraitMethodName::Into,
             },
+            "core::convert::TryFrom::try_from" => Self {
+                trait_id: StdTrait::TryFrom,
+                method: StdTraitMethodName::TryFrom,
+            },
+            "core::convert::TryInto::try_into" => Self {
+                trait_id: StdTrait::TryInto,
+                method: StdTraitMethodName::TryInto,
+            },
             "core::ops::deref::Deref::deref" => Self {
                 trait_id: StdTrait::Deref,
                 method: StdTraitMethodName::Deref,
+            },
+            "core::ops::deref::DerefMut::deref_mut" => Self {
+                trait_id: StdTrait::DerefMut,
+                method: StdTraitMethodName::DerefMut,
             },
             "core::iter::traits::collect::IntoIterator::into_iter" => Self {
                 trait_id: StdTrait::IntoIterator,
@@ -107,6 +125,10 @@ impl StdTraitMethod {
                 trait_id: StdTrait::Index,
                 method: StdTraitMethodName::Index,
             },
+            "core::ops::index::IndexMut::index_mut" => Self {
+                trait_id: StdTrait::IndexMut,
+                method: StdTraitMethodName::IndexMut,
+            },
             "core::str::traits::FromStr::from_str" => Self {
                 trait_id: StdTrait::FromStr,
                 method: StdTraitMethodName::FromStr,
@@ -118,6 +140,10 @@ impl StdTraitMethod {
             "core::fmt::Display::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Display),
                 method: StdTraitMethodName::Format(FmtTrait::Display),
+            },
+            "core::error::Error::source" => Self {
+                trait_id: StdTrait::Error,
+                method: StdTraitMethodName::Source,
             },
             "core::any::Any::type_id" => Self {
                 trait_id: StdTrait::Any,

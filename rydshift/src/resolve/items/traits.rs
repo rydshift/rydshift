@@ -2,6 +2,7 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
+use rustc_middle::ty::{IsRigid, Ty, TypingEnv, Unnormalized};
 
 use super::super::Resolver;
 use super::super::body::proofs::bounds::{
@@ -11,10 +12,15 @@ use super::super::body::proofs::copy_impl_parts;
 use super::associated_type_id;
 use super::resolve_constant;
 use super::resolve_function;
+use crate::ir::call::TraitId;
+use crate::ir::generics::{ProjectionEquality, TraitRef};
 use crate::ir::item::{
     AssociatedConstantDeclaration, AssociatedTypeDeclaration, AssociatedTypeValue, Impl, Trait,
     TraitMethod,
 };
+use crate::ir::std_item::traits::supertrait_projection;
+use crate::ir::types::StdAssociatedType;
+use crate::resolve::selection::std_trait_def;
 
 pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Trait> {
     let tcx = resolver.tcx;
@@ -174,16 +180,61 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         tcx.def_span(impl_id),
         trait_ref.as_ref(),
     );
+    let mut generics = resolver.generics(impl_id.to_def_id());
+    generics
+        .projections
+        .extend(place_equality(resolver, impl_id, trait_ref.as_ref()));
     Some(Impl {
         symbol: resolver.symbol_of(impl_id.to_def_id())?,
         trait_ref,
         self_ty,
-        generics: resolver.generics(impl_id.to_def_id()),
+        generics,
         functions,
         associated_types,
         associated_constants,
         copy_parts,
         trait_bounds: trait_bound_proofs(resolver, impl_id),
         trait_consts,
+    })
+}
+
+/// What the method of an impl of `DerefMut` or `IndexMut` gives a borrow of, which the impl of
+/// its supertrait names: the impl's record is typed by it.
+fn place_equality(
+    resolver: &Resolver<'_>,
+    impl_id: LocalDefId,
+    trait_ref: Option<&TraitRef>,
+) -> Option<ProjectionEquality> {
+    let tcx = resolver.tcx;
+    let trait_ref = trait_ref?;
+    let TraitId::Std(trait_id) = trait_ref.trait_id else {
+        return None;
+    };
+    let (supertrait, associated) = trait_id.place_supertrait()?;
+    // An impl of `Deref` names its `Target` itself.
+    if supertrait == trait_id {
+        return None;
+    }
+    let span = tcx.def_span(impl_id);
+    let implemented = tcx
+        .impl_opt_trait_ref(impl_id)?
+        .instantiate_identity()
+        .skip_normalization();
+    let item = tcx
+        .associated_item_def_ids(std_trait_def(tcx, supertrait)?)
+        .iter()
+        .copied()
+        .find(|item| StdAssociatedType::parse(tcx.item_name(*item).as_str()) == Some(associated))?;
+    let projection = Ty::new_projection(tcx, IsRigid::No, item, implemented.args);
+    let Ok(value) = tcx.try_normalize_erasing_regions(
+        TypingEnv::post_analysis(tcx, impl_id),
+        Unnormalized::new_wip(projection),
+    ) else {
+        resolver.error(span, "rydshift: what this impl borrows has no type");
+        return None;
+    };
+    Some(ProjectionEquality {
+        projection: supertrait_projection(trait_ref, supertrait, associated),
+        value: resolver.resolve_type(value, span),
     })
 }

@@ -96,6 +96,17 @@ export function indexVecDeque<T>(self: VecDeque<T>, index: number): T {
   return panic("out of bounds access");
 }
 
+/** The element at `index` as a place to write, which panics where there is none. */
+export function indexMutVecDeque<T>(self: VecDeque<T>, index: number): Ref<T> {
+  indexVecDeque(self, index);
+  return ref(
+    () => indexVecDeque(self, index),
+    (value: T) => {
+      self.values[index] = value;
+    },
+  );
+}
+
 export function len<T>(self: VecDeque<T>): number {
   return self.values.length;
 }

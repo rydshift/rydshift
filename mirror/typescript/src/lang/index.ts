@@ -17,7 +17,7 @@ export interface Dyn<Vtable, Data = unknown> { readonly data: Data; readonly vta
 export { continued, panic, RustPanic, unwinding } from "./panic.ts";
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";
 export type { Ref } from "./ref.ts";
-export type { DynVtable } from "./dyn.ts";
+export type { DynVtable, ErrorVtable } from "./dyn.ts";
 export type { Remade } from "./closure.ts";
 export type {
 	Binary,

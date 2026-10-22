@@ -11,6 +11,7 @@ mod option_deref;
 mod proofs;
 mod site;
 mod slices;
+mod std_methods;
 mod std_traits;
 mod templates;
 mod values;
@@ -20,19 +21,14 @@ use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{
     GenericArgsRef, Instance, InstanceKind, TraitRef as RustTraitRef, Ty, TyKind,
 };
-use rustc_span::sym;
 
 use super::body::BodyResolver;
 use super::host::HostItem;
 use super::layouts::DemandKind;
 use super::paths::std_key;
-use crate::ir::call::{
-    Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
-};
+use crate::ir::call::{Call, CallItem, StdTraitMethod, TraitId, TraitMethodId};
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
-use crate::ir::generics::TraitRef;
 use crate::ir::need::Need;
-use crate::ir::std_item::collection::CollectionFunction;
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::special::SpecialCall;
@@ -165,116 +161,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     None => return self.unsupported_call(site, "this format template"),
                 }
             } else if let Some(method) = StdTraitMethod::parse(&path) {
-                let mut types = generic_args.types();
-                let Some(self_ty) = types.next() else {
-                    return self.unsupported_call(site, "a standard trait call without Self");
-                };
-                let self_ty = match method.method {
-                    StdTraitMethodName::From | StdTraitMethodName::FromIterator => {
-                        self.ty(site.output, span)
-                    }
-                    StdTraitMethodName::Into
-                    | StdTraitMethodName::Deref
-                    | StdTraitMethodName::IntoIterator
-                    | StdTraitMethodName::Index
-                    | StdTraitMethodName::Hash
-                    | StdTraitMethodName::FromStr
-                    | StdTraitMethodName::Format(_)
-                    | StdTraitMethodName::View(_)
-                    | StdTraitMethodName::ToString
-                    | StdTraitMethodName::ToOwned
-                    | StdTraitMethodName::Sum
-                    | StdTraitMethodName::Product
-                    | StdTraitMethodName::Extend
-                    | StdTraitMethodName::TypeId => self.ty(self_ty, span),
-                };
-                let trait_ref = TraitRef {
-                    trait_id: TraitId::Std(method.trait_id),
-                    self_ty,
-                    arguments: types.map(|ty| self.ty(ty, span)).collect(),
-                };
-                let Some(trait_def) = self.resolver.tcx.trait_of_assoc(def_id) else {
-                    return self.unsupported_call(site, "a trait method without its trait");
-                };
-                let trait_arguments = self.resolver.tcx.mk_args_from_iter(
-                    generic_args
-                        .iter()
-                        .take(self.resolver.tcx.generics_of(trait_def).count()),
-                );
-                let selected = RustTraitRef::new(self.resolver.tcx, trait_def, trait_arguments);
-                let mut proof = self.selected_proof(selected, span);
-                // `Iterator::collect` is proved for the iterator it is called on. An iterator
-                // of this crate, or one behind a bound, keeps that proof: it says how the
-                // iterator yields. The collection it is gathered into is a standard one.
-                let yields = (self.resolver.tcx.get_diagnostic_item(sym::Iterator)
-                    == Some(trait_def)
-                    && !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin))
-                .then(|| proof.clone());
-                if yields.is_some() {
-                    proof.source = ProofSource::Standard;
-                }
-                proof.trait_ref = trait_ref.clone();
-                // A collection built from values is handed what it builds itself with, and a
-                // map or a set of the tree the layout it sorts them by.
-                let built = self.built_collection(method.method, site.output, span);
-                let layouts = built
-                    .and_then(|(kind, collection)| self.collection_layouts(kind, collection, span));
-                match (method.method, built) {
-                    (StdTraitMethodName::FromIterator, Some((kind, collection))) => {
-                        proof.nested = self.collection_impls(
-                            CollectionFunction::Collect(kind),
-                            collection,
-                            span,
-                        );
-                    }
-                    (StdTraitMethodName::FromIterator, None) => proof.nested = Vec::new(),
-                    (StdTraitMethodName::From, Some((kind, collection))) => {
-                        proof.nested =
-                            self.collection_impls(CollectionFunction::From(kind), collection, span);
-                    }
-                    // `Into` is the `From` it holds.
-                    (StdTraitMethodName::Into, Some((kind, collection))) => {
-                        let nested =
-                            self.collection_impls(CollectionFunction::From(kind), collection, span);
-                        for from in &mut proof.nested {
-                            if from.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
-                                from.nested.clone_from(&nested);
-                            }
-                        }
-                    }
-                    (
-                        StdTraitMethodName::From
-                        | StdTraitMethodName::Into
-                        | StdTraitMethodName::Deref
-                        | StdTraitMethodName::IntoIterator
-                        | StdTraitMethodName::Index
-                        | StdTraitMethodName::Hash
-                        | StdTraitMethodName::FromStr
-                        | StdTraitMethodName::Format(_)
-                        | StdTraitMethodName::View(_)
-                        | StdTraitMethodName::ToString
-                        | StdTraitMethodName::ToOwned
-                        | StdTraitMethodName::Sum
-                        | StdTraitMethodName::Product
-                        | StdTraitMethodName::Extend
-                        | StdTraitMethodName::TypeId,
-                        _,
-                    ) => {}
-                }
-                ExpressionKind::Call {
-                    call: Call {
-                        item: CallItem::TraitMethod {
-                            trait_id: trait_ref.trait_id,
-                            method: TraitMethodId::Std(method),
-                        },
-                        type_arguments: std::iter::once(trait_ref.self_ty.clone())
-                            .chain(trait_ref.arguments.iter().cloned())
-                            .collect(),
-                        const_arguments: self.resolver.const_arguments(generic_args, span),
-                        proofs: std::iter::once(proof).chain(yields).collect(),
-                        layouts,
-                    },
-                    arguments: self.std_arguments(def_id, site, operands),
+                match self.std_trait_method_call(method, def_id, generic_args, site, operands) {
+                    Ok(kind) => kind,
+                    Err(unsupported) => return *unsupported,
                 }
             } else {
                 match StdItem::parse(&path) {

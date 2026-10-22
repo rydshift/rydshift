@@ -3,10 +3,12 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
+use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynDrop, DynField};
 use super::super::runtime::iterator::IteratorMethod;
-use super::super::runtime::ordering::TraitRecordMember;
+use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::records::RecordParameter;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::SpanId;
@@ -141,10 +143,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Str, member.as_str()),
             )
         };
+        // An error made of text has no source.
+        let sourceless = || {
+            js.arrow_expr(
+                vec![JsParam {
+                    name: RecordParameter::Value.as_str().to_string(),
+                    ty: Some(js.ty_string()),
+                    optional: false,
+                }],
+                js.null(),
+            )
+        };
         let vtable = js.object([
+            (TraitMethod::Source.as_str().to_string(), sourceless()),
             (
                 TraitRecordMember::Error.as_str().to_string(),
-                js.object(Vec::new()),
+                js.object([(TraitMethod::Source.as_str().to_string(), sourceless())]),
             ),
             record(TraitRecordMember::Debug),
             record(TraitRecordMember::Display),

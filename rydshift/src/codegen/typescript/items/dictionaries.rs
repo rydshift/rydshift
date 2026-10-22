@@ -1,5 +1,6 @@
 //! TypeScript types for proof dictionaries passed to generic items.
 
+mod place_records;
 mod std_records;
 
 use oxc_ast::ast::{TSSignature, TSType};
@@ -10,10 +11,10 @@ use super::super::drops::carries_associated_glue;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::substitutions::{
     mentions_self, renamed, renamed_apart, substitute_trait_ref, substitute_trait_type,
     substitute_types,
@@ -135,6 +136,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.ty_literal(vec![self.dyn_drop_signature()]),
                 ]))
             }
+            // Its record, spread and by name, its formatting records and its glue.
+            TraitId::Std(StdTrait::Error) => Some(self.runtime_type(RuntimeType::ErrorVtable)),
             // An object of auto traits alone is only dropped.
             TraitId::Std(marker) if marker.is_marker() => {
                 Some(self.js.ty_literal(vec![self.dyn_drop_signature()]))

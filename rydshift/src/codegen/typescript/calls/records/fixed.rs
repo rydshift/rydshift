@@ -125,6 +125,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::Copy
             | TraitRecordMember::PartialEqIdentity
             | TraitRecordMember::Debug
+            | TraitRecordMember::Deref
             | TraitRecordMember::Display
             | TraitRecordMember::Error
             | TraitRecordMember::FromStr

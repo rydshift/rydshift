@@ -13,7 +13,7 @@ use crate::ir::call::TraitId;
 use crate::ir::generics::TraitRef;
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::{StdTrait, StdType};
-use crate::ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
+use crate::ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type};
 use oxc_ast::ast::{TSSignature, TSType};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -67,6 +67,30 @@ impl<'a> TsCodegen<'_, 'a> {
                 self_ty,
                 bound.arguments.first().unwrap_or(self_ty),
             ),
+            // The conversion gives a `Result` of the converted value or the impl's `Error`.
+            TraitId::Std(StdTrait::TryFrom) => {
+                let error = Type::Projection {
+                    trait_ref: Box::new(bound.clone()),
+                    associated: AssociatedTypeId::Std(StdAssociatedType::Error),
+                };
+                self.unary_record(
+                    TraitMethod::TryFrom,
+                    bound.arguments.first().unwrap_or(self_ty),
+                    &Type::Std(StdType::Result, vec![self_ty.clone(), error]),
+                )
+            }
+            TraitId::Std(StdTrait::TryInto) => {
+                let error = Type::Projection {
+                    trait_ref: Box::new(bound.clone()),
+                    associated: AssociatedTypeId::Std(StdAssociatedType::Error),
+                };
+                let target = bound.arguments.first().unwrap_or(self_ty).clone();
+                self.unary_record(
+                    TraitMethod::TryInto,
+                    self_ty,
+                    &Type::Std(StdType::Result, vec![target, error]),
+                )
+            }
             TraitId::Std(StdTrait::FromStr) => {
                 let error = Type::Projection {
                     trait_ref: Box::new(bound.clone()),
@@ -92,22 +116,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // signature checks its parameters both ways, so the record of one fits.
             TraitId::Std(StdTrait::Assign(op)) => match TraitMethod::of_assign(op) {
                 Some(method) => {
-                    let target = Type::Reference {
-                        mutable: true,
-                        pointee: Box::new(self_ty.clone()),
-                    };
-                    let target = if matches!(self_ty, Type::Parameter(_) | Type::Projection { .. })
-                    {
-                        self.js.ty_union(vec![
-                            self.compile_type(self_ty),
-                            self.runtime_type_with_arguments(
-                                RuntimeType::Ref,
-                                vec![self.compile_type(self_ty)],
-                            ),
-                        ])
-                    } else {
-                        self.compile_type(&target)
-                    };
+                    let target = self.mutable_target(self_ty);
                     self.js.ty_literal(vec![self.js.method_signature(
                         method.as_str(),
                         Vec::new(),
@@ -133,13 +142,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Index) => {
                 binary(TraitMethod::Index, self.projection_output(bound))
             }
-            TraitId::Std(StdTrait::IndexMut) => {
-                let output = Type::Reference {
-                    mutable: true,
-                    pointee: Box::new(self.projection_output(bound)),
-                };
-                binary(TraitMethod::IndexMut, output)
-            }
+            TraitId::Std(StdTrait::IndexMut) => self.index_mut_record_type(bound),
             TraitId::Std(StdTrait::Fmt(
                 FmtTrait::Display
                 | FmtTrait::Debug
@@ -308,13 +311,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ty_string(),
                 true,
             )]),
-            TraitId::Std(StdTrait::Sum | StdTrait::Product | StdTrait::Extend) => {
-                self.accumulation_record_type(bound)
-            }
+            TraitId::Std(
+                StdTrait::Sum | StdTrait::Product | StdTrait::Extend | StdTrait::FromIterator,
+            ) => self.accumulation_record_type(bound),
             TraitId::Std(StdTrait::ExactSizeIterator) => self.iterator_method_record(
                 IteratorRecordMethod::Len,
                 self_ty,
                 &Type::Int(IntType::Usize),
+            ),
+            // The error that caused the value's, as a trait object.
+            TraitId::Std(StdTrait::Error) => self.unary_record(
+                TraitMethod::Source,
+                &Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(self_ty.clone()),
+                },
+                &Type::Std(
+                    StdType::Option,
+                    vec![Type::Reference {
+                        mutable: false,
+                        pointee: Box::new(Type::TraitObject(TraitObject {
+                            trait_id: TraitId::Std(StdTrait::Error),
+                            associated: Vec::new(),
+                        })),
+                    }],
+                ),
             ),
             TraitId::Std(StdTrait::ToString) => self.unary_record(
                 TraitMethod::ToString,
@@ -332,6 +353,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // The method borrows `Self` and gives a borrow of the type it views it as. A mutable
             // borrow of a type parameter is a reference object or the value, so the method is a
             // signature, which checks its parameter both ways and takes the record of either.
+            TraitId::Std(StdTrait::Deref | StdTrait::DerefMut) => self.deref_record_type(bound),
             TraitId::Std(StdTrait::View(view)) => {
                 let borrow = |pointee: &Type| {
                     self.compile_type(&Type::Reference {
@@ -362,16 +384,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
-                | StdTrait::Deref
-                | StdTrait::DerefMut
-                | StdTrait::TryFrom
-                | StdTrait::TryInto
-                | StdTrait::FromIterator
                 | StdTrait::Drop
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
-                | StdTrait::Error
                 | StdTrait::Destruct,
             ) => self.js.ty_never(),
             // This function only types standard dictionaries.
@@ -445,7 +461,7 @@ impl<'a> TsCodegen<'_, 'a> {
         )])
     }
 
-    fn projection_output(&self, bound: &TraitRef) -> Type {
+    pub(super) fn projection_output(&self, bound: &TraitRef) -> Type {
         Type::Projection {
             trait_ref: Box::new(bound.clone()),
             associated: AssociatedTypeId::Std(StdAssociatedType::Output),

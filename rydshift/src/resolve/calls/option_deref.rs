@@ -28,8 +28,8 @@ fn deref_is_erased<'tcx>(resolver: &BodyResolver<'_, 'tcx>, ty: Ty<'tcx>) -> boo
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The proofs `function` takes for the option's type argument in `generic_args`: none for
-    /// a value that is what it dereferences to, the crate's own `Deref` for a type of the
-    /// crate.
+    /// a value that is what it dereferences to, and its `Deref` for a type of the crate or a
+    /// type parameter.
     pub(super) fn option_deref_proofs(
         &self,
         function: OptionResultFunction,
@@ -38,9 +38,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Vec<Proof> {
         match generic_args.types().next() {
             Some(held) if deref_is_erased(self, held) => Vec::new(),
+            // A type of the crate dereferences through its own `Deref`, and a type parameter
+            // through the record its bound hands it.
             Some(held)
                 if function == OptionResultFunction::OptionAsDeref
-                    && matches!(held.kind(), TyKind::Adt(adt, _) if self.resolver.is_user(adt.did())) =>
+                    && (matches!(held.kind(), TyKind::Adt(adt, _) if self.resolver.is_user(adt.did()))
+                        || matches!(held.kind(), TyKind::Param(_))) =>
             {
                 vec![self.prove(StdTrait::Deref, held, &[], span)]
             }

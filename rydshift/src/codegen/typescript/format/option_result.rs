@@ -6,10 +6,11 @@ use super::super::TsCodegen;
 use super::super::calls::option_result::option_result_method;
 use super::super::js::Param as JsParam;
 use super::super::place::may_be_nullish;
+use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::{OptionResultMethod, RuntimeValue};
 use super::super::types::boxed_mutable_reference;
 use crate::codegen::traits::Codegen;
-use crate::ir::call::{Proof, ProofSource};
+use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::option_result::OptionResultFunction;
@@ -198,11 +199,16 @@ impl<'a> TsCodegen<'_, 'a> {
             // value it dereferences to.
             OptionResultFunction::OptionAsDeref => match impls.first() {
                 Some(proof) => {
-                    let Some(deref) = self.own_deref(proof, span) else {
-                        return self.js.undefined();
+                    // Through the impl's record, which holds what its bounds hand it.
+                    let Some(record) = self.trait_record(proof, span) else {
+                        return self
+                            .rejected(span, "rydshift: the selected `Deref` impl is unavailable");
                     };
                     let held = self.temp("held");
-                    let dereferenced = self.js.call(deref, [self.js.ident(&held)]);
+                    let dereferenced = self.js.call(
+                        self.js.member(record, TraitMethod::Deref.as_str()),
+                        [self.js.ident(&held)],
+                    );
                     self.js.call(
                         self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
                         values.chain([self.js.arrow_expr(
@@ -393,37 +399,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                     arguments,
                 )
-            }
-        }
-    }
-
-    /// The `deref` of the crate's impl `proof` selects, which takes the value and nothing else.
-    fn own_deref(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
-        let implementation = match proof.source {
-            ProofSource::Local(implementation) => self.index.implementation_of(implementation),
-            ProofSource::Standard
-            | ProofSource::Builtin
-            | ProofSource::EnclosingBound { .. }
-            | ProofSource::AssociatedTypeBound { .. }
-            | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => None,
-        };
-        match implementation {
-            Some(implementation) if implementation.generics.bounds.is_empty() => implementation
-                .functions
-                .first()
-                .map(|function| self.symbol(function.symbol, span)),
-            Some(_) => {
-                self.error(
-                    span,
-                    "rydshift: `as_deref` through a `Deref` impl with bounds is not generated",
-                );
-                None
-            }
-            None => {
-                self.error(span, "rydshift: the selected `Deref` impl is unavailable");
-                None
             }
         }
     }

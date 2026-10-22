@@ -353,21 +353,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             StdItem::Ops(OpsFunction::IndexMut) => {
-                let method = if let Type::Reference { pointee, .. } = output
-                    && matches!(pointee.peel_references(), Type::Slice(_))
+                match arguments
+                    .first()
+                    .and_then(|receiver| self.index_function(&receiver.ty, output))
                 {
-                    VecMethod::IndexMutRange
-                } else if let Type::Reference { pointee, .. } = output
-                    && super::types::boxed_mutable_reference(pointee, self.index)
-                {
-                    VecMethod::IndexMut
-                } else {
-                    VecMethod::Index
-                };
-                self.js.call(
-                    self.runtime_member(RuntimeValue::Vec, method.as_str()),
-                    values,
-                )
+                    Some(function) => self.js.call(function, values),
+                    None => self.rejected(
+                        span,
+                        "rydshift: this impl of a standard trait is not generated",
+                    ),
+                }
             }
             StdItem::Ops(OpsFunction::Assign(op)) => {
                 self.compound_assign_call(op, impls, arguments, values, span)

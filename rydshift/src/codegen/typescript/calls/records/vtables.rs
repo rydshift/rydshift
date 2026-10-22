@@ -32,8 +32,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match bound.trait_ref.trait_id {
             TraitId::User(_) => self.forwarding_record(&bound.trait_ref, steps, span),
             TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(bound, span),
-            // No method of `Error` is called through a record, whatever implements it.
-            TraitId::Std(StdTrait::Error) => Some(self.js.object(Vec::new())),
+            TraitId::Std(StdTrait::Error) => Some(self.error_vtable_record(bound)),
             TraitId::Std(StdTrait::Future) => self.forwarding_poll(bound, steps, span),
             TraitId::Std(_) => {
                 self.error(

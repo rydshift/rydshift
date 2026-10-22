@@ -266,6 +266,7 @@ pub mod sort_order;
 pub mod standard_patterns;
 pub mod static_mut_state;
 pub mod std_bounds;
+pub mod std_bounds_more;
 pub mod std_coverage;
 pub mod std_durations;
 pub mod std_objects;

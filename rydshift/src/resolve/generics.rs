@@ -186,6 +186,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdTrait::Fmt(_)
                     | StdTrait::View(ViewTrait::Borrow)
                     | StdTrait::Iterator
+                    | StdTrait::Deref
+                    | StdTrait::Index
             )
         )
     }

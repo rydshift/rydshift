@@ -1,6 +1,7 @@
 //! Trait records and runtime dictionaries.
 
 mod clones;
+mod conversions;
 pub(in crate::codegen::typescript) mod fixed;
 pub(in crate::codegen::typescript) mod members;
 mod operators;
@@ -294,14 +295,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 )]));
             }
             TraitId::Std(StdTrait::Into) => return self.conversion_record(bound, span),
+            TraitId::Std(StdTrait::TryFrom) => return self.try_from_record(bound, span),
+            TraitId::Std(StdTrait::TryInto) => return self.try_into_record(bound, span),
             TraitId::Std(StdTrait::FromStr) => TraitRecordMember::FromStr,
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future,
             TraitId::Std(StdTrait::Iterator) => return self.iterator_record(bound, span),
             TraitId::Std(StdTrait::IntoIterator) => {
                 return self.iterable_record(bound, span);
             }
-            TraitId::Std(StdTrait::Error) => return Some(self.js.object(Vec::new())),
+            TraitId::Std(StdTrait::Error) => return self.error_record(bound, span),
             TraitId::Std(StdTrait::View(view)) => return self.view_record(bound, view, span),
+            TraitId::Std(trait_id @ (StdTrait::Deref | StdTrait::DerefMut)) => {
+                return self.deref_record(bound, trait_id, span);
+            }
+            TraitId::Std(StdTrait::IndexMut) => return self.index_record(bound, true, span),
+            TraitId::Std(StdTrait::Index) => return self.index_record(bound, false, span),
             TraitId::Std(StdTrait::ToString) => return self.text_record(bound, span),
             TraitId::Std(StdTrait::ToOwned) => return self.owned_record(bound, span),
             TraitId::Std(StdTrait::DoubleEndedIterator) => {
@@ -315,6 +323,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.accumulated_record(bound, span);
             }
             TraitId::Std(StdTrait::Extend) => return self.extension_record(bound, span),
+            TraitId::Std(StdTrait::FromIterator) => return self.collection_record(bound, span),
             TraitId::Std(StdTrait::Any) => return self.any_record(bound, span),
             TraitId::Std(StdTrait::ExactSizeIterator) => {
                 return Some(self.iterator_extension_record(
@@ -338,13 +347,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
-                | StdTrait::Deref
-                | StdTrait::DerefMut
-                | StdTrait::Index
-                | StdTrait::IndexMut
-                | StdTrait::TryFrom
-                | StdTrait::TryInto
-                | StdTrait::FromIterator
                 | StdTrait::Drop
                 | StdTrait::Fn
                 | StdTrait::FnMut
@@ -438,46 +440,5 @@ impl<'a> TsCodegen<'_, 'a> {
                 .member(record, &self.trait_record_member(*step, span)?);
         }
         Some(record)
-    }
-}
-
-impl<'a> TsCodegen<'_, 'a> {
-    /// The record of the standard library's `Into`, which converts through the `From` of the
-    /// type it converts to.
-    fn conversion_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
-        let Some(from) = bound
-            .nested
-            .iter()
-            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::From))
-        else {
-            self.error(span, "rydshift: an `Into` proof without its `From` proof");
-            return None;
-        };
-        let parameter = RecordParameter::Value.as_str();
-        let converted = match (&from.source, from.trait_ref.arguments.first()) {
-            // A `From` of the standard library is a conversion the back end knows.
-            (ProofSource::Standard | ProofSource::Builtin, Some(source)) => self.converted(
-                self.js.ident(parameter),
-                source,
-                &from.trait_ref.self_ty,
-                span,
-            ),
-            _ => self.js.call(
-                self.js
-                    .member(self.trait_record(from, span)?, TraitMethod::From.as_str()),
-                [self.js.ident(parameter)],
-            ),
-        };
-        Some(self.js.object([(
-            TraitMethod::Into.as_str().to_string(),
-            self.js.arrow_expr(
-                vec![JsParam {
-                    name: parameter.to_string(),
-                    ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
-                    optional: false,
-                }],
-                converted,
-            ),
-        )]))
     }
 }

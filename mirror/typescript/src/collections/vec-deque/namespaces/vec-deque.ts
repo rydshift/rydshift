@@ -8,6 +8,7 @@ export {
 	back,
 	get,
 	indexVecDeque as index,
+	indexMutVecDeque as indexMut,
 	len,
 	isEmpty,
 	iter,

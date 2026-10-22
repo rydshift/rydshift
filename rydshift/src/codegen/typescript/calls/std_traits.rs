@@ -42,12 +42,33 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
             StdTraitMethodName::TypeId => return self.type_id_call(proof, arguments, span),
+            // Every proof of `Error` hands its record, a trait object's through its vtable.
+            StdTraitMethodName::Source => {
+                let Some(record) = self.trait_record(proof, span) else {
+                    return self.js.undefined();
+                };
+                return self.js.call(
+                    self.js.member(record, TraitMethod::Source.as_str()),
+                    self.operands(arguments),
+                );
+            }
             StdTraitMethodName::Sum | StdTraitMethodName::Product | StdTraitMethodName::Extend => {
+                return self.accumulation_call(method, proofs, arguments, span);
+            }
+            // A collection whose impl a bound hands in or the crate writes is made by that impl,
+            // handed the iterable's record.
+            StdTraitMethodName::FromIterator
+                if !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin) =>
+            {
                 return self.accumulation_call(method, proofs, arguments, span);
             }
             StdTraitMethodName::From
             | StdTraitMethodName::Into
             | StdTraitMethodName::Deref
+            | StdTraitMethodName::DerefMut
+            | StdTraitMethodName::IndexMut
+            | StdTraitMethodName::TryFrom
+            | StdTraitMethodName::TryInto
             | StdTraitMethodName::IntoIterator
             | StdTraitMethodName::FromIterator
             | StdTraitMethodName::Index
@@ -62,6 +83,10 @@ impl<'a> TsCodegen<'_, 'a> {
             let member = match method {
                 StdTraitMethodName::From => TraitMethod::From.as_str(),
                 StdTraitMethodName::Deref => TraitMethod::Deref.as_str(),
+                StdTraitMethodName::DerefMut => TraitMethod::DerefMut.as_str(),
+                StdTraitMethodName::IndexMut => TraitMethod::IndexMut.as_str(),
+                StdTraitMethodName::TryFrom => TraitMethod::TryFrom.as_str(),
+                StdTraitMethodName::TryInto => TraitMethod::TryInto.as_str(),
                 StdTraitMethodName::IntoIterator => TraitMethod::IntoIter.as_str(),
                 StdTraitMethodName::FromIterator => TraitMethod::FromIter.as_str(),
                 StdTraitMethodName::Index => TraitMethod::Index.as_str(),
@@ -75,6 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Product => TraitMethod::Product.as_str(),
                 StdTraitMethodName::Extend => TraitMethod::Extend.as_str(),
                 StdTraitMethodName::TypeId => AnyMember::TypeId.as_str(),
+                StdTraitMethodName::Source => TraitMethod::Source.as_str(),
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
@@ -82,6 +108,21 @@ impl<'a> TsCodegen<'_, 'a> {
             return self
                 .js
                 .call(self.js.member(record, member), self.operands(arguments));
+        }
+        // What a bound proves is the record's: no standard impl stands for a type parameter.
+        if let Some(member) = bound_member(method)
+            && matches!(
+                proof.source,
+                ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
+            )
+        {
+            let Some(record) = self.trait_record(proof, span) else {
+                return self.js.undefined();
+            };
+            return self.js.call(
+                self.js.member(record, member.as_str()),
+                self.operands(arguments),
+            );
         }
         if method == StdTraitMethodName::Hash {
             let Some(record) = self.trait_record(proof, span) else {
@@ -131,6 +172,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self.index),
+            StdTraitMethodName::DerefMut => Some(StdItem::Ops(OpsFunction::DerefMut)),
+            StdTraitMethodName::IndexMut => Some(StdItem::Ops(OpsFunction::IndexMut)),
+            StdTraitMethodName::TryFrom => Some(StdItem::Num(NumFunction::TryFrom)),
+            StdTraitMethodName::TryInto => Some(StdItem::Num(NumFunction::TryInto)),
             StdTraitMethodName::IntoIterator => into_iterator_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::FromIterator => from_iterator_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Index => index_item(&proof.trait_ref.self_ty),
@@ -144,7 +189,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
-            | StdTraitMethodName::TypeId => None,
+            | StdTraitMethodName::TypeId
+            | StdTraitMethodName::Source => None,
         };
         let Some(item) = item else {
             return self.rejected(
@@ -187,6 +233,34 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
+/// The member of a record a call of `method` through a bound calls, for the methods whose bounds
+/// hand a record of the trait's own.
+fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
+    match method {
+        StdTraitMethodName::Deref => Some(TraitMethod::Deref),
+        StdTraitMethodName::DerefMut => Some(TraitMethod::DerefMut),
+        StdTraitMethodName::IndexMut => Some(TraitMethod::IndexMut),
+        StdTraitMethodName::TryFrom => Some(TraitMethod::TryFrom),
+        StdTraitMethodName::TryInto => Some(TraitMethod::TryInto),
+        StdTraitMethodName::From
+        | StdTraitMethodName::Into
+        | StdTraitMethodName::IntoIterator
+        | StdTraitMethodName::FromIterator
+        | StdTraitMethodName::Index
+        | StdTraitMethodName::Hash
+        | StdTraitMethodName::FromStr
+        | StdTraitMethodName::Format(_)
+        | StdTraitMethodName::View(_)
+        | StdTraitMethodName::ToString
+        | StdTraitMethodName::ToOwned
+        | StdTraitMethodName::Sum
+        | StdTraitMethodName::Product
+        | StdTraitMethodName::Extend
+        | StdTraitMethodName::TypeId
+        | StdTraitMethodName::Source => None,
+    }
+}
+
 fn from_item(ty: &Type) -> Option<StdItem> {
     CollectionKind::of(ty)
         .map(|kind| StdItem::Collection(CollectionFunction::From(kind)))
@@ -212,7 +286,31 @@ fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
         {
             StdItem::Cell(CellFunction::RefMutDeref)
         }
-        _ => StdItem::String(StringFunction::Deref),
+        // A string, a vector, a box and what a `Cow` or a pinned value holds share their
+        // representation with what they dereference to.
+        Type::Std(
+            StdType::String | StdType::Vec | StdType::Box | StdType::ManuallyDrop | StdType::Pin,
+            _,
+        )
+        | Type::Str
+        | Type::Slice(_) => StdItem::String(StringFunction::Deref),
+        // Nothing else has a standard impl: a type parameter's is the record its bound hands.
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => return None,
     })
 }
 
@@ -259,7 +357,7 @@ pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
     })
 }
 
-fn from_iterator_item(ty: &Type) -> Option<StdItem> {
+pub(super) fn from_iterator_item(ty: &Type) -> Option<StdItem> {
     if let Some(kind) = CollectionKind::of(ty) {
         return Some(StdItem::Collection(CollectionFunction::Collect(kind)));
     }

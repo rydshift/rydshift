@@ -9,6 +9,7 @@ use super::substitutions::substitute_trait_ref;
 use crate::ir::call::TraitId;
 use crate::ir::generics::{Generics, TraitRef};
 use crate::ir::std_item::StdTrait;
+use crate::ir::std_item::traits::place_projection;
 use crate::ir::types::{AssociatedTypeId, HostType, StdAssociatedType, Type};
 
 /// How far a dictionary's type is followed through the bounds a trait declares on its
@@ -181,6 +182,14 @@ impl TsCodegen<'_, '_> {
             returned(StdAssociatedType::Err)
         } else if bound.trait_id == TraitId::Std(StdTrait::ToOwned) {
             returned(StdAssociatedType::Owned)
+        } else if matches!(
+            bound.trait_id,
+            TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto)
+        ) {
+            returned(StdAssociatedType::Error)
+        } else if let Some(borrowed) = place_projection(bound) {
+            // What the method borrows is named by the supertrait that declares it.
+            return vec![borrowed];
         } else {
             Vec::new()
         };

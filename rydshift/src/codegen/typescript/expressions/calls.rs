@@ -237,6 +237,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 StdTraitMethodName::From
                 | StdTraitMethodName::Deref
+                | StdTraitMethodName::DerefMut
+                | StdTraitMethodName::IndexMut
+                | StdTraitMethodName::TryFrom
+                | StdTraitMethodName::TryInto
                 | StdTraitMethodName::IntoIterator
                 | StdTraitMethodName::FromIterator
                 | StdTraitMethodName::Index
@@ -249,7 +253,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::Sum
                 | StdTraitMethodName::Product
                 | StdTraitMethodName::Extend
-                | StdTraitMethodName::TypeId => self.standard_trait_call(
+                | StdTraitMethodName::TypeId
+                | StdTraitMethodName::Source => self.standard_trait_call(
                     method.method,
                     &call.proofs,
                     call.layouts,

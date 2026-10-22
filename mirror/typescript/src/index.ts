@@ -30,6 +30,7 @@ export type {
 	Default,
 	Display,
 	DynVtable,
+	ErrorVtable,
 	Hash,
 	LowerExp,
 	LowerHex,

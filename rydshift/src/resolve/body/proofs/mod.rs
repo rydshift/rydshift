@@ -1,6 +1,7 @@
 //! Selection of the implementation evidence carried by calls.
 
 pub(in crate::resolve) mod bounds;
+mod collections;
 mod copy_parts;
 mod specialized;
 mod standard;
@@ -113,6 +114,11 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
                 nested.extend(self.default_key_proofs(selected, span));
                 layouts = self.default_growth(selected, span);
+                // A collection gathered through a bound's record is built as `collect` builds it.
+                if let Some((building, sorted)) = self.collected(selected, span) {
+                    nested = building;
+                    layouts = sorted;
+                }
                 nested.extend(self.identity_proof(selected, span));
                 let made = self.made_iterator_proof(selected, &nested, span);
                 nested.extend(made);

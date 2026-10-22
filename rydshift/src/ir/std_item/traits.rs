@@ -2,7 +2,10 @@
 
 use super::StdTrait;
 use super::fmt::FmtTrait;
+use crate::ir::call::TraitId;
+use crate::ir::generics::TraitRef;
 use crate::ir::operator::{BinaryOp, UnaryOp};
+use crate::ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 impl StdTrait {
     /// A trait no record stands for: nothing translated calls a method of it, so a bound by it
@@ -239,5 +242,45 @@ impl StdTrait {
             | Self::ToOwned
             | Self::DoubleEndedIterator => return None,
         })
+    }
+}
+
+impl StdTrait {
+    /// For a trait whose method gives a borrow of a place (`Deref`, `DerefMut`, `IndexMut`), the
+    /// supertrait that names what it borrows, and the associated type it names it by.
+    pub const fn place_supertrait(self) -> Option<(Self, StdAssociatedType)> {
+        if matches!(self, Self::Deref | Self::DerefMut) {
+            Some((Self::Deref, StdAssociatedType::Target))
+        } else if matches!(self, Self::IndexMut) {
+            Some((Self::Index, StdAssociatedType::Output))
+        } else {
+            None
+        }
+    }
+}
+
+/// What a record of `bound`, a bound by a trait with a place supertrait, gives a borrow of: the
+/// supertrait's associated type of the same type at the same arguments.
+pub fn place_projection(bound: &TraitRef) -> Option<Type> {
+    let TraitId::Std(trait_id) = bound.trait_id else {
+        return None;
+    };
+    let (supertrait, associated) = trait_id.place_supertrait()?;
+    Some(supertrait_projection(bound, supertrait, associated))
+}
+
+/// `associated` of `supertrait` of the type `bound` is of, at the arguments of `bound`.
+pub fn supertrait_projection(
+    bound: &TraitRef,
+    supertrait: StdTrait,
+    associated: StdAssociatedType,
+) -> Type {
+    Type::Projection {
+        trait_ref: Box::new(TraitRef {
+            trait_id: TraitId::Std(supertrait),
+            self_ty: bound.self_ty.clone(),
+            arguments: bound.arguments.clone(),
+        }),
+        associated: AssociatedTypeId::Std(associated),
     }
 }

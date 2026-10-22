@@ -376,6 +376,26 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
 
+        // An error has no source where its impl of `Error` does not give one.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Error)
+            && !properties
+                .iter()
+                .any(|(name, _)| name == TraitMethod::Source.as_str())
+        {
+            let param = JsParam {
+                name: RecordParameter::Value.as_str().to_string(),
+                ty: Some(self.compile_type(&Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(implementation.self_ty.clone()),
+                })),
+                optional: false,
+            };
+            properties.push((
+                TraitMethod::Source.as_str().to_string(),
+                self.js.arrow_expr(vec![param], self.js.null()),
+            ));
+        }
+
         for constant in &implementation.associated_constants {
             let symbol = self.krate.symbols.get(constant.symbol)?;
             properties.push((value_case(&symbol.name), self.symbol(constant.symbol, span)));

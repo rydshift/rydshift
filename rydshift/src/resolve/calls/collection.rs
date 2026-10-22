@@ -48,7 +48,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | CollectionFunction::ReverseNew => None,
         };
         match (kind, self.container_element(ty)) {
-            (Some(kind), Some(element)) => self.building_impls(kind, element, span),
+            (Some(kind), Some(element)) => self.building_proofs(kind, element, span),
             (None, _) | (_, None) => Vec::new(),
         }
     }
@@ -75,6 +75,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             },
             StdTraitMethodName::From | StdTraitMethodName::Into => output,
             StdTraitMethodName::Deref
+            | StdTraitMethodName::DerefMut
+            | StdTraitMethodName::IndexMut
+            | StdTraitMethodName::TryFrom
+            | StdTraitMethodName::TryInto
             | StdTraitMethodName::IntoIterator
             | StdTraitMethodName::Index
             | StdTraitMethodName::Hash
@@ -86,58 +90,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
-            | StdTraitMethodName::TypeId => return None,
+            | StdTraitMethodName::TypeId
+            | StdTraitMethodName::Source => return None,
         };
         CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))
-    }
-
-    /// The records a collection built from values is handed: how it orders or hashes them,
-    /// and for a map or a set of the tree, how it sorts them and tells equal ones apart, which
-    /// it does once before it builds the tree.
-    fn building_impls(
-        &mut self,
-        kind: CollectionKind,
-        element: Ty<'tcx>,
-        span: Span,
-    ) -> Vec<Proof> {
-        let mut impls = self.construction_impls(kind, element, span);
-        match kind {
-            CollectionKind::BTreeMap => {
-                impls.push(self.prove(StdTrait::PartialEq, element, &[], span))
-            }
-            CollectionKind::BTreeSet => {
-                impls.push(self.prove(StdTrait::PartialOrd, element, &[], span));
-                impls.push(self.prove(StdTrait::PartialEq, element, &[], span));
-            }
-            CollectionKind::HashMap
-            | CollectionKind::HashSet
-            | CollectionKind::VecDeque
-            | CollectionKind::BinaryHeap => {}
-        }
-        impls
-    }
-
-    /// The records a collection is built with: how its keys or elements hash and compare.
-    fn construction_impls(
-        &mut self,
-        kind: CollectionKind,
-        element: Ty<'tcx>,
-        span: Span,
-    ) -> Vec<Proof> {
-        match kind {
-            CollectionKind::HashMap | CollectionKind::HashSet => vec![
-                self.prove(StdTrait::Hash, element, &[], span),
-                self.prove(StdTrait::PartialEq, element, &[], span),
-            ],
-            CollectionKind::BTreeMap | CollectionKind::BTreeSet => {
-                vec![self.prove(StdTrait::Ord, element, &[], span)]
-            }
-            // A heap compares by `PartialOrd::le`, `ge` and `lt`.
-            CollectionKind::BinaryHeap => {
-                vec![self.prove(StdTrait::PartialOrd, element, &[], span)]
-            }
-            CollectionKind::VecDeque => Vec::new(),
-        }
     }
 
     pub(super) fn collection_method_impls(
@@ -154,7 +110,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | CollectionOperation::From
         ) {
             return match self.container_element(site.output) {
-                Some(element) => self.construction_impls(call.kind, element, span),
+                Some(element) => self.construction_proofs(call.kind, element, span),
                 None => Vec::new(),
             };
         }
