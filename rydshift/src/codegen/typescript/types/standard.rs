@@ -23,6 +23,20 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Std(StdType::String | StdType::TypeId, _) => js.ty_string(),
             Type::Std(StdType::PhantomData, _) => js.ty_undefined(),
+            Type::Std(StdType::RangeView, arguments) => self.runtime_type_with_arguments(
+                RuntimeType::RangeBounds,
+                arguments
+                    .iter()
+                    .map(|argument| self.compile_type(argument))
+                    .collect(),
+            ),
+            Type::Std(StdType::Bound, arguments) => self.runtime_type_with_arguments(
+                RuntimeType::Bound,
+                arguments
+                    .iter()
+                    .map(|argument| self.compile_type(argument))
+                    .collect(),
+            ),
             Type::Std(StdType::Future | StdType::Poll, arguments) => {
                 let output = arguments
                     .first()
@@ -248,7 +262,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Future
                     | StdType::Context
                     | StdType::Waker
+                    | StdType::RangeView
                     | StdType::Poll
+                    | StdType::Bound
                     | StdType::Pin
                     | StdType::VecSplice
                     | StdType::Windows

@@ -323,6 +323,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.accumulated_record(bound, span);
             }
             TraitId::Std(StdTrait::Extend) => return self.extension_record(bound, span),
+            TraitId::Std(StdTrait::RangeBounds) => return self.range_bounds_record(bound, span),
             TraitId::Std(StdTrait::FromIterator) => return self.collection_record(bound, span),
             TraitId::Std(StdTrait::Any) => return self.any_record(bound, span),
             TraitId::Std(StdTrait::ExactSizeIterator) => {

@@ -31,7 +31,8 @@ use super::runtime::javascript::{ArrayMember, ReferenceField};
 use super::runtime::vec::VecMethod;
 use crate::codegen::traits::Codegen;
 use crate::ir::body::MoveSite;
-use crate::ir::expression::{CoercionKind, Expression, ExpressionKind};
+use crate::ir::coercion::CoercionKind;
+use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::item::ConstantRead;
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
@@ -141,6 +142,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self
                         .iterated_value(value, proof, expression.span)
                         .unwrap_or_else(|| self.js.undefined());
+                }
+                if let CoercionKind::RangeBounds { proof } = kind {
+                    return self.range_of_bounds(value, proof, expression.span);
                 }
                 if let CoercionKind::TraitObjectUpcast { proof } = kind {
                     return self.trait_object_upcast(value, proof, expression.span);

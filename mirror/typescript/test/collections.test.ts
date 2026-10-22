@@ -168,7 +168,7 @@ describe("maps and sets", () => {
     insertUndroppedBTreeMap(map, 1, "a");
     insertUndroppedBTreeMap(map, 2, "b");
     expect(Array.from(map)).toEqual([[1, "a"], [2, "b"], [3, "c"]]);
-    expect(collectVec(rangeBTreeMap(map, RangeInclusive.new(2, 3), NumberPartialOrd)))
+    expect(collectVec(rangeBTreeMap(map, RangeInclusive.new(2, 3), NumberPartialOrd, NumberEq)))
       .toEqual([[2, "b"], [3, "c"]]);
     expect(debug(map, DebugBTreeMap(NumberDebug, StringDebug))).toBe(
       '{1: "a", 2: "b", 3: "c"}',

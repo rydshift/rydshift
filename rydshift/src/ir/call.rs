@@ -86,6 +86,17 @@ pub enum StdTraitMethodName {
     Source,
     /// A method of `Hasher`.
     Hasher(HasherMethod),
+    /// `RangeBounds::start_bound`, `end_bound` or `contains`.
+    RangeBounds(RangeBoundsMethod),
+}
+
+/// A method of `RangeBounds`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum RangeBoundsMethod {
+    StartBound,
+    EndBound,
+    /// The trait's own, which compares the item with each end.
+    Contains,
 }
 
 impl StdTraitMethod {
@@ -163,6 +174,18 @@ impl StdTraitMethod {
             "core::fmt::Debug::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Debug),
                 method: StdTraitMethodName::Format(FmtTrait::Debug),
+            },
+            "core::ops::range::RangeBounds::start_bound" => Self {
+                trait_id: StdTrait::RangeBounds,
+                method: StdTraitMethodName::RangeBounds(RangeBoundsMethod::StartBound),
+            },
+            "core::ops::range::RangeBounds::end_bound" => Self {
+                trait_id: StdTrait::RangeBounds,
+                method: StdTraitMethodName::RangeBounds(RangeBoundsMethod::EndBound),
+            },
+            "core::ops::range::RangeBounds::contains" => Self {
+                trait_id: StdTrait::RangeBounds,
+                method: StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains),
             },
             _ if let Some(method) = HasherMethod::of_path(path) => Self {
                 trait_id: StdTrait::Hasher,

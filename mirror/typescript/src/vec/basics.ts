@@ -11,11 +11,10 @@ import {
   arrayOf,
   checked,
   length,
-  rangeBounds,
   type Slice,
-  type SliceRange,
 } from "./indexing.ts";
 import { of, splice as spliceIter } from "../iter/sources.ts";
+import { type SliceRange, sliceRange } from "../slice/range.ts";
 
 export function checkIndex<T>(values: Slice<T>, index: number): undefined {
   checked(values, index);
@@ -257,7 +256,7 @@ export function drain<T>(
   range: SliceRange,
   dropValue?: (value: T) => void,
 ): ArrayIter<T> {
-  const [start, end] = rangeBounds(range, values.length);
+  const [start, end] = sliceRange(range, values.length);
   return of(values.splice(start, end - start), dropValue);
 }
 
@@ -267,7 +266,7 @@ export function splice<T>(
   replacements: Iterable<T>,
   dropValue?: (value: T) => void,
 ): SpliceIter<T> {
-  const [start, end] = rangeBounds(range, values.length);
+  const [start, end] = sliceRange(range, values.length);
   const removed = values.splice(start, end - start);
   return spliceIter(values, start, removed, replacements, dropValue);
 }

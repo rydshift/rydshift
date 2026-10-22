@@ -228,7 +228,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::Extend
                 | StdTraitMethodName::TypeId
                 | StdTraitMethodName::Source
-                | StdTraitMethodName::Hasher(_) => self.standard_trait_call(
+                | StdTraitMethodName::Hasher(_)
+                | StdTraitMethodName::RangeBounds(_) => self.standard_trait_call(
                     method.method,
                     &call.proofs,
                     call.layouts,

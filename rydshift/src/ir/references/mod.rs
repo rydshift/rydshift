@@ -6,7 +6,8 @@ use std::collections::BTreeSet;
 use crate::ir::body::{Block, Body, Statement};
 use crate::ir::call::TraitId;
 use crate::ir::call::{Call, CallItem, Proof, ProofSource};
-use crate::ir::expression::{CoercionKind, Expression, ExpressionKind, MatchArm};
+use crate::ir::coercion::CoercionKind;
+use crate::ir::expression::{Expression, ExpressionKind, MatchArm};
 use crate::ir::host::Conversion;
 use crate::ir::item::{Code, Item};
 use crate::ir::symbol::SymbolId;
@@ -387,7 +388,9 @@ fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References) {
                 type_symbols(owned, symbols);
             }
         }
-        CoercionKind::TraitObjectUpcast { proof } | CoercionKind::IntoIterator { proof } => {
+        CoercionKind::TraitObjectUpcast { proof }
+        | CoercionKind::IntoIterator { proof }
+        | CoercionKind::RangeBounds { proof } => {
             proof_symbols(proof, symbols);
         }
         CoercionKind::Unsize

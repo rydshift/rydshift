@@ -35,6 +35,7 @@
 pub mod adt;
 pub mod body;
 pub mod call;
+pub mod coercion;
 pub mod constructor;
 pub mod expression;
 pub mod format;

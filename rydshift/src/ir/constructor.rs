@@ -21,8 +21,8 @@ pub enum StdConstructor {
     Reverse,
     RangeFull,
     PhantomData,
-    PollReady,
-    PollPending,
+    /// A variant of a standard enum the runtime holds as a tagged object.
+    Tagged(TaggedVariant),
     /// `Entry::Occupied` of a map's entry: the entry itself, which holds a pair.
     EntryOccupied(CollectionKind),
     /// `Entry::Vacant`: the entry itself, which holds the key it was made with.
@@ -92,11 +92,62 @@ impl StdConstructor {
         }
         if ty == StdType::Poll {
             return match variant {
-                "Ready" => Some(Self::PollReady),
-                "Pending" => Some(Self::PollPending),
+                "Ready" => Some(Self::Tagged(TaggedVariant::PollReady)),
+                "Pending" => Some(Self::Tagged(TaggedVariant::PollPending)),
+                _ => None,
+            };
+        }
+        if ty == StdType::Bound {
+            return match variant {
+                "Included" => Some(Self::Tagged(TaggedVariant::BoundIncluded)),
+                "Excluded" => Some(Self::Tagged(TaggedVariant::BoundExcluded)),
+                "Unbounded" => Some(Self::Tagged(TaggedVariant::BoundUnbounded)),
                 _ => None,
             };
         }
         None
+    }
+}
+
+/// A variant of a standard enum the runtime holds as an object tagged with the variant's name,
+/// which holds what the variant holds at `0`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum TaggedVariant {
+    PollReady,
+    PollPending,
+    BoundIncluded,
+    BoundExcluded,
+    BoundUnbounded,
+}
+
+impl TaggedVariant {
+    /// The name the runtime tags a value of the variant with.
+    pub const fn tag(self) -> &'static str {
+        match self {
+            Self::PollReady => "Ready",
+            Self::PollPending => "Pending",
+            Self::BoundIncluded => "Included",
+            Self::BoundExcluded => "Excluded",
+            Self::BoundUnbounded => "Unbounded",
+        }
+    }
+
+    /// Whether the variant holds a value.
+    pub const fn holds(self) -> bool {
+        match self {
+            Self::PollReady | Self::BoundIncluded | Self::BoundExcluded => true,
+            Self::PollPending | Self::BoundUnbounded => false,
+        }
+    }
+
+    /// The variants of `ty` that hold a value, where its values are tagged.
+    pub fn holding(ty: StdType) -> &'static [Self] {
+        if ty == StdType::Poll {
+            &[Self::PollReady]
+        } else if ty == StdType::Bound {
+            &[Self::BoundIncluded, Self::BoundExcluded]
+        } else {
+            &[]
+        }
     }
 }

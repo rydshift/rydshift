@@ -128,8 +128,8 @@ export type {
 	FuseIter,
 	CycleIter,
 } from "./iter/index.ts";
-export { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./ops/index.ts";
-export type { RangeBounds } from "./ops/index.ts";
+export { Bound, Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./ops/index.ts";
+export type { RangeBounds, RangeBoundsRecord } from "./ops/index.ts";
 
 export { SliceMut, Vec } from "./vec/index.ts";
 export type { MutSlice } from "./vec/index.ts";

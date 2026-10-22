@@ -176,6 +176,11 @@ pub enum StdType {
     Context,
     Waker,
     Poll,
+    /// `core::ops::Bound`, one end of a range.
+    Bound,
+    /// The runtime's range a value the standard library takes as `impl RangeBounds<T>` is made:
+    /// a type of the IR's alone, whose argument is `T`.
+    RangeView,
     Pin,
     VecSplice,
     Windows,
@@ -280,6 +285,7 @@ impl StdType {
             "core::future::ResumeTy" | "core::task::wake::Context" => Self::Context,
             "core::task::wake::Waker" => Self::Waker,
             "core::task::poll::Poll" => Self::Poll,
+            "core::ops::range::Bound" => Self::Bound,
             "core::pin::Pin" => Self::Pin,
             "alloc::vec::splice::Splice" => Self::VecSplice,
             "core::slice::iter::Windows" => Self::Windows,
@@ -402,6 +408,8 @@ pub enum StdTrait {
     Sum,
     Product,
     Extend,
+    /// `RangeBounds`: the two ends of a range, which a range or a pair of bounds gives.
+    RangeBounds,
 }
 
 /// A function, method or constructor of the standard library.

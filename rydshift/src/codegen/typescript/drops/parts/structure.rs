@@ -6,9 +6,7 @@ use super::super::super::TsCodegen;
 use super::super::super::calls::collections::collection_namespace;
 use super::super::super::place::{PatternIndex, PatternPlace};
 use super::super::super::runtime::collection::CollectionMethod;
-use super::super::super::runtime::javascript::{
-    AdtField, PollVariant, ResultField, std_field_member,
-};
+use super::super::super::runtime::javascript::{AdtField, ResultField, std_field_member};
 use crate::ir::body::{PartStep, StdPayload};
 use crate::ir::expression::StdField;
 use crate::ir::std_item::collection::CollectionKind;
@@ -116,17 +114,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect()
             }
-            // A `Poll` holds its value when it is ready.
-            Type::Std(StdType::Poll, arguments) => arguments
+            // A tagged enum holds its value in the variants that hold one.
+            Type::Std(std_type @ (StdType::Poll | StdType::Bound), arguments) => arguments
                 .first()
                 .map(|value| Parts {
-                    when: Some(js.binary(
-                        js.member(place.read(self), AdtField::Tag.as_str()),
-                        BinaryOperator::StrictEquality,
-                        js.string(PollVariant::Ready.as_str()),
-                    )),
+                    when: Some(self.tagged_holding(&|| place.read(self), *std_type)),
                     parts: vec![(
-                        PartStep::Payload(StdPayload::Ready),
+                        PartStep::Payload(StdPayload::Tagged),
                         place.clone().index(PatternIndex::Number(0)),
                         value.clone(),
                     )],

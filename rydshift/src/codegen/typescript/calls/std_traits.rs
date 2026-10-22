@@ -43,6 +43,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
             StdTraitMethodName::TypeId => return self.type_id_call(proof, arguments, span),
             StdTraitMethodName::Hash => return self.hash_call(proofs, arguments, span),
+            StdTraitMethodName::RangeBounds(method) => {
+                return self.range_bounds_call(method, proofs, arguments, span);
+            }
             StdTraitMethodName::Hasher(method) => {
                 return self.hasher_call(method, proof, arguments, span);
             }
@@ -107,11 +110,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
-                StdTraitMethodName::Hasher(_) => {
-                    return self.rejected(
-                        span,
-                        "rydshift: a method of `Hasher` must dispatch through the runtime's hasher",
-                    );
+                StdTraitMethodName::Hasher(_) | StdTraitMethodName::RangeBounds(_) => {
+                    return self.rejected(span, "rydshift: this method dispatches before its impl");
                 }
             };
             return self
@@ -191,7 +191,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
-            | StdTraitMethodName::Hasher(_) => None,
+            | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::RangeBounds(_) => None,
         };
         let Some(item) = item else {
             return self.rejected(
@@ -259,7 +260,8 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Extend
         | StdTraitMethodName::TypeId
         | StdTraitMethodName::Source
-        | StdTraitMethodName::Hasher(_) => None,
+        | StdTraitMethodName::Hasher(_)
+        | StdTraitMethodName::RangeBounds(_) => None,
     }
 }
 

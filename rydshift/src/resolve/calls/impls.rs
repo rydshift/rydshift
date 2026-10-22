@@ -13,6 +13,7 @@ use crate::ir::std_item::cmp::CmpFunction;
 use crate::ir::std_item::fmt::{BuilderMethod, DebugBuilder, FmtFunction, FmtTrait};
 use crate::ir::std_item::future::FutureFunction;
 use crate::ir::std_item::hint::HintFunction;
+use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::std_item::mem::MemFunction;
 use crate::ir::std_item::num::NumFunction;
 use crate::ir::std_item::option_result::OptionResultFunction;
@@ -144,6 +145,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Hint(HintFunction::BlackBox) => Vec::new(),
             // These take nothing but their operands, and a record to order a key by.
             // `max_by_key` and `min_by_key` compare the keys by `PartialOrd::lt`.
+            // `Bound::cloned` clones what its bound borrows.
+            StdItem::Library(LibraryFunction::BoundCloned) => generic_args
+                .types()
+                .next()
+                .map(|value| self.prove(StdTrait::Clone, value, &[], span))
+                .into_iter()
+                .collect(),
             StdItem::Library(function) => generic_args
                 .types()
                 .nth(2)

@@ -5,7 +5,7 @@ use rustc_span::Span;
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
-use crate::ir::expression::CoercionKind;
+use crate::ir::coercion::CoercionKind;
 use crate::ir::std_item::{StdTrait, StdType};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {

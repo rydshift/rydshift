@@ -97,7 +97,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::ExactSizeIterator
                     | StdTrait::Sum
                     | StdTrait::Product
-                    | StdTrait::Extend,
+                    | StdTrait::Extend
+                    | StdTrait::RangeBounds,
                 )
                 | TraitId::User(_) => self.trait_record(proof, span),
             })
@@ -214,6 +215,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::Result => RuntimeValue::Result,
         StdType::Reverse => RuntimeValue::Reverse,
         StdType::Poll => RuntimeValue::Poll,
+        StdType::Bound => RuntimeValue::Bound,
         StdType::HashMap => RuntimeValue::HashMap,
         StdType::HashSet => RuntimeValue::HashSet,
         StdType::BTreeMap => RuntimeValue::BTreeMap,
@@ -274,6 +276,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Future
         | StdType::Context
         | StdType::Waker
+        | StdType::RangeView
         | StdType::Pin
         | StdType::VecSplice
         | StdType::Windows

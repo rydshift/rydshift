@@ -10,6 +10,7 @@ import type { RangeBounds } from "../ops/range.ts";
 import { of, uncounted } from "../iter/sources.ts";
 import { chars } from "./iterators.ts";
 import { consume } from "../iter/consume.ts";
+import { indexedBounds, sliceRange as checkedSliceRange, tryIndexedRange } from "../slice/range.ts";
 
 export type StrPattern = string | readonly string[] | ((character: string) => boolean);
 
@@ -109,10 +110,21 @@ function splitInclusivePattern(value: string, pattern: StrPattern): string[] {
 	return output;
 }
 
-function rangeBounds(range: RangeBounds<number>, length: number): [number, number] {
-	const start = range.start ?? 0;
-	const rawEnd = range.end ?? length;
-	return [start, range.inclusive ? rawEnd + 1 : rawEnd];
+/**
+ * Rust's `slice_error_fail`: what slicing `value` from byte `start` to `end` says when it cannot.
+ * Each check `slice` makes comes first; past them, the range was inclusive and ends at the length.
+ */
+function sliceFail(value: string, start: number, end: number): never {
+	slice(value, start, end);
+	return panic(`end byte index ${end} is out of bounds for string of length ${utf8Length(value)}`);
+}
+
+/** The bytes `value[range]` reads, or its panic. */
+function indexedText(value: string, range: RangeBounds<number>): [number, number] {
+	// A pair of bounds is made a range by `slice::range`, whose panics are a slice's.
+	if (range.pair) return checkedSliceRange(range, utf8Length(value));
+	const { read, start, end } = indexedBounds(range, utf8Length(value));
+	return read ? [start, end] : sliceFail(value, start, end);
 }
 
 export function trimStartPattern(value: string, pattern: StrPattern): string { if (typeof pattern === "string" && [...pattern].length !== 1) { let result = value; while (pattern.length > 0 && result.startsWith(pattern)) result = result.slice(pattern.length); return result; } let index = 0; for (const character of value) { if (!matchesCharacter(character, pattern)) break; index += character.length; } return value.slice(index); }
@@ -147,15 +159,15 @@ export function slice(value: string, start: number, end: number): string {
 	}
 
 export function sliceRange(value: string, range: RangeBounds<number>): string {
-		const bounds = rangeBounds(range, utf8Length(value));
-		return slice(value, bounds[0], bounds[1]);
+		const [start, end] = indexedText(value, range);
+		return slice(value, start, end);
 	}
 
 export function get(value: string, start: number, end: number): Option<string> { if (start > end || end > utf8Length(value)) return null; const startIndex = utf16IndexFromByte(value, start); const endIndex = utf16IndexFromByte(value, end); return startIndex === null || endIndex === null ? null : some(value.slice(startIndex, endIndex)); }
 
 export function getRange(value: string, range: RangeBounds<number>): Option<string> {
-		const bounds = rangeBounds(range, utf8Length(value));
-		return get(value, bounds[0], bounds[1]);
+		const bounds = tryIndexedRange(range, utf8Length(value));
+		return bounds === null ? null : get(value, bounds[0], bounds[1]);
 	}
 
 export const isCharBoundary = (value: string, index: number): boolean => utf16IndexFromByte(value, index) !== null;
@@ -427,9 +439,12 @@ export function retain(value: string, predicate: (character: string) => boolean)
 
 export function drain(value: string, start: number, end: number): [string, string] { const drained = slice(value, start, end); return [slice(value, 0, start) + slice(value, end, utf8Length(value)), drained]; }
 
+/** `String::drain`: the range checked by `slice::range`, then each end asserted to be a char boundary. */
 export function drainRange(value: string, range: RangeBounds<number>): [string, string] {
-		const bounds = rangeBounds(range, utf8Length(value));
-		return drain(value, bounds[0], bounds[1]);
+		const [start, end] = checkedSliceRange(range, utf8Length(value));
+		if (!isCharBoundary(value, start)) panic("assertion failed: self.is_char_boundary(start)");
+		if (!isCharBoundary(value, end)) panic("assertion failed: self.is_char_boundary(end)");
+		return drain(value, start, end);
 	}
 
 export function drainIterRange(value: string, range: RangeBounds<number>): [string, Iter<string>] {

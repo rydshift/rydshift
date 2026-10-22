@@ -193,6 +193,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 true,
             )]),
+            // The ends of the range.
+            TraitId::Std(StdTrait::RangeBounds) => self.runtime_type_with_arguments(
+                RuntimeType::RangeBoundsRecord,
+                vec![
+                    self.compile_type(self_ty),
+                    self.compile_type(bound.arguments.first().unwrap_or(self_ty)),
+                ],
+            ),
             // The methods its impl writes; the runtime's defaults stand for the rest.
             TraitId::Std(StdTrait::Hasher) => self.runtime_type_with_arguments(
                 RuntimeType::HasherRecord,

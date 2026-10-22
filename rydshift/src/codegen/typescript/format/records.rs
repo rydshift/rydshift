@@ -192,7 +192,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::ExactSizeIterator
                 | StdTrait::Sum
                 | StdTrait::Product
-                | StdTrait::Extend,
+                | StdTrait::Extend
+                | StdTrait::RangeBounds,
             ) => {
                 self.error(span, "rydshift: this trait is not a formatting trait");
                 None

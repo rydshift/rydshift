@@ -233,14 +233,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::CharTryFromError,
                 _,
             ) => value,
-            // A `Poll` is never changed in place, so one of values that are their own copies is
-            // its own copy.
-            Type::Std(StdType::Poll, arguments)
+            // A `Poll` and a `Bound` are never changed in place, so one of values that are their
+            // own copies is its own copy.
+            Type::Std(StdType::Poll | StdType::Bound, arguments)
                 if arguments
                     .iter()
                     .all(|argument| self.identity_clone(argument)) =>
             {
                 value
+            }
+            Type::Std(StdType::Bound, arguments) => {
+                self.copy_holder(value, RuntimeValue::Bound, arguments, bound_parts, span)
             }
             Type::Std(StdType::Reverse, arguments) => {
                 self.copy_holder(value, RuntimeValue::Reverse, arguments, bound_parts, span)

@@ -92,7 +92,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
-            | StdTraitMethodName::Hasher(_) => return None,
+            | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::RangeBounds(_) => return None,
         };
         CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))
     }
@@ -115,8 +116,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 None => Vec::new(),
             };
         }
-        // A range of a tree checks that its start is not past its end by `PartialOrd::gt` of
-        // what its bounds are of, the method's own first type parameter.
+        // A range of a tree checks that ends both excluded are not equal, by `PartialEq::eq`,
+        // and that its start is not past its end, by `PartialOrd::gt`, of what its bounds are
+        // of: the method's own first type parameter.
         if matches!(
             call.kind,
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
@@ -126,9 +128,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .types()
                 .rev()
                 .nth(1)
-                .map(|bound| self.prove(StdTrait::PartialOrd, bound, &[], span))
-                .into_iter()
-                .collect();
+                .map(|bound| {
+                    vec![
+                        self.prove(StdTrait::PartialOrd, bound, &[], span),
+                        self.prove(StdTrait::PartialEq, bound, &[], span),
+                    ]
+                })
+                .unwrap_or_default();
         }
         // A deque is searched by comparing its elements.
         if call.kind == CollectionKind::VecDeque && call.operation == CollectionOperation::Contains

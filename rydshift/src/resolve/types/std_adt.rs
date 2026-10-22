@@ -132,6 +132,7 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::Context => 0,
                     StdType::Waker => 0,
                     StdType::Poll => 1,
+                    StdType::Bound | StdType::RangeView => 1,
                     StdType::Pin => 1,
                     StdType::CharIndices
                     | StdType::Bytes

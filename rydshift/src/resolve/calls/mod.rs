@@ -1,6 +1,7 @@
 //! Calls: the callee is resolved to a function of the crate or to a std item.
 
 mod accumulation;
+mod arguments;
 mod cells;
 mod collection;
 mod held_objects;
@@ -173,7 +174,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     {
                         ExpressionKind::Call {
                             call,
-                            arguments: self.std_arguments(def_id, site, operands),
+                            arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
                     }
                     Some(StdItem::Iter(
@@ -219,7 +220,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
                             },
-                            arguments: self.std_arguments(def_id, site, operands),
+                            arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
                     }
                     // A fuse keeps a fused iterator once it ends, and drops any other: `fuse`'s,
@@ -248,7 +249,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
                             },
-                            arguments: self.std_arguments(def_id, site, operands),
+                            arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
                     }
                     Some(item) => ExpressionKind::Call {
@@ -259,7 +260,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             proofs: self.std_impls(item, def_id, generic_args, site),
                             layouts: self.std_layouts(item, generic_args, span),
                         },
-                        arguments: self.std_arguments(def_id, site, operands),
+                        arguments: self.std_arguments(def_id, generic_args, site, operands),
                     },
                     None => {
                         self.resolver.error(

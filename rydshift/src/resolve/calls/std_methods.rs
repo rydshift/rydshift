@@ -7,7 +7,8 @@ use rustc_span::sym;
 use super::super::body::BodyResolver;
 use super::site::{CallOperands, CallSite};
 use crate::ir::call::{
-    Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
+    Call, CallItem, ProofSource, RangeBoundsMethod, StdTraitMethod, StdTraitMethodName, TraitId,
+    TraitMethodId,
 };
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::generics::TraitRef;
@@ -32,7 +33,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             return Ok(ExpressionKind::Call {
                 call,
-                arguments: self.std_arguments(def_id, site, operands),
+                arguments: self.std_arguments(def_id, generic_args, site, operands),
             });
         }
         let mut types = generic_args.types();
@@ -64,7 +65,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
-            | StdTraitMethodName::Hasher(_) => self.ty(self_ty, span),
+            | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::RangeBounds(_) => self.ty(self_ty, span),
         };
         let trait_ref = TraitRef {
             trait_id: TraitId::Std(method.trait_id),
@@ -139,10 +141,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::Extend
                 | StdTraitMethodName::TypeId
                 | StdTraitMethodName::Source
-                | StdTraitMethodName::Hasher(_),
+                | StdTraitMethodName::Hasher(_)
+                | StdTraitMethodName::RangeBounds(_),
                 _,
             ) => {}
         }
+        // `contains` compares the start with the item and the item with the end.
+        let mut types = generic_args.types().skip(1);
+        let comparisons: Vec<_> = match (method.method, types.next(), types.next()) {
+            (
+                StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains),
+                Some(end),
+                Some(item),
+            ) => {
+                vec![
+                    self.prove(StdTrait::PartialOrd, end, &[item], span),
+                    self.prove(StdTrait::PartialOrd, item, &[end], span),
+                ]
+            }
+            _ => Vec::new(),
+        };
         // `hash` is handed the proof of its hasher's `Hasher`, by which one of the crate's is
         // made the runtime's.
         let hasher = (method.method == StdTraitMethodName::Hash)
@@ -159,10 +177,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .chain(trait_ref.arguments.iter().cloned())
                     .collect(),
                 const_arguments: self.resolver.const_arguments(generic_args, span),
-                proofs: std::iter::once(proof).chain(yields).chain(hasher).collect(),
+                proofs: std::iter::once(proof)
+                    .chain(yields)
+                    .chain(hasher)
+                    .chain(comparisons)
+                    .collect(),
                 layouts,
             },
-            arguments: self.std_arguments(def_id, site, operands),
+            arguments: self.std_arguments(def_id, generic_args, site, operands),
         })
     }
 }

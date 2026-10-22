@@ -1,5 +1,6 @@
 import type { Iter } from "../iter/iter.ts";
 import type { RangeBounds } from "./range.ts";
+import type { Bound as BoundObject } from "./bound.ts";
 
 export * as Range from "./namespaces/range.ts";
 export interface Range<T> extends Iter<T>, RangeBounds<T> {
@@ -42,3 +43,6 @@ export interface RangeFull extends RangeBounds<never> {
 }
 
 export type { RangeBounds } from "./range.ts";
+export * as Bound from "./namespaces/bound.ts";
+export type Bound<T> = BoundObject<T>;
+export type { RangeBoundsRecord } from "./bound.ts";

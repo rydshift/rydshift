@@ -43,7 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdConstructor::ResultOk => place.clone().field(ResultField::Value.as_str()),
                 StdConstructor::ResultErr => place.clone().field(ResultField::Error.as_str()),
                 StdConstructor::Reverse => place.clone().index(PatternIndex::Number(0)),
-                StdConstructor::PollReady => place.clone().index(PatternIndex::Number(0)),
+                StdConstructor::Tagged(_) => place.clone().index(PatternIndex::Number(0)),
                 // The entry a variant holds is the entry itself.
                 StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => place.clone(),
                 StdConstructor::OptionNone
@@ -55,8 +55,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdConstructor::AssertNe
                 | StdConstructor::AssertMatch
                 | StdConstructor::RangeFull
-                | StdConstructor::PhantomData
-                | StdConstructor::PollPending => continue,
+                | StdConstructor::PhantomData => continue,
             };
             conditions.push(self.pattern_place_condition(pattern, &payload));
         }
@@ -99,9 +98,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Reverse
                     | StdConstructor::RangeFull
                     | StdConstructor::PhantomData
-                    | StdConstructor::PollReady
+                    | StdConstructor::Tagged(_)
                     | StdConstructor::Alignment(_)
-                    | StdConstructor::PollPending
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_) => return js.bool(false),
                 };
@@ -136,18 +134,11 @@ impl<'a> TsCodegen<'_, 'a> {
             StdConstructor::PhantomData => js.bool(true),
             StdConstructor::EntryOccupied(map) => self.entry_occupied(map, place),
             StdConstructor::EntryVacant(map) => js.not(self.entry_occupied(map, place)),
-            StdConstructor::PollReady | StdConstructor::PollPending => {
-                let tag = if constructor == StdConstructor::PollReady {
-                    "Ready"
-                } else {
-                    "Pending"
-                };
-                js.binary(
-                    js.member(place.read(self), AdtField::Tag.as_str()),
-                    BinaryOperator::StrictEquality,
-                    js.string(tag),
-                )
-            }
+            StdConstructor::Tagged(variant) => js.binary(
+                js.member(place.read(self), AdtField::Tag.as_str()),
+                BinaryOperator::StrictEquality,
+                js.string(variant.tag()),
+            ),
         }
     }
 

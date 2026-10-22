@@ -102,7 +102,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Shared
                 | StdDrop::Payload
                 | StdDrop::OkOrError
-                | StdDrop::Ready
+                | StdDrop::Tagged
                 | StdDrop::Elements
                 | StdDrop::Entries
                 | StdDrop::Cell

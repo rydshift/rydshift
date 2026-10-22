@@ -19,6 +19,20 @@ impl<'a> TsCodegen<'_, 'a> {
             })
     }
 
+    /// Whether any of `conditions` holds; none hold of none.
+    pub(in crate::codegen::typescript) fn disjunction(
+        &self,
+        conditions: impl IntoIterator<Item = JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let mut conditions = conditions.into_iter();
+        let Some(first) = conditions.next() else {
+            return self.js.bool(false);
+        };
+        conditions.fold(first, |left, right| {
+            self.js.logical(left, LogicalOperator::Or, right)
+        })
+    }
+
     pub(in crate::codegen::typescript) fn comparable_pattern_value(
         &self,
         value: JsExpression<'a>,

@@ -38,7 +38,7 @@ internal: rydshift: Iterator::try_fold and try_for_each support Option and Resul
 internal: rydshift: ManuallyDrop without a value
 internal: rydshift: Option without a payload type
 internal: rydshift: Option::unzip takes a pair
-internal: rydshift: Poll::Ready without a value
+internal: rydshift: a tagged variant without its value
 internal: rydshift: RangeFrom without a start value
 internal: rydshift: RangeFrom without an argument type
 internal: rydshift: Result without both payload types
@@ -238,7 +238,9 @@ internal: rydshift: a `TryInto` proof without the type it converts to
 internal: rydshift: what this impl borrows has no type
 internal: rydshift: a call of `Hasher` without its hasher
 internal: rydshift: this hasher is not supported
-internal: rydshift: a method of `Hasher` must dispatch through the runtime's hasher
+internal: rydshift: this method dispatches before its impl
+internal: rydshift: a method of `RangeBounds` without its range
+internal: rydshift: `contains` without its comparisons
 internal: rydshift: trait function value without a function type
 internal: rydshift: trait has no runtime record member
 internal: rydshift: trait method without its name

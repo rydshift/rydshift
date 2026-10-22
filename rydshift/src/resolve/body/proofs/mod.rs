@@ -318,6 +318,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Sum
                     | StdTrait::Product
                     | StdTrait::Extend
+                    | StdTrait::RangeBounds
             )
         ) || self.resolver.is_user(trait_id)
     }

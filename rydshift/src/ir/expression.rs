@@ -2,6 +2,7 @@
 
 use super::body::{Block, PartStep};
 use super::call::{Call, Proof};
+use super::coercion::CoercionKind;
 use super::constructor::StdConstructor;
 use super::format::Piece;
 use super::generics::GenericParamId;
@@ -451,29 +452,6 @@ pub struct Capture {
 pub enum ClosureKind {
     Function,
     Coroutine,
-}
-
-#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
-pub enum CoercionKind {
-    Unsize,
-    ReifyFunctionPointer,
-    ClosureFunctionPointer,
-    UnsafeFunctionPointer,
-    FunctionTraitObject,
-    TraitObject {
-        trait_id: super::call::TraitId,
-        proof: Box<Proof>,
-        /// The concrete type, when the trait object owns its value and so drops it.
-        owned: Option<Type>,
-    },
-    TraitObjectUpcast {
-        proof: Box<Proof>,
-    },
-    /// A value the standard library takes as `impl IntoIterator` that is not its own: made an
-    /// iterator by the `into_iter` of the impl `proof` selects.
-    IntoIterator {
-        proof: Box<Proof>,
-    },
 }
 
 /// A float as the bits of its value.

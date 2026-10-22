@@ -13,15 +13,18 @@ mod unwinding;
 
 use std::collections::HashSet;
 
-use oxc_ast::ast::Statement;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 
 use super::TsCodegen;
 use super::items::substitutions::substitute_parameters;
+use super::runtime::javascript::AdtField;
 use crate::ir::adt::{Adt, Representation};
 use crate::ir::body::{LocalInitialization, Statement as IrStatement, UnsupportedMoveKind};
+use crate::ir::constructor::TaggedVariant;
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::generics::GenericParamKind;
 use crate::ir::pattern::Pattern;
+use crate::ir::std_item::StdType;
 use crate::ir::symbol::{LocalId, SpanId};
 use crate::ir::types::{ArrayLength, Captures, HostClass, HostType, Type};
 use shapes::{StdDrop, std_drop};
@@ -94,7 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Field
                 | StdDrop::Payload
                 | StdDrop::OkOrError
-                | StdDrop::Ready
+                | StdDrop::Tagged
                 | StdDrop::Elements
                 | StdDrop::Entries
                 | StdDrop::Cell
@@ -468,5 +471,26 @@ fn merge_support(left: DropSupport, right: DropSupport) -> DropSupport {
         (DropSupport::Unsupported, _) | (_, DropSupport::Unsupported) => DropSupport::Unsupported,
         (DropSupport::Plain, _) | (_, DropSupport::Plain) => DropSupport::Plain,
         (DropSupport::None, DropSupport::None) => DropSupport::None,
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// Whether the tagged value `read` reads, of `std_type`, is of a variant that holds a value.
+    pub(super) fn tagged_holding(
+        &self,
+        read: &dyn Fn() -> JsExpression<'a>,
+        std_type: StdType,
+    ) -> JsExpression<'a> {
+        let tests: Vec<_> = TaggedVariant::holding(std_type)
+            .iter()
+            .map(|variant| {
+                self.js.binary(
+                    self.js.member(read(), AdtField::Tag.as_str()),
+                    BinaryOperator::StrictEquality,
+                    self.js.string(variant.tag()),
+                )
+            })
+            .collect();
+        self.disjunction(tests)
     }
 }

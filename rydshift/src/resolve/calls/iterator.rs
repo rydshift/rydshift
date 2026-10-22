@@ -1,16 +1,12 @@
 //! Trait implementations required by iterator calls.
 
-use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{
-    GenericArgs, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, TypingEnv, Unnormalized,
-};
+use rustc_middle::ty::{GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, TypingEnv, Unnormalized};
 use rustc_span::{Span, sym};
 
 use super::super::body::BodyResolver;
 use super::super::selection::{select_impl, std_trait_def};
-use super::site::{CallOperands, CallSite};
+use super::site::CallSite;
 use crate::ir::call::Proof;
-use crate::ir::expression::{CoercionKind, Expression, ExpressionKind};
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::types::Type;
@@ -282,75 +278,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         impls
     }
 
-    /// The arguments of a call of the standard library's function `def_id`. One it takes as a
-    /// type parameter bound by `IntoIterator` that is the program's or generic code's is made
-    /// an iterator by its own `into_iter`, which the coercion's proof says.
-    pub(super) fn std_arguments(
-        &mut self,
-        def_id: DefId,
-        site: &CallSite<'tcx>,
-        operands: CallOperands<'_>,
-    ) -> Vec<Expression> {
-        let tcx = self.resolver.tcx;
-        let span = site.span;
-        let into_iterator = tcx.get_diagnostic_item(sym::IntoIterator);
-        let values = self.resolved_operands(operands);
-        // `into_iter` is itself what makes the iterator.
-        if into_iterator.is_some() && tcx.trait_of_assoc(def_id) == into_iterator {
-            return values;
-        }
-        let identity = GenericArgs::identity_for_item(tcx, def_id);
-        let clauses: Vec<_> = self
-            .resolver
-            .clauses(def_id, identity)
-            .into_iter()
-            .filter_map(|clause| clause.as_trait_clause())
-            .collect();
-        let signature = tcx.instantiate_bound_regions_with_erased(
-            tcx.fn_sig(def_id)
-                .instantiate_identity()
-                .skip_normalization(),
-        );
-        let iterated: Vec<bool> = signature
-            .inputs()
-            .iter()
-            .map(|input| {
-                matches!(input.kind(), TyKind::Param(_))
-                    && clauses.iter().any(|bound| {
-                        Some(bound.def_id()) == into_iterator
-                            && bound.self_ty().skip_binder() == *input
-                    })
-            })
-            .collect();
-        values
-            .into_iter()
-            .zip(site.operands.iter().copied())
-            .enumerate()
-            .map(|(index, (value, ty))| {
-                if !iterated.get(index).copied().unwrap_or(false)
-                    || !self.program_iterable(ty.peel_refs())
-                {
-                    return value;
-                }
-                let proof = self.prove(StdTrait::IntoIterator, ty, &[], span);
-                Expression {
-                    ty: self.made_iterator_type(ty, &value.ty, span),
-                    span: value.span,
-                    kind: ExpressionKind::Coerce {
-                        kind: CoercionKind::IntoIterator {
-                            proof: Box::new(proof),
-                        },
-                        operand: Box::new(value),
-                    },
-                }
-            })
-            .collect()
-    }
-
     /// The type of the runtime's iterator a value of type `ty`, `resolved` in the IR, is made
     /// by its own `into_iter`: an iterator of its items, which owns the value where it has
     /// a destructor.
-    fn made_iterator_type(&self, ty: Ty<'tcx>, resolved: &Type, span: Span) -> Type {
+    pub(super) fn made_iterator_type(&self, ty: Ty<'tcx>, resolved: &Type, span: Span) -> Type {
         let tcx = self.resolver.tcx;
         let item = tcx.get_diagnostic_item(sym::IntoIteratorItem).map(|item| {
             let projection = Ty::new_projection(tcx, IsRigid::No, item, [ty]);
@@ -370,7 +301,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// Whether a value of type `ty` is iterated through its own impls rather than as a type of
     /// the standard library's: a type of the program's, a type parameter, or an associated type
     /// generic code names.
-    fn program_iterable(&self, ty: Ty<'tcx>) -> bool {
+    pub(super) fn program_iterable(&self, ty: Ty<'tcx>) -> bool {
         match ty.kind() {
             TyKind::Param(_) | TyKind::Alias(..) => true,
             TyKind::Adt(definition, _) => self.resolver.is_user(definition.did()),

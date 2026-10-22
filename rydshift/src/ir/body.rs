@@ -54,8 +54,9 @@ pub enum StdPayload {
     Some,
     Ok,
     Err,
-    /// The value of a `Poll` that is ready.
-    Ready,
+    /// What a variant of a tagged standard enum holds: a `Poll` that is ready, a `Bound` that
+    /// is not unbounded.
+    Tagged,
     /// The entry an `Entry::Occupied` or an `Entry::Vacant` holds, which is the entry itself.
     Occupied,
     Vacant,

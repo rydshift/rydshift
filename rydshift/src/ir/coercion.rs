@@ -1,0 +1,32 @@
+//! How a coercion changes a value's representation.
+
+use super::call::{Proof, TraitId};
+use super::types::Type;
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub enum CoercionKind {
+    Unsize,
+    ReifyFunctionPointer,
+    ClosureFunctionPointer,
+    UnsafeFunctionPointer,
+    FunctionTraitObject,
+    TraitObject {
+        trait_id: TraitId,
+        proof: Box<Proof>,
+        /// The concrete type, when the trait object owns its value and so drops it.
+        owned: Option<Type>,
+    },
+    TraitObjectUpcast {
+        proof: Box<Proof>,
+    },
+    /// A value the standard library takes as `impl IntoIterator` that is not its own: made an
+    /// iterator by the `into_iter` of the impl `proof` selects.
+    IntoIterator {
+        proof: Box<Proof>,
+    },
+    /// A value the standard library takes as `impl RangeBounds` that is no range of the
+    /// runtime's, such as a pair of bounds: made one by the ends the impl `proof` selects gives.
+    RangeBounds {
+        proof: Box<Proof>,
+    },
+}

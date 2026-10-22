@@ -94,7 +94,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Future
             | StdType::Context
             | StdType::Waker
+            | StdType::RangeView
             | StdType::Poll
+            | StdType::Bound
             | StdType::Pin
             | StdType::FmtError
             | StdType::Formatter
@@ -193,7 +195,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Future
             | StdType::Context
             | StdType::Waker
+            | StdType::RangeView
             | StdType::Poll
+            | StdType::Bound
             | StdType::Pin
             | StdType::FmtError
             | StdType::Formatter

@@ -8,16 +8,11 @@ import { panic } from "../lang/panic.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { of } from "../iter/sources.ts";
+import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
 
 /** `&mut [T]`: a whole array, or a view of part of one. */
 export type MutSlice<T> = T[] | SliceMut<T>;
 export type Slice<T> = MutSlice<T>;
-export type SliceRange = {
-  readonly start?: number | null;
-  readonly end?: number | null;
-  readonly inclusive?: boolean;
-  readonly done?: boolean;
-};
 
 export function length<T>(slice: Slice<T>): number {
   return slice.length;
@@ -54,44 +49,10 @@ export function checked<T>(slice: Slice<T>, index: number): T {
   );
 }
 
-export function checkRange(
-  length: number,
-  start: number,
-  end: number,
-): undefined {
-  if (end > length) {
-    panic(`range end index ${end} out of range for slice of length ${length}`);
-  }
-  if (start > end) panic(`slice index starts at ${start} but ends at ${end}`);
-}
-
-export function rangeBounds(
-  range: SliceRange,
-  sliceLength: number,
-): [number, number] {
-  const start = range.start ?? 0;
-  const rawEnd = range.end ?? sliceLength;
-  if (range.inclusive && rawEnd >= sliceLength) {
-    panic(
-      `range end index ${rawEnd} out of range for slice of length ${sliceLength}`,
-    );
-  }
-  const end = range.inclusive ? rawEnd + 1 : rawEnd;
-  if (range.done) return [end, end];
-  checkRange(sliceLength, start, end);
-  return [start, end];
-}
-
-export function tryRangeBounds(
-  range: SliceRange,
-  sliceLength: number,
-): [number, number] | null {
-  const start = range.start ?? 0;
-  const rawEnd = range.end ?? sliceLength;
-  if (range.inclusive && rawEnd >= sliceLength) return null;
-  const end = range.inclusive ? rawEnd + 1 : rawEnd;
-  if (range.done) return [end, end];
-  return end > sliceLength || start > end ? null : [start, end];
+/** `start..end` of a slice of `length`, where indexing by it would read, as Rust checks it. */
+function checkRange(length: number, start: number, end: number): undefined {
+  if (start > end || end > length) sliceIndexFail(start, end, length);
+  return undefined;
 }
 
 export const index = checked;
@@ -104,7 +65,7 @@ export function indexMut<T>(values: T[] | SliceMut<T>, index: number): Ref<T> {
 }
 
 export function indexRange<T>(values: Slice<T>, range: SliceRange): T[] {
-  const [start, end] = rangeBounds(range, length(values));
+  const [start, end] = indexedRange(range, length(values));
   return slice(values, start, end);
 }
 
@@ -112,7 +73,7 @@ export function indexMutRange<T>(
   values: T[] | SliceMut<T>,
   range: SliceRange,
 ): SliceMut<T> {
-  const [start, end] = rangeBounds(range, length(values));
+  const [start, end] = indexedRange(range, length(values));
   return sliceMut(values, start, end);
 }
 
@@ -151,7 +112,7 @@ export function get<T>(values: Slice<T>, index: number): Option<T> {
 }
 
 export function getRange<T>(values: Slice<T>, range: SliceRange): Option<T[]> {
-  const bounds = tryRangeBounds(range, length(values));
+  const bounds = tryIndexedRange(range, length(values));
   return bounds === null ? null : some(slice(values, bounds[0], bounds[1]));
 }
 
@@ -159,7 +120,7 @@ export function getMutRange<T>(
   values: T[] | SliceMut<T>,
   range: SliceRange,
 ): Option<SliceMut<T>> {
-  const bounds = tryRangeBounds(range, length(values));
+  const bounds = tryIndexedRange(range, length(values));
   return bounds === null ? null : some(sliceMut(values, bounds[0], bounds[1]));
 }
 

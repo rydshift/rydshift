@@ -110,7 +110,8 @@ impl<'a> TsCodegen<'_, 'a> {
                             | StdType::RangeFrom
                             | StdType::RangeTo
                             | StdType::RangeToInclusive
-                            | StdType::RangeFull,
+                            | StdType::RangeFull
+                            | StdType::RangeView,
                         _
                     )
                 )
@@ -121,15 +122,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: this method takes a standard range value; other range bounds are not translated",
             );
         }
-        // A range of a tree compares its bounds by the record of what they are of.
+        // A range of a tree compares its bounds by the records of what they are of: their order,
+        // then their equality.
         if ordered && operation == CollectionOperation::Range {
-            let Some(record) = impls
-                .first()
-                .and_then(|proof| self.trait_record(proof, span))
-            else {
+            let (Some(order), Some(equal)) = (
+                impls
+                    .first()
+                    .and_then(|proof| self.trait_record(proof, span)),
+                impls
+                    .get(1)
+                    .and_then(|proof| self.trait_record(proof, span)),
+            ) else {
                 return self.rejected(span, "rydshift: a range of a tree without its record");
             };
-            values.push(record);
+            values.push(order);
+            values.push(equal);
         }
         if call.kind == CollectionKind::VecDeque && operation == CollectionOperation::Contains {
             let Some(record) = impls

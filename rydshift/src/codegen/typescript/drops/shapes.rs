@@ -21,8 +21,8 @@ pub(super) enum StdDrop {
     Payload,
     /// A result: its value or its error.
     OkOrError,
-    /// A poll: its value, when it is ready.
-    Ready,
+    /// A tagged enum (`Poll`, `Bound`): its value, in a variant that holds one.
+    Tagged,
     /// A collection that is iterated element by element.
     Elements,
     /// A map, iterated entry by entry: a key and a value.
@@ -56,7 +56,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::Rc => StdDrop::Shared,
         StdType::Box | StdType::Pin => StdDrop::Boxed,
         StdType::Reverse => StdDrop::Field,
-        StdType::Poll => StdDrop::Ready,
+        StdType::Poll | StdType::Bound => StdDrop::Tagged,
         StdType::Option => StdDrop::Payload,
         StdType::Result => StdDrop::OkOrError,
         StdType::Vec
@@ -96,6 +96,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::PhantomData
         | StdType::Context
         | StdType::Waker
+        | StdType::RangeView
         | StdType::Windows
         | StdType::Chunks
         | StdType::CharIndices

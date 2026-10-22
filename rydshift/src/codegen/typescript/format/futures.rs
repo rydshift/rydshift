@@ -4,11 +4,12 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::TsCodegen;
 use super::super::runtime::dynamic::DynField;
-use super::super::runtime::javascript::{AdtField, PollVariant};
+use super::super::runtime::javascript::AdtField;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::poll::PollMethod;
 use super::super::runtime::{FutureMethod, RuntimeValue};
 use crate::ir::call::{Proof, ProofSource};
+use crate::ir::constructor::TaggedVariant;
 use crate::ir::expression::Expression;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::future::FutureFunction;
@@ -134,9 +135,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.rejected(span, "rydshift: a poll test without its value");
                 };
                 let variant = if tested == FutureFunction::PollIsReady {
-                    PollVariant::Ready
+                    TaggedVariant::PollReady
                 } else {
-                    PollVariant::Pending
+                    TaggedVariant::PollPending
                 };
                 js.binary(
                     js.member(
@@ -144,7 +145,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         AdtField::Tag.as_str(),
                     ),
                     BinaryOperator::StrictEquality,
-                    js.string(variant.as_str()),
+                    js.string(variant.tag()),
                 )
             }
         }

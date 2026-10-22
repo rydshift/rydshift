@@ -88,7 +88,9 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 StdConstructor::ResultOk => Some(PartStep::Payload(StdPayload::Ok)),
                 StdConstructor::ResultErr => Some(PartStep::Payload(StdPayload::Err)),
                 StdConstructor::Reverse => Some(PartStep::StdField(StdField::ReverseValue)),
-                StdConstructor::PollReady => Some(PartStep::Payload(StdPayload::Ready)),
+                StdConstructor::Tagged(variant) => variant
+                    .holds()
+                    .then_some(PartStep::Payload(StdPayload::Tagged)),
                 StdConstructor::EntryOccupied(_) => Some(PartStep::Payload(StdPayload::Occupied)),
                 StdConstructor::EntryVacant(_) => Some(PartStep::Payload(StdPayload::Vacant)),
                 StdConstructor::OptionNone
@@ -100,8 +102,7 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 | StdConstructor::AssertNe
                 | StdConstructor::AssertMatch
                 | StdConstructor::RangeFull
-                | StdConstructor::PhantomData
-                | StdConstructor::PollPending => None,
+                | StdConstructor::PhantomData => None,
             };
             match step {
                 Some(step) => fields

@@ -331,7 +331,9 @@ impl Type {
             | StdType::Future
             | StdType::Context
             | StdType::Waker
+            | StdType::RangeView
             | StdType::Poll
+            | StdType::Bound
             | StdType::Pin
             | StdType::VecSplice
             | StdType::Windows

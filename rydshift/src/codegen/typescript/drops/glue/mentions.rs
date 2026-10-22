@@ -18,7 +18,7 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
             | StdDrop::Shared
             | StdDrop::Payload
             | StdDrop::OkOrError
-            | StdDrop::Ready
+            | StdDrop::Tagged
             | StdDrop::Elements
             | StdDrop::Entries
             | StdDrop::Cell

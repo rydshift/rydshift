@@ -1,12 +1,11 @@
 // Nightly forms the IR has none for: a const argument that is a borrow, a guard pattern, and `?`
-// in what gives a type of the crate's own `FromResidual`; and a standard item it lacks: a range
-// given by its bounds.
+// in what gives a type of the crate's own `FromResidual`.
 
 #![feature(adt_const_params, unsized_const_params, guard_patterns, try_trait_v2)]
 #![expect(incomplete_features)]
 
 use std::convert::Infallible;
-use std::ops::{Bound, FromResidual};
+use std::ops::FromResidual;
 
 pub fn named<const NAME: &'static str>() -> usize {
     NAME.len()
@@ -23,13 +22,6 @@ pub fn positive(value: Option<i32>) -> bool {
         //~^ ERROR rydshift: this pattern is not supported
         _ => false,
     }
-}
-
-pub fn bounded(mut values: Vec<u8>) -> Vec<u8> {
-    values.drain((Bound::Included(1), Bound::Excluded(2))).collect()
-    //~^ ERROR rydshift: the constructor `std::ops::Bound::Included` is not supported
-    //~^^ ERROR rydshift: the constructor `std::ops::Bound::Excluded` is not supported
-    //~^^^ ERROR rydshift: the type `std::ops::Bound<usize>` is not supported
 }
 
 pub struct Outcome(pub u8);

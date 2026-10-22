@@ -13,9 +13,7 @@ use crate::codegen::typescript::runtime::RuntimeValue;
 use crate::codegen::typescript::runtime::cells::{CellMember, GuardMember, LockMember};
 use crate::codegen::typescript::runtime::collection::CollectionMethod;
 use crate::codegen::typescript::runtime::dynamic::DynField;
-use crate::codegen::typescript::runtime::javascript::{
-    AdtField, PollVariant, RcField, ResultField, std_field_member,
-};
+use crate::codegen::typescript::runtime::javascript::{RcField, ResultField, std_field_member};
 use crate::ir::expression::StdField;
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
@@ -90,16 +88,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .into_iter()
                 .collect(),
-            StdDrop::Ready => first
+            StdDrop::Tagged => first
                 .and_then(|value| {
                     let inner =
                         self.drop_call(value, js.index(read(), js.number(index_number(0))))?;
-                    let ready = js.binary(
-                        js.member(read(), AdtField::Tag.as_str()),
-                        BinaryOperator::StrictEquality,
-                        js.string(PollVariant::Ready.as_str()),
-                    );
-                    Some(js.if_stmt(ready, vec![inner], None))
+                    let holding = self.tagged_holding(&read, std_type);
+                    Some(js.if_stmt(holding, vec![inner], None))
                 })
                 .into_iter()
                 .collect(),

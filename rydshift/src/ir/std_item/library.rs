@@ -156,6 +156,10 @@ parsed_items! {
         SystemTimeCheckedSub = "std::time::SystemTime::checked_sub",
         SystemTimeErrorDuration = "std::time::SystemTimeError::duration",
         DefaultHasherNew = "std::hash::random::DefaultHasher::new",
+        // Bounds
+        BoundMap = "core::ops::range::Bound::map",
+        BoundAsRef = "core::ops::range::Bound::as_ref",
+        BoundCloned = "core::ops::range::Bound::cloned",
         // Vectors, slices and arrays
         SliceCopyFromSlice = "core::slice::slice::copy_from_slice",
         VecFrom = "alloc::vec::Vec::from",

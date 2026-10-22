@@ -112,8 +112,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::OrderingGreater
                             | StdConstructor::Alignment(_)
                             | StdConstructor::PhantomData
-                            | StdConstructor::PollReady
-                            | StdConstructor::PollPending
+                            | StdConstructor::Tagged(_)
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)),
                         ) => Pattern::StdAdt {

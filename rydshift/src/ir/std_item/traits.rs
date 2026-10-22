@@ -61,7 +61,8 @@ impl StdTrait {
             | Self::ExactSizeIterator
             | Self::Sum
             | Self::Product
-            | Self::Extend => false,
+            | Self::Extend
+            | Self::RangeBounds => false,
         }
     }
 
@@ -142,6 +143,7 @@ impl StdTrait {
             "core::iter::traits::accum::Sum" => Self::Sum,
             "core::iter::traits::accum::Product" => Self::Product,
             "core::iter::traits::collect::Extend" => Self::Extend,
+            "core::ops::range::RangeBounds" => Self::RangeBounds,
             _ => return ViewTrait::parse(path).map(Self::View),
         })
     }
@@ -196,6 +198,7 @@ impl StdTrait {
             Self::Product => "core::iter::traits::accum::Product",
             Self::Extend => "core::iter::traits::collect::Extend",
             Self::Hasher => "core::hash::Hasher",
+            Self::RangeBounds => "core::ops::range::RangeBounds",
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy

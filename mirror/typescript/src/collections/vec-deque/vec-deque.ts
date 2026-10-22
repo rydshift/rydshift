@@ -19,6 +19,7 @@ import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { Ord as ordVec, PartialOrd as partialOrdVec } from "../../vec/records.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
+import { sliceRange } from "../../slice/range.ts";
 import { SliceMut } from "../../vec/slice-mut.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
@@ -192,16 +193,7 @@ export function extend<T>(self: VecDeque<T>, values: Iterable<T>): undefined {
 }
 
 export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropValue?: (value: T) => void): ArrayIter<T> {
-  const start = bounds.start ?? 0;
-  const end = bounds.end === null
-    ? self.values.length
-    : bounds.end + (bounds.inclusive ? 1 : 0);
-  if (end > self.values.length) {
-    panic(
-      `range end index ${end} out of range for slice of length ${self.values.length}`,
-    );
-  }
-  if (start > end) panic(`slice index starts at ${start} but ends at ${end}`);
+  const [start, end] = sliceRange(bounds, self.values.length);
   return of(self.values.splice(start, end - start), dropValue);
 }
 

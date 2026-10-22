@@ -68,7 +68,8 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::ExactSizeIterator
                 | StdTrait::Sum
                 | StdTrait::Product
-                | StdTrait::Extend,
+                | StdTrait::Extend
+                | StdTrait::RangeBounds,
             ) => {
                 self.error(span, "rydshift: a standard trait cannot be a vtable member");
                 None
@@ -139,7 +140,8 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::ExactSizeIterator
                 | StdTrait::Sum
                 | StdTrait::Product
-                | StdTrait::Extend,
+                | StdTrait::Extend
+                | StdTrait::RangeBounds,
             ) => {
                 self.error(span, "rydshift: trait has no runtime record member");
                 return None;
@@ -183,6 +185,7 @@ pub(in crate::codegen::typescript) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::Sum
                     | StdTrait::Product
                     | StdTrait::Extend
+                    | StdTrait::RangeBounds
                     | StdTrait::Deref
                     | StdTrait::DerefMut
                     | StdTrait::IndexMut
@@ -226,6 +229,7 @@ pub(in crate::codegen::typescript) fn runtime_dictionary(trait_id: TraitId) -> b
             | StdTrait::Sum
             | StdTrait::Product
             | StdTrait::Extend
+            | StdTrait::RangeBounds
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut

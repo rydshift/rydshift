@@ -230,9 +230,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Reverse
                     | StdConstructor::RangeFull
                     | StdConstructor::PhantomData
-                    | StdConstructor::PollReady
+                    | StdConstructor::Tagged(_)
                     | StdConstructor::Alignment(_)
-                    | StdConstructor::PollPending
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_) => {
                         return self
@@ -254,17 +253,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 [],
             ),
             StdConstructor::PhantomData => js.undefined(),
-            StdConstructor::PollReady => {
+            StdConstructor::Tagged(variant) => {
+                let tag = (AdtField::Tag.as_str().to_string(), js.string(variant.tag()));
+                if !variant.holds() {
+                    return js.object([tag]);
+                }
                 let Some(value) = values.into_iter().next() else {
-                    return self.rejected(span, "rydshift: Poll::Ready without a value");
+                    return self.rejected(span, "rydshift: a tagged variant without its value");
                 };
-                js.object([
-                    (AdtField::Tag.as_str().to_string(), js.string("Ready")),
-                    ("0".to_string(), value),
-                ])
-            }
-            StdConstructor::PollPending => {
-                js.object([(AdtField::Tag.as_str().to_string(), js.string("Pending"))])
+                js.object([tag, ("0".to_string(), value)])
             }
             // An entry's variant holds the entry, which is the value of both.
             StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => {

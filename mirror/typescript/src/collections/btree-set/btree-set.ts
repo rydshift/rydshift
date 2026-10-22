@@ -148,8 +148,8 @@ export function extend<T>(self: BTreeSet<T>, values: Iterable<T>, dropValue?: (v
   });
 }
 
-export function range<T>(self: BTreeSet<T>, bounds: RangeBounds<T>, order: PartialOrd<T>): UncountedIter<T> {
-  return uncounted(Array.from(rangeIn(self.map, bounds, "BTreeSet", order), (pair) => pair[0]));
+export function range<T>(self: BTreeSet<T>, bounds: RangeBounds<T>, order: PartialOrd<T>, equal: PartialEq<T>): UncountedIter<T> {
+  return uncounted(Array.from(rangeIn(self.map, bounds, "BTreeSet", order, equal), (pair) => pair[0]));
 }
 
 export function first<T>(self: BTreeSet<T>): Option<T> {

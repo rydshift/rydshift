@@ -8,6 +8,8 @@ import { type DoubleEndedIter, Iter, USIZE_MAX } from "../iter/iter.ts";
 import type { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./index.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
+import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
+import { contains as containsBounded, RangeRangeBounds } from "./bound.ts";
 
 export type RangeValue = number | bigint;
 
@@ -16,6 +18,10 @@ export interface RangeBounds<T> {
   readonly end: T | null;
   readonly inclusive: boolean;
   readonly exhausted: boolean;
+  /** Where the range is a pair of bounds whose start is excluded. */
+  readonly startExcluded?: boolean;
+  /** Where the range is a pair of bounds, which every use checks as `slice::range` does. */
+  readonly pair?: boolean;
 }
 
 type Step<T> = {
@@ -280,17 +286,12 @@ export function numericRangeFrom(start: RangeValue, maximum: RangeValue): RangeF
   throw new TypeError("range bound and maximum must have the same numeric type");
 }
 
-function atMost<T>(left: T, right: T, order: PartialOrd<T>): boolean {
-  const ordering = order.partialCmp(left, right);
-  return ordering === "Less" || ordering === "Equal";
-}
-function below<T>(left: T, right: T, order: PartialOrd<T>): boolean { return order.partialCmp(left, right) === "Less"; }
+/** `contains`, which Rust's ranges take from `RangeBounds`: the start, then the end, by `le` and `lt`. */
 export function containsWith<T>(range: RangeBounds<T>, value: T, order: PartialOrd<T>): boolean {
-  if (range.exhausted) return false;
-  const afterStart = range.start === null || atMost(range.start, value, order);
-  const beforeEnd = range.end === null || (range.inclusive ? atMost(value, range.end, order) : below(value, range.end, order));
-  return afterStart && beforeEnd;
+  return containsBounded(range, RangeRangeBounds<T>(), value, order, order);
 }
+function atMost<T>(left: T, right: T, order: PartialOrd<T>): boolean { return lessOrEqual(order, left, right); }
+function below<T>(left: T, right: T, order: PartialOrd<T>): boolean { return lessThan(order, left, right); }
 export function isEmptyWith<T>(range: RangeBounds<T>, order: PartialOrd<T>): boolean {
   if (range.start === null || range.end === null) return false;
   return range.exhausted || !(range.inclusive ? atMost(range.start, range.end, order) : below(range.start, range.end, order));

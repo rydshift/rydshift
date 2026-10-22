@@ -6,9 +6,10 @@ use oxc_ast::ast::BinaryOperator;
 
 use super::TsCodegen;
 use super::body::Dest;
-use super::runtime::javascript::{AdtField, PollVariant};
+use super::runtime::javascript::AdtField;
 use crate::codegen::traits::Codegen;
 use crate::ir::body::Statement;
+use crate::ir::constructor::TaggedVariant;
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::symbol::TargetId;
 
@@ -67,7 +68,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let ready = js.binary(
                 js.member(js.ident(&polled), AdtField::Tag.as_str()),
                 BinaryOperator::StrictInequality,
-                js.string(PollVariant::Pending.as_str()),
+                js.string(TaggedVariant::PollPending.tag()),
             );
             self.push(js.if_stmt(ready, vec![js.break_stmt(None)], None));
             self.expression_into(resume, &Dest::Discard);

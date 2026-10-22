@@ -2,13 +2,14 @@
 // in Rust's tree of the same shape compares it with, in the same order, so a key type's `cmp`
 // is called exactly as Rust calls it.
 
-import type { Ord, PartialOrd } from "../../lang/traits.ts";
+import type { Ord, PartialEq, PartialOrd } from "../../lang/traits.ts";
 import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
 import type { ArrayIter, UncountedIter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
+import { type Bound, endOf, startOf } from "../../ops/bound.ts";
 import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
 import { greaterThan } from "../../cmp/cmp.ts";
 import { of, uncounted } from "../../iter/sources.ts";
@@ -314,11 +315,17 @@ export function extend<K, V>(self: BTreeMap<K, V>, entries: Iterable<[K, V]>, dr
 }
 
 /**
- * The pairs in `bounds`. A start past the end panics, as `PartialOrd::gt` of the bounds says;
- * then the tree is searched for both ends at once, comparing nothing once they part.
+ * The pairs in `bounds`. Ends that are both excluded and equal, by `PartialEq::eq`, panic, then a
+ * start past the end, as `PartialOrd::gt` of the bounds says; then the tree is searched for both
+ * ends at once, comparing nothing once they part.
  */
-export function range<K, V>(self: BTreeMap<K, V>, bounds: RangeBounds<K>, order: PartialOrd<K>): UncountedIter<[K, V]> {
-  return rangeIn(self, bounds, "BTreeMap", order);
+export function range<K, V>(
+  self: BTreeMap<K, V>,
+  bounds: RangeBounds<K>,
+  order: PartialOrd<K>,
+  equal: PartialEq<K>,
+): UncountedIter<[K, V]> {
+  return rangeIn(self, bounds, "BTreeMap", order, equal);
 }
 
 /** `range` of the map, or of the set it holds the elements of, whose name a panic says. */
@@ -327,23 +334,27 @@ export function rangeIn<K, V>(
   bounds: RangeBounds<K>,
   collectionName: "BTreeMap" | "BTreeSet",
   order: PartialOrd<K>,
+  equal: PartialEq<K>,
 ): UncountedIter<[K, V]> {
   // A map that has never held a pair has no tree, and its range checks nothing.
   if (self.root === null) return uncounted<[K, V]>([]);
-  if (bounds.start !== null && bounds.end !== null) {
-    if (greaterThan(order, bounds.start, bounds.end)) panic(`range start is greater than range end in ${collectionName}`);
+  const start = startOf(bounds);
+  const end = endOf(bounds);
+  if (start.tag === "Excluded" && end.tag === "Excluded" && equal.eq(start[0], end[0])) {
+    panic(`range start and end are equal and excluded in ${collectionName}`);
   }
-  const lower: SearchBound<K> = bounds.start === null
-    ? { kind: "all included" }
-    : { kind: "included", key: bounds.start };
-  const upper: SearchBound<K> = bounds.end === null
-    ? { kind: "all included" }
-    : bounds.inclusive
-    ? { kind: "included", key: bounds.end }
-    : { kind: "excluded", key: bounds.end };
-  const edges = leafEdgesSpanning(self.root, lower, upper, compareOf(self));
+  if (start.tag !== "Unbounded" && end.tag !== "Unbounded" && greaterThan(order, start[0], end[0])) {
+    panic(`range start is greater than range end in ${collectionName}`);
+  }
+  const edges = leafEdgesSpanning(self.root, searchBound(start), searchBound(end), compareOf(self));
   if (edges === null) return uncounted<[K, V]>([]);
   return uncounted(between(edges[0], edges[1]).map((kv): [K, V] => [keyAt(kv), valueAt(kv)]));
+}
+
+/** What the tree is searched for at one end of a range. */
+function searchBound<K>(bound: Bound<K>): SearchBound<K> {
+  if (bound.tag === "Unbounded") return { kind: "all included" };
+  return bound.tag === "Included" ? { kind: "included", key: bound[0] } : { kind: "excluded", key: bound[0] };
 }
 
 function firstKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {
