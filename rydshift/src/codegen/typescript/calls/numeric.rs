@@ -3,9 +3,9 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::iterator::{IterMethod, NumericOpsField};
+use super::super::runtime::{DurationMethod, RuntimeValue};
 use crate::ir::operator::Overflow;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::iter::IterFunction;
@@ -85,21 +85,31 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.runtime_member(namespace, member),
                     )
                 };
-                self.js.object([
-                    field(
-                        NumericOpsField::SumIdentity,
-                        NumericOpsField::SumIdentity.as_str(),
-                    ),
-                    field(
-                        NumericOpsField::ProductIdentity,
-                        NumericOpsField::ProductIdentity.as_str(),
-                    ),
-                    field(NumericOpsField::Add, IntMethod::WrappingAdd.as_str()),
-                    field(NumericOpsField::Mul, IntMethod::WrappingMul.as_str()),
-                ])
+                // A sum is handed what it adds with, and a product what it multiplies with.
+                if sum {
+                    self.js.object([
+                        field(
+                            NumericOpsField::SumIdentity,
+                            NumericOpsField::SumIdentity.as_str(),
+                        ),
+                        field(NumericOpsField::Add, IntMethod::WrappingAdd.as_str()),
+                    ])
+                } else {
+                    self.js.object([
+                        field(
+                            NumericOpsField::ProductIdentity,
+                            NumericOpsField::ProductIdentity.as_str(),
+                        ),
+                        field(NumericOpsField::Mul, IntMethod::WrappingMul.as_str()),
+                    ])
+                }
             }
             Some(Type::Int(int)) => self.runtime(RuntimeValue::of_int(*int)),
             Some(Type::Float(float)) => self.runtime(RuntimeValue::of_float(*float)),
+            // Durations only add: a sum of options or results of them is of what they hold.
+            Some(Type::Std(StdType::Duration, _)) if sum => {
+                self.runtime_member(RuntimeValue::Duration, DurationMethod::SumRecord.as_str())
+            }
             Some(
                 Type::Unit
                 | Type::Never
@@ -121,7 +131,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | None => {
                 self.error(
                     span,
-                    "rydshift: a sum or a product of anything but numbers, durations, and options and results of numbers is not generated",
+                    "rydshift: a sum or a product of what the resolver never hands on",
                 );
                 return None;
             }

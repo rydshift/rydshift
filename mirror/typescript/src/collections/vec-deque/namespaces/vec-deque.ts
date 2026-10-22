@@ -21,6 +21,8 @@ export {
 	retain,
 	extend,
 	drain,
+	splitOff,
+	append,
 	newVecDeque as new,
 	withCapacity,
 	from,

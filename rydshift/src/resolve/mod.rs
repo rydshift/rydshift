@@ -36,7 +36,7 @@ use crate::ir::item::Item;
 use crate::ir::operator::Overflow;
 use crate::ir::pattern::AlternativesId;
 use crate::ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
-use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin};
+use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin, TargetFamily};
 use crate::island::classification::Hosting;
 use crate::island::select::Export;
 use crate::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
@@ -445,6 +445,17 @@ pub fn resolve_crate<'tcx>(
                 Overflow::Checked
             } else {
                 Overflow::Wrapping
+            },
+            target_family: if tcx
+                .sess
+                .target
+                .families
+                .iter()
+                .any(|family| family == "unix")
+            {
+                TargetFamily::Unix
+            } else {
+                TargetFamily::Other
             },
             modules,
             linked: resolver.linked_crates,

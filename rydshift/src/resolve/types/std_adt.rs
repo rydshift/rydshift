@@ -1,6 +1,8 @@
 //! Standard library algebraic data types.
 
-use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
+use rustc_middle::ty::{
+    AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, TypingEnv, Unnormalized,
+};
 use rustc_span::{Span, sym};
 
 use super::super::Resolver;
@@ -23,17 +25,29 @@ impl<'tcx> Resolver<'tcx> {
         {
             return self.resolve_type(wrapped, span);
         }
+        // A `Cow` is what it borrows or owns, which nothing translated tells apart: its
+        // variants are not matched, and a slice of `Copy` values is cloned and dropped alike
+        // either way.
         if is_cow(self.tcx, adt.did()) {
-            if args
-                .types()
-                .next()
-                .is_some_and(|borrowed| matches!(borrowed.kind(), TyKind::Str))
-            {
+            let borrowed = args.types().next();
+            if borrowed.is_some_and(|borrowed| matches!(borrowed.kind(), TyKind::Str)) {
                 return Type::Std(StdType::String, Vec::new());
+            }
+            if let Some(element) = borrowed.and_then(|borrowed| match borrowed.kind() {
+                TyKind::Slice(element) => Some(*element),
+                _ => None,
+            }) && self
+                .tcx
+                .type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), element)
+            {
+                return Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(Type::Slice(Box::new(self.resolve_type(element, span)))),
+                };
             }
             self.error(
                 span,
-                "rydshift: a `Cow` of anything but `str` is not supported",
+                "rydshift: a `Cow` of anything but `str` or a slice of `Copy` values is not supported",
             );
             return Type::Never;
         }

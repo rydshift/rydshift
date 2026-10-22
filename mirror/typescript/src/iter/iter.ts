@@ -26,10 +26,15 @@ export interface DoubleEndedIter<T> {
   nextBack(): Option<T>;
 }
 
-export interface NumericOps<T> {
+/** What a sum adds with, from what. */
+export interface SumOps<T> {
   readonly sumIdentity: T;
-  readonly productIdentity: T;
   add(left: T, right: T): T;
+}
+
+/** What a product multiplies with, from what. */
+export interface ProductOps<T> {
+  readonly productIdentity: T;
   mul(left: T, right: T): T;
 }
 

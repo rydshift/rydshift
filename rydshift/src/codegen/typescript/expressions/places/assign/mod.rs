@@ -1,4 +1,4 @@
-//! Stores, compound assignment, mutable borrows, and `?`.
+//! Stores, compound assignment and mutable borrows.
 
 mod dropping;
 
@@ -6,15 +6,12 @@ use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::javascript::{ReferenceField, ResultField, std_field_member};
-use super::super::super::runtime::ordering::TraitMethod;
+use super::super::super::runtime::javascript::{ReferenceField, std_field_member};
 use super::super::super::{TsCodegen, index_number};
 use super::super::properties::is_total;
 use crate::codegen::traits::Codegen;
-use crate::ir::call::Proof;
 use crate::ir::expression::{Expression, ExpressionKind, PlaceStep};
 use crate::ir::operator::BinaryOp;
-use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
 use dropping::replaced_in_place;
@@ -151,84 +148,6 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         self.js
             .call(self.runtime(RuntimeValue::Ref), [getter, setter])
-    }
-
-    pub(crate) fn try_expression(
-        &self,
-        operand: &Expression,
-        error_conversion: Option<&Proof>,
-        span: SpanId,
-    ) -> oxc_ast::ast::Expression<'a> {
-        let value = self.compile_expr(operand);
-        let name = self.spill("try", value, &operand.ty);
-        match operand.ty.peel_references() {
-            Type::Std(StdType::Option, arguments) => {
-                let failed = self.js.binary(
-                    self.js.ident(&name),
-                    oxc_ast::ast::BinaryOperator::StrictEquality,
-                    self.js.null(),
-                );
-                self.push(
-                    self.js
-                        .if_stmt(failed, vec![self.js.ret(Some(self.js.null()))], None),
-                );
-                // The payload's type is named: of a type parameter, the narrowed option's
-                // payload is a conditional type that names it only once the parameter is known.
-                let payload = arguments
-                    .first()
-                    .map(|payload| self.compile_type(payload))
-                    .into_iter()
-                    .collect();
-                self.js.call_typed(
-                    self.runtime(RuntimeValue::UnwrapSome),
-                    payload,
-                    [self.js.ident(&name)],
-                )
-            }
-            Type::Std(StdType::Result, _) => {
-                let failed = self.js.not(
-                    self.js
-                        .member(self.js.ident(&name), ResultField::Ok.as_str()),
-                );
-                let error = self
-                    .js
-                    .member(self.js.ident(&name), ResultField::Error.as_str());
-                let error = match error_conversion {
-                    Some(conversion) => match self.trait_record(conversion, span) {
-                        Some(record) => self
-                            .js
-                            .call(self.js.member(record, TraitMethod::From.as_str()), [error]),
-                        None => self.rejected(span, "rydshift: `?` conversion without its proof"),
-                    },
-                    None => error,
-                };
-                let residual = self.js.call(self.runtime(RuntimeValue::Err), [error]);
-                self.push(
-                    self.js
-                        .if_stmt(failed, vec![self.js.ret(Some(residual))], None),
-                );
-                self.js
-                    .member(self.js.ident(&name), ResultField::Value.as_str())
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Adt(_, _)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Std(_, _) => self.rejected(span, "rydshift: `?` on this type is not generated"),
-        }
     }
 
     /// `value`, the value of an assignment to `target`, evaluated now when the place is computed

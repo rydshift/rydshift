@@ -185,6 +185,27 @@ pub enum StdField {
     ReverseValue,
 }
 
+/// How an array repeat makes each element.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum RepeatedValue {
+    /// A copy of the value, made once.
+    Copied,
+    /// The value evaluated again: a constant, which Rust repeats whether it is `Copy` or not.
+    Evaluated,
+}
+
+/// What `?` is applied to, or what the function it returns from gives: the types whose `Try`
+/// the translation makes.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TryType {
+    Option,
+    Result,
+    /// `Poll<Result<T, E>>`.
+    PollResult,
+    /// `Poll<Option<Result<T, E>>>`.
+    PollOptionResult,
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ExpressionKind {
     Literal(Literal),
@@ -272,8 +293,10 @@ pub enum ExpressionKind {
         clone: Option<Vec<Proof>>,
     },
     Yield(Box<Expression>),
+    /// `operand?`, which returns a failure as what the function or block it is in gives.
     Try {
         operand: Box<Expression>,
+        returns: TryType,
         error_conversion: Option<Proof>,
     },
     /// Temporaries that name `scope` are dropped when `value` has been computed, however that
@@ -355,6 +378,7 @@ pub enum ExpressionKind {
         length: super::types::ArrayLength,
         /// Parts of the element that are `Copy` through a bound in scope.
         bound_parts: Vec<super::call::Proof>,
+        each: RepeatedValue,
     },
     /// A local struct or enum variant literal. Fields remain in evaluation order.
     Adt {

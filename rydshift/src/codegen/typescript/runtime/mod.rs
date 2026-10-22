@@ -142,6 +142,7 @@ runtime_names! {
         Future => "Future",
         Waker => "Waker",
         Context => "Context",
+        Poll => "Poll",
         Browser => "Browser",
         HostGlobal => "host",
     }
@@ -275,6 +276,8 @@ pub enum DurationMethod {
     SubsecMillis,
     AsMillis,
     Sum,
+    /// The record a sum of options or results of durations adds with.
+    SumRecord,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -369,6 +372,7 @@ pub mod iterator;
 pub mod javascript;
 pub mod library;
 pub mod ordering;
+pub mod poll;
 pub mod process;
 pub mod records;
 pub mod vec;

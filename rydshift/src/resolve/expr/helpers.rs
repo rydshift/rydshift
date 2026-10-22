@@ -124,24 +124,15 @@ pub(super) fn dynamic_behind_references(ty: rustc_middle::ty::Ty<'_>) -> bool {
     }
 }
 
-pub(super) fn branch_operand(thir: &Thir<'_>, scrutinee: ExprId) -> Option<ExprId> {
-    match &thir[scrutinee].kind {
-        ExprKind::Scope { value, .. } => branch_operand(thir, *value),
-        ExprKind::Call { args, .. } => args.first().copied(),
-        _ => None,
-    }
-}
-
-pub(super) fn residual_target_error<'tcx>(thir: &Thir<'tcx>, arms: &[ArmId]) -> Option<Ty<'tcx>> {
+/// What the `from_residual` of a `?` makes: the type of what the function or block it returns
+/// from gives.
+pub(super) fn residual_type<'tcx>(thir: &Thir<'tcx>, arms: &[ArmId]) -> Option<Ty<'tcx>> {
     fn find_call<'tcx>(thir: &Thir<'tcx>, id: ExprId) -> Option<Ty<'tcx>> {
         match &thir[id].kind {
             ExprKind::Scope { value, .. }
             | ExprKind::NeverToAny { source: value }
             | ExprKind::Return { value: Some(value) } => find_call(thir, *value),
-            ExprKind::Call { .. } => match thir[id].ty.kind() {
-                TyKind::Adt(_, arguments) => arguments.types().nth(1),
-                _ => None,
-            },
+            ExprKind::Call { .. } => Some(thir[id].ty),
             _ => None,
         }
     }

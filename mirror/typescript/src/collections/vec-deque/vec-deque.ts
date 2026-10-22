@@ -193,6 +193,18 @@ export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropVal
   return of(self.values.splice(start, end - start), dropValue);
 }
 
+/** The elements from `at` on, moved into a deque of their own. */
+export function splitOff<T>(self: VecDeque<T>, at: number): VecDeque<T> {
+  if (at > self.values.length) panic("`at` out of bounds");
+  return new VecDeque(self.values.splice(at));
+}
+
+/** Moves every element of `other` to the back of `self`, leaving `other` empty. */
+export function append<T>(self: VecDeque<T>, other: VecDeque<T>): undefined {
+  for (const value of other.values.splice(0)) self.values.push(value);
+  return undefined;
+}
+
 export function PartialEqVecDeque<T>(element: PartialEq<T>): PartialEq<VecDeque<T>> {
   return {
     eq: (left, right) =>

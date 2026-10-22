@@ -36,6 +36,7 @@ export {
 	divF64,
 	divDurationF64,
 	sum,
+	SumDuration as SumOps,
 	ZERO,
 	MAX,
 	SECOND,

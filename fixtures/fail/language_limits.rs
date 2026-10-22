@@ -1,11 +1,12 @@
-// Nightly forms the IR has none for: a const argument that is a borrow, and a guard pattern;
-// and standard items it lacks: a range given by its bounds, and `Poll::map`.
+// Nightly forms the IR has none for: a const argument that is a borrow, a guard pattern, and `?`
+// in what gives a type of the crate's own `FromResidual`; and a standard item it lacks: a range
+// given by its bounds.
 
-#![feature(adt_const_params, unsized_const_params, guard_patterns)]
+#![feature(adt_const_params, unsized_const_params, guard_patterns, try_trait_v2)]
 #![expect(incomplete_features)]
 
-use std::ops::Bound;
-use std::task::Poll;
+use std::convert::Infallible;
+use std::ops::{Bound, FromResidual};
 
 pub fn named<const NAME: &'static str>() -> usize {
     NAME.len()
@@ -31,7 +32,18 @@ pub fn bounded(mut values: Vec<u8>) -> Vec<u8> {
     //~^^^ ERROR rydshift: the type `std::ops::Bound<usize>` is not supported
 }
 
-pub fn doubled(poll: Poll<u8>) -> Poll<u16> {
-    poll.map(|value| u16::from(value) * 2)
-    //~^ ERROR rydshift: `std::task::Poll::<T>::map` is not supported
+pub struct Outcome(pub u8);
+
+impl FromResidual<Result<Infallible, u8>> for Outcome {
+//~^ ERROR rydshift: trait `std::ops::FromResidual` is not supported
+    fn from_residual(residual: Result<Infallible, u8>) -> Outcome {
+        let Err(code) = residual;
+        Outcome(code)
+    }
+}
+
+pub fn outcome(value: Result<u8, u8>) -> Outcome {
+    let inner = value?;
+    //~^ ERROR rydshift: `?` in what returns `Outcome` is not supported
+    Outcome(inner)
 }

@@ -17,6 +17,10 @@ pub enum FutureFunction {
     Ready,
     PollIsReady,
     PollIsPending,
+    PollMap,
+    /// `map_ok` of a `Poll` of a `Result`, or of an `Option` of one.
+    PollMapOk,
+    PollMapErr,
 }
 
 impl FutureFunction {
@@ -42,6 +46,9 @@ impl FutureFunction {
             "core::future::ready::ready" => Some(Self::Ready),
             "core::task::poll::Poll::is_ready" => Some(Self::PollIsReady),
             "core::task::poll::Poll::is_pending" => Some(Self::PollIsPending),
+            "core::task::poll::Poll::map" => Some(Self::PollMap),
+            "core::task::poll::Poll::map_ok" => Some(Self::PollMapOk),
+            "core::task::poll::Poll::map_err" => Some(Self::PollMapErr),
             _ => None,
         }
     }

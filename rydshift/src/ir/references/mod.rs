@@ -188,6 +188,7 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
         ExpressionKind::Try {
             operand,
             error_conversion,
+            ..
         } => {
             expression_symbols(operand, symbols);
             if let Some(conversion) = error_conversion {

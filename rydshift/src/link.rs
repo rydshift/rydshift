@@ -8,7 +8,7 @@ use crate::ir::layout::Layouts;
 use crate::ir::operator::Overflow;
 use crate::ir::symbol::{CrateKey, Location, Symbol, SymbolId};
 use crate::ir::types::{FloatType, IntType};
-use crate::ir::{Linked, Module, Origin};
+use crate::ir::{Linked, Module, Origin, TargetFamily};
 use crate::island::manifest::IslandBuild;
 
 /// An item as every session that reads its crate knows it: rustc's hash of the item's path.
@@ -132,6 +132,7 @@ pub struct Library {
     pub origin: Origin,
     /// What its integer arithmetic does on overflow.
     pub overflow: Overflow,
+    pub target_family: TargetFamily,
     /// The crates it links.
     pub links: Vec<CrateKey>,
     pub modules: Vec<Module>,
@@ -189,6 +190,7 @@ pub struct LibraryRef<'ir> {
     pub name: &'ir str,
     pub origin: &'ir Origin,
     pub overflow: Overflow,
+    pub target_family: TargetFamily,
     pub links: Vec<CrateKey>,
     pub modules: &'ir [Module],
     pub spans: &'ir [Location],

@@ -3,4 +3,6 @@ export {
 	PartialEqExitCode as PartialEq,
 	CloneExitCode as Clone,
 	DefaultExitCode as Default,
+	DebugUnixExitCode as DebugUnix,
+	DebugExitCode as Debug,
 } from "../exit-code.ts";

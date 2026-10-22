@@ -1,5 +1,6 @@
 //! Closure bodies and their capture bindings.
 
+use rustc_hir::def_id::DefId;
 use rustc_middle::hir::place::{Place, ProjectionKind};
 use rustc_middle::thir::{ClosureExpr, ExprId, ExprKind, LocalVarId};
 use rustc_middle::ty::{Ty, UpvarArgs, UpvarCapture};
@@ -14,6 +15,26 @@ use crate::ir::symbol::LocalId;
 use crate::ir::types::{Cloning, Type};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The body of the inline constant `constant`, resolved in place as a closure's is: it
+    /// has the generics and the locals of the body it is written in.
+    pub fn inline_constant(&mut self, id: ExprId, constant: DefId) -> Expression {
+        let Some(local) = constant.as_local() else {
+            return self.unresolved(id, "an inline constant of another crate");
+        };
+        let Ok((thir, root)) = self.resolver.tcx.thir_body(local) else {
+            return self.unresolved(id, "an inline constant's body");
+        };
+        let thir = thir.borrow();
+        let _owner = self.resolver.enter(constant);
+        let mut inner = BodyResolver::new(self.resolver, &thir, constant);
+        inner.locals.clone_from(&self.locals);
+        inner.temporary_scopes.clone_from(&self.temporary_scopes);
+        let value = inner.expr(root);
+        self.locals = inner.locals;
+        self.temporary_scopes = inner.temporary_scopes;
+        value
+    }
+
     pub fn closure(&mut self, id: ExprId, closure: &ClosureExpr<'tcx>) -> Expression {
         let span = self.thir[id].span;
         let Ok((thir, root)) = self.resolver.tcx.thir_body(closure.closure_id) else {

@@ -90,6 +90,14 @@ pub enum Termination {
     },
 }
 
+/// The family of the target a crate is compiled for, where what the standard library writes
+/// depends on it: an `ExitCode`'s `Debug` is a Unix exit status on a Unix target.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TargetFamily {
+    Unix,
+    Other,
+}
+
 /// A whole resolved crate.
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Crate {
@@ -102,6 +110,8 @@ pub struct Crate {
     pub kind: CrateKind,
     /// What integer arithmetic does on overflow, from the crate's `overflow-checks` setting.
     pub overflow: Overflow,
+    /// The family of the target the crate is compiled for.
+    pub target_family: TargetFamily,
     /// The crate root first, then its modules in path order.
     pub modules: Vec<Module>,
     /// The crates whose items the crate's code reaches.

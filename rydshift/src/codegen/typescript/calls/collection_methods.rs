@@ -64,17 +64,6 @@ impl<'a> TsCodegen<'_, 'a> {
             call.kind,
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
         );
-        let appends_heap =
-            call.kind == CollectionKind::BinaryHeap && operation == CollectionOperation::Append;
-        if !ordered
-            && !appends_heap
-            && matches!(
-                operation,
-                CollectionOperation::SplitOff | CollectionOperation::Append
-            )
-        {
-            return self.rejected(span, "rydshift: this collection method is not supported");
-        }
         let parts: &[Type] = match arguments
             .first()
             .map(|receiver| receiver.ty.peel_references())

@@ -3,13 +3,11 @@
 use rustc_hir::MatchSource;
 use rustc_middle::mir::BinOp;
 use rustc_middle::thir::{ExprId, ExprKind};
-use rustc_middle::ty::TyKind;
 
 use super::super::body::BodyResolver;
 use super::super::for_loops::for_loop_parts;
-use super::helpers::{binary_op, branch_operand, residual_target_error};
+use super::helpers::binary_op;
 use crate::ir::expression::{Expression, ExpressionKind, MatchArm};
-use crate::ir::std_item::StdTrait;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(super) fn control_expression(&mut self, id: ExprId, copied_place: bool) -> Expression {
@@ -36,27 +34,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 scrutinee,
                 arms,
                 match_source: MatchSource::TryDesugar(_),
-            } => match branch_operand(thir, *scrutinee) {
-                Some(operand) => {
-                    let operand_ty = thir[operand].ty;
-                    let error_conversion = if let (TyKind::Adt(_, arguments), Some(target_error)) =
-                        (operand_ty.kind(), residual_target_error(thir, arms))
-                    {
-                        match arguments.types().nth(1) {
-                            Some(error) if error != target_error => {
-                                Some(self.prove(StdTrait::From, target_error, &[error], span))
-                            }
-                            _ => None,
-                        }
-                    } else {
-                        None
-                    };
-                    ExpressionKind::Try {
-                        operand: Box::new(self.expr(operand)),
-                        error_conversion,
-                    }
-                }
-                None => return self.unresolved(id, "this `?` desugaring"),
+            } => match self.try_expression(id, *scrutinee, arms) {
+                Ok(kind) => kind,
+                Err(unsupported) => return *unsupported,
             },
             ExprKind::Match {
                 scrutinee,

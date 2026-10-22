@@ -209,6 +209,7 @@ impl Crates<'_> {
         let name = own.name.clone();
         let origin = own.origin.clone();
         let overflow = own.overflow;
+        let target_family = own.target_family;
         let built = own.island.clone().map(|build| (own.package.clone(), build));
         let parts = own.into_linked();
         symbols.link(key, parts.symbols);
@@ -219,6 +220,7 @@ impl Crates<'_> {
             island: IslandHome::None,
             kind: CrateKind::Library,
             overflow,
+            target_family,
             modules: parts.linked.modules,
             linked,
             symbols,

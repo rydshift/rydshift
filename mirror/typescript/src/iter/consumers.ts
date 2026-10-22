@@ -4,7 +4,7 @@ import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { Iter, Peekable, isPresent, lend, pullBack, type ControlFlow, type NumericOps } from "./iter.ts";
+import { Iter, Peekable, isPresent, lend, pullBack, type ControlFlow, type ProductOps, type SumOps } from "./iter.ts";
 import { of } from "./sources.ts";
 
 /**
@@ -297,11 +297,11 @@ export function minByKey<T, K>(self: Iter<T>, key: (value: T) => K, ord: Ord<K>,
   }
 }
 
-export function sum<T>(self: Iter<T>, numeric: NumericOps<T>): T {
+export function sum<T>(self: Iter<T>, numeric: SumOps<T>): T {
   return fold(self, numeric.sumIdentity, numeric.add);
 }
 
-export function product<T>(self: Iter<T>, numeric: NumericOps<T>): T {
+export function product<T>(self: Iter<T>, numeric: ProductOps<T>): T {
   return fold(self, numeric.productIdentity, numeric.mul);
 }
 
@@ -341,19 +341,19 @@ function foldOk<T, E>(self: Iter<Result<T, E>>, initial: T, combine: (total: T, 
   }
 }
 
-export function sumOptions<T>(self: Iter<Option<T>>, numeric: NumericOps<T>): Option<T> {
+export function sumOptions<T>(self: Iter<Option<T>>, numeric: SumOps<T>): Option<T> {
   return foldSome(self, numeric.sumIdentity, numeric.add);
 }
 
-export function productOptions<T>(self: Iter<Option<T>>, numeric: NumericOps<T>): Option<T> {
+export function productOptions<T>(self: Iter<Option<T>>, numeric: ProductOps<T>): Option<T> {
   return foldSome(self, numeric.productIdentity, numeric.mul);
 }
 
-export function sumResults<T, E>(self: Iter<Result<T, E>>, numeric: NumericOps<T>): Result<T, E> {
+export function sumResults<T, E>(self: Iter<Result<T, E>>, numeric: SumOps<T>): Result<T, E> {
   return foldOk(self, numeric.sumIdentity, numeric.add);
 }
 
-export function productResults<T, E>(self: Iter<Result<T, E>>, numeric: NumericOps<T>): Result<T, E> {
+export function productResults<T, E>(self: Iter<Result<T, E>>, numeric: ProductOps<T>): Result<T, E> {
   return foldOk(self, numeric.productIdentity, numeric.mul);
 }
 

@@ -10,6 +10,7 @@ use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::vec::SortLayoutField;
 use super::super::runtime::{RuntimeType, RuntimeValue, WriterMethod, fmt_record};
+use crate::ir::TargetFamily;
 use crate::ir::call::{Proof, ProofSource, TraitId};
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::{StdTrait, StdType};
@@ -209,12 +210,15 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        if matches!(ty.peel_references(), Type::Std(StdType::ExitCode, _)) {
-            self.error(
-                span,
-                "rydshift: an `ExitCode` is formatted as the platform holds it, which is not generated",
-            );
-            return None;
+        // An `ExitCode` is written as the target it is compiled for holds it.
+        if matches!(ty.peel_references(), Type::Std(StdType::ExitCode, _))
+            && formatting == FmtTrait::Debug
+        {
+            let record = match self.krate.target_family {
+                TargetFamily::Unix => ExitCodeRecord::DebugUnix,
+                TargetFamily::Other => ExitCodeRecord::Debug,
+            };
+            return Some(self.runtime_member(RuntimeValue::ExitCode, record.as_str()));
         }
         let Some(namespace) = fixed_namespace(ty) else {
             self.error(
@@ -227,5 +231,21 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         };
         Some(self.runtime_member(namespace, fmt_record(formatting).as_str()))
+    }
+}
+
+/// The `Debug` records of the runtime's `ExitCode`, one for each way a target holds the status.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum ExitCodeRecord {
+    DebugUnix,
+    Debug,
+}
+
+impl ExitCodeRecord {
+    const fn as_str(self) -> &'static str {
+        match self {
+            Self::DebugUnix => "DebugUnix",
+            Self::Debug => "Debug",
+        }
     }
 }

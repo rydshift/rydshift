@@ -54,6 +54,9 @@ internal: rydshift: Vec wrapper without a value
 internal: rydshift: VecDeque::contains without its record
 internal: rydshift: `?` conversion to a trait object lacks its implementation proof
 internal: rydshift: `?` conversion without its proof
+internal: rydshift: `?` on a `Result` without its error
+internal: rydshift: `?` on a type the resolver never hands on
+internal: rydshift: `?` returns an error from what gives an `Option`
 internal: rydshift: `Default` for this type has no proof
 internal: rydshift: `Default` for this type is not generated
 internal: rydshift: a Clone value has no proof
@@ -84,11 +87,13 @@ internal: rydshift: a hash map built without the layout it grows by
 internal: rydshift: a layout its item is not handed
 internal: rydshift: a poll test without its value
 internal: rydshift: a range of a tree without its record
+internal: rydshift: a repeated value is missing
 internal: rydshift: a site of layouts its crate does not have
 internal: rydshift: a sort without the layout it sorts by
 internal: rydshift: a standard iterator's clone is not handed what the runtime clones it with
 internal: rydshift: a standard trait cannot be a vtable member
 internal: rydshift: a string mutation without a receiver
+internal: rydshift: a sum or a product of what the resolver never hands on
 internal: rydshift: a temporary of type `{}` is dropped here, and temporary drops are not generated yet
 internal: rydshift: a text conversion without a value
 internal: rydshift: a tree built without the layout it sorts by

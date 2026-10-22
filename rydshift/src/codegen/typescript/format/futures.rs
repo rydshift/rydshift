@@ -6,11 +6,14 @@ use super::super::TsCodegen;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::javascript::{AdtField, PollVariant};
 use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::poll::PollMethod;
 use super::super::runtime::{FutureMethod, RuntimeValue};
 use crate::ir::call::{Proof, ProofSource};
 use crate::ir::expression::Expression;
+use crate::ir::std_item::StdType;
 use crate::ir::std_item::future::FutureFunction;
 use crate::ir::symbol::SpanId;
+use crate::ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn future_call(
@@ -100,6 +103,30 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.call(
                     self.runtime_member(RuntimeValue::Future, FutureMethod::Ready.as_str()),
                     values.chain(glue),
+                )
+            }
+            FutureFunction::PollMap => js.call(
+                self.runtime_member(RuntimeValue::Poll, PollMethod::Map.as_str()),
+                values,
+            ),
+            mapping @ (FutureFunction::PollMapOk | FutureFunction::PollMapErr) => {
+                // A `Poll` of an `Option` of a `Result` has methods of the same names.
+                let optional = arguments.first().is_some_and(|polled| {
+                    matches!(
+                        polled.ty.peel_references(),
+                        Type::Std(StdType::Poll, held)
+                            if matches!(held.first(), Some(Type::Std(StdType::Option, _)))
+                    )
+                });
+                let method = match (mapping == FutureFunction::PollMapOk, optional) {
+                    (true, false) => PollMethod::MapOk,
+                    (true, true) => PollMethod::MapOkOption,
+                    (false, false) => PollMethod::MapErr,
+                    (false, true) => PollMethod::MapErrOption,
+                };
+                js.call(
+                    self.runtime_member(RuntimeValue::Poll, method.as_str()),
+                    values,
                 )
             }
             tested @ (FutureFunction::PollIsReady | FutureFunction::PollIsPending) => {

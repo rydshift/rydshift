@@ -213,6 +213,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::Option => RuntimeValue::Option,
         StdType::Result => RuntimeValue::Result,
         StdType::Reverse => RuntimeValue::Reverse,
+        StdType::Poll => RuntimeValue::Poll,
         StdType::HashMap => RuntimeValue::HashMap,
         StdType::HashSet => RuntimeValue::HashSet,
         StdType::BTreeMap => RuntimeValue::BTreeMap,
@@ -272,7 +273,6 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Future
         | StdType::Context
         | StdType::Waker
-        | StdType::Poll
         | StdType::Pin
         | StdType::VecSplice
         | StdType::Windows

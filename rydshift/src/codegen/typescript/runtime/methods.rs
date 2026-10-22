@@ -46,6 +46,7 @@ impl DurationMethod {
             Self::SubsecMillis => "subsecMillis",
             Self::AsMillis => "asMillis",
             Self::Sum => "sum",
+            Self::SumRecord => "SumOps",
         }
     }
 }

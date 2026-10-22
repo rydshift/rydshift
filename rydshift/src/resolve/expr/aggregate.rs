@@ -9,7 +9,7 @@ use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
 use crate::ir::call::{Call, CallItem};
 use crate::ir::constructor::StdConstructor;
-use crate::ir::expression::{Expression, ExpressionKind, Literal, StdField};
+use crate::ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue, StdField};
 use crate::ir::generics::GenericParamId;
 use crate::ir::std_item::collection::CollectionFunction;
 use crate::ir::std_item::range::RangeFunction;
@@ -107,10 +107,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Some(length) => {
                         let element = self.thir[*value].ty;
                         let bound_parts = self.copy_bound_parts(element, span);
+                        let each = if self.is_constant(*value) {
+                            RepeatedValue::Evaluated
+                        } else {
+                            RepeatedValue::Copied
+                        };
                         ExpressionKind::Repeat {
                             value: Box::new(self.expr(*value)),
                             length,
                             bound_parts,
+                            each,
                         }
                     }
                     None => return self.unresolved(id, "an array repeat length"),
@@ -269,6 +275,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
         } else {
             expression
+        }
+    }
+}
+
+impl BodyResolver<'_, '_> {
+    /// Whether `id`, under the scopes around it, is a constant: a named one or an inline block.
+    fn is_constant(&self, id: ExprId) -> bool {
+        match &self.thir[id].kind {
+            ExprKind::Scope { value, .. } => self.is_constant(*value),
+            ExprKind::NamedConst { .. } | ExprKind::ConstBlock { .. } => true,
+            _ => false,
         }
     }
 }

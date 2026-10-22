@@ -10,9 +10,11 @@ fn strip_scopes(thir: &Thir<'_>, mut id: ExprId) -> ExprId {
     id
 }
 
-fn branch_operand(thir: &Thir<'_>, scrutinee: ExprId) -> Option<ExprId> {
+/// The first operand of the call under the scopes around `scrutinee`: what a `for` loop
+/// iterates, or what `?` is applied to.
+pub(super) fn call_operand(thir: &Thir<'_>, scrutinee: ExprId) -> Option<ExprId> {
     match &thir[scrutinee].kind {
-        ExprKind::Scope { value, .. } => branch_operand(thir, *value),
+        ExprKind::Scope { value, .. } => call_operand(thir, *value),
         ExprKind::Call { args, .. } => args.first().copied(),
         _ => None,
     }
@@ -63,7 +65,7 @@ pub(super) fn for_loop_parts<'t, 'tcx>(
     arms: &[ArmId],
 ) -> Option<(Option<Scope>, ForIterable, &'t Pat<'tcx>, ExprId)> {
     let iterable = ForIterable {
-        collection: branch_operand(thir, scrutinee)?,
+        collection: call_operand(thir, scrutinee)?,
         iterator: strip_scopes(thir, scrutinee),
     };
     let outer_arm = arms.first().map(|arm| &thir[*arm])?;

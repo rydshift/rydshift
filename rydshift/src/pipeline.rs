@@ -215,6 +215,7 @@ impl Resolved<'_> {
             name: &self.krate.name,
             origin: &self.krate.origin,
             overflow: self.krate.overflow,
+            target_family: self.krate.target_family,
             links: self.krate.linked.iter().map(|linked| linked.key).collect(),
             modules: &self.krate.modules,
             spans: locations,

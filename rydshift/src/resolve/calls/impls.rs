@@ -64,7 +64,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FutureFunction::ThreadYield
                 | FutureFunction::Ready
                 | FutureFunction::PollIsReady
-                | FutureFunction::PollIsPending,
+                | FutureFunction::PollIsPending
+                | FutureFunction::PollMap
+                | FutureFunction::PollMapOk
+                | FutureFunction::PollMapErr,
             ) => Vec::new(),
             StdItem::Collection(function) => self.collection_impls(function, site.output, span),
             StdItem::CollectionMethod(call) => {

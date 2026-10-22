@@ -26,6 +26,7 @@ use crate::ir::operator::BinaryOp;
 use crate::ir::std_item::clone::CloneFunction;
 use crate::ir::std_item::duration::DurationFunction;
 use crate::ir::std_item::hint::HintFunction;
+use crate::ir::std_item::library::LibraryFunction;
 use crate::ir::std_item::num::NumFunction;
 use crate::ir::std_item::ops::OpsFunction;
 use crate::ir::std_item::ownership::Drops;
@@ -155,7 +156,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.collection_method(call, impls, layouts, arguments, values.collect(), span)
             }
             StdItem::Library(function) => {
-                let (namespace, member) = library_member(function);
+                // A `Cow` of a slice is the slice, which `into_owned` copies into a vector.
+                let (namespace, member) = if function == LibraryFunction::CowIntoOwned
+                    && arguments
+                        .first()
+                        .is_some_and(|cow| matches!(cow.ty.peel_references(), Type::Slice(_)))
+                {
+                    (RuntimeValue::Vec, VecMethod::ToVec.as_str())
+                } else {
+                    library_member(function)
+                };
                 let mut operands: Vec<_> = values.collect();
                 for proof in impls {
                     let Some(record) = self.trait_record(proof, span) else {

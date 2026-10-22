@@ -75,6 +75,33 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .try_to_scalar_int()
             .and_then(|scalar| scalar_literal(scalar, ty))
     }
+
+    /// The text of a standard `&'static str` constant, as the target the crate is compiled for
+    /// has it: `std::env::consts::OS` is the analysis's own.
+    pub(super) fn evaluated_text(
+        &self,
+        def_id: DefId,
+        args: GenericArgsRef<'tcx>,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Literal> {
+        let TyKind::Ref(_, pointee, _) = ty.kind() else {
+            return None;
+        };
+        if !pointee.is_str() {
+            return None;
+        }
+        let tcx = self.resolver.tcx;
+        let value = tcx
+            .const_eval_resolve(
+                TypingEnv::fully_monomorphized(),
+                UnevaluatedConst::new(def_id, args),
+                span,
+            )
+            .ok()?;
+        let bytes = value.try_get_slice_bytes_for_diagnostics(tcx)?;
+        String::from_utf8(bytes.to_vec()).ok().map(Literal::Str)
+    }
 }
 
 /// The literal a scalar of type `ty` is, when `ty` is a number, a `bool` or a `char`.

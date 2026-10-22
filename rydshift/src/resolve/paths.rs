@@ -45,8 +45,8 @@ impl TransparentWrapper {
     }
 }
 
-/// `borrow::Cow`, which the IR has only of `str`: text, borrowed or owned, is a `String` as a
-/// value.
+/// `borrow::Cow`, which the IR has of `str` and of slices of `Copy` values: what it borrows or
+/// owns, which nothing translated tells apart.
 pub(super) fn is_cow(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
     std_path(tcx, def_id) == COW_PATH
 }

@@ -17,8 +17,7 @@ use crate::codegen::traits::Codegen;
 use crate::ir::adt::AdtKind;
 use crate::ir::call::Proof;
 use crate::ir::constructor::StdConstructor;
-use crate::ir::expression::{Expression, ExpressionKind};
-use crate::ir::item::ConstantRead;
+use crate::ir::expression::{Expression, RepeatedValue};
 use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::ArrayLength;
 
@@ -117,25 +116,30 @@ impl<'a> TsCodegen<'_, 'a> {
         value: &Expression,
         length: &ArrayLength,
         bound_parts: &[Proof],
+        each: RepeatedValue,
         expression: &Expression,
     ) -> JsExpression<'a> {
-        let element = if matches!(
-            value.kind,
-            ExpressionKind::Constant {
-                read: ConstantRead::Fresh,
-                ..
+        // What makes one element, with the statements it takes, which run for each.
+        let (statements, element) = match each {
+            RepeatedValue::Evaluated => {
+                let mut element = None;
+                let statements = self.collect(|| element = Some(self.compile_expr(value)));
+                let Some(element) = element else {
+                    return self.rejected(expression.span, "rydshift: a repeated value is missing");
+                };
+                (statements, element)
             }
-        ) {
-            self.compile_expr(value)
-        } else {
-            let compiled = self.compile_expr(value);
-            let name = self.spill("repeat", compiled, &value.ty);
-            self.copy_value(
-                self.js.ident(&name),
-                &value.ty,
-                bound_parts,
-                expression.span,
-            )
+            RepeatedValue::Copied => {
+                let compiled = self.compile_expr(value);
+                let name = self.spill("repeat", compiled, &value.ty);
+                let copy = self.copy_value(
+                    self.js.ident(&name),
+                    &value.ty,
+                    bound_parts,
+                    expression.span,
+                );
+                (Vec::new(), copy)
+            }
         };
         let length = match length {
             ArrayLength::Constant(length) => match usize::try_from(*length) {
@@ -153,7 +157,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let shape = self
             .js
             .object([(ArrayMember::Length.as_str().to_string(), length)]);
-        let mapper = self.js.arrow_expr(Vec::new(), element);
+        let mapper = if statements.is_empty() {
+            self.js.arrow_expr(Vec::new(), element)
+        } else {
+            let mut body = statements;
+            body.push(self.js.ret(Some(element)));
+            self.js
+                .arrow(Vec::new(), Some(self.compile_type(&value.ty)), body)
+        };
         self.js.call(
             self.js
                 .path(&[JavaScriptGlobal::Array.as_str(), ArrayMember::From.as_str()]),

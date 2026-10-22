@@ -1,0 +1,20 @@
+// The `Poll` namespace: exactly the functions and records generated code reaches through it.
+export {
+	map,
+	mapOk,
+	mapErr,
+	mapOkOption,
+	mapErrOption,
+	resultError,
+	resultOutput,
+	optionResultError,
+	optionResultOutput,
+	readyErr,
+	readySomeErr,
+	PartialEq,
+	PartialOrd,
+	Ord,
+	Clone,
+	Debug,
+	Hash,
+} from "../poll.ts";

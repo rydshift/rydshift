@@ -13,6 +13,7 @@ mod operands;
 mod places;
 pub(crate) mod properties;
 mod ranges;
+mod tries;
 mod values;
 
 use closures::Closure;
@@ -230,8 +231,14 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Yield(value) => self.js.yield_expr(self.compile_expr(value)),
             ExpressionKind::Try {
                 operand,
+                returns,
                 error_conversion,
-            } => self.try_expression(operand, error_conversion.as_ref(), expression.span),
+            } => self.try_expression(
+                operand,
+                *returns,
+                error_conversion.as_ref(),
+                expression.span,
+            ),
             ExpressionKind::Scope { scope, value } => self.scoped(*scope, value),
             ExpressionKind::Temporary {
                 value,
@@ -356,7 +363,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 length,
                 bound_parts,
-            } => self.repeat_literal(value, length, bound_parts, expression),
+                each,
+            } => self.repeat_literal(value, length, bound_parts, *each, expression),
             ExpressionKind::Adt {
                 symbol,
                 variant,

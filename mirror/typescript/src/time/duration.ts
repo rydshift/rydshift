@@ -8,6 +8,7 @@ import {
 	widthFormatter,
 	writeStrFormatter,
 } from "../fmt/fmt.ts";
+import type { SumOps } from "../iter/iter.ts";
 import { panic } from "../lang/panic.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
@@ -408,6 +409,12 @@ export function divDurationF64(left: Duration, right: Duration): number {
   const rightNanos = Number(right.secs) * 1_000_000_000 + right.nanos;
   return leftNanos / rightNanos;
 }
+
+/** What a sum of options or of results of durations adds them with, as `Sum` of `Duration` does. */
+export const SumDuration: SumOps<Duration> = {
+  sumIdentity: ZERO,
+  add: (left, right) => checkedAdd(left, right) ?? panic("overflow in iter::sum over durations"),
+};
 
 export function sum(values: Iterable<Duration>): Duration {
   let total = 0n;

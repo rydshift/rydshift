@@ -4,6 +4,7 @@ pub(in crate::resolve) mod aggregate;
 mod coercions;
 mod control;
 mod helpers;
+mod tries;
 
 use rustc_hir::def::DefKind;
 use rustc_middle::mir::{BorrowKind, UnOp};
@@ -117,7 +118,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 ExpressionKind::Literal(Literal::Std(constant))
             }
             ExprKind::NamedConst { def_id, args, .. } => {
-                match self.evaluated_scalar(*def_id, args, expr.ty, span) {
+                match self
+                    .evaluated_scalar(*def_id, args, expr.ty, span)
+                    .or_else(|| self.evaluated_text(*def_id, args, expr.ty, span))
+                {
                     Some(literal) => ExpressionKind::Literal(literal),
                     None => {
                         let named = self.resolver.tcx.def_path_str(*def_id);
@@ -209,16 +213,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(symbol) => ExpressionKind::Static(symbol),
                 None => return self.unresolved(id, "an unresolved static item"),
             },
-            // An inline constant is the value it evaluates to.
+            // An inline constant is the value it evaluates to: a scalar as itself, and any other
+            // as its body, which nothing it runs can tell from a value made once.
             ExprKind::ConstBlock { did, args } => {
                 match self.evaluated_scalar(*did, args, expr.ty, span) {
                     Some(literal) => ExpressionKind::Literal(literal),
-                    None => {
-                        return self.unresolved(
-                            id,
-                            "a constant block whose value is not a number, a `bool` or a `char`",
-                        );
-                    }
+                    None => return self.inline_constant(id, *did),
                 }
             }
             ExprKind::Unary { op, arg } => ExpressionKind::Unary {
