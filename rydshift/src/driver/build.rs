@@ -9,7 +9,7 @@ use super::config::Config;
 use super::toolchain::Toolchain;
 use super::{
     ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, PACKAGED_ENV,
-    REACH_ENV, WASM_ENV, dependencies, freshness, island, packaging, registry,
+    REACH_ENV, TRANSLATION_ENV, WASM_ENV, dependencies, freshness, island, packaging, registry,
 };
 use crate::codegen::typescript::Wasm;
 
@@ -160,6 +160,17 @@ pub(super) fn build(
             path.crate_name
         ));
     }
+    if let Some(scoped) = config
+        .translation
+        .modules
+        .iter()
+        .find(|scoped| !crates.contains(&scoped.module.crate_name))
+    {
+        return Err(format!(
+            "rydshift: `[translation.modules.\"{}\"]` names a module of `{}`, and the package `{package}` has no such crate",
+            scoped.module, scoped.module.crate_name
+        ));
+    }
     if !config.forced.is_empty() && matches!(wasm, Wasm::Disabled) {
         return Err(
             "rydshift: `[island]` sets items aside for the island, and the build has not opted in to WebAssembly: set `wasm = true`"
@@ -168,6 +179,11 @@ pub(super) fn build(
     }
     let forced = serde_json::to_string(&config.forced)
         .map_err(|error| format!("cannot pass on what `[island]` sets aside: {error}"))?;
+    for line in config.translation.report() {
+        eprintln!("note: {line}");
+    }
+    let translation = serde_json::to_string(&config.translation)
+        .map_err(|error| format!("cannot pass on what `[translation]` decides: {error}"))?;
     let out = std::path::absolute(out)
         .map_err(|error| format!("cannot resolve {}: {error}", out.display()))?;
     // A target directory of its own, so rydshift's rustc never shares artifacts with plain
@@ -186,7 +202,13 @@ pub(super) fn build(
     let registry = registry::Registry::text()?;
     let stamp = freshness::analysis_stamp(
         &exe,
-        &[wasm_setting, &forced, &registry, &purpose.setting()],
+        &[
+            wasm_setting,
+            &forced,
+            &translation,
+            &registry,
+            &purpose.setting(),
+        ],
     )?;
     freshness::refresh(&target_dir, host, &links, &stamp)?;
     let mut common = vec![
@@ -236,6 +258,7 @@ pub(super) fn build(
         .env(LINKS_ENV, &links)
         .env(REACH_ENV, &reach)
         .env(ISLANDS_ENV, &forced)
+        .env(TRANSLATION_ENV, &translation)
         .env_remove(ISLAND_ENV);
     match wasm {
         Wasm::Enabled => check.env(WASM_ENV, "1"),

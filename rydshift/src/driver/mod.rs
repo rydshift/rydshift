@@ -51,6 +51,8 @@ const MANIFESTS_ENV: &str = "RYDSHIFT_ISLAND_MANIFESTS";
 const ISLAND_ENV: &str = "RYDSHIFT_ISLAND";
 /// What `[island]` sets aside, for the wrapper, as JSON.
 const ISLANDS_ENV: &str = "RYDSHIFT_ISLANDS";
+/// What `[translation]` decides, for the wrapper, as JSON.
+const TRANSLATION_ENV: &str = "RYDSHIFT_TRANSLATION";
 /// Where the wrapper keeps the IR of each crate, which the crates that depend on it link.
 const LINKS_ENV: &str = "RYDSHIFT_LINKS";
 /// Where each crate of the package says which items of its dependencies it reaches.

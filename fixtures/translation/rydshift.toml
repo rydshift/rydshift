@@ -1,0 +1,8 @@
+# The build wraps on overflow, as a release build does; every module and item below sets
+# `checked` back the way this crate is compiled natively, by a table or an attribute, so an
+# overflow there panics on both sides only when its scope is read.
+[translation]
+integers = "wrapping"
+
+[translation.modules."fixtures_translation::by_table"]
+integers = "checked"

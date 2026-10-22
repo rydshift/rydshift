@@ -20,6 +20,7 @@ mod reporting;
 mod selection;
 pub mod spans;
 mod target;
+mod translation;
 mod types;
 
 use std::cell::{Cell, Ref, RefCell};
@@ -34,13 +35,14 @@ use rustc_span::{ErrorGuaranteed, Span};
 use crate::ir::adt::Representation;
 use crate::ir::island::{IslandHome, has_island_functions};
 use crate::ir::item::Item;
-use crate::ir::operator::Overflow;
+use crate::ir::operator::{Overflow, Overflows};
 use crate::ir::pattern::AlternativesId;
 use crate::ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
 use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin, TargetFamily};
 use crate::island::classification::Hosting;
 use crate::island::select::Export;
 use crate::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
+use crate::translation::{Integers, Settings, Translation};
 use body::proofs::bounds::termination;
 use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed};
@@ -107,6 +109,10 @@ pub struct Resolver<'tcx> {
     rebuilt_needs: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
     /// What `#[rydshift::host(..)]` says of each item read so far.
     host_items: RefCell<FxHashMap<DefId, Option<host::HostItem>>>,
+    /// What `[translation]` decides of the crate.
+    translation: Translation,
+    /// What `#[rydshift::translate(..)]` sets on each item read so far.
+    attribute_settings: RefCell<FxHashMap<LocalDefId, Settings>>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -292,6 +298,7 @@ pub fn declare_crate(
     linked: Vec<Library>,
     errors: Errors,
     absent: BTreeSet<ItemPath>,
+    translation: Translation,
 ) -> (Resolver<'_>, Vec<LocalDefId>) {
     let root = CRATE_DEF_ID;
     let mut module_defs: Vec<LocalDefId> = vec![root];
@@ -351,6 +358,8 @@ pub fn declare_crate(
         linked_needs,
         rebuilt_needs: RefCell::default(),
         host_items: RefCell::default(),
+        translation,
+        attribute_settings: RefCell::default(),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));
@@ -369,6 +378,7 @@ pub fn resolve_crate<'tcx>(
     let tcx = resolver.tcx;
     let root = CRATE_DEF_ID;
     resolver.read_host_attributes();
+    resolver.read_translation();
     let mut modules: Vec<Module> = Vec::new();
     for module in module_defs {
         let Some(id) = resolver.module_of(*module) else {
@@ -382,6 +392,22 @@ pub fn resolve_crate<'tcx>(
         });
     }
     resolver.current.set(resolver.module_of(root));
+    let crate_wide = match resolver.translation.build.integers {
+        Some(Integers::Wrapping) => Overflow::Wrapping,
+        Some(Integers::Checked) => Overflow::Checked,
+        None if tcx.sess.overflow_checks() => Overflow::Checked,
+        None => Overflow::Wrapping,
+    };
+    let overflow = Overflows::new(
+        crate_wide,
+        resolver
+            .symbol_ids
+            .borrow()
+            .iter()
+            .filter_map(|(def, symbol)| {
+                Some((*symbol, resolver.overflow_at(def.as_local()?, crate_wide)?))
+            }),
+    );
     let kind = match tcx.entry_fn(()) {
         Some((main, _)) => {
             let symbol = resolver.symbol_of(main);
@@ -442,11 +468,7 @@ pub fn resolve_crate<'tcx>(
             origin,
             island: IslandHome::None,
             kind,
-            overflow: if tcx.sess.overflow_checks() {
-                Overflow::Checked
-            } else {
-                Overflow::Wrapping
-            },
+            overflow,
             target_family: if tcx
                 .sess
                 .target

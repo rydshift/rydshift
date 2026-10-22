@@ -187,7 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     FloatType::F64 => result,
                 }
             }
-            (None, Type::Int(int)) => match IntMethod::of_operator(op, self.krate.overflow) {
+            (None, Type::Int(int)) => match IntMethod::of_operator(op, self.overflow()) {
                 Some(method) => js.call(self.int_method(*int, method), [left, right]),
                 None => self.rejected(span, "rydshift: integer operator is not generated"),
             },

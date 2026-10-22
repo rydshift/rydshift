@@ -17,6 +17,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// a cell that likewise exists before anything runs. A `static mut` gives that cell, which
     /// is read and written in place.
     pub fn constant_declaration(&self, constant: &Constant) -> Vec<Statement<'a>> {
+        self.within_item(constant.symbol, || self.constant_statements(constant))
+    }
+
+    fn constant_statements(&self, constant: &Constant) -> Vec<Statement<'a>> {
         let Some(name) = self.naming.symbols.get(&constant.symbol) else {
             return Vec::new();
         };

@@ -21,6 +21,7 @@ use crate::island::path::Forced;
 use crate::link::{ItemPath, PackageId};
 use crate::pipeline::{Analyzed, Resolved};
 use crate::resolve::local_crate_key;
+use crate::translation::Translation;
 
 /// What the crate a session analyses is to the build.
 pub(super) enum Role {
@@ -59,6 +60,8 @@ pub(super) struct Packaging {
 pub(super) struct Callbacks {
     pub(super) role: Role,
     pub(super) wasm: Wasm,
+    /// What `[translation]` decides of the crate.
+    pub(super) translation: Translation,
     /// Where each crate leaves its IR for the crates that link it, when it is built with them.
     pub(super) links: Option<PathBuf>,
     pub(super) after: Compilation,
@@ -113,6 +116,7 @@ impl Callbacks {
                 linked_crates(links, tcx).map_err(|message| format!("rydshift: {message}"))?;
             analyzed = analyzed.linking(linked);
         }
+        analyzed = analyzed.translating(self.translation.clone());
         let no_islands = Forced::default();
         let forced = match &self.role {
             Role::Package { forced, .. } => forced,

@@ -56,7 +56,7 @@ pub mod types;
 use call::Proof;
 use item::Item;
 use layout::Layouts;
-use operator::Overflow;
+use operator::Overflows;
 use symbol::{CrateKey, Location, ModuleId, SpanId, SymbolId, SymbolTable};
 
 /// What a crate is built as.
@@ -123,8 +123,8 @@ pub struct Crate {
     /// Where the island its generated code calls into is.
     pub island: island::IslandHome,
     pub kind: CrateKind,
-    /// What integer arithmetic does on overflow, from the crate's `overflow-checks` setting.
-    pub overflow: Overflow,
+    /// What integer arithmetic does on overflow, in the crate and in each item.
+    pub overflow: Overflows,
     /// The family of the target the crate is compiled for.
     pub target_family: TargetFamily,
     /// How the target's hash tables read their control bytes.

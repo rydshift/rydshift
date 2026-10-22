@@ -32,6 +32,7 @@ use crate::resolve::classify::classify;
 use crate::resolve::deferred::Errors;
 use crate::resolve::spans::SpanTable;
 use crate::resolve::{Resolver, declare_crate, resolve_crate};
+use crate::translation::Translation;
 
 /// A crate rustc has parsed, expanded and type-checked.
 pub struct Analyzed<'tcx> {
@@ -41,6 +42,8 @@ pub struct Analyzed<'tcx> {
     errors: Errors,
     /// The items a published translation of the crate does not have.
     absent: BTreeSet<ItemPath>,
+    /// What `[translation]` decides of the crate.
+    translation: Translation,
 }
 
 impl<'tcx> Analyzed<'tcx> {
@@ -52,6 +55,7 @@ impl<'tcx> Analyzed<'tcx> {
             origin: Origin::Package,
             errors: Errors::Reported,
             absent: BTreeSet::new(),
+            translation: Translation::default(),
         }
     }
 
@@ -64,6 +68,7 @@ impl<'tcx> Analyzed<'tcx> {
             origin: Origin::Package,
             errors: Errors::Deferred,
             absent: BTreeSet::new(),
+            translation: Translation::default(),
         }
     }
 
@@ -77,6 +82,7 @@ impl<'tcx> Analyzed<'tcx> {
             origin,
             errors: Errors::Deferred,
             absent,
+            translation: Translation::default(),
         }
     }
 
@@ -86,11 +92,25 @@ impl<'tcx> Analyzed<'tcx> {
         Analyzed { linked, ..self }
     }
 
+    /// The crate is translated as `translation` decides.
+    pub fn translating(self, translation: Translation) -> Self {
+        Analyzed {
+            translation,
+            ..self
+        }
+    }
+
     /// Names every item and finds what each needs that an output language may not express.
     /// Nothing is resolved yet.
     /// What `forced` names is set aside whatever it needs.
     pub fn classify(self, forced: &Forced) -> Classified<'tcx> {
-        let (resolver, modules) = declare_crate(self.tcx, self.linked, self.errors, self.absent);
+        let (resolver, modules) = declare_crate(
+            self.tcx,
+            self.linked,
+            self.errors,
+            self.absent,
+            self.translation,
+        );
         let classification = classify(&resolver, &modules, forced);
         Classified {
             resolver,
@@ -214,7 +234,7 @@ impl Resolved<'_> {
             key: self.krate.key,
             name: &self.krate.name,
             origin: &self.krate.origin,
-            overflow: self.krate.overflow,
+            overflow: &self.krate.overflow,
             target_family: self.krate.target_family,
             table_group: self.krate.table_group,
             links: self.krate.linked.iter().map(|linked| linked.key).collect(),

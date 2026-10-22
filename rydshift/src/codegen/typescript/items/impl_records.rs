@@ -51,8 +51,9 @@ impl<'a> TsCodegen<'_, 'a> {
         // Each associated type of its own parameters that the records of its bounds name is a
         // type parameter of the record's factory, as of a generic function.
         let (before, associated) = self.bind_own_projections(&implementation.generics, []);
-        let statement =
-            self.impl_record_statement(implementation, trait_ref, glue_params, &associated);
+        let statement = self.within_item(implementation.symbol, || {
+            self.impl_record_statement(implementation, trait_ref, glue_params, &associated)
+        });
         self.restore_projections(before);
         statement
     }

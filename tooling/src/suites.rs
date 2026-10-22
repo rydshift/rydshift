@@ -38,6 +38,12 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/threads",
         run: Run::Compared,
     },
+    // What `[translation]`, its module tables and `#[rydshift::translate(..)]` decide.
+    Suite {
+        package: "fixtures_translation",
+        directory: "fixtures/translation",
+        run: Run::Compared,
+    },
     // Compiled without overflow checks, as a release build is.
     Suite {
         package: "fixtures_wrapping",

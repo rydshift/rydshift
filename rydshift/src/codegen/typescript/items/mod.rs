@@ -28,7 +28,9 @@ use crate::ir::call::TraitId;
 use crate::ir::generics::GenericParamKind;
 use crate::ir::generics::Generics;
 use crate::ir::item::{Code, Function, TypeAlias};
+use crate::ir::operator::Overflow;
 use crate::ir::std_item::StdTrait;
+use crate::ir::symbol::SymbolId;
 use crate::ir::types::{AssociatedTypeId, Captures, Cloning, StdAssociatedType, Type};
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -178,7 +180,28 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
     }
 
+    /// Generates `body` as the code of `item`, whose translation decides what it does.
+    pub(in crate::codegen::typescript) fn within_item<T>(
+        &self,
+        item: SymbolId,
+        body: impl FnOnce() -> T,
+    ) -> T {
+        let outer = self.item.replace(Some(item));
+        let generated = body();
+        self.item.set(outer);
+        generated
+    }
+
+    /// What integer arithmetic does on overflow in the item being generated.
+    pub(in crate::codegen::typescript) fn overflow(&self) -> Overflow {
+        self.krate.overflow.at(self.item.get())
+    }
+
     fn function(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
+        self.within_item(function.symbol, || self.function_code(function, parent))
+    }
+
+    fn function_code(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
         self.start_function_names();
         let (parameters, function_body) = match &function.code {
             Code::Body { params, body } => (params, body),

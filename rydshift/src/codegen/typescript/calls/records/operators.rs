@@ -54,7 +54,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let trait_id = bound.trait_ref.trait_id;
         // In a crate without overflow checks, an integer's operator wraps.
         let wrapping = matches!(bound.trait_ref.self_ty.peel_references(), Type::Int(_))
-            && self.krate.overflow == Overflow::Wrapping;
+            && self.overflow() == Overflow::Wrapping;
         let wrapping_op = |op: BinaryOp| wrapping.then(|| wrapping_function(op)).flatten();
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id
             && let (Some(function), Some(method)) = (wrapping_op(op), TraitMethod::of_binary(op))

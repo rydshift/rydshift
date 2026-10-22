@@ -208,7 +208,7 @@ impl Crates<'_> {
         }
         let name = own.name.clone();
         let origin = own.origin.clone();
-        let overflow = own.overflow;
+        let overflow = own.overflow.clone();
         let target_family = own.target_family;
         let table_group = own.table_group;
         let built = own.island.clone().map(|build| (own.package.clone(), build));

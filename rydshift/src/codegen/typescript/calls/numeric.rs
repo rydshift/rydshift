@@ -77,7 +77,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let operations = match number {
             // In a crate without overflow checks, a sum or a product of integers wraps.
-            Some(Type::Int(int)) if self.krate.overflow == Overflow::Wrapping => {
+            Some(Type::Int(int)) if self.overflow() == Overflow::Wrapping => {
                 let namespace = RuntimeValue::of_int(*int);
                 let field = |field: NumericOpsField, member: &str| {
                     (

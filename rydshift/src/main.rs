@@ -23,6 +23,7 @@ mod island;
 mod link;
 mod pipeline;
 mod resolve;
+mod translation;
 
 use std::process::ExitCode;
 

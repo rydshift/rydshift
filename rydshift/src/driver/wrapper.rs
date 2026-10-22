@@ -14,12 +14,13 @@ use super::registry::Registry;
 use super::toolchain::Toolchain;
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV,
-    PACKAGED_ENV, REACH_ENV, WASM_ENV,
+    PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV, WASM_ENV,
 };
 use crate::codegen::typescript::Wasm;
 use crate::ir::Origin;
 use crate::island::path::Forced;
 use crate::link::ItemPath;
+use crate::translation::Translation;
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
 pub fn run_as_wrapper(args: &[String]) -> ExitCode {
@@ -44,6 +45,17 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         return session::run(rustc_and_args.to_vec(), Path::new(&manifests));
     }
     let links = std::env::var_os(LINKS_ENV).map(PathBuf::from);
+    let translation = match compiled
+        .as_ref()
+        .map(|compiled| translation_for(compiled.crate_name))
+    {
+        Some(Ok(translation)) => translation,
+        Some(Err(message)) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+        None => Translation::default(),
+    };
     let role = match (compiled, out) {
         (_, _) if std::env::var_os(ISLAND_ENV).is_some() => None,
         (
@@ -89,6 +101,7 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             Callbacks {
                 role,
                 wasm,
+                translation,
                 links,
                 after: Compilation::Continue,
                 failed: false,
@@ -113,6 +126,16 @@ fn forced_for(crate_name: &str) -> Result<Forced, String> {
     let forced: Forced = serde_json::from_str(&written.to_string_lossy())
         .map_err(|error| format!("cannot read what `[island]` sets aside: {error}"))?;
     Ok(forced.of_crate(crate_name))
+}
+
+/// What `[translation]` decides of the crate `crate_name`.
+fn translation_for(crate_name: &str) -> Result<Translation, String> {
+    let Some(written) = std::env::var_os(TRANSLATION_ENV) else {
+        return Ok(Translation::default());
+    };
+    let translation: Translation = serde_json::from_str(&written.to_string_lossy())
+        .map_err(|error| format!("cannot read what `[translation]` decides: {error}"))?;
+    Ok(translation.of_crate(crate_name))
 }
 
 /// A crate a rustc invocation of a build compiles, which rydshift analyses.
@@ -243,6 +266,7 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
             packaging: None,
         },
         wasm,
+        translation: Translation::default(),
         links: None,
         after: Compilation::Stop,
         failed: false,

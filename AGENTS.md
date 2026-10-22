@@ -206,6 +206,10 @@ code in the parity suite and the vanilla playground.
   workspace manifest sets for the package: an integer that overflows wraps there, in the
   operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
   operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
+  `translation/` (`fixtures_translation`) is built
+  natively with overflow checks and translated with `integers = "wrapping"`, which a module
+  table, a module attribute and item attributes set back to `checked`: an overflow panics on
+  both sides only where its scope is read.
   `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
   2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
   `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of
@@ -259,6 +263,19 @@ a path that names nothing, several items, or an item that cannot be an island by
 constant, a static, a generic function, one written in a function, a method its trait
 provides) is an error, and so is a crate the package does not have, or `[island]` without
 the opt-in. Unknown keys are errors.
+
+`[translation]` sets the translation decisions of the whitepaper's §4 for every crate of the
+build, `[translation.modules."crate::path"]` for a module and the modules in it, and
+`#[cfg_attr(rydshift, rydshift::translate(decision = "strategy"))]` for an item or a module
+(behind `cfg_attr`, since rustc knows the `rydshift` tool only in rydshift's sessions). Each is
+read once into typed `Settings` (`translation.rs`), and an item is translated with the
+innermost setting: its own attribute, then each item and module around it, a module's table
+after its attribute, then `[translation]`, then the default (`resolve/translation.rs`). A
+decision or strategy that does not exist, a decision set twice in one scope, and a table that
+names no module of a crate of the package are errors. The build notes what `rydshift.toml`
+decides away from the defaults, and each session each attribute that does, at its item. The
+decisions so far: `integers`, `wrapping` or `checked`, which the crate's overflow mode
+(`Overflows`) carries for every item that differs from the rest of the crate.
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
 `wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs threads (an island

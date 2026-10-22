@@ -150,6 +150,8 @@ pub struct TsCodegen<'ir, 'a> {
     island_local: RefCell<Option<String>>,
     /// The body of the function being generated.
     body: Cell<Option<&'ir Body>>,
+    /// The item being generated, whose translation decides what its code does.
+    item: Cell<Option<SymbolId>>,
     /// The names bound in the function being generated, on top of the module's.
     names: RefCell<NameScope>,
     /// The name each local of the function being generated is emitted under.
@@ -221,6 +223,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             type_imports: RefCell::default(),
             island_local: RefCell::default(),
             body: Cell::new(None),
+            item: Cell::new(None),
             names: RefCell::new(naming.scopes.get(&module.id).cloned().unwrap_or_default()),
             locals: RefCell::default(),
             drop_flags: RefCell::default(),
