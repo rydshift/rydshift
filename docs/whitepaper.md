@@ -455,8 +455,11 @@ one that keeps exact parity.
   the event loop, again whenever its waker is woken.
 - Threads are WebAssembly: an island compiled with wasm threads over shared
   memory, never workers, which share no memory and would give each thread a copy
-  of what it captures. Workers are the browser crate's, for running code off the
-  page's thread with messages both ways.
+  of what it captures. Each thread is a worker that instantiates the island over
+  that memory, started by one that never waits, and a page that uses them is
+  served cross-origin isolated and runs the island in a worker, since its main
+  thread may not wait. Workers are the browser crate's, for running code off the
+  page's thread with messages both ways (`multithreading.md`).
 - An `.await` is the future's poll, looped while it is pending, yielding between
   polls: the loop rustc writes for it, without the `match` around each poll.
 - A function reachable from outside its crate that gives a future, such as a
@@ -499,7 +502,7 @@ one that keeps exact parity.
 ### 5.16 WebAssembly
 
 - **Scope:** Rust that JavaScript cannot express exactly: `unsafe` memory, raw
-  pointers, unions, layout queries, SIMD. WebAssembly is not a way to consume a
+  pointers, unions, layout queries, SIMD, threads. WebAssembly is not a way to consume a
   dependency; dependencies are translated (5.15).
 - **Opt-in:** `wasm = true` in `rydshift.toml`. Without it, code that needs
   WebAssembly is rejected at its span: the Rust is too complex to compile without
@@ -518,7 +521,8 @@ one that keeps exact parity.
   cross the boundary, is compiled by rustc and called through a generated
   TypeScript function of the same name and signature. The rest of the crate is
   translated as usual. The whole crate is compiled a second time for
-  `wasm32-wasip1`, with one export written into it for each island function, so
+  `wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs
+  threads, with one export written into it for each island function, so
   an island function calls whatever else the crate has as Rust does, and what
   only island code calls needs no export and may take anything.
 - **What crosses:** by value. A number, a `bool` or a `char` is one value of the

@@ -32,6 +32,12 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/islands",
         run: Run::Compared,
     },
+    // Functions that run threads, set aside for an island whose threads share its memory.
+    Suite {
+        package: "fixtures_threads",
+        directory: "fixtures/threads",
+        run: Run::Compared,
+    },
     // Compiled without overflow checks, as a release build is.
     Suite {
         package: "fixtures_wrapping",

@@ -104,6 +104,7 @@ pub(super) fn enabled() -> Capabilities {
         expresses: BTreeSet::new(),
         islands: IslandSupport::Enabled(IslandHost {
             target: IslandTarget::Wasm32Wasip1,
+            threaded: IslandTarget::Wasm32Wasip1Threads,
             provides: vec![HostImport {
                 module: "host".to_owned(),
                 name: "write".to_owned(),

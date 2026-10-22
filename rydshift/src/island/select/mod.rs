@@ -130,12 +130,13 @@ fn is_reached(
     }
 }
 
-/// Sets aside, with what is set aside already, every item that only set-aside items name:
-/// whatever only island code needs is compiled into the island and nowhere else, so code
-/// that only an island uses is never translated, whatever it does.
+/// Sets aside, with what is set aside already, every item that only set-aside items name, and
+/// every item written in the body of one: whatever only island code needs is compiled into the
+/// island and nowhere else, so code that only an island uses is never translated, whatever it
+/// does.
 fn follow(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
     loop {
-        let followers: Vec<SymbolId> = classification
+        let named = classification
             .reach
             .iter()
             .filter(|(symbol, _)| !set_aside.contains(symbol))
@@ -149,8 +150,14 @@ fn follow(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
                 }
                 Reach::Everywhere => false,
             })
-            .map(|(symbol, _)| *symbol)
-            .collect();
+            .map(|(symbol, _)| *symbol);
+        // Nothing outside an item's body can name what is written in it.
+        let written_in = classification
+            .enclosing
+            .iter()
+            .filter(|(inner, outer)| !set_aside.contains(inner) && set_aside.contains(outer))
+            .map(|(inner, _)| *inner);
+        let followers: Vec<SymbolId> = named.chain(written_in).collect();
         if followers.is_empty() {
             return;
         }

@@ -14,7 +14,7 @@
 //! names of its own.
 
 use std::any::Any;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::fmt::Display;
 use std::io::Write;
 use std::panic::{self, AssertUnwindSafe, PanicHookInfo};
@@ -45,13 +45,24 @@ thread_local! {
     static INPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
     /// The bytes of the last call's answer, kept until the next call that has one.
     static OUTPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    /// Whether the thread is running an island function for its caller.
+    static CALLED: Cell<bool> = const { Cell::new(false) };
 }
 
 static HOOK: Once = Once::new();
 
-/// Prints nothing of a panic: the program that called the island reports the one that
-/// reaches it, once, and one the island catches itself never reaches it.
-fn silent(_info: &PanicHookInfo<'_>) {}
+/// Prints nothing of a panic on the thread an island function runs on: the program that
+/// called it reports the one that reaches it, once, and one the island catches itself never
+/// reaches it. A thread the island spawned reports its panics as Rust does, through `report`.
+fn hook(
+    report: Box<dyn Fn(&PanicHookInfo<'_>) + Sync + Send>,
+) -> impl Fn(&PanicHookInfo<'_>) + Sync + Send + 'static {
+    move |info| {
+        if !CALLED.get() {
+            report(info);
+        }
+    }
+}
 
 /// The message of a caught panic, which is its payload when that is text.
 pub fn message_of(payload: &(dyn Any + Send)) -> String {
@@ -78,8 +89,10 @@ fn flush() -> Result<(), String> {
 /// the way run, and the export returns a value of no meaning: the host reads the outcome
 /// first and takes the value only when the call returned.
 pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
-    HOOK.call_once(|| panic::set_hook(Box::new(silent)));
+    HOOK.call_once(|| panic::set_hook(Box::new(hook(panic::take_hook()))));
+    let called = CALLED.replace(true);
     let result = panic::catch_unwind(AssertUnwindSafe(body));
+    CALLED.set(called);
     let (value, ended) = match result {
         Ok(value) => (value, Outcome::Returned),
         Err(payload) => (

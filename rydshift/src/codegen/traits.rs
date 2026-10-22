@@ -153,6 +153,9 @@ pub enum IslandSupport {
 pub struct IslandHost {
     /// What rustc compiles an island for.
     pub target: IslandTarget,
+    /// What rustc compiles an island that runs threads for: one whose memory every thread
+    /// shares.
+    pub threaded: IslandTarget,
     /// Everything the back end's runtime gives an island that asks for it. An island that
     /// takes anything else cannot be loaded.
     pub provides: Vec<HostImport>,
@@ -178,6 +181,8 @@ pub struct OptInHint {
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IslandTarget {
     Wasm32Wasip1,
+    /// The same, with threads: atomics, and a memory every thread shares.
+    Wasm32Wasip1Threads,
 }
 
 impl IslandTarget {
@@ -185,13 +190,25 @@ impl IslandTarget {
     pub fn triple(self) -> &'static str {
         match self {
             IslandTarget::Wasm32Wasip1 => "wasm32-wasip1",
+            IslandTarget::Wasm32Wasip1Threads => "wasm32-wasip1-threads",
         }
     }
 
     /// How many bits a pointer is in an island compiled for the target.
     pub fn pointer_width(self) -> u32 {
         match self {
-            IslandTarget::Wasm32Wasip1 => 32,
+            IslandTarget::Wasm32Wasip1 | IslandTarget::Wasm32Wasip1Threads => 32,
+        }
+    }
+
+    /// The target of one island that holds what islands compiled for `self` and for `other`
+    /// hold: one with threads when either has them.
+    pub fn joined(self, other: IslandTarget) -> IslandTarget {
+        match (self, other) {
+            (IslandTarget::Wasm32Wasip1, IslandTarget::Wasm32Wasip1) => IslandTarget::Wasm32Wasip1,
+            (IslandTarget::Wasm32Wasip1Threads, _) | (_, IslandTarget::Wasm32Wasip1Threads) => {
+                IslandTarget::Wasm32Wasip1Threads
+            }
         }
     }
 }

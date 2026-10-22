@@ -1,9 +1,10 @@
 //! Which islands the crates of a package get, and what each holds: a library's its own island
 //! functions and those of the dependencies it reaches, a binary's the program's.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-use super::build::{Built, Cargo, build_or_leave_out, clean_dependencies};
+use super::build::{Built, Cargo, build_or_leave_out, clean_dependencies, held_target};
 use super::{DEPENDENCIES, read_manifest, write_manifest};
 use crate::driver::dependencies::DependencyIslands;
 use crate::island::manifest::{Injection, Manifest, Position, Unit};
@@ -49,14 +50,13 @@ pub(in crate::driver) fn build_islands(
         .map(|path| read_manifest(path))
         .collect::<Result<Vec<Manifest>, String>>()?;
     let library = read.iter().find(|manifest| manifest.unit == Unit::Library);
-    if let Some(first) = library.or(read.first()) {
-        clean_dependencies(cargo, first.target.triple())?;
-    }
+    let mut islands: Vec<(Built<'_>, Vec<&Manifest>)> = Vec::new();
     if let Some(library) = library {
         let mut held = held_of(Unit::Library, &library.crate_name);
         held.push(library);
-        build_or_leave_out(cargo, manifests, &Built::Library, &held, out)?;
+        islands.push((Built::Library, held));
     }
+    let mut linked = Vec::new();
     for binary in read.iter().filter(|manifest| manifest.unit == Unit::Binary) {
         let target = cargo
             .binaries
@@ -70,25 +70,41 @@ pub(in crate::driver) fn build_islands(
             })?;
         // The library is linked into the binary's island whether or not the binary uses
         // it: a program's island holds every island function of the program.
-        let linked = library.map(|library| {
-            let mut linked = binary.clone();
-            linked.injections.push(Injection {
-                file: linked.root.clone(),
-                position: Position::End,
-                source: format!("extern crate {} as _;", library.crate_name),
-            });
-            linked
-        });
-        if let Some(linked) = &linked {
-            write_manifest(manifests, linked)?;
-        }
-        let built = linked.as_ref().unwrap_or(binary);
+        let built = match library {
+            Some(library) => {
+                let mut built = binary.clone();
+                built.injections.push(Injection {
+                    file: built.root.clone(),
+                    position: Position::End,
+                    source: format!("extern crate {} as _;", library.crate_name),
+                });
+                write_manifest(manifests, &built)?;
+                built
+            }
+            None => binary.clone(),
+        };
+        linked.push((target.as_str(), binary, built));
+    }
+    for (target, binary, built) in &linked {
         let held: Vec<&Manifest> = held_of(Unit::Binary, &binary.crate_name)
             .into_iter()
             .chain(library)
             .chain([built])
             .collect();
-        build_or_leave_out(cargo, manifests, &Built::Binary(target), &held, out)?;
+        islands.push((Built::Binary(target), held));
+    }
+    // What is written into a dependency is compiled once for each target an island is
+    // compiled for, by the first island of that target.
+    let triples: BTreeSet<&str> = islands
+        .iter()
+        .filter_map(|(_, held)| held_target(held))
+        .map(|target| target.triple())
+        .collect();
+    for triple in triples {
+        clean_dependencies(cargo, triple)?;
+    }
+    for (built, held) in &islands {
+        build_or_leave_out(cargo, manifests, built, held, out)?;
     }
     Ok(())
 }

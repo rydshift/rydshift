@@ -16,6 +16,8 @@ pub enum Need {
     Transmute,
     InlineAssembly,
     Simd,
+    /// Threads of the program, and what blocks one: `std::thread`.
+    Threads,
 }
 
 /// What a layout query learns of the type it is asked of.
@@ -63,6 +65,25 @@ const TRANSMUTE_FUNCTIONS: [&str; 5] = [
     "core::mem::transmute_neo",
 ];
 
+/// The standard module of threads. Its items run code on another thread, wait for one, or
+/// tell one from another, except those `THREADLESS` lists.
+const THREAD_MODULE: &str = "std::thread::";
+
+/// What `std::thread` has that is as exact on a program's one thread as on many: a thread's
+/// own statics, yielding to no other thread, and whether a panic is unwinding, which the
+/// translated program knows of its own panics and an island only of the island's.
+const THREADLESS: [&str; 4] = [
+    "std::thread::local::",
+    "std::thread::local_impl::",
+    "std::thread::functions::yield_now",
+    "std::thread::functions::panicking",
+];
+
+/// Whether the standard item at `path` is one of threads.
+fn is_of_threads(path: &str) -> bool {
+    path.starts_with(THREAD_MODULE) && !THREADLESS.iter().any(|item| path.starts_with(item))
+}
+
 /// The standard modules whose functions are SIMD: the architecture intrinsics and the
 /// portable vectors over them.
 const SIMD_MODULES: [&str; 3] = [
@@ -82,6 +103,7 @@ impl Need {
             Need::Transmute => "`transmute` calls",
             Need::InlineAssembly => "inline assembly",
             Need::Simd => "SIMD vectors and intrinsics",
+            Need::Threads => "threads",
         }
     }
 
@@ -93,9 +115,16 @@ impl Need {
             Some(Need::LayoutQuery)
         } else if SIMD_MODULES.iter().any(|module| path.starts_with(module)) {
             Some(Need::Simd)
+        } else if is_of_threads(path) {
+            Some(Need::Threads)
         } else {
             None
         }
+    }
+
+    /// The need of having a value of the standard type at `path`, when it has one.
+    pub fn of_std_type(path: &str) -> Option<Need> {
+        is_of_threads(path).then_some(Need::Threads)
     }
 }
 
@@ -135,6 +164,35 @@ mod tests {
         assert_eq!(Need::of_std_function("core::mem::swap"), None);
         // A function of another crate is not the standard one its name starts like.
         assert_eq!(Need::of_std_function("codec::transmute_bytes"), None);
+    }
+
+    #[test]
+    fn threads_are_a_need_and_what_one_thread_has_alike_is_not() {
+        assert_eq!(
+            Need::of_std_function("std::thread::functions::spawn"),
+            Some(Need::Threads)
+        );
+        assert_eq!(
+            Need::of_std_function("std::thread::join_handle::JoinHandle::<T>::join"),
+            Some(Need::Threads)
+        );
+        assert_eq!(
+            Need::of_std_type("std::thread::scoped::Scope"),
+            Some(Need::Threads)
+        );
+        assert_eq!(
+            Need::of_std_function("std::thread::functions::yield_now"),
+            None
+        );
+        assert_eq!(
+            Need::of_std_function("std::thread::functions::panicking"),
+            None
+        );
+        assert_eq!(
+            Need::of_std_function("std::thread::local::LocalKey::<T>::with"),
+            None
+        );
+        assert_eq!(Need::of_std_type("std::thread::local::AccessError"), None);
     }
 
     #[test]

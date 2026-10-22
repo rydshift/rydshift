@@ -11,6 +11,7 @@ use super::super::shim::{
 };
 use super::Export;
 use crate::codegen::traits::IslandHost;
+use crate::ir::need::Need;
 use crate::ir::symbol::SymbolId;
 
 /// What is written into one module.
@@ -89,8 +90,15 @@ pub(super) fn build<'selection>(
             source,
         });
     }
+    // Whatever is set aside is compiled into the island, so one item with threads is enough
+    // for every thread of it to share its memory.
+    let threads = classification
+        .needs
+        .iter()
+        .flat_map(|item| &item.sites)
+        .any(|site| site.need == Need::Threads);
     IslandBuild {
-        target: host.target,
+        target: if threads { host.threaded } else { host.target },
         provides: host.provides.clone(),
         overflow_checks: session.overflow_checks,
         debug_assertions: session.debug_assertions,

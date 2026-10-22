@@ -8,12 +8,41 @@ const BAD_DESCRIPTOR = 8;
 const ILLEGAL_SEQUENCE = 25;
 const INVALID = 28;
 const IO = 29;
+const NOT_SUPPORTED = 58;
 const INVALID_SEEK = 70;
 
 /** A host over a memory of its own, as an island would have one. */
 function hosted(): { host: Host; memory: WebAssembly.Memory } {
 	const memory = new WebAssembly.Memory({ initial: 1 });
 	return { host: wasiHost(() => memory), memory };
+}
+
+/** The host of a thread an island spawned, over the memory its threads share. */
+function spawnedThread(): { host: Host; memory: WebAssembly.Memory } {
+	const memory = new WebAssembly.Memory({ initial: 1, maximum: 1, shared: true });
+	return { host: wasiHost(() => memory, { memory, spawn: () => 1, spawned: true }), memory };
+}
+
+/** Lays out a subscription of `poll_oneoff` at `at`: to a clock, or to a stream. */
+function subscribe(view: DataView, at: number, userdata: bigint, subscription: { clock: number; timeout: bigint; absolute: boolean } | { stream: number }): undefined {
+	view.setBigUint64(at, userdata, true);
+	if ("clock" in subscription) {
+		view.setUint8(at + 8, 0);
+		view.setUint32(at + 16, subscription.clock, true);
+		view.setBigUint64(at + 24, subscription.timeout, true);
+		view.setUint16(at + 40, subscription.absolute ? 1 : 0, true);
+	} else {
+		view.setUint8(at + 8, 1);
+		view.setUint32(at + 16, subscription.stream, true);
+	}
+}
+
+/** The events `poll_oneoff` wrote at `at`, `count` of them: each one's userdata, error and type. */
+function events(view: DataView, at: number, count: number): [bigint, number, number][] {
+	return Array.from({ length: count }, (_, index) => {
+		const event = at + index * 32;
+		return [view.getBigUint64(event, true), view.getUint16(event + 8, true), view.getUint8(event + 10)];
+	});
 }
 
 /** What the host gives an island under `name`. */
@@ -176,5 +205,60 @@ describe("what an island is given in place of an operating system", () => {
 		expect(() => imported(target.host, "proc_exit")(3)).toThrow("the process ended with 3");
 		expect(ended).toHaveBeenCalledWith(3);
 		expect(written.output()).toBe("a line left open");
+	});
+
+	it("sleeps until the first clock it waits on is due, and answers that one", () => {
+		const target = hosted();
+		const view = new DataView(target.memory.buffer);
+		subscribe(view, 256, 0x1234n, { clock: 1, timeout: 30_000_000n, absolute: false });
+		subscribe(view, 304, 0x5678n, { clock: 1, timeout: 10_000_000_000n, absolute: false });
+		const start = performance.now();
+		expect(imported(target.host, "poll_oneoff")(256, 512, 2, 640)).toBe(SUCCESS);
+		expect(performance.now() - start).toBeGreaterThanOrEqual(30);
+		expect(view.getUint32(640, true)).toBe(1);
+		expect(events(view, 512, 1)).toStrictEqual([[0x1234n, SUCCESS, 0]]);
+	});
+
+	it("answers at once a clock already past, and a stream it cannot wait on", () => {
+		const target = hosted();
+		const view = new DataView(target.memory.buffer);
+		subscribe(view, 256, 1n, { clock: 1, timeout: 0n, absolute: true });
+		expect(imported(target.host, "poll_oneoff")(256, 512, 1, 640)).toBe(SUCCESS);
+		expect(events(view, 512, view.getUint32(640, true))).toStrictEqual([[1n, SUCCESS, 0]]);
+		subscribe(view, 256, 2n, { stream: 0 });
+		subscribe(view, 304, 3n, { clock: 1, timeout: 10_000_000_000n, absolute: false });
+		subscribe(view, 352, 4n, { clock: 9, timeout: 0n, absolute: false });
+		expect(imported(target.host, "poll_oneoff")(256, 512, 3, 640)).toBe(SUCCESS);
+		expect(events(view, 512, view.getUint32(640, true))).toStrictEqual([[2n, NOT_SUPPORTED, 1], [4n, INVALID, 0]]);
+		expect(imported(target.host, "poll_oneoff")(256, 512, 0, 640)).toBe(INVALID);
+	});
+
+	it("has nothing to give way to when a thread yields", () => {
+		expect(imported(hosted().host, "sched_yield")()).toBe(SUCCESS);
+	});
+
+	it("gives an island compiled for threads its memory and the start of a thread", () => {
+		const target = spawnedThread();
+		expect(target.host.imports.env?.memory).toBe(target.memory);
+		const spawn = target.host.imports.wasi?.["thread-spawn"];
+		expect(typeof spawn === "function" ? spawn(5) : undefined).toBe(1);
+		expect(hosted().host.imports.wasi).toBeUndefined();
+	});
+
+	it("writes what a spawned thread writes at once, a line left open too", () => {
+		const target = spawnedThread();
+		const written = streams();
+		expect(write(target, 1, [bytes("half a line")])).toStrictEqual([SUCCESS, 11]);
+		expect(written.output()).toBe("half a line");
+	});
+
+	it("aborts where a spawned thread asks to end the process, which only the program's thread can", () => {
+		const target = spawnedThread();
+		const written = streams();
+		vi.spyOn(process, "abort").mockImplementation(() => {
+			throw new Error("the process aborted");
+		});
+		expect(() => imported(target.host, "proc_exit")(4)).toThrow("the process aborted");
+		expect(written.errors()).toContain("`std::process::exit(4)` on a thread the island spawned");
 	});
 });

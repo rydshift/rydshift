@@ -17,4 +17,5 @@ components = [
 profile = "default"
 # An island is compiled for `wasm32-wasip1`: its standard library reaches the host for
 # output, time and the environment, where `wasm32-unknown-unknown` has nothing behind them.
-targets = ["wasm32-unknown-unknown", "wasm32-wasip1"]
+# One that spawns threads is compiled for `wasm32-wasip1-threads`, over shared memory.
+targets = ["wasm32-unknown-unknown", "wasm32-wasip1", "wasm32-wasip1-threads"]

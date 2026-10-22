@@ -10,6 +10,15 @@ import { playgroundPort } from "./port.ts";
 const PLAYGROUND_DIR = dirname(fileURLToPath(import.meta.url));
 const PORT = playgroundPort();
 
+/**
+ * The page is cross-origin isolated, so its island's threads can share memory. Everything it
+ * loads is its own, so every response says the same.
+ */
+const ISOLATED = {
+	"cross-origin-opener-policy": "same-origin",
+	"cross-origin-embedder-policy": "require-corp",
+};
+
 /** The files the page loads, by request path. */
 const FILES = new Map<string, { path: string; contentType: string }>([
 	["/", { path: "public/index.html", contentType: "text/html; charset=utf-8" }],
@@ -29,6 +38,11 @@ Deno.serve({ port: PORT }, async (request) => {
 	if (worker !== null) {
 		return serve(`generated/workers/${worker[1]}.js`, "text/javascript; charset=utf-8");
 	}
+	// The runtime starts the workers of an island's threads from beside whichever bundle asks.
+	const threads = /^\/generated\/(?:.+\/)?(spawner|thread)\.js$/.exec(pathname);
+	if (threads !== null) {
+		return serve(`generated/island/${threads[1]}.js`, "text/javascript; charset=utf-8");
+	}
 	const file = FILES.get(pathname);
 	if (file === undefined) {
 		return new Response("Not found", { status: 404 });
@@ -40,7 +54,7 @@ Deno.serve({ port: PORT }, async (request) => {
 async function serve(path: string, contentType: string): Promise<Response> {
 	try {
 		const body = await Deno.readFile(join(PLAYGROUND_DIR, path));
-		return new Response(body, { headers: { "content-type": contentType } });
+		return new Response(body, { headers: { "content-type": contentType, ...ISOLATED } });
 	} catch (error) {
 		console.error(`cannot serve ${path}:`, error);
 		return new Response(`cannot read ${path}`, { status: 500 });

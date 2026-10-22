@@ -15,6 +15,11 @@ const GENERATED_DIR = join(PLAYGROUND_DIR, "generated");
 const ENTRY = join(GENERATED_DIR, "index.ts");
 const BUNDLE = join(GENERATED_DIR, "lib.js");
 const WORKERS_DIR = join(GENERATED_DIR, "workers");
+/** The runtime's workers of an island's threads, which it starts from beside the module that asks. */
+const RUNTIME_WORKERS = ["spawner", "thread"].map((name) => ({
+	entry: join(ROOT_DIR, "mirror/typescript/dist/island", `${name}.js`),
+	bundle: join(GENERATED_DIR, "island", `${name}.js`),
+}));
 
 async function run(command: string, args: string[], cwd: string): Promise<void> {
 	const { code } = await new Deno.Command(command, { args, cwd }).spawn().status;
@@ -67,6 +72,9 @@ async function main(): Promise<void> {
 	for (const worker of await workerModules(GENERATED_DIR)) {
 		const bundled = join(WORKERS_DIR, relative(GENERATED_DIR, worker).replace(/\.ts$/, ".js"));
 		await run("deno", ["bundle", "--platform", "browser", "--output", bundled, worker], ROOT_DIR);
+	}
+	for (const { entry, bundle } of RUNTIME_WORKERS) {
+		await run("deno", ["bundle", "--platform", "browser", "--output", bundle, entry], ROOT_DIR);
 	}
 
 	console.log("Translation complete.");

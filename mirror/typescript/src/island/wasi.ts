@@ -1,7 +1,15 @@
-import { exit, writeStderr, writeStdout } from "../io/io.ts";
+import { abort, exit, flushStdout, ProcessAbort, writeStderr, writeStdout } from "../io/io.ts";
+import { CANNOT_BLOCK, block, canBlock } from "./blocking.ts";
+import { buffer, bytes } from "./memory.ts";
 
 /** The module an island for `wasm32-wasip1` imports its host from. */
 const MODULE = "wasi_snapshot_preview1";
+/** The module `wasi-threads` imports the start of a thread from, and that import's name. */
+const THREADS_MODULE = "wasi";
+const THREAD_SPAWN = "thread-spawn";
+/** Where an island compiled for threads imports its memory from, and that import's name. */
+const MEMORY_MODULE = "env";
+const MEMORY = "memory";
 
 // The error numbers of WASI the host answers with.
 const SUCCESS = 0;
@@ -9,6 +17,7 @@ const BAD_DESCRIPTOR = 8;
 const ILLEGAL_SEQUENCE = 25;
 const INVALID = 28;
 const IO = 29;
+const NOT_SUPPORTED = 58;
 const INVALID_SEEK = 70;
 
 const STDIN = 0;
@@ -18,6 +27,17 @@ const REALTIME = 0;
 const MONOTONIC = 1;
 const NANOSECONDS_PER_MILLISECOND = 1_000_000;
 const NANOSECONDS_PER_MILLISECOND_WIDE = 1_000_000n;
+
+// A subscription of `poll_oneoff`, and the event it answers one with.
+const SUBSCRIPTION_SIZE = 48;
+const EVENT_SIZE = 32;
+const CLOCK_EVENT = 0;
+const CLOCK_ID = 16;
+const CLOCK_TIMEOUT = 24;
+const CLOCK_FLAGS = 40;
+const ABSOLUTE_TIME = 1;
+const EVENT_ERROR = 8;
+const EVENT_TYPE = 10;
 
 /** One of the program's output streams, as an island writes to it: in bytes. */
 interface Stream {
@@ -40,35 +60,72 @@ export class Host {
 	) {}
 }
 
+/** What the host of one thread of an island compiled for threads is given. */
+export interface Threaded {
+	/** The memory every thread of the island shares. */
+	memory: WebAssembly.Memory;
+	/** Starts a thread at `argument`, and gives its id, or a negative error number. */
+	spawn(argument: number): number;
+	/** Whether the thread is one the island spawned, which is not the program's own. */
+	spawned: boolean;
+}
+
+/**
+ * Aborts the program, saying why, where the island asks a thread that may not wait to start a
+ * thread or sleep: the island goes on to its caller, which throws the abort. A page's main
+ * thread may not wait, and in one engine waits anyway while the workers it waits for cannot
+ * start, so it starts none.
+ */
+export function refuseToWait(host: Host): undefined {
+	writeStderr(`rydshift: ${CANNOT_BLOCK}\n`);
+	try {
+		abort();
+	} catch (error) {
+		if (!(error instanceof ProcessAbort)) throw error;
+		host.failure = { cause: error };
+	}
+}
+
 function strictDecoder(): TextDecoder {
 	return new TextDecoder("utf-8", { fatal: true });
 }
 
+/** What the clock `clock` reads, in nanoseconds, or nothing for a clock the host has not. */
+function now(clock: number): bigint | undefined {
+	// The time of day in nanoseconds is more than a number holds exactly, so it is made of
+	// whole milliseconds as a big integer.
+	if (clock === REALTIME) return BigInt(Date.now()) * NANOSECONDS_PER_MILLISECOND_WIDE;
+	if (clock === MONOTONIC) return BigInt(Math.round(performance.now() * NANOSECONDS_PER_MILLISECOND));
+	return undefined;
+}
+
 /**
- * The host of an island whose memory `memory` returns. The memory is an export of the island
- * and is not there until the island is, so it is asked for at each call.
+ * The host of an island whose memory `memory` returns. The memory is an export of an island
+ * compiled without threads and is not there until the island is, so it is asked for at each
+ * call. An island compiled for threads imports it, and is given `threaded`.
  */
-export function wasiHost(memory: () => WebAssembly.Memory): Host {
+export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded): Host {
 	const streams = new Map<number, Stream>([
 		[STDOUT, { decoder: strictDecoder(), write: writeStdout }],
 		[STDERR, { decoder: strictDecoder(), write: writeStderr }],
 	]);
 	const open = new Set([STDIN, STDOUT, STDERR]);
-	const view = (): DataView => new DataView(memory().buffer);
+	/** The memory up to `end`, which another thread may have grown. */
+	const view = (end: number): DataView => new DataView(buffer(memory(), end));
 
 	const host = new Host({
 		[MODULE]: {
 			fd_write(descriptor: number, vectors: number, count: number, written: number): number {
 				const stream = streams.get(descriptor);
 				if (stream === undefined || !open.has(descriptor)) return BAD_DESCRIPTOR;
-				const memoryView = view();
+				const memoryView = view(Math.max(vectors + count * 8, written + 4));
 				let text = "";
 				let total = 0;
 				for (let index = 0; index < count; index += 1) {
 					const base = memoryView.getUint32(vectors + index * 8, true);
 					const length = memoryView.getUint32(vectors + index * 8 + 4, true);
 					try {
-						text += stream.decoder.decode(new Uint8Array(memory().buffer, base, length), { stream: true });
+						text += stream.decoder.decode(bytes(memory(), base, length), { stream: true });
 					} catch (error) {
 						// Bytes that are not UTF-8 are nothing the program's output can hold. The
 						// decoder is left mid-character by them, so the stream starts over.
@@ -81,6 +138,9 @@ export function wasiHost(memory: () => WebAssembly.Memory): Host {
 				}
 				try {
 					stream.write(text);
+					// A thread the island spawned has no program of its own whose line could be
+					// waiting: what it wrote is the process's now, as a thread's write is.
+					if (threaded?.spawned === true) flushStdout();
 				} catch (error) {
 					host.failure = { cause: error };
 					return IO;
@@ -104,7 +164,7 @@ export function wasiHost(memory: () => WebAssembly.Memory): Host {
 			},
 			/** The island has no environment variables. */
 			environ_sizes_get(count: number, size: number): number {
-				const memoryView = view();
+				const memoryView = view(Math.max(count, size) + 4);
 				memoryView.setUint32(count, 0, true);
 				memoryView.setUint32(size, 0, true);
 				return SUCCESS;
@@ -113,20 +173,78 @@ export function wasiHost(memory: () => WebAssembly.Memory): Host {
 				return SUCCESS;
 			},
 			clock_time_get(clock: number, _precision: bigint, time: number): number {
-				let nanoseconds: bigint;
-				// The time of day in nanoseconds is more than a number holds exactly, so it is
-				// made of whole milliseconds as a big integer.
-				if (clock === REALTIME) nanoseconds = BigInt(Date.now()) * NANOSECONDS_PER_MILLISECOND_WIDE;
-				else if (clock === MONOTONIC) nanoseconds = BigInt(Math.round(performance.now() * NANOSECONDS_PER_MILLISECOND));
-				else return INVALID;
-				view().setBigUint64(time, nanoseconds, true);
+				const nanoseconds = now(clock);
+				if (nanoseconds === undefined) return INVALID;
+				view(time + 8).setBigUint64(time, nanoseconds, true);
+				return SUCCESS;
+			},
+			/**
+			 * Waits until the first of the clocks subscribed to is due, which is how a thread
+			 * sleeps. A subscription to a stream is not one the host can wait on, and is answered
+			 * at once with an error.
+			 */
+			poll_oneoff(subscriptions: number, events: number, count: number, eventCount: number): number {
+				if (count === 0) return INVALID;
+				const memoryView = view(Math.max(subscriptions + count * SUBSCRIPTION_SIZE, events + count * EVENT_SIZE, eventCount + 4));
+				const due: bigint[] = [];
+				const answered: { index: number; error: number }[] = [];
+				for (let index = 0; index < count; index += 1) {
+					const at = subscriptions + index * SUBSCRIPTION_SIZE;
+					const tag = memoryView.getUint8(at + 8);
+					const clock = memoryView.getUint32(at + CLOCK_ID, true);
+					const current = now(clock);
+					if (tag !== CLOCK_EVENT) answered.push({ index, error: NOT_SUPPORTED });
+					else if (current === undefined) answered.push({ index, error: INVALID });
+					else {
+						const timeout = memoryView.getBigUint64(at + CLOCK_TIMEOUT, true);
+						const absolute = (memoryView.getUint16(at + CLOCK_FLAGS, true) & ABSOLUTE_TIME) !== 0;
+						due[index] = absolute ? timeout - current : timeout;
+					}
+				}
+				if (answered.length === 0) {
+					const first = due.reduce((least, left) => (left < least ? left : least));
+					if (first > 0n) {
+						if (!canBlock()) {
+							refuseToWait(host);
+							return NOT_SUPPORTED;
+						}
+						block(Number(first) / NANOSECONDS_PER_MILLISECOND);
+					}
+					due.forEach((left, index) => {
+						if (left <= first) answered.push({ index, error: SUCCESS });
+					});
+				}
+				answered.forEach(({ index, error }, written) => {
+					const at = events + written * EVENT_SIZE;
+					const subscription = subscriptions + index * SUBSCRIPTION_SIZE;
+					memoryView.setBigUint64(at, memoryView.getBigUint64(subscription, true), true);
+					memoryView.setUint16(at + EVENT_ERROR, error, true);
+					memoryView.setUint8(at + EVENT_TYPE, memoryView.getUint8(subscription + 8));
+				});
+				memoryView.setUint32(eventCount, answered.length, true);
+				return SUCCESS;
+			},
+			/** Another thread of the island runs whenever it can: there is nothing to give way to. */
+			sched_yield(): number {
 				return SUCCESS;
 			},
 			/** `std::process::exit` inside the island: the program ends here, as it does outside. */
 			proc_exit(code: number): never {
+				if (threaded?.spawned === true) {
+					// Only the program's own thread can end the process with a status, and it may be
+					// waiting in the island, where nothing reaches it.
+					writeStderr(`rydshift: \`std::process::exit(${code})\` on a thread the island spawned cannot end the program with its status here, so it aborts\n`);
+					abort();
+				}
 				exit(code);
 			},
 		},
+		...(threaded === undefined
+			? {}
+			: {
+				[MEMORY_MODULE]: { [MEMORY]: threaded.memory },
+				[THREADS_MODULE]: { [THREAD_SPAWN]: (argument: number): number => threaded.spawn(argument) },
+			}),
 	});
 	return host;
 }

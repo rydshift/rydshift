@@ -15,12 +15,18 @@ use crate::resolve::paths::std_key;
 /// arguments, but not through the fields of the structs, enums and unions it names. Those are
 /// the needs of their own declarations, and what reads or builds those fields reaches the
 /// type's representation.
-pub(super) fn type_needs(ty: Ty<'_>, span: Span, sites: &mut Vec<(Need, Span)>) {
+pub(super) fn type_needs(tcx: TyCtxt<'_>, ty: Ty<'_>, span: Span, sites: &mut Vec<(Need, Span)>) {
     for part in ty.walk().filter_map(|argument| argument.as_type()) {
         let need = match part.kind() {
             TyKind::RawPtr(..) => Need::RawPointer,
             // A vector the processor works on whole, whoever declared it.
             TyKind::Adt(..) if part.is_simd() => Need::Simd,
+            TyKind::Adt(adt, _) if !adt.did().is_local() => {
+                match Need::of_std_type(&std_key(tcx, adt.did())) {
+                    Some(need) => need,
+                    None => continue,
+                }
+            }
             TyKind::Foreign(_) => Need::ForeignItem,
             _ => continue,
         };
@@ -175,14 +181,14 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
         // A `static mut` is read and written in place: the raw pointer rustc reaches it through
         // is no value of the program.
         if let Some(def_id) = static_mut_place(self.tcx, self.thir, expr) {
-            type_needs(expr.ty, expr.span, &mut self.scanned.sites);
+            type_needs(self.tcx, expr.ty, expr.span, &mut self.scanned.sites);
             self.mention(expr.ty);
             if def_id.is_local() {
                 self.scanned.named.push(def_id);
             }
             return;
         }
-        type_needs(expr.ty, expr.span, &mut self.scanned.sites);
+        type_needs(self.tcx, expr.ty, expr.span, &mut self.scanned.sites);
         self.mention(expr.ty);
         if let TyKind::FnDef(function, _) = expr.ty.kind()
             && function.is_local()
@@ -231,7 +237,7 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
     }
 
     fn visit_pat(&mut self, pat: &'scan Pat<'tcx>) {
-        type_needs(pat.ty, pat.span, &mut self.scanned.sites);
+        type_needs(self.tcx, pat.ty, pat.span, &mut self.scanned.sites);
         self.mention(pat.ty);
         match &pat.kind {
             PatKind::Variant { adt_def, .. } => self.touch(adt_def.did(), pat.span),
@@ -279,6 +285,7 @@ pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId) -> Scanned {
             Some(pat) => scan.visit_pat(pat),
             None => {
                 type_needs(
+                    tcx,
                     param.ty,
                     param.ty_span.unwrap_or_else(|| tcx.def_span(owner)),
                     &mut scan.scanned.sites,

@@ -64,14 +64,22 @@ fn unwinding(encoded: Option<OsString>, plain: Option<OsString>) -> Unwinding {
     }
 }
 
+/// What the island that holds the crates of `held` is compiled for: with threads when any of
+/// them runs threads, since they are one program in one memory.
+pub(super) fn held_target(held: &[&Manifest]) -> Option<IslandTarget> {
+    held.iter()
+        .map(|manifest| manifest.target)
+        .reduce(IslandTarget::joined)
+}
+
 /// What is wrong with the island `declared` describes, when it is not the one that holds the
 /// crates of `held`. The last of them is the crate the island is built for.
 fn check(held: &[&Manifest], declared: &Declarations) -> Result<(), String> {
-    let Some(built) = held.last() else {
+    let (Some(built), Some(target)) = (held.last(), held_target(held)) else {
         return Ok(());
     };
     let name = &built.crate_name;
-    let triple = built.target.triple();
+    let triple = target.triple();
     for manifest in held {
         let entries = entry_exports(&crate_key(manifest.unit, &manifest.crate_name));
         let missing = manifest
@@ -161,11 +169,11 @@ fn build_island(
     held: &[&Manifest],
     out: &Path,
 ) -> Result<(), String> {
-    let Some(manifest) = held.last() else {
+    let (Some(manifest), Some(target)) = (held.last(), held_target(held)) else {
         return Ok(());
     };
     let name = &manifest.crate_name;
-    let triple = manifest.target.triple();
+    let triple = target.triple();
     // Cargo does not know what is written into a crate, so nothing it kept of an earlier
     // island is the one these manifests describe.
     let mut clean = cargo.toolchain.cargo();
@@ -187,8 +195,8 @@ fn build_island(
         }
     };
     build.args(["--target", triple]);
-    match manifest.target {
-        IslandTarget::Wasm32Wasip1 => {
+    match target {
+        IslandTarget::Wasm32Wasip1 | IslandTarget::Wasm32Wasip1Threads => {
             build.args([
                 "-Zbuild-std=std,panic_unwind",
                 // The island is compiled by LLVM whatever the profile's code generator is,

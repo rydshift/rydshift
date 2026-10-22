@@ -149,7 +149,7 @@ impl<'tcx> Found<'_, 'tcx> {
 
     fn ty(&mut self, def: LocalDefId, ty: Ty<'tcx>, span: Span) {
         let mut sites = Vec::new();
-        type_needs(ty, span, &mut sites);
+        type_needs(self.resolver.tcx, ty, span, &mut sites);
         self.add(def, sites);
     }
 

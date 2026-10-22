@@ -119,7 +119,15 @@ code in the parity suite and the vanilla playground.
   waiting, so the two keep their order. A host import never throws, since Rust code is on
   the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return,
   so `std::process::exit` inside an island is exact where there is a process to end and not
-  in a browser, where it unwinds through the island.
+  in a browser, where it unwinds through the island. An island compiled for threads imports
+  its memory: `Island.load` makes it shared, as large as the import section asks
+  (`memory.ts`), and every thread is a worker of the runtime's (`thread.ts`) over the same
+  module and memory, started by the spawner (`spawner.ts`), a worker that never waits, which
+  each thread asks through a port (`threads.ts`). Only the program's side starts the spawner
+  (`spawning.ts`), so no worker module imports one that starts it: a bundler refuses workers
+  that start each other. Every read of a shared memory asks for a view
+  as large as it reads (`memory.ts`'s `buffer`), since another thread may have grown it. The
+  design, and where a thread may wait, is `docs/multithreading.md`.
   `browser/` is not a family of `std` either: it stands between Rust and the platform.
   `host.js` is the platform's global object, typed by the generated `globals.ts` (written by
   `tooling/browser/`, so nothing depends on TypeScript's `lib.dom`). `Browser.attempt` turns
@@ -166,8 +174,10 @@ code in the parity suite and the vanilla playground.
   `src/oracle/`, and what their replays share in `comparisons.ts`.
 - `mirror/island/`: what a crate with islands stands on. `src/support.rs` runs an
   island function for an export, catches a panic with its message and every destructor run,
-  and hands the host what was written. Its panic hook prints nothing: the program reports
-  the panic that reaches it, and one the island catches itself is silent. `src/wire/` is
+  and hands the host what was written. Its panic hook prints nothing on a thread running an
+  island function for its caller: the program reports the panic that reaches it, and one the
+  island catches itself is silent. A thread the island spawned reports its panics through the
+  hook it found, as Rust's does (`tests/hook.rs`, in a process of its own). `src/wire/` is
   the island's half of the byte codec (`mod.rs`), how an export lends a function what the
   function borrows (`lend.rs`: `Lent`, and `LentMut` for what it borrows to change), and the
   handles of values that stay in the island (`handle.rs`). The compiler writes the support
@@ -203,7 +213,9 @@ code in the parity suite and the vanilla playground.
   nothing reaches, and a build script. `dependency_derive/` is a derive both use, which runs on
   the host. `either_two/` is a crate named `either` of a later major version than the one from
   crates.io `fixtures_dependent` also uses: two crates of one name in one build. `islands_dependency/` is a dependency of `fixtures_islands` with functions
-  set aside for an island.
+  set aside for an island. `threads/` (`fixtures_threads`) opts in to WebAssembly and runs
+  threads, so its island is compiled for them, apart from `fixtures_islands`, whose island
+  is not.
 - `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
   `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
   runtime's numeric modules, from the generators in `numeric-modules/`), `measure/` (bundle
@@ -249,7 +261,8 @@ provides) is an error, and so is a crate the package does not have, or `[island]
 the opt-in. Unknown keys are errors.
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
-`wasm32-wasip1`, into `<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it
+`wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs threads (an island
+that holds several crates' is compiled for threads when any of theirs is), into `<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it
 and every module with a binding imports that. The second run is `cargo rustc --lib
 --crate-type cdylib -Zbuild-std=std,panic_unwind` with `-C panic=unwind`, through the same
 wrapper: the first build of a target directory compiles the standard library and needs the

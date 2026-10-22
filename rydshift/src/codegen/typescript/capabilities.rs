@@ -28,6 +28,7 @@ pub(super) fn capabilities(wasm: Wasm) -> Capabilities {
         islands: match wasm {
             Wasm::Enabled => IslandSupport::Enabled(IslandHost {
                 target: IslandTarget::Wasm32Wasip1,
+                threaded: IslandTarget::Wasm32Wasip1Threads,
                 provides: host_imports(),
             }),
             Wasm::Disabled => IslandSupport::OptIn(OptInHint {

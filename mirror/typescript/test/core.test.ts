@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { RustPanic, panic } from "../src/lang/panic.ts";
 import { asRef, cell, fieldRef, indexRef, isRef, ref } from "../src/lang/ref.ts";
 import { some, unwrapSome } from "../src/option/option.ts";
@@ -33,21 +33,26 @@ describe("Closure", () => {
 });
 
 describe("core runtime contracts", () => {
-	it("runs a binary's main to completion", () => {
+	it("runs a binary's main to completion, and ends the process when it returns", () => {
 		const steps: string[] = [];
-		Process.run(() => {
+		const ended = vi.spyOn(process, "exit").mockImplementation((code) => {
+			throw new Error(`the process ended with ${String(code)}`);
+		});
+		expect(() => Process.run(() => {
 			steps.push("unit");
 			return undefined;
-		});
-		Process.runReporting((): Result<undefined, number> => {
+		})).toThrow("the process ended with 0");
+		expect(() => Process.runReporting((): Result<undefined, number> => {
 			steps.push("result");
 			return ok(undefined);
-		}, Process.reportResult(Process.reportUnit, I32.Debug));
-		Process.runReporting(() => {
+		}, Process.reportResult(Process.reportUnit, I32.Debug))).toThrow("the process ended with 0");
+		expect(() => Process.runReporting(() => {
 			steps.push("exit code");
 			return 0;
-		}, Process.reportExitCode);
+		}, Process.reportExitCode)).toThrow("the process ended with 0");
 		expect(steps).toEqual(["unit", "result", "exit code"]);
+		expect(ended).toHaveBeenCalledTimes(3);
+		ended.mockRestore();
 	});
 
 	it("reports the status a main's value ends the process with", () => {

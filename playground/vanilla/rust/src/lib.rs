@@ -6,6 +6,7 @@ mod cards;
 pub mod counting;
 mod page;
 mod signup;
+pub mod threads;
 
 use page::Page;
 
@@ -18,6 +19,7 @@ pub fn start() {
         .and_then(|()| browser::wire(&page))
         .and_then(|()| counting::wire(&page))
         .and_then(|()| signup::wire(&page))
+        .and_then(|()| threads::wire(&page))
     {
         rydshift_browser::console::error(page.scope(), &error.to_string());
     }

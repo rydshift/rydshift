@@ -1,5 +1,5 @@
 import { Formatter, toString as toStringFormatter } from "../fmt/fmt.ts";
-import { exit, ProcessExit, writeStderr } from "../io/io.ts";
+import { exit, inProcess, ProcessExit, writeStderr } from "../io/io.ts";
 import { panicReport, reportPanics, RustPanic } from "../lang/panic.ts";
 import type { Result } from "../result/index.ts";
 import type { Debug } from "../lang/traits.ts";
@@ -19,7 +19,8 @@ function terminate(status: number): undefined {
 /**
  * Runs `body` as the main thread: a panic is reported on standard error and ends the process
  * with status 101, as in Rust. Rust also prints the panic's source location, which generated
- * code does not carry.
+ * code does not carry. A process ends when `main` returns, with whatever threads of its island
+ * still run; a page goes on, since what `main` set up there runs when the page calls it.
  */
 function mainThread(body: () => undefined): undefined {
 	reportPanics();
@@ -30,7 +31,9 @@ function mainThread(body: () => undefined): undefined {
 		if (!(error instanceof RustPanic)) throw error;
 		writeStderr(panicReport(error.message));
 		terminate(PANIC_STATUS);
+		return;
 	}
+	if (inProcess()) terminate(0);
 }
 
 /** A binary's `fn main()`. */

@@ -1,5 +1,10 @@
+import { abort, flushStdout, inProcess, writeStderr } from "../io/io.ts";
 import { RustPanic } from "../lang/panic.ts";
-import { type Host, wasiHost } from "./wasi.ts";
+import { CANNOT_BLOCK, canBlock } from "./blocking.ts";
+import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits } from "./memory.ts";
+import { persistentSpawner, Spawner, spawnFromProgram } from "./spawning.ts";
+import { control } from "./threads.ts";
+import { type Host, refuseToWait, wasiHost } from "./wasi.ts";
 import { Reader, Writer, written } from "./wire.ts";
 
 // How a call into an island ended, as the `outcome` of the island's support says it.
@@ -14,6 +19,8 @@ const MESSAGE_LENGTH = "message_length";
 const INPUT = "input";
 const OUTPUT = "output";
 const OUTPUT_LENGTH = "output_length";
+/** The error number of a thread that cannot be started here. */
+const NOT_SUPPORTED = 58;
 /** What a WebAssembly module built as a library runs once before anything else in it. */
 const INITIALIZE = "_initialize";
 
@@ -32,6 +39,8 @@ export class Instance {
 		readonly exports: WebAssembly.Exports,
 		readonly memory: WebAssembly.Memory,
 		readonly host: Host,
+		/** Whether its threads share its memory, each in a worker of its own. */
+		readonly threaded: boolean,
 	) {}
 }
 
@@ -57,8 +66,16 @@ function entry(island: Island, name: string): Function {
 	return exported(island.instance.exports, `rydshift:${island.key}:${name}`);
 }
 
+/** Runs what a module built as a library runs once before anything else in it. */
+function initialized(exports: WebAssembly.Exports): undefined {
+	const initialize = exports[INITIALIZE];
+	if (typeof initialize === "function") initialize();
+}
+
 /** Instantiates the island in `bytes` and runs its initialisation. */
 export async function instantiate(bytes: BufferSource): Promise<Instance> {
+	const imported = importedMemory(bytesOf(bytes));
+	if (imported !== undefined) return instantiateThreaded(await WebAssembly.compile(bytes), imported);
 	let memory: WebAssembly.Memory | undefined;
 	const host = wasiHost(() => {
 		if (memory === undefined) throw new Error("the island reached its host before it had a memory");
@@ -69,9 +86,41 @@ export async function instantiate(bytes: BufferSource): Promise<Instance> {
 		throw new Error("the island exports no memory");
 	}
 	memory = instance.exports.memory;
-	const initialize = instance.exports[INITIALIZE];
-	if (typeof initialize === "function") initialize();
-	return new Instance(instance.exports, memory, host);
+	initialized(instance.exports);
+	return new Instance(instance.exports, memory, host, false);
+}
+
+/** The memory the threads of an island share, as large as `limits` asks, where they can run. */
+function sharedMemory(limits: MemoryLimits): WebAssembly.Memory {
+	if (!limits.shared || limits.maximum === undefined) throw new Error("the island imports a memory its threads cannot share");
+	if (typeof SharedArrayBuffer === "undefined") {
+		throw new Error("an island that runs threads needs memory its threads share, which a page has only when it is cross-origin isolated: serve it with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`");
+	}
+	if (typeof Worker === "undefined") throw new Error("an island that runs threads runs each in a worker, and there are no workers here");
+	return new WebAssembly.Memory({ initial: limits.initial, maximum: limits.maximum, shared: true });
+}
+
+/**
+ * Instantiates the island `module` compiled for threads, over a memory made for it as large
+ * as it asks. A thread's worker makes an instance of its own over the same memory, and only
+ * this one, the program's, is initialised. On a page the spawner of its threads runs from now
+ * on; where there is a process, it runs while threads do.
+ */
+async function instantiateThreaded(module: WebAssembly.Module, limits: MemoryLimits): Promise<Instance> {
+	const memory = sharedMemory(limits);
+	const shared = { module, memory, control: control() };
+	// A thread that may not wait starts no thread: nothing of the island then waits on it.
+	const waits = canBlock();
+	const spawner = inProcess() || !waits ? new Spawner(shared, false) : await persistentSpawner(shared);
+	const spawn = (argument: number): number => {
+		if (waits) return spawnFromProgram(spawner, argument);
+		refuseToWait(host);
+		return -NOT_SUPPORTED;
+	};
+	const host: Host = wasiHost(() => memory, { memory, spawn, spawned: false });
+	const instance = await WebAssembly.instantiate(module, host.imports);
+	initialized(instance.exports);
+	return new Instance(instance.exports, memory, host, true);
 }
 
 /** Reads the island at `location`, which is a file beside the module that asks for it. */
@@ -126,7 +175,7 @@ function message(island: Island): string {
 	if (typeof length !== "number" || typeof pointer !== "number") {
 		throw new Error("the island gave no message for a call that did not return");
 	}
-	return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(island.instance.memory.buffer, pointer, length));
+	return new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, pointer, length));
 }
 
 /**
@@ -134,6 +183,9 @@ function message(island: Island): string {
  * time the export returns, and is thrown here as the panic it is.
  */
 export function call(island: Island, name: string, ...values: Scalar[]): unknown {
+	// The island's threads write to the process themselves, after whatever of a line the
+	// program had waiting.
+	if (island.instance.threaded) flushStdout();
 	let value: unknown;
 	try {
 		value = exported(island.instance.exports, name)(...values);
@@ -141,7 +193,14 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 		// The island stopped where it stood. When its host had failed it, that is why.
 		const failure = island.instance.host.failure;
 		island.instance.host.failure = undefined;
-		throw failure === undefined ? error : failure.cause;
+		if (failure !== undefined) throw failure.cause;
+		// A thread that may not wait stops the island where it would: nothing of the program
+		// can go on from there, so it aborts.
+		if (island.instance.threaded && error instanceof WebAssembly.RuntimeError && !canBlock()) {
+			writeStderr(`rydshift: ${CANNOT_BLOCK}\n`);
+			abort();
+		}
+		throw error;
 	}
 	const failure = island.instance.host.failure;
 	if (failure !== undefined) {
@@ -184,12 +243,14 @@ function hand(island: Island, writer: Writer): undefined {
 	const input = address(island, INPUT, bytes.length);
 	if (input === 0) throw new Error(`the island has no room for the ${bytes.length} bytes of a call's arguments`);
 	// The island may have grown its memory to make the room: the buffer is asked for now.
-	new Uint8Array(island.instance.memory.buffer, input, bytes.length).set(bytes);
+	new Uint8Array(buffer(island.instance.memory, input + bytes.length), input, bytes.length).set(bytes);
 }
 
 /** The bytes the island left of its last call, to read. */
 function answer(island: Island): Reader {
-	return new Reader(new Uint8Array(island.instance.memory.buffer, address(island, OUTPUT), address(island, OUTPUT_LENGTH)));
+	const output = address(island, OUTPUT);
+	const length = address(island, OUTPUT_LENGTH);
+	return new Reader(bytes(island.instance.memory, output, length));
 }
 
 /**

@@ -56,7 +56,8 @@ function output(text: string, error: boolean): undefined {
 	if (typeof process !== "undefined") { (error ? process.stderr : process.stdout).write(text); return; }
 }
 
-function flushStdout(): undefined {
+/** Writes whatever of a line is waiting on standard output. */
+export function flushStdout(): undefined {
 	if (stdoutBuffer.length === 0) return;
 	const text = stdoutBuffer;
 	stdoutBuffer = "";
@@ -87,6 +88,11 @@ let ended = false;
 
 export function programEnded(): boolean {
 	return ended;
+}
+
+/** Whether the program runs as a process, which ends when its `main` returns. */
+export function inProcess(): boolean {
+	return typeof Deno !== "undefined" || typeof process !== "undefined";
 }
 
 /** `std::process::exit`: flushes standard output and ends the process with `code`. */

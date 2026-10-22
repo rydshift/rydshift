@@ -367,6 +367,26 @@ fn what_only_island_code_names_needs_no_export_and_is_not_reported() {
 }
 
 #[test]
+fn what_is_written_in_an_item_only_island_code_names_goes_with_it() {
+    // Item 8 is named only by item 3, an island, and item 7 is written in item 8.
+    let mut crate_facts = helper(Reach::Named(BTreeSet::new()));
+    crate_facts.reach = BTreeMap::from([(
+        symbol_id(8),
+        Reach::Named(BTreeSet::from([Owner::Item(symbol_id(3))])),
+    )]);
+    let selection = select(&crate_facts, &enabled(), &symbols());
+    assert!(selection.set_aside.contains(&symbol_id(8)));
+    assert!(selection.set_aside.contains(&symbol_id(7)));
+    // Written in an item that is translated, it is translated with it.
+    let translated = select(
+        &helper(Reach::Named(BTreeSet::new())),
+        &enabled(),
+        &symbols(),
+    );
+    assert!(!translated.set_aside.contains(&symbol_id(7)));
+}
+
+#[test]
 fn what_translated_code_names_has_to_be_reached_through_an_export() {
     let refusal = "rydshift: raw pointers need an island, and `item9` cannot be one: it is generic";
     // Item 5 is not set aside.
