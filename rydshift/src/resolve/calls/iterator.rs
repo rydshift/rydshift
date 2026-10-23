@@ -176,7 +176,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
         }
         let ordered = match function {
-            IterFunction::Min | IterFunction::Max => self.iterator_item_source_type(site),
+            IterFunction::Min | IterFunction::Max => {
+                let item = self.iterator_item_source_type(site);
+                if item.is_none() {
+                    self.resolver.error(
+                        span,
+                        "rydshift: `min` or `max` of an iterator whose items are not known here",
+                    );
+                }
+                item
+            }
             IterFunction::MinByKey | IterFunction::MaxByKey => generic_args.types().nth(1),
             IterFunction::RepeatN
             | IterFunction::IntoIter
@@ -311,7 +320,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     pub(super) fn iterator_item_source_type(&self, site: &CallSite<'tcx>) -> Option<Ty<'tcx>> {
         let iterator = self.call_argument_source_type(site)?.peel_refs();
-        self.iterator_item(iterator, TypingEnv::fully_monomorphized())
+        // Generic code's iterators yield what its bounds say they do.
+        self.iterator_item(iterator, self.typing_env)
     }
 
     /// What `iterator` yields, as `typing_env` normalizes it.

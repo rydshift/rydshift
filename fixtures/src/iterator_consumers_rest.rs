@@ -1,5 +1,15 @@
 //! The consumers and adapters of an iterator compute what Rust's do, in Rust's order.
 
+/// The largest and smallest of values generic code is handed, copied out and borrowed: the items
+/// are what the bounds say, so the comparison is the one the caller hands on.
+fn extremes<T: Ord + Copy>(values: &[T]) -> (Option<T>, Option<&T>, Option<T>) {
+    (
+        values.iter().copied().max(),
+        values.iter().min(),
+        values.iter().cloned().min(),
+    )
+}
+
 pub fn main() {
     let values = [3, 1, 4, 1, 5, 9, 2, 6];
     println!(
@@ -113,5 +123,10 @@ pub fn main() {
     println!(
         "rev enumerate {:?}",
         values.iter().rev().enumerate().take(2).collect::<Vec<_>>()
+    );
+    println!(
+        "generic {:?} {:?}",
+        extremes(&values),
+        extremes::<char>(&[])
     );
 }
