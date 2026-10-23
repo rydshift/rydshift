@@ -1,13 +1,60 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { FormData } from "./part-014.ts";
-import type { AbortSignal, EventTarget, InputDeviceCapabilities } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { NavigationDestination, NavigationHistoryEntry, Window } from "./part-033.ts";
-import type { MessagePort } from "./part-034.ts";
-import type { Notification } from "./part-035.ts";
-import type { URL } from "./part-038.ts";
-import type { MediaTrackConstraintSet } from "./part-047.ts";
+import type { AbortSignal, EventTarget } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { NavigationDestination, NavigationHistoryEntry, Window } from "./part-020.ts";
+import type { MessagePort } from "./part-021.ts";
+import type { InputDeviceCapabilities } from "./part-022.ts";
+import type { URL } from "./part-029.ts";
+import type { FormData } from "./part-039.ts";
+import type { NavigationScrollBehavior, NavigationType } from "./part-049.ts";
 import type { Point2D } from "./part-050.ts";
+
+export interface MediaTrackConstraintSet {
+	width?: unknown;
+	height?: unknown;
+	aspectRatio?: unknown;
+	frameRate?: unknown;
+	facingMode?: unknown;
+	resizeMode?: unknown;
+	sampleRate?: unknown;
+	sampleSize?: unknown;
+	echoCancellation?: unknown;
+	autoGainControl?: unknown;
+	noiseSuppression?: unknown;
+	latency?: unknown;
+	channelCount?: unknown;
+	deviceId?: unknown;
+	groupId?: unknown;
+	backgroundBlur?: unknown;
+	whiteBalanceMode?: unknown;
+	exposureMode?: unknown;
+	focusMode?: unknown;
+	pointsOfInterest?: unknown;
+	exposureCompensation?: unknown;
+	exposureTime?: unknown;
+	colorTemperature?: unknown;
+	iso?: unknown;
+	brightness?: unknown;
+	contrast?: unknown;
+	saturation?: unknown;
+	sharpness?: unknown;
+	focusDistance?: unknown;
+	pan?: unknown;
+	tilt?: unknown;
+	zoom?: unknown;
+	torch?: unknown;
+	gestureReactions?: unknown;
+	faceFraming?: unknown;
+	eyeGazeCorrection?: unknown;
+	voiceIsolation?: unknown;
+	humanFaceDetectionMode?: unknown;
+	backgroundSegmentationMask?: unknown;
+	displaySurface?: unknown;
+	logicalSurface?: unknown;
+	cursor?: unknown;
+	restrictOwnAudio?: unknown;
+	suppressLocalAudioPlayback?: unknown;
+}
 
 export interface MediaTrackConstraints {
 	width?: unknown;
@@ -196,8 +243,8 @@ export interface MouseEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	ctrlKey?: boolean;
 	shiftKey?: boolean;
 	altKey?: boolean;
@@ -328,41 +375,5 @@ export interface NavigationPreloadState {
 export interface NavigationReloadOptions {
 	info?: unknown;
 	state?: unknown;
-}
-
-export interface NavigationResult {
-
-}
-
-export type NavigationScrollBehavior = "after-transition" | "manual";
-
-export type NavigationTimingType = "navigate" | "reload" | "back_forward";
-
-export type NavigationType = "push" | "replace" | "reload" | "traverse";
-
-export interface NavigationUpdateCurrentEntryOptions {
-	state: unknown;
-}
-
-export interface NavigatorUABrandVersion {
-	brand?: string;
-	version?: string;
-}
-
-export interface NotificationAction {
-	action: string;
-	title: string;
-	navigate?: string;
-	icon?: string;
-}
-
-export type NotificationDirection = "auto" | "ltr" | "rtl";
-
-export interface NotificationEventInit {
-	bubbles?: boolean;
-	cancelable?: boolean;
-	composed?: boolean;
-	notification: Notification;
-	action?: string;
 }
 

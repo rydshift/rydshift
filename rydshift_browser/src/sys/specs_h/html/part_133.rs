@@ -4,155 +4,176 @@
 // again; never edit it.
 
 impl Window {
-    /// `Window.onkeyup`, written.
+    /// `Window.onstorage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onkeyup"))]
-    pub fn set_onkeyup(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onstorage"))]
+    pub fn set_onstorage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onload`.
+    /// `Window.onunhandledrejection`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onload"))]
-    pub fn onload(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onunhandledrejection"))]
+    pub fn onunhandledrejection(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.onload`, written.
+    /// `Window.onunhandledrejection`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onload"))]
-    pub fn set_onload(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onunhandledrejection"))]
+    pub fn set_onunhandledrejection(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onmousedown`.
+    /// `Window.onunload`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmousedown"))]
-    pub fn onmousedown(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onunload"))]
+    pub fn onunload(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.onmousedown`, written.
+    /// `Window.onunload`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmousedown"))]
-    pub fn set_onmousedown(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onunload"))]
+    pub fn set_onunload(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onmouseenter`.
+    /// `Window.origin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseenter"))]
-    pub fn onmouseenter(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    pub fn origin(&self) -> String {
         match self.absent {}
     }
 
-    /// `Window.onmouseenter`, written.
+    /// `Window.isSecureContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseenter"))]
-    pub fn set_onmouseenter(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "isSecureContext"))]
+    pub fn is_secure_context(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Window.onmouseleave`.
+    /// `Window.crossOriginIsolated`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseleave"))]
-    pub fn onmouseleave(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "crossOriginIsolated"))]
+    pub fn cross_origin_isolated(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Window.onmouseleave`, written.
+    /// `Window.reportError`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseleave"))]
-    pub fn set_onmouseleave(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "reportError"))]
+    pub fn report_error(&self, e: &JsValue) {
+        let _ = e;
         match self.absent {}
     }
 
-    /// `Window.onmousemove`.
+    /// `Window.btoa`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmousemove"))]
-    pub fn onmousemove(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "btoa", throws))]
+    pub fn btoa(&self, data: &str) -> Result<String, JsError> {
+        let _ = data;
         match self.absent {}
     }
 }
 
 impl Window {
-    /// `Window.onmousemove`, written.
+    /// `Window.atob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmousemove"))]
-    pub fn set_onmousemove(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "atob", throws))]
+    pub fn atob(&self, data: &str) -> Result<String, InvalidCharacterError> {
+        let _ = data;
         match self.absent {}
     }
 
-    /// `Window.onmouseout`.
+    /// `Window.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseout"))]
-    pub fn onmouseout(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
+    pub fn set_timeout(&self, handler: TimerHandler) -> Result<i32, JsError> {
+        let _ = handler;
         match self.absent {}
     }
 
-    /// `Window.onmouseout`, written.
+    /// `Window.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseout"))]
-    pub fn set_onmouseout(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
+    pub fn set_timeout_with_timeout(
+        &self,
+        handler: TimerHandler,
+        timeout: i32,
+    ) -> Result<i32, JsError> {
+        let _ = (handler, timeout);
         match self.absent {}
     }
 
-    /// `Window.onmouseover`.
+    /// `Window.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseover"))]
-    pub fn onmouseover(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws, variadic))]
+    pub fn set_timeout_with_timeout_and_arguments(
+        &self,
+        handler: TimerHandler,
+        timeout: i32,
+        arguments: &[JsValue],
+    ) -> Result<i32, JsError> {
+        let _ = (handler, timeout, arguments);
         match self.absent {}
     }
 
-    /// `Window.onmouseover`, written.
+    /// `Window.clearTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseover"))]
-    pub fn set_onmouseover(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
+    pub fn clear_timeout(&self) {
         match self.absent {}
     }
 
-    /// `Window.onmouseup`.
+    /// `Window.clearTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseup"))]
-    pub fn onmouseup(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
+    pub fn clear_timeout_with_id(&self, id: i32) {
+        let _ = id;
         match self.absent {}
     }
 
-    /// `Window.onmouseup`, written.
+    /// `Window.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseup"))]
-    pub fn set_onmouseup(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
+    pub fn set_interval(&self, handler: TimerHandler) -> Result<i32, JsError> {
+        let _ = handler;
         match self.absent {}
     }
 
-    /// `Window.onpaste`.
+    /// `Window.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpaste"))]
-    pub fn onpaste(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
+    pub fn set_interval_with_timeout(
+        &self,
+        handler: TimerHandler,
+        timeout: i32,
+    ) -> Result<i32, JsError> {
+        let _ = (handler, timeout);
         match self.absent {}
     }
 
-    /// `Window.onpaste`, written.
+    /// `Window.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpaste"))]
-    pub fn set_onpaste(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws, variadic))]
+    pub fn set_interval_with_timeout_and_arguments(
+        &self,
+        handler: TimerHandler,
+        timeout: i32,
+        arguments: &[JsValue],
+    ) -> Result<i32, JsError> {
+        let _ = (handler, timeout, arguments);
         match self.absent {}
     }
 
-    /// `Window.onresize`.
+    /// `Window.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onresize"))]
-    pub fn onresize(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    pub fn clear_interval(&self) {
         match self.absent {}
     }
 }

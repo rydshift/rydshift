@@ -165,6 +165,15 @@ impl GeolocationPositionError {
     pub const TIMEOUT: u16 = 3;
 }
 
+impl Navigator {
+    /// `Navigator.geolocation`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "geolocation", throws))]
+    pub fn geolocation(&self) -> Result<Geolocation, JsError> {
+        match self.absent {}
+    }
+}
+
 /// The dictionary `PositionOptions`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]

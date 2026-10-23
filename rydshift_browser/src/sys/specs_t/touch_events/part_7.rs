@@ -3,84 +3,78 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Window {
-    /// `Window.ontouchstart`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchstart"))]
-    pub fn ontouchstart(&self, feature: crate::features::WindowOntouchstart) -> JsValue {
-        let _ = feature;
+impl TouchEvent {
+    /// `new TouchEvent(..)`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.TouchEvent`).
+    #[cfg_attr(rydshift, rydshift::host(constructor = "TouchEvent", throws))]
+    pub fn new(
+        scope: &Window,
+        feature: crate::features::TouchEvent,
+        type_: &str,
+    ) -> Result<TouchEvent, JsError> {
+        let _ = (feature, type_);
+        match scope.absent {}
+    }
+
+    /// `new TouchEvent(..)`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.TouchEvent`).
+    #[cfg_attr(rydshift, rydshift::host(constructor = "TouchEvent", throws))]
+    pub fn new_with_event_init_dict(
+        scope: &Window,
+        feature: crate::features::TouchEvent,
+        type_: &str,
+        event_init_dict: &TouchEventInit,
+    ) -> Result<TouchEvent, JsError> {
+        let _ = (feature, type_, event_init_dict);
+        match scope.absent {}
+    }
+
+    /// `TouchEvent.touches`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.touches`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "touches"))]
+    pub fn touches(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.ontouchstart`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchstart"))]
-    pub fn set_ontouchstart(
-        &self,
-        feature: crate::features::WindowOntouchstart,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+    /// `TouchEvent.targetTouches`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.targetTouches`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "targetTouches"))]
+    pub fn target_touches(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.ontouchend`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchend"))]
-    pub fn ontouchend(&self, feature: crate::features::WindowOntouchend) -> JsValue {
-        let _ = feature;
+    /// `TouchEvent.changedTouches`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.changedTouches`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "changedTouches"))]
+    pub fn changed_touches(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.ontouchend`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchend"))]
-    pub fn set_ontouchend(
-        &self,
-        feature: crate::features::WindowOntouchend,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+    /// `TouchEvent.altKey`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.altKey`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "altKey"))]
+    pub fn alt_key(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Window.ontouchmove`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchmove"))]
-    pub fn ontouchmove(&self, feature: crate::features::WindowOntouchmove) -> JsValue {
-        let _ = feature;
+    /// `TouchEvent.metaKey`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.metaKey`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "metaKey"))]
+    pub fn meta_key(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Window.ontouchmove`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchmove"))]
-    pub fn set_ontouchmove(
-        &self,
-        feature: crate::features::WindowOntouchmove,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+    /// `TouchEvent.ctrlKey`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.ctrlKey`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "ctrlKey"))]
+    pub fn ctrl_key(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Window.ontouchcancel`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchcancel"))]
-    pub fn ontouchcancel(&self, feature: crate::features::WindowOntouchcancel) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `Window.ontouchcancel`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchcancel"))]
-    pub fn set_ontouchcancel(
-        &self,
-        feature: crate::features::WindowOntouchcancel,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+    /// `TouchEvent.shiftKey`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.shiftKey`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "shiftKey"))]
+    pub fn shift_key(&self) -> bool {
         match self.absent {}
     }
 }
@@ -145,10 +139,10 @@ pub struct TouchEventInit {
     pub view: Option<Option<Window>>,
     #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
-    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "ctrlKey"))]
     pub ctrl_key: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "shiftKey"))]

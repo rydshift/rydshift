@@ -4,154 +4,173 @@
 // again; never edit it.
 
 impl HtmlInputElement {
-    /// `HTMLInputElement.files`, written.
+    /// `HTMLInputElement.validationMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "files"))]
-    pub fn set_files(&self, value: Option<&FileList>) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "validationMessage"))]
+    pub fn validation_message(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.checkValidity`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
+    pub fn check_validity(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.reportValidity`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
+    pub fn report_validity(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.setCustomValidity`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "setCustomValidity"))]
+    pub fn set_custom_validity(&self, error: &str) {
+        let _ = error;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.labels`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "labels"))]
+    pub fn labels(&self) -> Option<NodeList> {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.select`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "select"))]
+    pub fn select(&self) {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.selectionStart`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "selectionStart"))]
+    pub fn selection_start(&self) -> Option<u32> {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.selectionStart`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "selectionStart"))]
+    pub fn set_selection_start(&self, value: Option<u32>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.formAction`.
+    /// `HTMLInputElement.selectionEnd`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formAction"))]
-    pub fn form_action(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "selectionEnd"))]
+    pub fn selection_end(&self) -> Option<u32> {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.formAction`, written.
+    /// `HTMLInputElement.selectionEnd`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formAction"))]
-    pub fn set_form_action(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "selectionEnd"))]
+    pub fn set_selection_end(&self, value: Option<u32>) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.formEnctype`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formEnctype"))]
-    pub fn form_enctype(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.formEnctype`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formEnctype"))]
-    pub fn set_form_enctype(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.formMethod`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formMethod"))]
-    pub fn form_method(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.formMethod`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formMethod"))]
-    pub fn set_form_method(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.formNoValidate`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formNoValidate"))]
-    pub fn form_no_validate(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.formNoValidate`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formNoValidate"))]
-    pub fn set_form_no_validate(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.formTarget`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formTarget"))]
-    pub fn form_target(&self) -> String {
         match self.absent {}
     }
 }
 
 impl HtmlInputElement {
-    /// `HTMLInputElement.formTarget`, written.
+    /// `HTMLInputElement.selectionDirection`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formTarget"))]
-    pub fn set_form_target(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "selectionDirection"))]
+    pub fn selection_direction(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.selectionDirection`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "selectionDirection"))]
+    pub fn set_selection_direction(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.height`.
+    /// `HTMLInputElement.setRangeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
-    pub fn height(&self) -> u32 {
+    #[cfg_attr(rydshift, rydshift::host(method = "setRangeText", throws))]
+    pub fn set_range_text_with_str(
+        &self,
+        replacement: &str,
+    ) -> Result<(), HtmlInputElementSetRangeTextError> {
+        let _ = replacement;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.height`, written.
+    /// `HTMLInputElement.setRangeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
-    pub fn set_height(&self, value: u32) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "setRangeText", throws))]
+    pub fn set_range_text_with_str_and_unsigned_long_and_unsigned_long(
+        &self,
+        replacement: &str,
+        start: u32,
+        end: u32,
+    ) -> Result<(), HtmlInputElementSetRangeTextError> {
+        let _ = (replacement, start, end);
         match self.absent {}
     }
 
-    /// `HTMLInputElement.indeterminate`.
+    /// `HTMLInputElement.setRangeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "indeterminate"))]
-    pub fn indeterminate(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(method = "setRangeText", throws))]
+    pub fn set_range_text_with_str_and_unsigned_long_and_unsigned_long_and_selection_mode(
+        &self,
+        replacement: &str,
+        start: u32,
+        end: u32,
+        selection_mode: SelectionMode,
+    ) -> Result<(), HtmlInputElementSetRangeTextError> {
+        let _ = (replacement, start, end, selection_mode);
         match self.absent {}
     }
 
-    /// `HTMLInputElement.indeterminate`, written.
+    /// `HTMLInputElement.setSelectionRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "indeterminate"))]
-    pub fn set_indeterminate(&self, value: bool) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "setSelectionRange", throws))]
+    pub fn set_selection_range(&self, start: u32, end: u32) -> Result<(), InvalidStateError> {
+        let _ = (start, end);
         match self.absent {}
     }
 
-    /// `HTMLInputElement.list`.
+    /// `HTMLInputElement.setSelectionRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "list"))]
-    pub fn list(&self) -> Option<HtmlDataListElement> {
+    #[cfg_attr(rydshift, rydshift::host(method = "setSelectionRange", throws))]
+    pub fn set_selection_range_with_direction(
+        &self,
+        start: u32,
+        end: u32,
+        direction: &str,
+    ) -> Result<(), InvalidStateError> {
+        let _ = (start, end, direction);
         match self.absent {}
     }
 
-    /// `HTMLInputElement.max`.
+    /// `HTMLInputElement.showPicker`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "max"))]
-    pub fn max(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "showPicker", throws))]
+    pub fn show_picker(&self) -> Result<(), HtmlInputElementShowPickerError> {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.max`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "max"))]
-    pub fn set_max(&self, value: &str) {
-        let _ = value;
+    /// `HTMLInputElement.align`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.align`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    pub fn align(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.maxLength`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxLength"))]
-    pub fn max_length(&self) -> i32 {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.maxLength`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "maxLength"))]
-    pub fn set_max_length(&self, value: i32) {
+    /// `HTMLInputElement.align`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.align`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }

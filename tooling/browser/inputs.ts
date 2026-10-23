@@ -2,16 +2,16 @@
 // algorithms (one commit of webref), MDN's browser-compat-data, and web-sys's bindings, whose
 // `catch` marks what Gecko's IDL says throws. What is fetched is kept under
 // `RYDSHIFT_BROWSER_INPUTS` (by default `target/browser-inputs`), so a second run reads it there.
-import { parseAll } from "npm:@webref/idl@3.85.0";
+import { parseAll } from "npm:@webref/idl@3.85.1";
 import webrefEvents from "npm:@webref/events@1.27.0/events.json" with { type: "json" };
-import compatData from "npm:@mdn/browser-compat-data@8.1.4" with { type: "json" };
+import compatData from "npm:@mdn/browser-compat-data@8.1.5" with { type: "json" };
 import { Compat } from "npm:compute-baseline@0.5.0/browser-compat-data";
 import { type Definition, definition } from "./idl.ts";
 import { type Access, memberKey } from "./throws.ts";
 import { codeUnitOrder } from "./order.ts";
 
-/** The webref commit tagged `@webref/idl@3.85.0`, whose algorithms are those of its IDL. */
-const WEBREF_COMMIT = "a4c00dd192d0b1e6fa5a6f9f48c7d87209e7abff";
+/** The webref commit tagged `@webref/idl@3.85.1`, whose algorithms are those of its IDL. */
+const WEBREF_COMMIT = "fcf4ac2b72fb43e66ea022f1337dc92ea4eb7fb0";
 const WEB_SYS_VERSION = "0.3.106";
 
 export type WebrefEvent = {

@@ -3,43 +3,142 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl BeforeUnloadEvent {
-    /// `BeforeUnloadEvent.returnValue`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.BeforeUnloadEvent.returnValue`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "returnValue"))]
-    pub fn return_value(&self, feature: crate::features::BeforeUnloadEventReturnValue) -> String {
+impl Sanitizer {
+    /// `new Sanitizer(..)`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.Sanitizer`).
+    #[cfg_attr(rydshift, rydshift::host(constructor = "Sanitizer", throws))]
+    pub fn new(
+        scope: &Window,
+        feature: crate::features::Sanitizer,
+    ) -> Result<Sanitizer, TypeError> {
         let _ = feature;
+        match scope.absent {}
+    }
+
+    /// `new Sanitizer(..)`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.Sanitizer`).
+    #[cfg_attr(rydshift, rydshift::host(constructor = "Sanitizer", throws))]
+    pub fn new_with_configuration(
+        scope: &Window,
+        feature: crate::features::Sanitizer,
+        configuration: SanitizerConfigOrSanitizerPresets,
+    ) -> Result<Sanitizer, TypeError> {
+        let _ = (feature, configuration);
+        match scope.absent {}
+    }
+
+    /// `Sanitizer.get`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.get`).
+    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    pub fn get(&self) -> SanitizerConfig {
         match self.absent {}
     }
 
-    /// `BeforeUnloadEvent.returnValue`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.BeforeUnloadEvent.returnValue`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "returnValue"))]
-    pub fn set_return_value(
+    /// `Sanitizer.allowElement`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.allowElement`).
+    #[cfg_attr(rydshift, rydshift::host(method = "allowElement"))]
+    pub fn allow_element(&self, element: SanitizerElementWithAttributes) -> bool {
+        let _ = element;
+        match self.absent {}
+    }
+
+    /// `Sanitizer.removeElement`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.removeElement`).
+    #[cfg_attr(rydshift, rydshift::host(method = "removeElement"))]
+    pub fn remove_element(&self, element: SanitizerElement) -> bool {
+        let _ = element;
+        match self.absent {}
+    }
+
+    /// `Sanitizer.replaceElementWithChildren`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.replaceElementWithChildren`).
+    #[cfg_attr(rydshift, rydshift::host(method = "replaceElementWithChildren"))]
+    pub fn replace_element_with_children(&self, element: SanitizerElement) -> bool {
+        let _ = element;
+        match self.absent {}
+    }
+
+    /// `Sanitizer.allowProcessingInstruction`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.Sanitizer.allowProcessingInstruction`).
+    #[cfg_attr(rydshift, rydshift::host(method = "allowProcessingInstruction"))]
+    pub fn allow_processing_instruction(
         &self,
-        feature: crate::features::BeforeUnloadEventReturnValue,
-        value: &str,
-    ) {
-        let _ = (feature, value);
+        feature: crate::features::SanitizerAllowProcessingInstruction,
+        pi: SanitizerPi,
+    ) -> bool {
+        let _ = (feature, pi);
+        match self.absent {}
+    }
+
+    /// `Sanitizer.removeProcessingInstruction`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.Sanitizer.removeProcessingInstruction`).
+    #[cfg_attr(rydshift, rydshift::host(method = "removeProcessingInstruction"))]
+    pub fn remove_processing_instruction(
+        &self,
+        feature: crate::features::SanitizerRemoveProcessingInstruction,
+        pi: SanitizerPi,
+    ) -> bool {
+        let _ = (feature, pi);
+        match self.absent {}
+    }
+
+    /// `Sanitizer.allowAttribute`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.allowAttribute`).
+    #[cfg_attr(rydshift, rydshift::host(method = "allowAttribute"))]
+    pub fn allow_attribute(&self, attribute: SanitizerAttribute) -> bool {
+        let _ = attribute;
+        match self.absent {}
+    }
+
+    /// `Sanitizer.removeAttribute`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.removeAttribute`).
+    #[cfg_attr(rydshift, rydshift::host(method = "removeAttribute"))]
+    pub fn remove_attribute(&self, attribute: SanitizerAttribute) -> bool {
+        let _ = attribute;
         match self.absent {}
     }
 }
 
-/// `NotRestoredReasonDetails`: [MDN](https://developer.mozilla.org/docs/Web/API/NotRestoredReasonDetails).
-/// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasonDetails`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NotRestoredReasonDetails"))]
-pub struct NotRestoredReasonDetails {
+impl Sanitizer {
+    /// `Sanitizer.setComments`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.setComments`).
+    #[cfg_attr(rydshift, rydshift::host(method = "setComments"))]
+    pub fn set_comments(&self, allow: bool) -> bool {
+        let _ = allow;
+        match self.absent {}
+    }
+
+    /// `Sanitizer.setDataAttributes`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.setDataAttributes`).
+    #[cfg_attr(rydshift, rydshift::host(method = "setDataAttributes"))]
+    pub fn set_data_attributes(&self, allow: bool) -> bool {
+        let _ = allow;
+        match self.absent {}
+    }
+
+    /// `Sanitizer.removeUnsafe`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Sanitizer.removeUnsafe`).
+    #[cfg_attr(rydshift, rydshift::host(method = "removeUnsafe"))]
+    pub fn remove_unsafe(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+/// `Navigator`: [MDN](https://developer.mozilla.org/docs/Web/API/Navigator).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "Navigator"))]
+pub struct Navigator {
     pub(in crate::sys) absent: Absent,
 }
 
-impl Clone for NotRestoredReasonDetails {
+impl Clone for Navigator {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for NotRestoredReasonDetails {
+impl PartialEq for Navigator {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -47,123 +146,18 @@ impl PartialEq for NotRestoredReasonDetails {
     }
 }
 
-impl Eq for NotRestoredReasonDetails {}
+impl Eq for Navigator {}
 
-impl Handle for NotRestoredReasonDetails {
+impl Handle for Navigator {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for NotRestoredReasonDetails {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NotRestoredReasonDetails"))]
+impl Interface for Navigator {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "Navigator"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
-    }
-}
-
-impl NotRestoredReasonDetails {
-    /// `NotRestoredReasonDetails.reason`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasonDetails.reason`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "reason"))]
-    pub fn reason(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `NotRestoredReasonDetails.toJSON`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasonDetails.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
-    pub fn to_json(&self) -> JsValue {
-        match self.absent {}
-    }
-}
-
-/// `NotRestoredReasons`: [MDN](https://developer.mozilla.org/docs/Web/API/NotRestoredReasons).
-/// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NotRestoredReasons"))]
-pub struct NotRestoredReasons {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for NotRestoredReasons {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for NotRestoredReasons {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for NotRestoredReasons {}
-
-impl Handle for NotRestoredReasons {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for NotRestoredReasons {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NotRestoredReasons"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl NotRestoredReasons {
-    /// `NotRestoredReasons.src`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons.src`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
-    pub fn src(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `NotRestoredReasons.id`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons.id`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
-    pub fn id(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `NotRestoredReasons.name`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `NotRestoredReasons.url`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons.url`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
-    pub fn url(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `NotRestoredReasons.reasons`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons.reasons`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "reasons"))]
-    pub fn reasons(&self) -> Option<Vec<NotRestoredReasonDetails>> {
-        match self.absent {}
-    }
-
-    /// `NotRestoredReasons.children`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons.children`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "children"))]
-    pub fn children(&self) -> Option<Vec<NotRestoredReasons>> {
-        match self.absent {}
-    }
-
-    /// `NotRestoredReasons.toJSON`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.NotRestoredReasons.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
-    pub fn to_json(&self) -> JsValue {
-        match self.absent {}
     }
 }

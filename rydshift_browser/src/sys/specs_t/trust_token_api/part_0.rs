@@ -3,20 +3,6 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl XmlHttpRequest {
-    /// `XMLHttpRequest.setPrivateToken`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XMLHttpRequest.setPrivateToken`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPrivateToken", throws))]
-    pub fn set_private_token(
-        &self,
-        feature: crate::features::XmlHttpRequestSetPrivateToken,
-        private_token: &PrivateToken,
-    ) -> Result<(), InvalidStateError> {
-        let _ = (feature, private_token);
-        match self.absent {}
-    }
-}
-
 impl Document {
     /// `Document.hasPrivateToken`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.hasPrivateToken`).
@@ -64,6 +50,20 @@ impl HtmliFrameElement {
         value: &str,
     ) {
         let _ = (feature, value);
+        match self.absent {}
+    }
+}
+
+impl XmlHttpRequest {
+    /// `XMLHttpRequest.setPrivateToken`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XMLHttpRequest.setPrivateToken`).
+    #[cfg_attr(rydshift, rydshift::host(method = "setPrivateToken", throws))]
+    pub fn set_private_token(
+        &self,
+        feature: crate::features::XmlHttpRequestSetPrivateToken,
+        private_token: &PrivateToken,
+    ) -> Result<(), InvalidStateError> {
+        let _ = (feature, private_token);
         match self.absent {}
     }
 }

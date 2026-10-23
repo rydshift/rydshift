@@ -3,15 +3,6 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl SvgStyleElement {
-    /// `SVGStyleElement.sheet`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sheet"))]
-    pub fn sheet(&self) -> Option<CssStyleSheet> {
-        match self.absent {}
-    }
-}
-
 impl Document {
     /// `Document.styleSheets`.
     /// Baseline widely available.
@@ -69,15 +60,6 @@ impl ProcessingInstruction {
     }
 }
 
-impl MathMlElement {
-    /// `MathMLElement.style`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
-    pub fn style(&self) -> CssStyleDeclaration {
-        match self.absent {}
-    }
-}
-
 impl HtmlElement {
     /// `HTMLElement.style`.
     /// Baseline widely available.
@@ -123,6 +105,15 @@ impl Window {
         pseudo_elt: Option<&str>,
     ) -> CssStyleDeclaration {
         let _ = (elt, pseudo_elt);
+        match self.absent {}
+    }
+}
+
+impl MathMlElement {
+    /// `MathMLElement.style`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    pub fn style(&self) -> CssStyleDeclaration {
         match self.absent {}
     }
 }

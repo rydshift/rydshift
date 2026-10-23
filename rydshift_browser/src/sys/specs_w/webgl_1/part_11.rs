@@ -3,213 +3,184 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl WebGl2RenderingContext {
-    /// `WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_ENABLED`.
-    pub const VERTEX_ATTRIB_ARRAY_ENABLED: u32 = 0x8622;
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.DEPTH_BUFFER_BIT`.
+    pub const DEPTH_BUFFER_BIT: u32 = 0x00000100;
 
-    /// `WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_SIZE`.
-    pub const VERTEX_ATTRIB_ARRAY_SIZE: u32 = 0x8623;
+    /// `WebGLRenderingContext.STENCIL_BUFFER_BIT`.
+    pub const STENCIL_BUFFER_BIT: u32 = 0x00000400;
 
-    /// `WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_STRIDE`.
-    pub const VERTEX_ATTRIB_ARRAY_STRIDE: u32 = 0x8624;
+    /// `WebGLRenderingContext.COLOR_BUFFER_BIT`.
+    pub const COLOR_BUFFER_BIT: u32 = 0x00004000;
 
-    /// `WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_TYPE`.
-    pub const VERTEX_ATTRIB_ARRAY_TYPE: u32 = 0x8625;
+    /// `WebGLRenderingContext.POINTS`.
+    pub const POINTS: u32 = 0x0000;
 
-    /// `WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_NORMALIZED`.
-    pub const VERTEX_ATTRIB_ARRAY_NORMALIZED: u32 = 0x886A;
+    /// `WebGLRenderingContext.LINES`.
+    pub const LINES: u32 = 0x0001;
 
-    /// `WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_POINTER`.
-    pub const VERTEX_ATTRIB_ARRAY_POINTER: u32 = 0x8645;
+    /// `WebGLRenderingContext.LINE_LOOP`.
+    pub const LINE_LOOP: u32 = 0x0002;
 
-    /// `WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING`.
-    pub const VERTEX_ATTRIB_ARRAY_BUFFER_BINDING: u32 = 0x889F;
+    /// `WebGLRenderingContext.LINE_STRIP`.
+    pub const LINE_STRIP: u32 = 0x0003;
 
-    /// `WebGL2RenderingContext.IMPLEMENTATION_COLOR_READ_TYPE`.
-    pub const IMPLEMENTATION_COLOR_READ_TYPE: u32 = 0x8B9A;
+    /// `WebGLRenderingContext.TRIANGLES`.
+    pub const TRIANGLES: u32 = 0x0004;
 
-    /// `WebGL2RenderingContext.IMPLEMENTATION_COLOR_READ_FORMAT`.
-    pub const IMPLEMENTATION_COLOR_READ_FORMAT: u32 = 0x8B9B;
+    /// `WebGLRenderingContext.TRIANGLE_STRIP`.
+    pub const TRIANGLE_STRIP: u32 = 0x0005;
 
-    /// `WebGL2RenderingContext.COMPILE_STATUS`.
-    pub const COMPILE_STATUS: u32 = 0x8B81;
+    /// `WebGLRenderingContext.TRIANGLE_FAN`.
+    pub const TRIANGLE_FAN: u32 = 0x0006;
 
-    /// `WebGL2RenderingContext.LOW_FLOAT`.
-    pub const LOW_FLOAT: u32 = 0x8DF0;
+    /// `WebGLRenderingContext.ZERO`.
+    pub const ZERO: u32 = 0;
 
-    /// `WebGL2RenderingContext.MEDIUM_FLOAT`.
-    pub const MEDIUM_FLOAT: u32 = 0x8DF1;
+    /// `WebGLRenderingContext.ONE`.
+    pub const ONE: u32 = 1;
 
-    /// `WebGL2RenderingContext.HIGH_FLOAT`.
-    pub const HIGH_FLOAT: u32 = 0x8DF2;
+    /// `WebGLRenderingContext.SRC_COLOR`.
+    pub const SRC_COLOR: u32 = 0x0300;
 
-    /// `WebGL2RenderingContext.LOW_INT`.
-    pub const LOW_INT: u32 = 0x8DF3;
+    /// `WebGLRenderingContext.ONE_MINUS_SRC_COLOR`.
+    pub const ONE_MINUS_SRC_COLOR: u32 = 0x0301;
 
-    /// `WebGL2RenderingContext.MEDIUM_INT`.
-    pub const MEDIUM_INT: u32 = 0x8DF4;
+    /// `WebGLRenderingContext.SRC_ALPHA`.
+    pub const SRC_ALPHA: u32 = 0x0302;
 
-    /// `WebGL2RenderingContext.HIGH_INT`.
-    pub const HIGH_INT: u32 = 0x8DF5;
+    /// `WebGLRenderingContext.ONE_MINUS_SRC_ALPHA`.
+    pub const ONE_MINUS_SRC_ALPHA: u32 = 0x0303;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER`.
-    pub const FRAMEBUFFER: u32 = 0x8D40;
+    /// `WebGLRenderingContext.DST_ALPHA`.
+    pub const DST_ALPHA: u32 = 0x0304;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER`.
-    pub const RENDERBUFFER: u32 = 0x8D41;
+    /// `WebGLRenderingContext.ONE_MINUS_DST_ALPHA`.
+    pub const ONE_MINUS_DST_ALPHA: u32 = 0x0305;
 
-    /// `WebGL2RenderingContext.RGBA4`.
-    pub const RGBA4: u32 = 0x8056;
+    /// `WebGLRenderingContext.DST_COLOR`.
+    pub const DST_COLOR: u32 = 0x0306;
 
-    /// `WebGL2RenderingContext.RGB5_A1`.
-    pub const RGB5_A1: u32 = 0x8057;
+    /// `WebGLRenderingContext.ONE_MINUS_DST_COLOR`.
+    pub const ONE_MINUS_DST_COLOR: u32 = 0x0307;
 
-    /// `WebGL2RenderingContext.RGBA8`.
-    pub const RGBA8: u32 = 0x8058;
+    /// `WebGLRenderingContext.SRC_ALPHA_SATURATE`.
+    pub const SRC_ALPHA_SATURATE: u32 = 0x0308;
 
-    /// `WebGL2RenderingContext.RGB565`.
-    pub const RGB565: u32 = 0x8D62;
+    /// `WebGLRenderingContext.FUNC_ADD`.
+    pub const FUNC_ADD: u32 = 0x8006;
 
-    /// `WebGL2RenderingContext.DEPTH_COMPONENT16`.
-    pub const DEPTH_COMPONENT16: u32 = 0x81A5;
+    /// `WebGLRenderingContext.BLEND_EQUATION`.
+    pub const BLEND_EQUATION: u32 = 0x8009;
 
-    /// `WebGL2RenderingContext.STENCIL_INDEX8`.
-    pub const STENCIL_INDEX8: u32 = 0x8D48;
+    /// `WebGLRenderingContext.BLEND_EQUATION_RGB`.
+    pub const BLEND_EQUATION_RGB: u32 = 0x8009;
 
-    /// `WebGL2RenderingContext.DEPTH_STENCIL`.
-    pub const DEPTH_STENCIL: u32 = 0x84F9;
+    /// `WebGLRenderingContext.BLEND_EQUATION_ALPHA`.
+    pub const BLEND_EQUATION_ALPHA: u32 = 0x883D;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_WIDTH`.
-    pub const RENDERBUFFER_WIDTH: u32 = 0x8D42;
+    /// `WebGLRenderingContext.FUNC_SUBTRACT`.
+    pub const FUNC_SUBTRACT: u32 = 0x800A;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_HEIGHT`.
-    pub const RENDERBUFFER_HEIGHT: u32 = 0x8D43;
+    /// `WebGLRenderingContext.FUNC_REVERSE_SUBTRACT`.
+    pub const FUNC_REVERSE_SUBTRACT: u32 = 0x800B;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_INTERNAL_FORMAT`.
-    pub const RENDERBUFFER_INTERNAL_FORMAT: u32 = 0x8D44;
+    /// `WebGLRenderingContext.BLEND_DST_RGB`.
+    pub const BLEND_DST_RGB: u32 = 0x80C8;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_RED_SIZE`.
-    pub const RENDERBUFFER_RED_SIZE: u32 = 0x8D50;
+    /// `WebGLRenderingContext.BLEND_SRC_RGB`.
+    pub const BLEND_SRC_RGB: u32 = 0x80C9;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_GREEN_SIZE`.
-    pub const RENDERBUFFER_GREEN_SIZE: u32 = 0x8D51;
+    /// `WebGLRenderingContext.BLEND_DST_ALPHA`.
+    pub const BLEND_DST_ALPHA: u32 = 0x80CA;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_BLUE_SIZE`.
-    pub const RENDERBUFFER_BLUE_SIZE: u32 = 0x8D52;
+    /// `WebGLRenderingContext.BLEND_SRC_ALPHA`.
+    pub const BLEND_SRC_ALPHA: u32 = 0x80CB;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_ALPHA_SIZE`.
-    pub const RENDERBUFFER_ALPHA_SIZE: u32 = 0x8D53;
+    /// `WebGLRenderingContext.CONSTANT_COLOR`.
+    pub const CONSTANT_COLOR: u32 = 0x8001;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_DEPTH_SIZE`.
-    pub const RENDERBUFFER_DEPTH_SIZE: u32 = 0x8D54;
+    /// `WebGLRenderingContext.ONE_MINUS_CONSTANT_COLOR`.
+    pub const ONE_MINUS_CONSTANT_COLOR: u32 = 0x8002;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_STENCIL_SIZE`.
-    pub const RENDERBUFFER_STENCIL_SIZE: u32 = 0x8D55;
+    /// `WebGLRenderingContext.CONSTANT_ALPHA`.
+    pub const CONSTANT_ALPHA: u32 = 0x8003;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE`.
-    pub const FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE: u32 = 0x8CD0;
+    /// `WebGLRenderingContext.ONE_MINUS_CONSTANT_ALPHA`.
+    pub const ONE_MINUS_CONSTANT_ALPHA: u32 = 0x8004;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_OBJECT_NAME`.
-    pub const FRAMEBUFFER_ATTACHMENT_OBJECT_NAME: u32 = 0x8CD1;
+    /// `WebGLRenderingContext.BLEND_COLOR`.
+    pub const BLEND_COLOR: u32 = 0x8005;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL`.
-    pub const FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL: u32 = 0x8CD2;
+    /// `WebGLRenderingContext.ARRAY_BUFFER`.
+    pub const ARRAY_BUFFER: u32 = 0x8892;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE`.
-    pub const FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE: u32 = 0x8CD3;
+    /// `WebGLRenderingContext.ELEMENT_ARRAY_BUFFER`.
+    pub const ELEMENT_ARRAY_BUFFER: u32 = 0x8893;
 
-    /// `WebGL2RenderingContext.COLOR_ATTACHMENT0`.
-    pub const COLOR_ATTACHMENT0: u32 = 0x8CE0;
+    /// `WebGLRenderingContext.ARRAY_BUFFER_BINDING`.
+    pub const ARRAY_BUFFER_BINDING: u32 = 0x8894;
 
-    /// `WebGL2RenderingContext.DEPTH_ATTACHMENT`.
-    pub const DEPTH_ATTACHMENT: u32 = 0x8D00;
+    /// `WebGLRenderingContext.ELEMENT_ARRAY_BUFFER_BINDING`.
+    pub const ELEMENT_ARRAY_BUFFER_BINDING: u32 = 0x8895;
 
-    /// `WebGL2RenderingContext.STENCIL_ATTACHMENT`.
-    pub const STENCIL_ATTACHMENT: u32 = 0x8D20;
+    /// `WebGLRenderingContext.STREAM_DRAW`.
+    pub const STREAM_DRAW: u32 = 0x88E0;
 
-    /// `WebGL2RenderingContext.DEPTH_STENCIL_ATTACHMENT`.
-    pub const DEPTH_STENCIL_ATTACHMENT: u32 = 0x821A;
+    /// `WebGLRenderingContext.STATIC_DRAW`.
+    pub const STATIC_DRAW: u32 = 0x88E4;
 
-    /// `WebGL2RenderingContext.NONE`.
-    pub const NONE: u32 = 0;
+    /// `WebGLRenderingContext.DYNAMIC_DRAW`.
+    pub const DYNAMIC_DRAW: u32 = 0x88E8;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_COMPLETE`.
-    pub const FRAMEBUFFER_COMPLETE: u32 = 0x8CD5;
+    /// `WebGLRenderingContext.BUFFER_SIZE`.
+    pub const BUFFER_SIZE: u32 = 0x8764;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_INCOMPLETE_ATTACHMENT`.
-    pub const FRAMEBUFFER_INCOMPLETE_ATTACHMENT: u32 = 0x8CD6;
+    /// `WebGLRenderingContext.BUFFER_USAGE`.
+    pub const BUFFER_USAGE: u32 = 0x8765;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT`.
-    pub const FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT: u32 = 0x8CD7;
+    /// `WebGLRenderingContext.CURRENT_VERTEX_ATTRIB`.
+    pub const CURRENT_VERTEX_ATTRIB: u32 = 0x8626;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_INCOMPLETE_DIMENSIONS`.
-    pub const FRAMEBUFFER_INCOMPLETE_DIMENSIONS: u32 = 0x8CD9;
+    /// `WebGLRenderingContext.FRONT`.
+    pub const FRONT: u32 = 0x0404;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_UNSUPPORTED`.
-    pub const FRAMEBUFFER_UNSUPPORTED: u32 = 0x8CDD;
+    /// `WebGLRenderingContext.BACK`.
+    pub const BACK: u32 = 0x0405;
 
-    /// `WebGL2RenderingContext.FRAMEBUFFER_BINDING`.
-    pub const FRAMEBUFFER_BINDING: u32 = 0x8CA6;
+    /// `WebGLRenderingContext.FRONT_AND_BACK`.
+    pub const FRONT_AND_BACK: u32 = 0x0408;
 
-    /// `WebGL2RenderingContext.RENDERBUFFER_BINDING`.
-    pub const RENDERBUFFER_BINDING: u32 = 0x8CA7;
+    /// `WebGLRenderingContext.CULL_FACE`.
+    pub const CULL_FACE: u32 = 0x0B44;
 
-    /// `WebGL2RenderingContext.MAX_RENDERBUFFER_SIZE`.
-    pub const MAX_RENDERBUFFER_SIZE: u32 = 0x84E8;
+    /// `WebGLRenderingContext.BLEND`.
+    pub const BLEND: u32 = 0x0BE2;
 
-    /// `WebGL2RenderingContext.INVALID_FRAMEBUFFER_OPERATION`.
-    pub const INVALID_FRAMEBUFFER_OPERATION: u32 = 0x0506;
+    /// `WebGLRenderingContext.DITHER`.
+    pub const DITHER: u32 = 0x0BD0;
 
-    /// `WebGL2RenderingContext.UNPACK_FLIP_Y_WEBGL`.
-    pub const UNPACK_FLIP_Y_WEBGL: u32 = 0x9240;
+    /// `WebGLRenderingContext.STENCIL_TEST`.
+    pub const STENCIL_TEST: u32 = 0x0B90;
 
-    /// `WebGL2RenderingContext.UNPACK_PREMULTIPLY_ALPHA_WEBGL`.
-    pub const UNPACK_PREMULTIPLY_ALPHA_WEBGL: u32 = 0x9241;
+    /// `WebGLRenderingContext.DEPTH_TEST`.
+    pub const DEPTH_TEST: u32 = 0x0B71;
 
-    /// `WebGL2RenderingContext.CONTEXT_LOST_WEBGL`.
-    pub const CONTEXT_LOST_WEBGL: u32 = 0x9242;
+    /// `WebGLRenderingContext.SCISSOR_TEST`.
+    pub const SCISSOR_TEST: u32 = 0x0C11;
 
-    /// `WebGL2RenderingContext.UNPACK_COLORSPACE_CONVERSION_WEBGL`.
-    pub const UNPACK_COLORSPACE_CONVERSION_WEBGL: u32 = 0x9243;
+    /// `WebGLRenderingContext.POLYGON_OFFSET_FILL`.
+    pub const POLYGON_OFFSET_FILL: u32 = 0x8037;
 
-    /// `WebGL2RenderingContext.BROWSER_DEFAULT_WEBGL`.
-    pub const BROWSER_DEFAULT_WEBGL: u32 = 0x9244;
-}
+    /// `WebGLRenderingContext.SAMPLE_ALPHA_TO_COVERAGE`.
+    pub const SAMPLE_ALPHA_TO_COVERAGE: u32 = 0x809E;
 
-/// `WebGLObject`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLObject).
-/// Shipped by Blink, not by every engine (browser-compat-data `api.WebGLObject`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLObject"))]
-pub struct WebGlObject {
-    pub(in crate::sys) absent: Absent,
-}
+    /// `WebGLRenderingContext.SAMPLE_COVERAGE`.
+    pub const SAMPLE_COVERAGE: u32 = 0x80A0;
 
-impl Clone for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+    /// `WebGLRenderingContext.NO_ERROR`.
+    pub const NO_ERROR: u32 = 0;
 
-impl PartialEq for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for WebGlObject {}
-
-impl Handle for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLObject"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
+    /// `WebGLRenderingContext.INVALID_ENUM`.
+    pub const INVALID_ENUM: u32 = 0x0500;
 }

@@ -117,26 +117,6 @@ impl SerialPort {
     }
 }
 
-impl Navigator {
-    /// `Navigator.serial`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Navigator.serial`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serial"))]
-    pub fn serial(&self, feature: crate::features::NavigatorSerial) -> Serial {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
-impl WorkerNavigator {
-    /// `WorkerNavigator.serial`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WorkerNavigator.serial`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serial"))]
-    pub fn serial(&self, feature: crate::features::WorkerNavigatorSerial) -> Serial {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 /// The dictionary `SerialPortRequestOptions`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]
@@ -157,4 +137,34 @@ pub struct SerialPortInfo {
     pub usb_product_id: Option<u16>,
     #[cfg_attr(rydshift, rydshift::host(member = "bluetoothServiceClassId"))]
     pub bluetooth_service_class_id: Option<BluetoothServiceUuid>,
+}
+
+/// The dictionary `SerialOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone)]
+pub struct SerialOptions {
+    #[cfg_attr(rydshift, rydshift::host(member = "baudRate"))]
+    pub baud_rate: u32,
+    #[cfg_attr(rydshift, rydshift::host(member = "dataBits"))]
+    pub data_bits: Option<u8>,
+    #[cfg_attr(rydshift, rydshift::host(member = "stopBits"))]
+    pub stop_bits: Option<u8>,
+    #[cfg_attr(rydshift, rydshift::host(member = "parity"))]
+    pub parity: Option<ParityType>,
+    #[cfg_attr(rydshift, rydshift::host(member = "bufferSize"))]
+    pub buffer_size: Option<u32>,
+    #[cfg_attr(rydshift, rydshift::host(member = "flowControl"))]
+    pub flow_control: Option<FlowControlType>,
+}
+
+/// The dictionary `SerialOutputSignals`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct SerialOutputSignals {
+    #[cfg_attr(rydshift, rydshift::host(member = "dataTerminalReady"))]
+    pub data_terminal_ready: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "requestToSend"))]
+    pub request_to_send: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "break"))]
+    pub break_: Option<bool>,
 }

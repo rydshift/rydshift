@@ -29,6 +29,8 @@ pub enum CollectionMethod {
     /// A hash map or set turned into an iterator, which drops the state that made its hashers.
     IntoIter,
     DropVacant,
+    /// A B-tree's entries in the order dropping it drops them: node by node, not by key.
+    DropOrder,
 }
 
 impl CollectionMethod {
@@ -60,6 +62,7 @@ impl CollectionMethod {
             Self::Iter => "iter",
             Self::IntoIter => "intoIter",
             Self::DropVacant => "dropVacant",
+            Self::DropOrder => "dropOrder",
         }
     }
 }

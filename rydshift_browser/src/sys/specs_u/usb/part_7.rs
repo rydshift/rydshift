@@ -145,16 +145,6 @@ impl UsbEndpoint {
     }
 }
 
-impl Navigator {
-    /// `Navigator.usb`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.usb`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "usb"))]
-    pub fn usb(&self, feature: crate::features::NavigatorUsb) -> Usb {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 /// The dictionary `USBDeviceRequestOptions`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone)]

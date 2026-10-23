@@ -129,20 +129,6 @@ pub struct AuthenticatorSelectionCriteria {
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]
 pub struct AuthenticationExtensionsClientInputs {
-    #[cfg_attr(rydshift, rydshift::host(member = "appid"))]
-    pub appid: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "appidExclude"))]
-    pub appid_exclude: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "credProps"))]
-    pub cred_props: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "prf"))]
-    pub prf: Option<AuthenticationExtensionsPrfInputs>,
-    #[cfg_attr(rydshift, rydshift::host(member = "largeBlob"))]
-    pub large_blob: Option<AuthenticationExtensionsLargeBlobInputs>,
-    #[cfg_attr(rydshift, rydshift::host(member = "remoteClientDataJSON"))]
-    pub remote_client_data_json: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "payment"))]
-    pub payment: Option<AuthenticationExtensionsPaymentInputs>,
     #[cfg_attr(rydshift, rydshift::host(member = "credentialProtectionPolicy"))]
     pub credential_protection_policy: Option<String>,
     #[cfg_attr(rydshift, rydshift::host(member = "enforceCredentialProtectionPolicy"))]
@@ -159,6 +145,20 @@ pub struct AuthenticationExtensionsClientInputs {
     pub hmac_create_secret: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "hmacGetSecret"))]
     pub hmac_get_secret: Option<HmacGetSecretInput>,
+    #[cfg_attr(rydshift, rydshift::host(member = "payment"))]
+    pub payment: Option<AuthenticationExtensionsPaymentInputs>,
+    #[cfg_attr(rydshift, rydshift::host(member = "appid"))]
+    pub appid: Option<String>,
+    #[cfg_attr(rydshift, rydshift::host(member = "appidExclude"))]
+    pub appid_exclude: Option<String>,
+    #[cfg_attr(rydshift, rydshift::host(member = "credProps"))]
+    pub cred_props: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "prf"))]
+    pub prf: Option<AuthenticationExtensionsPrfInputs>,
+    #[cfg_attr(rydshift, rydshift::host(member = "largeBlob"))]
+    pub large_blob: Option<AuthenticationExtensionsLargeBlobInputs>,
+    #[cfg_attr(rydshift, rydshift::host(member = "remoteClientDataJSON"))]
+    pub remote_client_data_json: Option<String>,
 }
 
 /// The dictionary `AuthenticationExtensionsPRFValues`.

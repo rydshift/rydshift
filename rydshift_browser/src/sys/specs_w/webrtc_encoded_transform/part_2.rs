@@ -115,31 +115,6 @@ impl RtcTransformEvent {
     }
 }
 
-impl DedicatedWorkerGlobalScope {
-    /// `DedicatedWorkerGlobalScope.onrtctransform`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DedicatedWorkerGlobalScope.rtctransform_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onrtctransform"))]
-    pub fn onrtctransform(
-        &self,
-        feature: crate::features::DedicatedWorkerGlobalScopeOnrtctransform,
-    ) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `DedicatedWorkerGlobalScope.onrtctransform`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DedicatedWorkerGlobalScope.rtctransform_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onrtctransform"))]
-    pub fn set_onrtctransform(
-        &self,
-        feature: crate::features::DedicatedWorkerGlobalScopeOnrtctransform,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-}
-
 /// The dictionary `RTCEncodedVideoFrameOptions`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]
@@ -182,4 +157,34 @@ pub struct RtcEncodedVideoFrameMetadata {
     pub temporal_index: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "timestamp"))]
     pub timestamp: Option<i64>,
+}
+
+/// The dictionary `RTCEncodedFrameMetadata`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct RtcEncodedFrameMetadata {
+    #[cfg_attr(rydshift, rydshift::host(member = "synchronizationSource"))]
+    pub synchronization_source: Option<u32>,
+    #[cfg_attr(rydshift, rydshift::host(member = "payloadType"))]
+    pub payload_type: Option<u8>,
+    #[cfg_attr(rydshift, rydshift::host(member = "contributingSources"))]
+    pub contributing_sources: Option<Vec<u32>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "rtpTimestamp"))]
+    pub rtp_timestamp: Option<u32>,
+    #[cfg_attr(rydshift, rydshift::host(member = "receiveTime"))]
+    pub receive_time: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "captureTime"))]
+    pub capture_time: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "senderCaptureTimeOffset"))]
+    pub sender_capture_time_offset: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "mimeType"))]
+    pub mime_type: Option<String>,
+}
+
+/// The dictionary `RTCEncodedAudioFrameOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct RtcEncodedAudioFrameOptions {
+    #[cfg_attr(rydshift, rydshift::host(member = "metadata"))]
+    pub metadata: Option<RtcEncodedAudioFrameMetadata>,
 }

@@ -19,161 +19,184 @@ impl XrPlaneSet {
     }
 }
 
-/// Proof that the scope has `EXT_float_blend`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EXT_float_blend`).
+/// Proof that the scope has `XRCompositionLayer`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRCompositionLayer`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct ExtFloatBlend {
+pub struct XrCompositionLayer {
     _detected: (),
 }
 
-impl ExtFloatBlend {
+impl XrCompositionLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "EXT_float_blend"))]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `RTCRtpScriptTransform`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransform`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RtcRtpScriptTransform {
-    _detected: (),
-}
-
-impl RtcRtpScriptTransform {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCRtpScriptTransform"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRCompositionLayer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `RTCRtpScriptTransformer`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer`).
+/// Proof that the scope has `XRProjectionLayer`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RtcRtpScriptTransformer {
+pub struct XrProjectionLayer {
     _detected: (),
 }
 
-impl RtcRtpScriptTransformer {
+impl XrProjectionLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCRtpScriptTransformer"))]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRProjectionLayer"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `RTCRtpScriptTransformer.generateKeyFrame`.
-/// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.generateKeyFrame`).
+/// Proof that the scope has `XRQuadLayer`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RtcRtpScriptTransformerGenerateKeyFrame {
+pub struct XrQuadLayer {
     _detected: (),
 }
 
-impl RtcRtpScriptTransformerGenerateKeyFrame {
+impl XrQuadLayer {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRQuadLayer"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `XRCylinderLayer`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRCylinderLayer`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct XrCylinderLayer {
+    _detected: (),
+}
+
+impl XrCylinderLayer {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRCylinderLayer"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `XREquirectLayer`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XREquirectLayer`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct XrEquirectLayer {
+    _detected: (),
+}
+
+impl XrEquirectLayer {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XREquirectLayer"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `XRCubeLayer`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct XrCubeLayer {
+    _detected: (),
+}
+
+impl XrCubeLayer {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRCubeLayer"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `XRSubImage`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRSubImage`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct XrSubImage {
+    _detected: (),
+}
+
+impl XrSubImage {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRSubImage"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `XRWebGLSubImage`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct XrWebGlSubImage {
+    _detected: (),
+}
+
+impl XrWebGlSubImage {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRWebGLSubImage"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `XRWebGLBinding`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct XrWebGlBinding {
+    _detected: (),
+}
+
+impl XrWebGlBinding {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRWebGLBinding"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `XRWebGLBinding.nativeProjectionScaleFactor`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.nativeProjectionScaleFactor`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct XrWebGlBindingNativeProjectionScaleFactor {
+    _detected: (),
+}
+
+impl XrWebGlBindingNativeProjectionScaleFactor {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "RTCRtpScriptTransformer.generateKeyFrame")
+        rydshift::host(detect_member = "XRWebGLBinding.nativeProjectionScaleFactor")
     )]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `RTCTransformEvent`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCTransformEvent`).
+/// Proof that the scope has `XRWebGLBinding.usesDepthValues`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.usesDepthValues`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RtcTransformEvent {
+pub struct XrWebGlBindingUsesDepthValues {
     _detected: (),
 }
 
-impl RtcTransformEvent {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCTransformEvent"))]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `WebGL2RenderingContext.makeXRCompatible`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.WebGL2RenderingContext.makeXRCompatible`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WebGl2RenderingContextMakeXrCompatible {
-    _detected: (),
-}
-
-impl WebGl2RenderingContextMakeXrCompatible {
+impl XrWebGlBindingUsesDepthValues {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "WebGL2RenderingContext.makeXRCompatible")
+        rydshift::host(detect_member = "XRWebGLBinding.usesDepthValues")
     )]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `WebGL2RenderingContext.drawingBufferFormat`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferFormat`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WebGl2RenderingContextDrawingBufferFormat {
-    _detected: (),
-}
-
-impl WebGl2RenderingContextDrawingBufferFormat {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "WebGL2RenderingContext.drawingBufferFormat")
-    )]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `WebGL2RenderingContext.drawingBufferColorSpace`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferColorSpace`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WebGl2RenderingContextDrawingBufferColorSpace {
-    _detected: (),
-}
-
-impl WebGl2RenderingContextDrawingBufferColorSpace {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "WebGL2RenderingContext.drawingBufferColorSpace")
-    )]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `WebGL2RenderingContext.unpackColorSpace`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WebGL2RenderingContext.unpackColorSpace`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WebGl2RenderingContextUnpackColorSpace {
-    _detected: (),
-}
-
-impl WebGl2RenderingContextUnpackColorSpace {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "WebGL2RenderingContext.unpackColorSpace")
-    )]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }

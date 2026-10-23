@@ -1,14 +1,35 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { GPUBuffer, GPUShaderModule, GPUTexture } from "./part-001.ts";
-import type { GPUError } from "./part-002.ts";
-import type { Highlight } from "./part-012.ts";
-import type { ShadowRoot } from "./part-022.ts";
-import type { AbstractRange } from "./part-023.ts";
-import type { HIDDevice } from "./part-025.ts";
-import type { Gamepad, URL } from "./part-038.ts";
+import type { Highlight } from "./part-006.ts";
+import type { ShadowRoot } from "./part-009.ts";
+import type { AbstractRange } from "./part-010.ts";
+import type { Gamepad } from "./part-013.ts";
+import type { HIDDevice } from "./part-014.ts";
+import type { URL } from "./part-029.ts";
+import type { GPUBuffer, GPUError, GPUPipelineLayout, GPUShaderModule, GPUTexture } from "./part-035.ts";
 import type { ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
-import type { GPUExtent3DDict, GPUOrigin3DDict } from "./part-044.ts";
-import type { MediaTrackConstraintSet } from "./part-047.ts";
+import type { GPUAutoLayoutMode } from "./part-043.ts";
+import type { GPUCompareFunction, GPUExtent3DDict, GPUOrigin3DDict } from "./part-044.ts";
+import type { MediaTrackConstraintSet } from "./part-048.ts";
+
+export interface GPUShaderModuleCompilationHint {
+	entryPoint: string | URL;
+	layout?: GPUPipelineLayout | GPUAutoLayoutMode;
+}
+
+export interface GPUShaderModuleDescriptor {
+	label?: string | URL;
+	code: string | URL;
+	compilationHints?: Iterable<GPUShaderModuleCompilationHint>;
+}
+
+export interface GPUStencilFaceState {
+	compare?: GPUCompareFunction;
+	failOp?: GPUStencilOperation;
+	depthFailOp?: GPUStencilOperation;
+	passOp?: GPUStencilOperation;
+}
+
+export type GPUStencilOperation = "keep" | "zero" | "replace" | "invert" | "increment-clamp" | "decrement-clamp" | "increment-wrap" | "decrement-wrap";
 
 export type GPUStorageTextureAccess = "write-only" | "read-only" | "read-write";
 
@@ -315,29 +336,5 @@ export type IDBTransactionMode = "readonly" | "readwrite" | "versionchange";
 
 export interface IDBTransactionOptions {
 	durability?: IDBTransactionDurability;
-}
-
-export interface IDBVersionChangeEventInit {
-	bubbles?: boolean;
-	cancelable?: boolean;
-	composed?: boolean;
-	oldVersion?: number;
-	newVersion?: number | null;
-}
-
-export interface IIRFilterOptions {
-	channelCount?: number;
-	channelCountMode?: ChannelCountMode;
-	channelInterpretation?: ChannelInterpretation;
-	feedforward: Iterable<number>;
-	feedback: Iterable<number>;
-}
-
-export type IPAddressSpace = "public" | "local" | "loopback";
-
-export interface IdentityCredentialDisconnectOptions {
-	configURL: string | URL;
-	clientId: string | URL;
-	accountHint: string | URL;
 }
 

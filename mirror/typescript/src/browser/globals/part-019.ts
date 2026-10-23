@@ -1,368 +1,233 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { CSSStyleSheet } from "./part-008.ts";
-import type { SVGAngle, SVGAnimatedAngle, SVGAnimatedEnumeration, SVGAnimatedLength, SVGAnimatedLengthList, SVGAnimatedNumberList, SVGAnimatedRect, SVGAnimatedString, SVGElement, SVGGeometryElement, SVGGraphicsElement, SVGLength, SVGNumber } from "./part-018.ts";
-import type { Element } from "./part-023.ts";
-import type { DOMMatrix2DInit, DOMPointInit } from "./part-042.ts";
+import type { File, FileList } from "./part-000.ts";
+import type { Event, EventTarget, Node, NodeList } from "./part-008.ts";
+import type { ShadowRoot } from "./part-009.ts";
+import type { Element } from "./part-010.ts";
+import type { FileSystemEntry } from "./part-011.ts";
+import type { FileSystemHandle } from "./part-013.ts";
+import type { HTMLElement } from "./part-014.ts";
+import type { HTMLFormElement } from "./part-017.ts";
+import type { ValidityState } from "./part-018.ts";
+import type { PerformanceEntry } from "./part-025.ts";
+import type { MouseEvent } from "./part-026.ts";
+import type { URL } from "./part-029.ts";
+import type { FormData } from "./part-039.ts";
+import type { CloseWatcherOptions, CommandEventInit } from "./part-041.ts";
+import type { DragEventInit, ElementDefinitionOptions } from "./part-043.ts";
+import type { ToggleEventInit } from "./part-053.ts";
+import type { ValidityStateFlags } from "./part-054.ts";
 
-export interface SVGSVGElement extends SVGGraphicsElement {
-	readonly x: SVGAnimatedLength;
-	readonly y: SVGAnimatedLength;
-	readonly width: SVGAnimatedLength;
-	readonly height: SVGAnimatedLength;
-	currentScale: number;
-	deselectAll(): void;
-	createSVGNumber(): SVGNumber;
-	createSVGLength(): SVGLength;
-	createSVGAngle(): SVGAngle;
-	createSVGTransform(): SVGTransform;
-	createSVGTransformFromMatrix(matrix?: DOMMatrix2DInit): SVGTransform;
-	getElementById(elementId: string): Element | null;
-	suspendRedraw(maxWaitMilliseconds: number): number;
-	unsuspendRedraw(suspendHandleID: number): void;
-	unsuspendRedrawAll(): void;
-	forceRedraw(): void;
-	pauseAnimations(): void;
-	unpauseAnimations(): void;
-	animationsPaused(): boolean;
-	getCurrentTime(): number;
-	setCurrentTime(seconds: number): void;
-	readonly viewBox: SVGAnimatedRect;
-	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
-	onafterprint: unknown;
-	onbeforeprint: unknown;
-	onbeforeunload?: unknown;
-	onhashchange: unknown;
-	onlanguagechange: unknown;
-	onmessage: unknown;
-	onmessageerror: unknown;
-	onoffline: unknown;
-	ononline: unknown;
-	onpagehide: unknown;
-	onpagereveal?: unknown;
-	onpageshow: unknown;
-	onpageswap?: unknown;
-	onpopstate: unknown;
-	onrejectionhandled: unknown;
-	onstorage: unknown;
-	onunhandledrejection: unknown;
-	onunload: unknown;
-	ongamepadconnected?: unknown;
-	ongamepaddisconnected?: unknown;
+export interface CustomElementRegistry {
+	define(name: string, constructor: unknown, options?: ElementDefinitionOptions): void;
+	get?(name: string): unknown;
+	getName?(constructor: unknown): string | null;
+	whenDefined(name: string): Promise<unknown>;
+	upgrade(root: Node): void;
+	initialize?(root: Node): void;
 }
 
-export interface SVGSVGElementConstructor extends Function {
-	readonly prototype: SVGSVGElement;
+export interface CustomElementRegistryConstructor extends Function {
+	new (): CustomElementRegistry;
+	readonly prototype: CustomElementRegistry;
 }
 
-export interface SVGGElement extends SVGGraphicsElement {
-
+export interface ElementInternals {
+	readonly shadowRoot: ShadowRoot | null;
+	setFormValue(value: File | string | URL | FormData | null, state?: File | string | URL | FormData | null): void;
+	readonly form: HTMLFormElement | null;
+	setValidity(flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement): void;
+	readonly willValidate: boolean;
+	readonly validity: ValidityState;
+	readonly validationMessage: string;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
+	readonly labels: NodeList;
+	readonly states?: CustomStateSet;
+	role: string | null;
+	ariaActiveDescendantElement?: Element | null;
+	ariaAtomic: string | null;
+	ariaAutoComplete: string | null;
+	ariaBrailleLabel?: string | null;
+	ariaBrailleRoleDescription?: string | null;
+	ariaBusy: string | null;
+	ariaChecked: string | null;
+	ariaColCount: string | null;
+	ariaColIndex: string | null;
+	ariaColIndexText?: string | null;
+	ariaColSpan: string | null;
+	ariaControlsElements?: Iterable<Element> | null;
+	ariaCurrent: string | null;
+	ariaDescribedByElements?: Iterable<Element> | null;
+	ariaDescription?: string | null;
+	ariaDetailsElements?: Iterable<Element> | null;
+	ariaDisabled: string | null;
+	ariaErrorMessageElements?: Iterable<Element> | null;
+	ariaExpanded: string | null;
+	ariaFlowToElements?: Iterable<Element> | null;
+	ariaHasPopup: string | null;
+	ariaHidden: string | null;
+	ariaInvalid: string | null;
+	ariaKeyShortcuts: string | null;
+	ariaLabel: string | null;
+	ariaLabelledByElements?: Iterable<Element> | null;
+	ariaLevel: string | null;
+	ariaLive: string | null;
+	ariaModal: string | null;
+	ariaMultiLine: string | null;
+	ariaMultiSelectable: string | null;
+	ariaOrientation: string | null;
+	ariaOwnsElements?: Iterable<Element> | null;
+	ariaPlaceholder: string | null;
+	ariaPosInSet: string | null;
+	ariaPressed: string | null;
+	ariaReadOnly: string | null;
+	ariaRelevant: string | null;
+	ariaRequired: string | null;
+	ariaRoleDescription: string | null;
+	ariaRowCount: string | null;
+	ariaRowIndex: string | null;
+	ariaRowIndexText?: string | null;
+	ariaRowSpan: string | null;
+	ariaSelected: string | null;
+	ariaSetSize: string | null;
+	ariaSort: string | null;
+	ariaValueMax: string | null;
+	ariaValueMin: string | null;
+	ariaValueNow: string | null;
+	ariaValueText: string | null;
 }
 
-export interface SVGGElementConstructor extends Function {
-	readonly prototype: SVGGElement;
+export interface ElementInternalsConstructor extends Function {
+	readonly prototype: ElementInternals;
 }
 
-export interface SVGDefsElement extends SVGGraphicsElement {
-
-}
-
-export interface SVGDefsElementConstructor extends Function {
-	readonly prototype: SVGDefsElement;
-}
-
-export interface SVGDescElement extends SVGElement {
-
-}
-
-export interface SVGDescElementConstructor extends Function {
-	readonly prototype: SVGDescElement;
-}
-
-export interface SVGMetadataElement extends SVGElement {
-
-}
-
-export interface SVGMetadataElementConstructor extends Function {
-	readonly prototype: SVGMetadataElement;
-}
-
-export interface SVGTitleElement extends SVGElement {
-
-}
-
-export interface SVGTitleElementConstructor extends Function {
-	readonly prototype: SVGTitleElement;
-}
-
-export interface SVGSymbolElement extends SVGGraphicsElement {
-	readonly viewBox: SVGAnimatedRect;
-	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
-}
-
-export interface SVGSymbolElementConstructor extends Function {
-	readonly prototype: SVGSymbolElement;
-}
-
-export interface SVGUseElement extends SVGGraphicsElement {
-	readonly x: SVGAnimatedLength;
-	readonly y: SVGAnimatedLength;
-	readonly width: SVGAnimatedLength;
-	readonly height: SVGAnimatedLength;
-	readonly href: SVGAnimatedString;
-}
-
-export interface SVGUseElementConstructor extends Function {
-	readonly prototype: SVGUseElement;
-}
-
-export interface SVGSwitchElement extends SVGGraphicsElement {
-
-}
-
-export interface SVGSwitchElementConstructor extends Function {
-	readonly prototype: SVGSwitchElement;
-}
-
-export interface SVGStyleElement extends SVGElement {
-	type: string;
-	media: string;
-	title: string;
-	disabled: boolean;
-	readonly sheet: CSSStyleSheet | null;
-}
-
-export interface SVGStyleElementConstructor extends Function {
-	readonly prototype: SVGStyleElement;
-}
-
-export interface SVGTransform {
-	readonly type: number;
-	readonly angle: number;
-	setMatrix(matrix?: DOMMatrix2DInit): void;
-	setTranslate(tx: number, ty: number): void;
-	setScale(sx: number, sy: number): void;
-	setRotate(angle: number, cx: number, cy: number): void;
-	setSkewX(angle: number): void;
-	setSkewY(angle: number): void;
-}
-
-export interface SVGTransformConstructor extends Function {
-	readonly prototype: SVGTransform;
-}
-
-export interface SVGTransformList {
-	readonly length: number;
-	readonly numberOfItems: number;
-	clear(): void;
-	initialize(newItem: SVGTransform): SVGTransform;
-	getItem(index: number): SVGTransform;
-	insertItemBefore(newItem: SVGTransform, index: number): SVGTransform;
-	replaceItem(newItem: SVGTransform, index: number): SVGTransform;
-	removeItem(index: number): SVGTransform;
-	appendItem(newItem: SVGTransform): SVGTransform;
-	createSVGTransformFromMatrix(matrix?: DOMMatrix2DInit): SVGTransform;
-	consolidate(): SVGTransform | null;
-}
-
-export interface SVGTransformListConstructor extends Function {
-	readonly prototype: SVGTransformList;
-}
-
-export interface SVGAnimatedTransformList {
-	readonly baseVal: SVGTransformList;
-	readonly animVal: SVGTransformList;
-}
-
-export interface SVGAnimatedTransformListConstructor extends Function {
-	readonly prototype: SVGAnimatedTransformList;
-}
-
-export interface SVGPreserveAspectRatio {
-	align: number;
-	meetOrSlice: number;
-}
-
-export interface SVGPreserveAspectRatioConstructor extends Function {
-	readonly prototype: SVGPreserveAspectRatio;
-}
-
-export interface SVGAnimatedPreserveAspectRatio {
-	readonly baseVal: SVGPreserveAspectRatio;
-	readonly animVal: SVGPreserveAspectRatio;
-}
-
-export interface SVGAnimatedPreserveAspectRatioConstructor extends Function {
-	readonly prototype: SVGAnimatedPreserveAspectRatio;
-}
-
-export interface SVGRectElement extends SVGGeometryElement {
-	readonly x: SVGAnimatedLength;
-	readonly y: SVGAnimatedLength;
-	readonly width: SVGAnimatedLength;
-	readonly height: SVGAnimatedLength;
-	readonly rx: SVGAnimatedLength;
-	readonly ry: SVGAnimatedLength;
-}
-
-export interface SVGRectElementConstructor extends Function {
-	readonly prototype: SVGRectElement;
-}
-
-export interface SVGCircleElement extends SVGGeometryElement {
-	readonly cx: SVGAnimatedLength;
-	readonly cy: SVGAnimatedLength;
-	readonly r: SVGAnimatedLength;
-}
-
-export interface SVGCircleElementConstructor extends Function {
-	readonly prototype: SVGCircleElement;
-}
-
-export interface SVGEllipseElement extends SVGGeometryElement {
-	readonly cx: SVGAnimatedLength;
-	readonly cy: SVGAnimatedLength;
-	readonly rx: SVGAnimatedLength;
-	readonly ry: SVGAnimatedLength;
-}
-
-export interface SVGEllipseElementConstructor extends Function {
-	readonly prototype: SVGEllipseElement;
-}
-
-export interface SVGLineElement extends SVGGeometryElement {
-	readonly x1: SVGAnimatedLength;
-	readonly y1: SVGAnimatedLength;
-	readonly x2: SVGAnimatedLength;
-	readonly y2: SVGAnimatedLength;
-}
-
-export interface SVGLineElementConstructor extends Function {
-	readonly prototype: SVGLineElement;
-}
-
-export interface SVGPointList {
-	readonly length: number;
-	readonly numberOfItems: number;
+export interface CustomStateSet {
+	readonly size: number;
+	has(value: string): boolean;
+	values(): IterableIterator<string>;
+	add(value: string): CustomStateSet;
+	delete(value: string): boolean;
 	clear(): void;
 }
 
-export interface SVGPointListConstructor extends Function {
-	readonly prototype: SVGPointList;
+export interface CustomStateSetConstructor extends Function {
+	readonly prototype: CustomStateSet;
 }
 
-export interface SVGPolylineElement extends SVGGeometryElement {
-	readonly points: SVGPointList;
-	readonly animatedPoints: SVGPointList;
+export interface VisibilityStateEntry extends PerformanceEntry {
+	readonly name: string;
+	readonly entryType: string;
+	readonly startTime: number;
+	readonly duration: number;
 }
 
-export interface SVGPolylineElementConstructor extends Function {
-	readonly prototype: SVGPolylineElement;
+export interface VisibilityStateEntryConstructor extends Function {
+	readonly prototype: VisibilityStateEntry;
 }
 
-export interface SVGPolygonElement extends SVGGeometryElement {
-	readonly points: SVGPointList;
-	readonly animatedPoints: SVGPointList;
+export interface UserActivation {
+	readonly hasBeenActive: boolean;
+	readonly isActive: boolean;
 }
 
-export interface SVGPolygonElementConstructor extends Function {
-	readonly prototype: SVGPolygonElement;
+export interface UserActivationConstructor extends Function {
+	readonly prototype: UserActivation;
 }
 
-export interface SVGTextContentElement extends SVGGraphicsElement {
-	readonly textLength: SVGAnimatedLength;
-	readonly lengthAdjust: SVGAnimatedEnumeration;
-	getNumberOfChars(): number;
-	getComputedTextLength(): number;
-	getSubStringLength(charnum: number, nchars: number): number;
-	getRotationOfChar(charnum: number): number;
-	getCharNumAtPosition(point?: DOMPointInit): number;
-	selectSubString(charnum: number, nchars: number): void;
+export interface ToggleEvent extends Event {
+	readonly oldState: string;
+	readonly newState: string;
+	readonly source?: Element | null;
 }
 
-export interface SVGTextContentElementConstructor extends Function {
-	readonly prototype: SVGTextContentElement;
+export interface ToggleEventConstructor extends Function {
+	new (type: string, eventInitDict?: ToggleEventInit): ToggleEvent;
+	readonly prototype: ToggleEvent;
 }
 
-export interface SVGTextPositioningElement extends SVGTextContentElement {
-	readonly x: SVGAnimatedLengthList;
-	readonly y: SVGAnimatedLengthList;
-	readonly dx: SVGAnimatedLengthList;
-	readonly dy: SVGAnimatedLengthList;
-	readonly rotate: SVGAnimatedNumberList;
+export interface CommandEvent extends Event {
+	readonly source: Element | null;
+	readonly command: string;
 }
 
-export interface SVGTextPositioningElementConstructor extends Function {
-	readonly prototype: SVGTextPositioningElement;
+export interface CommandEventConstructor extends Function {
+	new (type: string, eventInitDict?: CommandEventInit): CommandEvent;
+	readonly prototype: CommandEvent;
 }
 
-export interface SVGTextElement extends SVGTextPositioningElement {
-
+export interface CloseWatcher extends EventTarget {
+	requestClose(): void;
+	close(): void;
+	destroy(): void;
+	oncancel: unknown;
+	onclose: unknown;
 }
 
-export interface SVGTextElementConstructor extends Function {
-	readonly prototype: SVGTextElement;
+export interface CloseWatcherConstructor extends Function {
+	new (options?: CloseWatcherOptions): CloseWatcher;
+	readonly prototype: CloseWatcher;
 }
 
-export interface SVGTSpanElement extends SVGTextPositioningElement {
-
+export interface DataTransfer {
+	dropEffect: string;
+	effectAllowed: string;
+	readonly items: DataTransferItemList;
+	setDragImage(image: Element, x: number, y: number): void;
+	readonly types: Iterable<string>;
+	getData(format: string): string;
+	setData(format: string, data: string): void;
+	clearData(format?: string): void;
+	readonly files: FileList;
 }
 
-export interface SVGTSpanElementConstructor extends Function {
-	readonly prototype: SVGTSpanElement;
+export interface DataTransferConstructor extends Function {
+	new (): DataTransfer;
+	readonly prototype: DataTransfer;
 }
 
-export interface SVGTextPathElement extends SVGTextContentElement {
-	readonly startOffset: SVGAnimatedLength;
-	readonly method: SVGAnimatedEnumeration;
-	readonly spacing: SVGAnimatedEnumeration;
-	readonly href: SVGAnimatedString;
+export interface DataTransferItemList {
+	readonly length: number;
+	add(data: string, type: string): DataTransferItem | null;
+	add(data: File): DataTransferItem | null;
+	remove(index: number): void;
+	clear(): void;
 }
 
-export interface SVGTextPathElementConstructor extends Function {
-	readonly prototype: SVGTextPathElement;
+export interface DataTransferItemListConstructor extends Function {
+	readonly prototype: DataTransferItemList;
 }
 
-export interface SVGImageElement extends SVGGraphicsElement {
-	readonly x: SVGAnimatedLength;
-	readonly y: SVGAnimatedLength;
-	readonly width: SVGAnimatedLength;
-	readonly height: SVGAnimatedLength;
-	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
-	crossOrigin: string | null;
-	readonly href: SVGAnimatedString;
+export interface DataTransferItem {
+	readonly kind: string;
+	readonly type: string;
+	getAsString(callback: Function | null): void;
+	getAsFile(): File | null;
+	webkitGetAsEntry?(): FileSystemEntry | null;
+	getAsFileSystemHandle?(): Promise<FileSystemHandle | null>;
 }
 
-export interface SVGImageElementConstructor extends Function {
-	readonly prototype: SVGImageElement;
+export interface DataTransferItemConstructor extends Function {
+	readonly prototype: DataTransferItem;
 }
 
-export interface SVGForeignObjectElement extends SVGGraphicsElement {
-	readonly x: SVGAnimatedLength;
-	readonly y: SVGAnimatedLength;
-	readonly width: SVGAnimatedLength;
-	readonly height: SVGAnimatedLength;
+export interface DragEvent extends MouseEvent {
+	readonly dataTransfer: DataTransfer | null;
 }
 
-export interface SVGForeignObjectElementConstructor extends Function {
-	readonly prototype: SVGForeignObjectElement;
+export interface DragEventConstructor extends Function {
+	new (type: string, eventInitDict?: DragEventInit): DragEvent;
+	readonly prototype: DragEvent;
 }
 
-export interface SVGMarkerElement extends SVGElement {
-	readonly refX: SVGAnimatedLength;
-	readonly refY: SVGAnimatedLength;
-	readonly markerUnits: SVGAnimatedEnumeration;
-	readonly markerWidth: SVGAnimatedLength;
-	readonly markerHeight: SVGAnimatedLength;
-	readonly orientType: SVGAnimatedEnumeration;
-	readonly orientAngle: SVGAnimatedAngle;
-	orient?: string;
-	setOrientToAuto(): void;
-	setOrientToAngle(angle: SVGAngle): void;
-	readonly viewBox: SVGAnimatedRect;
-	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
+export interface Origin {
+	readonly opaque: boolean;
+	isSameOrigin(other: Origin): boolean;
+	isSameSite(other: Origin): boolean;
 }
 
-export interface SVGMarkerElementConstructor extends Function {
-	readonly prototype: SVGMarkerElement;
+export interface OriginConstructor extends Function {
+	new (): Origin;
+	readonly prototype: Origin;
+	from(value: unknown): Origin;
 }
 

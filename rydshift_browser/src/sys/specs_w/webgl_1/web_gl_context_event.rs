@@ -79,54 +79,122 @@ impl WebGlContextEvent {
     }
 }
 
-/// The dictionary `WebGLContextAttributes`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone, Default)]
-pub struct WebGlContextAttributes {
-    #[cfg_attr(rydshift, rydshift::host(member = "alpha"))]
-    pub alpha: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depth"))]
-    pub depth: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencil"))]
-    pub stencil: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "antialias"))]
-    pub antialias: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "premultipliedAlpha"))]
-    pub premultiplied_alpha: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "preserveDrawingBuffer"))]
-    pub preserve_drawing_buffer: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "powerPreference"))]
-    pub power_preference: Option<WebGlPowerPreference>,
-    #[cfg_attr(rydshift, rydshift::host(member = "failIfMajorPerformanceCaveat"))]
-    pub fail_if_major_performance_caveat: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "desynchronized"))]
-    pub desynchronized: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "xrCompatible"))]
-    pub xr_compatible: Option<bool>,
+/// The arguments of `WebGl2RenderingContext::copy_tex_image_2_d`, each by its name.
+#[cfg_attr(rydshift, rydshift::host(arguments))]
+pub struct WebGl2RenderingContextCopyTexImage2DArguments {
+    pub target: u32,
+    pub level: i32,
+    pub internalformat: u32,
+    pub x: i32,
+    pub y: i32,
+    pub width: i32,
+    pub height: i32,
+    pub border: i32,
 }
 
-/// The dictionary `WebGLContextEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone, Default)]
-pub struct WebGlContextEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
-    pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
-    pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
-    pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "statusMessage"))]
-    pub status_message: Option<String>,
+/// The arguments of `WebGl2RenderingContext::copy_tex_sub_image_2_d`, each by its name.
+#[cfg_attr(rydshift, rydshift::host(arguments))]
+pub struct WebGl2RenderingContextCopyTexSubImage2DArguments {
+    pub target: u32,
+    pub level: i32,
+    pub xoffset: i32,
+    pub yoffset: i32,
+    pub x: i32,
+    pub y: i32,
+    pub width: i32,
+    pub height: i32,
 }
 
-/// The enumeration `WebGLPowerPreference`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum WebGlPowerPreference {
-    #[cfg_attr(rydshift, rydshift::host(value = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift::host(value = "low-power"))]
-    LowPower,
-    #[cfg_attr(rydshift, rydshift::host(value = "high-performance"))]
-    HighPerformance,
+impl WebGl2RenderingContext {
+    /// `WebGL2RenderingContext.canvas`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
+    pub fn canvas(&self) -> HtmlCanvasElementOrOffscreenCanvas {
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.drawingBufferWidth`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferWidth"))]
+    pub fn drawing_buffer_width(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.drawingBufferHeight`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferHeight"))]
+    pub fn drawing_buffer_height(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.drawingBufferFormat`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferFormat`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferFormat"))]
+    pub fn drawing_buffer_format(
+        &self,
+        feature: crate::features::WebGl2RenderingContextDrawingBufferFormat,
+    ) -> u32 {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.drawingBufferColorSpace`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferColorSpace`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferColorSpace"))]
+    pub fn drawing_buffer_color_space(
+        &self,
+        feature: crate::features::WebGl2RenderingContextDrawingBufferColorSpace,
+    ) -> PredefinedColorSpace {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.drawingBufferColorSpace`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferColorSpace`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "drawingBufferColorSpace"))]
+    pub fn set_drawing_buffer_color_space(
+        &self,
+        feature: crate::features::WebGl2RenderingContextDrawingBufferColorSpace,
+        value: PredefinedColorSpace,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.unpackColorSpace`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WebGL2RenderingContext.unpackColorSpace`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "unpackColorSpace"))]
+    pub fn unpack_color_space(
+        &self,
+        feature: crate::features::WebGl2RenderingContextUnpackColorSpace,
+    ) -> PredefinedColorSpace {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.unpackColorSpace`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WebGL2RenderingContext.unpackColorSpace`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "unpackColorSpace"))]
+    pub fn set_unpack_color_space(
+        &self,
+        feature: crate::features::WebGl2RenderingContextUnpackColorSpace,
+        value: PredefinedColorSpace,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.getContextAttributes`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getContextAttributes"))]
+    pub fn get_context_attributes(&self) -> Option<WebGlContextAttributes> {
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.isContextLost`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "isContextLost"))]
+    pub fn is_context_lost(&self) -> bool {
+        match self.absent {}
+    }
 }

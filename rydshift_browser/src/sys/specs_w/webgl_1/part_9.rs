@@ -3,184 +3,198 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl WebGl2RenderingContext {
-    /// `WebGL2RenderingContext.INT`.
-    pub const INT: u32 = 0x1404;
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.uniform4f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform4f"))]
+    pub fn uniform_4_f(
+        &self,
+        location: Option<&WebGlUniformLocation>,
+        x: f32,
+        y: f32,
+        z: f32,
+        w: f32,
+    ) {
+        let _ = (location, x, y, z, w);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.UNSIGNED_INT`.
-    pub const UNSIGNED_INT: u32 = 0x1405;
+    /// `WebGLRenderingContext.uniform1i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform1i"))]
+    pub fn uniform_1_i(&self, location: Option<&WebGlUniformLocation>, x: i32) {
+        let _ = (location, x);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.FLOAT`.
-    pub const FLOAT: u32 = 0x1406;
+    /// `WebGLRenderingContext.uniform2i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform2i"))]
+    pub fn uniform_2_i(&self, location: Option<&WebGlUniformLocation>, x: i32, y: i32) {
+        let _ = (location, x, y);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.DEPTH_COMPONENT`.
-    pub const DEPTH_COMPONENT: u32 = 0x1902;
+    /// `WebGLRenderingContext.uniform3i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform3i"))]
+    pub fn uniform_3_i(&self, location: Option<&WebGlUniformLocation>, x: i32, y: i32, z: i32) {
+        let _ = (location, x, y, z);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.ALPHA`.
-    pub const ALPHA: u32 = 0x1906;
+    /// `WebGLRenderingContext.uniform4i`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform4i"))]
+    pub fn uniform_4_i(
+        &self,
+        location: Option<&WebGlUniformLocation>,
+        x: i32,
+        y: i32,
+        z: i32,
+        w: i32,
+    ) {
+        let _ = (location, x, y, z, w);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.RGB`.
-    pub const RGB: u32 = 0x1907;
+    /// `WebGLRenderingContext.useProgram`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "useProgram"))]
+    pub fn use_program(&self, program: Option<&WebGlProgram>) {
+        let _ = program;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.RGBA`.
-    pub const RGBA: u32 = 0x1908;
+    /// `WebGLRenderingContext.validateProgram`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "validateProgram"))]
+    pub fn validate_program(&self, program: &WebGlProgram) {
+        let _ = program;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.LUMINANCE`.
-    pub const LUMINANCE: u32 = 0x1909;
+    /// `WebGLRenderingContext.vertexAttrib1f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib1f"))]
+    pub fn vertex_attrib_1_f(&self, index: u32, x: f32) {
+        let _ = (index, x);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.LUMINANCE_ALPHA`.
-    pub const LUMINANCE_ALPHA: u32 = 0x190A;
+    /// `WebGLRenderingContext.vertexAttrib2f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib2f"))]
+    pub fn vertex_attrib_2_f(&self, index: u32, x: f32, y: f32) {
+        let _ = (index, x, y);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.UNSIGNED_SHORT_4_4_4_4`.
-    pub const UNSIGNED_SHORT_4_4_4_4: u32 = 0x8033;
+    /// `WebGLRenderingContext.vertexAttrib3f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib3f"))]
+    pub fn vertex_attrib_3_f(&self, index: u32, x: f32, y: f32, z: f32) {
+        let _ = (index, x, y, z);
+        match self.absent {}
+    }
+}
 
-    /// `WebGL2RenderingContext.UNSIGNED_SHORT_5_5_5_1`.
-    pub const UNSIGNED_SHORT_5_5_5_1: u32 = 0x8034;
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.vertexAttrib4f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4f"))]
+    pub fn vertex_attrib_4_f(&self, index: u32, x: f32, y: f32, z: f32, w: f32) {
+        let _ = (index, x, y, z, w);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.UNSIGNED_SHORT_5_6_5`.
-    pub const UNSIGNED_SHORT_5_6_5: u32 = 0x8363;
+    /// `WebGLRenderingContext.vertexAttrib1fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib1fv"))]
+    pub fn vertex_attrib_1_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.FRAGMENT_SHADER`.
-    pub const FRAGMENT_SHADER: u32 = 0x8B30;
+    /// `WebGLRenderingContext.vertexAttrib2fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib2fv"))]
+    pub fn vertex_attrib_2_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.VERTEX_SHADER`.
-    pub const VERTEX_SHADER: u32 = 0x8B31;
+    /// `WebGLRenderingContext.vertexAttrib3fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib3fv"))]
+    pub fn vertex_attrib_3_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.MAX_VERTEX_ATTRIBS`.
-    pub const MAX_VERTEX_ATTRIBS: u32 = 0x8869;
+    /// `WebGLRenderingContext.vertexAttrib4fv`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4fv"))]
+    pub fn vertex_attrib_4_fv(&self, index: u32, values: Float32List) {
+        let _ = (index, values);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.MAX_VERTEX_UNIFORM_VECTORS`.
-    pub const MAX_VERTEX_UNIFORM_VECTORS: u32 = 0x8DFB;
+    /// `WebGLRenderingContext.vertexAttribPointer`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttribPointer"))]
+    pub fn vertex_attrib_pointer(
+        &self,
+        index: u32,
+        size: i32,
+        type_: u32,
+        normalized: bool,
+        stride: i32,
+        offset: i64,
+    ) {
+        let _ = (index, size, type_, normalized, stride, offset);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.MAX_VARYING_VECTORS`.
-    pub const MAX_VARYING_VECTORS: u32 = 0x8DFC;
+    /// `WebGLRenderingContext.viewport`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "viewport"))]
+    pub fn viewport(&self, x: i32, y: i32, width: i32, height: i32) {
+        let _ = (x, y, width, height);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.MAX_COMBINED_TEXTURE_IMAGE_UNITS`.
-    pub const MAX_COMBINED_TEXTURE_IMAGE_UNITS: u32 = 0x8B4D;
+    /// `WebGLRenderingContext.bufferData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
+    pub fn buffer_data_with_g_lenum_and_g_lsizeiptr_and_g_lenum(
+        &self,
+        target: u32,
+        size: i64,
+        usage: u32,
+    ) {
+        let _ = (target, size, usage);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.MAX_VERTEX_TEXTURE_IMAGE_UNITS`.
-    pub const MAX_VERTEX_TEXTURE_IMAGE_UNITS: u32 = 0x8B4C;
+    /// `WebGLRenderingContext.bufferData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
+    pub fn buffer_data_with_g_lenum_and_allow_shared_buffer_source_and_g_lenum(
+        &self,
+        target: u32,
+        data: Option<&[u8]>,
+        usage: u32,
+    ) {
+        let _ = (target, data, usage);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.MAX_TEXTURE_IMAGE_UNITS`.
-    pub const MAX_TEXTURE_IMAGE_UNITS: u32 = 0x8872;
-
-    /// `WebGL2RenderingContext.MAX_FRAGMENT_UNIFORM_VECTORS`.
-    pub const MAX_FRAGMENT_UNIFORM_VECTORS: u32 = 0x8DFD;
-
-    /// `WebGL2RenderingContext.SHADER_TYPE`.
-    pub const SHADER_TYPE: u32 = 0x8B4F;
-
-    /// `WebGL2RenderingContext.DELETE_STATUS`.
-    pub const DELETE_STATUS: u32 = 0x8B80;
-
-    /// `WebGL2RenderingContext.LINK_STATUS`.
-    pub const LINK_STATUS: u32 = 0x8B82;
-
-    /// `WebGL2RenderingContext.VALIDATE_STATUS`.
-    pub const VALIDATE_STATUS: u32 = 0x8B83;
-
-    /// `WebGL2RenderingContext.ATTACHED_SHADERS`.
-    pub const ATTACHED_SHADERS: u32 = 0x8B85;
-
-    /// `WebGL2RenderingContext.ACTIVE_UNIFORMS`.
-    pub const ACTIVE_UNIFORMS: u32 = 0x8B86;
-
-    /// `WebGL2RenderingContext.ACTIVE_ATTRIBUTES`.
-    pub const ACTIVE_ATTRIBUTES: u32 = 0x8B89;
-
-    /// `WebGL2RenderingContext.SHADING_LANGUAGE_VERSION`.
-    pub const SHADING_LANGUAGE_VERSION: u32 = 0x8B8C;
-
-    /// `WebGL2RenderingContext.CURRENT_PROGRAM`.
-    pub const CURRENT_PROGRAM: u32 = 0x8B8D;
-
-    /// `WebGL2RenderingContext.NEVER`.
-    pub const NEVER: u32 = 0x0200;
-
-    /// `WebGL2RenderingContext.LESS`.
-    pub const LESS: u32 = 0x0201;
-
-    /// `WebGL2RenderingContext.EQUAL`.
-    pub const EQUAL: u32 = 0x0202;
-
-    /// `WebGL2RenderingContext.LEQUAL`.
-    pub const LEQUAL: u32 = 0x0203;
-
-    /// `WebGL2RenderingContext.GREATER`.
-    pub const GREATER: u32 = 0x0204;
-
-    /// `WebGL2RenderingContext.NOTEQUAL`.
-    pub const NOTEQUAL: u32 = 0x0205;
-
-    /// `WebGL2RenderingContext.GEQUAL`.
-    pub const GEQUAL: u32 = 0x0206;
-
-    /// `WebGL2RenderingContext.ALWAYS`.
-    pub const ALWAYS: u32 = 0x0207;
-
-    /// `WebGL2RenderingContext.KEEP`.
-    pub const KEEP: u32 = 0x1E00;
-
-    /// `WebGL2RenderingContext.REPLACE`.
-    pub const REPLACE: u32 = 0x1E01;
-
-    /// `WebGL2RenderingContext.INCR`.
-    pub const INCR: u32 = 0x1E02;
-
-    /// `WebGL2RenderingContext.DECR`.
-    pub const DECR: u32 = 0x1E03;
-
-    /// `WebGL2RenderingContext.INVERT`.
-    pub const INVERT: u32 = 0x150A;
-
-    /// `WebGL2RenderingContext.INCR_WRAP`.
-    pub const INCR_WRAP: u32 = 0x8507;
-
-    /// `WebGL2RenderingContext.DECR_WRAP`.
-    pub const DECR_WRAP: u32 = 0x8508;
-
-    /// `WebGL2RenderingContext.VENDOR`.
-    pub const VENDOR: u32 = 0x1F00;
-
-    /// `WebGL2RenderingContext.RENDERER`.
-    pub const RENDERER: u32 = 0x1F01;
-
-    /// `WebGL2RenderingContext.VERSION`.
-    pub const VERSION: u32 = 0x1F02;
-
-    /// `WebGL2RenderingContext.NEAREST`.
-    pub const NEAREST: u32 = 0x2600;
-
-    /// `WebGL2RenderingContext.LINEAR`.
-    pub const LINEAR: u32 = 0x2601;
-
-    /// `WebGL2RenderingContext.NEAREST_MIPMAP_NEAREST`.
-    pub const NEAREST_MIPMAP_NEAREST: u32 = 0x2700;
-
-    /// `WebGL2RenderingContext.LINEAR_MIPMAP_NEAREST`.
-    pub const LINEAR_MIPMAP_NEAREST: u32 = 0x2701;
-
-    /// `WebGL2RenderingContext.NEAREST_MIPMAP_LINEAR`.
-    pub const NEAREST_MIPMAP_LINEAR: u32 = 0x2702;
-
-    /// `WebGL2RenderingContext.LINEAR_MIPMAP_LINEAR`.
-    pub const LINEAR_MIPMAP_LINEAR: u32 = 0x2703;
-
-    /// `WebGL2RenderingContext.TEXTURE_MAG_FILTER`.
-    pub const TEXTURE_MAG_FILTER: u32 = 0x2800;
-
-    /// `WebGL2RenderingContext.TEXTURE_MIN_FILTER`.
-    pub const TEXTURE_MIN_FILTER: u32 = 0x2801;
-
-    /// `WebGL2RenderingContext.TEXTURE_WRAP_S`.
-    pub const TEXTURE_WRAP_S: u32 = 0x2802;
-
-    /// `WebGL2RenderingContext.TEXTURE_WRAP_T`.
-    pub const TEXTURE_WRAP_T: u32 = 0x2803;
-
-    /// `WebGL2RenderingContext.TEXTURE_2D`.
-    pub const TEXTURE_2D: u32 = 0x0DE1;
-
-    /// `WebGL2RenderingContext.TEXTURE`.
-    pub const TEXTURE: u32 = 0x1702;
+    /// `WebGLRenderingContext.bufferSubData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "bufferSubData"))]
+    pub fn buffer_sub_data(&self, target: u32, offset: i64, data: &[u8]) {
+        let _ = (target, offset, data);
+        match self.absent {}
+    }
 }

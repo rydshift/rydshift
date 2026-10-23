@@ -1,10 +1,43 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { RTCCertificate, RTCDataChannel, RTCIceCandidate, RTCRtpReceiver, RTCRtpTransceiver } from "./part-010.ts";
-import type { RTCError } from "./part-011.ts";
-import type { URL } from "./part-038.ts";
-import type { MediaStream, MediaStreamTrack } from "./part-039.ts";
-import type { RTCBundlePolicy } from "./part-050.ts";
-import type { ReadableStreamReaderMode } from "./part-052.ts";
+import type { MediaStream } from "./part-024.ts";
+import type { URL } from "./part-029.ts";
+import type { RTCCertificate, RTCDataChannel, RTCIceCandidate } from "./part-036.ts";
+import type { RTCError } from "./part-037.ts";
+import type { RTCSdpType } from "./part-052.ts";
+
+export interface PushSubscriptionKeys {
+	p256dh?: string;
+	auth?: string;
+}
+
+export interface PushSubscriptionOptionsInit {
+	userVisibleOnly?: boolean;
+	applicationServerKey?: ArrayBuffer | ArrayBufferView | string | null;
+}
+
+export interface QueryOptions {
+	postscriptNames?: Iterable<string>;
+}
+
+export interface QueuingStrategy {
+	highWaterMark?: number;
+	size?: Function;
+}
+
+export interface QueuingStrategyInit {
+	highWaterMark: number;
+}
+
+export interface QuotaExceededErrorOptions {
+	quota?: number;
+	requested?: number;
+}
+
+export interface RTCAnswerOptions {
+
+}
+
+export type RTCBundlePolicy = "balanced" | "max-compat" | "max-bundle";
 
 export interface RTCConfiguration {
 	iceServers?: Iterable<RTCIceServer>;
@@ -305,38 +338,5 @@ export interface RTCRtpTransceiverInit {
 	direction?: RTCRtpTransceiverDirection;
 	streams?: Iterable<MediaStream>;
 	sendEncodings?: Iterable<RTCRtpEncodingParameters>;
-}
-
-export type RTCSctpTransportState = "connecting" | "connected" | "closed";
-
-export type RTCSdpType = "offer" | "pranswer" | "answer" | "rollback";
-
-export interface RTCSessionDescriptionInit {
-	type: RTCSdpType;
-	sdp?: string;
-}
-
-export interface RTCSetParameterOptions {
-
-}
-
-export type RTCSignalingState = "stable" | "have-local-offer" | "have-remote-offer" | "have-local-pranswer" | "have-remote-pranswer" | "closed";
-
-export interface RTCTrackEventInit {
-	bubbles?: boolean;
-	cancelable?: boolean;
-	composed?: boolean;
-	receiver: RTCRtpReceiver;
-	track: MediaStreamTrack;
-	streams?: Iterable<MediaStream>;
-	transceiver: RTCRtpTransceiver;
-}
-
-export interface ReadableStreamBYOBReaderReadOptions {
-	min?: number;
-}
-
-export interface ReadableStreamGetReaderOptions {
-	mode?: ReadableStreamReaderMode;
 }
 

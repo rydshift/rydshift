@@ -3,15 +3,94 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlSelectElement {
-    /// `HTMLSelectElement.autocomplete`.
+impl HtmlOptionElement {
+    /// `HTMLOptionElement.value`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    pub fn set_value(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLOptionElement.text`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "text"))]
+    pub fn text(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLOptionElement.text`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "text"))]
+    pub fn set_text(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLOptionElement.index`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "index"))]
+    pub fn index(&self) -> i32 {
+        match self.absent {}
+    }
+}
+
+/// `HTMLTextAreaElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTextAreaElement"))]
+pub struct HtmlTextAreaElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlTextAreaElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlTextAreaElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for HtmlTextAreaElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for HtmlTextAreaElement {}
+
+impl Handle for HtmlTextAreaElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for HtmlTextAreaElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTextAreaElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl HtmlTextAreaElement {
+    /// `HTMLTextAreaElement.autocomplete`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "autocomplete"))]
     pub fn autocomplete(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLSelectElement.autocomplete`, written.
+    /// `HTMLTextAreaElement.autocomplete`, written.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(setter = "autocomplete"))]
     pub fn set_autocomplete(&self, value: &str) {
@@ -19,14 +98,44 @@ impl HtmlSelectElement {
         match self.absent {}
     }
 
-    /// `HTMLSelectElement.disabled`.
+    /// `HTMLTextAreaElement.cols`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "cols"))]
+    pub fn cols(&self) -> u32 {
+        match self.absent {}
+    }
+
+    /// `HTMLTextAreaElement.cols`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "cols"))]
+    pub fn set_cols(&self, value: u32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLTextAreaElement.dirName`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "dirName"))]
+    pub fn dir_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLTextAreaElement.dirName`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "dirName"))]
+    pub fn set_dir_name(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLTextAreaElement.disabled`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
     pub fn disabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLSelectElement.disabled`, written.
+    /// `HTMLTextAreaElement.disabled`, written.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
     pub fn set_disabled(&self, value: bool) {
@@ -34,125 +143,17 @@ impl HtmlSelectElement {
         match self.absent {}
     }
 
-    /// `HTMLSelectElement.form`.
+    /// `HTMLTextAreaElement.form`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
     pub fn form(&self) -> Option<HtmlFormElement> {
         match self.absent {}
     }
 
-    /// `HTMLSelectElement.multiple`.
+    /// `HTMLTextAreaElement.maxLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "multiple"))]
-    pub fn multiple(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.multiple`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "multiple"))]
-    pub fn set_multiple(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.name`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.name`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
-    pub fn set_name(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.required`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "required"))]
-    pub fn required(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl HtmlSelectElement {
-    /// `HTMLSelectElement.required`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "required"))]
-    pub fn set_required(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.size`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
-    pub fn size(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.size`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "size"))]
-    pub fn set_size(&self, value: u32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.type`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
-    pub fn type_(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.options`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "options"))]
-    pub fn options(&self) -> HtmlOptionsCollection {
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.length`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
-    pub fn length(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.length`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "length"))]
-    pub fn set_length(&self, value: u32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.item`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
-    pub fn item(&self, index: u32) -> Option<HtmlOptionElement> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.namedItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "namedItem"))]
-    pub fn named_item(&self, name: &str) -> Option<HtmlOptionElement> {
-        let _ = name;
-        match self.absent {}
-    }
-
-    /// `HTMLSelectElement.add`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
-    pub fn add(&self, element: HtmlOptionElementOrHtmlOptGroupElement) -> Result<(), JsError> {
-        let _ = element;
+    #[cfg_attr(rydshift, rydshift::host(getter = "maxLength"))]
+    pub fn max_length(&self) -> i32 {
         match self.absent {}
     }
 }

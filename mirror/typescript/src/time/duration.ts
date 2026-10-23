@@ -262,7 +262,7 @@ export const Sum = { sum: sum };
 
 export function newDuration(secs: bigint, nanos: number): Duration {
   const carry = BigInt(Math.floor(nanos / 1_000_000_000));
-  if (secs > U64_MAX - carry) return panic("overflow in Duration::new");
+  if (secs > U64_MAX - carry) return panic("adding carry-over seconds from nanoseconds should not exceed u64::MAX");
   return new Duration(secs + carry, nanos % 1_000_000_000);
 }
 
@@ -375,16 +375,16 @@ export function absDiff(left: Duration, right: Duration): Duration {
 }
 
 export function add(left: Duration, right: Duration): Duration {
-  return checkedAdd(left, right) ?? panic("overflow when adding durations");
+  return checkedAdd(left, right) ?? panic("adding durations should not exceed u64::MAX");
 }
 
 export function sub(left: Duration, right: Duration): Duration {
-  return checkedSub(left, right) ?? panic("overflow when subtracting durations");
+  return checkedSub(left, right) ?? panic("subtracting durations should not be negative");
 }
 
 export function mul(value: Duration, scalar: number): Duration {
   return checkedMul(value, scalar) ??
-    panic("overflow when multiplying duration by scalar");
+    panic("multiplying duration by scalar should not exceed u64::MAX");
 }
 
 export function mulDuration(scalar: number, value: Duration): Duration {
@@ -393,7 +393,7 @@ export function mulDuration(scalar: number, value: Duration): Duration {
 
 export function div(value: Duration, scalar: number): Duration {
   return checkedDiv(value, scalar) ??
-    panic("divide by zero error when dividing duration by scalar");
+    panic("divisor should not be zero");
 }
 
 export function mulF64(value: Duration, scalar: number): Duration {
@@ -413,7 +413,7 @@ export function divDurationF64(left: Duration, right: Duration): number {
 /** What a sum of options or of results of durations adds them with, as `Sum` of `Duration` does. */
 export const SumDuration: SumOps<Duration> = {
   sumIdentity: ZERO,
-  add: (left, right) => checkedAdd(left, right) ?? panic("overflow in iter::sum over durations"),
+  add: (left, right) => checkedAdd(left, right) ?? panic("sum over duration iterator should not overflow u64::MAX"),
 };
 
 export function sum(values: Iterable<Duration>): Duration {
@@ -421,7 +421,7 @@ export function sum(values: Iterable<Duration>): Duration {
   for (const value of values) {
     total += totalNanos(value);
     if (total > MAX_DURATION_NANOS) {
-      return panic("overflow in iter::sum over durations");
+      return panic("sum over duration iterator should not overflow u64::MAX");
     }
   }
   return fromTotalNanos(total);

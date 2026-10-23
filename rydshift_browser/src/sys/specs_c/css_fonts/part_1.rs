@@ -148,3 +148,8 @@ impl CssFontPaletteValuesRule {
         match self.absent {}
     }
 }
+
+impl CssRule {
+    /// `CSSRule.FONT_FEATURE_VALUES_RULE`.
+    pub const FONT_FEATURE_VALUES_RULE: u16 = 14;
+}

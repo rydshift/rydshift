@@ -140,16 +140,6 @@ impl ServiceWorkerGlobalScope {
     }
 }
 
-impl Window {
-    /// `Window.pushManager`.
-    /// Shipped by WebKit, not by every engine (browser-compat-data `api.Window.pushManager`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pushManager"))]
-    pub fn push_manager(&self, feature: crate::features::WindowPushManager) -> PushManager {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 /// The dictionary `PushSubscriptionOptionsInit`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]
@@ -179,5 +169,21 @@ pub struct PushSubscriptionJson {
     #[cfg_attr(rydshift, rydshift::host(member = "expirationTime"))]
     pub expiration_time: Option<Option<u64>>,
     #[cfg_attr(rydshift, rydshift::host(member = "keys"))]
-    pub keys: Option<Vec<(String, String)>>,
+    pub keys: Option<PushSubscriptionKeys>,
+}
+
+/// The dictionary `PushEventInit`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct PushEventInit {
+    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    pub bubbles: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    pub cancelable: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    pub composed: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    pub data: Option<Option<PushMessageDataInit>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "notification"))]
+    pub notification: Option<Option<Notification>>,
 }

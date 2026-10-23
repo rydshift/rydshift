@@ -5,4 +5,4 @@
 
 include!("specs_v/vibration/part_0.rs");
 include!("specs_v/video_rvfc/part_0.rs");
-include!("specs_v/virtual_keyboard/virtual_keyboard.rs");
+include!("specs_v/virtual_keyboard/part_0.rs");

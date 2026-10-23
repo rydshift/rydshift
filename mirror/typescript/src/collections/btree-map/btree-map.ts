@@ -27,6 +27,7 @@ import {
   nextBackKv,
   nextKv,
   nextLeafEdge,
+  pairsInDropOrder,
   popInternalLevel,
   push,
   pushInternalLevel,
@@ -218,9 +219,14 @@ export function dropPair<K, V>(drops: EntryDrops<K, V> | undefined): ((pair: [K,
   return ([key, value]) => withCleanup(() => drops.key?.(key), () => drops.value?.(value));
 }
 
-/** Empties the map, dropping its pairs in order as Rust's iterator over them does. */
+/** The map's pairs in the order dropping it drops them. */
+export function dropOrder<K, V>(self: BTreeMap<K, V>): [K, V][] {
+  return self.root === null ? [] : pairsInDropOrder(self.root);
+}
+
+/** Empties the map, dropping its pairs as dropping the map does. */
 export function clear<K, V>(self: BTreeMap<K, V>, drops?: EntryDrops<K, V>): undefined {
-  const taken = pairs(self);
+  const taken = dropOrder(self);
   self.root = null;
   self.length = 0;
   const dropped = dropPair(drops);

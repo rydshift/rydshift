@@ -1,6 +1,6 @@
 //! `?`: what it is applied to, and what a failure returns as.
 
-use rustc_hir::attrs::lang_items::LangItem;
+use rustc_attr_ir::LangItem;
 use rustc_middle::thir::{ArmId, ExprId};
 use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::sym;

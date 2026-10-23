@@ -19,44 +19,6 @@ impl HtmlBodyElementOnpageswap {
     }
 }
 
-/// Proof that the scope has `HTMLBodyElement.ongamepadconnected`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct HtmlBodyElementOngamepadconnected {
-    _detected: (),
-}
-
-impl HtmlBodyElementOngamepadconnected {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "HTMLBodyElement.ongamepadconnected")
-    )]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `HTMLBodyElement.ongamepaddisconnected`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct HtmlBodyElementOngamepaddisconnected {
-    _detected: (),
-}
-
-impl HtmlBodyElementOngamepaddisconnected {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "HTMLBodyElement.ongamepaddisconnected")
-    )]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
 /// Proof that the scope has `HTMLHRElement.color`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLHRElement.color`).
 #[cfg_attr(rydshift, rydshift::host(token))]
@@ -170,6 +132,38 @@ pub struct HtmlImageElementAlign {
 impl HtmlImageElementAlign {
     /// The token, if `scope` has the feature.
     #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.align"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLImageElement.hspace`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.hspace`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlImageElementHspace {
+    _detected: (),
+}
+
+impl HtmlImageElementHspace {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.hspace"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLImageElement.vspace`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.vspace`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlImageElementVspace {
+    _detected: (),
+}
+
+impl HtmlImageElementVspace {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.vspace"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

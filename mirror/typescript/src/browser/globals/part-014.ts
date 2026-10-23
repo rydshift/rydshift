@@ -1,382 +1,401 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { LargestContentfulPaint } from "./part-012.ts";
-import type { CSSKeywordValue, CSSNumericValue, CSSStyleValue, PerformanceEntry } from "./part-013.ts";
-import type { Blob, File } from "./part-016.ts";
-import type { XRSpace } from "./part-017.ts";
-import type { Event, EventTarget } from "./part-021.ts";
-import type { Document } from "./part-022.ts";
-import type { DOMTokenList } from "./part-023.ts";
-import type { DOMMatrix, DOMMatrixReadOnly, DOMPointReadOnly } from "./part-024.ts";
-import type { HTMLElement } from "./part-028.ts";
-import type { HTMLFormElement } from "./part-030.ts";
-import type { Window } from "./part-033.ts";
-import type { URL } from "./part-038.ts";
-import type { URLSearchParams } from "./part-039.ts";
-import type { CSSMathOperator, CSSMatrixComponentOptions } from "./part-041.ts";
-import type { DocumentPictureInPictureOptions } from "./part-042.ts";
-import type { FenceEvent } from "./part-043.ts";
-import type { NavigationType } from "./part-048.ts";
-import type { PrivateToken, ProgressEventInit } from "./part-050.ts";
-import type { XMLHttpRequestResponseType } from "./part-055.ts";
+import type { StylePropertyMap } from "./part-006.ts";
+import type { CSSStyleDeclaration } from "./part-007.ts";
+import type { Event, EventTarget, HTMLCollection, NodeList } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { EditContext, EventCounts } from "./part-011.ts";
+import type { DOMPoint, DOMRect, Sensor } from "./part-013.ts";
+import type { HTMLOptGroupElement, HTMLOptionElement } from "./part-017.ts";
+import type { ElementInternals } from "./part-019.ts";
+import type { PerformanceNavigation, PerformanceTiming } from "./part-024.ts";
+import type { PerformanceEntry } from "./part-025.ts";
+import type { PerformanceMark, PerformanceMeasure } from "./part-030.ts";
+import type { DOMMatrixInit, DOMPointInit, DOMQuadInit, DOMRectInit } from "./part-042.ts";
+import type { FocusOptions } from "./part-043.ts";
+import type { GyroscopeSensorOptions, HIDCollectionInfo, HIDConnectionEventInit, HIDDeviceRequestOptions } from "./part-045.ts";
+import type { MemoryMeasurement } from "./part-048.ts";
+import type { PerformanceMarkOptions } from "./part-049.ts";
+import type { PerformanceMeasureOptions } from "./part-050.ts";
+import type { ShowPopoverOptions, TogglePopoverOptions } from "./part-053.ts";
 
-export interface CSSUnitValue extends CSSNumericValue {
-	value: number;
-	readonly unit: string;
-}
-
-export interface CSSUnitValueConstructor extends Function {
-	new (value: number, unit: string | URL): CSSUnitValue;
-	readonly prototype: CSSUnitValue;
-}
-
-export interface CSSMathValue extends CSSNumericValue {
-	readonly operator: CSSMathOperator;
-}
-
-export interface CSSMathValueConstructor extends Function {
-	readonly prototype: CSSMathValue;
-}
-
-export interface CSSMathSum extends CSSMathValue {
-	readonly values: CSSNumericArray;
-}
-
-export interface CSSMathSumConstructor extends Function {
-	new (...args: (number | CSSNumericValue)[]): CSSMathSum;
-	readonly prototype: CSSMathSum;
-}
-
-export interface CSSMathProduct extends CSSMathValue {
-	readonly values: CSSNumericArray;
-}
-
-export interface CSSMathProductConstructor extends Function {
-	new (...args: (number | CSSNumericValue)[]): CSSMathProduct;
-	readonly prototype: CSSMathProduct;
-}
-
-export interface CSSMathNegate extends CSSMathValue {
-	readonly value: CSSNumericValue;
-}
-
-export interface CSSMathNegateConstructor extends Function {
-	new (arg: number | CSSNumericValue): CSSMathNegate;
-	readonly prototype: CSSMathNegate;
-}
-
-export interface CSSMathInvert extends CSSMathValue {
-	readonly value: CSSNumericValue;
-}
-
-export interface CSSMathInvertConstructor extends Function {
-	new (arg: number | CSSNumericValue): CSSMathInvert;
-	readonly prototype: CSSMathInvert;
-}
-
-export interface CSSMathMin extends CSSMathValue {
-	readonly values: CSSNumericArray;
-}
-
-export interface CSSMathMinConstructor extends Function {
-	new (...args: (number | CSSNumericValue)[]): CSSMathMin;
-	readonly prototype: CSSMathMin;
-}
-
-export interface CSSMathMax extends CSSMathValue {
-	readonly values: CSSNumericArray;
-}
-
-export interface CSSMathMaxConstructor extends Function {
-	new (...args: (number | CSSNumericValue)[]): CSSMathMax;
-	readonly prototype: CSSMathMax;
-}
-
-export interface CSSMathClamp extends CSSMathValue {
-	readonly lower: CSSNumericValue;
-	readonly value: CSSNumericValue;
-	readonly upper: CSSNumericValue;
-}
-
-export interface CSSMathClampConstructor extends Function {
-	new (lower: number | CSSNumericValue, value: number | CSSNumericValue, upper: number | CSSNumericValue): CSSMathClamp;
-	readonly prototype: CSSMathClamp;
-}
-
-export interface CSSNumericArray {
-	values(): IterableIterator<CSSNumericValue>;
+export interface DOMRectList {
 	readonly length: number;
+	item(index: number): DOMRect | null;
 }
 
-export interface CSSNumericArrayConstructor extends Function {
-	readonly prototype: CSSNumericArray;
+export interface DOMRectListConstructor extends Function {
+	readonly prototype: DOMRectList;
 }
 
-export interface CSSTransformValue extends CSSStyleValue {
-	values(): IterableIterator<CSSTransformComponent>;
-	readonly length: number;
+export interface DOMQuad {
+	readonly p1: DOMPoint;
+	readonly p2: DOMPoint;
+	readonly p3: DOMPoint;
+	readonly p4: DOMPoint;
+	getBounds(): DOMRect;
+	toJSON(): unknown;
+}
+
+export interface DOMQuadConstructor extends Function {
+	new (p1?: DOMPointInit, p2?: DOMPointInit, p3?: DOMPointInit, p4?: DOMPointInit): DOMQuad;
+	readonly prototype: DOMQuad;
+	fromRect(other?: DOMRectInit): DOMQuad;
+	fromQuad(other?: DOMQuadInit): DOMQuad;
+}
+
+export interface DOMMatrixReadOnly {
+	readonly a: number;
+	readonly b: number;
+	readonly c: number;
+	readonly d: number;
+	readonly e: number;
+	readonly f: number;
+	readonly m11: number;
+	readonly m12: number;
+	readonly m13: number;
+	readonly m14: number;
+	readonly m21: number;
+	readonly m22: number;
+	readonly m23: number;
+	readonly m24: number;
+	readonly m31: number;
+	readonly m32: number;
+	readonly m33: number;
+	readonly m34: number;
+	readonly m41: number;
+	readonly m42: number;
+	readonly m43: number;
+	readonly m44: number;
 	readonly is2D: boolean;
-	toMatrix(): DOMMatrix;
-}
-
-export interface CSSTransformValueConstructor extends Function {
-	new (transforms: Iterable<CSSTransformComponent>): CSSTransformValue;
-	readonly prototype: CSSTransformValue;
-}
-
-export interface CSSTransformComponent {
-	is2D: boolean;
-	toMatrix(): DOMMatrix;
-}
-
-export interface CSSTransformComponentConstructor extends Function {
-	readonly prototype: CSSTransformComponent;
-}
-
-export interface CSSTranslate extends CSSTransformComponent {
-	x: CSSNumericValue;
-	y: CSSNumericValue;
-	z: CSSNumericValue;
-}
-
-export interface CSSTranslateConstructor extends Function {
-	new (x: CSSNumericValue, y: CSSNumericValue, z?: CSSNumericValue): CSSTranslate;
-	readonly prototype: CSSTranslate;
-}
-
-export interface CSSRotate extends CSSTransformComponent {
-	x: number | CSSNumericValue;
-	y: number | CSSNumericValue;
-	z: number | CSSNumericValue;
-	angle: CSSNumericValue;
-}
-
-export interface CSSRotateConstructor extends Function {
-	new (angle: CSSNumericValue): CSSRotate;
-	new (x: number | CSSNumericValue, y: number | CSSNumericValue, z: number | CSSNumericValue, angle: CSSNumericValue): CSSRotate;
-	readonly prototype: CSSRotate;
-}
-
-export interface CSSScale extends CSSTransformComponent {
-	x: number | CSSNumericValue;
-	y: number | CSSNumericValue;
-	z: number | CSSNumericValue;
-}
-
-export interface CSSScaleConstructor extends Function {
-	new (x: number | CSSNumericValue, y: number | CSSNumericValue, z?: number | CSSNumericValue): CSSScale;
-	readonly prototype: CSSScale;
-}
-
-export interface CSSSkew extends CSSTransformComponent {
-	ax: CSSNumericValue;
-	ay: CSSNumericValue;
-}
-
-export interface CSSSkewConstructor extends Function {
-	new (ax: CSSNumericValue, ay: CSSNumericValue): CSSSkew;
-	readonly prototype: CSSSkew;
-}
-
-export interface CSSSkewX extends CSSTransformComponent {
-	ax: CSSNumericValue;
-}
-
-export interface CSSSkewXConstructor extends Function {
-	new (ax: CSSNumericValue): CSSSkewX;
-	readonly prototype: CSSSkewX;
-}
-
-export interface CSSSkewY extends CSSTransformComponent {
-	ay: CSSNumericValue;
-}
-
-export interface CSSSkewYConstructor extends Function {
-	new (ay: CSSNumericValue): CSSSkewY;
-	readonly prototype: CSSSkewY;
-}
-
-export interface CSSPerspective extends CSSTransformComponent {
-	length: CSSNumericValue | string | CSSKeywordValue;
-}
-
-export interface CSSPerspectiveConstructor extends Function {
-	new (length: CSSNumericValue | string | CSSKeywordValue): CSSPerspective;
-	readonly prototype: CSSPerspective;
-}
-
-export interface CSSMatrixComponent extends CSSTransformComponent {
-	matrix: DOMMatrix;
-}
-
-export interface CSSMatrixComponentConstructor extends Function {
-	new (matrix: DOMMatrixReadOnly, options?: CSSMatrixComponentOptions): CSSMatrixComponent;
-	readonly prototype: CSSMatrixComponent;
-}
-
-export interface CSSImageValue extends CSSStyleValue {
-
-}
-
-export interface CSSImageValueConstructor extends Function {
-	readonly prototype: CSSImageValue;
-}
-
-export interface InteractionContentfulPaint extends PerformanceEntry {
-	readonly largestContentfulPaint: LargestContentfulPaint;
-	readonly interactionId: number;
+	readonly isIdentity: boolean;
+	translate(tx?: number, ty?: number, tz?: number): DOMMatrix;
+	scale(scaleX?: number, scaleY?: number, scaleZ?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
+	scaleNonUniform?(scaleX?: number, scaleY?: number): DOMMatrix;
+	scale3d(scale?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
+	rotate(rotX?: number, rotY?: number, rotZ?: number): DOMMatrix;
+	rotateFromVector(x?: number, y?: number): DOMMatrix;
+	rotateAxisAngle(x?: number, y?: number, z?: number, angle?: number): DOMMatrix;
+	skewX(sx?: number): DOMMatrix;
+	skewY(sy?: number): DOMMatrix;
+	multiply(other?: DOMMatrixInit): DOMMatrix;
+	flipX(): DOMMatrix;
+	flipY(): DOMMatrix;
+	inverse(): DOMMatrix;
+	transformPoint(point?: DOMPointInit): DOMPoint;
+	toFloat32Array(): unknown;
+	toFloat64Array(): unknown;
 	toJSON(): unknown;
-	readonly paintTime: number;
-	readonly presentationTime: number | null;
 }
 
-export interface InteractionContentfulPaintConstructor extends Function {
-	readonly prototype: InteractionContentfulPaint;
+export interface DOMMatrixReadOnlyConstructor extends Function {
+	new (init?: string | Iterable<number>): DOMMatrixReadOnly;
+	readonly prototype: DOMMatrixReadOnly;
+	fromMatrix(other?: DOMMatrixInit): DOMMatrixReadOnly;
+	fromFloat32Array(array32: unknown): DOMMatrixReadOnly;
+	fromFloat64Array(array64: unknown): DOMMatrixReadOnly;
 }
 
-export interface PerformanceSoftNavigation extends PerformanceEntry {
-	readonly navigationType: NavigationType;
-	readonly interactionId: number;
-	getLargestInteractionContentfulPaint(): InteractionContentfulPaint | null;
+export interface DOMMatrix extends Omit<DOMMatrixReadOnly, "a" | "b" | "c" | "d" | "e" | "f" | "m11" | "m12" | "m13" | "m14" | "m21" | "m22" | "m23" | "m24" | "m31" | "m32" | "m33" | "m34" | "m41" | "m42" | "m43" | "m44"> {
+	a: number;
+	b: number;
+	c: number;
+	d: number;
+	e: number;
+	f: number;
+	m11: number;
+	m12: number;
+	m13: number;
+	m14: number;
+	m21: number;
+	m22: number;
+	m23: number;
+	m24: number;
+	m31: number;
+	m32: number;
+	m33: number;
+	m34: number;
+	m41: number;
+	m42: number;
+	m43: number;
+	m44: number;
+	multiplySelf(other?: DOMMatrixInit): DOMMatrix;
+	preMultiplySelf(other?: DOMMatrixInit): DOMMatrix;
+	translateSelf(tx?: number, ty?: number, tz?: number): DOMMatrix;
+	scaleSelf(scaleX?: number, scaleY?: number, scaleZ?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
+	scale3dSelf(scale?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
+	rotateSelf(rotX?: number, rotY?: number, rotZ?: number): DOMMatrix;
+	rotateFromVectorSelf(x?: number, y?: number): DOMMatrix;
+	rotateAxisAngleSelf(x?: number, y?: number, z?: number, angle?: number): DOMMatrix;
+	skewXSelf(sx?: number): DOMMatrix;
+	skewYSelf(sy?: number): DOMMatrix;
+	invertSelf(): DOMMatrix;
+	setMatrixValue(transformList: string): DOMMatrix;
+}
+
+export interface DOMMatrixConstructor extends Function {
+	new (init?: string | Iterable<number>): DOMMatrix;
+	readonly prototype: DOMMatrix;
+	fromMatrix(other?: DOMMatrixInit): DOMMatrix;
+	fromFloat32Array(array32: unknown): DOMMatrix;
+	fromFloat64Array(array64: unknown): DOMMatrix;
+}
+
+export interface Gyroscope extends Sensor {
+	readonly x: number | null;
+	readonly y: number | null;
+	readonly z: number | null;
+}
+
+export interface GyroscopeConstructor extends Function {
+	new (sensorOptions?: GyroscopeSensorOptions): Gyroscope;
+	readonly prototype: Gyroscope;
+}
+
+export interface HID extends EventTarget {
+	onconnect: unknown;
+	ondisconnect: unknown;
+	getDevices(): Promise<Iterable<HIDDevice>>;
+	requestDevice(options: HIDDeviceRequestOptions): Promise<Iterable<HIDDevice>>;
+}
+
+export interface HIDConstructor extends Function {
+	readonly prototype: HID;
+}
+
+export interface HIDDevice extends EventTarget {
+	oninputreport: unknown;
+	readonly opened: boolean;
+	readonly vendorId: number;
+	readonly productId: number;
+	readonly productName: string;
+	readonly collections: Iterable<HIDCollectionInfo>;
+	open(): Promise<void>;
+	close(): Promise<void>;
+	forget?(): Promise<void>;
+	sendReport(reportId: number, data: ArrayBuffer | ArrayBufferView): Promise<void>;
+	sendFeatureReport(reportId: number, data: ArrayBuffer | ArrayBufferView): Promise<void>;
+	receiveFeatureReport(reportId: number): Promise<DataView>;
+}
+
+export interface HIDDeviceConstructor extends Function {
+	readonly prototype: HIDDevice;
+}
+
+export interface HIDConnectionEvent extends Event {
+	readonly device: HIDDevice;
+}
+
+export interface HIDConnectionEventConstructor extends Function {
+	new (type: string, eventInitDict: HIDConnectionEventInit): HIDConnectionEvent;
+	readonly prototype: HIDConnectionEvent;
+}
+
+export interface HIDInputReportEvent extends Event {
+	readonly device: HIDDevice;
+	readonly reportId: number;
+	readonly data: DataView;
+}
+
+export interface HIDInputReportEventConstructor extends Function {
+	readonly prototype: HIDInputReportEvent;
+}
+
+export interface Performance extends EventTarget {
+	now(): number;
+	readonly timeOrigin: number;
 	toJSON(): unknown;
-	readonly paintTime: number;
-	readonly presentationTime: number | null;
+	readonly eventCounts?: EventCounts;
+	readonly interactionCount?: number;
+	readonly timing: PerformanceTiming;
+	readonly navigation?: PerformanceNavigation;
+	measureUserAgentSpecificMemory?(): Promise<MemoryMeasurement>;
+	getEntries(): Iterable<PerformanceEntry>;
+	getEntriesByType(type: string): Iterable<PerformanceEntry>;
+	getEntriesByName(name: string, type?: string): Iterable<PerformanceEntry>;
+	clearResourceTimings(): void;
+	setResourceTimingBufferSize(maxSize: number): void;
+	onresourcetimingbufferfull: unknown;
+	mark(markName: string, markOptions?: PerformanceMarkOptions): PerformanceMark;
+	clearMarks(markName?: string): void;
+	measure(measureName: string, startOrMeasureOptions?: string | PerformanceMeasureOptions, endMark?: string): PerformanceMeasure;
+	clearMeasures(measureName?: string): void;
 }
 
-export interface PerformanceSoftNavigationConstructor extends Function {
-	readonly prototype: PerformanceSoftNavigation;
+export interface PerformanceConstructor extends Function {
+	readonly prototype: Performance;
 }
 
-export interface XMLHttpRequestEventTarget extends EventTarget {
+export interface HTMLAllCollection {
+	readonly length?: number;
+	namedItem(name: string): HTMLCollection | Element | null;
+	item(nameOrIndex?: string): HTMLCollection | Element | null;
+}
+
+export interface HTMLAllCollectionConstructor extends Function {
+	readonly prototype: HTMLAllCollection;
+}
+
+export interface HTMLFormControlsCollection extends Omit<HTMLCollection, "namedItem"> {
+	namedItem(name: string): RadioNodeList | Element | null;
+}
+
+export interface HTMLFormControlsCollectionConstructor extends Function {
+	readonly prototype: HTMLFormControlsCollection;
+}
+
+export interface RadioNodeList extends NodeList {
+	value: string;
+}
+
+export interface RadioNodeListConstructor extends Function {
+	readonly prototype: RadioNodeList;
+}
+
+export interface HTMLOptionsCollection extends Omit<HTMLCollection, "length"> {
+	length: number;
+	add(element: HTMLOptionElement | HTMLOptGroupElement, before?: HTMLElement | number | null): void;
+	remove(index: number): void;
+	selectedIndex: number;
+}
+
+export interface HTMLOptionsCollectionConstructor extends Function {
+	readonly prototype: HTMLOptionsCollection;
+}
+
+export interface DOMStringList {
+	readonly length: number;
+	item(index: number): string | null;
+	contains(string: string): boolean;
+}
+
+export interface DOMStringListConstructor extends Function {
+	readonly prototype: DOMStringList;
+}
+
+export interface HTMLElement extends Element {
+	title: string;
+	lang: string;
+	translate: boolean;
+	dir: string;
+	hidden: boolean | number | string | null;
+	inert: boolean;
+	click(): void;
+	accessKey: string;
+	readonly accessKeyLabel?: string;
+	draggable: boolean;
+	spellcheck: boolean;
+	writingSuggestions?: string;
+	autocapitalize?: string;
+	autocorrect?: boolean;
+	innerText: string;
+	outerText: string;
+	attachInternals(): ElementInternals;
+	showPopover?(options?: ShowPopoverOptions): void;
+	hidePopover?(): void;
+	togglePopover?(options?: TogglePopoverOptions | boolean): boolean;
+	popover?: string | null;
+	readonly offsetParent: Element | null;
+	readonly offsetTop: number;
+	readonly offsetLeft: number;
+	readonly offsetWidth: number;
+	readonly offsetHeight: number;
+	editContext?: EditContext | null;
+	readonly attributeStyleMap?: StylePropertyMap;
+	readonly style: CSSStyleDeclaration;
+	onanimationstart: unknown;
+	onanimationiteration: unknown;
+	onanimationend: unknown;
+	onanimationcancel?: unknown;
+	ontransitionrun: unknown;
+	ontransitionstart: unknown;
+	ontransitionend: unknown;
+	ontransitioncancel: unknown;
+	onauxclick?: unknown;
+	onbeforeinput: unknown;
+	onbeforematch?: unknown;
+	onbeforetoggle?: unknown;
+	onblur: unknown;
+	onchange: unknown;
+	onclick: unknown;
+	oncommand?: unknown;
+	oncontextmenu?: unknown;
+	oncopy: unknown;
+	oncut: unknown;
+	ondblclick: unknown;
+	ondrag: unknown;
+	ondragend: unknown;
+	ondragenter: unknown;
+	ondragleave: unknown;
+	ondragover: unknown;
+	ondragstart: unknown;
+	ondrop: unknown;
+	onerror: unknown;
+	onfocus: unknown;
+	oninput: unknown;
+	onkeydown: unknown;
+	onkeypress?: unknown;
+	onkeyup: unknown;
+	onload: unknown;
+	onmousedown: unknown;
+	onmouseenter: unknown;
+	onmouseleave: unknown;
+	onmousemove: unknown;
+	onmouseout: unknown;
+	onmouseover: unknown;
+	onmouseup: unknown;
+	onpaste: unknown;
+	onscroll: unknown;
+	onscrollend?: unknown;
+	onsecuritypolicyviolation: unknown;
+	ontoggle: unknown;
+	onwheel?: unknown;
+	onpointerover: unknown;
+	onpointerenter: unknown;
+	onpointerdown: unknown;
+	onpointermove: unknown;
+	onpointerrawupdate?: unknown;
+	onpointerup: unknown;
+	onpointercancel: unknown;
+	onpointerout: unknown;
+	onpointerleave: unknown;
+	ongotpointercapture: unknown;
+	onlostpointercapture: unknown;
+	onselectstart?: unknown;
+	ontouchstart?: unknown;
+	ontouchend?: unknown;
+	ontouchmove?: unknown;
+	ontouchcancel?: unknown;
+	onbeforexrselect?: unknown;
+	contentEditable: string;
+	enterKeyHint: string;
+	readonly isContentEditable: boolean;
+	inputMode: string;
+	virtualKeyboardPolicy?: string;
+	readonly dataset: DOMStringMap;
+	nonce: string;
+	autofocus: boolean;
+	tabIndex: number;
+	focus(options?: FocusOptions): void;
+	blur(): void;
+}
+
+export interface HTMLElementConstructor extends Function {
+	readonly prototype: HTMLElement;
+}
+
+export interface HTMLUnknownElement extends HTMLElement {
 
 }
 
-export interface XMLHttpRequestEventTargetConstructor extends Function {
-	readonly prototype: XMLHttpRequestEventTarget;
+export interface HTMLUnknownElementConstructor extends Function {
+	readonly prototype: HTMLUnknownElement;
 }
 
-export interface XMLHttpRequestUpload extends XMLHttpRequestEventTarget {
-
-}
-
-export interface XMLHttpRequestUploadConstructor extends Function {
-	readonly prototype: XMLHttpRequestUpload;
-}
-
-export interface XMLHttpRequest extends XMLHttpRequestEventTarget {
-	onreadystatechange: unknown;
-	readonly readyState: number;
-	open(method: string, url: string | URL): void;
-	open(method: string, url: string | URL, async: boolean, username?: string | URL | null, password?: string | URL | null): void;
-	setRequestHeader(name: string, value: string): void;
-	timeout: number;
-	withCredentials: boolean;
-	readonly upload: XMLHttpRequestUpload;
-	send(body?: Document | Blob | ArrayBuffer | ArrayBufferView | FormData | URLSearchParams | string | URL | null): void;
-	abort(): void;
-	readonly responseURL: string;
-	readonly status: number;
-	readonly statusText: string;
-	getResponseHeader(name: string): string | null;
-	getAllResponseHeaders(): string;
-	overrideMimeType(mime: string): void;
-	responseType: XMLHttpRequestResponseType;
-	readonly response: unknown;
-	readonly responseText: string;
-	readonly responseXML: Document | null;
-	setPrivateToken?(privateToken: PrivateToken): void;
-}
-
-export interface XMLHttpRequestConstructor extends Function {
-	new (): XMLHttpRequest;
-	readonly prototype: XMLHttpRequest;
-}
-
-export interface FormData {
-	append(name: string | URL, value: string | URL): void;
-	append(name: string | URL, blobValue: Blob, filename?: string | URL): void;
-	delete(name: string | URL): void;
-	get(name: string | URL): File | string | null;
-	getAll(name: string | URL): Iterable<File | string>;
-	has(name: string | URL): boolean;
-	set(name: string | URL, value: string | URL): void;
-	set(name: string | URL, blobValue: Blob, filename?: string | URL): void;
-	entries(): IterableIterator<[string, File | string]>;
-	keys(): IterableIterator<string>;
-	values(): IterableIterator<File | string>;
-}
-
-export interface FormDataConstructor extends Function {
-	new (form?: HTMLFormElement, submitter?: HTMLElement | null): FormData;
-	readonly prototype: FormData;
-}
-
-export interface ProgressEvent extends Event {
-	readonly lengthComputable: boolean;
-	readonly loaded: number;
-	readonly total: number;
-}
-
-export interface ProgressEventConstructor extends Function {
-	new (type: string, eventInitDict?: ProgressEventInit): ProgressEvent;
-	readonly prototype: ProgressEvent;
-}
-
-export interface XRLightProbe extends EventTarget {
-	readonly probeSpace: XRSpace;
-	onreflectionchange: unknown;
-}
-
-export interface XRLightProbeConstructor extends Function {
-	readonly prototype: XRLightProbe;
-}
-
-export interface XRLightEstimate {
-	readonly sphericalHarmonicsCoefficients: unknown;
-	readonly primaryLightDirection: DOMPointReadOnly;
-	readonly primaryLightIntensity: DOMPointReadOnly;
-}
-
-export interface XRLightEstimateConstructor extends Function {
-	readonly prototype: XRLightEstimate;
-}
-
-export interface HTMLFencedFrameElement extends HTMLElement {
-	config: FencedFrameConfig | null;
-	width: string;
-	height: string;
-	readonly sandbox: DOMTokenList;
-	allow: string;
-}
-
-export interface HTMLFencedFrameElementConstructor extends Function {
-	readonly prototype: HTMLFencedFrameElement;
-}
-
-export interface FencedFrameConfig {
+export interface DOMStringMap {
 
 }
 
-export interface FencedFrameConfigConstructor extends Function {
-	readonly prototype: FencedFrameConfig;
-}
-
-export interface Fence {
-	reportEvent(event?: FenceEvent | string): void;
-	setReportEventDataForAutomaticBeacons(event?: FenceEvent): void;
-	getNestedConfigs(): Iterable<FencedFrameConfig>;
-}
-
-export interface FenceConstructor extends Function {
-	readonly prototype: Fence;
-}
-
-export interface DocumentPictureInPicture extends EventTarget {
-	requestWindow(options?: DocumentPictureInPictureOptions): Promise<Window>;
-	readonly window: Window;
-	onenter: unknown;
-}
-
-export interface DocumentPictureInPictureConstructor extends Function {
-	readonly prototype: DocumentPictureInPicture;
+export interface DOMStringMapConstructor extends Function {
+	readonly prototype: DOMStringMap;
 }
 

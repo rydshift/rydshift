@@ -3,190 +3,182 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Path2D {
-    /// `Path2D.rect`.
+impl OffscreenCanvasRenderingContext2D {
+    /// `OffscreenCanvasRenderingContext2D.imageSmoothingEnabled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rect"))]
-    pub fn rect(&self, x: f64, y: f64, w: f64, h: f64) {
-        let _ = (x, y, w, h);
+    #[cfg_attr(rydshift, rydshift::host(setter = "imageSmoothingEnabled"))]
+    pub fn set_image_smoothing_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Path2D.roundRect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
-    pub fn round_rect(&self, x: f64, y: f64, w: f64, h: f64) -> Result<(), RangeError> {
-        let _ = (x, y, w, h);
-        match self.absent {}
-    }
-
-    /// `Path2D.roundRect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
-    pub fn round_rect_with_radii(
+    /// `OffscreenCanvasRenderingContext2D.imageSmoothingQuality`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.imageSmoothingQuality`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "imageSmoothingQuality"))]
+    pub fn image_smoothing_quality(
         &self,
-        x: f64,
-        y: f64,
-        w: f64,
-        h: f64,
-        radii: UnrestrictedDoubleOrDomPointInitOrValueSequence,
-    ) -> Result<(), RangeError> {
-        let _ = (x, y, w, h, radii);
+        feature: crate::features::OffscreenCanvasRenderingContext2DImageSmoothingQuality,
+    ) -> ImageSmoothingQuality {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Path2D.arc`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
-    pub fn arc(
+    /// `OffscreenCanvasRenderingContext2D.imageSmoothingQuality`, written.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.imageSmoothingQuality`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "imageSmoothingQuality"))]
+    pub fn set_image_smoothing_quality(
         &self,
-        x: f64,
-        y: f64,
-        radius: f64,
-        start_angle: f64,
-        end_angle: f64,
-    ) -> Result<(), JsError> {
-        let _ = (x, y, radius, start_angle, end_angle);
+        feature: crate::features::OffscreenCanvasRenderingContext2DImageSmoothingQuality,
+        value: ImageSmoothingQuality,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `Path2D.arc`.
+    /// `OffscreenCanvasRenderingContext2D.strokeStyle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
-    pub fn arc_with_counterclockwise(
+    #[cfg_attr(rydshift, rydshift::host(getter = "strokeStyle"))]
+    pub fn stroke_style(&self) -> StringOrCanvasGradientOrCanvasPattern {
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.strokeStyle`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "strokeStyle"))]
+    pub fn set_stroke_style(&self, value: StringOrCanvasGradientOrCanvasPattern) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.fillStyle`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "fillStyle"))]
+    pub fn fill_style(&self) -> StringOrCanvasGradientOrCanvasPattern {
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.fillStyle`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "fillStyle"))]
+    pub fn set_fill_style(&self, value: StringOrCanvasGradientOrCanvasPattern) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.createLinearGradient`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "createLinearGradient"))]
+    pub fn create_linear_gradient(&self, x_0: f64, y_0: f64, x_1: f64, y_1: f64) -> CanvasGradient {
+        let _ = (x_0, y_0, x_1, y_1);
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.createRadialGradient`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "createRadialGradient", throws))]
+    pub fn create_radial_gradient(
         &self,
-        x: f64,
-        y: f64,
-        radius: f64,
-        start_angle: f64,
-        end_angle: f64,
-        counterclockwise: bool,
-    ) -> Result<(), JsError> {
-        let _ = (x, y, radius, start_angle, end_angle, counterclockwise);
+        x_0: f64,
+        y_0: f64,
+        r_0: f64,
+        x_1: f64,
+        y_1: f64,
+        r_1: f64,
+    ) -> Result<CanvasGradient, JsError> {
+        let _ = (x_0, y_0, r_0, x_1, y_1, r_1);
         match self.absent {}
     }
 
-    /// `Path2D.ellipse`.
+    /// `OffscreenCanvasRenderingContext2D.createConicGradient`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
-    pub fn ellipse(&self, arguments: Path2DEllipseArguments) -> Result<(), JsError> {
-        let _ = arguments;
+    #[cfg_attr(rydshift, rydshift::host(method = "createConicGradient"))]
+    pub fn create_conic_gradient(&self, start_angle: f64, x: f64, y: f64) -> CanvasGradient {
+        let _ = (start_angle, x, y);
         match self.absent {}
     }
+}
 
-    /// `Path2D.ellipse`.
+impl OffscreenCanvasRenderingContext2D {
+    /// `OffscreenCanvasRenderingContext2D.createPattern`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
-    pub fn ellipse_with_counterclockwise(
+    #[cfg_attr(rydshift, rydshift::host(method = "createPattern", throws))]
+    pub fn create_pattern(
         &self,
-        arguments: Path2DEllipseCounterclockwiseArguments,
-    ) -> Result<(), JsError> {
-        let _ = arguments;
+        image: CanvasImageSource,
+        repetition: &str,
+    ) -> Result<Option<CanvasPattern>, OffscreenCanvasRenderingContext2DCreatePatternError> {
+        let _ = (image, repetition);
         match self.absent {}
     }
-}
 
-/// `ImageBitmapRenderingContext`: [MDN](https://developer.mozilla.org/docs/Web/API/ImageBitmapRenderingContext).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ImageBitmapRenderingContext"))]
-pub struct ImageBitmapRenderingContext {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for ImageBitmapRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for ImageBitmapRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for ImageBitmapRenderingContext {}
-
-impl Handle for ImageBitmapRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for ImageBitmapRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmapRenderingContext"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl ImageBitmapRenderingContext {
-    /// `ImageBitmapRenderingContext.canvas`.
+    /// `OffscreenCanvasRenderingContext2D.shadowOffsetX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
-    pub fn canvas(&self) -> HtmlCanvasElementOrOffscreenCanvas {
+    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetX"))]
+    pub fn shadow_offset_x(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `ImageBitmapRenderingContext.transferFromImageBitmap`.
+    /// `OffscreenCanvasRenderingContext2D.shadowOffsetX`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "transferFromImageBitmap", throws))]
-    pub fn transfer_from_image_bitmap(
+    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetX"))]
+    pub fn set_shadow_offset_x(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.shadowOffsetY`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetY"))]
+    pub fn shadow_offset_y(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.shadowOffsetY`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetY"))]
+    pub fn set_shadow_offset_y(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.shadowBlur`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "shadowBlur"))]
+    pub fn shadow_blur(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.shadowBlur`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "shadowBlur"))]
+    pub fn set_shadow_blur(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.shadowColor`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "shadowColor"))]
+    pub fn shadow_color(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.shadowColor`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "shadowColor"))]
+    pub fn set_shadow_color(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.filter`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.filter`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "filter"))]
+    pub fn filter(
         &self,
-        bitmap: Option<&ImageBitmap>,
-    ) -> Result<(), InvalidStateError> {
-        let _ = bitmap;
+        feature: crate::features::OffscreenCanvasRenderingContext2DFilter,
+    ) -> String {
+        let _ = feature;
         match self.absent {}
-    }
-}
-
-/// `OffscreenCanvas`: [MDN](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OffscreenCanvas"))]
-pub struct OffscreenCanvas {
-    pub(in crate::sys) parent: EventTarget,
-}
-
-impl std::ops::Deref for OffscreenCanvas {
-    type Target = EventTarget;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &EventTarget {
-        &self.parent
-    }
-}
-
-impl Clone for OffscreenCanvas {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for OffscreenCanvas {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for OffscreenCanvas {}
-
-impl Handle for OffscreenCanvas {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for OffscreenCanvas {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OffscreenCanvas"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
     }
 }

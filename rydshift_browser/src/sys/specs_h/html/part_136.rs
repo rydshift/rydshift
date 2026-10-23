@@ -3,177 +3,153 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Window {
-    /// `Window.onstorage`, written.
+impl History {
+    /// `History.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstorage"))]
-    pub fn set_onstorage(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "length", throws))]
+    pub fn length(&self) -> Result<u32, SecurityError> {
+        match self.absent {}
+    }
+
+    /// `History.scrollRestoration`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollRestoration", throws))]
+    pub fn scroll_restoration(&self) -> Result<ScrollRestoration, SecurityError> {
+        match self.absent {}
+    }
+
+    /// `History.scrollRestoration`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "scrollRestoration", throws))]
+    pub fn set_scroll_restoration(&self, value: ScrollRestoration) -> Result<(), SecurityError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onunhandledrejection`.
+    /// `History.state`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onunhandledrejection"))]
-    pub fn onunhandledrejection(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "state", throws))]
+    pub fn state(&self) -> Result<JsValue, SecurityError> {
         match self.absent {}
     }
 
-    /// `Window.onunhandledrejection`, written.
+    /// `History.go`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onunhandledrejection"))]
-    pub fn set_onunhandledrejection(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "go", throws))]
+    pub fn go(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `Window.onunload`.
+    /// `History.go`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onunload"))]
-    pub fn onunload(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "go", throws))]
+    pub fn go_with_delta(&self, delta: i32) -> Result<(), JsError> {
+        let _ = delta;
         match self.absent {}
     }
 
-    /// `Window.onunload`, written.
+    /// `History.back`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onunload"))]
-    pub fn set_onunload(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "back", throws))]
+    pub fn back(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `Window.origin`.
+    /// `History.forward`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
-    pub fn origin(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "forward", throws))]
+    pub fn forward(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `Window.isSecureContext`.
+    /// `History.pushState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isSecureContext"))]
-    pub fn is_secure_context(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(method = "pushState", throws))]
+    pub fn push_state(&self, data: &JsValue, unused: &str) -> Result<(), JsError> {
+        let _ = (data, unused);
         match self.absent {}
     }
 
-    /// `Window.crossOriginIsolated`.
+    /// `History.pushState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOriginIsolated"))]
-    pub fn cross_origin_isolated(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Window.reportError`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportError"))]
-    pub fn report_error(&self, e: &JsValue) {
-        let _ = e;
-        match self.absent {}
-    }
-
-    /// `Window.btoa`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "btoa", throws))]
-    pub fn btoa(&self, data: &str) -> Result<String, JsError> {
-        let _ = data;
+    #[cfg_attr(rydshift, rydshift::host(method = "pushState", throws))]
+    pub fn push_state_with_url(
+        &self,
+        data: &JsValue,
+        unused: &str,
+        url: Option<&str>,
+    ) -> Result<(), JsError> {
+        let _ = (data, unused, url);
         match self.absent {}
     }
 }
 
-impl Window {
-    /// `Window.atob`.
+impl History {
+    /// `History.replaceState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "atob", throws))]
-    pub fn atob(&self, data: &str) -> Result<String, InvalidCharacterError> {
-        let _ = data;
+    #[cfg_attr(rydshift, rydshift::host(method = "replaceState", throws))]
+    pub fn replace_state(&self, data: &JsValue, unused: &str) -> Result<(), JsError> {
+        let _ = (data, unused);
         match self.absent {}
     }
 
-    /// `Window.setTimeout`.
+    /// `History.replaceState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
-    pub fn set_timeout(&self, handler: TimerHandler) -> Result<i32, JsError> {
-        let _ = handler;
-        match self.absent {}
-    }
-
-    /// `Window.setTimeout`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
-    pub fn set_timeout_with_timeout(
+    #[cfg_attr(rydshift, rydshift::host(method = "replaceState", throws))]
+    pub fn replace_state_with_url(
         &self,
-        handler: TimerHandler,
-        timeout: i32,
-    ) -> Result<i32, JsError> {
-        let _ = (handler, timeout);
+        data: &JsValue,
+        unused: &str,
+        url: Option<&str>,
+    ) -> Result<(), JsError> {
+        let _ = (data, unused, url);
         match self.absent {}
     }
+}
 
-    /// `Window.setTimeout`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws, variadic))]
-    pub fn set_timeout_with_timeout_and_arguments(
-        &self,
-        handler: TimerHandler,
-        timeout: i32,
-        arguments: &[JsValue],
-    ) -> Result<i32, JsError> {
-        let _ = (handler, timeout, arguments);
+/// `Navigation`: [MDN](https://developer.mozilla.org/docs/Web/API/Navigation).
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation`).
+#[cfg_attr(rydshift, rydshift::host(interface = "Navigation"))]
+pub struct Navigation {
+    pub(in crate::sys) parent: EventTarget,
+}
+
+impl std::ops::Deref for Navigation {
+    type Target = EventTarget;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &EventTarget {
+        &self.parent
+    }
+}
+
+impl Clone for Navigation {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `Window.clearTimeout`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
-    pub fn clear_timeout(&self) {
+impl PartialEq for Navigation {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Window.clearTimeout`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
-    pub fn clear_timeout_with_id(&self, id: i32) {
-        let _ = id;
+impl Eq for Navigation {}
+
+impl Handle for Navigation {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `Window.setInterval`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
-    pub fn set_interval(&self, handler: TimerHandler) -> Result<i32, JsError> {
-        let _ = handler;
-        match self.absent {}
-    }
-
-    /// `Window.setInterval`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
-    pub fn set_interval_with_timeout(
-        &self,
-        handler: TimerHandler,
-        timeout: i32,
-    ) -> Result<i32, JsError> {
-        let _ = (handler, timeout);
-        match self.absent {}
-    }
-
-    /// `Window.setInterval`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws, variadic))]
-    pub fn set_interval_with_timeout_and_arguments(
-        &self,
-        handler: TimerHandler,
-        timeout: i32,
-        arguments: &[JsValue],
-    ) -> Result<i32, JsError> {
-        let _ = (handler, timeout, arguments);
-        match self.absent {}
-    }
-
-    /// `Window.clearInterval`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
-    pub fn clear_interval(&self) {
-        match self.absent {}
+impl Interface for Navigation {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "Navigation"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

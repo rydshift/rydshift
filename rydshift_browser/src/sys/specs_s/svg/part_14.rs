@@ -3,127 +3,97 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl SvgTransformList {
-    /// `SVGTransformList.length`.
+impl SvgPreserveAspectRatio {
+    /// `SVGPreserveAspectRatio.align`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
-    pub fn length(&self) -> u32 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    pub fn align(&self) -> u16 {
         match self.absent {}
     }
 
-    /// `SVGTransformList.numberOfItems`.
+    /// `SVGPreserveAspectRatio.align`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "numberOfItems"))]
-    pub fn number_of_items(&self) -> u32 {
+    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    pub fn set_align(&self, value: u16) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `SVGTransformList.clear`.
+    /// `SVGPreserveAspectRatio.meetOrSlice`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clear", throws))]
-    pub fn clear(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "meetOrSlice"))]
+    pub fn meet_or_slice(&self) -> u16 {
         match self.absent {}
     }
 
-    /// `SVGTransformList.initialize`.
+    /// `SVGPreserveAspectRatio.meetOrSlice`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "initialize", throws))]
-    pub fn initialize(&self, new_item: &SvgTransform) -> Result<SvgTransform, JsError> {
-        let _ = new_item;
-        match self.absent {}
-    }
-
-    /// `SVGTransformList.getItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getItem", throws))]
-    pub fn get_item(&self, index: u32) -> Result<SvgTransform, JsError> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `SVGTransformList.insertItemBefore`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertItemBefore", throws))]
-    pub fn insert_item_before(
-        &self,
-        new_item: &SvgTransform,
-        index: u32,
-    ) -> Result<SvgTransform, JsError> {
-        let _ = (new_item, index);
-        match self.absent {}
-    }
-
-    /// `SVGTransformList.replaceItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replaceItem", throws))]
-    pub fn replace_item(
-        &self,
-        new_item: &SvgTransform,
-        index: u32,
-    ) -> Result<SvgTransform, JsError> {
-        let _ = (new_item, index);
-        match self.absent {}
-    }
-
-    /// `SVGTransformList.removeItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeItem", throws))]
-    pub fn remove_item(&self, index: u32) -> Result<SvgTransform, JsError> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `SVGTransformList.appendItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "appendItem", throws))]
-    pub fn append_item(&self, new_item: &SvgTransform) -> Result<SvgTransform, JsError> {
-        let _ = new_item;
-        match self.absent {}
-    }
-
-    /// `SVGTransformList.createSVGTransformFromMatrix`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createSVGTransformFromMatrix"))]
-    pub fn create_svg_transform_from_matrix(&self) -> SvgTransform {
+    #[cfg_attr(rydshift, rydshift::host(setter = "meetOrSlice"))]
+    pub fn set_meet_or_slice(&self, value: u16) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl SvgTransformList {
-    /// `SVGTransformList.createSVGTransformFromMatrix`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createSVGTransformFromMatrix"))]
-    pub fn create_svg_transform_from_matrix_with_matrix(
-        &self,
-        matrix: &DomMatrix2DInit,
-    ) -> SvgTransform {
-        let _ = matrix;
-        match self.absent {}
-    }
+impl SvgPreserveAspectRatio {
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_UNKNOWN`.
+    pub const SVG_PRESERVEASPECTRATIO_UNKNOWN: u16 = 0;
 
-    /// `SVGTransformList.consolidate`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "consolidate", throws))]
-    pub fn consolidate(&self) -> Result<Option<SvgTransform>, JsError> {
-        match self.absent {}
-    }
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_NONE`.
+    pub const SVG_PRESERVEASPECTRATIO_NONE: u16 = 1;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMINYMIN`.
+    pub const SVG_PRESERVEASPECTRATIO_XMINYMIN: u16 = 2;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMIDYMIN`.
+    pub const SVG_PRESERVEASPECTRATIO_XMIDYMIN: u16 = 3;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMAXYMIN`.
+    pub const SVG_PRESERVEASPECTRATIO_XMAXYMIN: u16 = 4;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMINYMID`.
+    pub const SVG_PRESERVEASPECTRATIO_XMINYMID: u16 = 5;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMIDYMID`.
+    pub const SVG_PRESERVEASPECTRATIO_XMIDYMID: u16 = 6;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMAXYMID`.
+    pub const SVG_PRESERVEASPECTRATIO_XMAXYMID: u16 = 7;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMINYMAX`.
+    pub const SVG_PRESERVEASPECTRATIO_XMINYMAX: u16 = 8;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMIDYMAX`.
+    pub const SVG_PRESERVEASPECTRATIO_XMIDYMAX: u16 = 9;
+
+    /// `SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMAXYMAX`.
+    pub const SVG_PRESERVEASPECTRATIO_XMAXYMAX: u16 = 10;
+
+    /// `SVGPreserveAspectRatio.SVG_MEETORSLICE_UNKNOWN`.
+    pub const SVG_MEETORSLICE_UNKNOWN: u16 = 0;
+
+    /// `SVGPreserveAspectRatio.SVG_MEETORSLICE_MEET`.
+    pub const SVG_MEETORSLICE_MEET: u16 = 1;
+
+    /// `SVGPreserveAspectRatio.SVG_MEETORSLICE_SLICE`.
+    pub const SVG_MEETORSLICE_SLICE: u16 = 2;
 }
 
-/// `SVGAnimatedTransformList`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedTransformList).
+/// `SVGAnimatedPreserveAspectRatio`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedPreserveAspectRatio).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedTransformList"))]
-pub struct SvgAnimatedTransformList {
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedPreserveAspectRatio"))]
+pub struct SvgAnimatedPreserveAspectRatio {
     pub(in crate::sys) absent: Absent,
 }
 
-impl Clone for SvgAnimatedTransformList {
+impl Clone for SvgAnimatedPreserveAspectRatio {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for SvgAnimatedTransformList {
+impl PartialEq for SvgAnimatedPreserveAspectRatio {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -131,53 +101,65 @@ impl PartialEq for SvgAnimatedTransformList {
     }
 }
 
-impl Eq for SvgAnimatedTransformList {}
+impl Eq for SvgAnimatedPreserveAspectRatio {}
 
-impl Handle for SvgAnimatedTransformList {
+impl Handle for SvgAnimatedPreserveAspectRatio {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for SvgAnimatedTransformList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedTransformList"))]
+impl Interface for SvgAnimatedPreserveAspectRatio {
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(instance_of = "SVGAnimatedPreserveAspectRatio")
+    )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
-impl SvgAnimatedTransformList {
-    /// `SVGAnimatedTransformList.baseVal`.
+impl SvgAnimatedPreserveAspectRatio {
+    /// `SVGAnimatedPreserveAspectRatio.baseVal`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
-    pub fn base_val(&self) -> SvgTransformList {
+    pub fn base_val(&self) -> SvgPreserveAspectRatio {
         match self.absent {}
     }
 
-    /// `SVGAnimatedTransformList.animVal`.
+    /// `SVGAnimatedPreserveAspectRatio.animVal`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
-    pub fn anim_val(&self) -> SvgTransformList {
+    pub fn anim_val(&self) -> SvgPreserveAspectRatio {
         match self.absent {}
     }
 }
 
-/// `SVGPreserveAspectRatio`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGPreserveAspectRatio).
+/// `SVGRectElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGRectElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGPreserveAspectRatio"))]
-pub struct SvgPreserveAspectRatio {
-    pub(in crate::sys) absent: Absent,
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGRectElement"))]
+pub struct SvgRectElement {
+    pub(in crate::sys) parent: SvgGeometryElement,
 }
 
-impl Clone for SvgPreserveAspectRatio {
+impl std::ops::Deref for SvgRectElement {
+    type Target = SvgGeometryElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &SvgGeometryElement {
+        &self.parent
+    }
+}
+
+impl Clone for SvgRectElement {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for SvgPreserveAspectRatio {
+impl PartialEq for SvgRectElement {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -185,17 +167,17 @@ impl PartialEq for SvgPreserveAspectRatio {
     }
 }
 
-impl Eq for SvgPreserveAspectRatio {}
+impl Eq for SvgRectElement {}
 
-impl Handle for SvgPreserveAspectRatio {
+impl Handle for SvgRectElement {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for SvgPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGPreserveAspectRatio"))]
+impl Interface for SvgRectElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGRectElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -1,16 +1,36 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { MIDIPort } from "./part-009.ts";
-import type { AbortSignal } from "./part-021.ts";
-import type { MediaKeySystemAccess } from "./part-025.ts";
-import type { HTMLMediaElement } from "./part-029.ts";
-import type { MediaStream, MediaStreamTrack } from "./part-039.ts";
+import type { AbortSignal } from "./part-008.ts";
+import type { MediaKeySystemAccess } from "./part-011.ts";
+import type { HTMLMediaElement } from "./part-016.ts";
+import type { MediaStream, MediaStreamTrack } from "./part-024.ts";
+import type { MIDIPort } from "./part-036.ts";
 import type { AudioConfiguration } from "./part-040.ts";
 import type { BitrateMode, ChapterInformationInit } from "./part-041.ts";
-import type { DoubleRange } from "./part-042.ts";
+import type { DoubleRange } from "./part-043.ts";
 import type { GetUserMediaSemantics } from "./part-045.ts";
 import type { KeySystemTrackConfiguration } from "./part-046.ts";
 import type { MediaTrackConstraints } from "./part-048.ts";
 import type { ULongRange, VideoConfiguration } from "./part-054.ts";
+
+export type LanguageModelMessageRole = "system" | "user" | "assistant";
+
+export type LanguageModelMessageType = "text" | "image" | "audio" | "tool-call" | "tool-response";
+
+export interface LanguageModelPromptOptions {
+	responseConstraint?: unknown;
+	omitResponseConstraintInput?: boolean;
+	signal?: AbortSignal;
+}
+
+export type LanguageModelSamplingMode = "most-predictable" | "predictable" | "slightly-predictable" | "balanced" | "slightly-creative" | "creative" | "most-creative";
+
+export interface LanguageModelToolDeclaration {
+	name: string;
+	description: string;
+	inputSchema: unknown;
+}
+
+export type LatencyMode = "quality" | "realtime";
 
 export type LineAlignSetting = "start" | "center" | "end";
 
@@ -225,8 +245,8 @@ export interface MediaStreamAudioSourceOptions {
 export interface MediaStreamConstraints {
 	video?: boolean | MediaTrackConstraints;
 	audio?: boolean | MediaTrackConstraints;
-	preferCurrentTab?: boolean;
 	semantics?: GetUserMediaSemantics;
+	preferCurrentTab?: boolean;
 	peerIdentity?: string;
 }
 
@@ -291,52 +311,5 @@ export interface MediaTrackCapabilities {
 	displaySurface?: string;
 	logicalSurface?: boolean;
 	cursor?: Iterable<string>;
-}
-
-export interface MediaTrackConstraintSet {
-	width?: unknown;
-	height?: unknown;
-	aspectRatio?: unknown;
-	frameRate?: unknown;
-	facingMode?: unknown;
-	resizeMode?: unknown;
-	sampleRate?: unknown;
-	sampleSize?: unknown;
-	echoCancellation?: unknown;
-	autoGainControl?: unknown;
-	noiseSuppression?: unknown;
-	latency?: unknown;
-	channelCount?: unknown;
-	deviceId?: unknown;
-	groupId?: unknown;
-	backgroundBlur?: unknown;
-	whiteBalanceMode?: unknown;
-	exposureMode?: unknown;
-	focusMode?: unknown;
-	pointsOfInterest?: unknown;
-	exposureCompensation?: unknown;
-	exposureTime?: unknown;
-	colorTemperature?: unknown;
-	iso?: unknown;
-	brightness?: unknown;
-	contrast?: unknown;
-	saturation?: unknown;
-	sharpness?: unknown;
-	focusDistance?: unknown;
-	pan?: unknown;
-	tilt?: unknown;
-	zoom?: unknown;
-	torch?: unknown;
-	gestureReactions?: unknown;
-	faceFraming?: unknown;
-	eyeGazeCorrection?: unknown;
-	voiceIsolation?: unknown;
-	humanFaceDetectionMode?: unknown;
-	backgroundSegmentationMask?: unknown;
-	displaySurface?: unknown;
-	logicalSurface?: unknown;
-	cursor?: unknown;
-	restrictOwnAudio?: unknown;
-	suppressLocalAudioPlayback?: unknown;
 }
 

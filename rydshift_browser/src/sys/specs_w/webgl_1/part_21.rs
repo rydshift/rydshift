@@ -3,209 +3,166 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl WebGlRenderingContext {
-    /// `WebGLRenderingContext.vertexAttrib4f`.
+impl WebGl2RenderingContext {
+    /// `WebGL2RenderingContext.isTexture`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4f"))]
-    pub fn vertex_attrib_4_f(&self, index: u32, x: f32, y: f32, z: f32, w: f32) {
-        let _ = (index, x, y, z, w);
+    #[cfg_attr(rydshift, rydshift::host(method = "isTexture"))]
+    pub fn is_texture(&self, texture: Option<&WebGlTexture>) -> bool {
+        let _ = texture;
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.vertexAttrib1fv`.
+    /// `WebGL2RenderingContext.lineWidth`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib1fv"))]
-    pub fn vertex_attrib_1_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
+    #[cfg_attr(rydshift, rydshift::host(method = "lineWidth"))]
+    pub fn line_width(&self, width: f32) {
+        let _ = width;
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.vertexAttrib2fv`.
+    /// `WebGL2RenderingContext.linkProgram`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib2fv"))]
-    pub fn vertex_attrib_2_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
+    #[cfg_attr(rydshift, rydshift::host(method = "linkProgram"))]
+    pub fn link_program(&self, program: &WebGlProgram) {
+        let _ = program;
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.vertexAttrib3fv`.
+    /// `WebGL2RenderingContext.pixelStorei`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib3fv"))]
-    pub fn vertex_attrib_3_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
+    #[cfg_attr(rydshift, rydshift::host(method = "pixelStorei"))]
+    pub fn pixel_storei(&self, pname: u32, param: i32) {
+        let _ = (pname, param);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.vertexAttrib4fv`.
+    /// `WebGL2RenderingContext.polygonOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4fv"))]
-    pub fn vertex_attrib_4_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
+    #[cfg_attr(rydshift, rydshift::host(method = "polygonOffset"))]
+    pub fn polygon_offset(&self, factor: f32, units: f32) {
+        let _ = (factor, units);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.vertexAttribPointer`.
+    /// `WebGL2RenderingContext.renderbufferStorage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttribPointer"))]
-    pub fn vertex_attrib_pointer(
-        &self,
-        index: u32,
-        size: i32,
-        type_: u32,
-        normalized: bool,
-        stride: i32,
-        offset: i64,
-    ) {
-        let _ = (index, size, type_, normalized, stride, offset);
+    #[cfg_attr(rydshift, rydshift::host(method = "renderbufferStorage"))]
+    pub fn renderbuffer_storage(&self, target: u32, internalformat: u32, width: i32, height: i32) {
+        let _ = (target, internalformat, width, height);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.viewport`.
+    /// `WebGL2RenderingContext.sampleCoverage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "viewport"))]
-    pub fn viewport(&self, x: i32, y: i32, width: i32, height: i32) {
+    #[cfg_attr(rydshift, rydshift::host(method = "sampleCoverage"))]
+    pub fn sample_coverage(&self, value: f32, invert: bool) {
+        let _ = (value, invert);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.scissor`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "scissor"))]
+    pub fn scissor(&self, x: i32, y: i32, width: i32, height: i32) {
         let _ = (x, y, width, height);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.bufferData`.
+    /// `WebGL2RenderingContext.shaderSource`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
-    pub fn buffer_data_with_g_lenum_and_g_lsizeiptr_and_g_lenum(
-        &self,
-        target: u32,
-        size: i64,
-        usage: u32,
-    ) {
-        let _ = (target, size, usage);
+    #[cfg_attr(rydshift, rydshift::host(method = "shaderSource"))]
+    pub fn shader_source(&self, shader: &WebGlShader, source: &str) {
+        let _ = (shader, source);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.bufferData`.
+    /// `WebGL2RenderingContext.stencilFunc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
-    pub fn buffer_data_with_g_lenum_and_allow_shared_buffer_source_and_g_lenum(
-        &self,
-        target: u32,
-        data: Option<&[u8]>,
-        usage: u32,
-    ) {
-        let _ = (target, data, usage);
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.bufferSubData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferSubData"))]
-    pub fn buffer_sub_data(&self, target: u32, offset: i64, data: &[u8]) {
-        let _ = (target, offset, data);
+    #[cfg_attr(rydshift, rydshift::host(method = "stencilFunc"))]
+    pub fn stencil_func(&self, func: u32, ref_: i32, mask: u32) {
+        let _ = (func, ref_, mask);
         match self.absent {}
     }
 }
 
-impl WebGlRenderingContext {
-    /// `WebGLRenderingContext.compressedTexImage2D`.
+impl WebGl2RenderingContext {
+    /// `WebGL2RenderingContext.stencilFuncSeparate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage2D"))]
-    pub fn compressed_tex_image_2_d(
-        &self,
-        arguments: WebGlRenderingContextCompressedTexImage2DArguments<'_>,
-    ) {
-        let _ = arguments;
+    #[cfg_attr(rydshift, rydshift::host(method = "stencilFuncSeparate"))]
+    pub fn stencil_func_separate(&self, face: u32, func: u32, ref_: i32, mask: u32) {
+        let _ = (face, func, ref_, mask);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.compressedTexSubImage2D`.
+    /// `WebGL2RenderingContext.stencilMask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage2D"))]
-    pub fn compressed_tex_sub_image_2_d(
-        &self,
-        arguments: WebGlRenderingContextCompressedTexSubImage2DArguments<'_>,
-    ) {
-        let _ = arguments;
+    #[cfg_attr(rydshift, rydshift::host(method = "stencilMask"))]
+    pub fn stencil_mask(&self, mask: u32) {
+        let _ = mask;
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.readPixels`.
+    /// `WebGL2RenderingContext.stencilMaskSeparate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "readPixels", throws))]
-    pub fn read_pixels(
-        &self,
-        arguments: WebGlRenderingContextReadPixelsArguments<'_>,
-    ) -> Result<(), JsError> {
-        let _ = arguments;
+    #[cfg_attr(rydshift, rydshift::host(method = "stencilMaskSeparate"))]
+    pub fn stencil_mask_separate(&self, face: u32, mask: u32) {
+        let _ = (face, mask);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.texImage2D`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
-    pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view(
-        &self,
-        feature: crate::features::WebGlRenderingContextTexImage2D,
-        arguments: WebGlRenderingContextTexImage2DWidthHeightBorderPixelsArguments<'_>,
-    ) -> Result<(), JsError> {
-        let _ = (feature, arguments);
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.texImage2D`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
-    pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
-        &self,
-        feature: crate::features::WebGlRenderingContextTexImage2D,
-        arguments: WebGlRenderingContextTexImage2DSourceArguments,
-    ) -> Result<(), JsError> {
-        let _ = (feature, arguments);
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.texSubImage2D`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
-    pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view(
-        &self,
-        feature: crate::features::WebGlRenderingContextTexSubImage2D,
-        arguments: WebGlRenderingContextTexSubImage2DWidthHeightPixelsArguments<'_>,
-    ) -> Result<(), JsError> {
-        let _ = (feature, arguments);
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.texSubImage2D`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
-    pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
-        &self,
-        feature: crate::features::WebGlRenderingContextTexSubImage2D,
-        arguments: WebGlRenderingContextTexSubImage2DSourceArguments,
-    ) -> Result<(), JsError> {
-        let _ = (feature, arguments);
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.uniform1fv`.
+    /// `WebGL2RenderingContext.stencilOp`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1fv"))]
-    pub fn uniform_1_fv(&self, location: Option<&WebGlUniformLocation>, v: Float32List) {
-        let _ = (location, v);
+    #[cfg_attr(rydshift, rydshift::host(method = "stencilOp"))]
+    pub fn stencil_op(&self, fail: u32, zfail: u32, zpass: u32) {
+        let _ = (fail, zfail, zpass);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.uniform2fv`.
+    /// `WebGL2RenderingContext.stencilOpSeparate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2fv"))]
-    pub fn uniform_2_fv(&self, location: Option<&WebGlUniformLocation>, v: Float32List) {
-        let _ = (location, v);
+    #[cfg_attr(rydshift, rydshift::host(method = "stencilOpSeparate"))]
+    pub fn stencil_op_separate(&self, face: u32, fail: u32, zfail: u32, zpass: u32) {
+        let _ = (face, fail, zfail, zpass);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.uniform3fv`.
+    /// `WebGL2RenderingContext.texParameterf`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3fv"))]
-    pub fn uniform_3_fv(&self, location: Option<&WebGlUniformLocation>, v: Float32List) {
-        let _ = (location, v);
+    #[cfg_attr(rydshift, rydshift::host(method = "texParameterf"))]
+    pub fn tex_parameterf(&self, target: u32, pname: u32, param: f32) {
+        let _ = (target, pname, param);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.texParameteri`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "texParameteri"))]
+    pub fn tex_parameteri(&self, target: u32, pname: u32, param: i32) {
+        let _ = (target, pname, param);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.uniform1f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform1f"))]
+    pub fn uniform_1_f(&self, location: Option<&WebGlUniformLocation>, x: f32) {
+        let _ = (location, x);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.uniform2f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform2f"))]
+    pub fn uniform_2_f(&self, location: Option<&WebGlUniformLocation>, x: f32, y: f32) {
+        let _ = (location, x, y);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.uniform3f`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "uniform3f"))]
+    pub fn uniform_3_f(&self, location: Option<&WebGlUniformLocation>, x: f32, y: f32, z: f32) {
+        let _ = (location, x, y, z);
         match self.absent {}
     }
 }

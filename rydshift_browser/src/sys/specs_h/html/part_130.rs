@@ -4,150 +4,155 @@
 // again; never edit it.
 
 impl Window {
-    /// `Window.scrollbars`.
+    /// `Window.onkeyup`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollbars", throws))]
-    pub fn scrollbars(&self) -> Result<BarProp, JsError> {
-        match self.absent {}
-    }
-
-    /// `Window.statusbar`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "statusbar", throws))]
-    pub fn statusbar(&self) -> Result<BarProp, JsError> {
-        match self.absent {}
-    }
-
-    /// `Window.toolbar`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "toolbar", throws))]
-    pub fn toolbar(&self) -> Result<BarProp, JsError> {
-        match self.absent {}
-    }
-
-    /// `Window.status`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.status`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "status", throws))]
-    pub fn status(&self) -> Result<String, JsError> {
-        match self.absent {}
-    }
-
-    /// `Window.status`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.status`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "status", throws))]
-    pub fn set_status(&self, value: &str) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onkeyup"))]
+    pub fn set_onkeyup(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.close`.
+    /// `Window.onload`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
-    pub fn close(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onload"))]
+    pub fn onload(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.closed`.
+    /// `Window.onload`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "closed", throws))]
-    pub fn closed(&self) -> Result<bool, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onload"))]
+    pub fn set_onload(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.stop`.
+    /// `Window.onmousedown`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stop", throws))]
-    pub fn stop(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmousedown"))]
+    pub fn onmousedown(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.focus`.
+    /// `Window.onmousedown`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
-    pub fn focus(&self) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmousedown"))]
+    pub fn set_onmousedown(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.blur`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.blur`).
-    #[cfg_attr(rydshift, rydshift::host(method = "blur", throws))]
-    pub fn blur(&self) -> Result<(), JsError> {
+    /// `Window.onmouseenter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseenter"))]
+    pub fn onmouseenter(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onmouseenter`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseenter"))]
+    pub fn set_onmouseenter(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onmouseleave`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseleave"))]
+    pub fn onmouseleave(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onmouseleave`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseleave"))]
+    pub fn set_onmouseleave(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onmousemove`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmousemove"))]
+    pub fn onmousemove(&self) -> JsValue {
         match self.absent {}
     }
 }
 
 impl Window {
-    /// `Window.length`.
+    /// `Window.onmousemove`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
-    pub fn length(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `Window.opener`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "opener"))]
-    pub fn opener(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `Window.opener`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "opener"))]
-    pub fn set_opener(&self, value: &JsValue) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmousemove"))]
+    pub fn set_onmousemove(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.frameElement`.
+    /// `Window.onmouseout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "frameElement"))]
-    pub fn frame_element(&self) -> Option<Element> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseout"))]
+    pub fn onmouseout(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.navigator`.
+    /// `Window.onmouseout`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigator"))]
-    pub fn navigator(&self) -> Navigator {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseout"))]
+    pub fn set_onmouseout(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.originAgentCluster`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.originAgentCluster`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "originAgentCluster"))]
-    pub fn origin_agent_cluster(&self, feature: crate::features::WindowOriginAgentCluster) -> bool {
-        let _ = feature;
+    /// `Window.onmouseover`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseover"))]
+    pub fn onmouseover(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.alert`.
+    /// `Window.onmouseover`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "alert"))]
-    pub fn alert(&self) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseover"))]
+    pub fn set_onmouseover(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.alert`.
+    /// `Window.onmouseup`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "alert"))]
-    pub fn alert_with_str(&self, message: &str) {
-        let _ = message;
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseup"))]
+    pub fn onmouseup(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.confirm`.
+    /// `Window.onmouseup`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "confirm"))]
-    pub fn confirm(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseup"))]
+    pub fn set_onmouseup(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.confirm`.
+    /// `Window.onpaste`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "confirm"))]
-    pub fn confirm_with_message(&self, message: &str) -> bool {
-        let _ = message;
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpaste"))]
+    pub fn onpaste(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onpaste`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpaste"))]
+    pub fn set_onpaste(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onresize`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onresize"))]
+    pub fn onresize(&self) -> JsValue {
         match self.absent {}
     }
 }

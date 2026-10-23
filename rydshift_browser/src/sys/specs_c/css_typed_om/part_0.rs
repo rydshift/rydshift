@@ -3,11 +3,14 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl CssStyleRule {
-    /// `CSSStyleRule.styleMap`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSStyleRule.styleMap`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "styleMap"))]
-    pub fn style_map(&self, feature: crate::features::CssStyleRuleStyleMap) -> StylePropertyMap {
+impl SvgElement {
+    /// `SVGElement.attributeStyleMap`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.SVGElement.attributeStyleMap`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "attributeStyleMap"))]
+    pub fn attribute_style_map(
+        &self,
+        feature: crate::features::SvgElementAttributeStyleMap,
+    ) -> StylePropertyMap {
         let _ = feature;
         match self.absent {}
     }

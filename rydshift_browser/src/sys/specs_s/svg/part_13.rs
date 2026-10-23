@@ -3,115 +3,127 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl SvgTransform {
-    /// `SVGTransform.type`.
+impl SvgTransformList {
+    /// `SVGTransformList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
-    pub fn type_(&self) -> u16 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `SVGTransform.angle`.
+    /// `SVGTransformList.numberOfItems`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "angle"))]
-    pub fn angle(&self) -> f32 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "numberOfItems"))]
+    pub fn number_of_items(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `SVGTransform.setMatrix`.
+    /// `SVGTransformList.clear`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setMatrix", throws))]
-    pub fn set_matrix(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "clear", throws))]
+    pub fn clear(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `SVGTransform.setMatrix`.
+    /// `SVGTransformList.initialize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setMatrix", throws))]
-    pub fn set_matrix_with_matrix(&self, matrix: &DomMatrix2DInit) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "initialize", throws))]
+    pub fn initialize(&self, new_item: &SvgTransform) -> Result<SvgTransform, JsError> {
+        let _ = new_item;
+        match self.absent {}
+    }
+
+    /// `SVGTransformList.getItem`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getItem", throws))]
+    pub fn get_item(&self, index: u32) -> Result<SvgTransform, JsError> {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `SVGTransformList.insertItemBefore`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "insertItemBefore", throws))]
+    pub fn insert_item_before(
+        &self,
+        new_item: &SvgTransform,
+        index: u32,
+    ) -> Result<SvgTransform, JsError> {
+        let _ = (new_item, index);
+        match self.absent {}
+    }
+
+    /// `SVGTransformList.replaceItem`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "replaceItem", throws))]
+    pub fn replace_item(
+        &self,
+        new_item: &SvgTransform,
+        index: u32,
+    ) -> Result<SvgTransform, JsError> {
+        let _ = (new_item, index);
+        match self.absent {}
+    }
+
+    /// `SVGTransformList.removeItem`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "removeItem", throws))]
+    pub fn remove_item(&self, index: u32) -> Result<SvgTransform, JsError> {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `SVGTransformList.appendItem`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "appendItem", throws))]
+    pub fn append_item(&self, new_item: &SvgTransform) -> Result<SvgTransform, JsError> {
+        let _ = new_item;
+        match self.absent {}
+    }
+
+    /// `SVGTransformList.createSVGTransformFromMatrix`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "createSVGTransformFromMatrix"))]
+    pub fn create_svg_transform_from_matrix(&self) -> SvgTransform {
+        match self.absent {}
+    }
+}
+
+impl SvgTransformList {
+    /// `SVGTransformList.createSVGTransformFromMatrix`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "createSVGTransformFromMatrix"))]
+    pub fn create_svg_transform_from_matrix_with_matrix(
+        &self,
+        matrix: &DomMatrix2DInit,
+    ) -> SvgTransform {
         let _ = matrix;
         match self.absent {}
     }
 
-    /// `SVGTransform.setTranslate`.
+    /// `SVGTransformList.consolidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTranslate", throws))]
-    pub fn set_translate(&self, tx: f32, ty: f32) -> Result<(), JsError> {
-        let _ = (tx, ty);
-        match self.absent {}
-    }
-
-    /// `SVGTransform.setScale`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setScale", throws))]
-    pub fn set_scale(&self, sx: f32, sy: f32) -> Result<(), JsError> {
-        let _ = (sx, sy);
-        match self.absent {}
-    }
-
-    /// `SVGTransform.setRotate`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setRotate", throws))]
-    pub fn set_rotate(&self, angle: f32, cx: f32, cy: f32) -> Result<(), JsError> {
-        let _ = (angle, cx, cy);
-        match self.absent {}
-    }
-
-    /// `SVGTransform.setSkewX`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setSkewX", throws))]
-    pub fn set_skew_x(&self, angle: f32) -> Result<(), JsError> {
-        let _ = angle;
-        match self.absent {}
-    }
-
-    /// `SVGTransform.setSkewY`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setSkewY", throws))]
-    pub fn set_skew_y(&self, angle: f32) -> Result<(), JsError> {
-        let _ = angle;
+    #[cfg_attr(rydshift, rydshift::host(method = "consolidate", throws))]
+    pub fn consolidate(&self) -> Result<Option<SvgTransform>, JsError> {
         match self.absent {}
     }
 }
 
-impl SvgTransform {
-    /// `SVGTransform.SVG_TRANSFORM_UNKNOWN`.
-    pub const SVG_TRANSFORM_UNKNOWN: u16 = 0;
-
-    /// `SVGTransform.SVG_TRANSFORM_MATRIX`.
-    pub const SVG_TRANSFORM_MATRIX: u16 = 1;
-
-    /// `SVGTransform.SVG_TRANSFORM_TRANSLATE`.
-    pub const SVG_TRANSFORM_TRANSLATE: u16 = 2;
-
-    /// `SVGTransform.SVG_TRANSFORM_SCALE`.
-    pub const SVG_TRANSFORM_SCALE: u16 = 3;
-
-    /// `SVGTransform.SVG_TRANSFORM_ROTATE`.
-    pub const SVG_TRANSFORM_ROTATE: u16 = 4;
-
-    /// `SVGTransform.SVG_TRANSFORM_SKEWX`.
-    pub const SVG_TRANSFORM_SKEWX: u16 = 5;
-
-    /// `SVGTransform.SVG_TRANSFORM_SKEWY`.
-    pub const SVG_TRANSFORM_SKEWY: u16 = 6;
-}
-
-/// `SVGTransformList`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGTransformList).
+/// `SVGAnimatedTransformList`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedTransformList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGTransformList"))]
-pub struct SvgTransformList {
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedTransformList"))]
+pub struct SvgAnimatedTransformList {
     pub(in crate::sys) absent: Absent,
 }
 
-impl Clone for SvgTransformList {
+impl Clone for SvgAnimatedTransformList {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for SvgTransformList {
+impl PartialEq for SvgAnimatedTransformList {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -119,17 +131,71 @@ impl PartialEq for SvgTransformList {
     }
 }
 
-impl Eq for SvgTransformList {}
+impl Eq for SvgAnimatedTransformList {}
 
-impl Handle for SvgTransformList {
+impl Handle for SvgAnimatedTransformList {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for SvgTransformList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGTransformList"))]
+impl Interface for SvgAnimatedTransformList {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedTransformList"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl SvgAnimatedTransformList {
+    /// `SVGAnimatedTransformList.baseVal`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    pub fn base_val(&self) -> SvgTransformList {
+        match self.absent {}
+    }
+
+    /// `SVGAnimatedTransformList.animVal`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    pub fn anim_val(&self) -> SvgTransformList {
+        match self.absent {}
+    }
+}
+
+/// `SVGPreserveAspectRatio`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGPreserveAspectRatio).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGPreserveAspectRatio"))]
+pub struct SvgPreserveAspectRatio {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for SvgPreserveAspectRatio {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for SvgPreserveAspectRatio {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for SvgPreserveAspectRatio {}
+
+impl Handle for SvgPreserveAspectRatio {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for SvgPreserveAspectRatio {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGPreserveAspectRatio"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -3,93 +3,8 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.wordSpacing`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.wordSpacing`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "wordSpacing"))]
-    pub fn word_spacing(
-        &self,
-        feature: crate::features::CanvasRenderingContext2DWordSpacing,
-    ) -> String {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.wordSpacing`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.wordSpacing`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "wordSpacing"))]
-    pub fn set_word_spacing(
-        &self,
-        feature: crate::features::CanvasRenderingContext2DWordSpacing,
-        value: &str,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.closePath`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "closePath"))]
-    pub fn close_path(&self) {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.moveTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "moveTo"))]
-    pub fn move_to(&self, x: f64, y: f64) {
-        let _ = (x, y);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.lineTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "lineTo"))]
-    pub fn line_to(&self, x: f64, y: f64) {
-        let _ = (x, y);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.quadraticCurveTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "quadraticCurveTo"))]
-    pub fn quadratic_curve_to(&self, cpx: f64, cpy: f64, x: f64, y: f64) {
-        let _ = (cpx, cpy, x, y);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.bezierCurveTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bezierCurveTo"))]
-    pub fn bezier_curve_to(
-        &self,
-        cp_1_x: f64,
-        cp_1_y: f64,
-        cp_2_x: f64,
-        cp_2_y: f64,
-        x: f64,
-        y: f64,
-    ) {
-        let _ = (cp_1_x, cp_1_y, cp_2_x, cp_2_y, x, y);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.arcTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arcTo", throws))]
-    pub fn arc_to(
-        &self,
-        x_1: f64,
-        y_1: f64,
-        x_2: f64,
-        y_2: f64,
-        radius: f64,
-    ) -> Result<(), IndexSizeError> {
-        let _ = (x_1, y_1, x_2, y_2, radius);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.rect`.
+impl Path2D {
+    /// `Path2D.rect`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "rect"))]
     pub fn rect(&self, x: f64, y: f64, w: f64, h: f64) {
@@ -97,17 +12,15 @@ impl CanvasRenderingContext2D {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.roundRect`.
+    /// `Path2D.roundRect`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
     pub fn round_rect(&self, x: f64, y: f64, w: f64, h: f64) -> Result<(), RangeError> {
         let _ = (x, y, w, h);
         match self.absent {}
     }
-}
 
-impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.roundRect`.
+    /// `Path2D.roundRect`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
     pub fn round_rect_with_radii(
@@ -122,7 +35,7 @@ impl CanvasRenderingContext2D {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.arc`.
+    /// `Path2D.arc`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
     pub fn arc(
@@ -137,7 +50,7 @@ impl CanvasRenderingContext2D {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.arc`.
+    /// `Path2D.arc`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
     pub fn arc_with_counterclockwise(
@@ -153,44 +66,41 @@ impl CanvasRenderingContext2D {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.ellipse`.
+    /// `Path2D.ellipse`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
-    pub fn ellipse(
-        &self,
-        arguments: CanvasRenderingContext2DEllipseArguments,
-    ) -> Result<(), JsError> {
+    pub fn ellipse(&self, arguments: Path2DEllipseArguments) -> Result<(), JsError> {
         let _ = arguments;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.ellipse`.
+    /// `Path2D.ellipse`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
     pub fn ellipse_with_counterclockwise(
         &self,
-        arguments: CanvasRenderingContext2DEllipseCounterclockwiseArguments,
+        arguments: Path2DEllipseCounterclockwiseArguments,
     ) -> Result<(), JsError> {
         let _ = arguments;
         match self.absent {}
     }
 }
 
-/// `CanvasGradient`: [MDN](https://developer.mozilla.org/docs/Web/API/CanvasGradient).
+/// `ImageBitmapRenderingContext`: [MDN](https://developer.mozilla.org/docs/Web/API/ImageBitmapRenderingContext).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CanvasGradient"))]
-pub struct CanvasGradient {
+#[cfg_attr(rydshift, rydshift::host(interface = "ImageBitmapRenderingContext"))]
+pub struct ImageBitmapRenderingContext {
     pub(in crate::sys) absent: Absent,
 }
 
-impl Clone for CanvasGradient {
+impl Clone for ImageBitmapRenderingContext {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for CanvasGradient {
+impl PartialEq for ImageBitmapRenderingContext {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -198,17 +108,84 @@ impl PartialEq for CanvasGradient {
     }
 }
 
-impl Eq for CanvasGradient {}
+impl Eq for ImageBitmapRenderingContext {}
 
-impl Handle for CanvasGradient {
+impl Handle for ImageBitmapRenderingContext {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for CanvasGradient {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasGradient"))]
+impl Interface for ImageBitmapRenderingContext {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmapRenderingContext"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl ImageBitmapRenderingContext {
+    /// `ImageBitmapRenderingContext.canvas`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
+    pub fn canvas(&self) -> HtmlCanvasElementOrOffscreenCanvas {
+        match self.absent {}
+    }
+
+    /// `ImageBitmapRenderingContext.transferFromImageBitmap`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "transferFromImageBitmap", throws))]
+    pub fn transfer_from_image_bitmap(
+        &self,
+        bitmap: Option<&ImageBitmap>,
+    ) -> Result<(), InvalidStateError> {
+        let _ = bitmap;
+        match self.absent {}
+    }
+}
+
+/// `OffscreenCanvas`: [MDN](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "OffscreenCanvas"))]
+pub struct OffscreenCanvas {
+    pub(in crate::sys) parent: EventTarget,
+}
+
+impl std::ops::Deref for OffscreenCanvas {
+    type Target = EventTarget;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &EventTarget {
+        &self.parent
+    }
+}
+
+impl Clone for OffscreenCanvas {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for OffscreenCanvas {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for OffscreenCanvas {}
+
+impl Handle for OffscreenCanvas {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for OffscreenCanvas {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "OffscreenCanvas"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

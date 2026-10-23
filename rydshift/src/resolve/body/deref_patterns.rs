@@ -1,7 +1,7 @@
 //! Deref patterns: what a value's `Deref` gives, matched in place of the value.
 
+use rustc_attr_ir::LangItem;
 use rustc_hir::Mutability;
-use rustc_hir::attrs::lang_items::LangItem;
 use rustc_middle::thir::{DerefPatBorrowMode, Pat};
 use rustc_middle::ty::Ty;
 use rustc_span::sym;

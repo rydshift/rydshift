@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
+import adapter from "@sveltejs/adapter-static";
 import devtoolsJson from "vite-plugin-devtools-json";
 import { spawnSync } from "node:child_process";
 
@@ -17,15 +18,10 @@ function translate() {
 
 export default defineConfig({
     plugins: [
+        // `build` and `dev` translate the Rust first (`npm run transpile`); in development a changed
+        // Rust file regenerates the bindings and reloads the page.
         {
             name: "rust-to-ts",
-            // Before Svelte's own transforms, which import the generated modules.
-            enforce: "pre",
-            buildStart() {
-                translate();
-            },
-
-            // A changed Rust file regenerates the bindings and reloads the page.
             handleHotUpdate({ file }) {
                 if (file.endsWith(".rs")) {
                     translate();
@@ -34,7 +30,7 @@ export default defineConfig({
             },
         },
 
-        sveltekit(),
+        sveltekit({ adapter: adapter() }),
         devtoolsJson(),
     ],
 });

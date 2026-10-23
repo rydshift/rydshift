@@ -22,6 +22,25 @@ impl WebGl2RenderingContextDrawingBufferStorage {
     }
 }
 
+/// Proof that the scope has `WebGL2RenderingContext.makeXRCompatible`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.WebGL2RenderingContext.makeXRCompatible`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct WebGl2RenderingContextMakeXrCompatible {
+    _detected: (),
+}
+
+impl WebGl2RenderingContextMakeXrCompatible {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "WebGL2RenderingContext.makeXRCompatible")
+    )]
+    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
 /// Proof that the scope has `WebGL2RenderingContext.texImage2D`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texImage2D`).
 #[cfg_attr(rydshift, rydshift::host(token))]
@@ -60,138 +79,112 @@ impl WebGl2RenderingContextTexSubImage2D {
     }
 }
 
-/// Proof that the scope has `WEBGL_multi_draw`.
-/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_multi_draw`).
+/// Proof that the scope has `GPUSupportedLimits`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WebglMultiDraw {
+pub struct GpuSupportedLimits {
     _detected: (),
 }
 
-impl WebglMultiDraw {
+impl GpuSupportedLimits {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "WEBGL_multi_draw"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "GPUSupportedLimits"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `PushManager.supportedContentEncodings`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushManager.supportedContentEncodings_static`).
+/// Proof that the scope has `GPUSupportedLimits.maxImmediateSize`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxImmediateSize`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PushManagerSupportedContentEncodings {
+pub struct GpuSupportedLimitsMaxImmediateSize {
     _detected: (),
 }
 
-impl PushManagerSupportedContentEncodings {
+impl GpuSupportedLimitsMaxImmediateSize {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_static = "PushManager.supportedContentEncodings")
+        rydshift::host(detect_member = "GPUSupportedLimits.maxImmediateSize")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `PushSubscriptionOptions.userVisibleOnly`.
-/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PushSubscriptionOptions.userVisibleOnly`).
+/// Proof that the scope has `GPUSupportedLimits.maxStorageBuffersInVertexStage`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxStorageBuffersInVertexStage`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PushSubscriptionOptionsUserVisibleOnly {
+pub struct GpuSupportedLimitsMaxStorageBuffersInVertexStage {
     _detected: (),
 }
 
-impl PushSubscriptionOptionsUserVisibleOnly {
+impl GpuSupportedLimitsMaxStorageBuffersInVertexStage {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "PushSubscriptionOptions.userVisibleOnly")
+        rydshift::host(detect_member = "GPUSupportedLimits.maxStorageBuffersInVertexStage")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `PushMessageData.bytes`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushMessageData.bytes`).
+/// Proof that the scope has `GPUSupportedLimits.maxStorageBuffersInFragmentStage`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxStorageBuffersInFragmentStage`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PushMessageDataBytes {
+pub struct GpuSupportedLimitsMaxStorageBuffersInFragmentStage {
     _detected: (),
 }
 
-impl PushMessageDataBytes {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "PushMessageData.bytes"))]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `PushEvent.notification`.
-/// Shipped by WebKit, not by every engine (browser-compat-data `api.PushEvent.notification`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PushEventNotification {
-    _detected: (),
-}
-
-impl PushEventNotification {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "PushEvent.notification"))]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `PushSubscriptionChangeEvent`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushSubscriptionChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PushSubscriptionChangeEvent {
-    _detected: (),
-}
-
-impl PushSubscriptionChangeEvent {
+impl GpuSupportedLimitsMaxStorageBuffersInFragmentStage {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "PushSubscriptionChangeEvent")
+        rydshift::host(detect_member = "GPUSupportedLimits.maxStorageBuffersInFragmentStage")
     )]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `Blob.textStream`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.Blob.textStream`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct BlobTextStream {
-    _detected: (),
-}
-
-impl BlobTextStream {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Blob.textStream"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `Blob.bytes`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Blob.bytes`).
+/// Proof that the scope has `GPUSupportedLimits.maxStorageTexturesInVertexStage`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxStorageTexturesInVertexStage`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct BlobBytes {
+pub struct GpuSupportedLimitsMaxStorageTexturesInVertexStage {
     _detected: (),
 }
 
-impl BlobBytes {
+impl GpuSupportedLimitsMaxStorageTexturesInVertexStage {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Blob.bytes"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "GPUSupportedLimits.maxStorageTexturesInVertexStage")
+    )]
+    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `GPUSupportedLimits.maxStorageTexturesInFragmentStage`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxStorageTexturesInFragmentStage`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct GpuSupportedLimitsMaxStorageTexturesInFragmentStage {
+    _detected: (),
+}
+
+impl GpuSupportedLimitsMaxStorageTexturesInFragmentStage {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "GPUSupportedLimits.maxStorageTexturesInFragmentStage")
+    )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }

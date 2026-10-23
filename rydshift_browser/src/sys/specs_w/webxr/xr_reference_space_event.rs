@@ -178,16 +178,3 @@ impl XrVisibilityMaskChangeEvent {
         match self.absent {}
     }
 }
-
-impl WebGlRenderingContext {
-    /// `WebGLRenderingContext.makeXRCompatible`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGLRenderingContext.makeXRCompatible`).
-    #[cfg_attr(rydshift, rydshift::host(method = "makeXRCompatible", throws, promise))]
-    pub fn make_xr_compatible(
-        &self,
-        feature: crate::features::WebGlRenderingContextMakeXrCompatible,
-    ) -> Promised<Result<(), JsError>> {
-        let _ = feature;
-        match self.absent {}
-    }
-}

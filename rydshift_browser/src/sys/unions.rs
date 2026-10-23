@@ -3,23 +3,22 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-include!("unions/css_numberish.rs");
-include!("unions/html_canvas_element_or_offscreen_canvas.rs");
-include!("unions/line_and_position_setting.rs");
-include!("unions/bluetooth_descriptor_uuid.rs");
-include!("unions/form_data_entry_value.rs");
-include!("unions/uint_32_list.rs");
-include!("unions/language_model_prompt.rs");
-include!("unions/node_or_string.rs");
-include!("unions/router_rule_or_router_rule_sequence.rs");
-include!("unions/image_bitmap_source.rs");
-include!("unions/body_init.rs");
-include!("unions/media_provider.rs");
-include!("unions/unrestricted_double_or_dom_point_init_or_value_sequence.rs");
+include!("unions/blob_part.rs");
+include!("unions/request_info.rs");
+include!("unions/unsigned_long_or_unsigned_long_sequence.rs");
+include!("unions/event_listener_options_or_boolean.rs");
+include!("unions/trusted_html_or_trusted_script_or_trusted_script_url_or_string.rs");
+include!("unions/file_system_write_chunk_type.rs");
+include!("unions/boolean_or_unrestricted_double_or_string.rs");
+include!("unions/string_or_canvas_gradient_or_canvas_pattern.rs");
+include!("unions/offscreen_rendering_context.rs");
 include!("unions/sanitizer_element_with_attributes.rs");
-include!("unions/string_or_audio_sink_options.rs");
-include!("unions/html_video_element_or_video_frame.rs");
-include!("unions/string_or_dom_high_res_time_stamp.rs");
-include!("unions/timeline_range_offset_or_css_numeric_value_or_css_keyword_value_or_string.rs");
-include!("unions/css_numeric_value_or_css_keyword_value.rs");
-include!("unions/language_model_message_value.rs");
+include!("unions/string_or_shared_worker_options.rs");
+include!("unions/router_rule_or_router_rule_sequence.rs");
+include!("unions/string_or_audio_sink_info.rs");
+include!("unions/uint_32_list.rs");
+include!("unions/document_or_blob_or_buffer_source_or_form_data_or_url_search_params_or_string.rs");
+include!("unions/sanitizer_or_sanitizer_config_or_sanitizer_presets.rs");
+include!("unions/buffer_source_or_string.rs");
+include!("unions/audio_context_render_size_category_or_unsigned_long.rs");
+include!("unions/url_pattern_compatible.rs");

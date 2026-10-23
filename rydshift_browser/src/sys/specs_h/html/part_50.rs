@@ -3,55 +3,117 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmliFrameElement {
-    /// `HTMLIFrameElement.marginHeight`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.marginHeight`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginHeight"))]
-    pub fn set_margin_height(&self, value: &str) {
+impl HtmlObjectElement {
+    /// `HTMLObjectElement.standby`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.standby`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "standby"))]
+    pub fn set_standby(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLIFrameElement.marginWidth`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.marginWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginWidth"))]
-    pub fn margin_width(&self) -> String {
+    /// `HTMLObjectElement.vspace`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.vspace`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "vspace"))]
+    pub fn vspace(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `HTMLIFrameElement.marginWidth`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.marginWidth`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginWidth"))]
-    pub fn set_margin_width(&self, value: &str) {
+    /// `HTMLObjectElement.vspace`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.vspace`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "vspace"))]
+    pub fn set_vspace(&self, value: u32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLObjectElement.codeBase`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeBase`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "codeBase"))]
+    pub fn code_base(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLObjectElement.codeBase`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeBase`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "codeBase"))]
+    pub fn set_code_base(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLObjectElement.codeType`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeType`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "codeType"))]
+    pub fn code_type(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLObjectElement.codeType`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeType`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "codeType"))]
+    pub fn set_code_type(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLObjectElement.useMap`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.useMap`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "useMap"))]
+    pub fn use_map(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLObjectElement.useMap`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.useMap`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "useMap"))]
+    pub fn set_use_map(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLObjectElement.border`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.border`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "border"))]
+    pub fn border(&self) -> String {
+        match self.absent {}
+    }
+}
+
+impl HtmlObjectElement {
+    /// `HTMLObjectElement.border`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.border`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "border"))]
+    pub fn set_border(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 }
 
-/// `HTMLEmbedElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLEmbedElement).
+/// `HTMLVideoElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLVideoElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLEmbedElement"))]
-pub struct HtmlEmbedElement {
-    pub(in crate::sys) parent: HtmlElement,
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLVideoElement"))]
+pub struct HtmlVideoElement {
+    pub(in crate::sys) parent: HtmlMediaElement,
 }
 
-impl std::ops::Deref for HtmlEmbedElement {
-    type Target = HtmlElement;
+impl std::ops::Deref for HtmlVideoElement {
+    type Target = HtmlMediaElement;
 
     #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlElement {
+    fn deref(&self) -> &HtmlMediaElement {
         &self.parent
     }
 }
 
-impl Clone for HtmlEmbedElement {
+impl Clone for HtmlVideoElement {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for HtmlEmbedElement {
+impl PartialEq for HtmlVideoElement {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -59,120 +121,18 @@ impl PartialEq for HtmlEmbedElement {
     }
 }
 
-impl Eq for HtmlEmbedElement {}
+impl Eq for HtmlVideoElement {}
 
-impl Handle for HtmlEmbedElement {
+impl Handle for HtmlVideoElement {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for HtmlEmbedElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLEmbedElement"))]
+impl Interface for HtmlVideoElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
-    }
-}
-
-impl HtmlEmbedElement {
-    /// `HTMLEmbedElement.src`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
-    pub fn src(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.src`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
-    pub fn set_src(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.type`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
-    pub fn type_(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.type`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
-    pub fn set_type_(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.width`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
-    pub fn width(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.width`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
-    pub fn set_width(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.height`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
-    pub fn height(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.height`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
-    pub fn set_height(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.getSVGDocument`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSVGDocument", throws))]
-    pub fn get_svg_document(&self) -> Result<Option<Document>, JsError> {
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.align`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLEmbedElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
-    pub fn align(&self, feature: crate::features::HtmlEmbedElementAlign) -> String {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
-impl HtmlEmbedElement {
-    /// `HTMLEmbedElement.align`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLEmbedElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
-    pub fn set_align(&self, feature: crate::features::HtmlEmbedElementAlign, value: &str) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.name`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLEmbedElement.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLEmbedElement.name`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLEmbedElement.name`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
-    pub fn set_name(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
     }
 }

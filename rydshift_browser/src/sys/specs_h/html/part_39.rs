@@ -3,110 +3,153 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlliElement {
-    /// `HTMLLIElement.value`.
+impl HtmlAnchorElement {
+    /// `HTMLAnchorElement.hostname`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
-    pub fn value(&self) -> i32 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "hostname"))]
+    pub fn hostname(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLLIElement.value`, written.
+    /// `HTMLAnchorElement.hostname`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
-    pub fn set_value(&self, value: i32) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "hostname"))]
+    pub fn set_hostname(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLLIElement.type`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLIElement.type`).
+    /// `HTMLAnchorElement.port`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "port"))]
+    pub fn port(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.port`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "port"))]
+    pub fn set_port(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.pathname`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "pathname"))]
+    pub fn pathname(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.pathname`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "pathname"))]
+    pub fn set_pathname(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.search`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "search"))]
+    pub fn search(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.search`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "search"))]
+    pub fn set_search(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.hash`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "hash"))]
+    pub fn hash(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.hash`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "hash"))]
+    pub fn set_hash(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl HtmlAnchorElement {
+    /// `HTMLAnchorElement.hreflang`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "hreflang"))]
+    pub fn hreflang(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.hreflang`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "hreflang"))]
+    pub fn set_hreflang(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.type`.
+    /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLLIElement.type`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLIElement.type`).
+    /// `HTMLAnchorElement.type`, written.
+    /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
-}
 
-/// `HTMLDListElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDListElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDListElement"))]
-pub struct HtmldListElement {
-    pub(in crate::sys) parent: HtmlElement,
-}
-
-impl std::ops::Deref for HtmldListElement {
-    type Target = HtmlElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for HtmldListElement {}
-
-impl Handle for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDListElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl HtmldListElement {
-    /// `HTMLDListElement.compact`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDListElement.compact`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "compact"))]
-    pub fn compact(&self) -> bool {
+    /// `HTMLAnchorElement.href`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    pub fn href(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLDListElement.compact`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDListElement.compact`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "compact"))]
-    pub fn set_compact(&self, value: bool) {
+    /// `HTMLAnchorElement.href`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "href"))]
+    pub fn set_href(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.target`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    pub fn target(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLAnchorElement.target`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "target"))]
+    pub fn set_target(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 }
 
-/// `HTMLDivElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDivElement).
+/// `HTMLDataElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDataElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDivElement"))]
-pub struct HtmlDivElement {
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDataElement"))]
+pub struct HtmlDataElement {
     pub(in crate::sys) parent: HtmlElement,
 }
 
-impl std::ops::Deref for HtmlDivElement {
+impl std::ops::Deref for HtmlDataElement {
     type Target = HtmlElement;
 
     #[cfg_attr(rydshift, rydshift::host(upcast))]
@@ -115,14 +158,14 @@ impl std::ops::Deref for HtmlDivElement {
     }
 }
 
-impl Clone for HtmlDivElement {
+impl Clone for HtmlDataElement {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for HtmlDivElement {
+impl PartialEq for HtmlDataElement {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -130,34 +173,34 @@ impl PartialEq for HtmlDivElement {
     }
 }
 
-impl Eq for HtmlDivElement {}
+impl Eq for HtmlDataElement {}
 
-impl Handle for HtmlDivElement {
+impl Handle for HtmlDataElement {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for HtmlDivElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDivElement"))]
+impl Interface for HtmlDataElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDataElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
-impl HtmlDivElement {
-    /// `HTMLDivElement.align`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDivElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
-    pub fn align(&self) -> String {
+impl HtmlDataElement {
+    /// `HTMLDataElement.value`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    pub fn value(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLDivElement.align`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDivElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
-    pub fn set_align(&self, value: &str) {
+    /// `HTMLDataElement.value`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    pub fn set_value(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }

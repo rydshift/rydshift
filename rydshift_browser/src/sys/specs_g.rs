@@ -6,11 +6,11 @@
 include!("specs_g/gamepad/part_0.rs");
 include!("specs_g/gamepad/part_1.rs");
 include!("specs_g/gamepad/part_2.rs");
-include!("specs_g/gamepad/gamepad_mapping_type.rs");
-include!("specs_g/gamepad_extensions/gamepad_pose.rs");
+include!("specs_g/gamepad/gamepad_haptics_result.rs");
+include!("specs_g/gamepad_extensions/part_0.rs");
 include!("specs_g/generic_sensor/sensor.rs");
 include!("specs_g/generic_sensor/sensor_error_event_init.rs");
-include!("specs_g/geolocation/part_0.rs");
+include!("specs_g/geolocation/geolocation.rs");
 include!("specs_g/geolocation/geolocation_coordinates.rs");
 include!("specs_g/geolocation_element/html_geolocation_element.rs");
 include!("specs_g/geolocation_element/part_1.rs");

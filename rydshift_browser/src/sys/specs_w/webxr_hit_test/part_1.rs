@@ -3,6 +3,60 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
+impl XrHitTestResult {
+    /// `XRHitTestResult.getPose`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRHitTestResult.getPose`).
+    #[cfg_attr(rydshift, rydshift::host(method = "getPose", throws))]
+    pub fn get_pose(
+        &self,
+        base_space: &XrSpace,
+    ) -> Result<Option<XrPose>, XrHitTestResultGetPoseError> {
+        let _ = base_space;
+        match self.absent {}
+    }
+}
+
+/// `XRTransientInputHitTestResult`: [MDN](https://developer.mozilla.org/docs/Web/API/XRTransientInputHitTestResult).
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRTransientInputHitTestResult`).
+#[cfg_attr(rydshift, rydshift::host(interface = "XRTransientInputHitTestResult"))]
+pub struct XrTransientInputHitTestResult {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for XrTransientInputHitTestResult {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for XrTransientInputHitTestResult {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for XrTransientInputHitTestResult {}
+
+impl Handle for XrTransientInputHitTestResult {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for XrTransientInputHitTestResult {
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(instance_of = "XRTransientInputHitTestResult")
+    )]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
 impl XrTransientInputHitTestResult {
     /// `XRTransientInputHitTestResult.inputSource`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRTransientInputHitTestResult.inputSource`).
@@ -128,77 +182,26 @@ impl XrRay {
     }
 }
 
-impl XrSession {
-    /// `XRSession.requestHitTestSource`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestHitTestSource`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestHitTestSource", throws, promise)
-    )]
-    pub fn request_hit_test_source(
-        &self,
-        feature: crate::features::XrSessionRequestHitTestSource,
-        options: &XrHitTestOptionsInit,
-    ) -> Promised<Result<XrHitTestSource, JsError>> {
-        let _ = (feature, options);
-        match self.absent {}
-    }
-
-    /// `XRSession.requestHitTestSourceForTransientInput`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestHitTestSourceForTransientInput`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestHitTestSourceForTransientInput", throws, promise)
-    )]
-    pub fn request_hit_test_source_for_transient_input(
-        &self,
-        feature: crate::features::XrSessionRequestHitTestSourceForTransientInput,
-        options: &XrTransientInputHitTestOptionsInit,
-    ) -> Promised<Result<XrTransientInputHitTestSource, JsError>> {
-        let _ = (feature, options);
-        match self.absent {}
-    }
-}
-
-impl XrFrame {
-    /// `XRFrame.getHitTestResults`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.getHitTestResults`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getHitTestResults", throws))]
-    pub fn get_hit_test_results(
-        &self,
-        feature: crate::features::XrFrameGetHitTestResults,
-        hit_test_source: &XrHitTestSource,
-    ) -> Result<Vec<XrHitTestResult>, InvalidStateError> {
-        let _ = (feature, hit_test_source);
-        match self.absent {}
-    }
-
-    /// `XRFrame.getHitTestResultsForTransientInput`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.getHitTestResultsForTransientInput`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "getHitTestResultsForTransientInput", throws)
-    )]
-    pub fn get_hit_test_results_for_transient_input(
-        &self,
-        feature: crate::features::XrFrameGetHitTestResultsForTransientInput,
-        hit_test_source: &XrTransientInputHitTestSource,
-    ) -> Result<Vec<XrTransientInputHitTestResult>, InvalidStateError> {
-        let _ = (feature, hit_test_source);
-        match self.absent {}
-    }
-}
-
-/// The dictionary `XRRayDirectionInit`.
+/// The dictionary `XRHitTestOptionsInit`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone, Default)]
-pub struct XrRayDirectionInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "x"))]
-    pub x: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "y"))]
-    pub y: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "z"))]
-    pub z: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "w"))]
-    pub w: Option<f64>,
+#[derive(Clone)]
+pub struct XrHitTestOptionsInit {
+    #[cfg_attr(rydshift, rydshift::host(member = "space"))]
+    pub space: XrSpace,
+    #[cfg_attr(rydshift, rydshift::host(member = "entityTypes"))]
+    pub entity_types: Option<Vec<XrHitTestTrackableType>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "offsetRay"))]
+    pub offset_ray: Option<XrRay>,
+}
+
+/// The dictionary `XRTransientInputHitTestOptionsInit`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone)]
+pub struct XrTransientInputHitTestOptionsInit {
+    #[cfg_attr(rydshift, rydshift::host(member = "profile"))]
+    pub profile: String,
+    #[cfg_attr(rydshift, rydshift::host(member = "entityTypes"))]
+    pub entity_types: Option<Vec<XrHitTestTrackableType>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "offsetRay"))]
+    pub offset_ray: Option<XrRay>,
 }

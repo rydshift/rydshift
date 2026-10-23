@@ -3,152 +3,44 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl SvgMarkerElement {
-    /// `SVGMarkerElement.setOrientToAngle`.
+impl SvgLinearGradientElement {
+    /// `SVGLinearGradientElement.x1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setOrientToAngle", throws))]
-    pub fn set_orient_to_angle(&self, angle: &SvgAngle) -> Result<(), JsError> {
-        let _ = angle;
+    #[cfg_attr(rydshift, rydshift::host(getter = "x1"))]
+    pub fn x_1(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
-    /// `SVGMarkerElement.viewBox`.
+    /// `SVGLinearGradientElement.y1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "viewBox"))]
-    pub fn view_box(&self) -> SvgAnimatedRect {
+    #[cfg_attr(rydshift, rydshift::host(getter = "y1"))]
+    pub fn y_1(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
-    /// `SVGMarkerElement.preserveAspectRatio`.
+    /// `SVGLinearGradientElement.x2`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "preserveAspectRatio"))]
-    pub fn preserve_aspect_ratio(&self) -> SvgAnimatedPreserveAspectRatio {
+    #[cfg_attr(rydshift, rydshift::host(getter = "x2"))]
+    pub fn x_2(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGLinearGradientElement.y2`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "y2"))]
+    pub fn y_2(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 }
 
-impl SvgMarkerElement {
-    /// `SVGMarkerElement.SVG_MARKERUNITS_UNKNOWN`.
-    pub const SVG_MARKERUNITS_UNKNOWN: u16 = 0;
-
-    /// `SVGMarkerElement.SVG_MARKERUNITS_USERSPACEONUSE`.
-    pub const SVG_MARKERUNITS_USERSPACEONUSE: u16 = 1;
-
-    /// `SVGMarkerElement.SVG_MARKERUNITS_STROKEWIDTH`.
-    pub const SVG_MARKERUNITS_STROKEWIDTH: u16 = 2;
-
-    /// `SVGMarkerElement.SVG_MARKER_ORIENT_UNKNOWN`.
-    pub const SVG_MARKER_ORIENT_UNKNOWN: u16 = 0;
-
-    /// `SVGMarkerElement.SVG_MARKER_ORIENT_AUTO`.
-    pub const SVG_MARKER_ORIENT_AUTO: u16 = 1;
-
-    /// `SVGMarkerElement.SVG_MARKER_ORIENT_ANGLE`.
-    pub const SVG_MARKER_ORIENT_ANGLE: u16 = 2;
-
-    /// `SVGMarkerElement.SVG_MARKER_ORIENT_AUTO_START_REVERSE`.
-    pub const SVG_MARKER_ORIENT_AUTO_START_REVERSE: u16 = 3;
-}
-
-/// `SVGGradientElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGGradientElement).
+/// `SVGRadialGradientElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGRadialGradientElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGGradientElement"))]
-pub struct SvgGradientElement {
-    pub(in crate::sys) parent: SvgElement,
-}
-
-impl std::ops::Deref for SvgGradientElement {
-    type Target = SvgElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &SvgElement {
-        &self.parent
-    }
-}
-
-impl Clone for SvgGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for SvgGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for SvgGradientElement {}
-
-impl Handle for SvgGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for SvgGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGGradientElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl SvgGradientElement {
-    /// `SVGGradientElement.gradientUnits`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "gradientUnits"))]
-    pub fn gradient_units(&self) -> SvgAnimatedEnumeration {
-        match self.absent {}
-    }
-
-    /// `SVGGradientElement.gradientTransform`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "gradientTransform"))]
-    pub fn gradient_transform(&self) -> SvgAnimatedTransformList {
-        match self.absent {}
-    }
-
-    /// `SVGGradientElement.spreadMethod`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "spreadMethod"))]
-    pub fn spread_method(&self) -> SvgAnimatedEnumeration {
-        match self.absent {}
-    }
-
-    /// `SVGGradientElement.href`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
-    pub fn href(&self) -> SvgAnimatedString {
-        match self.absent {}
-    }
-}
-
-impl SvgGradientElement {
-    /// `SVGGradientElement.SVG_SPREADMETHOD_UNKNOWN`.
-    pub const SVG_SPREADMETHOD_UNKNOWN: u16 = 0;
-
-    /// `SVGGradientElement.SVG_SPREADMETHOD_PAD`.
-    pub const SVG_SPREADMETHOD_PAD: u16 = 1;
-
-    /// `SVGGradientElement.SVG_SPREADMETHOD_REFLECT`.
-    pub const SVG_SPREADMETHOD_REFLECT: u16 = 2;
-
-    /// `SVGGradientElement.SVG_SPREADMETHOD_REPEAT`.
-    pub const SVG_SPREADMETHOD_REPEAT: u16 = 3;
-}
-
-/// `SVGLinearGradientElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGLinearGradientElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGLinearGradientElement"))]
-pub struct SvgLinearGradientElement {
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGRadialGradientElement"))]
+pub struct SvgRadialGradientElement {
     pub(in crate::sys) parent: SvgGradientElement,
 }
 
-impl std::ops::Deref for SvgLinearGradientElement {
+impl std::ops::Deref for SvgRadialGradientElement {
     type Target = SvgGradientElement;
 
     #[cfg_attr(rydshift, rydshift::host(upcast))]
@@ -157,14 +49,14 @@ impl std::ops::Deref for SvgLinearGradientElement {
     }
 }
 
-impl Clone for SvgLinearGradientElement {
+impl Clone for SvgRadialGradientElement {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for SvgLinearGradientElement {
+impl PartialEq for SvgRadialGradientElement {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -172,18 +64,118 @@ impl PartialEq for SvgLinearGradientElement {
     }
 }
 
-impl Eq for SvgLinearGradientElement {}
+impl Eq for SvgRadialGradientElement {}
 
-impl Handle for SvgLinearGradientElement {
+impl Handle for SvgRadialGradientElement {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for SvgLinearGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGLinearGradientElement"))]
+impl Interface for SvgRadialGradientElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGRadialGradientElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
+    }
+}
+
+impl SvgRadialGradientElement {
+    /// `SVGRadialGradientElement.cx`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "cx"))]
+    pub fn cx(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGRadialGradientElement.cy`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "cy"))]
+    pub fn cy(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGRadialGradientElement.r`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "r"))]
+    pub fn r(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGRadialGradientElement.fx`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "fx"))]
+    pub fn fx(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGRadialGradientElement.fy`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "fy"))]
+    pub fn fy(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+
+    /// `SVGRadialGradientElement.fr`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "fr"))]
+    pub fn fr(&self) -> SvgAnimatedLength {
+        match self.absent {}
+    }
+}
+
+/// `SVGStopElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGStopElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGStopElement"))]
+pub struct SvgStopElement {
+    pub(in crate::sys) parent: SvgElement,
+}
+
+impl std::ops::Deref for SvgStopElement {
+    type Target = SvgElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &SvgElement {
+        &self.parent
+    }
+}
+
+impl Clone for SvgStopElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for SvgStopElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for SvgStopElement {}
+
+impl Handle for SvgStopElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for SvgStopElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGStopElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl SvgStopElement {
+    /// `SVGStopElement.offset`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "offset"))]
+    pub fn offset(&self) -> SvgAnimatedNumber {
+        match self.absent {}
     }
 }

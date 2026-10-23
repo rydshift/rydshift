@@ -7,6 +7,7 @@ export {
 	len,
 	isEmpty,
 	clear,
+	dropOrder,
 	iter,
 	drain,
 	retain,

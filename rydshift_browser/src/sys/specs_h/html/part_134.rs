@@ -4,166 +4,222 @@
 // again; never edit it.
 
 impl Window {
-    /// `Window.onresize`, written.
+    /// `Window.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onresize"))]
-    pub fn set_onresize(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    pub fn clear_interval_with_id(&self, id: i32) {
+        let _ = id;
         match self.absent {}
     }
 
-    /// `Window.onscroll`.
+    /// `Window.queueMicrotask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
-    pub fn onscroll(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "queueMicrotask"))]
+    pub fn queue_microtask(&self, callback: &JsFunction) {
+        let _ = callback;
         match self.absent {}
     }
 
-    /// `Window.onscroll`, written.
+    /// `Window.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
-    pub fn set_onscroll(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Window.onscrollend`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
-    pub fn onscrollend(&self, feature: crate::features::WindowOnscrollend) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `Window.onscrollend`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
-    pub fn set_onscrollend(
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source(
         &self,
-        feature: crate::features::WindowOnscrollend,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+        image: ImageBitmapSource,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = image;
         match self.absent {}
     }
 
-    /// `Window.onsecuritypolicyviolation`.
+    /// `Window.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsecuritypolicyviolation"))]
-    pub fn onsecuritypolicyviolation(&self) -> JsValue {
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source_and_image_bitmap_options(
+        &self,
+        image: ImageBitmapSource,
+        options: &ImageBitmapOptions,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = (image, options);
         match self.absent {}
     }
 
-    /// `Window.onsecuritypolicyviolation`, written.
+    /// `Window.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsecuritypolicyviolation"))]
-    pub fn set_onsecuritypolicyviolation(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long(
+        &self,
+        image: ImageBitmapSource,
+        sx: i32,
+        sy: i32,
+        sw: i32,
+        sh: i32,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = (image, sx, sy, sw, sh);
+        match self.absent {}
+    }
+
+    /// `Window.createImageBitmap`.
+    /// Baseline widely available.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long_and_image_bitmap_options(
+        &self,
+        image: ImageBitmapSource,
+        sx: i32,
+        sy: i32,
+        sw: i32,
+        sh: i32,
+        options: &ImageBitmapOptions,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = (image, sx, sy, sw, sh, options);
+        match self.absent {}
+    }
+
+    /// `Window.structuredClone`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    pub fn structured_clone(&self, value: &JsValue) -> Result<JsValue, DataCloneError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onwheel`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onwheel"))]
-    pub fn onwheel(&self, feature: crate::features::WindowOnwheel) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `Window.onwheel`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onwheel"))]
-    pub fn set_onwheel(&self, feature: crate::features::WindowOnwheel, value: Option<&JsFunction>) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `Window.onafterprint`.
+    /// `Window.structuredClone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onafterprint"))]
-    pub fn onafterprint(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    pub fn structured_clone_with_options(
+        &self,
+        value: &JsValue,
+        options: &StructuredSerializeOptions,
+    ) -> Result<JsValue, DataCloneError> {
+        let _ = (value, options);
+        match self.absent {}
+    }
+
+    /// `Window.requestAnimationFrame`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "requestAnimationFrame", throws))]
+    pub fn request_animation_frame(&self, callback: &JsFunction) -> Result<u32, NotSupportedError> {
+        let _ = callback;
+        match self.absent {}
+    }
+
+    /// `Window.cancelAnimationFrame`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "cancelAnimationFrame", throws))]
+    pub fn cancel_animation_frame(&self, handle: u32) -> Result<(), NotSupportedError> {
+        let _ = handle;
         match self.absent {}
     }
 }
 
 impl Window {
-    /// `Window.onafterprint`, written.
+    /// `Window.sessionStorage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onafterprint"))]
-    pub fn set_onafterprint(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "sessionStorage", throws))]
+    pub fn session_storage(&self) -> Result<Storage, SecurityError> {
         match self.absent {}
     }
 
-    /// `Window.onbeforeprint`.
+    /// `Window.localStorage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeprint"))]
-    pub fn onbeforeprint(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "localStorage", throws))]
+    pub fn local_storage(&self) -> Result<Storage, SecurityError> {
         match self.absent {}
     }
+}
 
-    /// `Window.onbeforeprint`, written.
+/// `BarProp`: [MDN](https://developer.mozilla.org/docs/Web/API/BarProp).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "BarProp"))]
+pub struct BarProp {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for BarProp {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for BarProp {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for BarProp {}
+
+impl Handle for BarProp {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for BarProp {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "BarProp"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl BarProp {
+    /// `BarProp.visible`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeprint"))]
-    pub fn set_onbeforeprint(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "visible"))]
+    pub fn visible(&self) -> bool {
         match self.absent {}
     }
+}
 
-    /// `Window.onbeforeunload`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeunload"))]
-    pub fn onbeforeunload(&self, feature: crate::features::WindowOnbeforeunload) -> JsValue {
-        let _ = feature;
+/// `Location`: [MDN](https://developer.mozilla.org/docs/Web/API/Location).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "Location"))]
+pub struct Location {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for Location {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `Window.onbeforeunload`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeunload"))]
-    pub fn set_onbeforeunload(
-        &self,
-        feature: crate::features::WindowOnbeforeunload,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+impl PartialEq for Location {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Window.onhashchange`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onhashchange"))]
-    pub fn onhashchange(&self) -> JsValue {
+impl Eq for Location {}
+
+impl Handle for Location {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `Window.onhashchange`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onhashchange"))]
-    pub fn set_onhashchange(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Window.onlanguagechange`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onlanguagechange"))]
-    pub fn onlanguagechange(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `Window.onlanguagechange`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onlanguagechange"))]
-    pub fn set_onlanguagechange(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Window.onmessage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
-    pub fn onmessage(&self) -> JsValue {
-        match self.absent {}
+impl Interface for Location {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "Location"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

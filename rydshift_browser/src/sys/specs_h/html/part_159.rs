@@ -3,178 +3,141 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl MessageChannel {
-    /// `new MessageChannel(..)`.
+impl WorkerGlobalScope {
+    /// `WorkerGlobalScope.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MessageChannel", throws))]
-    pub fn new(scope: &Global) -> Result<MessageChannel, JsError> {
-        match scope.absent {}
+    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    pub fn clear_interval(&self) {
+        match self.absent {}
     }
 
-    /// `MessageChannel.port1`.
+    /// `WorkerGlobalScope.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "port1"))]
-    pub fn port_1(&self) -> MessagePort {
+    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    pub fn clear_interval_with_id(&self, id: i32) {
+        let _ = id;
         match self.absent {}
     }
 
-    /// `MessageChannel.port2`.
+    /// `WorkerGlobalScope.queueMicrotask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "port2"))]
-    pub fn port_2(&self) -> MessagePort {
+    #[cfg_attr(rydshift, rydshift::host(method = "queueMicrotask"))]
+    pub fn queue_microtask(&self, callback: &JsFunction) {
+        let _ = callback;
         match self.absent {}
     }
-}
 
-/// `MessagePort`: [MDN](https://developer.mozilla.org/docs/Web/API/MessagePort).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MessagePort"))]
-pub struct MessagePort {
-    pub(in crate::sys) parent: EventTarget,
-}
-
-impl std::ops::Deref for MessagePort {
-    type Target = EventTarget;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &EventTarget {
-        &self.parent
-    }
-}
-
-impl Clone for MessagePort {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for MessagePort {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for MessagePort {}
-
-impl Handle for MessagePort {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for MessagePort {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MessagePort"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl MessagePort {
-    /// `MessagePort.postMessage`.
+    /// `WorkerGlobalScope.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
-    pub fn post_message_with_any_and_object_sequence(
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source(
         &self,
-        message: &JsValue,
-        transfer: &[JsValue],
-    ) -> Result<(), DataCloneError> {
-        let _ = (message, transfer);
+        image: ImageBitmapSource,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = image;
         match self.absent {}
     }
 
-    /// `MessagePort.postMessage`.
+    /// `WorkerGlobalScope.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
-    pub fn post_message_with_any(&self, message: &JsValue) -> Result<(), DataCloneError> {
-        let _ = message;
-        match self.absent {}
-    }
-
-    /// `MessagePort.postMessage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
-    pub fn post_message_with_any_and_structured_serialize_options(
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source_and_image_bitmap_options(
         &self,
-        message: &JsValue,
+        image: ImageBitmapSource,
+        options: &ImageBitmapOptions,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = (image, options);
+        match self.absent {}
+    }
+
+    /// `WorkerGlobalScope.createImageBitmap`.
+    /// Baseline widely available.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long(
+        &self,
+        image: ImageBitmapSource,
+        sx: i32,
+        sy: i32,
+        sw: i32,
+        sh: i32,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = (image, sx, sy, sw, sh);
+        match self.absent {}
+    }
+
+    /// `WorkerGlobalScope.createImageBitmap`.
+    /// Baseline widely available.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "createImageBitmap", throws, promise)
+    )]
+    pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long_and_image_bitmap_options(
+        &self,
+        image: ImageBitmapSource,
+        sx: i32,
+        sy: i32,
+        sw: i32,
+        sh: i32,
+        options: &ImageBitmapOptions,
+    ) -> Promised<Result<ImageBitmap, JsError>> {
+        let _ = (image, sx, sy, sw, sh, options);
+        match self.absent {}
+    }
+
+    /// `WorkerGlobalScope.structuredClone`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    pub fn structured_clone(&self, value: &JsValue) -> Result<JsValue, DataCloneError> {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `WorkerGlobalScope.structuredClone`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    pub fn structured_clone_with_options(
+        &self,
+        value: &JsValue,
         options: &StructuredSerializeOptions,
-    ) -> Result<(), DataCloneError> {
-        let _ = (message, options);
-        match self.absent {}
-    }
-
-    /// `MessagePort.start`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "start"))]
-    pub fn start(&self) {
-        match self.absent {}
-    }
-
-    /// `MessagePort.close`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-
-    /// `MessagePort.onmessage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
-    pub fn onmessage(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `MessagePort.onmessage`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
-    pub fn set_onmessage(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `MessagePort.onmessageerror`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessageerror"))]
-    pub fn onmessageerror(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `MessagePort.onmessageerror`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessageerror"))]
-    pub fn set_onmessageerror(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    ) -> Result<JsValue, DataCloneError> {
+        let _ = (value, options);
         match self.absent {}
     }
 }
 
-/// `BroadcastChannel`: [MDN](https://developer.mozilla.org/docs/Web/API/BroadcastChannel).
+/// `DedicatedWorkerGlobalScope`: [MDN](https://developer.mozilla.org/docs/Web/API/DedicatedWorkerGlobalScope).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "BroadcastChannel"))]
-pub struct BroadcastChannel {
-    pub(in crate::sys) parent: EventTarget,
+#[cfg_attr(rydshift, rydshift::host(interface = "DedicatedWorkerGlobalScope"))]
+pub struct DedicatedWorkerGlobalScope {
+    pub(in crate::sys) parent: WorkerGlobalScope,
 }
 
-impl std::ops::Deref for BroadcastChannel {
-    type Target = EventTarget;
+impl std::ops::Deref for DedicatedWorkerGlobalScope {
+    type Target = WorkerGlobalScope;
 
     #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &EventTarget {
+    fn deref(&self) -> &WorkerGlobalScope {
         &self.parent
     }
 }
 
-impl Clone for BroadcastChannel {
+impl Clone for DedicatedWorkerGlobalScope {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for BroadcastChannel {
+impl PartialEq for DedicatedWorkerGlobalScope {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -182,17 +145,17 @@ impl PartialEq for BroadcastChannel {
     }
 }
 
-impl Eq for BroadcastChannel {}
+impl Eq for DedicatedWorkerGlobalScope {}
 
-impl Handle for BroadcastChannel {
+impl Handle for DedicatedWorkerGlobalScope {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for BroadcastChannel {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BroadcastChannel"))]
+impl Interface for DedicatedWorkerGlobalScope {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "DedicatedWorkerGlobalScope"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

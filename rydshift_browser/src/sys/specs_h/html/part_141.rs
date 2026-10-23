@@ -3,133 +3,139 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Navigation {
-    /// `Navigation.reload`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.reload`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reload", throws))]
-    pub fn reload_with_options(
-        &self,
-        options: &NavigationReloadOptions,
-    ) -> Result<NavigationResult, JsError> {
-        let _ = options;
+impl NavigateEvent {
+    /// `new NavigateEvent(..)`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.NavigateEvent`).
+    #[cfg_attr(rydshift, rydshift::host(constructor = "NavigateEvent", throws))]
+    pub fn new(
+        scope: &Window,
+        feature: crate::features::NavigateEvent,
+        type_: &str,
+        event_init_dict: &NavigateEventInit,
+    ) -> Result<NavigateEvent, JsError> {
+        let _ = (feature, type_, event_init_dict);
+        match scope.absent {}
+    }
+
+    /// `NavigateEvent.navigationType`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.navigationType`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "navigationType"))]
+    pub fn navigation_type(&self) -> NavigationType {
         match self.absent {}
     }
 
-    /// `Navigation.traverseTo`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.traverseTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "traverseTo", throws))]
-    pub fn traverse_to(&self, key: &str) -> Result<NavigationResult, JsError> {
-        let _ = key;
+    /// `NavigateEvent.destination`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.destination`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "destination"))]
+    pub fn destination(&self) -> NavigationDestination {
         match self.absent {}
     }
 
-    /// `Navigation.traverseTo`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.traverseTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "traverseTo", throws))]
-    pub fn traverse_to_with_options(
-        &self,
-        key: &str,
-        options: &NavigationOptions,
-    ) -> Result<NavigationResult, JsError> {
-        let _ = (key, options);
+    /// `NavigateEvent.canIntercept`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.canIntercept`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "canIntercept"))]
+    pub fn can_intercept(&self, feature: crate::features::NavigateEventCanIntercept) -> bool {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Navigation.back`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.back`).
-    #[cfg_attr(rydshift, rydshift::host(method = "back", throws))]
-    pub fn back(&self) -> Result<NavigationResult, JsError> {
+    /// `NavigateEvent.userInitiated`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.userInitiated`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "userInitiated"))]
+    pub fn user_initiated(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Navigation.back`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.back`).
-    #[cfg_attr(rydshift, rydshift::host(method = "back", throws))]
-    pub fn back_with_options(
-        &self,
-        options: &NavigationOptions,
-    ) -> Result<NavigationResult, JsError> {
-        let _ = options;
+    /// `NavigateEvent.hashChange`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.hashChange`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "hashChange"))]
+    pub fn hash_change(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Navigation.forward`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.forward`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forward", throws))]
-    pub fn forward(&self) -> Result<NavigationResult, JsError> {
+    /// `NavigateEvent.signal`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.signal`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "signal"))]
+    pub fn signal(&self) -> AbortSignal {
         match self.absent {}
     }
 
-    /// `Navigation.forward`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.forward`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forward", throws))]
-    pub fn forward_with_options(
-        &self,
-        options: &NavigationOptions,
-    ) -> Result<NavigationResult, JsError> {
-        let _ = options;
+    /// `NavigateEvent.formData`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.formData`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "formData"))]
+    pub fn form_data(&self) -> Option<FormData> {
         match self.absent {}
     }
 
-    /// `Navigation.onnavigate`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigate"))]
-    pub fn onnavigate(&self) -> JsValue {
+    /// `NavigateEvent.downloadRequest`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.downloadRequest`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "downloadRequest"))]
+    pub fn download_request(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Navigation.onnavigate`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigate"))]
-    pub fn set_onnavigate(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Navigation.onnavigatesuccess`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigatesuccess_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigatesuccess"))]
-    pub fn onnavigatesuccess(&self) -> JsValue {
+    /// `NavigateEvent.info`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.info`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "info"))]
+    pub fn info(&self) -> JsValue {
         match self.absent {}
     }
 }
 
-impl Navigation {
-    /// `Navigation.onnavigatesuccess`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigatesuccess_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigatesuccess"))]
-    pub fn set_onnavigatesuccess(&self, value: Option<&JsFunction>) {
-        let _ = value;
+impl NavigateEvent {
+    /// `NavigateEvent.hasUAVisualTransition`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.hasUAVisualTransition`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "hasUAVisualTransition"))]
+    pub fn has_ua_visual_transition(
+        &self,
+        feature: crate::features::NavigateEventHasUaVisualTransition,
+    ) -> bool {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Navigation.onnavigateerror`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigateerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigateerror"))]
-    pub fn onnavigateerror(&self) -> JsValue {
+    /// `NavigateEvent.sourceElement`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.sourceElement`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "sourceElement"))]
+    pub fn source_element(
+        &self,
+        feature: crate::features::NavigateEventSourceElement,
+    ) -> Option<Element> {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Navigation.onnavigateerror`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigateerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigateerror"))]
-    pub fn set_onnavigateerror(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    /// `NavigateEvent.intercept`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.intercept`).
+    #[cfg_attr(rydshift, rydshift::host(method = "intercept", throws))]
+    pub fn intercept(
+        &self,
+        feature: crate::features::NavigateEventIntercept,
+    ) -> Result<(), NavigateEventInterceptError> {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Navigation.oncurrententrychange`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.currententrychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncurrententrychange"))]
-    pub fn oncurrententrychange(&self) -> JsValue {
+    /// `NavigateEvent.intercept`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.intercept`).
+    #[cfg_attr(rydshift, rydshift::host(method = "intercept", throws))]
+    pub fn intercept_with_options(
+        &self,
+        feature: crate::features::NavigateEventIntercept,
+        options: &NavigationInterceptOptions,
+    ) -> Result<(), NavigateEventInterceptError> {
+        let _ = (feature, options);
         match self.absent {}
     }
 
-    /// `Navigation.oncurrententrychange`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.currententrychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncurrententrychange"))]
-    pub fn set_oncurrententrychange(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    /// `NavigateEvent.scroll`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.scroll`).
+    #[cfg_attr(rydshift, rydshift::host(method = "scroll", throws))]
+    pub fn scroll(
+        &self,
+        feature: crate::features::NavigateEventScroll,
+    ) -> Result<(), NavigateEventScrollError> {
+        let _ = feature;
         match self.absent {}
     }
 }

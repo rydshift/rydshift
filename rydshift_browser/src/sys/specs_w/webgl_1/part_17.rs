@@ -3,170 +3,171 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl WebGlRenderingContext {
-    /// `WebGLRenderingContext.cullFace`.
+impl WebGl2RenderingContext {
+    /// `WebGL2RenderingContext.getSupportedExtensions`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cullFace"))]
-    pub fn cull_face(&self, mode: u32) {
-        let _ = mode;
+    #[cfg_attr(rydshift, rydshift::host(method = "getSupportedExtensions"))]
+    pub fn get_supported_extensions(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.deleteBuffer`.
+    /// `WebGL2RenderingContext.getExtension`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteBuffer"))]
-    pub fn delete_buffer(&self, buffer: Option<&WebGlBuffer>) {
-        let _ = buffer;
+    #[cfg_attr(rydshift, rydshift::host(method = "getExtension", throws))]
+    pub fn get_extension(&self, name: &str) -> Result<JsValue, JsError> {
+        let _ = name;
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.deleteFramebuffer`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteFramebuffer"))]
-    pub fn delete_framebuffer(&self, framebuffer: Option<&WebGlFramebuffer>) {
-        let _ = framebuffer;
+    /// `WebGL2RenderingContext.drawingBufferStorage`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferStorage`).
+    #[cfg_attr(rydshift, rydshift::host(method = "drawingBufferStorage"))]
+    pub fn drawing_buffer_storage(
+        &self,
+        feature: crate::features::WebGl2RenderingContextDrawingBufferStorage,
+        sized_format: u32,
+        width: u32,
+        height: u32,
+    ) {
+        let _ = (feature, sized_format, width, height);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.deleteProgram`.
+    /// `WebGL2RenderingContext.activeTexture`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteProgram"))]
-    pub fn delete_program(&self, program: Option<&WebGlProgram>) {
-        let _ = program;
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.deleteRenderbuffer`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteRenderbuffer"))]
-    pub fn delete_renderbuffer(&self, renderbuffer: Option<&WebGlRenderbuffer>) {
-        let _ = renderbuffer;
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.deleteShader`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteShader"))]
-    pub fn delete_shader(&self, shader: Option<&WebGlShader>) {
-        let _ = shader;
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.deleteTexture`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteTexture"))]
-    pub fn delete_texture(&self, texture: Option<&WebGlTexture>) {
+    #[cfg_attr(rydshift, rydshift::host(method = "activeTexture"))]
+    pub fn active_texture(&self, texture: u32) {
         let _ = texture;
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.depthFunc`.
+    /// `WebGL2RenderingContext.attachShader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "depthFunc"))]
-    pub fn depth_func(&self, func: u32) {
-        let _ = func;
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.depthMask`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "depthMask"))]
-    pub fn depth_mask(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `WebGLRenderingContext.depthRange`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "depthRange"))]
-    pub fn depth_range(&self, z_near: f32, z_far: f32) {
-        let _ = (z_near, z_far);
-        match self.absent {}
-    }
-}
-
-impl WebGlRenderingContext {
-    /// `WebGLRenderingContext.detachShader`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "detachShader"))]
-    pub fn detach_shader(&self, program: &WebGlProgram, shader: &WebGlShader) {
+    #[cfg_attr(rydshift, rydshift::host(method = "attachShader"))]
+    pub fn attach_shader(&self, program: &WebGlProgram, shader: &WebGlShader) {
         let _ = (program, shader);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.disable`.
+    /// `WebGL2RenderingContext.bindAttribLocation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "disable"))]
-    pub fn disable(&self, cap: u32) {
-        let _ = cap;
+    #[cfg_attr(rydshift, rydshift::host(method = "bindAttribLocation"))]
+    pub fn bind_attrib_location(&self, program: &WebGlProgram, index: u32, name: &str) {
+        let _ = (program, index, name);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.disableVertexAttribArray`.
+    /// `WebGL2RenderingContext.bindBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "disableVertexAttribArray"))]
-    pub fn disable_vertex_attrib_array(&self, index: u32) {
-        let _ = index;
+    #[cfg_attr(rydshift, rydshift::host(method = "bindBuffer"))]
+    pub fn bind_buffer(&self, target: u32, buffer: Option<&WebGlBuffer>) {
+        let _ = (target, buffer);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.drawArrays`.
+    /// `WebGL2RenderingContext.bindFramebuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawArrays"))]
-    pub fn draw_arrays(&self, mode: u32, first: i32, count: i32) {
-        let _ = (mode, first, count);
+    #[cfg_attr(rydshift, rydshift::host(method = "bindFramebuffer"))]
+    pub fn bind_framebuffer(&self, target: u32, framebuffer: Option<&WebGlFramebuffer>) {
+        let _ = (target, framebuffer);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.drawElements`.
+    /// `WebGL2RenderingContext.bindRenderbuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawElements"))]
-    pub fn draw_elements(&self, mode: u32, count: i32, type_: u32, offset: i64) {
-        let _ = (mode, count, type_, offset);
+    #[cfg_attr(rydshift, rydshift::host(method = "bindRenderbuffer"))]
+    pub fn bind_renderbuffer(&self, target: u32, renderbuffer: Option<&WebGlRenderbuffer>) {
+        let _ = (target, renderbuffer);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.enable`.
+    /// `WebGL2RenderingContext.bindTexture`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "enable"))]
-    pub fn enable(&self, cap: u32) {
-        let _ = cap;
+    #[cfg_attr(rydshift, rydshift::host(method = "bindTexture"))]
+    pub fn bind_texture(&self, target: u32, texture: Option<&WebGlTexture>) {
+        let _ = (target, texture);
+        match self.absent {}
+    }
+}
+
+impl WebGl2RenderingContext {
+    /// `WebGL2RenderingContext.blendColor`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "blendColor"))]
+    pub fn blend_color(&self, red: f32, green: f32, blue: f32, alpha: f32) {
+        let _ = (red, green, blue, alpha);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.enableVertexAttribArray`.
+    /// `WebGL2RenderingContext.blendEquation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "enableVertexAttribArray"))]
-    pub fn enable_vertex_attrib_array(&self, index: u32) {
-        let _ = index;
+    #[cfg_attr(rydshift, rydshift::host(method = "blendEquation"))]
+    pub fn blend_equation(&self, mode: u32) {
+        let _ = mode;
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.finish`.
+    /// `WebGL2RenderingContext.blendEquationSeparate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "finish"))]
-    pub fn finish(&self) {
+    #[cfg_attr(rydshift, rydshift::host(method = "blendEquationSeparate"))]
+    pub fn blend_equation_separate(&self, mode_rgb: u32, mode_alpha: u32) {
+        let _ = (mode_rgb, mode_alpha);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.flush`.
+    /// `WebGL2RenderingContext.blendFunc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "flush"))]
-    pub fn flush(&self) {
+    #[cfg_attr(rydshift, rydshift::host(method = "blendFunc"))]
+    pub fn blend_func(&self, sfactor: u32, dfactor: u32) {
+        let _ = (sfactor, dfactor);
         match self.absent {}
     }
 
-    /// `WebGLRenderingContext.framebufferRenderbuffer`.
+    /// `WebGL2RenderingContext.blendFuncSeparate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "framebufferRenderbuffer"))]
-    pub fn framebuffer_renderbuffer(
-        &self,
-        target: u32,
-        attachment: u32,
-        renderbuffertarget: u32,
-        renderbuffer: Option<&WebGlRenderbuffer>,
-    ) {
-        let _ = (target, attachment, renderbuffertarget, renderbuffer);
+    #[cfg_attr(rydshift, rydshift::host(method = "blendFuncSeparate"))]
+    pub fn blend_func_separate(&self, src_rgb: u32, dst_rgb: u32, src_alpha: u32, dst_alpha: u32) {
+        let _ = (src_rgb, dst_rgb, src_alpha, dst_alpha);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.checkFramebufferStatus`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "checkFramebufferStatus"))]
+    pub fn check_framebuffer_status(&self, target: u32) -> u32 {
+        let _ = target;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.clear`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    pub fn clear(&self, mask: u32) {
+        let _ = mask;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.clearColor`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "clearColor"))]
+    pub fn clear_color(&self, red: f32, green: f32, blue: f32, alpha: f32) {
+        let _ = (red, green, blue, alpha);
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.clearDepth`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "clearDepth"))]
+    pub fn clear_depth(&self, depth: f32) {
+        let _ = depth;
+        match self.absent {}
+    }
+
+    /// `WebGL2RenderingContext.clearStencil`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "clearStencil"))]
+    pub fn clear_stencil(&self, s: i32) {
+        let _ = s;
         match self.absent {}
     }
 }

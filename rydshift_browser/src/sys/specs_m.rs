@@ -3,20 +3,20 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-include!("specs_m/managed_configuration/navigator_managed_data.rs");
-include!("specs_m/manifest_incubations/before_install_prompt_event.rs");
+include!("specs_m/managed_configuration/part_0.rs");
+include!("specs_m/manifest_incubations/part_0.rs");
 include!("specs_m/mathml_core/math_ml_element.rs");
-include!("specs_m/media_capabilities/media_capabilities.rs");
+include!("specs_m/media_capabilities/part_0.rs");
 include!("specs_m/media_capabilities/media_decoding_type.rs");
 include!("specs_m/media_playback_quality/part_0.rs");
-include!("specs_m/media_source/media_source.rs");
+include!("specs_m/media_source/part_0.rs");
 include!("specs_m/media_source/part_1.rs");
+include!("specs_m/media_source/part_2.rs");
 include!("specs_m/media_source/source_buffer.rs");
-include!("specs_m/media_source/part_3.rs");
 include!("specs_m/media_source/part_4.rs");
 include!("specs_m/media_source/part_5.rs");
+include!("specs_m/media_source/part_6.rs");
 include!("specs_m/media_source/buffered_change_event.rs");
-include!("specs_m/media_source/ready_state.rs");
 include!("specs_m/mediacapture_extensions/media_stream_track_audio_stats.rs");
 include!("specs_m/mediacapture_extensions/html_camera_element.rs");
 include!("specs_m/mediacapture_extensions/part_2.rs");

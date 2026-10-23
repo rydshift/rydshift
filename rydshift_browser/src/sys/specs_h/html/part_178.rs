@@ -157,34 +157,6 @@ impl Global {
     }
 }
 
-/// The enumeration `NavigationType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NavigationType {
-    #[cfg_attr(rydshift, rydshift::host(value = "push"))]
-    Push,
-    #[cfg_attr(rydshift, rydshift::host(value = "replace"))]
-    Replace,
-    #[cfg_attr(rydshift, rydshift::host(value = "reload"))]
-    Reload,
-    #[cfg_attr(rydshift, rydshift::host(value = "traverse"))]
-    Traverse,
-}
-
-/// The enumeration `PredefinedColorSpace`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum PredefinedColorSpace {
-    #[cfg_attr(rydshift, rydshift::host(value = "srgb"))]
-    Srgb,
-    #[cfg_attr(rydshift, rydshift::host(value = "srgb-linear"))]
-    SrgbLinear,
-    #[cfg_attr(rydshift, rydshift::host(value = "display-p3"))]
-    DisplayP3,
-    #[cfg_attr(rydshift, rydshift::host(value = "display-p3-linear"))]
-    DisplayP3Linear,
-}
-
 /// The dictionary `FocusOptions`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]
@@ -224,4 +196,25 @@ pub enum DocumentReadyState {
     Interactive,
     #[cfg_attr(rydshift, rydshift::host(value = "complete"))]
     Complete,
+}
+
+/// The enumeration `DocumentVisibilityState`.
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum DocumentVisibilityState {
+    #[cfg_attr(rydshift, rydshift::host(value = "visible"))]
+    Visible,
+    #[cfg_attr(rydshift, rydshift::host(value = "hidden"))]
+    Hidden,
+}
+
+/// The dictionary `SetHTMLUnsafeOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct SetHtmlUnsafeOptions {
+    /// Only some engines read it, which nothing detects: one that does not ignores it.
+    #[cfg_attr(rydshift, rydshift::host(member = "sanitizer"))]
+    pub sanitizer: Option<SanitizerOrSanitizerConfigOrSanitizerPresets>,
+    #[cfg_attr(rydshift, rydshift::host(member = "runScripts"))]
+    pub run_scripts: Option<bool>,
 }

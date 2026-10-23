@@ -3,78 +3,84 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl TouchEvent {
-    /// `new TouchEvent(..)`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.TouchEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TouchEvent", throws))]
-    pub fn new(
-        scope: &Window,
-        feature: crate::features::TouchEvent,
-        type_: &str,
-    ) -> Result<TouchEvent, JsError> {
-        let _ = (feature, type_);
-        match scope.absent {}
-    }
-
-    /// `new TouchEvent(..)`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.TouchEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TouchEvent", throws))]
-    pub fn new_with_event_init_dict(
-        scope: &Window,
-        feature: crate::features::TouchEvent,
-        type_: &str,
-        event_init_dict: &TouchEventInit,
-    ) -> Result<TouchEvent, JsError> {
-        let _ = (feature, type_, event_init_dict);
-        match scope.absent {}
-    }
-
-    /// `TouchEvent.touches`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.touches`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "touches"))]
-    pub fn touches(&self) -> JsValue {
+impl HtmlElement {
+    /// `HTMLElement.ontouchstart`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchstart"))]
+    pub fn ontouchstart(&self, feature: crate::features::HtmlElementOntouchstart) -> JsValue {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `TouchEvent.targetTouches`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.targetTouches`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "targetTouches"))]
-    pub fn target_touches(&self) -> JsValue {
+    /// `HTMLElement.ontouchstart`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchstart"))]
+    pub fn set_ontouchstart(
+        &self,
+        feature: crate::features::HtmlElementOntouchstart,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `TouchEvent.changedTouches`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.changedTouches`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "changedTouches"))]
-    pub fn changed_touches(&self) -> JsValue {
+    /// `HTMLElement.ontouchend`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchend"))]
+    pub fn ontouchend(&self, feature: crate::features::HtmlElementOntouchend) -> JsValue {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `TouchEvent.altKey`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.altKey`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "altKey"))]
-    pub fn alt_key(&self) -> bool {
+    /// `HTMLElement.ontouchend`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchend"))]
+    pub fn set_ontouchend(
+        &self,
+        feature: crate::features::HtmlElementOntouchend,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `TouchEvent.metaKey`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.metaKey`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "metaKey"))]
-    pub fn meta_key(&self) -> bool {
+    /// `HTMLElement.ontouchmove`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchmove"))]
+    pub fn ontouchmove(&self, feature: crate::features::HtmlElementOntouchmove) -> JsValue {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `TouchEvent.ctrlKey`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.ctrlKey`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ctrlKey"))]
-    pub fn ctrl_key(&self) -> bool {
+    /// `HTMLElement.ontouchmove`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchmove"))]
+    pub fn set_ontouchmove(
+        &self,
+        feature: crate::features::HtmlElementOntouchmove,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `TouchEvent.shiftKey`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent.shiftKey`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "shiftKey"))]
-    pub fn shift_key(&self) -> bool {
+    /// `HTMLElement.ontouchcancel`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "ontouchcancel"))]
+    pub fn ontouchcancel(&self, feature: crate::features::HtmlElementOntouchcancel) -> JsValue {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ontouchcancel`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "ontouchcancel"))]
+    pub fn set_ontouchcancel(
+        &self,
+        feature: crate::features::HtmlElementOntouchcancel,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 }

@@ -3,155 +3,159 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlImageElement {
-    /// `HTMLImageElement.alt`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "alt"))]
-    pub fn alt(&self) -> String {
+impl HtmliFrameElement {
+    /// `HTMLIFrameElement.allowFullscreen`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.allowFullscreen`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "allowFullscreen"))]
+    pub fn set_allow_fullscreen(
+        &self,
+        feature: crate::features::HtmliFrameElementAllowFullscreen,
+        value: bool,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `HTMLImageElement.alt`, written.
+    /// `HTMLIFrameElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "alt"))]
-    pub fn set_alt(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    pub fn width(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLIFrameElement.width`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    pub fn set_width(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.src`.
+    /// `HTMLIFrameElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
-    pub fn src(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    pub fn height(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLImageElement.src`, written.
+    /// `HTMLIFrameElement.height`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
-    pub fn set_src(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    pub fn set_height(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.srcset`.
+    /// `HTMLIFrameElement.referrerPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "srcset"))]
-    pub fn srcset(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "referrerPolicy"))]
+    pub fn referrer_policy(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLImageElement.srcset`, written.
+    /// `HTMLIFrameElement.referrerPolicy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "srcset"))]
-    pub fn set_srcset(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "referrerPolicy"))]
+    pub fn set_referrer_policy(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.sizes`.
+    /// `HTMLIFrameElement.loading`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sizes"))]
-    pub fn sizes(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "loading"))]
+    pub fn loading(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLImageElement.sizes`, written.
+    /// `HTMLIFrameElement.loading`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "sizes"))]
-    pub fn set_sizes(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "loading"))]
+    pub fn set_loading(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.crossOrigin`.
+    /// `HTMLIFrameElement.contentDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
-    pub fn cross_origin(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `HTMLImageElement.crossOrigin`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "crossOrigin"))]
-    pub fn set_cross_origin(&self, value: Option<&str>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "contentDocument"))]
+    pub fn content_document(&self) -> Option<Document> {
         match self.absent {}
     }
 }
 
-impl HtmlImageElement {
-    /// `HTMLImageElement.useMap`.
+impl HtmliFrameElement {
+    /// `HTMLIFrameElement.getSVGDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "useMap"))]
-    pub fn use_map(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "getSVGDocument", throws))]
+    pub fn get_svg_document(&self) -> Result<Option<Document>, JsError> {
         match self.absent {}
     }
 
-    /// `HTMLImageElement.useMap`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "useMap"))]
-    pub fn set_use_map(&self, value: &str) {
+    /// `HTMLIFrameElement.align`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.align`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    pub fn align(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLIFrameElement.align`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.align`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.isMap`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isMap"))]
-    pub fn is_map(&self) -> bool {
+    /// `HTMLIFrameElement.scrolling`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.scrolling`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrolling"))]
+    pub fn scrolling(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLImageElement.isMap`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "isMap"))]
-    pub fn set_is_map(&self, value: bool) {
+    /// `HTMLIFrameElement.scrolling`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.scrolling`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "scrolling"))]
+    pub fn set_scrolling(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.width`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
-    pub fn width(&self) -> u32 {
+    /// `HTMLIFrameElement.frameBorder`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.frameBorder`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "frameBorder"))]
+    pub fn frame_border(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLImageElement.width`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
-    pub fn set_width(&self, value: u32) {
+    /// `HTMLIFrameElement.frameBorder`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.frameBorder`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "frameBorder"))]
+    pub fn set_frame_border(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.height`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
-    pub fn height(&self) -> u32 {
+    /// `HTMLIFrameElement.longDesc`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.longDesc`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "longDesc"))]
+    pub fn long_desc(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLImageElement.height`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
-    pub fn set_height(&self, value: u32) {
+    /// `HTMLIFrameElement.longDesc`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.longDesc`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "longDesc"))]
+    pub fn set_long_desc(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLImageElement.naturalWidth`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "naturalWidth"))]
-    pub fn natural_width(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLImageElement.naturalHeight`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "naturalHeight"))]
-    pub fn natural_height(&self) -> u32 {
+    /// `HTMLIFrameElement.marginHeight`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.marginHeight`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "marginHeight"))]
+    pub fn margin_height(&self) -> String {
         match self.absent {}
     }
 }

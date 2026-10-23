@@ -3,185 +3,193 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl MediaQueryListEvent {
-    /// `new MediaQueryListEvent(..)`.
+impl Element {
+    /// `Element.scrollHeight`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaQueryListEvent", throws))]
-    pub fn new(scope: &Window, type_: &str) -> Result<MediaQueryListEvent, JsError> {
-        let _ = type_;
-        match scope.absent {}
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollHeight"))]
+    pub fn scroll_height(&self) -> i32 {
+        match self.absent {}
     }
 
-    /// `new MediaQueryListEvent(..)`.
+    /// `Element.clientTop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaQueryListEvent", throws))]
-    pub fn new_with_event_init_dict(
-        scope: &Window,
-        type_: &str,
-        event_init_dict: &MediaQueryListEventInit,
-    ) -> Result<MediaQueryListEvent, JsError> {
-        let _ = (type_, event_init_dict);
-        match scope.absent {}
+    #[cfg_attr(rydshift, rydshift::host(getter = "clientTop"))]
+    pub fn client_top(&self) -> i32 {
+        match self.absent {}
     }
 
-    /// `MediaQueryListEvent.media`.
+    /// `Element.clientLeft`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
-    pub fn media(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "clientLeft"))]
+    pub fn client_left(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `MediaQueryListEvent.matches`.
+    /// `Element.clientWidth`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "matches"))]
-    pub fn matches(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(getter = "clientWidth"))]
+    pub fn client_width(&self) -> i32 {
         match self.absent {}
     }
-}
 
-/// `Screen`: [MDN](https://developer.mozilla.org/docs/Web/API/Screen).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Screen"))]
-pub struct Screen {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for Screen {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for Screen {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for Screen {}
-
-impl Handle for Screen {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for Screen {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Screen"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl Screen {
-    /// `Screen.availWidth`.
+    /// `Element.clientHeight`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "availWidth", throws))]
-    pub fn avail_width(&self) -> Result<i32, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "clientHeight"))]
+    pub fn client_height(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `Screen.availHeight`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "availHeight", throws))]
-    pub fn avail_height(&self) -> Result<i32, JsError> {
-        match self.absent {}
-    }
-
-    /// `Screen.width`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width", throws))]
-    pub fn width(&self) -> Result<i32, JsError> {
-        match self.absent {}
-    }
-
-    /// `Screen.height`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height", throws))]
-    pub fn height(&self) -> Result<i32, JsError> {
-        match self.absent {}
-    }
-
-    /// `Screen.colorDepth`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "colorDepth", throws))]
-    pub fn color_depth(&self) -> Result<u32, JsError> {
-        match self.absent {}
-    }
-
-    /// `Screen.pixelDepth`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pixelDepth", throws))]
-    pub fn pixel_depth(&self) -> Result<u32, JsError> {
-        match self.absent {}
-    }
-}
-
-/// `CaretPosition`: [MDN](https://developer.mozilla.org/docs/Web/API/CaretPosition).
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CaretPosition`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CaretPosition"))]
-pub struct CaretPosition {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for CaretPosition {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for CaretPosition {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for CaretPosition {}
-
-impl Handle for CaretPosition {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for CaretPosition {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CaretPosition"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl CaretPosition {
-    /// `CaretPosition.offsetNode`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CaretPosition.offsetNode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "offsetNode"))]
-    pub fn offset_node(&self) -> Node {
-        match self.absent {}
-    }
-
-    /// `CaretPosition.offset`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CaretPosition.offset`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "offset"))]
-    pub fn offset(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `CaretPosition.getClientRect`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CaretPosition.getClientRect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getClientRect"))]
-    pub fn get_client_rect(
-        &self,
-        feature: crate::features::CaretPositionGetClientRect,
-    ) -> Option<DomRect> {
+    /// `Element.currentCSSZoom`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.currentCSSZoom`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "currentCSSZoom"))]
+    pub fn current_css_zoom(&self, feature: crate::features::ElementCurrentCssZoom) -> f64 {
         let _ = feature;
+        match self.absent {}
+    }
+}
+
+impl Range {
+    /// `Range.getClientRects`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getClientRects"))]
+    pub fn get_client_rects(&self) -> DomRectList {
+        match self.absent {}
+    }
+
+    /// `Range.getBoundingClientRect`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getBoundingClientRect"))]
+    pub fn get_bounding_client_rect(&self) -> DomRect {
+        match self.absent {}
+    }
+}
+
+impl HtmlElement {
+    /// `HTMLElement.offsetParent`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "offsetParent"))]
+    pub fn offset_parent(&self) -> Option<Element> {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.offsetTop`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "offsetTop"))]
+    pub fn offset_top(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.offsetLeft`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "offsetLeft"))]
+    pub fn offset_left(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.offsetWidth`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "offsetWidth"))]
+    pub fn offset_width(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.offsetHeight`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "offsetHeight"))]
+    pub fn offset_height(&self) -> i32 {
+        match self.absent {}
+    }
+}
+
+impl HtmlImageElement {
+    /// `HTMLImageElement.x`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    pub fn x(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `HTMLImageElement.y`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    pub fn y(&self) -> i32 {
+        match self.absent {}
+    }
+}
+
+impl Window {
+    /// `Window.matchMedia`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "matchMedia"))]
+    pub fn match_media(&self, query: &str) -> MediaQueryList {
+        let _ = query;
+        match self.absent {}
+    }
+
+    /// `Window.screen`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "screen", throws))]
+    pub fn screen(&self) -> Result<Screen, JsError> {
+        match self.absent {}
+    }
+
+    /// `Window.visualViewport`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "visualViewport"))]
+    pub fn visual_viewport(&self) -> Option<VisualViewport> {
+        match self.absent {}
+    }
+
+    /// `Window.moveTo`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "moveTo"))]
+    pub fn move_to(&self, x: i32, y: i32) {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `Window.moveBy`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "moveBy"))]
+    pub fn move_by(&self, x: i32, y: i32) {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `Window.resizeTo`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "resizeTo", throws))]
+    pub fn resize_to(&self, width: i32, height: i32) -> Result<(), NotAllowedError> {
+        let _ = (width, height);
+        match self.absent {}
+    }
+
+    /// `Window.resizeBy`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "resizeBy", throws))]
+    pub fn resize_by(&self, x: i32, y: i32) -> Result<(), NotAllowedError> {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `Window.innerWidth`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "innerWidth", throws))]
+    pub fn inner_width(&self) -> Result<i32, JsError> {
+        match self.absent {}
+    }
+
+    /// `Window.innerHeight`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "innerHeight", throws))]
+    pub fn inner_height(&self) -> Result<i32, JsError> {
+        match self.absent {}
+    }
+
+    /// `Window.scrollX`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollX", throws))]
+    pub fn scroll_x(&self) -> Result<f64, JsError> {
         match self.absent {}
     }
 }

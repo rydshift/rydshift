@@ -3,25 +3,24 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl XrDepthInformation {
-    /// `XRDepthInformation.projectionMatrix`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRDepthInformation.projectionMatrix`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "projectionMatrix"))]
-    pub fn projection_matrix(
-        &self,
-        feature: crate::features::XrDepthInformationProjectionMatrix,
-    ) -> JsValue {
+impl Navigator {
+    /// `Navigator.xr`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.xr`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "xr"))]
+    pub fn xr(&self, feature: crate::features::NavigatorXr) -> XrSystem {
         let _ = feature;
         match self.absent {}
     }
+}
 
-    /// `XRDepthInformation.transform`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRDepthInformation.transform`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "transform"))]
-    pub fn transform(
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.makeXRCompatible`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGLRenderingContext.makeXRCompatible`).
+    #[cfg_attr(rydshift, rydshift::host(method = "makeXRCompatible", throws, promise))]
+    pub fn make_xr_compatible(
         &self,
-        feature: crate::features::XrDepthInformationTransform,
-    ) -> XrRigidTransform {
+        feature: crate::features::WebGlRenderingContextMakeXrCompatible,
+    ) -> Promised<Result<(), JsError>> {
         let _ = feature;
         match self.absent {}
     }

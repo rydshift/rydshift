@@ -3,155 +3,196 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlTableCellElement {
-    /// `HTMLTableCellElement.colSpan`.
+impl HtmlFormElement {
+    /// `HTMLFormElement.relList`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "colSpan"))]
-    pub fn col_span(&self) -> u32 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "relList"))]
+    pub fn rel_list(&self) -> DomTokenList {
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.colSpan`, written.
+    /// `HTMLFormElement.elements`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "colSpan"))]
-    pub fn set_col_span(&self, value: u32) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "elements"))]
+    pub fn elements(&self) -> HtmlFormControlsCollection {
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.rowSpan`.
+    /// `HTMLFormElement.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rowSpan"))]
-    pub fn row_span(&self) -> u32 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.rowSpan`, written.
+    /// `HTMLFormElement.submit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "rowSpan"))]
-    pub fn set_row_span(&self, value: u32) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "submit", throws))]
+    pub fn submit(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.headers`.
+    /// `HTMLFormElement.requestSubmit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "headers"))]
-    pub fn headers(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "requestSubmit", throws))]
+    pub fn request_submit(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.headers`, written.
+    /// `HTMLFormElement.requestSubmit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "headers"))]
-    pub fn set_headers(&self, value: &str) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "requestSubmit", throws))]
+    pub fn request_submit_with_submitter(
+        &self,
+        submitter: Option<&HtmlElement>,
+    ) -> Result<(), JsError> {
+        let _ = submitter;
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.cellIndex`.
+    /// `HTMLFormElement.reset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cellIndex"))]
-    pub fn cell_index(&self) -> i32 {
+    #[cfg_attr(rydshift, rydshift::host(method = "reset"))]
+    pub fn reset(&self) {
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.scope`.
+    /// `HTMLFormElement.checkValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scope"))]
-    pub fn scope(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
+    pub fn check_validity(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.scope`, written.
+    /// `HTMLFormElement.reportValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "scope"))]
-    pub fn set_scope(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLTableCellElement.abbr`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "abbr"))]
-    pub fn abbr(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
+    pub fn report_validity(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl HtmlTableCellElement {
-    /// `HTMLTableCellElement.abbr`, written.
+/// `HTMLLabelElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLLabelElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLLabelElement"))]
+pub struct HtmlLabelElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlLabelElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlLabelElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for HtmlLabelElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for HtmlLabelElement {}
+
+impl Handle for HtmlLabelElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for HtmlLabelElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLLabelElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl HtmlLabelElement {
+    /// `HTMLLabelElement.form`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "abbr"))]
-    pub fn set_abbr(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
+    pub fn form(&self) -> Option<HtmlFormElement> {
+        match self.absent {}
+    }
+
+    /// `HTMLLabelElement.htmlFor`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "htmlFor"))]
+    pub fn html_for(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLLabelElement.htmlFor`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "htmlFor"))]
+    pub fn set_html_for(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLTableCellElement.align`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
-    pub fn align(&self) -> String {
+    /// `HTMLLabelElement.control`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "control"))]
+    pub fn control(&self) -> Option<HtmlElement> {
         match self.absent {}
     }
+}
 
-    /// `HTMLTableCellElement.align`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
-    pub fn set_align(&self, value: &str) {
-        let _ = value;
+/// `HTMLInputElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLInputElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLInputElement"))]
+pub struct HtmlInputElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlInputElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlInputElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `HTMLTableCellElement.axis`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.axis`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "axis"))]
-    pub fn axis(&self) -> String {
+impl PartialEq for HtmlInputElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `HTMLTableCellElement.axis`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.axis`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "axis"))]
-    pub fn set_axis(&self, value: &str) {
-        let _ = value;
+impl Eq for HtmlInputElement {}
+
+impl Handle for HtmlInputElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `HTMLTableCellElement.height`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.height`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
-    pub fn height(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLTableCellElement.height`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.height`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
-    pub fn set_height(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLTableCellElement.width`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
-    pub fn width(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLTableCellElement.width`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
-    pub fn set_width(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLTableCellElement.ch`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.ch`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ch"))]
-    pub fn ch(&self) -> String {
-        match self.absent {}
+impl Interface for HtmlInputElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLInputElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

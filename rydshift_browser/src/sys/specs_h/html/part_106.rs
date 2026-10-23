@@ -4,195 +4,212 @@
 // again; never edit it.
 
 impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.drawImage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
-    pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
+    /// `CanvasRenderingContext2D.wordSpacing`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.wordSpacing`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "wordSpacing"))]
+    pub fn word_spacing(
         &self,
-        arguments: CanvasRenderingContext2DDrawImageArguments,
-    ) -> Result<(), InvalidStateError> {
-        let _ = arguments;
+        feature: crate::features::CanvasRenderingContext2DWordSpacing,
+    ) -> String {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.createImageData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
-    pub fn create_image_data_with_long_and_long(
+    /// `CanvasRenderingContext2D.wordSpacing`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.wordSpacing`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "wordSpacing"))]
+    pub fn set_word_spacing(
         &self,
-        sw: i32,
-        sh: i32,
-    ) -> Result<ImageData, CanvasRenderingContext2DCreateImageDataError> {
-        let _ = (sw, sh);
+        feature: crate::features::CanvasRenderingContext2DWordSpacing,
+        value: &str,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.createImageData`.
+    /// `CanvasRenderingContext2D.closePath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
-    pub fn create_image_data_with_long_and_long_and_image_data_settings(
+    #[cfg_attr(rydshift, rydshift::host(method = "closePath"))]
+    pub fn close_path(&self) {
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.moveTo`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "moveTo"))]
+    pub fn move_to(&self, x: f64, y: f64) {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.lineTo`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "lineTo"))]
+    pub fn line_to(&self, x: f64, y: f64) {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.quadraticCurveTo`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "quadraticCurveTo"))]
+    pub fn quadratic_curve_to(&self, cpx: f64, cpy: f64, x: f64, y: f64) {
+        let _ = (cpx, cpy, x, y);
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.bezierCurveTo`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "bezierCurveTo"))]
+    pub fn bezier_curve_to(
         &self,
-        sw: i32,
-        sh: i32,
-        settings: &ImageDataSettings,
-    ) -> Result<ImageData, CanvasRenderingContext2DCreateImageDataError> {
-        let _ = (sw, sh, settings);
+        cp_1_x: f64,
+        cp_1_y: f64,
+        cp_2_x: f64,
+        cp_2_y: f64,
+        x: f64,
+        y: f64,
+    ) {
+        let _ = (cp_1_x, cp_1_y, cp_2_x, cp_2_y, x, y);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.createImageData`.
+    /// `CanvasRenderingContext2D.arcTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
-    pub fn create_image_data_with_image_data(
+    #[cfg_attr(rydshift, rydshift::host(method = "arcTo", throws))]
+    pub fn arc_to(
         &self,
-        image_data: &ImageData,
-    ) -> Result<ImageData, CanvasRenderingContext2DCreateImageDataError> {
-        let _ = image_data;
+        x_1: f64,
+        y_1: f64,
+        x_2: f64,
+        y_2: f64,
+        radius: f64,
+    ) -> Result<(), IndexSizeError> {
+        let _ = (x_1, y_1, x_2, y_2, radius);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.getImageData`.
+    /// `CanvasRenderingContext2D.rect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getImageData", throws))]
-    pub fn get_image_data(
-        &self,
-        sx: i32,
-        sy: i32,
-        sw: i32,
-        sh: i32,
-    ) -> Result<ImageData, CanvasRenderingContext2DGetImageDataError> {
-        let _ = (sx, sy, sw, sh);
+    #[cfg_attr(rydshift, rydshift::host(method = "rect"))]
+    pub fn rect(&self, x: f64, y: f64, w: f64, h: f64) {
+        let _ = (x, y, w, h);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.getImageData`.
+    /// `CanvasRenderingContext2D.roundRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getImageData", throws))]
-    pub fn get_image_data_with_settings(
-        &self,
-        sx: i32,
-        sy: i32,
-        sw: i32,
-        sh: i32,
-        settings: &ImageDataSettings,
-    ) -> Result<ImageData, CanvasRenderingContext2DGetImageDataError> {
-        let _ = (sx, sy, sw, sh, settings);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.putImageData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "putImageData", throws))]
-    pub fn put_image_data_with_image_data_and_long_and_long(
-        &self,
-        image_data: &ImageData,
-        dx: i32,
-        dy: i32,
-    ) -> Result<(), JsError> {
-        let _ = (image_data, dx, dy);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.putImageData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "putImageData", throws))]
-    pub fn put_image_data_with_image_data_and_long_and_long_and_long_and_long_and_long_and_long(
-        &self,
-        arguments: CanvasRenderingContext2DPutImageDataArguments<'_>,
-    ) -> Result<(), JsError> {
-        let _ = arguments;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.lineWidth`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineWidth"))]
-    pub fn line_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.lineWidth`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineWidth"))]
-    pub fn set_line_width(&self, value: f64) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
+    pub fn round_rect(&self, x: f64, y: f64, w: f64, h: f64) -> Result<(), RangeError> {
+        let _ = (x, y, w, h);
         match self.absent {}
     }
 }
 
 impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.lineCap`.
+    /// `CanvasRenderingContext2D.roundRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineCap"))]
-    pub fn line_cap(&self) -> CanvasLineCap {
+    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
+    pub fn round_rect_with_radii(
+        &self,
+        x: f64,
+        y: f64,
+        w: f64,
+        h: f64,
+        radii: UnrestrictedDoubleOrDomPointInitOrValueSequence,
+    ) -> Result<(), RangeError> {
+        let _ = (x, y, w, h, radii);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.lineCap`, written.
+    /// `CanvasRenderingContext2D.arc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineCap"))]
-    pub fn set_line_cap(&self, value: CanvasLineCap) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
+    pub fn arc(
+        &self,
+        x: f64,
+        y: f64,
+        radius: f64,
+        start_angle: f64,
+        end_angle: f64,
+    ) -> Result<(), JsError> {
+        let _ = (x, y, radius, start_angle, end_angle);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.lineJoin`.
+    /// `CanvasRenderingContext2D.arc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineJoin"))]
-    pub fn line_join(&self) -> CanvasLineJoin {
+    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
+    pub fn arc_with_counterclockwise(
+        &self,
+        x: f64,
+        y: f64,
+        radius: f64,
+        start_angle: f64,
+        end_angle: f64,
+        counterclockwise: bool,
+    ) -> Result<(), JsError> {
+        let _ = (x, y, radius, start_angle, end_angle, counterclockwise);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.lineJoin`, written.
+    /// `CanvasRenderingContext2D.ellipse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineJoin"))]
-    pub fn set_line_join(&self, value: CanvasLineJoin) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
+    pub fn ellipse(
+        &self,
+        arguments: CanvasRenderingContext2DEllipseArguments,
+    ) -> Result<(), JsError> {
+        let _ = arguments;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.miterLimit`.
+    /// `CanvasRenderingContext2D.ellipse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "miterLimit"))]
-    pub fn miter_limit(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
+    pub fn ellipse_with_counterclockwise(
+        &self,
+        arguments: CanvasRenderingContext2DEllipseCounterclockwiseArguments,
+    ) -> Result<(), JsError> {
+        let _ = arguments;
         match self.absent {}
     }
+}
 
-    /// `CanvasRenderingContext2D.miterLimit`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "miterLimit"))]
-    pub fn set_miter_limit(&self, value: f64) {
-        let _ = value;
+/// `CanvasGradient`: [MDN](https://developer.mozilla.org/docs/Web/API/CanvasGradient).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "CanvasGradient"))]
+pub struct CanvasGradient {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for CanvasGradient {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `CanvasRenderingContext2D.setLineDash`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setLineDash"))]
-    pub fn set_line_dash(&self, segments: &[f64]) {
-        let _ = segments;
+impl PartialEq for CanvasGradient {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `CanvasRenderingContext2D.getLineDash`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getLineDash"))]
-    pub fn get_line_dash(&self) -> Vec<f64> {
+impl Eq for CanvasGradient {}
+
+impl Handle for CanvasGradient {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `CanvasRenderingContext2D.lineDashOffset`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineDashOffset"))]
-    pub fn line_dash_offset(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.lineDashOffset`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineDashOffset"))]
-    pub fn set_line_dash_offset(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+impl Interface for CanvasGradient {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasGradient"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

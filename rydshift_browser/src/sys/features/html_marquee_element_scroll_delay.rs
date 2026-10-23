@@ -89,6 +89,44 @@ impl HtmlFrameSetElement {
     }
 }
 
+/// Proof that the scope has `HTMLFrameSetElement.ongamepadconnected`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlFrameSetElementOngamepadconnected {
+    _detected: (),
+}
+
+impl HtmlFrameSetElementOngamepadconnected {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "HTMLFrameSetElement.ongamepadconnected")
+    )]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLFrameSetElement.ongamepaddisconnected`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlFrameSetElementOngamepaddisconnected {
+    _detected: (),
+}
+
+impl HtmlFrameSetElementOngamepaddisconnected {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "HTMLFrameSetElement.ongamepaddisconnected")
+    )]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
 /// Proof that the scope has `HTMLFrameSetElement.onbeforeunload`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
 #[cfg_attr(rydshift, rydshift::host(token))]
@@ -140,44 +178,6 @@ impl HtmlFrameSetElementOnpageswap {
     #[cfg_attr(
         rydshift,
         rydshift::host(detect_member = "HTMLFrameSetElement.onpageswap")
-    )]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `HTMLFrameSetElement.ongamepadconnected`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct HtmlFrameSetElementOngamepadconnected {
-    _detected: (),
-}
-
-impl HtmlFrameSetElementOngamepadconnected {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "HTMLFrameSetElement.ongamepadconnected")
-    )]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `HTMLFrameSetElement.ongamepaddisconnected`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct HtmlFrameSetElementOngamepaddisconnected {
-    _detected: (),
-}
-
-impl HtmlFrameSetElementOngamepaddisconnected {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "HTMLFrameSetElement.ongamepaddisconnected")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}

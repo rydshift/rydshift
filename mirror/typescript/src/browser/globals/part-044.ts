@@ -1,15 +1,36 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { GPUBindGroupLayout, GPUBuffer, GPUDevice, GPUPipelineLayout, GPUShaderModule, GPUTexture, GPUTextureView } from "./part-001.ts";
-import type { GPUQuerySet } from "./part-002.ts";
-import type { VideoFrame } from "./part-027.ts";
-import type { HTMLImageElement, HTMLVideoElement } from "./part-029.ts";
-import type { HTMLCanvasElement } from "./part-031.ts";
-import type { OffscreenCanvas } from "./part-032.ts";
-import type { ImageBitmap, ImageData } from "./part-034.ts";
-import type { URL } from "./part-038.ts";
-import type { GPUAddressMode, GPUAutoLayoutMode, GPUBlendComponent } from "./part-043.ts";
-import type { GPUStoreOp, GPUTextureAspect, GPUTextureFormat, GPUVertexState } from "./part-045.ts";
+import type { HTMLImageElement } from "./part-015.ts";
+import type { HTMLVideoElement } from "./part-016.ts";
+import type { HTMLCanvasElement, OffscreenCanvas } from "./part-018.ts";
+import type { ImageBitmap, ImageData } from "./part-021.ts";
+import type { URL } from "./part-029.ts";
+import type { VideoFrame } from "./part-032.ts";
+import type { GPUDevice } from "./part-034.ts";
+import type { GPUBindGroupLayout, GPUBuffer, GPUPipelineLayout, GPUQuerySet, GPUShaderModule, GPUTexture, GPUTextureView } from "./part-035.ts";
+import type { GPUAddressMode, GPUAutoLayoutMode } from "./part-043.ts";
+import type { GPUStencilFaceState, GPUStorageTextureBindingLayout, GPUStoreOp, GPUTextureAspect, GPUTextureBindingLayout, GPUTextureFormat, GPUVertexState } from "./part-045.ts";
 import type { PredefinedColorSpace } from "./part-050.ts";
+
+export interface GPUBindGroupLayoutDescriptor {
+	label?: string | URL;
+	entries: Iterable<GPUBindGroupLayoutEntry>;
+}
+
+export interface GPUBindGroupLayoutEntry {
+	binding: number;
+	visibility: number;
+	buffer?: GPUBufferBindingLayout;
+	sampler?: GPUSamplerBindingLayout;
+	texture?: GPUTextureBindingLayout;
+	storageTexture?: GPUStorageTextureBindingLayout;
+	externalTexture?: GPUExternalTextureBindingLayout;
+}
+
+export interface GPUBlendComponent {
+	operation?: GPUBlendOperation;
+	srcFactor?: GPUBlendFactor;
+	dstFactor?: GPUBlendFactor;
+}
 
 export type GPUBlendFactor = "zero" | "one" | "src" | "one-minus-src" | "src-alpha" | "one-minus-src-alpha" | "dst" | "one-minus-dst" | "dst-alpha" | "one-minus-dst-alpha" | "src-alpha-saturated" | "constant" | "one-minus-constant" | "src1" | "one-minus-src1" | "src1-alpha" | "one-minus-src1-alpha";
 
@@ -322,24 +343,4 @@ export interface GPUSamplerDescriptor {
 	compare?: GPUCompareFunction;
 	maxAnisotropy?: number;
 }
-
-export interface GPUShaderModuleCompilationHint {
-	entryPoint: string | URL;
-	layout?: GPUPipelineLayout | GPUAutoLayoutMode;
-}
-
-export interface GPUShaderModuleDescriptor {
-	label?: string | URL;
-	code: string | URL;
-	compilationHints?: Iterable<GPUShaderModuleCompilationHint>;
-}
-
-export interface GPUStencilFaceState {
-	compare?: GPUCompareFunction;
-	failOp?: GPUStencilOperation;
-	depthFailOp?: GPUStencilOperation;
-	passOp?: GPUStencilOperation;
-}
-
-export type GPUStencilOperation = "keep" | "zero" | "replace" | "invert" | "increment-clamp" | "decrement-clamp" | "increment-wrap" | "decrement-wrap";
 

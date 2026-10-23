@@ -2,7 +2,7 @@
 // available is plain, what some engine ships is behind a feature's token, what none ships is not
 // generated. Baseline is reckoned against the data's own timestamp, so the same data always
 // gives the same answer.
-import compatData from "npm:@mdn/browser-compat-data@8.1.4" with { type: "json" };
+import compatData from "npm:@mdn/browser-compat-data@8.1.5" with { type: "json" };
 import { computeBaseline } from "npm:compute-baseline@0.5.0";
 import type { Compat } from "npm:compute-baseline@0.5.0/browser-compat-data";
 

@@ -19,167 +19,148 @@ impl DigitalCredential {
     }
 }
 
-/// Proof that the scope has `PerformanceEventTiming`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming`).
+/// Proof that the scope has `DocumentPictureInPicture`.
+/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DocumentPictureInPicture`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PerformanceEventTiming {
+pub struct DocumentPictureInPicture {
     _detected: (),
 }
 
-impl PerformanceEventTiming {
+impl DocumentPictureInPicture {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "PerformanceEventTiming"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "DocumentPictureInPicture"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `PerformanceEventTiming.target`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.target`).
+/// Proof that the scope has `DocumentPictureInPictureEvent`.
+/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DocumentPictureInPictureEvent`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PerformanceEventTimingTarget {
+pub struct DocumentPictureInPictureEvent {
     _detected: (),
 }
 
-impl PerformanceEventTimingTarget {
+impl DocumentPictureInPictureEvent {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "PerformanceEventTiming.target")
+        rydshift::host(detect_global = "DocumentPictureInPictureEvent")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `PerformanceEventTiming.interactionId`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.interactionId`).
+/// Proof that the scope has `Event.srcElement`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.srcElement`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct PerformanceEventTimingInteractionId {
+pub struct EventSrcElement {
     _detected: (),
 }
 
-impl PerformanceEventTimingInteractionId {
+impl EventSrcElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "PerformanceEventTiming.interactionId")
-    )]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `EventCounts`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct EventCounts {
-    _detected: (),
-}
-
-impl EventCounts {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "EventCounts"))]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `IdleDetector`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct IdleDetector {
-    _detected: (),
-}
-
-impl IdleDetector {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "IdleDetector"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.srcElement"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `CSSStartingStyleRule`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStartingStyleRule`).
+/// Proof that the scope has `Event.cancelBubble`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.cancelBubble`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct CssStartingStyleRule {
+pub struct EventCancelBubble {
     _detected: (),
 }
 
-impl CssStartingStyleRule {
+impl EventCancelBubble {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSStartingStyleRule"))]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `XRCamera`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.XRCamera`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct XrCamera {
-    _detected: (),
-}
-
-impl XrCamera {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRCamera"))]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `CookieStore`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieStore`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct CookieStore {
-    _detected: (),
-}
-
-impl CookieStore {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CookieStore"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.cancelBubble"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `CookieStoreManager`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CookieStoreManager`).
+/// Proof that the scope has `Event.returnValue`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.returnValue`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct CookieStoreManager {
+pub struct EventReturnValue {
     _detected: (),
 }
 
-impl CookieStoreManager {
+impl EventReturnValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CookieStoreManager"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.returnValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `CookieChangeEvent`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieChangeEvent`).
+/// Proof that the scope has `Event.initEvent`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.initEvent`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct CookieChangeEvent {
+pub struct EventInitEvent {
     _detected: (),
 }
 
-impl CookieChangeEvent {
+impl EventInitEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CookieChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.initEvent"))]
+    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `EventTarget.when`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.EventTarget.when`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct EventTargetWhen {
+    _detected: (),
+}
+
+impl EventTargetWhen {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "EventTarget.when"))]
+    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `AbortSignal.timeout`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AbortSignal.timeout_static`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct AbortSignalTimeout {
+    _detected: (),
+}
+
+impl AbortSignalTimeout {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_static = "AbortSignal.timeout"))]
+    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `Document.rootElement`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.rootElement`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct DocumentRootElement {
+    _detected: (),
+}
+
+impl DocumentRootElement {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.rootElement"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

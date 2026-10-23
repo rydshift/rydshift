@@ -1,385 +1,364 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { GPUBindGroup, GPUBindGroupLayout, GPUBuffer, GPUComputePipeline, GPUTexture } from "./part-001.ts";
-import type { PressureRecord } from "./part-003.ts";
-import type { RestrictionTarget } from "./part-004.ts";
-import type { SVGAnimatedString, SVGElement, SVGStringList } from "./part-018.ts";
-import type { Event, EventTarget } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { HTMLCanvasElement } from "./part-031.ts";
-import type { OffscreenCanvas } from "./part-032.ts";
-import type { Window } from "./part-033.ts";
-import type { URL } from "./part-038.ts";
-import type { MediaStreamTrack } from "./part-039.ts";
-import type { DeviceMotionEventInit, DeviceOrientationEventInit } from "./part-042.ts";
-import type { GPUCanvasConfiguration, GPUColorDict, GPUCommandBufferDescriptor, GPUComputePassDescriptor, GPUCopyExternalImageDestInfo, GPUCopyExternalImageSourceInfo, GPUDeviceLostReason, GPUExtent3DDict, GPUIndexFormat, GPUQueryType, GPURenderBundleDescriptor, GPURenderPassDescriptor } from "./part-044.ts";
-import type { GPUTexelCopyBufferInfo, GPUTexelCopyBufferLayout, GPUTexelCopyTextureInfo, GPUUncapturedErrorEventInit } from "./part-045.ts";
-import type { PermissionState } from "./part-049.ts";
-import type { PressureObserverOptions, PressureSource, ProfilerInitOptions, ProfilerTrace } from "./part-050.ts";
+import type { SVGAngle, SVGAnimatedEnumeration, SVGAnimatedLength, SVGAnimatedRect, SVGAnimatedString, SVGElement, SVGGeometryElement, SVGGraphicsElement, SVGLength, SVGLengthList, SVGNumber, SVGNumberList } from "./part-001.ts";
+import type { CSSStyleSheet } from "./part-007.ts";
+import type { Element } from "./part-010.ts";
+import type { DOMMatrix2DInit, DOMPointInit } from "./part-042.ts";
 
-export interface GPURenderPipeline {
-	label: string;
-	getBindGroupLayout(index: number): GPUBindGroupLayout;
+export interface SVGAnimatedNumberList {
+	readonly baseVal: SVGNumberList;
+	readonly animVal: SVGNumberList;
 }
 
-export interface GPURenderPipelineConstructor extends Function {
-	readonly prototype: GPURenderPipeline;
+export interface SVGAnimatedNumberListConstructor extends Function {
+	readonly prototype: SVGAnimatedNumberList;
 }
 
-export interface GPUCommandBuffer {
-	label: string;
+export interface SVGAnimatedLengthList {
+	readonly baseVal: SVGLengthList;
+	readonly animVal: SVGLengthList;
 }
 
-export interface GPUCommandBufferConstructor extends Function {
-	readonly prototype: GPUCommandBuffer;
+export interface SVGAnimatedLengthListConstructor extends Function {
+	readonly prototype: SVGAnimatedLengthList;
 }
 
-export interface GPUCommandEncoder {
-	beginRenderPass(descriptor: GPURenderPassDescriptor): GPURenderPassEncoder;
-	beginComputePass(descriptor?: GPUComputePassDescriptor): GPUComputePassEncoder;
-	copyBufferToBuffer(source: GPUBuffer, destination: GPUBuffer, size?: number): void;
-	copyBufferToBuffer(source: GPUBuffer, sourceOffset: number, destination: GPUBuffer, destinationOffset: number, size?: number): void;
-	copyBufferToTexture(source: GPUTexelCopyBufferInfo, destination: GPUTexelCopyTextureInfo, copySize: Iterable<number> | GPUExtent3DDict): void;
-	copyTextureToBuffer(source: GPUTexelCopyTextureInfo, destination: GPUTexelCopyBufferInfo, copySize: Iterable<number> | GPUExtent3DDict): void;
-	copyTextureToTexture(source: GPUTexelCopyTextureInfo, destination: GPUTexelCopyTextureInfo, copySize: Iterable<number> | GPUExtent3DDict): void;
-	clearBuffer(buffer: GPUBuffer, offset?: number, size?: number): void;
-	resolveQuerySet(querySet: GPUQuerySet, firstQuery: number, queryCount: number, destination: GPUBuffer, destinationOffset: number): void;
-	finish(descriptor?: GPUCommandBufferDescriptor): GPUCommandBuffer;
-	label: string;
-	pushDebugGroup(groupLabel: string | URL): void;
-	popDebugGroup(): void;
-	insertDebugMarker(markerLabel: string | URL): void;
-}
-
-export interface GPUCommandEncoderConstructor extends Function {
-	readonly prototype: GPUCommandEncoder;
-}
-
-export interface GPUComputePassEncoder {
-	setPipeline(pipeline: GPUComputePipeline): void;
-	dispatchWorkgroups(workgroupCountX: number, workgroupCountY?: number, workgroupCountZ?: number): void;
-	dispatchWorkgroupsIndirect(indirectBuffer: GPUBuffer, indirectOffset: number): void;
-	end(): void;
-	label: string;
-	pushDebugGroup(groupLabel: string | URL): void;
-	popDebugGroup(): void;
-	insertDebugMarker(markerLabel: string | URL): void;
-	setBindGroup(index: number, bindGroup: GPUBindGroup | null, dynamicOffsets?: Iterable<number>): void;
-	setBindGroup(index: number, bindGroup: GPUBindGroup | null, dynamicOffsetsData: unknown, dynamicOffsetsDataStart: number, dynamicOffsetsDataLength: number): void;
-	setImmediates?(rangeOffset: number, data: ArrayBufferLike | ArrayBufferView, dataOffset?: number, dataSize?: number): void;
-}
-
-export interface GPUComputePassEncoderConstructor extends Function {
-	readonly prototype: GPUComputePassEncoder;
-}
-
-export interface GPURenderPassEncoder {
-	setViewport(x: number, y: number, width: number, height: number, minDepth: number, maxDepth: number): void;
-	setScissorRect(x: number, y: number, width: number, height: number): void;
-	setBlendConstant(color: Iterable<number> | GPUColorDict): void;
-	setStencilReference(reference: number): void;
-	beginOcclusionQuery(queryIndex: number): void;
-	endOcclusionQuery(): void;
-	executeBundles(bundles: Iterable<GPURenderBundle>): void;
-	end(): void;
-	label: string;
-	pushDebugGroup(groupLabel: string | URL): void;
-	popDebugGroup(): void;
-	insertDebugMarker(markerLabel: string | URL): void;
-	setBindGroup(index: number, bindGroup: GPUBindGroup | null, dynamicOffsets?: Iterable<number>): void;
-	setBindGroup(index: number, bindGroup: GPUBindGroup | null, dynamicOffsetsData: unknown, dynamicOffsetsDataStart: number, dynamicOffsetsDataLength: number): void;
-	setImmediates?(rangeOffset: number, data: ArrayBufferLike | ArrayBufferView, dataOffset?: number, dataSize?: number): void;
-	setPipeline(pipeline: GPURenderPipeline): void;
-	setIndexBuffer(buffer: GPUBuffer, indexFormat: GPUIndexFormat, offset?: number, size?: number): void;
-	setVertexBuffer(slot: number, buffer: GPUBuffer | null, offset?: number, size?: number): void;
-	draw(vertexCount: number, instanceCount?: number, firstVertex?: number, firstInstance?: number): void;
-	drawIndexed(indexCount: number, instanceCount?: number, firstIndex?: number, baseVertex?: number, firstInstance?: number): void;
-	drawIndirect(indirectBuffer: GPUBuffer, indirectOffset: number): void;
-	drawIndexedIndirect(indirectBuffer: GPUBuffer, indirectOffset: number): void;
-}
-
-export interface GPURenderPassEncoderConstructor extends Function {
-	readonly prototype: GPURenderPassEncoder;
-}
-
-export interface GPURenderBundle {
-	label: string;
-}
-
-export interface GPURenderBundleConstructor extends Function {
-	readonly prototype: GPURenderBundle;
-}
-
-export interface GPURenderBundleEncoder {
-	finish(descriptor?: GPURenderBundleDescriptor): GPURenderBundle;
-	label: string;
-	pushDebugGroup(groupLabel: string | URL): void;
-	popDebugGroup(): void;
-	insertDebugMarker(markerLabel: string | URL): void;
-	setBindGroup(index: number, bindGroup: GPUBindGroup | null, dynamicOffsets?: Iterable<number>): void;
-	setBindGroup(index: number, bindGroup: GPUBindGroup | null, dynamicOffsetsData: unknown, dynamicOffsetsDataStart: number, dynamicOffsetsDataLength: number): void;
-	setImmediates?(rangeOffset: number, data: ArrayBufferLike | ArrayBufferView, dataOffset?: number, dataSize?: number): void;
-	setPipeline(pipeline: GPURenderPipeline): void;
-	setIndexBuffer(buffer: GPUBuffer, indexFormat: GPUIndexFormat, offset?: number, size?: number): void;
-	setVertexBuffer(slot: number, buffer: GPUBuffer | null, offset?: number, size?: number): void;
-	draw(vertexCount: number, instanceCount?: number, firstVertex?: number, firstInstance?: number): void;
-	drawIndexed(indexCount: number, instanceCount?: number, firstIndex?: number, baseVertex?: number, firstInstance?: number): void;
-	drawIndirect(indirectBuffer: GPUBuffer, indirectOffset: number): void;
-	drawIndexedIndirect(indirectBuffer: GPUBuffer, indirectOffset: number): void;
-}
-
-export interface GPURenderBundleEncoderConstructor extends Function {
-	readonly prototype: GPURenderBundleEncoder;
-}
-
-export interface GPUQueue {
-	submit(commandBuffers: Iterable<GPUCommandBuffer>): void;
-	onSubmittedWorkDone(): Promise<void>;
-	writeBuffer(buffer: GPUBuffer, bufferOffset: number, data: ArrayBufferLike | ArrayBufferView, dataOffset?: number, size?: number): void;
-	writeTexture(destination: GPUTexelCopyTextureInfo, data: ArrayBufferLike | ArrayBufferView, dataLayout: GPUTexelCopyBufferLayout, size: Iterable<number> | GPUExtent3DDict): void;
-	copyExternalImageToTexture(source: GPUCopyExternalImageSourceInfo, destination: GPUCopyExternalImageDestInfo, copySize: Iterable<number> | GPUExtent3DDict): void;
-	label: string;
-}
-
-export interface GPUQueueConstructor extends Function {
-	readonly prototype: GPUQueue;
-}
-
-export interface GPUQuerySet {
-	destroy(): void;
-	readonly type: GPUQueryType;
-	readonly count: number;
-	label: string;
-}
-
-export interface GPUQuerySetConstructor extends Function {
-	readonly prototype: GPUQuerySet;
-}
-
-export interface GPUCanvasContext {
-	readonly canvas: HTMLCanvasElement | OffscreenCanvas;
-	configure(configuration: GPUCanvasConfiguration): void;
-	unconfigure(): void;
-	getConfiguration?(): GPUCanvasConfiguration | null;
-	getCurrentTexture(): GPUTexture;
-}
-
-export interface GPUCanvasContextConstructor extends Function {
-	readonly prototype: GPUCanvasContext;
-}
-
-export interface GPUDeviceLostInfo {
-	readonly reason: GPUDeviceLostReason;
-	readonly message: string;
-}
-
-export interface GPUDeviceLostInfoConstructor extends Function {
-	readonly prototype: GPUDeviceLostInfo;
-}
-
-export interface GPUError {
-	readonly message: string;
-}
-
-export interface GPUErrorConstructor extends Function {
-	readonly prototype: GPUError;
-}
-
-export interface GPUValidationError extends GPUError {
+export interface SVGUnitTypes {
 
 }
 
-export interface GPUValidationErrorConstructor extends Function {
-	new (message: string): GPUValidationError;
-	readonly prototype: GPUValidationError;
+export interface SVGUnitTypesConstructor extends Function {
+	readonly prototype: SVGUnitTypes;
 }
 
-export interface GPUOutOfMemoryError extends GPUError {
-
-}
-
-export interface GPUOutOfMemoryErrorConstructor extends Function {
-	new (message: string): GPUOutOfMemoryError;
-	readonly prototype: GPUOutOfMemoryError;
-}
-
-export interface GPUInternalError extends GPUError {
-
-}
-
-export interface GPUInternalErrorConstructor extends Function {
-	new (message: string): GPUInternalError;
-	readonly prototype: GPUInternalError;
-}
-
-export interface GPUUncapturedErrorEvent extends Event {
-	readonly error: unknown;
-}
-
-export interface GPUUncapturedErrorEventConstructor extends Function {
-	new (type: string, gpuUncapturedErrorEventInitDict: GPUUncapturedErrorEventInit): GPUUncapturedErrorEvent;
-	readonly prototype: GPUUncapturedErrorEvent;
-}
-
-export interface DeviceOrientationEvent extends Event {
-	readonly alpha: number | null;
-	readonly beta: number | null;
-	readonly gamma: number | null;
-	readonly absolute?: boolean;
-}
-
-export interface DeviceOrientationEventConstructor extends Function {
-	new (type: string, eventInitDict?: DeviceOrientationEventInit): DeviceOrientationEvent;
-	readonly prototype: DeviceOrientationEvent;
-	requestPermission?(absolute?: boolean): Promise<PermissionState>;
-}
-
-export interface DeviceMotionEventAcceleration {
-	readonly x: number | null;
-	readonly y: number | null;
-	readonly z: number | null;
-}
-
-export interface DeviceMotionEventAccelerationConstructor extends Function {
-	readonly prototype: DeviceMotionEventAcceleration;
-}
-
-export interface DeviceMotionEventRotationRate {
-	readonly alpha: number | null;
-	readonly beta: number | null;
-	readonly gamma: number | null;
-}
-
-export interface DeviceMotionEventRotationRateConstructor extends Function {
-	readonly prototype: DeviceMotionEventRotationRate;
-}
-
-export interface DeviceMotionEvent extends Event {
-	readonly acceleration: unknown;
-	readonly accelerationIncludingGravity: unknown;
-	readonly rotationRate: unknown;
-	readonly interval: number;
-}
-
-export interface DeviceMotionEventConstructor extends Function {
-	new (type: string, eventInitDict?: DeviceMotionEventInit): DeviceMotionEvent;
-	readonly prototype: DeviceMotionEvent;
-	requestPermission?(): Promise<PermissionState>;
-}
-
-export interface WEBGL_compressed_texture_s3tc_srgb {
-
-}
-
-export interface WEBGL_compressed_texture_s3tc_srgbConstructor extends Function {
-	readonly prototype: WEBGL_compressed_texture_s3tc_srgb;
-}
-
-export interface CropTarget {
-
-}
-
-export interface CropTargetConstructor extends Function {
-	readonly prototype: CropTarget;
-	fromElement(element: Element): Promise<CropTarget>;
-}
-
-export interface BrowserCaptureMediaStreamTrack extends Omit<MediaStreamTrack, "clone"> {
-	cropTo?(cropTarget: CropTarget | null): Promise<void>;
-	clone(): BrowserCaptureMediaStreamTrack;
-	restrictTo?(RestrictionTarget: RestrictionTarget | null): Promise<void>;
-}
-
-export interface BrowserCaptureMediaStreamTrackConstructor extends Function {
-	readonly prototype: BrowserCaptureMediaStreamTrack;
-}
-
-export interface Profiler extends EventTarget {
-	readonly sampleInterval: number;
-	readonly stopped: boolean;
-	stop(): Promise<ProfilerTrace>;
-}
-
-export interface ProfilerConstructor extends Function {
-	new (options: ProfilerInitOptions): Profiler;
-	readonly prototype: Profiler;
-}
-
-export interface TimeEvent extends Event {
-	readonly detail: number;
-	initTimeEvent(typeArg: string, viewArg?: Window | null, detailArg?: number): void;
-}
-
-export interface TimeEventConstructor extends Function {
-	readonly prototype: TimeEvent;
-}
-
-export interface SVGAnimationElement extends SVGElement {
-	readonly targetElement: SVGElement | null;
-	getStartTime(): number;
+export interface SVGSVGElement extends SVGGraphicsElement {
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	currentScale: number;
+	deselectAll(): void;
+	createSVGNumber(): SVGNumber;
+	createSVGLength(): SVGLength;
+	createSVGAngle(): SVGAngle;
+	createSVGTransform(): SVGTransform;
+	createSVGTransformFromMatrix(matrix?: DOMMatrix2DInit): SVGTransform;
+	getElementById(elementId: string): Element | null;
+	suspendRedraw(maxWaitMilliseconds: number): number;
+	unsuspendRedraw(suspendHandleID: number): void;
+	unsuspendRedrawAll(): void;
+	forceRedraw(): void;
+	pauseAnimations(): void;
+	unpauseAnimations(): void;
+	animationsPaused(): boolean;
 	getCurrentTime(): number;
-	getSimpleDuration(): number;
-	beginElement(): void;
-	beginElementAt(offset: number): void;
-	endElement(): void;
-	endElementAt(offset: number): void;
-	readonly requiredExtensions: SVGStringList;
-	readonly systemLanguage: SVGStringList;
+	setCurrentTime(seconds: number): void;
+	readonly viewBox: SVGAnimatedRect;
+	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
+	ongamepadconnected?: unknown;
+	ongamepaddisconnected?: unknown;
+	onafterprint: unknown;
+	onbeforeprint: unknown;
+	onbeforeunload?: unknown;
+	onhashchange: unknown;
+	onlanguagechange: unknown;
+	onmessage: unknown;
+	onmessageerror: unknown;
+	onoffline: unknown;
+	ononline: unknown;
+	onpagehide: unknown;
+	onpagereveal?: unknown;
+	onpageshow: unknown;
+	onpageswap?: unknown;
+	onpopstate: unknown;
+	onrejectionhandled: unknown;
+	onstorage: unknown;
+	onunhandledrejection: unknown;
+	onunload: unknown;
 }
 
-export interface SVGAnimationElementConstructor extends Function {
-	readonly prototype: SVGAnimationElement;
+export interface SVGSVGElementConstructor extends Function {
+	readonly prototype: SVGSVGElement;
 }
 
-export interface SVGAnimateElement extends SVGAnimationElement {
-
-}
-
-export interface SVGAnimateElementConstructor extends Function {
-	readonly prototype: SVGAnimateElement;
-}
-
-export interface SVGSetElement extends SVGAnimationElement {
+export interface SVGGElement extends SVGGraphicsElement {
 
 }
 
-export interface SVGSetElementConstructor extends Function {
-	readonly prototype: SVGSetElement;
+export interface SVGGElementConstructor extends Function {
+	readonly prototype: SVGGElement;
 }
 
-export interface SVGAnimateMotionElement extends SVGAnimationElement {
+export interface SVGDefsElement extends SVGGraphicsElement {
 
 }
 
-export interface SVGAnimateMotionElementConstructor extends Function {
-	readonly prototype: SVGAnimateMotionElement;
+export interface SVGDefsElementConstructor extends Function {
+	readonly prototype: SVGDefsElement;
 }
 
-export interface SVGMPathElement extends SVGElement {
+export interface SVGDescElement extends SVGElement {
+
+}
+
+export interface SVGDescElementConstructor extends Function {
+	readonly prototype: SVGDescElement;
+}
+
+export interface SVGMetadataElement extends SVGElement {
+
+}
+
+export interface SVGMetadataElementConstructor extends Function {
+	readonly prototype: SVGMetadataElement;
+}
+
+export interface SVGTitleElement extends SVGElement {
+
+}
+
+export interface SVGTitleElementConstructor extends Function {
+	readonly prototype: SVGTitleElement;
+}
+
+export interface SVGSymbolElement extends SVGGraphicsElement {
+	readonly viewBox: SVGAnimatedRect;
+	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
+}
+
+export interface SVGSymbolElementConstructor extends Function {
+	readonly prototype: SVGSymbolElement;
+}
+
+export interface SVGUseElement extends SVGGraphicsElement {
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
 	readonly href: SVGAnimatedString;
 }
 
-export interface SVGMPathElementConstructor extends Function {
-	readonly prototype: SVGMPathElement;
+export interface SVGUseElementConstructor extends Function {
+	readonly prototype: SVGUseElement;
 }
 
-export interface SVGAnimateTransformElement extends SVGAnimationElement {
+export interface SVGSwitchElement extends SVGGraphicsElement {
 
 }
 
-export interface SVGAnimateTransformElementConstructor extends Function {
-	readonly prototype: SVGAnimateTransformElement;
+export interface SVGSwitchElementConstructor extends Function {
+	readonly prototype: SVGSwitchElement;
 }
 
-export interface PressureObserver {
-	observe(source: PressureSource, options?: PressureObserverOptions): Promise<void>;
-	unobserve(source: PressureSource): void;
-	disconnect(): void;
-	takeRecords(): Iterable<PressureRecord>;
+export interface SVGStyleElement extends SVGElement {
+	type: string;
+	media: string;
+	title: string;
+	disabled: boolean;
+	readonly sheet: CSSStyleSheet | null;
 }
 
-export interface PressureObserverConstructor extends Function {
-	new (callback: Function): PressureObserver;
-	readonly prototype: PressureObserver;
-	readonly knownSources: Iterable<PressureSource>;
+export interface SVGStyleElementConstructor extends Function {
+	readonly prototype: SVGStyleElement;
+}
+
+export interface SVGTransform {
+	readonly type: number;
+	readonly angle: number;
+	setMatrix(matrix?: DOMMatrix2DInit): void;
+	setTranslate(tx: number, ty: number): void;
+	setScale(sx: number, sy: number): void;
+	setRotate(angle: number, cx: number, cy: number): void;
+	setSkewX(angle: number): void;
+	setSkewY(angle: number): void;
+}
+
+export interface SVGTransformConstructor extends Function {
+	readonly prototype: SVGTransform;
+}
+
+export interface SVGTransformList {
+	readonly length: number;
+	readonly numberOfItems: number;
+	clear(): void;
+	initialize(newItem: SVGTransform): SVGTransform;
+	getItem(index: number): SVGTransform;
+	insertItemBefore(newItem: SVGTransform, index: number): SVGTransform;
+	replaceItem(newItem: SVGTransform, index: number): SVGTransform;
+	removeItem(index: number): SVGTransform;
+	appendItem(newItem: SVGTransform): SVGTransform;
+	createSVGTransformFromMatrix(matrix?: DOMMatrix2DInit): SVGTransform;
+	consolidate(): SVGTransform | null;
+}
+
+export interface SVGTransformListConstructor extends Function {
+	readonly prototype: SVGTransformList;
+}
+
+export interface SVGAnimatedTransformList {
+	readonly baseVal: SVGTransformList;
+	readonly animVal: SVGTransformList;
+}
+
+export interface SVGAnimatedTransformListConstructor extends Function {
+	readonly prototype: SVGAnimatedTransformList;
+}
+
+export interface SVGPreserveAspectRatio {
+	align: number;
+	meetOrSlice: number;
+}
+
+export interface SVGPreserveAspectRatioConstructor extends Function {
+	readonly prototype: SVGPreserveAspectRatio;
+}
+
+export interface SVGAnimatedPreserveAspectRatio {
+	readonly baseVal: SVGPreserveAspectRatio;
+	readonly animVal: SVGPreserveAspectRatio;
+}
+
+export interface SVGAnimatedPreserveAspectRatioConstructor extends Function {
+	readonly prototype: SVGAnimatedPreserveAspectRatio;
+}
+
+export interface SVGRectElement extends SVGGeometryElement {
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly rx: SVGAnimatedLength;
+	readonly ry: SVGAnimatedLength;
+}
+
+export interface SVGRectElementConstructor extends Function {
+	readonly prototype: SVGRectElement;
+}
+
+export interface SVGCircleElement extends SVGGeometryElement {
+	readonly cx: SVGAnimatedLength;
+	readonly cy: SVGAnimatedLength;
+	readonly r: SVGAnimatedLength;
+}
+
+export interface SVGCircleElementConstructor extends Function {
+	readonly prototype: SVGCircleElement;
+}
+
+export interface SVGEllipseElement extends SVGGeometryElement {
+	readonly cx: SVGAnimatedLength;
+	readonly cy: SVGAnimatedLength;
+	readonly rx: SVGAnimatedLength;
+	readonly ry: SVGAnimatedLength;
+}
+
+export interface SVGEllipseElementConstructor extends Function {
+	readonly prototype: SVGEllipseElement;
+}
+
+export interface SVGLineElement extends SVGGeometryElement {
+	readonly x1: SVGAnimatedLength;
+	readonly y1: SVGAnimatedLength;
+	readonly x2: SVGAnimatedLength;
+	readonly y2: SVGAnimatedLength;
+}
+
+export interface SVGLineElementConstructor extends Function {
+	readonly prototype: SVGLineElement;
+}
+
+export interface SVGPointList {
+	readonly length: number;
+	readonly numberOfItems: number;
+	clear(): void;
+}
+
+export interface SVGPointListConstructor extends Function {
+	readonly prototype: SVGPointList;
+}
+
+export interface SVGPolylineElement extends SVGGeometryElement {
+	readonly points: SVGPointList;
+	readonly animatedPoints: SVGPointList;
+}
+
+export interface SVGPolylineElementConstructor extends Function {
+	readonly prototype: SVGPolylineElement;
+}
+
+export interface SVGPolygonElement extends SVGGeometryElement {
+	readonly points: SVGPointList;
+	readonly animatedPoints: SVGPointList;
+}
+
+export interface SVGPolygonElementConstructor extends Function {
+	readonly prototype: SVGPolygonElement;
+}
+
+export interface SVGTextContentElement extends SVGGraphicsElement {
+	readonly textLength: SVGAnimatedLength;
+	readonly lengthAdjust: SVGAnimatedEnumeration;
+	getNumberOfChars(): number;
+	getComputedTextLength(): number;
+	getSubStringLength(charnum: number, nchars: number): number;
+	getRotationOfChar(charnum: number): number;
+	getCharNumAtPosition(point?: DOMPointInit): number;
+	selectSubString(charnum: number, nchars: number): void;
+}
+
+export interface SVGTextContentElementConstructor extends Function {
+	readonly prototype: SVGTextContentElement;
+}
+
+export interface SVGTextPositioningElement extends SVGTextContentElement {
+	readonly x: SVGAnimatedLengthList;
+	readonly y: SVGAnimatedLengthList;
+	readonly dx: SVGAnimatedLengthList;
+	readonly dy: SVGAnimatedLengthList;
+	readonly rotate: SVGAnimatedNumberList;
+}
+
+export interface SVGTextPositioningElementConstructor extends Function {
+	readonly prototype: SVGTextPositioningElement;
+}
+
+export interface SVGTextElement extends SVGTextPositioningElement {
+
+}
+
+export interface SVGTextElementConstructor extends Function {
+	readonly prototype: SVGTextElement;
+}
+
+export interface SVGTSpanElement extends SVGTextPositioningElement {
+
+}
+
+export interface SVGTSpanElementConstructor extends Function {
+	readonly prototype: SVGTSpanElement;
+}
+
+export interface SVGTextPathElement extends SVGTextContentElement {
+	readonly startOffset: SVGAnimatedLength;
+	readonly method: SVGAnimatedEnumeration;
+	readonly spacing: SVGAnimatedEnumeration;
+	readonly href: SVGAnimatedString;
+}
+
+export interface SVGTextPathElementConstructor extends Function {
+	readonly prototype: SVGTextPathElement;
+}
+
+export interface SVGImageElement extends SVGGraphicsElement {
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
+	crossOrigin: string | null;
+	readonly href: SVGAnimatedString;
+}
+
+export interface SVGImageElementConstructor extends Function {
+	readonly prototype: SVGImageElement;
 }
 

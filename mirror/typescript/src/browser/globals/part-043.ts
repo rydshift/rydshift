@@ -1,21 +1,28 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { GPUBindGroupLayout, GPUBuffer, GPUExternalTexture, GPUSampler, GPUTexture, GPUTextureView } from "./part-001.ts";
-import type { ScreenDetailed } from "./part-007.ts";
-import type { FontFace } from "./part-009.ts";
-import type { CSSNumericValue } from "./part-013.ts";
-import type { FormData } from "./part-014.ts";
-import type { EventTarget, InputDeviceCapabilities } from "./part-021.ts";
-import type { Client, ServiceWorker } from "./part-025.ts";
-import type { Request } from "./part-027.ts";
-import type { CustomElementRegistry, DataTransfer } from "./part-032.ts";
-import type { Window } from "./part-033.ts";
-import type { MessagePort } from "./part-034.ts";
-import type { URL } from "./part-038.ts";
+import type { FontFace } from "./part-005.ts";
+import type { CSSNumericValue } from "./part-006.ts";
+import type { EventTarget } from "./part-008.ts";
+import type { Request } from "./part-012.ts";
+import type { CustomElementRegistry, DataTransfer } from "./part-019.ts";
+import type { Window } from "./part-020.ts";
+import type { MessagePort } from "./part-021.ts";
+import type { InputDeviceCapabilities } from "./part-022.ts";
+import type { Client, ServiceWorker } from "./part-027.ts";
+import type { URL } from "./part-029.ts";
+import type { CryptoKey } from "./part-033.ts";
+import type { GPUBindGroupLayout, GPUBuffer, GPUExternalTexture, GPUSampler, GPUTexture, GPUTextureView } from "./part-035.ts";
+import type { FormData, ScreenDetailed } from "./part-039.ts";
 import type { ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
 import type { CookieListItem } from "./part-042.ts";
-import type { GPUBlendFactor, GPUBlendOperation, GPUBufferBinding, GPUBufferBindingLayout, GPUExternalTextureBindingLayout, GPUSamplerBindingLayout } from "./part-044.ts";
-import type { GPUStorageTextureBindingLayout, GPUTextureBindingLayout } from "./part-045.ts";
+import type { GPUBufferBinding } from "./part-044.ts";
 import type { PlaybackDirection } from "./part-050.ts";
+
+export type DocumentVisibilityState = "visible" | "hidden";
+
+export interface DoubleRange {
+	max?: number;
+	min?: number;
+}
 
 export interface DragEventInit {
 	bubbles?: boolean;
@@ -23,8 +30,8 @@ export interface DragEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	ctrlKey?: boolean;
 	shiftKey?: boolean;
 	altKey?: boolean;
@@ -89,6 +96,16 @@ export interface ElementCreationOptions {
 
 export interface ElementDefinitionOptions {
 	extends?: string;
+}
+
+export interface EncapsulatedBits {
+	sharedKey?: ArrayBuffer;
+	ciphertext?: ArrayBuffer;
+}
+
+export interface EncapsulatedKey {
+	sharedKey?: CryptoKey;
+	ciphertext?: ArrayBuffer;
 }
 
 export interface EncodedAudioChunkInit {
@@ -261,8 +278,8 @@ export interface FocusEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	relatedTarget?: EventTarget | null;
 }
 
@@ -333,26 +350,5 @@ export interface GPUBindGroupDescriptor {
 export interface GPUBindGroupEntry {
 	binding: number;
 	resource: GPUSampler | GPUTexture | GPUTextureView | GPUBuffer | GPUBufferBinding | GPUExternalTexture;
-}
-
-export interface GPUBindGroupLayoutDescriptor {
-	label?: string | URL;
-	entries: Iterable<GPUBindGroupLayoutEntry>;
-}
-
-export interface GPUBindGroupLayoutEntry {
-	binding: number;
-	visibility: number;
-	buffer?: GPUBufferBindingLayout;
-	sampler?: GPUSamplerBindingLayout;
-	texture?: GPUTextureBindingLayout;
-	storageTexture?: GPUStorageTextureBindingLayout;
-	externalTexture?: GPUExternalTextureBindingLayout;
-}
-
-export interface GPUBlendComponent {
-	operation?: GPUBlendOperation;
-	srcFactor?: GPUBlendFactor;
-	dstFactor?: GPUBlendFactor;
 }
 

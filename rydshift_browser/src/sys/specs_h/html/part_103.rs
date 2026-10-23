@@ -4,180 +4,195 @@
 // again; never edit it.
 
 impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.getTransform`.
+    /// `CanvasRenderingContext2D.drawImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTransform", throws))]
-    pub fn get_transform(&self) -> Result<DomMatrix, JsError> {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.setTransform`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
-    pub fn set_transform_with_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
+    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
+    pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
         &self,
-        a: f64,
-        b: f64,
-        c: f64,
-        d: f64,
-        e: f64,
-        f: f64,
-    ) {
-        let _ = (a, b, c, d, e, f);
+        arguments: CanvasRenderingContext2DDrawImageArguments,
+    ) -> Result<(), InvalidStateError> {
+        let _ = arguments;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.setTransform`.
+    /// `CanvasRenderingContext2D.createImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
-    pub fn set_transform(&self) {
+    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
+    pub fn create_image_data_with_long_and_long(
+        &self,
+        sw: i32,
+        sh: i32,
+    ) -> Result<ImageData, CanvasRenderingContext2DCreateImageDataError> {
+        let _ = (sw, sh);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.setTransform`.
+    /// `CanvasRenderingContext2D.createImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
-    pub fn set_transform_with_dom_matrix_2_d_init(&self, transform: &DomMatrix2DInit) {
-        let _ = transform;
+    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
+    pub fn create_image_data_with_long_and_long_and_image_data_settings(
+        &self,
+        sw: i32,
+        sh: i32,
+        settings: &ImageDataSettings,
+    ) -> Result<ImageData, CanvasRenderingContext2DCreateImageDataError> {
+        let _ = (sw, sh, settings);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.resetTransform`.
+    /// `CanvasRenderingContext2D.createImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "resetTransform", throws))]
-    pub fn reset_transform(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
+    pub fn create_image_data_with_image_data(
+        &self,
+        image_data: &ImageData,
+    ) -> Result<ImageData, CanvasRenderingContext2DCreateImageDataError> {
+        let _ = image_data;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.globalAlpha`.
+    /// `CanvasRenderingContext2D.getImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "globalAlpha"))]
-    pub fn global_alpha(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(method = "getImageData", throws))]
+    pub fn get_image_data(
+        &self,
+        sx: i32,
+        sy: i32,
+        sw: i32,
+        sh: i32,
+    ) -> Result<ImageData, CanvasRenderingContext2DGetImageDataError> {
+        let _ = (sx, sy, sw, sh);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.globalAlpha`, written.
+    /// `CanvasRenderingContext2D.getImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "globalAlpha"))]
-    pub fn set_global_alpha(&self, value: f64) {
+    #[cfg_attr(rydshift, rydshift::host(method = "getImageData", throws))]
+    pub fn get_image_data_with_settings(
+        &self,
+        sx: i32,
+        sy: i32,
+        sw: i32,
+        sh: i32,
+        settings: &ImageDataSettings,
+    ) -> Result<ImageData, CanvasRenderingContext2DGetImageDataError> {
+        let _ = (sx, sy, sw, sh, settings);
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.putImageData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "putImageData", throws))]
+    pub fn put_image_data_with_image_data_and_long_and_long(
+        &self,
+        image_data: &ImageData,
+        dx: i32,
+        dy: i32,
+    ) -> Result<(), JsError> {
+        let _ = (image_data, dx, dy);
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.putImageData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "putImageData", throws))]
+    pub fn put_image_data_with_image_data_and_long_and_long_and_long_and_long_and_long_and_long(
+        &self,
+        arguments: CanvasRenderingContext2DPutImageDataArguments<'_>,
+    ) -> Result<(), JsError> {
+        let _ = arguments;
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.lineWidth`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "lineWidth"))]
+    pub fn line_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.lineWidth`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "lineWidth"))]
+    pub fn set_line_width(&self, value: f64) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.globalCompositeOperation`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "globalCompositeOperation", throws))]
-    pub fn global_composite_operation(&self) -> Result<String, JsError> {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.globalCompositeOperation`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "globalCompositeOperation"))]
-    pub fn set_global_composite_operation(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.imageSmoothingEnabled`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "imageSmoothingEnabled"))]
-    pub fn image_smoothing_enabled(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.imageSmoothingEnabled`, written.
+    /// `CanvasRenderingContext2D.lineCap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "imageSmoothingEnabled"))]
-    pub fn set_image_smoothing_enabled(&self, value: bool) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "lineCap"))]
+    pub fn line_cap(&self) -> CanvasLineCap {
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.lineCap`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "lineCap"))]
+    pub fn set_line_cap(&self, value: CanvasLineCap) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.imageSmoothingQuality`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.imageSmoothingQuality`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "imageSmoothingQuality"))]
-    pub fn image_smoothing_quality(
-        &self,
-        feature: crate::features::CanvasRenderingContext2DImageSmoothingQuality,
-    ) -> ImageSmoothingQuality {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.imageSmoothingQuality`, written.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.imageSmoothingQuality`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "imageSmoothingQuality"))]
-    pub fn set_image_smoothing_quality(
-        &self,
-        feature: crate::features::CanvasRenderingContext2DImageSmoothingQuality,
-        value: ImageSmoothingQuality,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.strokeStyle`.
+    /// `CanvasRenderingContext2D.lineJoin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "strokeStyle"))]
-    pub fn stroke_style(&self) -> StringOrCanvasGradientOrCanvasPattern {
+    #[cfg_attr(rydshift, rydshift::host(getter = "lineJoin"))]
+    pub fn line_join(&self) -> CanvasLineJoin {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.strokeStyle`, written.
+    /// `CanvasRenderingContext2D.lineJoin`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "strokeStyle"))]
-    pub fn set_stroke_style(&self, value: StringOrCanvasGradientOrCanvasPattern) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "lineJoin"))]
+    pub fn set_line_join(&self, value: CanvasLineJoin) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fillStyle`.
+    /// `CanvasRenderingContext2D.miterLimit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fillStyle"))]
-    pub fn fill_style(&self) -> StringOrCanvasGradientOrCanvasPattern {
+    #[cfg_attr(rydshift, rydshift::host(getter = "miterLimit"))]
+    pub fn miter_limit(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fillStyle`, written.
+    /// `CanvasRenderingContext2D.miterLimit`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "fillStyle"))]
-    pub fn set_fill_style(&self, value: StringOrCanvasGradientOrCanvasPattern) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "miterLimit"))]
+    pub fn set_miter_limit(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.createLinearGradient`.
+    /// `CanvasRenderingContext2D.setLineDash`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createLinearGradient"))]
-    pub fn create_linear_gradient(&self, x_0: f64, y_0: f64, x_1: f64, y_1: f64) -> CanvasGradient {
-        let _ = (x_0, y_0, x_1, y_1);
+    #[cfg_attr(rydshift, rydshift::host(method = "setLineDash"))]
+    pub fn set_line_dash(&self, segments: &[f64]) {
+        let _ = segments;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.createRadialGradient`.
+    /// `CanvasRenderingContext2D.getLineDash`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createRadialGradient", throws))]
-    pub fn create_radial_gradient(
-        &self,
-        x_0: f64,
-        y_0: f64,
-        r_0: f64,
-        x_1: f64,
-        y_1: f64,
-        r_1: f64,
-    ) -> Result<CanvasGradient, JsError> {
-        let _ = (x_0, y_0, r_0, x_1, y_1, r_1);
+    #[cfg_attr(rydshift, rydshift::host(method = "getLineDash"))]
+    pub fn get_line_dash(&self) -> Vec<f64> {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.createConicGradient`.
+    /// `CanvasRenderingContext2D.lineDashOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createConicGradient"))]
-    pub fn create_conic_gradient(&self, start_angle: f64, x: f64, y: f64) -> CanvasGradient {
-        let _ = (start_angle, x, y);
+    #[cfg_attr(rydshift, rydshift::host(getter = "lineDashOffset"))]
+    pub fn line_dash_offset(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.lineDashOffset`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "lineDashOffset"))]
+    pub fn set_line_dash_offset(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 }

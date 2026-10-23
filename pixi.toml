@@ -56,6 +56,6 @@ RUSTUP_HOME = "$HOME/.pixi/envs/rustup/.rustup"
 CARGO_HOME = "$HOME/.cargo"
 
 # `.cargo/config.toml` passes `-fuse-ld=mold` on linux; this puts it on PATH.
-# macOS uses Apple's ld-prime and needs nothing.
+# macOS links with the ld64 that `c-compiler` brings.
 [target.linux-64.dependencies]
 mold = ">=2.40"

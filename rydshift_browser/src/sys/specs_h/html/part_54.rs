@@ -3,177 +3,157 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlVideoElement {
-    /// `HTMLVideoElement.width`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
-    pub fn width(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.width`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
-    pub fn set_width(&self, value: u32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.height`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
-    pub fn height(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.height`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
-    pub fn set_height(&self, value: u32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.videoWidth`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "videoWidth"))]
-    pub fn video_width(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.videoHeight`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "videoHeight"))]
-    pub fn video_height(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.poster`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "poster"))]
-    pub fn poster(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.poster`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "poster"))]
-    pub fn set_poster(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.playsInline`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.playsInline`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "playsInline"))]
-    pub fn plays_inline(&self, feature: crate::features::HtmlVideoElementPlaysInline) -> bool {
+impl HtmlMediaElement {
+    /// `HTMLMediaElement.getStartDate`.
+    /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.getStartDate`).
+    #[cfg_attr(rydshift, rydshift::host(method = "getStartDate"))]
+    pub fn get_start_date(
+        &self,
+        feature: crate::features::HtmlMediaElementGetStartDate,
+    ) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLVideoElement.playsInline`, written.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.playsInline`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "playsInline"))]
-    pub fn set_plays_inline(
-        &self,
-        feature: crate::features::HtmlVideoElementPlaysInline,
-        value: bool,
-    ) {
-        let _ = (feature, value);
+    /// `HTMLMediaElement.paused`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "paused"))]
+    pub fn paused(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.defaultPlaybackRate`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "defaultPlaybackRate"))]
+    pub fn default_playback_rate(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.defaultPlaybackRate`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "defaultPlaybackRate"))]
+    pub fn set_default_playback_rate(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.playbackRate`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "playbackRate"))]
+    pub fn playback_rate(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.playbackRate`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "playbackRate", throws))]
+    pub fn set_playback_rate(&self, value: f64) -> Result<(), NotSupportedError> {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.preservesPitch`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "preservesPitch"))]
+    pub fn preserves_pitch(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.preservesPitch`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "preservesPitch"))]
+    pub fn set_preserves_pitch(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.played`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "played"))]
+    pub fn played(&self) -> TimeRanges {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.seekable`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "seekable"))]
+    pub fn seekable(&self) -> TimeRanges {
         match self.absent {}
     }
 }
 
-/// `HTMLAudioElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLAudioElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLAudioElement"))]
-pub struct HtmlAudioElement {
-    pub(in crate::sys) parent: HtmlMediaElement,
-}
-
-impl std::ops::Deref for HtmlAudioElement {
-    type Target = HtmlMediaElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlMediaElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+impl HtmlMediaElement {
+    /// `HTMLMediaElement.ended`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ended"))]
+    pub fn ended(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl PartialEq for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `HTMLMediaElement.autoplay`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "autoplay"))]
+    pub fn autoplay(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl Eq for HtmlAudioElement {}
-
-impl Handle for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `HTMLMediaElement.autoplay`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "autoplay"))]
+    pub fn set_autoplay(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl Interface for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLAudioElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-/// `HTMLTrackElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTrackElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTrackElement"))]
-pub struct HtmlTrackElement {
-    pub(in crate::sys) parent: HtmlElement,
-}
-
-impl std::ops::Deref for HtmlTrackElement {
-    type Target = HtmlElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+    /// `HTMLMediaElement.loop`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "loop"))]
+    pub fn loop_(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl PartialEq for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `HTMLMediaElement.loop`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "loop"))]
+    pub fn set_loop_(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl Eq for HtmlTrackElement {}
-
-impl Handle for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `HTMLMediaElement.play`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "play", throws, promise))]
+    pub fn play(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
-}
 
-impl Interface for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTrackElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
+    /// `HTMLMediaElement.pause`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "pause", throws))]
+    pub fn pause(&self) -> Result<(), JsError> {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.controls`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "controls"))]
+    pub fn controls(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.controls`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "controls"))]
+    pub fn set_controls(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.volume`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.volume`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "volume"))]
+    pub fn volume(&self, feature: crate::features::HtmlMediaElementVolume) -> f64 {
+        let _ = feature;
+        match self.absent {}
     }
 }

@@ -56,46 +56,6 @@ impl CacheStorage {
     }
 }
 
-impl Window {
-    /// `Window.caches`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "caches", throws))]
-    pub fn caches(&self) -> Result<CacheStorage, JsError> {
-        match self.absent {}
-    }
-}
-
-impl Navigator {
-    /// `Navigator.serviceWorker`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "serviceWorker"))]
-    pub fn service_worker(&self) -> ServiceWorkerContainer {
-        match self.absent {}
-    }
-}
-
-impl WorkerGlobalScope {
-    /// `WorkerGlobalScope.caches`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "caches", throws))]
-    pub fn caches(&self) -> Result<CacheStorage, JsError> {
-        match self.absent {}
-    }
-}
-
-impl WorkerNavigator {
-    /// `WorkerNavigator.serviceWorker`.
-    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerNavigator.serviceWorker`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serviceWorker"))]
-    pub fn service_worker(
-        &self,
-        feature: crate::features::WorkerNavigatorServiceWorker,
-    ) -> ServiceWorkerContainer {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 impl Global {
     /// `Global.caches`.
     /// Baseline widely available.
@@ -195,4 +155,36 @@ pub enum ClientType {
     Sharedworker,
     #[cfg_attr(rydshift, rydshift::host(value = "all"))]
     All,
+}
+
+/// The dictionary `ClientQueryOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct ClientQueryOptions {
+    #[cfg_attr(rydshift, rydshift::host(member = "includeUncontrolled"))]
+    pub include_uncontrolled: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    pub type_: Option<ClientType>,
+}
+
+/// The dictionary `ExtendableEventInit`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct ExtendableEventInit {
+    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    pub bubbles: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    pub cancelable: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    pub composed: Option<bool>,
+}
+
+/// The dictionary `RouterRule`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone)]
+pub struct RouterRule {
+    #[cfg_attr(rydshift, rydshift::host(member = "condition"))]
+    pub condition: RouterCondition,
+    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    pub source: RouterSource,
 }

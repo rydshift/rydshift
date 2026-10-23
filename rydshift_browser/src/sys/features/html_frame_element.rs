@@ -102,69 +102,85 @@ impl ExternalIsSearchProviderInstalled {
     }
 }
 
-/// Proof that the scope has `Notification`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification`).
+/// Proof that the scope has `IdleDetector`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct Notification {
+pub struct IdleDetector {
     _detected: (),
 }
 
-impl Notification {
+impl IdleDetector {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Notification"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "IdleDetector"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `Notification.permission`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.permission_static`).
+/// Proof that the scope has `ImageCapture`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NotificationPermission {
+pub struct ImageCapture {
     _detected: (),
 }
 
-impl NotificationPermission {
+impl ImageCapture {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "Notification.permission"))]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "ImageCapture"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `Notification.requestPermission`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.requestPermission_static`).
+/// Proof that the scope has `ImageCapture.takePhoto`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.takePhoto`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NotificationRequestPermission {
+pub struct ImageCaptureTakePhoto {
     _detected: (),
 }
 
-impl NotificationRequestPermission {
+impl ImageCaptureTakePhoto {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "ImageCapture.takePhoto"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `ImageCapture.getPhotoSettings`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.getPhotoSettings`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ImageCaptureGetPhotoSettings {
+    _detected: (),
+}
+
+impl ImageCaptureGetPhotoSettings {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_static = "Notification.requestPermission")
+        rydshift::host(detect_member = "ImageCapture.getPhotoSettings")
     )]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `Notification.maxActions`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Notification.maxActions_static`).
+/// Proof that the scope has `ImageCapture.grabFrame`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.grabFrame`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NotificationMaxActions {
+pub struct ImageCaptureGrabFrame {
     _detected: (),
 }
 
-impl NotificationMaxActions {
+impl ImageCaptureGrabFrame {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "Notification.maxActions"))]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "ImageCapture.grabFrame"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }

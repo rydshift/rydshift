@@ -3,176 +3,166 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Origin {
-    /// `new Origin(..)`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Origin.Origin`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Origin"))]
-    pub fn new(scope: &Global, feature: crate::features::Origin) -> Origin {
-        let _ = feature;
-        match scope.absent {}
-    }
-
-    /// `Origin.from`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Origin.from_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Origin.from", throws))]
-    pub fn from(
-        scope: &Global,
-        feature: crate::features::Origin,
-        value: &JsValue,
-    ) -> Result<Origin, TypeError> {
-        let _ = (feature, value);
-        match scope.absent {}
-    }
-
-    /// `Origin.opaque`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Origin.opaque`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "opaque"))]
-    pub fn opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Origin.isSameOrigin`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Origin.isSameOrigin`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isSameOrigin"))]
-    pub fn is_same_origin(&self, other: &Origin) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Origin.isSameSite`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Origin.isSameSite`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isSameSite"))]
-    pub fn is_same_site(&self, other: &Origin) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `Window`: [MDN](https://developer.mozilla.org/docs/Web/API/Window).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Window"))]
-pub struct Window {
-    pub(in crate::sys) parent: EventTarget,
-}
-
-impl std::ops::Deref for Window {
-    type Target = EventTarget;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &EventTarget {
-        &self.parent
-    }
-}
-
-impl Clone for Window {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for Window {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for Window {}
-
-impl Handle for Window {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
 impl Window {
-    /// The scope as what every global scope has.
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    pub fn as_global(&self) -> &Global {
-        match self.absent {}
-    }
-}
-
-impl Interface for Window {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Window"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl Window {
-    /// `Window.document`.
+    /// `Window.onclick`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "document"))]
-    pub fn document(&self) -> Document {
-        match self.absent {}
-    }
-
-    /// `Window.name`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Window.name`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
-    pub fn set_name(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onclick"))]
+    pub fn set_onclick(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.location`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "location"))]
-    pub fn location(&self) -> Location {
-        match self.absent {}
-    }
-
-    /// `Window.history`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "history", throws))]
-    pub fn history(&self) -> Result<History, JsError> {
-        match self.absent {}
-    }
-
-    /// `Window.navigation`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.navigation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigation"))]
-    pub fn navigation(&self, feature: crate::features::WindowNavigation) -> Navigation {
+    /// `Window.oncontextmenu`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextmenu"))]
+    pub fn oncontextmenu(&self, feature: crate::features::WindowOncontextmenu) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `Window.customElements`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "customElements"))]
-    pub fn custom_elements(&self) -> CustomElementRegistry {
+    /// `Window.oncontextmenu`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextmenu"))]
+    pub fn set_oncontextmenu(
+        &self,
+        feature: crate::features::WindowOncontextmenu,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `Window.locationbar`.
+    /// `Window.oncopy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "locationbar", throws))]
-    pub fn locationbar(&self) -> Result<BarProp, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "oncopy"))]
+    pub fn oncopy(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.menubar`.
+    /// `Window.oncopy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "menubar", throws))]
-    pub fn menubar(&self) -> Result<BarProp, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(setter = "oncopy"))]
+    pub fn set_oncopy(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.personalbar`.
+    /// `Window.oncut`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "personalbar", throws))]
-    pub fn personalbar(&self) -> Result<BarProp, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "oncut"))]
+    pub fn oncut(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.oncut`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "oncut"))]
+    pub fn set_oncut(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.ondblclick`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondblclick"))]
+    pub fn ondblclick(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.ondblclick`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondblclick"))]
+    pub fn set_ondblclick(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onerror`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    pub fn onerror(&self) -> JsValue {
+        match self.absent {}
+    }
+}
+
+impl Window {
+    /// `Window.onerror`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    pub fn set_onerror(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onfocus`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onfocus"))]
+    pub fn onfocus(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onfocus`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onfocus"))]
+    pub fn set_onfocus(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.oninput`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "oninput"))]
+    pub fn oninput(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.oninput`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "oninput"))]
+    pub fn set_oninput(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onkeydown`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onkeydown"))]
+    pub fn onkeydown(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onkeydown`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onkeydown"))]
+    pub fn set_onkeydown(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onkeypress`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onkeypress"))]
+    pub fn onkeypress(&self, feature: crate::features::WindowOnkeypress) -> JsValue {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Window.onkeypress`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onkeypress"))]
+    pub fn set_onkeypress(
+        &self,
+        feature: crate::features::WindowOnkeypress,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `Window.onkeyup`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onkeyup"))]
+    pub fn onkeyup(&self) -> JsValue {
         match self.absent {}
     }
 }

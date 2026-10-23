@@ -1,28 +1,211 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { DOMException } from "./part-005.ts";
-import type { CSSNumericValue } from "./part-013.ts";
-import type { Blob } from "./part-016.ts";
-import type { SVGAnimatedEnumeration, SVGAnimatedLength, SVGElement } from "./part-018.ts";
-import type { SVGAnimatedTransformList } from "./part-019.ts";
-import type { Event, EventTarget } from "./part-021.ts";
-import type { DOMStringList } from "./part-028.ts";
-import type { ImageBitmap } from "./part-034.ts";
-import type { URL } from "./part-038.ts";
-import type { MediaStreamTrack, Sensor } from "./part-039.ts";
-import type { AnimationPlaybackEventInit } from "./part-040.ts";
-import type { BinaryType } from "./part-041.ts";
-import type { GyroscopeSensorOptions, IDBCursorDirection, IDBDatabaseInfo, IDBGetAllOptions, IDBIndexParameters, IDBObjectStoreParameters, IDBRequestReadyState, IDBTransactionDurability, IDBTransactionMode, IDBTransactionOptions, IDBVersionChangeEventInit } from "./part-045.ts";
-import type { IsInputPendingOptions } from "./part-046.ts";
-import type { PhotoCapabilities, PhotoSettings, PresentationConnectionAvailableEventInit, PresentationConnectionCloseEventInit, PresentationConnectionCloseReason, PresentationConnectionState } from "./part-050.ts";
+import type { IDBTransaction } from "./part-001.ts";
+import type { Event, EventTarget } from "./part-008.ts";
+import type { DOMStringList } from "./part-014.ts";
+import type { ReadableStream } from "./part-028.ts";
+import type { URL } from "./part-029.ts";
+import type { WebGLQuery } from "./part-033.ts";
+import type { DOMException } from "./part-035.ts";
+import type { BlobPropertyBag } from "./part-041.ts";
+import type { FilePropertyBag } from "./part-043.ts";
+import type { IDBCursorDirection, IDBDatabaseInfo, IDBGetAllOptions, IDBIndexParameters, IDBObjectStoreParameters, IDBRequestReadyState, IDBTransactionMode, IDBTransactionOptions } from "./part-045.ts";
+import type { IDBVersionChangeEventInit } from "./part-046.ts";
+import type { SecurityPolicyViolationEventDisposition, SecurityPolicyViolationEventInit } from "./part-052.ts";
 
-export interface AnimationPlaybackEvent extends Event {
-	readonly currentTime: number | CSSNumericValue | null;
-	readonly timelineTime: number | CSSNumericValue | null;
+export interface ANGLE_instanced_arrays {
+	drawArraysInstancedANGLE(mode: number, first: number, count: number, primcount: number): void;
+	drawElementsInstancedANGLE(mode: number, count: number, type: number, offset: number, primcount: number): void;
+	vertexAttribDivisorANGLE(index: number, divisor: number): void;
 }
 
-export interface AnimationPlaybackEventConstructor extends Function {
-	new (type: string, eventInitDict?: AnimationPlaybackEventInit): AnimationPlaybackEvent;
-	readonly prototype: AnimationPlaybackEvent;
+export interface ANGLE_instanced_arraysConstructor extends Function {
+	readonly prototype: ANGLE_instanced_arrays;
+}
+
+export interface SecurityPolicyViolationEvent extends Event {
+	readonly documentURI: string;
+	readonly referrer: string;
+	readonly blockedURI: string;
+	readonly effectiveDirective: string;
+	readonly violatedDirective: string;
+	readonly originalPolicy: string;
+	readonly sourceFile: string;
+	readonly sample: string;
+	readonly disposition: SecurityPolicyViolationEventDisposition;
+	readonly statusCode: number;
+	readonly lineNumber: number;
+	readonly columnNumber: number;
+}
+
+export interface SecurityPolicyViolationEventConstructor extends Function {
+	new (type: string, eventInitDict?: SecurityPolicyViolationEventInit): SecurityPolicyViolationEvent;
+	readonly prototype: SecurityPolicyViolationEvent;
+}
+
+export interface EXT_blend_minmax {
+
+}
+
+export interface EXT_blend_minmaxConstructor extends Function {
+	readonly prototype: EXT_blend_minmax;
+}
+
+export interface EXT_color_buffer_float {
+
+}
+
+export interface EXT_color_buffer_floatConstructor extends Function {
+	readonly prototype: EXT_color_buffer_float;
+}
+
+export interface EXT_color_buffer_half_float {
+
+}
+
+export interface EXT_color_buffer_half_floatConstructor extends Function {
+	readonly prototype: EXT_color_buffer_half_float;
+}
+
+export interface EXT_disjoint_timer_query_webgl2 {
+	queryCounterEXT(query: WebGLQuery, target: number): void;
+}
+
+export interface EXT_disjoint_timer_query_webgl2Constructor extends Function {
+	readonly prototype: EXT_disjoint_timer_query_webgl2;
+}
+
+export interface EXT_float_blend {
+
+}
+
+export interface EXT_float_blendConstructor extends Function {
+	readonly prototype: EXT_float_blend;
+}
+
+export interface EXT_frag_depth {
+
+}
+
+export interface EXT_frag_depthConstructor extends Function {
+	readonly prototype: EXT_frag_depth;
+}
+
+export interface EXT_sRGB {
+
+}
+
+export interface EXT_sRGBConstructor extends Function {
+	readonly prototype: EXT_sRGB;
+}
+
+export interface EXT_shader_texture_lod {
+
+}
+
+export interface EXT_shader_texture_lodConstructor extends Function {
+	readonly prototype: EXT_shader_texture_lod;
+}
+
+export interface EXT_texture_compression_bptc {
+
+}
+
+export interface EXT_texture_compression_bptcConstructor extends Function {
+	readonly prototype: EXT_texture_compression_bptc;
+}
+
+export interface EXT_texture_compression_rgtc {
+
+}
+
+export interface EXT_texture_compression_rgtcConstructor extends Function {
+	readonly prototype: EXT_texture_compression_rgtc;
+}
+
+export interface EXT_texture_filter_anisotropic {
+
+}
+
+export interface EXT_texture_filter_anisotropicConstructor extends Function {
+	readonly prototype: EXT_texture_filter_anisotropic;
+}
+
+export interface EXT_texture_norm16 {
+
+}
+
+export interface EXT_texture_norm16Constructor extends Function {
+	readonly prototype: EXT_texture_norm16;
+}
+
+export interface Blob {
+	readonly size: number;
+	readonly type: string;
+	slice(start?: number, end?: number, contentType?: string): Blob;
+	stream(): ReadableStream;
+	text(): Promise<string>;
+	arrayBuffer(): Promise<ArrayBuffer>;
+	textStream?(): ReadableStream;
+	bytes?(): Promise<Uint8Array>;
+}
+
+export interface BlobConstructor extends Function {
+	new (blobParts?: Iterable<ArrayBuffer | ArrayBufferView | Blob | string | URL>, options?: BlobPropertyBag): Blob;
+	readonly prototype: Blob;
+}
+
+export interface File extends Blob {
+	readonly name: string;
+	readonly lastModified: number;
+	readonly webkitRelativePath?: string;
+}
+
+export interface FileConstructor extends Function {
+	new (fileBits: Iterable<ArrayBuffer | ArrayBufferView | Blob | string | URL>, fileName: string | URL, options?: FilePropertyBag): File;
+	readonly prototype: File;
+}
+
+export interface FileList {
+	item(index: number): File | null;
+	readonly length: number;
+}
+
+export interface FileListConstructor extends Function {
+	readonly prototype: FileList;
+}
+
+export interface FileReader extends EventTarget {
+	readAsArrayBuffer(blob: Blob): void;
+	readAsBinaryString(blob: Blob): void;
+	readAsText(blob: Blob, encoding?: string): void;
+	readAsDataURL(blob: Blob): void;
+	abort(): void;
+	readonly readyState: number;
+	readonly result: unknown;
+	readonly error: DOMException | null;
+	onloadstart: unknown;
+	onprogress: unknown;
+	onload: unknown;
+	onabort: unknown;
+	onerror: unknown;
+	onloadend: unknown;
+}
+
+export interface FileReaderConstructor extends Function {
+	new (): FileReader;
+	readonly prototype: FileReader;
+}
+
+export interface FileReaderSync {
+	readAsArrayBuffer(blob: Blob): ArrayBuffer;
+	readAsBinaryString(blob: Blob): string;
+	readAsText(blob: Blob, encoding?: string): string;
+	readAsDataURL(blob: Blob): string;
+}
+
+export interface FileReaderSyncConstructor extends Function {
+	new (): FileReaderSync;
+	readonly prototype: FileReaderSync;
 }
 
 export interface IDBRequest extends EventTarget {
@@ -182,195 +365,5 @@ export interface IDBCursorWithValue extends IDBCursor {
 
 export interface IDBCursorWithValueConstructor extends Function {
 	readonly prototype: IDBCursorWithValue;
-}
-
-export interface IDBTransaction extends EventTarget {
-	readonly objectStoreNames: DOMStringList;
-	readonly mode: IDBTransactionMode;
-	readonly durability?: IDBTransactionDurability;
-	readonly db: IDBDatabase;
-	readonly error: DOMException | null;
-	objectStore(name: string): IDBObjectStore;
-	commit(): void;
-	abort(): void;
-	onabort: unknown;
-	oncomplete: unknown;
-	onerror: unknown;
-}
-
-export interface IDBTransactionConstructor extends Function {
-	readonly prototype: IDBTransaction;
-}
-
-export interface Gyroscope extends Sensor {
-	readonly x: number | null;
-	readonly y: number | null;
-	readonly z: number | null;
-}
-
-export interface GyroscopeConstructor extends Function {
-	new (sensorOptions?: GyroscopeSensorOptions): Gyroscope;
-	readonly prototype: Gyroscope;
-}
-
-export interface Scheduling {
-	isInputPending(isInputPendingOptions?: IsInputPendingOptions): boolean;
-}
-
-export interface SchedulingConstructor extends Function {
-	readonly prototype: Scheduling;
-}
-
-export interface FragmentDirective {
-
-}
-
-export interface FragmentDirectiveConstructor extends Function {
-	readonly prototype: FragmentDirective;
-}
-
-export interface Presentation {
-	defaultRequest: PresentationRequest | null;
-	readonly receiver?: PresentationReceiver | null;
-}
-
-export interface PresentationConstructor extends Function {
-	readonly prototype: Presentation;
-}
-
-export interface PresentationRequest extends EventTarget {
-	start(): Promise<PresentationConnection>;
-	reconnect(presentationId: string | URL): Promise<PresentationConnection>;
-	getAvailability(): Promise<PresentationAvailability>;
-	onconnectionavailable: unknown;
-}
-
-export interface PresentationRequestConstructor extends Function {
-	new (url: string | URL): PresentationRequest;
-	new (urls: Iterable<string | URL>): PresentationRequest;
-	readonly prototype: PresentationRequest;
-}
-
-export interface PresentationAvailability extends EventTarget {
-	readonly value: boolean;
-	onchange: unknown;
-}
-
-export interface PresentationAvailabilityConstructor extends Function {
-	readonly prototype: PresentationAvailability;
-}
-
-export interface PresentationConnectionAvailableEvent extends Event {
-	readonly connection: PresentationConnection;
-}
-
-export interface PresentationConnectionAvailableEventConstructor extends Function {
-	new (type: string, eventInitDict: PresentationConnectionAvailableEventInit): PresentationConnectionAvailableEvent;
-	readonly prototype: PresentationConnectionAvailableEvent;
-}
-
-export interface PresentationConnection extends EventTarget {
-	readonly id: string;
-	readonly url?: string;
-	readonly state: PresentationConnectionState;
-	close?(): void;
-	terminate?(): void;
-	onconnect?: unknown;
-	onclose?: unknown;
-	onterminate?: unknown;
-	binaryType: BinaryType;
-	onmessage: unknown;
-	send(message: string): void;
-	send(data: Blob): void;
-	send(data: unknown): void;
-	send(data: ArrayBufferView): void;
-}
-
-export interface PresentationConnectionConstructor extends Function {
-	readonly prototype: PresentationConnection;
-}
-
-export interface PresentationConnectionCloseEvent extends Event {
-	readonly reason: PresentationConnectionCloseReason;
-	readonly message: string;
-}
-
-export interface PresentationConnectionCloseEventConstructor extends Function {
-	new (type: string, eventInitDict: PresentationConnectionCloseEventInit): PresentationConnectionCloseEvent;
-	readonly prototype: PresentationConnectionCloseEvent;
-}
-
-export interface PresentationReceiver {
-	readonly connectionList: Promise<PresentationConnectionList>;
-}
-
-export interface PresentationReceiverConstructor extends Function {
-	readonly prototype: PresentationReceiver;
-}
-
-export interface PresentationConnectionList extends EventTarget {
-	readonly connections: Iterable<PresentationConnection>;
-	onconnectionavailable: unknown;
-}
-
-export interface PresentationConnectionListConstructor extends Function {
-	readonly prototype: PresentationConnectionList;
-}
-
-export interface OES_draw_buffers_indexed {
-	enableiOES(target: number, index: number): void;
-	disableiOES(target: number, index: number): void;
-	blendEquationiOES(buf: number, mode: number): void;
-	blendEquationSeparateiOES(buf: number, modeRGB: number, modeAlpha: number): void;
-	blendFunciOES(buf: number, src: number, dst: number): void;
-	blendFuncSeparateiOES(buf: number, srcRGB: number, dstRGB: number, srcAlpha: number, dstAlpha: number): void;
-	colorMaskiOES(buf: number, r: boolean, g: boolean, b: boolean, a: boolean): void;
-}
-
-export interface OES_draw_buffers_indexedConstructor extends Function {
-	readonly prototype: OES_draw_buffers_indexed;
-}
-
-export interface ImageCapture {
-	takePhoto?(photoSettings?: PhotoSettings): Promise<Blob>;
-	getPhotoCapabilities(): Promise<PhotoCapabilities>;
-	getPhotoSettings?(): Promise<PhotoSettings>;
-	grabFrame?(): Promise<ImageBitmap>;
-	readonly track: MediaStreamTrack;
-}
-
-export interface ImageCaptureConstructor extends Function {
-	new (videoTrack: MediaStreamTrack): ImageCapture;
-	readonly prototype: ImageCapture;
-}
-
-export interface WEBGL_compressed_texture_etc1 {
-
-}
-
-export interface WEBGL_compressed_texture_etc1Constructor extends Function {
-	readonly prototype: WEBGL_compressed_texture_etc1;
-}
-
-export interface SVGClipPathElement extends SVGElement {
-	readonly clipPathUnits: SVGAnimatedEnumeration;
-	readonly transform: SVGAnimatedTransformList;
-}
-
-export interface SVGClipPathElementConstructor extends Function {
-	readonly prototype: SVGClipPathElement;
-}
-
-export interface SVGMaskElement extends SVGElement {
-	readonly maskUnits: SVGAnimatedEnumeration;
-	readonly maskContentUnits: SVGAnimatedEnumeration;
-	readonly x: SVGAnimatedLength;
-	readonly y: SVGAnimatedLength;
-	readonly width: SVGAnimatedLength;
-	readonly height: SVGAnimatedLength;
-}
-
-export interface SVGMaskElementConstructor extends Function {
-	readonly prototype: SVGMaskElement;
 }
 

@@ -1,17 +1,36 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { MediaList } from "./part-008.ts";
-import type { CSSNumericValue } from "./part-013.ts";
-import type { Blob } from "./part-016.ts";
-import type { AbortSignal, InputDeviceCapabilities } from "./part-021.ts";
-import type { ShadowRoot } from "./part-022.ts";
-import type { Element } from "./part-023.ts";
-import type { TimeRanges } from "./part-030.ts";
-import type { DataTransfer } from "./part-032.ts";
-import type { Window } from "./part-033.ts";
-import type { URL } from "./part-038.ts";
+import type { Blob } from "./part-000.ts";
+import type { CSSNumericValue } from "./part-006.ts";
+import type { MediaList } from "./part-007.ts";
+import type { AbortSignal } from "./part-008.ts";
+import type { ShadowRoot } from "./part-009.ts";
+import type { Element } from "./part-010.ts";
+import type { TimeRanges } from "./part-016.ts";
+import type { DataTransfer } from "./part-019.ts";
+import type { Window } from "./part-020.ts";
+import type { InputDeviceCapabilities } from "./part-022.ts";
+import type { URL } from "./part-029.ts";
 import type { EndingType, FillMode } from "./part-043.ts";
+import type { ImageResource } from "./part-046.ts";
 import type { MediaImage } from "./part-047.ts";
-import type { PlaybackDirection, Point2D, PredefinedColorSpace, PresentationStyle } from "./part-050.ts";
+import type { PlaybackDirection, PredefinedColorSpace, PresentationStyle } from "./part-050.ts";
+
+export type BackgroundFetchResult = "" | "success" | "failure";
+
+export interface BackgroundFetchUIOptions {
+	icons?: Iterable<ImageResource>;
+	title?: string;
+}
+
+export interface BackgroundSyncOptions {
+	minInterval?: number;
+}
+
+export interface BarcodeDetectorOptions {
+	formats?: Iterable<BarcodeFormat>;
+}
+
+export type BarcodeFormat = "aztec" | "code_128" | "code_39" | "code_93" | "codabar" | "data_matrix" | "ean_13" | "ean_8" | "itf" | "pdf417" | "qr_code" | "unknown" | "upc_a" | "upc_e";
 
 export type BinaryType = "blob" | "arraybuffer";
 
@@ -273,8 +292,8 @@ export interface CompositionEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	data?: string;
 }
 
@@ -317,24 +336,5 @@ export interface ConstrainBooleanParameters {
 export interface ConstrainDOMStringParameters {
 	exact?: string | Iterable<string>;
 	ideal?: string | Iterable<string>;
-}
-
-export interface ConstrainDoubleRange {
-	max?: number;
-	min?: number;
-	exact?: number;
-	ideal?: number;
-}
-
-export interface ConstrainPoint2DParameters {
-	exact?: Iterable<Point2D>;
-	ideal?: Iterable<Point2D>;
-}
-
-export interface ConstrainULongRange {
-	max?: number;
-	min?: number;
-	exact?: number;
-	ideal?: number;
 }
 

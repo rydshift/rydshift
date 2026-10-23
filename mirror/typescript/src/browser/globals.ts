@@ -1,8 +1,8 @@
 // The platform's types, as the WebIDL the bindings are generated from declares them.
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { Window } from "./globals/part-033.ts";
+import type { Window } from "./globals/part-020.ts";
 import type { Global } from "./globals/part-039.ts";
-import type { Constructors } from "./globals/part-064.ts";
+import type { Constructors } from "./globals/part-065.ts";
 
 export type * from "./globals/part-000.ts";
 export type * from "./globals/part-001.ts";
@@ -69,6 +69,7 @@ export type * from "./globals/part-061.ts";
 export type * from "./globals/part-062.ts";
 export type * from "./globals/part-063.ts";
 export type * from "./globals/part-064.ts";
+export type * from "./globals/part-065.ts";
 
 /** A function of the platform's, which a callback it gives is. */
 export type HostFunction = (...args: never[]) => unknown;

@@ -3,6 +3,15 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
+impl LanguageModel {
+    /// `LanguageModel.destroy`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.destroy`).
+    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    pub fn destroy(&self) {
+        match self.absent {}
+    }
+}
+
 impl Translator {
     /// `Translator.destroy`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.destroy`).

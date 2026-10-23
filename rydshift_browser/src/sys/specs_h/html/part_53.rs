@@ -3,136 +3,165 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlObjectElement {
-    /// `HTMLObjectElement.standby`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.standby`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "standby"))]
-    pub fn set_standby(&self, value: &str) {
+impl HtmlMediaElement {
+    /// `HTMLMediaElement.error`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    pub fn error(&self) -> Option<MediaError> {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.src`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    pub fn src(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.src`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    pub fn set_src(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.vspace`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vspace"))]
-    pub fn vspace(&self) -> u32 {
+    /// `HTMLMediaElement.srcObject`.
+    /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.srcObject`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "srcObject"))]
+    pub fn src_object(
+        &self,
+        feature: crate::features::HtmlMediaElementSrcObject,
+    ) -> Option<MediaProvider> {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.vspace`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "vspace"))]
-    pub fn set_vspace(&self, value: u32) {
+    /// `HTMLMediaElement.srcObject`, written.
+    /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.srcObject`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "srcObject", throws))]
+    pub fn set_src_object(
+        &self,
+        feature: crate::features::HtmlMediaElementSrcObject,
+        value: Option<MediaProvider>,
+    ) -> Result<(), JsError> {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.currentSrc`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "currentSrc"))]
+    pub fn current_src(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.crossOrigin`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
+    pub fn cross_origin(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.crossOrigin`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "crossOrigin"))]
+    pub fn set_cross_origin(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.codeBase`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeBase`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "codeBase"))]
-    pub fn code_base(&self) -> String {
+    /// `HTMLMediaElement.networkState`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "networkState"))]
+    pub fn network_state(&self) -> u16 {
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.codeBase`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeBase`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "codeBase"))]
-    pub fn set_code_base(&self, value: &str) {
+    /// `HTMLMediaElement.preload`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "preload"))]
+    pub fn preload(&self) -> String {
+        match self.absent {}
+    }
+}
+
+impl HtmlMediaElement {
+    /// `HTMLMediaElement.preload`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "preload"))]
+    pub fn set_preload(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.codeType`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "codeType"))]
-    pub fn code_type(&self) -> String {
+    /// `HTMLMediaElement.buffered`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "buffered"))]
+    pub fn buffered(&self) -> TimeRanges {
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.codeType`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeType`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "codeType"))]
-    pub fn set_code_type(&self, value: &str) {
+    /// `HTMLMediaElement.load`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "load", throws))]
+    pub fn load(&self) -> Result<(), JsError> {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.canPlayType`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "canPlayType"))]
+    pub fn can_play_type(&self, type_: &str) -> CanPlayTypeResult {
+        let _ = type_;
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.readyState`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    pub fn ready_state(&self) -> u16 {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.seeking`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "seeking"))]
+    pub fn seeking(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.currentTime`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "currentTime"))]
+    pub fn current_time(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `HTMLMediaElement.currentTime`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "currentTime"))]
+    pub fn set_current_time(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.useMap`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.useMap`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "useMap"))]
-    pub fn use_map(&self) -> String {
+    /// `HTMLMediaElement.fastSeek`.
+    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.fastSeek`).
+    #[cfg_attr(rydshift, rydshift::host(method = "fastSeek", throws))]
+    pub fn fast_seek(
+        &self,
+        feature: crate::features::HtmlMediaElementFastSeek,
+        time: f64,
+    ) -> Result<(), JsError> {
+        let _ = (feature, time);
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.useMap`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.useMap`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "useMap"))]
-    pub fn set_use_map(&self, value: &str) {
-        let _ = value;
+    /// `HTMLMediaElement.duration`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    pub fn duration(&self) -> f64 {
         match self.absent {}
-    }
-
-    /// `HTMLObjectElement.border`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "border"))]
-    pub fn border(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl HtmlObjectElement {
-    /// `HTMLObjectElement.border`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "border"))]
-    pub fn set_border(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `HTMLVideoElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLVideoElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLVideoElement"))]
-pub struct HtmlVideoElement {
-    pub(in crate::sys) parent: HtmlMediaElement,
-}
-
-impl std::ops::Deref for HtmlVideoElement {
-    type Target = HtmlMediaElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlMediaElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for HtmlVideoElement {}
-
-impl Handle for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
     }
 }

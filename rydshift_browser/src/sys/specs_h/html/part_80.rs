@@ -3,164 +3,164 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlInputElement {
-    /// `HTMLInputElement.step`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "step"))]
-    pub fn step(&self) -> String {
+impl HtmlButtonElement {
+    /// `HTMLButtonElement.command`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.command`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "command"))]
+    pub fn command(&self, feature: crate::features::HtmlButtonElementCommand) -> String {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.step`, written.
+    /// `HTMLButtonElement.command`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.command`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "command"))]
+    pub fn set_command(&self, feature: crate::features::HtmlButtonElementCommand, value: &str) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.commandForElement`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.commandForElement`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "commandForElement"))]
+    pub fn command_for_element(
+        &self,
+        feature: crate::features::HtmlButtonElementCommandForElement,
+    ) -> Option<Element> {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.commandForElement`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.commandForElement`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "commandForElement"))]
+    pub fn set_command_for_element(
+        &self,
+        feature: crate::features::HtmlButtonElementCommandForElement,
+        value: Option<&Element>,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.disabled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "step"))]
-    pub fn set_step(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
+    pub fn disabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.disabled`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
+    pub fn set_disabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.type`.
+    /// `HTMLButtonElement.form`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
-    pub fn type_(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
+    pub fn form(&self) -> Option<HtmlFormElement> {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.type`, written.
+    /// `HTMLButtonElement.formAction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
-    pub fn set_type_(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "formAction"))]
+    pub fn form_action(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.formAction`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "formAction"))]
+    pub fn set_form_action(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.defaultValue`.
+    /// `HTMLButtonElement.formEnctype`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "defaultValue"))]
-    pub fn default_value(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.defaultValue`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "defaultValue"))]
-    pub fn set_default_value(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.value`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
-    pub fn value(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.value`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
-    pub fn set_value(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.valueAsDate`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsDate", throws))]
-    pub fn value_as_date(&self) -> Result<JsValue, JsError> {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.valueAsDate`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsDate", throws))]
-    pub fn set_value_as_date(&self, value: &JsValue) -> Result<(), JsError> {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "formEnctype"))]
+    pub fn form_enctype(&self) -> String {
         match self.absent {}
     }
 }
 
-impl HtmlInputElement {
-    /// `HTMLInputElement.valueAsNumber`.
+impl HtmlButtonElement {
+    /// `HTMLButtonElement.formEnctype`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsNumber"))]
-    pub fn value_as_number(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.valueAsNumber`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsNumber"))]
-    pub fn set_value_as_number(&self, value: f64) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formEnctype"))]
+    pub fn set_form_enctype(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.width`.
+    /// `HTMLButtonElement.formMethod`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
-    pub fn width(&self) -> u32 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "formMethod"))]
+    pub fn form_method(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.width`, written.
+    /// `HTMLButtonElement.formMethod`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
-    pub fn set_width(&self, value: u32) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formMethod"))]
+    pub fn set_form_method(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.stepUp`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepUp`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepUp"))]
-    pub fn step_up(&self, feature: crate::features::HtmlInputElementStepUp) {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.stepUp`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepUp`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepUp"))]
-    pub fn step_up_with_n(&self, feature: crate::features::HtmlInputElementStepUp, n: i32) {
-        let _ = (feature, n);
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.stepDown`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepDown`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepDown", throws))]
-    pub fn step_down(
-        &self,
-        feature: crate::features::HtmlInputElementStepDown,
-    ) -> Result<(), InvalidStateError> {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.stepDown`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepDown`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepDown", throws))]
-    pub fn step_down_with_n(
-        &self,
-        feature: crate::features::HtmlInputElementStepDown,
-        n: i32,
-    ) -> Result<(), InvalidStateError> {
-        let _ = (feature, n);
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.willValidate`.
+    /// `HTMLButtonElement.formNoValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
-    pub fn will_validate(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(getter = "formNoValidate"))]
+    pub fn form_no_validate(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.validity`.
+    /// `HTMLButtonElement.formNoValidate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
-    pub fn validity(&self) -> ValidityState {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formNoValidate"))]
+    pub fn set_form_no_validate(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.formTarget`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "formTarget"))]
+    pub fn form_target(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.formTarget`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "formTarget"))]
+    pub fn set_form_target(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.name`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.name`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    pub fn set_name(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.type`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    pub fn type_(&self) -> String {
         match self.absent {}
     }
 }

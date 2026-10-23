@@ -3,171 +3,77 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl OffscreenCanvasRenderingContext2D {
-    /// `OffscreenCanvasRenderingContext2D.closePath`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "closePath"))]
-    pub fn close_path(&self) {
+impl CustomStateSet {
+    /// `CustomStateSet.size`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.size`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.moveTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "moveTo"))]
-    pub fn move_to(&self, x: f64, y: f64) {
-        let _ = (x, y);
+    /// `CustomStateSet.has`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.has`).
+    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    pub fn has(&self, value: &str) -> bool {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.lineTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "lineTo"))]
-    pub fn line_to(&self, x: f64, y: f64) {
-        let _ = (x, y);
+    /// `CustomStateSet.values`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.values`).
+    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    pub fn values(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.quadraticCurveTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "quadraticCurveTo"))]
-    pub fn quadratic_curve_to(&self, cpx: f64, cpy: f64, x: f64, y: f64) {
-        let _ = (cpx, cpy, x, y);
+    /// `CustomStateSet.add`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.add`).
+    #[cfg_attr(rydshift, rydshift::host(method = "add"))]
+    pub fn add(&self, value: &str) -> CustomStateSet {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.bezierCurveTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bezierCurveTo"))]
-    pub fn bezier_curve_to(
-        &self,
-        cp_1_x: f64,
-        cp_1_y: f64,
-        cp_2_x: f64,
-        cp_2_y: f64,
-        x: f64,
-        y: f64,
-    ) {
-        let _ = (cp_1_x, cp_1_y, cp_2_x, cp_2_y, x, y);
+    /// `CustomStateSet.delete`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.delete`).
+    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    pub fn delete(&self, value: &str) -> bool {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.arcTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arcTo", throws))]
-    pub fn arc_to(
-        &self,
-        x_1: f64,
-        y_1: f64,
-        x_2: f64,
-        y_2: f64,
-        radius: f64,
-    ) -> Result<(), IndexSizeError> {
-        let _ = (x_1, y_1, x_2, y_2, radius);
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.rect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rect"))]
-    pub fn rect(&self, x: f64, y: f64, w: f64, h: f64) {
-        let _ = (x, y, w, h);
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.roundRect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
-    pub fn round_rect(&self, x: f64, y: f64, w: f64, h: f64) -> Result<(), RangeError> {
-        let _ = (x, y, w, h);
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.roundRect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
-    pub fn round_rect_with_radii(
-        &self,
-        x: f64,
-        y: f64,
-        w: f64,
-        h: f64,
-        radii: UnrestrictedDoubleOrDomPointInitOrValueSequence,
-    ) -> Result<(), RangeError> {
-        let _ = (x, y, w, h, radii);
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.arc`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
-    pub fn arc(
-        &self,
-        x: f64,
-        y: f64,
-        radius: f64,
-        start_angle: f64,
-        end_angle: f64,
-    ) -> Result<(), JsError> {
-        let _ = (x, y, radius, start_angle, end_angle);
+    /// `CustomStateSet.clear`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.clear`).
+    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    pub fn clear(&self) {
         match self.absent {}
     }
 }
 
-impl OffscreenCanvasRenderingContext2D {
-    /// `OffscreenCanvasRenderingContext2D.arc`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
-    pub fn arc_with_counterclockwise(
-        &self,
-        x: f64,
-        y: f64,
-        radius: f64,
-        start_angle: f64,
-        end_angle: f64,
-        counterclockwise: bool,
-    ) -> Result<(), JsError> {
-        let _ = (x, y, radius, start_angle, end_angle, counterclockwise);
-        match self.absent {}
-    }
+/// `VisibilityStateEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/VisibilityStateEntry).
+/// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry`).
+#[cfg_attr(rydshift, rydshift::host(interface = "VisibilityStateEntry"))]
+pub struct VisibilityStateEntry {
+    pub(in crate::sys) parent: PerformanceEntry,
+}
 
-    /// `OffscreenCanvasRenderingContext2D.ellipse`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
-    pub fn ellipse(
-        &self,
-        arguments: OffscreenCanvasRenderingContext2DEllipseArguments,
-    ) -> Result<(), JsError> {
-        let _ = arguments;
-        match self.absent {}
-    }
+impl std::ops::Deref for VisibilityStateEntry {
+    type Target = PerformanceEntry;
 
-    /// `OffscreenCanvasRenderingContext2D.ellipse`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
-    pub fn ellipse_with_counterclockwise(
-        &self,
-        arguments: OffscreenCanvasRenderingContext2DEllipseCounterclockwiseArguments,
-    ) -> Result<(), JsError> {
-        let _ = arguments;
-        match self.absent {}
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &PerformanceEntry {
+        &self.parent
     }
 }
 
-/// `CustomElementRegistry`: [MDN](https://developer.mozilla.org/docs/Web/API/CustomElementRegistry).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CustomElementRegistry"))]
-pub struct CustomElementRegistry {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for CustomElementRegistry {
+impl Clone for VisibilityStateEntry {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for CustomElementRegistry {
+impl PartialEq for VisibilityStateEntry {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -175,18 +81,102 @@ impl PartialEq for CustomElementRegistry {
     }
 }
 
-impl Eq for CustomElementRegistry {}
+impl Eq for VisibilityStateEntry {}
 
-impl Handle for CustomElementRegistry {
+impl Handle for VisibilityStateEntry {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for CustomElementRegistry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CustomElementRegistry"))]
+impl Interface for VisibilityStateEntry {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "VisibilityStateEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
+    }
+}
+
+impl VisibilityStateEntry {
+    /// `VisibilityStateEntry.name`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.name`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `VisibilityStateEntry.entryType`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.entryType`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "entryType"))]
+    pub fn entry_type(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `VisibilityStateEntry.startTime`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.startTime`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "startTime"))]
+    pub fn start_time(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `VisibilityStateEntry.duration`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.duration`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    pub fn duration(&self) -> u32 {
+        match self.absent {}
+    }
+}
+
+/// `UserActivation`: [MDN](https://developer.mozilla.org/docs/Web/API/UserActivation).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "UserActivation"))]
+pub struct UserActivation {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for UserActivation {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for UserActivation {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for UserActivation {}
+
+impl Handle for UserActivation {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for UserActivation {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "UserActivation"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl UserActivation {
+    /// `UserActivation.hasBeenActive`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "hasBeenActive"))]
+    pub fn has_been_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UserActivation.isActive`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "isActive"))]
+    pub fn is_active(&self) -> bool {
+        match self.absent {}
     }
 }

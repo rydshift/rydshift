@@ -1,18 +1,54 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { PresentationConnection } from "./part-000.ts";
-import type { PictureInPictureWindow } from "./part-004.ts";
-import type { PointerEvent } from "./part-011.ts";
-import type { PushSubscription } from "./part-016.ts";
-import type { EventTarget, InputDeviceCapabilities } from "./part-021.ts";
-import type { Window } from "./part-033.ts";
-import type { Notification } from "./part-035.ts";
-import type { URL } from "./part-038.ts";
+import type { EventTarget } from "./part-008.ts";
+import type { Window } from "./part-020.ts";
+import type { InputDeviceCapabilities } from "./part-022.ts";
+import type { Notification, PictureInPictureWindow, PointerEvent } from "./part-025.ts";
+import type { PresentationConnection, PushSubscription } from "./part-026.ts";
+import type { URL } from "./part-029.ts";
 import type { AppBannerPromptOutcome, AuthenticationExtensionsClientInputs, AuthenticationExtensionsClientInputsJSON, AuthenticatorSelectionCriteria } from "./part-040.ts";
 import type { FillLightMode } from "./part-043.ts";
 import type { MediaSettingsRange } from "./part-047.ts";
 import type { OperationType } from "./part-049.ts";
+import type { PushSubscriptionKeys } from "./part-051.ts";
 import type { RedEyeReduction, RefreshPolicy } from "./part-052.ts";
 import type { TokenVersion } from "./part-053.ts";
+
+export interface PerformanceMeasureOptions {
+	detail?: unknown;
+	start?: string | number;
+	duration?: number;
+	end?: string | number;
+}
+
+export interface PerformanceObserverInit {
+	entryTypes?: Iterable<string>;
+	type?: string;
+	buffered?: boolean;
+	durationThreshold?: number;
+}
+
+export type PerformancePreference = "auto" | "speed" | "capability";
+
+export type PerformanceTimingConfidenceValue = "high" | "low";
+
+export interface PeriodicSyncEventInit {
+	bubbles?: boolean;
+	cancelable?: boolean;
+	composed?: boolean;
+	tag: string;
+}
+
+export interface PeriodicWaveConstraints {
+	disableNormalization?: boolean;
+}
+
+export interface PeriodicWaveOptions {
+	disableNormalization?: boolean;
+	real?: Iterable<number>;
+	imag?: Iterable<number>;
+}
+
+export type PermissionState = "granted" | "denied" | "prompt";
 
 export interface PhotoCapabilities {
 	redEyeReduction?: RedEyeReduction;
@@ -53,8 +89,8 @@ export interface PointerEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	ctrlKey?: boolean;
 	shiftKey?: boolean;
 	altKey?: boolean;
@@ -319,35 +355,6 @@ export interface PushSubscriptionChangeEventInit {
 export interface PushSubscriptionJSON {
 	endpoint?: string;
 	expirationTime?: number | null;
-	keys?: Record<string, string>;
+	keys?: PushSubscriptionKeys;
 }
-
-export interface PushSubscriptionOptionsInit {
-	userVisibleOnly?: boolean;
-	applicationServerKey?: ArrayBuffer | ArrayBufferView | string | null;
-}
-
-export interface QueryOptions {
-	postscriptNames?: Iterable<string>;
-}
-
-export interface QueuingStrategy {
-	highWaterMark?: number;
-	size?: Function;
-}
-
-export interface QueuingStrategyInit {
-	highWaterMark: number;
-}
-
-export interface QuotaExceededErrorOptions {
-	quota?: number;
-	requested?: number;
-}
-
-export interface RTCAnswerOptions {
-
-}
-
-export type RTCBundlePolicy = "balanced" | "max-compat" | "max-bundle";
 

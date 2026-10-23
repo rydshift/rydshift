@@ -3,149 +3,190 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl MouseEvent {
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        type_arg: &str,
-        bubbles_arg: bool,
-        cancelable_arg: bool,
-        view_arg: Option<&Window>,
-        detail_arg: i32,
-    ) {
-        let _ = (
-            feature,
-            type_arg,
-            bubbles_arg,
-            cancelable_arg,
-            view_arg,
-            detail_arg,
-        );
+impl Window {
+    /// `Window.onpointerover`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerover"))]
+    pub fn onpointerover(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+    /// `Window.onpointerover`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerover"))]
+    pub fn set_onpointerover(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+    /// `Window.onpointerenter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerenter"))]
+    pub fn onpointerenter(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+    /// `Window.onpointerenter`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerenter"))]
+    pub fn set_onpointerenter(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgClientYArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+    /// `Window.onpointerdown`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerdown"))]
+    pub fn onpointerdown(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgClientYArgCtrlKeyArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+    /// `Window.onpointerdown`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerdown"))]
+    pub fn set_onpointerdown(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgClientYArgCtrlKeyArgAltKeyArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+    /// `Window.onpointermove`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointermove"))]
+    pub fn onpointermove(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgClientYArgCtrlKeyArgAltKeyArgShiftKeyArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+    /// `Window.onpointermove`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointermove"))]
+    pub fn set_onpointermove(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg_and_meta_key_arg(
+    /// `Window.onpointerrawupdate`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerrawupdate"))]
+    pub fn onpointerrawupdate(
         &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgClientYArgCtrlKeyArgAltKeyArgShiftKeyArgMetaKeyArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+        feature: crate::features::WindowOnpointerrawupdate,
+    ) -> JsValue {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg_and_meta_key_arg_and_button_arg(
+    /// `Window.onpointerrawupdate`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerrawupdate"))]
+    pub fn set_onpointerrawupdate(
         &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgClientYArgCtrlKeyArgAltKeyArgShiftKeyArgMetaKeyArgButtonArgArguments<'_>,
+        feature: crate::features::WindowOnpointerrawupdate,
+        value: Option<&JsFunction>,
     ) {
-        let _ = (feature, arguments);
+        let _ = (feature, value);
         match self.absent {}
     }
 }
 
-impl MouseEvent {
-    /// `MouseEvent.initMouseEvent`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
-    pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg_and_meta_key_arg_and_button_arg_and_related_target_arg(
-        &self,
-        feature: crate::features::MouseEventInitMouseEvent,
-        arguments: MouseEventInitMouseEventScreenYArgClientXArgClientYArgCtrlKeyArgAltKeyArgShiftKeyArgMetaKeyArgButtonArgRelatedTargetArgArguments<'_>,
-    ) {
-        let _ = (feature, arguments);
+impl Window {
+    /// `Window.onpointerup`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerup"))]
+    pub fn onpointerup(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onpointerup`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerup"))]
+    pub fn set_onpointerup(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onpointercancel`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointercancel"))]
+    pub fn onpointercancel(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onpointercancel`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointercancel"))]
+    pub fn set_onpointercancel(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onpointerout`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerout"))]
+    pub fn onpointerout(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onpointerout`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerout"))]
+    pub fn set_onpointerout(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.onpointerleave`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerleave"))]
+    pub fn onpointerleave(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onpointerleave`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerleave"))]
+    pub fn set_onpointerleave(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Window.ongotpointercapture`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ongotpointercapture"))]
+    pub fn ongotpointercapture(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.ongotpointercapture`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ongotpointercapture"))]
+    pub fn set_ongotpointercapture(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl Window {
+    /// `Window.onlostpointercapture`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onlostpointercapture"))]
+    pub fn onlostpointercapture(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Window.onlostpointercapture`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onlostpointercapture"))]
+    pub fn set_onlostpointercapture(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl Navigator {
+    /// `Navigator.maxTouchPoints`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "maxTouchPoints"))]
+    pub fn max_touch_points(&self) -> i32 {
         match self.absent {}
     }
 }

@@ -126,16 +126,6 @@ impl FileSystem {
     }
 }
 
-impl File {
-    /// `File.webkitRelativePath`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.File.webkitRelativePath`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "webkitRelativePath"))]
-    pub fn webkit_relative_path(&self, feature: crate::features::FileWebkitRelativePath) -> String {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 impl HtmlInputElement {
     /// `HTMLInputElement.webkitdirectory`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.webkitdirectory`).

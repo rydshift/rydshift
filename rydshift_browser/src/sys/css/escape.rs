@@ -27,6 +27,14 @@ pub fn supports_with_str(scope: &Window, condition_text: &str) -> bool {
     match scope.absent {}
 }
 
+/// `CSS.highlights`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSS.highlights_static`).
+#[cfg_attr(rydshift, rydshift::host(static_getter = "CSS.highlights"))]
+pub fn highlights(scope: &Window, feature: crate::features::CssHighlights) -> HighlightRegistry {
+    let _ = feature;
+    match scope.absent {}
+}
+
 /// `CSS.paintWorklet`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CSS.paintWorklet_static`).
 #[cfg_attr(rydshift, rydshift::host(static_getter = "CSS.paintWorklet"))]
@@ -35,11 +43,15 @@ pub fn paint_worklet(scope: &Window, feature: crate::features::CssPaintWorklet) 
     match scope.absent {}
 }
 
-/// `CSS.highlights`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSS.highlights_static`).
-#[cfg_attr(rydshift, rydshift::host(static_getter = "CSS.highlights"))]
-pub fn highlights(scope: &Window, feature: crate::features::CssHighlights) -> HighlightRegistry {
-    let _ = feature;
+/// `CSS.registerProperty`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSS.registerProperty_static`).
+#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.registerProperty"))]
+pub fn register_property(
+    scope: &Window,
+    feature: crate::features::CssRegisterProperty,
+    definition: &PropertyDefinition,
+) {
+    let _ = (feature, definition);
     match scope.absent {}
 }
 
@@ -74,7 +86,6 @@ pub fn ch(scope: &Window, feature: crate::features::CssCh, value: f64) -> CssUni
     let _ = (feature, value);
     match scope.absent {}
 }
-
 /// `CSS.em`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.em_static`).
 #[cfg_attr(rydshift, rydshift::host(namespace = "CSS.em"))]
@@ -82,6 +93,7 @@ pub fn em(scope: &Window, feature: crate::features::CssEm, value: f64) -> CssUni
     let _ = (feature, value);
     match scope.absent {}
 }
+
 /// `CSS.ex`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.ex_static`).
 #[cfg_attr(rydshift, rydshift::host(namespace = "CSS.ex"))]
@@ -150,14 +162,6 @@ pub fn ric(scope: &Window, feature: crate::features::CssRic, value: f64) -> CssU
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.rlh_static`).
 #[cfg_attr(rydshift, rydshift::host(namespace = "CSS.rlh"))]
 pub fn rlh(scope: &Window, feature: crate::features::CssRlh, value: f64) -> CssUnitValue {
-    let _ = (feature, value);
-    match scope.absent {}
-}
-
-/// `CSS.vw`.
-/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.vw_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.vw"))]
-pub fn vw(scope: &Window, feature: crate::features::CssVw, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
 }

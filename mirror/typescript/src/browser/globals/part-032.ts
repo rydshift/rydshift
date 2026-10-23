@@ -1,394 +1,390 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { FileSystemHandle } from "./part-001.ts";
-import type { GPUCanvasContext } from "./part-002.ts";
-import type { FileSystemEntry } from "./part-007.ts";
-import type { MouseEvent } from "./part-011.ts";
-import type { PerformanceEntry } from "./part-013.ts";
-import type { FormData } from "./part-014.ts";
-import type { Blob, File, FileList, WebGL2RenderingContext } from "./part-016.ts";
-import type { SVGImageElement } from "./part-019.ts";
-import type { WebGLRenderingContext } from "./part-020.ts";
-import type { Event, EventTarget, Node, NodeList } from "./part-021.ts";
-import type { ShadowRoot } from "./part-022.ts";
-import type { Element } from "./part-023.ts";
-import type { DOMMatrix } from "./part-024.ts";
-import type { VideoFrame } from "./part-027.ts";
-import type { HTMLElement } from "./part-028.ts";
-import type { HTMLImageElement, HTMLVideoElement } from "./part-029.ts";
-import type { HTMLFormElement } from "./part-030.ts";
-import type { CanvasGradient, CanvasPattern, HTMLCanvasElement, ValidityState } from "./part-031.ts";
-import type { ImageBitmap, ImageData } from "./part-034.ts";
-import type { URL } from "./part-038.ts";
-import type { CanvasDirection, CanvasFillRule, CanvasFontKerning, CanvasFontStretch, CanvasFontVariantCaps, CanvasLineCap, CanvasLineJoin, CanvasRenderingContext2DSettings, CanvasTextAlign, CanvasTextBaseline, CanvasTextRendering, CloseWatcherOptions, CommandEventInit } from "./part-041.ts";
-import type { DOMMatrix2DInit, DOMPointInit } from "./part-042.ts";
-import type { DragEventInit, ElementDefinitionOptions } from "./part-043.ts";
-import type { ImageDataSettings, ImageEncodeOptions, ImageSmoothingQuality } from "./part-046.ts";
-import type { OffscreenRenderingContextId } from "./part-049.ts";
-import type { ToggleEventInit } from "./part-053.ts";
-import type { ValidityStateFlags } from "./part-054.ts";
+import type { SVGImageElement } from "./part-002.ts";
+import type { Credential } from "./part-004.ts";
+import type { EventTarget } from "./part-008.ts";
+import type { DOMRectReadOnly } from "./part-013.ts";
+import type { HTMLImageElement } from "./part-015.ts";
+import type { HTMLMediaElement, HTMLVideoElement } from "./part-016.ts";
+import type { HTMLCanvasElement, OffscreenCanvas } from "./part-018.ts";
+import type { ImageBitmap, MessagePort } from "./part-021.ts";
+import type { Worklet } from "./part-022.ts";
+import type { MediaStream } from "./part-024.ts";
+import type { AudioContext, AudioNode, AudioParam, AudioScheduledSourceNode, BaseAudioContext } from "./part-031.ts";
+import type { AllAcceptedCredentialsOptions, AudioDataCopyToOptions, AudioDataInit, AudioDecoderConfig, AudioDecoderInit, AudioDecoderSupport, AudioEncoderConfig, AudioEncoderInit, AudioEncoderSupport, AudioNodeOptions, AudioSampleFormat, AudioWorkletNodeOptions, AuthenticationExtensionsClientOutputs } from "./part-040.ts";
+import type { CodecState } from "./part-041.ts";
+import type { CurrentUserDetailsOptions, DistanceModelType } from "./part-042.ts";
+import type { EncodedAudioChunkInit, EncodedAudioChunkType, EncodedVideoChunkInit, EncodedVideoChunkType } from "./part-043.ts";
+import type { IIRFilterOptions } from "./part-046.ts";
+import type { MediaElementAudioSourceOptions, MediaStreamAudioSourceOptions, MediaStreamTrackAudioSourceOptions } from "./part-047.ts";
+import type { OscillatorOptions, OscillatorType, OverSampleType, PannerOptions, PanningModelType } from "./part-049.ts";
+import type { PeriodicWaveOptions, PlaneLayout, PublicKeyCredentialCreationOptions, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptions, PublicKeyCredentialRequestOptionsJSON } from "./part-050.ts";
+import type { StereoPannerOptions } from "./part-053.ts";
+import type { UnknownCredentialOptions, VideoColorPrimaries, VideoColorSpaceInit, VideoDecoderConfig, VideoDecoderInit, VideoDecoderSupport, VideoEncoderConfig, VideoEncoderEncodeOptions, VideoEncoderInit, VideoEncoderSupport, VideoFrameBufferInit, VideoFrameCopyToOptions } from "./part-054.ts";
+import type { VideoFrameInit, VideoFrameMetadata, VideoMatrixCoefficients, VideoPixelFormat, VideoTransferCharacteristics, WaveShaperOptions } from "./part-055.ts";
 
-export interface TextMetrics {
-	readonly width: number;
-	readonly actualBoundingBoxLeft: number;
-	readonly actualBoundingBoxRight: number;
-	readonly fontBoundingBoxAscent: number;
-	readonly fontBoundingBoxDescent: number;
-	readonly actualBoundingBoxAscent: number;
-	readonly actualBoundingBoxDescent: number;
-	readonly emHeightAscent?: number;
-	readonly emHeightDescent?: number;
-	readonly hangingBaseline: number;
-	readonly alphabeticBaseline: number;
-	readonly ideographicBaseline: number;
+export interface IIRFilterNode extends AudioNode {
+	getFrequencyResponse(frequencyHz: unknown, magResponse: unknown, phaseResponse: unknown): void;
 }
 
-export interface TextMetricsConstructor extends Function {
-	readonly prototype: TextMetrics;
+export interface IIRFilterNodeConstructor extends Function {
+	new (context: BaseAudioContext, options: IIRFilterOptions): IIRFilterNode;
+	readonly prototype: IIRFilterNode;
 }
 
-export interface Path2D {
-	addPath(path: Path2D, transform?: DOMMatrix2DInit): void;
-	closePath(): void;
-	moveTo(x: number, y: number): void;
-	lineTo(x: number, y: number): void;
-	quadraticCurveTo(cpx: number, cpy: number, x: number, y: number): void;
-	bezierCurveTo(cp1x: number, cp1y: number, cp2x: number, cp2y: number, x: number, y: number): void;
-	arcTo(x1: number, y1: number, x2: number, y2: number, radius: number): void;
-	rect(x: number, y: number, w: number, h: number): void;
-	roundRect(x: number, y: number, w: number, h: number, radii?: number | DOMPointInit | Iterable<number | DOMPointInit>): void;
-	arc(x: number, y: number, radius: number, startAngle: number, endAngle: number, counterclockwise?: boolean): void;
-	ellipse(x: number, y: number, radiusX: number, radiusY: number, rotation: number, startAngle: number, endAngle: number, counterclockwise?: boolean): void;
+export interface MediaElementAudioSourceNode extends AudioNode {
+	readonly mediaElement: HTMLMediaElement;
 }
 
-export interface Path2DConstructor extends Function {
-	new (path?: Path2D | string): Path2D;
-	readonly prototype: Path2D;
+export interface MediaElementAudioSourceNodeConstructor extends Function {
+	new (context: AudioContext, options: MediaElementAudioSourceOptions): MediaElementAudioSourceNode;
+	readonly prototype: MediaElementAudioSourceNode;
 }
 
-export interface ImageBitmapRenderingContext {
-	readonly canvas: HTMLCanvasElement | OffscreenCanvas;
-	transferFromImageBitmap(bitmap: ImageBitmap | null): void;
+export interface MediaStreamAudioDestinationNode extends AudioNode {
+	readonly stream: MediaStream;
 }
 
-export interface ImageBitmapRenderingContextConstructor extends Function {
-	readonly prototype: ImageBitmapRenderingContext;
+export interface MediaStreamAudioDestinationNodeConstructor extends Function {
+	new (context: AudioContext, options?: AudioNodeOptions): MediaStreamAudioDestinationNode;
+	readonly prototype: MediaStreamAudioDestinationNode;
 }
 
-export interface OffscreenCanvas extends EventTarget {
-	width: number;
-	height: number;
-	getContext(contextId: OffscreenRenderingContextId, options?: unknown): OffscreenCanvasRenderingContext2D | ImageBitmapRenderingContext | WebGLRenderingContext | WebGL2RenderingContext | GPUCanvasContext | null;
-	transferToImageBitmap(): ImageBitmap;
-	convertToBlob(options?: ImageEncodeOptions): Promise<Blob>;
-	oncontextlost?: unknown;
-	oncontextrestored?: unknown;
+export interface MediaStreamAudioSourceNode extends AudioNode {
+	readonly mediaStream: MediaStream;
 }
 
-export interface OffscreenCanvasConstructor extends Function {
-	new (width: number, height: number): OffscreenCanvas;
-	readonly prototype: OffscreenCanvas;
+export interface MediaStreamAudioSourceNodeConstructor extends Function {
+	new (context: AudioContext, options: MediaStreamAudioSourceOptions): MediaStreamAudioSourceNode;
+	readonly prototype: MediaStreamAudioSourceNode;
 }
 
-export interface OffscreenCanvasRenderingContext2D {
-	readonly canvas: OffscreenCanvas;
-	getContextAttributes?(): CanvasRenderingContext2DSettings;
-	save(): void;
-	restore(): void;
-	reset(): void;
-	isContextLost?(): boolean;
-	scale(x: number, y: number): void;
-	rotate(angle: number): void;
-	translate(x: number, y: number): void;
-	transform(a: number, b: number, c: number, d: number, e: number, f: number): void;
-	getTransform(): DOMMatrix;
-	setTransform(a: number, b: number, c: number, d: number, e: number, f: number): void;
-	setTransform(transform?: DOMMatrix2DInit): void;
-	resetTransform(): void;
-	globalAlpha: number;
-	globalCompositeOperation: string;
-	imageSmoothingEnabled: boolean;
-	imageSmoothingQuality?: ImageSmoothingQuality;
-	strokeStyle: string | CanvasGradient | CanvasPattern;
-	fillStyle: string | CanvasGradient | CanvasPattern;
-	createLinearGradient(x0: number, y0: number, x1: number, y1: number): CanvasGradient;
-	createRadialGradient(x0: number, y0: number, r0: number, x1: number, y1: number, r1: number): CanvasGradient;
-	createConicGradient(startAngle: number, x: number, y: number): CanvasGradient;
-	createPattern(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame, repetition: string): CanvasPattern | null;
-	shadowOffsetX: number;
-	shadowOffsetY: number;
-	shadowBlur: number;
-	shadowColor: string;
-	filter?: string;
-	clearRect(x: number, y: number, w: number, h: number): void;
-	fillRect(x: number, y: number, w: number, h: number): void;
-	strokeRect(x: number, y: number, w: number, h: number): void;
-	beginPath(): void;
-	fill(fillRule?: CanvasFillRule): void;
-	fill(path: Path2D, fillRule?: CanvasFillRule): void;
-	stroke(): void;
-	stroke(path: Path2D): void;
-	clip(fillRule?: CanvasFillRule): void;
-	clip(path: Path2D, fillRule?: CanvasFillRule): void;
-	isPointInPath(x: number, y: number, fillRule?: CanvasFillRule): boolean;
-	isPointInPath(path: Path2D, x: number, y: number, fillRule?: CanvasFillRule): boolean;
-	isPointInStroke(x: number, y: number): boolean;
-	isPointInStroke(path: Path2D, x: number, y: number): boolean;
-	fillText(text: string, x: number, y: number, maxWidth?: number): void;
-	strokeText(text: string, x: number, y: number, maxWidth?: number): void;
-	measureText(text: string): TextMetrics;
-	drawImage(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame, dx: number, dy: number): void;
-	drawImage(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame, dx: number, dy: number, dw: number, dh: number): void;
-	drawImage(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number): void;
-	createImageData(sw: number, sh: number, settings?: ImageDataSettings): ImageData;
-	createImageData(imageData: ImageData): ImageData;
-	getImageData(sx: number, sy: number, sw: number, sh: number, settings?: ImageDataSettings): ImageData;
-	putImageData(imageData: ImageData, dx: number, dy: number): void;
-	putImageData(imageData: ImageData, dx: number, dy: number, dirtyX: number, dirtyY: number, dirtyWidth: number, dirtyHeight: number): void;
-	lineWidth: number;
-	lineCap: CanvasLineCap;
-	lineJoin: CanvasLineJoin;
-	miterLimit: number;
-	setLineDash(segments: Iterable<number>): void;
-	getLineDash(): Iterable<number>;
-	lineDashOffset: number;
-	lang?: string;
-	font?: string;
-	textAlign: CanvasTextAlign;
-	textBaseline: CanvasTextBaseline;
-	direction: CanvasDirection;
-	letterSpacing?: string;
-	fontKerning?: CanvasFontKerning;
-	fontStretch?: CanvasFontStretch;
-	fontVariantCaps?: CanvasFontVariantCaps;
-	textRendering?: CanvasTextRendering;
-	wordSpacing?: string;
-	closePath(): void;
-	moveTo(x: number, y: number): void;
-	lineTo(x: number, y: number): void;
-	quadraticCurveTo(cpx: number, cpy: number, x: number, y: number): void;
-	bezierCurveTo(cp1x: number, cp1y: number, cp2x: number, cp2y: number, x: number, y: number): void;
-	arcTo(x1: number, y1: number, x2: number, y2: number, radius: number): void;
-	rect(x: number, y: number, w: number, h: number): void;
-	roundRect(x: number, y: number, w: number, h: number, radii?: number | DOMPointInit | Iterable<number | DOMPointInit>): void;
-	arc(x: number, y: number, radius: number, startAngle: number, endAngle: number, counterclockwise?: boolean): void;
-	ellipse(x: number, y: number, radiusX: number, radiusY: number, rotation: number, startAngle: number, endAngle: number, counterclockwise?: boolean): void;
+export interface MediaStreamTrackAudioSourceNode extends AudioNode {
+
 }
 
-export interface OffscreenCanvasRenderingContext2DConstructor extends Function {
-	readonly prototype: OffscreenCanvasRenderingContext2D;
+export interface MediaStreamTrackAudioSourceNodeConstructor extends Function {
+	new (context: AudioContext, options: MediaStreamTrackAudioSourceOptions): MediaStreamTrackAudioSourceNode;
+	readonly prototype: MediaStreamTrackAudioSourceNode;
 }
 
-export interface CustomElementRegistry {
-	define(name: string, constructor: unknown, options?: ElementDefinitionOptions): void;
-	get?(name: string): unknown;
-	getName?(constructor: unknown): string | null;
-	whenDefined(name: string): Promise<unknown>;
-	upgrade(root: Node): void;
-	initialize?(root: Node): void;
+export interface OscillatorNode extends AudioScheduledSourceNode {
+	type: OscillatorType;
+	readonly frequency: AudioParam;
+	readonly detune: AudioParam;
+	setPeriodicWave(periodicWave: PeriodicWave): void;
 }
 
-export interface CustomElementRegistryConstructor extends Function {
-	new (): CustomElementRegistry;
-	readonly prototype: CustomElementRegistry;
+export interface OscillatorNodeConstructor extends Function {
+	new (context: BaseAudioContext, options?: OscillatorOptions): OscillatorNode;
+	readonly prototype: OscillatorNode;
 }
 
-export interface ElementInternals {
-	readonly shadowRoot: ShadowRoot | null;
-	setFormValue(value: File | string | URL | FormData | null, state?: File | string | URL | FormData | null): void;
-	readonly form: HTMLFormElement | null;
-	setValidity(flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement): void;
-	readonly willValidate: boolean;
-	readonly validity: ValidityState;
-	readonly validationMessage: string;
-	checkValidity(): boolean;
-	reportValidity(): boolean;
-	readonly labels: NodeList;
-	readonly states?: CustomStateSet;
-	role: string | null;
-	ariaActiveDescendantElement?: Element | null;
-	ariaAtomic: string | null;
-	ariaAutoComplete: string | null;
-	ariaBrailleLabel?: string | null;
-	ariaBrailleRoleDescription?: string | null;
-	ariaBusy: string | null;
-	ariaChecked: string | null;
-	ariaColCount: string | null;
-	ariaColIndex: string | null;
-	ariaColIndexText?: string | null;
-	ariaColSpan: string | null;
-	ariaControlsElements?: Iterable<Element> | null;
-	ariaCurrent: string | null;
-	ariaDescribedByElements?: Iterable<Element> | null;
-	ariaDescription?: string | null;
-	ariaDetailsElements?: Iterable<Element> | null;
-	ariaDisabled: string | null;
-	ariaErrorMessageElements?: Iterable<Element> | null;
-	ariaExpanded: string | null;
-	ariaFlowToElements?: Iterable<Element> | null;
-	ariaHasPopup: string | null;
-	ariaHidden: string | null;
-	ariaInvalid: string | null;
-	ariaKeyShortcuts: string | null;
-	ariaLabel: string | null;
-	ariaLabelledByElements?: Iterable<Element> | null;
-	ariaLevel: string | null;
-	ariaLive: string | null;
-	ariaModal: string | null;
-	ariaMultiLine: string | null;
-	ariaMultiSelectable: string | null;
-	ariaOrientation: string | null;
-	ariaOwnsElements?: Iterable<Element> | null;
-	ariaPlaceholder: string | null;
-	ariaPosInSet: string | null;
-	ariaPressed: string | null;
-	ariaReadOnly: string | null;
-	ariaRelevant: string | null;
-	ariaRequired: string | null;
-	ariaRoleDescription: string | null;
-	ariaRowCount: string | null;
-	ariaRowIndex: string | null;
-	ariaRowIndexText?: string | null;
-	ariaRowSpan: string | null;
-	ariaSelected: string | null;
-	ariaSetSize: string | null;
-	ariaSort: string | null;
-	ariaValueMax: string | null;
-	ariaValueMin: string | null;
-	ariaValueNow: string | null;
-	ariaValueText: string | null;
+export interface PannerNode extends AudioNode {
+	panningModel: PanningModelType;
+	readonly positionX: AudioParam;
+	readonly positionY: AudioParam;
+	readonly positionZ: AudioParam;
+	readonly orientationX: AudioParam;
+	readonly orientationY: AudioParam;
+	readonly orientationZ: AudioParam;
+	distanceModel: DistanceModelType;
+	refDistance: number;
+	maxDistance: number;
+	rolloffFactor: number;
+	coneInnerAngle: number;
+	coneOuterAngle: number;
+	coneOuterGain: number;
+	setPosition(x: number, y: number, z: number): void;
+	setOrientation(x: number, y: number, z: number): void;
 }
 
-export interface ElementInternalsConstructor extends Function {
-	readonly prototype: ElementInternals;
+export interface PannerNodeConstructor extends Function {
+	new (context: BaseAudioContext, options?: PannerOptions): PannerNode;
+	readonly prototype: PannerNode;
 }
 
-export interface CustomStateSet {
+export interface PeriodicWave {
+
+}
+
+export interface PeriodicWaveConstructor extends Function {
+	new (context: BaseAudioContext, options?: PeriodicWaveOptions): PeriodicWave;
+	readonly prototype: PeriodicWave;
+}
+
+export interface ScriptProcessorNode extends AudioNode {
+	onaudioprocess: unknown;
+	readonly bufferSize: number;
+}
+
+export interface ScriptProcessorNodeConstructor extends Function {
+	readonly prototype: ScriptProcessorNode;
+}
+
+export interface StereoPannerNode extends AudioNode {
+	readonly pan: AudioParam;
+}
+
+export interface StereoPannerNodeConstructor extends Function {
+	new (context: BaseAudioContext, options?: StereoPannerOptions): StereoPannerNode;
+	readonly prototype: StereoPannerNode;
+}
+
+export interface WaveShaperNode extends AudioNode {
+	curve: unknown;
+	oversample: OverSampleType;
+}
+
+export interface WaveShaperNodeConstructor extends Function {
+	new (context: BaseAudioContext, options?: WaveShaperOptions): WaveShaperNode;
+	readonly prototype: WaveShaperNode;
+}
+
+export interface AudioWorklet extends Worklet {
+	readonly port?: MessagePort;
+}
+
+export interface AudioWorkletConstructor extends Function {
+	readonly prototype: AudioWorklet;
+}
+
+export interface AudioParamMap {
 	readonly size: number;
-	has(value: string): boolean;
-	values(): IterableIterator<string>;
-	add(value: string): CustomStateSet;
-	delete(value: string): boolean;
-	clear(): void;
+	get(key: string): AudioParam | undefined;
+	has(key: string): boolean;
+	entries(): IterableIterator<[string, AudioParam]>;
+	keys(): IterableIterator<string>;
+	values(): IterableIterator<AudioParam>;
 }
 
-export interface CustomStateSetConstructor extends Function {
-	readonly prototype: CustomStateSet;
+export interface AudioParamMapConstructor extends Function {
+	readonly prototype: AudioParamMap;
 }
 
-export interface VisibilityStateEntry extends PerformanceEntry {
-	readonly name: string;
-	readonly entryType: string;
-	readonly startTime: number;
-	readonly duration: number;
+export interface AudioWorkletNode extends AudioNode {
+	readonly parameters: AudioParamMap;
+	readonly port: MessagePort;
+	onprocessorerror: unknown;
 }
 
-export interface VisibilityStateEntryConstructor extends Function {
-	readonly prototype: VisibilityStateEntry;
+export interface AudioWorkletNodeConstructor extends Function {
+	new (context: BaseAudioContext, name: string, options?: AudioWorkletNodeOptions): AudioWorkletNode;
+	readonly prototype: AudioWorkletNode;
 }
 
-export interface UserActivation {
-	readonly hasBeenActive: boolean;
-	readonly isActive: boolean;
+export interface AudioPlaybackStats {
+	readonly underrunDuration: number;
+	readonly underrunEvents: number;
+	readonly totalDuration: number;
+	readonly averageLatency: number;
+	readonly minimumLatency: number;
+	readonly maximumLatency: number;
+	resetLatency(): void;
+	toJSON(): unknown;
 }
 
-export interface UserActivationConstructor extends Function {
-	readonly prototype: UserActivation;
+export interface AudioPlaybackStatsConstructor extends Function {
+	readonly prototype: AudioPlaybackStats;
 }
 
-export interface ToggleEvent extends Event {
-	readonly oldState: string;
-	readonly newState: string;
-	readonly source?: Element | null;
+export interface PublicKeyCredential extends Credential {
+	readonly rawId: ArrayBuffer;
+	readonly response: AuthenticatorResponse;
+	readonly authenticatorAttachment: string | null;
+	getClientExtensionResults(): AuthenticationExtensionsClientOutputs;
+	toJSON?(): unknown;
 }
 
-export interface ToggleEventConstructor extends Function {
-	new (type: string, eventInitDict?: ToggleEventInit): ToggleEvent;
-	readonly prototype: ToggleEvent;
+export interface PublicKeyCredentialConstructor extends Function {
+	readonly prototype: PublicKeyCredential;
+	isConditionalMediationAvailable(): Promise<boolean>;
+	isUserVerifyingPlatformAuthenticatorAvailable(): Promise<boolean>;
+	getClientCapabilities?(): Promise<Record<string, boolean>>;
+	parseCreationOptionsFromJSON?(options: PublicKeyCredentialCreationOptionsJSON): PublicKeyCredentialCreationOptions;
+	parseRequestOptionsFromJSON?(options: PublicKeyCredentialRequestOptionsJSON): PublicKeyCredentialRequestOptions;
+	signalUnknownCredential?(options: UnknownCredentialOptions): Promise<void>;
+	signalAllAcceptedCredentials?(options: AllAcceptedCredentialsOptions): Promise<void>;
+	signalCurrentUserDetails?(options: CurrentUserDetailsOptions): Promise<void>;
 }
 
-export interface CommandEvent extends Event {
-	readonly source: Element | null;
-	readonly command: string;
+export interface AuthenticatorResponse {
+	readonly clientDataJSON: ArrayBuffer;
 }
 
-export interface CommandEventConstructor extends Function {
-	new (type: string, eventInitDict?: CommandEventInit): CommandEvent;
-	readonly prototype: CommandEvent;
+export interface AuthenticatorResponseConstructor extends Function {
+	readonly prototype: AuthenticatorResponse;
 }
 
-export interface CloseWatcher extends EventTarget {
-	requestClose(): void;
+export interface AuthenticatorAttestationResponse extends AuthenticatorResponse {
+	readonly attestationObject: ArrayBuffer;
+	getTransports(): Iterable<string>;
+	getAuthenticatorData(): ArrayBuffer;
+	getPublicKey(): ArrayBuffer | null;
+	getPublicKeyAlgorithm(): number;
+}
+
+export interface AuthenticatorAttestationResponseConstructor extends Function {
+	readonly prototype: AuthenticatorAttestationResponse;
+}
+
+export interface AuthenticatorAssertionResponse extends AuthenticatorResponse {
+	readonly authenticatorData: ArrayBuffer;
+	readonly signature: ArrayBuffer;
+	readonly userHandle: ArrayBuffer | null;
+}
+
+export interface AuthenticatorAssertionResponseConstructor extends Function {
+	readonly prototype: AuthenticatorAssertionResponse;
+}
+
+export interface AudioDecoder extends EventTarget {
+	readonly state: CodecState;
+	readonly decodeQueueSize: number;
+	ondequeue?: unknown;
+	configure(config: AudioDecoderConfig): void;
+	decode(chunk: EncodedAudioChunk): void;
+	flush(): Promise<void>;
+	reset(): void;
 	close(): void;
-	destroy(): void;
-	oncancel: unknown;
-	onclose: unknown;
 }
 
-export interface CloseWatcherConstructor extends Function {
-	new (options?: CloseWatcherOptions): CloseWatcher;
-	readonly prototype: CloseWatcher;
+export interface AudioDecoderConstructor extends Function {
+	new (init: AudioDecoderInit): AudioDecoder;
+	readonly prototype: AudioDecoder;
+	isConfigSupported(config: AudioDecoderConfig): Promise<AudioDecoderSupport>;
 }
 
-export interface DataTransfer {
-	dropEffect: string;
-	effectAllowed: string;
-	readonly items: DataTransferItemList;
-	setDragImage(image: Element, x: number, y: number): void;
-	readonly types: Iterable<string>;
-	getData(format: string): string;
-	setData(format: string, data: string): void;
-	clearData(format?: string): void;
-	readonly files: FileList;
+export interface VideoDecoder extends EventTarget {
+	readonly state: CodecState;
+	readonly decodeQueueSize: number;
+	ondequeue?: unknown;
+	configure(config: VideoDecoderConfig): void;
+	decode(chunk: EncodedVideoChunk): void;
+	flush(): Promise<void>;
+	reset(): void;
+	close(): void;
 }
 
-export interface DataTransferConstructor extends Function {
-	new (): DataTransfer;
-	readonly prototype: DataTransfer;
+export interface VideoDecoderConstructor extends Function {
+	new (init: VideoDecoderInit): VideoDecoder;
+	readonly prototype: VideoDecoder;
+	isConfigSupported(config: VideoDecoderConfig): Promise<VideoDecoderSupport>;
 }
 
-export interface DataTransferItemList {
-	readonly length: number;
-	add(data: string, type: string): DataTransferItem | null;
-	add(data: File): DataTransferItem | null;
-	remove(index: number): void;
-	clear(): void;
+export interface AudioEncoder extends EventTarget {
+	readonly state: CodecState;
+	readonly encodeQueueSize: number;
+	ondequeue?: unknown;
+	configure(config: AudioEncoderConfig): void;
+	encode(data: AudioData): void;
+	flush(): Promise<void>;
+	reset(): void;
+	close(): void;
 }
 
-export interface DataTransferItemListConstructor extends Function {
-	readonly prototype: DataTransferItemList;
+export interface AudioEncoderConstructor extends Function {
+	new (init: AudioEncoderInit): AudioEncoder;
+	readonly prototype: AudioEncoder;
+	isConfigSupported(config: AudioEncoderConfig): Promise<AudioEncoderSupport>;
 }
 
-export interface DataTransferItem {
-	readonly kind: string;
-	readonly type: string;
-	getAsString(callback: Function | null): void;
-	getAsFile(): File | null;
-	getAsFileSystemHandle?(): Promise<FileSystemHandle | null>;
-	webkitGetAsEntry?(): FileSystemEntry | null;
+export interface VideoEncoder extends EventTarget {
+	readonly state: CodecState;
+	readonly encodeQueueSize: number;
+	ondequeue?: unknown;
+	configure(config: VideoEncoderConfig): void;
+	encode(frame: VideoFrame, options?: VideoEncoderEncodeOptions): void;
+	flush(): Promise<void>;
+	reset(): void;
+	close(): void;
 }
 
-export interface DataTransferItemConstructor extends Function {
-	readonly prototype: DataTransferItem;
+export interface VideoEncoderConstructor extends Function {
+	new (init: VideoEncoderInit): VideoEncoder;
+	readonly prototype: VideoEncoder;
+	isConfigSupported(config: VideoEncoderConfig): Promise<VideoEncoderSupport>;
 }
 
-export interface DragEvent extends MouseEvent {
-	readonly dataTransfer: DataTransfer | null;
+export interface EncodedAudioChunk {
+	readonly type: EncodedAudioChunkType;
+	readonly timestamp: number;
+	readonly duration: number | null;
+	readonly byteLength: number;
+	copyTo(destination: ArrayBufferLike | ArrayBufferView): void;
 }
 
-export interface DragEventConstructor extends Function {
-	new (type: string, eventInitDict?: DragEventInit): DragEvent;
-	readonly prototype: DragEvent;
+export interface EncodedAudioChunkConstructor extends Function {
+	new (init: EncodedAudioChunkInit): EncodedAudioChunk;
+	readonly prototype: EncodedAudioChunk;
 }
 
-export interface Origin {
-	readonly opaque: boolean;
-	isSameOrigin(other: Origin): boolean;
-	isSameSite(other: Origin): boolean;
+export interface EncodedVideoChunk {
+	readonly type: EncodedVideoChunkType;
+	readonly timestamp: number;
+	readonly duration: number | null;
+	readonly byteLength: number;
+	copyTo(destination: ArrayBufferLike | ArrayBufferView): void;
 }
 
-export interface OriginConstructor extends Function {
-	new (): Origin;
-	readonly prototype: Origin;
-	from(value: unknown): Origin;
+export interface EncodedVideoChunkConstructor extends Function {
+	new (init: EncodedVideoChunkInit): EncodedVideoChunk;
+	readonly prototype: EncodedVideoChunk;
+}
+
+export interface AudioData {
+	readonly format: AudioSampleFormat | null;
+	readonly sampleRate: number;
+	readonly numberOfFrames: number;
+	readonly numberOfChannels: number;
+	readonly duration: number;
+	readonly timestamp: number;
+	allocationSize(options: AudioDataCopyToOptions): number;
+	copyTo(destination: ArrayBufferLike | ArrayBufferView, options: AudioDataCopyToOptions): void;
+	clone(): AudioData;
+	close(): void;
+}
+
+export interface AudioDataConstructor extends Function {
+	new (init: AudioDataInit): AudioData;
+	readonly prototype: AudioData;
+}
+
+export interface VideoFrame {
+	readonly format: VideoPixelFormat | null;
+	readonly codedWidth: number;
+	readonly codedHeight: number;
+	readonly codedRect: DOMRectReadOnly | null;
+	readonly visibleRect: DOMRectReadOnly | null;
+	readonly rotation?: number;
+	readonly flip?: boolean;
+	readonly displayWidth: number;
+	readonly displayHeight: number;
+	readonly duration: number | null;
+	readonly timestamp: number;
+	readonly colorSpace: VideoColorSpace;
+	metadata?(): VideoFrameMetadata;
+	allocationSize(options?: VideoFrameCopyToOptions): number;
+	copyTo(destination: ArrayBufferLike | ArrayBufferView, options?: VideoFrameCopyToOptions): Promise<Iterable<PlaneLayout>>;
+	clone(): VideoFrame;
+	close(): void;
+}
+
+export interface VideoFrameConstructor extends Function {
+	new (image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame, init?: VideoFrameInit): VideoFrame;
+	new (data: ArrayBufferLike | ArrayBufferView, init: VideoFrameBufferInit): VideoFrame;
+	readonly prototype: VideoFrame;
+}
+
+export interface VideoColorSpace {
+	readonly primaries: VideoColorPrimaries | null;
+	readonly transfer: VideoTransferCharacteristics | null;
+	readonly matrix: VideoMatrixCoefficients | null;
+	readonly fullRange: boolean | null;
+	toJSON(): VideoColorSpaceInit;
+}
+
+export interface VideoColorSpaceConstructor extends Function {
+	new (init?: VideoColorSpaceInit): VideoColorSpace;
+	readonly prototype: VideoColorSpace;
 }
 

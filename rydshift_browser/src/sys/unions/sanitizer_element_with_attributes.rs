@@ -169,30 +169,30 @@ pub enum ImageDataArray {
     Float16Array(JsValue),
 }
 
-/// One of the platform's types the union `StringOrAudioSinkInfo` holds.
+/// One of the platform's types the union `TrustedScriptUrlOrString` holds.
 #[cfg_attr(rydshift, rydshift::host(union))]
 #[derive(Clone)]
-pub enum StringOrAudioSinkInfo {
+pub enum TrustedScriptUrlOrString {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedScriptURL"))]
+    TrustedScriptUrl(TrustedScriptUrl),
     #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioSinkInfo"))]
-    AudioSinkInfo(AudioSinkInfo),
 }
 
-impl From<String> for StringOrAudioSinkInfo {
+impl From<TrustedScriptUrl> for TrustedScriptUrlOrString {
+    fn from(value: TrustedScriptUrl) -> Self {
+        TrustedScriptUrlOrString::TrustedScriptUrl(value)
+    }
+}
+
+impl From<String> for TrustedScriptUrlOrString {
     fn from(value: String) -> Self {
-        StringOrAudioSinkInfo::String(value)
+        TrustedScriptUrlOrString::String(value)
     }
 }
 
-impl From<&str> for StringOrAudioSinkInfo {
+impl From<&str> for TrustedScriptUrlOrString {
     fn from(value: &str) -> Self {
-        StringOrAudioSinkInfo::String(value.to_string())
-    }
-}
-
-impl From<AudioSinkInfo> for StringOrAudioSinkInfo {
-    fn from(value: AudioSinkInfo) -> Self {
-        StringOrAudioSinkInfo::AudioSinkInfo(value)
+        TrustedScriptUrlOrString::String(value.to_string())
     }
 }

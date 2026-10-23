@@ -48,3 +48,21 @@ impl EventCounts {
         match self.absent {}
     }
 }
+
+impl Performance {
+    /// `Performance.eventCounts`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Performance.eventCounts`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "eventCounts"))]
+    pub fn event_counts(&self, feature: crate::features::PerformanceEventCounts) -> EventCounts {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Performance.interactionCount`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Performance.interactionCount`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "interactionCount"))]
+    pub fn interaction_count(&self, feature: crate::features::PerformanceInteractionCount) -> u64 {
+        let _ = feature;
+        match self.absent {}
+    }
+}

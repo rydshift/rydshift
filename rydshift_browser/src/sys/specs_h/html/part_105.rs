@@ -4,219 +4,118 @@
 // again; never edit it.
 
 impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.stroke`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stroke"))]
-    pub fn stroke_with_path_2_d(&self, path: &Path2D) {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.clip`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
-    pub fn clip(&self) {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.clip`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
-    pub fn clip_with_canvas_fill_rule(&self, fill_rule: CanvasFillRule) {
-        let _ = fill_rule;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.clip`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
-    pub fn clip_with_path_2_d(&self, path: &Path2D) {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.clip`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
-    pub fn clip_with_path_2_d_and_canvas_fill_rule(
+    /// `CanvasRenderingContext2D.letterSpacing`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.letterSpacing`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "letterSpacing"))]
+    pub fn letter_spacing(
         &self,
-        path: &Path2D,
-        fill_rule: CanvasFillRule,
+        feature: crate::features::CanvasRenderingContext2DLetterSpacing,
+    ) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `CanvasRenderingContext2D.letterSpacing`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.letterSpacing`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "letterSpacing"))]
+    pub fn set_letter_spacing(
+        &self,
+        feature: crate::features::CanvasRenderingContext2DLetterSpacing,
+        value: &str,
     ) {
-        let _ = (path, fill_rule);
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.isPointInPath`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
-    pub fn is_point_in_path_with_unrestricted_double_and_unrestricted_double(
+    /// `CanvasRenderingContext2D.fontKerning`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontKerning`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontKerning"))]
+    pub fn font_kerning(
         &self,
-        x: f64,
-        y: f64,
-    ) -> bool {
-        let _ = (x, y);
+        feature: crate::features::CanvasRenderingContext2DFontKerning,
+    ) -> CanvasFontKerning {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.isPointInPath`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
-    pub fn is_point_in_path_with_unrestricted_double_and_unrestricted_double_and_canvas_fill_rule(
+    /// `CanvasRenderingContext2D.fontKerning`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontKerning`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "fontKerning"))]
+    pub fn set_font_kerning(
         &self,
-        x: f64,
-        y: f64,
-        fill_rule: CanvasFillRule,
-    ) -> bool {
-        let _ = (x, y, fill_rule);
+        feature: crate::features::CanvasRenderingContext2DFontKerning,
+        value: CanvasFontKerning,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.isPointInPath`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
-    pub fn is_point_in_path_with_path_2_d_and_unrestricted_double_and_unrestricted_double(
+    /// `CanvasRenderingContext2D.fontStretch`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontStretch`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontStretch"))]
+    pub fn font_stretch(
         &self,
-        path: &Path2D,
-        x: f64,
-        y: f64,
-    ) -> bool {
-        let _ = (path, x, y);
+        feature: crate::features::CanvasRenderingContext2DFontStretch,
+    ) -> CanvasFontStretch {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.isPointInPath`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
-    pub fn is_point_in_path_with_path_2_d_and_unrestricted_double_and_unrestricted_double_and_canvas_fill_rule(
+    /// `CanvasRenderingContext2D.fontStretch`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontStretch`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "fontStretch"))]
+    pub fn set_font_stretch(
         &self,
-        path: &Path2D,
-        x: f64,
-        y: f64,
-        fill_rule: CanvasFillRule,
-    ) -> bool {
-        let _ = (path, x, y, fill_rule);
+        feature: crate::features::CanvasRenderingContext2DFontStretch,
+        value: CanvasFontStretch,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.isPointInStroke`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
-    pub fn is_point_in_stroke_with_unrestricted_double_and_unrestricted_double(
+    /// `CanvasRenderingContext2D.fontVariantCaps`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontVariantCaps`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontVariantCaps"))]
+    pub fn font_variant_caps(
         &self,
-        x: f64,
-        y: f64,
-    ) -> bool {
-        let _ = (x, y);
+        feature: crate::features::CanvasRenderingContext2DFontVariantCaps,
+    ) -> CanvasFontVariantCaps {
+        let _ = feature;
         match self.absent {}
     }
-}
 
-impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.isPointInStroke`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
-    pub fn is_point_in_stroke_with_path_2_d_and_unrestricted_double_and_unrestricted_double(
+    /// `CanvasRenderingContext2D.fontVariantCaps`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontVariantCaps`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "fontVariantCaps"))]
+    pub fn set_font_variant_caps(
         &self,
-        path: &Path2D,
-        x: f64,
-        y: f64,
-    ) -> bool {
-        let _ = (path, x, y);
+        feature: crate::features::CanvasRenderingContext2DFontVariantCaps,
+        value: CanvasFontVariantCaps,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.drawFocusIfNeeded`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawFocusIfNeeded", throws))]
-    pub fn draw_focus_if_needed_with_element(&self, element: &Element) -> Result<(), JsError> {
-        let _ = element;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.drawFocusIfNeeded`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawFocusIfNeeded", throws))]
-    pub fn draw_focus_if_needed_with_path_2_d_and_element(
+    /// `CanvasRenderingContext2D.textRendering`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.textRendering`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "textRendering"))]
+    pub fn text_rendering(
         &self,
-        path: &Path2D,
-        element: &Element,
-    ) -> Result<(), JsError> {
-        let _ = (path, element);
+        feature: crate::features::CanvasRenderingContext2DTextRendering,
+    ) -> CanvasTextRendering {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fillText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
-    pub fn fill_text(&self, text: &str, x: f64, y: f64) {
-        let _ = (text, x, y);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.fillText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
-    pub fn fill_text_with_max_width(&self, text: &str, x: f64, y: f64, max_width: f64) {
-        let _ = (text, x, y, max_width);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.strokeText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
-    pub fn stroke_text(&self, text: &str, x: f64, y: f64) -> Result<(), JsError> {
-        let _ = (text, x, y);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.strokeText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
-    pub fn stroke_text_with_max_width(
+    /// `CanvasRenderingContext2D.textRendering`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.textRendering`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "textRendering"))]
+    pub fn set_text_rendering(
         &self,
-        text: &str,
-        x: f64,
-        y: f64,
-        max_width: f64,
-    ) -> Result<(), JsError> {
-        let _ = (text, x, y, max_width);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.measureText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "measureText", throws))]
-    pub fn measure_text(&self, text: &str) -> Result<TextMetrics, JsError> {
-        let _ = text;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.drawImage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
-    pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double(
-        &self,
-        image: CanvasImageSource,
-        dx: f64,
-        dy: f64,
-    ) -> Result<(), InvalidStateError> {
-        let _ = (image, dx, dy);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.drawImage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
-    pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
-        &self,
-        image: CanvasImageSource,
-        dx: f64,
-        dy: f64,
-        dw: f64,
-        dh: f64,
-    ) -> Result<(), InvalidStateError> {
-        let _ = (image, dx, dy, dw, dh);
+        feature: crate::features::CanvasRenderingContext2DTextRendering,
+        value: CanvasTextRendering,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 }

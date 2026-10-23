@@ -144,15 +144,6 @@ impl CreateMonitor {
     }
 }
 
-impl LanguageModel {
-    /// `LanguageModel.destroy`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
-    pub fn destroy(&self) {
-        match self.absent {}
-    }
-}
-
 /// The enumeration `Availability`.
 #[cfg_attr(rydshift, rydshift::host(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -191,4 +182,24 @@ pub struct SummarizerCreateOptions {
     pub monitor: Option<JsFunction>,
     #[cfg_attr(rydshift, rydshift::host(member = "sharedContext"))]
     pub shared_context: Option<String>,
+}
+
+/// The dictionary `SummarizerCreateCoreOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct SummarizerCreateCoreOptions {
+    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    pub type_: Option<SummarizerType>,
+    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    pub format: Option<SummarizerFormat>,
+    #[cfg_attr(rydshift, rydshift::host(member = "length"))]
+    pub length: Option<SummarizerLength>,
+    #[cfg_attr(rydshift, rydshift::host(member = "preference"))]
+    pub preference: Option<PerformancePreference>,
+    #[cfg_attr(rydshift, rydshift::host(member = "expectedInputLanguages"))]
+    pub expected_input_languages: Option<Vec<String>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "expectedContextLanguages"))]
+    pub expected_context_languages: Option<Vec<String>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "outputLanguage"))]
+    pub output_language: Option<String>,
 }

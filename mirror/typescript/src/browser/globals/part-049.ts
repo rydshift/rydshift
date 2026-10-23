@@ -1,19 +1,56 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { FileSystemHandle } from "./part-001.ts";
-import type { ViewTransition } from "./part-024.ts";
-import type { NavigationActivation } from "./part-033.ts";
-import type { Sanitizer } from "./part-034.ts";
-import type { AudioBuffer, PeriodicWave } from "./part-036.ts";
-import type { URL } from "./part-038.ts";
+import type { ViewTransition } from "./part-007.ts";
+import type { FileSystemHandle } from "./part-013.ts";
+import type { NavigationActivation } from "./part-020.ts";
+import type { Sanitizer } from "./part-021.ts";
+import type { Notification } from "./part-025.ts";
+import type { URL } from "./part-029.ts";
+import type { AudioBuffer } from "./part-031.ts";
+import type { PeriodicWave } from "./part-032.ts";
 import type { AddressErrors } from "./part-039.ts";
 import type { AudioContextRenderSizeCategory } from "./part-040.ts";
 import type { ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
 import type { DistanceModelType } from "./part-042.ts";
 import type { FilePickerAcceptType, FillMode } from "./part-043.ts";
-import type { NotificationAction, NotificationDirection } from "./part-048.ts";
 import type { PlaybackDirection } from "./part-050.ts";
 import type { SanitizerConfig, SanitizerPresets } from "./part-052.ts";
 import type { WellKnownDirectory } from "./part-055.ts";
+
+export interface NavigationResult {
+
+}
+
+export type NavigationScrollBehavior = "after-transition" | "manual";
+
+export type NavigationTimingType = "navigate" | "reload" | "back_forward";
+
+export type NavigationType = "push" | "replace" | "reload" | "traverse";
+
+export interface NavigationUpdateCurrentEntryOptions {
+	state: unknown;
+}
+
+export interface NavigatorUABrandVersion {
+	brand?: string;
+	version?: string;
+}
+
+export interface NotificationAction {
+	action: string;
+	title: string;
+	navigate?: string;
+	icon?: string;
+}
+
+export type NotificationDirection = "auto" | "ltr" | "rtl";
+
+export interface NotificationEventInit {
+	bubbles?: boolean;
+	cancelable?: boolean;
+	composed?: boolean;
+	notification: Notification;
+	action?: string;
+}
 
 export interface NotificationOptions {
 	dir?: NotificationDirection;
@@ -315,41 +352,4 @@ export interface PerformanceMarkOptions {
 	detail?: unknown;
 	startTime?: number;
 }
-
-export interface PerformanceMeasureOptions {
-	detail?: unknown;
-	start?: string | number;
-	duration?: number;
-	end?: string | number;
-}
-
-export interface PerformanceObserverInit {
-	entryTypes?: Iterable<string>;
-	type?: string;
-	buffered?: boolean;
-	durationThreshold?: number;
-}
-
-export type PerformancePreference = "auto" | "speed" | "capability";
-
-export type PerformanceTimingConfidenceValue = "high" | "low";
-
-export interface PeriodicSyncEventInit {
-	bubbles?: boolean;
-	cancelable?: boolean;
-	composed?: boolean;
-	tag: string;
-}
-
-export interface PeriodicWaveConstraints {
-	disableNormalization?: boolean;
-}
-
-export interface PeriodicWaveOptions {
-	disableNormalization?: boolean;
-	real?: Iterable<number>;
-	imag?: Iterable<number>;
-}
-
-export type PermissionState = "granted" | "denied" | "prompt";
 

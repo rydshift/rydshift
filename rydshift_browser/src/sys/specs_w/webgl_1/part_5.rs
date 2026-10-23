@@ -3,166 +3,164 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl WebGl2RenderingContext {
-    /// `WebGL2RenderingContext.isTexture`.
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.colorMask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isTexture"))]
-    pub fn is_texture(&self, texture: Option<&WebGlTexture>) -> bool {
-        let _ = texture;
+    #[cfg_attr(rydshift, rydshift::host(method = "colorMask"))]
+    pub fn color_mask(&self, red: bool, green: bool, blue: bool, alpha: bool) {
+        let _ = (red, green, blue, alpha);
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.lineWidth`.
+    /// `WebGLRenderingContext.compileShader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "lineWidth"))]
-    pub fn line_width(&self, width: f32) {
-        let _ = width;
+    #[cfg_attr(rydshift, rydshift::host(method = "compileShader"))]
+    pub fn compile_shader(&self, shader: &WebGlShader) {
+        let _ = shader;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.linkProgram`.
+    /// `WebGLRenderingContext.copyTexImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "linkProgram"))]
-    pub fn link_program(&self, program: &WebGlProgram) {
-        let _ = program;
+    #[cfg_attr(rydshift, rydshift::host(method = "copyTexImage2D"))]
+    pub fn copy_tex_image_2_d(&self, arguments: WebGlRenderingContextCopyTexImage2DArguments) {
+        let _ = arguments;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.pixelStorei`.
+    /// `WebGLRenderingContext.copyTexSubImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "pixelStorei"))]
-    pub fn pixel_storei(&self, pname: u32, param: i32) {
-        let _ = (pname, param);
+    #[cfg_attr(rydshift, rydshift::host(method = "copyTexSubImage2D"))]
+    pub fn copy_tex_sub_image_2_d(
+        &self,
+        arguments: WebGlRenderingContextCopyTexSubImage2DArguments,
+    ) {
+        let _ = arguments;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.polygonOffset`.
+    /// `WebGLRenderingContext.createBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "polygonOffset"))]
-    pub fn polygon_offset(&self, factor: f32, units: f32) {
-        let _ = (factor, units);
+    #[cfg_attr(rydshift, rydshift::host(method = "createBuffer"))]
+    pub fn create_buffer(&self) -> WebGlBuffer {
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.renderbufferStorage`.
+    /// `WebGLRenderingContext.createFramebuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "renderbufferStorage"))]
-    pub fn renderbuffer_storage(&self, target: u32, internalformat: u32, width: i32, height: i32) {
-        let _ = (target, internalformat, width, height);
+    #[cfg_attr(rydshift, rydshift::host(method = "createFramebuffer"))]
+    pub fn create_framebuffer(&self) -> WebGlFramebuffer {
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.sampleCoverage`.
+    /// `WebGLRenderingContext.createProgram`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "sampleCoverage"))]
-    pub fn sample_coverage(&self, value: f32, invert: bool) {
-        let _ = (value, invert);
+    #[cfg_attr(rydshift, rydshift::host(method = "createProgram"))]
+    pub fn create_program(&self) -> WebGlProgram {
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.scissor`.
+    /// `WebGLRenderingContext.createRenderbuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scissor"))]
-    pub fn scissor(&self, x: i32, y: i32, width: i32, height: i32) {
-        let _ = (x, y, width, height);
+    #[cfg_attr(rydshift, rydshift::host(method = "createRenderbuffer"))]
+    pub fn create_renderbuffer(&self) -> WebGlRenderbuffer {
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.shaderSource`.
+    /// `WebGLRenderingContext.createShader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "shaderSource"))]
-    pub fn shader_source(&self, shader: &WebGlShader, source: &str) {
-        let _ = (shader, source);
+    #[cfg_attr(rydshift, rydshift::host(method = "createShader"))]
+    pub fn create_shader(&self, type_: u32) -> Option<WebGlShader> {
+        let _ = type_;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.stencilFunc`.
+    /// `WebGLRenderingContext.createTexture`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stencilFunc"))]
-    pub fn stencil_func(&self, func: u32, ref_: i32, mask: u32) {
-        let _ = (func, ref_, mask);
+    #[cfg_attr(rydshift, rydshift::host(method = "createTexture"))]
+    pub fn create_texture(&self) -> WebGlTexture {
         match self.absent {}
     }
 }
 
-impl WebGl2RenderingContext {
-    /// `WebGL2RenderingContext.stencilFuncSeparate`.
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.cullFace`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stencilFuncSeparate"))]
-    pub fn stencil_func_separate(&self, face: u32, func: u32, ref_: i32, mask: u32) {
-        let _ = (face, func, ref_, mask);
+    #[cfg_attr(rydshift, rydshift::host(method = "cullFace"))]
+    pub fn cull_face(&self, mode: u32) {
+        let _ = mode;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.stencilMask`.
+    /// `WebGLRenderingContext.deleteBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stencilMask"))]
-    pub fn stencil_mask(&self, mask: u32) {
-        let _ = mask;
+    #[cfg_attr(rydshift, rydshift::host(method = "deleteBuffer"))]
+    pub fn delete_buffer(&self, buffer: Option<&WebGlBuffer>) {
+        let _ = buffer;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.stencilMaskSeparate`.
+    /// `WebGLRenderingContext.deleteFramebuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stencilMaskSeparate"))]
-    pub fn stencil_mask_separate(&self, face: u32, mask: u32) {
-        let _ = (face, mask);
+    #[cfg_attr(rydshift, rydshift::host(method = "deleteFramebuffer"))]
+    pub fn delete_framebuffer(&self, framebuffer: Option<&WebGlFramebuffer>) {
+        let _ = framebuffer;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.stencilOp`.
+    /// `WebGLRenderingContext.deleteProgram`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stencilOp"))]
-    pub fn stencil_op(&self, fail: u32, zfail: u32, zpass: u32) {
-        let _ = (fail, zfail, zpass);
+    #[cfg_attr(rydshift, rydshift::host(method = "deleteProgram"))]
+    pub fn delete_program(&self, program: Option<&WebGlProgram>) {
+        let _ = program;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.stencilOpSeparate`.
+    /// `WebGLRenderingContext.deleteRenderbuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stencilOpSeparate"))]
-    pub fn stencil_op_separate(&self, face: u32, fail: u32, zfail: u32, zpass: u32) {
-        let _ = (face, fail, zfail, zpass);
+    #[cfg_attr(rydshift, rydshift::host(method = "deleteRenderbuffer"))]
+    pub fn delete_renderbuffer(&self, renderbuffer: Option<&WebGlRenderbuffer>) {
+        let _ = renderbuffer;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.texParameterf`.
+    /// `WebGLRenderingContext.deleteShader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texParameterf"))]
-    pub fn tex_parameterf(&self, target: u32, pname: u32, param: f32) {
-        let _ = (target, pname, param);
+    #[cfg_attr(rydshift, rydshift::host(method = "deleteShader"))]
+    pub fn delete_shader(&self, shader: Option<&WebGlShader>) {
+        let _ = shader;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.texParameteri`.
+    /// `WebGLRenderingContext.deleteTexture`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texParameteri"))]
-    pub fn tex_parameteri(&self, target: u32, pname: u32, param: i32) {
-        let _ = (target, pname, param);
+    #[cfg_attr(rydshift, rydshift::host(method = "deleteTexture"))]
+    pub fn delete_texture(&self, texture: Option<&WebGlTexture>) {
+        let _ = texture;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.uniform1f`.
+    /// `WebGLRenderingContext.depthFunc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1f"))]
-    pub fn uniform_1_f(&self, location: Option<&WebGlUniformLocation>, x: f32) {
-        let _ = (location, x);
+    #[cfg_attr(rydshift, rydshift::host(method = "depthFunc"))]
+    pub fn depth_func(&self, func: u32) {
+        let _ = func;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.uniform2f`.
+    /// `WebGLRenderingContext.depthMask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2f"))]
-    pub fn uniform_2_f(&self, location: Option<&WebGlUniformLocation>, x: f32, y: f32) {
-        let _ = (location, x, y);
+    #[cfg_attr(rydshift, rydshift::host(method = "depthMask"))]
+    pub fn depth_mask(&self, flag: bool) {
+        let _ = flag;
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.uniform3f`.
+    /// `WebGLRenderingContext.depthRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3f"))]
-    pub fn uniform_3_f(&self, location: Option<&WebGlUniformLocation>, x: f32, y: f32, z: f32) {
-        let _ = (location, x, y, z);
+    #[cfg_attr(rydshift, rydshift::host(method = "depthRange"))]
+    pub fn depth_range(&self, z_near: f32, z_far: f32) {
+        let _ = (z_near, z_far);
         match self.absent {}
     }
 }

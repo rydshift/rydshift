@@ -308,7 +308,7 @@ pub async fn async_process() -> i32 {
 pub fn block_on<F: std::future::Future>(future: F) -> F::Output {
     let waker = std::task::Waker::noop();
     let mut context = std::task::Context::from_waker(waker);
-    let mut pinned_future = Box::pin(future);
+    let mut pinned_future = std::pin::pin!(future);
     loop {
         match pinned_future.as_mut().poll(&mut context) {
             std::task::Poll::Ready(output) => return output,

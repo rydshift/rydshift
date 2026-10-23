@@ -3,187 +3,161 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlElement {
-    /// `HTMLElement.isContentEditable`.
+impl HtmlLinkElement {
+    /// `HTMLLinkElement.media`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isContentEditable"))]
-    pub fn is_content_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `HTMLElement.inputMode`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputMode"))]
-    pub fn input_mode(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLElement.inputMode`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "inputMode"))]
-    pub fn set_input_mode(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "media"))]
+    pub fn set_media(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.dataset`.
+    /// `HTMLLinkElement.integrity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dataset"))]
-    pub fn dataset(&self) -> DomStringMap {
+    #[cfg_attr(rydshift, rydshift::host(getter = "integrity"))]
+    pub fn integrity(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLElement.nonce`.
+    /// `HTMLLinkElement.integrity`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nonce"))]
-    pub fn nonce(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLElement.nonce`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "nonce"))]
-    pub fn set_nonce(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "integrity"))]
+    pub fn set_integrity(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.autofocus`.
+    /// `HTMLLinkElement.hreflang`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "autofocus"))]
-    pub fn autofocus(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(getter = "hreflang"))]
+    pub fn hreflang(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLElement.autofocus`, written.
+    /// `HTMLLinkElement.hreflang`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "autofocus", throws))]
-    pub fn set_autofocus(&self, value: bool) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(setter = "hreflang"))]
+    pub fn set_hreflang(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.tabIndex`.
+    /// `HTMLLinkElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "tabIndex"))]
-    pub fn tab_index(&self) -> i32 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    pub fn type_(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLElement.tabIndex`, written.
+    /// `HTMLLinkElement.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "tabIndex"))]
-    pub fn set_tab_index(&self, value: i32) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    pub fn set_type_(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLLinkElement.sizes`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "sizes"))]
+    pub fn sizes(&self) -> DomTokenList {
+        match self.absent {}
+    }
+
+    /// `HTMLLinkElement.imageSrcset`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "imageSrcset"))]
+    pub fn image_srcset(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLLinkElement.imageSrcset`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "imageSrcset"))]
+    pub fn set_image_srcset(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl HtmlElement {
-    /// `HTMLElement.focus`.
+impl HtmlLinkElement {
+    /// `HTMLLinkElement.imageSizes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
-    pub fn focus(&self) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "imageSizes"))]
+    pub fn image_sizes(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLElement.focus`.
+    /// `HTMLLinkElement.imageSizes`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
-    pub fn focus_with_options(&self, options: &FocusOptions) {
-        let _ = options;
+    #[cfg_attr(rydshift, rydshift::host(setter = "imageSizes"))]
+    pub fn set_image_sizes(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.blur`.
+    /// `HTMLLinkElement.referrerPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blur", throws))]
-    pub fn blur(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "referrerPolicy"))]
+    pub fn referrer_policy(&self) -> String {
         match self.absent {}
     }
-}
 
-/// `HTMLUnknownElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLUnknownElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLUnknownElement"))]
-pub struct HtmlUnknownElement {
-    pub(in crate::sys) parent: HtmlElement,
-}
-
-impl std::ops::Deref for HtmlUnknownElement {
-    type Target = HtmlElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+    /// `HTMLLinkElement.referrerPolicy`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "referrerPolicy"))]
+    pub fn set_referrer_policy(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl PartialEq for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `HTMLLinkElement.blocking`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.blocking`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "blocking"))]
+    pub fn blocking(&self, feature: crate::features::HtmlLinkElementBlocking) -> DomTokenList {
+        let _ = feature;
         match self.absent {}
     }
-}
 
-impl Eq for HtmlUnknownElement {}
-
-impl Handle for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `HTMLLinkElement.disabled`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
+    pub fn disabled(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl Interface for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLUnknownElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-/// `DOMStringMap`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMStringMap).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMStringMap"))]
-pub struct DomStringMap {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+    /// `HTMLLinkElement.disabled`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
+    pub fn set_disabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl PartialEq for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `HTMLLinkElement.fetchPriority`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.fetchPriority`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "fetchPriority"))]
+    pub fn fetch_priority(&self, feature: crate::features::HtmlLinkElementFetchPriority) -> String {
+        let _ = feature;
         match self.absent {}
     }
-}
 
-impl Eq for DomStringMap {}
-
-impl Handle for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `HTMLLinkElement.fetchPriority`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.fetchPriority`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "fetchPriority"))]
+    pub fn set_fetch_priority(
+        &self,
+        feature: crate::features::HtmlLinkElementFetchPriority,
+        value: &str,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
-}
 
-impl Interface for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMStringMap"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
+    /// `HTMLLinkElement.charset`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.charset`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "charset"))]
+    pub fn charset(&self) -> String {
+        match self.absent {}
     }
 }

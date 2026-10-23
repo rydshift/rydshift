@@ -1,382 +1,390 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { Animation } from "./part-003.ts";
-import type { DOMException, XRHitTestResult, XRHitTestSource, XRTransientInputHitTestResult, XRTransientInputHitTestSource } from "./part-005.ts";
-import type { XRCamera } from "./part-007.ts";
-import type { CSSGroupingRule, CSSRule, CSSStyleDeclaration } from "./part-008.ts";
-import type { XRCPUDepthInformation } from "./part-009.ts";
-import type { XRAnchor, XRAnchorSet } from "./part-012.ts";
-import type { XRLightEstimate, XRLightProbe } from "./part-014.ts";
-import type { XRPlaneSet } from "./part-015.ts";
-import type { Blob, WebGL2RenderingContext } from "./part-016.ts";
-import type { WebGLFramebuffer, WebGLRenderingContext } from "./part-020.ts";
-import type { Event, EventTarget } from "./part-021.ts";
-import type { DOMPointReadOnly } from "./part-024.ts";
-import type { XRHand, XRJointPose, XRJointSpace } from "./part-027.ts";
-import type { Gamepad } from "./part-038.ts";
-import type { ContentVisibilityAutoStateChangeEventInit, DOMPointInit } from "./part-042.ts";
-import type { FunctionParameter } from "./part-043.ts";
-import type { XRDOMOverlayState, XRDepthDataFormat, XRDepthType, XRDepthUsage, XREnvironmentBlendMode, XREye, XRHandedness, XRHitTestOptionsInit, XRInputSourceEventInit, XRInputSourcesChangeEventInit, XRInteractionMode, XRLightProbeInit, XRReferenceSpaceEventInit, XRReferenceSpaceType, XRReflectionFormat } from "./part-055.ts";
-import type { XRRenderStateInit, XRSessionEventInit, XRSessionInit, XRSessionMode, XRTargetRayMode, XRTransientInputHitTestOptionsInit, XRVisibilityMaskChangeEventInit, XRVisibilityState, XRWebGLLayerInit } from "./part-056.ts";
+import type { FileList } from "./part-000.ts";
+import type { HTMLCollection, NodeList } from "./part-008.ts";
+import type { DOMTokenList, Element } from "./part-010.ts";
+import type { FileSystemEntry } from "./part-011.ts";
+import type { HTMLElement, HTMLFormControlsCollection, HTMLOptionsCollection } from "./part-014.ts";
+import type { ValidityState } from "./part-018.ts";
+import type { SelectionMode } from "./part-052.ts";
 
-export interface FileReader extends EventTarget {
-	readAsArrayBuffer(blob: Blob): void;
-	readAsBinaryString(blob: Blob): void;
-	readAsText(blob: Blob, encoding?: string): void;
-	readAsDataURL(blob: Blob): void;
-	abort(): void;
-	readonly readyState: number;
-	readonly result: unknown;
-	readonly error: DOMException | null;
-	onloadstart: unknown;
-	onprogress: unknown;
-	onload: unknown;
-	onabort: unknown;
-	onerror: unknown;
-	onloadend: unknown;
+export interface HTMLTableColElement extends HTMLElement {
+	span: number;
+	align: string;
+	ch: string;
+	chOff: string;
+	vAlign: string;
+	width: string;
 }
 
-export interface FileReaderConstructor extends Function {
-	new (): FileReader;
-	readonly prototype: FileReader;
+export interface HTMLTableColElementConstructor extends Function {
+	readonly prototype: HTMLTableColElement;
 }
 
-export interface FileReaderSync {
-	readAsArrayBuffer(blob: Blob): ArrayBuffer;
-	readAsBinaryString(blob: Blob): string;
-	readAsText(blob: Blob, encoding?: string): string;
-	readAsDataURL(blob: Blob): string;
+export interface HTMLTableSectionElement extends HTMLElement {
+	readonly rows: HTMLCollection;
+	insertRow(index?: number): HTMLTableRowElement;
+	deleteRow(index: number): void;
+	align: string;
+	ch: string;
+	chOff: string;
+	vAlign: string;
 }
 
-export interface FileReaderSyncConstructor extends Function {
-	new (): FileReaderSync;
-	readonly prototype: FileReaderSync;
+export interface HTMLTableSectionElementConstructor extends Function {
+	readonly prototype: HTMLTableSectionElement;
 }
 
-export interface XRSystem extends EventTarget {
-	isSessionSupported(mode: XRSessionMode): Promise<boolean>;
-	requestSession(mode: XRSessionMode, options?: XRSessionInit): Promise<XRSession>;
-	ondevicechange: unknown;
+export interface HTMLTableRowElement extends HTMLElement {
+	readonly rowIndex: number;
+	readonly sectionRowIndex: number;
+	readonly cells: HTMLCollection;
+	insertCell(index?: number): HTMLTableCellElement;
+	deleteCell(index: number): void;
+	align: string;
+	ch: string;
+	chOff: string;
+	vAlign: string;
+	bgColor: string;
 }
 
-export interface XRSystemConstructor extends Function {
-	readonly prototype: XRSystem;
+export interface HTMLTableRowElementConstructor extends Function {
+	readonly prototype: HTMLTableRowElement;
 }
 
-export interface XRSession extends EventTarget {
-	readonly visibilityState: XRVisibilityState;
-	readonly renderState: XRRenderState;
-	readonly inputSources: XRInputSourceArray;
-	readonly enabledFeatures?: Iterable<string>;
-	updateRenderState(state?: XRRenderStateInit): void;
-	requestReferenceSpace(type: XRReferenceSpaceType): Promise<XRReferenceSpace>;
-	requestAnimationFrame(callback: Function): number;
-	cancelAnimationFrame(handle: number): void;
-	end(): Promise<void>;
-	onend: unknown;
-	oninputsourceschange: unknown;
-	onselect: unknown;
-	onselectstart: unknown;
-	onselectend: unknown;
-	onsqueeze?: unknown;
-	onsqueezestart?: unknown;
-	onsqueezeend?: unknown;
-	onvisibilitychange: unknown;
-	requestHitTestSource?(options: XRHitTestOptionsInit): Promise<XRHitTestSource>;
-	requestHitTestSourceForTransientInput?(options: XRTransientInputHitTestOptionsInit): Promise<XRTransientInputHitTestSource>;
-	readonly domOverlayState?: XRDOMOverlayState | null;
-	readonly depthUsage?: XRDepthUsage;
-	readonly depthDataFormat?: XRDepthDataFormat;
-	readonly depthType?: XRDepthType | null;
-	readonly depthActive?: boolean | null;
-	pauseDepthSensing?(): void;
-	resumeDepthSensing?(): void;
-	requestLightProbe?(options?: XRLightProbeInit): Promise<XRLightProbe>;
-	readonly preferredReflectionFormat?: XRReflectionFormat;
-	initiateRoomCapture?(): Promise<void>;
-	readonly environmentBlendMode?: XREnvironmentBlendMode;
-	readonly interactionMode?: XRInteractionMode;
-	readonly maxRenderLayers?: number;
+export interface HTMLTableCellElement extends HTMLElement {
+	colSpan: number;
+	rowSpan: number;
+	headers: string;
+	readonly cellIndex: number;
+	scope: string;
+	abbr: string;
+	align: string;
+	axis: string;
+	height: string;
+	width: string;
+	ch: string;
+	chOff: string;
+	noWrap: boolean;
+	vAlign: string;
+	bgColor: string;
 }
 
-export interface XRSessionConstructor extends Function {
-	readonly prototype: XRSession;
+export interface HTMLTableCellElementConstructor extends Function {
+	readonly prototype: HTMLTableCellElement;
 }
 
-export interface XRRenderState {
-	readonly depthNear: number;
-	readonly depthFar: number;
-	readonly inlineVerticalFieldOfView: number | null;
-	readonly baseLayer: XRWebGLLayer | null;
-	readonly layers?: Iterable<XRLayer>;
-}
-
-export interface XRRenderStateConstructor extends Function {
-	readonly prototype: XRRenderState;
-}
-
-export interface XRFrame {
-	readonly session: XRSession;
-	getViewerPose(referenceSpace: XRReferenceSpace): XRViewerPose | null;
-	getPose(space: XRSpace, baseSpace: XRSpace): XRPose | null;
-	getHitTestResults?(hitTestSource: XRHitTestSource): Iterable<XRHitTestResult>;
-	getHitTestResultsForTransientInput?(hitTestSource: XRTransientInputHitTestSource): Iterable<XRTransientInputHitTestResult>;
-	getDepthInformation?(view: XRView): XRCPUDepthInformation | null;
-	createAnchor?(pose: XRRigidTransform, space: XRSpace): Promise<XRAnchor>;
-	readonly trackedAnchors?: XRAnchorSet;
-	getLightEstimate?(lightProbe: XRLightProbe): XRLightEstimate | null;
-	readonly detectedPlanes?: XRPlaneSet;
-	getJointPose?(joint: XRJointSpace, baseSpace: XRSpace): XRJointPose | null;
-	fillJointRadii?(jointSpaces: Iterable<XRJointSpace>, radii: unknown): boolean;
-	fillPoses?(spaces: Iterable<XRSpace>, baseSpace: XRSpace, transforms: unknown): boolean;
-}
-
-export interface XRFrameConstructor extends Function {
-	readonly prototype: XRFrame;
-}
-
-export interface XRSpace extends EventTarget {
-
-}
-
-export interface XRSpaceConstructor extends Function {
-	readonly prototype: XRSpace;
-}
-
-export interface XRReferenceSpace extends XRSpace {
-	getOffsetReferenceSpace(originOffset: XRRigidTransform): XRReferenceSpace;
-	onreset: unknown;
-}
-
-export interface XRReferenceSpaceConstructor extends Function {
-	readonly prototype: XRReferenceSpace;
-}
-
-export interface XRBoundedReferenceSpace extends XRReferenceSpace {
-	readonly boundsGeometry: Iterable<DOMPointReadOnly>;
-}
-
-export interface XRBoundedReferenceSpaceConstructor extends Function {
-	readonly prototype: XRBoundedReferenceSpace;
-}
-
-export interface XRView {
-	readonly eye: XREye;
-	readonly index?: number;
-	readonly recommendedViewportScale?: number | null;
-	requestViewportScale?(scale: number | null): void;
-	readonly camera?: XRCamera | null;
-	readonly isFirstPersonObserver?: boolean;
-	readonly projectionMatrix: unknown;
-	readonly transform: XRRigidTransform;
-}
-
-export interface XRViewConstructor extends Function {
-	readonly prototype: XRView;
-}
-
-export interface XRViewport {
-	readonly x: number;
-	readonly y: number;
-	readonly width: number;
-	readonly height: number;
-}
-
-export interface XRViewportConstructor extends Function {
-	readonly prototype: XRViewport;
-}
-
-export interface XRRigidTransform {
-	readonly position: DOMPointReadOnly;
-	readonly orientation: DOMPointReadOnly;
-	readonly matrix: unknown;
-	readonly inverse: XRRigidTransform;
-}
-
-export interface XRRigidTransformConstructor extends Function {
-	new (position?: DOMPointInit, orientation?: DOMPointInit): XRRigidTransform;
-	readonly prototype: XRRigidTransform;
-}
-
-export interface XRPose {
-	readonly transform: XRRigidTransform;
-	readonly emulatedPosition: boolean;
-}
-
-export interface XRPoseConstructor extends Function {
-	readonly prototype: XRPose;
-}
-
-export interface XRViewerPose extends XRPose {
-	readonly views: Iterable<XRView>;
-}
-
-export interface XRViewerPoseConstructor extends Function {
-	readonly prototype: XRViewerPose;
-}
-
-export interface XRInputSource {
-	readonly handedness: XRHandedness;
-	readonly targetRayMode: XRTargetRayMode;
-	readonly targetRaySpace: XRSpace;
-	readonly gripSpace: XRSpace | null;
-	readonly profiles: Iterable<string>;
-	readonly gamepad: Gamepad | null;
-	readonly hand?: XRHand | null;
-}
-
-export interface XRInputSourceConstructor extends Function {
-	readonly prototype: XRInputSource;
-}
-
-export interface XRInputSourceArray {
-	values(): IterableIterator<XRInputSource>;
+export interface HTMLFormElement extends HTMLElement {
+	acceptCharset: string;
+	action: string;
+	autocomplete: string;
+	enctype: string;
+	encoding: string;
+	method: string;
+	name: string;
+	noValidate: boolean;
+	target: string;
+	rel: string;
+	readonly relList: DOMTokenList;
+	readonly elements: HTMLFormControlsCollection;
 	readonly length: number;
+	submit(): void;
+	requestSubmit(submitter?: HTMLElement | null): void;
+	reset(): void;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
 }
 
-export interface XRInputSourceArrayConstructor extends Function {
-	readonly prototype: XRInputSourceArray;
+export interface HTMLFormElementConstructor extends Function {
+	readonly prototype: HTMLFormElement;
 }
 
-export interface XRLayer extends EventTarget {
-
+export interface HTMLLabelElement extends HTMLElement {
+	readonly form: HTMLFormElement | null;
+	htmlFor: string;
+	readonly control: HTMLElement | null;
 }
 
-export interface XRLayerConstructor extends Function {
-	readonly prototype: XRLayer;
+export interface HTMLLabelElementConstructor extends Function {
+	readonly prototype: HTMLLabelElement;
 }
 
-export interface XRWebGLLayer extends XRLayer {
-	readonly antialias: boolean;
-	readonly ignoreDepthValues: boolean;
-	readonly framebuffer: WebGLFramebuffer | null;
-	readonly framebufferWidth: number;
-	readonly framebufferHeight: number;
-	getViewport(view: XRView): XRViewport | null;
+export interface HTMLInputElement extends HTMLElement {
+	accept: string;
+	alpha?: boolean;
+	alt: string;
+	autocomplete: string;
+	defaultChecked: boolean;
+	checked: boolean;
+	colorSpace?: string;
+	dirName: string;
+	disabled: boolean;
+	readonly form: HTMLFormElement | null;
+	files: FileList | null;
+	formAction: string;
+	formEnctype: string;
+	formMethod: string;
+	formNoValidate: boolean;
+	formTarget: string;
+	height: number;
+	indeterminate: boolean;
+	readonly list: HTMLDataListElement | null;
+	max: string;
+	maxLength: number;
+	min: string;
+	minLength: number;
+	multiple: boolean;
+	name: string;
+	pattern: string;
+	placeholder: string;
+	readOnly: boolean;
+	required: boolean;
+	size: number;
+	src: string;
+	step: string;
+	type: string;
+	defaultValue: string;
+	value: string;
+	valueAsDate: unknown;
+	valueAsNumber: number;
+	width: number;
+	stepUp?(n?: number): void;
+	stepDown?(n?: number): void;
+	readonly willValidate: boolean;
+	readonly validity: ValidityState;
+	readonly validationMessage: string;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
+	setCustomValidity(error: string): void;
+	readonly labels: NodeList | null;
+	select(): void;
+	selectionStart: number | null;
+	selectionEnd: number | null;
+	selectionDirection: string | null;
+	setRangeText(replacement: string): void;
+	setRangeText(replacement: string, start: number, end: number, selectionMode?: SelectionMode): void;
+	setSelectionRange(start: number, end: number, direction?: string): void;
+	showPicker(): void;
+	webkitdirectory?: boolean;
+	readonly webkitEntries?: Iterable<FileSystemEntry>;
+	align: string;
+	useMap: string;
+	capture?: string;
+	popoverTargetElement?: Element | null;
+	popoverTargetAction?: string;
 }
 
-export interface XRWebGLLayerConstructor extends Function {
-	new (session: XRSession, context: WebGLRenderingContext | WebGL2RenderingContext, layerInit?: XRWebGLLayerInit): XRWebGLLayer;
-	readonly prototype: XRWebGLLayer;
-	getNativeFramebufferScaleFactor(session: XRSession): number;
+export interface HTMLInputElementConstructor extends Function {
+	readonly prototype: HTMLInputElement;
 }
 
-export interface XRSessionEvent extends Event {
-	readonly session: XRSession;
+export interface HTMLButtonElement extends HTMLElement {
+	command?: string;
+	commandForElement?: Element | null;
+	disabled: boolean;
+	readonly form: HTMLFormElement | null;
+	formAction: string;
+	formEnctype: string;
+	formMethod: string;
+	formNoValidate: boolean;
+	formTarget: string;
+	name: string;
+	type: string;
+	value: string;
+	readonly willValidate: boolean;
+	readonly validity: ValidityState;
+	readonly validationMessage: string;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
+	setCustomValidity(error: string): void;
+	readonly labels: NodeList;
+	popoverTargetElement?: Element | null;
+	popoverTargetAction?: string;
 }
 
-export interface XRSessionEventConstructor extends Function {
-	new (type: string, eventInitDict: XRSessionEventInit): XRSessionEvent;
-	readonly prototype: XRSessionEvent;
+export interface HTMLButtonElementConstructor extends Function {
+	readonly prototype: HTMLButtonElement;
 }
 
-export interface XRInputSourceEvent extends Event {
-	readonly frame: XRFrame;
-	readonly inputSource: XRInputSource;
+export interface HTMLSelectElement extends Omit<HTMLElement, "remove"> {
+	autocomplete: string;
+	disabled: boolean;
+	readonly form: HTMLFormElement | null;
+	multiple: boolean;
+	name: string;
+	required: boolean;
+	size: number;
+	readonly type: string;
+	readonly options: HTMLOptionsCollection;
+	length: number;
+	item(index: number): HTMLOptionElement | null;
+	namedItem(name: string): HTMLOptionElement | null;
+	add(element: HTMLOptionElement | HTMLOptGroupElement, before?: HTMLElement | number | null): void;
+	remove(): void;
+	remove(index: number): void;
+	readonly selectedOptions: HTMLCollection;
+	selectedIndex: number;
+	value: string;
+	readonly willValidate: boolean;
+	readonly validity: ValidityState;
+	readonly validationMessage: string;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
+	setCustomValidity(error: string): void;
+	showPicker?(): void;
+	readonly labels: NodeList;
 }
 
-export interface XRInputSourceEventConstructor extends Function {
-	new (type: string, eventInitDict: XRInputSourceEventInit): XRInputSourceEvent;
-	readonly prototype: XRInputSourceEvent;
+export interface HTMLSelectElementConstructor extends Function {
+	readonly prototype: HTMLSelectElement;
 }
 
-export interface XRInputSourcesChangeEvent extends Event {
-	readonly session: XRSession;
-	readonly added: Iterable<XRInputSource>;
-	readonly removed: Iterable<XRInputSource>;
+export interface HTMLDataListElement extends HTMLElement {
+	readonly options: HTMLCollection;
 }
 
-export interface XRInputSourcesChangeEventConstructor extends Function {
-	new (type: string, eventInitDict: XRInputSourcesChangeEventInit): XRInputSourcesChangeEvent;
-	readonly prototype: XRInputSourcesChangeEvent;
+export interface HTMLDataListElementConstructor extends Function {
+	readonly prototype: HTMLDataListElement;
 }
 
-export interface XRReferenceSpaceEvent extends Event {
-	readonly referenceSpace: XRReferenceSpace;
-	readonly transform: XRRigidTransform | null;
+export interface HTMLOptGroupElement extends HTMLElement {
+	disabled?: boolean;
+	label: string;
 }
 
-export interface XRReferenceSpaceEventConstructor extends Function {
-	new (type: string, eventInitDict: XRReferenceSpaceEventInit): XRReferenceSpaceEvent;
-	readonly prototype: XRReferenceSpaceEvent;
+export interface HTMLOptGroupElementConstructor extends Function {
+	readonly prototype: HTMLOptGroupElement;
 }
 
-export interface XRVisibilityMaskChangeEvent extends Event {
-	readonly session: XRSession;
-	readonly eye: XREye;
+export interface HTMLOptionElement extends HTMLElement {
+	disabled: boolean;
+	readonly form: HTMLFormElement | null;
+	label: string;
+	defaultSelected: boolean;
+	selected: boolean;
+	value: string;
+	text: string;
 	readonly index: number;
-	readonly vertices: unknown;
-	readonly indices: unknown;
 }
 
-export interface XRVisibilityMaskChangeEventConstructor extends Function {
-	new (type: string, eventInitDict: XRVisibilityMaskChangeEventInit): XRVisibilityMaskChangeEvent;
-	readonly prototype: XRVisibilityMaskChangeEvent;
+export interface HTMLOptionElementConstructor extends Function {
+	readonly prototype: HTMLOptionElement;
 }
 
-export interface ContentVisibilityAutoStateChangeEvent extends Event {
-	readonly skipped: boolean;
+export interface HTMLTextAreaElement extends HTMLElement {
+	autocomplete: string;
+	cols: number;
+	dirName: string;
+	disabled: boolean;
+	readonly form: HTMLFormElement | null;
+	maxLength: number;
+	minLength: number;
+	name: string;
+	placeholder: string;
+	readOnly: boolean;
+	required: boolean;
+	rows: number;
+	wrap: string;
+	readonly type: string;
+	defaultValue: string;
+	value: string;
+	readonly textLength: number;
+	readonly willValidate: boolean;
+	readonly validity: ValidityState;
+	readonly validationMessage: string;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
+	setCustomValidity(error: string): void;
+	readonly labels: NodeList;
+	select(): void;
+	selectionStart: number;
+	selectionEnd: number;
+	selectionDirection: string;
+	setRangeText(replacement: string): void;
+	setRangeText(replacement: string, start: number, end: number, selectionMode?: SelectionMode): void;
+	setSelectionRange(start: number, end: number, direction?: string): void;
 }
 
-export interface ContentVisibilityAutoStateChangeEventConstructor extends Function {
-	new (type: string, eventInitDict?: ContentVisibilityAutoStateChangeEventInit): ContentVisibilityAutoStateChangeEvent;
-	readonly prototype: ContentVisibilityAutoStateChangeEvent;
+export interface HTMLTextAreaElementConstructor extends Function {
+	readonly prototype: HTMLTextAreaElement;
 }
 
-export interface CSSAnimation extends Animation {
-	readonly animationName: string;
+export interface HTMLOutputElement extends HTMLElement {
+	readonly htmlFor: DOMTokenList;
+	readonly form: HTMLFormElement | null;
+	name: string;
+	readonly type: string;
+	defaultValue: string;
+	value: string;
+	readonly willValidate: boolean;
+	readonly validity: ValidityState;
+	readonly validationMessage: string;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
+	setCustomValidity(error: string): void;
+	readonly labels: NodeList;
 }
 
-export interface CSSAnimationConstructor extends Function {
-	readonly prototype: CSSAnimation;
+export interface HTMLOutputElementConstructor extends Function {
+	readonly prototype: HTMLOutputElement;
 }
 
-export interface OES_texture_half_float_linear {
+export interface HTMLProgressElement extends HTMLElement {
+	value: number;
+	max: number;
+	readonly position: number;
+	readonly labels: NodeList;
+}
+
+export interface HTMLProgressElementConstructor extends Function {
+	readonly prototype: HTMLProgressElement;
+}
+
+export interface HTMLMeterElement extends HTMLElement {
+	value: number;
+	min: number;
+	max: number;
+	low: number;
+	high: number;
+	optimum: number;
+	readonly labels: NodeList;
+}
+
+export interface HTMLMeterElementConstructor extends Function {
+	readonly prototype: HTMLMeterElement;
+}
+
+export interface HTMLFieldSetElement extends HTMLElement {
+	disabled: boolean;
+	readonly form: HTMLFormElement | null;
+	name: string;
+	readonly type: string;
+	readonly elements: HTMLCollection;
+	readonly willValidate: boolean;
+	readonly validity: ValidityState;
+	readonly validationMessage: string;
+	checkValidity(): boolean;
+	reportValidity(): boolean;
+	setCustomValidity(error: string): void;
+}
+
+export interface HTMLFieldSetElementConstructor extends Function {
+	readonly prototype: HTMLFieldSetElement;
+}
+
+export interface HTMLLegendElement extends HTMLElement {
+	readonly form: HTMLFormElement | null;
+	align: string;
+}
+
+export interface HTMLLegendElementConstructor extends Function {
+	readonly prototype: HTMLLegendElement;
+}
+
+export interface HTMLSelectedContentElement extends HTMLElement {
 
 }
 
-export interface OES_texture_half_float_linearConstructor extends Function {
-	readonly prototype: OES_texture_half_float_linear;
-}
-
-export interface EXT_blend_minmax {
-
-}
-
-export interface EXT_blend_minmaxConstructor extends Function {
-	readonly prototype: EXT_blend_minmax;
-}
-
-export interface CSSFunctionRule extends CSSGroupingRule {
-	readonly name: string;
-	getParameters(): Iterable<FunctionParameter>;
-	readonly returnType: string;
-}
-
-export interface CSSFunctionRuleConstructor extends Function {
-	readonly prototype: CSSFunctionRule;
-}
-
-export interface CSSFunctionDescriptors extends CSSStyleDeclaration {
-	result: string;
-}
-
-export interface CSSFunctionDescriptorsConstructor extends Function {
-	readonly prototype: CSSFunctionDescriptors;
-}
-
-export interface CSSFunctionDeclarations extends CSSRule {
-	readonly style: CSSFunctionDescriptors;
-}
-
-export interface CSSFunctionDeclarationsConstructor extends Function {
-	readonly prototype: CSSFunctionDeclarations;
-}
-
-export interface AnimationTrigger {
-
-}
-
-export interface AnimationTriggerConstructor extends Function {
-	readonly prototype: AnimationTrigger;
+export interface HTMLSelectedContentElementConstructor extends Function {
+	readonly prototype: HTMLSelectedContentElement;
 }
 

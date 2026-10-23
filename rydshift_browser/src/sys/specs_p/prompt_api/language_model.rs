@@ -112,7 +112,10 @@ impl LanguageModel {
     /// `LanguageModel.prompt`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.prompt`).
     #[cfg_attr(rydshift, rydshift::host(method = "prompt", throws, promise))]
-    pub fn prompt(&self, input: LanguageModelPrompt) -> Promised<Result<String, JsError>> {
+    pub fn prompt(
+        &self,
+        input: LanguageModelPrompt,
+    ) -> Promised<Result<LanguageModelPromptResult, JsError>> {
         let _ = input;
         match self.absent {}
     }
@@ -124,7 +127,7 @@ impl LanguageModel {
         &self,
         input: LanguageModelPrompt,
         options: &LanguageModelPromptOptions,
-    ) -> Promised<Result<String, JsError>> {
+    ) -> Promised<Result<LanguageModelPromptResult, JsError>> {
         let _ = (input, options);
         match self.absent {}
     }

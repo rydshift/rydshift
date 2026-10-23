@@ -4,155 +4,186 @@
 // again; never edit it.
 
 impl HtmlElement {
-    /// `HTMLElement.ondblclick`.
+    /// `HTMLElement.isContentEditable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondblclick"))]
-    pub fn ondblclick(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "isContentEditable"))]
+    pub fn is_content_editable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLElement.ondblclick`, written.
+    /// `HTMLElement.inputMode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondblclick"))]
-    pub fn set_ondblclick(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "inputMode"))]
+    pub fn input_mode(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.inputMode`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "inputMode"))]
+    pub fn set_input_mode(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.ondrag`.
+    /// `HTMLElement.dataset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondrag"))]
-    pub fn ondrag(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "dataset"))]
+    pub fn dataset(&self) -> DomStringMap {
         match self.absent {}
     }
 
-    /// `HTMLElement.ondrag`, written.
+    /// `HTMLElement.nonce`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondrag"))]
-    pub fn set_ondrag(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "nonce"))]
+    pub fn nonce(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.nonce`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "nonce"))]
+    pub fn set_nonce(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.ondragend`.
+    /// `HTMLElement.autofocus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragend"))]
-    pub fn ondragend(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "autofocus"))]
+    pub fn autofocus(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLElement.ondragend`, written.
+    /// `HTMLElement.autofocus`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragend"))]
-    pub fn set_ondragend(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "autofocus", throws))]
+    pub fn set_autofocus(&self, value: bool) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.ondragenter`.
+    /// `HTMLElement.tabIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragenter"))]
-    pub fn ondragenter(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "tabIndex"))]
+    pub fn tab_index(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `HTMLElement.ondragenter`, written.
+    /// `HTMLElement.tabIndex`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragenter"))]
-    pub fn set_ondragenter(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLElement.ondragleave`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragleave"))]
-    pub fn ondragleave(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `HTMLElement.ondragleave`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragleave"))]
-    pub fn set_ondragleave(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "tabIndex"))]
+    pub fn set_tab_index(&self, value: i32) {
         let _ = value;
         match self.absent {}
     }
 }
 
 impl HtmlElement {
-    /// `HTMLElement.ondragover`.
+    /// `HTMLElement.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragover"))]
-    pub fn ondragover(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
+    pub fn focus(&self) {
         match self.absent {}
     }
 
-    /// `HTMLElement.ondragover`, written.
+    /// `HTMLElement.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragover"))]
-    pub fn set_ondragover(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
+    pub fn focus_with_options(&self, options: &FocusOptions) {
+        let _ = options;
         match self.absent {}
     }
 
-    /// `HTMLElement.ondragstart`.
+    /// `HTMLElement.blur`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragstart"))]
-    pub fn ondragstart(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "blur", throws))]
+    pub fn blur(&self) -> Result<(), JsError> {
         match self.absent {}
     }
+}
 
-    /// `HTMLElement.ondragstart`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragstart"))]
-    pub fn set_ondragstart(&self, value: Option<&JsFunction>) {
-        let _ = value;
+/// `HTMLUnknownElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLUnknownElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLUnknownElement"))]
+pub struct HtmlUnknownElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlUnknownElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlUnknownElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `HTMLElement.ondrop`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondrop"))]
-    pub fn ondrop(&self) -> JsValue {
+impl PartialEq for HtmlUnknownElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `HTMLElement.ondrop`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondrop"))]
-    pub fn set_ondrop(&self, value: Option<&JsFunction>) {
-        let _ = value;
+impl Eq for HtmlUnknownElement {}
+
+impl Handle for HtmlUnknownElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `HTMLElement.onerror`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
-    pub fn onerror(&self) -> JsValue {
+impl Interface for HtmlUnknownElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLUnknownElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+/// `DOMStringMap`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMStringMap).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "DOMStringMap"))]
+pub struct DomStringMap {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for DomStringMap {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `HTMLElement.onerror`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
-    pub fn set_onerror(&self, value: Option<&JsFunction>) {
-        let _ = value;
+impl PartialEq for DomStringMap {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `HTMLElement.onfocus`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfocus"))]
-    pub fn onfocus(&self) -> JsValue {
+impl Eq for DomStringMap {}
+
+impl Handle for DomStringMap {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `HTMLElement.onfocus`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfocus"))]
-    pub fn set_onfocus(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
+impl Interface for DomStringMap {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMStringMap"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

@@ -1,385 +1,370 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { FileSystemHandle } from "./part-001.ts";
-import type { CSSRule, CSSStyleDeclaration } from "./part-008.ts";
-import type { MediaSource } from "./part-012.ts";
-import type { Blob } from "./part-016.ts";
-import type { Event, EventTarget, Node } from "./part-021.ts";
-import type { DOMRect } from "./part-024.ts";
-import type { GamepadPose } from "./part-025.ts";
-import type { URLSearchParams } from "./part-039.ts";
-import type { GamepadEffectParameters, GamepadEventInit, GamepadHand, GamepadHapticEffectType, GamepadHapticsResult, GamepadMappingType } from "./part-045.ts";
-import type { JsonWebKey, KeyFormat, KeyType, KeyUsage } from "./part-046.ts";
-import type { MediaImage, MediaMetadataInit, MediaPositionState, MediaSessionAction, MediaSessionPlaybackState } from "./part-047.ts";
+import type { XRAnchor } from "./part-003.ts";
+import type { Event, EventTarget } from "./part-008.ts";
+import type { DOMPointReadOnly, Gamepad } from "./part-013.ts";
+import type { WebGLFramebuffer, WebGLRenderingContext, WebGLTexture } from "./part-033.ts";
+import type { WebGL2RenderingContext } from "./part-034.ts";
+import type { XRFrame, XRReferenceSpace, XRSession, XRSpace, XRView } from "./part-037.ts";
+import type { DOMPointInit } from "./part-042.ts";
+import type { XREye, XRHandJoint, XRHandedness, XRInputSourceEventInit, XRInputSourcesChangeEventInit, XRLayerLayout } from "./part-055.ts";
+import type { XRPlaneOrientation, XRRayDirectionInit, XRReferenceSpaceEventInit, XRSessionEventInit, XRTargetRayMode, XRVisibilityMaskChangeEventInit, XRWebGLLayerInit } from "./part-056.ts";
 
-export interface CaretPosition {
-	readonly offsetNode: Node;
-	readonly offset: number;
-	getClientRect?(): DOMRect | null;
-}
-
-export interface CaretPositionConstructor extends Function {
-	readonly prototype: CaretPosition;
-}
-
-export interface VisualViewport extends EventTarget {
-	readonly offsetLeft: number;
-	readonly offsetTop: number;
-	readonly pageLeft: number;
-	readonly pageTop: number;
+export interface XRViewport {
+	readonly x: number;
+	readonly y: number;
 	readonly width: number;
 	readonly height: number;
-	readonly scale: number;
-	onresize: unknown;
-	onscroll: unknown;
-	onscrollend?: unknown;
 }
 
-export interface VisualViewportConstructor extends Function {
-	readonly prototype: VisualViewport;
+export interface XRViewportConstructor extends Function {
+	readonly prototype: XRViewport;
 }
 
-export interface PermissionsPolicy {
-	allowsFeature(feature: string, origin?: string): boolean;
-	features(): Iterable<string>;
-	allowedFeatures(): Iterable<string>;
-	getAllowlistForFeature(feature: string): Iterable<string>;
+export interface XRRigidTransform {
+	readonly position: DOMPointReadOnly;
+	readonly orientation: DOMPointReadOnly;
+	readonly matrix: unknown;
+	readonly inverse: XRRigidTransform;
 }
 
-export interface PermissionsPolicyConstructor extends Function {
-	readonly prototype: PermissionsPolicy;
+export interface XRRigidTransformConstructor extends Function {
+	new (position?: DOMPointInit, orientation?: DOMPointInit): XRRigidTransform;
+	readonly prototype: XRRigidTransform;
 }
 
-export interface Crypto {
-	readonly subtle: SubtleCrypto;
-	getRandomValues(array: ArrayBufferView): ArrayBufferView;
-	randomUUID(): string;
+export interface XRPose {
+	readonly transform: XRRigidTransform;
+	readonly emulatedPosition: boolean;
 }
 
-export interface CryptoConstructor extends Function {
-	readonly prototype: Crypto;
+export interface XRPoseConstructor extends Function {
+	readonly prototype: XRPose;
 }
 
-export interface CryptoKey {
-	readonly type: KeyType;
-	readonly extractable: boolean;
-	readonly algorithm: unknown;
-	readonly usages: unknown;
+export interface XRViewerPose extends XRPose {
+	readonly views: Iterable<XRView>;
 }
 
-export interface CryptoKeyConstructor extends Function {
-	readonly prototype: CryptoKey;
+export interface XRViewerPoseConstructor extends Function {
+	readonly prototype: XRViewerPose;
 }
 
-export interface SubtleCrypto {
-	encrypt(algorithm: unknown | string, key: CryptoKey, data: ArrayBuffer | ArrayBufferView): Promise<ArrayBuffer>;
-	decrypt(algorithm: unknown | string, key: CryptoKey, data: ArrayBuffer | ArrayBufferView): Promise<ArrayBuffer>;
-	sign(algorithm: unknown | string, key: CryptoKey, data: ArrayBuffer | ArrayBufferView): Promise<ArrayBuffer>;
-	verify(algorithm: unknown | string, key: CryptoKey, signature: ArrayBuffer | ArrayBufferView, data: ArrayBuffer | ArrayBufferView): Promise<boolean>;
-	digest(algorithm: unknown | string, data: ArrayBuffer | ArrayBufferView): Promise<ArrayBuffer>;
-	generateKey(algorithm: unknown | string, extractable: boolean, keyUsages: Iterable<KeyUsage>): Promise<unknown>;
-	deriveKey(algorithm: unknown | string, baseKey: CryptoKey, derivedKeyType: unknown | string, extractable: boolean, keyUsages: Iterable<KeyUsage>): Promise<CryptoKey>;
-	deriveBits(algorithm: unknown | string, baseKey: CryptoKey, length?: number | null): Promise<ArrayBuffer>;
-	importKey(format: KeyFormat, keyData: ArrayBuffer | ArrayBufferView | JsonWebKey, algorithm: unknown | string, extractable: boolean, keyUsages: Iterable<KeyUsage>): Promise<CryptoKey>;
-	exportKey(format: KeyFormat, key: CryptoKey): Promise<unknown>;
-	wrapKey(format: KeyFormat, key: CryptoKey, wrappingKey: CryptoKey, wrapAlgorithm: unknown | string): Promise<ArrayBuffer>;
-	unwrapKey(format: KeyFormat, wrappedKey: ArrayBuffer | ArrayBufferView, unwrappingKey: CryptoKey, unwrapAlgorithm: unknown | string, unwrappedKeyAlgorithm: unknown | string, extractable: boolean, keyUsages: Iterable<KeyUsage>): Promise<CryptoKey>;
+export interface XRInputSource {
+	readonly handedness: XRHandedness;
+	readonly targetRayMode: XRTargetRayMode;
+	readonly targetRaySpace: XRSpace;
+	readonly gripSpace: XRSpace | null;
+	readonly profiles: Iterable<string>;
+	readonly gamepad: Gamepad | null;
+	readonly hand?: XRHand | null;
 }
 
-export interface SubtleCryptoConstructor extends Function {
-	readonly prototype: SubtleCrypto;
+export interface XRInputSourceConstructor extends Function {
+	readonly prototype: XRInputSource;
 }
 
-export interface MediaSession {
-	metadata: MediaMetadata | null;
-	playbackState: MediaSessionPlaybackState;
-	setActionHandler(action: MediaSessionAction, handler: Function | null): void;
-	setPositionState?(state?: MediaPositionState): void;
-	setMicrophoneActive?(active: boolean): Promise<void>;
-	setCameraActive?(active: boolean): Promise<void>;
-	setScreenshareActive?(active: boolean): Promise<void>;
+export interface XRInputSourceArray {
+	values(): IterableIterator<XRInputSource>;
+	readonly length: number;
 }
 
-export interface MediaSessionConstructor extends Function {
-	readonly prototype: MediaSession;
+export interface XRInputSourceArrayConstructor extends Function {
+	readonly prototype: XRInputSourceArray;
 }
 
-export interface MediaMetadata {
-	title: string;
-	artist: string;
-	album: string;
-	artwork: Iterable<unknown>;
-	readonly chapterInfo?: Iterable<ChapterInformation>;
-}
-
-export interface MediaMetadataConstructor extends Function {
-	new (init?: MediaMetadataInit): MediaMetadata;
-	readonly prototype: MediaMetadata;
-}
-
-export interface ChapterInformation {
-	readonly title: string;
-	readonly startTime: number;
-	readonly artwork: Iterable<MediaImage>;
-}
-
-export interface ChapterInformationConstructor extends Function {
-	readonly prototype: ChapterInformation;
-}
-
-export interface VideoPlaybackQuality {
-	readonly creationTime: number;
-	readonly droppedVideoFrames: number;
-	readonly totalVideoFrames: number;
-	readonly corruptedVideoFrames?: number;
-}
-
-export interface VideoPlaybackQualityConstructor extends Function {
-	readonly prototype: VideoPlaybackQuality;
-}
-
-export interface FontData {
-	blob(): Promise<Blob>;
-	readonly postscriptName: string;
-	readonly fullName: string;
-	readonly family: string;
-	readonly style: string;
-}
-
-export interface FontDataConstructor extends Function {
-	readonly prototype: FontData;
-}
-
-export interface LaunchParams {
-	readonly targetURL?: string | null;
-	readonly files: Iterable<FileSystemHandle>;
-}
-
-export interface LaunchParamsConstructor extends Function {
-	readonly prototype: LaunchParams;
-}
-
-export interface LaunchQueue {
-	setConsumer(consumer: Function): void;
-}
-
-export interface LaunchQueueConstructor extends Function {
-	readonly prototype: LaunchQueue;
-}
-
-export interface EXT_texture_norm16 {
+export interface XRLayer extends EventTarget {
 
 }
 
-export interface EXT_texture_norm16Constructor extends Function {
-	readonly prototype: EXT_texture_norm16;
+export interface XRLayerConstructor extends Function {
+	readonly prototype: XRLayer;
 }
 
-export interface CSSFontFeatureValuesRule extends CSSRule {
-	fontFamily: string;
-	readonly annotation?: CSSFontFeatureValuesMap;
-	readonly ornaments?: CSSFontFeatureValuesMap;
-	readonly stylistic?: CSSFontFeatureValuesMap;
-	readonly swash?: CSSFontFeatureValuesMap;
-	readonly characterVariant?: CSSFontFeatureValuesMap;
-	readonly styleset?: CSSFontFeatureValuesMap;
+export interface XRWebGLLayer extends XRLayer {
+	readonly antialias: boolean;
+	readonly ignoreDepthValues: boolean;
+	readonly framebuffer: WebGLFramebuffer | null;
+	readonly framebufferWidth: number;
+	readonly framebufferHeight: number;
+	getViewport(view: XRView): XRViewport | null;
 }
 
-export interface CSSFontFeatureValuesRuleConstructor extends Function {
-	readonly prototype: CSSFontFeatureValuesRule;
+export interface XRWebGLLayerConstructor extends Function {
+	new (session: XRSession, context: WebGLRenderingContext | WebGL2RenderingContext, layerInit?: XRWebGLLayerInit): XRWebGLLayer;
+	readonly prototype: XRWebGLLayer;
+	getNativeFramebufferScaleFactor(session: XRSession): number;
 }
 
-export interface CSSFontFeatureValuesMap {
-	readonly size: number;
-	get(key: string): Iterable<number> | undefined;
-	has(key: string): boolean;
-	entries(): IterableIterator<[string, Iterable<number>]>;
-	keys(): IterableIterator<string>;
-	values(): IterableIterator<Iterable<number>>;
-	set(key: string, value: Iterable<number>): CSSFontFeatureValuesMap;
-	set(featureValueName: string, values: number | Iterable<number>): void;
-	delete(key: string): boolean;
-	clear(): void;
+export interface XRSessionEvent extends Event {
+	readonly session: XRSession;
 }
 
-export interface CSSFontFeatureValuesMapConstructor extends Function {
-	readonly prototype: CSSFontFeatureValuesMap;
+export interface XRSessionEventConstructor extends Function {
+	new (type: string, eventInitDict: XRSessionEventInit): XRSessionEvent;
+	readonly prototype: XRSessionEvent;
 }
 
-export interface CSSFontPaletteValuesRule extends CSSRule {
-	readonly name: string;
-	readonly fontFamily: string;
-	readonly basePalette: string;
-	readonly overrideColors: string;
+export interface XRInputSourceEvent extends Event {
+	readonly frame: XRFrame;
+	readonly inputSource: XRInputSource;
 }
 
-export interface CSSFontPaletteValuesRuleConstructor extends Function {
-	readonly prototype: CSSFontPaletteValuesRule;
+export interface XRInputSourceEventConstructor extends Function {
+	new (type: string, eventInitDict: XRInputSourceEventInit): XRInputSourceEvent;
+	readonly prototype: XRInputSourceEvent;
 }
 
-export interface Gamepad {
-	readonly id: string;
+export interface XRInputSourcesChangeEvent extends Event {
+	readonly session: XRSession;
+	readonly added: Iterable<XRInputSource>;
+	readonly removed: Iterable<XRInputSource>;
+}
+
+export interface XRInputSourcesChangeEventConstructor extends Function {
+	new (type: string, eventInitDict: XRInputSourcesChangeEventInit): XRInputSourcesChangeEvent;
+	readonly prototype: XRInputSourcesChangeEvent;
+}
+
+export interface XRReferenceSpaceEvent extends Event {
+	readonly referenceSpace: XRReferenceSpace;
+	readonly transform: XRRigidTransform | null;
+}
+
+export interface XRReferenceSpaceEventConstructor extends Function {
+	new (type: string, eventInitDict: XRReferenceSpaceEventInit): XRReferenceSpaceEvent;
+	readonly prototype: XRReferenceSpaceEvent;
+}
+
+export interface XRVisibilityMaskChangeEvent extends Event {
+	readonly session: XRSession;
+	readonly eye: XREye;
 	readonly index: number;
-	readonly connected: boolean;
-	readonly timestamp: number;
-	readonly mapping: GamepadMappingType;
-	readonly axes: Iterable<number>;
-	readonly buttons: Iterable<GamepadButton>;
-	readonly vibrationActuator?: GamepadHapticActuator;
-	readonly hand?: GamepadHand;
-	readonly hapticActuators?: Iterable<GamepadHapticActuator>;
-	readonly pose?: GamepadPose | null;
+	readonly vertices: unknown;
+	readonly indices: unknown;
 }
 
-export interface GamepadConstructor extends Function {
-	readonly prototype: Gamepad;
+export interface XRVisibilityMaskChangeEventConstructor extends Function {
+	new (type: string, eventInitDict: XRVisibilityMaskChangeEventInit): XRVisibilityMaskChangeEvent;
+	readonly prototype: XRVisibilityMaskChangeEvent;
 }
 
-export interface GamepadButton {
-	readonly pressed: boolean;
-	readonly touched?: boolean;
-	readonly value: number;
+export interface XRDepthInformation {
+	readonly width: number;
+	readonly height: number;
+	readonly normDepthBufferFromNormView: XRRigidTransform;
+	readonly rawValueToMeters: number;
+	readonly projectionMatrix?: unknown;
+	readonly transform?: XRRigidTransform;
 }
 
-export interface GamepadButtonConstructor extends Function {
-	readonly prototype: GamepadButton;
+export interface XRDepthInformationConstructor extends Function {
+	readonly prototype: XRDepthInformation;
 }
 
-export interface GamepadHapticActuator {
-	readonly effects?: Iterable<GamepadHapticEffectType>;
-	playEffect?(type: GamepadHapticEffectType, params?: GamepadEffectParameters): Promise<GamepadHapticsResult>;
-	reset?(): Promise<GamepadHapticsResult>;
-	pulse?(value: number, duration: number): Promise<boolean>;
+export interface XRCPUDepthInformation extends XRDepthInformation {
+	readonly data: ArrayBuffer;
+	getDepthInMeters(x: number, y: number): number;
 }
 
-export interface GamepadHapticActuatorConstructor extends Function {
-	readonly prototype: GamepadHapticActuator;
+export interface XRCPUDepthInformationConstructor extends Function {
+	readonly prototype: XRCPUDepthInformation;
 }
 
-export interface GamepadEvent extends Event {
-	readonly gamepad: Gamepad;
+export interface XRWebGLDepthInformation extends XRDepthInformation {
+	readonly texture: WebGLTexture;
 }
 
-export interface GamepadEventConstructor extends Function {
-	new (type: string, eventInitDict?: GamepadEventInit): GamepadEvent;
-	readonly prototype: GamepadEvent;
+export interface XRWebGLDepthInformationConstructor extends Function {
+	readonly prototype: XRWebGLDepthInformation;
 }
 
-export interface CSSPositionTryRule extends CSSRule {
-	readonly name: string;
-	readonly style: CSSPositionTryDescriptors;
+export interface XRHand {
+	keys(): IterableIterator<XRHandJoint>;
+	values(): IterableIterator<XRJointSpace>;
+	readonly size: number;
+	get(key: XRHandJoint): XRJointSpace;
 }
 
-export interface CSSPositionTryRuleConstructor extends Function {
-	readonly prototype: CSSPositionTryRule;
+export interface XRHandConstructor extends Function {
+	readonly prototype: XRHand;
 }
 
-export interface CSSPositionTryDescriptors extends CSSStyleDeclaration {
-	margin: string;
-	marginTop: string;
-	marginRight: string;
-	marginBottom: string;
-	marginLeft: string;
-	marginBlock: string;
-	marginBlockStart: string;
-	marginBlockEnd: string;
-	marginInline: string;
-	marginInlineStart: string;
-	marginInlineEnd: string;
-	"margin-top": string;
-	"margin-right": string;
-	"margin-bottom": string;
-	"margin-left": string;
-	"margin-block": string;
-	"margin-block-start": string;
-	"margin-block-end": string;
-	"margin-inline": string;
-	"margin-inline-start": string;
-	"margin-inline-end": string;
-	inset: string;
-	insetBlock: string;
-	insetBlockStart: string;
-	insetBlockEnd: string;
-	insetInline: string;
-	insetInlineStart: string;
-	insetInlineEnd: string;
-	top: string;
-	left: string;
-	right: string;
-	bottom: string;
-	"inset-block": string;
-	"inset-block-start": string;
-	"inset-block-end": string;
-	"inset-inline": string;
-	"inset-inline-start": string;
-	"inset-inline-end": string;
-	width: string;
-	minWidth: string;
-	maxWidth: string;
-	height: string;
-	minHeight: string;
-	maxHeight: string;
-	blockSize: string;
-	minBlockSize: string;
-	maxBlockSize: string;
-	inlineSize: string;
-	minInlineSize: string;
-	maxInlineSize: string;
-	"min-width": string;
-	"max-width": string;
-	"min-height": string;
-	"max-height": string;
-	"block-size": string;
-	"min-block-size": string;
-	"max-block-size": string;
-	"inline-size": string;
-	"min-inline-size": string;
-	"max-inline-size": string;
-	placeSelf: string;
-	alignSelf: string;
-	justifySelf: string;
-	"place-self": string;
-	"align-self": string;
-	"justify-self": string;
-	positionAnchor: string;
-	"position-anchor": string;
-	positionArea?: string;
-	"position-area"?: string;
+export interface XRJointSpace extends XRSpace {
+	readonly jointName: XRHandJoint;
 }
 
-export interface CSSPositionTryDescriptorsConstructor extends Function {
-	readonly prototype: CSSPositionTryDescriptors;
+export interface XRJointSpaceConstructor extends Function {
+	readonly prototype: XRJointSpace;
 }
 
-export interface WEBGL_compressed_texture_etc {
-
+export interface XRJointPose extends XRPose {
+	readonly radius: number;
 }
 
-export interface WEBGL_compressed_texture_etcConstructor extends Function {
-	readonly prototype: WEBGL_compressed_texture_etc;
+export interface XRJointPoseConstructor extends Function {
+	readonly prototype: XRJointPose;
 }
 
-export interface URL {
-	href: string;
-	readonly origin: string;
-	protocol: string;
-	username: string;
-	password: string;
-	host: string;
-	hostname: string;
-	port: string;
-	pathname: string;
-	search: string;
-	readonly searchParams: URLSearchParams;
-	hash: string;
-	toJSON(): string;
+export interface XRHitTestSource {
+	cancel(): void;
 }
 
-export interface URLConstructor extends Function {
-	new (url: string | URL, base?: string | URL): URL;
-	readonly prototype: URL;
-	parse?(url: string | URL, base?: string | URL): URL | null;
-	canParse(url: string | URL, base?: string | URL): boolean;
-	createObjectURL(obj: Blob | MediaSource): string;
-	revokeObjectURL(url: string): void;
+export interface XRHitTestSourceConstructor extends Function {
+	readonly prototype: XRHitTestSource;
+}
+
+export interface XRTransientInputHitTestSource {
+	cancel(): void;
+}
+
+export interface XRTransientInputHitTestSourceConstructor extends Function {
+	readonly prototype: XRTransientInputHitTestSource;
+}
+
+export interface XRHitTestResult {
+	getPose(baseSpace: XRSpace): XRPose | null;
+	createAnchor?(): Promise<XRAnchor>;
+}
+
+export interface XRHitTestResultConstructor extends Function {
+	readonly prototype: XRHitTestResult;
+}
+
+export interface XRTransientInputHitTestResult {
+	readonly inputSource: XRInputSource;
+	readonly results: Iterable<XRHitTestResult>;
+}
+
+export interface XRTransientInputHitTestResultConstructor extends Function {
+	readonly prototype: XRTransientInputHitTestResult;
+}
+
+export interface XRRay {
+	readonly origin: DOMPointReadOnly;
+	readonly direction: DOMPointReadOnly;
+	readonly matrix: unknown;
+}
+
+export interface XRRayConstructor extends Function {
+	new (origin?: DOMPointInit, direction?: XRRayDirectionInit): XRRay;
+	new (transform: XRRigidTransform): XRRay;
+	readonly prototype: XRRay;
+}
+
+export interface XRLightProbe extends EventTarget {
+	readonly probeSpace: XRSpace;
+	onreflectionchange: unknown;
+}
+
+export interface XRLightProbeConstructor extends Function {
+	readonly prototype: XRLightProbe;
+}
+
+export interface XRLightEstimate {
+	readonly sphericalHarmonicsCoefficients: unknown;
+	readonly primaryLightDirection: DOMPointReadOnly;
+	readonly primaryLightIntensity: DOMPointReadOnly;
+}
+
+export interface XRLightEstimateConstructor extends Function {
+	readonly prototype: XRLightEstimate;
+}
+
+export interface XRPlane {
+	readonly planeSpace: XRSpace;
+	readonly polygon: Iterable<DOMPointReadOnly>;
+	readonly orientation: XRPlaneOrientation | null;
+	readonly lastChangedTime: number;
+	readonly semanticLabel: string | null;
+}
+
+export interface XRPlaneConstructor extends Function {
+	readonly prototype: XRPlane;
+}
+
+export interface XRPlaneSet {
+	readonly size: number;
+	has(value: XRPlane): boolean;
+	values(): IterableIterator<XRPlane>;
+}
+
+export interface XRPlaneSetConstructor extends Function {
+	readonly prototype: XRPlaneSet;
+}
+
+export interface XRCompositionLayer extends XRLayer {
+	readonly layout: XRLayerLayout;
+	blendTextureSourceAlpha: boolean;
+	forceMonoPresentation: boolean;
+	opacity: number;
+	readonly mipLevels: number;
+	readonly needsRedraw: boolean;
+	destroy(): void;
+}
+
+export interface XRCompositionLayerConstructor extends Function {
+	readonly prototype: XRCompositionLayer;
+}
+
+export interface XRProjectionLayer extends XRCompositionLayer {
+	readonly textureWidth: number;
+	readonly textureHeight: number;
+	readonly textureArrayLength: number;
+	readonly ignoreDepthValues: boolean;
+	fixedFoveation: number | null;
+	deltaPose: XRRigidTransform | null;
+}
+
+export interface XRProjectionLayerConstructor extends Function {
+	readonly prototype: XRProjectionLayer;
+}
+
+export interface XRQuadLayer extends XRCompositionLayer {
+	space: XRSpace;
+	transform: XRRigidTransform;
+	width: number;
+	height: number;
+	onredraw: unknown;
+}
+
+export interface XRQuadLayerConstructor extends Function {
+	readonly prototype: XRQuadLayer;
+}
+
+export interface XRCylinderLayer extends XRCompositionLayer {
+	space: XRSpace;
+	transform: XRRigidTransform;
+	radius: number;
+	centralAngle: number;
+	aspectRatio: number;
+	onredraw: unknown;
+}
+
+export interface XRCylinderLayerConstructor extends Function {
+	readonly prototype: XRCylinderLayer;
+}
+
+export interface XREquirectLayer extends XRCompositionLayer {
+	space: XRSpace;
+	transform: XRRigidTransform;
+	radius: number;
+	centralHorizontalAngle: number;
+	upperVerticalAngle: number;
+	lowerVerticalAngle: number;
+	onredraw: unknown;
+}
+
+export interface XREquirectLayerConstructor extends Function {
+	readonly prototype: XREquirectLayer;
+}
+
+export interface XRCubeLayer extends XRCompositionLayer {
+	space: XRSpace;
+	orientation: DOMPointReadOnly;
+	onredraw: unknown;
+}
+
+export interface XRCubeLayerConstructor extends Function {
+	readonly prototype: XRCubeLayer;
 }
 

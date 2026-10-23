@@ -1,142 +1,331 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { ReadableStream, UIEvent } from "./part-003.ts";
-import type { CSSConditionRule } from "./part-004.ts";
-import type { DOMException } from "./part-005.ts";
-import type { Credential } from "./part-018.ts";
-import type { Event, EventTarget } from "./part-021.ts";
-import type { Window } from "./part-033.ts";
-import type { MediaStreamTrack } from "./part-039.ts";
-import type { Availability, AvailabilityStatus } from "./part-040.ts";
-import type { CSSContainerCondition } from "./part-041.ts";
-import type { ContentDescription } from "./part-042.ts";
-import type { IdentityCredentialDisconnectOptions } from "./part-045.ts";
-import type { IdentityCredentialErrorInit, IdentityProviderConfig, IdentityResolveOptions, IdentityUserInfo, LanguageDetectionResult, LanguageDetectorCreateCoreOptions, LanguageDetectorCreateOptions, LanguageDetectorDetectOptions } from "./part-046.ts";
-import type { MouseEventInit } from "./part-048.ts";
-import type { PointerEventInit } from "./part-050.ts";
-import type { RTCErrorDetailType, RTCErrorEventInit, RTCErrorInit } from "./part-051.ts";
-import type { SpeechRecognitionErrorCode, SpeechRecognitionErrorEventInit, SpeechRecognitionEventInit, SpeechRecognitionOptions, SpeechSynthesisErrorCode, SpeechSynthesisErrorEventInit, SpeechSynthesisEventInit } from "./part-053.ts";
-import type { TranslatorCreateCoreOptions, TranslatorCreateOptions, TranslatorTranslateOptions } from "./part-054.ts";
-import type { WheelEventInit } from "./part-055.ts";
+import type { Credential } from "./part-004.ts";
+import type { Event, EventTarget, Node } from "./part-008.ts";
+import type { Document, DocumentFragment } from "./part-009.ts";
+import type { DOMTokenList, Element } from "./part-010.ts";
+import type { DOMRect, DOMRectReadOnly } from "./part-013.ts";
+import type { HTMLElement } from "./part-014.ts";
+import type { PerformanceEntry } from "./part-025.ts";
+import type { ReadableStream, WritableStream } from "./part-028.ts";
+import type { URL } from "./part-029.ts";
+import type { DOMException } from "./part-035.ts";
+import type { CharacterBoundsUpdateEventInit, ColorSelectionOptions, ColorSelectionResult } from "./part-041.ts";
+import type { EditContextInit, FileSystemFlags } from "./part-043.ts";
+import type { IdentityCredentialDisconnectOptions, IdentityCredentialErrorInit, IdentityProviderConfig, IdentityResolveOptions, IdentityUserInfo } from "./part-046.ts";
+import type { MediaEncryptedEventInit, MediaKeyMessageEventInit, MediaKeyMessageType, MediaKeySessionClosedReason, MediaKeySessionType, MediaKeyStatus, MediaKeySystemConfiguration, MediaKeysPolicy } from "./part-047.ts";
+import type { TextDecodeOptions, TextDecoderOptions, TextEncoderEncodeIntoResult, TextFormatInit, TextFormatUpdateEventInit, TextUpdateEventInit } from "./part-053.ts";
+import type { UnderlineStyle, UnderlineThickness } from "./part-054.ts";
 
-export interface RTCStatsReport {
+export interface XSLTProcessor {
+	importStylesheet(style: Node): void;
+	transformToFragment(source: Node, output: Document): DocumentFragment;
+	transformToDocument(source: Node): Document;
+	setParameter(namespaceURI: string, localName: string, value: unknown): void;
+	getParameter(namespaceURI: string, localName: string): unknown;
+	removeParameter(namespaceURI: string, localName: string): void;
+	clearParameters(): void;
+	reset(): void;
+}
+
+export interface XSLTProcessorConstructor extends Function {
+	new (): XSLTProcessor;
+	readonly prototype: XSLTProcessor;
+}
+
+export interface EditContext extends EventTarget {
+	updateText(rangeStart: number, rangeEnd: number, text: string): void;
+	updateSelection(start: number, end: number): void;
+	updateControlBounds(controlBounds: DOMRect): void;
+	updateSelectionBounds(selectionBounds: DOMRect): void;
+	updateCharacterBounds(rangeStart: number, characterBounds: Iterable<DOMRect>): void;
+	attachedElements(): Iterable<HTMLElement>;
+	readonly text: string;
+	readonly selectionStart: number;
+	readonly selectionEnd: number;
+	readonly characterBoundsRangeStart: number;
+	characterBounds(): Iterable<DOMRect>;
+	ontextupdate: unknown;
+	ontextformatupdate: unknown;
+	oncharacterboundsupdate: unknown;
+	oncompositionstart: unknown;
+	oncompositionend: unknown;
+}
+
+export interface EditContextConstructor extends Function {
+	new (options?: EditContextInit): EditContext;
+	readonly prototype: EditContext;
+}
+
+export interface TextUpdateEvent extends Event {
+	readonly updateRangeStart: number;
+	readonly updateRangeEnd: number;
+	readonly text: string;
+	readonly selectionStart: number;
+	readonly selectionEnd: number;
+}
+
+export interface TextUpdateEventConstructor extends Function {
+	new (type: string, options?: TextUpdateEventInit): TextUpdateEvent;
+	readonly prototype: TextUpdateEvent;
+}
+
+export interface TextFormat {
+	readonly rangeStart: number;
+	readonly rangeEnd: number;
+	readonly underlineStyle: UnderlineStyle;
+	readonly underlineThickness: UnderlineThickness;
+}
+
+export interface TextFormatConstructor extends Function {
+	new (options?: TextFormatInit): TextFormat;
+	readonly prototype: TextFormat;
+}
+
+export interface TextFormatUpdateEvent extends Event {
+	getTextFormats(): Iterable<TextFormat>;
+}
+
+export interface TextFormatUpdateEventConstructor extends Function {
+	new (type: string, options?: TextFormatUpdateEventInit): TextFormatUpdateEvent;
+	readonly prototype: TextFormatUpdateEvent;
+}
+
+export interface CharacterBoundsUpdateEvent extends Event {
+	readonly rangeStart: number;
+	readonly rangeEnd: number;
+}
+
+export interface CharacterBoundsUpdateEventConstructor extends Function {
+	new (type: string, options?: CharacterBoundsUpdateEventInit): CharacterBoundsUpdateEvent;
+	readonly prototype: CharacterBoundsUpdateEvent;
+}
+
+export interface RestrictionTarget {
+
+}
+
+export interface RestrictionTargetConstructor extends Function {
+	readonly prototype: RestrictionTarget;
+	fromElement(element: Element): Promise<RestrictionTarget>;
+}
+
+export interface PerformanceElementTiming extends PerformanceEntry {
+	readonly renderTime: number;
+	readonly loadTime: number;
+	readonly intersectionRect: DOMRectReadOnly;
+	readonly identifier: string;
+	readonly naturalWidth: number;
+	readonly naturalHeight: number;
+	readonly id: string;
+	readonly element: Element | null;
+	readonly url: string;
+	toJSON(): unknown;
+	readonly paintTime?: number;
+	readonly presentationTime?: number | null;
+}
+
+export interface PerformanceElementTimingConstructor extends Function {
+	readonly prototype: PerformanceElementTiming;
+}
+
+export interface TextDecoder {
+	decode(input?: ArrayBufferLike | ArrayBufferView, options?: TextDecodeOptions): string;
+	readonly encoding: string;
+	readonly fatal: boolean;
+	readonly ignoreBOM: boolean;
+}
+
+export interface TextDecoderConstructor extends Function {
+	new (label?: string, options?: TextDecoderOptions): TextDecoder;
+	readonly prototype: TextDecoder;
+}
+
+export interface TextEncoder {
+	encode(input?: string | URL): Uint8Array;
+	encodeInto(source: string | URL, destination: Uint8Array): TextEncoderEncodeIntoResult;
+	readonly encoding: string;
+}
+
+export interface TextEncoderConstructor extends Function {
+	new (): TextEncoder;
+	readonly prototype: TextEncoder;
+}
+
+export interface TextDecoderStream {
+	readonly encoding: string;
+	readonly fatal: boolean;
+	readonly ignoreBOM: boolean;
+	readonly readable: ReadableStream;
+	readonly writable: WritableStream;
+}
+
+export interface TextDecoderStreamConstructor extends Function {
+	new (label?: string, options?: TextDecoderOptions): TextDecoderStream;
+	readonly prototype: TextDecoderStream;
+}
+
+export interface TextEncoderStream {
+	readonly encoding: string;
+	readonly readable: ReadableStream;
+	readonly writable: WritableStream;
+}
+
+export interface TextEncoderStreamConstructor extends Function {
+	new (): TextEncoderStream;
+	readonly prototype: TextEncoderStream;
+}
+
+export interface MediaKeySystemAccess {
+	readonly keySystem: string;
+	getConfiguration(): MediaKeySystemConfiguration;
+	createMediaKeys(): Promise<MediaKeys>;
+}
+
+export interface MediaKeySystemAccessConstructor extends Function {
+	readonly prototype: MediaKeySystemAccess;
+}
+
+export interface MediaKeys {
+	createSession(sessionType?: MediaKeySessionType): MediaKeySession;
+	getStatusForPolicy?(policy?: MediaKeysPolicy): Promise<MediaKeyStatus>;
+	setServerCertificate(serverCertificate: ArrayBuffer | ArrayBufferView): Promise<boolean>;
+}
+
+export interface MediaKeysConstructor extends Function {
+	readonly prototype: MediaKeys;
+}
+
+export interface MediaKeySession extends EventTarget {
+	readonly sessionId: string;
+	readonly expiration: number;
+	readonly closed: Promise<MediaKeySessionClosedReason>;
+	readonly keyStatuses: MediaKeyStatusMap;
+	onkeystatuseschange: unknown;
+	onmessage: unknown;
+	generateRequest(initDataType: string, initData: ArrayBuffer | ArrayBufferView): Promise<void>;
+	load(sessionId: string): Promise<boolean>;
+	update(response: ArrayBuffer | ArrayBufferView): Promise<void>;
+	close(): Promise<void>;
+	remove(): Promise<void>;
+}
+
+export interface MediaKeySessionConstructor extends Function {
+	readonly prototype: MediaKeySession;
+}
+
+export interface MediaKeyStatusMap {
+	keys(): IterableIterator<ArrayBuffer | ArrayBufferView>;
+	values(): IterableIterator<MediaKeyStatus>;
 	readonly size: number;
-	get(key: string): unknown;
+	has(keyId: ArrayBuffer | ArrayBufferView): boolean;
+	get(keyId: ArrayBuffer | ArrayBufferView): MediaKeyStatus | undefined;
+}
+
+export interface MediaKeyStatusMapConstructor extends Function {
+	readonly prototype: MediaKeyStatusMap;
+}
+
+export interface MediaKeyMessageEvent extends Event {
+	readonly messageType: MediaKeyMessageType;
+	readonly message: ArrayBuffer;
+}
+
+export interface MediaKeyMessageEventConstructor extends Function {
+	new (type: string, eventInitDict: MediaKeyMessageEventInit): MediaKeyMessageEvent;
+	readonly prototype: MediaKeyMessageEvent;
+}
+
+export interface MediaEncryptedEvent extends Event {
+	readonly initDataType: string;
+	readonly initData: ArrayBuffer | null;
+}
+
+export interface MediaEncryptedEventConstructor extends Function {
+	new (type: string, eventInitDict?: MediaEncryptedEventInit): MediaEncryptedEvent;
+	readonly prototype: MediaEncryptedEvent;
+}
+
+export interface FileSystemEntry {
+	readonly isFile: boolean;
+	readonly isDirectory: boolean;
+	readonly name: string;
+	readonly fullPath: string;
+	readonly filesystem: FileSystem;
+	getParent(successCallback?: Function, errorCallback?: Function): void;
+}
+
+export interface FileSystemEntryConstructor extends Function {
+	readonly prototype: FileSystemEntry;
+}
+
+export interface FileSystemDirectoryEntry extends FileSystemEntry {
+	createReader(): FileSystemDirectoryReader;
+	getFile(path?: string | URL | null, options?: FileSystemFlags, successCallback?: Function, errorCallback?: Function): void;
+	getDirectory(path?: string | URL | null, options?: FileSystemFlags, successCallback?: Function, errorCallback?: Function): void;
+}
+
+export interface FileSystemDirectoryEntryConstructor extends Function {
+	readonly prototype: FileSystemDirectoryEntry;
+}
+
+export interface FileSystemDirectoryReader {
+	readEntries(successCallback: Function, errorCallback?: Function): void;
+}
+
+export interface FileSystemDirectoryReaderConstructor extends Function {
+	readonly prototype: FileSystemDirectoryReader;
+}
+
+export interface FileSystemFileEntry extends FileSystemEntry {
+	file(successCallback: Function, errorCallback?: Function): void;
+}
+
+export interface FileSystemFileEntryConstructor extends Function {
+	readonly prototype: FileSystemFileEntry;
+}
+
+export interface FileSystem {
+	readonly name: string;
+	readonly root: FileSystemDirectoryEntry;
+}
+
+export interface FileSystemConstructor extends Function {
+	readonly prototype: FileSystem;
+}
+
+export interface PerformanceEventTiming extends PerformanceEntry {
+	readonly processingStart: number;
+	readonly processingEnd: number;
+	readonly cancelable: boolean;
+	readonly target?: Node | null;
+	readonly interactionId?: number;
+	toJSON(): unknown;
+}
+
+export interface PerformanceEventTimingConstructor extends Function {
+	readonly prototype: PerformanceEventTiming;
+}
+
+export interface EventCounts {
+	readonly size: number;
+	get(key: string): number | undefined;
 	has(key: string): boolean;
-	entries(): IterableIterator<[string, unknown]>;
+	entries(): IterableIterator<[string, number]>;
 	keys(): IterableIterator<string>;
-	values(): IterableIterator<unknown>;
+	values(): IterableIterator<number>;
 }
 
-export interface RTCStatsReportConstructor extends Function {
-	readonly prototype: RTCStatsReport;
+export interface EventCountsConstructor extends Function {
+	readonly prototype: EventCounts;
 }
 
-export interface RTCError extends DOMException {
-	readonly errorDetail: RTCErrorDetailType;
-	readonly sdpLineNumber: number | null;
-	readonly sctpCauseCode: number | null;
-	readonly receivedAlert: number | null;
-	readonly sentAlert: number | null;
-	readonly httpRequestStatusCode?: number | null;
+export interface EyeDropper {
+	open(options?: ColorSelectionOptions): Promise<ColorSelectionResult>;
 }
 
-export interface RTCErrorConstructor extends Function {
-	new (init: RTCErrorInit, message?: string): RTCError;
-	readonly prototype: RTCError;
-}
-
-export interface RTCErrorEvent extends Event {
-	readonly error: RTCError;
-}
-
-export interface RTCErrorEventConstructor extends Function {
-	new (type: string, eventInitDict: RTCErrorEventInit): RTCErrorEvent;
-	readonly prototype: RTCErrorEvent;
-}
-
-export interface CSSContainerRule extends CSSConditionRule {
-	readonly containerName: string;
-	readonly containerQuery: string;
-	readonly conditions?: Iterable<CSSContainerCondition>;
-}
-
-export interface CSSContainerRuleConstructor extends Function {
-	readonly prototype: CSSContainerRule;
-}
-
-export interface EXT_sRGB {
-
-}
-
-export interface EXT_sRGBConstructor extends Function {
-	readonly prototype: EXT_sRGB;
-}
-
-export interface PointerEvent extends MouseEvent {
-	readonly pointerId: number;
-	readonly width: number;
-	readonly height: number;
-	readonly pressure: number;
-	readonly tangentialPressure: number;
-	readonly tiltX: number;
-	readonly tiltY: number;
-	readonly twist: number;
-	readonly altitudeAngle?: number;
-	readonly azimuthAngle?: number;
-	readonly pointerType: string;
-	readonly isPrimary: boolean;
-	readonly persistentDeviceId?: number;
-	getCoalescedEvents?(): Iterable<PointerEvent>;
-	getPredictedEvents?(): Iterable<PointerEvent>;
-}
-
-export interface PointerEventConstructor extends Function {
-	new (type: string, eventInitDict?: PointerEventInit): PointerEvent;
-	readonly prototype: PointerEvent;
-}
-
-export interface MouseEvent extends UIEvent {
-	readonly screenX: number;
-	readonly screenY: number;
-	readonly clientX: number;
-	readonly clientY: number;
-	readonly layerX: number;
-	readonly layerY: number;
-	readonly ctrlKey: boolean;
-	readonly shiftKey: boolean;
-	readonly altKey: boolean;
-	readonly metaKey: boolean;
-	readonly button: number;
-	readonly buttons: number;
-	readonly relatedTarget: EventTarget | null;
-	getModifierState(keyArg: string): boolean;
-	readonly movementX?: number;
-	readonly movementY?: number;
-	initMouseEvent?(typeArg: string, bubblesArg?: boolean, cancelableArg?: boolean, viewArg?: Window | null, detailArg?: number, screenXArg?: number, screenYArg?: number, clientXArg?: number, clientYArg?: number, ctrlKeyArg?: boolean, altKeyArg?: boolean, shiftKeyArg?: boolean, metaKeyArg?: boolean, buttonArg?: number, relatedTargetArg?: EventTarget | null): void;
-	readonly pageX: number;
-	readonly pageY: number;
-	readonly x: number;
-	readonly y: number;
-	readonly offsetX: number;
-	readonly offsetY: number;
-}
-
-export interface MouseEventConstructor extends Function {
-	new (type: string, eventInitDict?: MouseEventInit): MouseEvent;
-	readonly prototype: MouseEvent;
-}
-
-export interface WheelEvent extends MouseEvent {
-	readonly deltaX: number;
-	readonly deltaY: number;
-	readonly deltaZ: number;
-	readonly deltaMode: number;
-	readonly momentum?: boolean;
-}
-
-export interface WheelEventConstructor extends Function {
-	new (type: string, eventInitDict?: WheelEventInit): WheelEvent;
-	readonly prototype: WheelEvent;
+export interface EyeDropperConstructor extends Function {
+	new (): EyeDropper;
+	readonly prototype: EyeDropper;
 }
 
 export interface IdentityCredential extends Credential {
@@ -171,216 +360,23 @@ export interface IdentityProviderConstructor extends Function {
 	getUserInfo(config: IdentityProviderConfig): Promise<Iterable<IdentityUserInfo>>;
 }
 
-export interface Translator {
-	translate(input: string, options?: TranslatorTranslateOptions): Promise<string>;
-	translateStreaming(input: string, options?: TranslatorTranslateOptions): ReadableStream;
-	readonly sourceLanguage: string;
-	readonly targetLanguage: string;
-	measureInputUsage(input: string, options?: TranslatorTranslateOptions): Promise<number>;
-	readonly inputQuota: number;
-	destroy(): void;
+export interface HTMLFencedFrameElement extends HTMLElement {
+	config: FencedFrameConfig | null;
+	width: string;
+	height: string;
+	readonly sandbox: DOMTokenList;
+	allow: string;
 }
 
-export interface TranslatorConstructor extends Function {
-	readonly prototype: Translator;
-	create(options: TranslatorCreateOptions): Promise<Translator>;
-	availability(options: TranslatorCreateCoreOptions): Promise<Availability>;
+export interface HTMLFencedFrameElementConstructor extends Function {
+	readonly prototype: HTMLFencedFrameElement;
 }
 
-export interface LanguageDetector {
-	detect(input: string, options?: LanguageDetectorDetectOptions): Promise<Iterable<LanguageDetectionResult>>;
-	readonly expectedInputLanguages: Iterable<string> | null;
-	measureInputUsage(input: string, options?: LanguageDetectorDetectOptions): Promise<number>;
-	readonly inputQuota: number;
-	destroy(): void;
+export interface FencedFrameConfig {
+
 }
 
-export interface LanguageDetectorConstructor extends Function {
-	readonly prototype: LanguageDetector;
-	create(options?: LanguageDetectorCreateOptions): Promise<LanguageDetector>;
-	availability(options?: LanguageDetectorCreateCoreOptions): Promise<Availability>;
-}
-
-export interface SpeechRecognition extends EventTarget {
-	grammars: SpeechGrammarList;
-	lang: string;
-	continuous?: boolean;
-	interimResults: boolean;
-	unspokenPunctuation?: boolean;
-	maxAlternatives: number;
-	processLocally?: boolean;
-	phrases?: Iterable<SpeechRecognitionPhrase>;
-	start(): void;
-	start(audioTrack: MediaStreamTrack): void;
-	stop(): void;
-	abort(): void;
-	onaudiostart: unknown;
-	onsoundstart: unknown;
-	onspeechstart: unknown;
-	onspeechend: unknown;
-	onsoundend: unknown;
-	onaudioend: unknown;
-	onresult: unknown;
-	onnomatch: unknown;
-	onerror: unknown;
-	onstart: unknown;
-	onend: unknown;
-}
-
-export interface SpeechRecognitionConstructor extends Function {
-	new (): SpeechRecognition;
-	readonly prototype: SpeechRecognition;
-	available?(options: SpeechRecognitionOptions): Promise<AvailabilityStatus>;
-	install?(options: SpeechRecognitionOptions): Promise<boolean>;
-}
-
-export interface SpeechRecognitionErrorEvent extends Event {
-	readonly error: SpeechRecognitionErrorCode;
-	readonly message: string;
-}
-
-export interface SpeechRecognitionErrorEventConstructor extends Function {
-	new (type: string, eventInitDict: SpeechRecognitionErrorEventInit): SpeechRecognitionErrorEvent;
-	readonly prototype: SpeechRecognitionErrorEvent;
-}
-
-export interface SpeechRecognitionAlternative {
-	readonly transcript: string;
-	readonly confidence: number;
-}
-
-export interface SpeechRecognitionAlternativeConstructor extends Function {
-	readonly prototype: SpeechRecognitionAlternative;
-}
-
-export interface SpeechRecognitionResult {
-	readonly length: number;
-	item(index: number): SpeechRecognitionAlternative | null;
-	readonly isFinal: boolean;
-}
-
-export interface SpeechRecognitionResultConstructor extends Function {
-	readonly prototype: SpeechRecognitionResult;
-}
-
-export interface SpeechRecognitionResultList {
-	readonly length: number;
-	item(index: number): SpeechRecognitionResult | null;
-}
-
-export interface SpeechRecognitionResultListConstructor extends Function {
-	readonly prototype: SpeechRecognitionResultList;
-}
-
-export interface SpeechRecognitionEvent extends Event {
-	readonly resultIndex: number;
-	readonly results: SpeechRecognitionResultList;
-}
-
-export interface SpeechRecognitionEventConstructor extends Function {
-	new (type: string, eventInitDict: SpeechRecognitionEventInit): SpeechRecognitionEvent;
-	readonly prototype: SpeechRecognitionEvent;
-}
-
-export interface SpeechGrammarList {
-	readonly length: number;
-	item(index: number): unknown;
-	addFromString(string: string, weight?: number): void;
-}
-
-export interface SpeechGrammarListConstructor extends Function {
-	new (): SpeechGrammarList;
-	readonly prototype: SpeechGrammarList;
-}
-
-export interface SpeechRecognitionPhrase {
-	readonly phrase: string;
-	readonly boost: number;
-}
-
-export interface SpeechRecognitionPhraseConstructor extends Function {
-	new (phrase: string, boost?: number): SpeechRecognitionPhrase;
-	readonly prototype: SpeechRecognitionPhrase;
-}
-
-export interface SpeechSynthesis extends EventTarget {
-	readonly pending: boolean;
-	readonly speaking: boolean;
-	readonly paused: boolean;
-	onvoiceschanged: unknown;
-	speak(utterance: SpeechSynthesisUtterance): void;
-	cancel(): void;
-	pause(): void;
-	resume(): void;
-	getVoices(): Iterable<SpeechSynthesisVoice>;
-}
-
-export interface SpeechSynthesisConstructor extends Function {
-	readonly prototype: SpeechSynthesis;
-}
-
-export interface SpeechSynthesisUtterance extends EventTarget {
-	text: string;
-	lang: string;
-	voice: SpeechSynthesisVoice | null;
-	volume: number;
-	rate: number;
-	pitch: number;
-	onstart: unknown;
-	onend: unknown;
-	onerror: unknown;
-	onpause: unknown;
-	onresume: unknown;
-	onmark: unknown;
-	onboundary?: unknown;
-}
-
-export interface SpeechSynthesisUtteranceConstructor extends Function {
-	new (text?: string): SpeechSynthesisUtterance;
-	readonly prototype: SpeechSynthesisUtterance;
-}
-
-export interface SpeechSynthesisEvent extends Event {
-	readonly utterance: SpeechSynthesisUtterance;
-	readonly charIndex: number;
-	readonly charLength: number;
-	readonly elapsedTime: number;
-	readonly name: string;
-}
-
-export interface SpeechSynthesisEventConstructor extends Function {
-	new (type: string, eventInitDict: SpeechSynthesisEventInit): SpeechSynthesisEvent;
-	readonly prototype: SpeechSynthesisEvent;
-}
-
-export interface SpeechSynthesisErrorEvent extends SpeechSynthesisEvent {
-	readonly error: SpeechSynthesisErrorCode;
-}
-
-export interface SpeechSynthesisErrorEventConstructor extends Function {
-	new (type: string, eventInitDict: SpeechSynthesisErrorEventInit): SpeechSynthesisErrorEvent;
-	readonly prototype: SpeechSynthesisErrorEvent;
-}
-
-export interface SpeechSynthesisVoice {
-	readonly voiceURI: string;
-	readonly name: string;
-	readonly lang: string;
-	readonly localService: boolean;
-	readonly default: boolean;
-}
-
-export interface SpeechSynthesisVoiceConstructor extends Function {
-	readonly prototype: SpeechSynthesisVoice;
-}
-
-export interface ContentIndex {
-	add(description: ContentDescription): Promise<void>;
-	delete(id: string): Promise<void>;
-	getAll(): Promise<Iterable<ContentDescription>>;
-}
-
-export interface ContentIndexConstructor extends Function {
-	readonly prototype: ContentIndex;
+export interface FencedFrameConfigConstructor extends Function {
+	readonly prototype: FencedFrameConfig;
 }
 

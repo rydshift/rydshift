@@ -1,383 +1,379 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { Event, EventTarget } from "./part-021.ts";
-import type { HTMLMediaElement } from "./part-029.ts";
-import type { MessagePort } from "./part-034.ts";
-import type { AudioContext, BaseAudioContext, Worklet } from "./part-035.ts";
-import type { AnalyserOptions, MediaStream } from "./part-039.ts";
-import type { AudioBufferOptions, AudioBufferSourceOptions, AudioNodeOptions, AudioProcessingEventInit, AutomationRate } from "./part-040.ts";
-import type { BiquadFilterOptions, BiquadFilterType, ChannelCountMode, ChannelInterpretation, ChannelMergerOptions, ChannelSplitterOptions, ConstantSourceOptions } from "./part-041.ts";
-import type { ConvolverOptions, DelayOptions, DistanceModelType } from "./part-042.ts";
-import type { DynamicsCompressorOptions } from "./part-043.ts";
-import type { GainOptions, IIRFilterOptions } from "./part-045.ts";
-import type { MediaElementAudioSourceOptions, MediaStreamAudioSourceOptions, MediaStreamTrackAudioSourceOptions } from "./part-047.ts";
-import type { OfflineAudioCompletionEventInit, OfflineAudioContextOptions, OscillatorOptions, OscillatorType, OverSampleType, PannerOptions, PanningModelType, PeriodicWaveOptions } from "./part-049.ts";
-import type { StereoPannerOptions } from "./part-053.ts";
-import type { WaveShaperOptions } from "./part-054.ts";
+import type { Blob } from "./part-000.ts";
+import type { Event, EventTarget } from "./part-008.ts";
+import type { MediaStream, MediaStreamTrack } from "./part-024.ts";
+import type { URL } from "./part-029.ts";
+import type { MIDIInputMap } from "./part-035.ts";
+import type { RTCStatsReport } from "./part-037.ts";
+import type { BinaryType } from "./part-041.ts";
+import type { MIDIConnectionEventInit, MIDIMessageEventInit, MIDIPortConnectionState, MIDIPortDeviceState, MIDIPortType } from "./part-047.ts";
+import type { RTCAnswerOptions, RTCConfiguration, RTCDTMFToneChangeEventInit, RTCDataChannelEventInit, RTCDataChannelInit, RTCDataChannelState, RTCDtlsFingerprint, RTCDtlsTransportState, RTCIceCandidateInit, RTCIceCandidateType, RTCIceComponent, RTCIceConnectionState, RTCIceGathererState, RTCIceGatheringState, RTCIceParameters, RTCIceProtocol, RTCIceRole, RTCIceServerTransportProtocol, RTCIceTcpCandidateType, RTCIceTransportState, RTCIdentityProviderOptions, RTCLocalIceCandidateInit, RTCLocalSessionDescriptionInit, RTCOfferOptions, RTCPeerConnectionIceErrorEventInit, RTCPeerConnectionIceEventInit, RTCPeerConnectionState, RTCPriorityType, RTCRtpCapabilities, RTCRtpCodec, RTCRtpContributingSource, RTCRtpReceiveParameters, RTCRtpSendParameters, RTCRtpSynchronizationSource, RTCRtpTransceiverDirection, RTCRtpTransceiverInit } from "./part-051.ts";
+import type { RTCSctpTransportState, RTCSdpType, RTCSessionDescriptionInit, RTCSetParameterOptions, RTCSignalingState, RTCTrackEventInit } from "./part-052.ts";
 
-export interface OfflineAudioContext extends BaseAudioContext {
-	startRendering(chunkSize?: number | null): Promise<AudioBuffer>;
-	resume?(): Promise<void>;
-	suspend?(suspendTime: number): Promise<void>;
-	readonly length: number | null;
-	oncomplete: unknown;
+export interface MIDIOutputMap {
+	readonly size: number;
+	get(key: string): MIDIOutput | undefined;
+	has(key: string): boolean;
+	entries(): IterableIterator<[string, MIDIOutput]>;
+	keys(): IterableIterator<string>;
+	values(): IterableIterator<MIDIOutput>;
 }
 
-export interface OfflineAudioContextConstructor extends Function {
-	new (contextOptions: OfflineAudioContextOptions): OfflineAudioContext;
-	new (numberOfChannels: number, length: number, sampleRate: number): OfflineAudioContext;
-	readonly prototype: OfflineAudioContext;
+export interface MIDIOutputMapConstructor extends Function {
+	readonly prototype: MIDIOutputMap;
 }
 
-export interface OfflineAudioCompletionEvent extends Event {
-	readonly renderedBuffer: AudioBuffer;
+export interface MIDIAccess extends EventTarget {
+	readonly inputs: MIDIInputMap;
+	readonly outputs: MIDIOutputMap;
+	onstatechange?: unknown;
+	readonly sysexEnabled: boolean;
 }
 
-export interface OfflineAudioCompletionEventConstructor extends Function {
-	new (type: string, eventInitDict: OfflineAudioCompletionEventInit): OfflineAudioCompletionEvent;
-	readonly prototype: OfflineAudioCompletionEvent;
+export interface MIDIAccessConstructor extends Function {
+	readonly prototype: MIDIAccess;
 }
 
-export interface AudioBuffer {
-	readonly sampleRate: number;
-	readonly length: number;
-	readonly duration: number;
-	readonly numberOfChannels: number;
-	getChannelData(channel: number): unknown;
-	copyFromChannel(destination: unknown, channelNumber: number, bufferOffset?: number): void;
-	copyToChannel(source: unknown, channelNumber: number, bufferOffset?: number): void;
+export interface MIDIPort extends EventTarget {
+	readonly id: string;
+	readonly manufacturer: string | null;
+	readonly name: string | null;
+	readonly type: MIDIPortType;
+	readonly version: string | null;
+	readonly state: MIDIPortDeviceState;
+	readonly connection: MIDIPortConnectionState;
+	onstatechange: unknown;
+	open(): Promise<MIDIPort>;
+	close(): Promise<MIDIPort>;
 }
 
-export interface AudioBufferConstructor extends Function {
-	new (options: AudioBufferOptions): AudioBuffer;
-	readonly prototype: AudioBuffer;
+export interface MIDIPortConstructor extends Function {
+	readonly prototype: MIDIPort;
 }
 
-export interface AudioNode extends EventTarget {
-	connect(destinationNode: AudioNode, output?: number, input?: number): AudioNode;
-	connect(destinationParam: AudioParam, output?: number): void;
-	disconnect(): void;
-	disconnect(output: number): void;
-	disconnect(destinationNode: AudioNode): void;
-	disconnect(destinationNode: AudioNode, output: number): void;
-	disconnect(destinationNode: AudioNode, output: number, input: number): void;
-	disconnect(destinationParam: AudioParam): void;
-	disconnect(destinationParam: AudioParam, output: number): void;
-	readonly context: BaseAudioContext;
-	readonly numberOfInputs: number;
-	readonly numberOfOutputs: number;
-	channelCount: number;
-	channelCountMode: ChannelCountMode;
-	channelInterpretation: ChannelInterpretation;
+export interface MIDIInput extends MIDIPort {
+	onmidimessage: unknown;
 }
 
-export interface AudioNodeConstructor extends Function {
-	readonly prototype: AudioNode;
+export interface MIDIInputConstructor extends Function {
+	readonly prototype: MIDIInput;
 }
 
-export interface AudioParam {
-	value: number;
-	automationRate?: AutomationRate;
-	readonly defaultValue: number;
-	readonly minValue: number;
-	readonly maxValue: number;
-	setValueAtTime(value: number, startTime: number): AudioParam;
-	linearRampToValueAtTime?(value: number, endTime: number): AudioParam;
-	exponentialRampToValueAtTime?(value: number, endTime: number): AudioParam;
-	setTargetAtTime(target: number, startTime: number, timeConstant: number): AudioParam;
-	setValueCurveAtTime(values: Iterable<number>, startTime: number, duration: number): AudioParam;
-	cancelScheduledValues?(cancelTime: number): AudioParam;
-	cancelAndHoldAtTime?(cancelTime: number): AudioParam;
+export interface MIDIOutput extends MIDIPort {
+	send(data: Iterable<number>, timestamp?: number): void;
+	clear?(): void;
 }
 
-export interface AudioParamConstructor extends Function {
-	readonly prototype: AudioParam;
+export interface MIDIOutputConstructor extends Function {
+	readonly prototype: MIDIOutput;
 }
 
-export interface AudioScheduledSourceNode extends AudioNode {
-	onended: unknown;
-	start(when?: number): void;
-	stop(when?: number): void;
+export interface MIDIMessageEvent extends Event {
+	readonly data: Uint8Array | null;
 }
 
-export interface AudioScheduledSourceNodeConstructor extends Function {
-	readonly prototype: AudioScheduledSourceNode;
+export interface MIDIMessageEventConstructor extends Function {
+	new (type: string, eventInitDict?: MIDIMessageEventInit): MIDIMessageEvent;
+	readonly prototype: MIDIMessageEvent;
 }
 
-export interface AnalyserNode extends AudioNode {
-	getFloatFrequencyData(array: unknown): void;
-	getByteFrequencyData(array: Uint8Array): void;
-	getFloatTimeDomainData(array: unknown): void;
-	getByteTimeDomainData(array: Uint8Array): void;
-	fftSize: number;
-	readonly frequencyBinCount: number;
-	minDecibels: number;
-	maxDecibels: number;
-	smoothingTimeConstant: number;
+export interface MIDIConnectionEvent extends Event {
+	readonly port: MIDIPort | null;
 }
 
-export interface AnalyserNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: AnalyserOptions): AnalyserNode;
-	readonly prototype: AnalyserNode;
+export interface MIDIConnectionEventConstructor extends Function {
+	new (type: string, eventInitDict?: MIDIConnectionEventInit): MIDIConnectionEvent;
+	readonly prototype: MIDIConnectionEvent;
 }
 
-export interface AudioBufferSourceNode extends Omit<AudioScheduledSourceNode, "start"> {
-	buffer: AudioBuffer | null;
-	readonly playbackRate: AudioParam;
-	readonly detune: AudioParam;
-	loop: boolean;
-	loopStart: number;
-	loopEnd: number;
-	start(when?: number, offset?: number, duration?: number): void;
+export interface RTCPeerConnection extends EventTarget {
+	createOffer(options?: RTCOfferOptions): Promise<RTCSessionDescriptionInit>;
+	createOffer(successCallback: Function, failureCallback: Function, options?: RTCOfferOptions): Promise<void>;
+	createAnswer(options?: RTCAnswerOptions): Promise<RTCSessionDescriptionInit>;
+	createAnswer(successCallback: Function, failureCallback: Function): Promise<void>;
+	setLocalDescription(description?: RTCLocalSessionDescriptionInit): Promise<void>;
+	setLocalDescription(description: RTCLocalSessionDescriptionInit, successCallback: Function, failureCallback: Function): Promise<void>;
+	readonly localDescription: RTCSessionDescription | null;
+	readonly currentLocalDescription: RTCSessionDescription | null;
+	readonly pendingLocalDescription: RTCSessionDescription | null;
+	setRemoteDescription(description: RTCSessionDescriptionInit): Promise<void>;
+	setRemoteDescription(description: RTCSessionDescriptionInit, successCallback: Function, failureCallback: Function): Promise<void>;
+	readonly remoteDescription: RTCSessionDescription | null;
+	readonly currentRemoteDescription: RTCSessionDescription | null;
+	readonly pendingRemoteDescription: RTCSessionDescription | null;
+	addIceCandidate(candidate?: RTCIceCandidateInit): Promise<void>;
+	addIceCandidate(candidate: RTCIceCandidateInit, successCallback: Function, failureCallback: Function): Promise<void>;
+	readonly signalingState: RTCSignalingState;
+	readonly iceGatheringState: RTCIceGatheringState;
+	readonly iceConnectionState: RTCIceConnectionState;
+	readonly connectionState: RTCPeerConnectionState;
+	readonly canTrickleIceCandidates: boolean | null;
+	restartIce(): void;
+	getConfiguration(): RTCConfiguration;
+	setConfiguration(configuration?: RTCConfiguration): void;
+	close(): void;
+	onnegotiationneeded: unknown;
+	onicecandidate: unknown;
+	onicecandidateerror?: unknown;
+	onsignalingstatechange: unknown;
+	oniceconnectionstatechange: unknown;
+	onicegatheringstatechange: unknown;
+	onconnectionstatechange: unknown;
+	getSenders(): Iterable<RTCRtpSender>;
+	getReceivers(): Iterable<RTCRtpReceiver>;
+	getTransceivers(): Iterable<RTCRtpTransceiver>;
+	addTrack(track: MediaStreamTrack, ...streams: MediaStream[]): RTCRtpSender;
+	removeTrack(sender: RTCRtpSender): void;
+	addTransceiver(trackOrKind: MediaStreamTrack | string, init?: RTCRtpTransceiverInit): RTCRtpTransceiver;
+	ontrack: unknown;
+	readonly sctp: RTCSctpTransport | null;
+	createDataChannel(label: string | URL, dataChannelDict?: RTCDataChannelInit): RTCDataChannel;
+	ondatachannel: unknown;
+	getStats(selector?: MediaStreamTrack | null): Promise<RTCStatsReport>;
+	setIdentityProvider?(provider: string, options?: RTCIdentityProviderOptions): void;
+	getIdentityAssertion?(): Promise<string>;
+	readonly peerIdentity?: Promise<unknown>;
+	readonly idpLoginUrl?: string | null;
 }
 
-export interface AudioBufferSourceNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: AudioBufferSourceOptions): AudioBufferSourceNode;
-	readonly prototype: AudioBufferSourceNode;
+export interface RTCPeerConnectionConstructor extends Function {
+	new (configuration?: RTCConfiguration): RTCPeerConnection;
+	readonly prototype: RTCPeerConnection;
+	generateCertificate(keygenAlgorithm: unknown | string): Promise<RTCCertificate>;
 }
 
-export interface AudioDestinationNode extends AudioNode {
-	readonly maxChannelCount: number;
+export interface RTCSessionDescription {
+	readonly type: RTCSdpType;
+	readonly sdp: string;
+	toJSON(): RTCSessionDescriptionInit;
 }
 
-export interface AudioDestinationNodeConstructor extends Function {
-	readonly prototype: AudioDestinationNode;
+export interface RTCSessionDescriptionConstructor extends Function {
+	new (descriptionInitDict: RTCSessionDescriptionInit): RTCSessionDescription;
+	readonly prototype: RTCSessionDescription;
 }
 
-export interface AudioListener {
-	readonly positionX?: AudioParam;
-	readonly positionY?: AudioParam;
-	readonly positionZ?: AudioParam;
-	readonly forwardX?: AudioParam;
-	readonly forwardY?: AudioParam;
-	readonly forwardZ?: AudioParam;
-	readonly upX?: AudioParam;
-	readonly upY?: AudioParam;
-	readonly upZ?: AudioParam;
-	setPosition(x: number, y: number, z: number): void;
-	setOrientation(x: number, y: number, z: number, xUp: number, yUp: number, zUp: number): void;
+export interface RTCIceCandidate {
+	readonly candidate: string;
+	readonly sdpMid: string | null;
+	readonly sdpMLineIndex: number | null;
+	readonly foundation?: string | null;
+	readonly component?: RTCIceComponent | null;
+	readonly priority?: number | null;
+	readonly address?: string | null;
+	readonly protocol?: RTCIceProtocol | null;
+	readonly port?: number | null;
+	readonly type?: RTCIceCandidateType | null;
+	readonly tcpType?: RTCIceTcpCandidateType | null;
+	readonly relatedAddress?: string | null;
+	readonly relatedPort?: number | null;
+	readonly usernameFragment: string | null;
+	readonly relayProtocol?: RTCIceServerTransportProtocol | null;
+	readonly url?: string | null;
+	toJSON(): RTCIceCandidateInit;
 }
 
-export interface AudioListenerConstructor extends Function {
-	readonly prototype: AudioListener;
+export interface RTCIceCandidateConstructor extends Function {
+	new (candidateInitDict?: RTCLocalIceCandidateInit): RTCIceCandidate;
+	readonly prototype: RTCIceCandidate;
 }
 
-export interface AudioProcessingEvent extends Event {
-	readonly playbackTime: number;
-	readonly inputBuffer: AudioBuffer;
-	readonly outputBuffer: AudioBuffer;
+export interface RTCPeerConnectionIceEvent extends Event {
+	readonly candidate: RTCIceCandidate | null;
+	readonly url?: string | null;
 }
 
-export interface AudioProcessingEventConstructor extends Function {
-	new (type: string, eventInitDict: AudioProcessingEventInit): AudioProcessingEvent;
-	readonly prototype: AudioProcessingEvent;
+export interface RTCPeerConnectionIceEventConstructor extends Function {
+	new (type: string, eventInitDict?: RTCPeerConnectionIceEventInit): RTCPeerConnectionIceEvent;
+	readonly prototype: RTCPeerConnectionIceEvent;
 }
 
-export interface BiquadFilterNode extends AudioNode {
-	type: BiquadFilterType;
-	readonly frequency: AudioParam;
-	readonly detune: AudioParam;
-	readonly Q: AudioParam;
-	readonly gain: AudioParam;
-	getFrequencyResponse(frequencyHz: unknown, magResponse: unknown, phaseResponse: unknown): void;
+export interface RTCPeerConnectionIceErrorEvent extends Event {
+	readonly address?: string | null;
+	readonly port?: number | null;
+	readonly url: string;
+	readonly errorCode: number;
+	readonly errorText: string;
 }
 
-export interface BiquadFilterNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: BiquadFilterOptions): BiquadFilterNode;
-	readonly prototype: BiquadFilterNode;
+export interface RTCPeerConnectionIceErrorEventConstructor extends Function {
+	new (type: string, eventInitDict: RTCPeerConnectionIceErrorEventInit): RTCPeerConnectionIceErrorEvent;
+	readonly prototype: RTCPeerConnectionIceErrorEvent;
 }
 
-export interface ChannelMergerNode extends AudioNode {
-
+export interface RTCCertificate {
+	readonly expires: number;
+	getFingerprints?(): Iterable<RTCDtlsFingerprint>;
 }
 
-export interface ChannelMergerNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: ChannelMergerOptions): ChannelMergerNode;
-	readonly prototype: ChannelMergerNode;
+export interface RTCCertificateConstructor extends Function {
+	readonly prototype: RTCCertificate;
 }
 
-export interface ChannelSplitterNode extends AudioNode {
-
+export interface RTCRtpSender {
+	readonly track: MediaStreamTrack | null;
+	readonly transport: RTCDtlsTransport | null;
+	setParameters(parameters: RTCRtpSendParameters, setParameterOptions?: RTCSetParameterOptions): Promise<void>;
+	getParameters(): RTCRtpSendParameters;
+	replaceTrack(withTrack: MediaStreamTrack | null): Promise<void>;
+	setStreams(...streams: MediaStream[]): void;
+	getStats(): Promise<RTCStatsReport>;
+	readonly dtmf: RTCDTMFSender | null;
 }
 
-export interface ChannelSplitterNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: ChannelSplitterOptions): ChannelSplitterNode;
-	readonly prototype: ChannelSplitterNode;
+export interface RTCRtpSenderConstructor extends Function {
+	readonly prototype: RTCRtpSender;
+	getCapabilities(kind: string): RTCRtpCapabilities | null;
 }
 
-export interface ConstantSourceNode extends AudioScheduledSourceNode {
-	readonly offset: AudioParam;
+export interface RTCRtpReceiver {
+	readonly track: MediaStreamTrack;
+	readonly transport: RTCDtlsTransport | null;
+	getParameters?(): RTCRtpReceiveParameters;
+	getContributingSources(): Iterable<RTCRtpContributingSource>;
+	getSynchronizationSources(): Iterable<RTCRtpSynchronizationSource>;
+	getStats(): Promise<RTCStatsReport>;
+	jitterBufferTarget?: number | null;
 }
 
-export interface ConstantSourceNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: ConstantSourceOptions): ConstantSourceNode;
-	readonly prototype: ConstantSourceNode;
+export interface RTCRtpReceiverConstructor extends Function {
+	readonly prototype: RTCRtpReceiver;
+	getCapabilities(kind: string): RTCRtpCapabilities | null;
 }
 
-export interface ConvolverNode extends AudioNode {
-	buffer: AudioBuffer | null;
-	normalize: boolean;
+export interface RTCRtpTransceiver {
+	readonly mid: string | null;
+	readonly sender: RTCRtpSender;
+	readonly receiver: RTCRtpReceiver;
+	direction: RTCRtpTransceiverDirection;
+	readonly currentDirection: RTCRtpTransceiverDirection | null;
+	stop(): void;
+	setCodecPreferences?(codecs: Iterable<RTCRtpCodec>): void;
 }
 
-export interface ConvolverNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: ConvolverOptions): ConvolverNode;
-	readonly prototype: ConvolverNode;
+export interface RTCRtpTransceiverConstructor extends Function {
+	readonly prototype: RTCRtpTransceiver;
 }
 
-export interface DelayNode extends AudioNode {
-	readonly delayTime: AudioParam;
+export interface RTCDtlsTransport extends EventTarget {
+	readonly iceTransport?: EventTarget;
+	readonly state: RTCDtlsTransportState;
+	getRemoteCertificates?(): Iterable<ArrayBuffer>;
+	onstatechange: unknown;
+	onerror?: unknown;
 }
 
-export interface DelayNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: DelayOptions): DelayNode;
-	readonly prototype: DelayNode;
+export interface RTCDtlsTransportConstructor extends Function {
+	readonly prototype: RTCDtlsTransport;
 }
 
-export interface DynamicsCompressorNode extends AudioNode {
-	readonly threshold: AudioParam;
-	readonly knee: AudioParam;
-	readonly ratio: AudioParam;
-	readonly reduction: number;
-	readonly attack: AudioParam;
-	readonly release: AudioParam;
+export interface RTCIceTransport extends EventTarget {
+	readonly role?: RTCIceRole;
+	readonly state: RTCIceTransportState;
+	readonly gatheringState?: RTCIceGathererState;
+	getLocalCandidates?(): Iterable<RTCIceCandidate>;
+	getRemoteCandidates?(): Iterable<RTCIceCandidate>;
+	getSelectedCandidatePair?(): unknown;
+	getLocalParameters?(): RTCIceParameters | null;
+	getRemoteParameters?(): RTCIceParameters | null;
+	onstatechange?: unknown;
+	ongatheringstatechange?: unknown;
+	onselectedcandidatepairchange?: unknown;
 }
 
-export interface DynamicsCompressorNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: DynamicsCompressorOptions): DynamicsCompressorNode;
-	readonly prototype: DynamicsCompressorNode;
+export interface RTCIceTransportConstructor extends Function {
+	readonly prototype: RTCIceTransport;
 }
 
-export interface GainNode extends AudioNode {
-	readonly gain: AudioParam;
+export interface RTCIceCandidatePair {
+	readonly local: RTCIceCandidate;
+	readonly remote: RTCIceCandidate;
 }
 
-export interface GainNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: GainOptions): GainNode;
-	readonly prototype: GainNode;
+export interface RTCIceCandidatePairConstructor extends Function {
+	readonly prototype: RTCIceCandidatePair;
 }
 
-export interface IIRFilterNode extends AudioNode {
-	getFrequencyResponse(frequencyHz: unknown, magResponse: unknown, phaseResponse: unknown): void;
+export interface RTCTrackEvent extends Event {
+	readonly receiver: RTCRtpReceiver;
+	readonly track: MediaStreamTrack;
+	readonly streams: Iterable<MediaStream>;
+	readonly transceiver: RTCRtpTransceiver;
 }
 
-export interface IIRFilterNodeConstructor extends Function {
-	new (context: BaseAudioContext, options: IIRFilterOptions): IIRFilterNode;
-	readonly prototype: IIRFilterNode;
+export interface RTCTrackEventConstructor extends Function {
+	new (type: string, eventInitDict: RTCTrackEventInit): RTCTrackEvent;
+	readonly prototype: RTCTrackEvent;
 }
 
-export interface MediaElementAudioSourceNode extends AudioNode {
-	readonly mediaElement: HTMLMediaElement;
+export interface RTCSctpTransport extends EventTarget {
+	readonly transport: RTCDtlsTransport;
+	readonly state: RTCSctpTransportState;
+	readonly maxMessageSize: number | null;
+	readonly maxChannels: number | null;
+	onstatechange: unknown;
 }
 
-export interface MediaElementAudioSourceNodeConstructor extends Function {
-	new (context: AudioContext, options: MediaElementAudioSourceOptions): MediaElementAudioSourceNode;
-	readonly prototype: MediaElementAudioSourceNode;
+export interface RTCSctpTransportConstructor extends Function {
+	readonly prototype: RTCSctpTransport;
 }
 
-export interface MediaStreamAudioDestinationNode extends AudioNode {
-	readonly stream: MediaStream;
+export interface RTCDataChannel extends EventTarget {
+	readonly label: string;
+	readonly ordered: boolean;
+	readonly maxPacketLifeTime: number | null;
+	readonly maxRetransmits: number | null;
+	readonly protocol: string;
+	readonly negotiated: boolean;
+	readonly id: number | null;
+	readonly readyState: RTCDataChannelState;
+	readonly bufferedAmount: number;
+	bufferedAmountLowThreshold: number;
+	onopen: unknown;
+	onbufferedamountlow: unknown;
+	onerror: unknown;
+	onclosing?: unknown;
+	onclose: unknown;
+	close(): void;
+	onmessage: unknown;
+	binaryType: BinaryType;
+	send(data: string | URL): void;
+	send(data: Blob): void;
+	send(data: unknown): void;
+	send(data: ArrayBufferView): void;
+	readonly priority?: RTCPriorityType;
 }
 
-export interface MediaStreamAudioDestinationNodeConstructor extends Function {
-	new (context: AudioContext, options?: AudioNodeOptions): MediaStreamAudioDestinationNode;
-	readonly prototype: MediaStreamAudioDestinationNode;
+export interface RTCDataChannelConstructor extends Function {
+	readonly prototype: RTCDataChannel;
 }
 
-export interface MediaStreamAudioSourceNode extends AudioNode {
-	readonly mediaStream: MediaStream;
+export interface RTCDataChannelEvent extends Event {
+	readonly channel: RTCDataChannel;
 }
 
-export interface MediaStreamAudioSourceNodeConstructor extends Function {
-	new (context: AudioContext, options: MediaStreamAudioSourceOptions): MediaStreamAudioSourceNode;
-	readonly prototype: MediaStreamAudioSourceNode;
+export interface RTCDataChannelEventConstructor extends Function {
+	new (type: string, eventInitDict: RTCDataChannelEventInit): RTCDataChannelEvent;
+	readonly prototype: RTCDataChannelEvent;
 }
 
-export interface MediaStreamTrackAudioSourceNode extends AudioNode {
-
+export interface RTCDTMFSender extends EventTarget {
+	insertDTMF(tones: string, duration?: number, interToneGap?: number): void;
+	ontonechange: unknown;
+	readonly canInsertDTMF?: boolean;
+	readonly toneBuffer: string;
 }
 
-export interface MediaStreamTrackAudioSourceNodeConstructor extends Function {
-	new (context: AudioContext, options: MediaStreamTrackAudioSourceOptions): MediaStreamTrackAudioSourceNode;
-	readonly prototype: MediaStreamTrackAudioSourceNode;
+export interface RTCDTMFSenderConstructor extends Function {
+	readonly prototype: RTCDTMFSender;
 }
 
-export interface OscillatorNode extends AudioScheduledSourceNode {
-	type: OscillatorType;
-	readonly frequency: AudioParam;
-	readonly detune: AudioParam;
-	setPeriodicWave(periodicWave: PeriodicWave): void;
+export interface RTCDTMFToneChangeEvent extends Event {
+	readonly tone: string;
 }
 
-export interface OscillatorNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: OscillatorOptions): OscillatorNode;
-	readonly prototype: OscillatorNode;
-}
-
-export interface PannerNode extends AudioNode {
-	panningModel: PanningModelType;
-	readonly positionX: AudioParam;
-	readonly positionY: AudioParam;
-	readonly positionZ: AudioParam;
-	readonly orientationX: AudioParam;
-	readonly orientationY: AudioParam;
-	readonly orientationZ: AudioParam;
-	distanceModel: DistanceModelType;
-	refDistance: number;
-	maxDistance: number;
-	rolloffFactor: number;
-	coneInnerAngle: number;
-	coneOuterAngle: number;
-	coneOuterGain: number;
-	setPosition(x: number, y: number, z: number): void;
-	setOrientation(x: number, y: number, z: number): void;
-}
-
-export interface PannerNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: PannerOptions): PannerNode;
-	readonly prototype: PannerNode;
-}
-
-export interface PeriodicWave {
-
-}
-
-export interface PeriodicWaveConstructor extends Function {
-	new (context: BaseAudioContext, options?: PeriodicWaveOptions): PeriodicWave;
-	readonly prototype: PeriodicWave;
-}
-
-export interface ScriptProcessorNode extends AudioNode {
-	onaudioprocess: unknown;
-	readonly bufferSize: number;
-}
-
-export interface ScriptProcessorNodeConstructor extends Function {
-	readonly prototype: ScriptProcessorNode;
-}
-
-export interface StereoPannerNode extends AudioNode {
-	readonly pan: AudioParam;
-}
-
-export interface StereoPannerNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: StereoPannerOptions): StereoPannerNode;
-	readonly prototype: StereoPannerNode;
-}
-
-export interface WaveShaperNode extends AudioNode {
-	curve: unknown;
-	oversample: OverSampleType;
-}
-
-export interface WaveShaperNodeConstructor extends Function {
-	new (context: BaseAudioContext, options?: WaveShaperOptions): WaveShaperNode;
-	readonly prototype: WaveShaperNode;
-}
-
-export interface AudioWorklet extends Worklet {
-	readonly port?: MessagePort;
-}
-
-export interface AudioWorkletConstructor extends Function {
-	readonly prototype: AudioWorklet;
+export interface RTCDTMFToneChangeEventConstructor extends Function {
+	new (type: string, eventInitDict?: RTCDTMFToneChangeEventInit): RTCDTMFToneChangeEvent;
+	readonly prototype: RTCDTMFToneChangeEvent;
 }
 

@@ -54,91 +54,141 @@ impl From<MessagePort> for ClientOrServiceWorkerOrMessagePort {
     }
 }
 
-/// One of the platform's types the union `ObserverUnion` holds.
+/// One of the platform's types the union `ReadableStreamReader` holds.
 #[cfg_attr(rydshift, rydshift::host(union))]
 #[derive(Clone)]
-pub enum ObserverUnion {
-    ObservableSubscriptionCallback(JsFunction),
-    SubscriptionObserver(Box<SubscriptionObserver>),
+pub enum ReadableStreamReader {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReadableStreamDefaultReader"))]
+    ReadableStreamDefaultReader(ReadableStreamDefaultReader),
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReadableStreamBYOBReader"))]
+    ReadableStreamByobReader(ReadableStreamByobReader),
 }
 
-impl From<JsFunction> for ObserverUnion {
-    fn from(value: JsFunction) -> Self {
-        ObserverUnion::ObservableSubscriptionCallback(value)
+impl From<ReadableStreamDefaultReader> for ReadableStreamReader {
+    fn from(value: ReadableStreamDefaultReader) -> Self {
+        ReadableStreamReader::ReadableStreamDefaultReader(value)
     }
 }
 
-impl From<SubscriptionObserver> for ObserverUnion {
-    fn from(value: SubscriptionObserver) -> Self {
-        ObserverUnion::SubscriptionObserver(Box::new(value))
+impl From<ReadableStreamByobReader> for ReadableStreamReader {
+    fn from(value: ReadableStreamByobReader) -> Self {
+        ReadableStreamReader::ReadableStreamByobReader(value)
     }
 }
 
-/// One of the platform's types the union `ObservableInspectorUnion` holds.
+/// One of the platform's types the union `StringSequenceSequenceOrStringRecordOrString` holds.
 #[cfg_attr(rydshift, rydshift::host(union))]
 #[derive(Clone)]
-pub enum ObservableInspectorUnion {
-    ObservableSubscriptionCallback(JsFunction),
-    ObservableInspector(Box<ObservableInspector>),
-}
-
-impl From<JsFunction> for ObservableInspectorUnion {
-    fn from(value: JsFunction) -> Self {
-        ObservableInspectorUnion::ObservableSubscriptionCallback(value)
-    }
-}
-
-impl From<ObservableInspector> for ObservableInspectorUnion {
-    fn from(value: ObservableInspector) -> Self {
-        ObservableInspectorUnion::ObservableInspector(Box::new(value))
-    }
-}
-
-/// One of the platform's types the union `BlobOrMediaSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
-#[derive(Clone)]
-pub enum BlobOrMediaSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
-    Blob(Blob),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaSource"))]
-    MediaSource(MediaSource),
-}
-
-impl From<Blob> for BlobOrMediaSource {
-    fn from(value: Blob) -> Self {
-        BlobOrMediaSource::Blob(value)
-    }
-}
-
-impl From<MediaSource> for BlobOrMediaSource {
-    fn from(value: MediaSource) -> Self {
-        BlobOrMediaSource::MediaSource(value)
-    }
-}
-
-/// One of the platform's types the union `StringOrSharedWorkerOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
-#[derive(Clone)]
-pub enum StringOrSharedWorkerOptions {
+pub enum StringSequenceSequenceOrStringRecordOrString {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    StringSequenceSequence(Vec<Vec<String>>),
+    StringRecord(Vec<(String, String)>),
     #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
     String(String),
-    SharedWorkerOptions(Box<SharedWorkerOptions>),
 }
 
-impl From<String> for StringOrSharedWorkerOptions {
+impl From<Vec<Vec<String>>> for StringSequenceSequenceOrStringRecordOrString {
+    fn from(value: Vec<Vec<String>>) -> Self {
+        StringSequenceSequenceOrStringRecordOrString::StringSequenceSequence(value)
+    }
+}
+
+impl From<Vec<(String, String)>> for StringSequenceSequenceOrStringRecordOrString {
+    fn from(value: Vec<(String, String)>) -> Self {
+        StringSequenceSequenceOrStringRecordOrString::StringRecord(value)
+    }
+}
+
+impl From<String> for StringSequenceSequenceOrStringRecordOrString {
     fn from(value: String) -> Self {
-        StringOrSharedWorkerOptions::String(value)
+        StringSequenceSequenceOrStringRecordOrString::String(value)
     }
 }
 
-impl From<&str> for StringOrSharedWorkerOptions {
+impl From<&str> for StringSequenceSequenceOrStringRecordOrString {
     fn from(value: &str) -> Self {
-        StringOrSharedWorkerOptions::String(value.to_string())
+        StringSequenceSequenceOrStringRecordOrString::String(value.to_string())
     }
 }
 
-impl From<SharedWorkerOptions> for StringOrSharedWorkerOptions {
-    fn from(value: SharedWorkerOptions) -> Self {
-        StringOrSharedWorkerOptions::SharedWorkerOptions(Box::new(value))
+/// One of the platform's types the union `UrlPatternInput` holds.
+#[cfg_attr(rydshift, rydshift::host(union))]
+#[derive(Clone)]
+pub enum UrlPatternInput {
+    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    String(String),
+    UrlPatternInit(Box<UrlPatternInit>),
+}
+
+impl From<String> for UrlPatternInput {
+    fn from(value: String) -> Self {
+        UrlPatternInput::String(value)
+    }
+}
+
+impl From<&str> for UrlPatternInput {
+    fn from(value: &str) -> Self {
+        UrlPatternInput::String(value.to_string())
+    }
+}
+
+impl From<UrlPatternInit> for UrlPatternInput {
+    fn from(value: UrlPatternInit) -> Self {
+        UrlPatternInput::UrlPatternInit(Box::new(value))
+    }
+}
+
+/// One of the platform's types the union `UnrestrictedDoubleOrKeyframeEffectOptions` holds.
+#[cfg_attr(rydshift, rydshift::host(union))]
+#[derive(Clone)]
+pub enum UnrestrictedDoubleOrKeyframeEffectOptions {
+    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    UnrestrictedDouble(f64),
+    KeyframeEffectOptions(Box<KeyframeEffectOptions>),
+}
+
+impl From<f64> for UnrestrictedDoubleOrKeyframeEffectOptions {
+    fn from(value: f64) -> Self {
+        UnrestrictedDoubleOrKeyframeEffectOptions::UnrestrictedDouble(value)
+    }
+}
+
+impl From<KeyframeEffectOptions> for UnrestrictedDoubleOrKeyframeEffectOptions {
+    fn from(value: KeyframeEffectOptions) -> Self {
+        UnrestrictedDoubleOrKeyframeEffectOptions::KeyframeEffectOptions(Box::new(value))
+    }
+}
+
+/// One of the platform's types the union `NdefMessageSource` holds.
+#[cfg_attr(rydshift, rydshift::host(union))]
+#[derive(Clone)]
+pub enum NdefMessageSource {
+    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    String(String),
+    BufferSource(Vec<u8>),
+    NdefMessageInit(Box<NdefMessageInit>),
+}
+
+impl From<String> for NdefMessageSource {
+    fn from(value: String) -> Self {
+        NdefMessageSource::String(value)
+    }
+}
+
+impl From<&str> for NdefMessageSource {
+    fn from(value: &str) -> Self {
+        NdefMessageSource::String(value.to_string())
+    }
+}
+
+impl From<Vec<u8>> for NdefMessageSource {
+    fn from(value: Vec<u8>) -> Self {
+        NdefMessageSource::BufferSource(value)
+    }
+}
+
+impl From<NdefMessageInit> for NdefMessageSource {
+    fn from(value: NdefMessageInit) -> Self {
+        NdefMessageSource::NdefMessageInit(Box::new(value))
     }
 }

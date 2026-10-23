@@ -4,170 +4,80 @@
 // again; never edit it.
 
 impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.createPattern`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createPattern", throws))]
-    pub fn create_pattern(
-        &self,
-        image: CanvasImageSource,
-        repetition: &str,
-    ) -> Result<Option<CanvasPattern>, CanvasRenderingContext2DCreatePatternError> {
-        let _ = (image, repetition);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowOffsetX`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetX"))]
-    pub fn shadow_offset_x(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowOffsetX`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetX"))]
-    pub fn set_shadow_offset_x(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowOffsetY`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetY"))]
-    pub fn shadow_offset_y(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowOffsetY`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetY"))]
-    pub fn set_shadow_offset_y(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowBlur`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowBlur"))]
-    pub fn shadow_blur(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowBlur`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowBlur"))]
-    pub fn set_shadow_blur(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowColor`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowColor"))]
-    pub fn shadow_color(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.shadowColor`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowColor"))]
-    pub fn set_shadow_color(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.filter`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.filter`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "filter"))]
-    pub fn filter(&self, feature: crate::features::CanvasRenderingContext2DFilter) -> String {
+    /// `CanvasRenderingContext2D.lang`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.lang`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "lang"))]
+    pub fn lang(&self, feature: crate::features::CanvasRenderingContext2DLang) -> String {
         let _ = feature;
         match self.absent {}
     }
-}
 
-impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.filter`, written.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.filter`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "filter"))]
-    pub fn set_filter(
-        &self,
-        feature: crate::features::CanvasRenderingContext2DFilter,
-        value: &str,
-    ) {
+    /// `CanvasRenderingContext2D.lang`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.lang`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "lang"))]
+    pub fn set_lang(&self, feature: crate::features::CanvasRenderingContext2DLang, value: &str) {
         let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.clearRect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearRect"))]
-    pub fn clear_rect(&self, x: f64, y: f64, w: f64, h: f64) {
-        let _ = (x, y, w, h);
+    /// `CanvasRenderingContext2D.font`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.font`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "font"))]
+    pub fn font(&self, feature: crate::features::CanvasRenderingContext2DFont) -> String {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fillRect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillRect"))]
-    pub fn fill_rect(&self, x: f64, y: f64, w: f64, h: f64) {
-        let _ = (x, y, w, h);
+    /// `CanvasRenderingContext2D.font`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.font`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "font"))]
+    pub fn set_font(&self, feature: crate::features::CanvasRenderingContext2DFont, value: &str) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.strokeRect`.
+    /// `CanvasRenderingContext2D.textAlign`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeRect"))]
-    pub fn stroke_rect(&self, x: f64, y: f64, w: f64, h: f64) {
-        let _ = (x, y, w, h);
+    #[cfg_attr(rydshift, rydshift::host(getter = "textAlign"))]
+    pub fn text_align(&self) -> CanvasTextAlign {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.beginPath`.
+    /// `CanvasRenderingContext2D.textAlign`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "beginPath"))]
-    pub fn begin_path(&self) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "textAlign"))]
+    pub fn set_text_align(&self, value: CanvasTextAlign) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fill`.
+    /// `CanvasRenderingContext2D.textBaseline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
-    pub fn fill(&self) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "textBaseline"))]
+    pub fn text_baseline(&self) -> CanvasTextBaseline {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fill`.
+    /// `CanvasRenderingContext2D.textBaseline`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
-    pub fn fill_with_canvas_fill_rule(&self, fill_rule: CanvasFillRule) {
-        let _ = fill_rule;
+    #[cfg_attr(rydshift, rydshift::host(setter = "textBaseline"))]
+    pub fn set_text_baseline(&self, value: CanvasTextBaseline) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fill`.
+    /// `CanvasRenderingContext2D.direction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
-    pub fn fill_with_path_2_d(&self, path: &Path2D) {
-        let _ = path;
+    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    pub fn direction(&self) -> CanvasDirection {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.fill`.
+    /// `CanvasRenderingContext2D.direction`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
-    pub fn fill_with_path_2_d_and_canvas_fill_rule(
-        &self,
-        path: &Path2D,
-        fill_rule: CanvasFillRule,
-    ) {
-        let _ = (path, fill_rule);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.stroke`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stroke"))]
-    pub fn stroke(&self) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "direction"))]
+    pub fn set_direction(&self, value: CanvasDirection) {
+        let _ = value;
         match self.absent {}
     }
 }

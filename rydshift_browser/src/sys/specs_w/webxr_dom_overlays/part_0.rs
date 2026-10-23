@@ -3,19 +3,6 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl XrSession {
-    /// `XRSession.domOverlayState`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.domOverlayState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "domOverlayState"))]
-    pub fn dom_overlay_state(
-        &self,
-        feature: crate::features::XrSessionDomOverlayState,
-    ) -> Option<XrdomOverlayState> {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 impl SvgElement {
     /// `SVGElement.onbeforexrselect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
@@ -56,31 +43,6 @@ impl Document {
     pub fn set_onbeforexrselect(
         &self,
         feature: crate::features::DocumentOnbeforexrselect,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-}
-
-impl MathMlElement {
-    /// `MathMLElement.onbeforexrselect`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforexrselect"))]
-    pub fn onbeforexrselect(
-        &self,
-        feature: crate::features::MathMlElementOnbeforexrselect,
-    ) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `MathMLElement.onbeforexrselect`, written.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforexrselect"))]
-    pub fn set_onbeforexrselect(
-        &self,
-        feature: crate::features::MathMlElementOnbeforexrselect,
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
@@ -131,6 +93,44 @@ impl Window {
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
+        match self.absent {}
+    }
+}
+
+impl MathMlElement {
+    /// `MathMLElement.onbeforexrselect`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforexrselect"))]
+    pub fn onbeforexrselect(
+        &self,
+        feature: crate::features::MathMlElementOnbeforexrselect,
+    ) -> JsValue {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `MathMLElement.onbeforexrselect`, written.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforexrselect"))]
+    pub fn set_onbeforexrselect(
+        &self,
+        feature: crate::features::MathMlElementOnbeforexrselect,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+}
+
+impl XrSession {
+    /// `XRSession.domOverlayState`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.domOverlayState`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "domOverlayState"))]
+    pub fn dom_overlay_state(
+        &self,
+        feature: crate::features::XrSessionDomOverlayState,
+    ) -> Option<XrdomOverlayState> {
+        let _ = feature;
         match self.absent {}
     }
 }

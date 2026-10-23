@@ -1,25 +1,52 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { SpeechRecognitionResultList, SpeechSynthesisUtterance } from "./part-011.ts";
-import type { Touch } from "./part-012.ts";
-import type { CSSNumericValue } from "./part-013.ts";
-import type { File } from "./part-016.ts";
-import type { AbortSignal, EventTarget, InputDeviceCapabilities, Node } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { TextFormat } from "./part-026.ts";
+import type { File } from "./part-000.ts";
+import type { CSSNumericValue } from "./part-006.ts";
+import type { AbortSignal, Node } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { TextFormat } from "./part-011.ts";
+import type { HTMLElement } from "./part-014.ts";
+import type { CustomElementRegistry } from "./part-019.ts";
+import type { Sanitizer } from "./part-021.ts";
+import type { Storage } from "./part-022.ts";
 import type { TaskSignal } from "./part-027.ts";
-import type { HTMLElement } from "./part-028.ts";
-import type { AudioTrack, VideoTrack } from "./part-029.ts";
-import type { TextTrack } from "./part-030.ts";
-import type { CustomElementRegistry } from "./part-032.ts";
-import type { Window } from "./part-033.ts";
-import type { Sanitizer } from "./part-034.ts";
-import type { Storage } from "./part-035.ts";
-import type { URL } from "./part-038.ts";
+import type { SpeechRecognitionResultList, SpeechSynthesisUtterance } from "./part-028.ts";
+import type { URL } from "./part-029.ts";
 import type { ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
-import type { PerformancePreference } from "./part-049.ts";
+import type { PerformancePreference } from "./part-050.ts";
 import type { RequestCredentials, SameSiteCookiesType, SanitizerConfig, SanitizerPresets } from "./part-052.ts";
 import type { UnderlineStyle, UnderlineThickness } from "./part-054.ts";
 import type { WorkerType } from "./part-055.ts";
+
+export interface SerialOutputSignals {
+	dataTerminalReady?: boolean;
+	requestToSend?: boolean;
+	break?: boolean;
+}
+
+export interface SerialPortFilter {
+	usbVendorId?: number;
+	usbProductId?: number;
+	bluetoothServiceClassId?: string | number;
+}
+
+export interface SerialPortInfo {
+	usbVendorId?: number;
+	usbProductId?: number;
+	bluetoothServiceClassId?: string | number;
+}
+
+export interface SerialPortRequestOptions {
+	filters?: Iterable<SerialPortFilter>;
+	allowedBluetoothServiceClassIds?: Iterable<string | number>;
+}
+
+export type ServiceWorkerState = "parsed" | "installing" | "installed" | "activating" | "activated" | "redundant";
+
+export type ServiceWorkerUpdateViaCache = "imports" | "all" | "none";
+
+export interface SetHTMLOptions {
+	sanitizer?: Sanitizer | SanitizerConfig | SanitizerPresets;
+}
 
 export interface SetHTMLUnsafeOptions {
 	sanitizer?: Sanitizer | SanitizerConfig | SanitizerPresets;
@@ -304,60 +331,4 @@ export interface TogglePopoverOptions {
 }
 
 export type TokenVersion = "1";
-
-export interface TouchEventInit {
-	bubbles?: boolean;
-	cancelable?: boolean;
-	composed?: boolean;
-	view?: Window | null;
-	detail?: number;
-	which?: number;
-	sourceCapabilities?: InputDeviceCapabilities | null;
-	ctrlKey?: boolean;
-	shiftKey?: boolean;
-	altKey?: boolean;
-	metaKey?: boolean;
-	modifierAltGraph?: boolean;
-	modifierCapsLock?: boolean;
-	modifierFn?: boolean;
-	modifierFnLock?: boolean;
-	modifierHyper?: boolean;
-	modifierNumLock?: boolean;
-	modifierScrollLock?: boolean;
-	modifierSuper?: boolean;
-	modifierSymbol?: boolean;
-	modifierSymbolLock?: boolean;
-	touches?: Iterable<Touch>;
-	targetTouches?: Iterable<Touch>;
-	changedTouches?: Iterable<Touch>;
-}
-
-export interface TouchInit {
-	identifier: number;
-	target: EventTarget;
-	clientX?: number;
-	clientY?: number;
-	screenX?: number;
-	screenY?: number;
-	pageX?: number;
-	pageY?: number;
-	radiusX?: number;
-	radiusY?: number;
-	rotationAngle?: number;
-	force?: number;
-	altitudeAngle?: number;
-	azimuthAngle?: number;
-	touchType?: TouchType;
-}
-
-export type TouchType = "direct" | "stylus";
-
-export interface TrackEventInit {
-	bubbles?: boolean;
-	cancelable?: boolean;
-	composed?: boolean;
-	track?: VideoTrack | AudioTrack | TextTrack | null;
-}
-
-export type TransferFunction = "srgb" | "pq" | "hlg";
 

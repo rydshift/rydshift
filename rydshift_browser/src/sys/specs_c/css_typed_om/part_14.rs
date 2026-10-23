@@ -16,19 +16,6 @@ impl Element {
     }
 }
 
-impl MathMlElement {
-    /// `MathMLElement.attributeStyleMap`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.MathMLElement.attributeStyleMap`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "attributeStyleMap"))]
-    pub fn attribute_style_map(
-        &self,
-        feature: crate::features::MathMlElementAttributeStyleMap,
-    ) -> StylePropertyMap {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 impl HtmlElement {
     /// `HTMLElement.attributeStyleMap`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLElement.attributeStyleMap`).
@@ -36,6 +23,19 @@ impl HtmlElement {
     pub fn attribute_style_map(
         &self,
         feature: crate::features::HtmlElementAttributeStyleMap,
+    ) -> StylePropertyMap {
+        let _ = feature;
+        match self.absent {}
+    }
+}
+
+impl MathMlElement {
+    /// `MathMLElement.attributeStyleMap`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.MathMLElement.attributeStyleMap`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "attributeStyleMap"))]
+    pub fn attribute_style_map(
+        &self,
+        feature: crate::features::MathMlElementAttributeStyleMap,
     ) -> StylePropertyMap {
         let _ = feature;
         match self.absent {}

@@ -108,7 +108,7 @@ impl InputEvent {
     }
 
     /// `InputEvent.isComposing`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.InputEvent.isComposing`).
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.InputEvent.isComposing`).
     #[cfg_attr(rydshift, rydshift::host(getter = "isComposing"))]
     pub fn is_composing(&self, feature: crate::features::InputEventIsComposing) -> bool {
         let _ = feature;

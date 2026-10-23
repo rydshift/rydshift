@@ -5,7 +5,7 @@
 
 impl KeyboardEvent {
     /// `KeyboardEvent.isComposing`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.isComposing`).
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.KeyboardEvent.isComposing`).
     #[cfg_attr(rydshift, rydshift::host(getter = "isComposing"))]
     pub fn is_composing(&self, feature: crate::features::KeyboardEventIsComposing) -> bool {
         let _ = feature;

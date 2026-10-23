@@ -45,65 +45,65 @@ impl KeyframeAnimationOptionsTimeline {
     }
 }
 
-/// Proof that the scope takes `NotificationOptions.actions`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.showNotification.options_actions_parameter`).
+/// Proof that the scope takes `GamepadEffectParameters.leftTrigger`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.GamepadHapticActuator.playEffect.params_leftTrigger_parameter`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NotificationOptionsActions {
+pub struct GamepadEffectParametersLeftTrigger {
     _detected: (),
 }
 
-impl NotificationOptionsActions {
+impl GamepadEffectParametersLeftTrigger {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
         rydshift::host(
-            detect_arguments = r#"[{"call":{"Method":{"member":"showNotification"}},"leading":[{"Text":""}],"route":[{"member":"actions","before":[]}],"value":null,"trailing":0}]"#
+            detect_arguments = r#"[{"call":{"Method":{"member":"playEffect"}},"leading":[{"Text":"dual-rumble"}],"route":[{"member":"leftTrigger","before":[["duration","Undefined"]]}],"value":null,"trailing":0}]"#
         )
     )]
-    pub fn detect(target: &crate::sys::ServiceWorkerRegistration) -> Option<Self> {
+    pub fn detect(target: &crate::sys::GamepadHapticActuator) -> Option<Self> {
         match target.absent {}
     }
 }
 
-/// Proof that the scope takes `NotificationOptions.badge`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.showNotification.options_badge_parameter`).
+/// Proof that the scope takes `GamepadEffectParameters.rightTrigger`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.GamepadHapticActuator.playEffect.params_rightTrigger_parameter`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NotificationOptionsBadge {
+pub struct GamepadEffectParametersRightTrigger {
     _detected: (),
 }
 
-impl NotificationOptionsBadge {
+impl GamepadEffectParametersRightTrigger {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
         rydshift::host(
-            detect_arguments = r#"[{"call":{"Method":{"member":"showNotification"}},"leading":[{"Text":""}],"route":[{"member":"badge","before":[["actions","Undefined"]]}],"value":null,"trailing":0}]"#
+            detect_arguments = r#"[{"call":{"Method":{"member":"playEffect"}},"leading":[{"Text":"dual-rumble"}],"route":[{"member":"rightTrigger","before":[["duration","Undefined"],["leftTrigger","Undefined"]]}],"value":null,"trailing":0}]"#
         )
     )]
-    pub fn detect(target: &crate::sys::ServiceWorkerRegistration) -> Option<Self> {
+    pub fn detect(target: &crate::sys::GamepadHapticActuator) -> Option<Self> {
         match target.absent {}
     }
 }
 
-/// Proof that the scope takes `NotificationOptions.data`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.showNotification.options_data_parameter`).
+/// Proof that the scope takes `ShareData.files`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Navigator.share.data_files_parameter`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NotificationOptionsData {
+pub struct ShareDataFiles {
     _detected: (),
 }
 
-impl NotificationOptionsData {
+impl ShareDataFiles {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
         rydshift::host(
-            detect_arguments = r#"[{"call":{"Method":{"member":"showNotification"}},"leading":[{"Text":""}],"route":[{"member":"data","before":[["actions","Undefined"],["badge","Undefined"],["body","Undefined"]]}],"value":null,"trailing":0}]"#
+            detect_arguments = r#"[{"call":{"Method":{"member":"share"}},"leading":[],"route":[{"member":"files","before":[]}],"value":null,"trailing":0}]"#
         )
     )]
-    pub fn detect(target: &crate::sys::ServiceWorkerRegistration) -> Option<Self> {
+    pub fn detect(target: &crate::sys::Navigator) -> Option<Self> {
         match target.absent {}
     }
 }

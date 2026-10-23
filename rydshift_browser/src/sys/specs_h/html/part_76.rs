@@ -3,196 +3,156 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlFormElement {
-    /// `HTMLFormElement.relList`.
+impl HtmlInputElement {
+    /// `HTMLInputElement.min`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "relList"))]
-    pub fn rel_list(&self) -> DomTokenList {
+    #[cfg_attr(rydshift, rydshift::host(getter = "min"))]
+    pub fn min(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.elements`.
+    /// `HTMLInputElement.min`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "elements"))]
-    pub fn elements(&self) -> HtmlFormControlsCollection {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.length`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
-    pub fn length(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.submit`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "submit", throws))]
-    pub fn submit(&self) -> Result<(), JsError> {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.requestSubmit`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "requestSubmit", throws))]
-    pub fn request_submit(&self) -> Result<(), JsError> {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.requestSubmit`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "requestSubmit", throws))]
-    pub fn request_submit_with_submitter(
-        &self,
-        submitter: Option<&HtmlElement>,
-    ) -> Result<(), JsError> {
-        let _ = submitter;
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.reset`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reset"))]
-    pub fn reset(&self) {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.checkValidity`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
-    pub fn check_validity(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.reportValidity`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
-    pub fn report_validity(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-/// `HTMLLabelElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLLabelElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLLabelElement"))]
-pub struct HtmlLabelElement {
-    pub(in crate::sys) parent: HtmlElement,
-}
-
-impl std::ops::Deref for HtmlLabelElement {
-    type Target = HtmlElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmlLabelElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for HtmlLabelElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for HtmlLabelElement {}
-
-impl Handle for HtmlLabelElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for HtmlLabelElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLLabelElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl HtmlLabelElement {
-    /// `HTMLLabelElement.form`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
-    pub fn form(&self) -> Option<HtmlFormElement> {
-        match self.absent {}
-    }
-
-    /// `HTMLLabelElement.htmlFor`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "htmlFor"))]
-    pub fn html_for(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLLabelElement.htmlFor`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "htmlFor"))]
-    pub fn set_html_for(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "min"))]
+    pub fn set_min(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLLabelElement.control`.
+    /// `HTMLInputElement.minLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "control"))]
-    pub fn control(&self) -> Option<HtmlElement> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "minLength"))]
+    pub fn min_length(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.minLength`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "minLength"))]
+    pub fn set_min_length(&self, value: i32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.multiple`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "multiple"))]
+    pub fn multiple(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.multiple`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "multiple"))]
+    pub fn set_multiple(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.name`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.name`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    pub fn set_name(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.pattern`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "pattern"))]
+    pub fn pattern(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.pattern`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "pattern"))]
+    pub fn set_pattern(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-/// `HTMLInputElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLInputElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLInputElement"))]
-pub struct HtmlInputElement {
-    pub(in crate::sys) parent: HtmlElement,
-}
-
-impl std::ops::Deref for HtmlInputElement {
-    type Target = HtmlElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmlInputElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+impl HtmlInputElement {
+    /// `HTMLInputElement.placeholder`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "placeholder"))]
+    pub fn placeholder(&self) -> String {
         match self.absent {}
     }
-}
 
-impl PartialEq for HtmlInputElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `HTMLInputElement.placeholder`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "placeholder"))]
+    pub fn set_placeholder(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl Eq for HtmlInputElement {}
-
-impl Handle for HtmlInputElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `HTMLInputElement.readOnly`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "readOnly"))]
+    pub fn read_only(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl Interface for HtmlInputElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLInputElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
+    /// `HTMLInputElement.readOnly`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "readOnly"))]
+    pub fn set_read_only(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.required`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "required"))]
+    pub fn required(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.required`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "required"))]
+    pub fn set_required(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.size`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    pub fn size(&self) -> u32 {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.size`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "size"))]
+    pub fn set_size(&self, value: u32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.src`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    pub fn src(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.src`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    pub fn set_src(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
     }
 }

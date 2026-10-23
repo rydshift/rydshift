@@ -1,390 +1,386 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { ReadableStream, UIEvent, WritableStream } from "./part-003.ts";
-import type { PerformanceEntry } from "./part-013.ts";
-import type { XRSpace } from "./part-017.ts";
-import type { WebGLShader } from "./part-020.ts";
-import type { Event, EventTarget } from "./part-021.ts";
-import type { AbstractRange, Element } from "./part-023.ts";
-import type { ExtendableEvent } from "./part-025.ts";
-import type { PerformanceResourceTiming } from "./part-026.ts";
-import type { HTMLElement } from "./part-028.ts";
-import type { AudioTrackList, TextTrackList, VideoTrackList } from "./part-029.ts";
-import type { TimeRanges } from "./part-030.ts";
-import type { NotRestoredReasons } from "./part-034.ts";
-import type { MediaStreamTrack } from "./part-039.ts";
-import type { AppendMode } from "./part-040.ts";
-import type { BufferedChangeEventInit, CaptureStartFocusBehavior } from "./part-041.ts";
-import type { ContentIndexEventInit } from "./part-042.ts";
-import type { EndOfStreamError } from "./part-043.ts";
-import type { HighlightHitResult, HighlightType, HighlightsFromPointOptions } from "./part-045.ts";
-import type { MediaStreamTrackProcessorInit } from "./part-047.ts";
-import type { NavigationTimingType } from "./part-048.ts";
-import type { PerformanceTimingConfidenceValue } from "./part-049.ts";
-import type { ReadyState, RemotePlaybackState } from "./part-052.ts";
-import type { TouchEventInit, TouchInit, TouchType } from "./part-053.ts";
+import type { Blob } from "./part-000.ts";
+import type { SVGAnimatedBoolean, SVGAnimatedEnumeration, SVGAnimatedInteger, SVGAnimatedLength, SVGAnimatedNumber, SVGAnimatedString, SVGElement } from "./part-001.ts";
+import type { SVGAnimatedNumberList, SVGAnimatedPreserveAspectRatio } from "./part-002.ts";
+import type { AbortSignal } from "./part-008.ts";
+import type { FencedFrameConfig } from "./part-011.ts";
+import type { ReadableStream } from "./part-028.ts";
+import type { URL, URLSearchParams } from "./part-029.ts";
+import type { FormData } from "./part-039.ts";
+import type { FenceEvent } from "./part-043.ts";
+import type { IPAddressSpace } from "./part-046.ts";
+import type { ReferrerPolicy, RequestCache, RequestCredentials, RequestDestination, RequestDuplex, RequestInit, RequestMode, RequestRedirect, ResponseInit, ResponseType } from "./part-052.ts";
 
-export interface ContentIndexEvent extends ExtendableEvent {
-	readonly id: string;
+export interface Fence {
+	reportEvent(event?: FenceEvent | string): void;
+	setReportEventDataForAutomaticBeacons(event?: FenceEvent): void;
+	getNestedConfigs(): Iterable<FencedFrameConfig>;
 }
 
-export interface ContentIndexEventConstructor extends Function {
-	new (type: string, init: ContentIndexEventInit): ContentIndexEvent;
-	readonly prototype: ContentIndexEvent;
+export interface FenceConstructor extends Function {
+	readonly prototype: Fence;
 }
 
-export interface EXT_texture_compression_rgtc {
-
-}
-
-export interface EXT_texture_compression_rgtcConstructor extends Function {
-	readonly prototype: EXT_texture_compression_rgtc;
-}
-
-export interface RemotePlayback extends EventTarget {
-	watchAvailability(callback: Function): Promise<number>;
-	cancelWatchAvailability(id?: number): Promise<void>;
-	readonly state: RemotePlaybackState;
-	onconnecting: unknown;
-	onconnect: unknown;
-	ondisconnect: unknown;
-	prompt(): Promise<void>;
-}
-
-export interface RemotePlaybackConstructor extends Function {
-	readonly prototype: RemotePlayback;
-}
-
-export interface Highlight {
-	readonly size: number;
-	has(value: AbstractRange): boolean;
-	values(): IterableIterator<AbstractRange>;
-	add(value: AbstractRange): Highlight;
-	delete(value: AbstractRange): boolean;
-	clear(): void;
-	priority: number;
-	type: HighlightType;
-}
-
-export interface HighlightConstructor extends Function {
-	new (...initialRanges: AbstractRange[]): Highlight;
-	readonly prototype: Highlight;
-}
-
-export interface HighlightRegistry {
-	readonly size: number;
-	get(key: string): Highlight | undefined;
-	has(key: string): boolean;
-	entries(): IterableIterator<[string, Highlight]>;
+export interface Headers {
+	append(name: string, value: string): void;
+	delete(name: string): void;
+	get(name: string): string | null;
+	getSetCookie(): Iterable<string>;
+	has(name: string): boolean;
+	set(name: string, value: string): void;
+	entries(): IterableIterator<[string, string]>;
 	keys(): IterableIterator<string>;
-	values(): IterableIterator<Highlight>;
-	set(key: string, value: Highlight): HighlightRegistry;
-	delete(key: string): boolean;
-	clear(): void;
-	highlightsFromPoint?(x: number, y: number, options?: HighlightsFromPointOptions): Iterable<HighlightHitResult>;
+	values(): IterableIterator<string>;
 }
 
-export interface HighlightRegistryConstructor extends Function {
-	readonly prototype: HighlightRegistry;
+export interface HeadersConstructor extends Function {
+	new (init?: Iterable<Iterable<string>> | Record<string, string>): Headers;
+	readonly prototype: Headers;
 }
 
-export interface Touch {
-	readonly identifier?: number;
-	readonly target?: EventTarget;
-	readonly screenX?: number;
-	readonly screenY?: number;
-	readonly clientX?: number;
-	readonly clientY?: number;
-	readonly pageX?: number;
-	readonly pageY?: number;
-	readonly radiusX?: number;
-	readonly radiusY?: number;
-	readonly rotationAngle?: number;
-	readonly force?: number;
-	readonly altitudeAngle?: number;
-	readonly azimuthAngle?: number;
-	readonly touchType?: TouchType;
-}
-
-export interface TouchConstructor extends Function {
-	new (touchInitDict: TouchInit): Touch;
-	readonly prototype: Touch;
-}
-
-export interface TouchList {
-	readonly length: number;
-	item(index: number): unknown;
-}
-
-export interface TouchListConstructor extends Function {
-	readonly prototype: TouchList;
-}
-
-export interface TouchEvent extends UIEvent {
-	readonly touches: unknown;
-	readonly targetTouches: unknown;
-	readonly changedTouches: unknown;
-	readonly altKey: boolean;
-	readonly metaKey: boolean;
-	readonly ctrlKey: boolean;
-	readonly shiftKey: boolean;
-}
-
-export interface TouchEventConstructor extends Function {
-	new (type: string, eventInitDict?: TouchEventInit): TouchEvent;
-	readonly prototype: TouchEvent;
-}
-
-export interface LargestContentfulPaint extends PerformanceEntry {
-	readonly loadTime: number;
-	readonly renderTime: number;
-	readonly size: number;
-	readonly id: string;
+export interface Request {
+	readonly method: string;
 	readonly url: string;
-	readonly element: Element | null;
-	toJSON(): unknown;
-	readonly paintTime?: number;
-	readonly presentationTime?: number | null;
+	readonly headers: Headers;
+	readonly destination: RequestDestination;
+	readonly referrer: string;
+	readonly referrerPolicy: ReferrerPolicy;
+	readonly mode: RequestMode;
+	readonly credentials: RequestCredentials;
+	readonly cache: RequestCache;
+	readonly redirect: RequestRedirect;
+	readonly integrity: string;
+	readonly keepalive?: boolean;
+	readonly isReloadNavigation?: boolean;
+	readonly isHistoryNavigation?: boolean;
+	readonly signal: AbortSignal;
+	readonly duplex?: RequestDuplex;
+	clone(): Request;
+	readonly targetAddressSpace?: IPAddressSpace;
+	readonly body?: ReadableStream | null;
+	readonly bodyUsed: boolean;
+	arrayBuffer(): Promise<ArrayBuffer>;
+	blob(): Promise<Blob>;
+	bytes?(): Promise<Uint8Array>;
+	formData?(): Promise<FormData>;
+	json(): Promise<unknown>;
+	text(): Promise<string>;
+	textStream?(): ReadableStream;
 }
 
-export interface LargestContentfulPaintConstructor extends Function {
-	readonly prototype: LargestContentfulPaint;
+export interface RequestConstructor extends Function {
+	new (input: Request | string | URL, init?: RequestInit): Request;
+	readonly prototype: Request;
 }
 
-export interface XRAnchor {
-	readonly anchorSpace: XRSpace;
-	delete(): void;
+export interface Response {
+	readonly type: ResponseType;
+	readonly url: string;
+	readonly redirected: boolean;
+	readonly status: number;
+	readonly ok: boolean;
+	readonly statusText: string;
+	readonly headers: Headers;
+	clone(): Response;
+	readonly body: ReadableStream | null;
+	readonly bodyUsed: boolean;
+	arrayBuffer(): Promise<ArrayBuffer>;
+	blob(): Promise<Blob>;
+	bytes?(): Promise<Uint8Array>;
+	formData?(): Promise<FormData>;
+	json(): Promise<unknown>;
+	text(): Promise<string>;
+	textStream?(): ReadableStream;
 }
 
-export interface XRAnchorConstructor extends Function {
-	readonly prototype: XRAnchor;
+export interface ResponseConstructor extends Function {
+	new (body?: ReadableStream | Blob | ArrayBuffer | ArrayBufferView | FormData | URLSearchParams | string | URL | null, init?: ResponseInit): Response;
+	readonly prototype: Response;
+	error(): Response;
+	redirect(url: string | URL, status?: number): Response;
+	json(data: unknown, init?: ResponseInit): Response;
 }
 
-export interface XRAnchorSet {
-	readonly size: number;
-	has(value: XRAnchor): boolean;
-	values(): IterableIterator<XRAnchor>;
+export interface FetchLaterResult {
+	readonly activated: boolean;
 }
 
-export interface XRAnchorSetConstructor extends Function {
-	readonly prototype: XRAnchorSet;
+export interface FetchLaterResultConstructor extends Function {
+	readonly prototype: FetchLaterResult;
 }
 
-export interface CaptureController extends EventTarget {
-	setFocusBehavior(focusBehavior: CaptureStartFocusBehavior): void;
-	getSupportedZoomLevels?(): Iterable<number>;
-	readonly zoomLevel?: number | null;
-	increaseZoomLevel?(): Promise<void>;
-	decreaseZoomLevel?(): Promise<void>;
-	resetZoomLevel?(): Promise<void>;
-	onzoomlevelchange?: unknown;
-	forwardWheel?(element: HTMLElement | null): Promise<void>;
+export interface SVGFilterElement extends SVGElement {
+	readonly filterUnits: SVGAnimatedEnumeration;
+	readonly primitiveUnits: SVGAnimatedEnumeration;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
 }
 
-export interface CaptureControllerConstructor extends Function {
-	new (): CaptureController;
-	new (): CaptureController;
-	readonly prototype: CaptureController;
+export interface SVGFilterElementConstructor extends Function {
+	readonly prototype: SVGFilterElement;
 }
 
-export interface WEBGL_debug_shaders {
-	getTranslatedShaderSource(shader: WebGLShader): string;
+export interface SVGFEBlendElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly in2: SVGAnimatedString;
+	readonly mode: SVGAnimatedEnumeration;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
 }
 
-export interface WEBGL_debug_shadersConstructor extends Function {
-	readonly prototype: WEBGL_debug_shaders;
+export interface SVGFEBlendElementConstructor extends Function {
+	readonly prototype: SVGFEBlendElement;
 }
 
-export interface OES_texture_float {
-
+export interface SVGFEColorMatrixElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly type: SVGAnimatedEnumeration;
+	readonly values: SVGAnimatedNumberList;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
 }
 
-export interface OES_texture_floatConstructor extends Function {
-	readonly prototype: OES_texture_float;
+export interface SVGFEColorMatrixElementConstructor extends Function {
+	readonly prototype: SVGFEColorMatrixElement;
 }
 
-export interface PerformanceNavigationTiming extends PerformanceResourceTiming {
-	readonly unloadEventStart: number;
-	readonly unloadEventEnd: number;
-	readonly domInteractive: number;
-	readonly domContentLoadedEventStart: number;
-	readonly domContentLoadedEventEnd: number;
-	readonly domComplete: number;
-	readonly loadEventStart: number;
-	readonly loadEventEnd: number;
-	readonly type: NavigationTimingType;
-	readonly redirectCount: number;
-	readonly criticalCHRestart?: number;
-	readonly notRestoredReasons?: NotRestoredReasons | null;
-	readonly confidence?: PerformanceTimingConfidence;
-	toJSON(): unknown;
-	readonly activationStart?: number;
+export interface SVGFEComponentTransferElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
 }
 
-export interface PerformanceNavigationTimingConstructor extends Function {
-	readonly prototype: PerformanceNavigationTiming;
+export interface SVGFEComponentTransferElementConstructor extends Function {
+	readonly prototype: SVGFEComponentTransferElement;
 }
 
-export interface PerformanceTimingConfidence {
-	readonly randomizedTriggerRate: number;
-	readonly value: PerformanceTimingConfidenceValue;
-	toJSON(): unknown;
+export interface SVGComponentTransferFunctionElement extends SVGElement {
+	readonly type: SVGAnimatedEnumeration;
+	readonly tableValues: SVGAnimatedNumberList;
+	readonly slope: SVGAnimatedNumber;
+	readonly intercept: SVGAnimatedNumber;
+	readonly amplitude: SVGAnimatedNumber;
+	readonly exponent: SVGAnimatedNumber;
+	readonly offset: SVGAnimatedNumber;
 }
 
-export interface PerformanceTimingConfidenceConstructor extends Function {
-	readonly prototype: PerformanceTimingConfidence;
+export interface SVGComponentTransferFunctionElementConstructor extends Function {
+	readonly prototype: SVGComponentTransferFunctionElement;
 }
 
-export interface PerformanceTiming {
-	readonly navigationStart: number;
-	readonly unloadEventStart: number;
-	readonly unloadEventEnd: number;
-	readonly redirectStart: number;
-	readonly redirectEnd: number;
-	readonly fetchStart: number;
-	readonly domainLookupStart: number;
-	readonly domainLookupEnd: number;
-	readonly connectStart: number;
-	readonly connectEnd: number;
-	readonly secureConnectionStart?: number;
-	readonly requestStart: number;
-	readonly responseStart: number;
-	readonly responseEnd: number;
-	readonly domLoading: number;
-	readonly domInteractive: number;
-	readonly domContentLoadedEventStart: number;
-	readonly domContentLoadedEventEnd: number;
-	readonly domComplete: number;
-	readonly loadEventStart: number;
-	readonly loadEventEnd: number;
-	toJSON?(): unknown;
-}
-
-export interface PerformanceTimingConstructor extends Function {
-	readonly prototype: PerformanceTiming;
-}
-
-export interface PerformanceNavigation {
-	readonly type: number;
-	readonly redirectCount: number;
-	toJSON?(): unknown;
-}
-
-export interface PerformanceNavigationConstructor extends Function {
-	readonly prototype: PerformanceNavigation;
-}
-
-export interface MediaSource extends EventTarget {
-	readonly handle?: MediaSourceHandle;
-	readonly sourceBuffers: SourceBufferList;
-	readonly activeSourceBuffers: SourceBufferList;
-	readonly readyState?: ReadyState;
-	duration: number;
-	onsourceopen?: unknown;
-	onsourceended?: unknown;
-	onsourceclose?: unknown;
-	addSourceBuffer(type: string): EventTarget;
-	removeSourceBuffer(sourceBuffer: SourceBuffer): void;
-	endOfStream(error?: EndOfStreamError): void;
-	setLiveSeekableRange?(start: number, end: number): void;
-	clearLiveSeekableRange?(): void;
-}
-
-export interface MediaSourceConstructor extends Function {
-	new (): MediaSource;
-	readonly prototype: MediaSource;
-	readonly canConstructInDedicatedWorker?: boolean;
-	isTypeSupported(type: string): boolean;
-}
-
-export interface MediaSourceHandle {
+export interface SVGFEFuncRElement extends SVGComponentTransferFunctionElement {
 
 }
 
-export interface MediaSourceHandleConstructor extends Function {
-	readonly prototype: MediaSourceHandle;
+export interface SVGFEFuncRElementConstructor extends Function {
+	readonly prototype: SVGFEFuncRElement;
 }
 
-export interface SourceBuffer extends EventTarget {
-	mode?: AppendMode;
-	readonly updating?: boolean;
-	readonly buffered?: TimeRanges;
-	timestampOffset?: number;
-	readonly audioTracks?: AudioTrackList;
-	readonly videoTracks?: VideoTrackList;
-	readonly textTracks?: TextTrackList;
-	appendWindowStart?: number;
-	appendWindowEnd?: number;
-	onupdatestart?: unknown;
-	onupdate?: unknown;
-	onupdateend?: unknown;
-	onerror?: unknown;
-	onabort?: unknown;
-	appendBuffer?(data: ArrayBuffer | ArrayBufferView): void;
-	abort(): void;
-	changeType?(type: string): void;
-	remove?(start: number, end: number): void;
+export interface SVGFEFuncGElement extends SVGComponentTransferFunctionElement {
+
 }
 
-export interface SourceBufferConstructor extends Function {
-	readonly prototype: SourceBuffer;
+export interface SVGFEFuncGElementConstructor extends Function {
+	readonly prototype: SVGFEFuncGElement;
 }
 
-export interface SourceBufferList extends EventTarget {
-	readonly length?: number;
-	onaddsourcebuffer?: unknown;
-	onremovesourcebuffer?: unknown;
+export interface SVGFEFuncBElement extends SVGComponentTransferFunctionElement {
+
 }
 
-export interface SourceBufferListConstructor extends Function {
-	readonly prototype: SourceBufferList;
+export interface SVGFEFuncBElementConstructor extends Function {
+	readonly prototype: SVGFEFuncBElement;
 }
 
-export interface ManagedMediaSource extends MediaSource {
-	readonly streaming: boolean;
-	onstartstreaming: unknown;
-	onendstreaming: unknown;
+export interface SVGFEFuncAElement extends SVGComponentTransferFunctionElement {
+
 }
 
-export interface ManagedMediaSourceConstructor extends Function {
-	new (): ManagedMediaSource;
-	readonly prototype: ManagedMediaSource;
+export interface SVGFEFuncAElementConstructor extends Function {
+	readonly prototype: SVGFEFuncAElement;
 }
 
-export interface BufferedChangeEvent extends Event {
-	readonly addedRanges: TimeRanges;
-	readonly removedRanges: TimeRanges;
+export interface SVGFECompositeElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly in2: SVGAnimatedString;
+	readonly operator: SVGAnimatedEnumeration;
+	readonly k1: SVGAnimatedNumber;
+	readonly k2: SVGAnimatedNumber;
+	readonly k3: SVGAnimatedNumber;
+	readonly k4: SVGAnimatedNumber;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
 }
 
-export interface BufferedChangeEventConstructor extends Function {
-	new (type: string, eventInitDict?: BufferedChangeEventInit): BufferedChangeEvent;
-	readonly prototype: BufferedChangeEvent;
+export interface SVGFECompositeElementConstructor extends Function {
+	readonly prototype: SVGFECompositeElement;
 }
 
-export interface ManagedSourceBuffer extends SourceBuffer {
-	onbufferedchange: unknown;
+export interface SVGFEConvolveMatrixElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly orderX: SVGAnimatedInteger;
+	readonly orderY: SVGAnimatedInteger;
+	readonly kernelMatrix: SVGAnimatedNumberList;
+	readonly divisor: SVGAnimatedNumber;
+	readonly bias: SVGAnimatedNumber;
+	readonly targetX: SVGAnimatedInteger;
+	readonly targetY: SVGAnimatedInteger;
+	readonly edgeMode: SVGAnimatedEnumeration;
+	readonly kernelUnitLengthX: SVGAnimatedNumber;
+	readonly kernelUnitLengthY: SVGAnimatedNumber;
+	readonly preserveAlpha: SVGAnimatedBoolean;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
 }
 
-export interface ManagedSourceBufferConstructor extends Function {
-	readonly prototype: ManagedSourceBuffer;
+export interface SVGFEConvolveMatrixElementConstructor extends Function {
+	readonly prototype: SVGFEConvolveMatrixElement;
 }
 
-export interface MediaStreamTrackProcessor {
-	readonly readable: ReadableStream;
+export interface SVGFEDiffuseLightingElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly surfaceScale: SVGAnimatedNumber;
+	readonly diffuseConstant: SVGAnimatedNumber;
+	readonly kernelUnitLengthX: SVGAnimatedNumber;
+	readonly kernelUnitLengthY: SVGAnimatedNumber;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
 }
 
-export interface MediaStreamTrackProcessorConstructor extends Function {
-	new (init: MediaStreamTrackProcessorInit): MediaStreamTrackProcessor;
-	readonly prototype: MediaStreamTrackProcessor;
+export interface SVGFEDiffuseLightingElementConstructor extends Function {
+	readonly prototype: SVGFEDiffuseLightingElement;
 }
 
-export interface VideoTrackGenerator {
-	readonly writable: WritableStream;
-	muted: boolean;
-	readonly track: MediaStreamTrack;
+export interface SVGFEDistantLightElement extends SVGElement {
+	readonly azimuth: SVGAnimatedNumber;
+	readonly elevation: SVGAnimatedNumber;
 }
 
-export interface VideoTrackGeneratorConstructor extends Function {
-	new (): VideoTrackGenerator;
-	readonly prototype: VideoTrackGenerator;
+export interface SVGFEDistantLightElementConstructor extends Function {
+	readonly prototype: SVGFEDistantLightElement;
+}
+
+export interface SVGFEPointLightElement extends SVGElement {
+	readonly x: SVGAnimatedNumber;
+	readonly y: SVGAnimatedNumber;
+	readonly z: SVGAnimatedNumber;
+}
+
+export interface SVGFEPointLightElementConstructor extends Function {
+	readonly prototype: SVGFEPointLightElement;
+}
+
+export interface SVGFESpotLightElement extends SVGElement {
+	readonly x: SVGAnimatedNumber;
+	readonly y: SVGAnimatedNumber;
+	readonly z: SVGAnimatedNumber;
+	readonly pointsAtX: SVGAnimatedNumber;
+	readonly pointsAtY: SVGAnimatedNumber;
+	readonly pointsAtZ: SVGAnimatedNumber;
+	readonly specularExponent: SVGAnimatedNumber;
+	readonly limitingConeAngle: SVGAnimatedNumber;
+}
+
+export interface SVGFESpotLightElementConstructor extends Function {
+	readonly prototype: SVGFESpotLightElement;
+}
+
+export interface SVGFEDisplacementMapElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly in2: SVGAnimatedString;
+	readonly scale: SVGAnimatedNumber;
+	readonly xChannelSelector: SVGAnimatedEnumeration;
+	readonly yChannelSelector: SVGAnimatedEnumeration;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
+}
+
+export interface SVGFEDisplacementMapElementConstructor extends Function {
+	readonly prototype: SVGFEDisplacementMapElement;
+}
+
+export interface SVGFEDropShadowElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly dx: SVGAnimatedNumber;
+	readonly dy: SVGAnimatedNumber;
+	readonly stdDeviationX: SVGAnimatedNumber;
+	readonly stdDeviationY: SVGAnimatedNumber;
+	setStdDeviation(stdDeviationX: number, stdDeviationY: number): void;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
+}
+
+export interface SVGFEDropShadowElementConstructor extends Function {
+	readonly prototype: SVGFEDropShadowElement;
+}
+
+export interface SVGFEFloodElement extends SVGElement {
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
+}
+
+export interface SVGFEFloodElementConstructor extends Function {
+	readonly prototype: SVGFEFloodElement;
+}
+
+export interface SVGFEGaussianBlurElement extends SVGElement {
+	readonly in1: SVGAnimatedString;
+	readonly stdDeviationX: SVGAnimatedNumber;
+	readonly stdDeviationY: SVGAnimatedNumber;
+	readonly edgeMode?: SVGAnimatedEnumeration;
+	setStdDeviation(stdDeviationX: number, stdDeviationY: number): void;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
+}
+
+export interface SVGFEGaussianBlurElementConstructor extends Function {
+	readonly prototype: SVGFEGaussianBlurElement;
+}
+
+export interface SVGFEImageElement extends SVGElement {
+	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
+	readonly crossOrigin?: SVGAnimatedString;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly result: SVGAnimatedString;
+	readonly href: SVGAnimatedString;
+}
+
+export interface SVGFEImageElementConstructor extends Function {
+	readonly prototype: SVGFEImageElement;
 }
 

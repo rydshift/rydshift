@@ -4,80 +4,6 @@
 // again; never edit it.
 
 impl SvgLength {
-    /// `SVGLength.unitType`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "unitType"))]
-    pub fn unit_type(&self) -> u16 {
-        match self.absent {}
-    }
-
-    /// `SVGLength.value`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value", throws))]
-    pub fn value(&self) -> Result<f32, JsError> {
-        match self.absent {}
-    }
-
-    /// `SVGLength.value`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value", throws))]
-    pub fn set_value(&self, value: f32) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SVGLength.valueInSpecifiedUnits`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueInSpecifiedUnits"))]
-    pub fn value_in_specified_units(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `SVGLength.valueInSpecifiedUnits`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueInSpecifiedUnits"))]
-    pub fn set_value_in_specified_units(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SVGLength.valueAsString`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsString"))]
-    pub fn value_as_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `SVGLength.valueAsString`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsString"))]
-    pub fn set_value_as_string(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SVGLength.newValueSpecifiedUnits`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "newValueSpecifiedUnits", throws))]
-    pub fn new_value_specified_units(
-        &self,
-        unit_type: u16,
-        value_in_specified_units: f32,
-    ) -> Result<(), JsError> {
-        let _ = (unit_type, value_in_specified_units);
-        match self.absent {}
-    }
-
-    /// `SVGLength.convertToSpecifiedUnits`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "convertToSpecifiedUnits", throws))]
-    pub fn convert_to_specified_units(&self, unit_type: u16) -> Result<(), JsError> {
-        let _ = unit_type;
-        match self.absent {}
-    }
-}
-
-impl SvgLength {
     /// `SVGLength.SVG_LENGTHTYPE_UNKNOWN`.
     pub const SVG_LENGTHTYPE_UNKNOWN: u16 = 0;
 
@@ -145,6 +71,135 @@ impl Handle for SvgAngle {
 
 impl Interface for SvgAngle {
     #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAngle"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl SvgAngle {
+    /// `SVGAngle.unitType`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "unitType"))]
+    pub fn unit_type(&self) -> u16 {
+        match self.absent {}
+    }
+
+    /// `SVGAngle.value`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    pub fn value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `SVGAngle.value`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    pub fn set_value(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SVGAngle.valueInSpecifiedUnits`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "valueInSpecifiedUnits"))]
+    pub fn value_in_specified_units(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `SVGAngle.valueInSpecifiedUnits`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "valueInSpecifiedUnits"))]
+    pub fn set_value_in_specified_units(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SVGAngle.valueAsString`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsString"))]
+    pub fn value_as_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `SVGAngle.valueAsString`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsString"))]
+    pub fn set_value_as_string(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SVGAngle.newValueSpecifiedUnits`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "newValueSpecifiedUnits", throws))]
+    pub fn new_value_specified_units(
+        &self,
+        unit_type: u16,
+        value_in_specified_units: f32,
+    ) -> Result<(), JsError> {
+        let _ = (unit_type, value_in_specified_units);
+        match self.absent {}
+    }
+
+    /// `SVGAngle.convertToSpecifiedUnits`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "convertToSpecifiedUnits", throws))]
+    pub fn convert_to_specified_units(&self, unit_type: u16) -> Result<(), JsError> {
+        let _ = unit_type;
+        match self.absent {}
+    }
+}
+
+impl SvgAngle {
+    /// `SVGAngle.SVG_ANGLETYPE_UNKNOWN`.
+    pub const SVG_ANGLETYPE_UNKNOWN: u16 = 0;
+
+    /// `SVGAngle.SVG_ANGLETYPE_UNSPECIFIED`.
+    pub const SVG_ANGLETYPE_UNSPECIFIED: u16 = 1;
+
+    /// `SVGAngle.SVG_ANGLETYPE_DEG`.
+    pub const SVG_ANGLETYPE_DEG: u16 = 2;
+
+    /// `SVGAngle.SVG_ANGLETYPE_RAD`.
+    pub const SVG_ANGLETYPE_RAD: u16 = 3;
+
+    /// `SVGAngle.SVG_ANGLETYPE_GRAD`.
+    pub const SVG_ANGLETYPE_GRAD: u16 = 4;
+}
+
+/// `SVGNumberList`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGNumberList).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "SVGNumberList"))]
+pub struct SvgNumberList {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for SvgNumberList {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for SvgNumberList {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for SvgNumberList {}
+
+impl Handle for SvgNumberList {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for SvgNumberList {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGNumberList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

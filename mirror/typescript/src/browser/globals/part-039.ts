@@ -1,223 +1,243 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { IDBFactory } from "./part-000.ts";
-import type { AnimationTimeline } from "./part-003.ts";
-import type { DOMException, Performance, TrustedScript, TrustedTypePolicyFactory } from "./part-005.ts";
-import type { MediaStreamTrackAudioStats, MediaStreamTrackVideoStats } from "./part-008.ts";
-import type { HighlightRegistry } from "./part-012.ts";
-import type { CSSNumericValue } from "./part-013.ts";
-import type { CSSUnitValue } from "./part-014.ts";
-import type { Blob } from "./part-016.ts";
-import type { SVGImageElement } from "./part-019.ts";
-import type { AbortSignal, Event, EventTarget } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { CacheStorage } from "./part-025.ts";
-import type { Request, Response, Scheduler, VideoFrame } from "./part-027.ts";
-import type { HTMLImageElement, HTMLVideoElement } from "./part-029.ts";
-import type { HTMLCanvasElement } from "./part-031.ts";
-import type { OffscreenCanvas } from "./part-032.ts";
-import type { ImageBitmap, ImageData } from "./part-034.ts";
-import type { Worklet } from "./part-035.ts";
-import type { Crypto, URL } from "./part-038.ts";
-import type { AudioOutputOptions } from "./part-040.ts";
-import type { CaptureHandle, CaptureHandleConfig, ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
-import type { DisplayMediaStreamOptions } from "./part-042.ts";
+import type { Blob, File, IDBFactory } from "./part-000.ts";
+import type { SVGImageElement } from "./part-002.ts";
+import type { CSSUnitValue, HighlightRegistry } from "./part-006.ts";
+import type { Screen } from "./part-007.ts";
+import type { AbortSignal, Event, EventTarget } from "./part-008.ts";
+import type { Document } from "./part-009.ts";
+import type { Request, Response } from "./part-012.ts";
+import type { DOMRect } from "./part-013.ts";
+import type { HTMLElement, Performance } from "./part-014.ts";
+import type { HTMLImageElement } from "./part-015.ts";
+import type { HTMLVideoElement } from "./part-016.ts";
+import type { HTMLFormElement } from "./part-017.ts";
+import type { HTMLCanvasElement, OffscreenCanvas } from "./part-018.ts";
+import type { ImageBitmap, ImageData } from "./part-021.ts";
+import type { Worklet } from "./part-022.ts";
+import type { Scheduler, XRCamera } from "./part-026.ts";
+import type { CacheStorage } from "./part-027.ts";
+import type { ReadableStream } from "./part-028.ts";
+import type { TrustedScript, TrustedTypePolicyFactory, URL, URLSearchParams } from "./part-029.ts";
+import type { VideoFrame } from "./part-032.ts";
+import type { Crypto, WebGLRenderingContext, WebGLTexture } from "./part-033.ts";
+import type { WebGL2RenderingContext } from "./part-034.ts";
+import type { XRFrame, XRSession, XRView } from "./part-037.ts";
+import type { XRCompositionLayer, XRCubeLayer, XRCylinderLayer, XREquirectLayer, XRLayer, XRLightProbe, XRProjectionLayer, XRQuadLayer, XRViewport, XRWebGLDepthInformation } from "./part-038.ts";
+import type { Availability } from "./part-040.ts";
 import type { ImageBitmapOptions } from "./part-046.ts";
-import type { MediaDeviceKind, MediaStreamConstraints, MediaStreamTrackEventInit, MediaStreamTrackState, MediaTrackCapabilities } from "./part-047.ts";
-import type { MediaTrackConstraints, MediaTrackSettings, MediaTrackSupportedConstraints } from "./part-048.ts";
-import type { PropertyDefinition } from "./part-050.ts";
-import type { RequestInit, ScrollAxis, ScrollTimelineOptions, SensorErrorEventInit } from "./part-052.ts";
-import type { StructuredSerializeOptions } from "./part-053.ts";
-import type { ViewTimelineOptions } from "./part-054.ts";
-import type { GlobalScope } from "./part-060.ts";
+import type { PrivateToken, ProgressEventInit, PropertyDefinition } from "./part-050.ts";
+import type { RequestInit } from "./part-052.ts";
+import type { StructuredSerializeOptions, SummarizerCreateCoreOptions, SummarizerCreateOptions, SummarizerFormat, SummarizerLength, SummarizerSummarizeOptions, SummarizerType } from "./part-053.ts";
+import type { WindowControlsOverlayGeometryChangeEventInit, XMLHttpRequestResponseType, XRCubeLayerInit, XRCylinderLayerInit, XREquirectLayerInit, XREye, XRLayerEventInit } from "./part-055.ts";
+import type { XRProjectionLayerInit, XRQuadLayerInit } from "./part-056.ts";
+import type { GlobalScope } from "./part-061.ts";
 
-export interface URLSearchParams {
-	readonly size: number;
+export interface XRSubImage {
+	readonly viewport: XRViewport;
+}
+
+export interface XRSubImageConstructor extends Function {
+	readonly prototype: XRSubImage;
+}
+
+export interface XRWebGLSubImage extends XRSubImage {
+	readonly colorTexture: WebGLTexture;
+	readonly depthStencilTexture: WebGLTexture | null;
+	readonly motionVectorTexture: WebGLTexture | null;
+	readonly imageIndex: number | null;
+	readonly colorTextureWidth: number;
+	readonly colorTextureHeight: number;
+	readonly depthStencilTextureWidth: number | null;
+	readonly depthStencilTextureHeight: number | null;
+}
+
+export interface XRWebGLSubImageConstructor extends Function {
+	readonly prototype: XRWebGLSubImage;
+}
+
+export interface XRWebGLBinding {
+	readonly nativeProjectionScaleFactor?: number;
+	readonly usesDepthValues?: boolean;
+	createProjectionLayer?(init?: XRProjectionLayerInit): XRProjectionLayer;
+	createQuadLayer?(init?: XRQuadLayerInit): XRQuadLayer;
+	createCylinderLayer?(init?: XRCylinderLayerInit): XRCylinderLayer;
+	createEquirectLayer?(init?: XREquirectLayerInit): XREquirectLayer;
+	createCubeLayer?(init?: XRCubeLayerInit): XRCubeLayer;
+	getSubImage?(layer: XRCompositionLayer, frame: XRFrame, eye?: XREye): XRWebGLSubImage;
+	getViewSubImage?(layer: XRProjectionLayer, view: XRView): XRWebGLSubImage;
+	getCameraImage?(camera: XRCamera): WebGLTexture | null;
+	getDepthInformation?(view: XRView): XRWebGLDepthInformation | null;
+	getReflectionCubeMap?(lightProbe: XRLightProbe): WebGLTexture | null;
+}
+
+export interface XRWebGLBindingConstructor extends Function {
+	new (session: XRSession, context: WebGLRenderingContext | WebGL2RenderingContext): XRWebGLBinding;
+	readonly prototype: XRWebGLBinding;
+}
+
+export interface XRLayerEvent extends Event {
+	readonly layer: XRLayer;
+}
+
+export interface XRLayerEventConstructor extends Function {
+	new (type: string, eventInitDict: XRLayerEventInit): XRLayerEvent;
+	readonly prototype: XRLayerEvent;
+}
+
+export interface WindowControlsOverlay extends EventTarget {
+	readonly visible: boolean;
+	getTitlebarAreaRect(): DOMRect;
+	ongeometrychange: unknown;
+}
+
+export interface WindowControlsOverlayConstructor extends Function {
+	readonly prototype: WindowControlsOverlay;
+}
+
+export interface WindowControlsOverlayGeometryChangeEvent extends Event {
+	readonly titlebarAreaRect: DOMRect;
+	readonly visible: boolean;
+}
+
+export interface WindowControlsOverlayGeometryChangeEventConstructor extends Function {
+	new (type: string, eventInitDict: WindowControlsOverlayGeometryChangeEventInit): WindowControlsOverlayGeometryChangeEvent;
+	readonly prototype: WindowControlsOverlayGeometryChangeEvent;
+}
+
+export interface ScreenDetails extends EventTarget {
+	readonly screens: Iterable<ScreenDetailed>;
+	readonly currentScreen: ScreenDetailed;
+	onscreenschange: unknown;
+	oncurrentscreenchange: unknown;
+}
+
+export interface ScreenDetailsConstructor extends Function {
+	readonly prototype: ScreenDetails;
+}
+
+export interface ScreenDetailed extends Screen {
+	readonly availLeft: number;
+	readonly availTop: number;
+	readonly left: number;
+	readonly top: number;
+	readonly isPrimary: boolean;
+	readonly isInternal: boolean;
+	readonly devicePixelRatio: number;
+	readonly label: string;
+}
+
+export interface ScreenDetailedConstructor extends Function {
+	readonly prototype: ScreenDetailed;
+}
+
+export interface Summarizer {
+	summarize(input: string, options?: SummarizerSummarizeOptions): Promise<string>;
+	summarizeStreaming(input: string, options?: SummarizerSummarizeOptions): ReadableStream;
+	readonly sharedContext: string;
+	readonly type: SummarizerType;
+	readonly format: SummarizerFormat;
+	readonly length: SummarizerLength;
+	readonly expectedInputLanguages: Iterable<string> | null;
+	readonly expectedContextLanguages: Iterable<string> | null;
+	readonly outputLanguage: string | null;
+	measureInputUsage(input: string, options?: SummarizerSummarizeOptions): Promise<number>;
+	readonly inputQuota: number;
+	destroy(): void;
+}
+
+export interface SummarizerConstructor extends Function {
+	readonly prototype: Summarizer;
+	create(options?: SummarizerCreateOptions): Promise<Summarizer>;
+	availability(options?: SummarizerCreateCoreOptions): Promise<Availability>;
+}
+
+export interface CreateMonitor extends EventTarget {
+	ondownloadprogress: unknown;
+}
+
+export interface CreateMonitorConstructor extends Function {
+	readonly prototype: CreateMonitor;
+}
+
+export interface XMLHttpRequestEventTarget extends EventTarget {
+
+}
+
+export interface XMLHttpRequestEventTargetConstructor extends Function {
+	readonly prototype: XMLHttpRequestEventTarget;
+}
+
+export interface XMLHttpRequestUpload extends XMLHttpRequestEventTarget {
+
+}
+
+export interface XMLHttpRequestUploadConstructor extends Function {
+	readonly prototype: XMLHttpRequestUpload;
+}
+
+export interface XMLHttpRequest extends XMLHttpRequestEventTarget {
+	onreadystatechange: unknown;
+	readonly readyState: number;
+	open(method: string, url: string | URL): void;
+	open(method: string, url: string | URL, async: boolean, username?: string | URL | null, password?: string | URL | null): void;
+	setRequestHeader(name: string, value: string): void;
+	timeout: number;
+	withCredentials: boolean;
+	readonly upload: XMLHttpRequestUpload;
+	send(body?: Document | Blob | ArrayBuffer | ArrayBufferView | FormData | URLSearchParams | string | URL | null): void;
+	abort(): void;
+	readonly responseURL: string;
+	readonly status: number;
+	readonly statusText: string;
+	getResponseHeader(name: string): string | null;
+	getAllResponseHeaders(): string;
+	overrideMimeType(mime: string): void;
+	responseType: XMLHttpRequestResponseType;
+	readonly response: unknown;
+	readonly responseText: string;
+	readonly responseXML: Document | null;
+	setPrivateToken?(privateToken: PrivateToken): void;
+}
+
+export interface XMLHttpRequestConstructor extends Function {
+	new (): XMLHttpRequest;
+	readonly prototype: XMLHttpRequest;
+}
+
+export interface FormData {
 	append(name: string | URL, value: string | URL): void;
-	delete(name: string | URL, value?: string | URL): void;
-	get(name: string | URL): string | null;
-	getAll(name: string | URL): Iterable<string>;
-	has(name: string | URL, value?: string | URL): boolean;
+	append(name: string | URL, blobValue: Blob, filename?: string | URL): void;
+	delete(name: string | URL): void;
+	get(name: string | URL): File | string | null;
+	getAll(name: string | URL): Iterable<File | string>;
+	has(name: string | URL): boolean;
 	set(name: string | URL, value: string | URL): void;
-	sort(): void;
-	entries(): IterableIterator<[string, string]>;
+	set(name: string | URL, blobValue: Blob, filename?: string | URL): void;
+	entries(): IterableIterator<[string, File | string]>;
 	keys(): IterableIterator<string>;
-	values(): IterableIterator<string>;
+	values(): IterableIterator<File | string>;
 }
 
-export interface URLSearchParamsConstructor extends Function {
-	new (init?: Iterable<Iterable<string | URL>> | Record<string, string | URL> | string | URL): URLSearchParams;
-	readonly prototype: URLSearchParams;
+export interface FormDataConstructor extends Function {
+	new (form?: HTMLFormElement, submitter?: HTMLElement | null): FormData;
+	readonly prototype: FormData;
 }
 
-export interface MediaStream extends EventTarget {
-	readonly id: string;
-	getAudioTracks(): Iterable<MediaStreamTrack>;
-	getVideoTracks(): Iterable<MediaStreamTrack>;
-	getTracks(): Iterable<MediaStreamTrack>;
-	getTrackById(trackId: string): MediaStreamTrack | null;
-	addTrack(track: MediaStreamTrack): void;
-	removeTrack(track: MediaStreamTrack): void;
-	clone(): MediaStream;
-	readonly active: boolean;
-	onaddtrack: unknown;
-	onremovetrack: unknown;
+export interface ProgressEvent extends Event {
+	readonly lengthComputable: boolean;
+	readonly loaded: number;
+	readonly total: number;
 }
 
-export interface MediaStreamConstructor extends Function {
-	new (): MediaStream;
-	new (stream: MediaStream): MediaStream;
-	new (tracks: Iterable<MediaStreamTrack>): MediaStream;
-	readonly prototype: MediaStream;
-}
-
-export interface MediaStreamTrack extends EventTarget {
-	readonly kind: string;
-	readonly id: string;
-	readonly label: string;
-	enabled: boolean;
-	readonly muted?: boolean;
-	onmute: unknown;
-	onunmute: unknown;
-	readonly readyState: MediaStreamTrackState;
-	onended: unknown;
-	clone(): MediaStreamTrack;
-	stop(): void;
-	getCapabilities?(): MediaTrackCapabilities;
-	getConstraints(): MediaTrackConstraints;
-	getSettings(): MediaTrackSettings;
-	applyConstraints(constraints?: MediaTrackConstraints): Promise<void>;
-	readonly stats?: MediaStreamTrackAudioStats | MediaStreamTrackVideoStats | null;
-	onconfigurationchange?: unknown;
-	contentHint?: string;
-	getCaptureHandle?(): CaptureHandle | null;
-	oncapturehandlechange?: unknown;
-}
-
-export interface MediaStreamTrackConstructor extends Function {
-	readonly prototype: MediaStreamTrack;
-}
-
-export interface MediaStreamTrackEvent extends Event {
-	readonly track: MediaStreamTrack;
-}
-
-export interface MediaStreamTrackEventConstructor extends Function {
-	new (type: string, eventInitDict: MediaStreamTrackEventInit): MediaStreamTrackEvent;
-	readonly prototype: MediaStreamTrackEvent;
-}
-
-export interface OverconstrainedError extends DOMException {
-	readonly constraint?: string;
-}
-
-export interface OverconstrainedErrorConstructor extends Function {
-	new (constraint: string, message?: string): OverconstrainedError;
-	readonly prototype: OverconstrainedError;
-}
-
-export interface MediaDevices extends EventTarget {
-	ondevicechange?: unknown;
-	enumerateDevices(): Promise<Iterable<MediaDeviceInfo>>;
-	selectAudioOutput?(options?: AudioOutputOptions): Promise<MediaDeviceInfo>;
-	getDisplayMedia?(options?: DisplayMediaStreamOptions): Promise<MediaStream>;
-	setCaptureHandleConfig?(config?: CaptureHandleConfig): void;
-	getSupportedConstraints(): MediaTrackSupportedConstraints;
-	getUserMedia(constraints?: MediaStreamConstraints): Promise<MediaStream>;
-}
-
-export interface MediaDevicesConstructor extends Function {
-	readonly prototype: MediaDevices;
-}
-
-export interface MediaDeviceInfo {
-	readonly deviceId: string;
-	readonly kind: MediaDeviceKind;
-	readonly label: string;
-	readonly groupId: string;
-	toJSON(): unknown;
-}
-
-export interface MediaDeviceInfoConstructor extends Function {
-	readonly prototype: MediaDeviceInfo;
-}
-
-export interface InputDeviceInfo extends MediaDeviceInfo {
-	getCapabilities?(): MediaTrackCapabilities;
-}
-
-export interface InputDeviceInfoConstructor extends Function {
-	readonly prototype: InputDeviceInfo;
-}
-
-export interface CanvasCaptureMediaStreamTrack extends MediaStreamTrack {
-	readonly canvas: HTMLCanvasElement;
-	requestFrame(): void;
-}
-
-export interface CanvasCaptureMediaStreamTrackConstructor extends Function {
-	readonly prototype: CanvasCaptureMediaStreamTrack;
-}
-
-export interface ScrollTimeline extends AnimationTimeline {
-	readonly source: Element | null;
-	readonly axis: ScrollAxis;
-}
-
-export interface ScrollTimelineConstructor extends Function {
-	new (options?: ScrollTimelineOptions): ScrollTimeline;
-	readonly prototype: ScrollTimeline;
-}
-
-export interface ViewTimeline extends ScrollTimeline {
-	readonly subject: Element;
-	readonly startOffset: CSSNumericValue;
-	readonly endOffset: CSSNumericValue;
-}
-
-export interface ViewTimelineConstructor extends Function {
-	new (options: ViewTimelineOptions): ViewTimeline;
-	readonly prototype: ViewTimeline;
-}
-
-export interface Sensor extends EventTarget {
-	readonly activated: boolean;
-	readonly hasReading: boolean;
-	readonly timestamp: number | null;
-	start(): void;
-	stop(): void;
-	onreading: unknown;
-	onactivate: unknown;
-	onerror: unknown;
-}
-
-export interface SensorConstructor extends Function {
-	readonly prototype: Sensor;
-}
-
-export interface SensorErrorEvent extends Event {
-	readonly error: DOMException;
-}
-
-export interface SensorErrorEventConstructor extends Function {
-	new (type: string, errorEventInitDict: SensorErrorEventInit): SensorErrorEvent;
-	readonly prototype: SensorErrorEvent;
-}
-
-export interface EXT_texture_compression_bptc {
-
-}
-
-export interface EXT_texture_compression_bptcConstructor extends Function {
-	readonly prototype: EXT_texture_compression_bptc;
+export interface ProgressEventConstructor extends Function {
+	new (type: string, eventInitDict?: ProgressEventInit): ProgressEvent;
+	readonly prototype: ProgressEvent;
 }
 
 export interface Global extends GlobalScope {
 	readonly indexedDB: IDBFactory;
-	readonly trustedTypes?: TrustedTypePolicyFactory;
-	readonly performance: Performance;
-	readonly caches: CacheStorage;
 	fetch(input: Request | string | URL, init?: RequestInit): Promise<Response>;
-	readonly scheduler?: Scheduler;
+	readonly performance: Performance;
 	readonly origin: string;
 	readonly isSecureContext: boolean;
 	readonly crossOriginIsolated: boolean;
@@ -232,15 +252,41 @@ export interface Global extends GlobalScope {
 	createImageBitmap(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame | Blob | ImageData, options?: ImageBitmapOptions): Promise<ImageBitmap>;
 	createImageBitmap(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame | Blob | ImageData, sx: number, sy: number, sw: number, sh: number, options?: ImageBitmapOptions): Promise<ImageBitmap>;
 	structuredClone(value: unknown, options?: StructuredSerializeOptions): unknown;
+	readonly scheduler?: Scheduler;
+	readonly caches: CacheStorage;
+	readonly trustedTypes?: TrustedTypePolicyFactory;
 	readonly crypto: Crypto;
+}
+
+export interface ConsoleNamespace {
+	assert(condition?: boolean, ...data: unknown[]): void;
+	clear(): void;
+	debug(...data: unknown[]): void;
+	error(...data: unknown[]): void;
+	info(...data: unknown[]): void;
+	log(...data: unknown[]): void;
+	table(tabularData?: unknown, properties?: Iterable<string>): void;
+	trace(...data: unknown[]): void;
+	warn(...data: unknown[]): void;
+	dir(item?: unknown, options?: unknown): void;
+	dirxml(...data: unknown[]): void;
+	count(label?: string): void;
+	countReset(label?: string): void;
+	group(...data: unknown[]): void;
+	groupCollapsed(...data: unknown[]): void;
+	groupEnd(): void;
+	time(label?: string): void;
+	timeLog(label?: string, ...data: unknown[]): void;
+	timeEnd(label?: string): void;
 }
 
 export interface CssNamespace {
 	escape(ident: string): string;
 	supports(property: string, value: string): boolean;
 	supports(conditionText: string): boolean;
-	readonly paintWorklet: Worklet;
 	readonly highlights: HighlightRegistry;
+	readonly paintWorklet: Worklet;
+	registerProperty(definition: PropertyDefinition): void;
 	number(value: number): CSSUnitValue;
 	percent(value: number): CSSUnitValue;
 	cap(value: number): CSSUnitValue;
@@ -304,29 +350,6 @@ export interface CssNamespace {
 	dpcm(value: number): CSSUnitValue;
 	dppx(value: number): CSSUnitValue;
 	fr(value: number): CSSUnitValue;
-	registerProperty(definition: PropertyDefinition): void;
-}
-
-export interface ConsoleNamespace {
-	assert(condition?: boolean, ...data: unknown[]): void;
-	clear(): void;
-	debug(...data: unknown[]): void;
-	error(...data: unknown[]): void;
-	info(...data: unknown[]): void;
-	log(...data: unknown[]): void;
-	table(tabularData?: unknown, properties?: Iterable<string>): void;
-	trace(...data: unknown[]): void;
-	warn(...data: unknown[]): void;
-	dir(item?: unknown, options?: unknown): void;
-	dirxml(...data: unknown[]): void;
-	count(label?: string): void;
-	countReset(label?: string): void;
-	group(...data: unknown[]): void;
-	groupCollapsed(...data: unknown[]): void;
-	groupEnd(): void;
-	time(label?: string): void;
-	timeLog(label?: string, ...data: unknown[]): void;
-	timeEnd(label?: string): void;
 }
 
 export type AacBitstreamFormat = "aac" | "adts";
@@ -378,22 +401,4 @@ export interface AddressInit {
 }
 
 export type AlignSetting = "start" | "center" | "end" | "left" | "right";
-
-export interface AllAcceptedCredentialsOptions {
-	rpId: string;
-	userId: string;
-	allAcceptedCredentialIds: Iterable<string>;
-}
-
-export type AlphaOption = "keep" | "discard";
-
-export interface AnalyserOptions {
-	channelCount?: number;
-	channelCountMode?: ChannelCountMode;
-	channelInterpretation?: ChannelInterpretation;
-	fftSize?: number;
-	maxDecibels?: number;
-	minDecibels?: number;
-	smoothingTimeConstant?: number;
-}
 

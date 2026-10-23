@@ -1,17 +1,75 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { XRRay } from "./part-005.ts";
-import type { WebTransportSendGroup } from "./part-009.ts";
-import type { Blob } from "./part-016.ts";
-import type { XRFrame, XRInputSource, XRLayer, XRReferenceSpace, XRRigidTransform, XRSession, XRSpace } from "./part-017.ts";
-import type { EventTarget, InputDeviceCapabilities } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { DOMPointReadOnly, DOMRect } from "./part-024.ts";
-import type { Window } from "./part-033.ts";
-import type { Worker } from "./part-035.ts";
-import type { URL } from "./part-038.ts";
+import type { Blob } from "./part-000.ts";
+import type { CSSKeywordValue, CSSNumericValue } from "./part-006.ts";
+import type { EventTarget } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { DOMPointReadOnly, DOMRect } from "./part-013.ts";
+import type { Window } from "./part-020.ts";
+import type { ImageBitmap } from "./part-021.ts";
+import type { InputDeviceCapabilities, Worker } from "./part-022.ts";
+import type { URL } from "./part-029.ts";
+import type { WebTransportSendGroup, XRFrame, XRSession, XRSpace } from "./part-037.ts";
+import type { XRInputSource, XRLayer, XRRay, XRRigidTransform } from "./part-038.ts";
+import type { AlphaOption, BackgroundBlur } from "./part-040.ts";
+import type { ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
+import type { DOMRectInit } from "./part-042.ts";
+import type { OverSampleType } from "./part-049.ts";
 import type { RTCRtpScriptTransformType } from "./part-051.ts";
-import type { ReadableStreamType, RequestCredentials } from "./part-052.ts";
+import type { ReadableStreamType, RequestCredentials, ScrollAxis, Segment } from "./part-052.ts";
 import type { XRTextureType } from "./part-056.ts";
+
+export interface VideoFrameInit {
+	duration?: number;
+	timestamp?: number;
+	alpha?: AlphaOption;
+	visibleRect?: DOMRectInit;
+	rotation?: number;
+	flip?: boolean;
+	displayWidth?: number;
+	displayHeight?: number;
+	metadata?: VideoFrameMetadata;
+}
+
+export interface VideoFrameMetadata {
+	segments?: Iterable<Segment>;
+	backgroundBlur?: BackgroundBlur;
+	backgroundSegmentationMask?: ImageBitmap;
+}
+
+export type VideoMatrixCoefficients = "rgb" | "bt709" | "bt470bg" | "smpte170m" | "bt2020-ncl";
+
+export type VideoPixelFormat = "I420" | "I420P10" | "I420P12" | "I420A" | "I420AP10" | "I420AP12" | "I422" | "I422P10" | "I422P12" | "I422A" | "I422AP10" | "I422AP12" | "I444" | "I444P10" | "I444P12" | "I444A" | "I444AP10" | "I444AP12" | "NV12" | "RGBA" | "RGBX" | "BGRA" | "BGRX";
+
+export type VideoTransferCharacteristics = "bt709" | "smpte170m" | "iec61966-2-1" | "linear" | "pq" | "hlg";
+
+export interface ViewTimelineOptions {
+	subject: Element;
+	axis?: ScrollAxis;
+	inset?: string | Iterable<CSSNumericValue | CSSKeywordValue>;
+}
+
+export type WakeLockType = "screen";
+
+export interface WaveShaperOptions {
+	channelCount?: number;
+	channelCountMode?: ChannelCountMode;
+	channelInterpretation?: ChannelInterpretation;
+	curve?: Iterable<number>;
+	oversample?: OverSampleType;
+}
+
+export interface WebGLContextAttributes {
+	alpha?: boolean;
+	depth?: boolean;
+	stencil?: boolean;
+	antialias?: boolean;
+	premultipliedAlpha?: boolean;
+	preserveDrawingBuffer?: boolean;
+	powerPreference?: WebGLPowerPreference;
+	failIfMajorPerformanceCaveat?: boolean;
+	desynchronized?: boolean;
+	xrCompatible?: boolean;
+}
 
 export interface WebGLContextEventInit {
 	bubbles?: boolean;
@@ -109,8 +167,8 @@ export interface WheelEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	ctrlKey?: boolean;
 	shiftKey?: boolean;
 	altKey?: boolean;
@@ -299,53 +357,4 @@ export interface XRLayerEventInit {
 }
 
 export type XRLayerLayout = "default" | "mono" | "stereo" | "stereo-left-right" | "stereo-top-bottom";
-
-export interface XRLightProbeInit {
-	reflectionFormat?: XRReflectionFormat;
-}
-
-export type XRPlaneOrientation = "horizontal" | "vertical";
-
-export interface XRProjectionLayerInit {
-	textureType?: XRTextureType;
-	colorFormat?: number;
-	depthFormat?: number;
-	scaleFactor?: number;
-	clearOnAccess?: boolean;
-}
-
-export interface XRQuadLayerInit {
-	space: XRSpace;
-	textureType?: XRTextureType;
-	colorFormat?: number;
-	depthFormat?: number | null;
-	mipLevels?: number;
-	viewPixelWidth: number;
-	viewPixelHeight: number;
-	layout?: XRLayerLayout;
-	isStatic?: boolean;
-	clearOnAccess?: boolean;
-	transform?: XRRigidTransform | null;
-	width?: number;
-	height?: number;
-}
-
-export interface XRRayDirectionInit {
-	x?: number;
-	y?: number;
-	z?: number;
-	w?: number;
-}
-
-export interface XRReferenceSpaceEventInit {
-	bubbles?: boolean;
-	cancelable?: boolean;
-	composed?: boolean;
-	referenceSpace: XRReferenceSpace;
-	transform?: XRRigidTransform | null;
-}
-
-export type XRReferenceSpaceType = "viewer" | "local" | "local-floor" | "bounded-floor" | "unbounded";
-
-export type XRReflectionFormat = "srgba8" | "rgba16f";
 

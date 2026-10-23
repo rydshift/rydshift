@@ -3,6 +3,10 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
+include!("specs_f/file_api/blob.rs");
+include!("specs_f/file_api/part_1.rs");
+include!("specs_f/file_api/part_2.rs");
+include!("specs_f/file_api/file_reader_sync.rs");
 include!("specs_f/fedcm/identity_credential.rs");
 include!("specs_f/fedcm/identity_provider.rs");
 include!("specs_f/fedcm/identity_credential_request_options_mode.rs");
@@ -17,10 +21,6 @@ include!("specs_f/fetch/request_cache.rs");
 include!("specs_f/fido_client_to_authenticator_protocol/hmac_get_secret_output.rs");
 include!("specs_f/file_system_access/part_0.rs");
 include!("specs_f/file_system_access/file_system_permission_mode.rs");
-include!("specs_f/file_api/blob.rs");
-include!("specs_f/file_api/part_1.rs");
-include!("specs_f/file_api/part_2.rs");
-include!("specs_f/file_api/file_reader_sync.rs");
 include!("specs_f/filter_effects/svg_filter_element.rs");
 include!("specs_f/filter_effects/part_1.rs");
 include!("specs_f/filter_effects/svgfe_component_transfer_element.rs");

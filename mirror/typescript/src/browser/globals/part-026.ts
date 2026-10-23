@@ -1,229 +1,316 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { IDBFactory } from "./part-000.ts";
-import type { FileSystemDirectoryHandle, LockManager } from "./part-001.ts";
-import type { PerformanceServerTiming } from "./part-007.ts";
-import type { CSSStyleDeclaration } from "./part-008.ts";
-import type { PointerEvent } from "./part-011.ts";
-import type { MediaSource } from "./part-012.ts";
-import type { PerformanceEntry, StylePropertyMap } from "./part-013.ts";
-import type { Blob } from "./part-016.ts";
-import type { SVGImageElement } from "./part-019.ts";
-import type { AbortSignal, Event, EventTarget } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { DOMRect } from "./part-024.ts";
-import type { CacheStorage } from "./part-025.ts";
-import type { EncodedAudioChunk, VideoFrame } from "./part-027.ts";
-import type { DOMStringMap, HTMLElement } from "./part-028.ts";
-import type { HTMLImageElement, HTMLVideoElement } from "./part-029.ts";
-import type { HTMLCanvasElement } from "./part-031.ts";
-import type { OffscreenCanvas } from "./part-032.ts";
-import type { BroadcastChannel, ImageBitmap, ImageData } from "./part-034.ts";
-import type { SharedWorker, Storage } from "./part-035.ts";
-import type { GeolocationPosition, GeolocationPositionError } from "./part-037.ts";
-import type { URL } from "./part-038.ts";
-import type { ActivationBlockersMixinBlockerReason, MediaStream } from "./part-039.ts";
-import type { AudioDecoderConfig, AudioDecoderInit, AudioDecoderSupport, BarcodeDetectorOptions, BarcodeFormat } from "./part-040.ts";
-import type { BitrateMode, BlobEventInit, CharacterBoundsUpdateEventInit, CodecState } from "./part-041.ts";
-import type { DetectedBarcode } from "./part-042.ts";
-import type { EditContextInit, EventInit, FocusOptions } from "./part-043.ts";
-import type { InkPresenterParam, InkTrailStyle } from "./part-046.ts";
-import type { MediaRecorderOptions } from "./part-047.ts";
-import type { ObservableInspector, PermissionState } from "./part-049.ts";
-import type { PromptResponseObject } from "./part-050.ts";
-import type { RecordingState, RenderBlockingStatusType } from "./part-052.ts";
-import type { SharedWorkerOptions, StorageBucketOptions, StorageEstimate, SubscribeOptions, SubscriptionObserver, TextFormatInit, TextFormatUpdateEventInit, TextUpdateEventInit } from "./part-053.ts";
-import type { UnderlineStyle, UnderlineThickness } from "./part-054.ts";
+import type { Blob, IDBFactory } from "./part-000.ts";
+import type { Event, EventTarget } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { DOMRectReadOnly, FileSystemDirectoryHandle } from "./part-013.ts";
+import type { Window } from "./part-020.ts";
+import type { BroadcastChannel } from "./part-021.ts";
+import type { SharedWorker, Storage } from "./part-022.ts";
+import type { MediaSource } from "./part-023.ts";
+import type { PerformanceEntry } from "./part-025.ts";
+import type { CacheStorage, ExtendableEvent, PerformanceServerTiming } from "./part-027.ts";
+import type { ReadableStream } from "./part-028.ts";
+import type { UIEvent, URL } from "./part-029.ts";
+import type { LockManager } from "./part-030.ts";
+import type { Availability } from "./part-040.ts";
+import type { BinaryType } from "./part-041.ts";
+import type { LanguageModelAppendOptions, LanguageModelCloneOptions, LanguageModelCreateCoreOptions, LanguageModelCreateOptions, LanguageModelMessage, LanguageModelMessageContent } from "./part-046.ts";
+import type { LanguageModelPromptOptions } from "./part-047.ts";
+import type { MouseEventInit } from "./part-048.ts";
+import type { PermissionState, PresentationConnectionAvailableEventInit, PresentationConnectionCloseEventInit, PresentationConnectionCloseReason, PresentationConnectionState, PushEncryptionKeyName, PushEventInit, PushSubscriptionChangeEventInit, PushSubscriptionJSON } from "./part-050.ts";
+import type { PushSubscriptionOptionsInit } from "./part-051.ts";
+import type { RemotePlaybackState, RenderBlockingStatusType, Report, ReportingObserverOptions, ResizeObserverOptions, SchedulerPostTaskOptions } from "./part-052.ts";
+import type { SharedWorkerOptions, StorageEstimate, TaskPriority, TaskPriorityChangeEventInit } from "./part-053.ts";
+import type { WheelEventInit } from "./part-055.ts";
 
-export interface Subscriber {
-	next(value: unknown): void;
-	error(error: unknown): void;
-	complete(): void;
-	addTeardown(teardown: Function): void;
-	readonly active: boolean;
-	readonly signal: AbortSignal;
+export interface MouseEvent extends UIEvent {
+	readonly screenX: number;
+	readonly screenY: number;
+	readonly clientX: number;
+	readonly clientY: number;
+	readonly layerX: number;
+	readonly layerY: number;
+	readonly ctrlKey: boolean;
+	readonly shiftKey: boolean;
+	readonly altKey: boolean;
+	readonly metaKey: boolean;
+	readonly button: number;
+	readonly buttons: number;
+	readonly relatedTarget: EventTarget | null;
+	getModifierState(keyArg: string): boolean;
+	readonly pageX: number;
+	readonly pageY: number;
+	readonly x: number;
+	readonly y: number;
+	readonly offsetX: number;
+	readonly offsetY: number;
+	initMouseEvent?(typeArg: string, bubblesArg?: boolean, cancelableArg?: boolean, viewArg?: Window | null, detailArg?: number, screenXArg?: number, screenYArg?: number, clientXArg?: number, clientYArg?: number, ctrlKeyArg?: boolean, altKeyArg?: boolean, shiftKeyArg?: boolean, metaKeyArg?: boolean, buttonArg?: number, relatedTargetArg?: EventTarget | null): void;
+	readonly movementX?: number;
+	readonly movementY?: number;
 }
 
-export interface SubscriberConstructor extends Function {
-	readonly prototype: Subscriber;
+export interface MouseEventConstructor extends Function {
+	new (type: string, eventInitDict?: MouseEventInit): MouseEvent;
+	readonly prototype: MouseEvent;
 }
 
-export interface Observable {
-	subscribe(observer?: Function | SubscriptionObserver, options?: SubscribeOptions): void;
-	takeUntil(value: unknown): Observable;
-	map(mapper: Function): Observable;
-	filter(predicate: Function): Observable;
-	take(amount: number): Observable;
-	drop(amount: number): Observable;
-	flatMap(mapper: Function): Observable;
-	switchMap(mapper: Function): Observable;
-	inspect(inspectorUnion?: Function | ObservableInspector): Observable;
-	catch(callback: Function): Observable;
-	finally(callback: Function): Observable;
-	toArray(options?: SubscribeOptions): Promise<Iterable<unknown>>;
-	forEach(callback: Function, options?: SubscribeOptions): Promise<void>;
-	every(predicate: Function, options?: SubscribeOptions): Promise<boolean>;
-	first(options?: SubscribeOptions): Promise<unknown>;
-	last(options?: SubscribeOptions): Promise<unknown>;
-	find(predicate: Function, options?: SubscribeOptions): Promise<unknown>;
-	some(predicate: Function, options?: SubscribeOptions): Promise<boolean>;
-	reduce(reducer: Function, initialValue?: unknown, options?: SubscribeOptions): Promise<unknown>;
+export interface WheelEvent extends MouseEvent {
+	readonly deltaX: number;
+	readonly deltaY: number;
+	readonly deltaZ: number;
+	readonly deltaMode: number;
+	readonly momentum?: boolean;
 }
 
-export interface ObservableConstructor extends Function {
-	new (callback: Function): Observable;
-	readonly prototype: Observable;
-	from(value: unknown): Observable;
+export interface WheelEventConstructor extends Function {
+	new (type: string, eventInitDict?: WheelEventInit): WheelEvent;
+	readonly prototype: WheelEvent;
 }
 
-export interface Ink {
-	requestPresenter(param?: InkPresenterParam): Promise<DelegatedInkTrailPresenter>;
+export interface Presentation {
+	defaultRequest: PresentationRequest | null;
+	readonly receiver?: PresentationReceiver | null;
 }
 
-export interface InkConstructor extends Function {
-	readonly prototype: Ink;
+export interface PresentationConstructor extends Function {
+	readonly prototype: Presentation;
 }
 
-export interface DelegatedInkTrailPresenter {
-	readonly presentationArea: Element | null;
-	updateInkTrailStartPoint(event: PointerEvent, style: InkTrailStyle): void;
+export interface PresentationRequest extends EventTarget {
+	start(): Promise<PresentationConnection>;
+	reconnect(presentationId: string | URL): Promise<PresentationConnection>;
+	getAvailability(): Promise<PresentationAvailability>;
+	onconnectionavailable: unknown;
 }
 
-export interface DelegatedInkTrailPresenterConstructor extends Function {
-	readonly prototype: DelegatedInkTrailPresenter;
+export interface PresentationRequestConstructor extends Function {
+	new (url: string | URL): PresentationRequest;
+	new (urls: Iterable<string | URL>): PresentationRequest;
+	readonly prototype: PresentationRequest;
 }
 
-export interface EditContext extends EventTarget {
-	updateText(rangeStart: number, rangeEnd: number, text: string): void;
-	updateSelection(start: number, end: number): void;
-	updateControlBounds(controlBounds: DOMRect): void;
-	updateSelectionBounds(selectionBounds: DOMRect): void;
-	updateCharacterBounds(rangeStart: number, characterBounds: Iterable<DOMRect>): void;
-	attachedElements(): Iterable<HTMLElement>;
-	readonly text: string;
-	readonly selectionStart: number;
-	readonly selectionEnd: number;
-	readonly characterBoundsRangeStart: number;
-	characterBounds(): Iterable<DOMRect>;
-	ontextupdate: unknown;
-	ontextformatupdate: unknown;
-	oncharacterboundsupdate: unknown;
-	oncompositionstart: unknown;
-	oncompositionend: unknown;
+export interface PresentationAvailability extends EventTarget {
+	readonly value: boolean;
+	onchange: unknown;
 }
 
-export interface EditContextConstructor extends Function {
-	new (options?: EditContextInit): EditContext;
-	readonly prototype: EditContext;
+export interface PresentationAvailabilityConstructor extends Function {
+	readonly prototype: PresentationAvailability;
 }
 
-export interface TextUpdateEvent extends Event {
-	readonly updateRangeStart: number;
-	readonly updateRangeEnd: number;
-	readonly text: string;
-	readonly selectionStart: number;
-	readonly selectionEnd: number;
+export interface PresentationConnectionAvailableEvent extends Event {
+	readonly connection: PresentationConnection;
 }
 
-export interface TextUpdateEventConstructor extends Function {
-	new (type: string, options?: TextUpdateEventInit): TextUpdateEvent;
-	readonly prototype: TextUpdateEvent;
+export interface PresentationConnectionAvailableEventConstructor extends Function {
+	new (type: string, eventInitDict: PresentationConnectionAvailableEventInit): PresentationConnectionAvailableEvent;
+	readonly prototype: PresentationConnectionAvailableEvent;
 }
 
-export interface TextFormat {
-	readonly rangeStart: number;
-	readonly rangeEnd: number;
-	readonly underlineStyle: UnderlineStyle;
-	readonly underlineThickness: UnderlineThickness;
+export interface PresentationConnection extends EventTarget {
+	readonly id: string;
+	readonly url?: string;
+	readonly state: PresentationConnectionState;
+	close?(): void;
+	terminate?(): void;
+	onconnect?: unknown;
+	onclose?: unknown;
+	onterminate?: unknown;
+	binaryType: BinaryType;
+	onmessage: unknown;
+	send(message: string): void;
+	send(data: Blob): void;
+	send(data: unknown): void;
+	send(data: ArrayBufferView): void;
 }
 
-export interface TextFormatConstructor extends Function {
-	new (options?: TextFormatInit): TextFormat;
-	readonly prototype: TextFormat;
+export interface PresentationConnectionConstructor extends Function {
+	readonly prototype: PresentationConnection;
 }
 
-export interface TextFormatUpdateEvent extends Event {
-	getTextFormats(): Iterable<TextFormat>;
+export interface PresentationConnectionCloseEvent extends Event {
+	readonly reason: PresentationConnectionCloseReason;
+	readonly message: string;
 }
 
-export interface TextFormatUpdateEventConstructor extends Function {
-	new (type: string, options?: TextFormatUpdateEventInit): TextFormatUpdateEvent;
-	readonly prototype: TextFormatUpdateEvent;
+export interface PresentationConnectionCloseEventConstructor extends Function {
+	new (type: string, eventInitDict: PresentationConnectionCloseEventInit): PresentationConnectionCloseEvent;
+	readonly prototype: PresentationConnectionCloseEvent;
 }
 
-export interface CharacterBoundsUpdateEvent extends Event {
-	readonly rangeStart: number;
-	readonly rangeEnd: number;
+export interface PresentationReceiver {
+	readonly connectionList: Promise<PresentationConnectionList>;
 }
 
-export interface CharacterBoundsUpdateEventConstructor extends Function {
-	new (type: string, options?: CharacterBoundsUpdateEventInit): CharacterBoundsUpdateEvent;
-	readonly prototype: CharacterBoundsUpdateEvent;
+export interface PresentationReceiverConstructor extends Function {
+	readonly prototype: PresentationReceiver;
 }
 
-export interface MathMLElement extends Element {
-	readonly style: CSSStyleDeclaration;
-	readonly attributeStyleMap?: StylePropertyMap;
-	onselectstart?: unknown;
-	onanimationstart: unknown;
-	onanimationiteration: unknown;
-	onanimationend: unknown;
-	onanimationcancel?: unknown;
-	ontransitionrun: unknown;
-	ontransitionstart: unknown;
-	ontransitionend: unknown;
-	ontransitioncancel: unknown;
-	onbeforexrselect?: unknown;
-	onpointerover: unknown;
-	onpointerenter: unknown;
-	onpointerdown: unknown;
-	onpointermove: unknown;
-	onpointerrawupdate?: unknown;
-	onpointerup: unknown;
-	onpointercancel: unknown;
-	onpointerout: unknown;
-	onpointerleave: unknown;
-	ongotpointercapture: unknown;
-	onlostpointercapture: unknown;
-	ontouchstart?: unknown;
-	ontouchend?: unknown;
-	ontouchmove?: unknown;
-	ontouchcancel?: unknown;
-	onauxclick?: unknown;
-	onbeforeinput: unknown;
-	onbeforematch?: unknown;
-	onblur: unknown;
-	onclick: unknown;
-	oncontextmenu?: unknown;
-	oncopy: unknown;
-	oncut: unknown;
-	ondblclick: unknown;
-	onfocus: unknown;
-	oninput: unknown;
-	onkeydown: unknown;
-	onkeypress?: unknown;
-	onkeyup: unknown;
-	onmousedown: unknown;
-	onmouseenter: unknown;
-	onmouseleave: unknown;
-	onmousemove: unknown;
-	onmouseout: unknown;
-	onmouseover: unknown;
-	onmouseup: unknown;
-	onpaste: unknown;
-	onscroll: unknown;
-	onscrollend?: unknown;
-	onsecuritypolicyviolation: unknown;
-	onwheel?: unknown;
-	readonly dataset: DOMStringMap;
-	nonce?: string;
-	autofocus: boolean;
-	tabIndex: number;
-	focus(options?: FocusOptions): void;
-	blur(): void;
+export interface PresentationConnectionList extends EventTarget {
+	readonly connections: Iterable<PresentationConnection>;
+	onconnectionavailable: unknown;
 }
 
-export interface MathMLElementConstructor extends Function {
-	readonly prototype: MathMLElement;
+export interface PresentationConnectionListConstructor extends Function {
+	readonly prototype: PresentationConnectionList;
+}
+
+export interface LanguageModel extends EventTarget {
+	prompt(input: Iterable<LanguageModelMessage> | string, options?: LanguageModelPromptOptions): Promise<string | Iterable<LanguageModelMessageContent>>;
+	promptStreaming(input: Iterable<LanguageModelMessage> | string, options?: LanguageModelPromptOptions): ReadableStream;
+	append(input: Iterable<LanguageModelMessage> | string, options?: LanguageModelAppendOptions): Promise<void>;
+	measureContextUsage(input: Iterable<LanguageModelMessage> | string, options?: LanguageModelPromptOptions): Promise<number>;
+	readonly contextUsage: number;
+	readonly contextWindow: number;
+	oncontextoverflow: unknown;
+	clone(options?: LanguageModelCloneOptions): Promise<LanguageModel>;
+	destroy(): void;
+}
+
+export interface LanguageModelConstructor extends Function {
+	readonly prototype: LanguageModel;
+	create(options?: LanguageModelCreateOptions): Promise<LanguageModel>;
+	availability(options?: LanguageModelCreateCoreOptions): Promise<Availability>;
+}
+
+export interface PushManager {
+	subscribe(options?: PushSubscriptionOptionsInit): Promise<PushSubscription>;
+	getSubscription(): Promise<PushSubscription | null>;
+	permissionState(options?: PushSubscriptionOptionsInit): Promise<PermissionState>;
+}
+
+export interface PushManagerConstructor extends Function {
+	readonly prototype: PushManager;
+	readonly supportedContentEncodings?: Iterable<string>;
+}
+
+export interface PushSubscriptionOptions {
+	readonly userVisibleOnly?: boolean;
+	readonly applicationServerKey: ArrayBuffer | null;
+}
+
+export interface PushSubscriptionOptionsConstructor extends Function {
+	readonly prototype: PushSubscriptionOptions;
+}
+
+export interface PushSubscription {
+	readonly endpoint: string;
+	readonly expirationTime: number | null;
+	readonly options: PushSubscriptionOptions;
+	getKey(name: PushEncryptionKeyName): ArrayBuffer | null;
+	unsubscribe(): Promise<boolean>;
+	toJSON(): PushSubscriptionJSON;
+}
+
+export interface PushSubscriptionConstructor extends Function {
+	readonly prototype: PushSubscription;
+}
+
+export interface PushMessageData {
+	arrayBuffer(): ArrayBuffer;
+	blob(): Blob;
+	bytes?(): Uint8Array;
+	json(): unknown;
+	text(): string;
+}
+
+export interface PushMessageDataConstructor extends Function {
+	readonly prototype: PushMessageData;
+}
+
+export interface PushEvent extends ExtendableEvent {
+	readonly data: PushMessageData | null;
+	readonly notification?: EventTarget | null;
+}
+
+export interface PushEventConstructor extends Function {
+	new (type: string, eventInitDict?: PushEventInit): PushEvent;
+	readonly prototype: PushEvent;
+}
+
+export interface PushSubscriptionChangeEvent extends ExtendableEvent {
+	readonly newSubscription: PushSubscription | null;
+	readonly oldSubscription: PushSubscription | null;
+}
+
+export interface PushSubscriptionChangeEventConstructor extends Function {
+	new (type: string, eventInitDict?: PushSubscriptionChangeEventInit): PushSubscriptionChangeEvent;
+	readonly prototype: PushSubscriptionChangeEvent;
+}
+
+export interface XRCamera {
+	readonly width: number;
+	readonly height: number;
+}
+
+export interface XRCameraConstructor extends Function {
+	readonly prototype: XRCamera;
+}
+
+export interface RemotePlayback extends EventTarget {
+	watchAvailability(callback: Function): Promise<number>;
+	cancelWatchAvailability(id?: number): Promise<void>;
+	readonly state: RemotePlaybackState;
+	onconnecting: unknown;
+	onconnect: unknown;
+	ondisconnect: unknown;
+	prompt(): Promise<void>;
+}
+
+export interface RemotePlaybackConstructor extends Function {
+	readonly prototype: RemotePlayback;
+}
+
+export interface ReportingObserver {
+	observe(): void;
+	disconnect(): void;
+	takeRecords(): Iterable<Report>;
+}
+
+export interface ReportingObserverConstructor extends Function {
+	new (callback: Function, options?: ReportingObserverOptions): ReportingObserver;
+	readonly prototype: ReportingObserver;
+}
+
+export interface IdleDeadline {
+	timeRemaining(): number;
+	readonly didTimeout: boolean;
+}
+
+export interface IdleDeadlineConstructor extends Function {
+	readonly prototype: IdleDeadline;
+}
+
+export interface ResizeObserver {
+	observe(target: Element, options?: ResizeObserverOptions): void;
+	unobserve(target: Element): void;
+	disconnect(): void;
+}
+
+export interface ResizeObserverConstructor extends Function {
+	new (callback: Function): ResizeObserver;
+	readonly prototype: ResizeObserver;
+}
+
+export interface ResizeObserverEntry {
+	readonly target: Element;
+	readonly contentRect: DOMRectReadOnly;
+	readonly borderBoxSize: Iterable<ResizeObserverSize>;
+	readonly contentBoxSize: Iterable<ResizeObserverSize>;
+	readonly devicePixelContentBoxSize?: Iterable<ResizeObserverSize>;
+}
+
+export interface ResizeObserverEntryConstructor extends Function {
+	readonly prototype: ResizeObserverEntry;
+}
+
+export interface ResizeObserverSize {
+	readonly inlineSize: number;
+	readonly blockSize: number;
+}
+
+export interface ResizeObserverSizeConstructor extends Function {
+	readonly prototype: ResizeObserverSize;
 }
 
 export interface PerformanceResourceTiming extends PerformanceEntry {
@@ -263,98 +350,6 @@ export interface PerformanceResourceTimingConstructor extends Function {
 	readonly prototype: PerformanceResourceTiming;
 }
 
-export interface MediaRecorder extends EventTarget {
-	readonly stream: MediaStream;
-	readonly mimeType: string;
-	readonly state: RecordingState;
-	onstart: unknown;
-	onstop: unknown;
-	ondataavailable: unknown;
-	onpause: unknown;
-	onresume: unknown;
-	onerror?: unknown;
-	readonly videoBitsPerSecond: number;
-	readonly audioBitsPerSecond: number;
-	readonly audioBitrateMode?: BitrateMode;
-	start(timeslice?: number): void;
-	stop(): void;
-	pause(): void;
-	resume(): void;
-	requestData(): void;
-}
-
-export interface MediaRecorderConstructor extends Function {
-	new (stream: MediaStream, options?: MediaRecorderOptions): MediaRecorder;
-	readonly prototype: MediaRecorder;
-	isTypeSupported(type: string): boolean;
-}
-
-export interface BlobEvent extends Event {
-	readonly data: Blob;
-	readonly timecode?: number;
-}
-
-export interface BlobEventConstructor extends Function {
-	new (type: string, eventInitDict: BlobEventInit): BlobEvent;
-	readonly prototype: BlobEvent;
-}
-
-export interface HTMLGeolocationElement extends HTMLElement {
-	readonly position: GeolocationPosition | null;
-	readonly error: GeolocationPositionError | null;
-	autolocate: boolean;
-	watch: boolean;
-	onlocation: unknown;
-	readonly isValid: boolean;
-	readonly invalidReason: ActivationBlockersMixinBlockerReason;
-	onvalidationstatuschange: unknown;
-	readonly initialPermissionStatus: PermissionState;
-	readonly permissionStatus: PermissionState;
-	onpromptaction: unknown;
-	onpromptdismiss: unknown;
-}
-
-export interface HTMLGeolocationElementConstructor extends Function {
-	readonly prototype: HTMLGeolocationElement;
-}
-
-export interface StorageManager {
-	persisted(): Promise<boolean>;
-	persist(): Promise<boolean>;
-	estimate(): Promise<StorageEstimate>;
-	getDirectory(): Promise<FileSystemDirectoryHandle>;
-}
-
-export interface StorageManagerConstructor extends Function {
-	readonly prototype: StorageManager;
-}
-
-export interface StorageBucketManager {
-	open(name: string, options?: StorageBucketOptions): Promise<StorageBucket>;
-	keys(): Promise<Iterable<string>>;
-	delete(name: string): Promise<void>;
-}
-
-export interface StorageBucketManagerConstructor extends Function {
-	readonly prototype: StorageBucketManager;
-}
-
-export interface StorageBucket {
-	readonly name: string;
-	persist(): Promise<boolean>;
-	persisted(): Promise<boolean>;
-	estimate(): Promise<StorageEstimate>;
-	setExpires(expires: number): Promise<void>;
-	expires(): Promise<number | null>;
-	readonly indexedDB: IDBFactory;
-	readonly caches: CacheStorage;
-	getDirectory(): Promise<FileSystemDirectoryHandle>;
-}
-
-export interface StorageBucketConstructor extends Function {
-	readonly prototype: StorageBucket;
-}
-
 export interface StorageAccessHandle {
 	readonly sessionStorage: Storage;
 	readonly localStorage: Storage;
@@ -373,39 +368,21 @@ export interface StorageAccessHandleConstructor extends Function {
 	readonly prototype: StorageAccessHandle;
 }
 
-export interface BeforeInstallPromptEvent extends Event {
-	prompt?(): Promise<PromptResponseObject>;
+export interface Scheduler {
+	postTask(callback: Function, options?: SchedulerPostTaskOptions): Promise<unknown>;
+	yield?(): Promise<void>;
 }
 
-export interface BeforeInstallPromptEventConstructor extends Function {
-	new (type: string, eventInitDict?: EventInit): BeforeInstallPromptEvent;
-	readonly prototype: BeforeInstallPromptEvent;
+export interface SchedulerConstructor extends Function {
+	readonly prototype: Scheduler;
 }
 
-export interface BarcodeDetector {
-	detect(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame | Blob | ImageData): Promise<Iterable<DetectedBarcode>>;
+export interface TaskPriorityChangeEvent extends Event {
+	readonly previousPriority: TaskPriority;
 }
 
-export interface BarcodeDetectorConstructor extends Function {
-	new (barcodeDetectorOptions?: BarcodeDetectorOptions): BarcodeDetector;
-	readonly prototype: BarcodeDetector;
-	getSupportedFormats(): Promise<Iterable<BarcodeFormat>>;
-}
-
-export interface AudioDecoder extends EventTarget {
-	readonly state: CodecState;
-	readonly decodeQueueSize: number;
-	ondequeue?: unknown;
-	configure(config: AudioDecoderConfig): void;
-	decode(chunk: EncodedAudioChunk): void;
-	flush(): Promise<void>;
-	reset(): void;
-	close(): void;
-}
-
-export interface AudioDecoderConstructor extends Function {
-	new (init: AudioDecoderInit): AudioDecoder;
-	readonly prototype: AudioDecoder;
-	isConfigSupported(config: AudioDecoderConfig): Promise<AudioDecoderSupport>;
+export interface TaskPriorityChangeEventConstructor extends Function {
+	new (type: string, priorityChangeEventInitDict: TaskPriorityChangeEventInit): TaskPriorityChangeEvent;
+	readonly prototype: TaskPriorityChangeEvent;
 }
 

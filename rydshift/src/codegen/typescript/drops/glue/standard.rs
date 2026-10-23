@@ -57,6 +57,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 value
             }
         };
+        // A B-tree drops its entries node by node (`drop_tree`), not in the order of its keys.
+        let in_drop_order = |namespace: RuntimeValue| {
+            js.call(
+                self.runtime_member(namespace, CollectionMethod::DropOrder.as_str()),
+                [read()],
+            )
+        };
         match std_drop(std_type) {
             StdDrop::Shared => {
                 // `drop()` reports whether this released the last strong reference.
@@ -114,7 +121,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![js.if_stmt(js.member(read(), ResultField::Ok.as_str()), ok, Some(error))]
             }
             StdDrop::Elements => first
-                .map(|element| self.element_drops(element, read()))
+                .map(|element| {
+                    let values = if std_type == StdType::BTreeSet {
+                        in_drop_order(RuntimeValue::BTreeSet)
+                    } else {
+                        read()
+                    };
+                    self.element_drops(element, values)
+                })
                 .unwrap_or_default(),
             StdDrop::Table => self.table_drops(std_type, arguments, &read),
             StdDrop::Entries => {
@@ -131,7 +145,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 if drops.is_empty() {
                     Vec::new()
                 } else {
-                    vec![self.each_dropped(read(), entry, self.continuing(drops))]
+                    vec![self.each_dropped(
+                        in_drop_order(RuntimeValue::BTreeMap),
+                        entry,
+                        self.continuing(drops),
+                    )]
                 }
             }
             StdDrop::Cell | StdDrop::RefCell => first

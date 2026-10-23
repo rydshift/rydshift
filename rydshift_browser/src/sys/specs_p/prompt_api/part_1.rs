@@ -96,7 +96,7 @@ pub struct LanguageModelCreateOptions {
     #[cfg_attr(rydshift, rydshift::host(member = "expectedOutputs"))]
     pub expected_outputs: Option<Vec<LanguageModelExpected>>,
     #[cfg_attr(rydshift, rydshift::host(member = "tools"))]
-    pub tools: Option<Vec<LanguageModelTool>>,
+    pub tools: Option<Vec<LanguageModelToolDeclaration>>,
     #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
     pub signal: Option<AbortSignal>,
     #[cfg_attr(rydshift, rydshift::host(member = "monitor"))]
@@ -120,7 +120,15 @@ pub struct LanguageModelCreateCoreOptions {
     #[cfg_attr(rydshift, rydshift::host(member = "expectedOutputs"))]
     pub expected_outputs: Option<Vec<LanguageModelExpected>>,
     #[cfg_attr(rydshift, rydshift::host(member = "tools"))]
-    pub tools: Option<Vec<LanguageModelTool>>,
+    pub tools: Option<Vec<LanguageModelToolDeclaration>>,
+}
+
+/// The dictionary `LanguageModelMessageContent`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone)]
+pub struct LanguageModelMessageContent {
+    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    pub type_: LanguageModelMessageType,
 }
 
 /// The dictionary `LanguageModelMessage`.
@@ -163,6 +171,22 @@ pub struct LanguageModelCloneOptions {
     pub signal: Option<AbortSignal>,
 }
 
+/// The enumeration `LanguageModelMessageType`.
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum LanguageModelMessageType {
+    #[cfg_attr(rydshift, rydshift::host(value = "text"))]
+    Text,
+    #[cfg_attr(rydshift, rydshift::host(value = "image"))]
+    Image,
+    #[cfg_attr(rydshift, rydshift::host(value = "audio"))]
+    Audio,
+    #[cfg_attr(rydshift, rydshift::host(value = "tool-call"))]
+    ToolCall,
+    #[cfg_attr(rydshift, rydshift::host(value = "tool-response"))]
+    ToolResponse,
+}
+
 /// The enumeration `LanguageModelSamplingMode`.
 #[cfg_attr(rydshift, rydshift::host(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -181,28 +205,4 @@ pub enum LanguageModelSamplingMode {
     Creative,
     #[cfg_attr(rydshift, rydshift::host(value = "most-creative"))]
     MostCreative,
-}
-
-/// The dictionary `LanguageModelExpected`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone)]
-pub struct LanguageModelExpected {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
-    pub type_: LanguageModelMessageType,
-    #[cfg_attr(rydshift, rydshift::host(member = "languages"))]
-    pub languages: Option<Vec<String>>,
-}
-
-/// The dictionary `LanguageModelTool`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone)]
-pub struct LanguageModelTool {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
-    pub name: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "description"))]
-    pub description: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "inputSchema"))]
-    pub input_schema: JsValue,
-    #[cfg_attr(rydshift, rydshift::host(member = "execute"))]
-    pub execute: JsFunction,
 }

@@ -3,138 +3,105 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Document {
-    /// `Document.pictureInPictureEnabled`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pictureInPictureEnabled`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pictureInPictureEnabled"))]
-    pub fn picture_in_picture_enabled(
-        &self,
-        feature: crate::features::DocumentPictureInPictureEnabled,
-    ) -> bool {
-        let _ = feature;
+impl PictureInPictureWindow {
+    /// `PictureInPictureWindow.width`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.width`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    pub fn width(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `Document.exitPictureInPicture`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.exitPictureInPicture`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "exitPictureInPicture", throws, promise)
-    )]
-    pub fn exit_picture_in_picture(
-        &self,
-        feature: crate::features::DocumentExitPictureInPicture,
-    ) -> Promised<Result<(), JsError>> {
-        let _ = feature;
+    /// `PictureInPictureWindow.height`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.height`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    pub fn height(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `Document.pictureInPictureElement`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pictureInPictureElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pictureInPictureElement"))]
-    pub fn picture_in_picture_element(
-        &self,
-        feature: crate::features::DocumentPictureInPictureElement,
-    ) -> Option<Element> {
-        let _ = feature;
+    /// `PictureInPictureWindow.onresize`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.resize_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onresize"))]
+    pub fn onresize(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `PictureInPictureWindow.onresize`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.resize_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onresize"))]
+    pub fn set_onresize(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl ShadowRoot {
-    /// `ShadowRoot.pictureInPictureElement`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ShadowRoot.pictureInPictureElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pictureInPictureElement"))]
-    pub fn picture_in_picture_element(
-        &self,
-        feature: crate::features::ShadowRootPictureInPictureElement,
-    ) -> Option<Element> {
-        let _ = feature;
+/// `PictureInPictureEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PictureInPictureEvent).
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureEvent`).
+#[cfg_attr(rydshift, rydshift::host(interface = "PictureInPictureEvent"))]
+pub struct PictureInPictureEvent {
+    pub(in crate::sys) parent: Event,
+}
+
+impl std::ops::Deref for PictureInPictureEvent {
+    type Target = Event;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &Event {
+        &self.parent
+    }
+}
+
+impl Clone for PictureInPictureEvent {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl HtmlVideoElement {
-    /// `HTMLVideoElement.requestPictureInPicture`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.requestPictureInPicture`).
+impl PartialEq for PictureInPictureEvent {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for PictureInPictureEvent {}
+
+impl Handle for PictureInPictureEvent {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for PictureInPictureEvent {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "PictureInPictureEvent"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl PictureInPictureEvent {
+    /// `new PictureInPictureEvent(..)`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureEvent.PictureInPictureEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestPictureInPicture", throws, promise)
+        rydshift::host(constructor = "PictureInPictureEvent", throws)
     )]
-    pub fn request_picture_in_picture(
-        &self,
-        feature: crate::features::HtmlVideoElementRequestPictureInPicture,
-    ) -> Promised<Result<PictureInPictureWindow, JsError>> {
-        let _ = feature;
-        match self.absent {}
+    pub fn new(
+        scope: &Window,
+        feature: crate::features::PictureInPictureEvent,
+        type_: &str,
+        event_init_dict: &PictureInPictureEventInit,
+    ) -> Result<PictureInPictureEvent, JsError> {
+        let _ = (feature, type_, event_init_dict);
+        match scope.absent {}
     }
 
-    /// `HTMLVideoElement.onenterpictureinpicture`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.enterpictureinpicture_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onenterpictureinpicture"))]
-    pub fn onenterpictureinpicture(
-        &self,
-        feature: crate::features::HtmlVideoElementOnenterpictureinpicture,
-    ) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.onenterpictureinpicture`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.enterpictureinpicture_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onenterpictureinpicture"))]
-    pub fn set_onenterpictureinpicture(
-        &self,
-        feature: crate::features::HtmlVideoElementOnenterpictureinpicture,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.onleavepictureinpicture`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.leavepictureinpicture_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onleavepictureinpicture"))]
-    pub fn onleavepictureinpicture(
-        &self,
-        feature: crate::features::HtmlVideoElementOnleavepictureinpicture,
-    ) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.onleavepictureinpicture`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.leavepictureinpicture_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onleavepictureinpicture"))]
-    pub fn set_onleavepictureinpicture(
-        &self,
-        feature: crate::features::HtmlVideoElementOnleavepictureinpicture,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.disablePictureInPicture`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.disablePictureInPicture`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "disablePictureInPicture"))]
-    pub fn disable_picture_in_picture(
-        &self,
-        feature: crate::features::HtmlVideoElementDisablePictureInPicture,
-    ) -> bool {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLVideoElement.disablePictureInPicture`, written.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.disablePictureInPicture`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "disablePictureInPicture"))]
-    pub fn set_disable_picture_in_picture(
-        &self,
-        feature: crate::features::HtmlVideoElementDisablePictureInPicture,
-        value: bool,
-    ) {
-        let _ = (feature, value);
+    /// `PictureInPictureEvent.pictureInPictureWindow`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureEvent.pictureInPictureWindow`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "pictureInPictureWindow"))]
+    pub fn picture_in_picture_window(&self) -> PictureInPictureWindow {
         match self.absent {}
     }
 }

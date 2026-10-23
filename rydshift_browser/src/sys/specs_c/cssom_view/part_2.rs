@@ -3,175 +3,157 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Window {
-    /// `Window.matchMedia`.
+impl VisualViewport {
+    /// `VisualViewport.offsetLeft`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matchMedia"))]
-    pub fn match_media(&self, query: &str) -> MediaQueryList {
-        let _ = query;
+    #[cfg_attr(rydshift, rydshift::host(getter = "offsetLeft"))]
+    pub fn offset_left(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Window.screen`.
+    /// `VisualViewport.offsetTop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "screen", throws))]
-    pub fn screen(&self) -> Result<Screen, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "offsetTop"))]
+    pub fn offset_top(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Window.visualViewport`.
+    /// `VisualViewport.pageLeft`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "visualViewport"))]
-    pub fn visual_viewport(&self) -> Option<VisualViewport> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "pageLeft"))]
+    pub fn page_left(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Window.moveTo`.
+    /// `VisualViewport.pageTop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "moveTo"))]
-    pub fn move_to(&self, x: i32, y: i32) {
-        let _ = (x, y);
+    #[cfg_attr(rydshift, rydshift::host(getter = "pageTop"))]
+    pub fn page_top(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Window.moveBy`.
+    /// `VisualViewport.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "moveBy"))]
-    pub fn move_by(&self, x: i32, y: i32) {
-        let _ = (x, y);
+    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    pub fn width(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Window.resizeTo`.
+    /// `VisualViewport.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "resizeTo", throws))]
-    pub fn resize_to(&self, width: i32, height: i32) -> Result<(), NotAllowedError> {
-        let _ = (width, height);
+    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    pub fn height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Window.resizeBy`.
+    /// `VisualViewport.scale`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "resizeBy", throws))]
-    pub fn resize_by(&self, x: i32, y: i32) -> Result<(), NotAllowedError> {
-        let _ = (x, y);
+    #[cfg_attr(rydshift, rydshift::host(getter = "scale"))]
+    pub fn scale(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Window.innerWidth`.
+    /// `VisualViewport.onresize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "innerWidth", throws))]
-    pub fn inner_width(&self) -> Result<i32, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onresize"))]
+    pub fn onresize(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Window.innerHeight`.
+    /// `VisualViewport.onresize`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "innerHeight", throws))]
-    pub fn inner_height(&self) -> Result<i32, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onresize"))]
+    pub fn set_onresize(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.scrollX`.
+    /// `VisualViewport.onscroll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollX", throws))]
-    pub fn scroll_x(&self) -> Result<f64, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
+    pub fn onscroll(&self) -> JsValue {
         match self.absent {}
     }
 }
 
-impl Window {
-    /// `Window.scrollY`.
+impl VisualViewport {
+    /// `VisualViewport.onscroll`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollY", throws))]
-    pub fn scroll_y(&self) -> Result<f64, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
+    pub fn set_onscroll(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Window.scroll`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scroll", promise))]
-    pub fn scroll(&self) -> Option<Promised<()>> {
+    /// `VisualViewport.onscrollend`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.VisualViewport.scrollend_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
+    pub fn onscrollend(&self, feature: crate::features::VisualViewportOnscrollend) -> JsValue {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Window.scroll`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scroll", promise))]
-    pub fn scroll_with_scroll_to_options(&self, options: &ScrollToOptions) -> Option<Promised<()>> {
-        let _ = options;
-        match self.absent {}
-    }
-
-    /// `Window.scroll`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scroll", promise))]
-    pub fn scroll_with_unrestricted_double_and_unrestricted_double(
+    /// `VisualViewport.onscrollend`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.VisualViewport.scrollend_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
+    pub fn set_onscrollend(
         &self,
-        x: f64,
-        y: f64,
-    ) -> Option<Promised<()>> {
+        feature: crate::features::VisualViewportOnscrollend,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+}
+
+impl Document {
+    /// `Document.elementFromPoint`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "elementFromPoint"))]
+    pub fn element_from_point(&self, x: f64, y: f64) -> Option<Element> {
         let _ = (x, y);
         match self.absent {}
     }
 
-    /// `Window.scrollTo`.
+    /// `Document.elementsFromPoint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scrollTo", throws, promise))]
-    pub fn scroll_to(&self) -> Option<Promised<Result<(), JsError>>> {
-        match self.absent {}
-    }
-
-    /// `Window.scrollTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scrollTo", throws, promise))]
-    pub fn scroll_to_with_scroll_to_options(
-        &self,
-        options: &ScrollToOptions,
-    ) -> Option<Promised<Result<(), JsError>>> {
-        let _ = options;
-        match self.absent {}
-    }
-
-    /// `Window.scrollTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scrollTo", throws, promise))]
-    pub fn scroll_to_with_unrestricted_double_and_unrestricted_double(
-        &self,
-        x: f64,
-        y: f64,
-    ) -> Option<Promised<Result<(), JsError>>> {
+    #[cfg_attr(rydshift, rydshift::host(method = "elementsFromPoint"))]
+    pub fn elements_from_point(&self, x: f64, y: f64) -> Vec<Element> {
         let _ = (x, y);
         match self.absent {}
     }
 
-    /// `Window.scrollBy`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scrollBy", promise))]
-    pub fn scroll_by(&self) -> Option<Promised<()>> {
-        match self.absent {}
-    }
-
-    /// `Window.scrollBy`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scrollBy", promise))]
-    pub fn scroll_by_with_scroll_to_options(
+    /// `Document.caretPositionFromPoint`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.caretPositionFromPoint`).
+    #[cfg_attr(rydshift, rydshift::host(method = "caretPositionFromPoint"))]
+    pub fn caret_position_from_point(
         &self,
-        options: &ScrollToOptions,
-    ) -> Option<Promised<()>> {
-        let _ = options;
-        match self.absent {}
-    }
-
-    /// `Window.scrollBy`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scrollBy", promise))]
-    pub fn scroll_by_with_unrestricted_double_and_unrestricted_double(
-        &self,
+        feature: crate::features::DocumentCaretPositionFromPoint,
         x: f64,
         y: f64,
-    ) -> Option<Promised<()>> {
-        let _ = (x, y);
+    ) -> Option<CaretPosition> {
+        let _ = (feature, x, y);
+        match self.absent {}
+    }
+
+    /// `Document.caretPositionFromPoint`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.caretPositionFromPoint`).
+    #[cfg_attr(rydshift, rydshift::host(method = "caretPositionFromPoint"))]
+    pub fn caret_position_from_point_with_options(
+        &self,
+        feature: crate::features::DocumentCaretPositionFromPoint,
+        x: f64,
+        y: f64,
+        options: &CaretPositionFromPointOptions,
+    ) -> Option<CaretPosition> {
+        let _ = (feature, x, y, options);
+        match self.absent {}
+    }
+
+    /// `Document.scrollingElement`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollingElement"))]
+    pub fn scrolling_element(&self) -> Option<Element> {
         match self.absent {}
     }
 }

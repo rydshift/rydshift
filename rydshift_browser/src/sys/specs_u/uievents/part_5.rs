@@ -84,10 +84,10 @@ pub struct UiEventInit {
     pub view: Option<Option<Window>>,
     #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
-    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    pub which: Option<u32>,
 }
 
 /// The dictionary `FocusEventInit`.
@@ -104,10 +104,10 @@ pub struct FocusEventInit {
     pub view: Option<Option<Window>>,
     #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
-    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "relatedTarget"))]
     pub related_target: Option<Option<EventTarget>>,
 }
@@ -126,10 +126,10 @@ pub struct InputEventInit {
     pub view: Option<Option<Window>>,
     #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
-    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "data"))]
     pub data: Option<Option<String>>,
     #[cfg_attr(rydshift, rydshift::host(member = "isComposing"))]

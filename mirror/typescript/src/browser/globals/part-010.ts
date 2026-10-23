@@ -1,389 +1,403 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { DOMException } from "./part-005.ts";
-import type { RTCStatsReport } from "./part-011.ts";
-import type { PerformanceEntry } from "./part-013.ts";
-import type { Blob } from "./part-016.ts";
-import type { Credential } from "./part-018.ts";
-import type { Event, EventTarget } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { DOMRectReadOnly } from "./part-024.ts";
-import type { URL } from "./part-038.ts";
-import type { AllAcceptedCredentialsOptions, MediaStream, MediaStreamTrack } from "./part-039.ts";
-import type { AuthenticationExtensionsClientOutputs } from "./part-040.ts";
-import type { BinaryType } from "./part-041.ts";
-import type { CurrentUserDetailsOptions } from "./part-042.ts";
-import type { PublicKeyCredentialCreationOptions, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptions, PublicKeyCredentialRequestOptionsJSON, RTCAnswerOptions } from "./part-050.ts";
-import type { RTCConfiguration, RTCDTMFToneChangeEventInit, RTCDataChannelEventInit, RTCDataChannelInit, RTCDataChannelState, RTCDtlsFingerprint, RTCDtlsTransportState, RTCIceCandidateInit, RTCIceCandidateType, RTCIceComponent, RTCIceConnectionState, RTCIceGathererState, RTCIceGatheringState, RTCIceParameters, RTCIceProtocol, RTCIceRole, RTCIceServerTransportProtocol, RTCIceTcpCandidateType, RTCIceTransportState, RTCIdentityProviderOptions, RTCLocalIceCandidateInit, RTCLocalSessionDescriptionInit, RTCOfferOptions, RTCPeerConnectionIceErrorEventInit, RTCPeerConnectionIceEventInit, RTCPeerConnectionState, RTCPriorityType, RTCRtpCapabilities, RTCRtpCodec, RTCRtpContributingSource, RTCRtpReceiveParameters, RTCRtpSendParameters, RTCRtpSynchronizationSource, RTCRtpTransceiverDirection, RTCRtpTransceiverInit, RTCSctpTransportState, RTCSdpType, RTCSessionDescriptionInit, RTCSetParameterOptions, RTCSignalingState, RTCTrackEventInit } from "./part-051.ts";
-import type { UnknownCredentialOptions } from "./part-054.ts";
-import type { WebTransportErrorOptions, WebTransportErrorSource } from "./part-055.ts";
+import type { CSSPseudoElement, StylePropertyMapReadOnly } from "./part-006.ts";
+import type { CSSStyleSheet, ViewTransition } from "./part-007.ts";
+import type { HTMLCollection, Node, NodeList } from "./part-008.ts";
+import type { DocumentFragment, ShadowRoot } from "./part-009.ts";
+import type { DOMRect } from "./part-013.ts";
+import type { DOMRectList } from "./part-014.ts";
+import type { HTMLSlotElement } from "./part-018.ts";
+import type { CustomElementRegistry } from "./part-019.ts";
+import type { TrustedHTML, TrustedScript, TrustedScriptURL } from "./part-029.ts";
+import type { Animation } from "./part-030.ts";
+import type { AriaNotificationOptions } from "./part-040.ts";
+import type { CheckVisibilityOptions } from "./part-041.ts";
+import type { FullscreenOptions } from "./part-043.ts";
+import type { GetAnimationsOptions, GetHTMLOptions } from "./part-045.ts";
+import type { KeyframeAnimationOptions } from "./part-046.ts";
+import type { PointerLockOptions } from "./part-050.ts";
+import type { ScrollIntoViewOptions, ScrollToOptions } from "./part-052.ts";
+import type { SetHTMLOptions, SetHTMLUnsafeOptions, ShadowRootInit, StartViewTransitionOptions, StaticRangeInit } from "./part-053.ts";
 
-export interface WebTransportError extends DOMException {
-	readonly source: WebTransportErrorSource;
-	readonly streamErrorCode: number | null;
+export interface Element extends Node {
+	readonly namespaceURI: string | null;
+	readonly prefix: string | null;
+	readonly localName: string;
+	readonly tagName: string;
+	id: string;
+	className: string;
+	readonly classList: DOMTokenList;
+	slot: string;
+	hasAttributes(): boolean;
+	readonly attributes: NamedNodeMap;
+	getAttributeNames(): Iterable<string>;
+	getAttribute(qualifiedName: string): string | null;
+	getAttributeNS(namespace: string | null, localName: string): string | null;
+	setAttribute(qualifiedName: string, value: TrustedHTML | TrustedScript | TrustedScriptURL | string): void;
+	setAttributeNS(namespace: string | null, qualifiedName: string, value: TrustedHTML | TrustedScript | TrustedScriptURL | string): void;
+	removeAttribute(qualifiedName: string): void;
+	removeAttributeNS(namespace: string | null, localName: string): void;
+	toggleAttribute(qualifiedName: string, force?: boolean): boolean;
+	hasAttribute(qualifiedName: string): boolean;
+	hasAttributeNS(namespace: string | null, localName: string): boolean;
+	getAttributeNode(qualifiedName: string): Attr | null;
+	getAttributeNodeNS(namespace: string | null, localName: string): Attr | null;
+	setAttributeNode(attr: Attr): Attr | null;
+	setAttributeNodeNS(attr: Attr): Attr | null;
+	removeAttributeNode(attr: Attr): Attr;
+	attachShadow(init: ShadowRootInit): ShadowRoot;
+	readonly shadowRoot: ShadowRoot | null;
+	readonly customElementRegistry?: CustomElementRegistry | null;
+	closest(selectors: string): Element | null;
+	matches(selectors: string): boolean;
+	getElementsByTagName(qualifiedName: string): HTMLCollection;
+	getElementsByTagNameNS(namespace: string | null, localName: string): HTMLCollection;
+	getElementsByClassName(classNames: string): HTMLCollection;
+	insertAdjacentElement(where: string, element: Element): Element | null;
+	insertAdjacentText(where: string, data: string): void;
+	pseudo?(type: string): CSSPseudoElement | null;
+	readonly part: DOMTokenList;
+	computedStyleMap?(): StylePropertyMapReadOnly;
+	startViewTransition?(callbackOptions?: Function | StartViewTransitionOptions): ViewTransition;
+	readonly activeViewTransition?: ViewTransition | null;
+	getClientRects(): DOMRectList;
+	getBoundingClientRect(): DOMRect;
+	checkVisibility(options?: CheckVisibilityOptions): boolean;
+	scrollIntoView(arg?: boolean | ScrollIntoViewOptions): Promise<void> | void;
+	scroll(options?: ScrollToOptions): Promise<void> | void;
+	scroll(x: number, y: number): Promise<void> | void;
+	scrollTo(options?: ScrollToOptions): Promise<void> | void;
+	scrollTo(x: number, y: number): Promise<void> | void;
+	scrollBy(options?: ScrollToOptions): Promise<void> | void;
+	scrollBy(x: number, y: number): Promise<void> | void;
+	scrollTop: number;
+	scrollLeft: number;
+	readonly scrollWidth: number;
+	readonly scrollHeight: number;
+	readonly clientTop: number;
+	readonly clientLeft: number;
+	readonly clientWidth: number;
+	readonly clientHeight: number;
+	readonly currentCSSZoom?: number;
+	elementTiming?: string;
+	requestFullscreen?(options?: FullscreenOptions): Promise<void> | void;
+	onfullscreenchange?: unknown;
+	onfullscreenerror?: unknown;
+	setHTML?(html: string, options?: SetHTMLOptions): void;
+	setHTMLUnsafe?(html: TrustedHTML | string, options?: SetHTMLUnsafeOptions): void;
+	getHTML?(options?: GetHTMLOptions): string;
+	innerHTML: TrustedHTML | string;
+	outerHTML: TrustedHTML | string;
+	insertAdjacentHTML(position: string, string: TrustedHTML | string): void;
+	setPointerCapture(pointerId: number): void;
+	releasePointerCapture(pointerId: number): void;
+	hasPointerCapture(pointerId: number): boolean;
+	requestPointerLock?(options?: PointerLockOptions): Promise<void>;
+	readonly children: HTMLCollection;
+	readonly firstElementChild: Element | null;
+	readonly lastElementChild: Element | null;
+	readonly childElementCount: number;
+	prepend(...nodes: (Node | string)[]): void;
+	append(...nodes: (Node | string)[]): void;
+	replaceChildren(...nodes: (Node | string)[]): void;
+	moveBefore?(node: Node, child: Node | null): void;
+	querySelector(selectors: string): Element | null;
+	querySelectorAll(selectors: string): NodeList;
+	readonly previousElementSibling: Element | null;
+	readonly nextElementSibling: Element | null;
+	before(...nodes: (Node | string)[]): void;
+	after(...nodes: (Node | string)[]): void;
+	replaceWith(...nodes: (Node | string)[]): void;
+	remove(): void;
+	readonly assignedSlot: HTMLSlotElement | null;
+	role: string | null;
+	ariaActiveDescendantElement?: Element | null;
+	ariaAtomic: string | null;
+	ariaAutoComplete: string | null;
+	ariaBrailleLabel?: string | null;
+	ariaBrailleRoleDescription?: string | null;
+	ariaBusy: string | null;
+	ariaChecked: string | null;
+	ariaColCount: string | null;
+	ariaColIndex: string | null;
+	ariaColIndexText?: string | null;
+	ariaColSpan: string | null;
+	ariaControlsElements?: Iterable<Element> | null;
+	ariaCurrent: string | null;
+	ariaDescribedByElements?: Iterable<Element> | null;
+	ariaDescription: string | null;
+	ariaDetailsElements?: Iterable<Element> | null;
+	ariaDisabled: string | null;
+	ariaErrorMessageElements?: Iterable<Element> | null;
+	ariaExpanded: string | null;
+	ariaFlowToElements?: Iterable<Element> | null;
+	ariaHasPopup: string | null;
+	ariaHidden: string | null;
+	ariaInvalid: string | null;
+	ariaKeyShortcuts: string | null;
+	ariaLabel: string | null;
+	ariaLabelledByElements?: Iterable<Element> | null;
+	ariaLevel: string | null;
+	ariaLive: string | null;
+	ariaModal: string | null;
+	ariaMultiLine: string | null;
+	ariaMultiSelectable: string | null;
+	ariaOrientation: string | null;
+	ariaOwnsElements?: Iterable<Element> | null;
+	ariaPlaceholder: string | null;
+	ariaPosInSet: string | null;
+	ariaPressed: string | null;
+	ariaReadOnly: string | null;
+	ariaRelevant: string | null;
+	ariaRequired: string | null;
+	ariaRoleDescription: string | null;
+	ariaRowCount: string | null;
+	ariaRowIndex: string | null;
+	ariaRowIndexText?: string | null;
+	ariaRowSpan: string | null;
+	ariaSelected: string | null;
+	ariaSetSize: string | null;
+	ariaSort: string | null;
+	ariaValueMax: string | null;
+	ariaValueMin: string | null;
+	ariaValueNow: string | null;
+	ariaValueText: string | null;
+	ariaNotify?(announcement: string, options?: AriaNotificationOptions): void;
+	animate(keyframes: unknown, options?: number | KeyframeAnimationOptions): Animation;
+	getAnimations(options?: GetAnimationsOptions): Iterable<Animation>;
 }
 
-export interface WebTransportErrorConstructor extends Function {
-	new (message?: string, options?: WebTransportErrorOptions): WebTransportError;
-	readonly prototype: WebTransportError;
+export interface ElementConstructor extends Function {
+	readonly prototype: Element;
 }
 
-export interface PublicKeyCredential extends Credential {
-	readonly rawId: ArrayBuffer;
-	readonly response: AuthenticatorResponse;
-	readonly authenticatorAttachment: string | null;
-	getClientExtensionResults(): AuthenticationExtensionsClientOutputs;
-	toJSON?(): unknown;
+export interface NamedNodeMap {
+	readonly length: number;
+	item(index: number): Attr | null;
+	getNamedItem(qualifiedName: string): Attr | null;
+	getNamedItemNS(namespace: string | null, localName: string): Attr | null;
+	setNamedItem(attr: Attr): Attr | null;
+	setNamedItemNS(attr: Attr): Attr | null;
+	removeNamedItem(qualifiedName: string): Attr;
+	removeNamedItemNS(namespace: string | null, localName: string): Attr;
 }
 
-export interface PublicKeyCredentialConstructor extends Function {
-	readonly prototype: PublicKeyCredential;
-	isConditionalMediationAvailable(): Promise<boolean>;
-	isUserVerifyingPlatformAuthenticatorAvailable(): Promise<boolean>;
-	getClientCapabilities?(): Promise<Record<string, boolean>>;
-	parseCreationOptionsFromJSON?(options: PublicKeyCredentialCreationOptionsJSON): PublicKeyCredentialCreationOptions;
-	parseRequestOptionsFromJSON?(options: PublicKeyCredentialRequestOptionsJSON): PublicKeyCredentialRequestOptions;
-	signalUnknownCredential?(options: UnknownCredentialOptions): Promise<void>;
-	signalAllAcceptedCredentials?(options: AllAcceptedCredentialsOptions): Promise<void>;
-	signalCurrentUserDetails?(options: CurrentUserDetailsOptions): Promise<void>;
+export interface NamedNodeMapConstructor extends Function {
+	readonly prototype: NamedNodeMap;
 }
 
-export interface AuthenticatorResponse {
-	readonly clientDataJSON: ArrayBuffer;
+export interface Attr extends Node {
+	readonly namespaceURI: string | null;
+	readonly prefix: string | null;
+	readonly localName: string;
+	readonly name: string;
+	value: string;
+	readonly ownerElement: Element | null;
+	readonly specified: boolean;
 }
 
-export interface AuthenticatorResponseConstructor extends Function {
-	readonly prototype: AuthenticatorResponse;
+export interface AttrConstructor extends Function {
+	readonly prototype: Attr;
 }
 
-export interface AuthenticatorAttestationResponse extends AuthenticatorResponse {
-	readonly attestationObject: ArrayBuffer;
-	getTransports(): Iterable<string>;
-	getAuthenticatorData(): ArrayBuffer;
-	getPublicKey(): ArrayBuffer | null;
-	getPublicKeyAlgorithm(): number;
+export interface CharacterData extends Node {
+	data: string;
+	readonly length: number;
+	substringData(offset: number, count: number): string;
+	appendData(data: string): void;
+	insertData(offset: number, data: string): void;
+	deleteData(offset: number, count: number): void;
+	replaceData(offset: number, count: number, data: string): void;
+	readonly previousElementSibling: Element | null;
+	readonly nextElementSibling: Element | null;
+	before(...nodes: (Node | string)[]): void;
+	after(...nodes: (Node | string)[]): void;
+	replaceWith(...nodes: (Node | string)[]): void;
+	remove(): void;
 }
 
-export interface AuthenticatorAttestationResponseConstructor extends Function {
-	readonly prototype: AuthenticatorAttestationResponse;
+export interface CharacterDataConstructor extends Function {
+	readonly prototype: CharacterData;
 }
 
-export interface AuthenticatorAssertionResponse extends AuthenticatorResponse {
-	readonly authenticatorData: ArrayBuffer;
-	readonly signature: ArrayBuffer;
-	readonly userHandle: ArrayBuffer | null;
+export interface Text extends CharacterData {
+	splitText(offset: number): Text;
+	readonly wholeText: string;
+	readonly assignedSlot: HTMLSlotElement | null;
 }
 
-export interface AuthenticatorAssertionResponseConstructor extends Function {
-	readonly prototype: AuthenticatorAssertionResponse;
+export interface TextConstructor extends Function {
+	new (data?: string): Text;
+	readonly prototype: Text;
 }
 
-export interface PerformanceElementTiming extends PerformanceEntry {
-	readonly renderTime: number;
-	readonly loadTime: number;
-	readonly intersectionRect: DOMRectReadOnly;
-	readonly identifier: string;
-	readonly naturalWidth: number;
-	readonly naturalHeight: number;
-	readonly id: string;
-	readonly element: Element | null;
-	readonly url: string;
-	toJSON(): unknown;
-	readonly paintTime?: number;
-	readonly presentationTime?: number | null;
+export interface CDATASection extends Text {
+
 }
 
-export interface PerformanceElementTimingConstructor extends Function {
-	readonly prototype: PerformanceElementTiming;
+export interface CDATASectionConstructor extends Function {
+	readonly prototype: CDATASection;
 }
 
-export interface RTCPeerConnection extends EventTarget {
-	createOffer(options?: RTCOfferOptions): Promise<RTCSessionDescriptionInit>;
-	createOffer(successCallback: Function, failureCallback: Function, options?: RTCOfferOptions): Promise<void>;
-	createAnswer(options?: RTCAnswerOptions): Promise<RTCSessionDescriptionInit>;
-	createAnswer(successCallback: Function, failureCallback: Function): Promise<void>;
-	setLocalDescription(description?: RTCLocalSessionDescriptionInit): Promise<void>;
-	setLocalDescription(description: RTCLocalSessionDescriptionInit, successCallback: Function, failureCallback: Function): Promise<void>;
-	readonly localDescription: RTCSessionDescription | null;
-	readonly currentLocalDescription: RTCSessionDescription | null;
-	readonly pendingLocalDescription: RTCSessionDescription | null;
-	setRemoteDescription(description: RTCSessionDescriptionInit): Promise<void>;
-	setRemoteDescription(description: RTCSessionDescriptionInit, successCallback: Function, failureCallback: Function): Promise<void>;
-	readonly remoteDescription: RTCSessionDescription | null;
-	readonly currentRemoteDescription: RTCSessionDescription | null;
-	readonly pendingRemoteDescription: RTCSessionDescription | null;
-	addIceCandidate(candidate?: RTCIceCandidateInit): Promise<void>;
-	addIceCandidate(candidate: RTCIceCandidateInit, successCallback: Function, failureCallback: Function): Promise<void>;
-	readonly signalingState: RTCSignalingState;
-	readonly iceGatheringState: RTCIceGatheringState;
-	readonly iceConnectionState: RTCIceConnectionState;
-	readonly connectionState: RTCPeerConnectionState;
-	readonly canTrickleIceCandidates: boolean | null;
-	restartIce(): void;
-	getConfiguration(): RTCConfiguration;
-	setConfiguration(configuration?: RTCConfiguration): void;
-	close(): void;
-	onnegotiationneeded: unknown;
-	onicecandidate: unknown;
-	onicecandidateerror?: unknown;
-	onsignalingstatechange: unknown;
-	oniceconnectionstatechange: unknown;
-	onicegatheringstatechange: unknown;
-	onconnectionstatechange: unknown;
-	getSenders(): Iterable<RTCRtpSender>;
-	getReceivers(): Iterable<RTCRtpReceiver>;
-	getTransceivers(): Iterable<RTCRtpTransceiver>;
-	addTrack(track: MediaStreamTrack, ...streams: MediaStream[]): RTCRtpSender;
-	removeTrack(sender: RTCRtpSender): void;
-	addTransceiver(trackOrKind: MediaStreamTrack | string, init?: RTCRtpTransceiverInit): RTCRtpTransceiver;
-	ontrack: unknown;
-	readonly sctp: RTCSctpTransport | null;
-	createDataChannel(label: string | URL, dataChannelDict?: RTCDataChannelInit): RTCDataChannel;
-	ondatachannel: unknown;
-	getStats(selector?: MediaStreamTrack | null): Promise<RTCStatsReport>;
-	setIdentityProvider?(provider: string, options?: RTCIdentityProviderOptions): void;
-	getIdentityAssertion?(): Promise<string>;
-	readonly peerIdentity?: Promise<unknown>;
-	readonly idpLoginUrl?: string | null;
+export interface ProcessingInstruction extends CharacterData {
+	readonly target: string;
+	hasAttributes?(): boolean;
+	getAttributeNames?(): Iterable<string>;
+	getAttribute?(name: string): string | null;
+	setAttribute?(name: string, value: string): void;
+	removeAttribute?(name: string): void;
+	toggleAttribute?(name: string, force?: boolean): boolean;
+	hasAttribute?(name: string): boolean;
+	readonly sheet: CSSStyleSheet | null;
 }
 
-export interface RTCPeerConnectionConstructor extends Function {
-	new (configuration?: RTCConfiguration): RTCPeerConnection;
-	readonly prototype: RTCPeerConnection;
-	generateCertificate(keygenAlgorithm: unknown | string): Promise<RTCCertificate>;
+export interface ProcessingInstructionConstructor extends Function {
+	readonly prototype: ProcessingInstruction;
 }
 
-export interface RTCSessionDescription {
-	readonly type: RTCSdpType;
-	readonly sdp: string;
-	toJSON(): RTCSessionDescriptionInit;
+export interface Comment extends CharacterData {
+
 }
 
-export interface RTCSessionDescriptionConstructor extends Function {
-	new (descriptionInitDict: RTCSessionDescriptionInit): RTCSessionDescription;
-	readonly prototype: RTCSessionDescription;
+export interface CommentConstructor extends Function {
+	new (data?: string): Comment;
+	readonly prototype: Comment;
 }
 
-export interface RTCIceCandidate {
-	readonly candidate: string;
-	readonly sdpMid: string | null;
-	readonly sdpMLineIndex: number | null;
-	readonly foundation?: string | null;
-	readonly component?: RTCIceComponent | null;
-	readonly priority?: number | null;
-	readonly address?: string | null;
-	readonly protocol?: RTCIceProtocol | null;
-	readonly port?: number | null;
-	readonly type?: RTCIceCandidateType | null;
-	readonly tcpType?: RTCIceTcpCandidateType | null;
-	readonly relatedAddress?: string | null;
-	readonly relatedPort?: number | null;
-	readonly usernameFragment: string | null;
-	readonly relayProtocol?: RTCIceServerTransportProtocol | null;
-	readonly url?: string | null;
-	toJSON(): RTCIceCandidateInit;
+export interface AbstractRange {
+	readonly startContainer: Node;
+	readonly startOffset: number;
+	readonly endContainer: Node;
+	readonly endOffset: number;
+	readonly collapsed: boolean;
 }
 
-export interface RTCIceCandidateConstructor extends Function {
-	new (candidateInitDict?: RTCLocalIceCandidateInit): RTCIceCandidate;
-	readonly prototype: RTCIceCandidate;
+export interface AbstractRangeConstructor extends Function {
+	readonly prototype: AbstractRange;
 }
 
-export interface RTCPeerConnectionIceEvent extends Event {
-	readonly candidate: RTCIceCandidate | null;
-	readonly url?: string | null;
+export interface StaticRange extends AbstractRange {
+
 }
 
-export interface RTCPeerConnectionIceEventConstructor extends Function {
-	new (type: string, eventInitDict?: RTCPeerConnectionIceEventInit): RTCPeerConnectionIceEvent;
-	readonly prototype: RTCPeerConnectionIceEvent;
+export interface StaticRangeConstructor extends Function {
+	new (init: StaticRangeInit): StaticRange;
+	readonly prototype: StaticRange;
 }
 
-export interface RTCPeerConnectionIceErrorEvent extends Event {
-	readonly address?: string | null;
-	readonly port?: number | null;
-	readonly url: string;
-	readonly errorCode: number;
-	readonly errorText: string;
+export interface Range extends AbstractRange {
+	readonly commonAncestorContainer: Node;
+	setStart(node: Node, offset: number): void;
+	setEnd(node: Node, offset: number): void;
+	setStartBefore(node: Node): void;
+	setStartAfter(node: Node): void;
+	setEndBefore(node: Node): void;
+	setEndAfter(node: Node): void;
+	collapse(toStart?: boolean): void;
+	selectNode(node: Node): void;
+	selectNodeContents(node: Node): void;
+	compareBoundaryPoints(how: number, sourceRange: Range): number;
+	deleteContents(): void;
+	extractContents(): DocumentFragment;
+	cloneContents(): DocumentFragment;
+	insertNode(node: Node): void;
+	surroundContents(newParent: Node): void;
+	cloneRange(): Range;
+	detach(): void;
+	isPointInRange(node: Node, offset: number): boolean;
+	comparePoint(node: Node, offset: number): number;
+	intersectsNode(node: Node): boolean;
+	getClientRects(): DOMRectList;
+	getBoundingClientRect(): DOMRect;
+	createContextualFragment(string: TrustedHTML | string): DocumentFragment;
 }
 
-export interface RTCPeerConnectionIceErrorEventConstructor extends Function {
-	new (type: string, eventInitDict: RTCPeerConnectionIceErrorEventInit): RTCPeerConnectionIceErrorEvent;
-	readonly prototype: RTCPeerConnectionIceErrorEvent;
+export interface RangeConstructor extends Function {
+	new (): Range;
+	readonly prototype: Range;
 }
 
-export interface RTCCertificate {
-	readonly expires: number;
-	getFingerprints?(): Iterable<RTCDtlsFingerprint>;
+export interface NodeIterator {
+	readonly root: Node;
+	readonly referenceNode: Node;
+	readonly pointerBeforeReferenceNode: boolean;
+	readonly whatToShow: number;
+	readonly filter: unknown;
+	nextNode(): Node | null;
+	previousNode(): Node | null;
+	detach(): void;
 }
 
-export interface RTCCertificateConstructor extends Function {
-	readonly prototype: RTCCertificate;
+export interface NodeIteratorConstructor extends Function {
+	readonly prototype: NodeIterator;
 }
 
-export interface RTCRtpSender {
-	readonly track: MediaStreamTrack | null;
-	readonly transport: RTCDtlsTransport | null;
-	setParameters(parameters: RTCRtpSendParameters, setParameterOptions?: RTCSetParameterOptions): Promise<void>;
-	getParameters(): RTCRtpSendParameters;
-	replaceTrack(withTrack: MediaStreamTrack | null): Promise<void>;
-	setStreams(...streams: MediaStream[]): void;
-	getStats(): Promise<RTCStatsReport>;
-	readonly dtmf: RTCDTMFSender | null;
+export interface TreeWalker {
+	readonly root: Node;
+	readonly whatToShow: number;
+	readonly filter: unknown;
+	currentNode: Node;
+	parentNode(): Node | null;
+	firstChild(): Node | null;
+	lastChild(): Node | null;
+	previousSibling(): Node | null;
+	nextSibling(): Node | null;
+	previousNode(): Node | null;
+	nextNode(): Node | null;
 }
 
-export interface RTCRtpSenderConstructor extends Function {
-	readonly prototype: RTCRtpSender;
-	getCapabilities(kind: string): RTCRtpCapabilities | null;
+export interface TreeWalkerConstructor extends Function {
+	readonly prototype: TreeWalker;
 }
 
-export interface RTCRtpReceiver {
-	readonly track: MediaStreamTrack;
-	readonly transport: RTCDtlsTransport | null;
-	getParameters?(): RTCRtpReceiveParameters;
-	getContributingSources(): Iterable<RTCRtpContributingSource>;
-	getSynchronizationSources(): Iterable<RTCRtpSynchronizationSource>;
-	getStats(): Promise<RTCStatsReport>;
-	jitterBufferTarget?: number | null;
+export interface DOMTokenList {
+	readonly length: number;
+	item(index: number): string | null;
+	contains(token: string): boolean;
+	add(...tokens: string[]): void;
+	remove(...tokens: string[]): void;
+	toggle(token: string, force?: boolean): boolean;
+	replace(token: string, newToken: string): boolean;
+	supports(token: string): boolean;
+	value: string;
+	values(): IterableIterator<string>;
 }
 
-export interface RTCRtpReceiverConstructor extends Function {
-	readonly prototype: RTCRtpReceiver;
-	getCapabilities(kind: string): RTCRtpCapabilities | null;
+export interface DOMTokenListConstructor extends Function {
+	readonly prototype: DOMTokenList;
 }
 
-export interface RTCRtpTransceiver {
-	readonly mid: string | null;
-	readonly sender: RTCRtpSender;
-	readonly receiver: RTCRtpReceiver;
-	direction: RTCRtpTransceiverDirection;
-	readonly currentDirection: RTCRtpTransceiverDirection | null;
-	stop(): void;
-	setCodecPreferences?(codecs: Iterable<RTCRtpCodec>): void;
+export interface XPathResult {
+	readonly resultType: number;
+	readonly numberValue: number;
+	readonly stringValue: string;
+	readonly booleanValue: boolean;
+	readonly singleNodeValue: Node | null;
+	readonly invalidIteratorState: boolean;
+	readonly snapshotLength: number;
+	iterateNext(): Node | null;
+	snapshotItem(index: number): Node | null;
 }
 
-export interface RTCRtpTransceiverConstructor extends Function {
-	readonly prototype: RTCRtpTransceiver;
+export interface XPathResultConstructor extends Function {
+	readonly prototype: XPathResult;
 }
 
-export interface RTCDtlsTransport extends EventTarget {
-	readonly iceTransport?: EventTarget;
-	readonly state: RTCDtlsTransportState;
-	getRemoteCertificates?(): Iterable<ArrayBuffer>;
-	onstatechange: unknown;
-	onerror?: unknown;
+export interface XPathExpression {
+	evaluate(contextNode: Node, type?: number, result?: XPathResult | null): XPathResult;
 }
 
-export interface RTCDtlsTransportConstructor extends Function {
-	readonly prototype: RTCDtlsTransport;
+export interface XPathExpressionConstructor extends Function {
+	readonly prototype: XPathExpression;
 }
 
-export interface RTCIceTransport extends EventTarget {
-	readonly role?: RTCIceRole;
-	readonly state: RTCIceTransportState;
-	readonly gatheringState?: RTCIceGathererState;
-	getLocalCandidates?(): Iterable<RTCIceCandidate>;
-	getRemoteCandidates?(): Iterable<RTCIceCandidate>;
-	getSelectedCandidatePair?(): unknown;
-	getLocalParameters?(): RTCIceParameters | null;
-	getRemoteParameters?(): RTCIceParameters | null;
-	onstatechange?: unknown;
-	ongatheringstatechange?: unknown;
-	onselectedcandidatepairchange?: unknown;
+export interface XPathEvaluator {
+	createExpression(expression: string, resolver?: Function | { lookupNamespaceURI(...args: never[]): unknown } | null): XPathExpression;
+	createNSResolver(nodeResolver: Node): Node;
+	evaluate(expression: string, contextNode: Node, resolver?: Function | { lookupNamespaceURI(...args: never[]): unknown } | null, type?: number, result?: XPathResult | null): XPathResult;
 }
 
-export interface RTCIceTransportConstructor extends Function {
-	readonly prototype: RTCIceTransport;
-}
-
-export interface RTCIceCandidatePair {
-	readonly local: RTCIceCandidate;
-	readonly remote: RTCIceCandidate;
-}
-
-export interface RTCIceCandidatePairConstructor extends Function {
-	readonly prototype: RTCIceCandidatePair;
-}
-
-export interface RTCTrackEvent extends Event {
-	readonly receiver: RTCRtpReceiver;
-	readonly track: MediaStreamTrack;
-	readonly streams: Iterable<MediaStream>;
-	readonly transceiver: RTCRtpTransceiver;
-}
-
-export interface RTCTrackEventConstructor extends Function {
-	new (type: string, eventInitDict: RTCTrackEventInit): RTCTrackEvent;
-	readonly prototype: RTCTrackEvent;
-}
-
-export interface RTCSctpTransport extends EventTarget {
-	readonly transport: RTCDtlsTransport;
-	readonly state: RTCSctpTransportState;
-	readonly maxMessageSize: number | null;
-	readonly maxChannels: number | null;
-	onstatechange: unknown;
-}
-
-export interface RTCSctpTransportConstructor extends Function {
-	readonly prototype: RTCSctpTransport;
-}
-
-export interface RTCDataChannel extends EventTarget {
-	readonly label: string;
-	readonly ordered: boolean;
-	readonly maxPacketLifeTime: number | null;
-	readonly maxRetransmits: number | null;
-	readonly protocol: string;
-	readonly negotiated: boolean;
-	readonly id: number | null;
-	readonly readyState: RTCDataChannelState;
-	readonly bufferedAmount: number;
-	bufferedAmountLowThreshold: number;
-	onopen: unknown;
-	onbufferedamountlow: unknown;
-	onerror: unknown;
-	onclosing?: unknown;
-	onclose: unknown;
-	close(): void;
-	onmessage: unknown;
-	binaryType: BinaryType;
-	send(data: string | URL): void;
-	send(data: Blob): void;
-	send(data: unknown): void;
-	send(data: ArrayBufferView): void;
-	readonly priority?: RTCPriorityType;
-}
-
-export interface RTCDataChannelConstructor extends Function {
-	readonly prototype: RTCDataChannel;
-}
-
-export interface RTCDataChannelEvent extends Event {
-	readonly channel: RTCDataChannel;
-}
-
-export interface RTCDataChannelEventConstructor extends Function {
-	new (type: string, eventInitDict: RTCDataChannelEventInit): RTCDataChannelEvent;
-	readonly prototype: RTCDataChannelEvent;
-}
-
-export interface RTCDTMFSender extends EventTarget {
-	insertDTMF(tones: string, duration?: number, interToneGap?: number): void;
-	ontonechange: unknown;
-	readonly canInsertDTMF?: boolean;
-	readonly toneBuffer: string;
-}
-
-export interface RTCDTMFSenderConstructor extends Function {
-	readonly prototype: RTCDTMFSender;
-}
-
-export interface RTCDTMFToneChangeEvent extends Event {
-	readonly tone: string;
-}
-
-export interface RTCDTMFToneChangeEventConstructor extends Function {
-	new (type: string, eventInitDict?: RTCDTMFToneChangeEventInit): RTCDTMFToneChangeEvent;
-	readonly prototype: RTCDTMFToneChangeEvent;
+export interface XPathEvaluatorConstructor extends Function {
+	new (): XPathEvaluator;
+	readonly prototype: XPathEvaluator;
 }
 

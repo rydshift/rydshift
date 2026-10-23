@@ -3,29 +3,66 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlInputElement {
-    /// `HTMLInputElement.validationMessage`.
+impl HtmlButtonElement {
+    /// `HTMLButtonElement.type`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    pub fn set_type_(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.value`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    pub fn value(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.value`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    pub fn set_value(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.willValidate`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    pub fn will_validate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.validity`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    pub fn validity(&self) -> ValidityState {
+        match self.absent {}
+    }
+
+    /// `HTMLButtonElement.validationMessage`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "validationMessage"))]
     pub fn validation_message(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.checkValidity`.
+    /// `HTMLButtonElement.checkValidity`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
     pub fn check_validity(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.reportValidity`.
+    /// `HTMLButtonElement.reportValidity`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
     pub fn report_validity(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.setCustomValidity`.
+    /// `HTMLButtonElement.setCustomValidity`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(method = "setCustomValidity"))]
     pub fn set_custom_validity(&self, error: &str) {
@@ -33,145 +70,105 @@ impl HtmlInputElement {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.labels`.
+    /// `HTMLButtonElement.labels`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "labels"))]
-    pub fn labels(&self) -> Option<NodeList> {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.select`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "select"))]
-    pub fn select(&self) {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.selectionStart`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectionStart"))]
-    pub fn selection_start(&self) -> Option<u32> {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.selectionStart`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "selectionStart"))]
-    pub fn set_selection_start(&self, value: Option<u32>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.selectionEnd`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectionEnd"))]
-    pub fn selection_end(&self) -> Option<u32> {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.selectionEnd`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "selectionEnd"))]
-    pub fn set_selection_end(&self, value: Option<u32>) {
-        let _ = value;
+    pub fn labels(&self) -> NodeList {
         match self.absent {}
     }
 }
 
-impl HtmlInputElement {
-    /// `HTMLInputElement.selectionDirection`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectionDirection"))]
-    pub fn selection_direction(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.selectionDirection`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "selectionDirection"))]
-    pub fn set_selection_direction(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.setRangeText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setRangeText", throws))]
-    pub fn set_range_text_with_str(
+impl HtmlButtonElement {
+    /// `HTMLButtonElement.popoverTargetElement`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetElement`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "popoverTargetElement"))]
+    pub fn popover_target_element(
         &self,
-        replacement: &str,
-    ) -> Result<(), HtmlInputElementSetRangeTextError> {
-        let _ = replacement;
+        feature: crate::features::HtmlButtonElementPopoverTargetElement,
+    ) -> Option<Element> {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.setRangeText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setRangeText", throws))]
-    pub fn set_range_text_with_str_and_unsigned_long_and_unsigned_long(
+    /// `HTMLButtonElement.popoverTargetElement`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetElement`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "popoverTargetElement"))]
+    pub fn set_popover_target_element(
         &self,
-        replacement: &str,
-        start: u32,
-        end: u32,
-    ) -> Result<(), HtmlInputElementSetRangeTextError> {
-        let _ = (replacement, start, end);
+        feature: crate::features::HtmlButtonElementPopoverTargetElement,
+        value: Option<&Element>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `HTMLInputElement.setRangeText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setRangeText", throws))]
-    pub fn set_range_text_with_str_and_unsigned_long_and_unsigned_long_and_selection_mode(
+    /// `HTMLButtonElement.popoverTargetAction`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetAction`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "popoverTargetAction"))]
+    pub fn popover_target_action(
         &self,
-        replacement: &str,
-        start: u32,
-        end: u32,
-        selection_mode: SelectionMode,
-    ) -> Result<(), HtmlInputElementSetRangeTextError> {
-        let _ = (replacement, start, end, selection_mode);
+        feature: crate::features::HtmlButtonElementPopoverTargetAction,
+    ) -> String {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.setSelectionRange`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setSelectionRange", throws))]
-    pub fn set_selection_range(&self, start: u32, end: u32) -> Result<(), InvalidStateError> {
-        let _ = (start, end);
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.setSelectionRange`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setSelectionRange", throws))]
-    pub fn set_selection_range_with_direction(
+    /// `HTMLButtonElement.popoverTargetAction`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetAction`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "popoverTargetAction"))]
+    pub fn set_popover_target_action(
         &self,
-        start: u32,
-        end: u32,
-        direction: &str,
-    ) -> Result<(), InvalidStateError> {
-        let _ = (start, end, direction);
+        feature: crate::features::HtmlButtonElementPopoverTargetAction,
+        value: &str,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
+}
 
-    /// `HTMLInputElement.showPicker`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "showPicker", throws))]
-    pub fn show_picker(&self) -> Result<(), HtmlInputElementShowPickerError> {
+/// `HTMLSelectElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLSelectElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLSelectElement"))]
+pub struct HtmlSelectElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlSelectElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlSelectElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `HTMLInputElement.align`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
-    pub fn align(&self) -> String {
+impl PartialEq for HtmlSelectElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `HTMLInputElement.align`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
-    pub fn set_align(&self, value: &str) {
-        let _ = value;
+impl Eq for HtmlSelectElement {}
+
+impl Handle for HtmlSelectElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
+    }
+}
+
+impl Interface for HtmlSelectElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLSelectElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

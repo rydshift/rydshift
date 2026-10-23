@@ -1,382 +1,288 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { ReadableStream, WritableStream } from "./part-003.ts";
-import type { PerformanceEntry } from "./part-013.ts";
-import type { XRRigidTransform } from "./part-017.ts";
-import type { WebGLTexture } from "./part-020.ts";
-import type { Event, EventTarget, Node } from "./part-021.ts";
-import type { DocumentFragment } from "./part-022.ts";
-import type { DOMRectReadOnly } from "./part-024.ts";
-import type { ExtendableEvent } from "./part-025.ts";
-import type { TextTrackCue } from "./part-030.ts";
-import type { URL } from "./part-038.ts";
-import type { AlignSetting } from "./part-039.ts";
-import type { DevicePostureType, DirectionSetting } from "./part-042.ts";
-import type { FontFaceDescriptors, FontFaceLoadStatus, FontFaceSetLoadEventInit, FontFaceSetLoadStatus } from "./part-043.ts";
-import type { LineAlignSetting, MIDIConnectionEventInit, MIDIMessageEventInit, MIDIPortConnectionState, MIDIPortDeviceState, MIDIPortType } from "./part-047.ts";
-import type { PositionAlignSetting } from "./part-050.ts";
-import type { ScrollSetting } from "./part-052.ts";
-import type { SyncEventInit } from "./part-053.ts";
-import type { WebTransportCloseInfo, WebTransportCongestionControl, WebTransportConnectionStats, WebTransportOptions, WebTransportReceiveStreamStats, WebTransportReliabilityMode, WebTransportSendOptions, WebTransportSendStreamOptions, WebTransportSendStreamStats } from "./part-055.ts";
+import type { SVGSVGElement } from "./part-002.ts";
+import type { SVGScriptElement } from "./part-003.ts";
+import type { FontFaceSet } from "./part-005.ts";
+import type { CSSStyleSheet, CaretPosition, StyleSheetList, ViewTransition } from "./part-007.ts";
+import type { Event, HTMLCollection, Node, NodeList } from "./part-008.ts";
+import type { Attr, CDATASection, Comment, Element, NodeIterator, ProcessingInstruction, Range, Text, TreeWalker, XPathExpression, XPathResult } from "./part-010.ts";
+import type { HTMLAllCollection, HTMLElement } from "./part-014.ts";
+import type { HTMLHeadElement } from "./part-015.ts";
+import type { HTMLScriptElement } from "./part-018.ts";
+import type { CustomElementRegistry } from "./part-019.ts";
+import type { Location } from "./part-020.ts";
+import type { FragmentDirective, Selection } from "./part-027.ts";
+import type { TrustedHTML, URL } from "./part-029.ts";
+import type { Animation, DocumentTimeline } from "./part-030.ts";
+import type { AriaNotificationOptions } from "./part-040.ts";
+import type { CaretPositionFromPointOptions } from "./part-041.ts";
+import type { DocumentReadyState } from "./part-042.ts";
+import type { DocumentVisibilityState, ElementCreationOptions } from "./part-043.ts";
+import type { GetHTMLOptions } from "./part-045.ts";
+import type { ImportNodeOptions } from "./part-046.ts";
+import type { ParseHTMLUnsafeOptions } from "./part-049.ts";
+import type { SetHTMLOptions, SetHTMLUnsafeOptions, ShadowRootMode, SlotAssignmentMode, StartViewTransitionOptions } from "./part-053.ts";
 
-export interface FontFace {
-	family: string;
-	style: string;
-	weight: string;
-	stretch: string;
-	unicodeRange: string;
-	featureSettings?: string;
-	variationSettings?: string;
-	display: string;
-	ascentOverride?: string;
-	descentOverride?: string;
-	lineGapOverride?: string;
-	readonly status: FontFaceLoadStatus;
-	load(): Promise<FontFace>;
-	readonly loaded: Promise<FontFace>;
-}
-
-export interface FontFaceConstructor extends Function {
-	new (family: string, source: string | ArrayBuffer | ArrayBufferView, descriptors?: FontFaceDescriptors): FontFace;
-	readonly prototype: FontFace;
-}
-
-export interface FontFaceSetLoadEvent extends Event {
-	readonly fontfaces: Iterable<FontFace>;
-}
-
-export interface FontFaceSetLoadEventConstructor extends Function {
-	new (type: string, eventInitDict?: FontFaceSetLoadEventInit): FontFaceSetLoadEvent;
-	readonly prototype: FontFaceSetLoadEvent;
-}
-
-export interface FontFaceSet extends EventTarget {
-	readonly size: number;
-	has(value: FontFace): boolean;
-	values?(): IterableIterator<FontFace>;
-	add(value: FontFace): FontFaceSet;
-	add(font: FontFace): FontFaceSet;
-	delete(value: FontFace): boolean;
-	delete(font: FontFace): boolean;
-	clear(): void;
-	clear(): void;
-	onloading?: unknown;
-	onloadingdone?: unknown;
-	onloadingerror?: unknown;
-	load(font: string, text?: string): Promise<Iterable<FontFace>>;
-	check(font: string, text?: string): boolean;
-	readonly ready: Promise<FontFaceSet>;
-	readonly status: FontFaceSetLoadStatus;
-}
-
-export interface FontFaceSetConstructor extends Function {
-	readonly prototype: FontFaceSet;
-}
-
-export interface LayoutShift extends PerformanceEntry {
-	readonly value: number;
-	readonly hadRecentInput: boolean;
-	readonly lastInputTime: number;
-	readonly sources?: Iterable<LayoutShiftAttribution>;
-	toJSON(): unknown;
-}
-
-export interface LayoutShiftConstructor extends Function {
-	readonly prototype: LayoutShift;
-}
-
-export interface LayoutShiftAttribution {
-	readonly node: Node | null;
-	readonly previousRect: DOMRectReadOnly;
-	readonly currentRect: DOMRectReadOnly;
-}
-
-export interface LayoutShiftAttributionConstructor extends Function {
-	readonly prototype: LayoutShiftAttribution;
-}
-
-export interface VTTCue extends TextTrackCue {
-	region?: VTTRegion | null;
-	vertical: DirectionSetting;
-	snapToLines: boolean;
-	line: unknown;
-	lineAlign?: LineAlignSetting;
-	position: unknown;
-	positionAlign?: PositionAlignSetting;
-	size: number;
-	align: AlignSetting;
-	text: string;
-	getCueAsHTML(): DocumentFragment;
-}
-
-export interface VTTCueConstructor extends Function {
-	new (startTime: number, endTime: number, text: string): VTTCue;
-	readonly prototype: VTTCue;
-}
-
-export interface VTTRegion {
-	id: string;
-	width: number;
-	lines?: number;
-	regionAnchorX: number;
-	regionAnchorY: number;
-	viewportAnchorX: number;
-	viewportAnchorY: number;
-	scroll: ScrollSetting;
-}
-
-export interface VTTRegionConstructor extends Function {
-	new (): VTTRegion;
-	readonly prototype: VTTRegion;
-}
-
-export interface XRDepthInformation {
-	readonly width: number;
-	readonly height: number;
-	readonly normDepthBufferFromNormView: XRRigidTransform;
-	readonly rawValueToMeters: number;
-	readonly projectionMatrix?: unknown;
-	readonly transform?: XRRigidTransform;
-}
-
-export interface XRDepthInformationConstructor extends Function {
-	readonly prototype: XRDepthInformation;
-}
-
-export interface XRCPUDepthInformation extends XRDepthInformation {
-	readonly data: ArrayBuffer;
-	getDepthInMeters(x: number, y: number): number;
-}
-
-export interface XRCPUDepthInformationConstructor extends Function {
-	readonly prototype: XRCPUDepthInformation;
-}
-
-export interface XRWebGLDepthInformation extends XRDepthInformation {
-	readonly texture: WebGLTexture;
-}
-
-export interface XRWebGLDepthInformationConstructor extends Function {
-	readonly prototype: XRWebGLDepthInformation;
-}
-
-export interface SyncManager {
-	register(tag: string): Promise<void>;
-	getTags(): Promise<Iterable<string>>;
-}
-
-export interface SyncManagerConstructor extends Function {
-	readonly prototype: SyncManager;
-}
-
-export interface SyncEvent extends ExtendableEvent {
-	readonly tag: string;
-	readonly lastChance: boolean;
-}
-
-export interface SyncEventConstructor extends Function {
-	new (type: string, init: SyncEventInit): SyncEvent;
-	readonly prototype: SyncEvent;
-}
-
-export interface DevicePosture extends EventTarget {
-	readonly type: DevicePostureType;
-	onchange: unknown;
-}
-
-export interface DevicePostureConstructor extends Function {
-	readonly prototype: DevicePosture;
-}
-
-export interface MIDIInputMap {
-	readonly size: number;
-	get(key: string): MIDIInput | undefined;
-	has(key: string): boolean;
-	entries(): IterableIterator<[string, MIDIInput]>;
-	keys(): IterableIterator<string>;
-	values(): IterableIterator<MIDIInput>;
-}
-
-export interface MIDIInputMapConstructor extends Function {
-	readonly prototype: MIDIInputMap;
-}
-
-export interface MIDIOutputMap {
-	readonly size: number;
-	get(key: string): MIDIOutput | undefined;
-	has(key: string): boolean;
-	entries(): IterableIterator<[string, MIDIOutput]>;
-	keys(): IterableIterator<string>;
-	values(): IterableIterator<MIDIOutput>;
-}
-
-export interface MIDIOutputMapConstructor extends Function {
-	readonly prototype: MIDIOutputMap;
-}
-
-export interface MIDIAccess extends EventTarget {
-	readonly inputs: MIDIInputMap;
-	readonly outputs: MIDIOutputMap;
-	onstatechange?: unknown;
-	readonly sysexEnabled: boolean;
-}
-
-export interface MIDIAccessConstructor extends Function {
-	readonly prototype: MIDIAccess;
-}
-
-export interface MIDIPort extends EventTarget {
-	readonly id: string;
-	readonly manufacturer: string | null;
-	readonly name: string | null;
-	readonly type: MIDIPortType;
-	readonly version: string | null;
-	readonly state: MIDIPortDeviceState;
-	readonly connection: MIDIPortConnectionState;
-	onstatechange: unknown;
-	open(): Promise<MIDIPort>;
-	close(): Promise<MIDIPort>;
-}
-
-export interface MIDIPortConstructor extends Function {
-	readonly prototype: MIDIPort;
-}
-
-export interface MIDIInput extends MIDIPort {
-	onmidimessage: unknown;
-}
-
-export interface MIDIInputConstructor extends Function {
-	readonly prototype: MIDIInput;
-}
-
-export interface MIDIOutput extends MIDIPort {
-	send(data: Iterable<number>, timestamp?: number): void;
+export interface Document extends Node {
+	readonly implementation: DOMImplementation;
+	readonly URL: string;
+	readonly documentURI: string;
+	readonly compatMode: string;
+	readonly characterSet: string;
+	readonly contentType: string;
+	readonly doctype: DocumentType | null;
+	readonly documentElement: Element | null;
+	getElementsByTagName(qualifiedName: string): HTMLCollection;
+	getElementsByTagNameNS(namespace: string | null, localName: string): HTMLCollection;
+	getElementsByClassName(classNames: string): HTMLCollection;
+	createElement(localName: string, options?: string | ElementCreationOptions): Element;
+	createElementNS(namespace: string | null, qualifiedName: string, options?: string | ElementCreationOptions): Element;
+	createDocumentFragment(): DocumentFragment;
+	createTextNode(data: string): Text;
+	createCDATASection(data: string): CDATASection;
+	createComment(data: string): Comment;
+	createProcessingInstruction(target: string, data: string): ProcessingInstruction;
+	importNode(node: Node, options?: boolean | ImportNodeOptions): Node;
+	adoptNode(node: Node): Node;
+	createAttribute(localName: string): Attr;
+	createAttributeNS(namespace: string | null, qualifiedName: string): Attr;
+	createEvent(interface_: string): Event;
+	createRange(): Range;
+	createNodeIterator(root: Node, whatToShow?: number, filter?: Function | { acceptNode(...args: never[]): unknown } | null): NodeIterator;
+	createTreeWalker(root: Node, whatToShow?: number, filter?: Function | { acceptNode(...args: never[]): unknown } | null): TreeWalker;
+	readonly rootElement?: SVGSVGElement | null;
+	startViewTransition?(callbackOptions?: Function | StartViewTransitionOptions): ViewTransition;
+	readonly activeViewTransition?: ViewTransition | null;
+	elementFromPoint(x: number, y: number): Element | null;
+	elementsFromPoint(x: number, y: number): Iterable<Element>;
+	caretPositionFromPoint?(x: number, y: number, options?: CaretPositionFromPointOptions): CaretPosition | null;
+	readonly scrollingElement: Element | null;
+	readonly fullscreenEnabled?: boolean;
+	readonly fullscreen?: boolean;
+	exitFullscreen?(): Promise<void> | void;
+	onfullscreenchange?: unknown;
+	onfullscreenerror?: unknown;
+	readonly location: Location | null;
+	domain?: string;
+	readonly referrer: string;
+	cookie: string;
+	readonly lastModified: string;
+	readonly readyState: DocumentReadyState;
+	title: string;
+	dir: string;
+	body: HTMLElement | null;
+	readonly head: HTMLHeadElement | null;
+	readonly images: HTMLCollection;
+	readonly embeds: HTMLCollection;
+	readonly plugins: HTMLCollection;
+	readonly links: HTMLCollection;
+	readonly forms: HTMLCollection;
+	readonly scripts: HTMLCollection;
+	getElementsByName(elementName: string): NodeList;
+	readonly currentScript: HTMLScriptElement | SVGScriptElement | null;
+	open(unused1?: string, unused2?: string): Document;
+	close(): void;
+	write?(...text: (TrustedHTML | string)[]): void;
+	writeln?(...text: (TrustedHTML | string)[]): void;
+	hasFocus(): boolean;
+	designMode: string;
+	execCommand?(commandId: string, showUI?: boolean, value?: string): boolean;
+	queryCommandEnabled?(commandId: string): boolean;
+	queryCommandIndeterm?(commandId: string): boolean;
+	queryCommandState?(commandId: string): boolean;
+	queryCommandSupported?(commandId: string): boolean;
+	queryCommandValue?(commandId: string): string;
+	readonly hidden: boolean;
+	readonly visibilityState: DocumentVisibilityState;
+	onreadystatechange: unknown;
+	onvisibilitychange: unknown;
+	fgColor?: string;
+	linkColor?: string;
+	vlinkColor?: string;
+	alinkColor?: string;
+	bgColor?: string;
+	readonly anchors?: HTMLCollection;
+	readonly applets?: HTMLCollection;
 	clear?(): void;
+	captureEvents?(): void;
+	releaseEvents?(): void;
+	readonly all?: HTMLAllCollection;
+	onfreeze?: unknown;
+	onresume?: unknown;
+	readonly wasDiscarded?: boolean;
+	readonly pictureInPictureEnabled?: boolean;
+	exitPictureInPicture?(): Promise<void>;
+	onpointerlockchange?: unknown;
+	onpointerlockerror?: unknown;
+	exitPointerLock?(): void;
+	readonly prerendering?: boolean;
+	onprerenderingchange?: unknown;
+	hasUnpartitionedCookieAccess?(): Promise<boolean>;
+	readonly fragmentDirective?: FragmentDirective;
+	getSelection(): Selection | null;
+	hasStorageAccess(): Promise<boolean>;
+	requestStorageAccess(): Promise<void>;
+	hasPrivateToken?(issuer: string | URL): Promise<boolean>;
+	hasRedemptionRecord?(issuer: string | URL): Promise<boolean>;
+	readonly timeline: DocumentTimeline;
+	readonly fonts: FontFaceSet;
+	getElementById(elementId: string): Element | null;
+	readonly styleSheets: StyleSheetList;
+	adoptedStyleSheets: Iterable<CSSStyleSheet>;
+	readonly customElementRegistry?: CustomElementRegistry | null;
+	readonly fullscreenElement?: Element | null;
+	readonly activeElement: Element | null;
+	readonly pictureInPictureElement?: Element | null;
+	readonly pointerLockElement?: Element | null;
+	getAnimations(): Iterable<Animation>;
+	readonly children: HTMLCollection;
+	readonly firstElementChild: Element | null;
+	readonly lastElementChild: Element | null;
+	readonly childElementCount: number;
+	prepend(...nodes: (Node | string)[]): void;
+	append(...nodes: (Node | string)[]): void;
+	replaceChildren(...nodes: (Node | string)[]): void;
+	moveBefore?(node: Node, child: Node | null): void;
+	querySelector(selectors: string): Element | null;
+	querySelectorAll(selectors: string): NodeList;
+	createExpression(expression: string, resolver?: Function | { lookupNamespaceURI(...args: never[]): unknown } | null): XPathExpression;
+	createNSResolver?(nodeResolver: Node): Node;
+	evaluate(expression: string, contextNode: Node, resolver?: Function | { lookupNamespaceURI(...args: never[]): unknown } | null, type?: number, result?: XPathResult | null): XPathResult;
+	onanimationstart: unknown;
+	onanimationiteration: unknown;
+	onanimationend: unknown;
+	onanimationcancel?: unknown;
+	ontransitionrun: unknown;
+	ontransitionstart: unknown;
+	ontransitionend: unknown;
+	ontransitioncancel: unknown;
+	onauxclick?: unknown;
+	onbeforeinput: unknown;
+	onbeforematch?: unknown;
+	onblur: unknown;
+	onclick: unknown;
+	oncontextmenu?: unknown;
+	oncopy: unknown;
+	oncut: unknown;
+	ondblclick: unknown;
+	onfocus: unknown;
+	oninput: unknown;
+	onkeydown: unknown;
+	onkeypress?: unknown;
+	onkeyup: unknown;
+	onmousedown: unknown;
+	onmouseenter: unknown;
+	onmouseleave: unknown;
+	onmousemove: unknown;
+	onmouseout: unknown;
+	onmouseover: unknown;
+	onmouseup: unknown;
+	onpaste: unknown;
+	onscroll: unknown;
+	onscrollend?: unknown;
+	onsecuritypolicyviolation: unknown;
+	onwheel?: unknown;
+	onpointerover: unknown;
+	onpointerenter: unknown;
+	onpointerdown: unknown;
+	onpointermove: unknown;
+	onpointerrawupdate?: unknown;
+	onpointerup: unknown;
+	onpointercancel: unknown;
+	onpointerout: unknown;
+	onpointerleave: unknown;
+	ongotpointercapture: unknown;
+	onlostpointercapture: unknown;
+	onselectstart?: unknown;
+	onselectionchange: unknown;
+	ontouchstart?: unknown;
+	ontouchend?: unknown;
+	ontouchmove?: unknown;
+	ontouchcancel?: unknown;
+	onbeforexrselect?: unknown;
+	ariaNotify?(announcement: string, options?: AriaNotificationOptions): void;
 }
 
-export interface MIDIOutputConstructor extends Function {
-	readonly prototype: MIDIOutput;
+export interface DocumentConstructor extends Function {
+	new (): Document;
+	readonly prototype: Document;
+	parseHTMLUnsafe?(html: TrustedHTML | string, options?: ParseHTMLUnsafeOptions): Document;
+	parseHTML?(html: string, options?: SetHTMLOptions): Document;
 }
 
-export interface MIDIMessageEvent extends Event {
-	readonly data: Uint8Array | null;
+export interface XMLDocument extends Document {
+
 }
 
-export interface MIDIMessageEventConstructor extends Function {
-	new (type: string, eventInitDict?: MIDIMessageEventInit): MIDIMessageEvent;
-	readonly prototype: MIDIMessageEvent;
+export interface XMLDocumentConstructor extends Function {
+	readonly prototype: XMLDocument;
 }
 
-export interface MIDIConnectionEvent extends Event {
-	readonly port: MIDIPort | null;
+export interface DOMImplementation {
+	createDocumentType(name: string, publicId: string, systemId: string): DocumentType;
+	createDocument(namespace: string | null, qualifiedName: string, doctype?: DocumentType | null): XMLDocument;
+	createHTMLDocument(title?: string): Document;
+	hasFeature(): boolean;
 }
 
-export interface MIDIConnectionEventConstructor extends Function {
-	new (type: string, eventInitDict?: MIDIConnectionEventInit): MIDIConnectionEvent;
-	readonly prototype: MIDIConnectionEvent;
+export interface DOMImplementationConstructor extends Function {
+	readonly prototype: DOMImplementation;
 }
 
-export interface CrashReportContext {
-	initialize(length: number): Promise<void>;
-	set(key: string, value: string): void;
-	delete(key: string): void;
+export interface DocumentType extends Node {
+	readonly name: string;
+	readonly publicId: string;
+	readonly systemId: string;
+	before(...nodes: (Node | string)[]): void;
+	after(...nodes: (Node | string)[]): void;
+	replaceWith(...nodes: (Node | string)[]): void;
+	remove(): void;
 }
 
-export interface CrashReportContextConstructor extends Function {
-	readonly prototype: CrashReportContext;
+export interface DocumentTypeConstructor extends Function {
+	readonly prototype: DocumentType;
 }
 
-export interface ANGLE_instanced_arrays {
-	drawArraysInstancedANGLE(mode: number, first: number, count: number, primcount: number): void;
-	drawElementsInstancedANGLE(mode: number, count: number, type: number, offset: number, primcount: number): void;
-	vertexAttribDivisorANGLE(index: number, divisor: number): void;
+export interface DocumentFragment extends Node {
+	getElementById(elementId: string): Element | null;
+	readonly children: HTMLCollection;
+	readonly firstElementChild: Element | null;
+	readonly lastElementChild: Element | null;
+	readonly childElementCount: number;
+	prepend(...nodes: (Node | string)[]): void;
+	append(...nodes: (Node | string)[]): void;
+	replaceChildren(...nodes: (Node | string)[]): void;
+	moveBefore?(node: Node, child: Node | null): void;
+	querySelector(selectors: string): Element | null;
+	querySelectorAll(selectors: string): NodeList;
 }
 
-export interface ANGLE_instanced_arraysConstructor extends Function {
-	readonly prototype: ANGLE_instanced_arrays;
+export interface DocumentFragmentConstructor extends Function {
+	new (): DocumentFragment;
+	readonly prototype: DocumentFragment;
 }
 
-export interface WebTransportDatagramsWritable extends WritableStream {
-	sendGroup: WebTransportSendGroup | null;
-	sendOrder: number;
+export interface ShadowRoot extends DocumentFragment {
+	readonly mode: ShadowRootMode;
+	readonly delegatesFocus: boolean;
+	readonly serializable?: boolean;
+	readonly slotAssignment: SlotAssignmentMode;
+	readonly clonable?: boolean;
+	readonly host: Element;
+	setHTML?(html: string, options?: SetHTMLOptions): void;
+	setHTMLUnsafe?(html: TrustedHTML | string, options?: SetHTMLUnsafeOptions): void;
+	getHTML?(options?: GetHTMLOptions): string;
+	innerHTML: TrustedHTML | string;
+	readonly styleSheets: StyleSheetList;
+	adoptedStyleSheets: Iterable<CSSStyleSheet>;
+	readonly customElementRegistry?: CustomElementRegistry | null;
+	readonly fullscreenElement?: Element | null;
+	readonly activeElement: Element | null;
+	readonly pictureInPictureElement?: Element | null;
+	readonly pointerLockElement?: Element | null;
+	getAnimations(): Iterable<Animation>;
 }
 
-export interface WebTransportDatagramsWritableConstructor extends Function {
-	readonly prototype: WebTransportDatagramsWritable;
-}
-
-export interface WebTransportDatagramDuplexStream {
-	createWritable?(options?: WebTransportSendOptions): WebTransportDatagramsWritable;
-	readonly readable: ReadableStream;
-	readonly maxDatagramSize: number;
-	incomingMaxAge: number | null;
-	outgoingMaxAge: number | null;
-	incomingMaxBufferedDatagrams?: number;
-	outgoingMaxBufferedDatagrams?: number;
-}
-
-export interface WebTransportDatagramDuplexStreamConstructor extends Function {
-	readonly prototype: WebTransportDatagramDuplexStream;
-}
-
-export interface WebTransport {
-	getStats?(): Promise<WebTransportConnectionStats>;
-	exportKeyingMaterial?(label: ArrayBuffer | ArrayBufferView, context: ArrayBuffer | ArrayBufferView, outputLength: number): Promise<Uint8Array>;
-	readonly ready: Promise<void>;
-	readonly reliability?: WebTransportReliabilityMode;
-	readonly congestionControl?: WebTransportCongestionControl;
-	anticipatedConcurrentIncomingUnidirectionalStreams?: number | null;
-	anticipatedConcurrentIncomingBidirectionalStreams?: number | null;
-	readonly protocol?: string;
-	readonly closed: Promise<WebTransportCloseInfo>;
-	readonly draining?: Promise<void>;
-	close(closeInfo?: WebTransportCloseInfo): void;
-	readonly datagrams: WebTransportDatagramDuplexStream;
-	createBidirectionalStream(options?: WebTransportSendStreamOptions): Promise<WebTransportBidirectionalStream>;
-	readonly incomingBidirectionalStreams: ReadableStream;
-	createUnidirectionalStream?(options?: WebTransportSendStreamOptions): Promise<WritableStream>;
-	readonly incomingUnidirectionalStreams: ReadableStream;
-	createSendGroup?(): WebTransportSendGroup;
-}
-
-export interface WebTransportConstructor extends Function {
-	new (url: string | URL, options?: WebTransportOptions): WebTransport;
-	readonly prototype: WebTransport;
-	readonly supportsReliableOnly?: boolean;
-}
-
-export interface WebTransportSendStream extends WritableStream {
-	sendGroup?: WebTransportSendGroup | null;
-	sendOrder?: number;
-	getStats(): Promise<WebTransportSendStreamStats>;
-}
-
-export interface WebTransportSendStreamConstructor extends Function {
-	readonly prototype: WebTransportSendStream;
-}
-
-export interface WebTransportSendGroup {
-	getStats(): Promise<WebTransportSendStreamStats>;
-}
-
-export interface WebTransportSendGroupConstructor extends Function {
-	readonly prototype: WebTransportSendGroup;
-}
-
-export interface WebTransportReceiveStream extends ReadableStream {
-	getStats(): Promise<WebTransportReceiveStreamStats>;
-}
-
-export interface WebTransportReceiveStreamConstructor extends Function {
-	readonly prototype: WebTransportReceiveStream;
-}
-
-export interface WebTransportBidirectionalStream {
-	readonly readable: ReadableStream;
-	readonly writable: WritableStream;
-}
-
-export interface WebTransportBidirectionalStreamConstructor extends Function {
-	readonly prototype: WebTransportBidirectionalStream;
+export interface ShadowRootConstructor extends Function {
+	readonly prototype: ShadowRoot;
 }
 

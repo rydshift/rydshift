@@ -4,106 +4,81 @@
 // again; never edit it.
 
 impl Notification {
-    /// `new Notification(..)`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.Notification`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Notification", throws))]
-    pub fn new(
-        scope: &Global,
-        feature: crate::features::Notification,
-        title: &str,
-    ) -> Result<Notification, JsError> {
-        let _ = (feature, title);
-        match scope.absent {}
-    }
-
-    /// `new Notification(..)`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.Notification`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Notification", throws))]
-    pub fn new_with_options(
-        scope: &Global,
-        feature: crate::features::Notification,
-        title: &str,
-        options: &NotificationOptions,
-    ) -> Result<Notification, JsError> {
-        let _ = (feature, title, options);
-        match scope.absent {}
-    }
-
-    /// `Notification.permission`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.permission_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_getter = "Notification.permission"))]
-    pub fn permission(
-        scope: &Global,
-        feature: crate::features::NotificationPermission,
-    ) -> NotificationPermission {
-        let _ = feature;
-        match scope.absent {}
-    }
-
-    /// `Notification.requestPermission`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.requestPermission_static`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(static_method = "Notification.requestPermission", throws, promise)
-    )]
-    pub fn request_permission(
-        scope: &Global,
-        feature: crate::features::NotificationRequestPermission,
-    ) -> Option<Promised<Result<NotificationPermission, JsError>>> {
-        let _ = feature;
-        match scope.absent {}
-    }
-
-    /// `Notification.requestPermission`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.requestPermission_static`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(static_method = "Notification.requestPermission", throws, promise)
-    )]
-    pub fn request_permission_with_deprecated_callback(
-        scope: &Global,
-        feature: crate::features::NotificationRequestPermission,
-        deprecated_callback: &JsFunction,
-    ) -> Option<Promised<Result<NotificationPermission, JsError>>> {
-        let _ = (feature, deprecated_callback);
-        match scope.absent {}
-    }
-
-    /// `Notification.maxActions`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Notification.maxActions_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_getter = "Notification.maxActions"))]
-    pub fn max_actions(scope: &Global, feature: crate::features::NotificationMaxActions) -> u32 {
-        let _ = feature;
-        match scope.absent {}
-    }
-
-    /// `Notification.onclick`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.click_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclick"))]
-    pub fn onclick(&self) -> JsValue {
+    /// `Notification.onerror`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.error_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Notification.onclick`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.click_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclick"))]
-    pub fn set_onclick(&self, value: Option<&JsFunction>) {
+    /// `Notification.onerror`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.error_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Notification.onshow`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.show_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onshow"))]
-    pub fn onshow(&self) -> JsValue {
+    /// `Notification.onclose`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.close_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onclose"))]
+    pub fn onclose(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `Notification.onshow`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.show_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onshow"))]
-    pub fn set_onshow(&self, value: Option<&JsFunction>) {
+    /// `Notification.onclose`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.close_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onclose"))]
+    pub fn set_onclose(&self, value: Option<&JsFunction>) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `Notification.title`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.title`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "title"))]
+    pub fn title(&self, feature: crate::features::NotificationTitle) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Notification.dir`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.dir`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "dir"))]
+    pub fn dir(&self, feature: crate::features::NotificationDir) -> NotificationDirection {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Notification.lang`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.lang`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "lang"))]
+    pub fn lang(&self, feature: crate::features::NotificationLang) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Notification.body`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.body`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "body"))]
+    pub fn body(&self, feature: crate::features::NotificationBody) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Notification.navigate`.
+    /// Shipped by WebKit, not by every engine (browser-compat-data `api.Notification.navigate`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "navigate"))]
+    pub fn navigate(&self, feature: crate::features::NotificationNavigate) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Notification.tag`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Notification.tag`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "tag"))]
+    pub fn tag(&self, feature: crate::features::NotificationTag) -> String {
+        let _ = feature;
         match self.absent {}
     }
 }

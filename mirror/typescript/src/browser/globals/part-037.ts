@@ -1,380 +1,392 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { XRCamera } from "./part-007.ts";
-import type { XRWebGLDepthInformation } from "./part-009.ts";
-import type { PerformanceEntry, ScreenOrientation } from "./part-013.ts";
-import type { XRLightProbe } from "./part-014.ts";
-import type { WebGL2RenderingContext } from "./part-016.ts";
-import type { XRFrame, XRLayer, XRRigidTransform, XRSession, XRSpace, XRView, XRViewport } from "./part-017.ts";
-import type { WebGLObject, WebGLRenderingContext, WebGLTexture } from "./part-020.ts";
-import type { Event, EventTarget, Node } from "./part-021.ts";
-import type { DOMPointReadOnly } from "./part-024.ts";
-import type { MessagePort } from "./part-034.ts";
-import type { BaseAudioContext } from "./part-035.ts";
-import type { AudioNode, AudioParam } from "./part-036.ts";
-import type { AudioWorkletNodeOptions } from "./part-040.ts";
-import type { LoginStatus, MediaQueryListEventInit } from "./part-047.ts";
-import type { NavigatorUABrandVersion } from "./part-048.ts";
-import type { PerformanceMarkOptions } from "./part-049.ts";
-import type { PositionOptions } from "./part-050.ts";
-import type { UADataValues, UALowEntropyJSON } from "./part-054.ts";
-import type { XRCubeLayerInit, XRCylinderLayerInit, XREquirectLayerInit, XREye, XRLayerEventInit, XRLayerLayout, XRProjectionLayerInit, XRQuadLayerInit } from "./part-055.ts";
+import type { Blob } from "./part-000.ts";
+import type { XRAnchor, XRAnchorSet } from "./part-003.ts";
+import type { Event, EventTarget } from "./part-008.ts";
+import type { DocumentFragment } from "./part-009.ts";
+import type { DOMPointReadOnly } from "./part-013.ts";
+import type { TextTrackCue } from "./part-016.ts";
+import type { Worker } from "./part-022.ts";
+import type { XRCamera } from "./part-026.ts";
+import type { ReadableStream, WritableStream } from "./part-028.ts";
+import type { URL } from "./part-029.ts";
+import type { DOMException } from "./part-035.ts";
+import type { XRCPUDepthInformation, XRHitTestResult, XRHitTestSource, XRInputSourceArray, XRJointPose, XRJointSpace, XRLayer, XRLightEstimate, XRLightProbe, XRPlaneSet, XRPose, XRRigidTransform, XRTransientInputHitTestResult, XRTransientInputHitTestSource, XRViewerPose, XRWebGLLayer } from "./part-038.ts";
+import type { AlignSetting } from "./part-039.ts";
+import type { BinaryType, CloseEventInit } from "./part-041.ts";
+import type { DirectionSetting } from "./part-042.ts";
+import type { EncodedVideoChunkType } from "./part-043.ts";
+import type { LineAlignSetting } from "./part-047.ts";
+import type { PositionAlignSetting } from "./part-050.ts";
+import type { RTCEncodedAudioFrameMetadata, RTCEncodedAudioFrameOptions, RTCEncodedVideoFrameMetadata, RTCEncodedVideoFrameOptions, RTCErrorDetailType, RTCErrorEventInit, RTCErrorInit } from "./part-051.ts";
+import type { ScrollSetting } from "./part-052.ts";
+import type { WebTransportCloseInfo, WebTransportCongestionControl, WebTransportConnectionStats, WebTransportErrorOptions, WebTransportErrorSource, WebTransportOptions, WebTransportReceiveStreamStats, WebTransportReliabilityMode, WebTransportSendOptions, WebTransportSendStreamOptions, WebTransportSendStreamStats, WorkerAndParameters, XRDOMOverlayState, XRDepthDataFormat, XRDepthType, XRDepthUsage, XREnvironmentBlendMode, XREye, XRHitTestOptionsInit, XRInteractionMode } from "./part-055.ts";
+import type { XRLightProbeInit, XRReferenceSpaceType, XRReflectionFormat, XRRenderStateInit, XRSessionInit, XRSessionMode, XRTransientInputHitTestOptionsInit, XRVisibilityState } from "./part-056.ts";
 
-export interface AudioParamMap {
+export interface RTCStatsReport {
 	readonly size: number;
-	get(key: string): AudioParam | undefined;
+	get(key: string): unknown;
 	has(key: string): boolean;
-	entries(): IterableIterator<[string, AudioParam]>;
+	entries(): IterableIterator<[string, unknown]>;
 	keys(): IterableIterator<string>;
-	values(): IterableIterator<AudioParam>;
+	values(): IterableIterator<unknown>;
 }
 
-export interface AudioParamMapConstructor extends Function {
-	readonly prototype: AudioParamMap;
+export interface RTCStatsReportConstructor extends Function {
+	readonly prototype: RTCStatsReport;
 }
 
-export interface AudioWorkletNode extends AudioNode {
-	readonly parameters: AudioParamMap;
-	readonly port: MessagePort;
-	onprocessorerror: unknown;
+export interface RTCError extends DOMException {
+	readonly errorDetail: RTCErrorDetailType;
+	readonly sdpLineNumber: number | null;
+	readonly sctpCauseCode: number | null;
+	readonly receivedAlert: number | null;
+	readonly sentAlert: number | null;
+	readonly httpRequestStatusCode?: number | null;
 }
 
-export interface AudioWorkletNodeConstructor extends Function {
-	new (context: BaseAudioContext, name: string, options?: AudioWorkletNodeOptions): AudioWorkletNode;
-	readonly prototype: AudioWorkletNode;
+export interface RTCErrorConstructor extends Function {
+	new (init: RTCErrorInit, message?: string): RTCError;
+	readonly prototype: RTCError;
 }
 
-export interface AudioPlaybackStats {
-	readonly underrunDuration: number;
-	readonly underrunEvents: number;
-	readonly totalDuration: number;
-	readonly averageLatency: number;
-	readonly minimumLatency: number;
-	readonly maximumLatency: number;
-	resetLatency(): void;
-	toJSON(): unknown;
+export interface RTCErrorEvent extends Event {
+	readonly error: RTCError;
 }
 
-export interface AudioPlaybackStatsConstructor extends Function {
-	readonly prototype: AudioPlaybackStats;
+export interface RTCErrorEventConstructor extends Function {
+	new (type: string, eventInitDict: RTCErrorEventInit): RTCErrorEvent;
+	readonly prototype: RTCErrorEvent;
 }
 
-export interface PerformanceLongTaskTiming extends PerformanceEntry {
-	readonly startTime: number;
-	readonly duration: number;
-	readonly name: string;
-	readonly entryType: string;
-	readonly attribution: Iterable<TaskAttributionTiming>;
-	toJSON(): unknown;
+export interface RTCEncodedVideoFrame {
+	readonly type: EncodedVideoChunkType;
+	data: ArrayBuffer;
+	getMetadata(): RTCEncodedVideoFrameMetadata;
 }
 
-export interface PerformanceLongTaskTimingConstructor extends Function {
-	readonly prototype: PerformanceLongTaskTiming;
+export interface RTCEncodedVideoFrameConstructor extends Function {
+	new (originalFrame: RTCEncodedVideoFrame, options?: RTCEncodedVideoFrameOptions): RTCEncodedVideoFrame;
+	readonly prototype: RTCEncodedVideoFrame;
 }
 
-export interface TaskAttributionTiming extends PerformanceEntry {
-	readonly startTime: number;
-	readonly duration: number;
-	readonly name: string;
-	readonly entryType: string;
-	readonly containerType: string;
-	readonly containerSrc: string;
-	readonly containerId: string;
-	readonly containerName: string;
-	toJSON(): unknown;
+export interface RTCEncodedAudioFrame {
+	data: ArrayBuffer;
+	getMetadata(): RTCEncodedAudioFrameMetadata;
 }
 
-export interface TaskAttributionTimingConstructor extends Function {
-	readonly prototype: TaskAttributionTiming;
+export interface RTCEncodedAudioFrameConstructor extends Function {
+	new (originalFrame: RTCEncodedAudioFrame, options?: RTCEncodedAudioFrameOptions): RTCEncodedAudioFrame;
+	readonly prototype: RTCEncodedAudioFrame;
 }
 
-export interface WebGLVertexArrayObjectOES extends WebGLObject {
+export interface RTCRtpScriptTransform {
 
 }
 
-export interface WebGLVertexArrayObjectOESConstructor extends Function {
-	readonly prototype: WebGLVertexArrayObjectOES;
+export interface RTCRtpScriptTransformConstructor extends Function {
+	new (workerOrWorkerAndParameters: Worker | WorkerAndParameters, options?: unknown, transfer?: Iterable<unknown>): RTCRtpScriptTransform;
+	readonly prototype: RTCRtpScriptTransform;
 }
 
-export interface OES_vertex_array_object {
-	createVertexArrayOES(): WebGLVertexArrayObjectOES;
-	deleteVertexArrayOES(arrayObject: WebGLVertexArrayObjectOES | null): void;
-	isVertexArrayOES(arrayObject: WebGLVertexArrayObjectOES | null): boolean;
-	bindVertexArrayOES(arrayObject: WebGLVertexArrayObjectOES | null): void;
+export interface RTCRtpScriptTransformer extends EventTarget {
+	readonly readable: ReadableStream;
+	generateKeyFrame?(rid?: string): Promise<void>;
+	sendKeyFrameRequest(): Promise<void>;
+	readonly writable: WritableStream;
+	readonly options: unknown;
 }
 
-export interface OES_vertex_array_objectConstructor extends Function {
-	readonly prototype: OES_vertex_array_object;
+export interface RTCRtpScriptTransformerConstructor extends Function {
+	readonly prototype: RTCRtpScriptTransformer;
 }
 
-export interface XRCompositionLayer extends XRLayer {
-	readonly layout: XRLayerLayout;
-	blendTextureSourceAlpha: boolean;
-	forceMonoPresentation: boolean;
-	opacity: number;
-	readonly mipLevels: number;
-	readonly needsRedraw: boolean;
-	destroy(): void;
+export interface RTCTransformEvent extends Event {
+	readonly transformer: RTCRtpScriptTransformer;
 }
 
-export interface XRCompositionLayerConstructor extends Function {
-	readonly prototype: XRCompositionLayer;
+export interface RTCTransformEventConstructor extends Function {
+	readonly prototype: RTCTransformEvent;
 }
 
-export interface XRProjectionLayer extends XRCompositionLayer {
-	readonly textureWidth: number;
-	readonly textureHeight: number;
-	readonly textureArrayLength: number;
-	readonly ignoreDepthValues: boolean;
-	fixedFoveation: number | null;
-	deltaPose: XRRigidTransform | null;
+export interface WebSocket extends EventTarget {
+	readonly url: string;
+	readonly readyState: number;
+	readonly bufferedAmount: number;
+	onopen: unknown;
+	onerror: unknown;
+	onclose: unknown;
+	readonly extensions: string;
+	readonly protocol: string;
+	close(code?: number, reason?: string | URL): void;
+	onmessage: unknown;
+	binaryType: BinaryType;
+	send(data: ArrayBuffer | ArrayBufferView | Blob | string | URL): void;
 }
 
-export interface XRProjectionLayerConstructor extends Function {
-	readonly prototype: XRProjectionLayer;
+export interface WebSocketConstructor extends Function {
+	new (url: string | URL, protocols?: string | Iterable<string>): WebSocket;
+	readonly prototype: WebSocket;
 }
 
-export interface XRQuadLayer extends XRCompositionLayer {
-	space: XRSpace;
-	transform: XRRigidTransform;
-	width: number;
-	height: number;
-	onredraw: unknown;
-}
-
-export interface XRQuadLayerConstructor extends Function {
-	readonly prototype: XRQuadLayer;
-}
-
-export interface XRCylinderLayer extends XRCompositionLayer {
-	space: XRSpace;
-	transform: XRRigidTransform;
-	radius: number;
-	centralAngle: number;
-	aspectRatio: number;
-	onredraw: unknown;
-}
-
-export interface XRCylinderLayerConstructor extends Function {
-	readonly prototype: XRCylinderLayer;
-}
-
-export interface XREquirectLayer extends XRCompositionLayer {
-	space: XRSpace;
-	transform: XRRigidTransform;
-	radius: number;
-	centralHorizontalAngle: number;
-	upperVerticalAngle: number;
-	lowerVerticalAngle: number;
-	onredraw: unknown;
-}
-
-export interface XREquirectLayerConstructor extends Function {
-	readonly prototype: XREquirectLayer;
-}
-
-export interface XRCubeLayer extends XRCompositionLayer {
-	space: XRSpace;
-	orientation: DOMPointReadOnly;
-	onredraw: unknown;
-}
-
-export interface XRCubeLayerConstructor extends Function {
-	readonly prototype: XRCubeLayer;
-}
-
-export interface XRSubImage {
-	readonly viewport: XRViewport;
-}
-
-export interface XRSubImageConstructor extends Function {
-	readonly prototype: XRSubImage;
-}
-
-export interface XRWebGLSubImage extends XRSubImage {
-	readonly colorTexture: WebGLTexture;
-	readonly depthStencilTexture: WebGLTexture | null;
-	readonly motionVectorTexture: WebGLTexture | null;
-	readonly imageIndex: number | null;
-	readonly colorTextureWidth: number;
-	readonly colorTextureHeight: number;
-	readonly depthStencilTextureWidth: number | null;
-	readonly depthStencilTextureHeight: number | null;
-}
-
-export interface XRWebGLSubImageConstructor extends Function {
-	readonly prototype: XRWebGLSubImage;
-}
-
-export interface XRWebGLBinding {
-	readonly nativeProjectionScaleFactor?: number;
-	readonly usesDepthValues?: boolean;
-	createProjectionLayer?(init?: XRProjectionLayerInit): XRProjectionLayer;
-	createQuadLayer?(init?: XRQuadLayerInit): XRQuadLayer;
-	createCylinderLayer?(init?: XRCylinderLayerInit): XRCylinderLayer;
-	createEquirectLayer?(init?: XREquirectLayerInit): XREquirectLayer;
-	createCubeLayer?(init?: XRCubeLayerInit): XRCubeLayer;
-	getSubImage?(layer: XRCompositionLayer, frame: XRFrame, eye?: XREye): XRWebGLSubImage;
-	getViewSubImage?(layer: XRProjectionLayer, view: XRView): XRWebGLSubImage;
-	getCameraImage?(camera: XRCamera): WebGLTexture | null;
-	getDepthInformation?(view: XRView): XRWebGLDepthInformation | null;
-	getReflectionCubeMap?(lightProbe: XRLightProbe): WebGLTexture | null;
-}
-
-export interface XRWebGLBindingConstructor extends Function {
-	new (session: XRSession, context: WebGLRenderingContext | WebGL2RenderingContext): XRWebGLBinding;
-	readonly prototype: XRWebGLBinding;
-}
-
-export interface XRLayerEvent extends Event {
-	readonly layer: XRLayer;
-}
-
-export interface XRLayerEventConstructor extends Function {
-	new (type: string, eventInitDict: XRLayerEventInit): XRLayerEvent;
-	readonly prototype: XRLayerEvent;
-}
-
-export interface NavigatorUAData {
-	readonly brands: Iterable<NavigatorUABrandVersion>;
-	readonly mobile: boolean;
-	readonly platform?: string;
-	getHighEntropyValues(hints: Iterable<string>): Promise<UADataValues>;
-	toJSON?(): UALowEntropyJSON;
-}
-
-export interface NavigatorUADataConstructor extends Function {
-	readonly prototype: NavigatorUAData;
-}
-
-export interface PerformanceMark extends PerformanceEntry {
-	readonly detail: unknown;
-}
-
-export interface PerformanceMarkConstructor extends Function {
-	new (markName: string, markOptions?: PerformanceMarkOptions): PerformanceMark;
-	readonly prototype: PerformanceMark;
-}
-
-export interface PerformanceMeasure extends PerformanceEntry {
-	readonly detail: unknown;
-}
-
-export interface PerformanceMeasureConstructor extends Function {
-	readonly prototype: PerformanceMeasure;
-}
-
-export interface WEBGL_compressed_texture_astc {
-	getSupportedProfiles(): Iterable<string>;
-}
-
-export interface WEBGL_compressed_texture_astcConstructor extends Function {
-	readonly prototype: WEBGL_compressed_texture_astc;
-}
-
-export interface SnapEvent extends Event {
-	readonly snapTargetBlock: Node | null;
-	readonly snapTargetInline: Node | null;
-}
-
-export interface SnapEventConstructor extends Function {
-	readonly prototype: SnapEvent;
-}
-
-export interface Geolocation {
-	getCurrentPosition(successCallback: Function, errorCallback?: Function | null, options?: PositionOptions): void;
-	watchPosition(successCallback: Function, errorCallback?: Function | null, options?: PositionOptions): number;
-	clearWatch(watchId: number): void;
-}
-
-export interface GeolocationConstructor extends Function {
-	readonly prototype: Geolocation;
-}
-
-export interface GeolocationPosition {
-	readonly coords: GeolocationCoordinates;
-	readonly timestamp: number;
-	toJSON?(): unknown;
-}
-
-export interface GeolocationPositionConstructor extends Function {
-	readonly prototype: GeolocationPosition;
-}
-
-export interface GeolocationCoordinates {
-	readonly accuracy: number;
-	readonly latitude: number;
-	readonly longitude: number;
-	readonly altitude: number | null;
-	readonly altitudeAccuracy: number | null;
-	readonly heading: number | null;
-	readonly speed: number | null;
-	toJSON?(): unknown;
-}
-
-export interface GeolocationCoordinatesConstructor extends Function {
-	readonly prototype: GeolocationCoordinates;
-}
-
-export interface GeolocationPositionError {
+export interface CloseEvent extends Event {
+	readonly wasClean: boolean;
 	readonly code: number;
-	readonly message: string;
+	readonly reason: string;
 }
 
-export interface GeolocationPositionErrorConstructor extends Function {
-	readonly prototype: GeolocationPositionError;
+export interface CloseEventConstructor extends Function {
+	new (type: string, eventInitDict?: CloseEventInit): CloseEvent;
+	readonly prototype: CloseEvent;
 }
 
-export interface NavigatorLogin {
-	setStatus(status: LoginStatus): Promise<void>;
+export interface WebTransportDatagramsWritable extends WritableStream {
+	sendGroup: WebTransportSendGroup | null;
+	sendOrder: number;
 }
 
-export interface NavigatorLoginConstructor extends Function {
-	readonly prototype: NavigatorLogin;
+export interface WebTransportDatagramsWritableConstructor extends Function {
+	readonly prototype: WebTransportDatagramsWritable;
 }
 
-export interface OES_element_index_uint {
+export interface WebTransportDatagramDuplexStream {
+	createWritable?(options?: WebTransportSendOptions): WebTransportDatagramsWritable;
+	readonly readable: ReadableStream;
+	readonly maxDatagramSize: number;
+	incomingMaxAge: number | null;
+	outgoingMaxAge: number | null;
+	incomingMaxBufferedDatagrams?: number;
+	outgoingMaxBufferedDatagrams?: number;
+}
+
+export interface WebTransportDatagramDuplexStreamConstructor extends Function {
+	readonly prototype: WebTransportDatagramDuplexStream;
+}
+
+export interface WebTransport {
+	getStats?(): Promise<WebTransportConnectionStats>;
+	exportKeyingMaterial?(label: ArrayBuffer | ArrayBufferView, context: ArrayBuffer | ArrayBufferView, outputLength: number): Promise<Uint8Array>;
+	readonly ready: Promise<void>;
+	readonly reliability?: WebTransportReliabilityMode;
+	readonly congestionControl?: WebTransportCongestionControl;
+	anticipatedConcurrentIncomingUnidirectionalStreams?: number | null;
+	anticipatedConcurrentIncomingBidirectionalStreams?: number | null;
+	readonly protocol?: string;
+	readonly closed: Promise<WebTransportCloseInfo>;
+	readonly draining?: Promise<void>;
+	close(closeInfo?: WebTransportCloseInfo): void;
+	readonly datagrams: WebTransportDatagramDuplexStream;
+	createBidirectionalStream(options?: WebTransportSendStreamOptions): Promise<WebTransportBidirectionalStream>;
+	readonly incomingBidirectionalStreams: ReadableStream;
+	createUnidirectionalStream?(options?: WebTransportSendStreamOptions): Promise<WritableStream>;
+	readonly incomingUnidirectionalStreams: ReadableStream;
+	createSendGroup?(): WebTransportSendGroup;
+}
+
+export interface WebTransportConstructor extends Function {
+	new (url: string | URL, options?: WebTransportOptions): WebTransport;
+	readonly prototype: WebTransport;
+	readonly supportsReliableOnly?: boolean;
+}
+
+export interface WebTransportSendStream extends WritableStream {
+	sendGroup?: WebTransportSendGroup | null;
+	sendOrder?: number;
+	getStats(): Promise<WebTransportSendStreamStats>;
+}
+
+export interface WebTransportSendStreamConstructor extends Function {
+	readonly prototype: WebTransportSendStream;
+}
+
+export interface WebTransportSendGroup {
+	getStats(): Promise<WebTransportSendStreamStats>;
+}
+
+export interface WebTransportSendGroupConstructor extends Function {
+	readonly prototype: WebTransportSendGroup;
+}
+
+export interface WebTransportReceiveStream extends ReadableStream {
+	getStats(): Promise<WebTransportReceiveStreamStats>;
+}
+
+export interface WebTransportReceiveStreamConstructor extends Function {
+	readonly prototype: WebTransportReceiveStream;
+}
+
+export interface WebTransportBidirectionalStream {
+	readonly readable: ReadableStream;
+	readonly writable: WritableStream;
+}
+
+export interface WebTransportBidirectionalStreamConstructor extends Function {
+	readonly prototype: WebTransportBidirectionalStream;
+}
+
+export interface WebTransportError extends DOMException {
+	readonly source: WebTransportErrorSource;
+	readonly streamErrorCode: number | null;
+}
+
+export interface WebTransportErrorConstructor extends Function {
+	new (message?: string, options?: WebTransportErrorOptions): WebTransportError;
+	readonly prototype: WebTransportError;
+}
+
+export interface VTTCue extends TextTrackCue {
+	region?: VTTRegion | null;
+	vertical: DirectionSetting;
+	snapToLines: boolean;
+	line: unknown;
+	lineAlign?: LineAlignSetting;
+	position: unknown;
+	positionAlign?: PositionAlignSetting;
+	size: number;
+	align: AlignSetting;
+	text: string;
+	getCueAsHTML(): DocumentFragment;
+}
+
+export interface VTTCueConstructor extends Function {
+	new (startTime: number, endTime: number, text: string): VTTCue;
+	readonly prototype: VTTCue;
+}
+
+export interface VTTRegion {
+	id: string;
+	width: number;
+	lines?: number;
+	regionAnchorX: number;
+	regionAnchorY: number;
+	viewportAnchorX: number;
+	viewportAnchorY: number;
+	scroll: ScrollSetting;
+}
+
+export interface VTTRegionConstructor extends Function {
+	new (): VTTRegion;
+	readonly prototype: VTTRegion;
+}
+
+export interface XRSystem extends EventTarget {
+	isSessionSupported(mode: XRSessionMode): Promise<boolean>;
+	requestSession(mode: XRSessionMode, options?: XRSessionInit): Promise<XRSession>;
+	ondevicechange: unknown;
+}
+
+export interface XRSystemConstructor extends Function {
+	readonly prototype: XRSystem;
+}
+
+export interface XRSession extends EventTarget {
+	readonly visibilityState: XRVisibilityState;
+	readonly renderState: XRRenderState;
+	readonly inputSources: XRInputSourceArray;
+	readonly enabledFeatures?: Iterable<string>;
+	updateRenderState(state?: XRRenderStateInit): void;
+	requestReferenceSpace(type: XRReferenceSpaceType): Promise<XRReferenceSpace>;
+	requestAnimationFrame(callback: Function): number;
+	cancelAnimationFrame(handle: number): void;
+	end(): Promise<void>;
+	onend: unknown;
+	oninputsourceschange: unknown;
+	onselect: unknown;
+	onselectstart: unknown;
+	onselectend: unknown;
+	onsqueeze?: unknown;
+	onsqueezestart?: unknown;
+	onsqueezeend?: unknown;
+	onvisibilitychange: unknown;
+	readonly environmentBlendMode?: XREnvironmentBlendMode;
+	readonly interactionMode?: XRInteractionMode;
+	readonly depthUsage?: XRDepthUsage;
+	readonly depthDataFormat?: XRDepthDataFormat;
+	readonly depthType?: XRDepthType | null;
+	readonly depthActive?: boolean | null;
+	pauseDepthSensing?(): void;
+	resumeDepthSensing?(): void;
+	readonly domOverlayState?: XRDOMOverlayState | null;
+	requestHitTestSource?(options: XRHitTestOptionsInit): Promise<XRHitTestSource>;
+	requestHitTestSourceForTransientInput?(options: XRTransientInputHitTestOptionsInit): Promise<XRTransientInputHitTestSource>;
+	requestLightProbe?(options?: XRLightProbeInit): Promise<XRLightProbe>;
+	readonly preferredReflectionFormat?: XRReflectionFormat;
+	initiateRoomCapture?(): Promise<void>;
+	readonly maxRenderLayers?: number;
+}
+
+export interface XRSessionConstructor extends Function {
+	readonly prototype: XRSession;
+}
+
+export interface XRRenderState {
+	readonly depthNear: number;
+	readonly depthFar: number;
+	readonly inlineVerticalFieldOfView: number | null;
+	readonly baseLayer: XRWebGLLayer | null;
+	readonly layers?: Iterable<XRLayer>;
+}
+
+export interface XRRenderStateConstructor extends Function {
+	readonly prototype: XRRenderState;
+}
+
+export interface XRFrame {
+	readonly session: XRSession;
+	getViewerPose(referenceSpace: XRReferenceSpace): XRViewerPose | null;
+	getPose(space: XRSpace, baseSpace: XRSpace): XRPose | null;
+	createAnchor?(pose: XRRigidTransform, space: XRSpace): Promise<XRAnchor>;
+	readonly trackedAnchors?: XRAnchorSet;
+	getDepthInformation?(view: XRView): XRCPUDepthInformation | null;
+	getJointPose?(joint: XRJointSpace, baseSpace: XRSpace): XRJointPose | null;
+	fillJointRadii?(jointSpaces: Iterable<XRJointSpace>, radii: unknown): boolean;
+	fillPoses?(spaces: Iterable<XRSpace>, baseSpace: XRSpace, transforms: unknown): boolean;
+	getHitTestResults?(hitTestSource: XRHitTestSource): Iterable<XRHitTestResult>;
+	getHitTestResultsForTransientInput?(hitTestSource: XRTransientInputHitTestSource): Iterable<XRTransientInputHitTestResult>;
+	getLightEstimate?(lightProbe: XRLightProbe): XRLightEstimate | null;
+	readonly detectedPlanes?: XRPlaneSet;
+}
+
+export interface XRFrameConstructor extends Function {
+	readonly prototype: XRFrame;
+}
+
+export interface XRSpace extends EventTarget {
 
 }
 
-export interface OES_element_index_uintConstructor extends Function {
-	readonly prototype: OES_element_index_uint;
+export interface XRSpaceConstructor extends Function {
+	readonly prototype: XRSpace;
 }
 
-export interface MediaQueryList extends EventTarget {
-	readonly media: string;
-	readonly matches: boolean;
-	addListener(callback: Function | { handleEvent(...args: never[]): unknown } | null): void;
-	removeListener(callback: Function | { handleEvent(...args: never[]): unknown } | null): void;
-	onchange: unknown;
+export interface XRReferenceSpace extends XRSpace {
+	getOffsetReferenceSpace(originOffset: XRRigidTransform): XRReferenceSpace;
+	onreset: unknown;
 }
 
-export interface MediaQueryListConstructor extends Function {
-	readonly prototype: MediaQueryList;
+export interface XRReferenceSpaceConstructor extends Function {
+	readonly prototype: XRReferenceSpace;
 }
 
-export interface MediaQueryListEvent extends Event {
-	readonly media: string;
-	readonly matches: boolean;
+export interface XRBoundedReferenceSpace extends XRReferenceSpace {
+	readonly boundsGeometry: Iterable<DOMPointReadOnly>;
 }
 
-export interface MediaQueryListEventConstructor extends Function {
-	new (type: string, eventInitDict?: MediaQueryListEventInit): MediaQueryListEvent;
-	readonly prototype: MediaQueryListEvent;
+export interface XRBoundedReferenceSpaceConstructor extends Function {
+	readonly prototype: XRBoundedReferenceSpace;
 }
 
-export interface Screen {
-	readonly availWidth: number;
-	readonly availHeight: number;
-	readonly width: number;
-	readonly height: number;
-	readonly colorDepth: number;
-	readonly pixelDepth: number;
-	readonly isExtended?: boolean;
-	onchange?: unknown;
-	readonly orientation: ScreenOrientation;
+export interface XRView {
+	readonly eye: XREye;
+	readonly index?: number;
+	readonly recommendedViewportScale?: number | null;
+	requestViewportScale?(scale: number | null): void;
+	readonly camera?: XRCamera | null;
+	readonly isFirstPersonObserver?: boolean;
+	readonly projectionMatrix: unknown;
+	readonly transform: XRRigidTransform;
 }
 
-export interface ScreenConstructor extends Function {
-	readonly prototype: Screen;
+export interface XRViewConstructor extends Function {
+	readonly prototype: XRView;
 }
 

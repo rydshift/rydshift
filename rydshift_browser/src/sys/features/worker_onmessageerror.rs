@@ -35,17 +35,17 @@ impl SharedWorker {
     }
 }
 
-/// Proof that the scope has `WorkerNavigator.serial`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WorkerNavigator.serial`).
+/// Proof that the scope has `WorkerNavigator.hid`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.hid`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WorkerNavigatorSerial {
+pub struct WorkerNavigatorHid {
     _detected: (),
 }
 
-impl WorkerNavigatorSerial {
+impl WorkerNavigatorHid {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "WorkerNavigator.serial"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "WorkerNavigator.hid"))]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }
@@ -70,6 +70,22 @@ impl WorkerNavigatorPermissions {
     }
 }
 
+/// Proof that the scope has `WorkerNavigator.serial`.
+/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WorkerNavigator.serial`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct WorkerNavigatorSerial {
+    _detected: (),
+}
+
+impl WorkerNavigatorSerial {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "WorkerNavigator.serial"))]
+    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
 /// Proof that the scope has `WorkerNavigator.serviceWorker`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerNavigator.serviceWorker`).
 #[cfg_attr(rydshift, rydshift::host(token))]
@@ -89,33 +105,20 @@ impl WorkerNavigatorServiceWorker {
     }
 }
 
-/// Proof that the scope has `WorkerNavigator.hid`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.hid`).
+/// Proof that the scope has `WorkerNavigator.deviceMemory`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.deviceMemory`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WorkerNavigatorHid {
+pub struct WorkerNavigatorDeviceMemory {
     _detected: (),
 }
 
-impl WorkerNavigatorHid {
+impl WorkerNavigatorDeviceMemory {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "WorkerNavigator.hid"))]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `WorkerNavigator.gpu`.
-/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WorkerNavigator.gpu`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WorkerNavigatorGpu {
-    _detected: (),
-}
-
-impl WorkerNavigatorGpu {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "WorkerNavigator.gpu"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "WorkerNavigator.deviceMemory")
+    )]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }
@@ -156,25 +159,6 @@ impl WorkerNavigatorConnection {
     }
 }
 
-/// Proof that the scope has `WorkerNavigator.deviceMemory`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.deviceMemory`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WorkerNavigatorDeviceMemory {
-    _detected: (),
-}
-
-impl WorkerNavigatorDeviceMemory {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "WorkerNavigator.deviceMemory")
-    )]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
 /// Proof that the scope has `WorkerNavigator.storageBuckets`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.storageBuckets`).
 #[cfg_attr(rydshift, rydshift::host(token))]
@@ -188,6 +172,25 @@ impl WorkerNavigatorStorageBuckets {
     #[cfg_attr(
         rydshift,
         rydshift::host(detect_member = "WorkerNavigator.storageBuckets")
+    )]
+    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `WorkerNavigator.userAgentData`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.userAgentData`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct WorkerNavigatorUserAgentData {
+    _detected: (),
+}
+
+impl WorkerNavigatorUserAgentData {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "WorkerNavigator.userAgentData")
     )]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}

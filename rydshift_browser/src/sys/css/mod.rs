@@ -6,6 +6,6 @@
 use crate::sys::{CssUnitValue, HighlightRegistry, PropertyDefinition, Window, Worklet};
 
 include!("escape.rs");
-include!("vh.rs");
-include!("dvb.rs");
-include!("s.rs");
+include!("vw.rs");
+include!("dvi.rs");
+include!("turn.rs");

@@ -97,101 +97,101 @@ impl BluetoothUuid {
     }
 }
 
-/// Proof that the scope has `ScreenOrientation.lock`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ScreenOrientation.lock`).
+/// Proof that the scope has `ClipboardChangeEvent`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.ClipboardChangeEvent`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct ScreenOrientationLock {
+pub struct ClipboardChangeEvent {
     _detected: (),
 }
 
-impl ScreenOrientationLock {
+impl ClipboardChangeEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "ScreenOrientation.lock"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "ClipboardChangeEvent"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `ScreenOrientation.unlock`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ScreenOrientation.unlock`).
+/// Proof that the scope has `ClipboardItem`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct ScreenOrientationUnlock {
+pub struct ClipboardItem {
     _detected: (),
 }
 
-impl ScreenOrientationUnlock {
+impl ClipboardItem {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "ScreenOrientation.unlock"))]
+    #[cfg_attr(rydshift, rydshift::host(detect_global = "ClipboardItem"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope has `ReportingObserver`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReportingObserver`).
+/// Proof that the scope has `ClipboardItem.presentationStyle`.
+/// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem.presentationStyle`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct ReportingObserver {
+pub struct ClipboardItemPresentationStyle {
     _detected: (),
 }
 
-impl ReportingObserver {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "ReportingObserver"))]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `Summarizer`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct Summarizer {
-    _detected: (),
-}
-
-impl Summarizer {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Summarizer"))]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `CreateMonitor`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.CreateMonitor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct CreateMonitor {
-    _detected: (),
-}
-
-impl CreateMonitor {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CreateMonitor"))]
-    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
-/// Proof that the scope has `KHR_parallel_shader_compile`.
-/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.KHR_parallel_shader_compile`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct KhrParallelShaderCompile {
-    _detected: (),
-}
-
-impl KhrParallelShaderCompile {
+impl ClipboardItemPresentationStyle {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "KHR_parallel_shader_compile")
+        rydshift::host(detect_member = "ClipboardItem.presentationStyle")
     )]
-    pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `ClipboardItem.supports`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem.supports_static`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ClipboardItemSupports {
+    _detected: (),
+}
+
+impl ClipboardItemSupports {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_static = "ClipboardItem.supports"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `Clipboard.read`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Clipboard.read`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ClipboardRead {
+    _detected: (),
+}
+
+impl ClipboardRead {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "Clipboard.read"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `Clipboard.readText`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Clipboard.readText`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ClipboardReadText {
+    _detected: (),
+}
+
+impl ClipboardReadText {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(rydshift, rydshift::host(detect_member = "Clipboard.readText"))]
+    pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }

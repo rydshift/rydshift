@@ -3,164 +3,180 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl WebGl2RenderingContext {
-    /// `WebGL2RenderingContext.uniform4f`.
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.detachShader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4f"))]
-    pub fn uniform_4_f(
+    #[cfg_attr(rydshift, rydshift::host(method = "detachShader"))]
+    pub fn detach_shader(&self, program: &WebGlProgram, shader: &WebGlShader) {
+        let _ = (program, shader);
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.disable`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "disable"))]
+    pub fn disable(&self, cap: u32) {
+        let _ = cap;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.disableVertexAttribArray`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "disableVertexAttribArray"))]
+    pub fn disable_vertex_attrib_array(&self, index: u32) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.drawArrays`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "drawArrays"))]
+    pub fn draw_arrays(&self, mode: u32, first: i32, count: i32) {
+        let _ = (mode, first, count);
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.drawElements`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "drawElements"))]
+    pub fn draw_elements(&self, mode: u32, count: i32, type_: u32, offset: i64) {
+        let _ = (mode, count, type_, offset);
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.enable`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "enable"))]
+    pub fn enable(&self, cap: u32) {
+        let _ = cap;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.enableVertexAttribArray`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "enableVertexAttribArray"))]
+    pub fn enable_vertex_attrib_array(&self, index: u32) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.finish`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "finish"))]
+    pub fn finish(&self) {
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.flush`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "flush"))]
+    pub fn flush(&self) {
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.framebufferRenderbuffer`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "framebufferRenderbuffer"))]
+    pub fn framebuffer_renderbuffer(
         &self,
-        location: Option<&WebGlUniformLocation>,
-        x: f32,
-        y: f32,
-        z: f32,
-        w: f32,
+        target: u32,
+        attachment: u32,
+        renderbuffertarget: u32,
+        renderbuffer: Option<&WebGlRenderbuffer>,
     ) {
-        let _ = (location, x, y, z, w);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.uniform1i`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1i"))]
-    pub fn uniform_1_i(&self, location: Option<&WebGlUniformLocation>, x: i32) {
-        let _ = (location, x);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.uniform2i`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2i"))]
-    pub fn uniform_2_i(&self, location: Option<&WebGlUniformLocation>, x: i32, y: i32) {
-        let _ = (location, x, y);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.uniform3i`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3i"))]
-    pub fn uniform_3_i(&self, location: Option<&WebGlUniformLocation>, x: i32, y: i32, z: i32) {
-        let _ = (location, x, y, z);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.uniform4i`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4i"))]
-    pub fn uniform_4_i(
-        &self,
-        location: Option<&WebGlUniformLocation>,
-        x: i32,
-        y: i32,
-        z: i32,
-        w: i32,
-    ) {
-        let _ = (location, x, y, z, w);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.useProgram`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "useProgram"))]
-    pub fn use_program(&self, program: Option<&WebGlProgram>) {
-        let _ = program;
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.validateProgram`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "validateProgram"))]
-    pub fn validate_program(&self, program: &WebGlProgram) {
-        let _ = program;
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttrib1f`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib1f"))]
-    pub fn vertex_attrib_1_f(&self, index: u32, x: f32) {
-        let _ = (index, x);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttrib2f`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib2f"))]
-    pub fn vertex_attrib_2_f(&self, index: u32, x: f32, y: f32) {
-        let _ = (index, x, y);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttrib3f`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib3f"))]
-    pub fn vertex_attrib_3_f(&self, index: u32, x: f32, y: f32, z: f32) {
-        let _ = (index, x, y, z);
+        let _ = (target, attachment, renderbuffertarget, renderbuffer);
         match self.absent {}
     }
 }
 
-impl WebGl2RenderingContext {
-    /// `WebGL2RenderingContext.vertexAttrib4f`.
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.framebufferTexture2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4f"))]
-    pub fn vertex_attrib_4_f(&self, index: u32, x: f32, y: f32, z: f32, w: f32) {
-        let _ = (index, x, y, z, w);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttrib1fv`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib1fv"))]
-    pub fn vertex_attrib_1_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttrib2fv`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib2fv"))]
-    pub fn vertex_attrib_2_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttrib3fv`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib3fv"))]
-    pub fn vertex_attrib_3_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttrib4fv`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttrib4fv"))]
-    pub fn vertex_attrib_4_fv(&self, index: u32, values: Float32List) {
-        let _ = (index, values);
-        match self.absent {}
-    }
-
-    /// `WebGL2RenderingContext.vertexAttribPointer`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttribPointer"))]
-    pub fn vertex_attrib_pointer(
+    #[cfg_attr(rydshift, rydshift::host(method = "framebufferTexture2D"))]
+    pub fn framebuffer_texture_2_d(
         &self,
-        index: u32,
-        size: i32,
-        type_: u32,
-        normalized: bool,
-        stride: i32,
-        offset: i64,
+        target: u32,
+        attachment: u32,
+        textarget: u32,
+        texture: Option<&WebGlTexture>,
+        level: i32,
     ) {
-        let _ = (index, size, type_, normalized, stride, offset);
+        let _ = (target, attachment, textarget, texture, level);
         match self.absent {}
     }
 
-    /// `WebGL2RenderingContext.viewport`.
+    /// `WebGLRenderingContext.frontFace`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "viewport"))]
-    pub fn viewport(&self, x: i32, y: i32, width: i32, height: i32) {
-        let _ = (x, y, width, height);
+    #[cfg_attr(rydshift, rydshift::host(method = "frontFace"))]
+    pub fn front_face(&self, mode: u32) {
+        let _ = mode;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.generateMipmap`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "generateMipmap"))]
+    pub fn generate_mipmap(&self, target: u32) {
+        let _ = target;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.getActiveAttrib`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getActiveAttrib"))]
+    pub fn get_active_attrib(&self, program: &WebGlProgram, index: u32) -> Option<WebGlActiveInfo> {
+        let _ = (program, index);
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.getActiveUniform`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getActiveUniform"))]
+    pub fn get_active_uniform(
+        &self,
+        program: &WebGlProgram,
+        index: u32,
+    ) -> Option<WebGlActiveInfo> {
+        let _ = (program, index);
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.getAttachedShaders`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getAttachedShaders"))]
+    pub fn get_attached_shaders(&self, program: &WebGlProgram) -> Option<Vec<WebGlShader>> {
+        let _ = program;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.getAttribLocation`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getAttribLocation"))]
+    pub fn get_attrib_location(&self, program: &WebGlProgram, name: &str) -> i32 {
+        let _ = (program, name);
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.getBufferParameter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getBufferParameter"))]
+    pub fn get_buffer_parameter(&self, target: u32, pname: u32) -> JsValue {
+        let _ = (target, pname);
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.getParameter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getParameter", throws))]
+    pub fn get_parameter(&self, pname: u32) -> Result<JsValue, JsError> {
+        let _ = pname;
+        match self.absent {}
+    }
+
+    /// `WebGLRenderingContext.getError`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getError"))]
+    pub fn get_error(&self) -> u32 {
         match self.absent {}
     }
 }

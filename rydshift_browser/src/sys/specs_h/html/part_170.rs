@@ -3,128 +3,126 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlMarqueeElement {
-    /// `HTMLMarqueeElement.loop`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.loop`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "loop"))]
-    pub fn loop_(&self, feature: crate::features::HtmlMarqueeElementLoop) -> i32 {
-        let _ = feature;
+impl HtmlFrameSetElement {
+    /// `HTMLFrameSetElement.onpopstate`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpopstate"))]
+    pub fn onpopstate(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.loop`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.loop`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "loop"))]
-    pub fn set_loop_(&self, feature: crate::features::HtmlMarqueeElementLoop, value: i32) {
-        let _ = (feature, value);
+    /// `HTMLFrameSetElement.onpopstate`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpopstate"))]
+    pub fn set_onpopstate(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.scrollAmount`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollAmount`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollAmount"))]
-    pub fn scroll_amount(&self, feature: crate::features::HtmlMarqueeElementScrollAmount) -> u32 {
-        let _ = feature;
+    /// `HTMLFrameSetElement.onrejectionhandled`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onrejectionhandled"))]
+    pub fn onrejectionhandled(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.scrollAmount`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollAmount`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "scrollAmount"))]
-    pub fn set_scroll_amount(
-        &self,
-        feature: crate::features::HtmlMarqueeElementScrollAmount,
-        value: u32,
-    ) {
-        let _ = (feature, value);
+    /// `HTMLFrameSetElement.onrejectionhandled`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onrejectionhandled"))]
+    pub fn set_onrejectionhandled(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.scrollDelay`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollDelay`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollDelay"))]
-    pub fn scroll_delay(&self, feature: crate::features::HtmlMarqueeElementScrollDelay) -> u32 {
-        let _ = feature;
+    /// `HTMLFrameSetElement.onstorage`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onstorage"))]
+    pub fn onstorage(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.scrollDelay`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollDelay`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "scrollDelay"))]
-    pub fn set_scroll_delay(
-        &self,
-        feature: crate::features::HtmlMarqueeElementScrollDelay,
-        value: u32,
-    ) {
-        let _ = (feature, value);
+    /// `HTMLFrameSetElement.onstorage`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onstorage"))]
+    pub fn set_onstorage(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.trueSpeed`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.trueSpeed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "trueSpeed"))]
-    pub fn true_speed(&self, feature: crate::features::HtmlMarqueeElementTrueSpeed) -> bool {
-        let _ = feature;
+    /// `HTMLFrameSetElement.onunhandledrejection`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onunhandledrejection"))]
+    pub fn onunhandledrejection(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.trueSpeed`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.trueSpeed`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "trueSpeed"))]
-    pub fn set_true_speed(
-        &self,
-        feature: crate::features::HtmlMarqueeElementTrueSpeed,
-        value: bool,
-    ) {
-        let _ = (feature, value);
+    /// `HTMLFrameSetElement.onunhandledrejection`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onunhandledrejection"))]
+    pub fn set_onunhandledrejection(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.vspace`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vspace"))]
-    pub fn vspace(&self, feature: crate::features::HtmlMarqueeElementVspace) -> u32 {
-        let _ = feature;
+    /// `HTMLFrameSetElement.onunload`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onunload"))]
+    pub fn onunload(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLMarqueeElement.vspace`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "vspace"))]
-    pub fn set_vspace(&self, feature: crate::features::HtmlMarqueeElementVspace, value: u32) {
-        let _ = (feature, value);
+    /// `HTMLFrameSetElement.onunload`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onunload"))]
+    pub fn set_onunload(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl HtmlMarqueeElement {
-    /// `HTMLMarqueeElement.width`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
-    pub fn width(&self, feature: crate::features::HtmlMarqueeElementWidth) -> String {
-        let _ = feature;
+/// `HTMLFrameElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLFrameElement).
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFrameElement`).
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLFrameElement"))]
+pub struct HtmlFrameElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlFrameElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlFrameElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `HTMLMarqueeElement.width`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
-    pub fn set_width(&self, feature: crate::features::HtmlMarqueeElementWidth, value: &str) {
-        let _ = (feature, value);
+impl PartialEq for HtmlFrameElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `HTMLMarqueeElement.start`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.start`).
-    #[cfg_attr(rydshift, rydshift::host(method = "start"))]
-    pub fn start(&self) {
+impl Eq for HtmlFrameElement {}
+
+impl Handle for HtmlFrameElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `HTMLMarqueeElement.stop`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.stop`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stop"))]
-    pub fn stop(&self) {
-        match self.absent {}
+impl Interface for HtmlFrameElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLFrameElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

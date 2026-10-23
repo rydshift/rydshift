@@ -3,165 +3,165 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlLinkElement {
-    /// `HTMLLinkElement.charset`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.charset`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "charset"))]
-    pub fn set_charset(&self, value: &str) {
+impl HtmlBodyElement {
+    /// `HTMLBodyElement.onlanguagechange`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onlanguagechange"))]
+    pub fn onlanguagechange(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.onlanguagechange`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onlanguagechange"))]
+    pub fn set_onlanguagechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLLinkElement.rev`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.rev`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rev"))]
-    pub fn rev(&self) -> String {
+    /// `HTMLBodyElement.onmessage`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLLinkElement.rev`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.rev`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "rev"))]
-    pub fn set_rev(&self, value: &str) {
+    /// `HTMLBodyElement.onmessage`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLLinkElement.target`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.target`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
-    pub fn target(&self) -> String {
+    /// `HTMLBodyElement.onmessageerror`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmessageerror"))]
+    pub fn onmessageerror(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLLinkElement.target`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLinkElement.target`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "target"))]
-    pub fn set_target(&self, value: &str) {
+    /// `HTMLBodyElement.onmessageerror`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmessageerror"))]
+    pub fn set_onmessageerror(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.onoffline`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onoffline"))]
+    pub fn onoffline(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.onoffline`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onoffline"))]
+    pub fn set_onoffline(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.ononline`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ononline"))]
+    pub fn ononline(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.ononline`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ononline"))]
+    pub fn set_ononline(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-/// `HTMLMetaElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLMetaElement).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLMetaElement"))]
-pub struct HtmlMetaElement {
-    pub(in crate::sys) parent: HtmlElement,
-}
-
-impl std::ops::Deref for HtmlMetaElement {
-    type Target = HtmlElement;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &HtmlElement {
-        &self.parent
-    }
-}
-
-impl Clone for HtmlMetaElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for HtmlMetaElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for HtmlMetaElement {}
-
-impl Handle for HtmlMetaElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for HtmlMetaElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLMetaElement"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl HtmlMetaElement {
-    /// `HTMLMetaElement.name`.
+impl HtmlBodyElement {
+    /// `HTMLBodyElement.onpagehide`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpagehide"))]
+    pub fn onpagehide(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLMetaElement.name`, written.
+    /// `HTMLBodyElement.onpagehide`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
-    pub fn set_name(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpagehide"))]
+    pub fn set_onpagehide(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLMetaElement.httpEquiv`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "httpEquiv"))]
-    pub fn http_equiv(&self) -> String {
+    /// `HTMLBodyElement.onpagereveal`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpagereveal"))]
+    pub fn onpagereveal(&self, feature: crate::features::HtmlBodyElementOnpagereveal) -> JsValue {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLMetaElement.httpEquiv`, written.
+    /// `HTMLBodyElement.onpagereveal`, written.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpagereveal"))]
+    pub fn set_onpagereveal(
+        &self,
+        feature: crate::features::HtmlBodyElementOnpagereveal,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.onpageshow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "httpEquiv"))]
-    pub fn set_http_equiv(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpageshow"))]
+    pub fn onpageshow(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.onpageshow`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpageshow"))]
+    pub fn set_onpageshow(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLMetaElement.content`.
+    /// `HTMLBodyElement.onpageswap`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpageswap"))]
+    pub fn onpageswap(&self, feature: crate::features::HtmlBodyElementOnpageswap) -> JsValue {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.onpageswap`, written.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpageswap"))]
+    pub fn set_onpageswap(
+        &self,
+        feature: crate::features::HtmlBodyElementOnpageswap,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLBodyElement.onpopstate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "content"))]
-    pub fn content(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpopstate"))]
+    pub fn onpopstate(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLMetaElement.content`, written.
+    /// `HTMLBodyElement.onpopstate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "content"))]
-    pub fn set_content(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLMetaElement.media`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
-    pub fn media(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLMetaElement.media`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "media"))]
-    pub fn set_media(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLMetaElement.scheme`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMetaElement.scheme`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scheme"))]
-    pub fn scheme(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLMetaElement.scheme`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMetaElement.scheme`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "scheme"))]
-    pub fn set_scheme(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpopstate"))]
+    pub fn set_onpopstate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }

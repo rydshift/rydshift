@@ -3,223 +3,88 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Window {
-    /// `Window.clearInterval`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
-    pub fn clear_interval_with_id(&self, id: i32) {
-        let _ = id;
+impl Navigation {
+    /// `Navigation.entries`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.entries`).
+    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    pub fn entries(&self) -> Vec<NavigationHistoryEntry> {
         match self.absent {}
     }
 
-    /// `Window.queueMicrotask`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "queueMicrotask"))]
-    pub fn queue_microtask(&self, callback: &JsFunction) {
-        let _ = callback;
+    /// `Navigation.currentEntry`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.currentEntry`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "currentEntry"))]
+    pub fn current_entry(&self) -> Option<NavigationHistoryEntry> {
         match self.absent {}
     }
 
-    /// `Window.createImageBitmap`.
-    /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
-    pub fn create_image_bitmap_with_image_bitmap_source(
+    /// `Navigation.updateCurrentEntry`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.updateCurrentEntry`).
+    #[cfg_attr(rydshift, rydshift::host(method = "updateCurrentEntry", throws))]
+    pub fn update_current_entry(
         &self,
-        image: ImageBitmapSource,
-    ) -> Promised<Result<ImageBitmap, JsError>> {
-        let _ = image;
+        options: &NavigationUpdateCurrentEntryOptions,
+    ) -> Result<(), InvalidStateError> {
+        let _ = options;
         match self.absent {}
     }
 
-    /// `Window.createImageBitmap`.
-    /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
-    pub fn create_image_bitmap_with_image_bitmap_source_and_image_bitmap_options(
+    /// `Navigation.transition`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.transition`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "transition"))]
+    pub fn transition(&self) -> Option<NavigationTransition> {
+        match self.absent {}
+    }
+
+    /// `Navigation.activation`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.activation`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "activation"))]
+    pub fn activation(
         &self,
-        image: ImageBitmapSource,
-        options: &ImageBitmapOptions,
-    ) -> Promised<Result<ImageBitmap, JsError>> {
-        let _ = (image, options);
+        feature: crate::features::NavigationActivation,
+    ) -> Option<NavigationActivation> {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Window.createImageBitmap`.
-    /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
-    pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long(
+    /// `Navigation.canGoBack`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.canGoBack`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "canGoBack"))]
+    pub fn can_go_back(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Navigation.canGoForward`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.canGoForward`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "canGoForward"))]
+    pub fn can_go_forward(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Navigation.navigate`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate`).
+    #[cfg_attr(rydshift, rydshift::host(method = "navigate", throws))]
+    pub fn navigate(&self, url: &str) -> Result<NavigationResult, JsError> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Navigation.navigate`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate`).
+    #[cfg_attr(rydshift, rydshift::host(method = "navigate", throws))]
+    pub fn navigate_with_options(
         &self,
-        image: ImageBitmapSource,
-        sx: i32,
-        sy: i32,
-        sw: i32,
-        sh: i32,
-    ) -> Promised<Result<ImageBitmap, JsError>> {
-        let _ = (image, sx, sy, sw, sh);
+        url: &str,
+        options: &NavigationNavigateOptions,
+    ) -> Result<NavigationResult, JsError> {
+        let _ = (url, options);
         match self.absent {}
     }
 
-    /// `Window.createImageBitmap`.
-    /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
-    pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long_and_image_bitmap_options(
-        &self,
-        image: ImageBitmapSource,
-        sx: i32,
-        sy: i32,
-        sw: i32,
-        sh: i32,
-        options: &ImageBitmapOptions,
-    ) -> Promised<Result<ImageBitmap, JsError>> {
-        let _ = (image, sx, sy, sw, sh, options);
+    /// `Navigation.reload`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.reload`).
+    #[cfg_attr(rydshift, rydshift::host(method = "reload", throws))]
+    pub fn reload(&self) -> Result<NavigationResult, JsError> {
         match self.absent {}
-    }
-
-    /// `Window.structuredClone`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
-    pub fn structured_clone(&self, value: &JsValue) -> Result<JsValue, DataCloneError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Window.structuredClone`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
-    pub fn structured_clone_with_options(
-        &self,
-        value: &JsValue,
-        options: &StructuredSerializeOptions,
-    ) -> Result<JsValue, DataCloneError> {
-        let _ = (value, options);
-        match self.absent {}
-    }
-
-    /// `Window.requestAnimationFrame`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "requestAnimationFrame", throws))]
-    pub fn request_animation_frame(&self, callback: &JsFunction) -> Result<u32, NotSupportedError> {
-        let _ = callback;
-        match self.absent {}
-    }
-
-    /// `Window.cancelAnimationFrame`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cancelAnimationFrame", throws))]
-    pub fn cancel_animation_frame(&self, handle: u32) -> Result<(), NotSupportedError> {
-        let _ = handle;
-        match self.absent {}
-    }
-}
-
-impl Window {
-    /// `Window.sessionStorage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sessionStorage", throws))]
-    pub fn session_storage(&self) -> Result<Storage, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Window.localStorage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "localStorage", throws))]
-    pub fn local_storage(&self) -> Result<Storage, SecurityError> {
-        match self.absent {}
-    }
-}
-
-/// `BarProp`: [MDN](https://developer.mozilla.org/docs/Web/API/BarProp).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "BarProp"))]
-pub struct BarProp {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for BarProp {}
-
-impl Handle for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BarProp"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl BarProp {
-    /// `BarProp.visible`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "visible"))]
-    pub fn visible(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-/// `Location`: [MDN](https://developer.mozilla.org/docs/Web/API/Location).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Location"))]
-pub struct Location {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for Location {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for Location {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for Location {}
-
-impl Handle for Location {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for Location {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Location"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
     }
 }

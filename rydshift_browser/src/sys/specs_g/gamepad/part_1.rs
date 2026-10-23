@@ -3,69 +3,45 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlFrameSetElement {
-    /// `HTMLFrameSetElement.ongamepadconnected`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepadconnected"))]
-    pub fn ongamepadconnected(
-        &self,
-        feature: crate::features::HtmlFrameSetElementOngamepadconnected,
-    ) -> JsValue {
+impl GamepadButton {
+    /// `GamepadButton.pressed`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "pressed"))]
+    pub fn pressed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `GamepadButton.touched`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.GamepadButton.touched`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "touched"))]
+    pub fn touched(&self, feature: crate::features::GamepadButtonTouched) -> bool {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLFrameSetElement.ongamepadconnected`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepadconnected"))]
-    pub fn set_ongamepadconnected(
-        &self,
-        feature: crate::features::HtmlFrameSetElementOngamepadconnected,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLFrameSetElement.ongamepaddisconnected`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepaddisconnected"))]
-    pub fn ongamepaddisconnected(
-        &self,
-        feature: crate::features::HtmlFrameSetElementOngamepaddisconnected,
-    ) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLFrameSetElement.ongamepaddisconnected`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepaddisconnected"))]
-    pub fn set_ongamepaddisconnected(
-        &self,
-        feature: crate::features::HtmlFrameSetElementOngamepaddisconnected,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+    /// `GamepadButton.value`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    pub fn value(&self) -> f64 {
         match self.absent {}
     }
 }
 
-/// `Gamepad`: [MDN](https://developer.mozilla.org/docs/Web/API/Gamepad).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Gamepad"))]
-pub struct Gamepad {
+/// `GamepadHapticActuator`: [MDN](https://developer.mozilla.org/docs/Web/API/GamepadHapticActuator).
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.GamepadHapticActuator`).
+#[cfg_attr(rydshift, rydshift::host(interface = "GamepadHapticActuator"))]
+pub struct GamepadHapticActuator {
     pub(in crate::sys) absent: Absent,
 }
 
-impl Clone for Gamepad {
+impl Clone for GamepadHapticActuator {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for Gamepad {
+impl PartialEq for GamepadHapticActuator {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -73,99 +49,95 @@ impl PartialEq for Gamepad {
     }
 }
 
-impl Eq for Gamepad {}
+impl Eq for GamepadHapticActuator {}
 
-impl Handle for Gamepad {
+impl Handle for GamepadHapticActuator {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for Gamepad {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Gamepad"))]
+impl Interface for GamepadHapticActuator {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "GamepadHapticActuator"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
-impl Gamepad {
-    /// `Gamepad.id`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
-    pub fn id(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Gamepad.index`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "index"))]
-    pub fn index(&self) -> i32 {
-        match self.absent {}
-    }
-
-    /// `Gamepad.connected`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "connected"))]
-    pub fn connected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Gamepad.timestamp`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timestamp"))]
-    pub fn timestamp(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Gamepad.mapping`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mapping"))]
-    pub fn mapping(&self) -> GamepadMappingType {
-        match self.absent {}
-    }
-
-    /// `Gamepad.axes`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "axes"))]
-    pub fn axes(&self) -> Vec<f64> {
-        match self.absent {}
-    }
-
-    /// `Gamepad.buttons`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "buttons"))]
-    pub fn buttons(&self) -> Vec<GamepadButton> {
-        match self.absent {}
-    }
-
-    /// `Gamepad.vibrationActuator`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Gamepad.vibrationActuator`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vibrationActuator"))]
-    pub fn vibration_actuator(
+impl GamepadHapticActuator {
+    /// `GamepadHapticActuator.effects`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.GamepadHapticActuator.effects`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "effects"))]
+    pub fn effects(
         &self,
-        feature: crate::features::GamepadVibrationActuator,
-    ) -> GamepadHapticActuator {
+        feature: crate::features::GamepadHapticActuatorEffects,
+    ) -> Vec<GamepadHapticEffectType> {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `GamepadHapticActuator.playEffect`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GamepadHapticActuator.playEffect`).
+    #[cfg_attr(rydshift, rydshift::host(method = "playEffect", throws, promise))]
+    pub fn play_effect(
+        &self,
+        feature: crate::features::GamepadHapticActuatorPlayEffect,
+        type_: GamepadHapticEffectType,
+    ) -> Promised<Result<GamepadHapticsResult, JsError>> {
+        let _ = (feature, type_);
+        match self.absent {}
+    }
+
+    /// `GamepadHapticActuator.playEffect`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GamepadHapticActuator.playEffect`).
+    #[cfg_attr(rydshift, rydshift::host(method = "playEffect", throws, promise))]
+    pub fn play_effect_with_params(
+        &self,
+        feature: crate::features::GamepadHapticActuatorPlayEffect,
+        type_: GamepadHapticEffectType,
+        params: &GamepadEffectParameters,
+    ) -> Promised<Result<GamepadHapticsResult, JsError>> {
+        let _ = (feature, type_, params);
+        match self.absent {}
+    }
+
+    /// `GamepadHapticActuator.reset`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GamepadHapticActuator.reset`).
+    #[cfg_attr(rydshift, rydshift::host(method = "reset", throws, promise))]
+    pub fn reset(
+        &self,
+        feature: crate::features::GamepadHapticActuatorReset,
+    ) -> Promised<Result<GamepadHapticsResult, JsError>> {
         let _ = feature;
         match self.absent {}
     }
 }
 
-/// `GamepadButton`: [MDN](https://developer.mozilla.org/docs/Web/API/GamepadButton).
+/// `GamepadEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/GamepadEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "GamepadButton"))]
-pub struct GamepadButton {
-    pub(in crate::sys) absent: Absent,
+#[cfg_attr(rydshift, rydshift::host(interface = "GamepadEvent"))]
+pub struct GamepadEvent {
+    pub(in crate::sys) parent: Event,
 }
 
-impl Clone for GamepadButton {
+impl std::ops::Deref for GamepadEvent {
+    type Target = Event;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &Event {
+        &self.parent
+    }
+}
+
+impl Clone for GamepadEvent {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for GamepadButton {
+impl PartialEq for GamepadEvent {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -173,18 +145,47 @@ impl PartialEq for GamepadButton {
     }
 }
 
-impl Eq for GamepadButton {}
+impl Eq for GamepadEvent {}
 
-impl Handle for GamepadButton {
+impl Handle for GamepadEvent {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for GamepadButton {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GamepadButton"))]
+impl Interface for GamepadEvent {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "GamepadEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
+    }
+}
+
+impl GamepadEvent {
+    /// `new GamepadEvent(..)`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(constructor = "GamepadEvent", throws))]
+    pub fn new(scope: &Window, type_: &str) -> Result<GamepadEvent, JsError> {
+        let _ = type_;
+        match scope.absent {}
+    }
+
+    /// `new GamepadEvent(..)`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(constructor = "GamepadEvent", throws))]
+    pub fn new_with_event_init_dict(
+        scope: &Window,
+        type_: &str,
+        event_init_dict: &GamepadEventInit,
+    ) -> Result<GamepadEvent, JsError> {
+        let _ = (type_, event_init_dict);
+        match scope.absent {}
+    }
+
+    /// `GamepadEvent.gamepad`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "gamepad"))]
+    pub fn gamepad(&self) -> Gamepad {
+        match self.absent {}
     }
 }

@@ -4,155 +4,111 @@
 // again; never edit it.
 
 impl HtmlInputElement {
-    /// `HTMLInputElement.min`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "min"))]
-    pub fn min(&self) -> String {
+    /// `HTMLInputElement.useMap`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.useMap`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "useMap"))]
+    pub fn use_map(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.min`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "min"))]
-    pub fn set_min(&self, value: &str) {
+    /// `HTMLInputElement.useMap`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.useMap`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "useMap"))]
+    pub fn set_use_map(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.minLength`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "minLength"))]
-    pub fn min_length(&self) -> i32 {
+    /// `HTMLInputElement.popoverTargetElement`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.popoverTargetElement`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "popoverTargetElement"))]
+    pub fn popover_target_element(
+        &self,
+        feature: crate::features::HtmlInputElementPopoverTargetElement,
+    ) -> Option<Element> {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.minLength`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "minLength"))]
-    pub fn set_min_length(&self, value: i32) {
-        let _ = value;
+    /// `HTMLInputElement.popoverTargetElement`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.popoverTargetElement`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "popoverTargetElement"))]
+    pub fn set_popover_target_element(
+        &self,
+        feature: crate::features::HtmlInputElementPopoverTargetElement,
+        value: Option<&Element>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `HTMLInputElement.multiple`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "multiple"))]
-    pub fn multiple(&self) -> bool {
+    /// `HTMLInputElement.popoverTargetAction`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.popoverTargetAction`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "popoverTargetAction"))]
+    pub fn popover_target_action(
+        &self,
+        feature: crate::features::HtmlInputElementPopoverTargetAction,
+    ) -> String {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.multiple`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "multiple"))]
-    pub fn set_multiple(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.name`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.name`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
-    pub fn set_name(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.pattern`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pattern"))]
-    pub fn pattern(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.pattern`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "pattern"))]
-    pub fn set_pattern(&self, value: &str) {
-        let _ = value;
+    /// `HTMLInputElement.popoverTargetAction`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.popoverTargetAction`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "popoverTargetAction"))]
+    pub fn set_popover_target_action(
+        &self,
+        feature: crate::features::HtmlInputElementPopoverTargetAction,
+        value: &str,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 }
 
-impl HtmlInputElement {
-    /// `HTMLInputElement.placeholder`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "placeholder"))]
-    pub fn placeholder(&self) -> String {
+/// `HTMLButtonElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLButtonElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLButtonElement"))]
+pub struct HtmlButtonElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlButtonElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlButtonElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `HTMLInputElement.placeholder`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "placeholder"))]
-    pub fn set_placeholder(&self, value: &str) {
-        let _ = value;
+impl PartialEq for HtmlButtonElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `HTMLInputElement.readOnly`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readOnly"))]
-    pub fn read_only(&self) -> bool {
+impl Eq for HtmlButtonElement {}
+
+impl Handle for HtmlButtonElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `HTMLInputElement.readOnly`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "readOnly"))]
-    pub fn set_read_only(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.required`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "required"))]
-    pub fn required(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.required`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "required"))]
-    pub fn set_required(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.size`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
-    pub fn size(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.size`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "size"))]
-    pub fn set_size(&self, value: u32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.src`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
-    pub fn src(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.src`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
-    pub fn set_src(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+impl Interface for HtmlButtonElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLButtonElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

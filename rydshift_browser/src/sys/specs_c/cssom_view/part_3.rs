@@ -3,195 +3,177 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Window {
-    /// `Window.screenX`.
+impl Element {
+    /// `Element.getClientRects`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "screenX", throws))]
-    pub fn screen_x(&self) -> Result<i32, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "getClientRects"))]
+    pub fn get_client_rects(&self) -> DomRectList {
         match self.absent {}
     }
 
-    /// `Window.screenLeft`.
+    /// `Element.getBoundingClientRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "screenLeft"))]
-    pub fn screen_left(&self) -> i32 {
+    #[cfg_attr(rydshift, rydshift::host(method = "getBoundingClientRect"))]
+    pub fn get_bounding_client_rect(&self) -> DomRect {
         match self.absent {}
     }
 
-    /// `Window.screenY`.
+    /// `Element.checkVisibility`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "screenY", throws))]
-    pub fn screen_y(&self) -> Result<i32, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "checkVisibility"))]
+    pub fn check_visibility(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Window.screenTop`.
+    /// `Element.checkVisibility`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "screenTop"))]
-    pub fn screen_top(&self) -> i32 {
+    #[cfg_attr(rydshift, rydshift::host(method = "checkVisibility"))]
+    pub fn check_visibility_with_options(&self, options: &CheckVisibilityOptions) -> bool {
+        let _ = options;
         match self.absent {}
     }
 
-    /// `Window.outerWidth`.
+    /// `Element.scrollIntoView`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "outerWidth", throws))]
-    pub fn outer_width(&self) -> Result<i32, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollIntoView", promise))]
+    pub fn scroll_into_view(&self) -> Option<Promised<()>> {
         match self.absent {}
     }
 
-    /// `Window.outerHeight`.
+    /// `Element.scrollIntoView`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "outerHeight", throws))]
-    pub fn outer_height(&self) -> Result<i32, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollIntoView", promise))]
+    pub fn scroll_into_view_with_arg(
+        &self,
+        arg: BooleanOrScrollIntoViewOptions,
+    ) -> Option<Promised<()>> {
+        let _ = arg;
         match self.absent {}
     }
 
-    /// `Window.devicePixelRatio`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.devicePixelRatio`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "devicePixelRatio"))]
-    pub fn device_pixel_ratio(&self, feature: crate::features::WindowDevicePixelRatio) -> f64 {
-        let _ = feature;
+    /// `Element.scroll`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "scroll", promise))]
+    pub fn scroll(&self) -> Option<Promised<()>> {
+        match self.absent {}
+    }
+
+    /// `Element.scroll`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "scroll", promise))]
+    pub fn scroll_with_scroll_to_options(&self, options: &ScrollToOptions) -> Option<Promised<()>> {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `Element.scroll`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "scroll", promise))]
+    pub fn scroll_with_unrestricted_double_and_unrestricted_double(
+        &self,
+        x: f64,
+        y: f64,
+    ) -> Option<Promised<()>> {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `Element.scrollTo`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollTo", throws, promise))]
+    pub fn scroll_to(&self) -> Option<Promised<Result<(), JsError>>> {
         match self.absent {}
     }
 }
 
-/// `MediaQueryList`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaQueryList).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaQueryList"))]
-pub struct MediaQueryList {
-    pub(in crate::sys) parent: EventTarget,
-}
-
-impl std::ops::Deref for MediaQueryList {
-    type Target = EventTarget;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &EventTarget {
-        &self.parent
-    }
-}
-
-impl Clone for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for MediaQueryList {}
-
-impl Handle for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaQueryList"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl MediaQueryList {
-    /// `MediaQueryList.media`.
+impl Element {
+    /// `Element.scrollTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
-    pub fn media(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollTo", throws, promise))]
+    pub fn scroll_to_with_scroll_to_options(
+        &self,
+        options: &ScrollToOptions,
+    ) -> Option<Promised<Result<(), JsError>>> {
+        let _ = options;
         match self.absent {}
     }
 
-    /// `MediaQueryList.matches`.
+    /// `Element.scrollTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "matches"))]
-    pub fn matches(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollTo", throws, promise))]
+    pub fn scroll_to_with_unrestricted_double_and_unrestricted_double(
+        &self,
+        x: f64,
+        y: f64,
+    ) -> Option<Promised<Result<(), JsError>>> {
+        let _ = (x, y);
         match self.absent {}
     }
 
-    /// `MediaQueryList.addListener`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaQueryList.addListener`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addListener"))]
-    pub fn add_listener(&self, callback: Option<&JsFunction>) {
-        let _ = callback;
-        match self.absent {}
-    }
-
-    /// `MediaQueryList.removeListener`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaQueryList.removeListener`).
-    #[cfg_attr(rydshift, rydshift::host(method = "removeListener"))]
-    pub fn remove_listener(&self, callback: Option<&JsFunction>) {
-        let _ = callback;
-        match self.absent {}
-    }
-
-    /// `MediaQueryList.onchange`.
+    /// `Element.scrollBy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
-    pub fn onchange(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollBy", promise))]
+    pub fn scroll_by(&self) -> Option<Promised<()>> {
         match self.absent {}
     }
 
-    /// `MediaQueryList.onchange`, written.
+    /// `Element.scrollBy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
-    pub fn set_onchange(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollBy", promise))]
+    pub fn scroll_by_with_scroll_to_options(
+        &self,
+        options: &ScrollToOptions,
+    ) -> Option<Promised<()>> {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `Element.scrollBy`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "scrollBy", promise))]
+    pub fn scroll_by_with_unrestricted_double_and_unrestricted_double(
+        &self,
+        x: f64,
+        y: f64,
+    ) -> Option<Promised<()>> {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `Element.scrollTop`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollTop"))]
+    pub fn scroll_top(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Element.scrollTop`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "scrollTop"))]
+    pub fn set_scroll_top(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
-}
 
-/// `MediaQueryListEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaQueryListEvent).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaQueryListEvent"))]
-pub struct MediaQueryListEvent {
-    pub(in crate::sys) parent: Event,
-}
-
-impl std::ops::Deref for MediaQueryListEvent {
-    type Target = Event;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &Event {
-        &self.parent
-    }
-}
-
-impl Clone for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+    /// `Element.scrollLeft`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollLeft"))]
+    pub fn scroll_left(&self) -> f64 {
         match self.absent {}
     }
-}
 
-impl PartialEq for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `Element.scrollLeft`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "scrollLeft"))]
+    pub fn set_scroll_left(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl Eq for MediaQueryListEvent {}
-
-impl Handle for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `Element.scrollWidth`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollWidth"))]
+    pub fn scroll_width(&self) -> i32 {
         match self.absent {}
-    }
-}
-
-impl Interface for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaQueryListEvent"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
     }
 }

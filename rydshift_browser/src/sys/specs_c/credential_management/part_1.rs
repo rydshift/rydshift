@@ -159,18 +159,18 @@ pub struct CredentialRequestOptions {
     pub ui_mode: Option<String>,
     #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "digital"))]
-    pub digital: Option<DigitalCredentialRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "publicKey"))]
-    pub public_key: Option<PublicKeyCredentialRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "identity"))]
-    pub identity: Option<IdentityCredentialRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "otp"))]
-    pub otp: Option<OtpCredentialRequestOptions>,
     #[cfg_attr(rydshift, rydshift::host(member = "password"))]
     pub password: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "federated"))]
     pub federated: Option<FederatedCredentialRequestOptions>,
+    #[cfg_attr(rydshift, rydshift::host(member = "digital"))]
+    pub digital: Option<DigitalCredentialRequestOptions>,
+    #[cfg_attr(rydshift, rydshift::host(member = "identity"))]
+    pub identity: Option<IdentityCredentialRequestOptions>,
+    #[cfg_attr(rydshift, rydshift::host(member = "otp"))]
+    pub otp: Option<OtpCredentialRequestOptions>,
+    #[cfg_attr(rydshift, rydshift::host(member = "publicKey"))]
+    pub public_key: Option<PublicKeyCredentialRequestOptions>,
 }
 
 /// The dictionary `CredentialCreationOptions`.
@@ -181,12 +181,12 @@ pub struct CredentialCreationOptions {
     pub mediation: Option<CredentialMediationRequirement>,
     #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "digital"))]
-    pub digital: Option<DigitalCredentialCreationOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "publicKey"))]
-    pub public_key: Option<PublicKeyCredentialCreationOptions>,
     #[cfg_attr(rydshift, rydshift::host(member = "password"))]
     pub password: Option<PasswordCredentialInit>,
     #[cfg_attr(rydshift, rydshift::host(member = "federated"))]
     pub federated: Option<FederatedCredentialInit>,
+    #[cfg_attr(rydshift, rydshift::host(member = "digital"))]
+    pub digital: Option<DigitalCredentialCreationOptions>,
+    #[cfg_attr(rydshift, rydshift::host(member = "publicKey"))]
+    pub public_key: Option<PublicKeyCredentialCreationOptions>,
 }

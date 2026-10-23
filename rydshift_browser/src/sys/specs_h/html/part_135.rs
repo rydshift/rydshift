@@ -3,166 +3,207 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Window {
-    /// `Window.onmessage`, written.
+impl Location {
+    /// `Location.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
-    pub fn set_onmessage(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "href", throws))]
+    pub fn href(&self) -> Result<String, SecurityError> {
+        match self.absent {}
+    }
+
+    /// `Location.href`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "href", throws))]
+    pub fn set_href(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onmessageerror`.
+    /// `Location.origin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessageerror"))]
-    pub fn onmessageerror(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "origin", throws))]
+    pub fn origin(&self) -> Result<String, SecurityError> {
         match self.absent {}
     }
 
-    /// `Window.onmessageerror`, written.
+    /// `Location.protocol`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessageerror"))]
-    pub fn set_onmessageerror(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "protocol", throws))]
+    pub fn protocol(&self) -> Result<String, SecurityError> {
+        match self.absent {}
+    }
+
+    /// `Location.protocol`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "protocol", throws))]
+    pub fn set_protocol(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onoffline`.
+    /// `Location.host`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onoffline"))]
-    pub fn onoffline(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "host", throws))]
+    pub fn host(&self) -> Result<String, SecurityError> {
         match self.absent {}
     }
 
-    /// `Window.onoffline`, written.
+    /// `Location.host`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onoffline"))]
-    pub fn set_onoffline(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "host", throws))]
+    pub fn set_host(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.ononline`.
+    /// `Location.hostname`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ononline"))]
-    pub fn ononline(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "hostname", throws))]
+    pub fn hostname(&self) -> Result<String, SecurityError> {
         match self.absent {}
     }
 
-    /// `Window.ononline`, written.
+    /// `Location.hostname`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ononline"))]
-    pub fn set_ononline(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "hostname", throws))]
+    pub fn set_hostname(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onpagehide`.
+    /// `Location.port`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpagehide"))]
-    pub fn onpagehide(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "port", throws))]
+    pub fn port(&self) -> Result<String, SecurityError> {
         match self.absent {}
     }
+}
 
-    /// `Window.onpagehide`, written.
+impl Location {
+    /// `Location.port`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpagehide"))]
-    pub fn set_onpagehide(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "port", throws))]
+    pub fn set_port(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Window.onpagereveal`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpagereveal"))]
-    pub fn onpagereveal(&self, feature: crate::features::WindowOnpagereveal) -> JsValue {
+    /// `Location.pathname`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "pathname", throws))]
+    pub fn pathname(&self) -> Result<String, SecurityError> {
+        match self.absent {}
+    }
+
+    /// `Location.pathname`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "pathname", throws))]
+    pub fn set_pathname(&self, value: &str) -> Result<(), JsError> {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Location.search`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "search", throws))]
+    pub fn search(&self) -> Result<String, SecurityError> {
+        match self.absent {}
+    }
+
+    /// `Location.search`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "search", throws))]
+    pub fn set_search(&self, value: &str) -> Result<(), JsError> {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Location.hash`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "hash", throws))]
+    pub fn hash(&self) -> Result<String, SecurityError> {
+        match self.absent {}
+    }
+
+    /// `Location.hash`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "hash", throws))]
+    pub fn set_hash(&self, value: &str) -> Result<(), JsError> {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Location.assign`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "assign", throws))]
+    pub fn assign(&self, url: &str) -> Result<(), JsError> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Location.replace`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "replace", throws))]
+    pub fn replace(&self, url: &str) -> Result<(), JsError> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Location.reload`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "reload", throws))]
+    pub fn reload(&self) -> Result<(), JsError> {
+        match self.absent {}
+    }
+}
+
+impl Location {
+    /// `Location.ancestorOrigins`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Location.ancestorOrigins`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "ancestorOrigins", throws))]
+    pub fn ancestor_origins(
+        &self,
+        feature: crate::features::LocationAncestorOrigins,
+    ) -> Result<DomStringList, SecurityError> {
         let _ = feature;
         match self.absent {}
     }
 }
 
-impl Window {
-    /// `Window.onpagereveal`, written.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpagereveal"))]
-    pub fn set_onpagereveal(
-        &self,
-        feature: crate::features::WindowOnpagereveal,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+/// `History`: [MDN](https://developer.mozilla.org/docs/Web/API/History).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "History"))]
+pub struct History {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for History {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `Window.onpageshow`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpageshow"))]
-    pub fn onpageshow(&self) -> JsValue {
+impl PartialEq for History {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Window.onpageshow`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpageshow"))]
-    pub fn set_onpageshow(&self, value: Option<&JsFunction>) {
-        let _ = value;
+impl Eq for History {}
+
+impl Handle for History {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `Window.onpageswap`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpageswap"))]
-    pub fn onpageswap(&self, feature: crate::features::WindowOnpageswap) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `Window.onpageswap`, written.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpageswap"))]
-    pub fn set_onpageswap(
-        &self,
-        feature: crate::features::WindowOnpageswap,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `Window.onpopstate`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpopstate"))]
-    pub fn onpopstate(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `Window.onpopstate`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpopstate"))]
-    pub fn set_onpopstate(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Window.onrejectionhandled`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onrejectionhandled"))]
-    pub fn onrejectionhandled(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `Window.onrejectionhandled`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onrejectionhandled"))]
-    pub fn set_onrejectionhandled(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Window.onstorage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstorage"))]
-    pub fn onstorage(&self) -> JsValue {
-        match self.absent {}
+impl Interface for History {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "History"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

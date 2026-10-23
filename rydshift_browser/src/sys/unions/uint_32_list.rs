@@ -24,73 +24,101 @@ impl From<Vec<u32>> for Uint32List {
     }
 }
 
-/// One of the platform's types the union `Int32List` holds.
+/// One of the platform's types the union `GpuExtent3D` holds.
 #[cfg_attr(rydshift, rydshift::host(union))]
 #[derive(Clone)]
-pub enum Int32List {
-    Int32Array(JsValue),
+pub enum GpuExtent3D {
     #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
-    GLintSequence(Vec<i32>),
+    GpuIntegerCoordinateSequence(Vec<u32>),
+    GpuExtent3DDict(Box<GpuExtent3DDict>),
 }
 
-impl From<JsValue> for Int32List {
-    fn from(value: JsValue) -> Self {
-        Int32List::Int32Array(value)
+impl From<Vec<u32>> for GpuExtent3D {
+    fn from(value: Vec<u32>) -> Self {
+        GpuExtent3D::GpuIntegerCoordinateSequence(value)
     }
 }
 
-impl From<Vec<i32>> for Int32List {
-    fn from(value: Vec<i32>) -> Self {
-        Int32List::GLintSequence(value)
+impl From<GpuExtent3DDict> for GpuExtent3D {
+    fn from(value: GpuExtent3DDict) -> Self {
+        GpuExtent3D::GpuExtent3DDict(Box::new(value))
     }
 }
 
-/// One of the platform's types the union `Int32ArrayOrGLintSequence` holds.
+/// One of the platform's types the union `GpuColor` holds.
 #[cfg_attr(rydshift, rydshift::host(union))]
 #[derive(Clone)]
-pub enum Int32ArrayOrGLintSequence {
-    Int32Array(JsValue),
+pub enum GpuColor {
     #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
-    GLintSequence(Vec<i32>),
+    DoubleSequence(Vec<f64>),
+    GpuColorDict(Box<GpuColorDict>),
 }
 
-impl From<JsValue> for Int32ArrayOrGLintSequence {
-    fn from(value: JsValue) -> Self {
-        Int32ArrayOrGLintSequence::Int32Array(value)
+impl From<Vec<f64>> for GpuColor {
+    fn from(value: Vec<f64>) -> Self {
+        GpuColor::DoubleSequence(value)
     }
 }
 
-impl From<Vec<i32>> for Int32ArrayOrGLintSequence {
-    fn from(value: Vec<i32>) -> Self {
-        Int32ArrayOrGLintSequence::GLintSequence(value)
+impl From<GpuColorDict> for GpuColor {
+    fn from(value: GpuColorDict) -> Self {
+        GpuColor::GpuColorDict(Box::new(value))
     }
 }
 
-/// One of the platform's types the union `Int32ArrayOrGLsizeiSequence` holds.
+/// One of the platform's types the union `MediaStreamTrackOrString` holds.
 #[cfg_attr(rydshift, rydshift::host(union))]
 #[derive(Clone)]
-pub enum Int32ArrayOrGLsizeiSequence {
-    Int32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
-    GLsizeiSequence(Vec<i32>),
+pub enum MediaStreamTrackOrString {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaStreamTrack"))]
+    MediaStreamTrack(MediaStreamTrack),
+    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    String(String),
 }
 
-impl From<JsValue> for Int32ArrayOrGLsizeiSequence {
-    fn from(value: JsValue) -> Self {
-        Int32ArrayOrGLsizeiSequence::Int32Array(value)
+impl From<MediaStreamTrack> for MediaStreamTrackOrString {
+    fn from(value: MediaStreamTrack) -> Self {
+        MediaStreamTrackOrString::MediaStreamTrack(value)
     }
 }
 
-impl From<Vec<i32>> for Int32ArrayOrGLsizeiSequence {
-    fn from(value: Vec<i32>) -> Self {
-        Int32ArrayOrGLsizeiSequence::GLsizeiSequence(value)
+impl From<String> for MediaStreamTrackOrString {
+    fn from(value: String) -> Self {
+        MediaStreamTrackOrString::String(value)
     }
 }
 
-/// One of the platform's types the union `BlobPart` holds.
+impl From<&str> for MediaStreamTrackOrString {
+    fn from(value: &str) -> Self {
+        MediaStreamTrackOrString::String(value.to_string())
+    }
+}
+
+/// One of the platform's types the union `WorkerOrWorkerAndParameters` holds.
 #[cfg_attr(rydshift, rydshift::host(union))]
 #[derive(Clone)]
-pub enum BlobPart {
+pub enum WorkerOrWorkerAndParameters {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "Worker"))]
+    Worker(Worker),
+    WorkerAndParameters(Box<WorkerAndParameters>),
+}
+
+impl From<Worker> for WorkerOrWorkerAndParameters {
+    fn from(value: Worker) -> Self {
+        WorkerOrWorkerAndParameters::Worker(value)
+    }
+}
+
+impl From<WorkerAndParameters> for WorkerOrWorkerAndParameters {
+    fn from(value: WorkerAndParameters) -> Self {
+        WorkerOrWorkerAndParameters::WorkerAndParameters(Box::new(value))
+    }
+}
+
+/// One of the platform's types the union `BufferSourceOrBlobOrString` holds.
+#[cfg_attr(rydshift, rydshift::host(union))]
+#[derive(Clone)]
+pub enum BufferSourceOrBlobOrString {
     BufferSource(Vec<u8>),
     #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
     Blob(Blob),
@@ -98,27 +126,48 @@ pub enum BlobPart {
     String(String),
 }
 
-impl From<Vec<u8>> for BlobPart {
+impl From<Vec<u8>> for BufferSourceOrBlobOrString {
     fn from(value: Vec<u8>) -> Self {
-        BlobPart::BufferSource(value)
+        BufferSourceOrBlobOrString::BufferSource(value)
     }
 }
 
-impl From<Blob> for BlobPart {
+impl From<Blob> for BufferSourceOrBlobOrString {
     fn from(value: Blob) -> Self {
-        BlobPart::Blob(value)
+        BufferSourceOrBlobOrString::Blob(value)
     }
 }
 
-impl From<String> for BlobPart {
+impl From<String> for BufferSourceOrBlobOrString {
     fn from(value: String) -> Self {
-        BlobPart::String(value)
+        BufferSourceOrBlobOrString::String(value)
     }
 }
 
-impl From<&str> for BlobPart {
+impl From<&str> for BufferSourceOrBlobOrString {
     fn from(value: &str) -> Self {
-        BlobPart::String(value.to_string())
+        BufferSourceOrBlobOrString::String(value.to_string())
+    }
+}
+
+/// One of the platform's types the union `LineAndPositionSetting` holds.
+#[cfg_attr(rydshift, rydshift::host(union))]
+#[derive(Clone)]
+pub enum LineAndPositionSetting {
+    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    Double(f64),
+    AutoKeyword(AutoKeyword),
+}
+
+impl From<f64> for LineAndPositionSetting {
+    fn from(value: f64) -> Self {
+        LineAndPositionSetting::Double(value)
+    }
+}
+
+impl From<AutoKeyword> for LineAndPositionSetting {
+    fn from(value: AutoKeyword) -> Self {
+        LineAndPositionSetting::AutoKeyword(value)
     }
 }
 
@@ -141,60 +190,5 @@ impl From<WebGlRenderingContext> for XrWebGlRenderingContext {
 impl From<WebGl2RenderingContext> for XrWebGlRenderingContext {
     fn from(value: WebGl2RenderingContext) -> Self {
         XrWebGlRenderingContext::WebGl2RenderingContext(value)
-    }
-}
-
-/// One of the platform's types the union `StringOrTrustedScriptUrl` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
-#[derive(Clone)]
-pub enum StringOrTrustedScriptUrl {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
-    String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedScriptURL"))]
-    TrustedScriptUrl(TrustedScriptUrl),
-}
-
-impl From<String> for StringOrTrustedScriptUrl {
-    fn from(value: String) -> Self {
-        StringOrTrustedScriptUrl::String(value)
-    }
-}
-
-impl From<&str> for StringOrTrustedScriptUrl {
-    fn from(value: &str) -> Self {
-        StringOrTrustedScriptUrl::String(value.to_string())
-    }
-}
-
-impl From<TrustedScriptUrl> for StringOrTrustedScriptUrl {
-    fn from(value: TrustedScriptUrl) -> Self {
-        StringOrTrustedScriptUrl::TrustedScriptUrl(value)
-    }
-}
-
-/// One of the platform's types the union `UrlPatternInput` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
-#[derive(Clone)]
-pub enum UrlPatternInput {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
-    String(String),
-    UrlPatternInit(Box<UrlPatternInit>),
-}
-
-impl From<String> for UrlPatternInput {
-    fn from(value: String) -> Self {
-        UrlPatternInput::String(value)
-    }
-}
-
-impl From<&str> for UrlPatternInput {
-    fn from(value: &str) -> Self {
-        UrlPatternInput::String(value.to_string())
-    }
-}
-
-impl From<UrlPatternInit> for UrlPatternInput {
-    fn from(value: UrlPatternInit) -> Self {
-        UrlPatternInput::UrlPatternInit(Box::new(value))
     }
 }

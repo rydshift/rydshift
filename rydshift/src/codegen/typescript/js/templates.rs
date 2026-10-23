@@ -30,7 +30,7 @@ impl<'a> Js<'a> {
                 SPAN,
                 TemplateElementValue {
                     raw: self.str(&raw(text)),
-                    cooked: Some(self.str(text)),
+                    cooked: Some(self.str(text).into()),
                 },
                 position == last,
                 self,

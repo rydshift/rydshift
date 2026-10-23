@@ -72,8 +72,9 @@ pub(super) struct Callbacks {
 pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> ExitCode {
     args.push("-Zno-steal-thir".to_string());
     super::tool::declare_tool(&mut args);
-    let code =
-        rustc_driver::catch_with_exit_code(|| rustc_driver::run_compiler(&args, &mut callbacks));
+    let code = rustc_driver::catch_with_exit_code(|| {
+        rustc_driver::compiler_entrypoint(&args, &mut callbacks)
+    });
     if callbacks.failed {
         return ExitCode::FAILURE;
     }

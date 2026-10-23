@@ -1,385 +1,383 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { GPUCommandEncoder, GPUDeviceLostInfo, GPUQuerySet, GPUQueue, GPURenderBundleEncoder, GPURenderPipeline } from "./part-002.ts";
-import type { WritableStream } from "./part-003.ts";
-import type { DOMException } from "./part-005.ts";
-import type { Blob, File } from "./part-016.ts";
-import type { EventTarget } from "./part-021.ts";
-import type { DOMMatrix } from "./part-024.ts";
-import type { URL } from "./part-038.ts";
-import type { Sensor } from "./part-039.ts";
-import type { FileSystemCreateWritableOptions, FileSystemGetDirectoryOptions, FileSystemGetFileOptions, FileSystemHandleKind, FileSystemHandlePermissionDescriptor, FileSystemReadWriteOptions, FileSystemRemoveOptions, GPUBindGroupDescriptor, GPUBindGroupLayoutDescriptor } from "./part-043.ts";
-import type { GPUBufferDescriptor, GPUBufferMapState, GPUCommandEncoderDescriptor, GPUCompilationMessageType, GPUComputePipelineDescriptor, GPUDeviceDescriptor, GPUErrorFilter, GPUExternalTextureDescriptor, GPUPipelineErrorInit, GPUPipelineErrorReason, GPUPipelineLayoutDescriptor, GPUQuerySetDescriptor, GPURenderBundleEncoderDescriptor, GPURenderPipelineDescriptor, GPURequestAdapterOptions, GPUSamplerDescriptor, GPUShaderModuleDescriptor } from "./part-044.ts";
-import type { GPUTextureDescriptor, GPUTextureDimension, GPUTextureFormat, GPUTextureViewDescriptor, GPUTextureViewDimension } from "./part-045.ts";
-import type { LockManagerSnapshot, LockMode, LockOptions } from "./part-047.ts";
-import type { OrientationSensorOptions, PermissionState } from "./part-049.ts";
-import type { WriteParams } from "./part-055.ts";
+import type { IDBDatabase, IDBObjectStore } from "./part-000.ts";
+import type { SVGAnimatedTransformList, SVGSVGElement } from "./part-002.ts";
+import type { StylePropertyMap } from "./part-006.ts";
+import type { CSSStyleDeclaration } from "./part-007.ts";
+import type { EventTarget } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { DOMStringList, DOMStringMap } from "./part-014.ts";
+import type { TrustedScriptURL } from "./part-029.ts";
+import type { WebGLObject, WebGLTexture } from "./part-033.ts";
+import type { DOMException } from "./part-035.ts";
+import type { DOMPointInit } from "./part-042.ts";
+import type { FocusOptions } from "./part-043.ts";
+import type { IDBTransactionDurability, IDBTransactionMode } from "./part-045.ts";
 
-export interface FileSystemHandle {
-	readonly kind: FileSystemHandleKind;
-	readonly name: string;
-	isSameEntry(other: FileSystemHandle): Promise<boolean>;
-	queryPermission?(descriptor?: FileSystemHandlePermissionDescriptor): Promise<PermissionState>;
-	requestPermission?(descriptor?: FileSystemHandlePermissionDescriptor): Promise<PermissionState>;
+export interface IDBTransaction extends EventTarget {
+	readonly objectStoreNames: DOMStringList;
+	readonly mode: IDBTransactionMode;
+	readonly durability?: IDBTransactionDurability;
+	readonly db: IDBDatabase;
+	readonly error: DOMException | null;
+	objectStore(name: string): IDBObjectStore;
+	commit(): void;
+	abort(): void;
+	onabort: unknown;
+	oncomplete: unknown;
+	onerror: unknown;
 }
 
-export interface FileSystemHandleConstructor extends Function {
-	readonly prototype: FileSystemHandle;
+export interface IDBTransactionConstructor extends Function {
+	readonly prototype: IDBTransaction;
 }
 
-export interface FileSystemFileHandle extends FileSystemHandle {
-	getFile(): Promise<File>;
-	createWritable?(options?: FileSystemCreateWritableOptions): Promise<FileSystemWritableFileStream>;
-}
-
-export interface FileSystemFileHandleConstructor extends Function {
-	readonly prototype: FileSystemFileHandle;
-}
-
-export interface FileSystemDirectoryHandle extends FileSystemHandle {
-	getFileHandle(name: string | URL, options?: FileSystemGetFileOptions): Promise<FileSystemFileHandle>;
-	getDirectoryHandle(name: string | URL, options?: FileSystemGetDirectoryOptions): Promise<FileSystemDirectoryHandle>;
-	removeEntry(name: string | URL, options?: FileSystemRemoveOptions): Promise<void>;
-	resolve(possibleDescendant: FileSystemHandle): Promise<Iterable<string> | null>;
-}
-
-export interface FileSystemDirectoryHandleConstructor extends Function {
-	readonly prototype: FileSystemDirectoryHandle;
-}
-
-export interface FileSystemWritableFileStream extends WritableStream {
-	write(data: ArrayBuffer | ArrayBufferView | Blob | string | URL | WriteParams): Promise<void>;
-	seek(position: number): Promise<void>;
-	truncate(size: number): Promise<void>;
-}
-
-export interface FileSystemWritableFileStreamConstructor extends Function {
-	readonly prototype: FileSystemWritableFileStream;
-}
-
-export interface FileSystemSyncAccessHandle {
-	read(buffer: ArrayBufferLike | ArrayBufferView, options?: FileSystemReadWriteOptions): number;
-	write(buffer: ArrayBufferLike | ArrayBufferView, options?: FileSystemReadWriteOptions): number;
-	truncate(newSize: number): void;
-	getSize(): number;
-	flush(): void;
-	close(): void;
-}
-
-export interface FileSystemSyncAccessHandleConstructor extends Function {
-	readonly prototype: FileSystemSyncAccessHandle;
-}
-
-export interface OrientationSensor extends Sensor {
-	readonly quaternion: Iterable<number> | null;
-	populateMatrix(targetMatrix: unknown | unknown | DOMMatrix): void;
-}
-
-export interface OrientationSensorConstructor extends Function {
-	readonly prototype: OrientationSensor;
-}
-
-export interface AbsoluteOrientationSensor extends OrientationSensor {
+export interface KHR_parallel_shader_compile {
 
 }
 
-export interface AbsoluteOrientationSensorConstructor extends Function {
-	new (sensorOptions?: OrientationSensorOptions): AbsoluteOrientationSensor;
-	readonly prototype: AbsoluteOrientationSensor;
+export interface KHR_parallel_shader_compileConstructor extends Function {
+	readonly prototype: KHR_parallel_shader_compile;
 }
 
-export interface RelativeOrientationSensor extends OrientationSensor {
-
+export interface OES_draw_buffers_indexed {
+	enableiOES(target: number, index: number): void;
+	disableiOES(target: number, index: number): void;
+	blendEquationiOES(buf: number, mode: number): void;
+	blendEquationSeparateiOES(buf: number, modeRGB: number, modeAlpha: number): void;
+	blendFunciOES(buf: number, src: number, dst: number): void;
+	blendFuncSeparateiOES(buf: number, srcRGB: number, dstRGB: number, srcAlpha: number, dstAlpha: number): void;
+	colorMaskiOES(buf: number, r: boolean, g: boolean, b: boolean, a: boolean): void;
 }
 
-export interface RelativeOrientationSensorConstructor extends Function {
-	new (sensorOptions?: OrientationSensorOptions): RelativeOrientationSensor;
-	readonly prototype: RelativeOrientationSensor;
+export interface OES_draw_buffers_indexedConstructor extends Function {
+	readonly prototype: OES_draw_buffers_indexed;
 }
 
-export interface LockManager {
-	request(name: string, callback: Function): Promise<unknown>;
-	request(name: string, options: LockOptions, callback: Function): Promise<unknown>;
-	query(): Promise<LockManagerSnapshot>;
-}
-
-export interface LockManagerConstructor extends Function {
-	readonly prototype: LockManager;
-}
-
-export interface Lock {
-	readonly name: string;
-	readonly mode: LockMode;
-}
-
-export interface LockConstructor extends Function {
-	readonly prototype: Lock;
-}
-
-export interface EXT_frag_depth {
+export interface OES_element_index_uint {
 
 }
 
-export interface EXT_frag_depthConstructor extends Function {
-	readonly prototype: EXT_frag_depth;
+export interface OES_element_index_uintConstructor extends Function {
+	readonly prototype: OES_element_index_uint;
 }
 
-export interface GPUSupportedLimits {
-	readonly maxTextureDimension1D: number;
-	readonly maxTextureDimension2D: number;
-	readonly maxTextureDimension3D: number;
-	readonly maxTextureArrayLayers: number;
-	readonly maxBindGroups: number;
-	readonly maxBindGroupsPlusVertexBuffers: number;
-	readonly maxImmediateSize?: number;
-	readonly maxBindingsPerBindGroup: number;
-	readonly maxDynamicUniformBuffersPerPipelineLayout: number;
-	readonly maxDynamicStorageBuffersPerPipelineLayout: number;
-	readonly maxSampledTexturesPerShaderStage: number;
-	readonly maxSamplersPerShaderStage: number;
-	readonly maxStorageBuffersPerShaderStage: number;
-	readonly maxStorageBuffersInVertexStage?: number;
-	readonly maxStorageBuffersInFragmentStage?: number;
-	readonly maxStorageTexturesPerShaderStage: number;
-	readonly maxStorageTexturesInVertexStage?: number;
-	readonly maxStorageTexturesInFragmentStage?: number;
-	readonly maxUniformBuffersPerShaderStage: number;
-	readonly maxUniformBufferBindingSize: number;
-	readonly maxStorageBufferBindingSize: number;
-	readonly minUniformBufferOffsetAlignment: number;
-	readonly minStorageBufferOffsetAlignment: number;
-	readonly maxVertexBuffers: number;
-	readonly maxBufferSize: number;
-	readonly maxVertexAttributes: number;
-	readonly maxVertexBufferArrayStride: number;
-	readonly maxInterStageShaderVariables: number;
-	readonly maxColorAttachments: number;
-	readonly maxColorAttachmentBytesPerSample: number;
-	readonly maxComputeWorkgroupStorageSize: number;
-	readonly maxComputeInvocationsPerWorkgroup: number;
-	readonly maxComputeWorkgroupSizeX: number;
-	readonly maxComputeWorkgroupSizeY: number;
-	readonly maxComputeWorkgroupSizeZ: number;
-	readonly maxComputeWorkgroupsPerDimension: number;
+export interface OES_fbo_render_mipmap {
+
 }
 
-export interface GPUSupportedLimitsConstructor extends Function {
-	readonly prototype: GPUSupportedLimits;
+export interface OES_fbo_render_mipmapConstructor extends Function {
+	readonly prototype: OES_fbo_render_mipmap;
 }
 
-export interface GPUSupportedFeatures {
-	readonly size: number;
-	has(value: string): boolean;
-	values(): IterableIterator<string>;
+export interface OES_standard_derivatives {
+
 }
 
-export interface GPUSupportedFeaturesConstructor extends Function {
-	readonly prototype: GPUSupportedFeatures;
+export interface OES_standard_derivativesConstructor extends Function {
+	readonly prototype: OES_standard_derivatives;
 }
 
-export interface WGSLLanguageFeatures {
-	readonly size: number;
-	has(value: string): boolean;
-	values(): IterableIterator<string>;
+export interface OES_texture_float {
+
 }
 
-export interface WGSLLanguageFeaturesConstructor extends Function {
-	readonly prototype: WGSLLanguageFeatures;
+export interface OES_texture_floatConstructor extends Function {
+	readonly prototype: OES_texture_float;
 }
 
-export interface GPUAdapterInfo {
-	readonly vendor: string;
-	readonly architecture: string;
-	readonly device: string;
-	readonly description: string;
-	readonly subgroupMinSize?: number;
-	readonly subgroupMaxSize?: number;
-	readonly isFallbackAdapter?: boolean;
+export interface OES_texture_float_linear {
+
 }
 
-export interface GPUAdapterInfoConstructor extends Function {
-	readonly prototype: GPUAdapterInfo;
+export interface OES_texture_float_linearConstructor extends Function {
+	readonly prototype: OES_texture_float_linear;
 }
 
-export interface GPU {
-	requestAdapter(options?: GPURequestAdapterOptions): Promise<GPUAdapter | null>;
-	getPreferredCanvasFormat(): GPUTextureFormat;
-	readonly wgslLanguageFeatures: WGSLLanguageFeatures;
+export interface OES_texture_half_float {
+
 }
 
-export interface GPUConstructor extends Function {
-	readonly prototype: GPU;
+export interface OES_texture_half_floatConstructor extends Function {
+	readonly prototype: OES_texture_half_float;
 }
 
-export interface GPUAdapter {
-	readonly features: GPUSupportedFeatures;
-	readonly limits: GPUSupportedLimits;
-	readonly info?: GPUAdapterInfo;
-	requestDevice(descriptor?: GPUDeviceDescriptor): Promise<GPUDevice>;
+export interface OES_texture_half_float_linear {
+
 }
 
-export interface GPUAdapterConstructor extends Function {
-	readonly prototype: GPUAdapter;
+export interface OES_texture_half_float_linearConstructor extends Function {
+	readonly prototype: OES_texture_half_float_linear;
 }
 
-export interface GPUDevice extends EventTarget {
-	readonly features: GPUSupportedFeatures;
-	readonly limits: GPUSupportedLimits;
-	readonly adapterInfo?: GPUAdapterInfo;
-	readonly queue: GPUQueue;
-	destroy(): void;
-	createBuffer(descriptor: GPUBufferDescriptor): GPUBuffer;
-	createTexture(descriptor: GPUTextureDescriptor): GPUTexture;
-	createSampler(descriptor?: GPUSamplerDescriptor): GPUSampler;
-	importExternalTexture(descriptor: GPUExternalTextureDescriptor): GPUExternalTexture;
-	createBindGroupLayout(descriptor: GPUBindGroupLayoutDescriptor): GPUBindGroupLayout;
-	createPipelineLayout(descriptor: GPUPipelineLayoutDescriptor): GPUPipelineLayout;
-	createBindGroup(descriptor: GPUBindGroupDescriptor): GPUBindGroup;
-	createShaderModule(descriptor: GPUShaderModuleDescriptor): GPUShaderModule;
-	createComputePipeline(descriptor: GPUComputePipelineDescriptor): GPUComputePipeline;
-	createRenderPipeline(descriptor: GPURenderPipelineDescriptor): GPURenderPipeline;
-	createComputePipelineAsync(descriptor: GPUComputePipelineDescriptor): Promise<GPUComputePipeline>;
-	createRenderPipelineAsync(descriptor: GPURenderPipelineDescriptor): Promise<GPURenderPipeline>;
-	createCommandEncoder(descriptor?: GPUCommandEncoderDescriptor): GPUCommandEncoder;
-	createRenderBundleEncoder(descriptor: GPURenderBundleEncoderDescriptor): GPURenderBundleEncoder;
-	createQuerySet(descriptor: GPUQuerySetDescriptor): GPUQuerySet;
-	readonly lost: Promise<GPUDeviceLostInfo>;
-	pushErrorScope(filter: GPUErrorFilter): void;
-	popErrorScope(): Promise<unknown>;
-	onuncapturederror?: unknown;
-	label: string;
+export interface WebGLVertexArrayObjectOES extends WebGLObject {
+
 }
 
-export interface GPUDeviceConstructor extends Function {
-	readonly prototype: GPUDevice;
+export interface WebGLVertexArrayObjectOESConstructor extends Function {
+	readonly prototype: WebGLVertexArrayObjectOES;
 }
 
-export interface GPUBuffer {
-	readonly size: number;
-	readonly usage: number;
-	readonly mapState: GPUBufferMapState;
-	mapAsync(mode: number, offset?: number, size?: number): Promise<void>;
-	getMappedRange(offset?: number, size?: number): ArrayBuffer;
-	unmap(): void;
-	destroy(): void;
-	label: string;
+export interface OES_vertex_array_object {
+	createVertexArrayOES(): WebGLVertexArrayObjectOES;
+	deleteVertexArrayOES(arrayObject: WebGLVertexArrayObjectOES | null): void;
+	isVertexArrayOES(arrayObject: WebGLVertexArrayObjectOES | null): boolean;
+	bindVertexArrayOES(arrayObject: WebGLVertexArrayObjectOES | null): void;
 }
 
-export interface GPUBufferConstructor extends Function {
-	readonly prototype: GPUBuffer;
+export interface OES_vertex_array_objectConstructor extends Function {
+	readonly prototype: OES_vertex_array_object;
 }
 
-export interface GPUTexture {
-	createView(descriptor?: GPUTextureViewDescriptor): GPUTextureView;
-	destroy(): void;
-	readonly width: number;
-	readonly height: number;
-	readonly depthOrArrayLayers: number;
-	readonly mipLevelCount: number;
-	readonly sampleCount: number;
-	readonly dimension: GPUTextureDimension;
-	readonly format: GPUTextureFormat;
-	readonly usage: number;
-	readonly textureBindingViewDimension?: GPUTextureViewDimension | undefined;
-	label: string;
+export interface OVR_multiview2 {
+	framebufferTextureMultiviewOVR(target: number, attachment: number, texture: WebGLTexture | null, level: number, baseViewIndex: number, numViews: number): void;
 }
 
-export interface GPUTextureConstructor extends Function {
-	readonly prototype: GPUTexture;
+export interface OVR_multiview2Constructor extends Function {
+	readonly prototype: OVR_multiview2;
 }
 
-export interface GPUTextureView {
-	label: string;
+export interface SVGElement extends Omit<Element, "className"> {
+	readonly className: SVGAnimatedString;
+	readonly ownerSVGElement: SVGSVGElement | null;
+	readonly viewportElement: SVGElement | null;
+	onanimationstart: unknown;
+	onanimationiteration: unknown;
+	onanimationend: unknown;
+	onanimationcancel?: unknown;
+	ontransitionrun: unknown;
+	ontransitionstart: unknown;
+	ontransitionend: unknown;
+	ontransitioncancel: unknown;
+	onauxclick?: unknown;
+	onbeforeinput: unknown;
+	onbeforematch?: unknown;
+	onblur: unknown;
+	onclick: unknown;
+	oncontextmenu?: unknown;
+	oncopy: unknown;
+	oncut: unknown;
+	ondblclick: unknown;
+	onerror: unknown;
+	onfocus: unknown;
+	oninput: unknown;
+	onkeydown: unknown;
+	onkeypress?: unknown;
+	onkeyup: unknown;
+	onload: unknown;
+	onmousedown: unknown;
+	onmouseenter: unknown;
+	onmouseleave: unknown;
+	onmousemove: unknown;
+	onmouseout: unknown;
+	onmouseover: unknown;
+	onmouseup: unknown;
+	onpaste: unknown;
+	onscroll: unknown;
+	onscrollend?: unknown;
+	onsecuritypolicyviolation: unknown;
+	onwheel?: unknown;
+	onpointerover: unknown;
+	onpointerenter: unknown;
+	onpointerdown: unknown;
+	onpointermove: unknown;
+	onpointerrawupdate?: unknown;
+	onpointerup: unknown;
+	onpointercancel: unknown;
+	onpointerout: unknown;
+	onpointerleave: unknown;
+	ongotpointercapture: unknown;
+	onlostpointercapture: unknown;
+	onselectstart?: unknown;
+	ontouchstart?: unknown;
+	ontouchend?: unknown;
+	ontouchmove?: unknown;
+	ontouchcancel?: unknown;
+	onbeforexrselect?: unknown;
+	readonly dataset: DOMStringMap;
+	nonce: string;
+	autofocus: boolean;
+	tabIndex: number;
+	focus(options?: FocusOptions): void;
+	blur(): void;
+	readonly attributeStyleMap?: StylePropertyMap;
+	readonly style: CSSStyleDeclaration;
 }
 
-export interface GPUTextureViewConstructor extends Function {
-	readonly prototype: GPUTextureView;
+export interface SVGElementConstructor extends Function {
+	readonly prototype: SVGElement;
 }
 
-export interface GPUExternalTexture {
-	label: string;
+export interface SVGGraphicsElement extends SVGElement {
+	readonly transform: SVGAnimatedTransformList;
+	readonly requiredExtensions: SVGStringList;
+	readonly systemLanguage: SVGStringList;
 }
 
-export interface GPUExternalTextureConstructor extends Function {
-	readonly prototype: GPUExternalTexture;
+export interface SVGGraphicsElementConstructor extends Function {
+	readonly prototype: SVGGraphicsElement;
 }
 
-export interface GPUSampler {
-	label: string;
+export interface SVGGeometryElement extends SVGGraphicsElement {
+	readonly pathLength: SVGAnimatedNumber;
+	isPointInFill(point?: DOMPointInit): boolean;
+	isPointInStroke(point?: DOMPointInit): boolean;
+	getTotalLength(): number;
 }
 
-export interface GPUSamplerConstructor extends Function {
-	readonly prototype: GPUSampler;
+export interface SVGGeometryElementConstructor extends Function {
+	readonly prototype: SVGGeometryElement;
 }
 
-export interface GPUBindGroupLayout {
-	label: string;
+export interface SVGNumber {
+	value: number;
 }
 
-export interface GPUBindGroupLayoutConstructor extends Function {
-	readonly prototype: GPUBindGroupLayout;
+export interface SVGNumberConstructor extends Function {
+	readonly prototype: SVGNumber;
 }
 
-export interface GPUBindGroup {
-	label: string;
+export interface SVGLength {
+	readonly unitType: number;
+	value: number;
+	valueInSpecifiedUnits: number;
+	valueAsString: string;
+	newValueSpecifiedUnits(unitType: number, valueInSpecifiedUnits: number): void;
+	convertToSpecifiedUnits(unitType: number): void;
 }
 
-export interface GPUBindGroupConstructor extends Function {
-	readonly prototype: GPUBindGroup;
+export interface SVGLengthConstructor extends Function {
+	readonly prototype: SVGLength;
 }
 
-export interface GPUPipelineLayout {
-	label: string;
+export interface SVGAngle {
+	readonly unitType: number;
+	value: number;
+	valueInSpecifiedUnits: number;
+	valueAsString: string;
+	newValueSpecifiedUnits(unitType: number, valueInSpecifiedUnits: number): void;
+	convertToSpecifiedUnits(unitType: number): void;
 }
 
-export interface GPUPipelineLayoutConstructor extends Function {
-	readonly prototype: GPUPipelineLayout;
+export interface SVGAngleConstructor extends Function {
+	readonly prototype: SVGAngle;
 }
 
-export interface GPUShaderModule {
-	getCompilationInfo(): Promise<GPUCompilationInfo>;
-	label: string;
-}
-
-export interface GPUShaderModuleConstructor extends Function {
-	readonly prototype: GPUShaderModule;
-}
-
-export interface GPUCompilationMessage {
-	readonly message: string;
-	readonly type: GPUCompilationMessageType;
-	readonly lineNum: number;
-	readonly linePos: number;
-	readonly offset: number;
+export interface SVGNumberList {
 	readonly length: number;
+	readonly numberOfItems: number;
+	clear(): void;
+	initialize(newItem: SVGNumber): SVGNumber;
+	getItem(index: number): SVGNumber;
+	insertItemBefore(newItem: SVGNumber, index: number): SVGNumber;
+	replaceItem(newItem: SVGNumber, index: number): SVGNumber;
+	removeItem(index: number): SVGNumber;
+	appendItem(newItem: SVGNumber): SVGNumber;
 }
 
-export interface GPUCompilationMessageConstructor extends Function {
-	readonly prototype: GPUCompilationMessage;
+export interface SVGNumberListConstructor extends Function {
+	readonly prototype: SVGNumberList;
 }
 
-export interface GPUCompilationInfo {
-	readonly messages: Iterable<GPUCompilationMessage>;
+export interface SVGLengthList {
+	readonly length: number;
+	readonly numberOfItems: number;
+	clear(): void;
+	initialize(newItem: SVGLength): SVGLength;
+	getItem(index: number): SVGLength;
+	insertItemBefore(newItem: SVGLength, index: number): SVGLength;
+	replaceItem(newItem: SVGLength, index: number): SVGLength;
+	removeItem(index: number): SVGLength;
+	appendItem(newItem: SVGLength): SVGLength;
 }
 
-export interface GPUCompilationInfoConstructor extends Function {
-	readonly prototype: GPUCompilationInfo;
+export interface SVGLengthListConstructor extends Function {
+	readonly prototype: SVGLengthList;
 }
 
-export interface GPUPipelineError extends DOMException {
-	readonly reason: GPUPipelineErrorReason;
+export interface SVGStringList {
+	readonly length: number;
+	readonly numberOfItems: number;
+	clear(): void;
+	initialize(newItem: string): string;
+	getItem(index: number): string;
+	insertItemBefore(newItem: string, index: number): string;
+	replaceItem(newItem: string, index: number): string;
+	removeItem(index: number): string;
+	appendItem(newItem: string): string;
 }
 
-export interface GPUPipelineErrorConstructor extends Function {
-	new (message?: string, options?: GPUPipelineErrorInit): GPUPipelineError;
-	readonly prototype: GPUPipelineError;
+export interface SVGStringListConstructor extends Function {
+	readonly prototype: SVGStringList;
 }
 
-export interface GPUComputePipeline {
-	label: string;
-	getBindGroupLayout(index: number): GPUBindGroupLayout;
+export interface SVGAnimatedBoolean {
+	baseVal: boolean;
+	readonly animVal: boolean;
 }
 
-export interface GPUComputePipelineConstructor extends Function {
-	readonly prototype: GPUComputePipeline;
+export interface SVGAnimatedBooleanConstructor extends Function {
+	readonly prototype: SVGAnimatedBoolean;
+}
+
+export interface SVGAnimatedEnumeration {
+	baseVal: number;
+	readonly animVal: number;
+}
+
+export interface SVGAnimatedEnumerationConstructor extends Function {
+	readonly prototype: SVGAnimatedEnumeration;
+}
+
+export interface SVGAnimatedInteger {
+	baseVal: number;
+	readonly animVal: number;
+}
+
+export interface SVGAnimatedIntegerConstructor extends Function {
+	readonly prototype: SVGAnimatedInteger;
+}
+
+export interface SVGAnimatedNumber {
+	baseVal: number;
+	readonly animVal: number;
+}
+
+export interface SVGAnimatedNumberConstructor extends Function {
+	readonly prototype: SVGAnimatedNumber;
+}
+
+export interface SVGAnimatedLength {
+	readonly baseVal: SVGLength;
+	readonly animVal: SVGLength;
+}
+
+export interface SVGAnimatedLengthConstructor extends Function {
+	readonly prototype: SVGAnimatedLength;
+}
+
+export interface SVGAnimatedAngle {
+	readonly baseVal: SVGAngle;
+	readonly animVal: SVGAngle;
+}
+
+export interface SVGAnimatedAngleConstructor extends Function {
+	readonly prototype: SVGAnimatedAngle;
+}
+
+export interface SVGAnimatedString {
+	baseVal: string | TrustedScriptURL;
+	readonly animVal: string;
+}
+
+export interface SVGAnimatedStringConstructor extends Function {
+	readonly prototype: SVGAnimatedString;
+}
+
+export interface SVGAnimatedRect {
+
+}
+
+export interface SVGAnimatedRectConstructor extends Function {
+	readonly prototype: SVGAnimatedRect;
 }
 

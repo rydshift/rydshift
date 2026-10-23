@@ -3,145 +3,122 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl CustomStateSet {
-    /// `CustomStateSet.size`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
-    pub fn size(&self) -> u32 {
+impl DataTransfer {
+    /// `new DataTransfer(..)`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(constructor = "DataTransfer"))]
+    pub fn new(scope: &Window) -> DataTransfer {
+        match scope.absent {}
+    }
+
+    /// `DataTransfer.dropEffect`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "dropEffect"))]
+    pub fn drop_effect(&self) -> String {
         match self.absent {}
     }
 
-    /// `CustomStateSet.has`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
-    pub fn has(&self, value: &str) -> bool {
+    /// `DataTransfer.dropEffect`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "dropEffect"))]
+    pub fn set_drop_effect(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `CustomStateSet.values`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
-    pub fn values(&self) -> Vec<String> {
+    /// `DataTransfer.effectAllowed`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "effectAllowed"))]
+    pub fn effect_allowed(&self) -> String {
         match self.absent {}
     }
 
-    /// `CustomStateSet.add`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.add`).
-    #[cfg_attr(rydshift, rydshift::host(method = "add"))]
-    pub fn add(&self, value: &str) -> CustomStateSet {
+    /// `DataTransfer.effectAllowed`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "effectAllowed"))]
+    pub fn set_effect_allowed(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `CustomStateSet.delete`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.delete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
-    pub fn delete(&self, value: &str) -> bool {
-        let _ = value;
+    /// `DataTransfer.items`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "items"))]
+    pub fn items(&self) -> DataTransferItemList {
         match self.absent {}
     }
 
-    /// `CustomStateSet.clear`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.clear`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
-    pub fn clear(&self) {
+    /// `DataTransfer.setDragImage`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "setDragImage"))]
+    pub fn set_drag_image(&self, image: &Element, x: i32, y: i32) {
+        let _ = (image, x, y);
         match self.absent {}
     }
-}
 
-/// `VisibilityStateEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/VisibilityStateEntry).
-/// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry`).
-#[cfg_attr(rydshift, rydshift::host(interface = "VisibilityStateEntry"))]
-pub struct VisibilityStateEntry {
-    pub(in crate::sys) parent: PerformanceEntry,
-}
-
-impl std::ops::Deref for VisibilityStateEntry {
-    type Target = PerformanceEntry;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &PerformanceEntry {
-        &self.parent
-    }
-}
-
-impl Clone for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+    /// `DataTransfer.types`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "types"))]
+    pub fn types(&self) -> Vec<String> {
         match self.absent {}
     }
-}
 
-impl PartialEq for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `DataTransfer.getData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getData"))]
+    pub fn get_data(&self, format: &str) -> String {
+        let _ = format;
+        match self.absent {}
+    }
+
+    /// `DataTransfer.setData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "setData"))]
+    pub fn set_data(&self, format: &str, data: &str) {
+        let _ = (format, data);
         match self.absent {}
     }
 }
 
-impl Eq for VisibilityStateEntry {}
+impl DataTransfer {
+    /// `DataTransfer.clearData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "clearData"))]
+    pub fn clear_data(&self) {
+        match self.absent {}
+    }
 
-impl Handle for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `DataTransfer.clearData`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "clearData"))]
+    pub fn clear_data_with_format(&self, format: &str) {
+        let _ = format;
+        match self.absent {}
+    }
+
+    /// `DataTransfer.files`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "files"))]
+    pub fn files(&self) -> FileList {
         match self.absent {}
     }
 }
 
-impl Interface for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VisibilityStateEntry"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl VisibilityStateEntry {
-    /// `VisibilityStateEntry.name`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `VisibilityStateEntry.entryType`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.entryType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "entryType"))]
-    pub fn entry_type(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `VisibilityStateEntry.startTime`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.startTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "startTime"))]
-    pub fn start_time(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `VisibilityStateEntry.duration`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.duration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
-    pub fn duration(&self) -> u32 {
-        match self.absent {}
-    }
-}
-
-/// `UserActivation`: [MDN](https://developer.mozilla.org/docs/Web/API/UserActivation).
+/// `DataTransferItemList`: [MDN](https://developer.mozilla.org/docs/Web/API/DataTransferItemList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "UserActivation"))]
-pub struct UserActivation {
+#[cfg_attr(rydshift, rydshift::host(interface = "DataTransferItemList"))]
+pub struct DataTransferItemList {
     pub(in crate::sys) absent: Absent,
 }
 
-impl Clone for UserActivation {
+impl Clone for DataTransferItemList {
     #[cfg_attr(rydshift, rydshift::host(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PartialEq for UserActivation {
+impl PartialEq for DataTransferItemList {
     #[cfg_attr(rydshift, rydshift::host(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
@@ -149,34 +126,65 @@ impl PartialEq for UserActivation {
     }
 }
 
-impl Eq for UserActivation {}
+impl Eq for DataTransferItemList {}
 
-impl Handle for UserActivation {
+impl Handle for DataTransferItemList {
     #[cfg_attr(rydshift, rydshift::host(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
-impl Interface for UserActivation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "UserActivation"))]
+impl Interface for DataTransferItemList {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "DataTransferItemList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
-impl UserActivation {
-    /// `UserActivation.hasBeenActive`.
+impl DataTransferItemList {
+    /// `DataTransferItemList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hasBeenActive"))]
-    pub fn has_been_active(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `UserActivation.isActive`.
+    /// `DataTransferItemList.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isActive"))]
-    pub fn is_active(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
+    pub fn add_with_str_and_str(
+        &self,
+        data: &str,
+        type_: &str,
+    ) -> Result<Option<DataTransferItem>, NotSupportedError> {
+        let _ = (data, type_);
+        match self.absent {}
+    }
+
+    /// `DataTransferItemList.add`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
+    pub fn add_with_file(
+        &self,
+        data: &File,
+    ) -> Result<Option<DataTransferItem>, NotSupportedError> {
+        let _ = data;
+        match self.absent {}
+    }
+
+    /// `DataTransferItemList.remove`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "remove", throws))]
+    pub fn remove(&self, index: u32) -> Result<(), InvalidStateError> {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `DataTransferItemList.clear`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "clear", throws))]
+    pub fn clear(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 }

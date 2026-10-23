@@ -121,25 +121,6 @@ impl WorkerGlobalScopeOnonline {
     }
 }
 
-/// Proof that the scope has `WorkerGlobalScope.trustedTypes`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.trustedTypes`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct WorkerGlobalScopeTrustedTypes {
-    _detected: (),
-}
-
-impl WorkerGlobalScopeTrustedTypes {
-    /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "WorkerGlobalScope.trustedTypes")
-    )]
-    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
-        match scope.absent {}
-    }
-}
-
 /// Proof that the scope has `WorkerGlobalScope.scheduler`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.scheduler`).
 #[cfg_attr(rydshift, rydshift::host(token))]
@@ -153,6 +134,25 @@ impl WorkerGlobalScopeScheduler {
     #[cfg_attr(
         rydshift,
         rydshift::host(detect_member = "WorkerGlobalScope.scheduler")
+    )]
+    pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `WorkerGlobalScope.trustedTypes`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.trustedTypes`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct WorkerGlobalScopeTrustedTypes {
+    _detected: (),
+}
+
+impl WorkerGlobalScopeTrustedTypes {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(detect_member = "WorkerGlobalScope.trustedTypes")
     )]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}

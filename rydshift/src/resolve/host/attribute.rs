@@ -138,7 +138,7 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// What `attribute` says of `def_id`, or `None` once it is reported that it says nothing.
-    fn parsed(&self, def_id: DefId, attribute: &rustc_hir::Attribute) -> Option<HostItem> {
+    fn parsed(&self, def_id: DefId, attribute: &rustc_attr_ir::Attribute) -> Option<HostItem> {
         let Some(list) = attribute.meta_item_list() else {
             self.error(
                 attribute.span(),

@@ -17,10 +17,10 @@ pub struct KeyboardEventInit {
     pub view: Option<Option<Window>>,
     #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
-    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "ctrlKey"))]
     pub ctrl_key: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "shiftKey"))]
@@ -79,10 +79,10 @@ pub struct CompositionEventInit {
     pub view: Option<Option<Window>>,
     #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
-    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    pub which: Option<u32>,
     #[cfg_attr(rydshift, rydshift::host(member = "data"))]
     pub data: Option<String>,
 }

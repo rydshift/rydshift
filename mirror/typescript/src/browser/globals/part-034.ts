@@ -1,404 +1,406 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { IDBFactory, Presentation, Scheduling } from "./part-000.ts";
-import type { GPU, LockManager } from "./part-001.ts";
-import type { ReadableStream } from "./part-003.ts";
-import type { Keyboard, USB } from "./part-004.ts";
-import type { Performance, TrustedHTML, TrustedScript, TrustedScriptURL, TrustedTypePolicyFactory } from "./part-005.ts";
-import type { Clipboard } from "./part-006.ts";
-import type { AudioSession, MediaCapabilities, Permissions, Serial } from "./part-007.ts";
-import type { ContactsManager } from "./part-008.ts";
-import type { DevicePosture, FontFaceSet, MIDIAccess } from "./part-009.ts";
-import type { Bluetooth } from "./part-013.ts";
-import type { FencedFrameConfig, FormData } from "./part-014.ts";
-import type { WindowControlsOverlay } from "./part-015.ts";
-import type { Blob } from "./part-016.ts";
-import type { XRSystem } from "./part-017.ts";
-import type { CredentialsContainer, WakeLock } from "./part-018.ts";
-import type { SVGImageElement } from "./part-019.ts";
-import type { Event, EventTarget, NetworkInformation, Node } from "./part-021.ts";
-import type { Document } from "./part-022.ts";
-import type { BatteryManager, ViewTransition, VirtualKeyboard } from "./part-024.ts";
-import type { CacheStorage, HID, MediaKeySystemAccess, NavigatorManagedData, ServiceWorkerContainer } from "./part-025.ts";
-import type { Ink, StorageBucketManager, StorageManager } from "./part-026.ts";
-import type { Request, Response, Scheduler, VideoFrame } from "./part-027.ts";
-import type { HTMLImageElement, HTMLMediaElement, HTMLVideoElement } from "./part-029.ts";
-import type { HTMLCanvasElement } from "./part-031.ts";
-import type { OffscreenCanvas, UserActivation } from "./part-032.ts";
-import type { AudioContext, WorkerLocation, WorkerNavigator } from "./part-035.ts";
-import type { Geolocation, NavigatorLogin, NavigatorUAData } from "./part-037.ts";
-import type { Crypto, Gamepad, URL } from "./part-038.ts";
-import type { MediaDevices, URLSearchParams } from "./part-039.ts";
-import type { AutoplayPolicy, AutoplayPolicyMediaType } from "./part-040.ts";
-import type { DOMParserSupportedType } from "./part-042.ts";
-import type { ErrorEventInit, EventSourceInit } from "./part-043.ts";
-import type { ImageBitmapOptions, ImageDataPixelFormat, ImageDataSettings } from "./part-046.ts";
-import type { MIDIOptions, MediaKeySystemConfiguration } from "./part-047.ts";
-import type { MessageEventInit } from "./part-048.ts";
-import type { PageRevealEventInit, PageTransitionEventInit } from "./part-049.ts";
-import type { PredefinedColorSpace, PromiseRejectionEventInit } from "./part-050.ts";
-import type { RelatedApplication, RequestInit, SanitizerAttributeNamespace, SanitizerConfig, SanitizerElementNamespace, SanitizerElementNamespaceWithAttributes, SanitizerPresets, SanitizerProcessingInstruction } from "./part-052.ts";
-import type { ShareData, StructuredSerializeOptions } from "./part-053.ts";
-import type { WorkerScope } from "./part-059.ts";
+import type { EventTarget } from "./part-008.ts";
+import type { HTMLImageElement } from "./part-015.ts";
+import type { HTMLVideoElement } from "./part-016.ts";
+import type { HTMLCanvasElement, OffscreenCanvas } from "./part-018.ts";
+import type { ImageBitmap, ImageData } from "./part-021.ts";
+import type { VideoFrame } from "./part-032.ts";
+import type { WebGLActiveInfo, WebGLBuffer, WebGLFramebuffer, WebGLProgram, WebGLQuery, WebGLRenderbuffer, WebGLSampler, WebGLShader, WebGLShaderPrecisionFormat, WebGLSync, WebGLTexture, WebGLTransformFeedback, WebGLUniformLocation, WebGLVertexArrayObject } from "./part-033.ts";
+import type { GPUBindGroup, GPUBindGroupLayout, GPUBuffer, GPUCommandEncoder, GPUComputePipeline, GPUDeviceLostInfo, GPUExternalTexture, GPUPipelineLayout, GPUQuerySet, GPUQueue, GPURenderBundleEncoder, GPURenderPipeline, GPUSampler, GPUShaderModule, GPUTexture } from "./part-035.ts";
+import type { GPUBindGroupDescriptor } from "./part-043.ts";
+import type { GPUBindGroupLayoutDescriptor, GPUBufferDescriptor, GPUCommandEncoderDescriptor, GPUComputePipelineDescriptor, GPUDeviceDescriptor, GPUErrorFilter, GPUExternalTextureDescriptor, GPUPipelineLayoutDescriptor, GPUQuerySetDescriptor, GPURenderBundleEncoderDescriptor, GPURenderPipelineDescriptor, GPURequestAdapterOptions, GPUSamplerDescriptor } from "./part-044.ts";
+import type { GPUShaderModuleDescriptor, GPUTextureDescriptor, GPUTextureFormat } from "./part-045.ts";
+import type { PredefinedColorSpace } from "./part-050.ts";
+import type { WebGLContextAttributes } from "./part-055.ts";
 
-export interface PageRevealEvent extends Event {
-	readonly viewTransition?: ViewTransition | null;
+export interface WebGL2RenderingContext {
+	readonly canvas: HTMLCanvasElement | OffscreenCanvas;
+	readonly drawingBufferWidth: number;
+	readonly drawingBufferHeight: number;
+	readonly drawingBufferFormat?: number;
+	drawingBufferColorSpace?: PredefinedColorSpace;
+	unpackColorSpace?: PredefinedColorSpace;
+	getContextAttributes(): WebGLContextAttributes | null;
+	isContextLost(): boolean;
+	getSupportedExtensions(): Iterable<string> | null;
+	getExtension(name: string): unknown;
+	drawingBufferStorage?(sizedFormat: number, width: number, height: number): void;
+	activeTexture(texture: number): void;
+	attachShader(program: WebGLProgram, shader: WebGLShader): void;
+	bindAttribLocation(program: WebGLProgram, index: number, name: string): void;
+	bindBuffer(target: number, buffer: WebGLBuffer | null): void;
+	bindFramebuffer(target: number, framebuffer: WebGLFramebuffer | null): void;
+	bindRenderbuffer(target: number, renderbuffer: WebGLRenderbuffer | null): void;
+	bindTexture(target: number, texture: WebGLTexture | null): void;
+	blendColor(red: number, green: number, blue: number, alpha: number): void;
+	blendEquation(mode: number): void;
+	blendEquationSeparate(modeRGB: number, modeAlpha: number): void;
+	blendFunc(sfactor: number, dfactor: number): void;
+	blendFuncSeparate(srcRGB: number, dstRGB: number, srcAlpha: number, dstAlpha: number): void;
+	checkFramebufferStatus(target: number): number;
+	clear(mask: number): void;
+	clearColor(red: number, green: number, blue: number, alpha: number): void;
+	clearDepth(depth: number): void;
+	clearStencil(s: number): void;
+	colorMask(red: boolean, green: boolean, blue: boolean, alpha: boolean): void;
+	compileShader(shader: WebGLShader): void;
+	copyTexImage2D(target: number, level: number, internalformat: number, x: number, y: number, width: number, height: number, border: number): void;
+	copyTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, x: number, y: number, width: number, height: number): void;
+	createBuffer(): WebGLBuffer;
+	createFramebuffer(): WebGLFramebuffer;
+	createProgram(): WebGLProgram;
+	createRenderbuffer(): WebGLRenderbuffer;
+	createShader(type: number): WebGLShader | null;
+	createTexture(): WebGLTexture;
+	cullFace(mode: number): void;
+	deleteBuffer(buffer: WebGLBuffer | null): void;
+	deleteFramebuffer(framebuffer: WebGLFramebuffer | null): void;
+	deleteProgram(program: WebGLProgram | null): void;
+	deleteRenderbuffer(renderbuffer: WebGLRenderbuffer | null): void;
+	deleteShader(shader: WebGLShader | null): void;
+	deleteTexture(texture: WebGLTexture | null): void;
+	depthFunc(func: number): void;
+	depthMask(flag: boolean): void;
+	depthRange(zNear: number, zFar: number): void;
+	detachShader(program: WebGLProgram, shader: WebGLShader): void;
+	disable(cap: number): void;
+	disableVertexAttribArray(index: number): void;
+	drawArrays(mode: number, first: number, count: number): void;
+	drawElements(mode: number, count: number, type: number, offset: number): void;
+	enable(cap: number): void;
+	enableVertexAttribArray(index: number): void;
+	finish(): void;
+	flush(): void;
+	framebufferRenderbuffer(target: number, attachment: number, renderbuffertarget: number, renderbuffer: WebGLRenderbuffer | null): void;
+	framebufferTexture2D(target: number, attachment: number, textarget: number, texture: WebGLTexture | null, level: number): void;
+	frontFace(mode: number): void;
+	generateMipmap(target: number): void;
+	getActiveAttrib(program: WebGLProgram, index: number): WebGLActiveInfo | null;
+	getActiveUniform(program: WebGLProgram, index: number): WebGLActiveInfo | null;
+	getAttachedShaders(program: WebGLProgram): Iterable<WebGLShader> | null;
+	getAttribLocation(program: WebGLProgram, name: string): number;
+	getBufferParameter(target: number, pname: number): unknown;
+	getParameter(pname: number): unknown;
+	getError(): number;
+	getFramebufferAttachmentParameter(target: number, attachment: number, pname: number): unknown;
+	getProgramParameter(program: WebGLProgram, pname: number): unknown;
+	getProgramInfoLog(program: WebGLProgram): string | null;
+	getRenderbufferParameter(target: number, pname: number): unknown;
+	getShaderParameter(shader: WebGLShader, pname: number): unknown;
+	getShaderPrecisionFormat(shadertype: number, precisiontype: number): WebGLShaderPrecisionFormat | null;
+	getShaderInfoLog(shader: WebGLShader): string | null;
+	getShaderSource(shader: WebGLShader): string | null;
+	getTexParameter(target: number, pname: number): unknown;
+	getUniform(program: WebGLProgram, location: WebGLUniformLocation): unknown;
+	getUniformLocation(program: WebGLProgram, name: string): WebGLUniformLocation | null;
+	getVertexAttrib(index: number, pname: number): unknown;
+	getVertexAttribOffset(index: number, pname: number): number;
+	hint(target: number, mode: number): void;
+	isBuffer(buffer: WebGLBuffer | null): boolean;
+	isEnabled(cap: number): boolean;
+	isFramebuffer(framebuffer: WebGLFramebuffer | null): boolean;
+	isProgram(program: WebGLProgram | null): boolean;
+	isRenderbuffer(renderbuffer: WebGLRenderbuffer | null): boolean;
+	isShader(shader: WebGLShader | null): boolean;
+	isTexture(texture: WebGLTexture | null): boolean;
+	lineWidth(width: number): void;
+	linkProgram(program: WebGLProgram): void;
+	pixelStorei(pname: number, param: number): void;
+	polygonOffset(factor: number, units: number): void;
+	renderbufferStorage(target: number, internalformat: number, width: number, height: number): void;
+	sampleCoverage(value: number, invert: boolean): void;
+	scissor(x: number, y: number, width: number, height: number): void;
+	shaderSource(shader: WebGLShader, source: string): void;
+	stencilFunc(func: number, ref: number, mask: number): void;
+	stencilFuncSeparate(face: number, func: number, ref: number, mask: number): void;
+	stencilMask(mask: number): void;
+	stencilMaskSeparate(face: number, mask: number): void;
+	stencilOp(fail: number, zfail: number, zpass: number): void;
+	stencilOpSeparate(face: number, fail: number, zfail: number, zpass: number): void;
+	texParameterf(target: number, pname: number, param: number): void;
+	texParameteri(target: number, pname: number, param: number): void;
+	uniform1f(location: WebGLUniformLocation | null, x: number): void;
+	uniform2f(location: WebGLUniformLocation | null, x: number, y: number): void;
+	uniform3f(location: WebGLUniformLocation | null, x: number, y: number, z: number): void;
+	uniform4f(location: WebGLUniformLocation | null, x: number, y: number, z: number, w: number): void;
+	uniform1i(location: WebGLUniformLocation | null, x: number): void;
+	uniform2i(location: WebGLUniformLocation | null, x: number, y: number): void;
+	uniform3i(location: WebGLUniformLocation | null, x: number, y: number, z: number): void;
+	uniform4i(location: WebGLUniformLocation | null, x: number, y: number, z: number, w: number): void;
+	useProgram(program: WebGLProgram | null): void;
+	validateProgram(program: WebGLProgram): void;
+	vertexAttrib1f(index: number, x: number): void;
+	vertexAttrib2f(index: number, x: number, y: number): void;
+	vertexAttrib3f(index: number, x: number, y: number, z: number): void;
+	vertexAttrib4f(index: number, x: number, y: number, z: number, w: number): void;
+	vertexAttrib1fv(index: number, values: unknown | Iterable<number>): void;
+	vertexAttrib2fv(index: number, values: unknown | Iterable<number>): void;
+	vertexAttrib3fv(index: number, values: unknown | Iterable<number>): void;
+	vertexAttrib4fv(index: number, values: unknown | Iterable<number>): void;
+	vertexAttribPointer(index: number, size: number, type: number, normalized: boolean, stride: number, offset: number): void;
+	viewport(x: number, y: number, width: number, height: number): void;
+	makeXRCompatible?(): Promise<void>;
+	copyBufferSubData(readTarget: number, writeTarget: number, readOffset: number, writeOffset: number, size: number): void;
+	getBufferSubData(target: number, srcByteOffset: number, dstBuffer: ArrayBufferView, dstOffset?: number, length?: number): void;
+	blitFramebuffer(srcX0: number, srcY0: number, srcX1: number, srcY1: number, dstX0: number, dstY0: number, dstX1: number, dstY1: number, mask: number, filter: number): void;
+	framebufferTextureLayer(target: number, attachment: number, texture: WebGLTexture | null, level: number, layer: number): void;
+	invalidateFramebuffer(target: number, attachments: Iterable<number>): void;
+	invalidateSubFramebuffer(target: number, attachments: Iterable<number>, x: number, y: number, width: number, height: number): void;
+	readBuffer(src: number): void;
+	getInternalformatParameter(target: number, internalformat: number, pname: number): unknown;
+	renderbufferStorageMultisample(target: number, samples: number, internalformat: number, width: number, height: number): void;
+	texStorage2D(target: number, levels: number, internalformat: number, width: number, height: number): void;
+	texStorage3D(target: number, levels: number, internalformat: number, width: number, height: number, depth: number): void;
+	texImage3D(target: number, level: number, internalformat: number, width: number, height: number, depth: number, border: number, format: number, type: number, pboOffset: number): void;
+	texImage3D(target: number, level: number, internalformat: number, width: number, height: number, depth: number, border: number, format: number, type: number, source: ImageBitmap | ImageData | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | OffscreenCanvas | VideoFrame): void;
+	texImage3D(target: number, level: number, internalformat: number, width: number, height: number, depth: number, border: number, format: number, type: number, srcData: ArrayBufferView | null): void;
+	texImage3D(target: number, level: number, internalformat: number, width: number, height: number, depth: number, border: number, format: number, type: number, srcData: ArrayBufferView, srcOffset: number): void;
+	texSubImage3D(target: number, level: number, xoffset: number, yoffset: number, zoffset: number, width: number, height: number, depth: number, format: number, type: number, pboOffset: number): void;
+	texSubImage3D(target: number, level: number, xoffset: number, yoffset: number, zoffset: number, width: number, height: number, depth: number, format: number, type: number, source: ImageBitmap | ImageData | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | OffscreenCanvas | VideoFrame): void;
+	texSubImage3D(target: number, level: number, xoffset: number, yoffset: number, zoffset: number, width: number, height: number, depth: number, format: number, type: number, srcData: ArrayBufferView | null, srcOffset?: number): void;
+	copyTexSubImage3D(target: number, level: number, xoffset: number, yoffset: number, zoffset: number, x: number, y: number, width: number, height: number): void;
+	compressedTexImage3D(target: number, level: number, internalformat: number, width: number, height: number, depth: number, border: number, imageSize: number, offset: number): void;
+	compressedTexImage3D(target: number, level: number, internalformat: number, width: number, height: number, depth: number, border: number, srcData: ArrayBufferView, srcOffset?: number, srcLengthOverride?: number): void;
+	compressedTexSubImage3D(target: number, level: number, xoffset: number, yoffset: number, zoffset: number, width: number, height: number, depth: number, format: number, imageSize: number, offset: number): void;
+	compressedTexSubImage3D(target: number, level: number, xoffset: number, yoffset: number, zoffset: number, width: number, height: number, depth: number, format: number, srcData: ArrayBufferView, srcOffset?: number, srcLengthOverride?: number): void;
+	getFragDataLocation(program: WebGLProgram, name: string): number;
+	uniform1ui(location: WebGLUniformLocation | null, v0: number): void;
+	uniform2ui(location: WebGLUniformLocation | null, v0: number, v1: number): void;
+	uniform3ui(location: WebGLUniformLocation | null, v0: number, v1: number, v2: number): void;
+	uniform4ui(location: WebGLUniformLocation | null, v0: number, v1: number, v2: number, v3: number): void;
+	uniform1uiv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform2uiv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform3uiv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform4uiv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix3x2fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix4x2fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix2x3fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix4x3fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix2x4fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix3x4fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	vertexAttribI4i(index: number, x: number, y: number, z: number, w: number): void;
+	vertexAttribI4iv(index: number, values: unknown | Iterable<number>): void;
+	vertexAttribI4ui(index: number, x: number, y: number, z: number, w: number): void;
+	vertexAttribI4uiv(index: number, values: unknown | Iterable<number>): void;
+	vertexAttribIPointer(index: number, size: number, type: number, stride: number, offset: number): void;
+	vertexAttribDivisor(index: number, divisor: number): void;
+	drawArraysInstanced(mode: number, first: number, count: number, instanceCount: number): void;
+	drawElementsInstanced(mode: number, count: number, type: number, offset: number, instanceCount: number): void;
+	drawRangeElements(mode: number, start: number, end: number, count: number, type: number, offset: number): void;
+	drawBuffers(buffers: Iterable<number>): void;
+	clearBufferfv(buffer: number, drawbuffer: number, values: unknown | Iterable<number>, srcOffset?: number): void;
+	clearBufferiv(buffer: number, drawbuffer: number, values: unknown | Iterable<number>, srcOffset?: number): void;
+	clearBufferuiv(buffer: number, drawbuffer: number, values: unknown | Iterable<number>, srcOffset?: number): void;
+	clearBufferfi(buffer: number, drawbuffer: number, depth: number, stencil: number): void;
+	createQuery(): WebGLQuery;
+	deleteQuery(query: WebGLQuery | null): void;
+	isQuery(query: WebGLQuery | null): boolean;
+	beginQuery(target: number, query: WebGLQuery): void;
+	endQuery(target: number): void;
+	getQuery(target: number, pname: number): WebGLQuery | null;
+	getQueryParameter(query: WebGLQuery, pname: number): unknown;
+	createSampler(): WebGLSampler;
+	deleteSampler(sampler: WebGLSampler | null): void;
+	isSampler(sampler: WebGLSampler | null): boolean;
+	bindSampler(unit: number, sampler: WebGLSampler | null): void;
+	samplerParameteri(sampler: WebGLSampler, pname: number, param: number): void;
+	samplerParameterf(sampler: WebGLSampler, pname: number, param: number): void;
+	getSamplerParameter(sampler: WebGLSampler, pname: number): unknown;
+	fenceSync(condition: number, flags: number): WebGLSync | null;
+	isSync(sync: WebGLSync | null): boolean;
+	deleteSync(sync: WebGLSync | null): void;
+	clientWaitSync(sync: WebGLSync, flags: number, timeout: number): number;
+	waitSync(sync: WebGLSync, flags: number, timeout: number): void;
+	getSyncParameter(sync: WebGLSync, pname: number): unknown;
+	createTransformFeedback(): WebGLTransformFeedback;
+	deleteTransformFeedback(tf: WebGLTransformFeedback | null): void;
+	isTransformFeedback(tf: WebGLTransformFeedback | null): boolean;
+	bindTransformFeedback(target: number, tf: WebGLTransformFeedback | null): void;
+	beginTransformFeedback(primitiveMode: number): void;
+	endTransformFeedback(): void;
+	transformFeedbackVaryings(program: WebGLProgram, varyings: Iterable<string>, bufferMode: number): void;
+	getTransformFeedbackVarying(program: WebGLProgram, index: number): WebGLActiveInfo | null;
+	pauseTransformFeedback(): void;
+	resumeTransformFeedback(): void;
+	bindBufferBase(target: number, index: number, buffer: WebGLBuffer | null): void;
+	bindBufferRange(target: number, index: number, buffer: WebGLBuffer | null, offset: number, size: number): void;
+	getIndexedParameter(target: number, index: number): unknown;
+	getUniformIndices(program: WebGLProgram, uniformNames: Iterable<string>): Iterable<number> | null;
+	getActiveUniforms(program: WebGLProgram, uniformIndices: Iterable<number>, pname: number): unknown;
+	getUniformBlockIndex(program: WebGLProgram, uniformBlockName: string): number;
+	getActiveUniformBlockParameter(program: WebGLProgram, uniformBlockIndex: number, pname: number): unknown;
+	getActiveUniformBlockName(program: WebGLProgram, uniformBlockIndex: number): string | null;
+	uniformBlockBinding(program: WebGLProgram, uniformBlockIndex: number, uniformBlockBinding: number): void;
+	createVertexArray(): WebGLVertexArrayObject;
+	deleteVertexArray(vertexArray: WebGLVertexArrayObject | null): void;
+	isVertexArray(vertexArray: WebGLVertexArrayObject | null): boolean;
+	bindVertexArray(array: WebGLVertexArrayObject | null): void;
+	bufferData(target: number, size: number, usage: number): void;
+	bufferData(target: number, srcData: ArrayBufferLike | ArrayBufferView | null, usage: number): void;
+	bufferData(target: number, srcData: ArrayBufferView, usage: number, srcOffset: number, length?: number): void;
+	bufferSubData(target: number, dstByteOffset: number, srcData: ArrayBufferLike | ArrayBufferView): void;
+	bufferSubData(target: number, dstByteOffset: number, srcData: ArrayBufferView, srcOffset: number, length?: number): void;
+	texImage2D?(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, pixels: ArrayBufferView | null): void;
+	texImage2D?(target: number, level: number, internalformat: number, format: number, type: number, source: ImageBitmap | ImageData | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | OffscreenCanvas | VideoFrame): void;
+	texImage2D?(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, pboOffset: number): void;
+	texImage2D?(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, source: ImageBitmap | ImageData | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | OffscreenCanvas | VideoFrame): void;
+	texImage2D?(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, srcData: ArrayBufferView, srcOffset: number): void;
+	texSubImage2D?(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, pixels: ArrayBufferView | null): void;
+	texSubImage2D?(target: number, level: number, xoffset: number, yoffset: number, format: number, type: number, source: ImageBitmap | ImageData | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | OffscreenCanvas | VideoFrame): void;
+	texSubImage2D?(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, pboOffset: number): void;
+	texSubImage2D?(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, source: ImageBitmap | ImageData | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | OffscreenCanvas | VideoFrame): void;
+	texSubImage2D?(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, srcData: ArrayBufferView, srcOffset: number): void;
+	compressedTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, imageSize: number, offset: number): void;
+	compressedTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, srcData: ArrayBufferView, srcOffset?: number, srcLengthOverride?: number): void;
+	compressedTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, imageSize: number, offset: number): void;
+	compressedTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, srcData: ArrayBufferView, srcOffset?: number, srcLengthOverride?: number): void;
+	uniform1fv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform2fv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform3fv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform4fv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform1iv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform2iv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform3iv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniform4iv(location: WebGLUniformLocation | null, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix2fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix3fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	uniformMatrix4fv(location: WebGLUniformLocation | null, transpose: boolean, data: unknown | Iterable<number>, srcOffset?: number, srcLength?: number): void;
+	readPixels(x: number, y: number, width: number, height: number, format: number, type: number, dstData: ArrayBufferView | null): void;
+	readPixels(x: number, y: number, width: number, height: number, format: number, type: number, offset: number): void;
+	readPixels(x: number, y: number, width: number, height: number, format: number, type: number, dstData: ArrayBufferView, dstOffset: number): void;
 }
 
-export interface PageRevealEventConstructor extends Function {
-	new (type: string, eventInitDict?: PageRevealEventInit): PageRevealEvent;
-	readonly prototype: PageRevealEvent;
+export interface WebGL2RenderingContextConstructor extends Function {
+	readonly prototype: WebGL2RenderingContext;
 }
 
-export interface PageTransitionEvent extends Event {
-	readonly persisted: boolean;
+export interface GPUSupportedLimits {
+	readonly maxTextureDimension1D: number;
+	readonly maxTextureDimension2D: number;
+	readonly maxTextureDimension3D: number;
+	readonly maxTextureArrayLayers: number;
+	readonly maxBindGroups: number;
+	readonly maxBindGroupsPlusVertexBuffers: number;
+	readonly maxImmediateSize?: number;
+	readonly maxBindingsPerBindGroup: number;
+	readonly maxDynamicUniformBuffersPerPipelineLayout: number;
+	readonly maxDynamicStorageBuffersPerPipelineLayout: number;
+	readonly maxSampledTexturesPerShaderStage: number;
+	readonly maxSamplersPerShaderStage: number;
+	readonly maxStorageBuffersPerShaderStage: number;
+	readonly maxStorageBuffersInVertexStage?: number;
+	readonly maxStorageBuffersInFragmentStage?: number;
+	readonly maxStorageTexturesPerShaderStage: number;
+	readonly maxStorageTexturesInVertexStage?: number;
+	readonly maxStorageTexturesInFragmentStage?: number;
+	readonly maxUniformBuffersPerShaderStage: number;
+	readonly maxUniformBufferBindingSize: number;
+	readonly maxStorageBufferBindingSize: number;
+	readonly minUniformBufferOffsetAlignment: number;
+	readonly minStorageBufferOffsetAlignment: number;
+	readonly maxVertexBuffers: number;
+	readonly maxBufferSize: number;
+	readonly maxVertexAttributes: number;
+	readonly maxVertexBufferArrayStride: number;
+	readonly maxInterStageShaderVariables: number;
+	readonly maxColorAttachments: number;
+	readonly maxColorAttachmentBytesPerSample: number;
+	readonly maxComputeWorkgroupStorageSize: number;
+	readonly maxComputeInvocationsPerWorkgroup: number;
+	readonly maxComputeWorkgroupSizeX: number;
+	readonly maxComputeWorkgroupSizeY: number;
+	readonly maxComputeWorkgroupSizeZ: number;
+	readonly maxComputeWorkgroupsPerDimension: number;
 }
 
-export interface PageTransitionEventConstructor extends Function {
-	new (type: string, eventInitDict?: PageTransitionEventInit): PageTransitionEvent;
-	readonly prototype: PageTransitionEvent;
+export interface GPUSupportedLimitsConstructor extends Function {
+	readonly prototype: GPUSupportedLimits;
 }
 
-export interface BeforeUnloadEvent extends Omit<Event, "returnValue"> {
-	returnValue?: string;
+export interface GPUSupportedFeatures {
+	readonly size: number;
+	has(value: string): boolean;
+	values(): IterableIterator<string>;
 }
 
-export interface BeforeUnloadEventConstructor extends Function {
-	readonly prototype: BeforeUnloadEvent;
+export interface GPUSupportedFeaturesConstructor extends Function {
+	readonly prototype: GPUSupportedFeatures;
 }
 
-export interface NotRestoredReasonDetails {
-	readonly reason: string;
-	toJSON(): unknown;
+export interface WGSLLanguageFeatures {
+	readonly size: number;
+	has(value: string): boolean;
+	values(): IterableIterator<string>;
 }
 
-export interface NotRestoredReasonDetailsConstructor extends Function {
-	readonly prototype: NotRestoredReasonDetails;
+export interface WGSLLanguageFeaturesConstructor extends Function {
+	readonly prototype: WGSLLanguageFeatures;
 }
 
-export interface NotRestoredReasons {
-	readonly src: string | null;
-	readonly id: string | null;
-	readonly name: string | null;
-	readonly url: string | null;
-	readonly reasons: Iterable<NotRestoredReasonDetails> | null;
-	readonly children: Iterable<NotRestoredReasons> | null;
-	toJSON(): unknown;
-}
-
-export interface NotRestoredReasonsConstructor extends Function {
-	readonly prototype: NotRestoredReasons;
-}
-
-export interface ErrorEvent extends Event {
-	readonly message: string;
-	readonly filename: string;
-	readonly lineno: number;
-	readonly colno: number;
-	readonly error: unknown;
-}
-
-export interface ErrorEventConstructor extends Function {
-	new (type: string, eventInitDict?: ErrorEventInit): ErrorEvent;
-	readonly prototype: ErrorEvent;
-}
-
-export interface PromiseRejectionEvent extends Event {
-	readonly promise: unknown;
-	readonly reason: unknown;
-}
-
-export interface PromiseRejectionEventConstructor extends Function {
-	new (type: string, eventInitDict: PromiseRejectionEventInit): PromiseRejectionEvent;
-	readonly prototype: PromiseRejectionEvent;
-}
-
-export interface DOMParser {
-	parseFromString(string: TrustedHTML | string, type: DOMParserSupportedType): Document;
-}
-
-export interface DOMParserConstructor extends Function {
-	new (): DOMParser;
-	readonly prototype: DOMParser;
-}
-
-export interface XMLSerializer {
-	serializeToString(root: Node): string;
-}
-
-export interface XMLSerializerConstructor extends Function {
-	new (): XMLSerializer;
-	readonly prototype: XMLSerializer;
-}
-
-export interface Sanitizer {
-	get(): SanitizerConfig;
-	allowElement(element: string | SanitizerElementNamespaceWithAttributes): boolean;
-	removeElement(element: string | SanitizerElementNamespace): boolean;
-	replaceElementWithChildren(element: string | SanitizerElementNamespace): boolean;
-	allowProcessingInstruction?(pi: string | SanitizerProcessingInstruction): boolean;
-	removeProcessingInstruction?(pi: string | SanitizerProcessingInstruction): boolean;
-	allowAttribute(attribute: string | SanitizerAttributeNamespace): boolean;
-	removeAttribute(attribute: string | SanitizerAttributeNamespace): boolean;
-	setComments(allow: boolean): boolean;
-	setDataAttributes(allow: boolean): boolean;
-	removeUnsafe(): boolean;
-}
-
-export interface SanitizerConstructor extends Function {
-	new (configuration?: SanitizerConfig | SanitizerPresets): Sanitizer;
-	readonly prototype: Sanitizer;
-}
-
-export interface Navigator {
-	readonly scheduling?: Scheduling;
-	readonly presentation?: Presentation;
-	sendBeacon(url: string | URL, data?: ReadableStream | Blob | ArrayBuffer | ArrayBufferView | FormData | URLSearchParams | string | URL | null): boolean;
-	getInstalledRelatedApps?(): Promise<Iterable<RelatedApplication>>;
-	readonly keyboard?: Keyboard;
-	readonly usb?: USB;
-	readonly clipboard: Clipboard;
-	readonly audioSession?: AudioSession;
-	readonly mediaCapabilities: MediaCapabilities;
-	readonly serial?: Serial;
-	readonly permissions: Permissions;
-	readonly contacts?: ContactsManager;
-	readonly devicePosture?: DevicePosture;
-	requestMIDIAccess?(options?: MIDIOptions): Promise<MIDIAccess>;
-	readonly maxTouchPoints: number;
-	readonly bluetooth?: Bluetooth;
-	deprecatedReplaceInURN?(urnOrConfig: string | URL | FencedFrameConfig, replacements: Record<string, string | URL>): Promise<void>;
-	adAuctionComponents?(numAdComponents: number): Iterable<string>;
-	share?(data?: ShareData): Promise<void>;
-	canShare?(data?: ShareData): boolean;
-	readonly windowControlsOverlay?: WindowControlsOverlay;
-	readonly xr?: XRSystem;
-	readonly cpuPerformance?: number;
-	readonly credentials: CredentialsContainer;
-	readonly wakeLock?: WakeLock;
-	readonly virtualKeyboard?: VirtualKeyboard;
-	getBattery?(): Promise<BatteryManager>;
-	requestMediaKeySystemAccess(keySystem: string, supportedConfigurations: Iterable<MediaKeySystemConfiguration>): Promise<MediaKeySystemAccess>;
-	readonly managed?: NavigatorManagedData;
-	readonly serviceWorker: ServiceWorkerContainer;
-	readonly hid?: HID;
-	readonly ink?: Ink;
-	readonly userActivation: UserActivation;
-	readonly geolocation: Geolocation;
-	readonly login?: NavigatorLogin;
-	readonly mediaSession: unknown;
-	vibrate?(pattern: number | Iterable<number>): boolean;
-	getAutoplayPolicy?(type: AutoplayPolicyMediaType): AutoplayPolicy;
-	getAutoplayPolicy?(element: HTMLMediaElement): AutoplayPolicy;
-	getAutoplayPolicy?(context: AudioContext): AutoplayPolicy;
-	getGamepads(): Iterable<Gamepad | null>;
-	readonly mediaDevices: MediaDevices;
-	readonly locks: LockManager;
-	readonly gpu?: GPU;
-	readonly globalPrivacyControl?: boolean;
-	readonly webdriver: boolean;
-	readonly connection?: NetworkInformation;
-	readonly deviceMemory?: number;
-	readonly storage: StorageManager;
-	readonly storageBuckets?: StorageBucketManager;
-	readonly appCodeName: string;
-	readonly appName: string;
-	readonly appVersion: string;
-	readonly platform: string;
-	readonly product: string;
-	readonly productSub: string;
-	readonly userAgent: string;
+export interface GPUAdapterInfo {
 	readonly vendor: string;
-	readonly vendorSub: string;
-	taintEnabled?(): boolean;
-	readonly oscpu?: string;
-	readonly language: string;
-	readonly languages: Iterable<string>;
-	readonly onLine: boolean;
-	registerProtocolHandler?(scheme: string, url: string | URL): void;
-	unregisterProtocolHandler?(scheme: string, url: string | URL): void;
-	readonly cookieEnabled?: boolean;
-	readonly plugins: PluginArray;
-	readonly mimeTypes: MimeTypeArray;
-	javaEnabled(): boolean;
-	readonly pdfViewerEnabled: boolean;
-	readonly hardwareConcurrency: number;
-	setAppBadge?(contents?: number): Promise<void>;
-	clearAppBadge?(): Promise<void>;
-	readonly userAgentData?: NavigatorUAData;
-}
-
-export interface NavigatorConstructor extends Function {
-	readonly prototype: Navigator;
-}
-
-export interface PluginArray {
-	refresh(): void;
-	readonly length: number;
-	item?(index: number): Plugin | null;
-	namedItem?(name: string): Plugin | null;
-}
-
-export interface PluginArrayConstructor extends Function {
-	readonly prototype: PluginArray;
-}
-
-export interface MimeTypeArray {
-	readonly length: number;
-	item?(index: number): unknown;
-	namedItem?(name: string): unknown;
-}
-
-export interface MimeTypeArrayConstructor extends Function {
-	readonly prototype: MimeTypeArray;
-}
-
-export interface Plugin {
-	readonly name: string;
+	readonly architecture: string;
+	readonly device: string;
 	readonly description: string;
-	readonly filename: string;
-	readonly length: number;
-	item?(index: number): unknown;
-	namedItem?(name: string): unknown;
+	readonly subgroupMinSize?: number;
+	readonly subgroupMaxSize?: number;
+	readonly isFallbackAdapter?: boolean;
 }
 
-export interface PluginConstructor extends Function {
-	readonly prototype: Plugin;
+export interface GPUAdapterInfoConstructor extends Function {
+	readonly prototype: GPUAdapterInfo;
 }
 
-export interface MimeType {
-	readonly type: string;
-	readonly description: string;
-	readonly suffixes: string;
-	readonly enabledPlugin: Plugin;
+export interface GPU {
+	requestAdapter(options?: GPURequestAdapterOptions): Promise<GPUAdapter | null>;
+	getPreferredCanvasFormat(): GPUTextureFormat;
+	readonly wgslLanguageFeatures: WGSLLanguageFeatures;
 }
 
-export interface MimeTypeConstructor extends Function {
-	readonly prototype: MimeType;
+export interface GPUConstructor extends Function {
+	readonly prototype: GPU;
 }
 
-export interface ImageData {
-	readonly width: number;
-	readonly height: number;
-	readonly data: unknown;
-	readonly pixelFormat?: ImageDataPixelFormat;
-	readonly colorSpace?: PredefinedColorSpace;
+export interface GPUAdapter {
+	readonly features: GPUSupportedFeatures;
+	readonly limits: GPUSupportedLimits;
+	readonly info?: GPUAdapterInfo;
+	requestDevice(descriptor?: GPUDeviceDescriptor): Promise<GPUDevice>;
 }
 
-export interface ImageDataConstructor extends Function {
-	new (sw: number, sh: number, settings?: ImageDataSettings): ImageData;
-	new (data: unknown | unknown, sw: number, sh?: number, settings?: ImageDataSettings): ImageData;
-	readonly prototype: ImageData;
+export interface GPUAdapterConstructor extends Function {
+	readonly prototype: GPUAdapter;
 }
 
-export interface ImageBitmap {
-	readonly width: number;
-	readonly height: number;
-	close(): void;
+export interface GPUDevice extends EventTarget {
+	readonly features: GPUSupportedFeatures;
+	readonly limits: GPUSupportedLimits;
+	readonly adapterInfo?: GPUAdapterInfo;
+	readonly queue: GPUQueue;
+	destroy(): void;
+	createBuffer(descriptor: GPUBufferDescriptor): GPUBuffer;
+	createTexture(descriptor: GPUTextureDescriptor): GPUTexture;
+	createSampler(descriptor?: GPUSamplerDescriptor): GPUSampler;
+	importExternalTexture(descriptor: GPUExternalTextureDescriptor): GPUExternalTexture;
+	createBindGroupLayout(descriptor: GPUBindGroupLayoutDescriptor): GPUBindGroupLayout;
+	createPipelineLayout(descriptor: GPUPipelineLayoutDescriptor): GPUPipelineLayout;
+	createBindGroup(descriptor: GPUBindGroupDescriptor): GPUBindGroup;
+	createShaderModule(descriptor: GPUShaderModuleDescriptor): GPUShaderModule;
+	createComputePipeline(descriptor: GPUComputePipelineDescriptor): GPUComputePipeline;
+	createRenderPipeline(descriptor: GPURenderPipelineDescriptor): GPURenderPipeline;
+	createComputePipelineAsync(descriptor: GPUComputePipelineDescriptor): Promise<GPUComputePipeline>;
+	createRenderPipelineAsync(descriptor: GPURenderPipelineDescriptor): Promise<GPURenderPipeline>;
+	createCommandEncoder(descriptor?: GPUCommandEncoderDescriptor): GPUCommandEncoder;
+	createRenderBundleEncoder(descriptor: GPURenderBundleEncoderDescriptor): GPURenderBundleEncoder;
+	createQuerySet(descriptor: GPUQuerySetDescriptor): GPUQuerySet;
+	readonly lost: Promise<GPUDeviceLostInfo>;
+	pushErrorScope(filter: GPUErrorFilter): void;
+	popErrorScope(): Promise<unknown>;
+	onuncapturederror?: unknown;
+	label: string;
 }
 
-export interface ImageBitmapConstructor extends Function {
-	readonly prototype: ImageBitmap;
-}
-
-export interface MessageEvent extends Event {
-	readonly data: unknown;
-	readonly origin: string;
-	readonly lastEventId: string;
-	readonly ports: Iterable<MessagePort>;
-}
-
-export interface MessageEventConstructor extends Function {
-	new (type: string, eventInitDict?: MessageEventInit): MessageEvent;
-	readonly prototype: MessageEvent;
-}
-
-export interface EventSource extends EventTarget {
-	readonly url: string;
-	readonly withCredentials: boolean;
-	readonly readyState: number;
-	onopen: unknown;
-	onmessage: unknown;
-	onerror: unknown;
-	close(): void;
-}
-
-export interface EventSourceConstructor extends Function {
-	new (url: string | URL, eventSourceInitDict?: EventSourceInit): EventSource;
-	readonly prototype: EventSource;
-}
-
-export interface MessageChannel {
-	readonly port1: MessagePort;
-	readonly port2: MessagePort;
-}
-
-export interface MessageChannelConstructor extends Function {
-	new (): MessageChannel;
-	readonly prototype: MessageChannel;
-}
-
-export interface MessagePort extends EventTarget {
-	postMessage(message: unknown, transfer: Iterable<unknown>): void;
-	postMessage(message: unknown, options?: StructuredSerializeOptions): void;
-	start(): void;
-	close(): void;
-	onmessage: unknown;
-	onmessageerror: unknown;
-}
-
-export interface MessagePortConstructor extends Function {
-	readonly prototype: MessagePort;
-}
-
-export interface BroadcastChannel extends EventTarget {
-	readonly name: string;
-	postMessage(message: unknown): void;
-	close(): void;
-	onmessage: unknown;
-	onmessageerror: unknown;
-}
-
-export interface BroadcastChannelConstructor extends Function {
-	new (name: string): BroadcastChannel;
-	readonly prototype: BroadcastChannel;
-}
-
-export interface WorkerGlobalScope extends EventTarget, WorkerScope {
-	readonly self: WorkerGlobalScope;
-	readonly location: WorkerLocation;
-	readonly navigator: WorkerNavigator;
-	importScripts(...urls: (TrustedScriptURL | string | URL)[]): void;
-	onerror: unknown;
-	onlanguagechange?: unknown;
-	onoffline?: unknown;
-	ononline?: unknown;
-	onrejectionhandled: unknown;
-	onunhandledrejection: unknown;
-	readonly fonts: FontFaceSet;
-	readonly indexedDB: IDBFactory;
-	readonly trustedTypes?: TrustedTypePolicyFactory;
-	readonly performance: Performance;
-	readonly caches: CacheStorage;
-	fetch(input: Request | string | URL, init?: RequestInit): Promise<Response>;
-	readonly scheduler?: Scheduler;
-	readonly origin: string;
-	readonly isSecureContext: boolean;
-	readonly crossOriginIsolated: boolean;
-	reportError(e: unknown): void;
-	btoa(data: string): string;
-	atob(data: string): string;
-	setTimeout(handler: string | Function | TrustedScript, timeout?: number, ...arguments_: unknown[]): number;
-	clearTimeout(id?: number): void;
-	setInterval(handler: string | Function | TrustedScript, timeout?: number, ...arguments_: unknown[]): number;
-	clearInterval(id?: number): void;
-	queueMicrotask(callback: Function): void;
-	createImageBitmap(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame | Blob | ImageData, options?: ImageBitmapOptions): Promise<ImageBitmap>;
-	createImageBitmap(image: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame | Blob | ImageData, sx: number, sy: number, sw: number, sh: number, options?: ImageBitmapOptions): Promise<ImageBitmap>;
-	structuredClone(value: unknown, options?: StructuredSerializeOptions): unknown;
-	readonly crypto: Crypto;
-}
-
-export interface WorkerGlobalScopeConstructor extends Function {
-	readonly prototype: WorkerGlobalScope;
+export interface GPUDeviceConstructor extends Function {
+	readonly prototype: GPUDevice;
 }
 

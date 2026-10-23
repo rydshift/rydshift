@@ -147,7 +147,7 @@ describe("Duration", () => {
     expect(NANOSECONDDuration).toEqual(new Duration(0n, 1));
     expect(Object.isFrozen(SECONDDuration)).toBe(true);
     expect(() => newDuration(18_446_744_073_709_551_615n, 1_000_000_000))
-      .toThrow("overflow in Duration::new");
+      .toThrow("adding carry-over seconds from nanoseconds should not exceed u64::MAX");
   });
 
   it("implements all integer and float accessors", () => {
@@ -240,19 +240,19 @@ describe("Duration", () => {
 
   it("uses std's exact arithmetic panic messages", () => {
     expect(() => addDuration(MAXDuration, NANOSECONDDuration)).toThrow(
-      "overflow when adding durations",
+      "adding durations should not exceed u64::MAX",
     );
     expect(() => subDuration(ZERODuration, NANOSECONDDuration)).toThrow(
-      "overflow when subtracting durations",
+      "subtracting durations should not be negative",
     );
     expect(() => mulDuration(MAXDuration, 2)).toThrow(
-      "overflow when multiplying duration by scalar",
+      "multiplying duration by scalar should not exceed u64::MAX",
     );
     expect(() => divDuration(SECONDDuration, 0)).toThrow(
-      "divide by zero error when dividing duration by scalar",
+      "divisor should not be zero",
     );
     expect(() => sumDuration([MAXDuration, NANOSECONDDuration])).toThrow(
-      "overflow in iter::sum over durations",
+      "sum over duration iterator should not overflow u64::MAX",
     );
   });
 

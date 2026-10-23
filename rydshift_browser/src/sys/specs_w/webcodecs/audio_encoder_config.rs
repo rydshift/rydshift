@@ -76,10 +76,10 @@ pub struct VideoEncoderConfig {
     pub latency_mode: Option<LatencyMode>,
     #[cfg_attr(rydshift, rydshift::host(member = "contentHint"))]
     pub content_hint: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hevc"))]
-    pub hevc: Option<HevcEncoderConfig>,
     #[cfg_attr(rydshift, rydshift::host(member = "avc"))]
     pub avc: Option<AvcEncoderConfig>,
+    #[cfg_attr(rydshift, rydshift::host(member = "hevc"))]
+    pub hevc: Option<HevcEncoderConfig>,
 }
 
 /// The dictionary `VideoEncoderEncodeOptions`.
@@ -88,12 +88,12 @@ pub struct VideoEncoderConfig {
 pub struct VideoEncoderEncodeOptions {
     #[cfg_attr(rydshift, rydshift::host(member = "keyFrame"))]
     pub key_frame: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hevc"))]
-    pub hevc: Option<VideoEncoderEncodeOptionsForHevc>,
     #[cfg_attr(rydshift, rydshift::host(member = "av1"))]
     pub av_1: Option<VideoEncoderEncodeOptionsForAv1>,
     #[cfg_attr(rydshift, rydshift::host(member = "avc"))]
     pub avc: Option<VideoEncoderEncodeOptionsForAvc>,
+    #[cfg_attr(rydshift, rydshift::host(member = "hevc"))]
+    pub hevc: Option<VideoEncoderEncodeOptionsForHevc>,
     #[cfg_attr(rydshift, rydshift::host(member = "vp9"))]
     pub vp_9: Option<VideoEncoderEncodeOptionsForVp9>,
 }
@@ -150,6 +150,16 @@ pub struct EncodedVideoChunkInit {
     pub transfer: Option<Vec<JsValue>>,
 }
 
+/// The enumeration `EncodedVideoChunkType`.
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum EncodedVideoChunkType {
+    #[cfg_attr(rydshift, rydshift::host(value = "key"))]
+    Key,
+    #[cfg_attr(rydshift, rydshift::host(value = "delta"))]
+    Delta,
+}
+
 /// The dictionary `AudioDataInit`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone)]
@@ -190,18 +200,4 @@ pub enum AudioSampleFormat {
     S32Planar,
     #[cfg_attr(rydshift, rydshift::host(value = "f32-planar"))]
     F32Planar,
-}
-
-/// The dictionary `AudioDataCopyToOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone)]
-pub struct AudioDataCopyToOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "planeIndex"))]
-    pub plane_index: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "frameOffset"))]
-    pub frame_offset: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "frameCount"))]
-    pub frame_count: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
-    pub format: Option<AudioSampleFormat>,
 }

@@ -3,19 +3,19 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-include!("events/on_abort.rs");
-include!("events/on_animationend.rs");
-include!("events/on_backgroundfetchabort.rs");
-include!("events/on_beforexrselect.rs");
-include!("events/on_canmakepayment.rs");
-include!("events/on_characteristicvaluechanged.rs");
-include!("events/on_complete.rs");
-include!("events/on_connectionavailable.rs");
-include!("events/on_cookiechange.rs");
-include!("events/on_dblclick.rs");
-include!("events/on_disconnect.rs");
-include!("events/on_dragstart.rs");
-include!("events/on_enterpictureinpicture.rs");
+include!("events/on_dom_activate.rs");
+include!("events/on_animationcancel.rs");
+include!("events/on_auxclick.rs");
+include!("events/on_beforeunload.rs");
+include!("events/on_cancel.rs");
+include!("events/on_change.rs");
+include!("events/on_click.rs");
+include!("events/on_compositionstart.rs");
+include!("events/on_contentdelete.rs");
+include!("events/on_cuechange.rs");
+include!("events/on_devicechange.rs");
+include!("events/on_dragenter.rs");
+include!("events/on_endstreaming.rs");
 include!("events/on_error.rs");
 include!("events/on_exit.rs");
 include!("events/on_gamepaddisconnected.rs");

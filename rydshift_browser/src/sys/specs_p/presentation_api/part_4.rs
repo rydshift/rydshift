@@ -27,19 +27,6 @@ impl PresentationConnectionList {
     }
 }
 
-impl Navigator {
-    /// `Navigator.presentation`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.presentation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentation", throws))]
-    pub fn presentation(
-        &self,
-        feature: crate::features::NavigatorPresentation,
-    ) -> Result<Presentation, JsError> {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 /// The dictionary `PresentationConnectionAvailableEventInit`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone)]

@@ -3,193 +3,128 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Worklet {
-    /// `Worklet.addModule`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addModule", throws, promise))]
-    pub fn add_module(&self, module_url: &str) -> Promised<Result<(), JsError>> {
-        let _ = module_url;
+impl HtmlMarqueeElement {
+    /// `HTMLMarqueeElement.loop`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.loop`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "loop"))]
+    pub fn loop_(&self, feature: crate::features::HtmlMarqueeElementLoop) -> i32 {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Worklet.addModule`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addModule", throws, promise))]
-    pub fn add_module_with_options(
+    /// `HTMLMarqueeElement.loop`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.loop`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "loop"))]
+    pub fn set_loop_(&self, feature: crate::features::HtmlMarqueeElementLoop, value: i32) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.scrollAmount`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollAmount`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollAmount"))]
+    pub fn scroll_amount(&self, feature: crate::features::HtmlMarqueeElementScrollAmount) -> u32 {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.scrollAmount`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollAmount`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "scrollAmount"))]
+    pub fn set_scroll_amount(
         &self,
-        module_url: &str,
-        options: &WorkletOptions,
-    ) -> Promised<Result<(), JsError>> {
-        let _ = (module_url, options);
+        feature: crate::features::HtmlMarqueeElementScrollAmount,
+        value: u32,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.scrollDelay`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollDelay`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollDelay"))]
+    pub fn scroll_delay(&self, feature: crate::features::HtmlMarqueeElementScrollDelay) -> u32 {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.scrollDelay`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollDelay`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "scrollDelay"))]
+    pub fn set_scroll_delay(
+        &self,
+        feature: crate::features::HtmlMarqueeElementScrollDelay,
+        value: u32,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.trueSpeed`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.trueSpeed`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "trueSpeed"))]
+    pub fn true_speed(&self, feature: crate::features::HtmlMarqueeElementTrueSpeed) -> bool {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.trueSpeed`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.trueSpeed`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "trueSpeed"))]
+    pub fn set_true_speed(
+        &self,
+        feature: crate::features::HtmlMarqueeElementTrueSpeed,
+        value: bool,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.vspace`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.vspace`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "vspace"))]
+    pub fn vspace(&self, feature: crate::features::HtmlMarqueeElementVspace) -> u32 {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `HTMLMarqueeElement.vspace`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.vspace`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "vspace"))]
+    pub fn set_vspace(&self, feature: crate::features::HtmlMarqueeElementVspace, value: u32) {
+        let _ = (feature, value);
         match self.absent {}
     }
 }
 
-/// `Storage`: [MDN](https://developer.mozilla.org/docs/Web/API/Storage).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Storage"))]
-pub struct Storage {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for Storage {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for Storage {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for Storage {}
-
-impl Handle for Storage {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for Storage {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Storage"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl Storage {
-    /// `Storage.length`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length", throws))]
-    pub fn length(&self) -> Result<u32, JsError> {
+impl HtmlMarqueeElement {
+    /// `HTMLMarqueeElement.width`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.width`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    pub fn width(&self, feature: crate::features::HtmlMarqueeElementWidth) -> String {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Storage.key`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "key"))]
-    pub fn key(&self, index: u32) -> Option<String> {
-        let _ = index;
+    /// `HTMLMarqueeElement.width`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.width`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    pub fn set_width(&self, feature: crate::features::HtmlMarqueeElementWidth, value: &str) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `Storage.getItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getItem"))]
-    pub fn get_item(&self, key: &str) -> Option<String> {
-        let _ = key;
+    /// `HTMLMarqueeElement.start`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.start`).
+    #[cfg_attr(rydshift, rydshift::host(method = "start"))]
+    pub fn start(&self) {
         match self.absent {}
     }
 
-    /// `Storage.setItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setItem", throws))]
-    pub fn set_item(&self, key: &str, value: &str) -> Result<(), QuotaExceededErrorException> {
-        let _ = (key, value);
+    /// `HTMLMarqueeElement.stop`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.stop`).
+    #[cfg_attr(rydshift, rydshift::host(method = "stop"))]
+    pub fn stop(&self) {
         match self.absent {}
     }
-
-    /// `Storage.removeItem`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeItem"))]
-    pub fn remove_item(&self, key: &str) {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Storage.clear`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
-    pub fn clear(&self) {
-        match self.absent {}
-    }
-}
-
-/// `StorageEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/StorageEvent).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "StorageEvent"))]
-pub struct StorageEvent {
-    pub(in crate::sys) parent: Event,
-}
-
-impl std::ops::Deref for StorageEvent {
-    type Target = Event;
-
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn deref(&self) -> &Event {
-        &self.parent
-    }
-}
-
-impl Clone for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for StorageEvent {}
-
-impl Handle for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StorageEvent"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-/// The arguments of `StorageEvent::init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
-pub struct StorageEventInitStorageEventArguments<'a> {
-    pub type_: &'a str,
-    pub bubbles: bool,
-    pub cancelable: bool,
-    pub key: Option<&'a str>,
-    pub old_value: Option<&'a str>,
-    pub new_value: Option<&'a str>,
-}
-
-/// The arguments of `StorageEvent::init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value_and_url`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
-pub struct StorageEventInitStorageEventUrlArguments<'a> {
-    pub type_: &'a str,
-    pub bubbles: bool,
-    pub cancelable: bool,
-    pub key: Option<&'a str>,
-    pub old_value: Option<&'a str>,
-    pub new_value: Option<&'a str>,
-    pub url: &'a str,
-}
-
-/// The arguments of `StorageEvent::init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value_and_url_and_storage_area`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
-pub struct StorageEventInitStorageEventUrlStorageAreaArguments<'a> {
-    pub type_: &'a str,
-    pub bubbles: bool,
-    pub cancelable: bool,
-    pub key: Option<&'a str>,
-    pub old_value: Option<&'a str>,
-    pub new_value: Option<&'a str>,
-    pub url: &'a str,
-    pub storage_area: Option<&'a Storage>,
 }

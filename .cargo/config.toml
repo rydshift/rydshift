@@ -3,10 +3,6 @@
 [target.x86_64-unknown-linux-gnu]
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 
-# `-ld_new` selects Apple's rewritten linker (ld-prime, Xcode 15+).
-[target.x86_64-apple-darwin]
-rustflags = ["-C", "link-arg=-ld_new"]
-
 # The code generator is chosen here and not in Cargo.toml: the key is nightly's, and a crate
 # outside the repository that depends on one of its crates by path or git reads the manifest
 # with whatever cargo it has.

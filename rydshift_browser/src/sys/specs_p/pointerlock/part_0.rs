@@ -3,24 +3,6 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl MouseEvent {
-    /// `MouseEvent.movementX`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.movementX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "movementX"))]
-    pub fn movement_x(&self, feature: crate::features::MouseEventMovementX) -> f64 {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `MouseEvent.movementY`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.movementY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "movementY"))]
-    pub fn movement_y(&self, feature: crate::features::MouseEventMovementY) -> f64 {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 impl Document {
     /// `Document.onpointerlockchange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pointerlockchange_event`).
@@ -128,6 +110,24 @@ impl Element {
         options: &PointerLockOptions,
     ) -> Promised<Result<(), JsError>> {
         let _ = (feature, options);
+        match self.absent {}
+    }
+}
+
+impl MouseEvent {
+    /// `MouseEvent.movementX`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.movementX`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "movementX"))]
+    pub fn movement_x(&self, feature: crate::features::MouseEventMovementX) -> f64 {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `MouseEvent.movementY`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.movementY`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "movementY"))]
+    pub fn movement_y(&self, feature: crate::features::MouseEventMovementY) -> f64 {
+        let _ = feature;
         match self.absent {}
     }
 }

@@ -1,24 +1,57 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { FileSystemHandle } from "./part-001.ts";
-import type { ReadableStream, WritableStream } from "./part-003.ts";
-import type { DOMException } from "./part-005.ts";
-import type { FormData } from "./part-014.ts";
-import type { Blob } from "./part-016.ts";
-import type { URLPattern } from "./part-020.ts";
-import type { AbortSignal } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { Sanitizer } from "./part-034.ts";
-import type { URL } from "./part-038.ts";
-import type { URLSearchParams } from "./part-039.ts";
+import type { Blob } from "./part-000.ts";
+import type { AbortSignal } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { FileSystemHandle } from "./part-013.ts";
+import type { MediaStream, MediaStreamTrack } from "./part-024.ts";
+import type { ReadableStream, WritableStream } from "./part-028.ts";
+import type { URL, URLSearchParams } from "./part-029.ts";
+import type { URLPattern } from "./part-030.ts";
+import type { DOMException } from "./part-035.ts";
+import type { RTCRtpReceiver, RTCRtpTransceiver } from "./part-036.ts";
+import type { FormData } from "./part-039.ts";
 import type { BluetoothLEScanFilterInit } from "./part-041.ts";
 import type { DOMRectInit } from "./part-042.ts";
 import type { FilePickerAcceptType, FlowControlType } from "./part-043.ts";
-import type { IPAddressSpace } from "./part-045.ts";
+import type { IPAddressSpace } from "./part-046.ts";
 import type { ParityType } from "./part-049.ts";
 import type { Point2D, PrivateToken } from "./part-050.ts";
-import type { TaskPriority } from "./part-053.ts";
+import type { ServiceWorkerUpdateViaCache, TaskPriority } from "./part-053.ts";
 import type { URLPatternInit } from "./part-054.ts";
 import type { WellKnownDirectory, WorkerType } from "./part-055.ts";
+
+export type RTCSctpTransportState = "connecting" | "connected" | "closed";
+
+export type RTCSdpType = "offer" | "pranswer" | "answer" | "rollback";
+
+export interface RTCSessionDescriptionInit {
+	type: RTCSdpType;
+	sdp?: string;
+}
+
+export interface RTCSetParameterOptions {
+
+}
+
+export type RTCSignalingState = "stable" | "have-local-offer" | "have-remote-offer" | "have-local-pranswer" | "have-remote-pranswer" | "closed";
+
+export interface RTCTrackEventInit {
+	bubbles?: boolean;
+	cancelable?: boolean;
+	composed?: boolean;
+	receiver: RTCRtpReceiver;
+	track: MediaStreamTrack;
+	streams?: Iterable<MediaStream>;
+	transceiver: RTCRtpTransceiver;
+}
+
+export interface ReadableStreamBYOBReaderReadOptions {
+	min?: number;
+}
+
+export interface ReadableStreamGetReaderOptions {
+	mode?: ReadableStreamReaderMode;
+}
 
 export interface ReadableStreamReadResult {
 	value?: unknown;
@@ -309,36 +342,5 @@ export interface SerialOptions {
 	parity?: ParityType;
 	bufferSize?: number;
 	flowControl?: FlowControlType;
-}
-
-export interface SerialOutputSignals {
-	dataTerminalReady?: boolean;
-	requestToSend?: boolean;
-	break?: boolean;
-}
-
-export interface SerialPortFilter {
-	usbVendorId?: number;
-	usbProductId?: number;
-	bluetoothServiceClassId?: string | number;
-}
-
-export interface SerialPortInfo {
-	usbVendorId?: number;
-	usbProductId?: number;
-	bluetoothServiceClassId?: string | number;
-}
-
-export interface SerialPortRequestOptions {
-	filters?: Iterable<SerialPortFilter>;
-	allowedBluetoothServiceClassIds?: Iterable<string | number>;
-}
-
-export type ServiceWorkerState = "parsed" | "installing" | "installed" | "activating" | "activated" | "redundant";
-
-export type ServiceWorkerUpdateViaCache = "imports" | "all" | "none";
-
-export interface SetHTMLOptions {
-	sanitizer?: Sanitizer | SanitizerConfig | SanitizerPresets;
 }
 

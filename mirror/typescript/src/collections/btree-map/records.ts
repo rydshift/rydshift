@@ -7,7 +7,7 @@ import { unwinding, withCleanup } from "../../lang/panic.ts";
 import { dropEach } from "../../vec/element.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { BTreeMap, dropPair, len, newBTreeMap } from "./btree-map.ts";
-import { Node, at, child, len as nodeLen, push, pushInternalLevel } from "./tree/node.ts";
+import { Node, at, child, len as nodeLen, pairsInDropOrder, push, pushInternalLevel } from "./tree/node.ts";
 
 /** Equal lengths, then each pair of one equal to the pair of the other in its place, in order. */
 export function PartialEqBTreeMap<K, V>(keyEq: PartialEq<K>, valueEq: PartialEq<V>): PartialEq<BTreeMap<K, V>> {
@@ -96,20 +96,10 @@ function guarded<R>(step: () => R, unwound: () => void): R {
   }
 }
 
-/** The pairs of the tree under `node`, in order. */
-function pairsOf<K, V>(node: Node<K, V>): [K, V][] {
-  if (node.edges === null) return node.keys.map((key, index): [K, V] => [key, at(node.values, index)]);
-  const pairs = pairsOf(child(node, 0));
-  for (let index = 0; index < nodeLen(node); index += 1) {
-    pairs.push([at(node.keys, index), at(node.values, index)], ...pairsOf(child(node, index + 1)));
-  }
-  return pairs;
-}
-
-/** Drops the pairs of a tree, in order, the rest after one panics. */
+/** Drops the pairs of a tree as dropping a map does, the rest after one panics. */
 function dropTree<K, V>(node: Node<K, V>, drops: EntryDrops<K, V> | undefined): undefined {
   const dropped = dropPair(drops);
-  if (dropped !== undefined) dropEach(pairsOf(node), dropped);
+  if (dropped !== undefined) dropEach(pairsInDropOrder(node), dropped);
 }
 
 /**

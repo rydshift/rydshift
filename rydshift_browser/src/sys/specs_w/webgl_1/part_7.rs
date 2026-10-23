@@ -3,184 +3,182 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl WebGl2RenderingContext {
-    /// `WebGL2RenderingContext.DEPTH_BUFFER_BIT`.
-    pub const DEPTH_BUFFER_BIT: u32 = 0x00000100;
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.getFramebufferAttachmentParameter`.
+    /// Baseline widely available.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "getFramebufferAttachmentParameter", throws)
+    )]
+    pub fn get_framebuffer_attachment_parameter(
+        &self,
+        target: u32,
+        attachment: u32,
+        pname: u32,
+    ) -> Result<JsValue, JsError> {
+        let _ = (target, attachment, pname);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.STENCIL_BUFFER_BIT`.
-    pub const STENCIL_BUFFER_BIT: u32 = 0x00000400;
+    /// `WebGLRenderingContext.getProgramParameter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getProgramParameter"))]
+    pub fn get_program_parameter(&self, program: &WebGlProgram, pname: u32) -> JsValue {
+        let _ = (program, pname);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.COLOR_BUFFER_BIT`.
-    pub const COLOR_BUFFER_BIT: u32 = 0x00004000;
+    /// `WebGLRenderingContext.getProgramInfoLog`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getProgramInfoLog"))]
+    pub fn get_program_info_log(&self, program: &WebGlProgram) -> Option<String> {
+        let _ = program;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.POINTS`.
-    pub const POINTS: u32 = 0x0000;
+    /// `WebGLRenderingContext.getRenderbufferParameter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getRenderbufferParameter"))]
+    pub fn get_renderbuffer_parameter(&self, target: u32, pname: u32) -> JsValue {
+        let _ = (target, pname);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.LINES`.
-    pub const LINES: u32 = 0x0001;
+    /// `WebGLRenderingContext.getShaderParameter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getShaderParameter"))]
+    pub fn get_shader_parameter(&self, shader: &WebGlShader, pname: u32) -> JsValue {
+        let _ = (shader, pname);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.LINE_LOOP`.
-    pub const LINE_LOOP: u32 = 0x0002;
+    /// `WebGLRenderingContext.getShaderPrecisionFormat`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getShaderPrecisionFormat"))]
+    pub fn get_shader_precision_format(
+        &self,
+        shadertype: u32,
+        precisiontype: u32,
+    ) -> Option<WebGlShaderPrecisionFormat> {
+        let _ = (shadertype, precisiontype);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.LINE_STRIP`.
-    pub const LINE_STRIP: u32 = 0x0003;
+    /// `WebGLRenderingContext.getShaderInfoLog`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getShaderInfoLog"))]
+    pub fn get_shader_info_log(&self, shader: &WebGlShader) -> Option<String> {
+        let _ = shader;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.TRIANGLES`.
-    pub const TRIANGLES: u32 = 0x0004;
+    /// `WebGLRenderingContext.getShaderSource`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getShaderSource"))]
+    pub fn get_shader_source(&self, shader: &WebGlShader) -> Option<String> {
+        let _ = shader;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.TRIANGLE_STRIP`.
-    pub const TRIANGLE_STRIP: u32 = 0x0005;
+    /// `WebGLRenderingContext.getTexParameter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getTexParameter"))]
+    pub fn get_tex_parameter(&self, target: u32, pname: u32) -> JsValue {
+        let _ = (target, pname);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.TRIANGLE_FAN`.
-    pub const TRIANGLE_FAN: u32 = 0x0006;
+    /// `WebGLRenderingContext.getUniform`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getUniform"))]
+    pub fn get_uniform(&self, program: &WebGlProgram, location: &WebGlUniformLocation) -> JsValue {
+        let _ = (program, location);
+        match self.absent {}
+    }
+}
 
-    /// `WebGL2RenderingContext.ZERO`.
-    pub const ZERO: u32 = 0;
+impl WebGlRenderingContext {
+    /// `WebGLRenderingContext.getUniformLocation`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getUniformLocation"))]
+    pub fn get_uniform_location(
+        &self,
+        program: &WebGlProgram,
+        name: &str,
+    ) -> Option<WebGlUniformLocation> {
+        let _ = (program, name);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.ONE`.
-    pub const ONE: u32 = 1;
+    /// `WebGLRenderingContext.getVertexAttrib`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getVertexAttrib", throws))]
+    pub fn get_vertex_attrib(&self, index: u32, pname: u32) -> Result<JsValue, JsError> {
+        let _ = (index, pname);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.SRC_COLOR`.
-    pub const SRC_COLOR: u32 = 0x0300;
+    /// `WebGLRenderingContext.getVertexAttribOffset`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "getVertexAttribOffset"))]
+    pub fn get_vertex_attrib_offset(&self, index: u32, pname: u32) -> i64 {
+        let _ = (index, pname);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.ONE_MINUS_SRC_COLOR`.
-    pub const ONE_MINUS_SRC_COLOR: u32 = 0x0301;
+    /// `WebGLRenderingContext.hint`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "hint"))]
+    pub fn hint(&self, target: u32, mode: u32) {
+        let _ = (target, mode);
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.SRC_ALPHA`.
-    pub const SRC_ALPHA: u32 = 0x0302;
+    /// `WebGLRenderingContext.isBuffer`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "isBuffer"))]
+    pub fn is_buffer(&self, buffer: Option<&WebGlBuffer>) -> bool {
+        let _ = buffer;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.ONE_MINUS_SRC_ALPHA`.
-    pub const ONE_MINUS_SRC_ALPHA: u32 = 0x0303;
+    /// `WebGLRenderingContext.isEnabled`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "isEnabled"))]
+    pub fn is_enabled(&self, cap: u32) -> bool {
+        let _ = cap;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.DST_ALPHA`.
-    pub const DST_ALPHA: u32 = 0x0304;
+    /// `WebGLRenderingContext.isFramebuffer`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "isFramebuffer"))]
+    pub fn is_framebuffer(&self, framebuffer: Option<&WebGlFramebuffer>) -> bool {
+        let _ = framebuffer;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.ONE_MINUS_DST_ALPHA`.
-    pub const ONE_MINUS_DST_ALPHA: u32 = 0x0305;
+    /// `WebGLRenderingContext.isProgram`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "isProgram"))]
+    pub fn is_program(&self, program: Option<&WebGlProgram>) -> bool {
+        let _ = program;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.DST_COLOR`.
-    pub const DST_COLOR: u32 = 0x0306;
+    /// `WebGLRenderingContext.isRenderbuffer`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "isRenderbuffer"))]
+    pub fn is_renderbuffer(&self, renderbuffer: Option<&WebGlRenderbuffer>) -> bool {
+        let _ = renderbuffer;
+        match self.absent {}
+    }
 
-    /// `WebGL2RenderingContext.ONE_MINUS_DST_COLOR`.
-    pub const ONE_MINUS_DST_COLOR: u32 = 0x0307;
-
-    /// `WebGL2RenderingContext.SRC_ALPHA_SATURATE`.
-    pub const SRC_ALPHA_SATURATE: u32 = 0x0308;
-
-    /// `WebGL2RenderingContext.FUNC_ADD`.
-    pub const FUNC_ADD: u32 = 0x8006;
-
-    /// `WebGL2RenderingContext.BLEND_EQUATION`.
-    pub const BLEND_EQUATION: u32 = 0x8009;
-
-    /// `WebGL2RenderingContext.BLEND_EQUATION_RGB`.
-    pub const BLEND_EQUATION_RGB: u32 = 0x8009;
-
-    /// `WebGL2RenderingContext.BLEND_EQUATION_ALPHA`.
-    pub const BLEND_EQUATION_ALPHA: u32 = 0x883D;
-
-    /// `WebGL2RenderingContext.FUNC_SUBTRACT`.
-    pub const FUNC_SUBTRACT: u32 = 0x800A;
-
-    /// `WebGL2RenderingContext.FUNC_REVERSE_SUBTRACT`.
-    pub const FUNC_REVERSE_SUBTRACT: u32 = 0x800B;
-
-    /// `WebGL2RenderingContext.BLEND_DST_RGB`.
-    pub const BLEND_DST_RGB: u32 = 0x80C8;
-
-    /// `WebGL2RenderingContext.BLEND_SRC_RGB`.
-    pub const BLEND_SRC_RGB: u32 = 0x80C9;
-
-    /// `WebGL2RenderingContext.BLEND_DST_ALPHA`.
-    pub const BLEND_DST_ALPHA: u32 = 0x80CA;
-
-    /// `WebGL2RenderingContext.BLEND_SRC_ALPHA`.
-    pub const BLEND_SRC_ALPHA: u32 = 0x80CB;
-
-    /// `WebGL2RenderingContext.CONSTANT_COLOR`.
-    pub const CONSTANT_COLOR: u32 = 0x8001;
-
-    /// `WebGL2RenderingContext.ONE_MINUS_CONSTANT_COLOR`.
-    pub const ONE_MINUS_CONSTANT_COLOR: u32 = 0x8002;
-
-    /// `WebGL2RenderingContext.CONSTANT_ALPHA`.
-    pub const CONSTANT_ALPHA: u32 = 0x8003;
-
-    /// `WebGL2RenderingContext.ONE_MINUS_CONSTANT_ALPHA`.
-    pub const ONE_MINUS_CONSTANT_ALPHA: u32 = 0x8004;
-
-    /// `WebGL2RenderingContext.BLEND_COLOR`.
-    pub const BLEND_COLOR: u32 = 0x8005;
-
-    /// `WebGL2RenderingContext.ARRAY_BUFFER`.
-    pub const ARRAY_BUFFER: u32 = 0x8892;
-
-    /// `WebGL2RenderingContext.ELEMENT_ARRAY_BUFFER`.
-    pub const ELEMENT_ARRAY_BUFFER: u32 = 0x8893;
-
-    /// `WebGL2RenderingContext.ARRAY_BUFFER_BINDING`.
-    pub const ARRAY_BUFFER_BINDING: u32 = 0x8894;
-
-    /// `WebGL2RenderingContext.ELEMENT_ARRAY_BUFFER_BINDING`.
-    pub const ELEMENT_ARRAY_BUFFER_BINDING: u32 = 0x8895;
-
-    /// `WebGL2RenderingContext.STREAM_DRAW`.
-    pub const STREAM_DRAW: u32 = 0x88E0;
-
-    /// `WebGL2RenderingContext.STATIC_DRAW`.
-    pub const STATIC_DRAW: u32 = 0x88E4;
-
-    /// `WebGL2RenderingContext.DYNAMIC_DRAW`.
-    pub const DYNAMIC_DRAW: u32 = 0x88E8;
-
-    /// `WebGL2RenderingContext.BUFFER_SIZE`.
-    pub const BUFFER_SIZE: u32 = 0x8764;
-
-    /// `WebGL2RenderingContext.BUFFER_USAGE`.
-    pub const BUFFER_USAGE: u32 = 0x8765;
-
-    /// `WebGL2RenderingContext.CURRENT_VERTEX_ATTRIB`.
-    pub const CURRENT_VERTEX_ATTRIB: u32 = 0x8626;
-
-    /// `WebGL2RenderingContext.FRONT`.
-    pub const FRONT: u32 = 0x0404;
-
-    /// `WebGL2RenderingContext.BACK`.
-    pub const BACK: u32 = 0x0405;
-
-    /// `WebGL2RenderingContext.FRONT_AND_BACK`.
-    pub const FRONT_AND_BACK: u32 = 0x0408;
-
-    /// `WebGL2RenderingContext.CULL_FACE`.
-    pub const CULL_FACE: u32 = 0x0B44;
-
-    /// `WebGL2RenderingContext.BLEND`.
-    pub const BLEND: u32 = 0x0BE2;
-
-    /// `WebGL2RenderingContext.DITHER`.
-    pub const DITHER: u32 = 0x0BD0;
-
-    /// `WebGL2RenderingContext.STENCIL_TEST`.
-    pub const STENCIL_TEST: u32 = 0x0B90;
-
-    /// `WebGL2RenderingContext.DEPTH_TEST`.
-    pub const DEPTH_TEST: u32 = 0x0B71;
-
-    /// `WebGL2RenderingContext.SCISSOR_TEST`.
-    pub const SCISSOR_TEST: u32 = 0x0C11;
-
-    /// `WebGL2RenderingContext.POLYGON_OFFSET_FILL`.
-    pub const POLYGON_OFFSET_FILL: u32 = 0x8037;
-
-    /// `WebGL2RenderingContext.SAMPLE_ALPHA_TO_COVERAGE`.
-    pub const SAMPLE_ALPHA_TO_COVERAGE: u32 = 0x809E;
-
-    /// `WebGL2RenderingContext.SAMPLE_COVERAGE`.
-    pub const SAMPLE_COVERAGE: u32 = 0x80A0;
-
-    /// `WebGL2RenderingContext.NO_ERROR`.
-    pub const NO_ERROR: u32 = 0;
-
-    /// `WebGL2RenderingContext.INVALID_ENUM`.
-    pub const INVALID_ENUM: u32 = 0x0500;
+    /// `WebGLRenderingContext.isShader`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "isShader"))]
+    pub fn is_shader(&self, shader: Option<&WebGlShader>) -> bool {
+        let _ = shader;
+        match self.absent {}
+    }
 }

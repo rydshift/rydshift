@@ -1,28 +1,45 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { FileSystemHandle } from "./part-001.ts";
-import type { ReadableStream } from "./part-003.ts";
-import type { ContactAddress } from "./part-008.ts";
-import type { CaptureController } from "./part-012.ts";
-import type { FormData } from "./part-014.ts";
-import type { Blob } from "./part-016.ts";
-import type { AbortSignal } from "./part-021.ts";
-import type { DOMRectReadOnly } from "./part-024.ts";
-import type { HTMLFormElement } from "./part-030.ts";
-import type { Window } from "./part-033.ts";
-import type { AudioBuffer } from "./part-036.ts";
-import type { CryptoKey, URL } from "./part-038.ts";
-import type { URLSearchParams } from "./part-039.ts";
-import type { AudioSelectionPreferenceEnum, BarcodeFormat } from "./part-040.ts";
-import type { ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
+import type { Blob } from "./part-000.ts";
+import type { ContactAddress } from "./part-004.ts";
+import type { AbortSignal } from "./part-008.ts";
+import type { DOMRectReadOnly, FileSystemHandle } from "./part-013.ts";
+import type { HTMLFormElement } from "./part-017.ts";
+import type { Window } from "./part-020.ts";
+import type { CaptureController } from "./part-027.ts";
+import type { ReadableStream } from "./part-028.ts";
+import type { URL, URLSearchParams } from "./part-029.ts";
+import type { AudioBuffer } from "./part-031.ts";
+import type { CryptoKey } from "./part-033.ts";
+import type { FormData } from "./part-039.ts";
+import type { AudioSelectionPreferenceEnum } from "./part-040.ts";
+import type { BarcodeFormat, ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
 import type { FederatedCredentialInit, FederatedCredentialRequestOptions, FileSystemPermissionMode } from "./part-043.ts";
-import type { IPAddressSpace } from "./part-045.ts";
-import type { IdentityCredentialRequestOptions, ImageResource } from "./part-046.ts";
+import type { IPAddressSpace, IdentityCredentialRequestOptions, ImageResource } from "./part-046.ts";
 import type { MediaTrackConstraints, MonitorTypeSurfacesEnum } from "./part-048.ts";
 import type { OTPCredentialRequestOptions, PasswordCredentialData } from "./part-049.ts";
 import type { Point2D, PrivateToken, PublicKeyCredentialCreationOptions, PublicKeyCredentialRequestOptions } from "./part-050.ts";
 import type { ReferrerPolicy, RequestCache, RequestCredentials, RequestDuplex, RequestMode, RequestPriority, RequestRedirect, SelfCapturePreferenceEnum } from "./part-052.ts";
 import type { SurfaceSwitchingPreferenceEnum, SystemAudioPreferenceEnum } from "./part-053.ts";
 import type { WellKnownDirectory, WindowAudioPreferenceEnum } from "./part-055.ts";
+
+export interface ConstrainDoubleRange {
+	max?: number;
+	min?: number;
+	exact?: number;
+	ideal?: number;
+}
+
+export interface ConstrainPoint2DParameters {
+	exact?: Iterable<Point2D>;
+	ideal?: Iterable<Point2D>;
+}
+
+export interface ConstrainULongRange {
+	max?: number;
+	min?: number;
+	exact?: number;
+	ideal?: number;
+}
 
 export interface ContactInfo {
 	address?: Iterable<ContactAddress>;
@@ -112,10 +129,10 @@ export interface CookieStoreGetOptions {
 export interface CredentialCreationOptions {
 	mediation?: CredentialMediationRequirement;
 	signal?: AbortSignal;
-	digital?: DigitalCredentialCreationOptions;
-	publicKey?: PublicKeyCredentialCreationOptions;
 	password?: PasswordCredentialData | HTMLFormElement;
 	federated?: FederatedCredentialInit;
+	digital?: DigitalCredentialCreationOptions;
+	publicKey?: PublicKeyCredentialCreationOptions;
 }
 
 export type CredentialMediationRequirement = "silent" | "optional" | "conditional" | "required";
@@ -128,12 +145,12 @@ export interface CredentialRequestOptions {
 	mediation?: CredentialMediationRequirement;
 	uiMode?: string;
 	signal?: AbortSignal;
-	digital?: DigitalCredentialRequestOptions;
-	publicKey?: PublicKeyCredentialRequestOptions;
-	identity?: IdentityCredentialRequestOptions;
-	otp?: OTPCredentialRequestOptions;
 	password?: boolean;
 	federated?: FederatedCredentialRequestOptions;
+	digital?: DigitalCredentialRequestOptions;
+	identity?: IdentityCredentialRequestOptions;
+	otp?: OTPCredentialRequestOptions;
+	publicKey?: PublicKeyCredentialRequestOptions;
 }
 
 export interface CryptoKeyPair {
@@ -351,12 +368,5 @@ export type DocumentReadyState = "loading" | "interactive" | "complete";
 
 export interface DocumentTimelineOptions {
 	originTime?: number;
-}
-
-export type DocumentVisibilityState = "visible" | "hidden";
-
-export interface DoubleRange {
-	max?: number;
-	min?: number;
 }
 

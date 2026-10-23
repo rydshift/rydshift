@@ -103,69 +103,74 @@ impl KeyframeEffect {
     }
 }
 
-impl Document {
-    /// `Document.timeline`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timeline"))]
-    pub fn timeline(&self) -> DocumentTimeline {
-        match self.absent {}
-    }
-
-    /// `Document.getAnimations`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations"))]
-    pub fn get_animations(&self) -> Vec<Animation> {
-        match self.absent {}
-    }
+/// The dictionary `KeyframeAnimationOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct KeyframeAnimationOptions {
+    #[cfg_attr(rydshift, rydshift::host(member = "fill"))]
+    pub fill: Option<FillMode>,
+    #[cfg_attr(rydshift, rydshift::host(member = "iterationStart"))]
+    pub iteration_start: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "iterations"))]
+    pub iterations: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "direction"))]
+    pub direction: Option<PlaybackDirection>,
+    #[cfg_attr(rydshift, rydshift::host(member = "easing"))]
+    pub easing: Option<String>,
+    #[cfg_attr(rydshift, rydshift::host(member = "delay"))]
+    pub delay: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "endDelay"))]
+    pub end_delay: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "playbackRate"))]
+    pub playback_rate: Option<f64>,
+    #[cfg_attr(rydshift, rydshift::host(member = "duration"))]
+    pub duration: Option<UnrestrictedDoubleOrCssNumericValueOrString>,
+    #[cfg_attr(rydshift, rydshift::host(member = "composite"))]
+    pub composite: Option<CompositeOperation>,
+    #[cfg_attr(rydshift, rydshift::host(member = "pseudoElement"))]
+    pub pseudo_element: Option<Option<String>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "iterationComposite"))]
+    pub iteration_composite: Option<
+        crate::Detected<
+            crate::features::KeyframeEffectOptionsIterationComposite,
+            IterationCompositeOperation,
+        >,
+    >,
+    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    pub id: Option<String>,
+    #[cfg_attr(rydshift, rydshift::host(member = "timeline"))]
+    pub timeline: Option<
+        crate::Detected<
+            crate::features::KeyframeAnimationOptionsTimeline,
+            Option<AnimationTimeline>,
+        >,
+    >,
+    #[cfg_attr(rydshift, rydshift::host(member = "rangeStart"))]
+    pub range_start: Option<
+        crate::Detected<
+            crate::features::KeyframeAnimationOptionsRangeStart,
+            TimelineRangeOffsetOrCssNumericValueOrCssKeywordValueOrString,
+        >,
+    >,
+    #[cfg_attr(rydshift, rydshift::host(member = "rangeEnd"))]
+    pub range_end: Option<
+        crate::Detected<
+            crate::features::KeyframeAnimationOptionsRangeEnd,
+            TimelineRangeOffsetOrCssNumericValueOrCssKeywordValueOrString,
+        >,
+    >,
+    #[cfg_attr(rydshift, rydshift::host(member = "trigger"))]
+    pub trigger: Option<Option<AnimationTrigger>>,
 }
 
-impl ShadowRoot {
-    /// `ShadowRoot.getAnimations`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations"))]
-    pub fn get_animations(&self) -> Vec<Animation> {
-        match self.absent {}
-    }
-}
-
-impl Element {
-    /// `Element.animate`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "animate", throws))]
-    pub fn animate(&self, keyframes: &JsValue) -> Result<Animation, JsError> {
-        let _ = keyframes;
-        match self.absent {}
-    }
-
-    /// `Element.animate`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "animate", throws))]
-    pub fn animate_with_options(
-        &self,
-        keyframes: &JsValue,
-        options: UnrestrictedDoubleOrKeyframeAnimationOptions,
-    ) -> Result<Animation, JsError> {
-        let _ = (keyframes, options);
-        match self.absent {}
-    }
-
-    /// `Element.getAnimations`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations", throws))]
-    pub fn get_animations(&self) -> Result<Vec<Animation>, SyntaxError> {
-        match self.absent {}
-    }
-
-    /// `Element.getAnimations`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations", throws))]
-    pub fn get_animations_with_options(
-        &self,
-        options: &GetAnimationsOptions,
-    ) -> Result<Vec<Animation>, SyntaxError> {
-        let _ = options;
-        match self.absent {}
-    }
+/// The dictionary `GetAnimationsOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct GetAnimationsOptions {
+    #[cfg_attr(rydshift, rydshift::host(member = "subtree"))]
+    pub subtree: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "pseudoElement"))]
+    pub pseudo_element: Option<Option<String>>,
 }
 
 /// The dictionary `DocumentTimelineOptions`.

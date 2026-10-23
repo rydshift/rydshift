@@ -136,26 +136,6 @@ impl GpuUncapturedErrorEvent {
     }
 }
 
-impl Navigator {
-    /// `Navigator.gpu`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Navigator.gpu`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gpu"))]
-    pub fn gpu(&self, feature: crate::features::NavigatorGpu) -> Gpu {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
-impl WorkerNavigator {
-    /// `WorkerNavigator.gpu`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WorkerNavigator.gpu`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gpu"))]
-    pub fn gpu(&self, feature: crate::features::WorkerNavigatorGpu) -> Gpu {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 /// The dictionary `GPURequestAdapterOptions`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]

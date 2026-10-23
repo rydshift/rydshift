@@ -37,35 +37,14 @@ impl MidiConnectionEvent {
     }
 }
 
-impl Navigator {
-    /// `Navigator.requestMIDIAccess`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Navigator.requestMIDIAccess`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestMIDIAccess", throws, promise)
-    )]
-    pub fn request_midi_access(
-        &self,
-        feature: crate::features::NavigatorRequestMidiAccess,
-    ) -> Promised<Result<MidiAccess, JsError>> {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `Navigator.requestMIDIAccess`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Navigator.requestMIDIAccess`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestMIDIAccess", throws, promise)
-    )]
-    pub fn request_midi_access_with_options(
-        &self,
-        feature: crate::features::NavigatorRequestMidiAccess,
-        options: &MidiOptions,
-    ) -> Promised<Result<MidiAccess, JsError>> {
-        let _ = (feature, options);
-        match self.absent {}
-    }
+/// The dictionary `MIDIOptions`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct MidiOptions {
+    #[cfg_attr(rydshift, rydshift::host(member = "sysex"))]
+    pub sysex: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "software"))]
+    pub software: Option<bool>,
 }
 
 /// The enumeration `MIDIPortType`.
@@ -126,14 +105,4 @@ pub struct MidiConnectionEventInit {
     pub composed: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "port"))]
     pub port: Option<MidiPort>,
-}
-
-/// The dictionary `MIDIOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone, Default)]
-pub struct MidiOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "sysex"))]
-    pub sysex: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "software"))]
-    pub software: Option<bool>,
 }

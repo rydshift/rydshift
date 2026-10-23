@@ -109,10 +109,10 @@ pub struct MediaStreamConstraints {
     pub video: Option<BooleanOrMediaTrackConstraints>,
     #[cfg_attr(rydshift, rydshift::host(member = "audio"))]
     pub audio: Option<BooleanOrMediaTrackConstraints>,
-    #[cfg_attr(rydshift, rydshift::host(member = "preferCurrentTab"))]
-    pub prefer_current_tab: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "semantics"))]
     pub semantics: Option<GetUserMediaSemantics>,
+    #[cfg_attr(rydshift, rydshift::host(member = "preferCurrentTab"))]
+    pub prefer_current_tab: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "peerIdentity"))]
     pub peer_identity: Option<String>,
 }

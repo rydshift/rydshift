@@ -67,99 +67,86 @@ impl CssFr {
     }
 }
 
-/// Proof that the scope has `CSS.registerProperty`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSS.registerProperty_static`).
+/// Proof that the scope takes `RequestDeviceOptions.exclusionFilters`.
+/// Shipped by Blink, not by every engine (browser-compat-data `api.Bluetooth.requestDevice.options_exclusionFilters_parameter`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct CssRegisterProperty {
+pub struct RequestDeviceOptionsExclusionFilters {
     _detected: (),
 }
 
-impl CssRegisterProperty {
+impl RequestDeviceOptionsExclusionFilters {
+    /// The token, if `target`'s engine takes it there.
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(
+            detect_arguments = r#"[{"call":{"Method":{"member":"requestDevice"}},"leading":[],"route":[{"member":"exclusionFilters","before":[["acceptAllDevices","Undefined"]]}],"value":null,"trailing":0}]"#
+        )
+    )]
+    pub fn detect(target: &crate::sys::Bluetooth) -> Option<Self> {
+        match target.absent {}
+    }
+}
+
+/// Proof that the scope takes `CSSStyleSheetInit.baseURL`.
+/// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.CSSStyleSheet.options_baseURL_parameter`).
+#[cfg_attr(rydshift, rydshift::host(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct CssStyleSheetInitBaseUrl {
+    _detected: (),
+}
+
+impl CssStyleSheetInitBaseUrl {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.registerProperty"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(
+            detect_arguments = r#"[{"call":{"Constructor":{"interface":"CSSStyleSheet"}},"leading":[],"route":[{"member":"baseURL","before":[]}],"value":null,"trailing":0}]"#
+        )
+    )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
 }
 
-/// Proof that the scope takes `GPUTextureDescriptor.usage`.
-/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createTexture.descriptor_usage_parameter`).
+/// Proof that the scope takes `KeyframeEffectOptions.iterationComposite`.
+/// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.animate.options_iterationComposite_parameter`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct GpuTextureDescriptorUsage {
+pub struct KeyframeEffectOptionsIterationComposite {
     _detected: (),
 }
 
-impl GpuTextureDescriptorUsage {
+impl KeyframeEffectOptionsIterationComposite {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
         rydshift::host(
-            detect_arguments = r#"[{"call":{"Method":{"member":"createTexture"}},"leading":[],"route":[{"member":"usage","before":[["label","Undefined"],["dimension","Undefined"],["format",{"Text":"r8unorm"}],["mipLevelCount","Undefined"],["sampleCount","Undefined"],["size","Sequence"],["textureBindingViewDimension","Undefined"]]}],"value":null,"trailing":0}]"#
+            detect_arguments = r#"[{"call":{"Method":{"member":"animate"}},"leading":["Null"],"route":[{"member":"iterationComposite","before":[["delay","Undefined"],["direction","Undefined"],["duration","Undefined"],["easing","Undefined"],["endDelay","Undefined"],["fill","Undefined"],["iterationStart","Undefined"],["iterations","Undefined"],["playbackRate","Undefined"],["composite","Undefined"]]}],"value":null,"trailing":0}]"#
         )
     )]
-    pub fn detect(target: &crate::sys::GpuDevice) -> Option<Self> {
+    pub fn detect(target: &crate::sys::Element) -> Option<Self> {
         match target.absent {}
     }
 }
 
-/// Proof that the scope takes `USBDeviceRequestOptions.exclusionFilters`.
-/// Shipped by Blink, not by every engine (browser-compat-data `api.USB.requestDevice.options_exclusionFilters_parameter`).
+/// Proof that the scope takes `KeyframeAnimationOptions.rangeEnd`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Element.animate.options_rangeEnd_parameter`).
 #[cfg_attr(rydshift, rydshift::host(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UsbDeviceRequestOptionsExclusionFilters {
+pub struct KeyframeAnimationOptionsRangeEnd {
     _detected: (),
 }
 
-impl UsbDeviceRequestOptionsExclusionFilters {
+impl KeyframeAnimationOptionsRangeEnd {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
         rydshift::host(
-            detect_arguments = r#"[{"call":{"Method":{"member":"requestDevice"}},"leading":[],"route":[{"member":"exclusionFilters","before":[]}],"value":null,"trailing":0}]"#
+            detect_arguments = r#"[{"call":{"Method":{"member":"animate"}},"leading":["Null"],"route":[{"member":"rangeEnd","before":[["delay","Undefined"],["direction","Undefined"],["duration","Undefined"],["easing","Undefined"],["endDelay","Undefined"],["fill","Undefined"],["iterationStart","Undefined"],["iterations","Undefined"],["playbackRate","Undefined"],["composite","Undefined"],["iterationComposite","Undefined"],["pseudoElement","Undefined"],["id","Undefined"]]}],"value":null,"trailing":0}]"#
         )
     )]
-    pub fn detect(target: &crate::sys::Usb) -> Option<Self> {
+    pub fn detect(target: &crate::sys::Element) -> Option<Self> {
         match target.absent {}
     }
-}
-
-/// Proof that the scope takes `MediaDecodingConfiguration.keySystemConfiguration`.
-/// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MediaCapabilities.decodingInfo.configuration_parameter.keySystemConfiguration`).
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct MediaDecodingConfigurationKeySystemConfiguration {
-    _detected: (),
-}
-
-impl MediaDecodingConfigurationKeySystemConfiguration {
-    /// The token, if `target`'s engine takes it there.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(
-            detect_arguments = r#"[{"call":{"Method":{"member":"decodingInfo"}},"leading":[],"route":[{"member":"keySystemConfiguration","before":[["audio","Undefined"],["video","Undefined"]]}],"value":null,"trailing":0}]"#
-        )
-    )]
-    pub fn detect(target: &crate::sys::MediaCapabilities) -> Option<Self> {
-        match target.absent {}
-    }
-}
-
-/// Proof that the scope takes `MediaDecodingType.webrtc`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaCapabilities.decodingInfo.configuration_parameter.type.webrtc_option`).
-/// Made where the platform gives it: no call that takes it can be stopped before it runs, so nothing detects it.
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct MediaDecodingTypeWebrtc {
-    _detected: (),
-}
-
-/// Proof that the scope takes `MediaEncodingType.webrtc`.
-/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaCapabilities.encodingInfo.configuration_parameter.type.webrtc_option`).
-/// Made where the platform gives it: no call that takes it can be stopped before it runs, so nothing detects it.
-#[cfg_attr(rydshift, rydshift::host(token))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct MediaEncodingTypeWebrtc {
-    _detected: (),
 }

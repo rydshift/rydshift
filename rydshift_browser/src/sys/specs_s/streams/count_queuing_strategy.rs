@@ -65,38 +65,6 @@ impl CountQueuingStrategy {
     }
 }
 
-impl CompressionStream {
-    /// `CompressionStream.readable`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
-    pub fn readable(&self) -> ReadableStream {
-        match self.absent {}
-    }
-
-    /// `CompressionStream.writable`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
-    pub fn writable(&self) -> WritableStream {
-        match self.absent {}
-    }
-}
-
-impl DecompressionStream {
-    /// `DecompressionStream.readable`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
-    pub fn readable(&self) -> ReadableStream {
-        match self.absent {}
-    }
-
-    /// `DecompressionStream.writable`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
-    pub fn writable(&self) -> WritableStream {
-        match self.absent {}
-    }
-}
-
 /// The dictionary `QueuingStrategy`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]

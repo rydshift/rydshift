@@ -97,6 +97,16 @@ impl ExtendableCookieChangeEvent {
     }
 }
 
+impl Window {
+    /// `Window.cookieStore`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.cookieStore`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "cookieStore"))]
+    pub fn cookie_store(&self, feature: crate::features::WindowCookieStore) -> CookieStore {
+        let _ = feature;
+        match self.absent {}
+    }
+}
+
 impl ServiceWorkerRegistration {
     /// `ServiceWorkerRegistration.cookies`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.cookies`).
@@ -142,16 +152,6 @@ impl ServiceWorkerGlobalScope {
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
-        match self.absent {}
-    }
-}
-
-impl Window {
-    /// `Window.cookieStore`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.cookieStore`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cookieStore"))]
-    pub fn cookie_store(&self, feature: crate::features::WindowCookieStore) -> CookieStore {
-        let _ = feature;
         match self.absent {}
     }
 }

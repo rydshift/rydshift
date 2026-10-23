@@ -16,6 +16,7 @@ import {
   BTreeMap,
   clear as clearBTreeMap,
   containsKey as containsKeyBTreeMap,
+  dropOrder as dropOrderBTreeMap,
   firstKeyValue as firstKeyValueBTreeMap,
   insert as insertBTreeMap,
   insertAtEdge,
@@ -126,6 +127,11 @@ export function isEmpty<T>(self: BTreeSet<T>): boolean {
 
 export function clear<T>(self: BTreeSet<T>, dropValue?: (value: T) => void): undefined {
   clearBTreeMap(self.map, dropValue === undefined ? undefined : { key: dropValue });
+}
+
+/** The set's values in the order dropping it drops them. */
+export function dropOrder<T>(self: BTreeSet<T>): T[] {
+  return dropOrderBTreeMap(self.map).map(([value]) => value);
 }
 
 export function iter<T>(self: BTreeSet<T>): ArrayIter<T> {

@@ -149,15 +149,6 @@ impl SpeechSynthesisVoice {
     }
 }
 
-impl Window {
-    /// `Window.speechSynthesis`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "speechSynthesis", throws))]
-    pub fn speech_synthesis(&self) -> Result<SpeechSynthesis, JsError> {
-        match self.absent {}
-    }
-}
-
 /// The enumeration `AvailabilityStatus`.
 #[cfg_attr(rydshift, rydshift::host(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -198,4 +189,26 @@ pub struct SpeechRecognitionErrorEventInit {
     pub error: SpeechRecognitionErrorCode,
     #[cfg_attr(rydshift, rydshift::host(member = "message"))]
     pub message: Option<String>,
+}
+
+/// The enumeration `SpeechRecognitionErrorCode`.
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum SpeechRecognitionErrorCode {
+    #[cfg_attr(rydshift, rydshift::host(value = "no-speech"))]
+    NoSpeech,
+    #[cfg_attr(rydshift, rydshift::host(value = "aborted"))]
+    Aborted,
+    #[cfg_attr(rydshift, rydshift::host(value = "audio-capture"))]
+    AudioCapture,
+    #[cfg_attr(rydshift, rydshift::host(value = "network"))]
+    Network,
+    #[cfg_attr(rydshift, rydshift::host(value = "not-allowed"))]
+    NotAllowed,
+    #[cfg_attr(rydshift, rydshift::host(value = "service-not-allowed"))]
+    ServiceNotAllowed,
+    #[cfg_attr(rydshift, rydshift::host(value = "language-not-supported"))]
+    LanguageNotSupported,
+    #[cfg_attr(rydshift, rydshift::host(value = "phrases-not-supported"))]
+    PhrasesNotSupported,
 }

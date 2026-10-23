@@ -4,160 +4,163 @@
 // again; never edit it.
 
 impl HtmlInputElement {
-    /// `HTMLInputElement.accept`.
+    /// `HTMLInputElement.step`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "accept"))]
-    pub fn accept(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "step"))]
+    pub fn step(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.accept`, written.
+    /// `HTMLInputElement.step`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "accept"))]
-    pub fn set_accept(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "step"))]
+    pub fn set_step(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.alpha`.
-    /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.alpha`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "alpha"))]
-    pub fn alpha(&self, feature: crate::features::HtmlInputElementAlpha) -> bool {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.alpha`, written.
-    /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.alpha`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "alpha"))]
-    pub fn set_alpha(&self, feature: crate::features::HtmlInputElementAlpha, value: bool) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.alt`.
+    /// `HTMLInputElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "alt"))]
-    pub fn alt(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    pub fn type_(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.alt`, written.
+    /// `HTMLInputElement.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "alt"))]
-    pub fn set_alt(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.autocomplete`.
+    /// `HTMLInputElement.defaultValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "autocomplete"))]
-    pub fn autocomplete(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "defaultValue"))]
+    pub fn default_value(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.autocomplete`, written.
+    /// `HTMLInputElement.defaultValue`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "autocomplete"))]
-    pub fn set_autocomplete(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "defaultValue"))]
+    pub fn set_default_value(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.defaultChecked`.
+    /// `HTMLInputElement.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "defaultChecked"))]
-    pub fn default_checked(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    pub fn value(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.defaultChecked`, written.
+    /// `HTMLInputElement.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "defaultChecked"))]
-    pub fn set_default_checked(&self, value: bool) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    pub fn set_value(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.valueAsDate`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsDate", throws))]
+    pub fn value_as_date(&self) -> Result<JsValue, JsError> {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.valueAsDate`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsDate", throws))]
+    pub fn set_value_as_date(&self, value: &JsValue) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 }
 
 impl HtmlInputElement {
-    /// `HTMLInputElement.checked`.
+    /// `HTMLInputElement.valueAsNumber`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "checked"))]
-    pub fn checked(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsNumber"))]
+    pub fn value_as_number(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.checked`, written.
+    /// `HTMLInputElement.valueAsNumber`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "checked"))]
-    pub fn set_checked(&self, value: bool) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsNumber"))]
+    pub fn set_value_as_number(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.colorSpace`.
-    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.colorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "colorSpace"))]
-    pub fn color_space(&self, feature: crate::features::HtmlInputElementColorSpace) -> String {
+    /// `HTMLInputElement.width`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    pub fn width(&self) -> u32 {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.width`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    pub fn set_width(&self, value: u32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.stepUp`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepUp`).
+    #[cfg_attr(rydshift, rydshift::host(method = "stepUp"))]
+    pub fn step_up(&self, feature: crate::features::HtmlInputElementStepUp) {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.colorSpace`, written.
-    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.colorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "colorSpace"))]
-    pub fn set_color_space(
+    /// `HTMLInputElement.stepUp`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepUp`).
+    #[cfg_attr(rydshift, rydshift::host(method = "stepUp"))]
+    pub fn step_up_with_n(&self, feature: crate::features::HtmlInputElementStepUp, n: i32) {
+        let _ = (feature, n);
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.stepDown`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepDown`).
+    #[cfg_attr(rydshift, rydshift::host(method = "stepDown", throws))]
+    pub fn step_down(
         &self,
-        feature: crate::features::HtmlInputElementColorSpace,
-        value: &str,
-    ) {
-        let _ = (feature, value);
+        feature: crate::features::HtmlInputElementStepDown,
+    ) -> Result<(), InvalidStateError> {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLInputElement.dirName`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dirName"))]
-    pub fn dir_name(&self) -> String {
+    /// `HTMLInputElement.stepDown`.
+    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepDown`).
+    #[cfg_attr(rydshift, rydshift::host(method = "stepDown", throws))]
+    pub fn step_down_with_n(
+        &self,
+        feature: crate::features::HtmlInputElementStepDown,
+        n: i32,
+    ) -> Result<(), InvalidStateError> {
+        let _ = (feature, n);
         match self.absent {}
     }
 
-    /// `HTMLInputElement.dirName`, written.
+    /// `HTMLInputElement.willValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "dirName"))]
-    pub fn set_dir_name(&self, value: &str) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    pub fn will_validate(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLInputElement.disabled`.
+    /// `HTMLInputElement.validity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
-    pub fn disabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.disabled`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
-    pub fn set_disabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.form`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
-    pub fn form(&self) -> Option<HtmlFormElement> {
-        match self.absent {}
-    }
-
-    /// `HTMLInputElement.files`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "files"))]
-    pub fn files(&self) -> Option<FileList> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    pub fn validity(&self) -> ValidityState {
         match self.absent {}
     }
 }

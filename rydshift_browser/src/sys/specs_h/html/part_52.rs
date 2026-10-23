@@ -3,79 +3,156 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlObjectElement {
-    /// `HTMLObjectElement.align`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
-    pub fn set_align(&self, value: &str) {
+impl HtmlTrackElement {
+    /// `HTMLTrackElement.kind`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "kind"))]
+    pub fn kind(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLTrackElement.kind`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "kind"))]
+    pub fn set_kind(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.archive`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.archive`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "archive"))]
-    pub fn archive(&self) -> String {
+    /// `HTMLTrackElement.src`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    pub fn src(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.archive`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.archive`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "archive"))]
-    pub fn set_archive(&self, value: &str) {
+    /// `HTMLTrackElement.src`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    pub fn set_src(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.code`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.code`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "code"))]
-    pub fn code(&self) -> String {
+    /// `HTMLTrackElement.srclang`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "srclang"))]
+    pub fn srclang(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.code`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.code`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "code"))]
-    pub fn set_code(&self, value: &str) {
+    /// `HTMLTrackElement.srclang`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "srclang"))]
+    pub fn set_srclang(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.declare`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.declare`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "declare"))]
-    pub fn declare(&self) -> bool {
+    /// `HTMLTrackElement.label`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    pub fn label(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.declare`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.declare`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "declare"))]
-    pub fn set_declare(&self, value: bool) {
+    /// `HTMLTrackElement.label`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.hspace`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hspace"))]
-    pub fn hspace(&self) -> u32 {
+    /// `HTMLTrackElement.default`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "default"))]
+    pub fn default(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLObjectElement.hspace`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "hspace"))]
-    pub fn set_hspace(&self, value: u32) {
+    /// `HTMLTrackElement.default`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "default"))]
+    pub fn set_default(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
+}
 
-    /// `HTMLObjectElement.standby`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.standby`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "standby"))]
-    pub fn standby(&self) -> String {
+impl HtmlTrackElement {
+    /// `HTMLTrackElement.readyState`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    pub fn ready_state(&self) -> u16 {
         match self.absent {}
+    }
+
+    /// `HTMLTrackElement.track`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    pub fn track(&self) -> TextTrack {
+        match self.absent {}
+    }
+}
+
+impl HtmlTrackElement {
+    /// `HTMLTrackElement.NONE`.
+    pub const NONE: u16 = 0;
+
+    /// `HTMLTrackElement.LOADING`.
+    pub const LOADING: u16 = 1;
+
+    /// `HTMLTrackElement.LOADED`.
+    pub const LOADED: u16 = 2;
+
+    /// `HTMLTrackElement.ERROR`.
+    pub const ERROR: u16 = 3;
+}
+
+/// `HTMLMediaElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLMediaElement"))]
+pub struct HtmlMediaElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlMediaElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlMediaElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for HtmlMediaElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for HtmlMediaElement {}
+
+impl Handle for HtmlMediaElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for HtmlMediaElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLMediaElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

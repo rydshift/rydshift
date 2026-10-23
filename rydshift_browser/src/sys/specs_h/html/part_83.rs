@@ -3,164 +3,184 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlButtonElement {
-    /// `HTMLButtonElement.command`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.command`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "command"))]
-    pub fn command(&self, feature: crate::features::HtmlButtonElementCommand) -> String {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLButtonElement.command`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.command`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "command"))]
-    pub fn set_command(&self, feature: crate::features::HtmlButtonElementCommand, value: &str) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLButtonElement.commandForElement`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.commandForElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "commandForElement"))]
-    pub fn command_for_element(
-        &self,
-        feature: crate::features::HtmlButtonElementCommandForElement,
-    ) -> Option<Element> {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLButtonElement.commandForElement`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.commandForElement`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "commandForElement"))]
-    pub fn set_command_for_element(
-        &self,
-        feature: crate::features::HtmlButtonElementCommandForElement,
-        value: Option<&Element>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLButtonElement.disabled`.
+impl HtmlSelectElement {
+    /// `HTMLSelectElement.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
-    pub fn disabled(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
+    pub fn add_with_before(
+        &self,
+        element: HtmlOptionElementOrHtmlOptGroupElement,
+        before: Option<HtmlElementOrLong>,
+    ) -> Result<(), JsError> {
+        let _ = (element, before);
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.disabled`, written.
+    /// `HTMLSelectElement.remove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
-    pub fn set_disabled(&self, value: bool) {
+    #[cfg_attr(rydshift, rydshift::host(method = "remove"))]
+    pub fn remove(&self) {
+        match self.absent {}
+    }
+
+    /// `HTMLSelectElement.remove`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "remove"))]
+    pub fn remove_with_long(&self, index: i32) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `HTMLSelectElement.selectedOptions`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "selectedOptions"))]
+    pub fn selected_options(&self) -> HtmlCollection {
+        match self.absent {}
+    }
+
+    /// `HTMLSelectElement.selectedIndex`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "selectedIndex"))]
+    pub fn selected_index(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `HTMLSelectElement.selectedIndex`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "selectedIndex"))]
+    pub fn set_selected_index(&self, value: i32) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.form`.
+    /// `HTMLSelectElement.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
-    pub fn form(&self) -> Option<HtmlFormElement> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    pub fn value(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.formAction`.
+    /// `HTMLSelectElement.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formAction"))]
-    pub fn form_action(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLButtonElement.formAction`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formAction"))]
-    pub fn set_form_action(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "value", throws))]
+    pub fn set_value(&self, value: &str) -> Result<(), HtmlSelectElementSetValueError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.formEnctype`.
+    /// `HTMLSelectElement.willValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formEnctype"))]
-    pub fn form_enctype(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    pub fn will_validate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `HTMLSelectElement.validity`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    pub fn validity(&self) -> ValidityState {
         match self.absent {}
     }
 }
 
-impl HtmlButtonElement {
-    /// `HTMLButtonElement.formEnctype`, written.
+impl HtmlSelectElement {
+    /// `HTMLSelectElement.validationMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formEnctype"))]
-    pub fn set_form_enctype(&self, value: &str) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "validationMessage"))]
+    pub fn validation_message(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.formMethod`.
+    /// `HTMLSelectElement.checkValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formMethod"))]
-    pub fn form_method(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
+    pub fn check_validity(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.formMethod`, written.
+    /// `HTMLSelectElement.reportValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formMethod"))]
-    pub fn set_form_method(&self, value: &str) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
+    pub fn report_validity(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.formNoValidate`.
+    /// `HTMLSelectElement.setCustomValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formNoValidate"))]
-    pub fn form_no_validate(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(method = "setCustomValidity"))]
+    pub fn set_custom_validity(&self, error: &str) {
+        let _ = error;
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.formNoValidate`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formNoValidate"))]
-    pub fn set_form_no_validate(&self, value: bool) {
-        let _ = value;
+    /// `HTMLSelectElement.showPicker`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.HTMLSelectElement.showPicker`).
+    #[cfg_attr(rydshift, rydshift::host(method = "showPicker"))]
+    pub fn show_picker(&self, feature: crate::features::HtmlSelectElementShowPicker) {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLButtonElement.formTarget`.
+    /// `HTMLSelectElement.labels`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formTarget"))]
-    pub fn form_target(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "labels"))]
+    pub fn labels(&self) -> NodeList {
         match self.absent {}
     }
+}
 
-    /// `HTMLButtonElement.formTarget`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formTarget"))]
-    pub fn set_form_target(&self, value: &str) {
-        let _ = value;
+/// `HTMLDataListElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDataListElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDataListElement"))]
+pub struct HtmlDataListElement {
+    pub(in crate::sys) parent: HtmlElement,
+}
+
+impl std::ops::Deref for HtmlDataListElement {
+    type Target = HtmlElement;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &HtmlElement {
+        &self.parent
+    }
+}
+
+impl Clone for HtmlDataListElement {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `HTMLButtonElement.name`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
+impl PartialEq for HtmlDataListElement {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `HTMLButtonElement.name`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
-    pub fn set_name(&self, value: &str) {
-        let _ = value;
+impl Eq for HtmlDataListElement {}
+
+impl Handle for HtmlDataListElement {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
+}
 
-    /// `HTMLButtonElement.type`.
+impl Interface for HtmlDataListElement {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDataListElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl HtmlDataListElement {
+    /// `HTMLDataListElement.options`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
-    pub fn type_(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "options"))]
+    pub fn options(&self) -> HtmlCollection {
         match self.absent {}
     }
 }

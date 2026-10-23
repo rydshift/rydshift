@@ -4,174 +4,164 @@
 // again; never edit it.
 
 impl HtmlElement {
-    /// `HTMLElement.onbeforeinput`.
+    /// `HTMLElement.onmouseover`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeinput"))]
-    pub fn onbeforeinput(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseover"))]
+    pub fn onmouseover(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLElement.onbeforeinput`, written.
+    /// `HTMLElement.onmouseover`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeinput"))]
-    pub fn set_onbeforeinput(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseover"))]
+    pub fn set_onmouseover(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.onbeforematch`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforematch"))]
-    pub fn onbeforematch(&self, feature: crate::features::HtmlElementOnbeforematch) -> JsValue {
+    /// `HTMLElement.onmouseup`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseup"))]
+    pub fn onmouseup(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onmouseup`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseup"))]
+    pub fn set_onmouseup(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onpaste`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onpaste"))]
+    pub fn onpaste(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onpaste`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onpaste"))]
+    pub fn set_onpaste(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onscroll`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
+    pub fn onscroll(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onscroll`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
+    pub fn set_onscroll(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onscrollend`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
+    pub fn onscrollend(&self, feature: crate::features::HtmlElementOnscrollend) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLElement.onbeforematch`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforematch"))]
-    pub fn set_onbeforematch(
+    /// `HTMLElement.onscrollend`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
+    pub fn set_onscrollend(
         &self,
-        feature: crate::features::HtmlElementOnbeforematch,
+        feature: crate::features::HtmlElementOnscrollend,
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLElement.onbeforetoggle`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.beforetoggle_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforetoggle"))]
-    pub fn onbeforetoggle(&self, feature: crate::features::HtmlElementOnbeforetoggle) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLElement.onbeforetoggle`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.beforetoggle_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforetoggle"))]
-    pub fn set_onbeforetoggle(
-        &self,
-        feature: crate::features::HtmlElementOnbeforetoggle,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLElement.onblur`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onblur"))]
-    pub fn onblur(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `HTMLElement.onblur`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onblur"))]
-    pub fn set_onblur(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `HTMLElement.onchange`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
-    pub fn onchange(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `HTMLElement.onchange`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
-    pub fn set_onchange(&self, value: Option<&JsFunction>) {
-        let _ = value;
         match self.absent {}
     }
 }
 
 impl HtmlElement {
-    /// `HTMLElement.onclick`.
+    /// `HTMLElement.onsecuritypolicyviolation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclick"))]
-    pub fn onclick(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "onsecuritypolicyviolation"))]
+    pub fn onsecuritypolicyviolation(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLElement.onclick`, written.
+    /// `HTMLElement.onsecuritypolicyviolation`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclick"))]
-    pub fn set_onclick(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "onsecuritypolicyviolation"))]
+    pub fn set_onsecuritypolicyviolation(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.oncommand`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.command_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncommand"))]
-    pub fn oncommand(&self, feature: crate::features::HtmlElementOncommand) -> JsValue {
+    /// `HTMLElement.ontoggle`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ontoggle"))]
+    pub fn ontoggle(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ontoggle`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ontoggle"))]
+    pub fn set_ontoggle(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onwheel`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onwheel"))]
+    pub fn onwheel(&self, feature: crate::features::HtmlElementOnwheel) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `HTMLElement.oncommand`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.command_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncommand"))]
-    pub fn set_oncommand(
+    /// `HTMLElement.onwheel`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onwheel"))]
+    pub fn set_onwheel(
         &self,
-        feature: crate::features::HtmlElementOncommand,
+        feature: crate::features::HtmlElementOnwheel,
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `HTMLElement.oncontextmenu`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextmenu"))]
-    pub fn oncontextmenu(&self, feature: crate::features::HtmlElementOncontextmenu) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLElement.oncontextmenu`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextmenu"))]
-    pub fn set_oncontextmenu(
-        &self,
-        feature: crate::features::HtmlElementOncontextmenu,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLElement.oncopy`.
+    /// `HTMLElement.contentEditable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncopy"))]
-    pub fn oncopy(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "contentEditable"))]
+    pub fn content_editable(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLElement.oncopy`, written.
+    /// `HTMLElement.contentEditable`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncopy"))]
-    pub fn set_oncopy(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "contentEditable"))]
+    pub fn set_content_editable(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.oncut`.
+    /// `HTMLElement.enterKeyHint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncut"))]
-    pub fn oncut(&self) -> JsValue {
+    #[cfg_attr(rydshift, rydshift::host(getter = "enterKeyHint"))]
+    pub fn enter_key_hint(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLElement.oncut`, written.
+    /// `HTMLElement.enterKeyHint`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncut"))]
-    pub fn set_oncut(&self, value: Option<&JsFunction>) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "enterKeyHint"))]
+    pub fn set_enter_key_hint(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }

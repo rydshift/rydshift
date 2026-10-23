@@ -3,19 +3,6 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl PerformanceNavigationTiming {
-    /// `PerformanceNavigationTiming.activationStart`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceNavigationTiming.activationStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "activationStart"))]
-    pub fn activation_start(
-        &self,
-        feature: crate::features::PerformanceNavigationTimingActivationStart,
-    ) -> f64 {
-        let _ = feature;
-        match self.absent {}
-    }
-}
-
 impl Document {
     /// `Document.prerendering`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.prerendering`).
@@ -45,6 +32,19 @@ impl Document {
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
+        match self.absent {}
+    }
+}
+
+impl PerformanceNavigationTiming {
+    /// `PerformanceNavigationTiming.activationStart`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceNavigationTiming.activationStart`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "activationStart"))]
+    pub fn activation_start(
+        &self,
+        feature: crate::features::PerformanceNavigationTimingActivationStart,
+    ) -> f64 {
+        let _ = feature;
         match self.absent {}
     }
 }

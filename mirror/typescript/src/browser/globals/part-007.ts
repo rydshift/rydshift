@@ -1,383 +1,370 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { Animation, ReadableStream, WritableStream } from "./part-003.ts";
-import type { CSSGroupingRule, CSSRule } from "./part-008.ts";
-import type { PerformanceEntry } from "./part-013.ts";
-import type { WebGLQuery } from "./part-015.ts";
-import type { Blob } from "./part-016.ts";
-import type { Credential, SVGAnimatedEnumeration, SVGAnimatedInteger, SVGAnimatedLength, SVGAnimatedNumber, SVGAnimatedString, SVGElement } from "./part-018.ts";
-import type { WebGLTexture } from "./part-020.ts";
-import type { Event, EventTarget, Node } from "./part-021.ts";
-import type { TextTrackCue } from "./part-030.ts";
-import type { Screen } from "./part-037.ts";
-import type { URL } from "./part-038.ts";
-import type { AudioSessionType } from "./part-040.ts";
-import type { BinaryType, CloseEventInit } from "./part-041.ts";
-import type { CookieInit, CookieListItem, CookieStoreDeleteOptions, CookieStoreGetOptions } from "./part-042.ts";
-import type { FileSystemFlags } from "./part-043.ts";
-import type { IdleOptions } from "./part-046.ts";
-import type { MediaCapabilitiesDecodingInfo, MediaCapabilitiesEncodingInfo, MediaDecodingConfiguration, MediaEncodingConfiguration } from "./part-047.ts";
-import type { PermissionState } from "./part-049.ts";
-import type { ScreenIdleState, SerialInputSignals, SerialOptions, SerialOutputSignals, SerialPortInfo, SerialPortRequestOptions } from "./part-052.ts";
-import type { TransitionEventInit, UserIdleState } from "./part-054.ts";
+import type { CSSKeywordValue, CSSNumericValue, CSSStyleValue, CSSTransformComponent, StylePropertyMap } from "./part-006.ts";
+import type { Event, EventTarget, Node } from "./part-008.ts";
+import type { Element, ProcessingInstruction } from "./part-010.ts";
+import type { DOMRect } from "./part-013.ts";
+import type { DOMMatrix, DOMMatrixReadOnly } from "./part-014.ts";
+import type { ScreenOrientation } from "./part-027.ts";
+import type { URL } from "./part-029.ts";
+import type { CSSMatrixComponentOptions, CSSStyleSheetInit } from "./part-041.ts";
+import type { MediaQueryListEventInit } from "./part-047.ts";
 
-export interface SVGFETurbulenceElement extends SVGElement {
-	readonly baseFrequencyX: SVGAnimatedNumber;
-	readonly baseFrequencyY: SVGAnimatedNumber;
-	readonly numOctaves: SVGAnimatedInteger;
-	readonly seed: SVGAnimatedNumber;
-	readonly stitchTiles: SVGAnimatedEnumeration;
-	readonly type: SVGAnimatedEnumeration;
-	readonly x: SVGAnimatedLength;
-	readonly y: SVGAnimatedLength;
-	readonly width: SVGAnimatedLength;
-	readonly height: SVGAnimatedLength;
-	readonly result: SVGAnimatedString;
+export interface CSSRotate extends CSSTransformComponent {
+	x: number | CSSNumericValue;
+	y: number | CSSNumericValue;
+	z: number | CSSNumericValue;
+	angle: CSSNumericValue;
 }
 
-export interface SVGFETurbulenceElementConstructor extends Function {
-	readonly prototype: SVGFETurbulenceElement;
+export interface CSSRotateConstructor extends Function {
+	new (angle: CSSNumericValue): CSSRotate;
+	new (x: number | CSSNumericValue, y: number | CSSNumericValue, z: number | CSSNumericValue, angle: CSSNumericValue): CSSRotate;
+	readonly prototype: CSSRotate;
 }
 
-export interface PerformanceServerTiming {
+export interface CSSScale extends CSSTransformComponent {
+	x: number | CSSNumericValue;
+	y: number | CSSNumericValue;
+	z: number | CSSNumericValue;
+}
+
+export interface CSSScaleConstructor extends Function {
+	new (x: number | CSSNumericValue, y: number | CSSNumericValue, z?: number | CSSNumericValue): CSSScale;
+	readonly prototype: CSSScale;
+}
+
+export interface CSSSkew extends CSSTransformComponent {
+	ax: CSSNumericValue;
+	ay: CSSNumericValue;
+}
+
+export interface CSSSkewConstructor extends Function {
+	new (ax: CSSNumericValue, ay: CSSNumericValue): CSSSkew;
+	readonly prototype: CSSSkew;
+}
+
+export interface CSSSkewX extends CSSTransformComponent {
+	ax: CSSNumericValue;
+}
+
+export interface CSSSkewXConstructor extends Function {
+	new (ax: CSSNumericValue): CSSSkewX;
+	readonly prototype: CSSSkewX;
+}
+
+export interface CSSSkewY extends CSSTransformComponent {
+	ay: CSSNumericValue;
+}
+
+export interface CSSSkewYConstructor extends Function {
+	new (ay: CSSNumericValue): CSSSkewY;
+	readonly prototype: CSSSkewY;
+}
+
+export interface CSSPerspective extends CSSTransformComponent {
+	length: CSSNumericValue | string | CSSKeywordValue;
+}
+
+export interface CSSPerspectiveConstructor extends Function {
+	new (length: CSSNumericValue | string | CSSKeywordValue): CSSPerspective;
+	readonly prototype: CSSPerspective;
+}
+
+export interface CSSMatrixComponent extends CSSTransformComponent {
+	matrix: DOMMatrix;
+}
+
+export interface CSSMatrixComponentConstructor extends Function {
+	new (matrix: DOMMatrixReadOnly, options?: CSSMatrixComponentOptions): CSSMatrixComponent;
+	readonly prototype: CSSMatrixComponent;
+}
+
+export interface CSSImageValue extends CSSStyleValue {
+
+}
+
+export interface CSSImageValueConstructor extends Function {
+	readonly prototype: CSSImageValue;
+}
+
+export interface ViewTransition {
+	readonly updateCallbackDone: Promise<void>;
+	readonly ready: Promise<void>;
+	readonly finished: Promise<void>;
+	skipTransition(): void;
+	readonly types?: ViewTransitionTypeSet;
+	readonly transitionRoot?: Element;
+}
+
+export interface ViewTransitionConstructor extends Function {
+	readonly prototype: ViewTransition;
+}
+
+export interface ViewTransitionTypeSet {
+	readonly size: number;
+	has(value: string): boolean;
+	values(): IterableIterator<string>;
+	add(value: string): ViewTransitionTypeSet;
+	delete(value: string): boolean;
+	clear(): void;
+}
+
+export interface ViewTransitionTypeSetConstructor extends Function {
+	readonly prototype: ViewTransitionTypeSet;
+}
+
+export interface CSSViewTransitionRule extends CSSRule {
+	readonly navigation: string;
+	readonly types: Iterable<string>;
+}
+
+export interface CSSViewTransitionRuleConstructor extends Function {
+	readonly prototype: CSSViewTransitionRule;
+}
+
+export interface Viewport {
+	readonly segments: Iterable<DOMRect> | null;
+}
+
+export interface ViewportConstructor extends Function {
+	readonly prototype: Viewport;
+}
+
+export interface MediaList {
+	mediaText: string;
+	readonly length: number;
+	item(index: number): string | null;
+	appendMedium(medium: string): void;
+	deleteMedium(medium: string): void;
+}
+
+export interface MediaListConstructor extends Function {
+	readonly prototype: MediaList;
+}
+
+export interface StyleSheet {
+	readonly type: string;
+	readonly href: string | null;
+	readonly ownerNode: Element | ProcessingInstruction | null;
+	readonly parentStyleSheet: CSSStyleSheet | null;
+	readonly title: string | null;
+	readonly media: MediaList;
+	disabled: boolean;
+}
+
+export interface StyleSheetConstructor extends Function {
+	readonly prototype: StyleSheet;
+}
+
+export interface CSSStyleSheet extends StyleSheet {
+	readonly ownerRule: CSSRule | null;
+	readonly cssRules: CSSRuleList;
+	insertRule(rule: string, index?: number): number;
+	deleteRule(index: number): void;
+	replace(text: string | URL): Promise<CSSStyleSheet>;
+	replaceSync(text: string | URL): void;
+	readonly rules?: CSSRuleList;
+	addRule?(selector?: string, style?: string, index?: number): number;
+	removeRule?(index?: number): void;
+}
+
+export interface CSSStyleSheetConstructor extends Function {
+	new (options?: CSSStyleSheetInit): CSSStyleSheet;
+	readonly prototype: CSSStyleSheet;
+}
+
+export interface StyleSheetList {
+	item(index: number): CSSStyleSheet | null;
+	readonly length: number;
+}
+
+export interface StyleSheetListConstructor extends Function {
+	readonly prototype: StyleSheetList;
+}
+
+export interface CSSRuleList {
+	item(index: number): CSSRule | null;
+	readonly length: number;
+}
+
+export interface CSSRuleListConstructor extends Function {
+	readonly prototype: CSSRuleList;
+}
+
+export interface CSSRule {
+	cssText: string;
+	readonly parentRule: CSSRule | null;
+	readonly parentStyleSheet: CSSStyleSheet | null;
+	readonly type: number;
+}
+
+export interface CSSRuleConstructor extends Function {
+	readonly prototype: CSSRule;
+}
+
+export interface CSSStyleRule extends CSSGroupingRule {
+	selectorText: string;
+	readonly style: CSSStyleDeclaration;
+	readonly styleMap?: StylePropertyMap;
+}
+
+export interface CSSStyleRuleConstructor extends Function {
+	readonly prototype: CSSStyleRule;
+}
+
+export interface CSSImportRule extends CSSRule {
+	readonly href: string;
+	readonly media: MediaList;
+	readonly styleSheet: CSSStyleSheet | null;
+	readonly layerName: string | null;
+	readonly supportsText?: string | null;
+}
+
+export interface CSSImportRuleConstructor extends Function {
+	readonly prototype: CSSImportRule;
+}
+
+export interface CSSGroupingRule extends CSSRule {
+	readonly cssRules: CSSRuleList;
+	insertRule(rule: string, index?: number): number;
+	deleteRule(index: number): void;
+}
+
+export interface CSSGroupingRuleConstructor extends Function {
+	readonly prototype: CSSGroupingRule;
+}
+
+export interface CSSPageDescriptors extends CSSStyleDeclaration {
+	margin: string;
+	marginTop: string;
+	marginRight: string;
+	marginBottom: string;
+	marginLeft: string;
+	"margin-top": string;
+	"margin-right": string;
+	"margin-bottom": string;
+	"margin-left": string;
+	size: string;
+	pageOrientation?: string;
+	"page-orientation"?: string;
+}
+
+export interface CSSPageDescriptorsConstructor extends Function {
+	readonly prototype: CSSPageDescriptors;
+}
+
+export interface CSSPageRule extends CSSGroupingRule {
+	selectorText: string;
+	readonly style: CSSStyleDeclaration;
+}
+
+export interface CSSPageRuleConstructor extends Function {
+	readonly prototype: CSSPageRule;
+}
+
+export interface CSSMarginRule extends CSSRule {
 	readonly name: string;
-	readonly duration: number;
-	readonly description: string;
-	toJSON(): unknown;
+	readonly style: CSSStyleDeclaration;
 }
 
-export interface PerformanceServerTimingConstructor extends Function {
-	readonly prototype: PerformanceServerTiming;
+export interface CSSMarginRuleConstructor extends Function {
+	readonly prototype: CSSMarginRule;
 }
 
-export interface AudioSession extends EventTarget {
-	type: AudioSessionType;
+export interface CSSNamespaceRule extends CSSRule {
+	readonly namespaceURI: string;
+	readonly prefix: string;
 }
 
-export interface AudioSessionConstructor extends Function {
-	readonly prototype: AudioSession;
+export interface CSSNamespaceRuleConstructor extends Function {
+	readonly prototype: CSSNamespaceRule;
 }
 
-export interface EXT_disjoint_timer_query_webgl2 {
-	queryCounterEXT(query: WebGLQuery, target: number): void;
+export interface CSSStyleDeclaration {
+	cssText: string;
+	readonly length: number;
+	item(index: number): string;
+	getPropertyValue(property: string): string;
+	getPropertyPriority(property: string): string;
+	setProperty(property: string, value: string, priority?: string): void;
+	removeProperty(property: string): string;
+	readonly parentRule: CSSRule | null;
 }
 
-export interface EXT_disjoint_timer_query_webgl2Constructor extends Function {
-	readonly prototype: EXT_disjoint_timer_query_webgl2;
+export interface CSSStyleDeclarationConstructor extends Function {
+	readonly prototype: CSSStyleDeclaration;
 }
 
-export interface MediaCapabilities {
-	decodingInfo(configuration: MediaDecodingConfiguration): Promise<MediaCapabilitiesDecodingInfo>;
-	encodingInfo(configuration: MediaEncodingConfiguration): Promise<MediaCapabilitiesEncodingInfo>;
+export interface CSSStyleProperties extends CSSStyleDeclaration {
+	cssFloat: string;
 }
 
-export interface MediaCapabilitiesConstructor extends Function {
-	readonly prototype: MediaCapabilities;
+export interface CSSStylePropertiesConstructor extends Function {
+	readonly prototype: CSSStyleProperties;
 }
 
-export interface TransitionEvent extends Event {
-	readonly propertyName: string;
-	readonly elapsedTime: number;
-	readonly pseudoElement: string;
-	readonly animation?: CSSTransition | null;
+export interface MediaQueryList extends EventTarget {
+	readonly media: string;
+	readonly matches: boolean;
+	addListener(callback: Function | { handleEvent(...args: never[]): unknown } | null): void;
+	removeListener(callback: Function | { handleEvent(...args: never[]): unknown } | null): void;
+	onchange: unknown;
 }
 
-export interface TransitionEventConstructor extends Function {
-	new (type: string, transitionEventInitDict?: TransitionEventInit): TransitionEvent;
-	readonly prototype: TransitionEvent;
+export interface MediaQueryListConstructor extends Function {
+	readonly prototype: MediaQueryList;
 }
 
-export interface Serial extends EventTarget {
-	getPorts(): Promise<Iterable<SerialPort>>;
-	requestPort(options?: SerialPortRequestOptions): Promise<SerialPort>;
+export interface MediaQueryListEvent extends Event {
+	readonly media: string;
+	readonly matches: boolean;
 }
 
-export interface SerialConstructor extends Function {
-	readonly prototype: Serial;
+export interface MediaQueryListEventConstructor extends Function {
+	new (type: string, eventInitDict?: MediaQueryListEventInit): MediaQueryListEvent;
+	readonly prototype: MediaQueryListEvent;
 }
 
-export interface SerialPort extends EventTarget {
-	onconnect: unknown;
-	ondisconnect: unknown;
-	readonly connected?: boolean;
-	readonly readable: ReadableStream | null;
-	readonly writable: WritableStream | null;
-	getInfo(): SerialPortInfo;
-	open(options: SerialOptions): Promise<void>;
-	setSignals(signals?: SerialOutputSignals): Promise<void>;
-	getSignals(): Promise<SerialInputSignals>;
-	close(): Promise<void>;
-	forget?(): Promise<void>;
-}
-
-export interface SerialPortConstructor extends Function {
-	readonly prototype: SerialPort;
-}
-
-export interface Permissions {
-	query(permissionDesc: unknown): Promise<PermissionStatus>;
-}
-
-export interface PermissionsConstructor extends Function {
-	readonly prototype: Permissions;
-}
-
-export interface PermissionStatus extends EventTarget {
-	readonly state: PermissionState;
-	readonly name: string;
+export interface Screen {
+	readonly availWidth: number;
+	readonly availHeight: number;
+	readonly width: number;
+	readonly height: number;
+	readonly colorDepth: number;
+	readonly pixelDepth: number;
+	readonly orientation: ScreenOrientation;
+	readonly isExtended?: boolean;
 	onchange?: unknown;
 }
 
-export interface PermissionStatusConstructor extends Function {
-	readonly prototype: PermissionStatus;
+export interface ScreenConstructor extends Function {
+	readonly prototype: Screen;
 }
 
-export interface WebSocket extends EventTarget {
-	readonly url: string;
-	readonly readyState: number;
-	readonly bufferedAmount: number;
-	onopen: unknown;
-	onerror: unknown;
-	onclose: unknown;
-	readonly extensions: string;
-	readonly protocol: string;
-	close(code?: number, reason?: string | URL): void;
-	onmessage: unknown;
-	binaryType: BinaryType;
-	send(data: ArrayBuffer | ArrayBufferView | Blob | string | URL): void;
+export interface CaretPosition {
+	readonly offsetNode: Node;
+	readonly offset: number;
+	getClientRect?(): DOMRect | null;
 }
 
-export interface WebSocketConstructor extends Function {
-	new (url: string | URL, protocols?: string | Iterable<string>): WebSocket;
-	readonly prototype: WebSocket;
+export interface CaretPositionConstructor extends Function {
+	readonly prototype: CaretPosition;
 }
 
-export interface CloseEvent extends Event {
-	readonly wasClean: boolean;
-	readonly code: number;
-	readonly reason: string;
-}
-
-export interface CloseEventConstructor extends Function {
-	new (type: string, eventInitDict?: CloseEventInit): CloseEvent;
-	readonly prototype: CloseEvent;
-}
-
-export interface CSSCounterStyleRule extends CSSRule {
-	name: string;
-	system: string;
-	symbols: string;
-	additiveSymbols: string;
-	negative: string;
-	prefix: string;
-	suffix: string;
-	range: string;
-	pad: string;
-	speakAs: string;
-	fallback: string;
-}
-
-export interface CSSCounterStyleRuleConstructor extends Function {
-	readonly prototype: CSSCounterStyleRule;
-}
-
-export interface OVR_multiview2 {
-	framebufferTextureMultiviewOVR(target: number, attachment: number, texture: WebGLTexture | null, level: number, baseViewIndex: number, numViews: number): void;
-}
-
-export interface OVR_multiview2Constructor extends Function {
-	readonly prototype: OVR_multiview2;
-}
-
-export interface ScreenDetails extends EventTarget {
-	readonly screens: Iterable<ScreenDetailed>;
-	readonly currentScreen: ScreenDetailed;
-	onscreenschange: unknown;
-	oncurrentscreenchange: unknown;
-}
-
-export interface ScreenDetailsConstructor extends Function {
-	readonly prototype: ScreenDetails;
-}
-
-export interface ScreenDetailed extends Screen {
-	readonly availLeft: number;
-	readonly availTop: number;
-	readonly left: number;
-	readonly top: number;
-	readonly isPrimary: boolean;
-	readonly isInternal: boolean;
-	readonly devicePixelRatio: number;
-	readonly label: string;
-}
-
-export interface ScreenDetailedConstructor extends Function {
-	readonly prototype: ScreenDetailed;
-}
-
-export interface DataCue extends TextTrackCue {
-	value: unknown;
-	readonly type: string;
-}
-
-export interface DataCueConstructor extends Function {
-	new (startTime: number, endTime: number, value: unknown, type?: string): DataCue;
-	readonly prototype: DataCue;
-}
-
-export interface DigitalCredential extends Credential {
-	toJSON(): unknown;
-	readonly protocol: unknown;
-	readonly data: unknown;
-}
-
-export interface DigitalCredentialConstructor extends Function {
-	readonly prototype: DigitalCredential;
-	userAgentAllowsProtocol(protocol: string): boolean;
-}
-
-export interface PerformanceEventTiming extends PerformanceEntry {
-	readonly processingStart: number;
-	readonly processingEnd: number;
-	readonly cancelable: boolean;
-	readonly target?: Node | null;
-	readonly interactionId?: number;
-	toJSON(): unknown;
-}
-
-export interface PerformanceEventTimingConstructor extends Function {
-	readonly prototype: PerformanceEventTiming;
-}
-
-export interface EventCounts {
-	readonly size: number;
-	get(key: string): number | undefined;
-	has(key: string): boolean;
-	entries(): IterableIterator<[string, number]>;
-	keys(): IterableIterator<string>;
-	values(): IterableIterator<number>;
-}
-
-export interface EventCountsConstructor extends Function {
-	readonly prototype: EventCounts;
-}
-
-export interface IdleDetector extends EventTarget {
-	readonly userState: UserIdleState | null;
-	readonly screenState: ScreenIdleState | null;
-	onchange: unknown;
-	start(options?: IdleOptions): Promise<void>;
-}
-
-export interface IdleDetectorConstructor extends Function {
-	new (): IdleDetector;
-	readonly prototype: IdleDetector;
-	requestPermission(): Promise<PermissionState>;
-}
-
-export interface FileSystemEntry {
-	readonly isFile: boolean;
-	readonly isDirectory: boolean;
-	readonly name: string;
-	readonly fullPath: string;
-	readonly filesystem: FileSystem;
-	getParent(successCallback?: Function, errorCallback?: Function): void;
-}
-
-export interface FileSystemEntryConstructor extends Function {
-	readonly prototype: FileSystemEntry;
-}
-
-export interface FileSystemDirectoryEntry extends FileSystemEntry {
-	createReader(): FileSystemDirectoryReader;
-	getFile(path?: string | URL | null, options?: FileSystemFlags, successCallback?: Function, errorCallback?: Function): void;
-	getDirectory(path?: string | URL | null, options?: FileSystemFlags, successCallback?: Function, errorCallback?: Function): void;
-}
-
-export interface FileSystemDirectoryEntryConstructor extends Function {
-	readonly prototype: FileSystemDirectoryEntry;
-}
-
-export interface FileSystemDirectoryReader {
-	readEntries(successCallback: Function, errorCallback?: Function): void;
-}
-
-export interface FileSystemDirectoryReaderConstructor extends Function {
-	readonly prototype: FileSystemDirectoryReader;
-}
-
-export interface FileSystemFileEntry extends FileSystemEntry {
-	file(successCallback: Function, errorCallback?: Function): void;
-}
-
-export interface FileSystemFileEntryConstructor extends Function {
-	readonly prototype: FileSystemFileEntry;
-}
-
-export interface FileSystem {
-	readonly name: string;
-	readonly root: FileSystemDirectoryEntry;
-}
-
-export interface FileSystemConstructor extends Function {
-	readonly prototype: FileSystem;
-}
-
-export interface OES_standard_derivatives {
-
-}
-
-export interface OES_standard_derivativesConstructor extends Function {
-	readonly prototype: OES_standard_derivatives;
-}
-
-export interface CSSStartingStyleRule extends CSSGroupingRule {
-
-}
-
-export interface CSSStartingStyleRuleConstructor extends Function {
-	readonly prototype: CSSStartingStyleRule;
-}
-
-export interface CSSTransition extends Animation {
-	readonly transitionProperty: string;
-}
-
-export interface CSSTransitionConstructor extends Function {
-	readonly prototype: CSSTransition;
-}
-
-export interface XRCamera {
+export interface VisualViewport extends EventTarget {
+	readonly offsetLeft: number;
+	readonly offsetTop: number;
+	readonly pageLeft: number;
+	readonly pageTop: number;
 	readonly width: number;
 	readonly height: number;
+	readonly scale: number;
+	onresize: unknown;
+	onscroll: unknown;
+	onscrollend?: unknown;
 }
 
-export interface XRCameraConstructor extends Function {
-	readonly prototype: XRCamera;
-}
-
-export interface CookieStore extends EventTarget {
-	get(name: string | URL): Promise<CookieListItem | null>;
-	get(options?: CookieStoreGetOptions): Promise<CookieListItem | null>;
-	getAll(name: string | URL): Promise<Iterable<CookieListItem>>;
-	getAll(options?: CookieStoreGetOptions): Promise<Iterable<CookieListItem>>;
-	set(name: string | URL, value: string | URL): Promise<void>;
-	set(options: CookieInit): Promise<void>;
-	delete(name: string | URL): Promise<void>;
-	delete(options: CookieStoreDeleteOptions): Promise<void>;
-	onchange: unknown;
-}
-
-export interface CookieStoreConstructor extends Function {
-	readonly prototype: CookieStore;
-}
-
-export interface CookieStoreManager {
-	subscribe(subscriptions: Iterable<CookieStoreGetOptions>): Promise<void>;
-	getSubscriptions(): Promise<Iterable<CookieStoreGetOptions>>;
-	unsubscribe(subscriptions: Iterable<CookieStoreGetOptions>): Promise<void>;
-}
-
-export interface CookieStoreManagerConstructor extends Function {
-	readonly prototype: CookieStoreManager;
+export interface VisualViewportConstructor extends Function {
+	readonly prototype: VisualViewport;
 }
 

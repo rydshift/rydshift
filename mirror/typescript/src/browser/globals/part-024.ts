@@ -1,388 +1,370 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { CSSRule } from "./part-008.ts";
-import type { Event, EventTarget, Node } from "./part-021.ts";
-import type { Document, DocumentFragment } from "./part-022.ts";
-import type { Element } from "./part-023.ts";
-import type { ExtendableEvent, WindowClient } from "./part-025.ts";
-import type { URL } from "./part-038.ts";
-import type { AddressInit } from "./part-039.ts";
-import type { DOMMatrixInit, DOMPointInit, DOMQuadInit, DOMRectInit } from "./part-042.ts";
-import type { PaymentDelegation, PaymentDetailsModifier, PaymentMethodData, PaymentRequestDetailsUpdate, PaymentRequestEventInit, PaymentShippingOption } from "./part-049.ts";
-import type { ResizeObserverOptions, SecurityPolicyViolationEventDisposition, SecurityPolicyViolationEventInit } from "./part-052.ts";
+import type { Blob } from "./part-000.ts";
+import type { Event, EventTarget } from "./part-008.ts";
+import type { Element } from "./part-010.ts";
+import type { RestrictionTarget } from "./part-011.ts";
+import type { DOMPointReadOnly } from "./part-013.ts";
+import type { DOMMatrixReadOnly, HTMLElement } from "./part-014.ts";
+import type { HTMLCanvasElement } from "./part-018.ts";
+import type { NotRestoredReasons } from "./part-021.ts";
+import type { MediaStreamTrackAudioStats, MediaStreamTrackVideoStats } from "./part-023.ts";
+import type { PerformanceResourceTiming } from "./part-026.ts";
+import type { ReadableStream, WritableStream } from "./part-028.ts";
+import type { DOMException } from "./part-035.ts";
+import type { AudioOutputOptions } from "./part-040.ts";
+import type { BitrateMode, BlobEventInit, CaptureHandle, CaptureHandleConfig, ConnectionType } from "./part-041.ts";
+import type { DisplayMediaStreamOptions } from "./part-042.ts";
+import type { EffectiveConnectionType } from "./part-043.ts";
+import type { HTMLMediaStreamConstraints } from "./part-045.ts";
+import type { MediaDeviceKind, MediaImage, MediaMetadataInit, MediaPositionState, MediaRecorderOptions, MediaSessionAction, MediaSessionPlaybackState, MediaStreamConstraints, MediaStreamTrackEventInit, MediaStreamTrackProcessorInit, MediaStreamTrackState, MediaTrackCapabilities } from "./part-047.ts";
+import type { MediaTrackConstraintSet, MediaTrackConstraints, MediaTrackSettings, MediaTrackSupportedConstraints } from "./part-048.ts";
+import type { NavigationTimingType } from "./part-049.ts";
+import type { PerformanceTimingConfidenceValue } from "./part-050.ts";
+import type { RecordingState } from "./part-052.ts";
 
-export interface XSLTProcessor {
-	importStylesheet(style: Node): void;
-	transformToFragment(source: Node, output: Document): DocumentFragment;
-	transformToDocument(source: Node): Document;
-	setParameter(namespaceURI: string, localName: string, value: unknown): void;
-	getParameter(namespaceURI: string, localName: string): unknown;
-	removeParameter(namespaceURI: string, localName: string): void;
-	clearParameters(): void;
-	reset(): void;
+export interface HTMLMicrophoneElement extends HTMLElement {
+	readonly track: MediaStreamTrack | null;
+	readonly error: DOMException | null;
+	setConstraints(constraints?: MediaTrackConstraintSet): void;
+	ontrack: unknown;
+	onerror: unknown;
+	oncancel: unknown;
 }
 
-export interface XSLTProcessorConstructor extends Function {
-	new (): XSLTProcessor;
-	readonly prototype: XSLTProcessor;
+export interface HTMLMicrophoneElementConstructor extends Function {
+	readonly prototype: HTMLMicrophoneElement;
 }
 
-export interface SecurityPolicyViolationEvent extends Event {
-	readonly documentURI: string;
-	readonly referrer: string;
-	readonly blockedURI: string;
-	readonly effectiveDirective: string;
-	readonly violatedDirective: string;
-	readonly originalPolicy: string;
-	readonly sourceFile: string;
-	readonly sample: string;
-	readonly disposition: SecurityPolicyViolationEventDisposition;
-	readonly statusCode: number;
-	readonly lineNumber: number;
-	readonly columnNumber: number;
+export interface HTMLUserMediaElement extends HTMLElement {
+	readonly stream: MediaStream | null;
+	readonly error: DOMException | null;
+	setConstraints(constraints?: HTMLMediaStreamConstraints): void;
+	onstream: unknown;
+	onerror: unknown;
+	oncancel: unknown;
 }
 
-export interface SecurityPolicyViolationEventConstructor extends Function {
-	new (type: string, eventInitDict?: SecurityPolicyViolationEventInit): SecurityPolicyViolationEvent;
-	readonly prototype: SecurityPolicyViolationEvent;
+export interface HTMLUserMediaElementConstructor extends Function {
+	readonly prototype: HTMLUserMediaElement;
 }
 
-export interface VirtualKeyboard extends EventTarget {
-	show(): void;
-	hide(): void;
-	readonly boundingRect: DOMRect;
-	overlaysContent: boolean;
-	ongeometrychange: unknown;
+export interface CanvasCaptureMediaStreamTrack extends MediaStreamTrack {
+	readonly canvas: HTMLCanvasElement;
+	requestFrame(): void;
 }
 
-export interface VirtualKeyboardConstructor extends Function {
-	readonly prototype: VirtualKeyboard;
+export interface CanvasCaptureMediaStreamTrackConstructor extends Function {
+	readonly prototype: CanvasCaptureMediaStreamTrack;
 }
 
-export interface WEBGL_color_buffer_float {
-
-}
-
-export interface WEBGL_color_buffer_floatConstructor extends Function {
-	readonly prototype: WEBGL_color_buffer_float;
-}
-
-export interface WEBGL_compressed_texture_pvrtc {
+export interface CropTarget {
 
 }
 
-export interface WEBGL_compressed_texture_pvrtcConstructor extends Function {
-	readonly prototype: WEBGL_compressed_texture_pvrtc;
+export interface CropTargetConstructor extends Function {
+	readonly prototype: CropTarget;
+	fromElement(element: Element): Promise<CropTarget>;
 }
 
-export interface ResizeObserver {
-	observe(target: Element, options?: ResizeObserverOptions): void;
-	unobserve(target: Element): void;
-	disconnect(): void;
+export interface BrowserCaptureMediaStreamTrack extends Omit<MediaStreamTrack, "clone"> {
+	cropTo?(cropTarget: CropTarget | null): Promise<void>;
+	clone(): BrowserCaptureMediaStreamTrack;
+	restrictTo?(RestrictionTarget: RestrictionTarget | null): Promise<void>;
 }
 
-export interface ResizeObserverConstructor extends Function {
-	new (callback: Function): ResizeObserver;
-	readonly prototype: ResizeObserver;
+export interface BrowserCaptureMediaStreamTrackConstructor extends Function {
+	readonly prototype: BrowserCaptureMediaStreamTrack;
 }
 
-export interface ResizeObserverEntry {
-	readonly target: Element;
-	readonly contentRect: DOMRectReadOnly;
-	readonly borderBoxSize: Iterable<ResizeObserverSize>;
-	readonly contentBoxSize: Iterable<ResizeObserverSize>;
-	readonly devicePixelContentBoxSize?: Iterable<ResizeObserverSize>;
+export interface MediaStream extends EventTarget {
+	readonly id: string;
+	getAudioTracks(): Iterable<MediaStreamTrack>;
+	getVideoTracks(): Iterable<MediaStreamTrack>;
+	getTracks(): Iterable<MediaStreamTrack>;
+	getTrackById(trackId: string): MediaStreamTrack | null;
+	addTrack(track: MediaStreamTrack): void;
+	removeTrack(track: MediaStreamTrack): void;
+	clone(): MediaStream;
+	readonly active: boolean;
+	onaddtrack: unknown;
+	onremovetrack: unknown;
 }
 
-export interface ResizeObserverEntryConstructor extends Function {
-	readonly prototype: ResizeObserverEntry;
+export interface MediaStreamConstructor extends Function {
+	new (): MediaStream;
+	new (stream: MediaStream): MediaStream;
+	new (tracks: Iterable<MediaStreamTrack>): MediaStream;
+	readonly prototype: MediaStream;
 }
 
-export interface ResizeObserverSize {
-	readonly inlineSize: number;
-	readonly blockSize: number;
+export interface MediaStreamTrack extends EventTarget {
+	readonly kind: string;
+	readonly id: string;
+	readonly label: string;
+	enabled: boolean;
+	readonly muted?: boolean;
+	onmute: unknown;
+	onunmute: unknown;
+	readonly readyState: MediaStreamTrackState;
+	onended: unknown;
+	clone(): MediaStreamTrack;
+	stop(): void;
+	getCapabilities?(): MediaTrackCapabilities;
+	getConstraints(): MediaTrackConstraints;
+	getSettings(): MediaTrackSettings;
+	applyConstraints(constraints?: MediaTrackConstraints): Promise<void>;
+	getCaptureHandle?(): CaptureHandle | null;
+	oncapturehandlechange?: unknown;
+	readonly stats?: MediaStreamTrackAudioStats | MediaStreamTrackVideoStats | null;
+	onconfigurationchange?: unknown;
+	contentHint?: string;
 }
 
-export interface ResizeObserverSizeConstructor extends Function {
-	readonly prototype: ResizeObserverSize;
+export interface MediaStreamTrackConstructor extends Function {
+	readonly prototype: MediaStreamTrack;
 }
 
-export interface PaymentManager {
-	userHint: string;
-	enableDelegations?(delegations: Iterable<PaymentDelegation>): Promise<void>;
+export interface MediaStreamTrackEvent extends Event {
+	readonly track: MediaStreamTrack;
 }
 
-export interface PaymentManagerConstructor extends Function {
-	readonly prototype: PaymentManager;
+export interface MediaStreamTrackEventConstructor extends Function {
+	new (type: string, eventInitDict: MediaStreamTrackEventInit): MediaStreamTrackEvent;
+	readonly prototype: MediaStreamTrackEvent;
 }
 
-export interface CanMakePaymentEvent extends ExtendableEvent {
-
+export interface OverconstrainedError extends DOMException {
+	readonly constraint?: string;
 }
 
-export interface CanMakePaymentEventConstructor extends Function {
-	new (type: string): CanMakePaymentEvent;
-	readonly prototype: CanMakePaymentEvent;
+export interface OverconstrainedErrorConstructor extends Function {
+	new (constraint: string, message?: string): OverconstrainedError;
+	readonly prototype: OverconstrainedError;
 }
 
-export interface PaymentRequestEvent extends ExtendableEvent {
-	readonly topOrigin: string;
-	readonly paymentRequestOrigin: string;
-	readonly paymentRequestId: string;
-	readonly methodData: Iterable<PaymentMethodData>;
-	readonly total: unknown;
-	readonly modifiers: Iterable<PaymentDetailsModifier>;
-	readonly paymentOptions?: unknown;
-	readonly shippingOptions?: Iterable<PaymentShippingOption> | null;
-	openWindow(url: string | URL): Promise<WindowClient | null>;
-	changePaymentMethod?(methodName: string, methodDetails?: unknown): Promise<PaymentRequestDetailsUpdate | null>;
-	changeShippingAddress?(shippingAddress?: AddressInit): Promise<PaymentRequestDetailsUpdate | null>;
-	changeShippingOption?(shippingOption: string): Promise<PaymentRequestDetailsUpdate | null>;
+export interface MediaDevices extends EventTarget {
+	ondevicechange?: unknown;
+	enumerateDevices(): Promise<Iterable<MediaDeviceInfo>>;
+	selectAudioOutput?(options?: AudioOutputOptions): Promise<MediaDeviceInfo>;
+	setCaptureHandleConfig?(config?: CaptureHandleConfig): void;
+	getSupportedConstraints(): MediaTrackSupportedConstraints;
+	getUserMedia(constraints?: MediaStreamConstraints): Promise<MediaStream>;
+	getDisplayMedia?(options?: DisplayMediaStreamOptions): Promise<MediaStream>;
 }
 
-export interface PaymentRequestEventConstructor extends Function {
-	new (type: string, eventInitDict?: PaymentRequestEventInit): PaymentRequestEvent;
-	readonly prototype: PaymentRequestEvent;
+export interface MediaDevicesConstructor extends Function {
+	readonly prototype: MediaDevices;
 }
 
-export interface CSSPseudoElement {
-	readonly type: string;
-	readonly element: Element;
-	readonly parent: Element | CSSPseudoElement;
-	pseudo(type: string): CSSPseudoElement | null;
-}
-
-export interface CSSPseudoElementConstructor extends Function {
-	readonly prototype: CSSPseudoElement;
-}
-
-export interface BatteryManager extends EventTarget {
-	readonly charging: boolean;
-	readonly chargingTime?: number;
-	readonly dischargingTime?: number;
-	readonly level: number;
-	onchargingchange: unknown;
-	onchargingtimechange: unknown;
-	ondischargingtimechange: unknown;
-	onlevelchange: unknown;
-}
-
-export interface BatteryManagerConstructor extends Function {
-	readonly prototype: BatteryManager;
-}
-
-export interface ViewTransition {
-	readonly updateCallbackDone: Promise<void>;
-	readonly ready: Promise<void>;
-	readonly finished: Promise<void>;
-	skipTransition(): void;
-	readonly types?: ViewTransitionTypeSet;
-	readonly transitionRoot?: Element;
-}
-
-export interface ViewTransitionConstructor extends Function {
-	readonly prototype: ViewTransition;
-}
-
-export interface ViewTransitionTypeSet {
-	readonly size: number;
-	has(value: string): boolean;
-	values(): IterableIterator<string>;
-	add(value: string): ViewTransitionTypeSet;
-	delete(value: string): boolean;
-	clear(): void;
-}
-
-export interface ViewTransitionTypeSetConstructor extends Function {
-	readonly prototype: ViewTransitionTypeSet;
-}
-
-export interface CSSViewTransitionRule extends CSSRule {
-	readonly navigation: string;
-	readonly types: Iterable<string>;
-}
-
-export interface CSSViewTransitionRuleConstructor extends Function {
-	readonly prototype: CSSViewTransitionRule;
-}
-
-export interface DOMPointReadOnly {
-	readonly x: number;
-	readonly y: number;
-	readonly z: number;
-	readonly w: number;
-	matrixTransform(matrix?: DOMMatrixInit): DOMPoint;
+export interface MediaDeviceInfo {
+	readonly deviceId: string;
+	readonly kind: MediaDeviceKind;
+	readonly label: string;
+	readonly groupId: string;
 	toJSON(): unknown;
 }
 
-export interface DOMPointReadOnlyConstructor extends Function {
-	new (x?: number, y?: number, z?: number, w?: number): DOMPointReadOnly;
-	readonly prototype: DOMPointReadOnly;
-	fromPoint(other?: DOMPointInit): DOMPointReadOnly;
+export interface MediaDeviceInfoConstructor extends Function {
+	readonly prototype: MediaDeviceInfo;
 }
 
-export interface DOMPoint extends Omit<DOMPointReadOnly, "x" | "y" | "z" | "w"> {
-	x: number;
-	y: number;
-	z: number;
-	w: number;
+export interface InputDeviceInfo extends MediaDeviceInfo {
+	getCapabilities?(): MediaTrackCapabilities;
 }
 
-export interface DOMPointConstructor extends Function {
-	new (x?: number, y?: number, z?: number, w?: number): DOMPoint;
-	readonly prototype: DOMPoint;
-	fromPoint(other?: DOMPointInit): DOMPoint;
+export interface InputDeviceInfoConstructor extends Function {
+	readonly prototype: InputDeviceInfo;
 }
 
-export interface DOMRectReadOnly {
-	readonly x: number;
-	readonly y: number;
-	readonly width: number;
-	readonly height: number;
-	readonly top: number;
-	readonly right: number;
-	readonly bottom: number;
-	readonly left: number;
+export interface MediaStreamTrackProcessor {
+	readonly readable: ReadableStream;
+}
+
+export interface MediaStreamTrackProcessorConstructor extends Function {
+	new (init: MediaStreamTrackProcessorInit): MediaStreamTrackProcessor;
+	readonly prototype: MediaStreamTrackProcessor;
+}
+
+export interface VideoTrackGenerator {
+	readonly writable: WritableStream;
+	muted: boolean;
+	readonly track: MediaStreamTrack;
+}
+
+export interface VideoTrackGeneratorConstructor extends Function {
+	new (): VideoTrackGenerator;
+	readonly prototype: VideoTrackGenerator;
+}
+
+export interface MediaSession {
+	metadata: MediaMetadata | null;
+	playbackState: MediaSessionPlaybackState;
+	setActionHandler(action: MediaSessionAction, handler: Function | null): void;
+	setPositionState?(state?: MediaPositionState): void;
+	setMicrophoneActive?(active: boolean): Promise<void>;
+	setCameraActive?(active: boolean): Promise<void>;
+	setScreenshareActive?(active: boolean): Promise<void>;
+}
+
+export interface MediaSessionConstructor extends Function {
+	readonly prototype: MediaSession;
+}
+
+export interface MediaMetadata {
+	title: string;
+	artist: string;
+	album: string;
+	artwork: Iterable<unknown>;
+	readonly chapterInfo?: Iterable<ChapterInformation>;
+}
+
+export interface MediaMetadataConstructor extends Function {
+	new (init?: MediaMetadataInit): MediaMetadata;
+	readonly prototype: MediaMetadata;
+}
+
+export interface ChapterInformation {
+	readonly title: string;
+	readonly startTime: number;
+	readonly artwork: Iterable<MediaImage>;
+}
+
+export interface ChapterInformationConstructor extends Function {
+	readonly prototype: ChapterInformation;
+}
+
+export interface MediaRecorder extends EventTarget {
+	readonly stream: MediaStream;
+	readonly mimeType: string;
+	readonly state: RecordingState;
+	onstart: unknown;
+	onstop: unknown;
+	ondataavailable: unknown;
+	onpause: unknown;
+	onresume: unknown;
+	onerror?: unknown;
+	readonly videoBitsPerSecond: number;
+	readonly audioBitsPerSecond: number;
+	readonly audioBitrateMode?: BitrateMode;
+	start(timeslice?: number): void;
+	stop(): void;
+	pause(): void;
+	resume(): void;
+	requestData(): void;
+}
+
+export interface MediaRecorderConstructor extends Function {
+	new (stream: MediaStream, options?: MediaRecorderOptions): MediaRecorder;
+	readonly prototype: MediaRecorder;
+	isTypeSupported(type: string): boolean;
+}
+
+export interface BlobEvent extends Event {
+	readonly data: Blob;
+	readonly timecode?: number;
+}
+
+export interface BlobEventConstructor extends Function {
+	new (type: string, eventInitDict: BlobEventInit): BlobEvent;
+	readonly prototype: BlobEvent;
+}
+
+export interface HTMLModelElement extends HTMLElement {
+	readonly ready: Promise<HTMLModelElement>;
+	readonly boundingBoxCenter: DOMPointReadOnly;
+	readonly boundingBoxExtents: DOMPointReadOnly;
+	entityTransform: DOMMatrixReadOnly;
+	environmentMap: string;
+	readonly environmentMapReady: Promise<void>;
+	stageMode: string;
+}
+
+export interface HTMLModelElementConstructor extends Function {
+	readonly prototype: HTMLModelElement;
+}
+
+export interface PerformanceNavigationTiming extends PerformanceResourceTiming {
+	readonly unloadEventStart: number;
+	readonly unloadEventEnd: number;
+	readonly domInteractive: number;
+	readonly domContentLoadedEventStart: number;
+	readonly domContentLoadedEventEnd: number;
+	readonly domComplete: number;
+	readonly loadEventStart: number;
+	readonly loadEventEnd: number;
+	readonly type: NavigationTimingType;
+	readonly redirectCount: number;
+	readonly criticalCHRestart?: number;
+	readonly notRestoredReasons?: NotRestoredReasons | null;
+	readonly confidence?: PerformanceTimingConfidence;
+	toJSON(): unknown;
+	readonly activationStart?: number;
+}
+
+export interface PerformanceNavigationTimingConstructor extends Function {
+	readonly prototype: PerformanceNavigationTiming;
+}
+
+export interface PerformanceTimingConfidence {
+	readonly randomizedTriggerRate: number;
+	readonly value: PerformanceTimingConfidenceValue;
 	toJSON(): unknown;
 }
 
-export interface DOMRectReadOnlyConstructor extends Function {
-	new (x?: number, y?: number, width?: number, height?: number): DOMRectReadOnly;
-	readonly prototype: DOMRectReadOnly;
-	fromRect(other?: DOMRectInit): DOMRectReadOnly;
+export interface PerformanceTimingConfidenceConstructor extends Function {
+	readonly prototype: PerformanceTimingConfidence;
 }
 
-export interface DOMRect extends Omit<DOMRectReadOnly, "x" | "y" | "width" | "height"> {
-	x: number;
-	y: number;
-	width: number;
-	height: number;
+export interface PerformanceTiming {
+	readonly navigationStart: number;
+	readonly unloadEventStart: number;
+	readonly unloadEventEnd: number;
+	readonly redirectStart: number;
+	readonly redirectEnd: number;
+	readonly fetchStart: number;
+	readonly domainLookupStart: number;
+	readonly domainLookupEnd: number;
+	readonly connectStart: number;
+	readonly connectEnd: number;
+	readonly secureConnectionStart?: number;
+	readonly requestStart: number;
+	readonly responseStart: number;
+	readonly responseEnd: number;
+	readonly domLoading: number;
+	readonly domInteractive: number;
+	readonly domContentLoadedEventStart: number;
+	readonly domContentLoadedEventEnd: number;
+	readonly domComplete: number;
+	readonly loadEventStart: number;
+	readonly loadEventEnd: number;
+	toJSON?(): unknown;
 }
 
-export interface DOMRectConstructor extends Function {
-	new (x?: number, y?: number, width?: number, height?: number): DOMRect;
-	readonly prototype: DOMRect;
-	fromRect(other?: DOMRectInit): DOMRect;
+export interface PerformanceTimingConstructor extends Function {
+	readonly prototype: PerformanceTiming;
 }
 
-export interface DOMRectList {
-	readonly length: number;
-	item(index: number): DOMRect | null;
+export interface PerformanceNavigation {
+	readonly type: number;
+	readonly redirectCount: number;
+	toJSON?(): unknown;
 }
 
-export interface DOMRectListConstructor extends Function {
-	readonly prototype: DOMRectList;
+export interface PerformanceNavigationConstructor extends Function {
+	readonly prototype: PerformanceNavigation;
 }
 
-export interface DOMQuad {
-	readonly p1: DOMPoint;
-	readonly p2: DOMPoint;
-	readonly p3: DOMPoint;
-	readonly p4: DOMPoint;
-	getBounds(): DOMRect;
-	toJSON(): unknown;
+export interface NetworkInformation extends EventTarget {
+	readonly type?: ConnectionType;
+	readonly effectiveType: EffectiveConnectionType;
+	readonly downlinkMax?: number;
+	readonly downlink: number;
+	readonly rtt: number;
+	onchange: unknown;
+	readonly saveData?: boolean;
 }
 
-export interface DOMQuadConstructor extends Function {
-	new (p1?: DOMPointInit, p2?: DOMPointInit, p3?: DOMPointInit, p4?: DOMPointInit): DOMQuad;
-	readonly prototype: DOMQuad;
-	fromRect(other?: DOMRectInit): DOMQuad;
-	fromQuad(other?: DOMQuadInit): DOMQuad;
-}
-
-export interface DOMMatrixReadOnly {
-	readonly a: number;
-	readonly b: number;
-	readonly c: number;
-	readonly d: number;
-	readonly e: number;
-	readonly f: number;
-	readonly m11: number;
-	readonly m12: number;
-	readonly m13: number;
-	readonly m14: number;
-	readonly m21: number;
-	readonly m22: number;
-	readonly m23: number;
-	readonly m24: number;
-	readonly m31: number;
-	readonly m32: number;
-	readonly m33: number;
-	readonly m34: number;
-	readonly m41: number;
-	readonly m42: number;
-	readonly m43: number;
-	readonly m44: number;
-	readonly is2D: boolean;
-	readonly isIdentity: boolean;
-	translate(tx?: number, ty?: number, tz?: number): DOMMatrix;
-	scale(scaleX?: number, scaleY?: number, scaleZ?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
-	scaleNonUniform?(scaleX?: number, scaleY?: number): DOMMatrix;
-	scale3d(scale?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
-	rotate(rotX?: number, rotY?: number, rotZ?: number): DOMMatrix;
-	rotateFromVector(x?: number, y?: number): DOMMatrix;
-	rotateAxisAngle(x?: number, y?: number, z?: number, angle?: number): DOMMatrix;
-	skewX(sx?: number): DOMMatrix;
-	skewY(sy?: number): DOMMatrix;
-	multiply(other?: DOMMatrixInit): DOMMatrix;
-	flipX(): DOMMatrix;
-	flipY(): DOMMatrix;
-	inverse(): DOMMatrix;
-	transformPoint(point?: DOMPointInit): DOMPoint;
-	toFloat32Array(): unknown;
-	toFloat64Array(): unknown;
-	toJSON(): unknown;
-}
-
-export interface DOMMatrixReadOnlyConstructor extends Function {
-	new (init?: string | Iterable<number>): DOMMatrixReadOnly;
-	readonly prototype: DOMMatrixReadOnly;
-	fromMatrix(other?: DOMMatrixInit): DOMMatrixReadOnly;
-	fromFloat32Array(array32: unknown): DOMMatrixReadOnly;
-	fromFloat64Array(array64: unknown): DOMMatrixReadOnly;
-}
-
-export interface DOMMatrix extends Omit<DOMMatrixReadOnly, "a" | "b" | "c" | "d" | "e" | "f" | "m11" | "m12" | "m13" | "m14" | "m21" | "m22" | "m23" | "m24" | "m31" | "m32" | "m33" | "m34" | "m41" | "m42" | "m43" | "m44"> {
-	a: number;
-	b: number;
-	c: number;
-	d: number;
-	e: number;
-	f: number;
-	m11: number;
-	m12: number;
-	m13: number;
-	m14: number;
-	m21: number;
-	m22: number;
-	m23: number;
-	m24: number;
-	m31: number;
-	m32: number;
-	m33: number;
-	m34: number;
-	m41: number;
-	m42: number;
-	m43: number;
-	m44: number;
-	multiplySelf(other?: DOMMatrixInit): DOMMatrix;
-	preMultiplySelf(other?: DOMMatrixInit): DOMMatrix;
-	translateSelf(tx?: number, ty?: number, tz?: number): DOMMatrix;
-	scaleSelf(scaleX?: number, scaleY?: number, scaleZ?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
-	scale3dSelf(scale?: number, originX?: number, originY?: number, originZ?: number): DOMMatrix;
-	rotateSelf(rotX?: number, rotY?: number, rotZ?: number): DOMMatrix;
-	rotateFromVectorSelf(x?: number, y?: number): DOMMatrix;
-	rotateAxisAngleSelf(x?: number, y?: number, z?: number, angle?: number): DOMMatrix;
-	skewXSelf(sx?: number): DOMMatrix;
-	skewYSelf(sy?: number): DOMMatrix;
-	invertSelf(): DOMMatrix;
-	setMatrixValue(transformList: string): DOMMatrix;
-}
-
-export interface DOMMatrixConstructor extends Function {
-	new (init?: string | Iterable<number>): DOMMatrix;
-	readonly prototype: DOMMatrix;
-	fromMatrix(other?: DOMMatrixInit): DOMMatrix;
-	fromFloat32Array(array32: unknown): DOMMatrix;
-	fromFloat64Array(array64: unknown): DOMMatrix;
+export interface NetworkInformationConstructor extends Function {
+	readonly prototype: NetworkInformation;
 }
 

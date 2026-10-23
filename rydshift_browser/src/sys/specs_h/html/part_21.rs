@@ -4,91 +4,154 @@
 // again; never edit it.
 
 impl HtmlElement {
-    /// `HTMLElement.writingSuggestions`.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLElement.writingSuggestions`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "writingSuggestions"))]
-    pub fn writing_suggestions(
-        &self,
-        feature: crate::features::HtmlElementWritingSuggestions,
-    ) -> String {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLElement.writingSuggestions`, written.
-    /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLElement.writingSuggestions`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "writingSuggestions"))]
-    pub fn set_writing_suggestions(
-        &self,
-        feature: crate::features::HtmlElementWritingSuggestions,
-        value: &str,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLElement.autocapitalize`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocapitalize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "autocapitalize"))]
-    pub fn autocapitalize(&self, feature: crate::features::HtmlElementAutocapitalize) -> String {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLElement.autocapitalize`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocapitalize`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "autocapitalize"))]
-    pub fn set_autocapitalize(
-        &self,
-        feature: crate::features::HtmlElementAutocapitalize,
-        value: &str,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLElement.autocorrect`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocorrect`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "autocorrect"))]
-    pub fn autocorrect(&self, feature: crate::features::HtmlElementAutocorrect) -> bool {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `HTMLElement.autocorrect`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocorrect`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "autocorrect"))]
-    pub fn set_autocorrect(&self, feature: crate::features::HtmlElementAutocorrect, value: bool) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `HTMLElement.innerText`.
+    /// `HTMLElement.ondblclick`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "innerText"))]
-    pub fn inner_text(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondblclick"))]
+    pub fn ondblclick(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLElement.innerText`, written.
+    /// `HTMLElement.ondblclick`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "innerText"))]
-    pub fn set_inner_text(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondblclick"))]
+    pub fn set_ondblclick(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLElement.outerText`.
+    /// `HTMLElement.ondrag`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "outerText"))]
-    pub fn outer_text(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondrag"))]
+    pub fn ondrag(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `HTMLElement.outerText`, written.
+    /// `HTMLElement.ondrag`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "outerText", throws))]
-    pub fn set_outer_text(&self, value: &str) -> Result<(), HtmlElementSetOuterTextError> {
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondrag"))]
+    pub fn set_ondrag(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragend`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondragend"))]
+    pub fn ondragend(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragend`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondragend"))]
+    pub fn set_ondragend(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragenter`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondragenter"))]
+    pub fn ondragenter(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragenter`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondragenter"))]
+    pub fn set_ondragenter(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragleave`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondragleave"))]
+    pub fn ondragleave(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragleave`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondragleave"))]
+    pub fn set_ondragleave(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl HtmlElement {
+    /// `HTMLElement.ondragover`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondragover"))]
+    pub fn ondragover(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragover`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondragover"))]
+    pub fn set_ondragover(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragstart`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondragstart"))]
+    pub fn ondragstart(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondragstart`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondragstart"))]
+    pub fn set_ondragstart(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondrop`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "ondrop"))]
+    pub fn ondrop(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.ondrop`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "ondrop"))]
+    pub fn set_ondrop(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onerror`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    pub fn onerror(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onerror`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    pub fn set_onerror(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onfocus`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "onfocus"))]
+    pub fn onfocus(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `HTMLElement.onfocus`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "onfocus"))]
+    pub fn set_onfocus(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
     }

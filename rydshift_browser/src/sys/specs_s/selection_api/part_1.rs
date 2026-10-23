@@ -4,179 +4,170 @@
 // again; never edit it.
 
 impl Selection {
-    /// `Selection.collapseToEnd`.
+    /// `Selection.anchorNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "collapseToEnd", throws))]
-    pub fn collapse_to_end(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "anchorNode"))]
+    pub fn anchor_node(&self) -> Option<Node> {
         match self.absent {}
     }
 
-    /// `Selection.extend`.
+    /// `Selection.anchorOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "extend", throws))]
-    pub fn extend(&self, node: &Node) -> Result<(), SelectionExtendError> {
-        let _ = node;
+    #[cfg_attr(rydshift, rydshift::host(getter = "anchorOffset"))]
+    pub fn anchor_offset(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `Selection.extend`.
+    /// `Selection.focusNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "extend", throws))]
-    pub fn extend_with_offset(&self, node: &Node, offset: u32) -> Result<(), SelectionExtendError> {
-        let _ = (node, offset);
+    #[cfg_attr(rydshift, rydshift::host(getter = "focusNode"))]
+    pub fn focus_node(&self) -> Option<Node> {
         match self.absent {}
     }
 
-    /// `Selection.setBaseAndExtent`.
+    /// `Selection.focusOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setBaseAndExtent", throws))]
-    pub fn set_base_and_extent(
-        &self,
-        anchor_node: &Node,
-        anchor_offset: u32,
-        focus_node: &Node,
-        focus_offset: u32,
-    ) -> Result<(), SelectionSetBaseAndExtentError> {
-        let _ = (anchor_node, anchor_offset, focus_node, focus_offset);
+    #[cfg_attr(rydshift, rydshift::host(getter = "focusOffset"))]
+    pub fn focus_offset(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `Selection.selectAllChildren`.
+    /// `Selection.isCollapsed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "selectAllChildren", throws))]
-    pub fn select_all_children(&self, node: &Node) -> Result<(), InvalidNodeTypeError> {
-        let _ = node;
+    #[cfg_attr(rydshift, rydshift::host(getter = "isCollapsed"))]
+    pub fn is_collapsed(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Selection.modify`.
+    /// `Selection.rangeCount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
-    pub fn modify(&self) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "rangeCount"))]
+    pub fn range_count(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `Selection.modify`.
+    /// `Selection.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
-    pub fn modify_with_alter(&self, alter: &str) {
-        let _ = alter;
+    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    pub fn type_(&self) -> String {
         match self.absent {}
     }
 
-    /// `Selection.modify`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
-    pub fn modify_with_alter_and_direction(&self, alter: &str, direction: &str) {
-        let _ = (alter, direction);
+    /// `Selection.direction`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Selection.direction`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    pub fn direction(&self, feature: crate::features::SelectionDirection) -> String {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `Selection.modify`.
+    /// `Selection.getRangeAt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
-    pub fn modify_with_alter_and_direction_and_granularity(
-        &self,
-        alter: &str,
-        direction: &str,
-        granularity: &str,
-    ) {
-        let _ = (alter, direction, granularity);
+    #[cfg_attr(rydshift, rydshift::host(method = "getRangeAt", throws))]
+    pub fn get_range_at(&self, index: u32) -> Result<Range, JsError> {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `Selection.deleteFromDocument`.
+    /// `Selection.addRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteFromDocument", throws))]
-    pub fn delete_from_document(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "addRange"))]
+    pub fn add_range(&self, range: &Range) {
+        let _ = range;
         match self.absent {}
     }
 }
 
 impl Selection {
-    /// `Selection.containsNode`.
+    /// `Selection.removeRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "containsNode", throws))]
-    pub fn contains_node(&self, node: &Node) -> Result<bool, JsError> {
+    #[cfg_attr(rydshift, rydshift::host(method = "removeRange", throws))]
+    pub fn remove_range(&self, range: &Range) -> Result<(), JsError> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `Selection.removeAllRanges`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "removeAllRanges", throws))]
+    pub fn remove_all_ranges(&self) -> Result<(), JsError> {
+        match self.absent {}
+    }
+
+    /// `Selection.empty`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "empty", throws))]
+    pub fn empty(&self) -> Result<(), JsError> {
+        match self.absent {}
+    }
+
+    /// `Selection.getComposedRanges`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Selection.getComposedRanges`).
+    #[cfg_attr(rydshift, rydshift::host(method = "getComposedRanges"))]
+    pub fn get_composed_ranges(
+        &self,
+        feature: crate::features::SelectionGetComposedRanges,
+    ) -> Vec<StaticRange> {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Selection.getComposedRanges`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Selection.getComposedRanges`).
+    #[cfg_attr(rydshift, rydshift::host(method = "getComposedRanges"))]
+    pub fn get_composed_ranges_with_options(
+        &self,
+        feature: crate::features::SelectionGetComposedRanges,
+        options: &GetComposedRangesOptions,
+    ) -> Vec<StaticRange> {
+        let _ = (feature, options);
+        match self.absent {}
+    }
+
+    /// `Selection.collapse`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "collapse", throws))]
+    pub fn collapse(&self, node: Option<&Node>) -> Result<(), SelectionCollapseError> {
         let _ = node;
         match self.absent {}
     }
 
-    /// `Selection.containsNode`.
+    /// `Selection.collapse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "containsNode", throws))]
-    pub fn contains_node_with_allow_partial_containment(
+    #[cfg_attr(rydshift, rydshift::host(method = "collapse", throws))]
+    pub fn collapse_with_offset(
         &self,
-        node: &Node,
-        allow_partial_containment: bool,
-    ) -> Result<bool, JsError> {
-        let _ = (node, allow_partial_containment);
-        match self.absent {}
-    }
-}
-
-impl SvgElement {
-    /// `SVGElement.onselectstart`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Node.selectstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onselectstart"))]
-    pub fn onselectstart(&self, feature: crate::features::SvgElementOnselectstart) -> JsValue {
-        let _ = feature;
+        node: Option<&Node>,
+        offset: u32,
+    ) -> Result<(), SelectionCollapseError> {
+        let _ = (node, offset);
         match self.absent {}
     }
 
-    /// `SVGElement.onselectstart`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Node.selectstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onselectstart"))]
-    pub fn set_onselectstart(
+    /// `Selection.setPosition`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "setPosition", throws))]
+    pub fn set_position(&self, node: Option<&Node>) -> Result<(), JsError> {
+        let _ = node;
+        match self.absent {}
+    }
+
+    /// `Selection.setPosition`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "setPosition", throws))]
+    pub fn set_position_with_offset(
         &self,
-        feature: crate::features::SvgElementOnselectstart,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+        node: Option<&Node>,
+        offset: u32,
+    ) -> Result<(), JsError> {
+        let _ = (node, offset);
         match self.absent {}
     }
-}
 
-impl Document {
-    /// `Document.getSelection`.
+    /// `Selection.collapseToStart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSelection", throws))]
-    pub fn get_selection(&self) -> Result<Option<Selection>, JsError> {
-        match self.absent {}
-    }
-
-    /// `Document.onselectstart`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Node.selectstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onselectstart"))]
-    pub fn onselectstart(&self, feature: crate::features::DocumentOnselectstart) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `Document.onselectstart`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Node.selectstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onselectstart"))]
-    pub fn set_onselectstart(
-        &self,
-        feature: crate::features::DocumentOnselectstart,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `Document.onselectionchange`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onselectionchange"))]
-    pub fn onselectionchange(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `Document.onselectionchange`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onselectionchange"))]
-    pub fn set_onselectionchange(&self, value: Option<&JsFunction>) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(method = "collapseToStart", throws))]
+    pub fn collapse_to_start(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 }

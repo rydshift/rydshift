@@ -80,6 +80,16 @@ impl AuthenticatorAssertionResponse {
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]
 pub struct AuthenticationExtensionsClientOutputs {
+    #[cfg_attr(rydshift, rydshift::host(member = "credBlob"))]
+    pub cred_blob: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "getCredBlob"))]
+    pub get_cred_blob: Option<Vec<u8>>,
+    #[cfg_attr(rydshift, rydshift::host(member = "hmacCreateSecret"))]
+    pub hmac_create_secret: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "hmacGetSecret"))]
+    pub hmac_get_secret: Option<HmacGetSecretOutput>,
+    #[cfg_attr(rydshift, rydshift::host(member = "payment"))]
+    pub payment: Option<AuthenticationExtensionsPaymentOutputs>,
     #[cfg_attr(rydshift, rydshift::host(member = "appid"))]
     pub appid: Option<bool>,
     #[cfg_attr(rydshift, rydshift::host(member = "appidExclude"))]
@@ -92,16 +102,6 @@ pub struct AuthenticationExtensionsClientOutputs {
     pub large_blob: Option<AuthenticationExtensionsLargeBlobOutputs>,
     #[cfg_attr(rydshift, rydshift::host(member = "remoteClientDataJSON"))]
     pub remote_client_data_json: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "payment"))]
-    pub payment: Option<AuthenticationExtensionsPaymentOutputs>,
-    #[cfg_attr(rydshift, rydshift::host(member = "credBlob"))]
-    pub cred_blob: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "getCredBlob"))]
-    pub get_cred_blob: Option<Vec<u8>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hmacCreateSecret"))]
-    pub hmac_create_secret: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hmacGetSecret"))]
-    pub hmac_get_secret: Option<HmacGetSecretOutput>,
 }
 
 /// The dictionary `PublicKeyCredentialCreationOptions`.

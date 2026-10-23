@@ -192,12 +192,3 @@ impl CssStyleProperties {
         match self.absent {}
     }
 }
-
-impl SvgElement {
-    /// `SVGElement.style`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
-    pub fn style(&self) -> CssStyleDeclaration {
-        match self.absent {}
-    }
-}

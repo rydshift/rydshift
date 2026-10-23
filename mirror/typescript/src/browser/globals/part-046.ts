@@ -1,26 +1,47 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { AnimationTimeline, ReadableStream } from "./part-003.ts";
-import type { CSSKeywordValue, CSSNumericValue } from "./part-013.ts";
-import type { Blob } from "./part-016.ts";
-import type { AnimationTrigger } from "./part-017.ts";
-import type { SVGImageElement } from "./part-019.ts";
-import type { AbortSignal, InputDeviceCapabilities } from "./part-021.ts";
-import type { Document } from "./part-022.ts";
-import type { Element, StaticRange } from "./part-023.ts";
-import type { VideoFrame } from "./part-027.ts";
-import type { HTMLImageElement, HTMLVideoElement } from "./part-029.ts";
-import type { HTMLCanvasElement } from "./part-031.ts";
-import type { CustomElementRegistry, DataTransfer, OffscreenCanvas } from "./part-032.ts";
-import type { Window } from "./part-033.ts";
-import type { ImageBitmap, ImageData } from "./part-034.ts";
-import type { AudioBuffer } from "./part-036.ts";
-import type { URL } from "./part-038.ts";
-import type { ColorSpaceConversion, CompositeOperation } from "./part-041.ts";
+import type { AnimationTrigger } from "./part-003.ts";
+import type { CSSKeywordValue, CSSNumericValue } from "./part-006.ts";
+import type { AbortSignal } from "./part-008.ts";
+import type { Document } from "./part-009.ts";
+import type { Element, StaticRange } from "./part-010.ts";
+import type { CustomElementRegistry, DataTransfer } from "./part-019.ts";
+import type { Window } from "./part-020.ts";
+import type { InputDeviceCapabilities } from "./part-022.ts";
+import type { ReadableStream } from "./part-028.ts";
+import type { URL } from "./part-029.ts";
+import type { AnimationTimeline } from "./part-030.ts";
+import type { VideoFrame } from "./part-032.ts";
+import type { ChannelCountMode, ChannelInterpretation, ColorSpaceConversion, CompositeOperation } from "./part-041.ts";
 import type { DOMRectInit } from "./part-042.ts";
 import type { FillMode } from "./part-043.ts";
+import type { LanguageModelMessageRole, LanguageModelMessageType, LanguageModelSamplingMode, LanguageModelToolDeclaration } from "./part-047.ts";
 import type { PlaybackDirection, PredefinedColorSpace, PremultiplyAlpha } from "./part-050.ts";
 import type { ResizeQuality, RsaOtherPrimesInfo } from "./part-052.ts";
 import type { TimelineRangeOffset } from "./part-053.ts";
+
+export interface IDBVersionChangeEventInit {
+	bubbles?: boolean;
+	cancelable?: boolean;
+	composed?: boolean;
+	oldVersion?: number;
+	newVersion?: number | null;
+}
+
+export interface IIRFilterOptions {
+	channelCount?: number;
+	channelCountMode?: ChannelCountMode;
+	channelInterpretation?: ChannelInterpretation;
+	feedforward: Iterable<number>;
+	feedback: Iterable<number>;
+}
+
+export type IPAddressSpace = "public" | "local" | "loopback";
+
+export interface IdentityCredentialDisconnectOptions {
+	configURL: string | URL;
+	clientId: string | URL;
+	accountHint: string | URL;
+}
 
 export interface IdentityCredentialErrorInit {
 	error?: string;
@@ -148,8 +169,8 @@ export interface InputEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	data?: string | null;
 	isComposing?: boolean;
 	inputType?: string;
@@ -223,8 +244,8 @@ export interface KeyboardEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 	ctrlKey?: boolean;
 	shiftKey?: boolean;
 	altKey?: boolean;
@@ -316,7 +337,7 @@ export interface LanguageModelCreateCoreOptions {
 	samplingMode?: LanguageModelSamplingMode;
 	expectedInputs?: Iterable<LanguageModelExpected>;
 	expectedOutputs?: Iterable<LanguageModelExpected>;
-	tools?: Iterable<LanguageModelTool>;
+	tools?: Iterable<LanguageModelToolDeclaration>;
 }
 
 export interface LanguageModelCreateOptions {
@@ -325,7 +346,7 @@ export interface LanguageModelCreateOptions {
 	samplingMode?: LanguageModelSamplingMode;
 	expectedInputs?: Iterable<LanguageModelExpected>;
 	expectedOutputs?: Iterable<LanguageModelExpected>;
-	tools?: Iterable<LanguageModelTool>;
+	tools?: Iterable<LanguageModelToolDeclaration>;
 	signal?: AbortSignal;
 	monitor?: Function;
 	initialPrompts?: Iterable<LanguageModelMessage>;
@@ -344,27 +365,5 @@ export interface LanguageModelMessage {
 
 export interface LanguageModelMessageContent {
 	type: LanguageModelMessageType;
-	value: HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | VideoFrame | Blob | ImageData | AudioBuffer | ArrayBuffer | ArrayBufferView | string;
 }
-
-export type LanguageModelMessageRole = "system" | "user" | "assistant";
-
-export type LanguageModelMessageType = "text" | "image" | "audio" | "tool-call" | "tool-response";
-
-export interface LanguageModelPromptOptions {
-	responseConstraint?: unknown;
-	omitResponseConstraintInput?: boolean;
-	signal?: AbortSignal;
-}
-
-export type LanguageModelSamplingMode = "most-predictable" | "predictable" | "slightly-predictable" | "balanced" | "slightly-creative" | "creative" | "most-creative";
-
-export interface LanguageModelTool {
-	name: string;
-	description: string;
-	inputSchema: unknown;
-	execute: Function;
-}
-
-export type LatencyMode = "quality" | "realtime";
 

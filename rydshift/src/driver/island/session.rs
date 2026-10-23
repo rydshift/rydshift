@@ -204,8 +204,9 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         manifest,
         failed: false,
     };
-    let code =
-        rustc_driver::catch_with_exit_code(|| rustc_driver::run_compiler(&args, &mut callbacks));
+    let code = rustc_driver::catch_with_exit_code(|| {
+        rustc_driver::compiler_entrypoint(&args, &mut callbacks)
+    });
     if callbacks.failed {
         return ExitCode::FAILURE;
     }

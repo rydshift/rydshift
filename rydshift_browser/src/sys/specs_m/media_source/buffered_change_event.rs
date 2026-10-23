@@ -155,41 +155,50 @@ impl ManagedSourceBuffer {
     }
 }
 
-impl AudioTrack {
-    /// `AudioTrack.sourceBuffer`.
-    /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrack.sourceBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceBuffer"))]
-    pub fn source_buffer(
-        &self,
-        feature: crate::features::AudioTrackSourceBuffer,
-    ) -> Option<SourceBuffer> {
-        let _ = feature;
-        match self.absent {}
-    }
+/// The enumeration `ReadyState`.
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ReadyState {
+    #[cfg_attr(rydshift, rydshift::host(value = "closed"))]
+    Closed,
+    #[cfg_attr(rydshift, rydshift::host(value = "open"))]
+    Open,
+    #[cfg_attr(rydshift, rydshift::host(value = "ended"))]
+    Ended,
 }
 
-impl VideoTrack {
-    /// `VideoTrack.sourceBuffer`.
-    /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.sourceBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceBuffer"))]
-    pub fn source_buffer(
-        &self,
-        feature: crate::features::VideoTrackSourceBuffer,
-    ) -> Option<EventTarget> {
-        let _ = feature;
-        match self.absent {}
-    }
+/// The enumeration `EndOfStreamError`.
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum EndOfStreamError {
+    #[cfg_attr(rydshift, rydshift::host(value = "network"))]
+    Network,
+    #[cfg_attr(rydshift, rydshift::host(value = "decode"))]
+    Decode,
 }
 
-impl TextTrack {
-    /// `TextTrack.sourceBuffer`.
-    /// Shipped by WebKit, not by every engine (browser-compat-data `api.TextTrack.sourceBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceBuffer"))]
-    pub fn source_buffer(
-        &self,
-        feature: crate::features::TextTrackSourceBuffer,
-    ) -> Option<SourceBuffer> {
-        let _ = feature;
-        match self.absent {}
-    }
+/// The enumeration `AppendMode`.
+#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum AppendMode {
+    #[cfg_attr(rydshift, rydshift::host(value = "segments"))]
+    Segments,
+    #[cfg_attr(rydshift, rydshift::host(value = "sequence"))]
+    Sequence,
+}
+
+/// The dictionary `BufferedChangeEventInit`.
+#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[derive(Clone, Default)]
+pub struct BufferedChangeEventInit {
+    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    pub bubbles: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    pub cancelable: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    pub composed: Option<bool>,
+    #[cfg_attr(rydshift, rydshift::host(member = "addedRanges"))]
+    pub added_ranges: Option<TimeRanges>,
+    #[cfg_attr(rydshift, rydshift::host(member = "removedRanges"))]
+    pub removed_ranges: Option<TimeRanges>,
 }

@@ -3,50 +3,87 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl ServiceWorkerGlobalScope {
-    /// `ServiceWorkerGlobalScope.oncanmakepayment`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.canmakepayment_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncanmakepayment"))]
-    pub fn oncanmakepayment(
+impl PaymentRequestEvent {
+    /// `PaymentRequestEvent.openWindow`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.openWindow`).
+    #[cfg_attr(rydshift, rydshift::host(method = "openWindow", throws, promise))]
+    pub fn open_window(&self, url: &str) -> Promised<Result<Option<WindowClient>, JsError>> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `PaymentRequestEvent.changePaymentMethod`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.changePaymentMethod`).
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "changePaymentMethod", throws, promise)
+    )]
+    pub fn change_payment_method(
         &self,
-        feature: crate::features::ServiceWorkerGlobalScopeOncanmakepayment,
-    ) -> JsValue {
+        feature: crate::features::PaymentRequestEventChangePaymentMethod,
+        method_name: &str,
+    ) -> Promised<Result<Option<PaymentRequestDetailsUpdate>, JsError>> {
+        let _ = (feature, method_name);
+        match self.absent {}
+    }
+
+    /// `PaymentRequestEvent.changePaymentMethod`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.changePaymentMethod`).
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "changePaymentMethod", throws, promise)
+    )]
+    pub fn change_payment_method_with_method_details(
+        &self,
+        feature: crate::features::PaymentRequestEventChangePaymentMethod,
+        method_name: &str,
+        method_details: &JsValue,
+    ) -> Promised<Result<Option<PaymentRequestDetailsUpdate>, JsError>> {
+        let _ = (feature, method_name, method_details);
+        match self.absent {}
+    }
+
+    /// `PaymentRequestEvent.changeShippingAddress`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.changeShippingAddress`).
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "changeShippingAddress", throws, promise)
+    )]
+    pub fn change_shipping_address(
+        &self,
+        feature: crate::features::PaymentRequestEventChangeShippingAddress,
+    ) -> Promised<Result<Option<PaymentRequestDetailsUpdate>, JsError>> {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `ServiceWorkerGlobalScope.oncanmakepayment`, written.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.canmakepayment_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncanmakepayment"))]
-    pub fn set_oncanmakepayment(
+    /// `PaymentRequestEvent.changeShippingAddress`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.changeShippingAddress`).
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "changeShippingAddress", throws, promise)
+    )]
+    pub fn change_shipping_address_with_shipping_address(
         &self,
-        feature: crate::features::ServiceWorkerGlobalScopeOncanmakepayment,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+        feature: crate::features::PaymentRequestEventChangeShippingAddress,
+        shipping_address: &AddressInit,
+    ) -> Promised<Result<Option<PaymentRequestDetailsUpdate>, JsError>> {
+        let _ = (feature, shipping_address);
         match self.absent {}
     }
 
-    /// `ServiceWorkerGlobalScope.onpaymentrequest`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.paymentrequest_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpaymentrequest"))]
-    pub fn onpaymentrequest(
+    /// `PaymentRequestEvent.changeShippingOption`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.changeShippingOption`).
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(method = "changeShippingOption", throws, promise)
+    )]
+    pub fn change_shipping_option(
         &self,
-        feature: crate::features::ServiceWorkerGlobalScopeOnpaymentrequest,
-    ) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `ServiceWorkerGlobalScope.onpaymentrequest`, written.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.paymentrequest_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpaymentrequest"))]
-    pub fn set_onpaymentrequest(
-        &self,
-        feature: crate::features::ServiceWorkerGlobalScopeOnpaymentrequest,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
+        feature: crate::features::PaymentRequestEventChangeShippingOption,
+        shipping_option: &str,
+    ) -> Promised<Result<Option<PaymentRequestDetailsUpdate>, JsError>> {
+        let _ = (feature, shipping_option);
         match self.absent {}
     }
 }

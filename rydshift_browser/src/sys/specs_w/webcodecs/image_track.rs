@@ -79,16 +79,6 @@ impl ImageTrack {
     }
 }
 
-/// The enumeration `EncodedVideoChunkType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum EncodedVideoChunkType {
-    #[cfg_attr(rydshift, rydshift::host(value = "key"))]
-    Key,
-    #[cfg_attr(rydshift, rydshift::host(value = "delta"))]
-    Delta,
-}
-
 /// The dictionary `AudioDecoderInit`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone)]

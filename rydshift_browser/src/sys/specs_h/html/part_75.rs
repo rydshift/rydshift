@@ -3,155 +3,155 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl HtmlFormElement {
-    /// `HTMLFormElement.acceptCharset`.
+impl HtmlInputElement {
+    /// `HTMLInputElement.files`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "acceptCharset"))]
-    pub fn accept_charset(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.acceptCharset`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "acceptCharset"))]
-    pub fn set_accept_charset(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "files"))]
+    pub fn set_files(&self, value: Option<&FileList>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.action`.
+    /// `HTMLInputElement.formAction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "action"))]
-    pub fn action(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "formAction"))]
+    pub fn form_action(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.action`, written.
+    /// `HTMLInputElement.formAction`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "action"))]
-    pub fn set_action(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formAction"))]
+    pub fn set_form_action(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.autocomplete`.
+    /// `HTMLInputElement.formEnctype`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "autocomplete"))]
-    pub fn autocomplete(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "formEnctype"))]
+    pub fn form_enctype(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.autocomplete`, written.
+    /// `HTMLInputElement.formEnctype`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "autocomplete"))]
-    pub fn set_autocomplete(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formEnctype"))]
+    pub fn set_form_enctype(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.enctype`.
+    /// `HTMLInputElement.formMethod`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "enctype"))]
-    pub fn enctype(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "formMethod"))]
+    pub fn form_method(&self) -> String {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.enctype`, written.
+    /// `HTMLInputElement.formMethod`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "enctype"))]
-    pub fn set_enctype(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formMethod"))]
+    pub fn set_form_method(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.encoding`.
+    /// `HTMLInputElement.formNoValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "encoding"))]
-    pub fn encoding(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "formNoValidate"))]
+    pub fn form_no_validate(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.encoding`, written.
+    /// `HTMLInputElement.formNoValidate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "encoding"))]
-    pub fn set_encoding(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formNoValidate"))]
+    pub fn set_form_no_validate(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.formTarget`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "formTarget"))]
+    pub fn form_target(&self) -> String {
         match self.absent {}
     }
 }
 
-impl HtmlFormElement {
-    /// `HTMLFormElement.method`.
+impl HtmlInputElement {
+    /// `HTMLInputElement.formTarget`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "method"))]
-    pub fn method(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `HTMLFormElement.method`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "method"))]
-    pub fn set_method(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "formTarget"))]
+    pub fn set_form_target(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.name`.
+    /// `HTMLInputElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
-    pub fn name(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    pub fn height(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.name`, written.
+    /// `HTMLInputElement.height`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
-    pub fn set_name(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    pub fn set_height(&self, value: u32) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.noValidate`.
+    /// `HTMLInputElement.indeterminate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "noValidate"))]
-    pub fn no_validate(&self) -> bool {
+    #[cfg_attr(rydshift, rydshift::host(getter = "indeterminate"))]
+    pub fn indeterminate(&self) -> bool {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.noValidate`, written.
+    /// `HTMLInputElement.indeterminate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "noValidate"))]
-    pub fn set_no_validate(&self, value: bool) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "indeterminate"))]
+    pub fn set_indeterminate(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.target`.
+    /// `HTMLInputElement.list`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
-    pub fn target(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "list"))]
+    pub fn list(&self) -> Option<HtmlDataListElement> {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.target`, written.
+    /// `HTMLInputElement.max`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "target"))]
-    pub fn set_target(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "max"))]
+    pub fn max(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `HTMLInputElement.max`, written.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(setter = "max"))]
+    pub fn set_max(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `HTMLFormElement.rel`.
+    /// `HTMLInputElement.maxLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rel"))]
-    pub fn rel(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "maxLength"))]
+    pub fn max_length(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `HTMLFormElement.rel`, written.
+    /// `HTMLInputElement.maxLength`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "rel"))]
-    pub fn set_rel(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(setter = "maxLength"))]
+    pub fn set_max_length(&self, value: i32) {
         let _ = value;
         match self.absent {}
     }

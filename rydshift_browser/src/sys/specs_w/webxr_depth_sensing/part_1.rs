@@ -3,69 +3,75 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl XrSession {
-    /// `XRSession.depthUsage`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.depthUsage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthUsage"))]
-    pub fn depth_usage(&self, feature: crate::features::XrSessionDepthUsage) -> XrDepthUsage {
-        let _ = feature;
+impl XrcpuDepthInformation {
+    /// `XRCPUDepthInformation.data`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCPUDepthInformation.data`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    pub fn data(&self) -> Vec<u8> {
         match self.absent {}
     }
 
-    /// `XRSession.depthDataFormat`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.depthDataFormat`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthDataFormat"))]
-    pub fn depth_data_format(
-        &self,
-        feature: crate::features::XrSessionDepthDataFormat,
-    ) -> XrDepthDataFormat {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `XRSession.depthType`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.depthType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthType"))]
-    pub fn depth_type(&self, feature: crate::features::XrSessionDepthType) -> Option<XrDepthType> {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `XRSession.depthActive`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.depthActive`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthActive"))]
-    pub fn depth_active(&self, feature: crate::features::XrSessionDepthActive) -> Option<bool> {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `XRSession.pauseDepthSensing`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.pauseDepthSensing`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pauseDepthSensing"))]
-    pub fn pause_depth_sensing(&self, feature: crate::features::XrSessionPauseDepthSensing) {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `XRSession.resumeDepthSensing`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.resumeDepthSensing`).
-    #[cfg_attr(rydshift, rydshift::host(method = "resumeDepthSensing"))]
-    pub fn resume_depth_sensing(&self, feature: crate::features::XrSessionResumeDepthSensing) {
-        let _ = feature;
+    /// `XRCPUDepthInformation.getDepthInMeters`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCPUDepthInformation.getDepthInMeters`).
+    #[cfg_attr(rydshift, rydshift::host(method = "getDepthInMeters"))]
+    pub fn get_depth_in_meters(&self, x: f32, y: f32) -> f32 {
+        let _ = (x, y);
         match self.absent {}
     }
 }
 
-impl XrFrame {
-    /// `XRFrame.getDepthInformation`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.getDepthInformation`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getDepthInformation"))]
-    pub fn get_depth_information(
-        &self,
-        feature: crate::features::XrFrameGetDepthInformation,
-        view: &XrView,
-    ) -> Option<XrcpuDepthInformation> {
-        let _ = (feature, view);
+/// `XRWebGLDepthInformation`: [MDN](https://developer.mozilla.org/docs/Web/API/XRWebGLDepthInformation).
+/// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLDepthInformation`).
+#[cfg_attr(rydshift, rydshift::host(interface = "XRWebGLDepthInformation"))]
+pub struct XrWebGlDepthInformation {
+    pub(in crate::sys) parent: XrDepthInformation,
+}
+
+impl std::ops::Deref for XrWebGlDepthInformation {
+    type Target = XrDepthInformation;
+
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn deref(&self) -> &XrDepthInformation {
+        &self.parent
+    }
+}
+
+impl Clone for XrWebGlDepthInformation {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for XrWebGlDepthInformation {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for XrWebGlDepthInformation {}
+
+impl Handle for XrWebGlDepthInformation {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for XrWebGlDepthInformation {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRWebGLDepthInformation"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl XrWebGlDepthInformation {
+    /// `XRWebGLDepthInformation.texture`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLDepthInformation.texture`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "texture"))]
+    pub fn texture(&self) -> WebGlTexture {
         match self.absent {}
     }
 }

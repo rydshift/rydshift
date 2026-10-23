@@ -3,188 +3,151 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl DataTransfer {
-    /// `new DataTransfer(..)`.
+impl Window {
+    /// `Window.scrollbars`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DataTransfer"))]
-    pub fn new(scope: &Window) -> DataTransfer {
-        match scope.absent {}
-    }
-
-    /// `DataTransfer.dropEffect`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dropEffect"))]
-    pub fn drop_effect(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(getter = "scrollbars", throws))]
+    pub fn scrollbars(&self) -> Result<BarProp, JsError> {
         match self.absent {}
     }
 
-    /// `DataTransfer.dropEffect`, written.
+    /// `Window.statusbar`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "dropEffect"))]
-    pub fn set_drop_effect(&self, value: &str) {
+    #[cfg_attr(rydshift, rydshift::host(getter = "statusbar", throws))]
+    pub fn statusbar(&self) -> Result<BarProp, JsError> {
+        match self.absent {}
+    }
+
+    /// `Window.toolbar`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "toolbar", throws))]
+    pub fn toolbar(&self) -> Result<BarProp, JsError> {
+        match self.absent {}
+    }
+
+    /// `Window.status`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.status`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "status", throws))]
+    pub fn status(&self) -> Result<String, JsError> {
+        match self.absent {}
+    }
+
+    /// `Window.status`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.status`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "status", throws))]
+    pub fn set_status(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `DataTransfer.effectAllowed`.
+    /// `Window.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "effectAllowed"))]
-    pub fn effect_allowed(&self) -> String {
+    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    pub fn close(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `DataTransfer.effectAllowed`, written.
+    /// `Window.closed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "effectAllowed"))]
-    pub fn set_effect_allowed(&self, value: &str) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "closed", throws))]
+    pub fn closed(&self) -> Result<bool, JsError> {
         match self.absent {}
     }
 
-    /// `DataTransfer.items`.
+    /// `Window.stop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "items"))]
-    pub fn items(&self) -> DataTransferItemList {
+    #[cfg_attr(rydshift, rydshift::host(method = "stop", throws))]
+    pub fn stop(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
-    /// `DataTransfer.setDragImage`.
+    /// `Window.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setDragImage"))]
-    pub fn set_drag_image(&self, image: &Element, x: i32, y: i32) {
-        let _ = (image, x, y);
+    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
+    pub fn focus(&self) {
         match self.absent {}
     }
 
-    /// `DataTransfer.types`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "types"))]
-    pub fn types(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `DataTransfer.getData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getData"))]
-    pub fn get_data(&self, format: &str) -> String {
-        let _ = format;
-        match self.absent {}
-    }
-
-    /// `DataTransfer.setData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setData"))]
-    pub fn set_data(&self, format: &str, data: &str) {
-        let _ = (format, data);
+    /// `Window.blur`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.blur`).
+    #[cfg_attr(rydshift, rydshift::host(method = "blur", throws))]
+    pub fn blur(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 }
 
-impl DataTransfer {
-    /// `DataTransfer.clearData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearData"))]
-    pub fn clear_data(&self) {
-        match self.absent {}
-    }
-
-    /// `DataTransfer.clearData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearData"))]
-    pub fn clear_data_with_format(&self, format: &str) {
-        let _ = format;
-        match self.absent {}
-    }
-
-    /// `DataTransfer.files`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "files"))]
-    pub fn files(&self) -> FileList {
-        match self.absent {}
-    }
-}
-
-/// `DataTransferItemList`: [MDN](https://developer.mozilla.org/docs/Web/API/DataTransferItemList).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DataTransferItemList"))]
-pub struct DataTransferItemList {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for DataTransferItemList {}
-
-impl Handle for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DataTransferItemList"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl DataTransferItemList {
-    /// `DataTransferItemList.length`.
+impl Window {
+    /// `Window.length`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `DataTransferItemList.add`.
+    /// `Window.opener`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
-    pub fn add_with_str_and_str(
-        &self,
-        data: &str,
-        type_: &str,
-    ) -> Result<Option<DataTransferItem>, NotSupportedError> {
-        let _ = (data, type_);
+    #[cfg_attr(rydshift, rydshift::host(getter = "opener"))]
+    pub fn opener(&self) -> JsValue {
         match self.absent {}
     }
 
-    /// `DataTransferItemList.add`.
+    /// `Window.opener`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
-    pub fn add_with_file(
-        &self,
-        data: &File,
-    ) -> Result<Option<DataTransferItem>, NotSupportedError> {
-        let _ = data;
+    #[cfg_attr(rydshift, rydshift::host(setter = "opener"))]
+    pub fn set_opener(&self, value: &JsValue) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `DataTransferItemList.remove`.
+    /// `Window.frameElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "remove", throws))]
-    pub fn remove(&self, index: u32) -> Result<(), InvalidStateError> {
-        let _ = index;
+    #[cfg_attr(rydshift, rydshift::host(getter = "frameElement"))]
+    pub fn frame_element(&self) -> Option<Element> {
         match self.absent {}
     }
 
-    /// `DataTransferItemList.clear`.
+    /// `Window.navigator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clear", throws))]
-    pub fn clear(&self) -> Result<(), JsError> {
+    #[cfg_attr(rydshift, rydshift::host(getter = "navigator"))]
+    pub fn navigator(&self) -> Navigator {
+        match self.absent {}
+    }
+
+    /// `Window.originAgentCluster`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.originAgentCluster`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "originAgentCluster"))]
+    pub fn origin_agent_cluster(&self, feature: crate::features::WindowOriginAgentCluster) -> bool {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `Window.alert`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "alert"))]
+    pub fn alert(&self) {
+        match self.absent {}
+    }
+
+    /// `Window.alert`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "alert"))]
+    pub fn alert_with_str(&self, message: &str) {
+        let _ = message;
+        match self.absent {}
+    }
+
+    /// `Window.confirm`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "confirm"))]
+    pub fn confirm(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Window.confirm`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "confirm"))]
+    pub fn confirm_with_message(&self, message: &str) -> bool {
+        let _ = message;
         match self.absent {}
     }
 }

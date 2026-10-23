@@ -3,84 +3,122 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Document {
-    /// `Document.ontouchstart`.
+impl MathMlElement {
+    /// `MathMLElement.ontouchstart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
     #[cfg_attr(rydshift, rydshift::host(getter = "ontouchstart"))]
-    pub fn ontouchstart(&self, feature: crate::features::DocumentOntouchstart) -> JsValue {
+    pub fn ontouchstart(&self, feature: crate::features::MathMlElementOntouchstart) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `Document.ontouchstart`, written.
+    /// `MathMLElement.ontouchstart`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
     #[cfg_attr(rydshift, rydshift::host(setter = "ontouchstart"))]
     pub fn set_ontouchstart(
         &self,
-        feature: crate::features::DocumentOntouchstart,
+        feature: crate::features::MathMlElementOntouchstart,
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `Document.ontouchend`.
+    /// `MathMLElement.ontouchend`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
     #[cfg_attr(rydshift, rydshift::host(getter = "ontouchend"))]
-    pub fn ontouchend(&self, feature: crate::features::DocumentOntouchend) -> JsValue {
+    pub fn ontouchend(&self, feature: crate::features::MathMlElementOntouchend) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `Document.ontouchend`, written.
+    /// `MathMLElement.ontouchend`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
     #[cfg_attr(rydshift, rydshift::host(setter = "ontouchend"))]
     pub fn set_ontouchend(
         &self,
-        feature: crate::features::DocumentOntouchend,
+        feature: crate::features::MathMlElementOntouchend,
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `Document.ontouchmove`.
+    /// `MathMLElement.ontouchmove`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
     #[cfg_attr(rydshift, rydshift::host(getter = "ontouchmove"))]
-    pub fn ontouchmove(&self, feature: crate::features::DocumentOntouchmove) -> JsValue {
+    pub fn ontouchmove(&self, feature: crate::features::MathMlElementOntouchmove) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `Document.ontouchmove`, written.
+    /// `MathMLElement.ontouchmove`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
     #[cfg_attr(rydshift, rydshift::host(setter = "ontouchmove"))]
     pub fn set_ontouchmove(
         &self,
-        feature: crate::features::DocumentOntouchmove,
+        feature: crate::features::MathMlElementOntouchmove,
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `Document.ontouchcancel`.
+    /// `MathMLElement.ontouchcancel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
     #[cfg_attr(rydshift, rydshift::host(getter = "ontouchcancel"))]
-    pub fn ontouchcancel(&self, feature: crate::features::DocumentOntouchcancel) -> JsValue {
+    pub fn ontouchcancel(&self, feature: crate::features::MathMlElementOntouchcancel) -> JsValue {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `Document.ontouchcancel`, written.
+    /// `MathMLElement.ontouchcancel`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
     #[cfg_attr(rydshift, rydshift::host(setter = "ontouchcancel"))]
     pub fn set_ontouchcancel(
         &self,
-        feature: crate::features::DocumentOntouchcancel,
+        feature: crate::features::MathMlElementOntouchcancel,
         value: Option<&JsFunction>,
     ) {
         let _ = (feature, value);
         match self.absent {}
+    }
+}
+
+/// `Touch`: [MDN](https://developer.mozilla.org/docs/Web/API/Touch).
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch`).
+#[cfg_attr(rydshift, rydshift::host(interface = "Touch"))]
+pub struct Touch {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for Touch {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for Touch {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for Touch {}
+
+impl Handle for Touch {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for Touch {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "Touch"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

@@ -3,207 +3,133 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Location {
-    /// `Location.href`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href", throws))]
-    pub fn href(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.href`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "href", throws))]
-    pub fn set_href(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.origin`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin", throws))]
-    pub fn origin(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.protocol`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol", throws))]
-    pub fn protocol(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.protocol`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "protocol", throws))]
-    pub fn set_protocol(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.host`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "host", throws))]
-    pub fn host(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.host`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "host", throws))]
-    pub fn set_host(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.hostname`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hostname", throws))]
-    pub fn hostname(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.hostname`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "hostname", throws))]
-    pub fn set_hostname(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.port`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "port", throws))]
-    pub fn port(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-}
-
-impl Location {
-    /// `Location.port`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "port", throws))]
-    pub fn set_port(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.pathname`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pathname", throws))]
-    pub fn pathname(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.pathname`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "pathname", throws))]
-    pub fn set_pathname(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.search`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "search", throws))]
-    pub fn search(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.search`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "search", throws))]
-    pub fn set_search(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.hash`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hash", throws))]
-    pub fn hash(&self) -> Result<String, SecurityError> {
-        match self.absent {}
-    }
-
-    /// `Location.hash`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "hash", throws))]
-    pub fn set_hash(&self, value: &str) -> Result<(), JsError> {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Location.assign`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "assign", throws))]
-    pub fn assign(&self, url: &str) -> Result<(), JsError> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Location.replace`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replace", throws))]
-    pub fn replace(&self, url: &str) -> Result<(), JsError> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Location.reload`.
-    /// Baseline widely available.
+impl Navigation {
+    /// `Navigation.reload`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.reload`).
     #[cfg_attr(rydshift, rydshift::host(method = "reload", throws))]
-    pub fn reload(&self) -> Result<(), JsError> {
-        match self.absent {}
-    }
-}
-
-impl Location {
-    /// `Location.ancestorOrigins`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Location.ancestorOrigins`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ancestorOrigins", throws))]
-    pub fn ancestor_origins(
+    pub fn reload_with_options(
         &self,
-        feature: crate::features::LocationAncestorOrigins,
-    ) -> Result<DomStringList, SecurityError> {
-        let _ = feature;
+        options: &NavigationReloadOptions,
+    ) -> Result<NavigationResult, JsError> {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `Navigation.traverseTo`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.traverseTo`).
+    #[cfg_attr(rydshift, rydshift::host(method = "traverseTo", throws))]
+    pub fn traverse_to(&self, key: &str) -> Result<NavigationResult, JsError> {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Navigation.traverseTo`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.traverseTo`).
+    #[cfg_attr(rydshift, rydshift::host(method = "traverseTo", throws))]
+    pub fn traverse_to_with_options(
+        &self,
+        key: &str,
+        options: &NavigationOptions,
+    ) -> Result<NavigationResult, JsError> {
+        let _ = (key, options);
+        match self.absent {}
+    }
+
+    /// `Navigation.back`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.back`).
+    #[cfg_attr(rydshift, rydshift::host(method = "back", throws))]
+    pub fn back(&self) -> Result<NavigationResult, JsError> {
+        match self.absent {}
+    }
+
+    /// `Navigation.back`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.back`).
+    #[cfg_attr(rydshift, rydshift::host(method = "back", throws))]
+    pub fn back_with_options(
+        &self,
+        options: &NavigationOptions,
+    ) -> Result<NavigationResult, JsError> {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `Navigation.forward`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.forward`).
+    #[cfg_attr(rydshift, rydshift::host(method = "forward", throws))]
+    pub fn forward(&self) -> Result<NavigationResult, JsError> {
+        match self.absent {}
+    }
+
+    /// `Navigation.forward`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.forward`).
+    #[cfg_attr(rydshift, rydshift::host(method = "forward", throws))]
+    pub fn forward_with_options(
+        &self,
+        options: &NavigationOptions,
+    ) -> Result<NavigationResult, JsError> {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `Navigation.onnavigate`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigate"))]
+    pub fn onnavigate(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Navigation.onnavigate`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigate"))]
+    pub fn set_onnavigate(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Navigation.onnavigatesuccess`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigatesuccess_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigatesuccess"))]
+    pub fn onnavigatesuccess(&self) -> JsValue {
         match self.absent {}
     }
 }
 
-/// `History`: [MDN](https://developer.mozilla.org/docs/Web/API/History).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "History"))]
-pub struct History {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for History {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
+impl Navigation {
+    /// `Navigation.onnavigatesuccess`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigatesuccess_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigatesuccess"))]
+    pub fn set_onnavigatesuccess(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl PartialEq for History {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
+    /// `Navigation.onnavigateerror`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigateerror_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigateerror"))]
+    pub fn onnavigateerror(&self) -> JsValue {
         match self.absent {}
     }
-}
 
-impl Eq for History {}
-
-impl Handle for History {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
+    /// `Navigation.onnavigateerror`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigateerror_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigateerror"))]
+    pub fn set_onnavigateerror(&self, value: Option<&JsFunction>) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl Interface for History {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "History"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
+    /// `Navigation.oncurrententrychange`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.currententrychange_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "oncurrententrychange"))]
+    pub fn oncurrententrychange(&self) -> JsValue {
+        match self.absent {}
+    }
+
+    /// `Navigation.oncurrententrychange`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.currententrychange_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "oncurrententrychange"))]
+    pub fn set_oncurrententrychange(&self, value: Option<&JsFunction>) {
+        let _ = value;
+        match self.absent {}
     }
 }

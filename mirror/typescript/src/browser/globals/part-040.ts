@@ -1,7 +1,8 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { BackgroundFetchRegistration, CSSNumericValue } from "./part-013.ts";
-import type { CSSAnimation } from "./part-017.ts";
-import type { AudioBuffer } from "./part-036.ts";
+import type { BackgroundFetchRegistration } from "./part-003.ts";
+import type { CSSAnimation } from "./part-005.ts";
+import type { CSSNumericValue } from "./part-006.ts";
+import type { AudioBuffer } from "./part-031.ts";
 import type { AacEncoderConfig } from "./part-039.ts";
 import type { BitrateMode, BrowserBoundSignature, ChannelCountMode, ChannelInterpretation } from "./part-041.ts";
 import type { CredentialPropertiesOutput } from "./part-042.ts";
@@ -10,6 +11,24 @@ import type { HMACGetSecretInput, HMACGetSecretOutput } from "./part-045.ts";
 import type { ImageResource } from "./part-046.ts";
 import type { OpusEncoderConfig, PaymentCredentialInstrument, PaymentCurrencyAmount, PaymentEntityLogo } from "./part-049.ts";
 import type { PublicKeyCredentialParameters } from "./part-050.ts";
+
+export interface AllAcceptedCredentialsOptions {
+	rpId: string;
+	userId: string;
+	allAcceptedCredentialIds: Iterable<string>;
+}
+
+export type AlphaOption = "keep" | "discard";
+
+export interface AnalyserOptions {
+	channelCount?: number;
+	channelCountMode?: ChannelCountMode;
+	channelInterpretation?: ChannelInterpretation;
+	fftSize?: number;
+	maxDecibels?: number;
+	minDecibels?: number;
+	smoothingTimeConstant?: number;
+}
 
 export interface AnimationEventInit {
 	bubbles?: boolean;
@@ -186,13 +205,6 @@ export interface AudioWorkletNodeOptions {
 }
 
 export interface AuthenticationExtensionsClientInputs {
-	appid?: string;
-	appidExclude?: string;
-	credProps?: boolean;
-	prf?: AuthenticationExtensionsPRFInputs;
-	largeBlob?: AuthenticationExtensionsLargeBlobInputs;
-	remoteClientDataJSON?: string;
-	payment?: AuthenticationExtensionsPaymentInputs;
 	credentialProtectionPolicy?: string;
 	enforceCredentialProtectionPolicy?: boolean;
 	credBlob?: ArrayBuffer;
@@ -201,6 +213,13 @@ export interface AuthenticationExtensionsClientInputs {
 	pinComplexityPolicy?: boolean;
 	hmacCreateSecret?: boolean;
 	hmacGetSecret?: HMACGetSecretInput;
+	payment?: AuthenticationExtensionsPaymentInputs;
+	appid?: string;
+	appidExclude?: string;
+	credProps?: boolean;
+	prf?: AuthenticationExtensionsPRFInputs;
+	largeBlob?: AuthenticationExtensionsLargeBlobInputs;
+	remoteClientDataJSON?: string;
 }
 
 export interface AuthenticationExtensionsClientInputsJSON {
@@ -213,17 +232,17 @@ export interface AuthenticationExtensionsClientInputsJSON {
 }
 
 export interface AuthenticationExtensionsClientOutputs {
+	credBlob?: boolean;
+	getCredBlob?: ArrayBuffer;
+	hmacCreateSecret?: boolean;
+	hmacGetSecret?: HMACGetSecretOutput;
+	payment?: AuthenticationExtensionsPaymentOutputs;
 	appid?: boolean;
 	appidExclude?: boolean;
 	credProps?: CredentialPropertiesOutput;
 	prf?: AuthenticationExtensionsPRFOutputs;
 	largeBlob?: AuthenticationExtensionsLargeBlobOutputs;
 	remoteClientDataJSON?: boolean;
-	payment?: AuthenticationExtensionsPaymentOutputs;
-	credBlob?: boolean;
-	getCredBlob?: ArrayBuffer;
-	hmacCreateSecret?: boolean;
-	hmacGetSecret?: HMACGetSecretOutput;
 }
 
 export interface AuthenticationExtensionsLargeBlobInputs {
@@ -328,21 +347,4 @@ export interface BackgroundFetchOptions {
 	title?: string;
 	downloadTotal?: number;
 }
-
-export type BackgroundFetchResult = "" | "success" | "failure";
-
-export interface BackgroundFetchUIOptions {
-	icons?: Iterable<ImageResource>;
-	title?: string;
-}
-
-export interface BackgroundSyncOptions {
-	minInterval?: number;
-}
-
-export interface BarcodeDetectorOptions {
-	formats?: Iterable<BarcodeFormat>;
-}
-
-export type BarcodeFormat = "aztec" | "code_128" | "code_39" | "code_93" | "codabar" | "data_matrix" | "ean_13" | "ean_8" | "itf" | "pdf417" | "qr_code" | "unknown" | "upc_a" | "upc_e";
 

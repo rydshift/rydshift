@@ -1,23 +1,75 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { USBDevice } from "./part-005.ts";
-import type { CSSTransition } from "./part-007.ts";
-import type { CSSKeywordValue, CSSNumericValue } from "./part-013.ts";
-import type { AbortSignal, InputDeviceCapabilities } from "./part-021.ts";
-import type { Element } from "./part-023.ts";
-import type { Window } from "./part-033.ts";
-import type { ImageBitmap } from "./part-034.ts";
-import type { AlphaOption } from "./part-039.ts";
-import type { AvcEncoderConfig, BackgroundBlur } from "./part-040.ts";
-import type { ChannelCountMode, ChannelInterpretation, ColorGamut } from "./part-041.ts";
+import type { CSSTransition } from "./part-006.ts";
+import type { AbortSignal, EventTarget } from "./part-008.ts";
+import type { AudioTrack, TextTrack, VideoTrack } from "./part-016.ts";
+import type { Window } from "./part-020.ts";
+import type { InputDeviceCapabilities } from "./part-022.ts";
+import type { Touch } from "./part-029.ts";
+import type { USBDevice } from "./part-030.ts";
+import type { AlphaOption, AvcEncoderConfig } from "./part-040.ts";
+import type { ColorGamut } from "./part-041.ts";
 import type { DOMRectInit } from "./part-042.ts";
 import type { HardwareAcceleration, HdrMetadataType, HevcEncoderConfig } from "./part-045.ts";
-import type { LatencyMode } from "./part-046.ts";
-import type { NavigatorUABrandVersion } from "./part-048.ts";
-import type { OverSampleType } from "./part-049.ts";
+import type { LatencyMode } from "./part-047.ts";
+import type { NavigatorUABrandVersion } from "./part-049.ts";
 import type { PlaneLayout, PredefinedColorSpace } from "./part-050.ts";
-import type { ScrollAxis, Segment } from "./part-052.ts";
-import type { TransferFunction } from "./part-053.ts";
-import type { WebGLPowerPreference } from "./part-055.ts";
+import type { VideoFrameMetadata, VideoMatrixCoefficients, VideoPixelFormat, VideoTransferCharacteristics } from "./part-055.ts";
+
+export interface TouchEventInit {
+	bubbles?: boolean;
+	cancelable?: boolean;
+	composed?: boolean;
+	view?: Window | null;
+	detail?: number;
+	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
+	ctrlKey?: boolean;
+	shiftKey?: boolean;
+	altKey?: boolean;
+	metaKey?: boolean;
+	modifierAltGraph?: boolean;
+	modifierCapsLock?: boolean;
+	modifierFn?: boolean;
+	modifierFnLock?: boolean;
+	modifierHyper?: boolean;
+	modifierNumLock?: boolean;
+	modifierScrollLock?: boolean;
+	modifierSuper?: boolean;
+	modifierSymbol?: boolean;
+	modifierSymbolLock?: boolean;
+	touches?: Iterable<Touch>;
+	targetTouches?: Iterable<Touch>;
+	changedTouches?: Iterable<Touch>;
+}
+
+export interface TouchInit {
+	identifier: number;
+	target: EventTarget;
+	clientX?: number;
+	clientY?: number;
+	screenX?: number;
+	screenY?: number;
+	pageX?: number;
+	pageY?: number;
+	radiusX?: number;
+	radiusY?: number;
+	rotationAngle?: number;
+	force?: number;
+	altitudeAngle?: number;
+	azimuthAngle?: number;
+	touchType?: TouchType;
+}
+
+export type TouchType = "direct" | "stylus";
+
+export interface TrackEventInit {
+	bubbles?: boolean;
+	cancelable?: boolean;
+	composed?: boolean;
+	track?: VideoTrack | AudioTrack | TextTrack | null;
+}
+
+export type TransferFunction = "srgb" | "pq" | "hlg";
 
 export interface TransitionEventInit {
 	bubbles?: boolean;
@@ -77,8 +129,8 @@ export interface UIEventInit {
 	composed?: boolean;
 	view?: Window | null;
 	detail?: number;
-	which?: number;
 	sourceCapabilities?: InputDeviceCapabilities | null;
+	which?: number;
 }
 
 export interface ULongRange {
@@ -245,15 +297,15 @@ export interface VideoEncoderConfig {
 	bitrateMode?: VideoEncoderBitrateMode;
 	latencyMode?: LatencyMode;
 	contentHint?: string;
-	hevc?: HevcEncoderConfig;
 	avc?: AvcEncoderConfig;
+	hevc?: HevcEncoderConfig;
 }
 
 export interface VideoEncoderEncodeOptions {
 	keyFrame?: boolean;
-	hevc?: VideoEncoderEncodeOptionsForHevc;
 	av1?: VideoEncoderEncodeOptionsForAv1;
 	avc?: VideoEncoderEncodeOptionsForAvc;
+	hevc?: VideoEncoderEncodeOptionsForHevc;
 	vp9?: VideoEncoderEncodeOptionsForVp9;
 }
 
@@ -305,58 +357,5 @@ export interface VideoFrameCopyToOptions {
 	layout?: Iterable<PlaneLayout>;
 	format?: VideoPixelFormat;
 	colorSpace?: PredefinedColorSpace;
-}
-
-export interface VideoFrameInit {
-	duration?: number;
-	timestamp?: number;
-	alpha?: AlphaOption;
-	visibleRect?: DOMRectInit;
-	rotation?: number;
-	flip?: boolean;
-	displayWidth?: number;
-	displayHeight?: number;
-	metadata?: VideoFrameMetadata;
-}
-
-export interface VideoFrameMetadata {
-	segments?: Iterable<Segment>;
-	backgroundBlur?: BackgroundBlur;
-	backgroundSegmentationMask?: ImageBitmap;
-}
-
-export type VideoMatrixCoefficients = "rgb" | "bt709" | "bt470bg" | "smpte170m" | "bt2020-ncl";
-
-export type VideoPixelFormat = "I420" | "I420P10" | "I420P12" | "I420A" | "I420AP10" | "I420AP12" | "I422" | "I422P10" | "I422P12" | "I422A" | "I422AP10" | "I422AP12" | "I444" | "I444P10" | "I444P12" | "I444A" | "I444AP10" | "I444AP12" | "NV12" | "RGBA" | "RGBX" | "BGRA" | "BGRX";
-
-export type VideoTransferCharacteristics = "bt709" | "smpte170m" | "iec61966-2-1" | "linear" | "pq" | "hlg";
-
-export interface ViewTimelineOptions {
-	subject: Element;
-	axis?: ScrollAxis;
-	inset?: string | Iterable<CSSNumericValue | CSSKeywordValue>;
-}
-
-export type WakeLockType = "screen";
-
-export interface WaveShaperOptions {
-	channelCount?: number;
-	channelCountMode?: ChannelCountMode;
-	channelInterpretation?: ChannelInterpretation;
-	curve?: Iterable<number>;
-	oversample?: OverSampleType;
-}
-
-export interface WebGLContextAttributes {
-	alpha?: boolean;
-	depth?: boolean;
-	stencil?: boolean;
-	antialias?: boolean;
-	premultipliedAlpha?: boolean;
-	preserveDrawingBuffer?: boolean;
-	powerPreference?: WebGLPowerPreference;
-	failIfMajorPerformanceCaveat?: boolean;
-	desynchronized?: boolean;
-	xrCompatible?: boolean;
 }
 

@@ -3,11 +3,25 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl Navigator {
-    /// `Navigator.xr`.
-    /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.xr`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "xr"))]
-    pub fn xr(&self, feature: crate::features::NavigatorXr) -> XrSystem {
+impl XrDepthInformation {
+    /// `XRDepthInformation.projectionMatrix`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRDepthInformation.projectionMatrix`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "projectionMatrix"))]
+    pub fn projection_matrix(
+        &self,
+        feature: crate::features::XrDepthInformationProjectionMatrix,
+    ) -> JsValue {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `XRDepthInformation.transform`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.XRDepthInformation.transform`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "transform"))]
+    pub fn transform(
+        &self,
+        feature: crate::features::XrDepthInformationTransform,
+    ) -> XrRigidTransform {
         let _ = feature;
         match self.absent {}
     }
@@ -33,10 +47,10 @@ pub struct XrSessionInit {
     pub required_features: Option<Vec<String>>,
     #[cfg_attr(rydshift, rydshift::host(member = "optionalFeatures"))]
     pub optional_features: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "domOverlay"))]
-    pub dom_overlay: Option<Option<XrdomOverlayInit>>,
     #[cfg_attr(rydshift, rydshift::host(member = "depthSensing"))]
     pub depth_sensing: Option<XrDepthStateInit>,
+    #[cfg_attr(rydshift, rydshift::host(member = "domOverlay"))]
+    pub dom_overlay: Option<Option<XrdomOverlayInit>>,
 }
 
 /// The enumeration `XRVisibilityState`.
@@ -187,20 +201,4 @@ pub struct XrInputSourcesChangeEventInit {
     pub added: Vec<XrInputSource>,
     #[cfg_attr(rydshift, rydshift::host(member = "removed"))]
     pub removed: Vec<XrInputSource>,
-}
-
-/// The dictionary `XRReferenceSpaceEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
-#[derive(Clone)]
-pub struct XrReferenceSpaceEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
-    pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
-    pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
-    pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referenceSpace"))]
-    pub reference_space: XrReferenceSpace,
-    #[cfg_attr(rydshift, rydshift::host(member = "transform"))]
-    pub transform: Option<Option<XrRigidTransform>>,
 }

@@ -3,199 +3,205 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl CanvasGradient {
-    /// `CanvasGradient.addColorStop`.
+impl OffscreenCanvas {
+    /// `new OffscreenCanvas(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addColorStop", throws))]
-    pub fn add_color_stop(
-        &self,
-        offset: f64,
-        color: &str,
-    ) -> Result<(), CanvasGradientAddColorStopError> {
-        let _ = (offset, color);
-        match self.absent {}
-    }
-}
-
-/// `CanvasPattern`: [MDN](https://developer.mozilla.org/docs/Web/API/CanvasPattern).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CanvasPattern"))]
-pub struct CanvasPattern {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for CanvasPattern {}
-
-impl Handle for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasPattern"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl CanvasPattern {
-    /// `CanvasPattern.setTransform`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
-    pub fn set_transform(&self) {
-        match self.absent {}
+    #[cfg_attr(rydshift, rydshift::host(constructor = "OffscreenCanvas"))]
+    pub fn new(scope: &Global, width: u64, height: u64) -> OffscreenCanvas {
+        let _ = (width, height);
+        match scope.absent {}
     }
 
-    /// `CanvasPattern.setTransform`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
-    pub fn set_transform_with_transform(&self, transform: &DomMatrix2DInit) {
-        let _ = transform;
-        match self.absent {}
-    }
-}
-
-/// `TextMetrics`: [MDN](https://developer.mozilla.org/docs/Web/API/TextMetrics).
-/// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "TextMetrics"))]
-pub struct TextMetrics {
-    pub(in crate::sys) absent: Absent,
-}
-
-impl Clone for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PartialEq for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(same))]
-    fn eq(&self, other: &Self) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Eq for TextMetrics {}
-
-impl Handle for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
-    fn as_value(&self) -> &JsValue {
-        match self.absent {}
-    }
-}
-
-impl Interface for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextMetrics"))]
-    fn from_value(value: &JsValue) -> Option<Self> {
-        value.absent()
-    }
-}
-
-impl TextMetrics {
-    /// `TextMetrics.width`.
+    /// `OffscreenCanvas.width`.
     /// Baseline widely available.
     #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
-    pub fn width(&self) -> f64 {
+    pub fn width(&self) -> u64 {
         match self.absent {}
     }
 
-    /// `TextMetrics.actualBoundingBoxLeft`.
+    /// `OffscreenCanvas.width`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxLeft"))]
-    pub fn actual_bounding_box_left(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    pub fn set_width(&self, value: u64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `TextMetrics.actualBoundingBoxRight`.
+    /// `OffscreenCanvas.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxRight"))]
-    pub fn actual_bounding_box_right(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    pub fn height(&self) -> u64 {
         match self.absent {}
     }
 
-    /// `TextMetrics.fontBoundingBoxAscent`.
+    /// `OffscreenCanvas.height`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontBoundingBoxAscent"))]
-    pub fn font_bounding_box_ascent(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    pub fn set_height(&self, value: u64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `TextMetrics.fontBoundingBoxDescent`.
+    /// `OffscreenCanvas.getContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontBoundingBoxDescent"))]
-    pub fn font_bounding_box_descent(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(method = "getContext", throws))]
+    pub fn get_context(
+        &self,
+        context_id: OffscreenRenderingContextId,
+    ) -> Result<Option<OffscreenRenderingContext>, JsError> {
+        let _ = context_id;
         match self.absent {}
     }
 
-    /// `TextMetrics.actualBoundingBoxAscent`.
+    /// `OffscreenCanvas.getContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxAscent"))]
-    pub fn actual_bounding_box_ascent(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(method = "getContext", throws))]
+    pub fn get_context_with_options(
+        &self,
+        context_id: OffscreenRenderingContextId,
+        options: &JsValue,
+    ) -> Result<Option<OffscreenRenderingContext>, JsError> {
+        let _ = (context_id, options);
         match self.absent {}
     }
 
-    /// `TextMetrics.actualBoundingBoxDescent`.
+    /// `OffscreenCanvas.transferToImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxDescent"))]
-    pub fn actual_bounding_box_descent(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(method = "transferToImageBitmap", throws))]
+    pub fn transfer_to_image_bitmap(&self) -> Result<ImageBitmap, InvalidStateError> {
         match self.absent {}
     }
 
-    /// `TextMetrics.emHeightAscent`.
-    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightAscent`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "emHeightAscent"))]
-    pub fn em_height_ascent(&self, feature: crate::features::TextMetricsEmHeightAscent) -> f64 {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `TextMetrics.emHeightDescent`.
-    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightDescent`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "emHeightDescent"))]
-    pub fn em_height_descent(&self, feature: crate::features::TextMetricsEmHeightDescent) -> f64 {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `TextMetrics.hangingBaseline`.
+    /// `OffscreenCanvas.convertToBlob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hangingBaseline"))]
-    pub fn hanging_baseline(&self) -> f64 {
+    #[cfg_attr(rydshift, rydshift::host(method = "convertToBlob", throws, promise))]
+    pub fn convert_to_blob(&self) -> Promised<Result<Blob, JsError>> {
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvas.convertToBlob`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "convertToBlob", throws, promise))]
+    pub fn convert_to_blob_with_options(
+        &self,
+        options: &ImageEncodeOptions,
+    ) -> Promised<Result<Blob, JsError>> {
+        let _ = options;
         match self.absent {}
     }
 }
 
-impl TextMetrics {
-    /// `TextMetrics.alphabeticBaseline`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "alphabeticBaseline"))]
-    pub fn alphabetic_baseline(&self) -> f64 {
+impl OffscreenCanvas {
+    /// `OffscreenCanvas.oncontextlost`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextlost_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextlost"))]
+    pub fn oncontextlost(&self, feature: crate::features::OffscreenCanvasOncontextlost) -> JsValue {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `TextMetrics.ideographicBaseline`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ideographicBaseline"))]
-    pub fn ideographic_baseline(&self) -> f64 {
+    /// `OffscreenCanvas.oncontextlost`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextlost_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextlost"))]
+    pub fn set_oncontextlost(
+        &self,
+        feature: crate::features::OffscreenCanvasOncontextlost,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
+
+    /// `OffscreenCanvas.oncontextrestored`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextrestored_event`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextrestored"))]
+    pub fn oncontextrestored(
+        &self,
+        feature: crate::features::OffscreenCanvasOncontextrestored,
+    ) -> JsValue {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvas.oncontextrestored`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextrestored_event`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextrestored"))]
+    pub fn set_oncontextrestored(
+        &self,
+        feature: crate::features::OffscreenCanvasOncontextrestored,
+        value: Option<&JsFunction>,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+}
+
+/// `OffscreenCanvasRenderingContext2D`: [MDN](https://developer.mozilla.org/docs/Web/API/OffscreenCanvasRenderingContext2D).
+/// Baseline widely available.
+#[cfg_attr(
+    rydshift,
+    rydshift::host(interface = "OffscreenCanvasRenderingContext2D")
+)]
+pub struct OffscreenCanvasRenderingContext2D {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for OffscreenCanvasRenderingContext2D {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for OffscreenCanvasRenderingContext2D {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for OffscreenCanvasRenderingContext2D {}
+
+impl Handle for OffscreenCanvasRenderingContext2D {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for OffscreenCanvasRenderingContext2D {
+    #[cfg_attr(
+        rydshift,
+        rydshift::host(instance_of = "OffscreenCanvasRenderingContext2D")
+    )]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+/// The arguments of `OffscreenCanvasRenderingContext2D::draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double`, each by its name.
+#[cfg_attr(rydshift, rydshift::host(arguments))]
+pub struct OffscreenCanvasRenderingContext2DDrawImageArguments {
+    pub image: CanvasImageSource,
+    pub sx: f64,
+    pub sy: f64,
+    pub sw: f64,
+    pub sh: f64,
+    pub dx: f64,
+    pub dy: f64,
+    pub dw: f64,
+    pub dh: f64,
+}
+
+/// The arguments of `OffscreenCanvasRenderingContext2D::put_image_data_with_image_data_and_long_and_long_and_long_and_long_and_long_and_long`, each by its name.
+#[cfg_attr(rydshift, rydshift::host(arguments))]
+pub struct OffscreenCanvasRenderingContext2DPutImageDataArguments<'a> {
+    pub image_data: &'a ImageData,
+    pub dx: i32,
+    pub dy: i32,
+    pub dirty_x: i32,
+    pub dirty_y: i32,
+    pub dirty_width: i32,
+    pub dirty_height: i32,
 }

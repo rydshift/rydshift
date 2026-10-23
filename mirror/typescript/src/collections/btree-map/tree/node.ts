@@ -43,6 +43,19 @@ export function child<K, V>(node: Node<K, V>, index: number): Node<K, V> {
   return at(node.edges, index);
 }
 
+/**
+ * The pairs of the tree under `node` in the order Rust's map drops them (`drop_tree`): each
+ * child's subtree in turn, then the node's own pairs.
+ */
+export function pairsInDropOrder<K, V>(node: Node<K, V>): [K, V][] {
+  const pairs: [K, V][] = [];
+  if (node.edges !== null) {
+    for (const edge of node.edges) pairs.push(...pairsInDropOrder(edge));
+  }
+  for (let index = 0; index < node.keys.length; index += 1) pairs.push([at(node.keys, index), at(node.values, index)]);
+  return pairs;
+}
+
 export function descend<K, V>(edge: Handle<K, V>): Node<K, V> {
   return child(edge.node, edge.index);
 }

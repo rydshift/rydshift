@@ -39,13 +39,13 @@ pub enum CellFunction {
 impl CellFunction {
     pub fn parse(path: &str) -> Option<Self> {
         match path {
-            "alloc::rc::Rc::new" => Some(Self::RcNew),
-            "alloc::rc::Rc::strong_count" => Some(Self::RcStrongCount),
-            "alloc::rc::Rc::weak_count" => Some(Self::RcWeakCount),
-            "alloc::rc::Rc::downgrade" => Some(Self::RcDowngrade),
-            "alloc::rc::Rc::ptr_eq" => Some(Self::RcPtrEq),
-            "alloc::rc::Weak::new" => Some(Self::WeakNew),
-            "alloc::rc::Weak::upgrade" => Some(Self::WeakUpgrade),
+            "alloc::rcs::rc::Rc::new" => Some(Self::RcNew),
+            "alloc::rcs::rc::Rc::strong_count" => Some(Self::RcStrongCount),
+            "alloc::rcs::rc::Rc::weak_count" => Some(Self::RcWeakCount),
+            "alloc::rcs::rc::Rc::downgrade" => Some(Self::RcDowngrade),
+            "alloc::rcs::rc::Rc::ptr_eq" => Some(Self::RcPtrEq),
+            "alloc::rcs::rc::Weak::new" => Some(Self::WeakNew),
+            "alloc::rcs::rc::Weak::upgrade" => Some(Self::WeakUpgrade),
             "core::cell::Cell::new" => Some(Self::CellNew),
             "core::cell::Cell::get" => Some(Self::CellGet),
             "core::cell::Cell::set" => Some(Self::CellSet),
@@ -54,9 +54,13 @@ impl CellFunction {
             "core::cell::RefCell::borrow_mut" => Some(Self::RefCellBorrowMut),
             "core::cell::RefCell::into_inner" => Some(Self::RefCellIntoInner),
             "core::cell::RefCell::replace" => Some(Self::RefCellReplace),
-            "alloc::rc::Rc::get_mut" | "alloc::sync::Arc::get_mut" => Some(Self::RcGetMut),
-            "alloc::rc::Rc::make_mut" | "alloc::sync::Arc::make_mut" => Some(Self::RcMakeMut),
-            "alloc::rc::Rc::into_inner" | "alloc::sync::Arc::into_inner" => Some(Self::RcIntoInner),
+            "alloc::rcs::rc::Rc::get_mut" | "alloc::rcs::arc::Arc::get_mut" => Some(Self::RcGetMut),
+            "alloc::rcs::rc::Rc::make_mut" | "alloc::rcs::arc::Arc::make_mut" => {
+                Some(Self::RcMakeMut)
+            }
+            "alloc::rcs::rc::Rc::into_inner" | "alloc::rcs::arc::Arc::into_inner" => {
+                Some(Self::RcIntoInner)
+            }
             "core::cell::Cell::take" => Some(Self::CellTake),
             "core::cell::RefCell::replace_with" => Some(Self::RefCellReplaceWith),
             "core::cell::RefCell::take" => Some(Self::RefCellTake),

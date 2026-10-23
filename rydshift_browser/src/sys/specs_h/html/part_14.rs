@@ -132,19 +132,40 @@ impl Range {
     }
 }
 
-impl ServiceWorker {
-    /// `ServiceWorker.onerror`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
-    pub fn onerror(&self) -> JsValue {
+/// `HTMLAllCollection`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection).
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLAllCollection`).
+#[cfg_attr(rydshift, rydshift::host(interface = "HTMLAllCollection"))]
+pub struct HtmlAllCollection {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for HtmlAllCollection {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `ServiceWorker.onerror`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
-    pub fn set_onerror(&self, value: Option<&JsFunction>) {
-        let _ = value;
+impl PartialEq for HtmlAllCollection {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
         match self.absent {}
+    }
+}
+
+impl Eq for HtmlAllCollection {}
+
+impl Handle for HtmlAllCollection {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for HtmlAllCollection {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLAllCollection"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
     }
 }

@@ -10,6 +10,7 @@ export {
 	len,
 	isEmpty,
 	clear,
+	dropOrder,
 	keys,
 	valuesBTreeMap as values,
 	valuesMut,

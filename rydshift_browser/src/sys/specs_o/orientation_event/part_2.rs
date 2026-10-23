@@ -67,61 +67,6 @@ impl DeviceMotionEvent {
     }
 }
 
-impl Window {
-    /// `Window.ondeviceorientation`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondeviceorientation"))]
-    pub fn ondeviceorientation(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `Window.ondeviceorientation`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondeviceorientation"))]
-    pub fn set_ondeviceorientation(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Window.ondeviceorientationabsolute`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.deviceorientationabsolute_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondeviceorientationabsolute"))]
-    pub fn ondeviceorientationabsolute(
-        &self,
-        feature: crate::features::WindowOndeviceorientationabsolute,
-    ) -> JsValue {
-        let _ = feature;
-        match self.absent {}
-    }
-
-    /// `Window.ondeviceorientationabsolute`, written.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.deviceorientationabsolute_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondeviceorientationabsolute"))]
-    pub fn set_ondeviceorientationabsolute(
-        &self,
-        feature: crate::features::WindowOndeviceorientationabsolute,
-        value: Option<&JsFunction>,
-    ) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `Window.ondevicemotion`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondevicemotion"))]
-    pub fn ondevicemotion(&self) -> JsValue {
-        match self.absent {}
-    }
-
-    /// `Window.ondevicemotion`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondevicemotion"))]
-    pub fn set_ondevicemotion(&self, value: Option<&JsFunction>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
 /// The dictionary `DeviceOrientationEventInit`.
 #[cfg_attr(rydshift, rydshift::host(dictionary))]
 #[derive(Clone, Default)]

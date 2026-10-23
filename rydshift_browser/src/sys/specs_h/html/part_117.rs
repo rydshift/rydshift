@@ -4,113 +4,118 @@
 // again; never edit it.
 
 impl OffscreenCanvasRenderingContext2D {
-    /// `OffscreenCanvasRenderingContext2D.isPointInStroke`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
-    pub fn is_point_in_stroke_with_path_2_d_and_unrestricted_double_and_unrestricted_double(
+    /// `OffscreenCanvasRenderingContext2D.fontKerning`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontKerning`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontKerning"))]
+    pub fn font_kerning(
         &self,
-        path: &Path2D,
-        x: f64,
-        y: f64,
-    ) -> bool {
-        let _ = (path, x, y);
+        feature: crate::features::OffscreenCanvasRenderingContext2DFontKerning,
+    ) -> CanvasFontKerning {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.fillText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
-    pub fn fill_text(&self, text: &str, x: f64, y: f64) {
-        let _ = (text, x, y);
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.fillText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
-    pub fn fill_text_with_max_width(&self, text: &str, x: f64, y: f64, max_width: f64) {
-        let _ = (text, x, y, max_width);
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.strokeText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
-    pub fn stroke_text(&self, text: &str, x: f64, y: f64) -> Result<(), JsError> {
-        let _ = (text, x, y);
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.strokeText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
-    pub fn stroke_text_with_max_width(
+    /// `OffscreenCanvasRenderingContext2D.fontKerning`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontKerning`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "fontKerning"))]
+    pub fn set_font_kerning(
         &self,
-        text: &str,
-        x: f64,
-        y: f64,
-        max_width: f64,
-    ) -> Result<(), JsError> {
-        let _ = (text, x, y, max_width);
+        feature: crate::features::OffscreenCanvasRenderingContext2DFontKerning,
+        value: CanvasFontKerning,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.measureText`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "measureText", throws))]
-    pub fn measure_text(&self, text: &str) -> Result<TextMetrics, JsError> {
-        let _ = text;
-        match self.absent {}
-    }
-
-    /// `OffscreenCanvasRenderingContext2D.drawImage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
-    pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double(
+    /// `OffscreenCanvasRenderingContext2D.fontStretch`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontStretch`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontStretch"))]
+    pub fn font_stretch(
         &self,
-        image: CanvasImageSource,
-        dx: f64,
-        dy: f64,
-    ) -> Result<(), InvalidStateError> {
-        let _ = (image, dx, dy);
+        feature: crate::features::OffscreenCanvasRenderingContext2DFontStretch,
+    ) -> CanvasFontStretch {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.drawImage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
-    pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
+    /// `OffscreenCanvasRenderingContext2D.fontStretch`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontStretch`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "fontStretch"))]
+    pub fn set_font_stretch(
         &self,
-        image: CanvasImageSource,
-        dx: f64,
-        dy: f64,
-        dw: f64,
-        dh: f64,
-    ) -> Result<(), InvalidStateError> {
-        let _ = (image, dx, dy, dw, dh);
+        feature: crate::features::OffscreenCanvasRenderingContext2DFontStretch,
+        value: CanvasFontStretch,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.drawImage`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
-    pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
+    /// `OffscreenCanvasRenderingContext2D.fontVariantCaps`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontVariantCaps`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontVariantCaps"))]
+    pub fn font_variant_caps(
         &self,
-        arguments: OffscreenCanvasRenderingContext2DDrawImageArguments,
-    ) -> Result<(), InvalidStateError> {
-        let _ = arguments;
+        feature: crate::features::OffscreenCanvasRenderingContext2DFontVariantCaps,
+    ) -> CanvasFontVariantCaps {
+        let _ = feature;
         match self.absent {}
     }
 
-    /// `OffscreenCanvasRenderingContext2D.createImageData`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
-    pub fn create_image_data_with_long_and_long(
+    /// `OffscreenCanvasRenderingContext2D.fontVariantCaps`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontVariantCaps`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "fontVariantCaps"))]
+    pub fn set_font_variant_caps(
         &self,
-        sw: i32,
-        sh: i32,
-    ) -> Result<ImageData, OffscreenCanvasRenderingContext2DCreateImageDataError> {
-        let _ = (sw, sh);
+        feature: crate::features::OffscreenCanvasRenderingContext2DFontVariantCaps,
+        value: CanvasFontVariantCaps,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.textRendering`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.textRendering`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "textRendering"))]
+    pub fn text_rendering(
+        &self,
+        feature: crate::features::OffscreenCanvasRenderingContext2DTextRendering,
+    ) -> CanvasTextRendering {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.textRendering`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.textRendering`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "textRendering"))]
+    pub fn set_text_rendering(
+        &self,
+        feature: crate::features::OffscreenCanvasRenderingContext2DTextRendering,
+        value: CanvasTextRendering,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.wordSpacing`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.wordSpacing`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "wordSpacing"))]
+    pub fn word_spacing(
+        &self,
+        feature: crate::features::OffscreenCanvasRenderingContext2DWordSpacing,
+    ) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `OffscreenCanvasRenderingContext2D.wordSpacing`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.wordSpacing`).
+    #[cfg_attr(rydshift, rydshift::host(setter = "wordSpacing"))]
+    pub fn set_word_spacing(
+        &self,
+        feature: crate::features::OffscreenCanvasRenderingContext2DWordSpacing,
+        value: &str,
+    ) {
+        let _ = (feature, value);
         match self.absent {}
     }
 }

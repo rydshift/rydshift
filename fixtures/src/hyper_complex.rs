@@ -120,7 +120,7 @@ impl Container for Vec<User> {
         Vec::is_empty(self)
     }
     fn get(&self, i: usize) -> Option<&Self::Item> {
-        self.as_slice().get(i)
+        <[User]>::get(self, i)
     }
 }
 

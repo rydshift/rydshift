@@ -3,81 +3,199 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
-impl CanvasRenderingContext2D {
-    /// `CanvasRenderingContext2D.lang`.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.lang`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lang"))]
-    pub fn lang(&self, feature: crate::features::CanvasRenderingContext2DLang) -> String {
+impl CanvasGradient {
+    /// `CanvasGradient.addColorStop`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "addColorStop", throws))]
+    pub fn add_color_stop(
+        &self,
+        offset: f64,
+        color: &str,
+    ) -> Result<(), CanvasGradientAddColorStopError> {
+        let _ = (offset, color);
+        match self.absent {}
+    }
+}
+
+/// `CanvasPattern`: [MDN](https://developer.mozilla.org/docs/Web/API/CanvasPattern).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "CanvasPattern"))]
+pub struct CanvasPattern {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for CanvasPattern {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for CanvasPattern {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for CanvasPattern {}
+
+impl Handle for CanvasPattern {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for CanvasPattern {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasPattern"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl CanvasPattern {
+    /// `CanvasPattern.setTransform`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
+    pub fn set_transform(&self) {
+        match self.absent {}
+    }
+
+    /// `CanvasPattern.setTransform`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
+    pub fn set_transform_with_transform(&self, transform: &DomMatrix2DInit) {
+        let _ = transform;
+        match self.absent {}
+    }
+}
+
+/// `TextMetrics`: [MDN](https://developer.mozilla.org/docs/Web/API/TextMetrics).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift::host(interface = "TextMetrics"))]
+pub struct TextMetrics {
+    pub(in crate::sys) absent: Absent,
+}
+
+impl Clone for TextMetrics {
+    #[cfg_attr(rydshift, rydshift::host(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for TextMetrics {
+    #[cfg_attr(rydshift, rydshift::host(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for TextMetrics {}
+
+impl Handle for TextMetrics {
+    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for TextMetrics {
+    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextMetrics"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl TextMetrics {
+    /// `TextMetrics.width`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    pub fn width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `TextMetrics.actualBoundingBoxLeft`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxLeft"))]
+    pub fn actual_bounding_box_left(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `TextMetrics.actualBoundingBoxRight`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxRight"))]
+    pub fn actual_bounding_box_right(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `TextMetrics.fontBoundingBoxAscent`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontBoundingBoxAscent"))]
+    pub fn font_bounding_box_ascent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `TextMetrics.fontBoundingBoxDescent`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "fontBoundingBoxDescent"))]
+    pub fn font_bounding_box_descent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `TextMetrics.actualBoundingBoxAscent`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxAscent"))]
+    pub fn actual_bounding_box_ascent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `TextMetrics.actualBoundingBoxDescent`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxDescent"))]
+    pub fn actual_bounding_box_descent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `TextMetrics.emHeightAscent`.
+    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightAscent`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "emHeightAscent"))]
+    pub fn em_height_ascent(&self, feature: crate::features::TextMetricsEmHeightAscent) -> f64 {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.lang`, written.
-    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.lang`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "lang"))]
-    pub fn set_lang(&self, feature: crate::features::CanvasRenderingContext2DLang, value: &str) {
-        let _ = (feature, value);
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.font`.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.font`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "font"))]
-    pub fn font(&self, feature: crate::features::CanvasRenderingContext2DFont) -> String {
+    /// `TextMetrics.emHeightDescent`.
+    /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightDescent`).
+    #[cfg_attr(rydshift, rydshift::host(getter = "emHeightDescent"))]
+    pub fn em_height_descent(&self, feature: crate::features::TextMetricsEmHeightDescent) -> f64 {
         let _ = feature;
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.font`, written.
-    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.font`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "font"))]
-    pub fn set_font(&self, feature: crate::features::CanvasRenderingContext2DFont, value: &str) {
-        let _ = (feature, value);
+    /// `TextMetrics.hangingBaseline`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "hangingBaseline"))]
+    pub fn hanging_baseline(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl TextMetrics {
+    /// `TextMetrics.alphabeticBaseline`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "alphabeticBaseline"))]
+    pub fn alphabetic_baseline(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `CanvasRenderingContext2D.textAlign`.
+    /// `TextMetrics.ideographicBaseline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "textAlign"))]
-    pub fn text_align(&self) -> CanvasTextAlign {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.textAlign`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "textAlign"))]
-    pub fn set_text_align(&self, value: CanvasTextAlign) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.textBaseline`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "textBaseline"))]
-    pub fn text_baseline(&self) -> CanvasTextBaseline {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.textBaseline`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "textBaseline"))]
-    pub fn set_text_baseline(&self, value: CanvasTextBaseline) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.direction`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
-    pub fn direction(&self) -> CanvasDirection {
-        match self.absent {}
-    }
-
-    /// `CanvasRenderingContext2D.direction`, written.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "direction"))]
-    pub fn set_direction(&self, value: CanvasDirection) {
-        let _ = value;
+    #[cfg_attr(rydshift, rydshift::host(getter = "ideographicBaseline"))]
+    pub fn ideographic_baseline(&self) -> f64 {
         match self.absent {}
     }
 }

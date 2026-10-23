@@ -3,6 +3,38 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
 // again; never edit it.
 
+impl CompressionStream {
+    /// `CompressionStream.readable`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    pub fn readable(&self) -> ReadableStream {
+        match self.absent {}
+    }
+
+    /// `CompressionStream.writable`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    pub fn writable(&self) -> WritableStream {
+        match self.absent {}
+    }
+}
+
+impl DecompressionStream {
+    /// `DecompressionStream.readable`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    pub fn readable(&self) -> ReadableStream {
+        match self.absent {}
+    }
+
+    /// `DecompressionStream.writable`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    pub fn writable(&self) -> WritableStream {
+        match self.absent {}
+    }
+}
+
 impl TextDecoderStream {
     /// `TextDecoderStream.readable`.
     /// Baseline widely available.
@@ -164,35 +196,6 @@ impl ReadableStream {
         options: &StreamPipeOptions,
     ) -> Result<ReadableStream, ReadableStreamPipeThroughError> {
         let _ = (transform, options);
-        match self.absent {}
-    }
-}
-
-impl ReadableStream {
-    /// `ReadableStream.pipeTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "pipeTo", throws, promise))]
-    pub fn pipe_to(&self, destination: &WritableStream) -> Promised<Result<(), JsError>> {
-        let _ = destination;
-        match self.absent {}
-    }
-
-    /// `ReadableStream.pipeTo`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "pipeTo", throws, promise))]
-    pub fn pipe_to_with_options(
-        &self,
-        destination: &WritableStream,
-        options: &StreamPipeOptions,
-    ) -> Promised<Result<(), JsError>> {
-        let _ = (destination, options);
-        match self.absent {}
-    }
-
-    /// `ReadableStream.tee`.
-    /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "tee", throws))]
-    pub fn tee(&self) -> Result<Vec<ReadableStream>, JsError> {
         match self.absent {}
     }
 }

@@ -1,377 +1,378 @@
 // Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it again.
-import type { HostFunction } from "../globals.ts";
-import type { CSSNumericValue, PerformanceEntry } from "./part-013.ts";
-import type { AbortSignal, Event, EventTarget, InputDeviceCapabilities, Node } from "./part-021.ts";
-import type { Element, Range, StaticRange } from "./part-023.ts";
-import type { DataTransfer } from "./part-032.ts";
-import type { Window } from "./part-033.ts";
-import type { URL } from "./part-038.ts";
-import type { AnimationPlayState, AnimationReplaceState } from "./part-040.ts";
-import type { CompositeOperation, ComputedEffectTiming } from "./part-041.ts";
-import type { DocumentTimelineOptions } from "./part-042.ts";
-import type { EffectTiming, FocusEventInit } from "./part-043.ts";
-import type { GetComposedRangesOptions } from "./part-045.ts";
-import type { InputEventInit, IterationCompositeOperation, KeyframeEffectOptions } from "./part-046.ts";
-import type { OptionalEffectTiming } from "./part-049.ts";
-import type { PressureSource, PressureState, QueuingStrategy, QueuingStrategyInit } from "./part-050.ts";
-import type { ReadableStreamBYOBReaderReadOptions, ReadableStreamGetReaderOptions } from "./part-051.ts";
-import type { ReadableStreamReadResult, ReadableWritablePair } from "./part-052.ts";
-import type { StreamPipeOptions, TextDecodeOptions, TextDecoderOptions, TextEncoderEncodeIntoResult } from "./part-053.ts";
-import type { UIEventInit } from "./part-054.ts";
+import type { SVGAngle, SVGAnimatedAngle, SVGAnimatedEnumeration, SVGAnimatedLength, SVGAnimatedNumber, SVGAnimatedRect, SVGAnimatedString, SVGElement, SVGGraphicsElement } from "./part-001.ts";
+import type { SVGAnimatedPreserveAspectRatio, SVGAnimatedTransformList } from "./part-002.ts";
+import type { EventTarget } from "./part-008.ts";
+import type { DOMTokenList } from "./part-010.ts";
+import type { Request, Response } from "./part-012.ts";
+import type { Sensor } from "./part-013.ts";
+import type { ExtendableEvent } from "./part-027.ts";
+import type { URL } from "./part-029.ts";
+import type { WebGLShader } from "./part-033.ts";
+import type { XRSpace } from "./part-037.ts";
+import type { AccelerometerSensorOptions } from "./part-039.ts";
+import type { AudioSessionType, BackgroundFetchEventInit, BackgroundFetchFailureReason, BackgroundFetchOptions } from "./part-040.ts";
+import type { BackgroundFetchResult, BackgroundFetchUIOptions, CacheQueryOptions } from "./part-041.ts";
 
-export interface PressureRecord {
-	readonly source: PressureSource;
-	readonly state: PressureState;
-	readonly time: number;
-	toJSON(): unknown;
+export interface SVGForeignObjectElement extends SVGGraphicsElement {
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
 }
 
-export interface PressureRecordConstructor extends Function {
-	readonly prototype: PressureRecord;
+export interface SVGForeignObjectElementConstructor extends Function {
+	readonly prototype: SVGForeignObjectElement;
 }
 
-export interface PerformancePaintTiming extends PerformanceEntry {
-	toJSON(): unknown;
-	readonly paintTime?: number;
-	readonly presentationTime?: number | null;
+export interface SVGMarkerElement extends SVGElement {
+	readonly refX: SVGAnimatedLength;
+	readonly refY: SVGAnimatedLength;
+	readonly markerUnits: SVGAnimatedEnumeration;
+	readonly markerWidth: SVGAnimatedLength;
+	readonly markerHeight: SVGAnimatedLength;
+	readonly orientType: SVGAnimatedEnumeration;
+	readonly orientAngle: SVGAnimatedAngle;
+	orient?: string;
+	setOrientToAuto(): void;
+	setOrientToAngle(angle: SVGAngle): void;
+	readonly viewBox: SVGAnimatedRect;
+	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
 }
 
-export interface PerformancePaintTimingConstructor extends Function {
-	readonly prototype: PerformancePaintTiming;
+export interface SVGMarkerElementConstructor extends Function {
+	readonly prototype: SVGMarkerElement;
 }
 
-export interface TextDecoder {
-	decode(input?: ArrayBufferLike | ArrayBufferView, options?: TextDecodeOptions): string;
-	readonly encoding: string;
-	readonly fatal: boolean;
-	readonly ignoreBOM: boolean;
+export interface SVGGradientElement extends SVGElement {
+	readonly gradientUnits: SVGAnimatedEnumeration;
+	readonly gradientTransform: SVGAnimatedTransformList;
+	readonly spreadMethod: SVGAnimatedEnumeration;
+	readonly href: SVGAnimatedString;
 }
 
-export interface TextDecoderConstructor extends Function {
-	new (label?: string, options?: TextDecoderOptions): TextDecoder;
-	readonly prototype: TextDecoder;
+export interface SVGGradientElementConstructor extends Function {
+	readonly prototype: SVGGradientElement;
 }
 
-export interface TextEncoder {
-	encode(input?: string | URL): Uint8Array;
-	encodeInto(source: string | URL, destination: Uint8Array): TextEncoderEncodeIntoResult;
-	readonly encoding: string;
+export interface SVGLinearGradientElement extends SVGGradientElement {
+	readonly x1: SVGAnimatedLength;
+	readonly y1: SVGAnimatedLength;
+	readonly x2: SVGAnimatedLength;
+	readonly y2: SVGAnimatedLength;
 }
 
-export interface TextEncoderConstructor extends Function {
-	new (): TextEncoder;
-	readonly prototype: TextEncoder;
+export interface SVGLinearGradientElementConstructor extends Function {
+	readonly prototype: SVGLinearGradientElement;
 }
 
-export interface TextDecoderStream {
-	readonly encoding: string;
-	readonly fatal: boolean;
-	readonly ignoreBOM: boolean;
-	readonly readable: ReadableStream;
-	readonly writable: WritableStream;
+export interface SVGRadialGradientElement extends SVGGradientElement {
+	readonly cx: SVGAnimatedLength;
+	readonly cy: SVGAnimatedLength;
+	readonly r: SVGAnimatedLength;
+	readonly fx: SVGAnimatedLength;
+	readonly fy: SVGAnimatedLength;
+	readonly fr: SVGAnimatedLength;
 }
 
-export interface TextDecoderStreamConstructor extends Function {
-	new (label?: string, options?: TextDecoderOptions): TextDecoderStream;
-	readonly prototype: TextDecoderStream;
+export interface SVGRadialGradientElementConstructor extends Function {
+	readonly prototype: SVGRadialGradientElement;
 }
 
-export interface TextEncoderStream {
-	readonly encoding: string;
-	readonly readable: ReadableStream;
-	readonly writable: WritableStream;
+export interface SVGStopElement extends SVGElement {
+	readonly offset: SVGAnimatedNumber;
 }
 
-export interface TextEncoderStreamConstructor extends Function {
-	new (): TextEncoderStream;
-	readonly prototype: TextEncoderStream;
+export interface SVGStopElementConstructor extends Function {
+	readonly prototype: SVGStopElement;
 }
 
-export interface ReadableStream {
-	readonly locked: boolean;
-	cancel(reason?: unknown): Promise<void>;
-	getReader(options?: ReadableStreamGetReaderOptions): ReadableStreamDefaultReader | ReadableStreamBYOBReader;
-	pipeThrough(transform: ReadableWritablePair, options?: StreamPipeOptions): ReadableStream;
-	pipeTo(destination: WritableStream, options?: StreamPipeOptions): Promise<void>;
-	tee(): Iterable<ReadableStream>;
+export interface SVGPatternElement extends SVGElement {
+	readonly patternUnits: SVGAnimatedEnumeration;
+	readonly patternContentUnits: SVGAnimatedEnumeration;
+	readonly patternTransform: SVGAnimatedTransformList;
+	readonly x: SVGAnimatedLength;
+	readonly y: SVGAnimatedLength;
+	readonly width: SVGAnimatedLength;
+	readonly height: SVGAnimatedLength;
+	readonly viewBox: SVGAnimatedRect;
+	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
+	readonly href: SVGAnimatedString;
 }
 
-export interface ReadableStreamConstructor extends Function {
-	new (underlyingSource?: unknown, strategy?: QueuingStrategy): ReadableStream;
-	readonly prototype: ReadableStream;
+export interface SVGPatternElementConstructor extends Function {
+	readonly prototype: SVGPatternElement;
 }
 
-export interface ReadableStreamDefaultReader {
-	read(): Promise<ReadableStreamReadResult>;
-	releaseLock(): void;
-	readonly closed: Promise<void>;
-	cancel(reason?: unknown): Promise<void>;
+export interface SVGScriptElement extends SVGElement {
+	type: string;
+	crossOrigin?: string | null;
+	readonly href: SVGAnimatedString;
 }
 
-export interface ReadableStreamDefaultReaderConstructor extends Function {
-	new (stream: ReadableStream): ReadableStreamDefaultReader;
-	readonly prototype: ReadableStreamDefaultReader;
+export interface SVGScriptElementConstructor extends Function {
+	readonly prototype: SVGScriptElement;
 }
 
-export interface ReadableStreamBYOBReader {
-	read(view: ArrayBufferView, options?: ReadableStreamBYOBReaderReadOptions): Promise<ReadableStreamReadResult>;
-	releaseLock(): void;
-	readonly closed: Promise<void>;
-	cancel(reason?: unknown): Promise<void>;
+export interface SVGAElement extends SVGGraphicsElement {
+	readonly target: SVGAnimatedString;
+	download?: string;
+	ping?: string;
+	rel?: string;
+	readonly relList?: DOMTokenList;
+	referrerPolicy?: string;
+	readonly href: SVGAnimatedString;
+	readonly origin?: string;
+	protocol?: string;
+	username?: string;
+	password?: string;
+	host?: string;
+	hostname?: string;
+	port?: string;
+	pathname?: string;
+	search?: string;
+	hash?: string;
+	hreflang?: string;
+	type?: string;
 }
 
-export interface ReadableStreamBYOBReaderConstructor extends Function {
-	new (stream: ReadableStream): ReadableStreamBYOBReader;
-	readonly prototype: ReadableStreamBYOBReader;
+export interface SVGAElementConstructor extends Function {
+	readonly prototype: SVGAElement;
 }
 
-export interface ReadableStreamDefaultController {
-	readonly desiredSize: number | null;
-	close(): void;
-	enqueue(chunk?: unknown): void;
-	error(e?: unknown): void;
+export interface SVGViewElement extends SVGElement {
+	readonly viewBox: SVGAnimatedRect;
+	readonly preserveAspectRatio: SVGAnimatedPreserveAspectRatio;
 }
 
-export interface ReadableStreamDefaultControllerConstructor extends Function {
-	readonly prototype: ReadableStreamDefaultController;
+export interface SVGViewElementConstructor extends Function {
+	readonly prototype: SVGViewElement;
 }
 
-export interface ReadableByteStreamController {
-	readonly byobRequest: ReadableStreamBYOBRequest | null;
-	readonly desiredSize: number | null;
-	close(): void;
-	enqueue(chunk: ArrayBufferView): void;
-	error(e?: unknown): void;
-}
-
-export interface ReadableByteStreamControllerConstructor extends Function {
-	readonly prototype: ReadableByteStreamController;
-}
-
-export interface ReadableStreamBYOBRequest {
-	readonly view: Uint8Array | null;
-	respond(bytesWritten: number): void;
-	respondWithNewView(view: ArrayBufferView): void;
-}
-
-export interface ReadableStreamBYOBRequestConstructor extends Function {
-	readonly prototype: ReadableStreamBYOBRequest;
-}
-
-export interface WritableStream {
-	readonly locked: boolean;
-	abort(reason?: unknown): Promise<void>;
-	close(): Promise<void>;
-	getWriter(): WritableStreamDefaultWriter;
-}
-
-export interface WritableStreamConstructor extends Function {
-	new (underlyingSink?: unknown, strategy?: QueuingStrategy): WritableStream;
-	readonly prototype: WritableStream;
-}
-
-export interface WritableStreamDefaultWriter {
-	readonly closed: Promise<void>;
-	readonly desiredSize: number | null;
-	readonly ready: Promise<void>;
-	abort(reason?: unknown): Promise<void>;
-	close(): Promise<void>;
-	releaseLock(): void;
-	write(chunk?: unknown): Promise<void>;
-}
-
-export interface WritableStreamDefaultWriterConstructor extends Function {
-	new (stream: WritableStream): WritableStreamDefaultWriter;
-	readonly prototype: WritableStreamDefaultWriter;
-}
-
-export interface WritableStreamDefaultController {
-	readonly signal: AbortSignal;
-	error(e?: unknown): void;
-}
-
-export interface WritableStreamDefaultControllerConstructor extends Function {
-	readonly prototype: WritableStreamDefaultController;
-}
-
-export interface TransformStream {
-	readonly readable: ReadableStream;
-	readonly writable: WritableStream;
-}
-
-export interface TransformStreamConstructor extends Function {
-	new (transformer?: unknown, writableStrategy?: QueuingStrategy, readableStrategy?: QueuingStrategy): TransformStream;
-	readonly prototype: TransformStream;
-}
-
-export interface TransformStreamDefaultController {
-	readonly desiredSize: number | null;
-	enqueue(chunk?: unknown): void;
-	error(reason?: unknown): void;
-	terminate(): void;
-}
-
-export interface TransformStreamDefaultControllerConstructor extends Function {
-	readonly prototype: TransformStreamDefaultController;
-}
-
-export interface ByteLengthQueuingStrategy {
-	readonly highWaterMark: number;
-	readonly size: HostFunction;
-}
-
-export interface ByteLengthQueuingStrategyConstructor extends Function {
-	new (init: QueuingStrategyInit): ByteLengthQueuingStrategy;
-	readonly prototype: ByteLengthQueuingStrategy;
-}
-
-export interface CountQueuingStrategy {
-	readonly highWaterMark: number;
-	readonly size: HostFunction;
-}
-
-export interface CountQueuingStrategyConstructor extends Function {
-	new (init: QueuingStrategyInit): CountQueuingStrategy;
-	readonly prototype: CountQueuingStrategy;
-}
-
-export interface Selection {
-	readonly anchorNode: Node | null;
-	readonly anchorOffset: number;
-	readonly focusNode: Node | null;
-	readonly focusOffset: number;
-	readonly isCollapsed: boolean;
-	readonly rangeCount: number;
-	readonly type: string;
-	readonly direction?: string;
-	getRangeAt(index: number): Range;
-	addRange(range: Range): void;
-	removeRange(range: Range): void;
-	removeAllRanges(): void;
-	empty(): void;
-	getComposedRanges?(options?: GetComposedRangesOptions): Iterable<StaticRange>;
-	collapse(node: Node | null, offset?: number): void;
-	setPosition(node: Node | null, offset?: number): void;
-	collapseToStart(): void;
-	collapseToEnd(): void;
-	extend(node: Node, offset?: number): void;
-	setBaseAndExtent(anchorNode: Node, anchorOffset: number, focusNode: Node, focusOffset: number): void;
-	selectAllChildren(node: Node): void;
-	modify(alter?: string, direction?: string, granularity?: string): void;
-	deleteFromDocument(): void;
-	containsNode(node: Node, allowPartialContainment?: boolean): boolean;
-}
-
-export interface SelectionConstructor extends Function {
-	readonly prototype: Selection;
-}
-
-export interface AnimationTimeline {
-	readonly currentTime: number | CSSNumericValue | null;
-	readonly duration?: number | CSSNumericValue | null;
-}
-
-export interface AnimationTimelineConstructor extends Function {
-	readonly prototype: AnimationTimeline;
-}
-
-export interface DocumentTimeline extends AnimationTimeline {
+export interface WEBGL_color_buffer_float {
 
 }
 
-export interface DocumentTimelineConstructor extends Function {
-	new (options?: DocumentTimelineOptions): DocumentTimeline;
-	readonly prototype: DocumentTimeline;
+export interface WEBGL_color_buffer_floatConstructor extends Function {
+	readonly prototype: WEBGL_color_buffer_float;
 }
 
-export interface Animation extends EventTarget {
-	id: string;
-	effect: AnimationEffect | null;
-	timeline: AnimationTimeline | null;
-	playbackRate: number;
-	readonly playState: AnimationPlayState;
-	readonly replaceState: AnimationReplaceState;
-	readonly pending: boolean;
-	readonly ready: Promise<Animation>;
-	readonly finished: Promise<Animation>;
-	onfinish: unknown;
-	oncancel: unknown;
-	onremove: unknown;
-	cancel(): void;
-	finish(): void;
-	play(): void;
-	pause(): void;
-	updatePlaybackRate(playbackRate: number): void;
-	reverse(): void;
-	persist(): void;
-	commitStyles(): void;
-	startTime: number | CSSNumericValue | null;
-	currentTime: number | CSSNumericValue | null;
-	readonly overallProgress?: number | null;
+export interface WEBGL_compressed_texture_astc {
+	getSupportedProfiles(): Iterable<string>;
 }
 
-export interface AnimationConstructor extends Function {
-	new (effect?: AnimationEffect | null, timeline?: AnimationTimeline | null): Animation;
-	readonly prototype: Animation;
+export interface WEBGL_compressed_texture_astcConstructor extends Function {
+	readonly prototype: WEBGL_compressed_texture_astc;
 }
 
-export interface AnimationEffect {
-	getTiming(): EffectTiming;
-	getComputedTiming(): ComputedEffectTiming;
-	updateTiming(timing?: OptionalEffectTiming): void;
+export interface WEBGL_compressed_texture_etc {
+
 }
 
-export interface AnimationEffectConstructor extends Function {
-	readonly prototype: AnimationEffect;
+export interface WEBGL_compressed_texture_etcConstructor extends Function {
+	readonly prototype: WEBGL_compressed_texture_etc;
 }
 
-export interface KeyframeEffect extends AnimationEffect {
-	target: Element | null;
-	pseudoElement: string | null;
-	composite: CompositeOperation;
-	getKeyframes(): Iterable<unknown>;
-	setKeyframes(keyframes: unknown): void;
-	iterationComposite?: IterationCompositeOperation;
+export interface WEBGL_compressed_texture_etc1 {
+
 }
 
-export interface KeyframeEffectConstructor extends Function {
-	new (target: Element | null, keyframes: unknown, options?: number | KeyframeEffectOptions): KeyframeEffect;
-	new (source: KeyframeEffect): KeyframeEffect;
-	readonly prototype: KeyframeEffect;
+export interface WEBGL_compressed_texture_etc1Constructor extends Function {
+	readonly prototype: WEBGL_compressed_texture_etc1;
 }
 
-export interface UIEvent extends Event {
-	readonly view: Window | null;
-	readonly detail: number;
-	initUIEvent(typeArg: string, bubblesArg?: boolean, cancelableArg?: boolean, viewArg?: Window | null, detailArg?: number): void;
-	readonly which?: number;
-	readonly sourceCapabilities?: InputDeviceCapabilities | null;
+export interface WEBGL_compressed_texture_pvrtc {
+
 }
 
-export interface UIEventConstructor extends Function {
-	new (type: string, eventInitDict?: UIEventInit): UIEvent;
-	readonly prototype: UIEvent;
+export interface WEBGL_compressed_texture_pvrtcConstructor extends Function {
+	readonly prototype: WEBGL_compressed_texture_pvrtc;
 }
 
-export interface FocusEvent extends UIEvent {
-	readonly relatedTarget: EventTarget | null;
+export interface WEBGL_compressed_texture_s3tc {
+
 }
 
-export interface FocusEventConstructor extends Function {
-	new (type: string, eventInitDict?: FocusEventInit): FocusEvent;
-	readonly prototype: FocusEvent;
+export interface WEBGL_compressed_texture_s3tcConstructor extends Function {
+	readonly prototype: WEBGL_compressed_texture_s3tc;
 }
 
-export interface InputEvent extends UIEvent {
-	readonly data: string | null;
-	readonly isComposing?: boolean;
-	readonly inputType: string;
-	readonly dataTransfer: DataTransfer | null;
-	getTargetRanges(): Iterable<StaticRange>;
+export interface WEBGL_compressed_texture_s3tc_srgb {
+
 }
 
-export interface InputEventConstructor extends Function {
-	new (type: string, eventInitDict?: InputEventInit): InputEvent;
-	readonly prototype: InputEvent;
+export interface WEBGL_compressed_texture_s3tc_srgbConstructor extends Function {
+	readonly prototype: WEBGL_compressed_texture_s3tc_srgb;
+}
+
+export interface WEBGL_debug_renderer_info {
+
+}
+
+export interface WEBGL_debug_renderer_infoConstructor extends Function {
+	readonly prototype: WEBGL_debug_renderer_info;
+}
+
+export interface WEBGL_debug_shaders {
+	getTranslatedShaderSource(shader: WebGLShader): string;
+}
+
+export interface WEBGL_debug_shadersConstructor extends Function {
+	readonly prototype: WEBGL_debug_shaders;
+}
+
+export interface WEBGL_depth_texture {
+
+}
+
+export interface WEBGL_depth_textureConstructor extends Function {
+	readonly prototype: WEBGL_depth_texture;
+}
+
+export interface WEBGL_draw_buffers {
+	drawBuffersWEBGL(buffers: Iterable<number>): void;
+}
+
+export interface WEBGL_draw_buffersConstructor extends Function {
+	readonly prototype: WEBGL_draw_buffers;
+}
+
+export interface WEBGL_lose_context {
+	loseContext(): void;
+	restoreContext(): void;
+}
+
+export interface WEBGL_lose_contextConstructor extends Function {
+	readonly prototype: WEBGL_lose_context;
+}
+
+export interface WEBGL_multi_draw {
+	multiDrawArraysWEBGL(mode: number, firstsList: unknown | Iterable<number>, firstsOffset: number, countsList: unknown | Iterable<number>, countsOffset: number, drawcount: number): void;
+	multiDrawElementsWEBGL(mode: number, countsList: unknown | Iterable<number>, countsOffset: number, type: number, offsetsList: unknown | Iterable<number>, offsetsOffset: number, drawcount: number): void;
+	multiDrawArraysInstancedWEBGL(mode: number, firstsList: unknown | Iterable<number>, firstsOffset: number, countsList: unknown | Iterable<number>, countsOffset: number, instanceCountsList: unknown | Iterable<number>, instanceCountsOffset: number, drawcount: number): void;
+	multiDrawElementsInstancedWEBGL(mode: number, countsList: unknown | Iterable<number>, countsOffset: number, type: number, offsetsList: unknown | Iterable<number>, offsetsOffset: number, instanceCountsList: unknown | Iterable<number>, instanceCountsOffset: number, drawcount: number): void;
+}
+
+export interface WEBGL_multi_drawConstructor extends Function {
+	readonly prototype: WEBGL_multi_draw;
+}
+
+export interface Accelerometer extends Sensor {
+	readonly x: number | null;
+	readonly y: number | null;
+	readonly z: number | null;
+}
+
+export interface AccelerometerConstructor extends Function {
+	new (options?: AccelerometerSensorOptions): Accelerometer;
+	readonly prototype: Accelerometer;
+}
+
+export interface LinearAccelerationSensor extends Accelerometer {
+
+}
+
+export interface LinearAccelerationSensorConstructor extends Function {
+	new (options?: AccelerometerSensorOptions): LinearAccelerationSensor;
+	readonly prototype: LinearAccelerationSensor;
+}
+
+export interface GravitySensor extends Accelerometer {
+
+}
+
+export interface GravitySensorConstructor extends Function {
+	new (options?: AccelerometerSensorOptions): GravitySensor;
+	readonly prototype: GravitySensor;
+}
+
+export interface XRAnchor {
+	readonly anchorSpace: XRSpace;
+	delete(): void;
+}
+
+export interface XRAnchorConstructor extends Function {
+	readonly prototype: XRAnchor;
+}
+
+export interface XRAnchorSet {
+	readonly size: number;
+	has(value: XRAnchor): boolean;
+	values(): IterableIterator<XRAnchor>;
+}
+
+export interface XRAnchorSetConstructor extends Function {
+	readonly prototype: XRAnchorSet;
+}
+
+export interface AnimationTrigger {
+
+}
+
+export interface AnimationTriggerConstructor extends Function {
+	readonly prototype: AnimationTrigger;
+}
+
+export interface AudioSession extends EventTarget {
+	type: AudioSessionType;
+}
+
+export interface AudioSessionConstructor extends Function {
+	readonly prototype: AudioSession;
+}
+
+export interface BackgroundFetchManager {
+	fetch(id: string, requests: Request | string | URL | Iterable<Request | string | URL>, options?: BackgroundFetchOptions): Promise<BackgroundFetchRegistration>;
+	get(id: string): Promise<BackgroundFetchRegistration | null>;
+	getIds(): Promise<Iterable<string>>;
+}
+
+export interface BackgroundFetchManagerConstructor extends Function {
+	readonly prototype: BackgroundFetchManager;
+}
+
+export interface BackgroundFetchRegistration extends EventTarget {
+	readonly id: string;
+	readonly uploadTotal: number;
+	readonly uploaded: number;
+	readonly downloadTotal: number;
+	readonly downloaded: number;
+	readonly result: BackgroundFetchResult;
+	readonly failureReason: BackgroundFetchFailureReason;
+	readonly recordsAvailable: boolean;
+	onprogress: unknown;
+	abort(): Promise<boolean>;
+	match(request: Request | string | URL, options?: CacheQueryOptions): Promise<BackgroundFetchRecord>;
+	matchAll(request?: Request | string | URL, options?: CacheQueryOptions): Promise<Iterable<BackgroundFetchRecord>>;
+}
+
+export interface BackgroundFetchRegistrationConstructor extends Function {
+	readonly prototype: BackgroundFetchRegistration;
+}
+
+export interface BackgroundFetchRecord {
+	readonly request: Request;
+	readonly responseReady: Promise<Response>;
+}
+
+export interface BackgroundFetchRecordConstructor extends Function {
+	readonly prototype: BackgroundFetchRecord;
+}
+
+export interface BackgroundFetchEvent extends ExtendableEvent {
+	readonly registration: BackgroundFetchRegistration;
+}
+
+export interface BackgroundFetchEventConstructor extends Function {
+	new (type: string, init: BackgroundFetchEventInit): BackgroundFetchEvent;
+	readonly prototype: BackgroundFetchEvent;
+}
+
+export interface BackgroundFetchUpdateUIEvent extends BackgroundFetchEvent {
+	updateUI(options?: BackgroundFetchUIOptions): Promise<void>;
+}
+
+export interface BackgroundFetchUpdateUIEventConstructor extends Function {
+	new (type: string, init: BackgroundFetchEventInit): BackgroundFetchUpdateUIEvent;
+	readonly prototype: BackgroundFetchUpdateUIEvent;
 }
 
