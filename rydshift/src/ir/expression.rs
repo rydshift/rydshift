@@ -90,7 +90,7 @@ impl Expression {
             | ExpressionKind::StdAdt { .. }
             | ExpressionKind::Range { .. }
             | ExpressionKind::FormatArguments { .. }
-            | ExpressionKind::PointerCrossing { .. } => None,
+            | ExpressionKind::IntegerCrossing { .. } => None,
         }
     }
 }
@@ -432,10 +432,10 @@ pub enum ExpressionKind {
     },
     /// `value`, crossing between a crate that holds `isize` and `usize` as bigints and the
     /// runtime, which takes and gives them as numbers, at `sites`.
-    PointerCrossing {
+    IntegerCrossing {
         value: Box<Expression>,
-        sites: Vec<super::pointer::PointerSite>,
-        crossing: super::pointer::Crossing,
+        sites: Vec<super::crossing::IntegerSite>,
+        crossing: super::crossing::Crossing,
     },
 }
 

@@ -285,7 +285,10 @@ decision or strategy that does not exist, a decision set twice in one scope, and
 names no module of a crate of the package are errors. The build notes what `rydshift.toml`
 decides away from the defaults, and each session each attribute that does, at its item. The
 decisions so far: `integers`, `wrapping` or `checked`, which the crate's overflow mode
-carries for every item that differs from the rest of the crate, or `bigint`; and `bounds`,
+carries for every item that differs from the rest of the crate, `bigint`, or
+`number-unchecked`, under which every integer is a number and an operator is JavaScript's own
+(`ir::operator::Overflow::Unchecked`, `expressions/construction/unchecked.rs`): a narrower scope
+sets `wrapping` or `checked` back; and `bounds`,
 `checked` or `unchecked`, where indexing by a position, `unwrap` and `expect` take the author's
 word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`). What an item is
 translated with of the decisions a narrower scope can set is `ir::decisions::Decided`, which
@@ -308,21 +311,23 @@ program's since names cross every scope; `strings`, `utf8` or `utf16`, what text
 (`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
 compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
 host the panic's message before it traps. A strategy that decides how values are held
-(`bigint`), how the output's files link, or what the runtime does is the program's
+(`bigint`, `number-unchecked`), how the output's files link, or what the runtime does is the program's
 (`ir::Program`, which every crate carries) and is set in `[translation]` alone: a value made
 in one scope is read in another. What of it a published translation shares with the program
-that imports it (`ir::Interface`: how `isize` and `usize` are held, the naming and the runtime's
+that imports it (`ir::Interface`: how integers are held, the naming and the runtime's
 specifier) is in its registry entry, and a program imports only one that shares it. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
 `Settings` has a field for each (`translation/settings.rs`).
 
-Under `bigint`, `isize` and `usize` are bigints (`ir::PointerSized`, the runtime's `UsizeWide`
-and `IsizeWide`), and the runtime still counts in numbers. The resolver notes where the
-signature of each standard function a call reaches has a pointer-sized integer of its own
-(`resolve/pointer.rs`: in its parameters, its output, the closures it calls and the items of
-the iterator it makes) and wraps the call's arguments and value in `PointerCrossing`, which the
-back end converts through the runtime's `PointerSized` (`codegen/typescript/calls/pointer.rs`).
-A `usize` that reaches a standard function as a type parameter is the crate's own and crosses
-as it is. What no signature shows is handled where it is generated: an index the runtime reads
+How a program holds its integers is `ir::IntegerHolding`. Under `bigint`, `isize` and `usize`
+are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still counts in numbers;
+under `number-unchecked`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
+exact up to 2^53, each bound the power of two nearest it, as `usize`'s is), and the runtime
+still holds them as bigints. The resolver notes where the signature of each standard function a
+call reaches has an integer of its own the program holds otherwise (`resolve/crossing.rs`: in its
+parameters, its output, the closures it calls and the items of the iterator it makes) and wraps
+the call's arguments and value in `IntegerCrossing`, which the back end converts through the
+runtime's `IntegerCrossing` (`codegen/typescript/calls/crossing.rs`). An integer that reaches a
+standard function as a type parameter is the program's own and crosses as it is. What no signature shows is handled where it is generated: an index the runtime reads
 (`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
 crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
 A registry entry says how its translation holds them, and a program imports only one held alike.

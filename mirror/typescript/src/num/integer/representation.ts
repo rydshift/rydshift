@@ -39,27 +39,20 @@ export function shiftAmount(value: number | bigint): bigint {
   return typeof value === "bigint" ? value : BigInt(value);
 }
 
+/** Whether `spec` is a type of 64 bits or more held as a number, whose bounds stand in. */
+function standsIn<T extends Integer>(spec: IntegerState<T>): boolean {
+  return !spec.useBigInt && spec.bits >= 64;
+}
+
 export function bigintValue<T extends Integer>(spec: IntegerState<T>, value: T): bigint {
-  if (
-    !spec.useBigInt && spec.kind === "usize" && value === spec.exposedMaximum
-  ) return spec.maximum;
-  if (
-    !spec.useBigInt && spec.kind === "isize" && value === spec.exposedMaximum
-  ) return spec.maximum;
+  if (standsIn(spec) && value === spec.exposedMaximum) return spec.maximum;
   return BigInt(value);
 }
 
 export function represented<T extends Integer>(spec: IntegerState<T>, value: bigint): T {
   if (spec.useBigInt) return spec.convert(value);
-  if (spec.kind === "usize" && value === spec.maximum) {
-    return spec.exposedMaximum;
-  }
-  if (spec.kind === "isize" && value === spec.maximum) {
-    return spec.exposedMaximum;
-  }
-  if (spec.kind === "isize" && value === spec.minimum) {
-    return spec.exposedMinimum;
-  }
+  if (standsIn(spec) && value === spec.maximum) return spec.exposedMaximum;
+  if (standsIn(spec) && spec.signed && value === spec.minimum) return spec.exposedMinimum;
   const numeric = Number(value);
   if (!Number.isSafeInteger(numeric)) {
     panic(

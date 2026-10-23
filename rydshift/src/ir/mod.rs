@@ -37,6 +37,7 @@ pub mod body;
 pub mod call;
 pub mod coercion;
 pub mod constructor;
+pub mod crossing;
 pub mod decisions;
 pub mod expression;
 pub mod format;
@@ -48,7 +49,6 @@ pub mod layout;
 pub mod need;
 pub mod operator;
 pub mod pattern;
-pub mod pointer;
 pub mod reach;
 pub mod references;
 pub mod std_item;
@@ -93,15 +93,49 @@ pub enum Termination {
     },
 }
 
-/// How a crate holds `isize` and `usize`: as numbers, exact up to 2^53, or as bigints, which a
-/// build whose `integers` decision is `bigint` asks for. Every crate of a program holds them
-/// alike.
+/// How a program holds its integers. Every crate of a program holds them alike, and the runtime
+/// holds them as `Exact` does, so a standard function's own integers cross where the program
+/// holds them otherwise (`ir/crossing.rs`).
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
 #[serde(rename_all = "lowercase")]
-pub enum PointerSized {
+pub enum IntegerHolding {
+    /// Widths to 32 bits, `isize` and `usize` as numbers, exact up to 2^53; 64 and 128 bits as
+    /// bigints.
     #[default]
-    Number,
+    Exact,
+    /// `isize` and `usize` as bigints too (`integers = "bigint"`).
     Bigint,
+    /// Every width as a number (`integers = "number-unchecked"`).
+    Number,
+}
+
+impl IntegerHolding {
+    /// The holding as a registry entry writes it.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Exact => "exact",
+            Self::Bigint => "bigint",
+            Self::Number => "number",
+        }
+    }
+
+    /// Whether `int` is held otherwise than the runtime holds it, and so crosses at a call of a
+    /// standard function whose own signature has it.
+    pub const fn crosses(self, int: types::IntType) -> bool {
+        use types::IntType;
+        match int {
+            IntType::Isize | IntType::Usize => matches!(self, Self::Bigint),
+            IntType::I64 | IntType::U64 | IntType::I128 | IntType::U128 => {
+                matches!(self, Self::Number)
+            }
+            IntType::I8
+            | IntType::I16
+            | IntType::I32
+            | IntType::U8
+            | IntType::U16
+            | IntType::U32 => false,
+        }
+    }
 }
 
 /// What a published translation shares with the program that imports it: how values are held
@@ -109,7 +143,7 @@ pub enum PointerSized {
 /// program has one copy of.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Interface {
-    pub pointer_sized: PointerSized,
+    pub integers: IntegerHolding,
     pub names: crate::translation::Names,
     /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
     pub runtime: Option<String>,
@@ -119,8 +153,8 @@ pub struct Interface {
 /// files name one another and the runtime, and the runtime is the program's.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Program {
-    /// How `isize` and `usize` are held.
-    pub pointer_sized: PointerSized,
+    /// How integers are held.
+    pub integers: IntegerHolding,
     /// How a Rust name is written in the output.
     pub names: crate::translation::Names,
     /// How a module of the output names the modules it imports.
@@ -169,9 +203,9 @@ pub struct Crate {
     pub decisions: Decisions,
     /// What it decides as every crate of its program does.
     pub program: Program,
-    /// Where each standard function the crate calls has pointer-sized integers of its own, for
-    /// a crate that holds them as bigints, which converts them at each call.
-    pub pointer_sites: Vec<(pointer::StdCallee, pointer::PointerSites)>,
+    /// Where each standard function the crate calls has integers of its own that the program
+    /// holds otherwise than the runtime, which the crate converts at each call.
+    pub integer_sites: Vec<(crossing::StdCallee, crossing::IntegerSites)>,
     /// The family of the target the crate is compiled for.
     pub target_family: TargetFamily,
     /// How the target's hash tables read their control bytes.

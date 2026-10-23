@@ -61,7 +61,7 @@ import {
 } from "../variants.ts";
 
 type Members = IntegerNamespace<number>;
-const STATE = /* @__PURE__ */ pointerState("usize", false);
+const STATE = /* @__PURE__ */ pointerState("usize", 64, false);
 
 export function add(left: number, right: number): number {
 	const result = left + right;

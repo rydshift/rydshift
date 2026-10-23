@@ -20,7 +20,7 @@ pub fn unknown_decision(value: u8) -> u8 {
 }
 
 #[rydshift::translate(integers = "saturating")]
-//~^ ERROR rydshift: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked` and `bigint`
+//~^ ERROR rydshift: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked`, `bigint` and `number-unchecked`
 pub fn unknown_strategy(value: u8) -> u8 {
     value
 }
@@ -35,5 +35,11 @@ pub fn twice(value: u8) -> u8 {
 #[rydshift::translate(integers = "bigint")]
 //~^ ERROR rydshift: `integers = "bigint"` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone
 pub fn held(value: usize) -> usize {
+    value
+}
+
+#[rydshift::translate(integers = "number-unchecked")]
+//~^ ERROR rydshift: `integers = "number-unchecked"` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone
+pub fn numbers(value: u64) -> u64 {
     value
 }

@@ -3,11 +3,13 @@
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
+use super::super::runtime::crossing::CrossingMethod;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::{CastSource, JavaScriptGlobal, MathMethod};
 use super::super::runtime::vec::VecMethod;
 use super::super::runtime::{CharMethod, FloatMethod, RuntimeValue};
 use super::super::types::is_bigint;
+use crate::ir::IntegerHolding;
 use crate::ir::call::TraitId;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
@@ -171,12 +173,33 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.js.undefined();
         };
         match to {
+            // Where every integer is a number, a wider one is cast as the runtime holds it and
+            // rounded, as anything past 2^53 is: a cast never panics.
+            Type::Int(int)
+                if self.krate.program.integers == IntegerHolding::Number
+                    && is_bigint(*int, IntegerHolding::Exact) =>
+            {
+                let exact = self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::of_int(*int, IntegerHolding::Exact),
+                        IntMethod::Cast.as_str(),
+                    ),
+                    [value, self.js.string(source.as_str())],
+                );
+                self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::IntegerCrossing,
+                        CrossingMethod::Rounded.as_str(),
+                    ),
+                    [exact],
+                )
+            }
             Type::Int(int) => self.js.call(
                 self.int_method(*int, IntMethod::Cast),
                 [value, self.js.string(source.as_str())],
             ),
             // An integer held as a `bigint` is rounded once, to the float it is cast to.
-            Type::Float(target) if matches!(from.peel_references(), Type::Int(int) if is_bigint(*int, self.krate.program.pointer_sized)) => {
+            Type::Float(target) if matches!(from.peel_references(), Type::Int(int) if is_bigint(*int, self.krate.program.integers)) => {
                 self.js.call(
                     self.runtime_member(
                         RuntimeValue::of_float(*target),

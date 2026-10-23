@@ -100,11 +100,11 @@ impl HasherForwarding {
         }
     }
 
-    /// The one for a crate that holds `isize` and `usize` as `pointer_sized` says.
-    pub const fn held(pointer_sized: crate::ir::PointerSized) -> Self {
-        match pointer_sized {
-            crate::ir::PointerSized::Number => Self::Of,
-            crate::ir::PointerSized::Bigint => Self::OfWide,
+    /// The one for a crate that holds `isize` and `usize` as `holding` says.
+    pub const fn held(holding: crate::ir::IntegerHolding) -> Self {
+        match holding {
+            crate::ir::IntegerHolding::Exact | crate::ir::IntegerHolding::Number => Self::Of,
+            crate::ir::IntegerHolding::Bigint => Self::OfWide,
         }
     }
 }

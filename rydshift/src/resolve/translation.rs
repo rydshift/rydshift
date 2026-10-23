@@ -168,6 +168,7 @@ impl<'tcx> Resolver<'tcx> {
             overflow: match settings.integers {
                 Some(Integers::Wrapping) => Overflow::Wrapping,
                 Some(Integers::Checked) => Overflow::Checked,
+                Some(Integers::NumberUnchecked) => Overflow::Unchecked,
                 Some(Integers::Bigint) | None if self.tcx.sess.overflow_checks() => {
                     Overflow::Checked
                 }

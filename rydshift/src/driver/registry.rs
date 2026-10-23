@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 use serde::Deserialize;
 
 use crate::codegen::typescript::CONVENTIONS;
-use crate::ir::{Interface, PointerSized};
+use crate::ir::{IntegerHolding, Interface};
 use crate::link::ItemPath;
 use crate::translation::Names;
 
@@ -41,10 +41,10 @@ pub(super) struct Entry {
     /// published it could not translate, by their paths.
     #[serde(default)]
     absent: Vec<String>,
-    /// How the translation holds `isize` and `usize`: a program imports one only where it
-    /// holds them alike, since their values cross between the two.
+    /// How the translation holds its integers: a program imports one only where it holds them
+    /// alike, since their values cross between the two.
     #[serde(default)]
-    pointer_sized: PointerSized,
+    integers: IntegerHolding,
     /// How the translation writes Rust's names, which the program's code names it by.
     #[serde(default = "camel")]
     naming: Names,
@@ -63,7 +63,7 @@ impl Entry {
     /// What the published translation shares with the program that imports it.
     fn interface(&self) -> Interface {
         Interface {
-            pointer_sized: self.pointer_sized,
+            integers: self.integers,
             names: self.naming,
             runtime: self.runtime.clone(),
         }
@@ -166,8 +166,11 @@ pub(super) fn entry_text(
     };
     // An entry says what differs from a translation of the defaults.
     let mut shared = String::new();
-    if interface.pointer_sized == PointerSized::Bigint {
-        shared.push_str("pointer_sized = \"bigint\"\n");
+    if interface.integers != IntegerHolding::Exact {
+        shared.push_str(&format!(
+            "integers = {}\n",
+            quoted(interface.integers.as_str())?
+        ));
     }
     if interface.names != Names::Camel {
         shared.push_str(&format!("naming = {}\n", quoted(interface.names.as_str())?));
@@ -189,14 +192,14 @@ pub(super) fn entry_text(
 mod tests {
     use super::{Registry, entry_text, parse_path};
     use crate::codegen::typescript::CONVENTIONS;
-    use crate::ir::{Interface, PointerSized};
+    use crate::ir::{IntegerHolding, Interface};
     use crate::link::ItemPath;
     use crate::translation::Names;
 
     /// What a translation of the defaults shares with its program.
     fn defaults() -> Interface {
         Interface {
-            pointer_sized: PointerSized::Number,
+            integers: IntegerHolding::Exact,
             names: Names::Camel,
             runtime: None,
         }
@@ -280,7 +283,11 @@ mod tests {
     fn a_translation_shares_how_it_holds_values_names_and_runtime_with_its_program() {
         let shared = [
             Interface {
-                pointer_sized: PointerSized::Bigint,
+                integers: IntegerHolding::Bigint,
+                ..defaults()
+            },
+            Interface {
+                integers: IntegerHolding::Number,
                 ..defaults()
             },
             Interface {

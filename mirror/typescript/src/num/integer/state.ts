@@ -50,18 +50,22 @@ export function numberState(kind: IntKindName, bits: number, signed: boolean): I
   });
 }
 
-/** `isize` or `usize`: 64 bits kept as a JavaScript number, exact up to 2^53. */
-export function pointerState(kind: IntKindName, signed: boolean): IntegerState<number> {
-  const { minimum, maximum } = bounds(64, signed);
+/**
+ * A type of 64 bits or more kept as a JavaScript number, exact up to 2^53: `isize` and `usize`,
+ * and every width where every integer is a number. Its maximum (and a signed type's minimum) is
+ * the power of two the number nearest it is.
+ */
+export function pointerState(kind: IntKindName, bits: number, signed: boolean): IntegerState<number> {
+  const { minimum, maximum } = bounds(bits, signed);
   return integerState({
     kind,
-    bits: 64,
+    bits,
     signed,
     useBigInt: false,
     minimum,
     maximum,
-    exposedMinimum: signed ? -(2 ** 63) : 0,
-    exposedMaximum: signed ? 2 ** 63 : 2 ** 64,
+    exposedMinimum: signed ? -(2 ** (bits - 1)) : 0,
+    exposedMaximum: signed ? 2 ** (bits - 1) : 2 ** bits,
     convert: Number,
     convertNumber: Number,
   });

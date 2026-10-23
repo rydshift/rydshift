@@ -6,7 +6,6 @@ use super::super::TsCodegen;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::iterator::{IterMethod, NumericOpsField};
 use super::super::runtime::{DurationMethod, RuntimeValue};
-use crate::ir::operator::Overflow;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::symbol::SpanId;
@@ -77,8 +76,8 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let operations = match number {
             // In a crate without overflow checks, a sum or a product of integers wraps.
-            Some(Type::Int(int)) if self.decided().overflow == Overflow::Wrapping => {
-                let namespace = RuntimeValue::of_int(*int, self.krate.program.pointer_sized);
+            Some(Type::Int(int)) if !self.decided().overflow.checks() => {
+                let namespace = RuntimeValue::of_int(*int, self.krate.program.integers);
                 let field = |field: NumericOpsField, member: &str| {
                     (
                         field.as_str().to_owned(),
@@ -105,7 +104,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             Some(Type::Int(int)) => {
-                self.runtime(RuntimeValue::of_int(*int, self.krate.program.pointer_sized))
+                self.runtime(RuntimeValue::of_int(*int, self.krate.program.integers))
             }
             Some(Type::Float(float)) => self.runtime(RuntimeValue::of_float(*float)),
             // Durations only add: a sum of options or results of them is of what they hold.

@@ -6,8 +6,9 @@ use super::super::super::TsCodegen;
 use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::javascript::{JavaScriptGlobal, MathMethod};
 use super::super::super::runtime::ordering::{OrderingMember, TraitMethod};
+use super::unchecked::is_inline;
 use crate::ir::call::Proof;
-use crate::ir::operator::BinaryOp;
+use crate::ir::operator::{BinaryOp, Overflow};
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{FloatType, Type};
@@ -24,6 +25,11 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        // An integer's own operator under `number-unchecked` is JavaScript's, whatever trait
+        // proves it.
+        let proof = proof.filter(|_| {
+            !(self.decided().overflow == Overflow::Unchecked && matches!(operand_ty, Type::Int(_)))
+        });
         if let Some(proof) = proof {
             let Some(dictionary) = self.trait_record(proof, span) else {
                 return self.rejected(span, "rydshift: the operator proof is unavailable");
@@ -193,6 +199,26 @@ impl<'a> TsCodegen<'_, 'a> {
                         [result],
                     ),
                     FloatType::F64 => result,
+                }
+            }
+            (None, Type::Int(int))
+                if self.decided().overflow == Overflow::Unchecked && is_inline(op, *int) =>
+            {
+                self.unchecked_binary(op, *int, left, right, span)
+            }
+            // A shift's amount is of its own type, which crosses as it is.
+            (None, Type::Int(int)) if self.decided().overflow == Overflow::Unchecked => {
+                let Some(method) = IntMethod::of_operator(op, Overflow::Unchecked) else {
+                    return self.rejected(span, "rydshift: integer operator is not generated");
+                };
+                let widened = if matches!(op, BinaryOp::Shl | BinaryOp::Shr) {
+                    1
+                } else {
+                    2
+                };
+                match self.rounded_wide(*int, method, vec![left, right], widened) {
+                    Ok(rounded) => rounded,
+                    Err(operands) => js.call(self.int_method(*int, method), operands),
                 }
             }
             (None, Type::Int(int)) => match IntMethod::of_operator(op, self.decided().overflow) {

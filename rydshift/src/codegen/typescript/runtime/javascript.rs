@@ -83,6 +83,7 @@ impl ObjectMethod {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum MathMethod {
     Fround,
+    Trunc,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -187,6 +188,7 @@ impl MathMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Fround => "fround",
+            Self::Trunc => "trunc",
         }
     }
 }

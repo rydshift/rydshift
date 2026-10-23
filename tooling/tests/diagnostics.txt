@@ -111,6 +111,8 @@ internal: rydshift: an accumulation without its proofs
 internal: rydshift: an array pattern without the length of its array
 internal: rydshift: an entry's variant without its entry
 internal: rydshift: an identity read as a downcast
+internal: rydshift: an integer of 32 bits or fewer, which every program holds as the runtime does, crossing
+internal: rydshift: an integer operator written inline that is not
 internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift
 internal: rydshift: an item the IR names has no symbol
 internal: rydshift: an iterator object without its Iterator proof
@@ -300,10 +302,10 @@ internal: rydshift: what only a binding gives is handed to the platform
 internal: rydshift: an operation's arguments are handed other than as a call's last operand
 internal: rydshift: a worker spawned without its function
 internal: rydshift: a worker's function is in no module of the crate
-internal: rydshift: a closure the runtime calls whose answer alone is a pointer-sized integer is not generated where its integers are bigints
-internal: rydshift: a range of pointer-sized integers the runtime gives is not generated where its integers are bigints
-internal: rydshift: a tuple of this many fields with a pointer-sized integer the runtime gives is not generated
-internal: rydshift: an iterator whose items hold a pointer-sized integer the runtime counts is not generated where its integers are bigints
+internal: rydshift: a closure the runtime calls whose answer alone is an integer the program holds otherwise is not generated
+internal: rydshift: a range of integers the runtime gives is not generated where the program holds them otherwise
+internal: rydshift: a tuple of this many fields with an integer the program holds otherwise than the runtime is not generated
+internal: rydshift: an iterator whose items hold an integer the runtime makes is not generated where the program holds it otherwise
 internal: rydshift: the arguments of a template are not the array `format_args!` makes
 internal: rydshift: a placeholder of a template names no argument
 internal: rydshift: an argument of a template is not one `format_args!` makes

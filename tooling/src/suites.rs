@@ -48,6 +48,12 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/bigint",
         run: Run::Compared,
     },
+    // Every integer a number, its operators JavaScript's own, and none of them overflowing.
+    Suite {
+        package: "fixtures_numbers",
+        directory: "fixtures/numbers",
+        run: Run::Compared,
+    },
     // Text measured in UTF-16 code units, which are Rust's bytes wherever it is ASCII.
     Suite {
         package: "fixtures_strings",

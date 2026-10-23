@@ -74,7 +74,7 @@ impl IntMethod {
     }
 
     pub const fn of_operator(op: BinaryOp, overflow: Overflow) -> Option<Self> {
-        let checked = matches!(overflow, Overflow::Checked);
+        let checked = overflow.checks();
         Some(match op {
             BinaryOp::Add if checked => Self::Add,
             BinaryOp::Add => Self::WrappingAdd,

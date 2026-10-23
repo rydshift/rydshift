@@ -298,7 +298,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty: self.ty(site.output, span),
             span: self.resolver.span(span),
         };
-        self.resolver.crossing_pointers(expression, def_id)
+        self.resolver.crossing_integers(expression, def_id)
     }
 
     /// Resolves static dispatch through a trait to the selected local impl method.

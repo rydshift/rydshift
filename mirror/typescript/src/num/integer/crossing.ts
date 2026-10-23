@@ -1,6 +1,8 @@
-// An `isize` or a `usize` crossing between a crate that holds them as bigints and the runtime,
-// which takes and gives them as numbers: exact up to 2^53, and each type's maximum (and
-// `isize`'s minimum) as the power of two the number nearest it is.
+// An integer crossing between a program that holds it otherwise and the runtime: an `isize` or a
+// `usize` the program holds as a bigint, which the runtime takes and gives as a number exact up to
+// 2^53, each type's maximum (and `isize`'s minimum) as the power of two the number nearest it is;
+// and an integer of 64 or 128 bits the program holds as a number, which the runtime takes and
+// gives as a bigint.
 import { panic } from "../../lang/panic.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 
@@ -39,6 +41,44 @@ function counted(value: bigint): number {
 		return panic(`rydshift: ${value} reached the standard library, which counts in numbers exact up to 2^53`);
 	}
 	return numeric;
+}
+
+const U64_MAX = (1n << 64n) - 1n;
+const I64_MAX = (1n << 63n) - 1n;
+const U128_MAX = (1n << 128n) - 1n;
+const I128_MAX = (1n << 127n) - 1n;
+
+/** `value`, held as a number, as a bigint: the power of two `standIn` is `maximum`. */
+function big(value: number, standIn: number, maximum: bigint): bigint {
+	return value === standIn ? maximum : BigInt(value);
+}
+
+/** A `u64` the program holds as a number, as the runtime takes it. */
+export function bigU64(value: number): bigint {
+	return big(value, 2 ** 64, U64_MAX);
+}
+
+/** An `i64` the program holds as a number, as the runtime takes it. */
+export function bigI64(value: number): bigint {
+	return big(value, 2 ** 63, I64_MAX);
+}
+
+/** A `u128` the program holds as a number, as the runtime takes it. */
+export function bigU128(value: number): bigint {
+	return big(value, 2 ** 128, U128_MAX);
+}
+
+/** An `i128` the program holds as a number, as the runtime takes it. */
+export function bigI128(value: number): bigint {
+	return big(value, 2 ** 127, I128_MAX);
+}
+
+/**
+ * An integer of 64 or 128 bits the runtime gave, as a program holding it as a number holds it:
+ * rounded past 2^53, each maximum to the power of two that stands in for it.
+ */
+export function rounded(value: bigint): number {
+	return Number(value);
 }
 
 /** A field the crossing leaves as it is. */

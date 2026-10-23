@@ -1,13 +1,16 @@
-//! Where a standard function's own signature has `isize` or `usize`. The runtime takes and gives
-//! those as numbers; a crate that holds them as bigints converts each at the call, and a value
-//! of a type parameter that happens to be `usize` is the crate's own and crosses as it is.
+//! Where a standard function's own signature has an integer the program holds otherwise than
+//! the runtime (`IntegerHolding::crosses`): the runtime takes and gives `isize` and `usize` as
+//! numbers and the 64- and 128-bit integers as bigints, and a crate that holds them otherwise
+//! converts each at the call. A value of a type parameter that happens to be one is the crate's
+//! own and crosses as it is.
 
 use super::call::StdTraitMethod;
 use super::std_item::StdItem;
+use super::types::IntType;
 
-/// One step into a type, to where a pointer-sized integer is.
+/// One step into a type, to where an integer that crosses is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum PointerStep {
+pub enum CrossingStep {
     /// Through a shared reference, which is the value it borrows.
     Deref,
     /// A field of a tuple of `of` fields.
@@ -28,25 +31,25 @@ pub enum PointerStep {
     Range,
 }
 
-/// Where in a type a pointer-sized integer is, and whether it is `isize`.
+/// Where in a type an integer that crosses is, and which it is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub struct PointerSite {
-    pub steps: Vec<PointerStep>,
-    pub signed: bool,
+pub struct IntegerSite {
+    pub steps: Vec<CrossingStep>,
+    pub int: IntType,
 }
 
-/// The pointer-sized integers of a standard function's signature.
+/// The integers of a standard function's signature that cross.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Default, PartialEq, Eq, Debug)]
-pub struct PointerSites {
+pub struct IntegerSites {
     /// Each parameter's, by its position, the receiver first.
-    pub params: Vec<Vec<PointerSite>>,
-    pub output: Vec<PointerSite>,
+    pub params: Vec<Vec<IntegerSite>>,
+    pub output: Vec<IntegerSite>,
     /// The parameters that take an index or a range of them, as a type the call chooses
     /// (`SliceIndex`, `RangeBounds<usize>`): what crosses is what the argument is.
     pub indices: Vec<usize>,
 }
 
-impl PointerSites {
+impl IntegerSites {
     pub fn is_empty(&self) -> bool {
         self.output.is_empty() && self.indices.is_empty() && self.params.iter().all(Vec::is_empty)
     }

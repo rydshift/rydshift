@@ -167,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             self.rejected(span, "rydshift: `to_mut` without its `Cow`")
                         });
                     }
-                    None => library_member_held(function, self.krate.program.pointer_sized),
+                    None => library_member_held(function, self.krate.program.integers),
                 };
                 let mut operands: Vec<_> = values.collect();
                 for proof in impls {

@@ -12,7 +12,7 @@ use super::js::Param as JsParam;
 use super::runtime::RuntimeType;
 use super::runtime::javascript::CallableMember;
 use crate::codegen::traits::Codegen;
-use crate::ir::PointerSized;
+use crate::ir::IntegerHolding;
 use crate::ir::adt::Adt;
 use crate::ir::call::TraitId;
 use crate::ir::std_item::{StdTrait, StdType};
@@ -25,11 +25,13 @@ pub(in crate::codegen::typescript) fn size_hint_type() -> Type {
 }
 
 /// Whether an integer type is held as a `bigint`: the widths a JavaScript number cannot hold,
-/// and `isize` and `usize` where the crate holds them so.
-pub const fn is_bigint(int: IntType, pointer_sized: PointerSized) -> bool {
+/// unless every integer is a number, and `isize` and `usize` where the program holds them so.
+pub const fn is_bigint(int: IntType, holding: IntegerHolding) -> bool {
     match int {
-        IntType::I64 | IntType::I128 | IntType::U64 | IntType::U128 => true,
-        IntType::Isize | IntType::Usize => matches!(pointer_sized, PointerSized::Bigint),
+        IntType::I64 | IntType::I128 | IntType::U64 | IntType::U128 => {
+            !matches!(holding, IntegerHolding::Number)
+        }
+        IntType::Isize | IntType::Usize => matches!(holding, IntegerHolding::Bigint),
         IntType::I8 | IntType::I16 | IntType::I32 | IntType::U8 | IntType::U16 | IntType::U32 => {
             false
         }
@@ -229,7 +231,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Host(host) => self.host_type(host),
             Type::Bool => js.ty_boolean(),
             Type::Char | Type::Str => js.ty_string(),
-            Type::Int(int) if is_bigint(*int, self.held_pointer_sized()) => js.ty_bigint(),
+            Type::Int(int) if is_bigint(*int, self.held_integers()) => js.ty_bigint(),
             Type::Int(_) | Type::Float(_) => js.ty_number(),
             Type::Parameter(param) => js.ty_ref(&self.generic_parameter(param), Vec::new()),
             Type::Projection { .. } => match self.projections.borrow().get(ty).cloned() {

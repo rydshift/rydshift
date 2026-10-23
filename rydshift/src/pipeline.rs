@@ -236,7 +236,7 @@ impl Resolved<'_> {
             origin: &self.krate.origin,
             decisions: &self.krate.decisions,
             program: &self.krate.program,
-            pointer_sites: &self.krate.pointer_sites,
+            integer_sites: &self.krate.integer_sites,
             target_family: self.krate.target_family,
             table_group: self.krate.table_group,
             links: self.krate.linked.iter().map(|linked| linked.key).collect(),

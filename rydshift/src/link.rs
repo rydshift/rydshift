@@ -5,9 +5,9 @@
 use serde::{Deserialize, Serialize};
 
 use crate::ir::Program;
+use crate::ir::crossing::{IntegerSites, StdCallee};
 use crate::ir::decisions::Decisions;
 use crate::ir::layout::Layouts;
-use crate::ir::pointer::{PointerSites, StdCallee};
 use crate::ir::symbol::{CrateKey, Location, Symbol, SymbolId};
 use crate::ir::types::{FloatType, IntType};
 use crate::ir::{Linked, Module, Origin, TableGroup, TargetFamily};
@@ -135,7 +135,7 @@ pub struct Library {
     /// What its items are translated with.
     pub decisions: Decisions,
     pub program: Program,
-    pub pointer_sites: Vec<(StdCallee, PointerSites)>,
+    pub integer_sites: Vec<(StdCallee, IntegerSites)>,
     pub target_family: TargetFamily,
     pub table_group: TableGroup,
     /// The crates it links.
@@ -196,7 +196,7 @@ pub struct LibraryRef<'ir> {
     pub origin: &'ir Origin,
     pub decisions: &'ir Decisions,
     pub program: &'ir Program,
-    pub pointer_sites: &'ir [(StdCallee, PointerSites)],
+    pub integer_sites: &'ir [(StdCallee, IntegerSites)],
     pub target_family: TargetFamily,
     pub table_group: TableGroup,
     pub links: Vec<CrateKey>,

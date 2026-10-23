@@ -24,9 +24,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut range_arguments: Vec<JsExpression<'a>> = values.collect();
         let method = match element {
             Some(Type::Int(int)) => {
-                range_arguments.push(
-                    self.runtime(RuntimeValue::of_int(*int, self.krate.program.pointer_sized)),
-                );
+                range_arguments
+                    .push(self.runtime(RuntimeValue::of_int(*int, self.krate.program.integers)));
                 RangeMethod::New
             }
             Some(Type::Char) => RangeMethod::Chars,
@@ -72,7 +71,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match argument.ty.peel_references() {
             Type::Int(int) => {
                 let namespace =
-                    self.runtime(RuntimeValue::of_int(*int, self.krate.program.pointer_sized));
+                    self.runtime(RuntimeValue::of_int(*int, self.krate.program.integers));
                 let maximum = js.member(namespace, IntField::Maximum.as_str());
                 js.call(
                     self.runtime_member(RuntimeValue::RangeFrom, RangeMethod::New.as_str()),

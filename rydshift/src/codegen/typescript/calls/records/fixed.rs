@@ -10,7 +10,7 @@ use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::vec::VecMethod;
 use super::super::super::runtime::{FutureMethod, RuntimeValue};
 use crate::codegen::traits::Codegen;
-use crate::ir::PointerSized;
+use crate::ir::IntegerHolding;
 use crate::ir::call::{Proof, ProofSource};
 use crate::ir::expression::Expression;
 use crate::ir::std_item::StdType;
@@ -36,7 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let int = arguments
                 .first()
                 .and_then(|held| self.discriminant_type(held))?;
-            let namespace = RuntimeValue::of_int(int, self.krate.program.pointer_sized);
+            let namespace = RuntimeValue::of_int(int, self.krate.program.integers);
             if member == TraitRecordMember::Debug {
                 return Some(self.js.call(
                     self.runtime_member(
@@ -49,7 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(self.runtime_member(namespace, member.as_str()));
         }
         Some(self.runtime_member(
-            fixed_namespace(ty, self.krate.program.pointer_sized)?,
+            fixed_namespace(ty, self.krate.program.integers)?,
             member.as_str(),
         ))
     }
@@ -213,10 +213,10 @@ impl<'a> TsCodegen<'_, 'a> {
 /// primitive, text, or a standard type the runtime models as a class of its own.
 pub(in crate::codegen::typescript) fn fixed_namespace(
     ty: &Type,
-    pointer_sized: PointerSized,
+    holding: IntegerHolding,
 ) -> Option<RuntimeValue> {
     Some(match ty.peel_references() {
-        Type::Int(int) => RuntimeValue::of_int(*int, pointer_sized),
+        Type::Int(int) => RuntimeValue::of_int(*int, holding),
         Type::Float(float) => RuntimeValue::of_float(*float),
         Type::Bool => RuntimeValue::Bool,
         Type::Char => RuntimeValue::Char,

@@ -1,3 +1,4 @@
+import { bigI128, bigI64, bigU128, bigU64, rounded } from "../num/integer/crossing.ts";
 import type { Scalar } from "./island.ts";
 import {
 	readF32, readF64, readI16, readI32, readI64, readI8, readU16, readU32, readU64, readU8,
@@ -109,6 +110,32 @@ export const u128: Wire<bigint> = {
 		return (readU64(reader) << 64n) | low;
 	},
 };
+
+/**
+ * The codec of `codec`'s integers held as numbers, where every integer is a number: each crosses
+ * as the bigint `big` makes of it and comes back rounded.
+ */
+function numbered(codec: Codec<bigint>, big: (value: number) => bigint): Codec<number> {
+	return {
+		lower: (value) => codec.lower(big(value)),
+		lift: (raw) => rounded(codec.lift(raw)),
+		encode: (writer, value) => codec.encode(writer, big(value)),
+		decode: (reader) => rounded(codec.decode(reader)),
+	};
+}
+
+/** The bytes of `wire`'s integers held as numbers, as `numbered` crosses them. */
+function numberedWire(wire: Wire<bigint>, big: (value: number) => bigint): Wire<number> {
+	return {
+		encode: (writer, value) => wire.encode(writer, big(value)),
+		decode: (reader) => rounded(wire.decode(reader)),
+	};
+}
+
+export const i64Number: Codec<number> = numbered(i64, bigI64);
+export const u64Number: Codec<number> = numbered(u64, bigU64);
+export const i128Number: Wire<number> = numberedWire(i128, bigI128);
+export const u128Number: Wire<number> = numberedWire(u128, bigU128);
 
 export const bool: Codec<boolean> = {
 	lower: (value) => (value ? 1 : 0),

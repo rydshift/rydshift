@@ -1,38 +1,40 @@
-//! A pointer-sized integer crossing between a crate that holds `isize` and `usize` as bigints
-//! and the runtime, which takes and gives them as numbers (`ir/pointer.rs`): each crosses
-//! where it is, inside options, results, tuples and the closures the runtime calls.
+//! An integer crossing between a program that holds it otherwise than the runtime and the
+//! runtime (`ir/crossing.rs`): `isize` and `usize` held as bigints, which the runtime takes and
+//! gives as numbers, and the 64- and 128-bit integers held as numbers, which it takes and gives
+//! as bigints. Each crosses where it is, inside options, results, tuples and the closures the
+//! runtime calls.
 
 use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::pointer::PointerSizedMethod;
+use super::super::runtime::crossing::CrossingMethod;
 use super::super::runtime::{OptionResultMethod, RuntimeValue};
-use crate::ir::PointerSized;
+use crate::ir::IntegerHolding;
+use crate::ir::crossing::{Crossing, CrossingStep, IntegerSite};
 use crate::ir::expression::{Expression, ExpressionKind};
-use crate::ir::pointer::{Crossing, PointerSite, PointerStep};
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{IntType, Type};
 
 /// The step of each of `sites` at `depth`, where it has one.
-fn step_at(site: &PointerSite, depth: usize) -> Option<PointerStep> {
+fn step_at(site: &IntegerSite, depth: usize) -> Option<CrossingStep> {
     site.steps.get(depth).copied()
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// How a type being written holds `isize` and `usize`: as the crate does, or as numbers
+    /// How a type being written holds its integers: as the program does, or as the runtime does
     /// where it is the type of a value crossing into the runtime.
-    pub(in crate::codegen::typescript) fn held_pointer_sized(&self) -> PointerSized {
-        if self.runtime_numbers.get() {
-            PointerSized::Number
+    pub(in crate::codegen::typescript) fn held_integers(&self) -> IntegerHolding {
+        if self.runtime_held.get() {
+            IntegerHolding::Exact
         } else {
-            self.krate.program.pointer_sized
+            self.krate.program.integers
         }
     }
 
     /// `body`, with the types it writes those of what `expression` compiles to: a value crossing
-    /// into the runtime holds its pointer-sized integers as numbers.
+    /// into the runtime holds its integers as the runtime does.
     pub(in crate::codegen::typescript) fn as_value<T>(
         &self,
         expression: &Expression,
@@ -40,16 +42,16 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> T {
         let crossing = matches!(
             expression.kind,
-            ExpressionKind::PointerCrossing {
+            ExpressionKind::IntegerCrossing {
                 crossing: Crossing::IntoRuntime,
                 ..
             }
         );
         let outer = self
-            .runtime_numbers
-            .replace(crossing || self.runtime_numbers.get());
+            .runtime_held
+            .replace(crossing || self.runtime_held.get());
         let made = body();
-        self.runtime_numbers.set(outer);
+        self.runtime_held.set(outer);
         made
     }
 
@@ -60,13 +62,13 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         ty: &Type,
     ) -> JsExpression<'a> {
-        if self.krate.program.pointer_sized != PointerSized::Bigint {
+        if self.krate.program.integers != IntegerHolding::Bigint {
             return value;
         }
         match ty.peel_references() {
             Type::Int(IntType::Usize) => self
                 .js
-                .call(self.pointer_member(PointerSizedMethod::Narrow), [value]),
+                .call(self.pointer_member(CrossingMethod::Narrow), [value]),
             Type::Std(
                 StdType::Range
                 | StdType::RangeInclusive
@@ -74,10 +76,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::RangeTo
                 | StdType::RangeToInclusive,
                 parts,
-            ) if parts.first() == Some(&Type::Int(IntType::Usize)) => self.js.call(
-                self.pointer_member(PointerSizedMethod::NarrowRange),
-                [value],
-            ),
+            ) if parts.first() == Some(&Type::Int(IntType::Usize)) => self
+                .js
+                .call(self.pointer_member(CrossingMethod::NarrowRange), [value]),
             _ => value,
         }
     }
@@ -110,11 +111,11 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: JsExpression<'a>,
     ) -> JsExpression<'a> {
-        match self.krate.program.pointer_sized {
-            PointerSized::Number => value,
-            PointerSized::Bigint => self
+        match self.krate.program.integers {
+            IntegerHolding::Exact | IntegerHolding::Number => value,
+            IntegerHolding::Bigint => self
                 .js
-                .call(self.pointer_member(PointerSizedMethod::Wide), [value]),
+                .call(self.pointer_member(CrossingMethod::Wide), [value]),
         }
     }
 
@@ -124,22 +125,22 @@ impl<'a> TsCodegen<'_, 'a> {
         hint: JsExpression<'a>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if self.krate.program.pointer_sized != PointerSized::Bigint {
+        if self.krate.program.integers != IntegerHolding::Bigint {
             return hint;
         }
-        let lower = PointerSite {
-            steps: vec![PointerStep::Field { index: 0, of: 2 }],
-            signed: false,
+        let lower = IntegerSite {
+            steps: vec![CrossingStep::Field { index: 0, of: 2 }],
+            int: IntType::Usize,
         };
-        let upper = PointerSite {
-            steps: vec![PointerStep::Field { index: 1, of: 2 }, PointerStep::Some],
-            signed: false,
+        let upper = IntegerSite {
+            steps: vec![CrossingStep::Field { index: 1, of: 2 }, CrossingStep::Some],
+            int: IntType::Usize,
         };
         self.crossed(hint, &[&lower, &upper], 0, Crossing::OutOfRuntime, span)
     }
 
-    fn pointer_member(&self, method: PointerSizedMethod) -> JsExpression<'a> {
-        self.runtime_member(RuntimeValue::PointerSized, method.as_str())
+    fn pointer_member(&self, method: CrossingMethod) -> JsExpression<'a> {
+        self.runtime_member(RuntimeValue::IntegerCrossing, method.as_str())
     }
 
     /// `(value) => body(value)`, a function of a fresh name.
@@ -159,27 +160,49 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// `value`, with the pointer-sized integers at `sites`, each past its first `depth` steps,
-    /// crossing `crossing`.
+    /// `value`, with the integers at `sites`, each past its first `depth` steps, crossing
+    /// `crossing`.
     pub(in crate::codegen::typescript) fn crossed(
         &self,
         value: JsExpression<'a>,
-        sites: &[&PointerSite],
+        sites: &[&IntegerSite],
         depth: usize,
         crossing: Crossing,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
         if let Some(site) = sites.iter().find(|site| site.steps.len() == depth) {
-            let method = match (crossing, site.signed) {
-                (Crossing::IntoRuntime, false) => PointerSizedMethod::Narrow,
-                (Crossing::IntoRuntime, true) => PointerSizedMethod::NarrowSigned,
-                (Crossing::OutOfRuntime, false) => PointerSizedMethod::Wide,
-                (Crossing::OutOfRuntime, true) => PointerSizedMethod::WideSigned,
+            let method = match (crossing, site.int) {
+                (Crossing::IntoRuntime, IntType::Usize) => CrossingMethod::Narrow,
+                (Crossing::IntoRuntime, IntType::Isize) => CrossingMethod::NarrowSigned,
+                (Crossing::OutOfRuntime, IntType::Usize) => CrossingMethod::Wide,
+                (Crossing::OutOfRuntime, IntType::Isize) => CrossingMethod::WideSigned,
+                (Crossing::IntoRuntime, IntType::U64) => CrossingMethod::BigU64,
+                (Crossing::IntoRuntime, IntType::I64) => CrossingMethod::BigI64,
+                (Crossing::IntoRuntime, IntType::U128) => CrossingMethod::BigU128,
+                (Crossing::IntoRuntime, IntType::I128) => CrossingMethod::BigI128,
+                (
+                    Crossing::OutOfRuntime,
+                    IntType::U64 | IntType::I64 | IntType::U128 | IntType::I128,
+                ) => CrossingMethod::Rounded,
+                (
+                    Crossing::IntoRuntime | Crossing::OutOfRuntime,
+                    IntType::I8
+                    | IntType::I16
+                    | IntType::I32
+                    | IntType::U8
+                    | IntType::U16
+                    | IntType::U32,
+                ) => {
+                    return self.rejected(
+                        span,
+                        "rydshift: an integer of 32 bits or fewer, which every program holds as the runtime does, crossing",
+                    );
+                }
             };
             return js.call(self.pointer_member(method), [value]);
         }
-        let within = |step: PointerStep| -> Vec<&PointerSite> {
+        let within = |step: CrossingStep| -> Vec<&IntegerSite> {
             sites
                 .iter()
                 .copied()
@@ -191,11 +214,11 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match first {
             // A shared reference to a number is the number.
-            PointerStep::Deref => {
-                self.crossed(value, &within(PointerStep::Deref), depth.saturating_add(1), crossing, span)
+            CrossingStep::Deref => {
+                self.crossed(value, &within(CrossingStep::Deref), depth.saturating_add(1), crossing, span)
             }
-            PointerStep::Some => {
-                let inner = within(PointerStep::Some);
+            CrossingStep::Some => {
+                let inner = within(CrossingStep::Some);
                 let mapped =
                     self.crossing_function(|held| self.crossed(held, &inner, depth.saturating_add(1), crossing, span));
                 js.call(
@@ -203,11 +226,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     [value, mapped],
                 )
             }
-            PointerStep::Ok | PointerStep::Err => {
+            CrossingStep::Ok | CrossingStep::Err => {
                 let mut result = value;
                 for (step, method) in [
-                    (PointerStep::Ok, OptionResultMethod::Map),
-                    (PointerStep::Err, OptionResultMethod::MapErr),
+                    (CrossingStep::Ok, OptionResultMethod::Map),
+                    (CrossingStep::Err, OptionResultMethod::MapErr),
                 ] {
                     let inner = within(step);
                     if inner.is_empty() {
@@ -223,21 +246,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 result
             }
-            PointerStep::Field { of, .. } => {
+            CrossingStep::Field { of, .. } => {
                 let method = match of {
-                    2 => PointerSizedMethod::Pair,
-                    3 => PointerSizedMethod::Triple,
+                    2 => CrossingMethod::Pair,
+                    3 => CrossingMethod::Triple,
                     _ => {
                         return self.rejected(
                             span,
-                            "rydshift: a tuple of this many fields with a pointer-sized integer the runtime gives is not generated",
+                            "rydshift: a tuple of this many fields with an integer the program holds otherwise than the runtime is not generated",
                         );
                     }
                 };
                 let fields = (0..of).map(|index| {
-                    let inner = within(PointerStep::Field { index, of });
+                    let inner = within(CrossingStep::Field { index, of });
                     if inner.is_empty() {
-                        self.pointer_member(PointerSizedMethod::Same)
+                        self.pointer_member(CrossingMethod::Same)
                     } else {
                         self.crossing_function(|held| {
                             self.crossed(held, &inner, depth.saturating_add(1), crossing, span)
@@ -249,22 +272,22 @@ impl<'a> TsCodegen<'_, 'a> {
                     std::iter::once(value).chain(fields).collect::<Vec<_>>(),
                 )
             }
-            PointerStep::Argument { .. } | PointerStep::Returned => {
+            CrossingStep::Argument { .. } | CrossingStep::Returned => {
                 self.crossed_closure(value, sites, depth, crossing, span, first)
             }
             // A range the runtime reads is read for its bounds alone.
-            PointerStep::Range => match crossing {
+            CrossingStep::Range => match crossing {
                 Crossing::IntoRuntime => {
-                    js.call(self.pointer_member(PointerSizedMethod::NarrowRange), [value])
+                    js.call(self.pointer_member(CrossingMethod::NarrowRange), [value])
                 }
                 Crossing::OutOfRuntime => self.rejected(
                     span,
-                    "rydshift: a range of pointer-sized integers the runtime gives is not generated where its integers are bigints",
+                    "rydshift: a range of integers the runtime gives is not generated where the program holds them otherwise",
                 ),
             },
-            PointerStep::Item => self.rejected(
+            CrossingStep::Item => self.rejected(
                 span,
-                "rydshift: an iterator whose items hold a pointer-sized integer the runtime counts is not generated where its integers are bigints",
+                "rydshift: an iterator whose items hold an integer the runtime makes is not generated where the program holds it otherwise",
             ),
         }
     }
@@ -274,35 +297,35 @@ impl<'a> TsCodegen<'_, 'a> {
     fn crossed_closure(
         &self,
         value: JsExpression<'a>,
-        sites: &[&PointerSite],
+        sites: &[&IntegerSite],
         depth: usize,
         crossing: Crossing,
         span: SpanId,
-        first: PointerStep,
+        first: CrossingStep,
     ) -> JsExpression<'a> {
         let js = &self.js;
         let arity = sites.iter().find_map(|site| match step_at(site, depth) {
-            Some(PointerStep::Argument { of, .. }) => Some(of),
+            Some(CrossingStep::Argument { of, .. }) => Some(of),
             _ => None,
         });
         let Some(arity) = arity.or(match first {
-            PointerStep::Returned => None,
+            CrossingStep::Returned => None,
             _ => Some(0),
         }) else {
             return self.rejected(
                 span,
-                "rydshift: a closure the runtime calls whose answer alone is a pointer-sized integer is not generated where its integers are bigints",
+                "rydshift: a closure the runtime calls whose answer alone is an integer the program holds otherwise is not generated",
             );
         };
         let names: Vec<String> = (0..arity)
             .map(|_| self.names.borrow_mut().fresh("argument"))
             .collect();
         let arguments = names.iter().enumerate().map(|(index, name)| {
-            let inner: Vec<&PointerSite> = sites
+            let inner: Vec<&IntegerSite> = sites
                 .iter()
                 .copied()
                 .filter(|site| {
-                    step_at(site, depth) == Some(PointerStep::Argument { index, of: arity })
+                    step_at(site, depth) == Some(CrossingStep::Argument { index, of: arity })
                 })
                 .collect();
             if inner.is_empty() {
@@ -318,10 +341,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         });
         let called = js.call(value, arguments.collect::<Vec<_>>());
-        let returned: Vec<&PointerSite> = sites
+        let returned: Vec<&IntegerSite> = sites
             .iter()
             .copied()
-            .filter(|site| step_at(site, depth) == Some(PointerStep::Returned))
+            .filter(|site| step_at(site, depth) == Some(CrossingStep::Returned))
             .collect();
         let body = if returned.is_empty() {
             called

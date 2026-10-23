@@ -14,7 +14,7 @@ use super::iterator_functions::{
 use super::numeric::Numeric;
 use super::vec::element_of;
 use crate::codegen::traits::Codegen;
-use crate::ir::PointerSized;
+use crate::ir::IntegerHolding;
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::expression::Expression;
 use crate::ir::std_item::iter::IterFunction;
@@ -38,8 +38,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: IntoIterator call without a value"),
             };
         }
-        let method = match (iter_method(function), self.krate.program.pointer_sized) {
-            (Some(IterMethod::Enumerate), PointerSized::Bigint) => IterMethod::EnumerateWide,
+        let method = match (iter_method(function), self.krate.program.integers) {
+            (Some(IterMethod::Enumerate), IntegerHolding::Bigint) => IterMethod::EnumerateWide,
             (Some(method), _) => method,
             (None, _) => {
                 return self.rejected(span, "rydshift: a `try_` method without its residual");
@@ -112,7 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
             receiver = self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
-                    IteratorMethod::from_record(self.krate.program.pointer_sized).as_str(),
+                    IteratorMethod::from_record(self.krate.program.integers).as_str(),
                 ),
                 [receiver, record].into_iter().chain(glue),
             );

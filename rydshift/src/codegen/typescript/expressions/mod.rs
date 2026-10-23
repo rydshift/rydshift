@@ -30,11 +30,12 @@ use super::runtime::RuntimeValue;
 use super::runtime::javascript::{ArrayMember, ReferenceField};
 use super::runtime::vec::VecMethod;
 use crate::codegen::traits::Codegen;
+use crate::ir::IntegerHolding;
 use crate::ir::body::MoveSite;
 use crate::ir::coercion::CoercionKind;
+use crate::ir::crossing::{CrossingStep, IntegerSite};
 use crate::ir::expression::{Expression, ExpressionKind};
 use crate::ir::item::ConstantRead;
-use crate::ir::pointer::{PointerSite, PointerStep};
 use crate::ir::std_item::StdType;
 use crate::ir::types::Type;
 
@@ -414,17 +415,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 template,
                 arguments,
             } => self.format_arguments(template, arguments, expression.span),
-            ExpressionKind::PointerCrossing {
+            ExpressionKind::IntegerCrossing {
                 value,
                 sites,
                 crossing,
             } => {
                 let compiled = self.compile_expr(value);
-                // An iterator whose items hold a pointer-sized integer is made counting in
-                // bigints by the function that makes it.
-                let sites: Vec<&PointerSite> = sites
+                // Where `isize` and `usize` are bigints, an iterator whose items hold one is made
+                // counting in bigints by the function that makes it.
+                let counted = self.krate.program.integers == IntegerHolding::Bigint;
+                let sites: Vec<&IntegerSite> = sites
                     .iter()
-                    .filter(|site| site.steps.first() != Some(&PointerStep::Item))
+                    .filter(|site| !counted || site.steps.first() != Some(&CrossingStep::Item))
                     .collect();
                 self.crossed(compiled, &sites, 0, *crossing, expression.span)
             }

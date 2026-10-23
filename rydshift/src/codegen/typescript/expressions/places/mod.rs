@@ -142,7 +142,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::StdField { .. }
             | ExpressionKind::Range { .. }
             | ExpressionKind::FormatArguments { .. }
-            | ExpressionKind::PointerCrossing { .. } => self.compile_expr(place),
+            | ExpressionKind::IntegerCrossing { .. } => self.compile_expr(place),
         }
     }
 
@@ -298,7 +298,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::StdAdt { .. }
             | ExpressionKind::Range { .. }
             | ExpressionKind::FormatArguments { .. }
-            | ExpressionKind::PointerCrossing { .. } => {
+            | ExpressionKind::IntegerCrossing { .. } => {
                 self.error(span, "rydshift: assignment to this place is not generated");
                 None
             }

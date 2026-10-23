@@ -7,6 +7,19 @@ pub enum Overflow {
     Checked,
     /// Wrap around, as a build without them does.
     Wrapping,
+    /// Whatever JavaScript's own operators give (`integers = "number-unchecked"`): the author
+    /// promises nothing overflows. Where the runtime computes, it wraps.
+    Unchecked,
+}
+
+impl Overflow {
+    /// Whether an overflow panics; where it does not, what the runtime computes wraps.
+    pub const fn checks(self) -> bool {
+        match self {
+            Self::Checked => true,
+            Self::Wrapping | Self::Unchecked => false,
+        }
+    }
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]

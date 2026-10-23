@@ -5,7 +5,7 @@ import { bigintValue, bounded, bytesOf, checked, exponential, fromBytes, inRange
 import type { IntegerState } from "./state.ts";
 import type { Result } from "../../result/index.ts";
 import type { ParseIntError } from "./errors.ts";
-import type { CastSourceKind } from "./types.ts";
+import type { CastSourceKind, IntKindName } from "./types.ts";
 import type { Clone, Default, FromStr, LowerExp, PartialOrd, UpperExp } from "../../lang/traits.ts";
 import { padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
 
@@ -185,6 +185,40 @@ export function fromNeBytes<T extends Integer>(spec: IntegerState<T>, bytes: num
   return fromBytes(spec, bytes, true);
 }
 
+/** The bits of a type of 64 or more, whose maximum a number may stand in for; 0 for another. */
+function standInBits(kind: IntKindName): number {
+  switch (kind) {
+    case "i64":
+    case "u64":
+    case "isize":
+    case "usize":
+      return 64;
+    case "i128":
+    case "u128":
+      return 128;
+    case "i8":
+    case "i16":
+    case "i32":
+    case "u8":
+    case "u16":
+    case "u32":
+      return 0;
+  }
+}
+
+/**
+ * `value`, of the integer type `kind`, as a bigint: a number held for a type of 64 bits or more
+ * at the power of two that stands in for its maximum is that maximum.
+ */
+function sourceValue(value: Integer | string | boolean, kind: IntKindName): bigint {
+  const bits = standInBits(kind);
+  if (bits !== 0 && typeof value === "number") {
+    const width = kind.startsWith("i") ? bits - 1 : bits;
+    if (value === 2 ** width) return (1n << BigInt(width)) - 1n;
+  }
+  return BigInt(value);
+}
+
 export function cast<T extends Integer>(spec: IntegerState<T>, value: Integer | string | boolean, fromKind: CastSourceKind): T {
   let raw: bigint;
   if (fromKind === "bool") raw = value ? 1n : 0n;
@@ -200,11 +234,7 @@ export function cast<T extends Integer>(spec: IntegerState<T>, value: Integer | 
       ? spec.minimum
       : BigInt(Math.trunc(numeric));
     return bounded(spec, raw);
-  } else if (fromKind === "usize" && value === 2 ** 64) {
-    raw = (1n << 64n) - 1n;
-  } else if (fromKind === "isize" && value === 2 ** 63) {
-    raw = (1n << 63n) - 1n;
-  } else raw = BigInt(value);
+  } else raw = sourceValue(value, fromKind);
   return wrapped(spec, raw);
 }
 
@@ -215,11 +245,7 @@ export function tryCast<T extends Integer>(spec: IntegerState<T>, value: Integer
     raw = BigInt(typeof value === "string" ? value.codePointAt(0) ?? 0 : 0);
   } else if (fromKind === "f32" || fromKind === "f64") {
     return { ok: false, error: new TryFromIntError(Number(value) < 0 ? "NegOverflow" : "PosOverflow") };
-  } else if (fromKind === "usize" && value === 2 ** 64) {
-    raw = (1n << 64n) - 1n;
-  } else if (fromKind === "isize" && value === 2 ** 63) {
-    raw = (1n << 63n) - 1n;
-  } else raw = BigInt(value);
+  } else raw = sourceValue(value, fromKind);
   if (inRange(spec, raw)) return { ok: true, value: represented(spec, raw) };
   return { ok: false, error: new TryFromIntError(raw < spec.minimum ? "NegOverflow" : "PosOverflow") };
 }

@@ -369,7 +369,7 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
         ExpressionKind::FormatArguments { arguments, .. } => {
             expression_symbols(arguments, symbols);
         }
-        ExpressionKind::PointerCrossing { value, .. } => expression_symbols(value, symbols),
+        ExpressionKind::IntegerCrossing { value, .. } => expression_symbols(value, symbols),
     }
 }
 

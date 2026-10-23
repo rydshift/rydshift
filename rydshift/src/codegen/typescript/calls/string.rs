@@ -8,7 +8,7 @@ use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::{FloatMethod, RuntimeValue, StrMethod};
 use super::records::fixed::fixed_namespace;
-use crate::ir::PointerSized;
+use crate::ir::IntegerHolding;
 use crate::ir::call::Proof;
 use crate::ir::expression::Expression;
 use crate::ir::operator::BinaryOp;
@@ -95,8 +95,8 @@ impl<'a> TsCodegen<'_, 'a> {
         mut values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        let call = match (str_call(function), self.krate.program.pointer_sized) {
-            (StrCall::Value(StrMethod::CharIndices), PointerSized::Bigint) => {
+        let call = match (str_call(function), self.krate.program.integers) {
+            (StrCall::Value(StrMethod::CharIndices), IntegerHolding::Bigint) => {
                 StrCall::Value(StrMethod::CharIndicesWide)
             }
             (call, _) => call,
@@ -262,7 +262,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             (_, Type::Std(StdType::Duration | StdType::Instant | StdType::SystemTime, _)) => {
                 let (Some(namespace), Some(record), Some(method)) = (
-                    fixed_namespace(target_ty, self.krate.program.pointer_sized),
+                    fixed_namespace(target_ty, self.krate.program.integers),
                     TraitRecordMember::of_binary(op),
                     TraitMethod::of_binary(op),
                 ) else {

@@ -218,6 +218,6 @@ fn memory_place(expression: &Expression) -> &Expression {
         | ExpressionKind::Field { .. }
         | ExpressionKind::StdField { .. }
         | ExpressionKind::FormatArguments { .. }
-        | ExpressionKind::PointerCrossing { .. } => expression,
+        | ExpressionKind::IntegerCrossing { .. } => expression,
     }
 }

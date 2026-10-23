@@ -217,7 +217,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::Field { .. }
             | ExpressionKind::StdField { .. }
             | ExpressionKind::FormatArguments { .. }
-            | ExpressionKind::PointerCrossing { .. } => {
+            | ExpressionKind::IntegerCrossing { .. } => {
                 let value = self.compile_expr(expression);
                 self.deliver(dest, value, &expression.ty);
             }

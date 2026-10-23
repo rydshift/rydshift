@@ -5,7 +5,7 @@ use oxc_ast::ast::TSType;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeType;
 use crate::codegen::traits::Codegen;
-use crate::ir::PointerSized;
+use crate::ir::IntegerHolding;
 use crate::ir::std_item::StdType;
 use crate::ir::std_item::iterator_type::StdIterator;
 use crate::ir::types::Type;
@@ -37,9 +37,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type_with_arguments(RuntimeType::Ref, vec![part(0)])
             }
             StdType::CharIndices => {
-                let offset = match self.krate.program.pointer_sized {
-                    PointerSized::Number => js.ty_number(),
-                    PointerSized::Bigint => js.ty_bigint(),
+                let offset = match self.krate.program.integers {
+                    IntegerHolding::Exact | IntegerHolding::Number => js.ty_number(),
+                    IntegerHolding::Bigint => js.ty_bigint(),
                 };
                 js.ty_tuple(vec![offset, js.ty_string()])
             }
@@ -275,9 +275,13 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::FlatMap => (RuntimeType::FlatMapIter, vec![part(1), part(2), item]),
             StdIterator::Scan => (RuntimeType::ScanIter, vec![part(1), part(2), item]),
             StdIterator::Zip => (RuntimeType::ZipIter, vec![pair(0), pair(1)]),
-            StdIterator::Enumerate => match self.krate.program.pointer_sized {
-                PointerSized::Number => (RuntimeType::EnumerateIter, vec![pair(1)]),
-                PointerSized::Bigint => (RuntimeType::EnumerateIter, vec![pair(1), js.ty_bigint()]),
+            StdIterator::Enumerate => match self.krate.program.integers {
+                IntegerHolding::Exact | IntegerHolding::Number => {
+                    (RuntimeType::EnumerateIter, vec![pair(1)])
+                }
+                IntegerHolding::Bigint => {
+                    (RuntimeType::EnumerateIter, vec![pair(1), js.ty_bigint()])
+                }
             },
             StdIterator::Chain
             | StdIterator::HashSetUnion

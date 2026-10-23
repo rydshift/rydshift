@@ -210,7 +210,7 @@ impl Crates<'_> {
         let origin = own.origin.clone();
         let decisions = own.decisions.clone();
         let program = own.program.clone();
-        let pointer_sites = own.pointer_sites.clone();
+        let integer_sites = own.integer_sites.clone();
         let target_family = own.target_family;
         let table_group = own.table_group;
         let built = own.island.clone().map(|build| (own.package.clone(), build));
@@ -224,7 +224,7 @@ impl Crates<'_> {
             kind: CrateKind::Library,
             decisions,
             program,
-            pointer_sites,
+            integer_sites,
             target_family,
             table_group,
             modules: parts.linked.modules,

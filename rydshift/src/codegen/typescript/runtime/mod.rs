@@ -40,17 +40,21 @@ runtime_names! {
         I16 => "I16",
         I32 => "I32",
         I64 => "I64",
+        I64Number => "I64Number",
         I128 => "I128",
+        I128Number => "I128Number",
         Isize => "Isize",
         IsizeWide => "IsizeWide",
         U8 => "U8",
         U16 => "U16",
         U32 => "U32",
         U64 => "U64",
+        U64Number => "U64Number",
         U128 => "U128",
+        U128Number => "U128Number",
         Usize => "Usize",
         UsizeWide => "UsizeWide",
-        PointerSized => "PointerSized",
+        IntegerCrossing => "IntegerCrossing",
         F32 => "F32",
         F64 => "F64",
         Bool => "Bool",
@@ -391,6 +395,7 @@ pub enum CharMethod {
 
 pub mod collection;
 pub mod collection_method;
+pub mod crossing;
 pub mod fmt;
 pub mod format_spec;
 pub mod integer;
@@ -399,7 +404,6 @@ pub mod iterator;
 pub mod javascript;
 pub mod library;
 pub mod ordering;
-pub mod pointer;
 pub mod poll;
 pub mod process;
 pub mod records;

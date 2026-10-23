@@ -173,8 +173,17 @@ one that keeps exact parity.
     standard function's own signature crosses at each call, into a number and back, and
     one past 2^53 that reaches the runtime as a count or an index panics, `usize::MAX`
     aside, since no collection holds that many elements.
-  - `number-unchecked`: plain `number`. Divergent on overflow, division and
-    shifts; for code known not to rely on them.
+  - `number-unchecked`: every integer is a plain `number`, the 64 and 128 bit ones too, and
+    its operators are JavaScript's own: `+`, `-`, `*` and `%` as they are, `/` truncated, and
+    the bit operators and shifts of widths to 32 bits (a `u32`'s read back as unsigned), those
+    of wider ones through the runtime, since JavaScript's read 32 bits. Nothing wraps or
+    checks, so it is exact wherever nothing overflows and every value is within 2^53; past
+    that a value is rounded, and `/` by zero is no panic. Like `bigint`, it decides how values
+    are held and is set in `[translation]` alone; a narrower scope sets `wrapping` or
+    `checked` back, which the runtime computes on the numbers. The runtime holds the wider
+    integers as bigints, so one of a standard function's own signature crosses at each call,
+    and an integer type's own methods, its parsing, formatting and hashing are exact up to
+    2^53 and panic past it, each type's bounds aside.
 - **Related:** 64 and 128 bit integers default to `bigint` under every strategy
   except `number-unchecked`. `f32` is `exact` (rounded through `Math.fround` after each
   operation and cast) or `f64`, for any scope: an `f32`'s arithmetic, casts and operator records

@@ -7,6 +7,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::process::TimeConstant;
 use super::super::types::is_bigint;
 use super::casts::signed_number;
+use crate::ir::IntegerHolding;
 use crate::ir::expression::Literal;
 use crate::ir::std_item::constant::StdConstant;
 use crate::ir::symbol::SpanId;
@@ -50,12 +51,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 magnitude,
                 negative,
             } => match ty {
-                Type::Int(int) if is_bigint(*int, self.krate.program.pointer_sized) => {
+                Type::Int(int) if is_bigint(*int, self.krate.program.integers) => {
                     js.bigint(&format!("{}{magnitude}", if *negative { "-" } else { "" }))
                 }
                 Type::Int(int) => {
-                    // The runtime holds pointer-sized maxima as their rounded power of two.
+                    // The runtime holds pointer-sized maxima as their rounded power of two, and a
+                    // program that holds every integer as a number holds any value rounded.
                     let exact = *magnitude <= MAX_EXACT_NUMBER
+                        || self.krate.program.integers == IntegerHolding::Number
                         || match int {
                             IntType::Usize => *magnitude == u128::from(u64::MAX),
                             IntType::Isize => {

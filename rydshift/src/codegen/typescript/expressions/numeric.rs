@@ -5,8 +5,14 @@ use oxc_ast::ast::Expression as JsExpression;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::member_case;
-use crate::ir::operator::Overflow;
 use crate::ir::std_item::num::{NumMethod, Numeric};
+
+/// The methods that inherit the crate's overflow checks, each with the one it is without them.
+const WRAPPING: [(NumMethod, NumMethod); 3] = [
+    (NumMethod::Pow, NumMethod::WrappingPow),
+    (NumMethod::Abs, NumMethod::WrappingAbs),
+    (NumMethod::NextPowerOfTwo, NumMethod::WrappingNextPowerOfTwo),
+];
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The runtime function that is `method` of `numeric`: each numeric type has a namespace
@@ -17,18 +23,15 @@ impl<'a> TsCodegen<'_, 'a> {
         method: NumMethod,
     ) -> JsExpression<'a> {
         let namespace = match numeric {
-            Numeric::Int(int) => RuntimeValue::of_int(int, self.krate.program.pointer_sized),
+            Numeric::Int(int) => RuntimeValue::of_int(int, self.krate.program.integers),
             Numeric::Float(float) => RuntimeValue::of_float(float),
         };
         // These inherit the crate's overflow checks: without them, they wrap.
-        let method = match (numeric, self.decided().overflow, method) {
-            (Numeric::Int(_), Overflow::Wrapping, NumMethod::Pow) => NumMethod::WrappingPow,
-            (Numeric::Int(_), Overflow::Wrapping, NumMethod::Abs) => NumMethod::WrappingAbs,
-            (Numeric::Int(_), Overflow::Wrapping, NumMethod::NextPowerOfTwo) => {
-                NumMethod::WrappingNextPowerOfTwo
-            }
-            _ => method,
-        };
+        let wraps = matches!(numeric, Numeric::Int(_)) && !self.decided().overflow.checks();
+        let method = WRAPPING
+            .iter()
+            .find(|(checked, _)| wraps && *checked == method)
+            .map_or(method, |(_, wrapping)| *wrapping);
         self.runtime_member(namespace, &member_case(method.name()))
     }
 }

@@ -29,7 +29,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// is the operator applied to what the target holds.
     pub(super) fn operator_record(&self, bound: &Proof) -> Option<JsExpression<'a>> {
         let namespace = match bound.trait_ref.self_ty.peel_references() {
-            Type::Int(int) => RuntimeValue::of_int(*int, self.krate.program.pointer_sized),
+            Type::Int(int) => RuntimeValue::of_int(*int, self.krate.program.integers),
             // An `f32` computed as an `f64` has the operators of one, which round nothing.
             Type::Float(FloatType::F32) if self.decided().single == Single::Double => {
                 RuntimeValue::of_float(FloatType::F64)
@@ -59,7 +59,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let trait_id = bound.trait_ref.trait_id;
         // In a crate without overflow checks, an integer's operator wraps.
         let wrapping = matches!(bound.trait_ref.self_ty.peel_references(), Type::Int(_))
-            && self.decided().overflow == Overflow::Wrapping;
+            && !self.decided().overflow.checks();
         let wrapping_op = |op: BinaryOp| wrapping.then(|| wrapping_function(op)).flatten();
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id
             && let (Some(function), Some(method)) = (wrapping_op(op), TraitMethod::of_binary(op))

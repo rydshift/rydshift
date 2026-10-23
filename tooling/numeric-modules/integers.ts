@@ -17,7 +17,8 @@ type Representation = "narrow" | "pointer" | "big";
 /**
  * One integer type as one representation of it: `module` names its module and namespace where
  * the type has more than one. `isize` and `usize` are numbers, or bigints for a build whose
- * `integers` decision is `bigint`.
+ * `integers` decision is `bigint`; the 64- and 128-bit types are bigints, or numbers for a build
+ * whose `integers` decision is `number-unchecked`.
  */
 interface Kind { kind: string; module?: string; bits: number; signed: boolean; representation: Representation }
 const KINDS: Kind[] = [
@@ -35,6 +36,10 @@ const KINDS: Kind[] = [
 	{ kind: "usize", bits: 64, signed: false, representation: "pointer" },
 	{ kind: "isize", module: "isize-wide", bits: 64, signed: true, representation: "big" },
 	{ kind: "usize", module: "usize-wide", bits: 64, signed: false, representation: "big" },
+	{ kind: "i64", module: "i64-number", bits: 64, signed: true, representation: "pointer" },
+	{ kind: "i128", module: "i128-number", bits: 128, signed: true, representation: "pointer" },
+	{ kind: "u64", module: "u64-number", bits: 64, signed: false, representation: "pointer" },
+	{ kind: "u128", module: "u128-number", bits: 128, signed: false, representation: "pointer" },
 ];
 
 /** The modules of functions over any integer state, searched in this order. */
@@ -83,9 +88,11 @@ const fast = new Map((["narrow", "pointer", "big"] satisfies Representation[]).m
 function literal(value: bigint, kind: Kind): string {
 	if (kind.representation === "big") return `${value}n`;
 	if (kind.representation === "pointer") {
-		// A pointer-sized bound is the nearest number, a power of two.
+		// A bound of a type of 64 bits or more held as a number is the nearest number, a power
+		// of two.
 		if (value === 0n) return "0";
-		return value < 0n ? "-(2 ** 63)" : kind.signed ? "2 ** 63" : "2 ** 64";
+		const width = kind.signed ? kind.bits - 1 : kind.bits;
+		return value < 0n ? `-(2 ** ${width})` : `2 ** ${width}`;
 	}
 	return String(value);
 }
@@ -206,7 +213,7 @@ export function writeIntegerModules(): number {
 		const constructor = kind.representation === "narrow"
 			? `numberState("${kind.kind}", ${kind.bits}, ${kind.signed})`
 			: kind.representation === "pointer"
-			? `pointerState("${kind.kind}", ${kind.signed})`
+			? `pointerState("${kind.kind}", ${kind.bits}, ${kind.signed})`
 			: `bigintState("${kind.kind}", ${kind.bits}, ${kind.signed})`;
 		use("state", constructor.slice(0, constructor.indexOf("(")));
 		const importLines = [...imports]

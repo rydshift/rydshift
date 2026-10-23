@@ -92,6 +92,10 @@ strategies! {
         /// `isize` and `usize` are bigints, as the wider integers are, so every integer is
         /// exact; an overflow does what the crate's profile says.
         Bigint => "bigint", build only !;
+        /// Every integer is a number and its operators are JavaScript's own: nothing wraps or
+        /// checks, a value past 2^53 is rounded, and `/` by zero is no panic. For code that
+        /// overflows nowhere; a narrower scope can set `wrapping` or `checked` back.
+        NumberUnchecked => "number-unchecked", build only !;
     }
 }
 

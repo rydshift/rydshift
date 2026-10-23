@@ -14,7 +14,7 @@ pub use strategy::{
     Bounds, Equality, Fieldless, Formatting, Imports, Integers, Names, Panics, Single, Strings, Tag,
 };
 
-use crate::ir::{Interface, PointerSized, Program};
+use crate::ir::{IntegerHolding, Interface, Program};
 use crate::island::path::ItemPath;
 
 /// `a`, `a` and `b`, or `a`, `b` and `c`, each in backticks.
@@ -46,18 +46,19 @@ pub struct Translation {
 }
 
 impl Translation {
-    /// How every crate of the build holds `isize` and `usize`.
-    pub fn pointer_sized(&self) -> PointerSized {
+    /// How every crate of the build holds its integers.
+    pub fn integers(&self) -> IntegerHolding {
         match self.build.integers {
-            Some(Integers::Bigint) => PointerSized::Bigint,
-            Some(Integers::Wrapping | Integers::Checked) | None => PointerSized::Number,
+            Some(Integers::Bigint) => IntegerHolding::Bigint,
+            Some(Integers::NumberUnchecked) => IntegerHolding::Number,
+            Some(Integers::Wrapping | Integers::Checked) | None => IntegerHolding::Exact,
         }
     }
 
     /// What a published translation shares with the program that imports it.
     pub fn interface(&self) -> Interface {
         Interface {
-            pointer_sized: self.pointer_sized(),
+            integers: self.integers(),
             names: self.build.names.unwrap_or(Names::Camel),
             runtime: self
                 .build
@@ -71,12 +72,12 @@ impl Translation {
     /// `panic` of the profile the crate is compiled with, unless `[translation]` says.
     pub fn program(&self, profile: Panics) -> Program {
         let Interface {
-            pointer_sized,
+            integers,
             names,
             runtime,
         } = self.interface();
         Program {
-            pointer_sized,
+            integers,
             names,
             imports: self.build.imports.unwrap_or(Imports::Ts),
             runtime,
@@ -156,7 +157,7 @@ mod tests {
         );
         assert_eq!(
             settings.set("integers", "saturating"),
-            Err("`saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked` and `bigint`".to_owned())
+            Err("`saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked`, `bigint` and `number-unchecked`".to_owned())
         );
         assert_eq!(settings.set("integers", "checked"), Ok(()));
         assert_eq!(

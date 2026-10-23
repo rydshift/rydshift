@@ -149,7 +149,7 @@ impl PatternPlace {
             | ExpressionKind::Index { .. }
             | ExpressionKind::StdField { .. }
             | ExpressionKind::FormatArguments { .. }
-            | ExpressionKind::PointerCrossing { .. } => Self::temporary(codegen, expression),
+            | ExpressionKind::IntegerCrossing { .. } => Self::temporary(codegen, expression),
         }
     }
 

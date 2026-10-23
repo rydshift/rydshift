@@ -1,6 +1,7 @@
 //! Composite expressions and operators.
 
 mod binary;
+mod unchecked;
 
 use oxc_ast::ast::{Expression as JsExpression, UnaryOperator};
 
@@ -162,6 +163,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         match (op, ty) {
             (UnaryOp::Not, Type::Bool) => js.not(operand),
+            (UnaryOp::Not, Type::Int(int)) if self.decided().overflow == Overflow::Unchecked => {
+                match self.rounded_wide(*int, IntMethod::Not, vec![operand], 1) {
+                    Ok(rounded) => rounded,
+                    Err(operands) => js.call(self.int_method(*int, IntMethod::Not), operands),
+                }
+            }
             (UnaryOp::Not, Type::Int(int)) => {
                 js.call(self.int_method(*int, IntMethod::Not), [operand])
             }
@@ -170,6 +177,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let method = match self.decided().overflow {
                     Overflow::Checked => IntMethod::Neg,
                     Overflow::Wrapping => IntMethod::WrappingNeg,
+                    Overflow::Unchecked => return js.unary(UnaryOperator::UnaryNegation, operand),
                 };
                 js.call(self.int_method(*int, method), [operand])
             }
@@ -217,7 +225,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `$Int.method`.
     pub(crate) fn int_method(&self, int: IntType, method: IntMethod) -> JsExpression<'a> {
         self.runtime_member(
-            RuntimeValue::of_int(int, self.krate.program.pointer_sized),
+            RuntimeValue::of_int(int, self.krate.program.integers),
             method.as_str(),
         )
     }
@@ -279,6 +287,6 @@ pub(super) fn mutable_slice_source(expression: &Expression) -> bool {
         | ExpressionKind::Field { .. }
         | ExpressionKind::StdField { .. }
         | ExpressionKind::FormatArguments { .. }
-        | ExpressionKind::PointerCrossing { .. } => false,
+        | ExpressionKind::IntegerCrossing { .. } => false,
     }
 }
