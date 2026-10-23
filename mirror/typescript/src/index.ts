@@ -54,6 +54,7 @@ export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
 export type { Ordering as OrderingType } from "./cmp/index.ts";
 export { Mem } from "./mem/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
+export { Discriminant } from "./mem/discriminant/index.ts";
 export { BuildHasherDefault, DefaultHasher, Hasher, RandomState } from "./hash/index.ts";
 export { Cow } from "./borrow/index.ts";
 export type { ToOwned } from "./borrow/index.ts";

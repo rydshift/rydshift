@@ -326,7 +326,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::Replace
                 | MemFunction::Drop
                 | MemFunction::Forget
-                | MemFunction::ManuallyDrop,
+                | MemFunction::ManuallyDrop
+                | MemFunction::Discriminant,
             ) => Vec::new(),
             StdItem::Range(
                 RangeFunction::Inclusive

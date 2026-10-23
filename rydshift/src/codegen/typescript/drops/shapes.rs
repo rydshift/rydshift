@@ -89,6 +89,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::ParseCharError
         | StdType::Ordering
         | StdType::TypeId
+        | StdType::Discriminant
         | StdType::Alignment
         | StdType::AssertKind
         | StdType::Chars

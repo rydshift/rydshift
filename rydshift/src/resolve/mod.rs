@@ -400,13 +400,13 @@ pub fn resolve_crate<'tcx>(
     resolver.current.set(resolver.module_of(root));
     let crate_wide = resolver.crate_decided();
     let decisions = Decisions::new(
-        crate_wide,
+        crate_wide.clone(),
         resolver
             .symbol_ids
             .borrow()
             .iter()
             .filter_map(|(def, symbol)| {
-                Some((*symbol, resolver.decided_at(def.as_local()?, crate_wide)?))
+                Some((*symbol, resolver.decided_at(def.as_local()?, &crate_wide)?))
             }),
     );
     let kind = match tcx.entry_fn(()) {

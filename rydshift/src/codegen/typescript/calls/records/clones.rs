@@ -187,6 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::ParseCharError
                 | StdType::Ordering
                 | StdType::TypeId
+                | StdType::Discriminant
                 | StdType::Alignment
                 | StdType::AssertKind
                 | StdType::RangeFull

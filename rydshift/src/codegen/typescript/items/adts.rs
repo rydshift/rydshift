@@ -5,13 +5,14 @@ use oxc_span::SPAN;
 
 use super::super::TsCodegen;
 use super::super::runtime::dynamic::DestructorMember;
-use super::super::runtime::javascript::AdtField;
+use super::super::runtime::javascript::{JavaScriptGlobal, ObjectMethod};
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use crate::codegen::traits::Codegen;
 use crate::ir::adt::{Adt, AdtKind, Fields, Representation};
 use crate::ir::generics::{GenericParamKind, Generics};
 use crate::ir::item::{Function, Item};
 use crate::ir::types::Type;
+use crate::translation::Fieldless;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub(in crate::codegen::typescript) fn checked_adt_literal(
@@ -68,7 +69,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let mut fields = Vec::new();
                 if declared.kind == AdtKind::Enum {
                     fields.push((
-                        AdtField::Tag.as_str().to_string(),
+                        self.naming.tag(symbol).to_string(),
                         self.js.ty_string_literal(&variant.name),
                         true,
                     ));
@@ -159,8 +160,44 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             })
             .flatten()
             .collect();
-        if !methods.is_empty() {
-            let value = self.js.object(methods);
+        // An enum whose variants hold nothing, written as an object, has its values among the
+        // members of the type's object, frozen.
+        let values: Vec<(String, Expression<'a>)> = match &adt.representation {
+            Representation::Fields(fields)
+                if fields.is_fieldless_enum()
+                    && self.krate.decisions.at(Some(adt.symbol)).fieldless == Fieldless::Object =>
+            {
+                fields
+                    .variants
+                    .iter()
+                    .map(|variant| {
+                        let value = Expression::new_ts_satisfies_expression(
+                            SPAN,
+                            self.js.string(&variant.name),
+                            self.js.ty_string_literal(&variant.name),
+                            &self.js,
+                        );
+                        (variant.name.clone(), value)
+                    })
+                    .collect()
+            }
+            Representation::Fields(_) | Representation::Opaque(_) => Vec::new(),
+        };
+        let frozen = !values.is_empty();
+        let members: Vec<(String, Expression<'a>)> = values.into_iter().chain(methods).collect();
+        if !members.is_empty() {
+            let object = self.js.object(members);
+            let value = if frozen {
+                self.js.call(
+                    self.js.member(
+                        self.js.ident(JavaScriptGlobal::Object.as_str()),
+                        ObjectMethod::Freeze.as_str(),
+                    ),
+                    [object],
+                )
+            } else {
+                object
+            };
             statements.push(if exported {
                 self.js.export_const(&name.binding, None, value)
             } else {

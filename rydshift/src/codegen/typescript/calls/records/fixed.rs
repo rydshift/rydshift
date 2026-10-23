@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
+use super::super::super::runtime::methods::DiscriminantMember;
 use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::vec::VecMethod;
@@ -29,6 +30,23 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Type::Std(StdType::Future, arguments) = ty.peel_references()
         {
             return self.future_record(arguments);
+        }
+        // A discriminant has the records of the integer it is, and a `Debug` that names it.
+        if let Type::Std(StdType::Discriminant, arguments) = ty.peel_references() {
+            let int = arguments
+                .first()
+                .and_then(|held| self.discriminant_type(held))?;
+            let namespace = RuntimeValue::of_int(int, self.krate.program.pointer_sized);
+            if member == TraitRecordMember::Debug {
+                return Some(self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::Discriminant,
+                        DiscriminantMember::DebugOf.as_str(),
+                    ),
+                    [self.runtime_member(namespace, member.as_str())],
+                ));
+            }
+            return Some(self.runtime_member(namespace, member.as_str()));
         }
         Some(self.runtime_member(
             fixed_namespace(ty, self.krate.program.pointer_sized)?,

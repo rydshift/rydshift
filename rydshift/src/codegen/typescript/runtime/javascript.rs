@@ -49,6 +49,7 @@ impl CastSource {
 pub enum JavaScriptGlobal {
     Array,
     Math,
+    Object,
     Number,
     Promise,
 }
@@ -58,8 +59,23 @@ impl JavaScriptGlobal {
         match self {
             Self::Array => "Array",
             Self::Math => "Math",
+            Self::Object => "Object",
             Self::Number => "Number",
             Self::Promise => "Promise",
+        }
+    }
+}
+
+/// A function of JavaScript's `Object`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ObjectMethod {
+    Freeze,
+}
+
+impl ObjectMethod {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Freeze => "freeze",
         }
     }
 }

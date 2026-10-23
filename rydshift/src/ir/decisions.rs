@@ -5,10 +5,10 @@ use serde::{Deserialize, Serialize};
 
 use super::operator::Overflow;
 use super::symbol::SymbolId;
-use crate::translation::{Bounds, Equality, Formatting, Single};
+use crate::translation::{Bounds, Equality, Fieldless, Formatting, Single, Tag};
 
 /// What one item is translated with.
-#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Decided {
     /// What integer arithmetic does on overflow: what the crate's `overflow-checks` says, or
     /// `integers`.
@@ -19,6 +19,10 @@ pub struct Decided {
     pub single: Single,
     /// What `==` and `!=` compare.
     pub equality: Equality,
+    /// How the values of an enum whose variants hold nothing are written.
+    pub fieldless: Fieldless,
+    /// The key a value of an enum carries the name of its variant under, where it is not `tag`.
+    pub tag: Option<Tag>,
     /// How `format_args!` is written.
     pub formatting: Formatting,
 }
@@ -46,6 +50,6 @@ impl Decisions {
                 .ok()
                 .and_then(|index| self.items.get(index))
         })
-        .map_or(self.crate_wide, |(_, decided)| *decided)
+        .map_or_else(|| self.crate_wide.clone(), |(_, decided)| decided.clone())
     }
 }

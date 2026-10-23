@@ -6,7 +6,6 @@ use oxc_ast::ast::{Expression as JsExpression, LogicalOperator};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::javascript::AdtField;
 use super::BrowserFunction;
 use crate::codegen::traits::Codegen;
 use crate::ir::host::{Conversion, ExceptionTest, Exceptions};
@@ -62,7 +61,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // A variant of an enum where some hold a token is told by its tag.
             Conversion::Enumeration { adt, values } => {
                 let key = if values.iter().any(|value| value.token.is_some()) {
-                    js.member(value, AdtField::Tag.as_str())
+                    js.member(value, self.naming.tag(*adt))
                 } else {
                     value
                 };
@@ -252,7 +251,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     |otherwise, (index, (test, definition))| {
                         let error = js.object([
                             (
-                                AdtField::Tag.as_str().to_string(),
+                                self.naming.tag(*adt).to_string(),
                                 js.string(&definition.name),
                             ),
                             (self.field_key(*adt, index, 0, span), value()),

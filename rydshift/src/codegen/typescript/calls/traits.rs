@@ -283,6 +283,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::ParseCharError
         | StdType::Ordering
         | StdType::TypeId
+        | StdType::Discriminant
         | StdType::Alignment
         | StdType::AssertKind
         | StdType::Chars

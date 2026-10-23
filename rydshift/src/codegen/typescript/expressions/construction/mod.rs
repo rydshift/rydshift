@@ -9,7 +9,6 @@ use super::super::body::Dest;
 use super::super::calls::instantiate::instantiate_type;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntMethod;
-use super::super::runtime::javascript::AdtField;
 use crate::codegen::traits::Codegen;
 use crate::ir::adt::AdtKind;
 use crate::ir::call::Proof;
@@ -85,7 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut properties = Vec::new();
         if definition.kind == AdtKind::Enum {
             properties.push((
-                AdtField::Tag.as_str().to_string(),
+                self.naming.tag(symbol).to_string(),
                 self.js.string(&variant.name),
             ));
         }

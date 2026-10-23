@@ -3,14 +3,13 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::super::TsCodegen;
-use super::super::super::runtime::javascript::AdtField;
-use crate::ir::adt::Variant;
+use crate::ir::adt::{AdtKind, Variant};
 use crate::ir::expression::{Expression, Literal};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{IntType, Type};
 
 impl<'a> TsCodegen<'_, 'a> {
-    pub(super) fn discriminant_value(
+    pub(in crate::codegen::typescript) fn discriminant_value(
         &self,
         arguments: &[&Expression],
         mut values: std::vec::IntoIter<JsExpression<'a>>,
@@ -21,6 +20,15 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         self.discriminant(value, &argument.ty, span)
             .map_or_else(|| self.js.undefined(), |(discriminant, _)| discriminant)
+    }
+
+    /// The type of the discriminants of `ty`, an enum of the crate or a reference to one.
+    pub(in crate::codegen::typescript) fn discriminant_type(&self, ty: &Type) -> Option<IntType> {
+        let Type::Adt(symbol, _) = ty.peel_references() else {
+            return None;
+        };
+        let fields = self.built_fields(self.index.adt(*symbol)?)?;
+        (fields.kind == AdtKind::Enum).then_some(fields.discriminant)
     }
 
     /// The discriminant of `value`, a value of the enum `ty` or a reference to one, and the type
@@ -71,7 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let tag = if fieldless {
                 js.ident(&name)
             } else {
-                js.member(js.ident(&name), AdtField::Tag.as_str())
+                js.member(js.ident(&name), self.naming.tag(*symbol))
             };
             let condition = js.binary(
                 tag,

@@ -130,6 +130,7 @@ runtime_names! {
         Ordering => "Ordering",
         RangeFull => "RangeFull",
         FmtError => "FmtError",
+        Discriminant => "Discriminant",
         HashMap => "HashMap",
         HashSet => "HashSet",
         BTreeMap => "BTreeMap",

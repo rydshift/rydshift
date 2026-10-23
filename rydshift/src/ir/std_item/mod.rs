@@ -224,6 +224,9 @@ pub enum StdType {
     Peekable,
     /// `TypeId`: the identity of a type, as the text that names it.
     TypeId,
+    /// `mem::Discriminant` of an enum: its variant's discriminant, as the integer the enum's
+    /// discriminants are.
+    Discriminant,
     /// An iterator of the standard library that has no type of its own here. Its first
     /// argument is the type of its items, then the types `StdIterator::named_types` names,
     /// then the types of the values it owns, which are dropped with it.
@@ -242,6 +245,7 @@ impl StdType {
             "core::result::Result" => Self::Result,
             "alloc::string::String" => Self::String,
             "core::any::TypeId" => Self::TypeId,
+            "core::mem::Discriminant" => Self::Discriminant,
             "alloc::vec::Vec" => Self::Vec,
             "core::slice::iter::Iter" => Self::SliceIter,
             "core::slice::iter::IterMut" => Self::SliceIterMut,

@@ -344,10 +344,18 @@ one that keeps exact parity.
   of functions taking `self`) or `class`.
 - **Data-carrying enums:** a discriminated union whose tag field name is
   configurable, or a class hierarchy.
-- **Fieldless enums:** string literal unions, TypeScript `enum`, or a frozen
-  constant object.
+- **Fieldless enums:** string literal unions, the tagged union with nothing but its tag, or
+  with a frozen constant object of the values beside the type. A TypeScript `enum` is not
+  offered: it is syntax a tool must compile rather than erase, and adds only nominal typing
+  over the union.
 - **Default:** a data type plus an object of functions taking `self`; fieldless
-  enums are string literal unions, others a union tagged by `tag`.
+  enums are string literal unions, others a union tagged by `tag`. For any scope, decided by
+  the enum's own: `tag` names the key a value carries its variant under (`tag = "kind"`, a
+  field of the same name taking another), and `fieldless = "object"` adds the values of an enum
+  whose variants hold nothing to its type's object, frozen, for JavaScript to name them by
+  (`Color.Red`), beside its methods. `mem::discriminant` is the integer its enum's
+  discriminants are, with that integer's records and a `Debug` that names it; of a type
+  parameter or of a type that is no enum of the program's, it is an error.
 
 ### 5.9 Traits and generics
 

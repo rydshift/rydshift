@@ -82,6 +82,21 @@ impl MemMethod {
     }
 }
 
+/// A function of the runtime's `Discriminant` namespace.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DiscriminantMember {
+    /// The `Debug` of a discriminant, of the `Debug` of the integer it is.
+    DebugOf,
+}
+
+impl DiscriminantMember {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::DebugOf => "debugOf",
+        }
+    }
+}
+
 impl FloatMethod {
     pub const fn as_str(self) -> &'static str {
         match self {

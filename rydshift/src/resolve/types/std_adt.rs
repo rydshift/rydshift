@@ -54,7 +54,7 @@ impl<'tcx> Resolver<'tcx> {
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
             Some(std_type) => {
                 let arity = match std_type {
-                    StdType::Option => 1,
+                    StdType::Option | StdType::Discriminant => 1,
                     StdType::Result => 2,
                     StdType::Vec
                     | StdType::SliceIter

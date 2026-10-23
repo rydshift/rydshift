@@ -5,7 +5,7 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use super::super::TsCodegen;
 use super::super::place::{PatternIndex, PatternPlace};
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::javascript::{AdtField, ArrayMember};
+use super::super::runtime::javascript::ArrayMember;
 use super::super::runtime::vec::VecMethod;
 use crate::codegen::traits::Codegen;
 use crate::ir::adt::AdtKind;
@@ -321,7 +321,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut conditions = Vec::new();
         if definition.kind == AdtKind::Enum {
             conditions.push(self.js.binary(
-                self.js.member(place.read(self), AdtField::Tag.as_str()),
+                self.js.member(place.read(self), self.naming.tag(symbol)),
                 BinaryOperator::StrictEquality,
                 self.js.string(&named_variant.name),
             ));

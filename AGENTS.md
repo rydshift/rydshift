@@ -290,7 +290,9 @@ carries for every item that differs from the rest of the crate, or `bigint`; and
 word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`). What an item is
 translated with of the decisions a narrower scope can set is `ir::decisions::Decided`, which
 `Decisions` keeps for the crate and every item that differs, and the back end reads through
-`TsCodegen::decided`; `equality`, `structural` or `reference`, where `==` and `!=` are `===` and
+`TsCodegen::decided`; `tag`, the key an enum's values carry their variant under, and
+`fieldless`, `union` or `object`, whether an enum whose variants hold nothing has a frozen object
+of its values, both read at the enum (`Naming::tag`, `items/adts.rs`); `equality`, `structural` or `reference`, where `==` and `!=` are `===` and
 `!==` (the resolver keeps them the standard comparison rather than the impl's own method); `f32`, `exact` or `f64`, where an `f32`'s arithmetic, casts and operator
 records are not rounded (`ir::decisions::Decided::single`); and `formatting`, `exact` or `template`, where `format_args!` is one
 template literal (`codegen/typescript/format/template.rs`): the array of arguments the macro

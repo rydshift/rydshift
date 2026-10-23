@@ -5,7 +5,6 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::javascript::AdtField;
 use super::BrowserFunction;
 use super::conversions::type_argument;
 use crate::ir::host::{Conversion, DictionaryMember, EnumerationValue, UnionTest, UnionVariant};
@@ -42,7 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         return (value.value.clone(), js.string(&variant.name));
                     }
                     let mut fields =
-                        vec![(AdtField::Tag.as_str().to_string(), js.string(&variant.name))];
+                        vec![(self.naming.tag(adt).to_string(), js.string(&variant.name))];
                     if let Some(token) = value.token {
                         fields.push((
                             self.field_key(adt, index, 0, span),
@@ -151,7 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let held = js.member(js.ident(union), &key);
             let converted = self.to_platform(held, &variant.conversion, &held_ty, span);
             let test = js.binary(
-                js.member(js.ident(union), AdtField::Tag.as_str()),
+                js.member(js.ident(union), self.naming.tag(adt)),
                 BinaryOperator::StrictEquality,
                 js.string(&definition.name),
             );
@@ -191,7 +190,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let key = self.field_key(adt, index, 0, span);
                 let held_ty = definition.fields.first().map_or(Type::Unit, |field| field.ty.clone());
                 let value = js.object([
-                    (AdtField::Tag.as_str().to_string(), js.string(&definition.name)),
+                    (self.naming.tag(adt).to_string(), js.string(&definition.name)),
                     (
                         key,
                         self.received(js.ident(union), &variant.conversion, &held_ty, span),

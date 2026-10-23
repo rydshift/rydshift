@@ -23,6 +23,17 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Std(StdType::String | StdType::TypeId, _) => js.ty_string(),
             Type::Std(StdType::PhantomData, _) => js.ty_undefined(),
+            // A discriminant is the integer an enum's discriminants are, which generic code
+            // that cannot name the enum holds as whichever a number or a bigint it is.
+            Type::Std(StdType::Discriminant, arguments) => {
+                match arguments
+                    .first()
+                    .and_then(|held| self.discriminant_type(held))
+                {
+                    Some(int) => self.compile_type(&Type::Int(int)),
+                    None => js.ty_union(vec![js.ty_number(), js.ty_bigint()]),
+                }
+            }
             Type::Std(StdType::RangeView, arguments) => self.runtime_type_with_arguments(
                 RuntimeType::RangeBounds,
                 arguments
@@ -279,6 +290,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::ParseCharError
                     | StdType::Ordering
                     | StdType::TypeId
+                    | StdType::Discriminant
                     | StdType::Alignment
                     | StdType::AssertKind
                     | StdType::Chars

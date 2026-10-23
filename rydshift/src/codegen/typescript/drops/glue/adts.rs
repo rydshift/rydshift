@@ -7,7 +7,6 @@ use crate::codegen::typescript::items::substitutions::substitute_parameters;
 use crate::codegen::typescript::runtime::RuntimeValue;
 use crate::codegen::typescript::runtime::dynamic::{DestructorMember, DynField};
 use crate::codegen::typescript::runtime::island::IslandMember;
-use crate::codegen::typescript::runtime::javascript::AdtField;
 use crate::codegen::typescript::{TsCodegen, index_number};
 use crate::ir::adt::{Adt, AdtKind, Representation, Variant};
 use crate::ir::call::Proof;
@@ -75,7 +74,9 @@ impl<'a> TsCodegen<'_, 'a> {
                         value,
                     ));
                     if !fields.is_empty() {
-                        let tag = self.js.member(self.js.ident(value), AdtField::Tag.as_str());
+                        let tag = self
+                            .js
+                            .member(self.js.ident(value), self.naming.tag(adt.symbol));
                         let test = self.js.binary(
                             tag,
                             BinaryOperator::StrictEquality,

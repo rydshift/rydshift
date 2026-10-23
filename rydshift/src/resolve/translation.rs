@@ -12,7 +12,9 @@ use super::Resolver;
 use crate::ir::Program;
 use crate::ir::decisions::Decided;
 use crate::ir::operator::Overflow;
-use crate::translation::{Bounds, Equality, Formatting, Integers, Panics, Settings, Single};
+use crate::translation::{
+    Bounds, Equality, Fieldless, Formatting, Integers, Panics, Settings, Single,
+};
 
 /// The path of the attribute: `rydshift::translate`.
 const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
@@ -174,6 +176,8 @@ impl<'tcx> Resolver<'tcx> {
             bounds: settings.bounds.unwrap_or(Bounds::Checked),
             single: settings.single.unwrap_or(Single::Exact),
             equality: settings.equality.unwrap_or(Equality::Structural),
+            fieldless: settings.fieldless.unwrap_or(Fieldless::Union),
+            tag: settings.tag.clone(),
             formatting: settings.formatting.unwrap_or(Formatting::Exact),
         }
     }
@@ -197,9 +201,9 @@ impl<'tcx> Resolver<'tcx> {
     pub(in crate::resolve) fn decided_at(
         &self,
         def: LocalDefId,
-        crate_wide: Decided,
+        crate_wide: &Decided,
     ) -> Option<Decided> {
         let decided = self.decided(&self.settings_at(def));
-        (decided != crate_wide).then_some(decided)
+        (decided != *crate_wide).then_some(decided)
     }
 }

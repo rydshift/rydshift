@@ -13,7 +13,7 @@ use crate::ir::std_item::StdType;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind};
-use crate::translation::Names;
+use crate::translation::{Fieldless, Names};
 
 /// How an item's Rust name becomes its output name.
 enum NameCase {
@@ -122,6 +122,8 @@ pub(super) struct Naming {
     /// The name, or the member of its type's object, of the promise a JavaScript caller gets
     /// from a function that gives a future; the function itself is named for Rust's callers.
     pub(super) promised: HashMap<SymbolId, String>,
+    /// The key each enum's values carry the name of their variant under, where it is not `tag`.
+    tags: HashMap<SymbolId, String>,
 }
 
 pub(super) struct ItemName {
@@ -139,6 +141,7 @@ impl Naming {
             exports: BTreeSet::new(),
             runtime_aliases: HashMap::new(),
             promised: HashMap::new(),
+            tags: HashMap::new(),
         };
         let runtime = runtime_names();
         for module in krate.all_modules() {
@@ -321,8 +324,43 @@ impl Naming {
         }
     }
 
+    /// The key a value of the enum `symbol` carries the name of its variant under.
+    pub(super) fn tag(&self, symbol: SymbolId) -> &str {
+        self.tags
+            .get(&symbol)
+            .map_or(AdtField::Tag.as_str(), String::as_str)
+    }
+
     fn name_members(&mut self, krate: &Crate) {
         let mut member_scopes: HashMap<SymbolId, NameScope> = HashMap::new();
+        // The values of an enum written as an object are members of its type's object, which
+        // no method may take.
+        for adt in krate
+            .all_modules()
+            .flat_map(|module| &module.items)
+            .filter_map(|item| match item {
+                Item::Adt(adt) => Some(adt),
+                Item::Function(_)
+                | Item::Trait(_)
+                | Item::TypeAlias(_)
+                | Item::Constant(_)
+                | Item::Impl(_) => None,
+            })
+        {
+            let decided = krate.decisions.at(Some(adt.symbol));
+            if let Some(tag) = decided.tag {
+                self.tags.insert(adt.symbol, tag.0);
+            }
+            let fieldless = adt.fields().filter(|fields| fields.is_fieldless_enum());
+            if decided.fieldless != Fieldless::Union
+                && let Some(fields) = fieldless
+            {
+                let scope = member_scopes.entry(adt.symbol).or_default();
+                for variant in &fields.variants {
+                    scope.reserve(&variant.name);
+                }
+            }
+        }
         for module in krate.all_modules() {
             for item in &module.items {
                 match item {
@@ -335,7 +373,7 @@ impl Naming {
                             let mut fields = NameScope::default();
                             // A value of an enum carries the name of its variant under this key.
                             if is_enum {
-                                fields.reserve(AdtField::Tag.as_str());
+                                fields.reserve(self.tag(adt.symbol));
                             }
                             for (field_index, field) in variant.fields.iter().enumerate() {
                                 let wanted = field.name.as_deref().map_or_else(

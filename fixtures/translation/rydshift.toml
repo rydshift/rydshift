@@ -22,3 +22,8 @@ f32 = "f64"
 # `==` and `!=` comparing what `===` does, for one module.
 [translation.modules."fixtures_translation::equality"]
 equality = "reference"
+
+# The values of an enum whose variants hold nothing, in an object beside its type, for one
+# module.
+[translation.modules."fixtures_translation::enums"]
+fieldless = "object"

@@ -35,6 +35,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.rejected(span, "rydshift: ManuallyDrop without a value")
                 });
             }
+            MemFunction::Discriminant => {
+                if arguments
+                    .first()
+                    .and_then(|argument| self.discriminant_type(&argument.ty))
+                    .is_none()
+                {
+                    return self.rejected(
+                        span,
+                        "rydshift: `mem::discriminant` reads the variant of an enum of the program's, and this value is of none: of a type parameter, or of a type that is no such enum",
+                    );
+                }
+                return self.discriminant_value(arguments, values, span);
+            }
             MemFunction::Swap | MemFunction::Replace | MemFunction::Take => {}
         }
         let Some(place_type) = arguments.first().and_then(|argument| {
@@ -68,7 +81,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     MemMethod::ReplaceObject
                 }
             }
-            MemFunction::Drop | MemFunction::Forget | MemFunction::ManuallyDrop => {
+            MemFunction::Drop
+            | MemFunction::Forget
+            | MemFunction::ManuallyDrop
+            | MemFunction::Discriminant => {
                 return self.rejected(span, "rydshift: this is not an operation on a place");
             }
         };
