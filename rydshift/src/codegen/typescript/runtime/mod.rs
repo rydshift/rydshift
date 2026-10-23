@@ -85,6 +85,7 @@ runtime_names! {
         Unwinding => "unwinding",
         AbortOnPanic => "abortOnPanic",
         AbortImmediatelyOnPanic => "abortImmediatelyOnPanic",
+        MeasureInUtf16 => "measureInUtf16",
         Continued => "continued",
         Option => "Option",
         Result => "Result",

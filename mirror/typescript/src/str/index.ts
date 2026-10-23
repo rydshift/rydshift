@@ -7,4 +7,4 @@ export * as FromUtf8Error from "./namespaces/from-utf8-error.ts";
 export type FromUtf8Error = FromUtf8ErrorObject;
 
 export type { StrPattern } from "./str.ts";
-export { byteIndexFromUtf16, isAscii, utf16IndexFromByte, utf8Bytes, utf8Length } from "./utf8.ts";
+export { measureInUtf16 } from "./utf8.ts";

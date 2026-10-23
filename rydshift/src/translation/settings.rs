@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::listed;
 use super::strategy::{
-    Bounds, Formatting, Imports, Integers, Names, Panics, Single, Specifier, Strategy,
+    Bounds, Formatting, Imports, Integers, Names, Panics, Single, Specifier, Strategy, Strings,
 };
 
 /// `Settings`, a field of a strategy for each decision, by the key a scope sets it by.
@@ -96,6 +96,8 @@ settings! {
     runtime: Specifier => "runtime",
     /// What a panic does.
     panics: Panics => "panics",
+    /// What text is measured in.
+    strings: Strings => "strings",
 }
 
 impl Settings {

@@ -207,7 +207,10 @@ code in the parity suite and the vanilla playground.
   operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
   operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
   `bigint/` (`fixtures_bigint`) holds `isize` and `usize` as bigints, and has values of
-  them past 2^53.
+  them past 2^53. `strings/` (`fixtures_strings`) measures text in UTF-16 code units, which
+  are Rust's bytes wherever it is ASCII. A package the probe runs is compiled by LLVM
+  (`.cargo/config.toml`), since the dev profile's Cranelift emits no unwind tables; the gate in
+  `tooling/tests/unwinding.rs` names one that is not.
   `translation/` (`fixtures_translation`) is built
   natively with overflow checks and translated with `integers = "wrapping"`, which a module
   table, a module attribute and item attributes set back to `checked`: an overflow panics on
@@ -295,7 +298,9 @@ binds to a local is kept for it (`keeps_template_arguments`) in place of being e
 compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
 bundler finds); and `runtime`, the specifier generated code imports the runtime by. Then
 `naming`, `camel` or `preserve`, how a Rust name is written (`names.rs`'s `value_case`), the
-program's since names cross every scope; `panics`, `throw`, `abort` or `immediate-abort`, by default what the profile's `panic` says
+program's since names cross every scope; `strings`, `utf8` or `utf16`, what text is measured in, which every module tells the runtime
+(`measureInUtf16`, `codegen/typescript/prologue.rs`); `panics`, `throw`, `abort` or
+`immediate-abort`, by default what the profile's `panic` says
 (`Resolver::program`): under an abort every module tells the runtime so first
 (`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
 compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
@@ -426,7 +431,7 @@ pixi run test:integers # every width's integer operations against Rust's, at the
 pixi run test:text     # float formatting and parsing, and every character, against Rust's
 pixi run test:sorts    # the sorts, selection and binary heap against Rust's, comparison by comparison
 pixi run test:btrees   # BTreeMap and BTreeSet against Rust's, comparison by comparison and drop by drop
-pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics)
+pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics, unwinding)
 pixi run test:generator # the browser bindings generator's rules, on samples of IDL and spec text
 ./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]
 ```

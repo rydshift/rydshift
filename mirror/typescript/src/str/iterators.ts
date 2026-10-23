@@ -4,17 +4,13 @@ import { cloneArray, cloneFlatMap, cloneText } from "../iter/clone.ts";
 import { cloneShared } from "../lang/closure.ts";
 import type { Clone } from "../lang/traits.ts";
 import { escapeDebug as escapeCharacterDebug } from "../char/char.ts";
+import { characterLength } from "./utf8.ts";
 
-/** How many bytes UTF-8 takes for `character`. */
-function width(character: string): number {
-  const code = character.codePointAt(0) ?? 0;
-  return code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x1_0000 ? 3 : 4;
-}
 
 /** `str::chars`. */
 export function chars(value: string): TextIter<string> {
   const characters = [...value];
-  return new TextIter(characters, characters.map(width));
+  return new TextIter(characters, characters.map(characterLength));
 }
 
 /** `str::char_indices`: each character with the byte it starts at. */
@@ -23,7 +19,7 @@ export function charIndices(value: string): TextIter<[number, string]> {
   const widths: number[] = [];
   let byteIndex = 0;
   for (const character of value) {
-    const bytes = width(character);
+    const bytes = characterLength(character);
     indexed.push([byteIndex, character]);
     widths.push(bytes);
     byteIndex += bytes;

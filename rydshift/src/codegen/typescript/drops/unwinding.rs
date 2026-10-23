@@ -6,23 +6,8 @@ use oxc_ast::ast::{BinaryOperator, Statement};
 
 use super::TsCodegen;
 use crate::codegen::typescript::runtime::RuntimeValue;
-use crate::translation::Panics;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// What tells the runtime that a panic ends the process where it is, which every module
-    /// says: the runtime is the program's, and any module of it may be the first one loaded.
-    pub(in crate::codegen::typescript) fn panic_strategy(&self) -> Option<Statement<'a>> {
-        let strategy = match self.krate.program.panics {
-            Panics::Throw => return None,
-            Panics::Abort => RuntimeValue::AbortOnPanic,
-            Panics::ImmediateAbort => RuntimeValue::AbortImmediatelyOnPanic,
-        };
-        Some(
-            self.js
-                .expr_stmt(self.js.call(self.runtime(strategy), Vec::new())),
-        )
-    }
-
     /// `try { body } finally { finalizer }`: on a normal exit, a `return` or a `break` the
     /// finalizer runs as written; when the body throws, it runs through `unwinding`.
     pub(in crate::codegen::typescript) fn cleanup(

@@ -125,6 +125,16 @@ strategies! {
 }
 
 strategies! {
+    /// What text is measured in: UTF-8 bytes, as Rust measures it, or the UTF-16 code units a
+    /// JavaScript string is made of. The runtime is the program's, so it measures alike for
+    /// every crate.
+    Strings {
+        Utf8 => "utf8", build only !;
+        Utf16 => "utf16", build only !;
+    }
+}
+
+strategies! {
     /// How a Rust name is written in the output: in JavaScript's cases, `snake_case` values
     /// in `camelCase`, or as Rust writes it.
     Names {

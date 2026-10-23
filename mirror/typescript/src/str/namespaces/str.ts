@@ -92,7 +92,7 @@ export {
 	DebugStr as Debug,
 } from "../records.ts";
 export {
-	utf8Length as len,
+	textLength as len,
 	isAscii,
 } from "../utf8.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Lossy } from "../utf8-error.ts";

@@ -129,6 +129,8 @@ pub struct Program {
     pub runtime: Option<String>,
     /// What a panic does: unwind as a thrown `RustPanic`, or end the process where it is.
     pub panics: crate::translation::Panics,
+    /// What text is measured in.
+    pub strings: crate::translation::Strings,
 }
 
 /// The family of the target a crate is compiled for, where what the standard library writes

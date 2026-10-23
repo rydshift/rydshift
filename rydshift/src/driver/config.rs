@@ -236,7 +236,7 @@ mod tests {
         );
         assert_eq!(
             Config::parse("[translation.modules.\"codec::money\"]\nnumbers = \"wrapping\"\n"),
-            Err("`translation.modules.\"codec::money\"`: `numbers` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `naming`, `imports`, `runtime` and `panics`".to_owned())
+            Err("`translation.modules.\"codec::money\"`: `numbers` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `naming`, `imports`, `runtime`, `panics` and `strings`".to_owned())
         );
         assert_eq!(
             Config::parse("[translation]\nintegers = true\n"),

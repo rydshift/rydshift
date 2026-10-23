@@ -20,6 +20,7 @@ mod naming;
 mod paths;
 mod patterns;
 mod place;
+mod prologue;
 mod runtime;
 mod types;
 
@@ -457,10 +458,10 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
         let mut glue = self.drop_glue_statements.take();
         glue.append(&mut body);
         body = glue;
-        let strategy = self.panic_strategy();
+        let prologue = self.prologue();
         // Imports are known only once the body has named everything it uses.
         let mut statements = self.import_statements();
-        statements.extend(strategy);
+        statements.extend(prologue);
         statements.append(&mut body);
         Program::new(
             SPAN,

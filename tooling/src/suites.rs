@@ -48,6 +48,12 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/bigint",
         run: Run::Compared,
     },
+    // Text measured in UTF-16 code units, which are Rust's bytes wherever it is ASCII.
+    Suite {
+        package: "fixtures_strings",
+        directory: "fixtures/strings",
+        run: Run::Compared,
+    },
     // What `[translation]`, its module tables and `#[rydshift::translate(..)]` decide.
     Suite {
         package: "fixtures_translation",
