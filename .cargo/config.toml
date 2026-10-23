@@ -27,6 +27,10 @@ codegen-backend = "llvm"
 [profile.dev.package.mirror_island]
 codegen-backend = "llvm"
 
+# `fixtures/either_two`, a crate named `either`, which `fixtures_dependent` reaches into.
+[profile.dev.package.either]
+codegen-backend = "llvm"
+
 [profile.dev.package.fixtures]
 codegen-backend = "llvm"
 
@@ -49,6 +53,9 @@ codegen-backend = "llvm"
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_islands_dependency]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_strings]
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_threads]
