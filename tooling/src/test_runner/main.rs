@@ -21,6 +21,7 @@ mod suites;
 mod typecheck;
 mod written;
 
+use std::collections::BTreeMap;
 use std::time::Instant;
 
 use arguments::{Arguments, Config, RunnerError, USAGE, parse_arguments};
@@ -43,19 +44,34 @@ fn run(config: Config) -> Result<bool, RunnerError> {
         root,
     };
     let mut entries = list_entries(&tools.fixture_probe, &tools.root, config.verbose)?;
-    // The probe lists what it runs; a suite that never runs has its modules and no entries.
-    for suite in SUITES.iter().filter(|suite| suite.run == Run::Never) {
-        entries.insert(
-            suite.package.to_string(),
-            declared_modules(&tools.root, suite)?,
-        );
+    // The probe lists what it runs; a suite that never runs has its modules and no entries,
+    // and one of binaries alone has neither.
+    for suite in SUITES {
+        match suite.run {
+            Run::Compared => {}
+            Run::Never => {
+                entries.insert(
+                    suite.package.to_string(),
+                    declared_modules(&tools.root, suite)?,
+                );
+            }
+            Run::Binaries => {
+                entries.insert(suite.package.to_string(), BTreeMap::new());
+            }
+        }
     }
     check_requests(&config, &entries)?;
     build_mirror(&tools.root, config.verbose)?;
     let mut reports = Vec::new();
     for suite in SUITES {
         let modules = select_modules(&config, suite, &entries);
-        let Some(suite_entries) = entries.get(suite.package).filter(|_| !modules.is_empty()) else {
+        // A suite of binaries alone runs whenever binaries do.
+        let binaries_only =
+            suite.run == Run::Binaries && config.is_full() && config.names_suite(suite.package);
+        let Some(suite_entries) = entries
+            .get(suite.package)
+            .filter(|_| !modules.is_empty() || binaries_only)
+        else {
             continue;
         };
         let republished = published::has_published(suite) && config.is_full();
@@ -123,7 +139,7 @@ fn run(config: Config) -> Result<bool, RunnerError> {
 fn run_published(
     suite: &Suite,
     modules: Vec<String>,
-    entries: &std::collections::BTreeMap<String, Vec<String>>,
+    entries: &BTreeMap<String, Vec<String>>,
     tools: &Tools,
     config: &Config,
 ) -> Result<SuiteReport, RunnerError> {

@@ -4,13 +4,13 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::ir::Program;
 use crate::ir::layout::Layouts;
 use crate::ir::operator::Overflows;
 use crate::ir::pointer::{PointerSites, StdCallee};
 use crate::ir::symbol::{CrateKey, Location, Symbol, SymbolId};
 use crate::ir::types::{FloatType, IntType};
 use crate::ir::{Linked, Module, Origin, TableGroup, TargetFamily};
-use crate::ir::{Linking, PointerSized};
 use crate::island::manifest::IslandBuild;
 
 /// An item as every session that reads its crate knows it: rustc's hash of the item's path.
@@ -134,9 +134,8 @@ pub struct Library {
     pub origin: Origin,
     /// What its integer arithmetic does on overflow.
     pub overflow: Overflows,
-    pub pointer_sized: PointerSized,
+    pub program: Program,
     pub pointer_sites: Vec<(StdCallee, PointerSites)>,
-    pub linking: Linking,
     pub target_family: TargetFamily,
     pub table_group: TableGroup,
     /// The crates it links.
@@ -196,9 +195,8 @@ pub struct LibraryRef<'ir> {
     pub name: &'ir str,
     pub origin: &'ir Origin,
     pub overflow: &'ir Overflows,
-    pub pointer_sized: PointerSized,
+    pub program: &'ir Program,
     pub pointer_sites: &'ir [(StdCallee, PointerSites)],
-    pub linking: &'ir Linking,
     pub target_family: TargetFamily,
     pub table_group: TableGroup,
     pub links: Vec<CrateKey>,

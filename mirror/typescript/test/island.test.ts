@@ -60,6 +60,20 @@ describe("an island", () => {
 		});
 	});
 
+	it("ends the program when it traps, as Rust aborts, with nothing dropped", async () => {
+		const island = await probe();
+		const aborted = vi.spyOn(process, "abort").mockImplementation(() => {
+			throw new Error("the process aborted");
+		});
+		const streams = written(() => {
+			expect(() => call(island, "probe_abort")).toThrow("the process aborted");
+		});
+		expect(aborted).toHaveBeenCalledTimes(1);
+		aborted.mockRestore();
+		expect(streams).toStrictEqual({ output: "", errors: "" });
+		expect(call(island, "probe_dropped")).toBe(0);
+	});
+
 	it("carries a message that is not ASCII whole", async () => {
 		const island = await probe();
 		expect(thrown(() => call(island, "probe_refuse", 7))).toHaveProperty(

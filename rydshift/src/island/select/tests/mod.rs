@@ -14,6 +14,7 @@ use crate::island::classification::{
     Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety, Session,
 };
 use crate::island::manifest::{Position, Unit};
+use crate::translation::Panics;
 
 /// The crate every id of these tests is of.
 pub(super) const KRATE: CrateKey = CrateKey(0);
@@ -122,6 +123,7 @@ pub(super) fn analysed() -> Session {
         pointer_width: 64,
         overflow_checks: true,
         debug_assertions: false,
+        panics: Panics::Throw,
         hosts: Hosting::Itself,
     }
 }

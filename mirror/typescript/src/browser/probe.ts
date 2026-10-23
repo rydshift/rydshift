@@ -87,11 +87,11 @@ function probed(target: object, { call, leading, route, value, trailing }: Argum
 		// An operation that gives a promise rejects it with what stopped it.
 		if (result instanceof Promise) {
 			result.then(undefined, (reason: unknown) => {
-				if (!expected(reason)) throw raised(reason);
+				if (!expected(reason)) raised(reason);
 			});
 		}
 	} catch (thrown) {
-		if (!expected(thrown)) throw raised(thrown);
+		if (!expected(thrown)) raised(thrown);
 	}
 	return value === undefined ? reached : passed;
 }

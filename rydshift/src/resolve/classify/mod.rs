@@ -432,6 +432,7 @@ pub fn classify(
             pointer_width: u32::try_from(tcx.data_layout.pointer_size().bits()).unwrap_or(u32::MAX),
             overflow_checks: tcx.sess.overflow_checks(),
             debug_assertions: tcx.sess.opts.debug_assertions,
+            panics: resolver.program().panics,
             hosts: resolver.hosting(),
         },
     }

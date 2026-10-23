@@ -370,7 +370,9 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(match ty {
             Type::Bool => self.js.bool(false),
             Type::Char | Type::Str | Type::Std(StdType::String, _) => self.js.string(""),
-            Type::Int(int) if !is_bigint(*int, self.krate.pointer_sized) => self.js.number(0.0),
+            Type::Int(int) if !is_bigint(*int, self.krate.program.pointer_sized) => {
+                self.js.number(0.0)
+            }
             Type::Float(_) => self.js.number(0.0),
             Type::Std(StdType::Option, _) => self.js.null(),
             Type::Std(StdType::Vec, _) => self.js.array([]),

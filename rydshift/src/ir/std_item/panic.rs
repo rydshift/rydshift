@@ -14,6 +14,8 @@ pub enum PanicFunction {
     UnreachableDisplay,
     /// `std::process::exit`, which ends the process without unwinding.
     Exit,
+    /// `std::process::abort`, which ends the process at once, by `SIGABRT`.
+    Abort,
 }
 
 impl PanicFunction {
@@ -29,6 +31,7 @@ impl PanicFunction {
             "core::panicking::panic_display" => Some(Self::Display),
             "core::panicking::unreachable_display" => Some(Self::UnreachableDisplay),
             "std::process::exit" => Some(Self::Exit),
+            "std::process::abort" => Some(Self::Abort),
             _ => None,
         }
     }

@@ -86,6 +86,28 @@ strategies! {
     }
 }
 
+strategies! {
+    /// What a panic does. The program's runtime does it for every crate, so a crate cannot
+    /// decide it for itself; a build decides it as Rust does, by the profile's `panic`.
+    Panics {
+        /// It unwinds as a thrown `RustPanic`, running the destructors of every scope it
+        /// leaves, as `panic = "unwind"` does.
+        Throw => "throw", build only !;
+        /// It is reported and ends the process where it is, as `panic = "abort"` does.
+        Abort => "abort", build only !;
+        /// It ends the process where it is, reported by nothing, as `panic = "immediate-abort"`
+        /// does.
+        ImmediateAbort => "immediate-abort", build only !;
+    }
+}
+
+/// Rust unwinds on a panic unless a profile says otherwise.
+impl Default for Panics {
+    fn default() -> Panics {
+        Panics::Throw
+    }
+}
+
 /// The specifier generated code imports the runtime by, in place of `@rydshift/mirror`.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Specifier(pub String);

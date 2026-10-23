@@ -71,7 +71,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     let stepped = js.call(
                         self.runtime_member(
                             RuntimeValue::Iter,
-                            IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                            IteratorMethod::from_record(self.krate.program.pointer_sized).as_str(),
                         ),
                         [js.ident(&name), record],
                     );

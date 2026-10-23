@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::listed;
-use super::strategy::{Imports, Integers, Specifier, Strategy};
+use super::strategy::{Imports, Integers, Panics, Specifier, Strategy};
 
 /// `Settings`, a field of a strategy for each decision, by the key a scope sets it by.
 macro_rules! settings {
@@ -84,6 +84,8 @@ settings! {
     imports: Imports => "imports",
     /// What generated code imports the runtime by.
     runtime: Specifier => "runtime",
+    /// What a panic does.
+    panics: Panics => "panics",
 }
 
 impl Settings {

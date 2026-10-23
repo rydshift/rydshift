@@ -7,6 +7,7 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 
 use crate::codegen::traits::{HostImport, IslandTarget};
+use crate::translation::Panics;
 
 /// Which target of a package a crate is.
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
@@ -173,6 +174,7 @@ pub struct IslandBuild {
     pub provides: Vec<HostImport>,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
+    pub panics: Panics,
     pub exports: Vec<String>,
     /// The source file of the crate's root module.
     pub root: PathBuf,
@@ -198,6 +200,7 @@ impl IslandBuild {
             target: self.target,
             overflow_checks: self.overflow_checks,
             debug_assertions: self.debug_assertions,
+            panics: self.panics,
             artifact,
             exports: self.exports,
             provides: self.provides,
@@ -222,6 +225,8 @@ pub struct Manifest {
     /// only when it is compiled the same way.
     pub overflow_checks: bool,
     pub debug_assertions: bool,
+    /// What a panic does: the island unwinds, or aborts as the rest of the program does.
+    pub panics: Panics,
     /// Where the island goes, relative to the output directory.
     pub artifact: PathBuf,
     /// The export of every island function.

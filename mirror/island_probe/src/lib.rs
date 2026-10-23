@@ -79,6 +79,15 @@ pub extern "C" fn probe_divide(dividend: i32, divisor: i32) -> i32 {
     })
 }
 
+/// Aborts with a guard alive, as Rust aborts: by a trap, with nothing dropped.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_abort() -> i32 {
+    support::guarded(|| {
+        let _guard = Guard;
+        std::process::abort()
+    })
+}
+
 /// How many guards have been dropped so far.
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_dropped() -> u32 {

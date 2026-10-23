@@ -78,7 +78,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let operations = match number {
             // In a crate without overflow checks, a sum or a product of integers wraps.
             Some(Type::Int(int)) if self.overflow() == Overflow::Wrapping => {
-                let namespace = RuntimeValue::of_int(*int, self.krate.pointer_sized);
+                let namespace = RuntimeValue::of_int(*int, self.krate.program.pointer_sized);
                 let field = |field: NumericOpsField, member: &str| {
                     (
                         field.as_str().to_owned(),
@@ -105,7 +105,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             Some(Type::Int(int)) => {
-                self.runtime(RuntimeValue::of_int(*int, self.krate.pointer_sized))
+                self.runtime(RuntimeValue::of_int(*int, self.krate.program.pointer_sized))
             }
             Some(Type::Float(float)) => self.runtime(RuntimeValue::of_float(*float)),
             // Durations only add: a sum of options or results of them is of what they hold.

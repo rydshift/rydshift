@@ -1,5 +1,5 @@
 import { abort, flushStdout, inProcess, writeStderr } from "../io/io.ts";
-import { RustPanic } from "../lang/panic.ts";
+import { panic, panicReport, RustPanic } from "../lang/panic.ts";
 import { CANNOT_BLOCK, canBlock } from "./blocking.ts";
 import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits } from "./memory.ts";
 import { persistentSpawner, Spawner, spawnFromProgram } from "./spawning.ts";
@@ -200,6 +200,7 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 			writeStderr(`rydshift: ${CANNOT_BLOCK}\n`);
 			abort();
 		}
+		if (error instanceof WebAssembly.RuntimeError) stopped(island);
 		throw error;
 	}
 	const failure = island.instance.host.failure;
@@ -209,9 +210,18 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 	}
 	const outcome: unknown = entry(island, OUTCOME)();
 	if (outcome === RETURNED) return value;
-	if (outcome === PANICKED) throw new RustPanic(message(island));
+	if (outcome === PANICKED) panic(message(island));
 	if (outcome === FAILED) throw new Error(message(island));
 	throw new Error(`the island reported an outcome it has no name for: ${String(outcome)}`);
+}
+
+/**
+ * Ends the program, which a trap in the island is: Rust aborts by trapping. An island compiled
+ * to abort on a panic says first which panic ended it, and the program reports it as its own.
+ */
+function stopped(island: Island): never {
+	if (entry(island, OUTCOME)() === PANICKED) writeStderr(panicReport(message(island)));
+	return abort();
 }
 
 /** A number the island gave for a place in its memory or a count of bytes there. */

@@ -55,6 +55,11 @@ impl Config {
     pub(super) fn is_full(&self) -> bool {
         self.requested_modules.is_empty()
     }
+
+    /// Whether the run covers the suite of `package`.
+    pub(super) fn names_suite(&self, package: &str) -> bool {
+        self.requested_suites.is_empty() || self.requested_suites.iter().any(|name| name == package)
+    }
 }
 
 pub(super) enum Arguments {

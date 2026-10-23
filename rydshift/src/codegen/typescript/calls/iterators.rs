@@ -38,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: IntoIterator call without a value"),
             };
         }
-        let method = match (iter_method(function), self.krate.pointer_sized) {
+        let method = match (iter_method(function), self.krate.program.pointer_sized) {
             (Some(IterMethod::Enumerate), PointerSized::Bigint) => IterMethod::EnumerateWide,
             (Some(method), _) => method,
             (None, _) => {
@@ -112,7 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
             receiver = self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
-                    IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                    IteratorMethod::from_record(self.krate.program.pointer_sized).as_str(),
                 ),
                 [receiver, record].into_iter().chain(glue),
             );

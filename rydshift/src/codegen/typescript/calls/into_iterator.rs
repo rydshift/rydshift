@@ -141,7 +141,7 @@ impl<'a> TsCodegen<'_, 'a> {
             js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
-                    IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                    IteratorMethod::from_record(self.krate.program.pointer_sized).as_str(),
                 ),
                 [
                     js.call(member(TraitMethod::IntoIter.as_str().to_string()), [value]),

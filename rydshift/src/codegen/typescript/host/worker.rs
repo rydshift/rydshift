@@ -91,7 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let specifier = styled_address(
             relative_specifier(&module_file(self.krate, self.module), &file),
-            self.krate.linking.imports,
+            self.krate.program.imports,
         );
         let url = js.construct(
             js.ident("URL"),

@@ -95,7 +95,7 @@ impl<'a> TsCodegen<'_, 'a> {
         mut values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        let call = match (str_call(function), self.krate.pointer_sized) {
+        let call = match (str_call(function), self.krate.program.pointer_sized) {
             (StrCall::Value(StrMethod::CharIndices), PointerSized::Bigint) => {
                 StrCall::Value(StrMethod::CharIndicesWide)
             }
@@ -262,7 +262,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             (_, Type::Std(StdType::Duration | StdType::Instant | StdType::SystemTime, _)) => {
                 let (Some(namespace), Some(record), Some(method)) = (
-                    fixed_namespace(target_ty, self.krate.pointer_sized),
+                    fixed_namespace(target_ty, self.krate.program.pointer_sized),
                     TraitRecordMember::of_binary(op),
                     TraitMethod::of_binary(op),
                 ) else {

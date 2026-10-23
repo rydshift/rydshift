@@ -302,15 +302,25 @@ one that keeps exact parity.
 
 ### 5.7 Panics and bounds
 
-- **Strategies:** panics throw a `RustPanic` error (`throw`), or terminate the
-  process or worker (`abort`). Indexing, `unwrap` and `expect` are `checked`
-  (bounds and presence checked, as in Rust) or `unchecked`.
-- **Default:** `throw` and `checked`, with Rust's panic messages. A binary's
+- **Strategies:** `panics` is `throw` (a `RustPanic` error unwinds, running the
+  destructors of every scope it leaves, as `panic = "unwind"` does), `abort` (the panic is
+  reported as Rust's default hook reports it and ends the process where it is, as
+  `panic = "abort"` does) or `immediate-abort` (it ends the process with nothing reported).
+  The runtime is the program's, so `panics` is set in `[translation]` alone, and every module
+  of the program tells the runtime when it aborts. Under either abort nothing unwinds: no
+  destructor runs and the line waiting on standard output is lost with the process, and an
+  island is compiled with the same strategy, its hook handing the host the panic that ends it.
+  Indexing, `unwrap` and `expect` are `checked` (bounds and presence checked, as in Rust) or
+  `unchecked`.
+- **Default:** what the profile's `panic` says, so a crate built to abort aborts, and
+  `checked`, with Rust's panic messages. A binary's
   entry module catches a panic that reaches `main`, prints it to standard error
   and exits with status 101; an `Err` returned from `main` prints as
   `Error: {err:?}` and exits with status 1. A destructor that panics while a panic unwinds
   aborts the process, as Rust's cleanup does; the destructors after one that panics on a
-  normal exit still run.
+  normal exit still run. `std::process::exit` and `std::process::abort` run no destructor,
+  in a browser too, where each ends the program by an exception that passes every cleanup
+  by, and a trap in an island aborts the program, as Rust aborts by trapping there.
 
 ### 5.8 Structs, impls and enums
 

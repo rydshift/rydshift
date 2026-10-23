@@ -14,7 +14,7 @@ export * as Never from "./namespaces/never.ts";
  */
 export interface Dyn<Vtable, Data = unknown> { readonly data: Data; readonly vtable: Vtable; }
 
-export { continued, panic, RustPanic, unwinding } from "./panic.ts";
+export { abortImmediatelyOnPanic, abortOnPanic, continued, panic, RustPanic, unwinding } from "./panic.ts";
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";
 export type { Ref } from "./ref.ts";
 export type { DynVtable, ErrorVtable } from "./dyn.ts";

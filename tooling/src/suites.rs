@@ -16,6 +16,10 @@ pub struct Suite {
 pub enum Run {
     /// Each runs natively and under Deno, and the two are compared.
     Compared,
+    /// Its binaries alone run, natively and under Deno. The package is a workspace of its own,
+    /// with a profile no package of the main workspace can ask for apart from the rest, so the
+    /// runner builds it natively itself.
+    Binaries,
     /// Nothing runs: what the modules call is only there in a browser.
     Never,
 }
@@ -49,6 +53,12 @@ pub const SUITES: &[Suite] = &[
         package: "fixtures_translation",
         directory: "fixtures/translation",
         run: Run::Compared,
+    },
+    // A profile that aborts on a panic, which the translation follows, an island too.
+    Suite {
+        package: "fixtures_abort",
+        directory: "fixtures/abort",
+        run: Run::Binaries,
     },
     // Compiled without overflow checks, as a release build is.
     Suite {

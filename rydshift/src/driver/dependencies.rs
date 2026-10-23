@@ -209,9 +209,8 @@ impl Crates<'_> {
         let name = own.name.clone();
         let origin = own.origin.clone();
         let overflow = own.overflow.clone();
-        let pointer_sized = own.pointer_sized;
+        let program = own.program.clone();
         let pointer_sites = own.pointer_sites.clone();
-        let linking = own.linking.clone();
         let target_family = own.target_family;
         let table_group = own.table_group;
         let built = own.island.clone().map(|build| (own.package.clone(), build));
@@ -224,9 +223,8 @@ impl Crates<'_> {
             island: IslandHome::None,
             kind: CrateKind::Library,
             overflow,
-            pointer_sized,
+            program,
             pointer_sites,
-            linking,
             target_family,
             table_group,
             modules: parts.linked.modules,

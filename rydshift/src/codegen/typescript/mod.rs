@@ -454,8 +454,10 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
         let mut glue = self.drop_glue_statements.take();
         glue.append(&mut body);
         body = glue;
+        let strategy = self.panic_strategy();
         // Imports are known only once the body has named everything it uses.
         let mut statements = self.import_statements();
+        statements.extend(strategy);
         statements.append(&mut body);
         Program::new(
             SPAN,

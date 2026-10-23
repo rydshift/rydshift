@@ -79,10 +79,13 @@ fn native_panics(stderr: &[u8]) -> Vec<String> {
     messages(&text(stderr), |line| line.contains(" panicked at "))
 }
 
-/// The messages of the panics before an abort, as the runtime reports them.
+/// The messages of the panics before an abort, as the runtime reports them, and as a thread
+/// of an island does, through Rust's own hook.
 fn generated_panics(stderr: &[u8]) -> Vec<String> {
     let header = GENERATED_PANIC_HEADER.trim_matches('\n');
-    messages(&text(stderr), |line| line == header)
+    messages(&text(stderr), |line| {
+        line == header || line.contains(" panicked at ")
+    })
 }
 
 /// The lines after each header up to a blank line, a note, a backtrace or the next header, and

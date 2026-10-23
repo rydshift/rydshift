@@ -3,6 +3,7 @@
 
 pub(in crate::driver) mod build;
 pub(in crate::driver) mod file;
+mod panics;
 pub(in crate::driver) mod program;
 pub(super) mod session;
 

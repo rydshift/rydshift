@@ -223,7 +223,7 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             return Some(self.runtime_member(RuntimeValue::ExitCode, record.as_str()));
         }
-        let Some(namespace) = fixed_namespace(ty, self.krate.pointer_sized) else {
+        let Some(namespace) = fixed_namespace(ty, self.krate.program.pointer_sized) else {
             self.error(
                 span,
                 format!(

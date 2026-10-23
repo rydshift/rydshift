@@ -348,7 +348,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | PanicFunction::Message
                 | PanicFunction::Unreachable
                 | PanicFunction::Explicit
-                | PanicFunction::Exit,
+                | PanicFunction::Exit
+                | PanicFunction::Abort,
             ) => Vec::new(),
             StdItem::Panic(PanicFunction::Display | PanicFunction::UnreachableDisplay) => {
                 generic_args

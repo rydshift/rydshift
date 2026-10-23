@@ -240,7 +240,7 @@ impl<'tcx> Resolver<'tcx> {
     /// Notes where the standard function `def_id`, which a call reaches as `callee`, has
     /// pointer-sized integers of its own, for a crate that holds them as bigints.
     pub(in crate::resolve) fn note_pointer_sites(&self, callee: StdCallee, def_id: DefId) {
-        if self.pointer_sized() != PointerSized::Bigint
+        if self.translation.pointer_sized() != PointerSized::Bigint
             || self.pointer_sites.borrow().contains_key(&callee)
         {
             return;
@@ -359,10 +359,5 @@ impl<'tcx> Resolver<'tcx> {
             ty,
             span,
         }
-    }
-
-    /// How the crate holds `isize` and `usize`.
-    pub(in crate::resolve) fn pointer_sized(&self) -> PointerSized {
-        self.translation.pointer_sized()
     }
 }

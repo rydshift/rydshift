@@ -10,9 +10,9 @@ mod strategy;
 use serde::{Deserialize, Serialize};
 
 pub use settings::Settings;
-pub use strategy::{Imports, Integers};
+pub use strategy::{Imports, Integers, Panics};
 
-use crate::ir::{Linking, PointerSized};
+use crate::ir::{PointerSized, Program};
 use crate::island::path::ItemPath;
 
 /// `a`, `a` and `b`, or `a`, `b` and `c`, each in backticks.
@@ -52,15 +52,18 @@ impl Translation {
         }
     }
 
-    /// How the files of the build's output name one another and the runtime.
-    pub fn linking(&self) -> Linking {
-        Linking {
+    /// What every crate of the build decides alike. A panic does what `profile` asks, the
+    /// `panic` of the profile the crate is compiled with, unless `[translation]` says.
+    pub fn program(&self, profile: Panics) -> Program {
+        Program {
+            pointer_sized: self.pointer_sized(),
             imports: self.build.imports.unwrap_or(Imports::Ts),
             runtime: self
                 .build
                 .runtime
                 .as_ref()
                 .map(|specifier| specifier.0.clone()),
+            panics: self.build.panics.unwrap_or(profile),
         }
     }
 
@@ -118,7 +121,7 @@ mod tests {
         let mut settings = Settings::default();
         assert_eq!(
             settings.set("integer", "wrapping"),
-            Err("`integer` is no translation decision: the decisions are `integers`, `imports` and `runtime`".to_owned())
+            Err("`integer` is no translation decision: the decisions are `integers`, `imports`, `runtime` and `panics`".to_owned())
         );
         assert_eq!(
             settings.set("integers", "saturating"),

@@ -83,6 +83,8 @@ runtime_names! {
         UnwrapSome => "unwrapSome",
         Panic => "panic",
         Unwinding => "unwinding",
+        AbortOnPanic => "abortOnPanic",
+        AbortImmediatelyOnPanic => "abortImmediatelyOnPanic",
         Continued => "continued",
         Option => "Option",
         Result => "Result",

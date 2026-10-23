@@ -31,7 +31,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.future_record(arguments);
         }
         Some(self.runtime_member(
-            fixed_namespace(ty, self.krate.pointer_sized)?,
+            fixed_namespace(ty, self.krate.program.pointer_sized)?,
             member.as_str(),
         ))
     }

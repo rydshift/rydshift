@@ -6,7 +6,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::arguments::{Config, RunnerError};
-use super::binaries::{BinaryReport, list_binaries, run_binary};
+use super::binaries::{BinaryReport, list_binaries, native_binaries, run_binary};
 use super::compare::EntryRunner;
 use super::fixtures::{FixtureCompilation, compile_fixtures};
 use super::identity::check_wasm_identity;
@@ -72,7 +72,6 @@ pub(super) fn run_suite(
     variant: &Variant,
 ) -> Result<SuiteReport, RunnerError> {
     let root = tools.root.as_path();
-    let deno_arguments = variant.deno_arguments();
     let binary_names = if config.is_full() {
         list_binaries(root, suite)?
     } else {
@@ -155,30 +154,14 @@ pub(super) fn run_suite(
     for report in &mut binary_reports {
         report.type_errors = binary_type_errors.remove(&report.name).unwrap_or_default();
     }
-    if global.is_empty() && !config.no_run && suite.run == Run::Compared {
-        run_entries(suite, &mut reports, entries, tools, config, variant)?;
-        let names: Vec<(usize, String)> = binary_reports
-            .iter()
-            .enumerate()
-            .filter(|(_, report)| report.type_checked())
-            .map(|(index, report)| (index, report.name.clone()))
-            .collect();
-        let comparisons = run_in_pool(names, config.jobs, |(index, name)| {
-            (
-                index,
-                run_binary(
-                    &name,
-                    root,
-                    &root.join(&generated_directory),
-                    &deno_arguments,
-                    config.verbose,
-                ),
-            )
-        })?;
-        for (index, comparison) in comparisons {
-            if let Some(report) = binary_reports.get_mut(index) {
-                report.comparison = Some(comparison?);
+    if global.is_empty() && !config.no_run {
+        match suite.run {
+            Run::Compared => {
+                run_entries(suite, &mut reports, entries, tools, config, variant)?;
+                run_binaries(suite, &mut binary_reports, tools, config, variant)?;
             }
+            Run::Binaries => run_binaries(suite, &mut binary_reports, tools, config, variant)?,
+            Run::Never => {}
         }
     }
     let compiled_everything = reports
@@ -211,6 +194,45 @@ pub(super) fn run_suite(
         binaries: binary_reports,
         global,
     })
+}
+
+/// Runs every binary that type-checked against its native build, several at a time.
+fn run_binaries(
+    suite: &Suite,
+    reports: &mut [BinaryReport],
+    tools: &Tools,
+    config: &Config,
+    variant: &Variant,
+) -> Result<(), RunnerError> {
+    let root = tools.root.as_path();
+    let native = native_binaries(root, suite, config.verbose)?;
+    let generated_directory = root.join(output_directory(suite, variant));
+    let deno_arguments = variant.deno_arguments();
+    let names: Vec<(usize, String)> = reports
+        .iter()
+        .enumerate()
+        .filter(|(_, report)| report.type_checked())
+        .map(|(index, report)| (index, report.name.clone()))
+        .collect();
+    let comparisons = run_in_pool(names, config.jobs, |(index, name)| {
+        (
+            index,
+            run_binary(
+                &name,
+                &native,
+                root,
+                &generated_directory,
+                &deno_arguments,
+                config.verbose,
+            ),
+        )
+    })?;
+    for (index, comparison) in comparisons {
+        if let Some(report) = reports.get_mut(index) {
+            report.comparison = Some(comparison?);
+        }
+    }
+    Ok(())
 }
 
 /// Runs every entry of the modules that compiled and type-checked, several at a time.

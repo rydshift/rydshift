@@ -133,7 +133,7 @@ pub fn styled_address(specifier: String, imports: Imports) -> String {
 pub fn import_specifier(from: &Path, krate: &Crate, module: &Module) -> String {
     match module_location(krate, module) {
         ModuleLocation::File(file) => {
-            styled(relative_specifier(from, &file), krate.linking.imports)
+            styled(relative_specifier(from, &file), krate.program.imports)
         }
         ModuleLocation::Published {
             specifier,

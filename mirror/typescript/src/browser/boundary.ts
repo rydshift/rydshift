@@ -1,5 +1,5 @@
 import { exit, ProcessAbort, ProcessExit, programEnded, writeStderr } from "../io/io.ts";
-import { panicReport, RustPanic } from "../lang/panic.ts";
+import { panic, panicReport, RustPanic } from "../lang/panic.ts";
 
 /** The status a program whose main thread panicked ends with. */
 const PANIC_STATUS = 101;
@@ -9,9 +9,9 @@ export function isRust(thrown: unknown): boolean {
 	return thrown instanceof RustPanic || thrown instanceof ProcessExit || thrown instanceof ProcessAbort;
 }
 
-/** The panic an exception of the platform's is, where nothing in Rust gives it a meaning. */
-export function raised(thrown: unknown): RustPanic {
-	return new RustPanic(`the platform threw ${describe(thrown)}`);
+/** Panics with an exception of the platform's, where nothing in Rust gives it a meaning. */
+export function raised(thrown: unknown): never {
+	return panic(`the platform threw ${describe(thrown)}`);
 }
 
 /** `name: message` of an error, or what the value is written as. */

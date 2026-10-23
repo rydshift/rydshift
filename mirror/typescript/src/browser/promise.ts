@@ -4,28 +4,23 @@ import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 import { isRust, raised } from "./boundary.ts";
 
-/** A future over the platform's promise: pending until it settles, then ready once. */
+/**
+ * A future over the platform's promise: pending until it settles, then ready once. What it is
+ * ready with is made when it is polled, since the conversions are the program's and run where
+ * Rust polls the future, a panic among them too.
+ */
 export class PromiseFuture<T> {
-	settled: { readonly value: T } | { readonly thrown: unknown } | null = null;
+	settled: (() => T) | null = null;
 	waker: Context["waker"] | null = null;
 	taken = false;
 }
 
 /** Settles `future` and wakes whoever polled it. */
-function settle<T>(future: PromiseFuture<T>, settled: { readonly value: T } | { readonly thrown: unknown }): undefined {
+function settle<T>(future: PromiseFuture<T>, settled: () => T): undefined {
 	future.settled = settled;
 	const waker = future.waker;
 	future.waker = null;
 	waker?.wakeup?.();
-}
-
-/** Converts what a promise settles to, holding a panic the conversion raises for the poll. */
-function settling<T>(future: PromiseFuture<T>, convert: () => T): undefined {
-	try {
-		settle(future, { value: convert() });
-	} catch (thrown) {
-		settle(future, { thrown });
-	}
 }
 
 /**
@@ -35,8 +30,12 @@ function settling<T>(future: PromiseFuture<T>, convert: () => T): undefined {
 export function promise<P, T>(operation: () => PromiseLike<P>, convert: (value: P) => T): PromiseFuture<T> {
 	const future = new PromiseFuture<T>();
 	operation().then(
-		(value) => settling(future, () => convert(value)),
-		(thrown: unknown) => settle(future, { thrown: isRust(thrown) ? thrown : raised(thrown) }),
+		(value) => settle(future, () => convert(value)),
+		(thrown: unknown) =>
+			settle(future, () => {
+				if (isRust(thrown)) throw thrown;
+				return raised(thrown);
+			}),
 	);
 	return future;
 }
@@ -49,13 +48,13 @@ export function promise<P, T>(operation: () => PromiseLike<P>, convert: (value: 
 export function promiseResult<P, T, E>(operation: () => PromiseLike<P>, convert: (value: P) => T, caught?: (thrown: unknown) => E | undefined): PromiseFuture<Result<T, E | unknown>> {
 	const future = new PromiseFuture<Result<T, E | unknown>>();
 	operation().then(
-		(value) => settling(future, () => ok(convert(value))),
+		(value) => settle(future, () => ok(convert(value))),
 		(thrown: unknown) =>
-			settling(future, () => {
+			settle(future, () => {
 				if (isRust(thrown)) throw thrown;
 				if (caught === undefined) return err(thrown);
 				const error = caught(thrown);
-				if (error === undefined) throw raised(thrown);
+				if (error === undefined) return raised(thrown);
 				return err(error);
 			}),
 	);
@@ -85,6 +84,5 @@ export function pollPromise<T>(future: PromiseFuture<T>, context: Context): Poll
 	}
 	if (future.taken) return panic("a promise's future was polled after it was ready");
 	future.taken = true;
-	if ("thrown" in settled) throw settled.thrown;
-	return { tag: "Ready", 0: settled.value };
+	return { tag: "Ready", 0: settled() };
 }

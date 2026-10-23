@@ -76,7 +76,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ProofSource::Local(_) => Some(self.js.call(
                 self.runtime_member(
                     RuntimeValue::Hasher,
-                    HasherForwarding::held(self.krate.pointer_sized).as_str(),
+                    HasherForwarding::held(self.krate.program.pointer_sized).as_str(),
                 ),
                 [hasher, self.trait_record(proof, span)?],
             )),

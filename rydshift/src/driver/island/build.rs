@@ -1,16 +1,17 @@
 //! The cargo run that compiles a crate's island, and what is checked of the result before it
 //! is put beside the generated code.
 
-use std::ffi::OsString;
 use std::path::Path;
 use std::process::Command as Process;
 
 use super::super::toolchain::Toolchain;
+use super::panics::{PanicFlags, build_std, panic_flags};
 use crate::codegen::traits::IslandTarget;
 use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 use crate::island::manifest::{Manifest, crate_key};
 use crate::island::shim::entry_exports;
 use crate::island::wasm::{Declarations, declarations};
+use crate::translation::Panics;
 
 /// How cargo is run for the package being built.
 pub(in crate::driver) struct Cargo<'build> {
@@ -27,41 +28,6 @@ pub(in crate::driver) struct Cargo<'build> {
     /// The dependencies whose island functions an island holds, by the specifications cargo
     /// knows them by.
     pub dependencies: &'build [String],
-}
-
-/// Where the flag that makes panics unwind is put for cargo to pass on.
-#[derive(PartialEq, Eq, Debug)]
-enum Unwinding {
-    Environment { name: &'static str, value: OsString },
-    Configuration(&'static str),
-}
-
-/// Unwinding is a flag every crate of an island is compiled with, the standard library
-/// included, which a profile cannot ask for. Cargo takes such flags from the first of the
-/// encoded variable, the plain variable and its configuration that has any, so the flag is
-/// added to that one: `encoded` and `plain` are the two variables as the build was given
-/// them.
-fn unwinding(encoded: Option<OsString>, plain: Option<OsString>) -> Unwinding {
-    match (encoded, plain) {
-        (Some(mut value), _) => {
-            if !value.is_empty() {
-                value.push("\u{1f}");
-            }
-            value.push("-C\u{1f}panic=unwind");
-            Unwinding::Environment {
-                name: "CARGO_ENCODED_RUSTFLAGS",
-                value,
-            }
-        }
-        (None, Some(mut value)) => {
-            value.push(" -C panic=unwind");
-            Unwinding::Environment {
-                name: "RUSTFLAGS",
-                value,
-            }
-        }
-        (None, None) => Unwinding::Configuration("build.rustflags=[\"-C\", \"panic=unwind\"]"),
-    }
 }
 
 /// What the island that holds the crates of `held` is compiled for: with threads when any of
@@ -116,7 +82,7 @@ fn check(held: &[&Manifest], declared: &Declarations) -> Result<(), String> {
             import.name, import.module
         ));
     }
-    if !declared.tags {
+    if built.panics == Panics::Throw && !declared.tags {
         return Err(format!(
             "rydshift: the island of `{name}` aborts where it should unwind: `-C panic=unwind` did not reach its build, which a `rustflags` setting for {triple} in a cargo configuration keeps from it"
         ));
@@ -197,8 +163,8 @@ fn build_island(
     build.args(["--target", triple]);
     match target {
         IslandTarget::Wasm32Wasip1 | IslandTarget::Wasm32Wasip1Threads => {
+            build.arg(build_std(manifest.panics));
             build.args([
-                "-Zbuild-std=std,panic_unwind",
                 // The island is compiled by LLVM whatever the profile's code generator is,
                 // carries no debug information to the page that loads it, and is optimized:
                 // what runs in it is code no back end could translate, and runs as fast as
@@ -212,12 +178,13 @@ fn build_island(
                 "--config",
                 "profile.dev.opt-level=3",
             ]);
-            match unwinding(
+            match panic_flags(
+                manifest.panics,
                 std::env::var_os("CARGO_ENCODED_RUSTFLAGS"),
                 std::env::var_os("RUSTFLAGS"),
             ) {
-                Unwinding::Environment { name, value } => build.env(name, value),
-                Unwinding::Configuration(setting) => build.args(["--config", setting]),
+                PanicFlags::Environment { name, value } => build.env(name, value),
+                PanicFlags::Configuration(setting) => build.args(["--config", &setting]),
             };
             // What the crate declares and nothing defines is asked of the host, which the
             // check of the island's imports then names.
@@ -305,14 +272,14 @@ pub(super) fn build_or_leave_out(
 
 #[cfg(test)]
 mod tests {
-    use std::ffi::OsString;
     use std::path::PathBuf;
 
-    use super::{Unwinding, check, unwinding};
+    use super::check;
     use crate::codegen::traits::{HostImport, IslandTarget};
     use crate::island::manifest::{Manifest, Unit};
     use crate::island::shim::entry_exports;
     use crate::island::wasm::Declarations;
+    use crate::translation::Panics;
 
     fn import(name: &str) -> HostImport {
         HostImport {
@@ -328,6 +295,7 @@ mod tests {
             target: IslandTarget::Wasm32Wasip1,
             overflow_checks: true,
             debug_assertions: true,
+            panics: Panics::Throw,
             artifact: PathBuf::from("codec.wasm"),
             exports: vec!["rydshift:lib:codec:island:4".to_owned()],
             provides: vec![import("write")],
@@ -428,34 +396,13 @@ mod tests {
     }
 
     #[test]
-    fn the_flag_joins_whatever_already_carries_flags() {
-        assert_eq!(
-            unwinding(None, None),
-            Unwinding::Configuration("build.rustflags=[\"-C\", \"panic=unwind\"]")
-        );
-        assert_eq!(
-            unwinding(None, Some(OsString::from("--cfg tokio_unstable"))),
-            Unwinding::Environment {
-                name: "RUSTFLAGS",
-                value: OsString::from("--cfg tokio_unstable -C panic=unwind"),
-            }
-        );
-        assert_eq!(
-            unwinding(
-                Some(OsString::from("--cfg\u{1f}fast")),
-                Some(OsString::from("ignored by cargo"))
-            ),
-            Unwinding::Environment {
-                name: "CARGO_ENCODED_RUSTFLAGS",
-                value: OsString::from("--cfg\u{1f}fast\u{1f}-C\u{1f}panic=unwind"),
-            }
-        );
-        assert_eq!(
-            unwinding(Some(OsString::new()), None),
-            Unwinding::Environment {
-                name: "CARGO_ENCODED_RUSTFLAGS",
-                value: OsString::from("-C\u{1f}panic=unwind"),
-            }
-        );
+    fn an_island_that_aborts_as_its_program_does_needs_no_unwinding() {
+        let mut declared = island();
+        declared.tags = false;
+        let aborting = Manifest {
+            panics: Panics::Abort,
+            ..manifest()
+        };
+        assert_eq!(check(&[&aborting], &declared), Ok(()));
     }
 }

@@ -8,6 +8,7 @@ use super::manifest::{ForeignImport, LayoutFact, Position, Unit};
 use crate::ir::island::{Convention, Scalar};
 use crate::ir::need::NeedSite;
 use crate::ir::symbol::{ModuleId, SpanId, SymbolId};
+use crate::translation::Panics;
 
 /// What a need is charged to: the item it is in, or the module for something that is not an
 /// item of the IR.
@@ -89,6 +90,8 @@ pub struct Session {
     pub pointer_width: u32,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
+    /// What a panic does, which the island does as the rest of the program does.
+    pub panics: Panics,
     /// Whether a dependency the crate links has island functions, which the crate's island
     /// holds where the crate reaches them: a program has one island.
     pub hosts: Hosting,

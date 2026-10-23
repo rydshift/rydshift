@@ -6,10 +6,12 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
 use rustc_middle::ty::TyCtxt;
 use rustc_span::Symbol;
+use rustc_target::spec::PanicStrategy;
 
 use super::Resolver;
+use crate::ir::Program;
 use crate::ir::operator::Overflow;
-use crate::translation::{Integers, Settings};
+use crate::translation::{Integers, Panics, Settings};
 
 /// The path of the attribute: `rydshift::translate`.
 const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
@@ -33,6 +35,17 @@ fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Vec<String> {
 }
 
 impl<'tcx> Resolver<'tcx> {
+    /// What the crate decides as every crate of its program does. A panic does what the
+    /// profile's `panic` says, unless `[translation]` says otherwise.
+    pub(crate) fn program(&self) -> Program {
+        self.translation
+            .program(match self.tcx.sess.panic_strategy() {
+                PanicStrategy::Unwind => Panics::Throw,
+                PanicStrategy::Abort => Panics::Abort,
+                PanicStrategy::ImmediateAbort => Panics::ImmediateAbort,
+            })
+    }
+
     /// Reads every `#[rydshift::translate(..)]` of the crate, so one that means nothing is an
     /// error whether anything is translated with it or not, and checks that each table of
     /// `[translation.modules]` names a module of the crate.

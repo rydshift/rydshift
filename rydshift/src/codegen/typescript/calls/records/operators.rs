@@ -28,7 +28,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// is the operator applied to what the target holds.
     pub(super) fn operator_record(&self, bound: &Proof) -> Option<JsExpression<'a>> {
         let namespace = match bound.trait_ref.self_ty.peel_references() {
-            Type::Int(int) => RuntimeValue::of_int(*int, self.krate.pointer_sized),
+            Type::Int(int) => RuntimeValue::of_int(*int, self.krate.program.pointer_sized),
             Type::Float(float) => RuntimeValue::of_float(*float),
             Type::Bool => RuntimeValue::Bool,
             Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,

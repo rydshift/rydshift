@@ -27,7 +27,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.runtime_numbers.get() {
             PointerSized::Number
         } else {
-            self.krate.pointer_sized
+            self.krate.program.pointer_sized
         }
     }
 
@@ -60,7 +60,7 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         ty: &Type,
     ) -> JsExpression<'a> {
-        if self.krate.pointer_sized != PointerSized::Bigint {
+        if self.krate.program.pointer_sized != PointerSized::Bigint {
             return value;
         }
         match ty.peel_references() {
@@ -110,7 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: JsExpression<'a>,
     ) -> JsExpression<'a> {
-        match self.krate.pointer_sized {
+        match self.krate.program.pointer_sized {
             PointerSized::Number => value,
             PointerSized::Bigint => self
                 .js
@@ -124,7 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
         hint: JsExpression<'a>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if self.krate.pointer_sized != PointerSized::Bigint {
+        if self.krate.program.pointer_sized != PointerSized::Bigint {
             return hint;
         }
         let lower = PointerSite {

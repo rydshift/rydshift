@@ -37,7 +37,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type_with_arguments(RuntimeType::Ref, vec![part(0)])
             }
             StdType::CharIndices => {
-                let offset = match self.krate.pointer_sized {
+                let offset = match self.krate.program.pointer_sized {
                     PointerSized::Number => js.ty_number(),
                     PointerSized::Bigint => js.ty_bigint(),
                 };
@@ -273,7 +273,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::FlatMap => (RuntimeType::FlatMapIter, vec![part(1), part(2), item]),
             StdIterator::Scan => (RuntimeType::ScanIter, vec![part(1), part(2), item]),
             StdIterator::Zip => (RuntimeType::ZipIter, vec![pair(0), pair(1)]),
-            StdIterator::Enumerate => match self.krate.pointer_sized {
+            StdIterator::Enumerate => match self.krate.program.pointer_sized {
                 PointerSized::Number => (RuntimeType::EnumerateIter, vec![pair(1)]),
                 PointerSized::Bigint => (RuntimeType::EnumerateIter, vec![pair(1), js.ty_bigint()]),
             },

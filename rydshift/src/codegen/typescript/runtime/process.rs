@@ -8,6 +8,7 @@ pub enum ProcessMethod {
     ReportExitCode,
     ReportResult,
     Exit,
+    Abort,
 }
 
 impl ProcessMethod {
@@ -19,6 +20,7 @@ impl ProcessMethod {
             Self::ReportExitCode => "reportExitCode",
             Self::ReportResult => "reportResult",
             Self::Exit => "exit",
+            Self::Abort => "abort",
         }
     }
 }

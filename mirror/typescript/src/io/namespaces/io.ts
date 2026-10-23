@@ -5,4 +5,5 @@ export {
 	stdout,
 	stderr,
 	exit,
+	abort,
 } from "../io.ts";

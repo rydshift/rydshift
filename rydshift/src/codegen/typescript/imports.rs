@@ -17,7 +17,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// What the module imports the runtime by.
     fn runtime_module(&self) -> &str {
         self.krate
-            .linking
+            .program
             .runtime
             .as_deref()
             .unwrap_or(RUNTIME_MODULE)
@@ -36,7 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if is_binary_root && has_island(self.krate) && self.island_local.borrow().is_none() {
             statements.push(js.import_for_effect(&styled(
                 relative_specifier(&own_file, &island_loader_file(self.krate)),
-                self.krate.linking.imports,
+                self.krate.program.imports,
             )));
         }
         if is_binary_root && let Some(local) = self.island_local.borrow().as_ref() {
@@ -44,7 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 &[(ISLAND_BINDING.to_string(), local.clone())],
                 &styled(
                     relative_specifier(&own_file, &island_loader_file(self.krate)),
-                    self.krate.linking.imports,
+                    self.krate.program.imports,
                 ),
                 false,
             ));
@@ -124,7 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if let (false, Some(local)) = (is_binary_root, self.island_local.borrow().as_ref()) {
             let specifier = styled(
                 relative_specifier(&own_file, &island_loader_file(self.krate)),
-                self.krate.linking.imports,
+                self.krate.program.imports,
             );
             statements.push(js.import(
                 &[(ISLAND_BINDING.to_string(), local.clone())],

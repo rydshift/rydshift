@@ -1,16 +1,17 @@
 //! Binary fixture discovery, execution, and reports.
 
+use std::env;
 use std::fs;
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::RunnerError;
 use super::compare::{EntryReport, compare_binary};
 use super::fixtures::CompileFailure;
-use super::process::{RUN_TIMEOUT, required_binary, run_command};
+use super::process::{BUILD_TIMEOUT, RUN_TIMEOUT, require_success, run_command};
 use super::reports::Verdict;
-use super::suites::Suite;
+use super::suites::{Run, Suite};
 
 pub(super) struct BinaryReport {
     pub(super) name: String,
@@ -74,14 +75,45 @@ pub(super) fn list_binaries(root: &Path, suite: &Suite) -> Result<Vec<String>, R
     Ok(binaries)
 }
 
+/// Where the native builds of a suite's binaries are: the workspace's, which `pixi run build`
+/// builds, or for a package that is a workspace of its own, its own, which this builds.
+pub(super) fn native_binaries(
+    root: &Path,
+    suite: &Suite,
+    verbose: bool,
+) -> Result<PathBuf, RunnerError> {
+    match suite.run {
+        Run::Compared | Run::Never => Ok(root.join("target/debug")),
+        Run::Binaries => {
+            let package = root.join(suite.directory);
+            let mut command = Command::new("cargo");
+            command
+                .arg("build")
+                .arg("--bins")
+                .arg("--manifest-path")
+                .arg(package.join("Cargo.toml"));
+            let output = run_command(command, root, BUILD_TIMEOUT, verbose)?;
+            require_success(&format!("the native build of `{}`", suite.package), output)?;
+            Ok(package.join("target/debug"))
+        }
+    }
+}
+
 pub(super) fn run_binary(
     name: &str,
+    native_binaries: &Path,
     root: &Path,
     output_directory: &Path,
     deno_arguments: &[std::ffi::OsString],
     verbose: bool,
 ) -> Result<EntryReport, RunnerError> {
-    let native_path = required_binary(root, name)?;
+    let native_path = native_binaries.join(format!("{name}{}", env::consts::EXE_SUFFIX));
+    if !native_path.is_file() {
+        return Err(RunnerError::Message(format!(
+            "the native build of the binary `{name}` is missing at {}",
+            native_path.display()
+        )));
+    }
     let mut native_command = Command::new(native_path);
     native_command.env("RUST_BACKTRACE", "0");
     let native = run_command(native_command, root, RUN_TIMEOUT, verbose)?;

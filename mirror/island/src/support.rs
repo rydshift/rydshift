@@ -54,12 +54,16 @@ static HOOK: Once = Once::new();
 /// Prints nothing of a panic on the thread an island function runs on: the program that
 /// called it reports the one that reaches it, once, and one the island catches itself never
 /// reaches it. A thread the island spawned reports its panics as Rust does, through `report`.
+/// An island compiled to abort ends where the panic is once this returns, so the host learns
+/// of the panic here, from the outcome it reads when the island stops.
 fn hook(
     report: Box<dyn Fn(&PanicHookInfo<'_>) + Sync + Send>,
 ) -> impl Fn(&PanicHookInfo<'_>) + Sync + Send + 'static {
     move |info| {
         if !CALLED.get() {
             report(info);
+        } else if cfg!(panic = "abort") {
+            OUTCOME.with(|slot| slot.replace(Outcome::Panicked(message_of(info.payload()))));
         }
     }
 }
@@ -90,6 +94,9 @@ fn flush() -> Result<(), String> {
 /// first and takes the value only when the call returned.
 pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     HOOK.call_once(|| panic::set_hook(Box::new(hook(panic::take_hook()))));
+    // A call that stops the island where it stands sets no outcome of its own, so none is
+    // left from the call before it.
+    OUTCOME.with(|slot| slot.replace(Outcome::Returned));
     let called = CALLED.replace(true);
     let result = panic::catch_unwind(AssertUnwindSafe(body));
     CALLED.set(called);

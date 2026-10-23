@@ -19,7 +19,7 @@ export function attempt<T, E>(operation: () => T, caught?: (thrown: unknown) => 
 		if (isRust(thrown)) throw thrown;
 		if (caught === undefined) return err(thrown);
 		const error = caught(thrown);
-		if (error === undefined) throw raised(thrown);
+		if (error === undefined) return raised(thrown);
 		return err(error);
 	}
 }

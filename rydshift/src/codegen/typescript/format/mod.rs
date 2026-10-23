@@ -166,7 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             self.rejected(span, "rydshift: `to_mut` without its `Cow`")
                         });
                     }
-                    None => library_member_held(function, self.krate.pointer_sized),
+                    None => library_member_held(function, self.krate.program.pointer_sized),
                 };
                 let mut operands: Vec<_> = values.collect();
                 for proof in impls {
@@ -249,6 +249,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdItem::Panic(PanicFunction::Exit) => self.js.call(
                 self.runtime_member(RuntimeValue::Io, ProcessMethod::Exit.as_str()),
+                values,
+            ),
+            StdItem::Panic(PanicFunction::Abort) => self.js.call(
+                self.runtime_member(RuntimeValue::Io, ProcessMethod::Abort.as_str()),
                 values,
             ),
             StdItem::Panic(PanicFunction::Unreachable) => self.js.call(

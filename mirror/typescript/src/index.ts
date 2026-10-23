@@ -1,6 +1,8 @@
 // What generated code imports. Each directory is one family of Rust's library, named for its path
 // in `std`; `lang` is what the language itself needs and no library module holds.
 export {
+	abortImmediatelyOnPanic,
+	abortOnPanic,
 	asRef,
 	assignInPlace,
 	assignThrough,

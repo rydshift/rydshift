@@ -14,7 +14,7 @@ pub fn word(value: u8) -> u8 {
 }
 
 #[rydshift::translate(numbers = "wrapping")]
-//~^ ERROR rydshift: `numbers` is no translation decision: the decisions are `integers`, `imports` and `runtime`
+//~^ ERROR rydshift: `numbers` is no translation decision: the decisions are `integers`, `imports`, `runtime` and `panics`
 pub fn unknown_decision(value: u8) -> u8 {
     value
 }

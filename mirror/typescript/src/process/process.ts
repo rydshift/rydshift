@@ -38,8 +38,8 @@ function mainThread(body: () => undefined): undefined {
 
 /** A binary's `fn main()`. */
 export function run(main: () => undefined): undefined {
-		mainThread(main);
-	}
+	mainThread(main);
+}
 
 /**
  * A binary's `main` that returns a value `report` gives the process's status for, as

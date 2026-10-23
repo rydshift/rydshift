@@ -1,4 +1,4 @@
-import { abort, writeStderr } from "../io/io.ts";
+import { abort, ProcessAbort, ProcessExit, writeStderr } from "../io/io.ts";
 
 export class RustPanic extends Error {
 	override readonly name = "RustPanic";
@@ -8,8 +8,31 @@ export class RustPanic extends Error {
 	}
 }
 
+/** What a panic does, as the program's `panic` strategy says: unwind, or end the process there. */
+type Strategy = "unwind" | "abort" | "immediate-abort";
+
+let strategy: Strategy = "unwind";
+
+/** A panic is reported, as Rust's default hook reports one, and ends the process where it is. */
+export function abortOnPanic(): undefined {
+	strategy = "abort";
+}
+
+/** A panic ends the process where it is, and nothing reports it. */
+export function abortImmediatelyOnPanic(): undefined {
+	strategy = "immediate-abort";
+}
+
 export function panic(message: string): never {
-	throw new RustPanic(message);
+	switch (strategy) {
+		case "unwind":
+			throw new RustPanic(message);
+		case "abort":
+			writeStderr(panicReport(message));
+			return abort();
+		case "immediate-abort":
+			return abort();
+	}
 }
 
 /** Whether panics are reported as Rust's default hook reports them: in a program's main thread. */
@@ -55,6 +78,9 @@ function abortInCleanup(first: RustPanic, second: RustPanic): never {
  * of one of them ends the process, as Rust aborts on a panic in a destructor during cleanup.
  */
 export function unwinding(thrown: unknown, cleanup: () => void): undefined {
+	// The end of the program runs nothing more of it, as Rust's `exit` and `abort` run no
+	// destructor.
+	if (thrown instanceof ProcessExit || thrown instanceof ProcessAbort) return;
 	// What is not a panic, such as a suspended future being dropped, runs its cleanup normally.
 	if (!(thrown instanceof RustPanic)) {
 		cleanup();

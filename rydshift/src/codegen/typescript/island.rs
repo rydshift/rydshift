@@ -52,7 +52,7 @@ pub(super) fn island_loader(krate: &Crate) -> OutputFile {
         path: loader,
         code: format!(
             "import {{ {namespace} }} from \"{runtime}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"{file}\", import.meta.url), \"{key}\");\n",
-            runtime = krate.linking.runtime.as_deref().unwrap_or(RUNTIME_MODULE),
+            runtime = krate.program.runtime.as_deref().unwrap_or(RUNTIME_MODULE),
             load = load.as_str(),
             key = crate_key(unit, &krate.name),
         ),

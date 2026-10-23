@@ -39,7 +39,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let stepped = self.js.call(
             self.runtime_member(
                 RuntimeValue::Iter,
-                IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                IteratorMethod::from_record(self.krate.program.pointer_sized).as_str(),
             ),
             [
                 self.js.ident(RecordParameter::Iterator.as_str()),
@@ -217,7 +217,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
-                    IteratorMethod::from_record(self.krate.pointer_sized).as_str(),
+                    IteratorMethod::from_record(self.krate.program.pointer_sized).as_str(),
                 ),
                 [
                     self.js.call(

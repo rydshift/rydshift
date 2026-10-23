@@ -102,6 +102,7 @@ pub(super) fn build<'selection>(
         provides: host.provides.clone(),
         overflow_checks: session.overflow_checks,
         debug_assertions: session.debug_assertions,
+        panics: session.panics,
         exports: islands
             .iter()
             .map(|(export, _)| export.name.clone())

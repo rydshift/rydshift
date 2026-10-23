@@ -222,6 +222,10 @@ code in the parity suite and the vanilla playground.
   set aside for an island. `threads/` (`fixtures_threads`) opts in to WebAssembly and runs
   threads, so its island is compiled for them, apart from `fixtures_islands`, whose island
   is not.
+  `abort/` (`fixtures_abort`) is a workspace of its own whose profile aborts on a panic, which
+  no package of the main workspace can ask for alone: it has binaries only, which the runner
+  builds natively itself (`Run::Binaries`), and its translation and its island abort because
+  the profile says so.
 - `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
   `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
   runtime's numeric modules, from the generators in `numeric-modules/`), `measure/` (bundle
@@ -280,10 +284,15 @@ decisions so far: `integers`, `wrapping` or `checked`, which the crate's overflo
 (`Overflows`) carries for every item that differs from the rest of the crate, or `bigint`. Then `imports`, `ts` (the default), `js` or
 `none`: how the output's modules name one another, by their files, by the `.js` files they are
 compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
-bundler finds); and `runtime`, the specifier generated code imports the runtime by. Both are
-`ir::Linking`. A strategy that decides how values are held (`bigint`) or how the output's files
-link is the program's and is set in `[translation]` alone: a value made in one scope is read in
-another. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
+bundler finds); and `runtime`, the specifier generated code imports the runtime by. Then
+`panics`, `throw`, `abort` or `immediate-abort`, by default what the profile's `panic` says
+(`Resolver::program`): under an abort every module tells the runtime so first
+(`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
+compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
+host the panic's message before it traps. A strategy that decides how values are held
+(`bigint`), how the output's files link, or what the runtime does is the program's
+(`ir::Program`, which every crate carries) and is set in `[translation]` alone: a value made
+in one scope is read in another. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
 `Settings` has a field for each (`translation/settings.rs`).
 
 Under `bigint`, `isize` and `usize` are bigints (`ir::PointerSized`, the runtime's `UsizeWide`

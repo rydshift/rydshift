@@ -113,9 +113,14 @@ export class ProcessAbort extends Error {
 	}
 }
 
-/** Ends the process at once by `SIGABRT`, as Rust aborts: nothing more of the program runs. */
+/**
+ * Ends the process at once by `SIGABRT`, as Rust aborts: nothing more of the program runs, and
+ * whatever of a line was waiting on standard output is lost with the process, as Rust's line
+ * buffer is.
+ */
 export function abort(): never {
-	flushStdout();
+	stdoutBuffer = "";
+	stderrBuffer = "";
 	if (typeof Deno !== "undefined") Deno.kill(Deno.pid, "SIGABRT");
 	if (typeof process !== "undefined") process.abort();
 	ended = true;

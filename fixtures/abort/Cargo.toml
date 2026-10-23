@@ -1,0 +1,18 @@
+[package]
+name = "fixtures_abort"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# A workspace of its own: its profile aborts on a panic, which no package of the main workspace
+# can ask for apart from the rest of it. Nothing in `rydshift.toml` says so: the translation
+# follows the profile.
+[workspace]
+
+[profile.dev]
+panic = "abort"
+
+# A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

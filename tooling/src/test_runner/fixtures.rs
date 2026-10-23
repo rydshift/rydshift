@@ -116,11 +116,10 @@ pub(super) fn check_requests(config: &Config, entries: &Entries) -> Result<(), R
 
 /// The modules of `suite` this run covers, in order.
 pub(super) fn select_modules(config: &Config, suite: &Suite, entries: &Entries) -> Vec<String> {
-    let named = |package: &str| {
-        config.requested_suites.is_empty()
-            || config.requested_suites.iter().any(|name| name == package)
-    };
-    let Some(modules) = entries.get(suite.package).filter(|_| named(suite.package)) else {
+    let Some(modules) = entries
+        .get(suite.package)
+        .filter(|_| config.names_suite(suite.package))
+    else {
         return Vec::new();
     };
     modules
