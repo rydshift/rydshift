@@ -10,7 +10,9 @@ test.describe("Threads", () => {
 		await expect.poll(() => page.evaluate(() => self.crossOriginIsolated)).toBe(true);
 		await page.locator("#threads-count").fill("100");
 		await page.locator("#threads-sum").click();
-		await expect(page.locator("#threads-result")).toHaveText("Threads summed 338350");
+		// The first sum starts the worker and its threads, each instantiating the island, which a
+		// browser busy with other pages takes longer than an assertion's default to do.
+		await expect(page.locator("#threads-result")).toHaveText("Threads summed 338350", { timeout: 30_000 });
 
 		await page.locator("#threads-count").fill("7");
 		await page.locator("#threads-sum").click();
