@@ -176,7 +176,10 @@ one that keeps exact parity.
   - `number-unchecked`: plain `number`. Divergent on overflow, division and
     shifts; for code known not to rely on them.
 - **Related:** 64 and 128 bit integers default to `bigint` under every strategy
-  except `number-unchecked`. `f32` is `fround` (exact) or `f64` (divergent).
+  except `number-unchecked`. `f32` is `exact` (rounded through `Math.fround` after each
+  operation and cast) or `f64`, for any scope: an `f32`'s arithmetic, casts and operator records
+  are not rounded, so it holds the `f64` a number computes, and the runtime writes and computes
+  with what it holds. Divergent wherever the rounding shows.
 - **Default:** `checked` or `wrapping` according to the crate's `overflow-checks`
   setting, so debug builds panic and release builds wrap exactly as rustc's
   output does. Widths up to 32 bits, `isize` and `usize` are `number`; 64 and 128

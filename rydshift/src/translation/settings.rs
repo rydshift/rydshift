@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::listed;
-use super::strategy::{Bounds, Formatting, Imports, Integers, Panics, Specifier, Strategy};
+use super::strategy::{Bounds, Formatting, Imports, Integers, Panics, Single, Specifier, Strategy};
 
 /// `Settings`, a field of a strategy for each decision, by the key a scope sets it by.
 macro_rules! settings {
@@ -82,6 +82,8 @@ settings! {
     integers: Integers => "integers",
     /// Whether indexing and unwrapping check what they reach.
     bounds: Bounds => "bounds",
+    /// How an `f32` is computed.
+    single: Single => "f32",
     /// How `format_args!` is written.
     formatting: Formatting => "formatting",
     /// How a module of the output names the modules it imports.

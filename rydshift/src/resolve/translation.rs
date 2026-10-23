@@ -12,7 +12,7 @@ use super::Resolver;
 use crate::ir::Program;
 use crate::ir::decisions::Decided;
 use crate::ir::operator::Overflow;
-use crate::translation::{Bounds, Formatting, Integers, Panics, Settings};
+use crate::translation::{Bounds, Formatting, Integers, Panics, Settings, Single};
 
 /// The path of the attribute: `rydshift::translate`.
 const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
@@ -172,6 +172,7 @@ impl<'tcx> Resolver<'tcx> {
                 Some(Integers::Bigint) | None => Overflow::Wrapping,
             },
             bounds: settings.bounds.unwrap_or(Bounds::Checked),
+            single: settings.single.unwrap_or(Single::Exact),
             formatting: settings.formatting.unwrap_or(Formatting::Exact),
         }
     }

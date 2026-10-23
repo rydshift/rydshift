@@ -12,6 +12,7 @@ use crate::ir::call::TraitId;
 use crate::ir::std_item::{StdTrait, StdType};
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{FloatType, IntType, Type};
+use crate::translation::Single;
 
 impl<'a> TsCodegen<'_, 'a> {
     fn cast_source(&self, from: &Type, span: SpanId) -> Option<CastSource> {
@@ -207,6 +208,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .call(self.js.ident(JavaScriptGlobal::Number.as_str()), [value]),
                 };
                 match target {
+                    FloatType::F32 if self.decided().single == Single::Double => number,
                     FloatType::F32 => self.js.call(
                         self.js.member(
                             self.js.ident(JavaScriptGlobal::Math.as_str()),

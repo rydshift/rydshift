@@ -87,6 +87,15 @@ strategies! {
 }
 
 strategies! {
+    /// How an `f32` is computed: rounded to an `f32` after each operation and cast, as Rust
+    /// computes it, or not rounded, so that it holds the `f64` a JavaScript number computes.
+    Single {
+        Exact => "exact";
+        Double => "f64";
+    }
+}
+
+strategies! {
     /// How `format_args!` is written: by the runtime, which implements Rust's format
     /// specification, or as one template literal where every placeholder is a plain `{}` of
     /// `Display`, made where the arguments are.

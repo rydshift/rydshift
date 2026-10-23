@@ -13,7 +13,8 @@ use crate::codegen::traits::Codegen;
 use crate::ir::call::{Proof, TraitId};
 use crate::ir::operator::{BinaryOp, Overflow, UnaryOp};
 use crate::ir::std_item::{StdTrait, StdType};
-use crate::ir::types::Type;
+use crate::ir::types::{FloatType, Type};
+use crate::translation::Single;
 
 /// The function of an integer's namespace that `op` is in a crate without overflow checks,
 /// where the operators of the standard library wrap; none where it is the same either way.
@@ -29,6 +30,10 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn operator_record(&self, bound: &Proof) -> Option<JsExpression<'a>> {
         let namespace = match bound.trait_ref.self_ty.peel_references() {
             Type::Int(int) => RuntimeValue::of_int(*int, self.krate.program.pointer_sized),
+            // An `f32` computed as an `f64` has the operators of one, which round nothing.
+            Type::Float(FloatType::F32) if self.decided().single == Single::Double => {
+                RuntimeValue::of_float(FloatType::F64)
+            }
             Type::Float(float) => RuntimeValue::of_float(*float),
             Type::Bool => RuntimeValue::Bool,
             Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,

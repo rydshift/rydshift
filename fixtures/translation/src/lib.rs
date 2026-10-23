@@ -7,4 +7,5 @@ pub mod bounds;
 pub mod by_attribute;
 pub mod by_item;
 pub mod by_table;
+pub mod single;
 pub mod template;

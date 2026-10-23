@@ -11,6 +11,7 @@ use crate::ir::operator::BinaryOp;
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{FloatType, Type};
+use crate::translation::Single;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub fn binary(
@@ -177,6 +178,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 let result = js.binary(left, operator, right);
                 match float {
+                    FloatType::F32 if self.decided().single == Single::Double => result,
                     FloatType::F32 => js.call(
                         js.member(
                             js.ident(JavaScriptGlobal::Math.as_str()),
