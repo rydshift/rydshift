@@ -93,7 +93,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     None => return self.unresolved(id, "an unresolved constant item"),
                 }
             }
-            ExprKind::NamedConst { def_id, args, .. } if self.resolver.is_user(*def_id) => {
+            // A constant of the crate's is an item; an anonymous one, such as the discriminant
+            // a variant is given, is evaluated, as a constant of another crate is.
+            ExprKind::NamedConst { def_id, args, .. }
+                if self.resolver.is_user(*def_id)
+                    && matches!(
+                        self.resolver.tcx.def_kind(*def_id),
+                        DefKind::Const | DefKind::AssocConst
+                    ) =>
+            {
                 match self.resolver.symbol_of(*def_id) {
                     Some(symbol) => {
                         let ty = self.ty(expr.ty, span);
