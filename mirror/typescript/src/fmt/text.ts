@@ -29,6 +29,24 @@ export function writeString(target: Ref<string>, argumentsValue: Arguments): Fmt
 	return failing ? { ok: false, error: new FmtError() } : OK_UNIT;
 }
 
+/**
+ * The arguments of a template already made (`formatting = "template"`): they write `text`,
+ * and nothing is formatted when they are written.
+ */
+export function text(made: string): Arguments {
+	return { pieces: [made], args: [] };
+}
+
+/**
+ * A value of a template, written by its `Display` where the template is made. One that fails
+ * on its own panics there, as `format!` panics.
+ */
+export function shown<T>(value: T, formatterFunction: (value: T, formatter: Formatter) => unknown): string {
+	const formatter = new Formatter();
+	if (failed(formatterFunction(value, formatter))) panic(`${STREAM_DID_NOT}: Error`);
+	return toString(formatter);
+}
+
 /** `format!`, which panics where an implementation fails on its own. */
 export function format(argumentsValue: Arguments): string {
 	const { text, failed: failing } = written(argumentsValue);

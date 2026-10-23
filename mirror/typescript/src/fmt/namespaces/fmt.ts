@@ -9,4 +9,4 @@ export {
 	debugTupleFieldsFinish,
 	OK_UNIT,
 } from "../fmt.ts";
-export { format, display, render, writeString, assertFailed } from "../text.ts";
+export { format, display, render, writeString, assertFailed, text, shown } from "../text.ts";

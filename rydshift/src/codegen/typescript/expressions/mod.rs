@@ -413,7 +413,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::FormatArguments {
                 template,
                 arguments,
-            } => self.format_arguments(template, arguments),
+            } => self.format_arguments(template, arguments, expression.span),
             ExpressionKind::PointerCrossing {
                 value,
                 sites,

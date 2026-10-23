@@ -466,9 +466,18 @@ one that keeps exact parity.
 
 - **Scope:** `format!`, `println!`, `write!`, `Display` and `Debug`.
 - **Strategies:** `exact` (the runtime implements Rust's format specification,
-  including width, precision, alignment, `{:?}` and `{:#?}`) or `template`
-  (template literals for plain `{}`, rejecting format specs).
-- **Default:** `exact`.
+  including width, precision, alignment, `{:?}` and `{:#?}`) or `template`, for any scope:
+  `format_args!` is one template literal, made where the arguments are. An integer, a `bool`,
+  a `char` and text are written into it as they are, which is what their `Display` writes, and
+  any other value by its `Display` (`Fmt.shown`), once for each placeholder and in their order,
+  as Rust's formatting writes them, so a float is written as Rust writes it. A placeholder with a
+  width, a precision, a fill, an alignment, a sign, `0` or `#`, and one of any trait but
+  `Display`, is an error under `template`. What differs is when the text is made: where the
+  arguments are, not where they are written, so an implementation that fails on its own panics
+  there.
+- **Default:** `exact`. An implementation that fails on its own, giving `fmt::Error` where
+  nothing it wrote to did, ends the write there: `write!` into a `String` gives the error with
+  what was written kept, and `format!`, `to_string` and printing panic, with Rust's messages.
 
 ### 5.14 Async and concurrency
 

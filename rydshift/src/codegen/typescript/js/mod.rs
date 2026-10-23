@@ -11,6 +11,7 @@ use oxc_str::{Ident, Str};
 
 mod expressions;
 mod statements;
+mod templates;
 mod types;
 
 /// A function's TypeScript shape: type parameters, parameters, return type and body.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { arg, compose, error, type FmtResult, Formatter, type PlaceholderSpec, writeStr } from "../src/fmt/fmt.ts";
-import { display, format, render, writeString } from "../src/fmt/text.ts";
+import { display, format, render, shown, text, writeString } from "../src/fmt/text.ts";
 import { print } from "../src/io/io.ts";
 import { cell } from "../src/lang/ref.ts";
 import { written } from "./island-probe.ts";
@@ -37,5 +37,16 @@ describe("an implementation that fails on its own", () => {
 
 	it("is written as it is where a panic's message shows it", () => {
 		expect(render(undefined, failing)).toBe("partial");
+	});
+});
+
+describe("a template already made", () => {
+	it("writes its text as arguments that format nothing", () => {
+		expect(format(text(`made ${3} times`))).toBe("made 3 times");
+	});
+
+	it("writes a value by its Display, and panics where one fails on its own", () => {
+		expect(shown(undefined, (_value: undefined, formatter: Formatter) => writeStr(formatter, "shown"))).toBe("shown");
+		expect(() => shown(undefined, failing)).toThrow("a formatting trait implementation returned an error when the underlying stream did not: Error");
 	});
 });

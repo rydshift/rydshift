@@ -87,6 +87,16 @@ strategies! {
 }
 
 strategies! {
+    /// How `format_args!` is written: by the runtime, which implements Rust's format
+    /// specification, or as one template literal where every placeholder is a plain `{}` of
+    /// `Display`, made where the arguments are.
+    Formatting {
+        Exact => "exact";
+        Template => "template";
+    }
+}
+
+strategies! {
     /// How a module of the output names a module it imports: by its `.ts` file, by the `.js`
     /// file it is compiled to, or by its path alone, which a bundler resolves.
     Imports {

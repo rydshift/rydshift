@@ -152,6 +152,8 @@ impl FmtMethod {
             Self::Render => "render",
             Self::Error => "error",
             Self::WriteString => "writeString",
+            Self::Text => "text",
+            Self::Shown => "shown",
             Self::AsStr => "asStr",
             Self::DebugStructFieldsFinish => "debugStructFieldsFinish",
             Self::DebugTupleFieldsFinish => "debugTupleFieldsFinish",

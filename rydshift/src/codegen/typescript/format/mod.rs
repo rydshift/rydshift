@@ -7,6 +7,7 @@ mod helpers;
 mod option_result;
 mod ranges;
 mod records;
+mod template;
 
 use super::calls::cows::CowMember;
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};

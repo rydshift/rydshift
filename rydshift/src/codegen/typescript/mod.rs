@@ -158,6 +158,8 @@ pub struct TsCodegen<'ir, 'a> {
     names: RefCell<NameScope>,
     /// The name each local of the function being generated is emitted under.
     locals: RefCell<HashMap<LocalId, String>>,
+    /// The arguments of each `format_args!` a template is made of, by the local they are bound to.
+    template_arguments: RefCell<HashMap<LocalId, Vec<Expression>>>,
     /// Live flags for locals whose value may have moved or not yet been assigned.
     drop_flags: RefCell<HashMap<LocalId, String>>,
     /// Flags that say a part of a local has moved out on its own.
@@ -229,6 +231,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             runtime_numbers: Cell::new(false),
             names: RefCell::new(naming.scopes.get(&module.id).cloned().unwrap_or_default()),
             locals: RefCell::default(),
+            template_arguments: RefCell::default(),
             drop_flags: RefCell::default(),
             part_flags: RefCell::default(),
             matched_alternatives: RefCell::default(),

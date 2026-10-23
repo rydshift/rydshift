@@ -290,6 +290,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 initializer,
                 otherwise: None,
             } => match pattern {
+                Pattern::Binding { local, .. }
+                    if self.keeps_template_arguments(*local, initializer.as_deref()) => {}
                 Pattern::Binding { local, .. } => {
                     self.let_binding(*local, initializer.as_deref());
                 }

@@ -287,7 +287,9 @@ carries for every item that differs from the rest of the crate, or `bigint`; and
 word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`). What an item is
 translated with of the decisions a narrower scope can set is `ir::decisions::Decided`, which
 `Decisions` keeps for the crate and every item that differs, and the back end reads through
-`TsCodegen::decided`. Then `imports`, `ts` (the default), `js` or
+`TsCodegen::decided`; and `formatting`, `exact` or `template`, where `format_args!` is one
+template literal (`codegen/typescript/format/template.rs`): the array of arguments the macro
+binds to a local is kept for it (`keeps_template_arguments`) in place of being emitted. Then `imports`, `ts` (the default), `js` or
 `none`: how the output's modules name one another, by their files, by the `.js` files they are
 compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
 bundler finds); and `runtime`, the specifier generated code imports the runtime by. Then

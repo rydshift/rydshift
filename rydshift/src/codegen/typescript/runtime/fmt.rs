@@ -19,6 +19,10 @@ pub enum FmtMethod {
     Error,
     /// `write!` into a string, which keeps what was written and gives the result.
     WriteString,
+    /// The arguments of a template already made.
+    Text,
+    /// A value of a template, written by its `Display`.
+    Shown,
     AsStr,
     DebugStructFieldsFinish,
     DebugTupleFieldsFinish,

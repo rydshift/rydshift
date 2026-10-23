@@ -13,11 +13,21 @@ use crate::ir::format::{Align, Count, DebugHex, Piece};
 use crate::ir::std_item::StdItem;
 use crate::ir::std_item::clone::CloneFunction;
 use crate::ir::std_item::ops::OpsFunction;
+use crate::ir::symbol::SpanId;
+use crate::translation::Formatting;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `Fmt.compose(pieces, arguments, specs)`: the literal text between placeholders, the
     /// arguments, and what each placeholder asks for.
-    pub fn format_arguments(&self, template: &[Piece], arguments: &Expression) -> JsExpression<'a> {
+    pub fn format_arguments(
+        &self,
+        template: &[Piece],
+        arguments: &Expression,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if self.decided().formatting == Formatting::Template {
+            return self.template_arguments(template, arguments, span);
+        }
         let js = &self.js;
         let arguments = self.compile_expr(arguments);
         let mut literals: Vec<JsExpression<'a>> = Vec::new();
