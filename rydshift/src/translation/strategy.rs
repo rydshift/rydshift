@@ -115,6 +115,15 @@ strategies! {
 }
 
 strategies! {
+    /// What `==` and `!=` compare: values, through the type's `PartialEq` as Rust does, or the
+    /// identity of objects, as JavaScript's `===` does.
+    Equality {
+        Structural => "structural";
+        Reference => "reference";
+    }
+}
+
+strategies! {
     /// How `format_args!` is written: by the runtime, which implements Rust's format
     /// specification, or as one template literal where every placeholder is a plain `{}` of
     /// `Display`, made where the arguments are.

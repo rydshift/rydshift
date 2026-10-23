@@ -10,7 +10,9 @@ mod strategy;
 use serde::{Deserialize, Serialize};
 
 pub use settings::Settings;
-pub use strategy::{Bounds, Formatting, Imports, Integers, Names, Panics, Single, Strings};
+pub use strategy::{
+    Bounds, Equality, Formatting, Imports, Integers, Names, Panics, Single, Strings,
+};
 
 use crate::ir::{Interface, PointerSized, Program};
 use crate::island::path::ItemPath;
@@ -150,7 +152,7 @@ mod tests {
         let mut settings = Settings::default();
         assert_eq!(
             settings.set("integer", "wrapping"),
-            Err("`integer` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `naming`, `imports`, `runtime`, `panics` and `strings`".to_owned())
+            Err("`integer` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `equality`, `formatting`, `naming`, `imports`, `runtime`, `panics` and `strings`".to_owned())
         );
         assert_eq!(
             settings.set("integers", "saturating"),

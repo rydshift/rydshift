@@ -1,6 +1,6 @@
 //! `PartialOrd` and `PartialEq` calls.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
@@ -10,6 +10,16 @@ use crate::ir::expression::Expression;
 use crate::ir::std_item::StdTrait;
 use crate::ir::std_item::cmp::CmpFunction;
 use crate::ir::symbol::SpanId;
+use crate::translation::Equality;
+
+/// What `===` operator a comparison under `equality = "reference"` is.
+fn identity(function: CmpFunction) -> BinaryOperator {
+    if function == CmpFunction::PartialNe {
+        BinaryOperator::StrictInequality
+    } else {
+        BinaryOperator::StrictEquality
+    }
+}
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn partial_ord(
@@ -76,6 +86,9 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return self.rejected(span, "rydshift: equality comparison without two operands");
         };
+        if self.decided().equality == Equality::Reference {
+            return js.binary(left, identity(function), right);
+        }
         let Some(record) = self.comparison_record(impls, TraitId::Std(StdTrait::PartialEq), span)
         else {
             return js.undefined();

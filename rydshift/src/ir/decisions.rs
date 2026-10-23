@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use super::operator::Overflow;
 use super::symbol::SymbolId;
-use crate::translation::{Bounds, Formatting, Single};
+use crate::translation::{Bounds, Equality, Formatting, Single};
 
 /// What one item is translated with.
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -17,6 +17,8 @@ pub struct Decided {
     pub bounds: Bounds,
     /// How an `f32` is computed.
     pub single: Single,
+    /// What `==` and `!=` compare.
+    pub equality: Equality,
     /// How `format_args!` is written.
     pub formatting: Formatting,
 }

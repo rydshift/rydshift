@@ -3,7 +3,7 @@
 
 use rustc_ast::MetaItemInner;
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
+use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LocalDefId};
 use rustc_middle::ty::TyCtxt;
 use rustc_span::Symbol;
 use rustc_target::spec::PanicStrategy;
@@ -12,7 +12,7 @@ use super::Resolver;
 use crate::ir::Program;
 use crate::ir::decisions::Decided;
 use crate::ir::operator::Overflow;
-use crate::translation::{Bounds, Formatting, Integers, Panics, Settings, Single};
+use crate::translation::{Bounds, Equality, Formatting, Integers, Panics, Settings, Single};
 
 /// The path of the attribute: `rydshift::translate`.
 const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
@@ -173,6 +173,7 @@ impl<'tcx> Resolver<'tcx> {
             },
             bounds: settings.bounds.unwrap_or(Bounds::Checked),
             single: settings.single.unwrap_or(Single::Exact),
+            equality: settings.equality.unwrap_or(Equality::Structural),
             formatting: settings.formatting.unwrap_or(Formatting::Exact),
         }
     }
@@ -181,6 +182,14 @@ impl<'tcx> Resolver<'tcx> {
     /// says otherwise.
     pub(in crate::resolve) fn crate_decided(&self) -> Decided {
         self.decided(&self.translation.build)
+    }
+
+    /// What `def` is translated with, or the crate's where it is not of this crate.
+    pub(in crate::resolve) fn decided_for(&self, def: DefId) -> Decided {
+        def.as_local().map_or_else(
+            || self.crate_decided(),
+            |local| self.decided(&self.settings_at(local)),
+        )
     }
 
     /// What `def` is translated with, where it is not `crate_wide`, what the rest of the crate

@@ -284,8 +284,11 @@ one that keeps exact parity.
 ### 5.5 Equality and ordering
 
 - **Strategies:** `structural` (a generated or runtime equality for types that
-  derive `PartialEq`, and comparison for `PartialOrd`) or `reference` (`===`,
-  divergent for structs, tuples and collections).
+  derive `PartialEq`, and comparison for `PartialOrd`) or `reference`, for any scope: `==` and
+  `!=` are `===` and `!==`, whatever impl of `PartialEq` the operands' type has, which compares
+  numbers, text and `bool`s by value and anything else by identity. Divergent for structs,
+  tuples and collections; what the runtime compares (a map's keys, a sort) still compares
+  through `PartialEq`.
 - **Default:** `structural`, through the `PartialEq`, `PartialOrd` and `Ord`
   records of each type. A record carries the methods a type overrides (`ne`, `lt`, `le`,
   `gt`, `ge`, `max`, `min`, `clamp`), and generic code and the standard library call them
