@@ -347,7 +347,7 @@ impl Naming {
                 | Item::Impl(_) => None,
             })
         {
-            let decided = krate.decisions.at(Some(adt.symbol));
+            let decided = krate.decided(adt.symbol);
             if let Some(tag) = decided.tag {
                 self.tags.insert(adt.symbol, tag.0);
             }

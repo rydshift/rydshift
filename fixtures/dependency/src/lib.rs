@@ -38,6 +38,18 @@ pub fn boxed_named(name: &str) -> Box<dyn Describe> {
     })
 }
 
+/// An enum whose values carry their variant under `kind`, decided where it is declared: a crate
+/// that builds or matches one reads it there too.
+#[cfg_attr(rydshift, rydshift::translate(tag = "kind"))]
+pub enum Event {
+    Opened { by: String },
+    Closed(u32),
+}
+
+pub fn opened(by: &str) -> Event {
+    Event::Opened { by: by.to_owned() }
+}
+
 pub fn base_greeting() -> String {
     format!("{GREETING} from the middle")
 }

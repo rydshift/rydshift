@@ -6,7 +6,7 @@
 use std::cmp::Ordering;
 use std::hint::black_box;
 
-use fixtures_dependency::{Named, base_greeting, describe_all, loud_pair};
+use fixtures_dependency::{Event, Named, base_greeting, describe_all, loud_pair, opened};
 use fixtures_dependency_base::shapes::Shape;
 use fixtures_dependency_base::{
     Counter, Describe, GREETING, Loud, checked_divide, largest, ranked,
@@ -44,6 +44,13 @@ impl Describe for Local {
 }
 
 pub fn main() {
+    // Built in either crate and matched in this one, under the key its own crate decides.
+    for event in [opened("ann"), Event::Closed(3)] {
+        match event {
+            Event::Opened { by } => println!("opened by {by}"),
+            Event::Closed(code) => println!("closed {code}"),
+        }
+    }
     println!("{GREETING}");
     println!("{}", base_greeting());
     let mut counter = Counter::new();

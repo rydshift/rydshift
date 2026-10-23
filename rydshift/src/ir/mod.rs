@@ -229,6 +229,15 @@ impl Crate {
             .chain(&self.modules)
     }
 
+    /// What the item `symbol`, of this crate or one it links, is translated with: a type's
+    /// decisions are read where its values are, in whichever crate.
+    pub fn decided(&self, symbol: SymbolId) -> decisions::Decided {
+        match self.linked_crate(symbol.krate) {
+            Some(linked) => linked.decisions.at(Some(symbol)),
+            None => self.decisions.at(Some(symbol)),
+        }
+    }
+
     /// The crate `key` links, when it is not the crate itself.
     pub fn linked_crate(&self, key: CrateKey) -> Option<&Linked> {
         self.linked.iter().find(|linked| linked.key == key)
@@ -255,6 +264,8 @@ pub struct Linked {
     pub key: CrateKey,
     pub name: String,
     pub origin: Origin,
+    /// What its items are translated with, which a type's values carry into this crate.
+    pub decisions: Decisions,
     pub modules: Vec<Module>,
     /// Where each of its spans is in its source.
     pub spans: Vec<Location>,

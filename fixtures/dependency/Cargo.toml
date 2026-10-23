@@ -14,3 +14,8 @@ fixtures_dependency_derive = { path = "../dependency_derive" }
 [lints.clippy]
 allow_attributes = "deny"
 allow_attributes_without_reason = "deny"
+
+# rydshift compiles every crate it analyses with `--cfg rydshift`, under which a scope's
+# translation is an attribute (`#[cfg_attr(rydshift, rydshift::translate(..))]`).
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }

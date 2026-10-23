@@ -165,7 +165,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let values: Vec<(String, Expression<'a>)> = match &adt.representation {
             Representation::Fields(fields)
                 if fields.is_fieldless_enum()
-                    && self.krate.decisions.at(Some(adt.symbol)).fieldless == Fieldless::Object =>
+                    && self.krate.decided(adt.symbol).fieldless == Fieldless::Object =>
             {
                 fields
                     .variants
