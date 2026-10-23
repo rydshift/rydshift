@@ -1,6 +1,6 @@
 // Writes the runtime's Unicode tables from Rust's own answers for every code point, so the
 // runtime classifies and maps characters as the Rust it translates does, whatever Unicode the
-// JavaScript engine running it knows.
+// JavaScript running it knows.
 import { kernel } from "./kernel.ts";
 
 const OUTPUT = new URL("../typescript/src/char/unicode.ts", import.meta.url);

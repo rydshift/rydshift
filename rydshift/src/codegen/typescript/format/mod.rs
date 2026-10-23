@@ -341,9 +341,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.try_cast(value, &argument.ty, target, span)
             }
-            StdItem::Num(NumFunction::Method(numeric, method)) => {
-                self.js.call(self.numeric_member(numeric, method), values)
-            }
+            StdItem::Num(NumFunction::Method(numeric, method)) => self
+                .js
+                .call(self.numeric_member(numeric, method, span), values),
             StdItem::Num(NumFunction::Ascii(method)) => self.js.call(
                 self.runtime_member(RuntimeValue::Ascii, &member_case(method.name())),
                 values,

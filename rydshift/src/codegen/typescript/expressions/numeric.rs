@@ -6,6 +6,7 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::member_case;
 use crate::ir::std_item::num::{NumMethod, Numeric};
+use crate::ir::symbol::SpanId;
 
 /// The methods that inherit the crate's overflow checks, each with the one it is without them.
 const WRAPPING: [(NumMethod, NumMethod); 3] = [
@@ -21,10 +22,16 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         numeric: Numeric,
         method: NumMethod,
+        span: SpanId,
     ) -> JsExpression<'a> {
         let namespace = match numeric {
             Numeric::Int(int) => RuntimeValue::of_int(int, self.krate.program.integers),
-            Numeric::Float(float) => RuntimeValue::of_float(float),
+            Numeric::Float(float) => {
+                if let Some(kernel) = self.kernel(float, method, span) {
+                    return kernel;
+                }
+                RuntimeValue::of_float(float)
+            }
         };
         // These inherit the crate's overflow checks: without them, they wrap.
         let wraps = matches!(numeric, Numeric::Int(_)) && !self.decided().overflow.checks();

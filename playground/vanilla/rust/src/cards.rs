@@ -24,7 +24,8 @@ pub fn wire(page: &Page) -> Result<(), PageError> {
     counter(page)?;
     math(page)?;
     greeting(page)?;
-    island(page)
+    island(page)?;
+    kernels(page)
 }
 
 fn user(page: &Page) -> Result<(), PageError> {
@@ -141,5 +142,25 @@ fn island(page: &Page) -> Result<(), PageError> {
             .map(|(byte, count)| format!("{byte}x{count}"))
             .collect();
         show(&result, &format!("Bytes: {}", counts.join(" ")));
+    })
+}
+
+/// Float functions the build calls Rust's own code compiled to WebAssembly for, in place of the
+/// runtime's port.
+fn kernels(page: &Page) -> Result<(), PageError> {
+    let base: HtmlInputElement = page.get("kernel-base", INPUT)?;
+    let exponent: HtmlInputElement = page.get("kernel-exponent", INPUT)?;
+    let result = page.element("kernel-result")?;
+    page.on_click("kernel-compute", move || {
+        let computed = match (base.value().parse::<f32>(), exponent.value().parse::<f32>()) {
+            (Ok(base), Ok(exponent)) => format!(
+                "powf {:?} tanh {:?} exp2 {:?}",
+                base.powf(exponent),
+                (base / exponent).tanh(),
+                f64::from(base).exp2()
+            ),
+            (Err(error), _) | (_, Err(error)) => format!("Not a number: {error}"),
+        };
+        show(&result, &computed);
     })
 }

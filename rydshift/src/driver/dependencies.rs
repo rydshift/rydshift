@@ -278,4 +278,11 @@ impl Diagnostics for Printed<'_> {
         self.failed.set(true);
         eprintln!("error: {message}\n");
     }
+
+    fn note(&self, span: SpanId, message: String) {
+        match self.location(span) {
+            Some(location) => eprintln!("note: {message}\n  --> {location}\n"),
+            None => eprintln!("note: {message}\n"),
+        }
+    }
 }

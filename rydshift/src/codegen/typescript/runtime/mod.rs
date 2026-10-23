@@ -76,6 +76,7 @@ runtime_names! {
         Io => "Io",
         Process => "Process",
         Island => "Island",
+        Kernels => "Kernels",
         ToLowercase => "ToLowercase",
         ToUppercase => "ToUppercase",
         Vec => "Vec",
@@ -402,6 +403,7 @@ pub mod integer;
 pub mod island;
 pub mod iterator;
 pub mod javascript;
+pub mod kernels;
 pub mod library;
 pub mod ordering;
 pub mod poll;

@@ -16,7 +16,7 @@ function exported(name: string): (...arguments_: number[]) => number {
 type BenchOperation = {
   readonly name: string;
   readonly port: (first: number, second: number, third: number) => number;
-  readonly engine: (first: number, second: number, third: number) => number;
+  readonly builtIn: (first: number, second: number, third: number) => number;
 };
 
 function operations(single: boolean): BenchOperation[] {
@@ -25,11 +25,11 @@ function operations(single: boolean): BenchOperation[] {
   const unary = (
     name: string,
     port: (value: number) => number,
-    engine: (value: number) => number,
+    builtIn: (value: number) => number,
   ): BenchOperation => ({
     name,
     port: (first) => port(first),
-    engine: (first) => rounded(engine(first)),
+    builtIn: (first) => rounded(builtIn(first)),
   });
   return [
     unary("sin", libm.sin, Math.sin),
@@ -41,7 +41,7 @@ function operations(single: boolean): BenchOperation[] {
     {
       name: "atan2",
       port: (first, second) => libm.atan2(first, second),
-      engine: (first, second) => rounded(Math.atan2(first, second)),
+      builtIn: (first, second) => rounded(Math.atan2(first, second)),
     },
     unary("sinh", libm.sinh, Math.sinh),
     unary("cosh", libm.cosh, Math.cosh),
@@ -57,30 +57,30 @@ function operations(single: boolean): BenchOperation[] {
     {
       name: "log",
       port: (first, second) => libm.log(first, second),
-      engine: (first, second) => rounded(Math.log(first) / Math.log(second)),
+      builtIn: (first, second) => rounded(Math.log(first) / Math.log(second)),
     },
     unary("log2", libm.log2, Math.log2),
     unary("log10", libm.log10, Math.log10),
     {
       name: "powf",
       port: (first, second) => libm.powf(first, second),
-      engine: (first, second) => rounded(Math.pow(first, second)),
+      builtIn: (first, second) => rounded(Math.pow(first, second)),
     },
     {
       name: "powi",
       port: (first, second) => libm.powi(first, second | 0),
-      engine: (first, second) => rounded(Math.pow(first, second | 0)),
+      builtIn: (first, second) => rounded(Math.pow(first, second | 0)),
     },
     unary("cbrt", libm.cbrt, Math.cbrt),
     {
       name: "hypot",
       port: (first, second) => libm.hypot(first, second),
-      engine: (first, second) => rounded(Math.hypot(first, second)),
+      builtIn: (first, second) => rounded(Math.hypot(first, second)),
     },
     {
       name: "mul_add",
       port: libm.mulAdd,
-      engine: (first, second, third) => rounded(first * second + third),
+      builtIn: (first, second, third) => rounded(first * second + third),
     },
     unary("sin_cos_sin", (value) => libm.sinCos(value)[0], Math.sin),
     unary("sin_cos_cos", (value) => libm.sinCos(value)[1], Math.cos),
@@ -105,7 +105,7 @@ function best(
   return fastest * 1e6 / rounds;
 }
 
-console.log("| function | port ns | Math ns | kernel ns |");
+console.log("| function | port ns | built-in Math ns | kernel ns |");
 console.log("|---|---:|---:|---:|");
 for (const single of [false, true]) {
   const prefix = `kernel_f${single ? "32" : "64"}`;
@@ -120,7 +120,7 @@ for (const single of [false, true]) {
     console.log(
       `| f${single ? "32" : "64"}.${operation.name} | ${
         best(operation.port).toFixed(1)
-      } | ${best(operation.engine).toFixed(1)} | ${
+      } | ${best(operation.builtIn).toFixed(1)} | ${
         best(kernelCall).toFixed(1)
       } |`,
     );

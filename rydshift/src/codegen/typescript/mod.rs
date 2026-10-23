@@ -14,6 +14,7 @@ mod index;
 mod island;
 mod items;
 pub(crate) mod js;
+mod kernels;
 mod layouts;
 pub(crate) mod names;
 mod naming;
@@ -21,6 +22,7 @@ mod paths;
 mod patterns;
 mod place;
 mod prologue;
+mod references;
 mod runtime;
 mod types;
 
@@ -47,6 +49,7 @@ use host::worker_modules;
 use index::CrateIndex;
 use island::{has_island, island_loader};
 use js::Js;
+use kernels::KernelUse;
 use names::NameScope;
 use naming::Naming;
 use paths::module_file;
@@ -82,6 +85,14 @@ impl Backend for TypeScript {
     ) -> Vec<OutputFile> {
         let naming = Naming::of(krate);
         let index = CrateIndex::of(krate);
+        let context = CrateContext {
+            krate,
+            naming: &naming,
+            index: &index,
+            diagnostics,
+            items,
+            kernels: KernelUse::new(self.wasm),
+        };
         let mut files: Vec<OutputFile> = krate
             .modules
             .iter()
@@ -94,15 +105,7 @@ impl Backend for TypeScript {
             })
             .filter_map(|module| {
                 let allocator = Allocator::default();
-                let codegen = TsCodegen::new(
-                    krate,
-                    module,
-                    &naming,
-                    &index,
-                    diagnostics,
-                    items,
-                    &allocator,
-                );
+                let codegen = TsCodegen::new(&context, module, &allocator);
                 let program = codegen.generate_module();
                 // A module with something that could not be generated gets no file.
                 (!codegen.failed.get()).then(|| OutputFile {
@@ -114,7 +117,8 @@ impl Backend for TypeScript {
         if has_island(krate) {
             files.push(island_loader(krate));
         }
-        files.extend(worker_modules(krate, &naming, &index, diagnostics, items));
+        files.extend(worker_modules(&context));
+        context.kernels.note_ported(diagnostics);
         files
     }
 }
@@ -124,12 +128,23 @@ impl Backend for TypeScript {
 /// calls what another crate generated changes.
 pub const CONVENTIONS: u32 = 1;
 
-/// The code generator of one module.
+/// What every module of a crate is generated with.
+struct CrateContext<'ir> {
+    krate: &'ir Crate,
+    naming: &'ir Naming,
+    index: &'ir CrateIndex<'ir>,
+    diagnostics: &'ir dyn Diagnostics,
+    /// Which items of the crate are generated.
+    items: Items<'ir>,
+    kernels: KernelUse,
+}
+
 /// The parameter that carries a bound's record.
 struct BoundDictionary {
     name: String,
 }
 
+/// The code generator of one module.
 pub struct TsCodegen<'ir, 'a> {
     krate: &'ir Crate,
     /// Which items of the crate are generated.
@@ -138,6 +153,7 @@ pub struct TsCodegen<'ir, 'a> {
     naming: &'ir Naming,
     index: &'ir CrateIndex<'ir>,
     diagnostics: &'ir dyn Diagnostics,
+    kernels: &'ir KernelUse,
     /// Whether anything in this module could not be generated.
     failed: Cell<bool>,
     js: Js<'a>,
@@ -205,22 +221,15 @@ pub struct TsCodegen<'ir, 'a> {
 }
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
-    fn new(
-        krate: &'ir Crate,
-        module: &'ir Module,
-        naming: &'ir Naming,
-        index: &'ir CrateIndex<'ir>,
-        diagnostics: &'ir dyn Diagnostics,
-        items: Items<'ir>,
-        allocator: &'a Allocator,
-    ) -> Self {
+    fn new(context: &'ir CrateContext<'ir>, module: &'ir Module, allocator: &'a Allocator) -> Self {
         TsCodegen {
-            krate,
+            krate: context.krate,
             module,
-            naming,
-            index,
-            diagnostics,
-            items,
+            naming: context.naming,
+            index: context.index,
+            diagnostics: context.diagnostics,
+            items: context.items,
+            kernels: &context.kernels,
             failed: Cell::new(false),
             js: Js::new(allocator),
             runtime_values: RefCell::default(),
@@ -231,7 +240,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             body: Cell::new(None),
             item: Cell::new(None),
             runtime_held: Cell::new(false),
-            names: RefCell::new(naming.scopes.get(&module.id).cloned().unwrap_or_default()),
+            names: RefCell::new(
+                context
+                    .naming
+                    .scopes
+                    .get(&module.id)
+                    .cloned()
+                    .unwrap_or_default(),
+            ),
             locals: RefCell::default(),
             template_arguments: RefCell::default(),
             drop_flags: RefCell::default(),
@@ -324,68 +340,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> TSType<'a> {
         self.runtime_types.borrow_mut().insert(ty);
         self.js.ty_ref(self.runtime_local(ty.as_str()), arguments)
-    }
-
-    /// The key a field of the type `adt` has in the object that is a value of the type.
-    fn field_key(&self, adt: SymbolId, variant: usize, field: usize, span: SpanId) -> String {
-        match self.naming.fields.get(&(adt, variant, field)) {
-            Some(key) => key.clone(),
-            None => {
-                self.error(
-                    span,
-                    "rydshift: a field of a type whose fields are not named",
-                );
-                field.to_string()
-            }
-        }
-    }
-
-    /// The expression naming an item of the crate from this module.
-    fn symbol(&self, id: SymbolId, span: SpanId) -> JsExpression<'a> {
-        let (Some(symbol), Some(name)) = (self.krate.symbols.get(id), self.naming.symbols.get(&id))
-        else {
-            return self.rejected(
-                span,
-                "rydshift: reference to an item that was not generated",
-            );
-        };
-        let binding = &name.binding;
-        if symbol.module == self.module.id && !self.beside.get() {
-            let base = self.js.ident(binding);
-            return match name.member.as_deref() {
-                Some(member) => self.js.member(base, member),
-                None => base,
-            };
-        }
-        let type_local = self.type_imports.borrow().get(&name.host).cloned();
-        let mut imports = self.imports.borrow_mut();
-        let local = imports.entry(name.host).or_insert_with(|| {
-            type_local.unwrap_or_else(|| self.names.borrow_mut().fresh(binding))
-        });
-        let base = self.js.ident(local);
-        match name.member.as_deref() {
-            Some(member) => self.js.member(base, member),
-            None => base,
-        }
-    }
-
-    fn type_name(&self, id: SymbolId, span: SpanId) -> String {
-        let (Some(symbol), Some(name)) = (self.krate.symbols.get(id), self.naming.symbols.get(&id))
-        else {
-            self.error(span, "rydshift: reference to a type that was not generated");
-            return "never".to_string();
-        };
-        if symbol.module == self.module.id && !self.beside.get() {
-            return name.binding.clone();
-        }
-        if let Some(local) = self.imports.borrow().get(&name.host) {
-            return local.clone();
-        }
-        let mut imports = self.type_imports.borrow_mut();
-        imports
-            .entry(name.host)
-            .or_insert_with(|| self.names.borrow_mut().fresh(&name.binding))
-            .clone()
     }
 }
 

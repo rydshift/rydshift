@@ -54,6 +54,8 @@ pub trait Diagnostics {
     fn error(&self, span: SpanId, message: String);
     /// What is wrong at no place in the source: a step met what an earlier one never hands on.
     fn error_unplaced(&self, message: String);
+    /// What the author may want to know, at `span`: nothing is wrong.
+    fn note(&self, span: SpanId, message: String);
 }
 
 /// The code generator of one module of the IR, in one output language.

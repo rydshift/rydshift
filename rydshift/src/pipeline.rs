@@ -319,6 +319,18 @@ impl Diagnostics for Reporter<'_, '_> {
     fn error_unplaced(&self, message: String) {
         self.failure.set(Some(self.resolved.tcx.dcx().err(message)));
     }
+
+    fn note(&self, span: SpanId, message: String) {
+        let dcx = self.resolved.tcx.dcx();
+        match (
+            self.resolved.spans.get(span),
+            self.resolved.krate.linked_location(span),
+        ) {
+            (Some(span), _) => dcx.span_note(span, message),
+            (None, Some(location)) => dcx.note(format!("{message}\n  --> {location}")),
+            (None, None) => dcx.note(message),
+        }
+    }
 }
 
 /// The files a back end produced, and whether any stage reported an error. Only

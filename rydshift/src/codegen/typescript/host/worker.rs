@@ -8,13 +8,10 @@ use oxc_span::{SPAN, SourceType};
 
 use oxc_allocator::Allocator;
 
-use super::super::TsCodegen;
-use super::super::index::CrateIndex;
-use super::super::naming::Naming;
 use super::super::paths::{module_file, relative_specifier, styled_address, worker_file};
+use super::super::{CrateContext, TsCodegen};
 use super::BrowserFunction;
-use crate::codegen::traits::{Diagnostics, Items, OutputFile};
-use crate::ir::Crate;
+use crate::codegen::traits::{Items, OutputFile};
 use crate::ir::call::{Call, CallItem};
 use crate::ir::host::{Conversion, WorkerEntry};
 use crate::ir::references::References;
@@ -28,15 +25,12 @@ struct WorkerEntries(Vec<WorkerEntry>);
 /// The module of each worker a generated item of `krate` spawns, written beside the module of
 /// the function it runs by that module's codegen.
 pub(in crate::codegen::typescript) fn worker_modules(
-    krate: &Crate,
-    naming: &Naming,
-    index: &CrateIndex<'_>,
-    diagnostics: &dyn Diagnostics,
-    items: Items<'_>,
+    context: &CrateContext<'_>,
 ) -> Vec<OutputFile> {
+    let krate = context.krate;
     let mut entries = WorkerEntries::default();
     for item in krate.modules.iter().flat_map(|module| &module.items) {
-        if items.includes(item.symbol()) || matches!(items, Items::All) {
+        if context.items.includes(item.symbol()) || matches!(context.items, Items::All) {
             item_symbols(item, &mut entries);
         }
     }
@@ -50,8 +44,7 @@ pub(in crate::codegen::typescript) fn worker_modules(
                 .iter()
                 .find(|module| module.id == symbol.module)?;
             let allocator = Allocator::default();
-            let codegen =
-                TsCodegen::new(krate, module, naming, index, diagnostics, items, &allocator);
+            let codegen = TsCodegen::new(context, module, &allocator);
             let (path, program) = codegen.worker_module(entry, symbol.span)?;
             (!codegen.failed.get()).then(|| OutputFile {
                 path,

@@ -205,8 +205,8 @@ one that keeps exact parity.
   rest are a TypeScript port of Rust's own `libm`, for `f64` and `f32`. Native Rust
   calls the host's math library, so its last digit varies by platform; the
   reference here is Rust on `wasm32`, where the math is Rust's own, and the port
-  matches it bit for bit. The engine's `Math` functions are not used: they differ
-  from Rust in the last digit on some inputs.
+  matches it bit for bit. JavaScript's built-in `Math` functions are not used: they
+  differ from Rust in the last digit on some inputs.
 
 ### 5.2 Option
 
@@ -531,12 +531,14 @@ one that keeps exact parity.
 - **Ports first:** whatever TypeScript can compute exactly is ported, even where
   WebAssembly would be faster, so that it never depends on the opt-in. Float math
   is the first case (5.1).
-- **Runtime kernels:** the same parts of `@rydshift/mirror` compiled from Rust to
-  WebAssembly. A build without WebAssembly uses the port; a build with it uses
-  the kernel, with identical results and, for the functions where the port is
-  slow, less time per call. On a build without it, the compiler notes that
-  enabling WebAssembly would make the code faster. The kernel is also the
-  reference the port is verified against.
+- **Runtime kernels:** the float functions the port computes slowest, compiled from
+  Rust's own to WebAssembly and carried by `@rydshift/mirror` in a second entry,
+  `@rydshift/mirror/kernels`, which compiles them as it loads. A build without WebAssembly uses the port; a build with it
+  calls the kernel, with identical results and less time per call. On a build without
+  it, the compiler notes which such functions the crate calls. A function becomes a
+  kernel only where no faster port can be written exactly: `hypot` and `cbrt` got one
+  instead. The standard library compiled the same way is the reference every port is
+  verified against.
 - **Islands:** a function the compiler cannot translate, whose signature can
   cross the boundary, is compiled by rustc and called through a generated
   TypeScript function of the same name and signature. The rest of the crate is

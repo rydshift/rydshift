@@ -11,14 +11,17 @@ version = "0.1.0"
 
 [tasks]
 build = "cargo build"
-test = { cmd = "./target/debug/test-runner", depends-on = ["build"] }
-"test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build"] }
-"test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe"] }
+test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kernels"] }
+"test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
+"test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "generate:browser" = "deno run -A tooling/browser/generate.ts"
 # The generator's rules on small samples of IDL and specification text.
 "test:generator" = "deno check tooling/browser && npx vitest run --root tooling/browser"
-"build:mirror" = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript"
+"build:mirror" = { cmd = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript", depends-on = ["build:kernels"] }
+# Rust's own float functions the runtime's port is slowest at, compiled to WebAssembly and written
+# into the runtime, which a program built with WebAssembly calls in place of the port.
+"build:kernels" = "cargo build -p runtime_kernels --lib --release --target wasm32-unknown-unknown && deno run --allow-read --allow-write mirror/runtime_kernels/embed.ts target/wasm32-unknown-unknown/release/runtime_kernels.wasm mirror/typescript/src/kernels/bytes.ts"
 "build:kernel" = "cargo build -p mirror_kernel --lib --release --target wasm32-unknown-unknown"
 # Rust's sorts and binary heap, run natively: what a sort does depends on the host's layout,
 # and a panic in one must unwind to show where it leaves the elements.

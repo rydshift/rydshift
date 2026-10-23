@@ -31,6 +31,16 @@ pub enum FloatType {
     F64,
 }
 
+impl FloatType {
+    /// The type as Rust writes it.
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::F32 => "f32",
+            Self::F64 => "f64",
+        }
+    }
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum ArrayLength {
     Constant(u64),

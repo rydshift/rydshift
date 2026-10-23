@@ -8,6 +8,7 @@ use super::TsCodegen;
 use super::island::has_island;
 use super::paths::{import_specifier, island_loader_file, module_file, relative_specifier, styled};
 use super::runtime::island::ISLAND_BINDING;
+use super::runtime::kernels::KERNELS_ENTRY;
 use super::runtime::process::ProcessMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
 use crate::ir::symbol::{ModuleId, SpanId};
@@ -49,19 +50,35 @@ impl<'a> TsCodegen<'_, 'a> {
                 false,
             ));
         }
-        let values: Vec<(String, String)> = self
+        // The kernels are an entry of the runtime's own, which loads their WebAssembly: only a
+        // program that calls one imports it.
+        let (kernels, values): (Vec<RuntimeValue>, Vec<RuntimeValue>) = self
             .runtime_values
             .borrow()
             .iter()
-            .map(|value| {
-                (
-                    value.as_str().to_string(),
-                    self.runtime_local(value.as_str()).to_string(),
-                )
-            })
-            .collect();
+            .partition(|value| **value == RuntimeValue::Kernels);
+        let named = |values: Vec<RuntimeValue>| -> Vec<(String, String)> {
+            values
+                .into_iter()
+                .map(|value| {
+                    (
+                        value.as_str().to_string(),
+                        self.runtime_local(value.as_str()).to_string(),
+                    )
+                })
+                .collect()
+        };
+        let values = named(values);
         if !values.is_empty() {
             statements.push(js.import(&values, self.runtime_module(), false));
+        }
+        let kernels = named(kernels);
+        if !kernels.is_empty() {
+            statements.push(js.import(
+                &kernels,
+                &format!("{}/{KERNELS_ENTRY}", self.runtime_module()),
+                false,
+            ));
         }
         let types: Vec<(String, String)> = self
             .runtime_types

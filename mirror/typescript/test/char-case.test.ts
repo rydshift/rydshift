@@ -25,7 +25,7 @@ describe("a character's case mapping", () => {
 });
 
 describe("the Unicode the runtime knows", () => {
-  it("is the standard library's, not the engine's", () => {
+  it("is the standard library's, not JavaScript's built-in", () => {
     // Unicode 17 gave U+0277 an uppercase, and made U+0558 alphabetic.
     expect([...Char.toUppercase("\u0277")]).toEqual(["\ua7dd"]);
     expect(Char.isAlphabetic("\u0558")).toBe(true);
