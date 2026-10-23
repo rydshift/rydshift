@@ -159,13 +159,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 ) {
                     return self.rejected(span, "rydshift: unsupported formatting writer");
                 }
+                if written == Written::Arguments {
+                    return self.fmt_call(FmtMethod::WriteString, vec![receiver, operand]);
+                }
                 let receiver = self.spill("stringWriter", receiver, &receiver_ir.ty);
                 let current = js.member(js.ident(&receiver), ReferenceField::Value.as_str());
-                let appended = match written {
-                    Written::Arguments => js.call(self.runtime(RuntimeValue::Format), [operand]),
-                    Written::Text | Written::Char => operand,
-                };
-                let joined = js.binary(current, BinaryOperator::Addition, appended);
+                let joined = js.binary(current, BinaryOperator::Addition, operand);
                 let target = js.target_member(js.ident(&receiver), ReferenceField::Value.as_str());
                 self.push(js.expr_stmt(js.assign(target, joined)));
                 self.runtime_member(RuntimeValue::Fmt, FmtMethod::OkUnit.as_str())

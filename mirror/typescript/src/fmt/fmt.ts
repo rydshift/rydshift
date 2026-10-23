@@ -20,6 +20,13 @@ export type Alignment = "Left" | "Right" | "Center";
 
 export const OK_UNIT: FmtResult = Object.freeze({ ok: true, value: undefined });
 
+/** Whether `result`, what a formatting function gave, is an `Err`. */
+export function failed(result: unknown): boolean {
+	return typeof result === "object" && result !== null && "ok" in result && result.ok === false;
+}
+
+/** What `format!` and `to_string` panic with when an implementation fails on its own. */
+
 const DEFAULT_SPEC: FormatSpec = {
 	fill: " ", align: null, sign: null, alternate: false, zeroPad: false,
 	width: null, precision: null, debugHex: null,
@@ -98,8 +105,10 @@ export function writeFmt(self: Formatter, argumentsValue: Arguments): FmtResult 
 		if (argument !== undefined) {
 			if (argument.kind !== "render") panic("format argument was not created with arg()");
 			const child = new Formatter(argument.spec ?? DEFAULT_SPEC, self.indent);
-			argument.render(child);
+			const result = argument.render(child);
 			writeStrFormatter(self, toString(child));
+			// An argument that fails ends the write there, with what it wrote kept.
+			if (failed(result)) return { ok: false, error: new FmtError() };
 		}
 	}
 	return OK_UNIT;
@@ -404,15 +413,11 @@ export function compose(pieces: readonly string[], args: readonly Argument[], pl
 	return { pieces, args: composeArguments(args, placeholders) };
 }
 
-export function format(argumentsValue: Arguments): string { const formatter = new Formatter(); writeFmt(formatter, argumentsValue); return toString(formatter); }
-export function display<T>(value: T, formatterFunction: (value: T, formatter: Formatter) => unknown): string { const formatter = new Formatter(); formatterFunction(value, formatter); return toString(formatter); }
-export function asStr(argumentsValue: Arguments): string | null { return argumentsValue.args.length === 0 && argumentsValue.pieces.length === 1 ? argumentsValue.pieces[0] ?? "" : null; }
-
-export function assertFailed<L, R>(kind: "Eq" | "Ne" | "Match", left: L, right: R, message: Arguments | null, leftDebug: Debug<L>, rightDebug: Debug<R>): never {
-	const operator = kind === "Eq" ? "==" : kind === "Ne" ? "!=" : "matches";
-	const detail = message === null ? "" : `: ${format(message)}`;
-	return panic(`assertion \`left ${operator} right\` failed${detail}\n  left: ${display(left, leftDebug.fmt)}\n right: ${display(right, rightDebug.fmt)}`);
+/** `fmt::Error`, which a formatting function gives where it fails. */
+export function error(): FmtError {
+	return new FmtError();
 }
+export function asStr(argumentsValue: Arguments): string | null { return argumentsValue.args.length === 0 && argumentsValue.pieces.length === 1 ? argumentsValue.pieces[0] ?? "" : null; }
 
 export function debugStructFieldsFinish(formatter: Formatter, name: string, names: readonly string[], values: readonly unknown[], records: readonly Debug<unknown>[] = []): FmtResult {
 	if (names.length !== values.length) panic(`assertion \`left == right\` failed\n  left: ${names.length}\n right: ${values.length}`);

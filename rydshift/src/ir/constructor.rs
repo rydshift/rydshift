@@ -21,6 +21,8 @@ pub enum StdConstructor {
     Reverse,
     RangeFull,
     PhantomData,
+    /// `fmt::Error`.
+    FmtError,
     /// A variant of a standard enum the runtime holds as a tagged object.
     Tagged(TaggedVariant),
     /// `Entry::Occupied` of a map's entry: the entry itself, which holds a pair.
@@ -77,6 +79,9 @@ impl StdConstructor {
         }
         if ty == StdType::PhantomData && variant == "PhantomData" {
             return Some(Self::PhantomData);
+        }
+        if ty == StdType::FmtError && variant == "Error" {
+            return Some(Self::FmtError);
         }
         let map = match ty {
             StdType::HashEntry(EntryVariant::Entry) => Some(CollectionKind::HashMap),

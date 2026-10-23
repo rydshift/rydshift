@@ -21,5 +21,6 @@ export type DebugMap = DebugMapObject;
 export * as FmtError from "./namespaces/fmt-error.ts";
 export type FmtError = FmtErrorObject;
 
-export { arg, debugStructFieldsFinish, debugTupleFieldsFinish, format, writeStr } from "./fmt.ts";
+export { arg, debugStructFieldsFinish, debugTupleFieldsFinish, writeStr } from "./fmt.ts";
+export { format } from "./text.ts";
 export type { Alignment, Argument, Arguments, FmtResult, FormatSpec, PlaceholderSpec } from "./fmt.ts";

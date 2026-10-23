@@ -55,7 +55,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdConstructor::AssertNe
                 | StdConstructor::AssertMatch
                 | StdConstructor::RangeFull
-                | StdConstructor::PhantomData => continue,
+                | StdConstructor::PhantomData
+                | StdConstructor::FmtError => continue,
             };
             conditions.push(self.pattern_place_condition(pattern, &payload));
         }
@@ -98,6 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Reverse
                     | StdConstructor::RangeFull
                     | StdConstructor::PhantomData
+                    | StdConstructor::FmtError
                     | StdConstructor::Tagged(_)
                     | StdConstructor::Alignment(_)
                     | StdConstructor::EntryOccupied(_)
@@ -131,7 +133,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdConstructor::Reverse => js.bool(true),
             StdConstructor::RangeFull => js.bool(false),
-            StdConstructor::PhantomData => js.bool(true),
+            StdConstructor::PhantomData | StdConstructor::FmtError => js.bool(true),
             StdConstructor::EntryOccupied(map) => self.entry_occupied(map, place),
             StdConstructor::EntryVacant(map) => js.not(self.entry_occupied(map, place)),
             StdConstructor::Tagged(variant) => js.binary(

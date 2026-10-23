@@ -274,7 +274,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ) else {
                     return self.rejected(span, "rydshift: a displayed panic without its value");
                 };
-                let shown = self.fmt_call(FmtMethod::Display, vec![value, formatter]);
+                let shown = self.fmt_call(FmtMethod::Render, vec![value, formatter]);
                 let message = if function == PanicFunction::UnreachableDisplay {
                     js.binary(
                         js.string("internal error: entered unreachable code: "),

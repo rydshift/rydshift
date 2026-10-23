@@ -1,4 +1,6 @@
-import { format, type Arguments } from "../fmt/fmt.ts";
+import type { Arguments } from "../fmt/fmt.ts";
+import { STREAM_DID_NOT, written } from "../fmt/text.ts";
+import { panic } from "../lang/panic.ts";
 
 interface SyncWriter { writeSync(data: Uint8Array): number }
 interface DenoRuntime { stdout: SyncWriter; stderr: SyncWriter; exit(code: number): never; pid: number; kill(pid: number, signal: "SIGABRT"): void }
@@ -133,8 +135,18 @@ export function writeStderr(text: string): undefined { output(text, true); }
 /** Writes text to standard output, behind whatever of a line is already waiting there. */
 export function writeStdout(text: string): undefined { output(text, false); }
 
-export function print(argumentsValue: Arguments): undefined { output(format(argumentsValue), false); }
-export function eprint(argumentsValue: Arguments): undefined { output(format(argumentsValue), true); }
+export function print(argumentsValue: Arguments): undefined { printed(argumentsValue, false); }
+export function eprint(argumentsValue: Arguments): undefined { printed(argumentsValue, true); }
+
+/**
+ * Writes `argumentsValue`. What an implementation that fails on its own wrote is written, then
+ * the program panics, as Rust's printing does.
+ */
+function printed(argumentsValue: Arguments, error: boolean): undefined {
+	const { text, failed } = written(argumentsValue);
+	output(text, error);
+	if (failed) panic(STREAM_DID_NOT);
+}
 export function stdout(): { write: (argumentsValue: Arguments) => void } { return { write: print }; }
 export function stderr(): { write: (argumentsValue: Arguments) => void } { return { write: eprint }; }
 

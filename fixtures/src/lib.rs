@@ -56,6 +56,7 @@ pub mod collection_drops;
 pub mod collections;
 pub mod control_flow;
 pub mod drop_wrappers;
+pub mod format_failures;
 pub mod formatting;
 pub mod into_iterator_values;
 pub mod iterators;

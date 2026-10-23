@@ -114,6 +114,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::OrderingGreater
                             | StdConstructor::Alignment(_)
                             | StdConstructor::PhantomData
+                            | StdConstructor::FmtError
                             | StdConstructor::Tagged(_)
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)),
@@ -162,25 +163,46 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             .collect(),
                         ty: self.ty(pattern.ty, pattern.span),
                     },
-                    None if StdType::parse(&std_path(self.resolver.tcx, adt.did()))
-                        == Some(StdType::Reverse) =>
-                    {
-                        Pattern::StdAdt {
-                            constructor: StdConstructor::Reverse,
+                    None => match StdType::parse(&std_path(self.resolver.tcx, adt.did())).and_then(
+                        |ty| StdConstructor::parse(ty, adt.non_enum_variant().name.as_str()),
+                    ) {
+                        Some(
+                            constructor @ (StdConstructor::Reverse
+                            | StdConstructor::PhantomData
+                            | StdConstructor::FmtError),
+                        ) => Pattern::StdAdt {
+                            constructor,
                             fields: subpatterns
                                 .iter()
                                 .map(|field| (field.field.as_usize(), self.pattern(&field.pattern)))
                                 .collect(),
                             ty: self.ty(pattern.ty, pattern.span),
+                        },
+                        Some(
+                            StdConstructor::OptionNone
+                            | StdConstructor::OptionSome
+                            | StdConstructor::ResultOk
+                            | StdConstructor::ResultErr
+                            | StdConstructor::OrderingLess
+                            | StdConstructor::OrderingEqual
+                            | StdConstructor::OrderingGreater
+                            | StdConstructor::Alignment(_)
+                            | StdConstructor::AssertEq
+                            | StdConstructor::AssertNe
+                            | StdConstructor::AssertMatch
+                            | StdConstructor::RangeFull
+                            | StdConstructor::Tagged(_)
+                            | StdConstructor::EntryOccupied(_)
+                            | StdConstructor::EntryVacant(_),
+                        )
+                        | None => {
+                            self.resolver.error(
+                                pattern.span,
+                                "rydshift: pattern on an unresolved algebraic data type",
+                            );
+                            Pattern::Wildcard
                         }
-                    }
-                    None => {
-                        self.resolver.error(
-                            pattern.span,
-                            "rydshift: pattern on an unresolved algebraic data type",
-                        );
-                        Pattern::Wildcard
-                    }
+                    },
                 }
             }
             PatKind::Deref { subpattern, .. } => {

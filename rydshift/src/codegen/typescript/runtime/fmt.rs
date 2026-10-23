@@ -11,7 +11,14 @@ pub enum FmtMethod {
     Compose,
     Arg,
     Count,
+    /// `to_string` by a value's `Display`, which panics where it fails.
     Display,
+    /// What a value's formatting writes, failing or not, as a panic's message shows it.
+    Render,
+    /// `fmt::Error`, of the `FmtError` namespace.
+    Error,
+    /// `write!` into a string, which keeps what was written and gives the result.
+    WriteString,
     AsStr,
     DebugStructFieldsFinish,
     DebugTupleFieldsFinish,

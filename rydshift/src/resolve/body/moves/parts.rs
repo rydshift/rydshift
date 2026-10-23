@@ -102,7 +102,8 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 | StdConstructor::AssertNe
                 | StdConstructor::AssertMatch
                 | StdConstructor::RangeFull
-                | StdConstructor::PhantomData => None,
+                | StdConstructor::PhantomData
+                | StdConstructor::FmtError => None,
             };
             match step {
                 Some(step) => fields

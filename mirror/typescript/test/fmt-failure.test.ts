@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { arg, compose, error, type FmtResult, Formatter, type PlaceholderSpec, writeStr } from "../src/fmt/fmt.ts";
+import { display, format, render, writeString } from "../src/fmt/text.ts";
+import { print } from "../src/io/io.ts";
+import { cell } from "../src/lang/ref.ts";
+import { written } from "./island-probe.ts";
+
+/** A `Display` that writes part of itself, then fails on its own. */
+function failing(_value: undefined, formatter: Formatter): FmtResult {
+	writeStr(formatter, "partial");
+	return { ok: false, error: error() };
+}
+
+const PLAIN: PlaceholderSpec = { arg: 0, fill: " ", align: null, sign: null, alternate: false, zeroPad: false, width: null, precision: null, debugHex: null };
+
+/** `"<{}> after"` of the failing value. */
+function failingArguments() {
+	return compose(["<", "> after"], [arg(undefined, failing)], [PLAIN]);
+}
+
+describe("an implementation that fails on its own", () => {
+	it("ends a write into a string there, with what it wrote kept and its error given", () => {
+		const text = cell("");
+		expect(writeString(text, failingArguments())).toStrictEqual({ ok: false, error: error() });
+		expect(text.v).toBe("<partial");
+	});
+
+	it("is a panic of `format!`, `to_string` and printing, as Rust's is", () => {
+		expect(() => format(failingArguments())).toThrow("a formatting trait implementation returned an error when the underlying stream did not: Error");
+		expect(() => display(undefined, failing)).toThrow("a Display implementation returned an error unexpectedly: Error");
+		const streams = written(() => {
+			expect(() => print(failingArguments())).toThrow("a formatting trait implementation returned an error when the underlying stream did not");
+			print(compose(["\n"], [], []));
+		});
+		expect(streams.output).toBe("<partial\n");
+	});
+
+	it("is written as it is where a panic's message shows it", () => {
+		expect(render(undefined, failing)).toBe("partial");
+	});
+});

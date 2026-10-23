@@ -3,12 +3,10 @@ export {
 	arg,
 	count,
 	compose,
-	format,
-	display,
 	asStr,
-	assertFailed,
 	writeStr,
 	debugStructFieldsFinish,
 	debugTupleFieldsFinish,
 	OK_UNIT,
 } from "../fmt.ts";
+export { format, display, render, writeString, assertFailed } from "../text.ts";

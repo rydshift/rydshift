@@ -4,10 +4,8 @@ import type { Dyn as DynValue } from "../src/lang/index.ts";
 import type { Debug } from "../src/lang/traits.ts";
 import {
 	arg,
-	assertFailed,
 	compose,
 	count,
-	format,
 	Formatter,
 	type FormatSpec,
 	type PlaceholderSpec,
@@ -23,6 +21,7 @@ import {
 	toString as toStringFormatter,
 	writeStrFormatter,
 } from "../src/fmt/fmt.ts";
+import { assertFailed, format } from "../src/fmt/text.ts";
 import { Dyn, Str, I32 } from "../src/index.ts";
 
 const baseSpec: FormatSpec = {

@@ -6,6 +6,7 @@ use oxc_span::SPAN;
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
 use super::super::runtime::collection::CollectionMethod;
+use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::format_spec::AlignmentName;
 use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal};
 use super::super::runtime::ordering::OrderingMember;
@@ -234,6 +235,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Reverse
                     | StdConstructor::RangeFull
                     | StdConstructor::PhantomData
+                    | StdConstructor::FmtError
                     | StdConstructor::Tagged(_)
                     | StdConstructor::Alignment(_)
                     | StdConstructor::EntryOccupied(_)
@@ -257,6 +259,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 [],
             ),
             StdConstructor::PhantomData => js.undefined(),
+            StdConstructor::FmtError => js.call(
+                self.runtime_member(RuntimeValue::FmtError, FmtMethod::Error.as_str()),
+                [],
+            ),
             StdConstructor::Tagged(variant) => {
                 let tag = (AdtField::Tag.as_str().to_string(), js.string(variant.tag()));
                 if !variant.holds() {
