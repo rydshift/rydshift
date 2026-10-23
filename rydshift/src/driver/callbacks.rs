@@ -217,9 +217,16 @@ fn generate(
     manifests: Option<&Path>,
 ) -> Generation {
     let generated = resolved.generate(backend);
-    let mut failed = generated.failure.is_some();
+    // A crate that could not be generated is not written: what was would be part of a program.
+    if generated.failure.is_some() {
+        return Generation {
+            files: Vec::new(),
+            failed: true,
+        };
+    }
+    let mut failed = false;
     // A crate whose island cannot be built is not written: its code would load nothing.
-    if let (false, Some(manifest)) = (failed, &generated.island)
+    if let Some(manifest) = &generated.island
         && let Err(message) = keep(manifests, manifest)
     {
         tcx.dcx().err(message);

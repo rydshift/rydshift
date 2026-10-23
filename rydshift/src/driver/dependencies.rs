@@ -88,7 +88,11 @@ pub(super) fn generate(
             failed: Cell::new(false),
         };
         let files = backend.generate_crate(&krate, &reporter, Items::Reached(items));
-        failed |= reporter.failed.get();
+        // A dependency that could not be generated is not written: what was would be part of it.
+        if reporter.failed.get() {
+            failed = true;
+            continue;
+        }
         let mut output = Vec::with_capacity(files.len());
         for file in files {
             let path = out.join(&file.path);
