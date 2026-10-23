@@ -3,10 +3,11 @@
  * crate through `rydshift_browser`, its listeners, timers, fetch, storage and feature detection.
  */
 import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Browser card", () => {
 	test("a listener counts clicks until its guard is dropped", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#ping").click();
 		await page.locator("#ping").click();
 		await expect(page.locator("#ping-result")).toHaveText("Pings: 2");
@@ -21,7 +22,7 @@ test.describe("Browser card", () => {
 	});
 
 	test("a timeout fires, and dropping its guard cancels it", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#timer-start").click();
 		await expect(page.locator("#timer-result")).toHaveText("Timer: fired");
 
@@ -34,7 +35,7 @@ test.describe("Browser card", () => {
 	});
 
 	test("fetch is awaited in a task on the event loop", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#fetch-run").click();
 		await expect(page.locator("#fetch-result")).toHaveText(
 			'Fetched 200: {"status":"ok","message":"API is working"}',
@@ -42,7 +43,7 @@ test.describe("Browser card", () => {
 	});
 
 	test("a crate's async fn gives the page's script a promise", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#promise-run").click();
 		await expect(page.locator("#promise-result")).toHaveText(
 			'Awaited: {"status":"ok","message":"API is working"}',
@@ -70,7 +71,7 @@ test.describe("Browser card", () => {
 	});
 
 	test("an exception the platform throws is an error the program handles", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#tag-create").click();
 		await expect(page.locator("#tag-result")).toHaveText("Created <li>");
 		await expect(page.locator("#tag-list li")).toHaveText("A <li> made by Rust");
@@ -107,7 +108,7 @@ test.describe("Browser card", () => {
 	});
 
 	test("a worker runs a function of the crate, with messages both ways", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#worker-text").fill("rust in a worker now");
 		await page.locator("#worker-count").click();
 		await expect(page.locator("#worker-result")).toHaveText("Worker counted 5 words");
@@ -122,7 +123,7 @@ test.describe("Browser card", () => {
 		page.on("console", (message) => {
 			if (message.type() === "error") logged.push(message.text());
 		});
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#counter-increment").click();
 		await expect(page.locator("#counter-result")).toHaveText("Counter: 1");
 

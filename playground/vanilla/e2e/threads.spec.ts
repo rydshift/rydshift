@@ -3,10 +3,11 @@
  * threads share its memory, each in a worker. The page is served cross-origin isolated.
  */
 import { expect, test } from "@playwright/test";
+import { openPage } from "./hooks.ts";
 
 test.describe("Threads", () => {
 	test("a worker sums with threads that share the island's memory", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await expect.poll(() => page.evaluate(() => self.crossOriginIsolated)).toBe(true);
 		await page.locator("#threads-count").fill("100");
 		await page.locator("#threads-sum").click();
@@ -24,7 +25,7 @@ test.describe("Threads", () => {
 		page.on("console", (message) => {
 			if (message.type() === "error") logged.push(message.text());
 		});
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#counter-increment").click();
 		await expect(page.locator("#counter-result")).toHaveText("Counter: 1");
 

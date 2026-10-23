@@ -110,7 +110,7 @@ test.describe("Counter UI", () => {
 	});
 
 	test("should increment counter", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 
 		await page.click("#counter-increment");
 		let result = await page.locator("#counter-result").textContent();
@@ -134,7 +134,7 @@ test.describe("Counter UI", () => {
 	});
 
 	test("should add 5 to counter", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 
 		await page.click("#counter-add-5");
 		const result = await page.locator("#counter-result").textContent();

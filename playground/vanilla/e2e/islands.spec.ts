@@ -28,7 +28,7 @@ test.describe("Island", () => {
 	});
 
 	test("should compute a checksum in the island", async ({ page }) => {
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#island-checksum").click();
 		await expect(page.locator("#island-result")).toHaveText("Checksum: 1335831723");
 
@@ -46,7 +46,7 @@ test.describe("Island", () => {
 		page.on("console", (message) => {
 			if (message.type() === "log") logs.push(message.text());
 		});
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#island-text").fill("banana");
 		await page.locator("#island-counts").click();
 		await expect(page.locator("#island-result")).toHaveText("Bytes: 97x3 110x2 98x1");
@@ -56,7 +56,7 @@ test.describe("Island", () => {
 	test("should survive a panic in the island", async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
-		await page.goto("/");
+		await openPage(page);
 		await page.locator("#island-text").fill("abc");
 
 		await page.locator("#island-index").fill("2");
