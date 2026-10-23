@@ -67,10 +67,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(declared) = self.body.get().and_then(|body| body.local(*local)) else {
                     return;
                 };
-                let name = self.bind_local(
-                    *local,
-                    &value_case(self.krate.program.names, &declared.name),
-                );
+                let name = self.bind_local(*local, &value_case(&declared.name));
                 self.push(self.js.let_decl(
                     &name,
                     Some(self.compile_type(&declared.ty)),
@@ -91,10 +88,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 operand, pattern, ..
             } => {
                 if let Some(declared) = self.body.get().and_then(|body| body.local(*operand)) {
-                    let name = self.bind_local(
-                        *operand,
-                        &value_case(self.krate.program.names, &declared.name),
-                    );
+                    let name = self.bind_local(*operand, &value_case(&declared.name));
                     self.push(self.js.let_decl(
                         &name,
                         Some(self.compile_type(&declared.ty)),

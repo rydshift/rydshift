@@ -89,7 +89,7 @@ impl TsCodegen<'_, '_> {
                     self.error(span, "rydshift: trait record member has no declaration");
                     return None;
                 };
-                return Some(value_case(self.krate.program.names, &symbol.name));
+                return Some(value_case(&symbol.name));
             }
             TraitId::Std(StdTrait::Fmt(formatting)) => fmt_record(formatting).as_str(),
             TraitId::Std(StdTrait::Error) => TraitRecordMember::Error.as_str(),

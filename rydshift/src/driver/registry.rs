@@ -10,7 +10,6 @@ use serde::Deserialize;
 use crate::codegen::typescript::CONVENTIONS;
 use crate::ir::{IntegerHolding, Interface};
 use crate::link::ItemPath;
-use crate::translation::Names;
 
 /// Names a registry to read in place of the one built into rydshift.
 pub(super) const REGISTRY_ENV: &str = "RYDSHIFT_REGISTRY";
@@ -45,18 +44,10 @@ pub(super) struct Entry {
     /// alike, since their values cross between the two.
     #[serde(default)]
     integers: IntegerHolding,
-    /// How the translation writes Rust's names, which the program's code names it by.
-    #[serde(default = "camel")]
-    naming: Names,
     /// What the translation imports the runtime by, which the program imports it by too: a
     /// program has one runtime.
     #[serde(default)]
     runtime: Option<String>,
-}
-
-/// The names of an entry that says nothing of them.
-fn camel() -> Names {
-    Names::Camel
 }
 
 impl Entry {
@@ -64,7 +55,6 @@ impl Entry {
     fn interface(&self) -> Interface {
         Interface {
             integers: self.integers,
-            names: self.naming,
             runtime: self.runtime.clone(),
         }
     }
@@ -172,9 +162,6 @@ pub(super) fn entry_text(
             quoted(interface.integers.as_str())?
         ));
     }
-    if interface.names != Names::Camel {
-        shared.push_str(&format!("naming = {}\n", quoted(interface.names.as_str())?));
-    }
     if let Some(runtime) = &interface.runtime {
         shared.push_str(&format!("runtime = {}\n", quoted(runtime)?));
     }
@@ -194,13 +181,11 @@ mod tests {
     use crate::codegen::typescript::CONVENTIONS;
     use crate::ir::{IntegerHolding, Interface};
     use crate::link::ItemPath;
-    use crate::translation::Names;
 
     /// What a translation of the defaults shares with its program.
     fn defaults() -> Interface {
         Interface {
             integers: IntegerHolding::Exact,
-            names: Names::Camel,
             runtime: None,
         }
     }
@@ -280,7 +265,7 @@ mod tests {
     }
 
     #[test]
-    fn a_translation_shares_how_it_holds_values_names_and_runtime_with_its_program() {
+    fn a_translation_shares_how_it_holds_values_and_its_runtime_with_its_program() {
         let shared = [
             Interface {
                 integers: IntegerHolding::Bigint,
@@ -288,10 +273,6 @@ mod tests {
             },
             Interface {
                 integers: IntegerHolding::Number,
-                ..defaults()
-            },
-            Interface {
-                names: Names::Preserve,
                 ..defaults()
             },
             Interface {

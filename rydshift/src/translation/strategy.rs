@@ -119,25 +119,6 @@ strategies! {
 }
 
 strategies! {
-    /// What `==` and `!=` compare: values, through the type's `PartialEq` as Rust does, or the
-    /// identity of objects, as JavaScript's `===` does.
-    Equality {
-        Structural => "structural";
-        Reference => "reference";
-    }
-}
-
-strategies! {
-    /// How the values of an enum whose variants hold nothing are written: as a union of string
-    /// literals alone, or with a frozen object of them beside the type for JavaScript to name
-    /// them by.
-    Fieldless {
-        Union => "union";
-        Object => "object";
-    }
-}
-
-strategies! {
     /// How `format_args!` is written: by the runtime, which implements Rust's format
     /// specification, or as one template literal where every placeholder is a plain `{}` of
     /// `Display`, made where the arguments are.
@@ -154,15 +135,6 @@ strategies! {
     Strings {
         Utf8 => "utf8", build only !;
         Utf16 => "utf16", build only !;
-    }
-}
-
-strategies! {
-    /// How a Rust name is written in the output: in JavaScript's cases, `snake_case` values
-    /// in `camelCase`, or as Rust writes it.
-    Names {
-        Camel => "camel", build only !;
-        Preserve => "preserve", build only !;
     }
 }
 
@@ -195,36 +167,6 @@ strategies! {
 impl Default for Panics {
     fn default() -> Panics {
         Panics::Throw
-    }
-}
-
-/// The key a value of an enum carries the name of its variant under, in place of `tag`.
-#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
-pub struct Tag(pub String);
-
-impl Strategy for Tag {
-    fn parse(text: &str) -> Option<Self> {
-        let mut characters = text.chars();
-        let leads = characters
-            .next()
-            .is_some_and(|first| first.is_ascii_alphabetic() || first == '_' || first == '$');
-        (leads
-            && characters.all(|character| {
-                character.is_ascii_alphanumeric() || character == '_' || character == '$'
-            }))
-        .then(|| Tag(text.to_owned()))
-    }
-
-    fn as_text(&self) -> String {
-        self.0.clone()
-    }
-
-    fn named() -> Vec<&'static str> {
-        vec!["a JavaScript identifier"]
-    }
-
-    fn build_only(&self) -> bool {
-        false
     }
 }
 

@@ -8,7 +8,6 @@ use std::process::Command;
 use super::arguments::RunnerError;
 use super::layout::module_file;
 use super::process::{ProcessOutput, RUN_TIMEOUT, run_command, text};
-use super::published::ExportNames;
 
 /// What Rust prints after a panic's message when no backtrace was asked for.
 const BACKTRACE_NOTE: &str =
@@ -296,8 +295,6 @@ pub(super) struct EntryRunner<'run> {
     /// What Deno runs the generated code with: the import map of the published packages it
     /// imports, and sloppy imports where it names its modules by other than their files.
     pub(super) deno_arguments: &'run [std::ffi::OsString],
-    /// How the generated code names an entry.
-    pub(super) names: ExportNames,
     pub(super) verbose: bool,
 }
 
@@ -347,10 +344,7 @@ impl EntryRunner<'_> {
         generated_command
             .arg("tooling/fixture-driver.ts")
             .arg(module_file(self.output_directory, module))
-            .arg(match self.names {
-                ExportNames::Camel => camel_case(entry),
-                ExportNames::Rust => entry.to_owned(),
-            })
+            .arg(camel_case(entry))
             .arg(&generated_panic);
         let generated = self.outcome(generated_command, &generated_panic)?;
         Ok(compare_entry(entry, &native, &generated))

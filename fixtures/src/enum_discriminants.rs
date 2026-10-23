@@ -1,5 +1,24 @@
 //! Discriminants: explicit, counted on from an explicit one, negative and of a `repr`, read by
-//! `as` from a variable and compared by a derived ordering, which orders by them.
+//! `as` from a variable and compared by a derived ordering, which orders by them, and
+//! `mem::discriminant` of an enum with and without fields.
+
+use std::collections::HashSet;
+use std::mem;
+
+/// Variants that hold values, compared by their variant alone.
+enum Shape {
+    Circle(f64),
+    Square { side: f64 },
+    Point,
+}
+
+fn size(shape: &Shape) -> f64 {
+    match shape {
+        Shape::Circle(radius) => *radius,
+        Shape::Square { side } => *side,
+        Shape::Point => 0.0,
+    }
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Level {
@@ -64,4 +83,23 @@ pub fn main() {
     println!("{} {}", byte as i8, byte as u16);
     let reference = &Level::High;
     println!("{}", *reference as usize);
+    println!(
+        "{} {}",
+        mem::discriminant(&Level::Low) == mem::discriminant(&Level::Low),
+        mem::discriminant(&Level::Low) == mem::discriminant(&Level::High)
+    );
+    let shapes = [
+        Shape::Circle(1.0),
+        Shape::Circle(2.5),
+        Shape::Square { side: 3.0 },
+        Shape::Point,
+    ];
+    let kinds: HashSet<mem::Discriminant<Shape>> = shapes.iter().map(mem::discriminant).collect();
+    println!(
+        "{} {} {} {:?}",
+        kinds.len(),
+        shapes.iter().map(size).sum::<f64>(),
+        mem::discriminant(&shapes[0]) == mem::discriminant(&shapes[1]),
+        mem::discriminant(&Level::Middle)
+    );
 }

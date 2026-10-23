@@ -10,9 +10,7 @@ mod strategy;
 use serde::{Deserialize, Serialize};
 
 pub use settings::Settings;
-pub use strategy::{
-    Bounds, Equality, Fieldless, Formatting, Imports, Integers, Names, Panics, Single, Strings, Tag,
-};
+pub use strategy::{Bounds, Formatting, Imports, Integers, Panics, Single, Strings};
 
 use crate::ir::{IntegerHolding, Interface, Program};
 use crate::island::path::ItemPath;
@@ -59,7 +57,6 @@ impl Translation {
     pub fn interface(&self) -> Interface {
         Interface {
             integers: self.integers(),
-            names: self.build.names.unwrap_or(Names::Camel),
             runtime: self
                 .build
                 .runtime
@@ -71,14 +68,9 @@ impl Translation {
     /// What every crate of the build decides alike. A panic does what `profile` asks, the
     /// `panic` of the profile the crate is compiled with, unless `[translation]` says.
     pub fn program(&self, profile: Panics) -> Program {
-        let Interface {
-            integers,
-            names,
-            runtime,
-        } = self.interface();
+        let Interface { integers, runtime } = self.interface();
         Program {
             integers,
-            names,
             imports: self.build.imports.unwrap_or(Imports::Ts),
             runtime,
             panics: self.build.panics.unwrap_or(profile),
@@ -153,7 +145,7 @@ mod tests {
         let mut settings = Settings::default();
         assert_eq!(
             settings.set("integer", "wrapping"),
-            Err("`integer` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `equality`, `fieldless`, `tag`, `formatting`, `naming`, `imports`, `runtime`, `panics` and `strings`".to_owned())
+            Err("`integer` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `imports`, `runtime`, `panics` and `strings`".to_owned())
         );
         assert_eq!(
             settings.set("integers", "saturating"),

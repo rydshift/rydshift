@@ -86,7 +86,7 @@ impl<'a> TsCodegen<'_, 'a> {
             } => {
                 let value = proof.as_ref().and_then(|proof| {
                     let name = self.krate.symbols.get(*symbol)?;
-                    let member = super::names::value_case(self.krate.program.names, &name.name);
+                    let member = super::names::value_case(&name.name);
                     let record = self.trait_record(proof, expression.span)?;
                     Some(self.js.member(record, &member))
                 });

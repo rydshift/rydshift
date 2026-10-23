@@ -7,6 +7,7 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::BrowserFunction;
 use super::conversions::type_argument;
+use crate::codegen::typescript::runtime::javascript::AdtField;
 use crate::ir::host::{Conversion, DictionaryMember, EnumerationValue, UnionTest, UnionVariant};
 use crate::ir::symbol::{SpanId, SymbolId};
 use crate::ir::types::Type;
@@ -41,7 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         return (value.value.clone(), js.string(&variant.name));
                     }
                     let mut fields =
-                        vec![(self.naming.tag(adt).to_string(), js.string(&variant.name))];
+                        vec![(AdtField::Tag.as_str().to_string(), js.string(&variant.name))];
                     if let Some(token) = value.token {
                         fields.push((
                             self.field_key(adt, index, 0, span),
@@ -150,7 +151,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let held = js.member(js.ident(union), &key);
             let converted = self.to_platform(held, &variant.conversion, &held_ty, span);
             let test = js.binary(
-                js.member(js.ident(union), self.naming.tag(adt)),
+                js.member(js.ident(union), AdtField::Tag.as_str()),
                 BinaryOperator::StrictEquality,
                 js.string(&definition.name),
             );
@@ -190,7 +191,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let key = self.field_key(adt, index, 0, span);
                 let held_ty = definition.fields.first().map_or(Type::Unit, |field| field.ty.clone());
                 let value = js.object([
-                    (self.naming.tag(adt).to_string(), js.string(&definition.name)),
+                    (AdtField::Tag.as_str().to_string(), js.string(&definition.name)),
                     (
                         key,
                         self.received(js.ident(union), &variant.conversion, &held_ty, span),

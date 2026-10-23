@@ -30,14 +30,12 @@ use super::paths::std_key;
 use crate::ir::call::{Call, CallItem, StdTraitMethod, TraitId, TraitMethodId};
 use crate::ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use crate::ir::need::Need;
-use crate::ir::std_item::cmp::CmpFunction;
 use crate::ir::std_item::fmt::FmtTrait;
 use crate::ir::std_item::iter::IterFunction;
 use crate::ir::std_item::special::SpecialCall;
 use crate::ir::std_item::{StdItem, StdTrait, StdType};
 use crate::ir::symbol::SymbolId;
 use crate::ir::types::Type;
-use crate::translation::Equality;
 pub(in crate::resolve) use site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -84,23 +82,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let span = site.span;
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
-        // Under `equality = "reference"`, `==` compares what `===` does, whatever impl of
-        // `PartialEq` the operands' type has.
-        let by_identity = self.resolver.decided_for(self.owner).equality == Equality::Reference
-            && external_path
-                .as_deref()
-                .and_then(StdItem::parse)
-                .is_some_and(|item| {
-                    matches!(
-                        item,
-                        StdItem::Cmp(CmpFunction::PartialEq | CmpFunction::PartialNe)
-                    )
-                });
-        let resolved_trait_method = if by_identity {
-            None
-        } else {
-            self.resolved_trait_method(def_id, generic_args)
-        };
+        let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);
         // A host binding is the operation on the platform, whether it is called by its name or
         // as the method of an impl a trait call selects.
         let (callee, callee_args) = match &resolved_trait_method {

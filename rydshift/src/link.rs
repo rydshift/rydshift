@@ -167,7 +167,6 @@ impl Library {
                 key: self.key,
                 name: self.name,
                 origin: self.origin,
-                decisions: self.decisions,
                 modules: self.modules,
                 spans: self.spans,
                 layouts: self.layouts,

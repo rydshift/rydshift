@@ -20,7 +20,6 @@ use crate::ir::item::{Impl, Trait};
 use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::Type;
-use crate::translation::Names;
 use oxc_ast::ast::Expression as JsExpression;
 
 /// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
@@ -57,12 +56,6 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let trait_ref = implementation.trait_ref.as_ref()?;
-        // A standard trait's record is the runtime's, whose members are in camel case whatever
-        // the program's names are.
-        let members = match trait_ref.trait_id {
-            TraitId::Std(_) => Names::Camel,
-            TraitId::User(_) => self.krate.program.names,
-        };
         let mut properties = Vec::new();
         for function in &implementation.functions {
             let symbol = self.krate.symbols.get(function.symbol)?;
@@ -237,7 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // often an argument of the call it makes, which leaves nothing to infer from.
             let output = (!own_type_params.is_empty()).then(|| self.compile_type(&function.output));
             properties.push((
-                value_case(members, &symbol.name),
+                value_case(&symbol.name),
                 self.js
                     .typed_arrow_expr(&own_type_params, params, output, call),
             ));
@@ -388,7 +381,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ))
             });
             properties.push((
-                value_case(members, &declared.name),
+                value_case(&declared.name),
                 self.js
                     .typed_arrow_expr(&own_type_params, params, output, call),
             ));
@@ -416,10 +409,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
         for constant in &implementation.associated_constants {
             let symbol = self.krate.symbols.get(constant.symbol)?;
-            properties.push((
-                value_case(members, &symbol.name),
-                self.symbol(constant.symbol, span),
-            ));
+            properties.push((value_case(&symbol.name), self.symbol(constant.symbol, span)));
         }
         for associated in &implementation.associated_types {
             if carries_associated_glue(trait_ref.trait_id)

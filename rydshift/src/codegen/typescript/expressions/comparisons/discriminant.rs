@@ -3,6 +3,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 
 use super::super::super::TsCodegen;
+use crate::codegen::typescript::runtime::javascript::AdtField;
 use crate::ir::adt::{AdtKind, Variant};
 use crate::ir::expression::{Expression, Literal};
 use crate::ir::symbol::SpanId;
@@ -79,7 +80,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let tag = if fieldless {
                 js.ident(&name)
             } else {
-                js.member(js.ident(&name), self.naming.tag(*symbol))
+                js.member(js.ident(&name), AdtField::Tag.as_str())
             };
             let condition = js.binary(
                 tag,

@@ -7,7 +7,7 @@ use super::super::TsCodegen;
 use super::super::calls::instantiate::instantiate_type;
 use super::super::js::{Function as JsFunction, Param as JsParam};
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::javascript::ResultField;
+use super::super::runtime::javascript::{AdtField, ResultField};
 use crate::codegen::traits::Codegen;
 use crate::ir::call::Proof;
 use crate::ir::symbol::{SpanId, SymbolId};
@@ -79,7 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let mut literal = None;
             let statements = self.collect(|| {
                 let mut fields = vec![(
-                    self.naming.tag(symbol).to_string(),
+                    AdtField::Tag.as_str().to_string(),
                     self.js.string(&variant.name),
                 )];
                 for (field_index, field) in variant.fields.iter().enumerate() {
@@ -125,9 +125,7 @@ impl<'a> TsCodegen<'_, 'a> {
             copied = Some(match copied {
                 None => literal,
                 Some(otherwise) => {
-                    let tag = self
-                        .js
-                        .member(self.js.ident(&name), self.naming.tag(symbol));
+                    let tag = self.js.member(self.js.ident(&name), AdtField::Tag.as_str());
                     let condition = self.js.binary(
                         tag,
                         BinaryOperator::StrictEquality,

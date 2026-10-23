@@ -8,6 +8,7 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::BrowserFunction;
 use crate::codegen::traits::Codegen;
+use crate::codegen::typescript::runtime::javascript::AdtField;
 use crate::ir::IntegerHolding;
 use crate::ir::host::{Conversion, ExceptionTest, Exceptions};
 use crate::ir::std_item::StdType;
@@ -66,7 +67,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // A variant of an enum where some hold a token is told by its tag.
             Conversion::Enumeration { adt, values } => {
                 let key = if values.iter().any(|value| value.token.is_some()) {
-                    js.member(value, self.naming.tag(*adt))
+                    js.member(value, AdtField::Tag.as_str())
                 } else {
                     value
                 };
@@ -259,7 +260,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     |otherwise, (index, (test, definition))| {
                         let error = js.object([
                             (
-                                self.naming.tag(*adt).to_string(),
+                                AdtField::Tag.as_str().to_string(),
                                 js.string(&definition.name),
                             ),
                             (self.field_key(*adt, index, 0, span), value()),

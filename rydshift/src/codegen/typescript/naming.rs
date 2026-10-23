@@ -13,7 +13,6 @@ use crate::ir::std_item::StdType;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind};
-use crate::translation::{Fieldless, Names};
 
 /// How an item's Rust name becomes its output name.
 enum NameCase {
@@ -78,8 +77,8 @@ pub(super) fn associated_drop_member(name: &str) -> String {
     format!("{name}_drop")
 }
 
-pub(super) fn associated_bound_member(names: Names, name: &str, bound_index: usize) -> String {
-    format!("{}_{bound_index}", value_case(names, name))
+pub(super) fn associated_bound_member(name: &str, bound_index: usize) -> String {
+    format!("{}_{bound_index}", value_case(name))
 }
 
 /// The name a module binds a runtime export under when an item of its own has that name.
@@ -101,12 +100,10 @@ impl InherentMemberName {
         }
     }
 
-    fn output(&self, names: Names, rust_name: &str) -> String {
-        match (self, names) {
-            (Self::Constructor, Names::Camel) => "make".to_string(),
-            (Self::Constructor, Names::Preserve) | (Self::Ordinary, _) => {
-                value_case(names, rust_name)
-            }
+    fn output(&self, rust_name: &str) -> String {
+        match self {
+            Self::Constructor => "make".to_string(),
+            Self::Ordinary => value_case(rust_name),
         }
     }
 }
@@ -122,8 +119,6 @@ pub(super) struct Naming {
     /// The name, or the member of its type's object, of the promise a JavaScript caller gets
     /// from a function that gives a future; the function itself is named for Rust's callers.
     pub(super) promised: HashMap<SymbolId, String>,
-    /// The key each enum's values carry the name of their variant under, where it is not `tag`.
-    tags: HashMap<SymbolId, String>,
 }
 
 pub(super) struct ItemName {
@@ -141,7 +136,6 @@ impl Naming {
             exports: BTreeSet::new(),
             runtime_aliases: HashMap::new(),
             promised: HashMap::new(),
-            tags: HashMap::new(),
         };
         let runtime = runtime_names();
         for module in krate.all_modules() {
@@ -169,8 +163,7 @@ impl Naming {
                             .filter_map(|method| method.default.as_ref())
                         {
                             if let Some(symbol) = krate.symbols.get(function.symbol) {
-                                let binding =
-                                    scope.fresh(&value_case(krate.program.names, &symbol.name));
+                                let binding = scope.fresh(&value_case(&symbol.name));
                                 naming.symbols.insert(
                                     function.symbol,
                                     ItemName {
@@ -190,8 +183,7 @@ impl Naming {
                     }
                     Item::Impl(implementation) => {
                         if let Some(symbol) = krate.symbols.get(implementation.symbol) {
-                            let binding =
-                                scope.fresh(&value_case(krate.program.names, &symbol.name));
+                            let binding = scope.fresh(&value_case(&symbol.name));
                             naming.symbols.insert(
                                 implementation.symbol,
                                 ItemName {
@@ -209,8 +201,7 @@ impl Naming {
                         for function in &implementation.functions {
                             if !on_its_type && let Some(symbol) = krate.symbols.get(function.symbol)
                             {
-                                let binding =
-                                    scope.fresh(&value_case(krate.program.names, &symbol.name));
+                                let binding = scope.fresh(&value_case(&symbol.name));
                                 naming.symbols.insert(
                                     function.symbol,
                                     ItemName {
@@ -224,8 +215,7 @@ impl Naming {
                         }
                         for constant in &implementation.associated_constants {
                             if let Some(symbol) = krate.symbols.get(constant.symbol) {
-                                let binding =
-                                    scope.fresh(&value_case(krate.program.names, &symbol.name));
+                                let binding = scope.fresh(&value_case(&symbol.name));
                                 naming.symbols.insert(
                                     constant.symbol,
                                     ItemName {
@@ -245,7 +235,7 @@ impl Naming {
                 {
                     let wanted = match case {
                         NameCase::Kept => symbol.name.clone(),
-                        NameCase::Value => value_case(krate.program.names, &symbol.name),
+                        NameCase::Value => value_case(&symbol.name),
                     };
                     // A JavaScript caller gets a promise under the function's own name.
                     let binding = if matches!(item, Item::Function(function) if promises(function))
@@ -324,43 +314,8 @@ impl Naming {
         }
     }
 
-    /// The key a value of the enum `symbol` carries the name of its variant under.
-    pub(super) fn tag(&self, symbol: SymbolId) -> &str {
-        self.tags
-            .get(&symbol)
-            .map_or(AdtField::Tag.as_str(), String::as_str)
-    }
-
     fn name_members(&mut self, krate: &Crate) {
         let mut member_scopes: HashMap<SymbolId, NameScope> = HashMap::new();
-        // The values of an enum written as an object are members of its type's object, which
-        // no method may take.
-        for adt in krate
-            .all_modules()
-            .flat_map(|module| &module.items)
-            .filter_map(|item| match item {
-                Item::Adt(adt) => Some(adt),
-                Item::Function(_)
-                | Item::Trait(_)
-                | Item::TypeAlias(_)
-                | Item::Constant(_)
-                | Item::Impl(_) => None,
-            })
-        {
-            let decided = krate.decided(adt.symbol);
-            if let Some(tag) = decided.tag {
-                self.tags.insert(adt.symbol, tag.0);
-            }
-            let fieldless = adt.fields().filter(|fields| fields.is_fieldless_enum());
-            if decided.fieldless != Fieldless::Union
-                && let Some(fields) = fieldless
-            {
-                let scope = member_scopes.entry(adt.symbol).or_default();
-                for variant in &fields.variants {
-                    scope.reserve(&variant.name);
-                }
-            }
-        }
         for module in krate.all_modules() {
             for item in &module.items {
                 match item {
@@ -373,13 +328,13 @@ impl Naming {
                             let mut fields = NameScope::default();
                             // A value of an enum carries the name of its variant under this key.
                             if is_enum {
-                                fields.reserve(self.tag(adt.symbol));
+                                fields.reserve(AdtField::Tag.as_str());
                             }
                             for (field_index, field) in variant.fields.iter().enumerate() {
-                                let wanted = field.name.as_deref().map_or_else(
-                                    || field_index.to_string(),
-                                    |name| value_case(krate.program.names, name),
-                                );
+                                let wanted = field
+                                    .name
+                                    .as_deref()
+                                    .map_or_else(|| field_index.to_string(), value_case);
                                 self.fields.insert(
                                     (adt.symbol, variant_index, field_index),
                                     fields.fresh(&wanted),
@@ -401,8 +356,8 @@ impl Naming {
                             ) else {
                                 continue;
                             };
-                            let wanted = InherentMemberName::parse(&symbol.name)
-                                .output(krate.program.names, &symbol.name);
+                            let wanted =
+                                InherentMemberName::parse(&symbol.name).output(&symbol.name);
                             let scope = member_scopes.entry(*host_id).or_default();
                             let member = if promises(function) {
                                 self.promised.insert(function.symbol, scope.fresh(&wanted));

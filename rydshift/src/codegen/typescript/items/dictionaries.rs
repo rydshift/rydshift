@@ -99,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect();
                 Some(self.js.method_signature(
-                    &value_case(self.krate.program.names, &symbol.name),
+                    &value_case(&symbol.name),
                     Vec::new(),
                     params,
                     erased(&method.output),
@@ -306,7 +306,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // A method signature checks its parameters both ways, so the record of an impl,
             // whose `&mut Self` is one representation, fits a parameter that allows either.
             Some(self.js.method_signature(
-                &value_case(self.krate.program.names, &symbol.name),
+                &value_case(&symbol.name),
                 type_params,
                 params,
                 self.compile_type(&substitute_trait_type(
@@ -323,7 +323,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.krate.symbols.get(constant.symbol).map(|symbol| {
                     // The function that gives the constant's value.
                     (
-                        value_case(self.krate.program.names, &symbol.name),
+                        value_case(&symbol.name),
                         self.js.ty_function(
                             Vec::new(),
                             self.compile_type(&substitute_trait_type(
@@ -419,11 +419,7 @@ impl<'a> TsCodegen<'_, 'a> {
             AssociatedTypeId::User(symbol) => self.krate.symbols.get(*symbol)?.name.as_str(),
             AssociatedTypeId::Std(associated) => associated.as_str(),
         };
-        Some(associated_bound_member(
-            self.krate.program.names,
-            name,
-            bound_index,
-        ))
+        Some(associated_bound_member(name, bound_index))
     }
 
     /// The type of the record of a standard trait: its methods, and the glue of each

@@ -12,7 +12,7 @@ use crate::ir::operator::{BinaryOp, Overflow};
 use crate::ir::std_item::StdType;
 use crate::ir::symbol::SpanId;
 use crate::ir::types::{FloatType, Type};
-use crate::translation::{Equality, Single};
+use crate::translation::Single;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub fn binary(
@@ -39,12 +39,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 return js.call(js.member(dictionary, method.as_str()), [left, right]);
             }
             return match op {
-                BinaryOp::Eq if self.decided().equality == Equality::Reference => {
-                    js.binary(left, BinaryOperator::StrictEquality, right)
-                }
-                BinaryOp::Ne if self.decided().equality == Equality::Reference => {
-                    js.binary(left, BinaryOperator::StrictInequality, right)
-                }
                 BinaryOp::Eq | BinaryOp::Ne => {
                     let equal = js.call(
                         js.member(dictionary, TraitMethod::Eq.as_str()),

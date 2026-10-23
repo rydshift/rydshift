@@ -119,7 +119,11 @@ decision specifies:
   (exact, or a documented divergence) and its runtime cost.
 - **Default:** chosen for parity first, idiom second.
 - **Rejection rule:** what is refused when the chosen strategy cannot express a
-  construct, for example `Option<Option<T>>` under a nullable representation.
+  construct, for example a format spec under `formatting = "template"`.
+
+A construct with one exact translation and nothing to trade is no decision: how
+an `Option`, a `Result`, a struct or an enum is written is fixed, and described in
+the catalog with the decisions.
 
 ### 4.1 Configuration
 
@@ -128,18 +132,17 @@ Decisions are set project-wide in `rydshift.toml` and narrowed per module:
 ```toml
 [translation]
 integers = "wrapping"
-option = "nullable"
-result = "tagged"
+panics = "abort"
 
-[translation.modules."crate::money"]
-integers = "bigint"
+[translation.modules."crate::geometry"]
+f32 = "f64"
 ```
 
 and per item with an attribute:
 
 ```rust
-#[rydshift::translate(result = "throw")]
-pub fn parse_config(input: &str) -> Result<Config, ParseError> { ... }
+#[cfg_attr(rydshift, rydshift::translate(bounds = "unchecked"))]
+pub fn checksum(bytes: &[u8]) -> u32 { ... }
 ```
 
 The diagnostics report lists every non-default decision in effect and where it
@@ -207,41 +210,23 @@ one that keeps exact parity.
 
 ### 5.2 Option
 
-- **Strategies:**
-  - `nullable`: `T | null`. Idiomatic. Rejects `Option<Option<T>>`,
-    `Option<()>` and `Option<T>` where `T` may itself be `null`.
-  - `tagged`: `{ tag: "Some", value: T } | { tag: "None" }`. Exact for every `T`.
-  - `class`: the `Some` and `None` classes from `@rydshift/mirror`, with Rust's
-    combinator methods.
-- **Default:** an exact variant of `nullable`: `T | null`, where a payload that
-  may itself be `null` (`Option<Option<T>>`, `Option<()>`, a type parameter) is
-  boxed in a runtime `Some`. Every combinator is lowered.
+- **Translation:** `T | null`, where a payload that may itself be `null`
+  (`Option<Option<T>>`, `Option<()>`, a type parameter) is boxed in a runtime `Some`. Every
+  combinator is lowered.
 
 ### 5.3 Result
 
-- **Strategies:**
-  - `tagged`: `{ ok: true, value: T } | { ok: false, error: E }`.
-  - `class`: `Ok` and `Err` from `@rydshift/mirror`.
-  - `throw`: functions return `T` and `Err(e)` becomes a thrown error carrying
-    `e`; `?` becomes ordinary propagation. Idiomatic, and only valid where every
-    caller handles the error by propagating or matching.
-- **Default:** `tagged`, with `?` lowered as an early return in every position,
-  applying the `From` conversion of the error type.
+- **Translation:** `{ ok: true, value: T } | { ok: false, error: E }`, with `?` lowered as an
+  early return in every position, applying the `From` conversion of the error type.
 
 ### 5.4 Value semantics
 
 - **Scope:** `Copy` and `Clone` types, assignment and argument passing of structs,
   `&mut` to scalars, `mem::swap` and `mem::take`, string mutation.
-- **Strategies:**
-  - `copy-on-move`: `Copy` structs are copied on assignment and when passed by
-    value, so later mutation cannot alias. Exact.
-  - `freeze`: values are shared and frozen; mutation of a shared value is rejected
-    at compile time. Exact where accepted.
-  - For `&mut` scalars: `ref-box` (a `{ value }` cell) or `return-values` (the
-    function returns the updated values and the caller reassigns).
-- **Default:** `copy-on-move` for `Copy` values, and `ref-box` for `&mut` to
-  numbers, strings, enums and options; `&mut` to an object is the object, and
-  assignment through it replaces its contents in place. A `&mut T` to a type
+- **Translation:** `Copy` structs are copied on assignment and when passed by value,
+  so later mutation cannot alias. `&mut` to a number, a string, an enum or an option is a
+  `{ value }` cell; `&mut` to an object is the object, and assignment through it replaces its
+  contents in place. A `&mut T` to a type
   parameter is whichever of the two its holder keeps: generic code cannot know,
   so it reads and writes such a reference through the runtime. A copy reaches as
   deep as Rust's: through tuples, arrays, structs, enum variants and the payloads
@@ -292,12 +277,8 @@ one that keeps exact parity.
 
 ### 5.5 Equality and ordering
 
-- **Strategies:** `structural` (a generated or runtime equality for types that
-  derive `PartialEq`, and comparison for `PartialOrd`) or `reference`, for any scope: `==` and
-  `!=` are `===` and `!==`, whatever impl of `PartialEq` the operands' type has, which compares
-  numbers, text and `bool`s by value and anything else by identity. Divergent for structs,
-  tuples and collections; what the runtime compares (a map's keys, a sort) still compares
-  through `PartialEq`.
+- **Translation:** a generated or runtime equality for types that derive `PartialEq`, and
+  comparison for `PartialOrd`.
 - **Default:** `structural`, through the `PartialEq`, `PartialOrd` and `Ord`
   records of each type. A record carries the methods a type overrides (`ne`, `lt`, `le`,
   `gt`, `ge`, `max`, `min`, `clamp`), and generic code and the standard library call them
@@ -349,32 +330,19 @@ one that keeps exact parity.
 
 ### 5.8 Structs, impls and enums
 
-- **Structs and impls:** `interface-namespace` (a data interface plus a namespace
-  of functions taking `self`) or `class`.
-- **Data-carrying enums:** a discriminated union whose tag field name is
-  configurable, or a class hierarchy.
-- **Fieldless enums:** string literal unions, the tagged union with nothing but its tag, or
-  with a frozen constant object of the values beside the type. A TypeScript `enum` is not
-  offered: it is syntax a tool must compile rather than erase, and adds only nominal typing
-  over the union.
-- **Default:** a data type plus an object of functions taking `self`; fieldless
-  enums are string literal unions, others a union tagged by `tag`. For any scope, decided by
-  the enum's own: `tag` names the key a value carries its variant under (`tag = "kind"`, a
-  field of the same name taking another), and `fieldless = "object"` adds the values of an enum
-  whose variants hold nothing to its type's object, frozen, for JavaScript to name them by
-  (`Color.Red`), beside its methods. `mem::discriminant` is the integer its enum's
+- **Translation:** a data type plus an object of functions taking `self`, never a class: what a
+  type does is functions of a module, so a bundler keeps only those a program calls. Fieldless
+  enums are string literal unions, others a union tagged by `tag`, a field of that name taking
+  another. A TypeScript `enum` is not used: it is syntax a tool must compile rather than erase.
+  `mem::discriminant` is the integer its enum's
   discriminants are, with that integer's records and a `Debug` that names it; of a type
   parameter or of a type that is no enum of the program's, it is an error.
 
 ### 5.9 Traits and generics
 
-- **Strategies:**
-  - `namespaced`: each impl's methods live under the trait name
-    (`Point.Display.fmt`), and generic code receives an implementation record for
-    each bound.
-  - `prototype`: with `class` structs, trait methods become class methods.
-- `dyn Trait` and `impl Trait` resolve to the trait's interface type under both.
-- **Default:** `namespaced`. A generic function takes, after its operands, its
+- **Translation:** each impl's methods live under the trait name (`Point.Display.fmt`), and
+  generic code receives an implementation record for each bound. `dyn Trait` and `impl Trait`
+  resolve to the trait's interface type. A generic function takes, after its operands, its
   const parameters, a dictionary for each bound, and one optional drop function
   for each type parameter whose values may need dropping. A generic impl's
   record is a factory taking the same for the impl, and a trait method takes
@@ -412,12 +380,8 @@ one that keeps exact parity.
 
 ### 5.10 Naming
 
-- **Strategies:** `naming` is `camel` (a value's `snake_case` name in `camelCase`, an inherent
-  `new` as `make`) or `preserve` (every name as Rust writes it). A name crosses every scope, so
-  `naming` is the program's, set in `[translation]` alone, and a published translation is
-  imported only by a program that names alike. The members of a standard trait's record are the
-  runtime's, in camel case under both.
-- **Default:** `camel`. Under both, every binding is handed out from the names already in
+- **Translation:** a value's `snake_case` name in `camelCase`, an inherent `new` as `make`.
+  Every binding is handed out from the names already in
   scope: a taken name gets a number (`value2`) and a reserved word an underscore
   (`try_`). The runtime's names are taken in every module, so a local called
   `ok` becomes `ok2`, and a runtime export is imported under a `Mirror` alias
@@ -426,13 +390,9 @@ one that keeps exact parity.
 
 ### 5.11 Collections and iterators
 
-- **Collections:** `native` (`Array`, `Map`, `Set`) or `runtime` (the
-  `@rydshift/mirror` `Vec`, `HashMap` and `HashSet`, which carry Rust's API).
-- **Iterators:** `lazy` (generator based, matching Rust's evaluation order) or
-  `eager` (array methods, faster, divergent when adapters have side effects or the
-  source is infinite).
-- **Default:** `Vec`, arrays and slices are JavaScript arrays operated on by the
-  runtime; maps and sets are runtime classes; iterators are `lazy`. A hash map or
+- **Translation:** `Vec`, arrays and slices are JavaScript arrays operated on by the
+  runtime; maps and sets are runtime classes of fields, operated on by the functions of
+  their namespaces; iterators are lazy, in Rust's evaluation order. A hash map or
   set of `RandomState` iterates in the order of insertion, which is one order its
   random hasher can give. One with a hasher of its own keeps its entries in a port
   of hashbrown's table, control byte for control byte: each key goes where its
@@ -482,10 +442,9 @@ one that keeps exact parity.
 
 ### 5.12 Modules and output layout
 
-- **Strategies:** one ES module per Rust module with relative imports, or a single
-  output file with namespaces. The import extension style (`imports`: `ts`, `js` or
-  `none`) and the runtime library specifier (`runtime`) are configurable, for the
-  whole program, as every module names the others alike.
+- **Strategies:** the import extension style (`imports`: `ts`, `js` or `none`) and the
+  runtime library specifier (`runtime`), for the whole program, as every module names the
+  others alike.
 - **Default:** one ES module per Rust module, with `.ts` relative imports and
   the runtime imported from `@rydshift/mirror`. A library crate's root is
   `index.ts`; a binary crate's is `bin/<name>.ts`, an entry module that runs

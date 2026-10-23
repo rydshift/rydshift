@@ -280,10 +280,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()
             .map(|param| {
-                let wanted = function_body.local(param.local).map_or_else(
-                    || "_".to_string(),
-                    |local| value_case(self.krate.program.names, &local.name),
-                );
+                let wanted = function_body
+                    .local(param.local)
+                    .map_or_else(|| "_".to_string(), |local| value_case(&local.name));
                 JsParam {
                     name: self.bind_local(param.local, &wanted),
                     ty: Some(

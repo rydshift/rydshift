@@ -138,13 +138,11 @@ impl IntegerHolding {
     }
 }
 
-/// What a published translation shares with the program that imports it: how values are held
-/// and names are written, which cross between the two, and the runtime both import, which a
-/// program has one copy of.
+/// What a published translation shares with the program that imports it: how values are held,
+/// which cross between the two, and the runtime both import, which a program has one copy of.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Interface {
     pub integers: IntegerHolding,
-    pub names: crate::translation::Names,
     /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
     pub runtime: Option<String>,
 }
@@ -155,8 +153,6 @@ pub struct Interface {
 pub struct Program {
     /// How integers are held.
     pub integers: IntegerHolding,
-    /// How a Rust name is written in the output.
-    pub names: crate::translation::Names,
     /// How a module of the output names the modules it imports.
     pub imports: crate::translation::Imports,
     /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
@@ -229,15 +225,6 @@ impl Crate {
             .chain(&self.modules)
     }
 
-    /// What the item `symbol`, of this crate or one it links, is translated with: a type's
-    /// decisions are read where its values are, in whichever crate.
-    pub fn decided(&self, symbol: SymbolId) -> decisions::Decided {
-        match self.linked_crate(symbol.krate) {
-            Some(linked) => linked.decisions.at(Some(symbol)),
-            None => self.decisions.at(Some(symbol)),
-        }
-    }
-
     /// The crate `key` links, when it is not the crate itself.
     pub fn linked_crate(&self, key: CrateKey) -> Option<&Linked> {
         self.linked.iter().find(|linked| linked.key == key)
@@ -264,8 +251,6 @@ pub struct Linked {
     pub key: CrateKey,
     pub name: String,
     pub origin: Origin,
-    /// What its items are translated with, which a type's values carry into this crate.
-    pub decisions: Decisions,
     pub modules: Vec<Module>,
     /// Where each of its spans is in its source.
     pub spans: Vec<Location>,

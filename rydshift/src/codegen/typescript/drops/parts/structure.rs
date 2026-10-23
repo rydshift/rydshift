@@ -6,7 +6,7 @@ use super::super::super::TsCodegen;
 use super::super::super::calls::collections::collection_namespace;
 use super::super::super::place::{PatternIndex, PatternPlace};
 use super::super::super::runtime::collection::CollectionMethod;
-use super::super::super::runtime::javascript::{ResultField, std_field_member};
+use super::super::super::runtime::javascript::{AdtField, ResultField, std_field_member};
 use crate::ir::body::{PartStep, StdPayload};
 use crate::ir::constructor::TaggedVariant;
 use crate::ir::expression::StdField;
@@ -94,7 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map(|(variant, declared)| Parts {
                         when: (!single).then(|| {
                             js.binary(
-                                js.member(place.read(self), self.naming.tag(*symbol)),
+                                js.member(place.read(self), AdtField::Tag.as_str()),
                                 BinaryOperator::StrictEquality,
                                 js.string(&declared.name),
                             )

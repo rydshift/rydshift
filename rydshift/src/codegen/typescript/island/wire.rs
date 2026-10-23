@@ -9,6 +9,7 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::{CodecMethod, IslandMember, codec};
 use crate::codegen::traits::Codegen;
+use crate::codegen::typescript::runtime::javascript::AdtField;
 use crate::ir::adt::{Adt, AdtKind, Representation, Variant};
 use crate::ir::island::Scalar;
 use crate::ir::std_item::StdType;
@@ -249,7 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .is_some_and(|fields| fields.kind == AdtKind::Enum);
         let tag = is_enum.then(|| {
             (
-                self.naming.tag(adt.symbol).to_owned(),
+                AdtField::Tag.as_str().to_owned(),
                 self.js.string(&variant.name),
             )
         });
@@ -307,23 +308,24 @@ impl<'a> TsCodegen<'_, 'a> {
                             [self.js.ident(writer), variant_number(index)],
                         ))];
                         body.extend(self.write_fields(adt, index, variant, writer, value, span));
-                        written = Some(match written {
-                            None => body,
-                            Some(rest) => {
-                                vec![self.js.if_stmt(
-                                    self.js.binary(
-                                        self.js.member(
-                                            self.js.ident(value),
-                                            self.naming.tag(adt.symbol),
+                        written =
+                            Some(match written {
+                                None => body,
+                                Some(rest) => {
+                                    vec![self.js.if_stmt(
+                                        self.js.binary(
+                                            self.js.member(
+                                                self.js.ident(value),
+                                                AdtField::Tag.as_str(),
+                                            ),
+                                            BinaryOperator::StrictEquality,
+                                            self.js.string(&variant.name),
                                         ),
-                                        BinaryOperator::StrictEquality,
-                                        self.js.string(&variant.name),
-                                    ),
-                                    body,
-                                    Some(rest),
-                                )]
-                            }
-                        });
+                                        body,
+                                        Some(rest),
+                                    )]
+                                }
+                            });
                     }
                     written.unwrap_or_default()
                 },

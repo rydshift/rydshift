@@ -62,7 +62,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut properties = Vec::new();
         if definition.kind == AdtKind::Enum {
             properties.push((
-                self.naming.tag(adt.symbol).to_string(),
+                AdtField::Tag.as_str().to_string(),
                 self.js.string(&variant.name),
             ));
         }

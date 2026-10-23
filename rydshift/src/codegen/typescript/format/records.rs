@@ -8,7 +8,7 @@ use super::super::calls::records::fixed::fixed_namespace;
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::fmt::{WriterMethod, fmt_record};
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::vec::SortLayoutField;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use crate::ir::TargetFamily;
@@ -222,6 +222,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 TargetFamily::Other => ExitCodeRecord::Debug,
             };
             return Some(self.runtime_member(RuntimeValue::ExitCode, record.as_str()));
+        }
+        // A discriminant's `Debug` names the integer it is, which generic code is handed alike.
+        if matches!(ty.peel_references(), Type::Std(StdType::Discriminant, _))
+            && formatting == FmtTrait::Debug
+        {
+            return self.fixed_trait_record(TraitRecordMember::Debug, ty);
         }
         let Some(namespace) = fixed_namespace(ty, self.krate.program.integers) else {
             self.error(

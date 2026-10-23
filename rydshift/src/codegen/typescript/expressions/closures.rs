@@ -33,7 +33,7 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         };
         let member = match self.krate.symbols.get(method) {
-            Some(symbol) => value_case(self.krate.program.names, &symbol.name),
+            Some(symbol) => value_case(&symbol.name),
             None => return self.rejected(span, "rydshift: trait method without its name"),
         };
         let Some(record) = self.trait_record(proof, span) else {
@@ -99,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let mutable = declared.is_some_and(|declared| declared.mutable);
             let hint = declared.map_or_else(
                 || "captured".to_string(),
-                |declared| value_case(self.krate.program.names, &declared.name),
+                |declared| value_case(&declared.name),
             );
             let outer = self.local_name(capture.local);
             // What has a destructor is the closure's to drop, under a live flag of its own. A
@@ -339,10 +339,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .body
                     .get()
                     .and_then(|body| body.local(param.local))
-                    .map_or_else(
-                        || "parameter".to_string(),
-                        |local| value_case(self.krate.program.names, &local.name),
-                    );
+                    .map_or_else(|| "parameter".to_string(), |local| value_case(&local.name));
                 JsParam {
                     name: self.bind_local(param.local, &wanted),
                     ty: Some(self.compile_type(&param.ty)),

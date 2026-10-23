@@ -4,8 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::listed;
 use super::strategy::{
-    Bounds, Equality, Fieldless, Formatting, Imports, Integers, Names, Panics, Single, Specifier,
-    Strategy, Strings, Tag,
+    Bounds, Formatting, Imports, Integers, Panics, Single, Specifier, Strategy, Strings,
 };
 
 /// `Settings`, a field of a strategy for each decision, by the key a scope sets it by.
@@ -87,16 +86,8 @@ settings! {
     bounds: Bounds => "bounds",
     /// How an `f32` is computed.
     single: Single => "f32",
-    /// What `==` and `!=` compare.
-    equality: Equality => "equality",
-    /// How the values of an enum whose variants hold nothing are written.
-    fieldless: Fieldless => "fieldless",
-    /// The key a value of an enum carries the name of its variant under.
-    tag: Tag => "tag",
     /// How `format_args!` is written.
     formatting: Formatting => "formatting",
-    /// How a Rust name is written in the output.
-    names: Names => "naming",
     /// How a module of the output names the modules it imports.
     imports: Imports => "imports",
     /// What generated code imports the runtime by.
