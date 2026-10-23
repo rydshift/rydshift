@@ -11,7 +11,7 @@ use oxc_allocator::Allocator;
 use super::super::TsCodegen;
 use super::super::index::CrateIndex;
 use super::super::naming::Naming;
-use super::super::paths::{module_file, relative_specifier, worker_file};
+use super::super::paths::{module_file, relative_specifier, styled_address, worker_file};
 use super::BrowserFunction;
 use crate::codegen::traits::{Diagnostics, Items, OutputFile};
 use crate::ir::Crate;
@@ -89,7 +89,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: a worker's function is in no module of the crate",
             );
         };
-        let specifier = relative_specifier(&module_file(self.krate, self.module), &file);
+        let specifier = styled_address(
+            relative_specifier(&module_file(self.krate, self.module), &file),
+            self.krate.linking.imports,
+        );
         let url = js.construct(
             js.ident("URL"),
             [js.string(&specifier), js.import_meta_url()],

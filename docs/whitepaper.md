@@ -438,8 +438,9 @@ one that keeps exact parity.
 ### 5.12 Modules and output layout
 
 - **Strategies:** one ES module per Rust module with relative imports, or a single
-  output file with namespaces. The import extension style (`.ts`, `.js` or none)
-  and the runtime library specifier are configurable.
+  output file with namespaces. The import extension style (`imports`: `ts`, `js` or
+  `none`) and the runtime library specifier (`runtime`) are configurable, for the
+  whole program, as every module names the others alike.
 - **Default:** one ES module per Rust module, with `.ts` relative imports and
   the runtime imported from `@rydshift/mirror`. A library crate's root is
   `index.ts`; a binary crate's is `bin/<name>.ts`, an entry module that runs

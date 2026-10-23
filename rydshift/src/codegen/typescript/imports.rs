@@ -6,7 +6,7 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 
 use super::TsCodegen;
 use super::island::has_island;
-use super::paths::{import_specifier, island_loader_file, module_file, relative_specifier};
+use super::paths::{import_specifier, island_loader_file, module_file, relative_specifier, styled};
 use super::runtime::island::ISLAND_BINDING;
 use super::runtime::process::ProcessMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
@@ -14,6 +14,15 @@ use crate::ir::symbol::{ModuleId, SpanId};
 use crate::ir::{CrateKind, Entry, Termination};
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// What the module imports the runtime by.
+    fn runtime_module(&self) -> &str {
+        self.krate
+            .linking
+            .runtime
+            .as_deref()
+            .unwrap_or(RUNTIME_MODULE)
+    }
+
     /// The module's imports: the runtime's values and types, other modules, then the crate's
     /// island.
     pub(super) fn import_statements(&self) -> Vec<Statement<'a>> {
@@ -25,15 +34,18 @@ impl<'a> TsCodegen<'_, 'a> {
         let is_binary_root =
             matches!(self.krate.kind, CrateKind::Binary { .. }) && self.module.path.is_empty();
         if is_binary_root && has_island(self.krate) && self.island_local.borrow().is_none() {
-            statements.push(js.import_for_effect(&relative_specifier(
-                &own_file,
-                &island_loader_file(self.krate),
+            statements.push(js.import_for_effect(&styled(
+                relative_specifier(&own_file, &island_loader_file(self.krate)),
+                self.krate.linking.imports,
             )));
         }
         if is_binary_root && let Some(local) = self.island_local.borrow().as_ref() {
             statements.push(js.import(
                 &[(ISLAND_BINDING.to_string(), local.clone())],
-                &relative_specifier(&own_file, &island_loader_file(self.krate)),
+                &styled(
+                    relative_specifier(&own_file, &island_loader_file(self.krate)),
+                    self.krate.linking.imports,
+                ),
                 false,
             ));
         }
@@ -49,7 +61,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         if !values.is_empty() {
-            statements.push(js.import(&values, RUNTIME_MODULE, false));
+            statements.push(js.import(&values, self.runtime_module(), false));
         }
         let types: Vec<(String, String)> = self
             .runtime_types
@@ -69,7 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         if !types.is_empty() {
-            statements.push(js.import(&types, RUNTIME_MODULE, true));
+            statements.push(js.import(&types, self.runtime_module(), true));
         }
         let mut by_module: BTreeMap<ModuleId, Vec<(String, String)>> = BTreeMap::new();
         for (id, local) in self.imports.borrow().iter() {
@@ -110,7 +122,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
         if let (false, Some(local)) = (is_binary_root, self.island_local.borrow().as_ref()) {
-            let specifier = relative_specifier(&own_file, &island_loader_file(self.krate));
+            let specifier = styled(
+                relative_specifier(&own_file, &island_loader_file(self.krate)),
+                self.krate.linking.imports,
+            );
             statements.push(js.import(
                 &[(ISLAND_BINDING.to_string(), local.clone())],
                 &specifier,

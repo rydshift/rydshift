@@ -270,16 +270,21 @@ the opt-in. Unknown keys are errors.
 build, `[translation.modules."crate::path"]` for a module and the modules in it, and
 `#[cfg_attr(rydshift, rydshift::translate(decision = "strategy"))]` for an item or a module
 (behind `cfg_attr`, since rustc knows the `rydshift` tool only in rydshift's sessions). Each is
-read once into typed `Settings` (`translation.rs`), and an item is translated with the
+read once into typed `Settings` (`translation/`), and an item is translated with the
 innermost setting: its own attribute, then each item and module around it, a module's table
 after its attribute, then `[translation]`, then the default (`resolve/translation.rs`). A
 decision or strategy that does not exist, a decision set twice in one scope, and a table that
 names no module of a crate of the package are errors. The build notes what `rydshift.toml`
 decides away from the defaults, and each session each attribute that does, at its item. The
 decisions so far: `integers`, `wrapping` or `checked`, which the crate's overflow mode
-(`Overflows`) carries for every item that differs from the rest of the crate, or `bigint`. A
-strategy that decides how values are held (`bigint`) is the program's and is set in
-`[translation]` alone: a value made in one scope is read in another.
+(`Overflows`) carries for every item that differs from the rest of the crate, or `bigint`. Then `imports`, `ts` (the default), `js` or
+`none`: how the output's modules name one another, by their files, by the `.js` files they are
+compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
+bundler finds); and `runtime`, the specifier generated code imports the runtime by. Both are
+`ir::Linking`. A strategy that decides how values are held (`bigint`) or how the output's files
+link is the program's and is set in `[translation]` alone: a value made in one scope is read in
+another. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
+`Settings` has a field for each (`translation/settings.rs`).
 
 Under `bigint`, `isize` and `usize` are bigints (`ir::PointerSized`, the runtime's `UsizeWide`
 and `IsizeWide`), and the runtime still counts in numbers. The resolver notes where the
@@ -292,7 +297,8 @@ as it is. What no signature shows is handled where it is generated: an index the
 (`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
 crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
 A registry entry says how its translation holds them, and a program imports only one held alike.
-The runner builds `fixtures` a second time under `bigint` (`test_runner/strategies.rs`).
+The runner builds `fixtures` a second time under `bigint`, and again with `imports = "js"` and
+`runtime` named otherwise (`test_runner/strategies.rs`), which Deno runs with sloppy imports.
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
 `wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs threads (an island

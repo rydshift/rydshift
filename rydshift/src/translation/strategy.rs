@@ -1,0 +1,109 @@
+//! The strategies of each decision, as a scope writes them.
+
+use serde::{Deserialize, Serialize};
+
+/// What a decision is set to.
+pub trait Strategy: Sized + Clone {
+    /// The strategy `text` names.
+    fn parse(text: &str) -> Option<Self>;
+    /// The strategy as a scope writes it.
+    fn as_text(&self) -> String;
+    /// What `parse` takes, for a message: the names of the strategies, or what a value is.
+    fn named() -> Vec<&'static str>;
+    /// Whether it is the program's, which every crate of it shares, so that it is set in
+    /// `[translation]` alone: it decides how values are held, or how the output's files are
+    /// linked, and a value made in one scope is read in another.
+    fn build_only(&self) -> bool;
+}
+
+/// A decision's strategies, each a name; `build only` marks those that are the program's.
+macro_rules! strategies {
+    (
+        $(#[$meta:meta])* $name:ident {
+            $($(#[$variant_meta:meta])* $variant:ident => $text:literal $(, build only $build:tt)?;)+
+        }
+    ) => {
+        $(#[$meta])*
+        #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+        pub enum $name {
+            $($(#[$variant_meta])* $variant,)+
+        }
+
+        impl $name {
+            pub const ALL: &'static [$name] = &[$($name::$variant,)+];
+
+            pub const fn as_str(self) -> &'static str {
+                match self {
+                    $($name::$variant => $text,)+
+                }
+            }
+        }
+
+        impl Strategy for $name {
+            fn parse(text: &str) -> Option<Self> {
+                Self::ALL.iter().copied().find(|strategy| strategy.as_str() == text)
+            }
+
+            fn as_text(&self) -> String {
+                self.as_str().to_owned()
+            }
+
+            fn named() -> Vec<&'static str> {
+                Self::ALL.iter().map(|strategy| strategy.as_str()).collect()
+            }
+
+            fn build_only(&self) -> bool {
+                match self {
+                    $($name::$variant => strategies!(@build $($build)?),)+
+                }
+            }
+        }
+    };
+    (@build) => { false };
+    (@build $build:tt) => { true };
+}
+
+strategies! {
+    /// What an integer operation that overflows does, or how integers are held.
+    Integers {
+        /// It wraps around, as a release build's does.
+        Wrapping => "wrapping";
+        /// It panics, as a debug build's does.
+        Checked => "checked";
+        /// `isize` and `usize` are bigints, as the wider integers are, so every integer is
+        /// exact; an overflow does what the crate's profile says.
+        Bigint => "bigint", build only !;
+    }
+}
+
+strategies! {
+    /// How a module of the output names a module it imports: by its `.ts` file, by the `.js`
+    /// file it is compiled to, or by its path alone, which a bundler resolves.
+    Imports {
+        Ts => "ts", build only !;
+        Js => "js", build only !;
+        None => "none", build only !;
+    }
+}
+
+/// The specifier generated code imports the runtime by, in place of `@rydshift/mirror`.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct Specifier(pub String);
+
+impl Strategy for Specifier {
+    fn parse(text: &str) -> Option<Self> {
+        (!text.trim().is_empty() && text.trim() == text).then(|| Specifier(text.to_owned()))
+    }
+
+    fn as_text(&self) -> String {
+        self.0.clone()
+    }
+
+    fn named() -> Vec<&'static str> {
+        vec!["a module specifier"]
+    }
+
+    fn build_only(&self) -> bool {
+        true
+    }
+}

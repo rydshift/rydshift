@@ -14,11 +14,10 @@ use crate::translation::{Integers, Settings};
 /// The path of the attribute: `rydshift::translate`.
 const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
 
-/// Why `written`, a decision that decides how values are held, is set in no scope narrower than
-/// the build.
+/// Why `written`, a decision that is the program's, is set in no scope narrower than the build.
 fn only_for_the_build(written: &str) -> String {
     format!(
-        "rydshift: `{written}` decides how values are held, which every crate of the program shares: it is set in `[translation]` alone"
+        "rydshift: `{written}` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone"
     )
 }
 
@@ -59,7 +58,7 @@ impl<'tcx> Resolver<'tcx> {
         }
         self.current.set(current);
         for scoped in &self.translation.modules {
-            if let Some(written) = scoped.settings.representation() {
+            if let Some(written) = scoped.settings.build_only() {
                 self.error_unplaced(format!(
                     "{} (`[translation.modules.\"{}\"]`)",
                     only_for_the_build(&written),
@@ -96,9 +95,9 @@ impl<'tcx> Resolver<'tcx> {
             for entry in &list {
                 if let Err(message) = self.set_from(&mut settings, entry) {
                     self.error(entry.span(), format!("rydshift: {message}"));
-                } else if let Some(written) = settings.representation() {
+                } else if let Some(written) = settings.build_only() {
                     self.error(entry.span(), only_for_the_build(&written));
-                    settings.integers = None;
+                    settings = settings.scoped();
                 }
             }
         }
@@ -115,22 +114,18 @@ impl<'tcx> Resolver<'tcx> {
         settings.set(key.as_str(), value.as_str())
     }
 
-    /// What `[translation.modules]` sets for `module`, but what decides how values are held,
-    /// which is reported.
+    /// What `[translation.modules]` sets for `module`, but what is the program's, which is
+    /// reported.
     fn table_settings(&self, module: LocalDefId) -> Settings {
         let path = module_path(self.tcx, module);
-        let mut settings = self
-            .translation
+        self.translation
             .modules
             .iter()
             .filter(|scoped| scoped.module.segments == path)
             .fold(Settings::default(), |settings, scoped| {
                 settings.within(&scoped.settings)
-            });
-        if settings.representation().is_some() {
-            settings.integers = None;
-        }
-        settings
+            })
+            .scoped()
     }
 
     /// What decides the translation of `def`: its own attribute, then that of each item and

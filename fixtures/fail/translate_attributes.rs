@@ -14,7 +14,7 @@ pub fn word(value: u8) -> u8 {
 }
 
 #[rydshift::translate(numbers = "wrapping")]
-//~^ ERROR rydshift: `numbers` is no translation decision: the decisions are `integers`
+//~^ ERROR rydshift: `numbers` is no translation decision: the decisions are `integers`, `imports` and `runtime`
 pub fn unknown_decision(value: u8) -> u8 {
     value
 }
@@ -33,7 +33,7 @@ pub fn twice(value: u8) -> u8 {
 
 // How values are held is one decision for the whole program, which a scope cannot narrow.
 #[rydshift::translate(integers = "bigint")]
-//~^ ERROR rydshift: `integers = "bigint"` decides how values are held, which every crate of the program shares: it is set in `[translation]` alone
+//~^ ERROR rydshift: `integers = "bigint"` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone
 pub fn held(value: usize) -> usize {
     value
 }

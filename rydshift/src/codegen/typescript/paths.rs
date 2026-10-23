@@ -3,6 +3,7 @@
 use std::path::{Component, Path, PathBuf};
 
 use crate::ir::{Crate, CrateKind, Module, Origin};
+use crate::translation::Imports;
 
 /// The names a library's root module, its binaries and its dependencies take at the top of the
 /// output.
@@ -109,10 +110,31 @@ pub fn worker_file(krate: &Crate, module: &Module, entry: &str) -> PathBuf {
     file.with_file_name(format!("{stem}.worker.{entry}.ts"))
 }
 
+/// `specifier`, a module's `.ts` file, as the output's modules name one another: by the file, by
+/// the `.js` file it is compiled to, or by its path alone.
+pub fn styled(specifier: String, imports: Imports) -> String {
+    match (imports, specifier.strip_suffix(".ts")) {
+        (Imports::Js, Some(path)) => format!("{path}.js"),
+        (Imports::None, Some(path)) => path.to_owned(),
+        (Imports::Ts, _) | (Imports::Js | Imports::None, None) => specifier,
+    }
+}
+
+/// `styled`, for the address a worker is started from, which names a file: with no extension
+/// in its imports, the output's modules are bundled, which find a worker by its `.ts` file.
+pub fn styled_address(specifier: String, imports: Imports) -> String {
+    match imports {
+        Imports::Js => styled(specifier, imports),
+        Imports::Ts | Imports::None => specifier,
+    }
+}
+
 /// The specifier the file `from` imports a module of `krate`, or of a crate it links, by.
 pub fn import_specifier(from: &Path, krate: &Crate, module: &Module) -> String {
     match module_location(krate, module) {
-        ModuleLocation::File(file) => relative_specifier(from, &file),
+        ModuleLocation::File(file) => {
+            styled(relative_specifier(from, &file), krate.linking.imports)
+        }
         ModuleLocation::Published {
             specifier,
             path: None,
@@ -211,5 +233,23 @@ mod tests {
             relative_specifier(Path::new("a/b.ts"), Path::new("c/d.ts")),
             "../c/d.ts"
         );
+    }
+
+    #[test]
+    fn a_module_is_named_by_its_file_its_compiled_file_or_its_path() {
+        use super::{styled, styled_address};
+        use crate::translation::Imports;
+        let specifier = || "../a/b.ts".to_owned();
+        assert_eq!(styled(specifier(), Imports::Ts), "../a/b.ts");
+        assert_eq!(styled(specifier(), Imports::Js), "../a/b.js");
+        assert_eq!(styled(specifier(), Imports::None), "../a/b");
+        // What is no module is named as it is.
+        assert_eq!(
+            styled("./codec.wasm".to_owned(), Imports::Js),
+            "./codec.wasm"
+        );
+        // A worker is started from a file, which a bundler finds by its own.
+        assert_eq!(styled_address(specifier(), Imports::None), "../a/b.ts");
+        assert_eq!(styled_address(specifier(), Imports::Js), "../a/b.js");
     }
 }

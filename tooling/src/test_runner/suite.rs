@@ -72,6 +72,7 @@ pub(super) fn run_suite(
     variant: &Variant,
 ) -> Result<SuiteReport, RunnerError> {
     let root = tools.root.as_path();
+    let deno_arguments = variant.deno_arguments();
     let binary_names = if config.is_full() {
         list_binaries(root, suite)?
     } else {
@@ -169,7 +170,7 @@ pub(super) fn run_suite(
                     &name,
                     root,
                     &root.join(&generated_directory),
-                    variant.import_map.as_deref(),
+                    &deno_arguments,
                     config.verbose,
                 ),
             )
@@ -222,6 +223,7 @@ fn run_entries(
     variant: &Variant,
 ) -> Result<(), RunnerError> {
     let root = tools.root.as_path();
+    let deno_arguments = variant.deno_arguments();
     let panic_directory = root
         .join("target/rydshift-run")
         .join(output_name(suite, variant));
@@ -239,7 +241,7 @@ fn run_entries(
         package: suite.package,
         output_directory: &generated_directory,
         panic_directory: &panic_directory,
-        import_map: variant.import_map.as_deref(),
+        deno_arguments: &deno_arguments,
         verbose: config.verbose,
     };
     let mut jobs = Vec::new();

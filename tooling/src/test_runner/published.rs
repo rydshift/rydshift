@@ -84,9 +84,25 @@ pub(super) struct Variant {
     pub(super) import_map: Option<PathBuf>,
     /// The settings the build reads, in place of the package's `rydshift.toml`.
     pub(super) config: Option<PathBuf>,
+    /// Whether the generated code names its modules by other than their `.ts` files, which
+    /// Deno resolves only with sloppy imports.
+    pub(super) sloppy_imports: bool,
 }
 
 impl Variant {
+    /// What Deno runs the generated code with, beside `-A`.
+    pub(super) fn deno_arguments(&self) -> Vec<std::ffi::OsString> {
+        let mut arguments = Vec::new();
+        if let Some(import_map) = &self.import_map {
+            arguments.push("--import-map".into());
+            arguments.push(import_map.clone().into_os_string());
+        }
+        if self.sloppy_imports {
+            arguments.push("--sloppy-imports".into());
+        }
+        arguments
+    }
+
     /// The build of a suite as it is.
     pub(super) fn plain() -> Variant {
         Variant {
@@ -95,6 +111,7 @@ impl Variant {
             resolutions: BTreeMap::new(),
             import_map: None,
             config: None,
+            sloppy_imports: false,
         }
     }
 }
@@ -175,6 +192,7 @@ pub(super) fn publish(
         resolutions,
         import_map: Some(import_map),
         config: None,
+        sloppy_imports: false,
     }))
 }
 

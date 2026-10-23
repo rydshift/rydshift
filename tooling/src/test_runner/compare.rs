@@ -289,8 +289,9 @@ pub(super) struct EntryRunner<'run> {
     pub(super) output_directory: &'run Path,
     /// Where each side of an entry leaves its panic message.
     pub(super) panic_directory: &'run Path,
-    /// The import map the generated code runs with, when it imports published packages.
-    pub(super) import_map: Option<&'run Path>,
+    /// What Deno runs the generated code with: the import map of the published packages it
+    /// imports, and sloppy imports where it names its modules by other than their files.
+    pub(super) deno_arguments: &'run [std::ffi::OsString],
     pub(super) verbose: bool,
 }
 
@@ -334,10 +335,9 @@ impl EntryRunner<'_> {
         let native = self.outcome(native_command, &native_panic)?;
         let generated_panic = self.panic_file(module, entry, "generated")?;
         let mut generated_command = Command::new("deno");
-        generated_command.args(["run", "-A"]);
-        if let Some(import_map) = self.import_map {
-            generated_command.arg("--import-map").arg(import_map);
-        }
+        generated_command
+            .args(["run", "-A"])
+            .args(self.deno_arguments);
         generated_command
             .arg("tooling/fixture-driver.ts")
             .arg(module_file(self.output_directory, module))

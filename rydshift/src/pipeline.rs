@@ -237,6 +237,7 @@ impl Resolved<'_> {
             overflow: &self.krate.overflow,
             pointer_sized: self.krate.pointer_sized,
             pointer_sites: &self.krate.pointer_sites,
+            linking: &self.krate.linking,
             target_family: self.krate.target_family,
             table_group: self.krate.table_group,
             links: self.krate.linked.iter().map(|linked| linked.key).collect(),

@@ -103,6 +103,24 @@ pub enum PointerSized {
     Bigint,
 }
 
+/// How the files of a crate's output name one another and the runtime, which every crate of a
+/// program shares.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct Linking {
+    pub imports: crate::translation::Imports,
+    /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
+    pub runtime: Option<String>,
+}
+
+impl Default for Linking {
+    fn default() -> Linking {
+        Linking {
+            imports: crate::translation::Imports::Ts,
+            runtime: None,
+        }
+    }
+}
+
 /// The family of the target a crate is compiled for, where what the standard library writes
 /// depends on it: an `ExitCode`'s `Debug` is a Unix exit status on a Unix target.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -139,6 +157,8 @@ pub struct Crate {
     pub overflow: Overflows,
     /// How the crate holds `isize` and `usize`.
     pub pointer_sized: PointerSized,
+    /// How the files of its output name one another and the runtime.
+    pub linking: Linking,
     /// Where each standard function the crate calls has pointer-sized integers of its own, for
     /// a crate that holds them as bigints, which converts them at each call.
     pub pointer_sites: Vec<(pointer::StdCallee, pointer::PointerSites)>,

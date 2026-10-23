@@ -4,157 +4,19 @@
 //! typed strategies. A construct is translated with the setting of the innermost scope that
 //! has one, out to the default.
 
+mod settings;
+mod strategy;
+
 use serde::{Deserialize, Serialize};
 
-use crate::ir::PointerSized;
+pub use settings::Settings;
+pub use strategy::{Imports, Integers};
+
+use crate::ir::{Linking, PointerSized};
 use crate::island::path::ItemPath;
 
-/// What an integer operation that overflows does, or how integers are held.
-#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Integers {
-    /// It wraps around, as a release build's does.
-    Wrapping,
-    /// It panics, as a debug build's does.
-    Checked,
-    /// `isize` and `usize` are bigints, as the wider integers are, so every integer is exact;
-    /// an overflow does what the crate's profile says.
-    Bigint,
-}
-
-impl Integers {
-    const ALL: [Integers; 3] = [Integers::Wrapping, Integers::Checked, Integers::Bigint];
-
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Integers::Wrapping => "wrapping",
-            Integers::Checked => "checked",
-            Integers::Bigint => "bigint",
-        }
-    }
-
-    /// Whether it decides how values are held, which every crate of a program shares: it is
-    /// set in `[translation]` alone, since a value made in one scope is read in another.
-    pub const fn is_representation(self) -> bool {
-        match self {
-            Integers::Wrapping | Integers::Checked => false,
-            Integers::Bigint => true,
-        }
-    }
-}
-
-/// A decision a scope can set, by its key.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Decision {
-    Integers,
-}
-
-impl Decision {
-    const ALL: [Decision; 1] = [Decision::Integers];
-
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Decision::Integers => "integers",
-        }
-    }
-
-    fn parse(key: &str) -> Option<Decision> {
-        Decision::ALL
-            .into_iter()
-            .find(|decision| decision.as_str() == key)
-    }
-
-    /// The strategies of the decision, as a scope writes them.
-    fn strategies(self) -> Vec<&'static str> {
-        match self {
-            Decision::Integers => Integers::ALL
-                .iter()
-                .map(|strategy| strategy.as_str())
-                .collect(),
-        }
-    }
-}
-
-/// What one scope sets: every decision it leaves unset is its enclosing scope's.
-#[derive(Serialize, Deserialize, Clone, Default, PartialEq, Eq, Debug)]
-#[serde(deny_unknown_fields)]
-pub struct Settings {
-    pub integers: Option<Integers>,
-}
-
-impl Settings {
-    /// Sets the decision `key` to the strategy `value`, as a scope writes them.
-    pub fn set(&mut self, key: &str, value: &str) -> Result<(), String> {
-        let Some(decision) = Decision::parse(key) else {
-            let known: Vec<&str> = Decision::ALL
-                .iter()
-                .map(|decision| decision.as_str())
-                .collect();
-            return Err(format!(
-                "`{key}` is no translation decision: the decisions are {}",
-                listed(&known)
-            ));
-        };
-        let unknown = || {
-            format!(
-                "`{value}` is no strategy of `{key}`: its strategies are {}",
-                listed(&decision.strategies())
-            )
-        };
-        match decision {
-            Decision::Integers => {
-                let strategy = Integers::ALL
-                    .into_iter()
-                    .find(|strategy| strategy.as_str() == value)
-                    .ok_or_else(unknown)?;
-                if self.integers.replace(strategy).is_some() {
-                    return Err(format!("`{key}` is set twice"));
-                }
-            }
-        }
-        Ok(())
-    }
-
-    /// These settings, with what they leave unset taken from `outer`.
-    pub fn within(&self, outer: &Settings) -> Settings {
-        Settings {
-            integers: self.integers.or(outer.integers),
-        }
-    }
-
-    pub fn is_empty(&self) -> bool {
-        self == &Settings::default()
-    }
-
-    /// The first decision these settings set that decides how values are held, as written.
-    pub fn representation(&self) -> Option<String> {
-        self.integers
-            .filter(|integers| integers.is_representation())
-            .map(|integers| {
-                format!(
-                    "{} = \"{}\"",
-                    Decision::Integers.as_str(),
-                    integers.as_str()
-                )
-            })
-    }
-
-    /// Each decision these settings set, as a scope writes it.
-    pub fn written(&self) -> Vec<String> {
-        self.integers
-            .map(|integers| {
-                format!(
-                    "{} = \"{}\"",
-                    Decision::Integers.as_str(),
-                    integers.as_str()
-                )
-            })
-            .into_iter()
-            .collect()
-    }
-}
-
 /// `a`, `a` and `b`, or `a`, `b` and `c`, each in backticks.
-fn listed(names: &[&str]) -> String {
+pub(crate) fn listed(names: &[&str]) -> String {
     let quoted: Vec<String> = names.iter().map(|name| format!("`{name}`")).collect();
     match quoted.split_last() {
         Some((last, [])) => last.clone(),
@@ -187,6 +49,18 @@ impl Translation {
         match self.build.integers {
             Some(Integers::Bigint) => PointerSized::Bigint,
             Some(Integers::Wrapping | Integers::Checked) | None => PointerSized::Number,
+        }
+    }
+
+    /// How the files of the build's output name one another and the runtime.
+    pub fn linking(&self) -> Linking {
+        Linking {
+            imports: self.build.imports.unwrap_or(Imports::Ts),
+            runtime: self
+                .build
+                .runtime
+                .as_ref()
+                .map(|specifier| specifier.0.clone()),
         }
     }
 
@@ -244,7 +118,7 @@ mod tests {
         let mut settings = Settings::default();
         assert_eq!(
             settings.set("integer", "wrapping"),
-            Err("`integer` is no translation decision: the decisions are `integers`".to_owned())
+            Err("`integer` is no translation decision: the decisions are `integers`, `imports` and `runtime`".to_owned())
         );
         assert_eq!(
             settings.set("integers", "saturating"),
@@ -265,6 +139,7 @@ mod tests {
         let translation = Translation {
             build: Settings {
                 integers: Some(Integers::Wrapping),
+                ..Settings::default()
             },
             modules: vec![ModuleSettings {
                 module: ItemPath {
@@ -273,6 +148,7 @@ mod tests {
                 },
                 settings: Settings {
                     integers: Some(Integers::Checked),
+                    ..Settings::default()
                 },
             }],
         };
@@ -289,9 +165,11 @@ mod tests {
     fn an_inner_scope_keeps_what_it_sets_and_takes_the_rest_from_outside() {
         let outer = Settings {
             integers: Some(Integers::Checked),
+            ..Settings::default()
         };
         let inner = Settings {
             integers: Some(Integers::Wrapping),
+            ..Settings::default()
         };
         assert_eq!(inner.within(&outer).integers, Some(Integers::Wrapping));
         assert_eq!(

@@ -477,6 +477,7 @@ pub fn resolve_crate<'tcx>(
             overflow,
             pointer_sized: resolver.pointer_sized(),
             pointer_sites: resolver.pointer_sites.take().into_iter().collect(),
+            linking: resolver.translation.linking(),
             target_family: if tcx
                 .sess
                 .target

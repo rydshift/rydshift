@@ -78,7 +78,7 @@ pub(super) fn run_binary(
     name: &str,
     root: &Path,
     output_directory: &Path,
-    import_map: Option<&Path>,
+    deno_arguments: &[std::ffi::OsString],
     verbose: bool,
 ) -> Result<EntryReport, RunnerError> {
     let native_path = required_binary(root, name)?;
@@ -87,10 +87,7 @@ pub(super) fn run_binary(
     let native = run_command(native_command, root, RUN_TIMEOUT, verbose)?;
     let generated_path = output_directory.join("bin").join(format!("{name}.ts"));
     let mut generated_command = Command::new("deno");
-    generated_command.arg("run").arg("-A");
-    if let Some(import_map) = import_map {
-        generated_command.arg("--import-map").arg(import_map);
-    }
+    generated_command.arg("run").arg("-A").args(deno_arguments);
     generated_command.arg(generated_path);
     let generated = run_command(generated_command, root, RUN_TIMEOUT, verbose)?;
     Ok(compare_binary(name, &native, &generated))
