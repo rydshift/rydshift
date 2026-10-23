@@ -294,14 +294,17 @@ binds to a local is kept for it (`keeps_template_arguments`) in place of being e
 `none`: how the output's modules name one another, by their files, by the `.js` files they are
 compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
 bundler finds); and `runtime`, the specifier generated code imports the runtime by. Then
-`panics`, `throw`, `abort` or `immediate-abort`, by default what the profile's `panic` says
+`naming`, `camel` or `preserve`, how a Rust name is written (`names.rs`'s `value_case`), the
+program's since names cross every scope; `panics`, `throw`, `abort` or `immediate-abort`, by default what the profile's `panic` says
 (`Resolver::program`): under an abort every module tells the runtime so first
 (`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
 compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
 host the panic's message before it traps. A strategy that decides how values are held
 (`bigint`), how the output's files link, or what the runtime does is the program's
 (`ir::Program`, which every crate carries) and is set in `[translation]` alone: a value made
-in one scope is read in another. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
+in one scope is read in another. What of it a published translation shares with the program
+that imports it (`ir::Interface`: how `isize` and `usize` are held, the naming and the runtime's
+specifier) is in its registry entry, and a program imports only one that shares it. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
 `Settings` has a field for each (`translation/settings.rs`).
 
 Under `bigint`, `isize` and `usize` are bigints (`ir::PointerSized`, the runtime's `UsizeWide`
@@ -315,8 +318,9 @@ as it is. What no signature shows is handled where it is generated: an index the
 (`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
 crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
 A registry entry says how its translation holds them, and a program imports only one held alike.
-The runner builds `fixtures` a second time under `bigint`, and again with `imports = "js"` and
-`runtime` named otherwise (`test_runner/strategies.rs`), which Deno runs with sloppy imports.
+The runner builds `fixtures` a second time under `bigint`, again with `imports = "js"` and
+`runtime` named otherwise, which Deno runs with sloppy imports, and again under
+`naming = "preserve"`, whose entries it calls by their Rust names (`test_runner/strategies.rs`).
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
 `wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs threads (an island

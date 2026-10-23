@@ -17,8 +17,8 @@ use super::{
     PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV, WASM_ENV,
 };
 use crate::codegen::typescript::Wasm;
+use crate::ir::Interface;
 use crate::ir::Origin;
-use crate::ir::PointerSized;
 use crate::island::path::Forced;
 use crate::link::ItemPath;
 use crate::translation::Translation;
@@ -88,7 +88,7 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             }),
             Some(_),
         ) if links.is_some() => {
-            match dependency_origin(rustc_args, crate_name, translation.pointer_sized()) {
+            match dependency_origin(rustc_args, crate_name, &translation.interface()) {
                 Ok((origin, absent)) => Some(Role::Dependency { origin, absent }),
                 Err(message) => {
                     eprintln!("error: {message}");
@@ -195,7 +195,7 @@ fn compiled(rustc_args: &[String]) -> Option<Compiled<'_>> {
 fn dependency_origin(
     rustc_args: &[String],
     crate_name: &str,
-    pointer_sized: PointerSized,
+    interface: &Interface,
 ) -> Result<(Origin, BTreeSet<ItemPath>), String> {
     let version = std::env::var("CARGO_PKG_VERSION").map_err(|error| {
         format!(
@@ -203,7 +203,7 @@ fn dependency_origin(
         )
     })?;
     let registry = Registry::load()?;
-    match registry.find(crate_name, &version, &features(rustc_args), pointer_sized) {
+    match registry.find(crate_name, &version, &features(rustc_args), interface) {
         Some(entry) => Ok((
             Origin::Published {
                 specifier: entry.specifier.clone(),

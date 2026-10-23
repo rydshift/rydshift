@@ -13,6 +13,7 @@ use crate::ir::std_item::StdType;
 use crate::ir::symbol::{ModuleId, SymbolId};
 use crate::ir::types::Type;
 use crate::ir::{Crate, CrateKind};
+use crate::translation::Names;
 
 /// How an item's Rust name becomes its output name.
 enum NameCase {
@@ -77,8 +78,8 @@ pub(super) fn associated_drop_member(name: &str) -> String {
     format!("{name}_drop")
 }
 
-pub(super) fn associated_bound_member(name: &str, bound_index: usize) -> String {
-    format!("{}_{bound_index}", value_case(name))
+pub(super) fn associated_bound_member(names: Names, name: &str, bound_index: usize) -> String {
+    format!("{}_{bound_index}", value_case(names, name))
 }
 
 /// The name a module binds a runtime export under when an item of its own has that name.
@@ -100,10 +101,12 @@ impl InherentMemberName {
         }
     }
 
-    fn output(&self, rust_name: &str) -> String {
-        match self {
-            Self::Constructor => "make".to_string(),
-            Self::Ordinary => value_case(rust_name),
+    fn output(&self, names: Names, rust_name: &str) -> String {
+        match (self, names) {
+            (Self::Constructor, Names::Camel) => "make".to_string(),
+            (Self::Constructor, Names::Preserve) | (Self::Ordinary, _) => {
+                value_case(names, rust_name)
+            }
         }
     }
 }
@@ -163,7 +166,8 @@ impl Naming {
                             .filter_map(|method| method.default.as_ref())
                         {
                             if let Some(symbol) = krate.symbols.get(function.symbol) {
-                                let binding = scope.fresh(&value_case(&symbol.name));
+                                let binding =
+                                    scope.fresh(&value_case(krate.program.names, &symbol.name));
                                 naming.symbols.insert(
                                     function.symbol,
                                     ItemName {
@@ -183,7 +187,8 @@ impl Naming {
                     }
                     Item::Impl(implementation) => {
                         if let Some(symbol) = krate.symbols.get(implementation.symbol) {
-                            let binding = scope.fresh(&value_case(&symbol.name));
+                            let binding =
+                                scope.fresh(&value_case(krate.program.names, &symbol.name));
                             naming.symbols.insert(
                                 implementation.symbol,
                                 ItemName {
@@ -201,7 +206,8 @@ impl Naming {
                         for function in &implementation.functions {
                             if !on_its_type && let Some(symbol) = krate.symbols.get(function.symbol)
                             {
-                                let binding = scope.fresh(&value_case(&symbol.name));
+                                let binding =
+                                    scope.fresh(&value_case(krate.program.names, &symbol.name));
                                 naming.symbols.insert(
                                     function.symbol,
                                     ItemName {
@@ -215,7 +221,8 @@ impl Naming {
                         }
                         for constant in &implementation.associated_constants {
                             if let Some(symbol) = krate.symbols.get(constant.symbol) {
-                                let binding = scope.fresh(&value_case(&symbol.name));
+                                let binding =
+                                    scope.fresh(&value_case(krate.program.names, &symbol.name));
                                 naming.symbols.insert(
                                     constant.symbol,
                                     ItemName {
@@ -235,7 +242,7 @@ impl Naming {
                 {
                     let wanted = match case {
                         NameCase::Kept => symbol.name.clone(),
-                        NameCase::Value => value_case(&symbol.name),
+                        NameCase::Value => value_case(krate.program.names, &symbol.name),
                     };
                     // A JavaScript caller gets a promise under the function's own name.
                     let binding = if matches!(item, Item::Function(function) if promises(function))
@@ -331,10 +338,10 @@ impl Naming {
                                 fields.reserve(AdtField::Tag.as_str());
                             }
                             for (field_index, field) in variant.fields.iter().enumerate() {
-                                let wanted = field
-                                    .name
-                                    .as_deref()
-                                    .map_or_else(|| field_index.to_string(), value_case);
+                                let wanted = field.name.as_deref().map_or_else(
+                                    || field_index.to_string(),
+                                    |name| value_case(krate.program.names, name),
+                                );
                                 self.fields.insert(
                                     (adt.symbol, variant_index, field_index),
                                     fields.fresh(&wanted),
@@ -356,8 +363,8 @@ impl Naming {
                             ) else {
                                 continue;
                             };
-                            let wanted =
-                                InherentMemberName::parse(&symbol.name).output(&symbol.name);
+                            let wanted = InherentMemberName::parse(&symbol.name)
+                                .output(krate.program.names, &symbol.name);
                             let scope = member_scopes.entry(*host_id).or_default();
                             let member = if promises(function) {
                                 self.promised.insert(function.symbol, scope.fresh(&wanted));

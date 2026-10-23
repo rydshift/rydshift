@@ -10,9 +10,9 @@ mod strategy;
 use serde::{Deserialize, Serialize};
 
 pub use settings::Settings;
-pub use strategy::{Bounds, Formatting, Imports, Integers, Panics, Single};
+pub use strategy::{Bounds, Formatting, Imports, Integers, Names, Panics, Single};
 
-use crate::ir::{PointerSized, Program};
+use crate::ir::{Interface, PointerSized, Program};
 use crate::island::path::ItemPath;
 
 /// `a`, `a` and `b`, or `a`, `b` and `c`, each in backticks.
@@ -52,17 +52,32 @@ impl Translation {
         }
     }
 
-    /// What every crate of the build decides alike. A panic does what `profile` asks, the
-    /// `panic` of the profile the crate is compiled with, unless `[translation]` says.
-    pub fn program(&self, profile: Panics) -> Program {
-        Program {
+    /// What a published translation shares with the program that imports it.
+    pub fn interface(&self) -> Interface {
+        Interface {
             pointer_sized: self.pointer_sized(),
-            imports: self.build.imports.unwrap_or(Imports::Ts),
+            names: self.build.names.unwrap_or(Names::Camel),
             runtime: self
                 .build
                 .runtime
                 .as_ref()
                 .map(|specifier| specifier.0.clone()),
+        }
+    }
+
+    /// What every crate of the build decides alike. A panic does what `profile` asks, the
+    /// `panic` of the profile the crate is compiled with, unless `[translation]` says.
+    pub fn program(&self, profile: Panics) -> Program {
+        let Interface {
+            pointer_sized,
+            names,
+            runtime,
+        } = self.interface();
+        Program {
+            pointer_sized,
+            names,
+            imports: self.build.imports.unwrap_or(Imports::Ts),
+            runtime,
             panics: self.build.panics.unwrap_or(profile),
         }
     }
@@ -134,7 +149,7 @@ mod tests {
         let mut settings = Settings::default();
         assert_eq!(
             settings.set("integer", "wrapping"),
-            Err("`integer` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `imports`, `runtime` and `panics`".to_owned())
+            Err("`integer` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `naming`, `imports`, `runtime` and `panics`".to_owned())
         );
         assert_eq!(
             settings.set("integers", "saturating"),

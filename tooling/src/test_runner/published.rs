@@ -73,6 +73,15 @@ pub(super) fn has_published(suite: &Suite) -> bool {
 }
 
 /// How a suite is built and run.
+/// How the generated code names what Rust names, which the runner calls an entry by.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum ExportNames {
+    /// A value in camel case, as `naming = "camel"` writes it.
+    Camel,
+    /// As Rust writes it, under `naming = "preserve"`.
+    Rust,
+}
+
 pub(super) struct Variant {
     /// What the suite's output is named for besides its package, when it is not the plain build.
     pub(super) suffix: Option<&'static str>,
@@ -87,6 +96,7 @@ pub(super) struct Variant {
     /// Whether the generated code names its modules by other than their `.ts` files, which
     /// Deno resolves only with sloppy imports.
     pub(super) sloppy_imports: bool,
+    pub(super) names: ExportNames,
 }
 
 impl Variant {
@@ -112,6 +122,7 @@ impl Variant {
             import_map: None,
             config: None,
             sloppy_imports: false,
+            names: ExportNames::Camel,
         }
     }
 }
@@ -193,6 +204,7 @@ pub(super) fn publish(
         import_map: Some(import_map),
         config: None,
         sloppy_imports: false,
+        names: ExportNames::Camel,
     }))
 }
 

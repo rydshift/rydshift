@@ -331,7 +331,7 @@ impl<'a> TsCodegen<'_, 'a> {
             DropFlagState::Uninitialized
         };
         let constant = !declared.mutable && value.is_some();
-        let name = self.bind_local(local, &value_case(&declared.name));
+        let name = self.bind_local(local, &value_case(self.krate.program.names, &declared.name));
         // A `super let` local with drop glue is declared by the scope that drops it.
         if let Some(scope) = declared.extended
             && self.needs_drop(&declared.ty)

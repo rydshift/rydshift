@@ -81,7 +81,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut params = Vec::new();
         let mut body = Vec::new();
         for param in &island.params {
-            let name = self.names.borrow_mut().fresh(&value_case(&param.name));
+            let name = self
+                .names
+                .borrow_mut()
+                .fresh(&value_case(self.krate.program.names, &param.name));
             params.push(JsParam {
                 name,
                 ty: Some(self.compile_type(&param.ty)),

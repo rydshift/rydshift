@@ -130,7 +130,10 @@ impl<'a> TsCodegen<'_, 'a> {
             if own_types || method.params.is_empty() {
                 continue;
             }
-            let name = value_case(&self.krate.symbols.get(method.symbol)?.name);
+            let name = value_case(
+                self.krate.program.names,
+                &self.krate.symbols.get(method.symbol)?.name,
+            );
             let params: Vec<JsParam<'a>> = method
                 .params
                 .iter()

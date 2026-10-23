@@ -1,6 +1,6 @@
 //! The strategies of each decision, as a scope writes them.
 
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
 
 /// What a decision is set to.
 pub trait Strategy: Sized + Clone {
@@ -24,9 +24,28 @@ macro_rules! strategies {
         }
     ) => {
         $(#[$meta])*
-        #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+        #[derive(Clone, Copy, PartialEq, Eq, Debug)]
         pub enum $name {
             $($(#[$variant_meta])* $variant,)+
+        }
+
+        /// A strategy is kept as a scope writes it, in the registry and wherever else.
+        impl Serialize for $name {
+            fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+                serializer.serialize_str(self.as_str())
+            }
+        }
+
+        impl<'de> Deserialize<'de> for $name {
+            fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+                let text = String::deserialize(deserializer)?;
+                <Self as Strategy>::parse(&text).ok_or_else(|| {
+                    de::Error::custom(format!(
+                        "`{text}` is no strategy: they are {}",
+                        super::listed(&Self::named())
+                    ))
+                })
+            }
         }
 
         impl $name {
@@ -102,6 +121,15 @@ strategies! {
     Formatting {
         Exact => "exact";
         Template => "template";
+    }
+}
+
+strategies! {
+    /// How a Rust name is written in the output: in JavaScript's cases, `snake_case` values
+    /// in `camelCase`, or as Rust writes it.
+    Names {
+        Camel => "camel", build only !;
+        Preserve => "preserve", build only !;
     }
 }
 

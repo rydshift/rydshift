@@ -3,7 +3,9 @@
 use serde::{Deserialize, Serialize};
 
 use super::listed;
-use super::strategy::{Bounds, Formatting, Imports, Integers, Panics, Single, Specifier, Strategy};
+use super::strategy::{
+    Bounds, Formatting, Imports, Integers, Names, Panics, Single, Specifier, Strategy,
+};
 
 /// `Settings`, a field of a strategy for each decision, by the key a scope sets it by.
 macro_rules! settings {
@@ -86,6 +88,8 @@ settings! {
     single: Single => "f32",
     /// How `format_args!` is written.
     formatting: Formatting => "formatting",
+    /// How a Rust name is written in the output.
+    names: Names => "naming",
     /// How a module of the output names the modules it imports.
     imports: Imports => "imports",
     /// What generated code imports the runtime by.

@@ -8,8 +8,9 @@ use std::collections::BTreeSet;
 use serde::Deserialize;
 
 use crate::codegen::typescript::CONVENTIONS;
-use crate::ir::PointerSized;
+use crate::ir::{Interface, PointerSized};
 use crate::link::ItemPath;
+use crate::translation::Names;
 
 /// Names a registry to read in place of the one built into rydshift.
 pub(super) const REGISTRY_ENV: &str = "RYDSHIFT_REGISTRY";
@@ -44,9 +45,30 @@ pub(super) struct Entry {
     /// holds them alike, since their values cross between the two.
     #[serde(default)]
     pointer_sized: PointerSized,
+    /// How the translation writes Rust's names, which the program's code names it by.
+    #[serde(default = "camel")]
+    naming: Names,
+    /// What the translation imports the runtime by, which the program imports it by too: a
+    /// program has one runtime.
+    #[serde(default)]
+    runtime: Option<String>,
+}
+
+/// The names of an entry that says nothing of them.
+fn camel() -> Names {
+    Names::Camel
 }
 
 impl Entry {
+    /// What the published translation shares with the program that imports it.
+    fn interface(&self) -> Interface {
+        Interface {
+            pointer_sized: self.pointer_sized,
+            names: self.naming,
+            runtime: self.runtime.clone(),
+        }
+    }
+
     /// The items the published translation does not have.
     pub(super) fn absent(&self) -> Result<BTreeSet<ItemPath>, String> {
         self.absent
@@ -102,14 +124,14 @@ impl Registry {
         name: &str,
         version: &str,
         features: &[String],
-        pointer_sized: PointerSized,
+        interface: &Interface,
     ) -> Option<&Entry> {
         let wanted: BTreeSet<&str> = features.iter().map(String::as_str).collect();
         self.crates.iter().find(|entry| {
             entry.name == name
                 && entry.version == version
                 && entry.conventions == CONVENTIONS
-                && entry.pointer_sized == pointer_sized
+                && entry.interface() == *interface
                 && entry
                     .features
                     .iter()
@@ -133,7 +155,7 @@ pub(super) fn entry_text(
     features: &[String],
     specifier: &str,
     absent: &[ItemPath],
-    pointer_sized: PointerSized,
+    interface: &Interface,
 ) -> Result<String, String> {
     let quoted = |text: &str| {
         serde_json::to_string(text).map_err(|error| format!("cannot write the entry: {error}"))
@@ -142,13 +164,19 @@ pub(super) fn entry_text(
         let quoted: Vec<String> = items.map(|item| quoted(&item)).collect::<Result<_, _>>()?;
         Ok(format!("[{}]", quoted.join(", ")))
     };
-    // Numbers are what an entry that says nothing holds them as.
-    let held = match pointer_sized {
-        PointerSized::Number => String::new(),
-        PointerSized::Bigint => "pointer_sized = \"bigint\"\n".to_owned(),
-    };
+    // An entry says what differs from a translation of the defaults.
+    let mut shared = String::new();
+    if interface.pointer_sized == PointerSized::Bigint {
+        shared.push_str("pointer_sized = \"bigint\"\n");
+    }
+    if interface.names != Names::Camel {
+        shared.push_str(&format!("naming = {}\n", quoted(interface.names.as_str())?));
+    }
+    if let Some(runtime) = &interface.runtime {
+        shared.push_str(&format!("runtime = {}\n", quoted(runtime)?));
+    }
     Ok(format!(
-        "[[crate]]\nname = {}\nversion = {}\nfeatures = {}\nconventions = {CONVENTIONS}\nspecifier = {}\nabsent = {}\n{held}",
+        "[[crate]]\nname = {}\nversion = {}\nfeatures = {}\nconventions = {CONVENTIONS}\nspecifier = {}\nabsent = {}\n{shared}",
         quoted(name)?,
         quoted(version)?,
         list(&mut features.iter().cloned())?,
@@ -161,8 +189,18 @@ pub(super) fn entry_text(
 mod tests {
     use super::{Registry, entry_text, parse_path};
     use crate::codegen::typescript::CONVENTIONS;
-    use crate::ir::PointerSized;
+    use crate::ir::{Interface, PointerSized};
     use crate::link::ItemPath;
+    use crate::translation::Names;
+
+    /// What a translation of the defaults shares with its program.
+    fn defaults() -> Interface {
+        Interface {
+            pointer_sized: PointerSized::Number,
+            names: Names::Camel,
+            runtime: None,
+        }
+    }
 
     #[test]
     fn the_built_in_registry_reads() {
@@ -178,7 +216,7 @@ mod tests {
             &["std".to_owned(), "alloc".to_owned()],
             "jsr:@scope/codec@1.2.0",
             std::slice::from_ref(&key),
-            PointerSized::Number,
+            &defaults(),
         );
         let registry = text.and_then(|text| Registry::parse(&text));
         let Ok(registry) = registry else {
@@ -188,7 +226,7 @@ mod tests {
             "codec",
             "1.2.0",
             &["alloc".to_owned(), "std".to_owned()],
-            PointerSized::Number,
+            &defaults(),
         );
         assert_eq!(
             found.map(|entry| entry.specifier.as_str()),
@@ -200,7 +238,7 @@ mod tests {
         );
         assert!(
             registry
-                .find("codec", "1.2.0", &["std".to_owned()], PointerSized::Number)
+                .find("codec", "1.2.0", &["std".to_owned()], &defaults())
                 .is_none()
         );
         assert!(
@@ -209,7 +247,7 @@ mod tests {
                     "codec",
                     "1.3.0",
                     &["alloc".to_owned(), "std".to_owned()],
-                    PointerSized::Number
+                    &defaults()
                 )
                 .is_none()
         );
@@ -235,36 +273,40 @@ mod tests {
         let Ok(registry) = Registry::parse(&text) else {
             panic!("the registry does not read");
         };
-        assert!(
-            registry
-                .find("codec", "1.0.0", &[], PointerSized::Number)
-                .is_none()
-        );
+        assert!(registry.find("codec", "1.0.0", &[], &defaults()).is_none());
     }
 
     #[test]
-    fn a_translation_holds_pointer_sized_integers_as_the_program_does() {
-        let text = entry_text(
-            "codec",
-            "1.2.0",
-            &[],
-            "jsr:@scope/codec@1.2.0",
-            &[],
-            PointerSized::Bigint,
-        );
-        let Ok(registry) = text.and_then(|text| Registry::parse(&text)) else {
-            panic!("the entry does not read back");
-        };
-        assert!(
-            registry
-                .find("codec", "1.2.0", &[], PointerSized::Bigint)
-                .is_some()
-        );
-        assert!(
-            registry
-                .find("codec", "1.2.0", &[], PointerSized::Number)
-                .is_none()
-        );
+    fn a_translation_shares_how_it_holds_values_names_and_runtime_with_its_program() {
+        let shared = [
+            Interface {
+                pointer_sized: PointerSized::Bigint,
+                ..defaults()
+            },
+            Interface {
+                names: Names::Preserve,
+                ..defaults()
+            },
+            Interface {
+                runtime: Some("rydshift-runtime".to_owned()),
+                ..defaults()
+            },
+        ];
+        for interface in &shared {
+            let text = entry_text(
+                "codec",
+                "1.2.0",
+                &[],
+                "jsr:@scope/codec@1.2.0",
+                &[],
+                interface,
+            );
+            let Ok(registry) = text.and_then(|text| Registry::parse(&text)) else {
+                panic!("the entry does not read back");
+            };
+            assert!(registry.find("codec", "1.2.0", &[], interface).is_some());
+            assert!(registry.find("codec", "1.2.0", &[], &defaults()).is_none());
+        }
     }
 
     #[test]

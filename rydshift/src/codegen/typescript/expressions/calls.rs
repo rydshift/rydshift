@@ -156,8 +156,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     &call.type_arguments,
                     span,
                 ));
-                self.js
-                    .call(self.js.member(record, &value_case(&symbol.name)), values)
+                self.js.call(
+                    self.js
+                        .member(record, &value_case(self.krate.program.names, &symbol.name)),
+                    values,
+                )
             }
             CallItem::TraitMethod {
                 method: TraitMethodId::Std(method),
@@ -416,7 +419,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: trait method without its name");
         };
         self.js.call(
-            self.js.member(holder, &value_case(&symbol.name)),
+            self.js
+                .member(holder, &value_case(self.krate.program.names, &symbol.name)),
             call_arguments,
         )
     }

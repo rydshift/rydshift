@@ -104,12 +104,25 @@ pub enum PointerSized {
     Bigint,
 }
 
+/// What a published translation shares with the program that imports it: how values are held
+/// and names are written, which cross between the two, and the runtime both import, which a
+/// program has one copy of.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct Interface {
+    pub pointer_sized: PointerSized,
+    pub names: crate::translation::Names,
+    /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
+    pub runtime: Option<String>,
+}
+
 /// What every crate of a program decides alike, since a value one makes is read by another, its
 /// files name one another and the runtime, and the runtime is the program's.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Program {
     /// How `isize` and `usize` are held.
     pub pointer_sized: PointerSized,
+    /// How a Rust name is written in the output.
+    pub names: crate::translation::Names,
     /// How a module of the output names the modules it imports.
     pub imports: crate::translation::Imports,
     /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.

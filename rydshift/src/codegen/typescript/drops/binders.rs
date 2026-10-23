@@ -52,7 +52,10 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Vec<Statement<'a>> {
         let mut statements = Vec::new();
         if let Some(declared) = self.body.get().and_then(|body| body.local(item.local)) {
-            let name = self.bind_local(item.local, &value_case(&declared.name));
+            let name = self.bind_local(
+                item.local,
+                &value_case(self.krate.program.names, &declared.name),
+            );
             statements.push(self.js.let_decl(
                 &name,
                 Some(self.compile_type(&declared.ty)),

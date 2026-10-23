@@ -6,7 +6,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::arguments::RunnerError;
-use super::published::Variant;
+use super::published::{ExportNames, Variant};
 use super::suites::Suite;
 
 /// A decision a suite is built with a second time, as `rydshift.toml` writes it.
@@ -20,6 +20,8 @@ pub(super) struct Strategy {
     /// What its generated code imports the runtime by, in place of `@rydshift/mirror`, which
     /// the type-check and Deno resolve to the runtime's build.
     runtime: Option<&'static str>,
+    /// How its generated code names what Rust names.
+    names: ExportNames,
 }
 
 const STRATEGIES: &[Strategy] = &[
@@ -30,6 +32,7 @@ const STRATEGIES: &[Strategy] = &[
         settings: "[translation]\nintegers = \"bigint\"\n",
         sloppy_imports: false,
         runtime: None,
+        names: ExportNames::Camel,
     },
     // Modules that name one another by the `.js` files they are compiled to, and the runtime
     // by a name of the program's.
@@ -39,6 +42,16 @@ const STRATEGIES: &[Strategy] = &[
         settings: "[translation]\nimports = \"js\"\nruntime = \"rydshift-runtime\"\n",
         sloppy_imports: true,
         runtime: Some("rydshift-runtime"),
+        names: ExportNames::Camel,
+    },
+    // Every name as Rust writes it.
+    Strategy {
+        package: "fixtures",
+        suffix: "preserve",
+        settings: "[translation]\nnaming = \"preserve\"\n",
+        sloppy_imports: false,
+        runtime: None,
+        names: ExportNames::Rust,
     },
 ];
 
@@ -90,5 +103,6 @@ pub(super) fn variant(strategy: &Strategy, root: &Path) -> Result<Variant, Runne
         import_map,
         config: Some(config),
         sloppy_imports: strategy.sloppy_imports,
+        names: strategy.names,
     })
 }

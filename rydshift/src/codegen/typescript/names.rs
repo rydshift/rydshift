@@ -4,6 +4,7 @@
 //! compiler makes up by position (`dictionary0`, `argument1`) needs no scope: a scope hands
 //! that shape to nothing else.
 
+use crate::translation::Names;
 use std::collections::HashSet;
 
 use convert_case::{Case, Casing};
@@ -155,8 +156,12 @@ pub fn is_positional(name: &str) -> bool {
     })
 }
 
-/// camelCase for values (functions, locals, fields, methods), keeping leading underscores.
-pub fn value_case(rust_name: &str) -> String {
+/// camelCase for values (functions, locals, fields, methods), keeping leading underscores, or
+/// the name as Rust writes it where the program preserves names.
+pub fn value_case(names: Names, rust_name: &str) -> String {
+    if names == Names::Preserve {
+        return rust_name.to_string();
+    }
     let trimmed = rust_name.trim_start_matches('_');
     let prefix = rust_name.strip_suffix(trimmed).unwrap_or_default();
     if trimmed.is_empty() {

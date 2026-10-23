@@ -301,7 +301,7 @@ pub(super) fn build(
                 reach: &reach,
                 packaged: &packaged,
                 out: &out,
-                pointer_sized: config.translation.pointer_sized(),
+                interface: config.translation.interface(),
             })?;
         }
     }

@@ -388,10 +388,12 @@ one that keeps exact parity.
 
 ### 5.10 Naming
 
-- **Strategies:** `camel` (Rust names converted to JavaScript conventions) or
-  `preserve`. Under both, a name that collides after conversion, or with a
-  reserved word, is a compile error rather than a silent rename.
-- **Default:** `camel`. Every binding is handed out from the names already in
+- **Strategies:** `naming` is `camel` (a value's `snake_case` name in `camelCase`, an inherent
+  `new` as `make`) or `preserve` (every name as Rust writes it). A name crosses every scope, so
+  `naming` is the program's, set in `[translation]` alone, and a published translation is
+  imported only by a program that names alike. The members of a standard trait's record are the
+  runtime's, in camel case under both.
+- **Default:** `camel`. Under both, every binding is handed out from the names already in
   scope: a taken name gets a number (`value2`) and a reserved word an underscore
   (`try_`). The runtime's names are taken in every module, so a local called
   `ok` becomes `ok2`, and a runtime export is imported under a `Mirror` alias

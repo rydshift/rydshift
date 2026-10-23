@@ -264,6 +264,7 @@ fn run_entries(
         output_directory: &generated_directory,
         panic_directory: &panic_directory,
         deno_arguments: &deno_arguments,
+        names: variant.names,
         verbose: config.verbose,
     };
     let mut jobs = Vec::new();
