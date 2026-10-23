@@ -89,3 +89,22 @@ export function scalbnf(input: number, exponentInput: number): number {
   }
   return fmul(value, f32FromBits((0x7f + exponent) << 23));
 }
+
+/** Splits a double into halves of 26 bits whose products are exact (Veltkamp). */
+const SPLITTER = 2 ** 27 + 1;
+
+/**
+ * The exact rounding error of `product`, the double nearest `first * second`: what
+ * `fma(first, second, -product)` gives. Exact where neither operand is above 2^995 in magnitude
+ * and the product is normal, so callers keep their operands near 1.
+ */
+export function productError(first: number, second: number, product: number): number {
+  const firstSplit = SPLITTER * first;
+  const firstHigh = firstSplit - (firstSplit - first);
+  const firstLow = first - firstHigh;
+  const secondSplit = SPLITTER * second;
+  const secondHigh = secondSplit - (secondSplit - second);
+  const secondLow = second - secondHigh;
+  return ((firstHigh * secondHigh - product) + firstHigh * secondLow + firstLow * secondHigh) +
+    firstLow * secondLow;
+}

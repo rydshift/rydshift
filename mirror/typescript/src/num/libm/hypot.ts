@@ -6,6 +6,7 @@ import {
   fromWords,
   highWord,
   lowWord,
+  productError,
 } from "./bits.ts";
 import { fma } from "./fma.ts";
 
@@ -65,13 +66,17 @@ export function hypot(firstInput: number, secondInput: number): number {
   yh = (yh + offsetHigh) >>> 0;
   x = fromWords(xh, xl);
   y = fromWords(yh, yl);
-  const x2 = x * x, dx2 = fma(x, x, -x2);
-  const y2 = y * y, dy2 = fma(y, y, -y2);
+  // Both are scaled to within 2^28 of 1, where a product's error is exact.
+  const x2 = x * x, dx2 = productError(x, x, x2);
+  const y2 = y * y, dy2 = productError(y, y, y2);
   const r2 = x2 + y2, ir2 = 0.5 / r2;
   const dr2 = ((x2 - r2) + y2) + (dx2 + dy2);
   let high = Math.sqrt(r2);
   const reciprocalSqrt = high * ir2;
-  const dz = dr2 - fma(high, high, -r2);
+  // `high * high - r2` rounded once: the product's exact error plus a difference Sterbenz makes
+  // exact, since `high` is the square root of `r2`.
+  const square = high * high;
+  const dz = dr2 - (productError(high, high, square) + (square - r2));
   let low = reciprocalSqrt * dz;
   const sum = high + low;
   low -= sum - high;

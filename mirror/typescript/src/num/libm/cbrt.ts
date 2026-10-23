@@ -6,8 +6,8 @@ import {
   fromWords,
   highWord,
   lowWord,
+  productError,
 } from "./bits.ts";
-import { fma } from "./fma.ts";
 
 const B1 = 709958130;
 const B2 = 642849266;
@@ -84,9 +84,10 @@ export function cbrt(x: number): number {
     (fromWords(0x3fd55555, 0x55555555) - fromWords(0x3fcc71c7, 0x1c71c71c) * h);
   y *= signedScale;
   y2 = y * y;
-  let y2l = fma(y, y, -y2);
+  // `y` is near the cube root of `zz`, within 2^2 of 1, where a product's error is exact.
+  let y2l = productError(y, y, y2);
   let y3 = y2 * y;
-  let y3l = fma(y, y2, -y3) + y * y2l;
+  let y3l = productError(y, y2, y3) + y * y2l;
   h = ((y3 - zz) + y3l) * rr;
   let dy = h * (y * fromWords(0x3fd55555, 0x55555555));
   let y1 = y - dy;
@@ -96,9 +97,9 @@ export function cbrt(x: number): number {
   let ady1 = Math.abs(ady - (2 ** -52 + 2 ** -53));
   if (ady0 < 2 ** -75 || ady1 < 2 ** -75) {
     y2 = y1 * y1;
-    y2l = fma(y1, y1, -y2);
+    y2l = productError(y1, y1, y2);
     y3 = y2 * y1;
-    y3l = fma(y1, y2, -y3) + y1 * y2l;
+    y3l = productError(y1, y2, y3) + y1 * y2l;
     h = ((y3 - zz) + y3l) * rr;
     dy = h * (y1 * fromWords(0x3fd55555, 0x55555555));
     y = y1 - dy;
