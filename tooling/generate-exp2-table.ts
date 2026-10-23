@@ -1,7 +1,12 @@
-const rustupHome = Deno.env.get("RUSTUP_HOME");
-if (rustupHome === undefined) throw new Error("RUSTUP_HOME is not set");
-const sourcePath =
-  `${rustupHome}/toolchains/nightly-2026-09-22-x86_64-apple-darwin/lib/rustlib/src/rust/library/compiler-builtins/libm/src/math/exp2.rs`;
+// The sysroot of the toolchain `rust-toolchain.toml` pins, which rustc reports from the repository.
+const sysroot = await new Deno.Command("rustc", {
+  args: ["--print", "sysroot"],
+  cwd: new URL("..", import.meta.url),
+}).output();
+if (!sysroot.success) throw new Error(`rustc --print sysroot failed: ${new TextDecoder().decode(sysroot.stderr)}`);
+const sourcePath = `${
+  new TextDecoder().decode(sysroot.stdout).trim()
+}/lib/rustlib/src/rust/library/compiler-builtins/libm/src/math/exp2.rs`;
 const source = await Deno.readTextFile(sourcePath);
 const table = source.match(/static TBL:[\s\S]*?= \[([\s\S]*?)\];/)?.[1];
 if (table === undefined) throw new Error("exp2 table not found");

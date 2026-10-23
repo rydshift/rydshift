@@ -8,8 +8,9 @@ import compatData from "npm:@mdn/browser-compat-data@8.1.4" with { type: "json" 
 import { Compat } from "npm:compute-baseline@0.5.0/browser-compat-data";
 import { type Definition, definition } from "./idl.ts";
 import { type Access, memberKey } from "./throws.ts";
+import { codeUnitOrder } from "./order.ts";
 
-/** The webref commit `@webref/idl@3.85.0` and `@webref/events@1.27.0` were published from. */
+/** The webref commit tagged `@webref/idl@3.85.0`, whose algorithms are those of its IDL. */
 const WEBREF_COMMIT = "a4c00dd192d0b1e6fa5a6f9f48c7d87209e7abff";
 const WEB_SYS_VERSION = "0.3.106";
 
@@ -73,14 +74,14 @@ const WEBREF = `https://raw.githubusercontent.com/w3c/webref/${WEBREF_COMMIT}/ed
 
 /** Each of webref's extracts of the kind `kind` (`algorithms`, `dfns`), as its JSON. */
 async function extracts(cache: string, kind: "algorithms" | "dfns"): Promise<unknown[]> {
-	const index: unknown = JSON.parse(await fetched(`${WEBREF}index.json`, `${cache}/webref/index.json`));
+	const index: unknown = JSON.parse(await fetched(`${WEBREF}index.json`, `${cache}/webref-${WEBREF_COMMIT}/index.json`));
 	const results = record(index, "webref's index").results;
 	if (!Array.isArray(results)) throw new Error("webref's index has no results");
 	const files = results.flatMap((result: unknown) => {
 		const file = record(result, "a result of webref's index")[kind];
 		return typeof file === "string" ? [file] : [];
 	});
-	const texts = await Promise.all(files.map((file) => fetched(`${WEBREF}${file}`, `${cache}/webref/${file}`)));
+	const texts = await Promise.all(files.map((file) => fetched(`${WEBREF}${file}`, `${cache}/webref-${WEBREF_COMMIT}/${file}`)));
 	return texts.map((text) => JSON.parse(text));
 }
 
@@ -190,7 +191,8 @@ export async function loadInputs(): Promise<Inputs> {
 	const parsed: unknown = await parseAll();
 	if (typeof parsed !== "object" || parsed === null) throw new Error("webref gave no IDL");
 	const idl = new Map<string, Definition[]>(
-		Object.entries(parsed).map(([spec, tree]) => {
+		// A directory lists its files in an order of the filesystem's, so the specs are sorted.
+		Object.entries(parsed).sort(([first], [second]) => codeUnitOrder(first, second)).map(([spec, tree]) => {
 			if (!Array.isArray(tree)) throw new Error(`${spec}: the IDL is not a list of definitions`);
 			return [spec, tree.flatMap((entry: unknown) => definition(entry, spec) ?? [])];
 		}),

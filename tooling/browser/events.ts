@@ -8,6 +8,7 @@ import type { WebrefEvent } from "./inputs.ts";
 import { ancestors, type Model } from "./model.ts";
 import { memberName, typeName } from "./names.ts";
 import type { SupportTable } from "./support.ts";
+import { codeUnitOrder } from "./order.ts";
 
 /** An event type's trait, and the interfaces it is implemented for. */
 export type EventTrait = {
@@ -38,7 +39,7 @@ export function planEvents(events: readonly WebrefEvent[], model: Model, support
 		}
 	}
 	return [...byType.entries()]
-		.sort(([first], [second]) => first.localeCompare(second))
+		.sort(([first], [second]) => codeUnitOrder(first, second))
 		.map(([type, targets]) => ({ type, name: `On${typeName(type)}`, method: `on_${memberName(type).replace(/_$/, "")}`, targets }));
 }
 
@@ -69,7 +70,7 @@ export function renderEventTrait(event: EventTrait): string {
 	text += `    /// The interface of the \`${event.type}\` events a listener is handed.\n    type Event: Interface;\n\n`;
 	text += `    /// Calls \`callback\` with each \`${event.type}\` event, until the listener is dropped.\n`;
 	text += `    fn ${event.method}(&self, callback: impl FnMut(Self::Event) + 'static) -> EventListener;\n}\n\n`;
-	for (const [target, dispatched] of [...event.targets.entries()].sort(([first], [second]) => first.localeCompare(second))) {
+	for (const [target, dispatched] of [...event.targets.entries()].sort(([first], [second]) => codeUnitOrder(first, second))) {
 		text += `impl ${event.name} for ${typeName(target)} {\n    type Event = ${typeName(dispatched)};\n\n`;
 		text += `    fn ${event.method}(&self, callback: impl FnMut(Self::Event) + 'static) -> EventListener {\n`;
 		text += `        EventListener::typed(self, "${event.type}", callback)\n    }\n}\n\n`;

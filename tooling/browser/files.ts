@@ -12,6 +12,7 @@ import type { Plan } from "./plan.ts";
 import type { RustFunction } from "./signatures.ts";
 import { renderDictionary, renderEnumeration, renderException, renderExceptions, renderFeature, renderFree, renderHandle, renderImpl, renderUnion } from "./render.ts";
 import type { TypeMapper, Union } from "./types.ts";
+import { codeUnitOrder } from "./order.ts";
 
 /** What a file holds at most before the next item starts a new one, leaving room for rustfmt. */
 const FILE_LINES = 220;
@@ -189,7 +190,7 @@ export function rustFiles(plan: Plan, model: Model): Map<string, string> {
 	// `sys` includes a file of each group of specs, by their first letter, which includes the
 	// files of each spec in it: no one file lists too many.
 	const groups = new Map<string, string[]>();
-	for (const [spec, items] of [...bySpec.entries()].sort(([first], [second]) => first.localeCompare(second))) {
+	for (const [spec, items] of [...bySpec.entries()].sort(([first], [second]) => codeUnitOrder(first, second))) {
 		const group = `specs_${fileName(spec).charAt(0)}`;
 		const paths = parts(files, `sys/${group}/${fileName(spec)}`, `What \`${spec}\` defines and adds to the platform's interfaces.`, items);
 		groups.set(group, [...(groups.get(group) ?? []), ...paths]);

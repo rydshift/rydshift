@@ -4,6 +4,7 @@
 // before it runs, which needs something read after the place to stop at.
 import type { Argument, IdlType } from "./idl.ts";
 import type { Model } from "./model.ts";
+import { codeUnitOrder } from "./order.ts";
 
 /** A dictionary on the way to a place: the member gone through, and the dictionary declaring it. */
 export type Step = { readonly member: string; readonly dictionary: string; readonly owner: string };
@@ -63,7 +64,7 @@ export class Gates {
 		const chain: string[] = [];
 		for (let current: string | null = name; current !== null; current = this.model.dictionaries.get(current)?.inherits ?? null) chain.unshift(current);
 		return chain.flatMap((owner) =>
-			[...(this.model.dictionaries.get(owner)?.fields ?? [])].sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0)).map((field) => ({ field, owner })),
+			[...(this.model.dictionaries.get(owner)?.fields ?? [])].sort((left, right) => codeUnitOrder(left.name, right.name)).map((field) => ({ field, owner })),
 		);
 	}
 

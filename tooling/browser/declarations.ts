@@ -7,6 +7,7 @@ import { ancestors, dictionaryFields, type Model } from "./model.ts";
 import { typeName } from "./names.ts";
 import type { Plan, ScopeSet } from "./plan.ts";
 import type { TypeMapper } from "./types.ts";
+import { codeUnitOrder } from "./order.ts";
 
 const FILE_LINES = 400;
 
@@ -212,7 +213,7 @@ function referenced(text: string, defined: ReadonlySet<string>, owners: Readonly
 		byFile.set(owner, [...(byFile.get(owner) ?? []), name]);
 	}
 	return [...byFile.entries()]
-		.sort(([first], [second]) => first.localeCompare(second))
+		.sort(([first], [second]) => codeUnitOrder(first, second))
 		.map(([owner, names]) => `import type { ${names.sort().join(", ")} } from "${prefix}${owner}.ts";\n`)
 		.join("");
 }
