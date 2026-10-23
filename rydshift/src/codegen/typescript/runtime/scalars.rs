@@ -50,6 +50,10 @@ impl OptionResultMethod {
             Self::TakeIf => "takeIf",
             Self::Unzip => "unzip",
             Self::ExpectErr => "expectErr",
+            Self::UnwrapUnchecked => "unwrapUnchecked",
+            Self::ExpectUnchecked => "expectUnchecked",
+            Self::UnwrapErrUnchecked => "unwrapErrUnchecked",
+            Self::ExpectErrUnchecked => "expectErrUnchecked",
         }
     }
 }

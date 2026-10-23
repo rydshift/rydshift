@@ -57,6 +57,22 @@ function checkRange(length: number, start: number, end: number): undefined {
 
 export const index = checked;
 
+/**
+ * The element at `index`, on the author's word that it is there (`bounds = "unchecked"`):
+ * nothing is checked, as `get_unchecked` checks nothing.
+ */
+export function indexUnchecked<T>(values: Slice<T>, index: number): T;
+export function indexUnchecked(values: Slice<unknown>, index: number): unknown {
+  return values instanceof SliceMut ? values.array[values.start + index] : values[index];
+}
+
+/** A reference to the element at `index`, on the author's word that it is there. */
+export function indexMutUnchecked<T>(values: T[] | SliceMut<T>, index: number): Ref<T> {
+  return values instanceof SliceMut
+    ? indexRef(values.array, values.start + index)
+    : indexRef(values, index);
+}
+
 export function indexMut<T>(values: T[] | SliceMut<T>, index: number): Ref<T> {
   checked(values, index);
   return values instanceof SliceMut

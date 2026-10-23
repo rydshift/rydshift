@@ -5,8 +5,8 @@
 use serde::{Deserialize, Serialize};
 
 use crate::ir::Program;
+use crate::ir::decisions::Decisions;
 use crate::ir::layout::Layouts;
-use crate::ir::operator::Overflows;
 use crate::ir::pointer::{PointerSites, StdCallee};
 use crate::ir::symbol::{CrateKey, Location, Symbol, SymbolId};
 use crate::ir::types::{FloatType, IntType};
@@ -132,8 +132,8 @@ pub struct Library {
     pub key: CrateKey,
     pub name: String,
     pub origin: Origin,
-    /// What its integer arithmetic does on overflow.
-    pub overflow: Overflows,
+    /// What its items are translated with.
+    pub decisions: Decisions,
     pub program: Program,
     pub pointer_sites: Vec<(StdCallee, PointerSites)>,
     pub target_family: TargetFamily,
@@ -194,7 +194,7 @@ pub struct LibraryRef<'ir> {
     pub key: CrateKey,
     pub name: &'ir str,
     pub origin: &'ir Origin,
-    pub overflow: &'ir Overflows,
+    pub decisions: &'ir Decisions,
     pub program: &'ir Program,
     pub pointer_sites: &'ir [(StdCallee, PointerSites)],
     pub target_family: TargetFamily,

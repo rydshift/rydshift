@@ -168,7 +168,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             (UnaryOp::Neg, Type::Float(_)) => js.unary(UnaryOperator::UnaryNegation, operand),
             (UnaryOp::Neg, Type::Int(int)) => {
-                let method = match self.overflow() {
+                let method = match self.decided().overflow {
                     Overflow::Checked => IntMethod::Neg,
                     Overflow::Wrapping => IntMethod::WrappingNeg,
                 };

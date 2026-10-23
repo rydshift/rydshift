@@ -349,6 +349,9 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdItem::Ops(OpsFunction::Index) => {
                 let method = match arguments.get(1).map(|index| index.ty.peel_references()) {
+                    Some(Type::Int(IntType::Usize)) if self.unchecked() => {
+                        VecMethod::IndexUnchecked
+                    }
                     Some(Type::Int(IntType::Usize)) => VecMethod::Index,
                     Some(_) => VecMethod::IndexRange,
                     None => return self.rejected(span, "rydshift: indexing without an index type"),

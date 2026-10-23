@@ -10,7 +10,7 @@ mod strategy;
 use serde::{Deserialize, Serialize};
 
 pub use settings::Settings;
-pub use strategy::{Imports, Integers, Panics};
+pub use strategy::{Bounds, Imports, Integers, Panics};
 
 use crate::ir::{PointerSized, Program};
 use crate::island::path::ItemPath;
@@ -117,11 +117,24 @@ mod tests {
     }
 
     #[test]
+    fn a_narrower_scope_keeps_what_is_its_own_and_not_what_is_the_program_s() {
+        use super::{Bounds, Panics};
+        let mut settings = Settings::default();
+        assert_eq!(settings.set("bounds", "unchecked"), Ok(()));
+        assert_eq!(settings.set("panics", "abort"), Ok(()));
+        assert_eq!(settings.build_only(), Some("panics = \"abort\"".to_owned()));
+        let scoped = settings.scoped();
+        assert_eq!(scoped.bounds, Some(Bounds::Unchecked));
+        assert_eq!(scoped.panics, None);
+        assert_eq!(settings.panics, Some(Panics::Abort));
+    }
+
+    #[test]
     fn what_names_no_decision_or_strategy_is_refused_with_what_there_is() {
         let mut settings = Settings::default();
         assert_eq!(
             settings.set("integer", "wrapping"),
-            Err("`integer` is no translation decision: the decisions are `integers`, `imports`, `runtime` and `panics`".to_owned())
+            Err("`integer` is no translation decision: the decisions are `integers`, `bounds`, `imports`, `runtime` and `panics`".to_owned())
         );
         assert_eq!(
             settings.set("integers", "saturating"),

@@ -21,7 +21,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Numeric::Float(float) => RuntimeValue::of_float(float),
         };
         // These inherit the crate's overflow checks: without them, they wrap.
-        let method = match (numeric, self.overflow(), method) {
+        let method = match (numeric, self.decided().overflow, method) {
             (Numeric::Int(_), Overflow::Wrapping, NumMethod::Pow) => NumMethod::WrappingPow,
             (Numeric::Int(_), Overflow::Wrapping, NumMethod::Abs) => NumMethod::WrappingAbs,
             (Numeric::Int(_), Overflow::Wrapping, NumMethod::NextPowerOfTwo) => {

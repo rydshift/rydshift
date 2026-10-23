@@ -208,7 +208,7 @@ impl Crates<'_> {
         }
         let name = own.name.clone();
         let origin = own.origin.clone();
-        let overflow = own.overflow.clone();
+        let decisions = own.decisions.clone();
         let program = own.program.clone();
         let pointer_sites = own.pointer_sites.clone();
         let target_family = own.target_family;
@@ -222,7 +222,7 @@ impl Crates<'_> {
             origin,
             island: IslandHome::None,
             kind: CrateKind::Library,
-            overflow,
+            decisions,
             program,
             pointer_sites,
             target_family,

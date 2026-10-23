@@ -234,7 +234,7 @@ impl Resolved<'_> {
             key: self.krate.key,
             name: &self.krate.name,
             origin: &self.krate.origin,
-            overflow: &self.krate.overflow,
+            decisions: &self.krate.decisions,
             program: &self.krate.program,
             pointer_sites: &self.krate.pointer_sites,
             target_family: self.krate.target_family,

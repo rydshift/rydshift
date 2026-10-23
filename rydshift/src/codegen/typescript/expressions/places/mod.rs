@@ -77,12 +77,22 @@ impl<'a> TsCodegen<'_, 'a> {
                         Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
                     )
                 {
+                    let operands = [
+                        self.compile_place(base),
+                        self.runtime_index(self.compile_expr(index), &index.ty),
+                    ];
+                    if self.unchecked() {
+                        return self.js.call(
+                            self.runtime_member(
+                                RuntimeValue::Vec,
+                                VecMethod::IndexUnchecked.as_str(),
+                            ),
+                            operands,
+                        );
+                    }
                     let reference = self.js.call(
                         self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
-                        [
-                            self.compile_place(base),
-                            self.runtime_index(self.compile_expr(index), &index.ty),
-                        ],
+                        operands,
                     );
                     self.js.member(reference, ReferenceField::Value.as_str())
                 } else {
@@ -190,12 +200,26 @@ impl<'a> TsCodegen<'_, 'a> {
                             .target_member(reference, ReferenceField::Value.as_str()),
                     );
                 }
-                if matches!(
-                    base.ty.peel_references(),
-                    Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
-                ) {
+                // On the author's word an element of an array is assigned as it is; a slice
+                // may be a view of part of one, which the runtime finds the element in.
+                let unchecked_array = self.unchecked()
+                    && matches!(
+                        base.ty.peel_references(),
+                        Type::Array { .. } | Type::Std(StdType::Vec, _)
+                    );
+                if !unchecked_array
+                    && matches!(
+                        base.ty.peel_references(),
+                        Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
+                    )
+                {
+                    let method = if self.unchecked() {
+                        VecMethod::IndexMutUnchecked
+                    } else {
+                        VecMethod::IndexMut
+                    };
                     let reference = self.js.call(
-                        self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
+                        self.runtime_member(RuntimeValue::Vec, method.as_str()),
                         [
                             self.compile_place(base),
                             self.runtime_index(self.compile_expr(index), &index.ty),

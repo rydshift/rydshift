@@ -16,6 +16,7 @@ export {
 	filter,
 	unwrap,
 	unwrapUnchecked,
+	expectUnchecked,
 	expect,
 	unwrapOr,
 	unwrapOrElse,

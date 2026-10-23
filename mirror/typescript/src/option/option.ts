@@ -268,9 +268,16 @@ export function unwrap<T>(value: Option<T>): Present<T> {
 		return payload(value);
 	}
 
-export function unwrapUnchecked<T>(value: Option<T>): Present<T> {
-		return payload(value);
-	}
+/** The payload, on the author's word that there is one: `None` is not checked for. */
+export function unwrapUnchecked<T>(value: Option<T>): Present<T>;
+export function unwrapUnchecked(value: unknown): unknown {
+	return value instanceof Some ? value.value : value;
+}
+
+/** `expect` on the author's word that there is a payload: the message is never shown. */
+export function expectUnchecked<T>(value: Option<T>, _message: string): Present<T> {
+	return unwrapUnchecked(value);
+}
 
 export function expect<T>(value: Option<T>, message: string): Present<T> {
 		return present(value) ? payload(value) : panic(message);

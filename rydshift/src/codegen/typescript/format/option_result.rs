@@ -100,6 +100,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             function @ (OptionResultFunction::ResultExpect
+            | OptionResultFunction::ResultExpectErr)
+                if self.unchecked() =>
+            {
+                let method = if function == OptionResultFunction::ResultExpect {
+                    OptionResultMethod::ExpectUnchecked
+                } else {
+                    OptionResultMethod::ExpectErrUnchecked
+                };
+                js.call(
+                    self.runtime_member(RuntimeValue::Result, method.as_str()),
+                    values,
+                )
+            }
+            function @ (OptionResultFunction::ResultExpect
             | OptionResultFunction::ResultExpectErr) => {
                 let Some(record) = impls
                     .first()
@@ -150,11 +164,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             OptionResultFunction::OptionUnwrap => self.js.call(
-                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Unwrap.as_str()),
+                self.runtime_member(
+                    RuntimeValue::Option,
+                    if self.unchecked() {
+                        OptionResultMethod::UnwrapUnchecked
+                    } else {
+                        OptionResultMethod::Unwrap
+                    }
+                    .as_str(),
+                ),
                 values,
             ),
             OptionResultFunction::OptionExpect => self.js.call(
-                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Expect.as_str()),
+                self.runtime_member(
+                    RuntimeValue::Option,
+                    if self.unchecked() {
+                        OptionResultMethod::ExpectUnchecked
+                    } else {
+                        OptionResultMethod::Expect
+                    }
+                    .as_str(),
+                ),
                 values,
             ),
             OptionResultFunction::OptionIsSome => self.js.call(
@@ -366,6 +396,20 @@ impl<'a> TsCodegen<'_, 'a> {
                         OptionResultMethod::UnwrapOr.as_str(),
                     ),
                     values.chain([fallback]),
+                )
+            }
+            function @ (OptionResultFunction::ResultUnwrap
+            | OptionResultFunction::ResultUnwrapErr)
+                if self.unchecked() =>
+            {
+                let method = if function == OptionResultFunction::ResultUnwrap {
+                    OptionResultMethod::UnwrapUnchecked
+                } else {
+                    OptionResultMethod::UnwrapErrUnchecked
+                };
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Result, method.as_str()),
+                    values,
                 )
             }
             OptionResultFunction::ResultUnwrap => {

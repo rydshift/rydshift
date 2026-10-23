@@ -191,7 +191,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 let method = match (range, *mutable) {
                     (true, true) => VecMethod::IndexMutRange,
                     (true, false) => VecMethod::IndexRange,
+                    (false, _) if boxed && self.unchecked() => VecMethod::IndexMutUnchecked,
                     (false, _) if boxed => VecMethod::IndexMut,
+                    (false, _) if self.unchecked() => VecMethod::IndexUnchecked,
                     (false, _) => VecMethod::Index,
                 };
                 Some(self.runtime_member(RuntimeValue::Vec, method.as_str()))

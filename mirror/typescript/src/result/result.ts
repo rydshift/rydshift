@@ -105,9 +105,19 @@ export function unwrapErr<T, E>(value: Result<T, E>, okDebug: Debug<T>): E { ret
 
 export function expectErr<T, E>(value: Result<T, E>, message: string, okDebug: Debug<T>): E { return value.ok ? panic(`${message}: ${rendered(value.value, okDebug)}`) : value.error; }
 
-export function unwrapUnchecked<T, E>(value: Result<T, E>): T { return value.ok ? value.value : panic("called `Result::unwrap_unchecked()` on an `Err` value"); }
+/** The value, on the author's word that the result is `Ok`: nothing is checked. */
+export function unwrapUnchecked<T, E>(value: Result<T, E>): T;
+export function unwrapUnchecked(value: { readonly ok: boolean; readonly value?: unknown }): unknown { return value.value; }
 
-export function unwrapErrUnchecked<T, E>(value: Result<T, E>): E { return value.ok ? panic("called `Result::unwrap_err_unchecked()` on an `Ok` value") : value.error; }
+/** The error, on the author's word that the result is `Err`: nothing is checked. */
+export function unwrapErrUnchecked<T, E>(value: Result<T, E>): E;
+export function unwrapErrUnchecked(value: { readonly ok: boolean; readonly error?: unknown }): unknown { return value.error; }
+
+/** `expect` on the author's word that the result is `Ok`: the message is never shown. */
+export function expectUnchecked<T, E>(value: Result<T, E>, _message: string): T { return unwrapUnchecked(value); }
+
+/** `expect_err` on the author's word that the result is `Err`: the message is never shown. */
+export function expectErrUnchecked<T, E>(value: Result<T, E>, _message: string): E { return unwrapErrUnchecked(value); }
 
 export function unwrapOr<T, E>(value: Result<T, E>, fallback: T): T { return value.ok ? value.value : fallback; }
 

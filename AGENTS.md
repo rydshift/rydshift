@@ -211,7 +211,8 @@ code in the parity suite and the vanilla playground.
   `translation/` (`fixtures_translation`) is built
   natively with overflow checks and translated with `integers = "wrapping"`, which a module
   table, a module attribute and item attributes set back to `checked`: an overflow panics on
-  both sides only where its scope is read.
+  both sides only where its scope is read. Its `bounds` module is translated with `bounds = "unchecked"` by its
+  table, every index in it in range, and one item sets `checked` back.
   `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
   2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
   `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of
@@ -281,7 +282,12 @@ decision or strategy that does not exist, a decision set twice in one scope, and
 names no module of a crate of the package are errors. The build notes what `rydshift.toml`
 decides away from the defaults, and each session each attribute that does, at its item. The
 decisions so far: `integers`, `wrapping` or `checked`, which the crate's overflow mode
-(`Overflows`) carries for every item that differs from the rest of the crate, or `bigint`. Then `imports`, `ts` (the default), `js` or
+carries for every item that differs from the rest of the crate, or `bigint`; and `bounds`,
+`checked` or `unchecked`, where indexing by a position, `unwrap` and `expect` take the author's
+word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`). What an item is
+translated with of the decisions a narrower scope can set is `ir::decisions::Decided`, which
+`Decisions` keeps for the crate and every item that differs, and the back end reads through
+`TsCodegen::decided`. Then `imports`, `ts` (the default), `js` or
 `none`: how the output's modules name one another, by their files, by the `.js` files they are
 compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
 bundler finds); and `runtime`, the specifier generated code imports the runtime by. Then

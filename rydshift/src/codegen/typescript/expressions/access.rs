@@ -39,8 +39,13 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(position) = values.pop() {
             values.push(self.runtime_index(position, &index.ty));
         }
+        let method = if self.unchecked() {
+            VecMethod::IndexUnchecked
+        } else {
+            VecMethod::Index
+        };
         self.js.call(
-            self.runtime_member(RuntimeValue::Vec, VecMethod::Index.as_str()),
+            self.runtime_member(RuntimeValue::Vec, method.as_str()),
             values,
         )
     }

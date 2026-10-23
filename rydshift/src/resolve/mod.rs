@@ -34,9 +34,9 @@ use rustc_middle::ty::{TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 
 use crate::ir::adt::Representation;
+use crate::ir::decisions::Decisions;
 use crate::ir::island::{IslandHome, has_island_functions};
 use crate::ir::item::Item;
-use crate::ir::operator::{Overflow, Overflows};
 use crate::ir::pattern::AlternativesId;
 use crate::ir::pointer::{PointerSites, StdCallee};
 use crate::ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
@@ -44,7 +44,7 @@ use crate::ir::{Crate, CrateKind, Entry, Linked, Module, Origin, TargetFamily};
 use crate::island::classification::Hosting;
 use crate::island::select::Export;
 use crate::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
-use crate::translation::{Integers, Settings, Translation};
+use crate::translation::{Settings, Translation};
 use body::proofs::bounds::termination;
 use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed};
@@ -398,20 +398,15 @@ pub fn resolve_crate<'tcx>(
         });
     }
     resolver.current.set(resolver.module_of(root));
-    let crate_wide = match resolver.translation.build.integers {
-        Some(Integers::Wrapping) => Overflow::Wrapping,
-        Some(Integers::Checked) => Overflow::Checked,
-        Some(Integers::Bigint) | None if tcx.sess.overflow_checks() => Overflow::Checked,
-        Some(Integers::Bigint) | None => Overflow::Wrapping,
-    };
-    let overflow = Overflows::new(
+    let crate_wide = resolver.crate_decided();
+    let decisions = Decisions::new(
         crate_wide,
         resolver
             .symbol_ids
             .borrow()
             .iter()
             .filter_map(|(def, symbol)| {
-                Some((*symbol, resolver.overflow_at(def.as_local()?, crate_wide)?))
+                Some((*symbol, resolver.decided_at(def.as_local()?, crate_wide)?))
             }),
     );
     let kind = match tcx.entry_fn(()) {
@@ -474,7 +469,7 @@ pub fn resolve_crate<'tcx>(
             origin,
             island: IslandHome::None,
             kind,
-            overflow,
+            decisions,
             program: resolver.program(),
             pointer_sites: resolver.pointer_sites.take().into_iter().collect(),
             target_family: if tcx

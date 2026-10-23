@@ -22,6 +22,8 @@ export {
 	expectErr,
 	unwrapUnchecked,
 	unwrapErrUnchecked,
+	expectUnchecked,
+	expectErrUnchecked,
 	unwrapOr,
 	unwrapOrElse,
 	unwrapOrDefault,

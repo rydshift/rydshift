@@ -10,8 +10,9 @@ use rustc_target::spec::PanicStrategy;
 
 use super::Resolver;
 use crate::ir::Program;
+use crate::ir::decisions::Decided;
 use crate::ir::operator::Overflow;
-use crate::translation::{Integers, Panics, Settings};
+use crate::translation::{Bounds, Integers, Panics, Settings};
 
 /// The path of the attribute: `rydshift::translate`.
 const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
@@ -157,18 +158,37 @@ impl<'tcx> Resolver<'tcx> {
             .within(&self.translation.build)
     }
 
-    /// What an integer operation that overflows does in `def`, where it is not what it does
-    /// in the rest of the crate, `crate_overflow`.
-    pub(in crate::resolve) fn overflow_at(
+    /// What `settings` decide of an item: an integer operation that overflows does what
+    /// `integers` says, or what the crate's `overflow-checks` says where it says nothing of
+    /// overflow.
+    fn decided(&self, settings: &Settings) -> Decided {
+        Decided {
+            overflow: match settings.integers {
+                Some(Integers::Wrapping) => Overflow::Wrapping,
+                Some(Integers::Checked) => Overflow::Checked,
+                Some(Integers::Bigint) | None if self.tcx.sess.overflow_checks() => {
+                    Overflow::Checked
+                }
+                Some(Integers::Bigint) | None => Overflow::Wrapping,
+            },
+            bounds: settings.bounds.unwrap_or(Bounds::Checked),
+        }
+    }
+
+    /// What the crate's items are translated with where nothing narrower than `[translation]`
+    /// says otherwise.
+    pub(in crate::resolve) fn crate_decided(&self) -> Decided {
+        self.decided(&self.translation.build)
+    }
+
+    /// What `def` is translated with, where it is not `crate_wide`, what the rest of the crate
+    /// is translated with.
+    pub(in crate::resolve) fn decided_at(
         &self,
         def: LocalDefId,
-        crate_overflow: Overflow,
-    ) -> Option<Overflow> {
-        let overflow = match self.settings_at(def).integers? {
-            Integers::Wrapping => Overflow::Wrapping,
-            Integers::Checked => Overflow::Checked,
-            Integers::Bigint => return None,
-        };
-        (overflow != crate_overflow).then_some(overflow)
+        crate_wide: Decided,
+    ) -> Option<Decided> {
+        let decided = self.decided(&self.settings_at(def));
+        (decided != crate_wide).then_some(decided)
     }
 }

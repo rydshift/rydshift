@@ -176,8 +176,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 | ProofSource::HandedTypeName(_) => {}
             }
         }
+        let method = if self.unchecked() {
+            VecMethod::IndexMutUnchecked
+        } else {
+            VecMethod::IndexMut
+        };
         self.js.call(
-            self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
+            self.runtime_member(RuntimeValue::Vec, method.as_str()),
             [
                 self.compile_place(base),
                 self.runtime_index(self.compile_expr(index), &index.ty),

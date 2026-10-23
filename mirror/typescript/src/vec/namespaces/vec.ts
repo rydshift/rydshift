@@ -37,6 +37,8 @@ export {
 export {
 	index,
 	indexMut,
+	indexUnchecked,
+	indexMutUnchecked,
 	indexRange,
 	indexMutRange,
 	indexRangeInclusive,

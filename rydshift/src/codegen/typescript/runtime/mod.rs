@@ -345,6 +345,10 @@ pub enum OptionResultMethod {
     TakeIf,
     Unzip,
     ExpectErr,
+    UnwrapUnchecked,
+    ExpectUnchecked,
+    UnwrapErrUnchecked,
+    ExpectErrUnchecked,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

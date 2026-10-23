@@ -77,6 +77,16 @@ strategies! {
 }
 
 strategies! {
+    /// Whether indexing, `unwrap` and `expect` check what they reach. Rust's do, and panic
+    /// where it is not there; under `unchecked` the author promises it always is, as
+    /// `get_unchecked` and `unwrap_unchecked` take the author's word, and nothing is checked.
+    Bounds {
+        Checked => "checked";
+        Unchecked => "unchecked";
+    }
+}
+
+strategies! {
     /// How a module of the output names a module it imports: by its `.ts` file, by the `.js`
     /// file it is compiled to, or by its path alone, which a bundler resolves.
     Imports {

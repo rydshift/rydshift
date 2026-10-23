@@ -310,8 +310,14 @@ one that keeps exact parity.
   of the program tells the runtime when it aborts. Under either abort nothing unwinds: no
   destructor runs and the line waiting on standard output is lost with the process, and an
   island is compiled with the same strategy, its hook handing the host the panic that ends it.
-  Indexing, `unwrap` and `expect` are `checked` (bounds and presence checked, as in Rust) or
-  `unchecked`.
+  `bounds` is `checked` (indexing by a position, `unwrap` and `expect` check what they
+  reach, as Rust's do) or `unchecked`, for any scope: the author promises that what each
+  reaches is there, as `get_unchecked` and `unwrap_unchecked` take the author's word, and
+  nothing is checked. An element of an array or a vector is then read and assigned as it is,
+  with no reference object, and the message of an `expect` is still evaluated, since Rust
+  evaluates it whether the value is there or not. Where the promise is broken the program is
+  wrong, as Rust's is: a read past the end gives `undefined`. A range still checks, and so do
+  the records generic code indexes through; checking a promise that holds changes nothing.
 - **Default:** what the profile's `panic` says, so a crate built to abort aborts, and
   `checked`, with Rust's panic messages. A binary's
   entry module catches a panic that reaches `main`, prints it to standard error

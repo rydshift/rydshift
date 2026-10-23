@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::listed;
-use super::strategy::{Imports, Integers, Panics, Specifier, Strategy};
+use super::strategy::{Bounds, Imports, Integers, Panics, Specifier, Strategy};
 
 /// `Settings`, a field of a strategy for each decision, by the key a scope sets it by.
 macro_rules! settings {
@@ -80,6 +80,8 @@ fn set_one<S: Strategy>(field: &mut Option<S>, key: &str, value: &str) -> Result
 
 settings! {
     integers: Integers => "integers",
+    /// Whether indexing and unwrapping check what they reach.
+    bounds: Bounds => "bounds",
     /// How a module of the output names the modules it imports.
     imports: Imports => "imports",
     /// What generated code imports the runtime by.

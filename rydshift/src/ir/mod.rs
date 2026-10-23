@@ -37,6 +37,7 @@ pub mod body;
 pub mod call;
 pub mod coercion;
 pub mod constructor;
+pub mod decisions;
 pub mod expression;
 pub mod format;
 pub mod generics;
@@ -55,9 +56,9 @@ pub mod symbol;
 pub mod types;
 
 use call::Proof;
+use decisions::Decisions;
 use item::Item;
 use layout::Layouts;
-use operator::Overflows;
 use symbol::{CrateKey, Location, ModuleId, SpanId, SymbolId, SymbolTable};
 
 /// What a crate is built as.
@@ -149,8 +150,8 @@ pub struct Crate {
     /// Where the island its generated code calls into is.
     pub island: island::IslandHome,
     pub kind: CrateKind,
-    /// What integer arithmetic does on overflow, in the crate and in each item.
-    pub overflow: Overflows,
+    /// What its items are translated with, of what a scope narrower than the build decides.
+    pub decisions: Decisions,
     /// What it decides as every crate of its program does.
     pub program: Program,
     /// Where each standard function the crate calls has pointer-sized integers of its own, for

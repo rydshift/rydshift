@@ -25,13 +25,14 @@ use super::names::{Positional, value_case};
 use super::runtime::RuntimeType;
 use crate::codegen::traits::Codegen;
 use crate::ir::call::TraitId;
+use crate::ir::decisions::Decided;
 use crate::ir::generics::GenericParamKind;
 use crate::ir::generics::Generics;
 use crate::ir::item::{Code, Function, TypeAlias};
-use crate::ir::operator::Overflow;
 use crate::ir::std_item::StdTrait;
 use crate::ir::symbol::SymbolId;
 use crate::ir::types::{AssociatedTypeId, Captures, Cloning, StdAssociatedType, Type};
+use crate::translation::Bounds;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub fn type_alias_declaration(&self, alias: &TypeAlias) -> Option<Statement<'a>> {
@@ -192,9 +193,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         generated
     }
 
-    /// What integer arithmetic does on overflow in the item being generated.
-    pub(in crate::codegen::typescript) fn overflow(&self) -> Overflow {
-        self.krate.overflow.at(self.item.get())
+    /// What the item being generated is translated with.
+    pub(in crate::codegen::typescript) fn decided(&self) -> Decided {
+        self.krate.decisions.at(self.item.get())
+    }
+
+    /// Whether the item being generated indexes and unwraps on its author's word.
+    pub(in crate::codegen::typescript) fn unchecked(&self) -> bool {
+        self.decided().bounds == Bounds::Unchecked
     }
 
     fn function(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
