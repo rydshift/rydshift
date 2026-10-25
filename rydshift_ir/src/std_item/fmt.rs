@@ -2,6 +2,7 @@
 
 /// The formatting traits a placeholder selects.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum FmtTrait {
     Display,
     Debug,
@@ -32,6 +33,7 @@ impl FmtTrait {
 named_methods! {
     /// A method of `Formatter` that a back end's formatter has under the same name, taking
     /// the same operands.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum FormatterMethod {
         WriteStr = "write_str",
         Pad = "pad",
@@ -55,6 +57,7 @@ named_methods! {
 
 /// A builder a `Formatter` gives for writing a value's `Debug` by its parts.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum DebugBuilder {
     Struct,
     Tuple,
@@ -78,6 +81,7 @@ impl DebugBuilder {
 
 named_methods! {
     /// A method of a `Debug` builder, which the back end's builders have under the same name.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum BuilderMethod {
         Field = "field",
         Entry = "entry",
@@ -91,6 +95,7 @@ named_methods! {
 
 /// What `fmt::Write` appends to its writer.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum Written {
     /// `write_fmt`: formatted arguments.
     Arguments,
@@ -101,6 +106,7 @@ pub enum Written {
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum FmtFunction {
     /// `Arguments::from_str`: a template with no placeholders.
     ArgumentsFromStr,

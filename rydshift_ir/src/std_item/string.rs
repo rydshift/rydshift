@@ -1,6 +1,7 @@
 //! `str` and `String` operations.
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum StringFunction {
     New,
     Contains,

@@ -3,6 +3,7 @@
 //! becomes is the back end's business.
 
 parsed_items! {
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum LibraryFunction {
         // Shared pointers, cells and locks
         ArcNew = "alloc::rcs::arc::Arc::new",

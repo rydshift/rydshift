@@ -4,6 +4,7 @@ use crate::types::{FloatType, IntType};
 
 /// A numeric type.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum Numeric {
     Int(IntType),
     Float(FloatType),
@@ -33,6 +34,7 @@ impl Numeric {
 
 named_methods! {
     /// An inherent method of a numeric type, taking and returning what Rust says it does.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum NumMethod {
         Abs = "abs",
         CheckedAbs = "checked_abs",
@@ -175,6 +177,7 @@ named_methods! {
 
 named_methods! {
     /// A method of `u8` that reads the byte as ASCII.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum AsciiMethod {
         IsAscii = "is_ascii",
         IsAsciiAlphabetic = "is_ascii_alphabetic",
@@ -195,6 +198,7 @@ named_methods! {
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum NumFunction {
     Method(Numeric, NumMethod),
     Ascii(AsciiMethod),

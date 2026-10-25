@@ -4,6 +4,7 @@ use super::StdTrait;
 use crate::operator::{BinaryOp, UnaryOp};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum OpsFunction {
     /// The method of an operator trait: `Add::add`, `BitAnd::bitand`.
     Binary(BinaryOp),

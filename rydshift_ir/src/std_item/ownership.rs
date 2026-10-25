@@ -13,6 +13,7 @@ use super::vec::VecFunction;
 
 /// What a standard function can drop inside the library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum Drops {
     Nothing,
     /// Any value it is given or holds.

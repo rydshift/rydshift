@@ -1,6 +1,7 @@
 //! Compiler hints with observable runtime behavior.
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum HintFunction {
     /// `black_box` and `convert::identity`: the argument itself.
     BlackBox,

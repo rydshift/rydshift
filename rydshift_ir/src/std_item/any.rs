@@ -3,6 +3,7 @@
 parsed_items! {
     /// What reads or compares the identity of a type. A method of `dyn Any` is the same for
     /// `dyn Any + Send` and `dyn Any + Send + Sync`.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum AnyFunction {
         TypeOf = "core::any::TypeId::of",
         Is = "dyn core::any::Any::is",

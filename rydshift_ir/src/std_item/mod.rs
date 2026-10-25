@@ -100,6 +100,7 @@ use vec::VecFunction;
 /// Which of a map's entry types a value is of: `Entry`, or the entry one of its variants holds.
 /// The three are one value in the runtime, which an entry's pattern binds as it is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum EntryVariant {
     Entry,
     Occupied,
@@ -108,6 +109,7 @@ pub enum EntryVariant {
 
 /// A type of the standard library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum StdType {
     Option,
     Result,
@@ -365,6 +367,7 @@ impl StdType {
 
 /// A trait of the standard library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum StdTrait {
     Fmt(FmtTrait),
     Clone,
@@ -430,6 +433,7 @@ pub enum StdTrait {
 
 /// A function, method or constructor of the standard library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum StdItem {
     Any(AnyFunction),
     Cell(CellFunction),

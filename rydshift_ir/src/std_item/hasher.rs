@@ -2,6 +2,7 @@
 
 named_methods! {
     /// A method of `Hasher`.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum HasherMethod {
         Finish = "finish",
         Write = "write",
@@ -31,6 +32,7 @@ impl HasherMethod {
 
 named_methods! {
     /// A method of `BuildHasher`.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum BuildHasherMethod {
         BuildHasher = "build_hasher",
         HashOne = "hash_one",

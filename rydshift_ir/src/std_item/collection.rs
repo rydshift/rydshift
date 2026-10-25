@@ -4,6 +4,7 @@ use super::StdType;
 use crate::types::Type;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum CollectionKind {
     HashMap,
     HashSet,
@@ -48,6 +49,7 @@ impl CollectionKind {
 /// The functions of maps, sets, deques and heaps that are not one of their own methods: a
 /// method of an entry, or a standard trait a collection implements.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum CollectionFunction {
     /// `From<[T; N]>`.
     From(CollectionKind),

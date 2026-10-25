@@ -153,6 +153,7 @@ impl StdTrait {
 
 /// A trait whose one method borrows a value as another type, which shares it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum ViewTrait {
     AsRef,
     AsMut,

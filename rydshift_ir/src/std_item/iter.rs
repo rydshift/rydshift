@@ -1,6 +1,7 @@
 //! Iterator construction and adapters.
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum IterFunction {
     RepeatN,
     IntoIter,

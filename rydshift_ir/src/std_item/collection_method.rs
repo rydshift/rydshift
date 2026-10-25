@@ -10,6 +10,7 @@ pub struct CollectionCall {
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum CollectionOperation {
     New,
     WithCapacity,

@@ -2,6 +2,7 @@
 
 parsed_items! {
     /// A constant of the standard library that is a value of one of its types.
+    #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum StdConstant {
         DurationZero = "core::time::Duration::ZERO",
         DurationMax = "core::time::Duration::MAX",

@@ -636,7 +636,10 @@ pixi run npm run test:e2e   # build, then the browser spec
 - **Std coverage** is an item in `rydshift_ir/src/std_item/`, parsed from its definition path, what the
   back end generates for it in `rydshift_typescript/src/calls/`, and a runtime implementation in
   `mirror/typescript` with its own tests. A family whose members all become the same kind
-  of call is one table (`named_methods!`, `parsed_items!`), not a match arm per member.
+  of call is one table (`named_methods!`, `parsed_items!`), not a match arm per member. Every
+  enum of `std_item/` is `non_exhaustive` to a back end outside the repository, which rejects
+  an item it does not know at its span; the driver and the back ends in it turn on
+  `rydshift_ir`'s `exhaustive` feature and match every item, with no wildcard arm.
 - **Rust:** `cargo fmt`, and `cargo clippy --workspace --all-targets
   --all-features -- -D warnings` must pass, fixtures included. The compiler, the tooling and
   the `mirror` crate inherit the workspace's `[workspace.lints]`: no `unsafe`, no `unwrap`,

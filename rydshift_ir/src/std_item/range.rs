@@ -1,6 +1,7 @@
 //! Range constructors and operations.
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum RangeFunction {
     Inclusive,
     From,
@@ -14,6 +15,7 @@ pub enum RangeFunction {
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum RangeKind {
     Exclusive,
     Inclusive,

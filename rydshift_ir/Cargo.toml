@@ -4,6 +4,11 @@ version = "0.1.0"
 edition = "2024"
 description = "The Rydshift IR, the contract a back end implements, and island selection"
 
+[features]
+# The standard library's items are `non_exhaustive` to a back end outside this repository, which
+# rejects one it does not know at its span. Those in it match every item and turn this on.
+exhaustive = []
+
 [dependencies]
 mirror_island = { path = "../mirror/island", default-features = false }
 serde = { version = "1.0.229", features = ["derive"] }

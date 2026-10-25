@@ -4,6 +4,7 @@
 
 /// A standard iterator type.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum StdIterator {
     Chain,
     Cloned,
@@ -52,6 +53,7 @@ pub enum StdIterator {
 
 /// What gives up its elements to an owning iterator.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum Owner {
     Vec,
     Array,
@@ -63,6 +65,7 @@ pub enum Owner {
 
 /// What lends its elements to a borrowing iterator.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum Lender {
     Result,
     VecDeque,
@@ -75,6 +78,7 @@ pub enum Lender {
 
 /// What a part an iterator's `Clone` clones is.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum ClonePart {
     /// An iterator it adapts.
     Iterator,
@@ -243,6 +247,7 @@ impl StdIterator {
 
 /// Which types follow the item in a standard iterator's type, before what it owns.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum NamedTypes {
     Item,
     /// What the iterator it adapts gives.
