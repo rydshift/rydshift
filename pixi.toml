@@ -11,8 +11,10 @@ version = "0.1.0"
 
 [tasks]
 build = "cargo build"
-# The driver, built from the tree: `pixi run rydshift build --manifest-path <Cargo.toml> --out <dir>`.
-rydshift = "cargo run --quiet -p rydshift_driver --"
+"build:compiler" = "cargo build --quiet -p rydshift_driver -p cargo_rydshift"
+# The launcher and the driver built from the tree:
+# `pixi run rydshift build --manifest-path <Cargo.toml> --out <dir>`.
+rydshift = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-driver $PIXI_PROJECT_ROOT/target/debug/cargo-rydshift", depends-on = ["build:compiler"] }
 test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kernels"] }
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
@@ -44,7 +46,7 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 # The crates published for stable Rust, checked by the stable toolchain. Cargo reads its
 # configuration from the directory it runs in, and the repository's is nightly's, so it runs
 # from cargo's home.
-"check:stable" = "cd \"$CARGO_HOME\" && cargo +stable check --locked --all-targets --manifest-path \"$PIXI_PROJECT_ROOT/rydshift_ir/Cargo.toml\" --target-dir \"$PIXI_PROJECT_ROOT/target/stable\""
+"check:stable" = "cd \"$CARGO_HOME\" && cargo +stable check --locked --all-targets --manifest-path \"$PIXI_PROJECT_ROOT/Cargo.toml\" -p rydshift_ir -p cargo_rydshift --target-dir \"$PIXI_PROJECT_ROOT/target/stable\""
 
 [dependencies]
 # Toolchain pinned in rust-toolchain.toml. brads-forge: not on conda-forge.

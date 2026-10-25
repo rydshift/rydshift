@@ -20,7 +20,8 @@ use std::process::ExitCode;
 use rydshift_typescript::Wasm;
 
 pub const USAGE: &str = "usage:
-  rydshift-driver build [--manifest-path <Cargo.toml>] [-p <package>] [--wasm] --out <dir>
+  rydshift-driver build [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
+                        [--wasm] --out <dir>
       Compile a package's library and binaries. The library becomes one TypeScript module per
       Rust module under <dir>; each binary goes under <dir>/bin/ and runs its `main` when loaded.
       What they reach of each dependency goes under <dir>/deps/<crate>-<version>/, unless the
@@ -28,8 +29,8 @@ pub const USAGE: &str = "usage:
       package manifest or at the workspace root.
   rydshift-driver compile [--bin] [--wasm] <file.rs> --out <dir>
       Compile a single file as a library crate, or as a binary with --bin.
-  rydshift-driver package [--manifest-path <Cargo.toml>] [-p <package>] [--wasm] --name <@scope/name>
-                          [--specifier <specifier>] --out <dir>
+  rydshift-driver package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
+                          [--wasm] --name <@scope/name> [--specifier <specifier>] --out <dir>
       Compile a package's library, every item of it that can be translated, into a package to
       publish to JSR as <name>, with its jsr.json and the entry to add to the registry. Code
       imports it by <specifier>, `jsr:<name>@<version>` by default. Every dependency it uses
@@ -72,6 +73,7 @@ pub enum Command {
     Build {
         manifest_path: Option<PathBuf>,
         package: Option<String>,
+        target_dir: Option<PathBuf>,
         wasm: Wasm,
         out: PathBuf,
     },
@@ -84,6 +86,7 @@ pub enum Command {
     Package {
         manifest_path: Option<PathBuf>,
         package: Option<String>,
+        target_dir: Option<PathBuf>,
         wasm: Wasm,
         out: PathBuf,
         name: String,
@@ -97,6 +100,7 @@ impl Command {
         let subcommand = rest.next().ok_or("missing command")?;
         let mut manifest_path = None;
         let mut package = None;
+        let mut target_dir = None;
         let mut out = None;
         let mut file = None;
         let mut kind = CrateKind::Library;
@@ -112,6 +116,11 @@ impl Command {
                 }
                 "-p" | "--package" => {
                     package = Some(rest.next().ok_or("--package needs a value")?.clone())
+                }
+                "--target-dir" => {
+                    target_dir = Some(PathBuf::from(
+                        rest.next().ok_or("--target-dir needs a value")?,
+                    ))
                 }
                 "--out" => out = Some(PathBuf::from(rest.next().ok_or("--out needs a value")?)),
                 "--bin" => kind = CrateKind::Binary,
@@ -133,6 +142,7 @@ impl Command {
             "build" => Ok(Command::Build {
                 manifest_path,
                 package,
+                target_dir,
                 wasm,
                 out,
             }),
@@ -145,6 +155,7 @@ impl Command {
             "package" => Ok(Command::Package {
                 manifest_path,
                 package,
+                target_dir,
                 wasm,
                 out,
                 name: name.ok_or("--name is required")?,
@@ -159,11 +170,15 @@ impl Command {
             Command::Build {
                 manifest_path,
                 package,
+                target_dir,
                 wasm,
                 out,
             } => reported(build::build(
-                manifest_path.as_deref(),
-                package.as_deref(),
+                &build::Selection {
+                    manifest_path: manifest_path.as_deref(),
+                    package: package.as_deref(),
+                    target_dir: target_dir.as_deref(),
+                },
                 wasm,
                 &out,
                 &build::Purpose::Generate,
@@ -177,13 +192,17 @@ impl Command {
             Command::Package {
                 manifest_path,
                 package,
+                target_dir,
                 wasm,
                 out,
                 name,
                 specifier,
             } => reported(build::build(
-                manifest_path.as_deref(),
-                package.as_deref(),
+                &build::Selection {
+                    manifest_path: manifest_path.as_deref(),
+                    package: package.as_deref(),
+                    target_dir: target_dir.as_deref(),
+                },
                 wasm,
                 &out,
                 &build::Purpose::Package { name, specifier },

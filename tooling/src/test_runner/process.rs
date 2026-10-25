@@ -69,6 +69,28 @@ pub(super) fn required_binary(root: &Path, name: &str) -> Result<PathBuf, Runner
     }
 }
 
+/// The compiler as the runner runs it: the launcher, with the driver built in the tree.
+pub(super) struct Compiler {
+    launcher: PathBuf,
+    driver: PathBuf,
+}
+
+impl Compiler {
+    pub(super) fn of(root: &Path) -> Result<Compiler, RunnerError> {
+        Ok(Compiler {
+            launcher: required_binary(root, "cargo-rydshift")?,
+            driver: required_binary(root, "rydshift-driver")?,
+        })
+    }
+
+    /// A run of the compiler, to be given its command and arguments.
+    pub(super) fn command(&self) -> Command {
+        let mut command = Command::new(&self.launcher);
+        command.env("RYDSHIFT_DRIVER", &self.driver);
+        command
+    }
+}
+
 fn pipe_reader(
     mut pipe: impl Read + Send + 'static,
     description: &'static str,

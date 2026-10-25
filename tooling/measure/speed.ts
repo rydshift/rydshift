@@ -24,7 +24,6 @@ const { values, positionals } = parseArgs({
 if (positionals.length === 0 || values.mirror.length === 0) {
 	throw new Error("usage: node speed.ts --mirror <label>=<index.ts> [--mirror ...] <program.rs> ...");
 }
-const RYDSHIFT = process.env.RYDSHIFT_BIN ?? resolve(ROOT, "target/debug/rydshift-driver");
 const WORK = resolve(ROOT, "target/measure");
 
 interface Runtime { label: string; index: string }
@@ -70,7 +69,7 @@ for (const program of positionals) {
 	const name = basename(program, ".rs");
 	const generated = resolve(WORK, name, "generated");
 	mkdirSync(generated, { recursive: true });
-	execFileSync(RYDSHIFT, ["compile", resolve(program), "--out", generated], { stdio: "inherit" });
+	execFileSync("pixi", ["run", "rydshift", "compile", resolve(program), "--out", generated], { cwd: ROOT, stdio: "inherit" });
 	const index = resolve(generated, "index.ts");
 	const cases = [...readFileSync(index, "utf8").matchAll(/^export function (\w+)\(\)/gm)].flatMap((match) => (match[1] === undefined ? [] : [match[1]]));
 	if (cases.length === 0) throw new Error(`${program}: no \`pub fn\` without arguments`);

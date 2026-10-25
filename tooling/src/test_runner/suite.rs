@@ -11,7 +11,7 @@ use super::compare::EntryRunner;
 use super::fixtures::{FixtureCompilation, compile_fixtures};
 use super::identity::check_wasm_identity;
 use super::pool::run_in_pool;
-use super::process::{remove_directory, text};
+use super::process::{Compiler, remove_directory, text};
 use super::published::Variant;
 use super::reports::{ModuleReport, Verdict};
 use super::suites::{Run, Suite};
@@ -20,7 +20,7 @@ use super::typecheck::{TypeCheckReport, type_check};
 /// The programs every suite is run with.
 pub(super) struct Tools {
     pub(super) root: PathBuf,
-    pub(super) rydshift: PathBuf,
+    pub(super) rydshift: Compiler,
     pub(super) fixture_probe: PathBuf,
 }
 

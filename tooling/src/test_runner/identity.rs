@@ -4,10 +4,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use super::arguments::RunnerError;
-use super::process::{BUILD_TIMEOUT, process_failure, remove_directory, run_command};
+use super::process::{BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command};
 use super::suites::Suite;
 use super::typecheck::TSCONFIG;
 use super::written::files;
@@ -118,7 +117,7 @@ fn difference(
 pub(super) fn check_wasm_identity(
     suite: &Suite,
     root: &Path,
-    rydshift: &Path,
+    rydshift: &Compiler,
     plain_directory: &Path,
     verbose: bool,
 ) -> Result<Option<String>, RunnerError> {
@@ -126,7 +125,7 @@ pub(super) fn check_wasm_identity(
         .join("target")
         .join(format!("rydshift-{}-wasm", suite.package));
     remove_directory(&opted_directory)?;
-    let mut command = Command::new(rydshift);
+    let mut command = rydshift.command();
     command
         .arg("build")
         .arg("--manifest-path")

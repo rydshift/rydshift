@@ -9,7 +9,12 @@ use std::path::{Path, PathBuf};
 const PREFIX: &str = "rydshift: ";
 const LISTED: &str = "tests/diagnostics.txt";
 /// The crates of the compiler, whose sources give the diagnostics.
-const COMPILER: [&str; 3] = ["rydshift_driver", "rydshift_ir", "rydshift_typescript"];
+const COMPILER: [&str; 4] = [
+    "cargo_rydshift",
+    "rydshift_driver",
+    "rydshift_ir",
+    "rydshift_typescript",
+];
 
 #[test]
 fn every_diagnostic_is_expected_by_a_program_or_listed() -> Result<(), String> {

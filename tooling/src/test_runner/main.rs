@@ -27,7 +27,7 @@ use std::time::Instant;
 use arguments::{Arguments, Config, RunnerError, USAGE, parse_arguments};
 use fixtures::{build_mirror, check_requests, declared_modules, list_entries, select_modules};
 use layouts::check_layouts;
-use process::{required_binary, workspace_root};
+use process::{Compiler, required_binary, workspace_root};
 use published::Variant;
 use rejections::check_rejections;
 use reports::print_reports;
@@ -39,7 +39,7 @@ fn run(config: Config) -> Result<bool, RunnerError> {
     let started = Instant::now();
     let root = workspace_root()?;
     let tools = Tools {
-        rydshift: required_binary(&root, "rydshift-driver")?,
+        rydshift: Compiler::of(&root)?,
         fixture_probe: required_binary(&root, "fixture-probe")?,
         root,
     };

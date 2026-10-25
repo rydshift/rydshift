@@ -21,7 +21,7 @@ use std::process::Command;
 
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
-use super::process::{BUILD_TIMEOUT, ProcessOutput, remove_directory, run_command, text};
+use super::process::{BUILD_TIMEOUT, Compiler, ProcessOutput, remove_directory, run_command, text};
 use super::published::{Rejected, publish, rejected};
 use diagnostics::{Diagnostic, parse_diagnostics};
 use expectations::{Directives, Expectation, Level, read_program};
@@ -87,7 +87,7 @@ fn rust_sources(directory: &Path, sources: &mut Vec<PathBuf>) -> Result<(), Runn
 fn rejection(
     fixture: &Path,
     root: &Path,
-    rydshift: &Path,
+    rydshift: &Compiler,
     verbose: bool,
 ) -> Result<Rejection, RunnerError> {
     let name = fixture
@@ -96,7 +96,7 @@ fn rejection(
         .unwrap_or_default();
     let output_directory = root.join("target/rydshift-fail").join(&name);
     remove_directory(&output_directory)?;
-    let mut command = Command::new(rydshift);
+    let mut command = rydshift.command();
     if fixture.is_dir() {
         let mut sources = Vec::new();
         rust_sources(&fixture.join("src"), &mut sources)?;
@@ -240,7 +240,7 @@ fn judge(
 /// rejects it with exactly the expected diagnostics.
 pub(super) fn check_rejections(
     root: &Path,
-    rydshift: &Path,
+    rydshift: &Compiler,
     config: &Config,
 ) -> Result<Vec<RejectReport>, RunnerError> {
     let fixtures = list_fixtures(&root.join("fixtures/fail"))?;

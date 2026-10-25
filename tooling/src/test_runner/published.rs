@@ -5,12 +5,11 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use serde::Deserialize;
 
 use super::arguments::RunnerError;
-use super::process::{BUILD_TIMEOUT, process_failure, remove_directory, run_command};
+use super::process::{BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command};
 use super::suites::Suite;
 
 /// A dependency packaged with `rydshift package`, which the registry a build reads names.
@@ -127,7 +126,7 @@ struct JsrManifest {
 pub(super) fn publish_suite(
     suite: &Suite,
     root: &Path,
-    rydshift: &Path,
+    rydshift: &Compiler,
     verbose: bool,
 ) -> Result<Result<Variant, String>, RunnerError> {
     publish(suite.package, published_of(suite), root, rydshift, verbose)
@@ -139,7 +138,7 @@ pub(super) fn publish(
     name: &str,
     packages: &[Published],
     root: &Path,
-    rydshift: &Path,
+    rydshift: &Compiler,
     verbose: bool,
 ) -> Result<Result<Variant, String>, RunnerError> {
     let directory = root.join("target/rydshift-published").join(name);
@@ -148,7 +147,7 @@ pub(super) fn publish(
     let mut resolutions = BTreeMap::new();
     for published in packages {
         let out = directory.join(published.package);
-        let mut command = Command::new(rydshift);
+        let mut command = rydshift.command();
         command
             .arg("package")
             .arg("--manifest-path")

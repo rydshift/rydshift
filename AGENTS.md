@@ -18,8 +18,15 @@ code in the parity suite and the vanilla playground.
 
 ## Project structure
 
+- `cargo_rydshift/`: `cargo rydshift`, the launcher, on a stable toolchain. It installs the
+  nightly the driver is built against, with its components, where rustup has not
+  (`toolchain.rs`, whose pin a test holds to `rust-toolchain.toml`), finds the driver
+  (`RYDSHIFT_DRIVER`, or the one installed for its version under `RYDSHIFT_HOME`, by default
+  `$CARGO_HOME/rydshift`, which it installs where it is not), and runs it with that toolchain's
+  `lib` first on the library path (`driver.rs`): the driver has no rpath, and every session cargo
+  runs it in inherits the path.
 - `rydshift_driver/`: the compiler, a rustc driver and a pipeline of stages. Its binary is
-  `rydshift-driver`.
+  `rydshift-driver`, which the launcher runs.
     - `src/driver/`: the command line (`build`, `compile`, `package`) in `mod.rs`; the build
       of a package in `build.rs`; the cargo wrapper mode, which tells a crate of the package
       from a dependency, in `wrapper.rs`, and the rustc callbacks that run the compiler after
@@ -277,7 +284,7 @@ code in the parity suite and the vanilla playground.
 
 ```bash
 pixi run build
-pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--wasm] --out <dir>
+pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--target-dir <dir>] [--wasm] --out <dir>
 pixi run rydshift compile [--bin] [--wasm] <file.rs> --out <dir>
 pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] --name <@scope/name> [--specifier <specifier>] --out <dir>
 ```

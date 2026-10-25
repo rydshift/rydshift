@@ -181,7 +181,7 @@ pub(super) fn compile_fixtures(
 ) -> Result<FixtureCompilation, RunnerError> {
     remove_directory(output_directory)?;
     let package_directory = PathBuf::from(suite.directory);
-    let mut command = Command::new(&tools.rydshift);
+    let mut command = tools.rydshift.command();
     command
         .arg("build")
         .arg("--manifest-path")

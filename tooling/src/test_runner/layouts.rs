@@ -4,11 +4,10 @@
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
-use std::process::Command;
 
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
-use super::process::{BUILD_TIMEOUT, process_failure, remove_directory, run_command};
+use super::process::{BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command};
 use super::rejections::list_fixtures;
 use super::written::files;
 
@@ -24,7 +23,7 @@ pub(super) struct LayoutReport {
 
 pub(super) fn check_layouts(
     root: &Path,
-    rydshift: &Path,
+    rydshift: &Compiler,
     config: &Config,
 ) -> Result<Vec<LayoutReport>, RunnerError> {
     let crates = list_fixtures(&root.join("fixtures/crates"))?;
@@ -46,7 +45,7 @@ pub(super) fn check_layouts(
             .map(str::to_owned)
             .collect();
         // A target directory outside the fixture, so building one leaves nothing in the tree.
-        let mut command = Command::new(rydshift);
+        let mut command = rydshift.command();
         command
             .arg("build")
             .arg("--manifest-path")

@@ -5,10 +5,15 @@
 # guarantees it never hands on.
 # `environment:` what the machine, the toolchain or the build's configuration causes.
 
+environment: rydshift: `rustup {}` failed: {}
 environment: rydshift: cannot read the registry at {}: {error}
+environment: rydshift: cannot run cargo to install the driver: {error}
+environment: rydshift: cannot run rustup, which installs the driver's toolchain: {error}
+environment: rydshift: cannot run the driver at {}: {error}
 environment: rydshift: cannot write {}: {error}
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
 environment: rydshift: the back end compiles islands for `{}`, which rustc does not know: {error}
+environment: rydshift: the driver {VERSION} could not be installed into {}
 environment: rydshift: the island at {} cannot be read: {malformed}
 environment: rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with
 environment: rydshift: the island of {path} is not built: its path has a quote or a line break
@@ -20,6 +25,8 @@ environment: rydshift: the registry cannot be read: {error}
 environment: rydshift: the registry's entry of `{}` {} names `{path}` as an absent item, which is not a path from a crate's root
 environment: rydshift: the toolchain rydshift is built with, at {}, has no {name}
 environment: rydshift: there is no cache directory to build the island of {} in: set {COMPILE_DIR_ENV}
+environment: rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME
+environment: rydshift: {} cannot be on the library path: {error}
 
 internal: rydshift: Box write without a value
 internal: rydshift: Clone call without an argument type

@@ -111,21 +111,29 @@ impl Purpose {
     }
 }
 
+/// Which package a build is of, and where cargo builds, as cargo's own options say.
+pub(super) struct Selection<'selection> {
+    pub manifest_path: Option<&'selection Path>,
+    pub package: Option<&'selection str>,
+    /// The target directory, in place of the workspace's.
+    pub target_dir: Option<&'selection Path>,
+}
+
 /// A build: cargo runs this binary as rustc for every crate of the target, which analyses the
 /// package's crates and its dependencies. A crate with functions set aside for an island is
 /// then compiled once more, for the island's target.
 pub(super) fn build(
-    manifest_path: Option<&Path>,
-    package: Option<&str>,
+    selection: &Selection<'_>,
     wasm: Wasm,
     out: &Path,
     purpose: &Purpose,
 ) -> Result<ExitCode, String> {
+    let manifest_path = selection.manifest_path;
     let exe = std::env::current_exe()
         .map_err(|error| format!("cannot locate the rydshift executable: {error}"))?;
     let toolchain = Toolchain::linked()?;
     let metadata = metadata(&toolchain, manifest_path)?;
-    let selected = select_package(&metadata, manifest_path, package)?;
+    let selected = select_package(&metadata, manifest_path, selection.package)?;
     let package_directory = selected.manifest_path.parent().unwrap_or(Path::new("."));
     let config = Config::load(&[package_directory, &metadata.workspace_root])?;
     let wasm = if config.wasm { Wasm::Enabled } else { wasm };
@@ -193,7 +201,12 @@ pub(super) fn build(
     // A target directory of its own, so rydshift's rustc never shares artifacts with plain
     // builds. The crates are analysed for the host, named as a target: a crate built for it is
     // translated, and a build script, a proc macro and what only they use are not.
-    let target_dir = metadata.target_directory.join("rydshift");
+    let workspace_target = match selection.target_dir {
+        Some(target_dir) => std::path::absolute(target_dir)
+            .map_err(|error| format!("cannot resolve {}: {error}", target_dir.display()))?,
+        None => metadata.target_directory.clone(),
+    };
+    let target_dir = workspace_target.join("rydshift");
     let host = rustc_session::config::host_tuple();
     let manifests = target_dir.join("islands");
     let links = target_dir.join("links");

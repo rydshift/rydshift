@@ -103,8 +103,11 @@ that generic code receives as dictionaries.
 - [pixi](https://pixi.sh). The pixi environment provides rustup, Deno and a C
   toolchain.
 - `rust-toolchain.toml` pins the nightly and its `rustc-dev` component; rustup
-  installs them on the first build. rydshift links against that nightly's compiler
-  crates, so it builds and runs only with that toolchain.
+  installs them on the first build. The driver links against that nightly's compiler
+  crates, so it builds and runs only with that toolchain. `cargo rydshift`, the
+  launcher, builds on stable: it installs the pinned nightly where it is missing and
+  runs the driver with it. In this repository `pixi run rydshift` runs the launcher
+  with the driver built from the tree.
 
 ## Usage
 
