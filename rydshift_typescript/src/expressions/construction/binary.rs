@@ -5,7 +5,6 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::operator::{BinaryOp, Overflow};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::translation::Single;
 use rydshift_ir::types::{FloatType, Type};
 
 use super::super::super::TsCodegen;
@@ -13,6 +12,7 @@ use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::javascript::{JavaScriptGlobal, MathMethod};
 use super::super::super::runtime::ordering::{OrderingMember, TraitMethod};
 use super::unchecked::is_inline;
+use crate::decisions::Single;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub fn binary(
@@ -25,7 +25,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        // An integer's own operator under `number-unchecked` is JavaScript's, whatever trait
+        // An integer's own operator under `integers = "unchecked"` is JavaScript's, whatever trait
         // proves it.
         let proof = proof.filter(|_| {
             !(self.decided().overflow == Overflow::Unchecked && matches!(operand_ty, Type::Int(_)))
@@ -196,7 +196,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             (None, Type::Int(int))
-                if self.decided().overflow == Overflow::Unchecked && is_inline(op, *int) =>
+                if self.decided().overflow == Overflow::Unchecked
+                    && is_inline(op, *int, self.program.integers) =>
             {
                 self.unchecked_binary(op, *int, left, right, span)
             }

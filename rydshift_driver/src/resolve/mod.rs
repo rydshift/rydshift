@@ -398,16 +398,15 @@ pub fn resolve_crate<'tcx>(
     }
     resolver.current.set(resolver.module_of(root));
     let crate_wide = resolver.crate_decided();
-    let decisions = Decisions::new(
-        crate_wide,
-        resolver
-            .symbol_ids
-            .borrow()
-            .iter()
-            .filter_map(|(def, symbol)| {
-                Some((*symbol, resolver.decided_at(def.as_local()?, crate_wide)?))
-            }),
-    );
+    let items: Vec<_> = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter_map(|(def, symbol)| {
+            Some((*symbol, resolver.decided_at(def.as_local()?, &crate_wide)?))
+        })
+        .collect();
+    let decisions = Decisions::new(crate_wide, items);
     let kind = match tcx.entry_fn(()) {
         Some((main, _)) => {
             let symbol = resolver.symbol_of(main);

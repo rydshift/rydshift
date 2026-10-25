@@ -7,8 +7,8 @@ pub enum Overflow {
     Checked,
     /// Wrap around, as a build without them does.
     Wrapping,
-    /// Whatever JavaScript's own operators give (`integers = "number-unchecked"`): the author
-    /// promises nothing overflows. Where the runtime computes, it wraps.
+    /// Whatever the output language's own operators give (`integers = "unchecked"`): the author
+    /// promises nothing overflows or divides by zero. Where the runtime computes, it wraps.
     Unchecked,
 }
 

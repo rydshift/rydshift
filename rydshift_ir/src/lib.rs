@@ -99,74 +99,14 @@ pub enum Termination {
     },
 }
 
-/// How a program holds its integers. Every crate of a program holds them alike, and the runtime
-/// holds them as `Exact` does, so a standard function's own integers cross where the program
-/// holds them otherwise (`crossing`).
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
-#[serde(rename_all = "lowercase")]
-pub enum IntegerHolding {
-    /// Widths to 32 bits, `isize` and `usize` as numbers, exact up to 2^53; 64 and 128 bits as
-    /// bigints.
-    #[default]
-    Exact,
-    /// `isize` and `usize` as bigints too (`integers = "bigint"`).
-    Bigint,
-    /// Every width as a number (`integers = "number-unchecked"`).
-    Number,
-}
-
-impl IntegerHolding {
-    /// The holding as a registry entry writes it.
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Exact => "exact",
-            Self::Bigint => "bigint",
-            Self::Number => "number",
-        }
-    }
-
-    /// Whether `int` is held otherwise than the runtime holds it, and so crosses at a call of a
-    /// standard function whose own signature has it.
-    pub const fn crosses(self, int: types::IntType) -> bool {
-        use types::IntType;
-        match int {
-            IntType::Isize | IntType::Usize => matches!(self, Self::Bigint),
-            IntType::I64 | IntType::U64 | IntType::I128 | IntType::U128 => {
-                matches!(self, Self::Number)
-            }
-            IntType::I8
-            | IntType::I16
-            | IntType::I32
-            | IntType::U8
-            | IntType::U16
-            | IntType::U32 => false,
-        }
-    }
-}
-
-/// What a published translation shares with the program that imports it: how values are held,
-/// which cross between the two, and the runtime both import, which a program has one copy of.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
-pub struct Interface {
-    pub integers: IntegerHolding,
-    /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
-    pub runtime: Option<String>,
-}
-
 /// What every crate of a program decides alike, since a value one makes is read by another, its
 /// files name one another and the runtime, and the runtime is the program's.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Program {
-    /// How integers are held.
-    pub integers: IntegerHolding,
-    /// How a module of the output names the modules it imports.
-    pub imports: crate::translation::Imports,
-    /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
-    pub runtime: Option<String>,
-    /// What a panic does: unwind as a thrown `RustPanic`, or end the process where it is.
+    /// What a panic does: unwind, or end the process where it is.
     pub panics: crate::translation::Panics,
-    /// What text is measured in.
-    pub strings: crate::translation::Strings,
+    /// The back end's decisions that are the program's.
+    pub chosen: decisions::Chosen,
 }
 
 /// The family of the target a crate is compiled for, where what the standard library writes

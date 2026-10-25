@@ -5,6 +5,8 @@ use std::collections::BTreeSet;
 use rydshift_ir::backend::{Capabilities, IslandHost, IslandSupport, IslandTarget, OptInHint};
 use rydshift_ir::need::Need;
 
+use super::CONVENTIONS;
+use super::decisions::declared;
 use super::runtime::island::host_imports;
 
 /// Whether the build may compile what TypeScript cannot express to WebAssembly.
@@ -25,6 +27,8 @@ fn without_wasm(need: Need) -> String {
 /// aside, as a WebAssembly island when the build opted in.
 pub(super) fn capabilities(wasm: Wasm) -> Capabilities {
     Capabilities {
+        name: "typescript".to_owned(),
+        conventions: CONVENTIONS,
         expresses: BTreeSet::new(),
         islands: match wasm {
             Wasm::Enabled => IslandSupport::Enabled(IslandHost {
@@ -37,5 +41,6 @@ pub(super) fn capabilities(wasm: Wasm) -> Capabilities {
                 help: "set `wasm = true` in rydshift.toml, or pass `--wasm`",
             }),
         },
+        decisions: declared(),
     }
 }

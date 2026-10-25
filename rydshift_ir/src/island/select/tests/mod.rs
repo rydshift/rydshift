@@ -92,6 +92,9 @@ fn classification() -> Classification {
 
 pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
     Capabilities {
+        name: "test".to_owned(),
+        conventions: 1,
+        decisions: Vec::new(),
         expresses: expresses.iter().copied().collect(),
         islands: IslandSupport::OptIn(OptInHint {
             error: |need| format!("no {} without the opt-in", need.plural()),
@@ -102,6 +105,9 @@ pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
 
 pub(super) fn enabled() -> Capabilities {
     Capabilities {
+        name: "test".to_owned(),
+        conventions: 1,
+        decisions: Vec::new(),
         expresses: BTreeSet::new(),
         islands: IslandSupport::Enabled(IslandHost {
             target: IslandTarget::Wasm32Wasip1,

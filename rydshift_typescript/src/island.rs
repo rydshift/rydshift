@@ -16,6 +16,7 @@ use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, CrateKind};
 
 use super::TsCodegen;
+use super::decisions::TsProgram;
 use super::js::{Function as JsFunction, Param as JsParam};
 use super::names::value_case;
 use super::paths::{island_file_name, island_loader_file, relative_specifier};
@@ -36,7 +37,7 @@ pub(super) fn has_island(krate: &Crate) -> bool {
 /// the program's, and holds the island functions of its library and its dependencies too: the
 /// binary claims it, and every other crate's module loads that in place of its own. A
 /// dependency has no island of its own: its island functions are the program's.
-pub(super) fn island_loader(krate: &Crate) -> OutputFile {
+pub(super) fn island_loader(krate: &Crate, program: &TsProgram) -> OutputFile {
     let namespace = RuntimeValue::Island.as_str();
     let (unit, load) = match krate.kind {
         CrateKind::Library => (Unit::Library, IslandMember::Load),
@@ -51,7 +52,7 @@ pub(super) fn island_loader(krate: &Crate) -> OutputFile {
         path: loader,
         code: format!(
             "import {{ {namespace} }} from \"{runtime}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"{file}\", import.meta.url), \"{key}\");\n",
-            runtime = krate.program.runtime.as_deref().unwrap_or(RUNTIME_MODULE),
+            runtime = program.runtime.as_deref().unwrap_or(RUNTIME_MODULE),
             load = load.as_str(),
             key = crate_key(unit, &krate.name),
         ),

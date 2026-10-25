@@ -5,14 +5,14 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::Interface;
 use rydshift_ir::Origin;
+use rydshift_ir::decisions::Chosen;
 use rydshift_ir::link::{Failure, ItemPath};
 use rydshift_ir::symbol::CrateKey;
 use serde::{Deserialize, Serialize};
 
 use super::link::{read_library, read_reach};
-use super::registry::entry_text;
+use super::registry::{Generator, Published, entry_text};
 
 /// What the session of a packaged library keeps for the build.
 #[derive(Serialize, Deserialize, Debug)]
@@ -42,7 +42,9 @@ pub(super) struct Packaged<'build> {
     pub packaged: &'build Path,
     pub out: &'build Path,
     /// What the translation shares with the programs that import it.
-    pub interface: Interface,
+    pub interface: Chosen,
+    /// The back end that generated it, and by which conventions.
+    pub generator: Generator<'build>,
 }
 
 /// `jsr.json`.
@@ -87,14 +89,15 @@ pub(super) fn finish(packaged: &Packaged<'_>) -> Result<(), String> {
     let json = serde_json::to_string_pretty(&manifest)
         .map_err(|error| format!("cannot write jsr.json: {error}"))?;
     write(&packaged.out.join("jsr.json"), &json)?;
-    let entry = entry_text(
-        packaged.crate_name,
-        packaged.version,
-        &kept.features,
-        packaged.specifier,
-        &kept.absent,
-        &packaged.interface,
-    )?;
+    let entry = entry_text(&Published {
+        name: packaged.crate_name,
+        version: packaged.version,
+        features: &kept.features,
+        specifier: packaged.specifier,
+        absent: &kept.absent,
+        interface: &packaged.interface,
+        generator: packaged.generator,
+    })?;
     write(&packaged.out.join("registry.toml"), &entry)?;
     print!("{entry}");
     Ok(())

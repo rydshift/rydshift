@@ -14,13 +14,13 @@ pub fn word(value: u8) -> u8 {
 }
 
 #[rydshift::translate(numbers = "wrapping")]
-//~^ ERROR rydshift: `numbers` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `imports`, `runtime`, `panics` and `strings`
+//~^ ERROR rydshift: `numbers` is no translation decision: the decisions are `integers`, `bounds`, `panics`, `holding`, `strings`, `imports`, `runtime`, `f32` and `formatting`
 pub fn unknown_decision(value: u8) -> u8 {
     value
 }
 
 #[rydshift::translate(integers = "saturating")]
-//~^ ERROR rydshift: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked`, `bigint` and `number-unchecked`
+//~^ ERROR rydshift: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked` and `unchecked`
 pub fn unknown_strategy(value: u8) -> u8 {
     value
 }
@@ -32,14 +32,14 @@ pub fn twice(value: u8) -> u8 {
 }
 
 // How values are held is one decision for the whole program, which a scope cannot narrow.
-#[rydshift::translate(integers = "bigint")]
-//~^ ERROR rydshift: `integers = "bigint"` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone
+#[rydshift::translate(holding = "bigint")]
+//~^ ERROR rydshift: `holding = "bigint"` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone
 pub fn held(value: usize) -> usize {
     value
 }
 
-#[rydshift::translate(integers = "number-unchecked")]
-//~^ ERROR rydshift: `integers = "number-unchecked"` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone
-pub fn numbers(value: u64) -> u64 {
+#[rydshift::translate(panics = "abort")]
+//~^ ERROR rydshift: `panics = "abort"` is the program's to decide, which every crate of it shares: it is set in `[translation]` alone
+pub fn aborts(value: u64) -> u64 {
     value
 }

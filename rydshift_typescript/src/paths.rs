@@ -2,8 +2,9 @@
 
 use std::path::{Component, Path, PathBuf};
 
-use rydshift_ir::translation::Imports;
 use rydshift_ir::{Crate, CrateKind, Module, Origin};
+
+use crate::decisions::Imports;
 
 /// The names a library's root module, its binaries and its dependencies take at the top of the
 /// output.
@@ -129,12 +130,11 @@ pub fn styled_address(specifier: String, imports: Imports) -> String {
     }
 }
 
-/// The specifier the file `from` imports a module of `krate`, or of a crate it links, by.
-pub fn import_specifier(from: &Path, krate: &Crate, module: &Module) -> String {
+/// The specifier the file `from` imports a module of `krate`, or of a crate it links, by, in
+/// the program's style of `imports`.
+pub fn import_specifier(from: &Path, krate: &Crate, module: &Module, imports: Imports) -> String {
     match module_location(krate, module) {
-        ModuleLocation::File(file) => {
-            styled(relative_specifier(from, &file), krate.program.imports)
-        }
+        ModuleLocation::File(file) => styled(relative_specifier(from, &file), imports),
         ModuleLocation::Published {
             specifier,
             path: None,
@@ -237,7 +237,7 @@ mod tests {
 
     #[test]
     fn a_module_is_named_by_its_file_its_compiled_file_or_its_path() {
-        use rydshift_ir::translation::Imports;
+        use crate::decisions::Imports;
 
         use super::{styled, styled_address};
         let specifier = || "../a/b.ts".to_owned();

@@ -10,7 +10,7 @@ use rustc_target::spec::PanicStrategy;
 use rydshift_ir::Program;
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::operator::Overflow;
-use rydshift_ir::translation::{Bounds, Formatting, Integers, Panics, Settings, Single};
+use rydshift_ir::translation::{BOUNDS, Bounds, INTEGERS, Integers, Panics, Settings};
 
 use super::Resolver;
 
@@ -72,7 +72,7 @@ impl<'tcx> Resolver<'tcx> {
         }
         self.current.set(current);
         for scoped in &self.translation.modules {
-            if let Some(written) = scoped.settings.build_only() {
+            if let Some(written) = scoped.settings.build_only(&self.translation.declared) {
                 self.error_unplaced(format!(
                     "{} (`[translation.modules.\"{}\"]`)",
                     only_for_the_build(&written),
@@ -109,9 +109,9 @@ impl<'tcx> Resolver<'tcx> {
             for entry in &list {
                 if let Err(message) = self.set_from(&mut settings, entry) {
                     self.error(entry.span(), format!("rydshift: {message}"));
-                } else if let Some(written) = settings.build_only() {
+                } else if let Some(written) = settings.build_only(&self.translation.declared) {
                     self.error(entry.span(), only_for_the_build(&written));
-                    settings = settings.scoped();
+                    settings = settings.scoped(&self.translation.declared);
                 }
             }
         }
@@ -125,7 +125,7 @@ impl<'tcx> Resolver<'tcx> {
         let (Some(key), Some(value)) = (entry.name(), entry.value_str()) else {
             return Err("a translate attribute holds `decision = \"strategy\"` entries".to_owned());
         };
-        settings.set(key.as_str(), value.as_str())
+        settings.set(key.as_str(), value.as_str(), &self.translation.declared)
     }
 
     /// What `[translation.modules]` sets for `module`, but what is the program's, which is
@@ -139,7 +139,7 @@ impl<'tcx> Resolver<'tcx> {
             .fold(Settings::default(), |settings, scoped| {
                 settings.within(&scoped.settings)
             })
-            .scoped()
+            .scoped(&self.translation.declared)
     }
 
     /// What decides the translation of `def`: its own attribute, then that of each item and
@@ -163,18 +163,15 @@ impl<'tcx> Resolver<'tcx> {
     /// overflow.
     fn decided(&self, settings: &Settings) -> Decided {
         Decided {
-            overflow: match settings.integers {
+            overflow: match settings.strategy(INTEGERS) {
                 Some(Integers::Wrapping) => Overflow::Wrapping,
                 Some(Integers::Checked) => Overflow::Checked,
-                Some(Integers::NumberUnchecked) => Overflow::Unchecked,
-                Some(Integers::Bigint) | None if self.tcx.sess.overflow_checks() => {
-                    Overflow::Checked
-                }
-                Some(Integers::Bigint) | None => Overflow::Wrapping,
+                Some(Integers::Unchecked) => Overflow::Unchecked,
+                None if self.tcx.sess.overflow_checks() => Overflow::Checked,
+                None => Overflow::Wrapping,
             },
-            bounds: settings.bounds.unwrap_or(Bounds::Checked),
-            single: settings.single.unwrap_or(Single::Exact),
-            formatting: settings.formatting.unwrap_or(Formatting::Exact),
+            bounds: settings.strategy(BOUNDS).unwrap_or(Bounds::Checked),
+            chosen: settings.narrowed_chosen(&self.translation.declared),
         }
     }
 
@@ -189,9 +186,9 @@ impl<'tcx> Resolver<'tcx> {
     pub(in crate::resolve) fn decided_at(
         &self,
         def: LocalDefId,
-        crate_wide: Decided,
+        crate_wide: &Decided,
     ) -> Option<Decided> {
         let decided = self.decided(&self.settings_at(def));
-        (decided != crate_wide).then_some(decided)
+        (decided != *crate_wide).then_some(decided)
     }
 }

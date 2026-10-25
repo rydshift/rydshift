@@ -19,7 +19,6 @@ mod values;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::backend::Codegen;
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::coercion::CoercionKind;
@@ -34,6 +33,7 @@ use super::body::Dest;
 use super::runtime::RuntimeValue;
 use super::runtime::javascript::{ArrayMember, ReferenceField};
 use super::runtime::vec::VecMethod;
+use crate::decisions::IntegerHolding;
 use access::without_copy;
 use closures::Closure;
 use values::AdtParts;
@@ -423,7 +423,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let compiled = self.compile_expr(value);
                 // Where `isize` and `usize` are bigints, an iterator whose items hold one is made
                 // counting in bigints by the function that makes it.
-                let counted = self.krate.program.integers == IntegerHolding::Bigint;
+                let counted = self.program.integers == IntegerHolding::Bigint;
                 let sites: Vec<&IntegerSite> = sites
                     .iter()
                     .filter(|site| !counted || site.steps.first() != Some(&CrossingStep::Item))

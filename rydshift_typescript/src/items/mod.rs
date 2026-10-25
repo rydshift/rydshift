@@ -19,7 +19,6 @@ use std::collections::HashMap;
 use oxc_ast::ast::Statement;
 use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::decisions::Decided;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function, TypeAlias};
@@ -33,6 +32,7 @@ use super::body::Dest;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::names::{Positional, value_case};
 use super::runtime::RuntimeType;
+use crate::decisions::Decided;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub fn type_alias_declaration(&self, alias: &TypeAlias) -> Option<Statement<'a>> {
@@ -191,7 +191,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
 
     /// What the item being generated is translated with.
     pub(crate) fn decided(&self) -> Decided {
-        self.krate.decisions.at(self.item.get())
+        self.decisions.at(self.item.get())
     }
 
     /// Whether the item being generated indexes and unwraps on its author's word.

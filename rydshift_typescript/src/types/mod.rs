@@ -5,7 +5,6 @@ mod iterators;
 mod standard;
 
 use oxc_ast::ast::TSType;
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::adt::Adt;
 use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
@@ -17,6 +16,7 @@ use super::index::CrateIndex;
 use super::js::Param as JsParam;
 use super::runtime::RuntimeType;
 use super::runtime::javascript::CallableMember;
+use crate::decisions::IntegerHolding;
 
 /// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
 pub(crate) fn size_hint_type() -> Type {

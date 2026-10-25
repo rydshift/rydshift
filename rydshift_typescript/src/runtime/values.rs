@@ -1,9 +1,9 @@
 //! The runtime namespace of each numeric type.
 
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::types::{FloatType, IntType};
 
 use super::RuntimeValue;
+use crate::decisions::IntegerHolding;
 
 impl RuntimeValue {
     /// The namespace of an integer type's operations, which takes and gives its values as a

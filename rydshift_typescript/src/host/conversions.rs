@@ -3,7 +3,6 @@
 //! arrows written here are typed by where they are passed.
 
 use oxc_ast::ast::{Expression as JsExpression, LogicalOperator};
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::backend::Codegen;
 use rydshift_ir::host::{Conversion, ExceptionTest, Exceptions};
 use rydshift_ir::std_item::StdType;
@@ -13,6 +12,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::BrowserFunction;
+use crate::decisions::IntegerHolding;
 use crate::runtime::javascript::AdtField;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -36,9 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: a feature's token is handed to the platform",
             ),
             // A program that holds every integer as a number holds a 64-bit one as the platform does.
-            Conversion::Wide { .. } if self.krate.program.integers == IntegerHolding::Number => {
-                value
-            }
+            Conversion::Wide { .. } if self.program.integers == IntegerHolding::Number => value,
             Conversion::Wide { .. } => js.call(self.browser(BrowserFunction::ToNumber), [value]),
             Conversion::Optional(inner) if matches!(**inner, Conversion::Same) => value,
             Conversion::Optional(inner) => {
@@ -126,9 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // A name has nothing to evaluate; anything else is evaluated for what it does.
             Conversion::Unit if matches!(value, JsExpression::Identifier(_)) => js.undefined(),
             Conversion::Unit => js.sequence([value, js.undefined()]),
-            Conversion::Wide { .. } if self.krate.program.integers == IntegerHolding::Number => {
-                value
-            }
+            Conversion::Wide { .. } if self.program.integers == IntegerHolding::Number => value,
             Conversion::Wide { .. } => js.call(self.browser(BrowserFunction::ToBigint), [value]),
             // What the platform gives for nothing is `null`, or `undefined` where it is a
             // JavaScript `Map`'s or a global's.

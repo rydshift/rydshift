@@ -9,11 +9,11 @@ use rydshift_ir::format::{Piece, Placeholder};
 use rydshift_ir::std_item::fmt::{FmtFunction, FmtTrait};
 use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId};
-use rydshift_ir::translation::Formatting;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::fmt::FmtMethod;
+use crate::decisions::Formatting;
 
 /// Whether `placeholder` asks for nothing but its argument's `Display`.
 fn plain(placeholder: &Placeholder) -> bool {

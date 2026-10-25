@@ -2,7 +2,6 @@
 //! function's own integers are crosses only at those the program holds otherwise than the runtime
 //! (`IntegerHolding::crosses`), and is the value itself where it has none.
 
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::call::StdTraitMethodName;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::crossing::{Crossing, StdCallee};
@@ -12,9 +11,11 @@ use rydshift_ir::std_item::num::{NumFunction, Numeric};
 use rydshift_ir::walk::module_expressions;
 use rydshift_ir::{Crate, Module};
 
-/// Lowers every module of `krate`, its own and those it links.
-pub(crate) fn lower(krate: &mut Crate) {
-    let holding = krate.program.integers;
+use crate::decisions::IntegerHolding;
+
+/// Lowers every module of `krate`, its own and those it links, for a program that holds its
+/// integers as `holding`.
+pub(crate) fn lower(krate: &mut Crate, holding: IntegerHolding) {
     let linked = krate
         .linked
         .iter_mut()

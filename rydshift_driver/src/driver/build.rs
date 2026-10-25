@@ -3,10 +3,12 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use rydshift_typescript::Wasm;
+use rydshift_ir::backend::Backend;
+use rydshift_typescript::{TypeScript, Wasm};
 use serde::Deserialize;
 
 use super::config::Config;
+use super::registry::Generator;
 use super::toolchain::Toolchain;
 use super::{
     ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, PACKAGED_ENV,
@@ -127,6 +129,8 @@ pub(super) fn build(
     let package_directory = selected.manifest_path.parent().unwrap_or(Path::new("."));
     let config = Config::load(&[package_directory, &metadata.workspace_root])?;
     let wasm = if config.wasm { Wasm::Enabled } else { wasm };
+    let capabilities = TypeScript { wasm }.capabilities();
+    let translation = config.translation(capabilities.decisions.clone())?;
     let package = selected.name.clone();
     let library = selected
         .targets
@@ -160,8 +164,7 @@ pub(super) fn build(
             path.crate_name
         ));
     }
-    if let Some(scoped) = config
-        .translation
+    if let Some(scoped) = translation
         .modules
         .iter()
         .find(|scoped| !crates.contains(&scoped.module.crate_name))
@@ -179,10 +182,10 @@ pub(super) fn build(
     }
     let forced = serde_json::to_string(&config.forced)
         .map_err(|error| format!("cannot pass on what `[island]` sets aside: {error}"))?;
-    for line in config.translation.report() {
+    for line in translation.report() {
         eprintln!("note: {line}");
     }
-    let translation = serde_json::to_string(&config.translation)
+    let translation_json = serde_json::to_string(&translation)
         .map_err(|error| format!("cannot pass on what `[translation]` decides: {error}"))?;
     let out = std::path::absolute(out)
         .map_err(|error| format!("cannot resolve {}: {error}", out.display()))?;
@@ -205,7 +208,7 @@ pub(super) fn build(
         &[
             wasm_setting,
             &forced,
-            &translation,
+            &translation_json,
             &registry,
             &purpose.setting(),
         ],
@@ -258,7 +261,7 @@ pub(super) fn build(
         .env(LINKS_ENV, &links)
         .env(REACH_ENV, &reach)
         .env(ISLANDS_ENV, &forced)
-        .env(TRANSLATION_ENV, &translation)
+        .env(TRANSLATION_ENV, &translation_json)
         .env_remove(ISLAND_ENV);
     match wasm {
         Wasm::Enabled => check.env(WASM_ENV, "1"),
@@ -301,7 +304,8 @@ pub(super) fn build(
                 reach: &reach,
                 packaged: &packaged,
                 out: &out,
-                interface: config.translation.interface(),
+                interface: translation.interface(),
+                generator: Generator::of(&capabilities),
             })?;
         }
     }

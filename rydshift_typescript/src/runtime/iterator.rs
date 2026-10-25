@@ -16,12 +16,12 @@ impl IteratorMethod {
     }
 
     /// The function that makes an iterator of a record, as the crate holds a `usize`.
-    pub const fn from_record(holding: rydshift_ir::IntegerHolding) -> Self {
+    pub const fn from_record(holding: crate::decisions::IntegerHolding) -> Self {
         match holding {
-            rydshift_ir::IntegerHolding::Exact | rydshift_ir::IntegerHolding::Number => {
+            crate::decisions::IntegerHolding::Exact | crate::decisions::IntegerHolding::Number => {
                 Self::FromRecord
             }
-            rydshift_ir::IntegerHolding::Bigint => Self::FromRecordWide,
+            crate::decisions::IntegerHolding::Bigint => Self::FromRecordWide,
         }
     }
 }

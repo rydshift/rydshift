@@ -9,3 +9,5 @@ pub mod by_item;
 pub mod by_table;
 pub mod single;
 pub mod template;
+#[cfg_attr(rydshift, rydshift::translate(integers = "unchecked"))]
+pub mod unchecked;

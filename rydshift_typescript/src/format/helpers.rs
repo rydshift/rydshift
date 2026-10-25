@@ -8,13 +8,13 @@ use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::translation::Formatting;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::format_spec::{FormatField, FormatValue};
 use super::super::runtime::library::library_member;
+use crate::decisions::Formatting;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `Fmt.compose(pieces, arguments, specs)`: the literal text between placeholders, the

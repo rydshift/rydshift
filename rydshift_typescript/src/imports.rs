@@ -17,11 +17,7 @@ use super::runtime::{RUNTIME_MODULE, RuntimeValue};
 impl<'a> TsCodegen<'_, 'a> {
     /// What the module imports the runtime by.
     fn runtime_module(&self) -> &str {
-        self.krate
-            .program
-            .runtime
-            .as_deref()
-            .unwrap_or(RUNTIME_MODULE)
+        self.program.runtime.as_deref().unwrap_or(RUNTIME_MODULE)
     }
 
     /// The module's imports: the runtime's values and types, other modules, then the crate's
@@ -37,7 +33,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if is_binary_root && has_island(self.krate) && self.island_local.borrow().is_none() {
             statements.push(js.import_for_effect(&styled(
                 relative_specifier(&own_file, &island_loader_file(self.krate)),
-                self.krate.program.imports,
+                self.program.imports,
             )));
         }
         if is_binary_root && let Some(local) = self.island_local.borrow().as_ref() {
@@ -45,7 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 &[(ISLAND_BINDING.to_string(), local.clone())],
                 &styled(
                     relative_specifier(&own_file, &island_loader_file(self.krate)),
-                    self.krate.program.imports,
+                    self.program.imports,
                 ),
                 false,
             ));
@@ -128,20 +124,22 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         for (module, names) in by_module {
             if let Some(source) = self.index.module(module) {
-                let specifier = import_specifier(&own_file, self.krate, source);
+                let specifier =
+                    import_specifier(&own_file, self.krate, source, self.program.imports);
                 statements.push(js.import(&names, &specifier, false));
             }
         }
         for (module, names) in type_by_module {
             if let Some(source) = self.index.module(module) {
-                let specifier = import_specifier(&own_file, self.krate, source);
+                let specifier =
+                    import_specifier(&own_file, self.krate, source, self.program.imports);
                 statements.push(js.import(&names, &specifier, true));
             }
         }
         if let (false, Some(local)) = (is_binary_root, self.island_local.borrow().as_ref()) {
             let specifier = styled(
                 relative_specifier(&own_file, &island_loader_file(self.krate)),
-                self.krate.program.imports,
+                self.program.imports,
             );
             statements.push(js.import(
                 &[(ISLAND_BINDING.to_string(), local.clone())],

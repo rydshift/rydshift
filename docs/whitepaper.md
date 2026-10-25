@@ -125,6 +125,14 @@ A construct with one exact translation and nothing to trade is no decision: how
 an `Option`, a `Result`, a struct or an enum is written is fixed, and described in
 the catalog with the decisions.
 
+Some decisions are Rust's semantics, and the driver owns them whatever the output
+language: what an integer that overflows does (`integers`), whether indexing and
+unwrapping check (`bounds`), and what a panic does (`panics`). The rest are how a back
+end writes its output, and each back end declares its own: for TypeScript, how integers
+are held (`holding`), how text is measured, how modules import one another, the runtime's
+specifier, how an `f32` is computed and how formatting is written. The driver reads both
+kinds from every scope alike.
+
 ### 4.1 Configuration
 
 Decisions are set project-wide in `rydshift.toml` and narrowed per module:
@@ -165,30 +173,30 @@ one that keeps exact parity.
 - **Scope:** `i8`..`i128`, `u8`..`u128`, `isize`, `usize`, `f32`, `f64`;
   arithmetic, division, shifts, casts, overflow.
 - **Strategies:**
-  - `wrapping`: `number` for widths up to 32 bits, with results masked to the
-    width (`| 0`, `>>> 0`, `Math.imul`), truncating integer division and logical
+  - `integers = "wrapping"`: `number` for widths up to 32 bits, with results masked to
+    the width (`| 0`, `>>> 0`, `Math.imul`), truncating integer division and logical
     shifts for unsigned types. Exact for release-mode Rust.
-  - `checked`: as `wrapping`, but overflow panics. Exact for debug-mode Rust.
-  - `bigint`: `isize` and `usize` are `bigint`s as the wider integers are, so every
-    integer is exact, past 2^53 too; an overflow does what the crate's profile says. It
-    decides how values are held, which every crate of the program shares, so it is set in
-    `[translation]` alone. The runtime counts in numbers: a pointer-sized integer of a
-    standard function's own signature crosses at each call, into a number and back, and
-    one past 2^53 that reaches the runtime as a count or an index panics, `usize::MAX`
-    aside, since no collection holds that many elements.
-  - `number-unchecked`: every integer is a plain `number`, the 64 and 128 bit ones too, and
-    its operators are JavaScript's own: `+`, `-`, `*` and `%` as they are, `/` truncated, and
-    the bit operators and shifts of widths to 32 bits (a `u32`'s read back as unsigned), those
-    of wider ones through the runtime, since JavaScript's read 32 bits. Nothing wraps or
-    checks, so it is exact wherever nothing overflows and every value is within 2^53; past
-    that a value is rounded, and `/` by zero is no panic. Like `bigint`, it decides how values
-    are held and is set in `[translation]` alone; a narrower scope sets `wrapping` or
-    `checked` back, which the runtime computes on the numbers. The runtime holds the wider
+  - `integers = "checked"`: as `wrapping`, but overflow panics. Exact for debug-mode Rust.
+  - `integers = "unchecked"`: the operators are JavaScript's own, on the author's word that
+    nothing overflows or divides by zero: `+`, `-`, `*` and `%` as they are and `/`
+    truncated, on a number or a bigint as the type is held, and the bit operators and shifts
+    of numbers to 32 bits (a `u32`'s read back as unsigned), those of wider numbers and of
+    bigints through the runtime. Nothing wraps or checks, so it is exact wherever nothing
+    overflows; `/` by zero is no panic. Any scope can set it.
+  - `holding = "bigint"`: `isize` and `usize` are `bigint`s as the wider integers are, so
+    every integer is exact, past 2^53 too. It decides how values are held, which every crate
+    of the program shares, so it is set in `[translation]` alone. The runtime counts in
+    numbers: a pointer-sized integer of a standard function's own signature crosses at each
+    call, into a number and back, and one past 2^53 that reaches the runtime as a count or an
+    index panics, `usize::MAX` aside, since no collection holds that many elements.
+  - `holding = "number"`: every integer is a plain `number`, the 64 and 128 bit ones too,
+    so a value past 2^53 is rounded; with `integers = "unchecked"`, the arithmetic of code
+    that keeps below it. Like `bigint`, it is set in `[translation]` alone; `checked` and
+    `wrapping` are computed by the runtime on the numbers. The runtime holds the wider
     integers as bigints, so one of a standard function's own signature crosses at each call,
     and an integer type's own methods, its parsing, formatting and hashing are exact up to
     2^53 and panic past it, each type's bounds aside.
-- **Related:** 64 and 128 bit integers default to `bigint` under every strategy
-  except `number-unchecked`. `f32` is `exact` (rounded through `Math.fround` after each
+- **Related:** 64 and 128 bit integers are `bigint`s under every holding but `number`. `f32` is `exact` (rounded through `Math.fround` after each
   operation and cast) or `f64`, for any scope: an `f32`'s arithmetic, casts and operator records
   are not rounded, so it holds the `f64` a number computes, and the runtime writes and computes
   with what it holds. Divergent wherever the rounding shows.

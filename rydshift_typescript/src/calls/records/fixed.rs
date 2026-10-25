@@ -1,7 +1,6 @@
 //! Fixed records and mutable indexing.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
@@ -16,6 +15,7 @@ use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::vec::VecMethod;
 use super::super::super::runtime::{FutureMethod, RuntimeValue};
+use crate::decisions::IntegerHolding;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn fixed_trait_record(
@@ -36,7 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let int = arguments
                 .first()
                 .and_then(|held| self.discriminant_type(held))?;
-            let namespace = RuntimeValue::of_int(int, self.krate.program.integers);
+            let namespace = RuntimeValue::of_int(int, self.program.integers);
             if member == TraitRecordMember::Debug {
                 return Some(self.js.call(
                     self.runtime_member(
@@ -48,10 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             return Some(self.runtime_member(namespace, member.as_str()));
         }
-        Some(self.runtime_member(
-            fixed_namespace(ty, self.krate.program.integers)?,
-            member.as_str(),
-        ))
+        Some(self.runtime_member(fixed_namespace(ty, self.program.integers)?, member.as_str()))
     }
 
     fn future_record(&self, arguments: &[Type]) -> Option<JsExpression<'a>> {

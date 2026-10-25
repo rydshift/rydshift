@@ -101,10 +101,12 @@ impl HasherForwarding {
     }
 
     /// The one for a crate that holds `isize` and `usize` as `holding` says.
-    pub const fn held(holding: rydshift_ir::IntegerHolding) -> Self {
+    pub const fn held(holding: crate::decisions::IntegerHolding) -> Self {
         match holding {
-            rydshift_ir::IntegerHolding::Exact | rydshift_ir::IntegerHolding::Number => Self::Of,
-            rydshift_ir::IntegerHolding::Bigint => Self::OfWide,
+            crate::decisions::IntegerHolding::Exact | crate::decisions::IntegerHolding::Number => {
+                Self::Of
+            }
+            crate::decisions::IntegerHolding::Bigint => Self::OfWide,
         }
     }
 }

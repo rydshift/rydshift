@@ -225,7 +225,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.fixed_trait_record(TraitRecordMember::Debug, ty);
         }
-        let Some(namespace) = fixed_namespace(ty, self.krate.program.integers) else {
+        let Some(namespace) = fixed_namespace(ty, self.program.integers) else {
             self.error(
                 span,
                 format!(

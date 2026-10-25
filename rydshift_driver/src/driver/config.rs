@@ -4,7 +4,7 @@
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::path::{Forced, ItemPath};
-use rydshift_ir::translation::{ModuleSettings, Settings, Translation};
+use rydshift_ir::translation::{Declared, ModuleSettings, Settings, Translation};
 use serde::Deserialize;
 
 /// Overrides where `rydshift build` looks for its settings.
@@ -29,22 +29,24 @@ struct Written {
 /// The key of `[translation]` whose tables are each a module's.
 const MODULES_KEY: &str = "modules";
 
-/// The decisions a table sets, each a key with a strategy.
-fn settings(table: &toml::Table, at: &str) -> Result<Settings, String> {
+/// The decisions a table sets, each a key with a strategy, against the driver's decisions and
+/// those the back end declares.
+fn settings(table: &toml::Table, at: &str, declared: &[Declared]) -> Result<Settings, String> {
     let mut settings = Settings::default();
     for (key, value) in table {
         let Some(strategy) = value.as_str() else {
             return Err(format!("`{at}.{key}` is a strategy, written as a string"));
         };
         settings
-            .set(key, strategy)
+            .set(key, strategy, declared)
             .map_err(|error| format!("`{at}`: {error}"))?;
     }
     Ok(settings)
 }
 
-/// `[translation]` and the tables of `[translation.modules]`.
-fn translation(table: &toml::Table) -> Result<Translation, String> {
+/// `[translation]` and the tables of `[translation.modules]`, for a back end that declares
+/// `declared`.
+fn translation(table: &toml::Table, declared: Vec<Declared>) -> Result<Translation, String> {
     let mut build = table.clone();
     let modules = match build.remove(MODULES_KEY) {
         None => Vec::new(),
@@ -57,15 +59,16 @@ fn translation(table: &toml::Table) -> Result<Translation, String> {
                 };
                 Ok(ModuleSettings {
                     module: ItemPath::parse(path).map_err(|error| format!("`{at}`: {error}"))?,
-                    settings: settings(table, &at)?,
+                    settings: settings(table, &at, &declared)?,
                 })
             })
             .collect::<Result<Vec<_>, String>>()?,
         Some(_) => return Err("`translation.modules` is a table of modules".to_owned()),
     };
     Ok(Translation {
-        build: settings(&build, "translation")?,
+        build: settings(&build, "translation", &declared)?,
         modules,
+        declared,
     })
 }
 
@@ -89,12 +92,15 @@ fn paths(written: &[String]) -> Result<Vec<ItemPath>, String> {
         .collect()
 }
 
-/// The settings of a build.
-#[derive(Default, Debug, PartialEq, Eq)]
+/// The settings of a build. What `[translation]` decides is read once the back end is known,
+/// which `wasm` decides the capabilities of.
+#[derive(Default, Debug, PartialEq)]
 pub(super) struct Config {
     pub wasm: bool,
     pub forced: Forced,
-    pub translation: Translation,
+    translation: toml::Table,
+    /// The file the settings were read from, for a message.
+    from: Option<PathBuf>,
 }
 
 impl Config {
@@ -106,7 +112,25 @@ impl Config {
                 functions: paths(&written.island.functions)?,
                 modules: paths(&written.island.modules)?,
             },
-            translation: translation(&written.translation)?,
+            translation: written.translation,
+            from: None,
+        })
+    }
+
+    /// What `[translation]` decides, for a back end that declares `declared`.
+    pub(super) fn translation(&self, declared: Vec<Declared>) -> Result<Translation, String> {
+        translation(&self.translation, declared).map_err(|error| match &self.from {
+            Some(path) => format!("invalid {}: {error}", path.display()),
+            None => error,
+        })
+    }
+
+    fn read(path: &Path, text: &str) -> Result<Config, String> {
+        let config =
+            Config::parse(text).map_err(|error| format!("invalid {}: {error}", path.display()))?;
+        Ok(Config {
+            from: Some(path.to_path_buf()),
+            ..config
         })
     }
 
@@ -116,16 +140,12 @@ impl Config {
         if let Some(path) = std::env::var_os(CONFIG_ENV).map(PathBuf::from) {
             let text = std::fs::read_to_string(&path)
                 .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-            return Config::parse(&text)
-                .map_err(|error| format!("invalid {}: {error}", path.display()));
+            return Config::read(&path, &text);
         }
         for directory in directories {
             let path = directory.join(CONFIG_FILE);
             match std::fs::read_to_string(&path) {
-                Ok(text) => {
-                    return Config::parse(&text)
-                        .map_err(|error| format!("invalid {}: {error}", path.display()));
-                }
+                Ok(text) => return Config::read(&path, &text),
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
                 Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
             }
@@ -136,8 +156,9 @@ impl Config {
 
 #[cfg(test)]
 mod tests {
+    use rydshift_ir::decisions::Chosen;
     use rydshift_ir::island::path::{Forced, ItemPath};
-    use rydshift_ir::translation::Integers;
+    use rydshift_ir::translation::{Declared, INTEGERS, Integers, Scope};
 
     use super::Config;
 
@@ -211,35 +232,59 @@ mod tests {
         let parsed = Config::parse(
             "[translation]\nintegers = \"wrapping\"\n[translation.modules.\"codec::money\"]\nintegers = \"checked\"\n",
         );
-        let translation = parsed.map(|config| config.translation);
+        let translation = parsed.and_then(|config| config.translation(Vec::new()));
         assert_eq!(
             translation
                 .as_ref()
-                .map(|translation| translation.build.integers),
+                .map(|translation| translation.build.strategy(INTEGERS)),
             Ok(Some(Integers::Wrapping))
         );
         assert_eq!(
             translation.map(|translation| translation
                 .modules
                 .into_iter()
-                .map(|scoped| (scoped.module.to_string(), scoped.settings.integers))
+                .map(|scoped| (
+                    scoped.module.to_string(),
+                    scoped.settings.strategy(INTEGERS)
+                ))
                 .collect::<Vec<_>>()),
             Ok(vec![("codec::money".to_owned(), Some(Integers::Checked))])
         );
     }
 
     #[test]
+    fn config_reads_what_the_back_end_declares() {
+        let declared = vec![Declared::text(
+            "runtime",
+            "a module specifier",
+            Scope::Narrowable,
+        )];
+        let parsed = Config::parse("[translation]\nruntime = \"@scope/runtime\"\n");
+        assert_eq!(
+            parsed
+                .and_then(|config| config.translation(declared))
+                .map(|translation| translation.build.narrowed_chosen(&translation.declared)),
+            Ok(Chosen::new([(
+                "runtime".to_owned(),
+                "@scope/runtime".to_owned()
+            )]))
+        );
+    }
+
+    #[test]
     fn config_refuses_a_decision_or_strategy_it_does_not_know_and_says_where() {
+        let read =
+            |text: &str| Config::parse(text).and_then(|config| config.translation(Vec::new()));
         assert_eq!(
-            Config::parse("[translation]\nintegers = \"saturating\"\n"),
-            Err("`translation`: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked`, `bigint` and `number-unchecked`".to_owned())
+            read("[translation]\nintegers = \"saturating\"\n"),
+            Err("`translation`: `saturating` is no strategy of `integers`: its strategies are `wrapping`, `checked` and `unchecked`".to_owned())
         );
         assert_eq!(
-            Config::parse("[translation.modules.\"codec::money\"]\nnumbers = \"wrapping\"\n"),
-            Err("`translation.modules.\"codec::money\"`: `numbers` is no translation decision: the decisions are `integers`, `bounds`, `f32`, `formatting`, `imports`, `runtime`, `panics` and `strings`".to_owned())
+            read("[translation.modules.\"codec::money\"]\nnumbers = \"wrapping\"\n"),
+            Err("`translation.modules.\"codec::money\"`: `numbers` is no translation decision: the decisions are `integers`, `bounds` and `panics`".to_owned())
         );
         assert_eq!(
-            Config::parse("[translation]\nintegers = true\n"),
+            read("[translation]\nintegers = true\n"),
             Err("`translation.integers` is a strategy, written as a string".to_owned())
         );
     }

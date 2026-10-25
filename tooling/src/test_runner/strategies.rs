@@ -27,7 +27,7 @@ const STRATEGIES: &[Strategy] = &[
     Strategy {
         package: "fixtures",
         suffix: "bigint",
-        settings: "[translation]\nintegers = \"bigint\"\n",
+        settings: "[translation]\nholding = \"bigint\"\n",
         sloppy_imports: false,
         runtime: None,
     },

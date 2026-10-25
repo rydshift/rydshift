@@ -294,8 +294,12 @@ the opt-in. Unknown keys are errors.
 `[translation]` sets the translation decisions of the whitepaper's §4 for every crate of the
 build, `[translation.modules."crate::path"]` for a module and the modules in it, and
 `#[cfg_attr(rydshift, rydshift::translate(decision = "strategy"))]` for an item or a module
-(behind `cfg_attr`, since rustc knows the `rydshift` tool only in rydshift's sessions). Each is
-read once into typed `Settings` (`translation/`), and an item is translated with the
+(behind `cfg_attr`, since rustc knows the `rydshift` tool only in rydshift's sessions). The
+driver's decisions are Rust's semantics; a back end declares its own, how its output is written,
+in its `Capabilities` (`rydshift_ir`'s `translation/declared.rs`: a key, its strategies or any text,
+a default, and whether only `[translation]` sets it), and the driver reads both from every scope
+alike. Each scope is read once into `Settings` (`translation/`), every key and value checked
+against the decision it sets, and an item is translated with the
 innermost setting: its own attribute, then each item and module around it, a module's table
 after its attribute, then `[translation]`, then the default (`resolve/translation.rs`). A
 decision or strategy that does not exist, a decision set twice in one scope, and a table that
@@ -303,39 +307,41 @@ names no module of a crate of the package are errors. The build notes what `ryds
 decides away from the defaults, and each session each attribute that does, at its item. The
 decisions are only those with something to trade: how a value is written (an `Option`, a
 `Result`, a struct, an enum, a name) has one translation, as data and functions of modules,
-never classes. The decisions: `integers`, `wrapping` or `checked`, which the crate's overflow mode
-carries for every item that differs from the rest of the crate, `bigint`, or
-`number-unchecked`, under which every integer is a number and an operator is JavaScript's own
-(`rydshift_ir::operator::Overflow::Unchecked`, `expressions/construction/unchecked.rs`): a narrower scope
-sets `wrapping` or `checked` back; and `bounds`,
-`checked` or `unchecked`, where indexing by a position, `unwrap` and `expect` take the author's
-word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`). What an item is
-translated with of the decisions a narrower scope can set is `rydshift_ir::decisions::Decided`, which
-`Decisions` keeps for the crate and every item that differs, and the back end reads through
-`TsCodegen::decided`; `f32`, `exact` or `f64`, where an `f32`'s arithmetic, casts and operator
-records are not rounded (`rydshift_ir::decisions::Decided::single`); and `formatting`, `exact` or `template`, where `format_args!` is one
-template literal (`rydshift_typescript/src/format/template.rs`): the array of arguments the macro
-binds to a local is kept for it (`keeps_template_arguments`) in place of being emitted. Then `imports`, `ts` (the default), `js` or
-`none`: how the output's modules name one another, by their files, by the `.js` files they are
-compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
-bundler finds); and `runtime`, the specifier generated code imports the runtime by. Then
-`strings`, `utf8` or `utf16`, what text is measured in, which every module tells the runtime
-(`measureInUtf16`, `rydshift_typescript/src/prologue.rs`); `panics`, `throw`, `abort` or
-`immediate-abort`, by default what the profile's `panic` says
+never classes. The driver's: `integers`, `wrapping` or `checked`, which the crate's overflow mode
+carries for every item that differs from the rest of the crate, or `unchecked`, on the author's
+word that nothing overflows or divides by zero, where an operator is the output language's own
+(`rydshift_ir::operator::Overflow::Unchecked`; for TypeScript
+`expressions/construction/unchecked.rs`, on a number or a bigint as the program holds the type);
+`bounds`, `checked` or `unchecked`, where indexing by a position, `unwrap` and `expect` take the
+author's word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`); and
+`panics`, `throw`, `abort` or `immediate-abort`, by default what the profile's `panic` says
 (`Resolver::program`): under an abort every module tells the runtime so first
 (`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
 compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
-host the panic's message before it traps. A strategy that decides how values are held
-(`bigint`, `number-unchecked`), how the output's files link, or what the runtime does is the program's
-(`rydshift_ir::Program`, which every crate carries) and is set in `[translation]` alone: a value made
-in one scope is read in another. What of it a published translation shares with the program
-that imports it (`rydshift_ir::Interface`: how integers are held and the runtime's specifier) is in its
-registry entry, and a program imports only one that shares it. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
-`Settings` has a field for each (`translation/settings.rs`).
+host the panic's message before it traps. What an item is translated with of the decisions a
+narrower scope can set is `rydshift_ir::decisions::Decided`, which `Decisions` keeps for the
+crate and every item that differs, a back end's own as they are written (`Chosen`), and the
+TypeScript back end reads it into its own strategies once (`rydshift_typescript/src/decisions.rs`)
+and through `TsCodegen::decided`. TypeScript declares `f32`, `exact` or `f64`, where an `f32`'s
+arithmetic, casts and operator records are not rounded; `formatting`, `exact` or `template`, where
+`format_args!` is one template literal (`rydshift_typescript/src/format/template.rs`): the array of
+arguments the macro binds to a local is kept for it (`keeps_template_arguments`) in place of
+being emitted; `holding`, how integers are held (below); `imports`, `ts` (the default), `js` or
+`none`: how the output's modules name one another, by their files, by the `.js` files they are
+compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
+bundler finds); `runtime`, the specifier generated code imports the runtime by; and `strings`,
+`utf8` or `utf16`, what text is measured in, which every module tells the runtime
+(`measureInUtf16`, `rydshift_typescript/src/prologue.rs`). A decision that decides how values
+are held, how the output's files link, or what the runtime does is the program's
+(`rydshift_ir::Program`, which every crate carries) and is set in `[translation]` alone: a value
+made in one scope is read in another. What of it a back end says a published translation shares
+with the program that imports it (TypeScript's `holding` and `runtime`) is in its registry entry,
+and a program imports only one that shares it. Each decision's strategies are a `strategies!`
+table, the driver's in `translation/strategy.rs` and a back end's beside it.
 
-How a program holds its integers is `rydshift_ir::IntegerHolding`. Under `bigint`, `isize` and `usize`
-are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still counts in numbers;
-under `number-unchecked`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
+How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
+`isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still
+counts in numbers; under `number`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
 exact up to 2^53, each bound the power of two nearest it, as `usize`'s is), and the runtime
 still holds them as bigints. The resolver notes where the signature of each standard function a
 call reaches has an integer of its own (`resolve/crossing.rs`: in its parameters, its output, the
@@ -348,7 +354,7 @@ standard function as a type parameter is the program's own and crosses as it is.
 (`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
 crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
 A registry entry says how its translation holds them, and a program imports only one held alike.
-The runner builds `fixtures` a second time under `bigint`, again with `imports = "js"` and
+The runner builds `fixtures` a second time under `holding = "bigint"`, again with `imports = "js"` and
 `runtime` named otherwise, which Deno runs with sloppy imports (`test_runner/strategies.rs`).
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for

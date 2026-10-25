@@ -226,7 +226,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `$Int.method`.
     pub(crate) fn int_method(&self, int: IntType, method: IntMethod) -> JsExpression<'a> {
         self.runtime_member(
-            RuntimeValue::of_int(int, self.krate.program.integers),
+            RuntimeValue::of_int(int, self.program.integers),
             method.as_str(),
         )
     }

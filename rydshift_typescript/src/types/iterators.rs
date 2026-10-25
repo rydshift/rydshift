@@ -1,7 +1,6 @@
 //! The standard library's iterators as the runtime's `Iter`.
 
 use oxc_ast::ast::TSType;
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::backend::Codegen;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
@@ -9,6 +8,7 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeType;
+use crate::decisions::IntegerHolding;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What a standard iterator of type `ty` yields, as the runtime's `Iter` is given it. None
@@ -37,7 +37,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type_with_arguments(RuntimeType::Ref, vec![part(0)])
             }
             StdType::CharIndices => {
-                let offset = match self.krate.program.integers {
+                let offset = match self.program.integers {
                     IntegerHolding::Exact | IntegerHolding::Number => js.ty_number(),
                     IntegerHolding::Bigint => js.ty_bigint(),
                 };
@@ -275,7 +275,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::FlatMap => (RuntimeType::FlatMapIter, vec![part(1), part(2), item]),
             StdIterator::Scan => (RuntimeType::ScanIter, vec![part(1), part(2), item]),
             StdIterator::Zip => (RuntimeType::ZipIter, vec![pair(0), pair(1)]),
-            StdIterator::Enumerate => match self.krate.program.integers {
+            StdIterator::Enumerate => match self.program.integers {
                 IntegerHolding::Exact | IntegerHolding::Number => {
                     (RuntimeType::EnumerateIter, vec![pair(1)])
                 }

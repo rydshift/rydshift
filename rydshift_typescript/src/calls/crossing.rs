@@ -5,7 +5,6 @@
 //! runtime calls.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::crossing::{Crossing, CrossingStep, IntegerSite};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
@@ -16,6 +15,7 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::crossing::CrossingMethod;
 use super::super::runtime::{OptionResultMethod, RuntimeValue};
+use crate::decisions::IntegerHolding;
 
 /// The step of each of `sites` at `depth`, where it has one.
 fn step_at(site: &IntegerSite, depth: usize) -> Option<CrossingStep> {
@@ -29,7 +29,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.runtime_held.get() {
             IntegerHolding::Exact
         } else {
-            self.krate.program.integers
+            self.program.integers
         }
     }
 
@@ -54,7 +54,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `value`, an index of type `ty` the runtime reads, as it reads one: a `usize` or a range
     /// of them is a number where the crate holds them as bigints.
     pub(crate) fn runtime_index(&self, value: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
-        if self.krate.program.integers != IntegerHolding::Bigint {
+        if self.program.integers != IntegerHolding::Bigint {
             return value;
         }
         match ty.peel_references() {
@@ -100,7 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `value`, a `usize` the runtime gives, as the crate holds it.
     pub(crate) fn runtime_index_held(&self, value: JsExpression<'a>) -> JsExpression<'a> {
-        match self.krate.program.integers {
+        match self.program.integers {
             IntegerHolding::Exact | IntegerHolding::Number => value,
             IntegerHolding::Bigint => self
                 .js
@@ -110,7 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `hint`, a size hint the runtime gives, as the crate holds its `usize`s.
     pub(crate) fn size_hint_held(&self, hint: JsExpression<'a>, span: SpanId) -> JsExpression<'a> {
-        if self.krate.program.integers != IntegerHolding::Bigint {
+        if self.program.integers != IntegerHolding::Bigint {
             return hint;
         }
         let lower = IntegerSite {

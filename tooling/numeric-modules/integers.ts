@@ -17,8 +17,8 @@ type Representation = "narrow" | "pointer" | "big";
 /**
  * One integer type as one representation of it: `module` names its module and namespace where
  * the type has more than one. `isize` and `usize` are numbers, or bigints for a build whose
- * `integers` decision is `bigint`; the 64- and 128-bit types are bigints, or numbers for a build
- * whose `integers` decision is `number-unchecked`.
+ * `holding` decision is `bigint`; the 64- and 128-bit types are bigints, or numbers for a build
+ * whose `holding` decision is `number`.
  */
 interface Kind { kind: string; module?: string; bits: number; signed: boolean; representation: Representation }
 const KINDS: Kind[] = [

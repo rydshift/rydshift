@@ -1,7 +1,6 @@
 //! Iterator construction, adapters, and consumers.
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
@@ -21,6 +20,7 @@ use super::iterator_functions::{
 };
 use super::numeric::Numeric;
 use super::vec::element_of;
+use crate::decisions::IntegerHolding;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn iter_call(
@@ -38,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: IntoIterator call without a value"),
             };
         }
-        let method = match (iter_method(function), self.krate.program.integers) {
+        let method = match (iter_method(function), self.program.integers) {
             (Some(IterMethod::Enumerate), IntegerHolding::Bigint) => IterMethod::EnumerateWide,
             (Some(method), _) => method,
             (None, _) => {
@@ -112,7 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
             receiver = self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
-                    IteratorMethod::from_record(self.krate.program.integers).as_str(),
+                    IteratorMethod::from_record(self.program.integers).as_str(),
                 ),
                 [receiver, record].into_iter().chain(glue),
             );

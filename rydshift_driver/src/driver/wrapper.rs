@@ -5,17 +5,18 @@ use std::path::{Path, PathBuf};
 use std::process::{Command as Process, ExitCode};
 
 use rustc_driver::Compilation;
-use rydshift_ir::Interface;
 use rydshift_ir::Origin;
+use rydshift_ir::backend::Backend;
+use rydshift_ir::decisions::Chosen;
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::link::ItemPath;
-use rydshift_ir::translation::Translation;
-use rydshift_typescript::Wasm;
+use rydshift_ir::translation::{Declared, Translation};
+use rydshift_typescript::{TypeScript, Wasm};
 
 use super::callbacks::{Callbacks, Packaging, Role, run_rustc};
 use super::island::file::FileCrate;
 use super::island::session;
-use super::registry::Registry;
+use super::registry::{Generator, Registry};
 use super::toolchain::Toolchain;
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV,
@@ -45,16 +46,17 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         return session::run(rustc_and_args.to_vec(), Path::new(&manifests));
     }
     let links = std::env::var_os(LINKS_ENV).map(PathBuf::from);
+    let capabilities = TypeScript { wasm }.capabilities();
     let translation = match compiled
         .as_ref()
-        .map(|compiled| translation_for(compiled.crate_name))
+        .map(|compiled| translation_for(compiled.crate_name, &capabilities.decisions))
     {
         Some(Ok(translation)) => translation,
         Some(Err(message)) => {
             eprintln!("error: {message}");
             return ExitCode::FAILURE;
         }
-        None => Translation::default(),
+        None => Translation::of_back_end(capabilities.decisions.clone()),
     };
     let role = match (compiled, out) {
         (_, _) if std::env::var_os(ISLAND_ENV).is_some() => None,
@@ -87,7 +89,8 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             }),
             Some(_),
         ) if links.is_some() => {
-            match dependency_origin(rustc_args, crate_name, &translation.interface()) {
+            let generator = Generator::of(&capabilities);
+            match dependency_origin(rustc_args, crate_name, &translation.interface(), generator) {
                 Ok((origin, absent)) => Some(Role::Dependency { origin, absent }),
                 Err(message) => {
                     eprintln!("error: {message}");
@@ -131,9 +134,9 @@ fn forced_for(crate_name: &str) -> Result<Forced, String> {
 }
 
 /// What `[translation]` decides of the crate `crate_name`.
-fn translation_for(crate_name: &str) -> Result<Translation, String> {
+fn translation_for(crate_name: &str, declared: &[Declared]) -> Result<Translation, String> {
     let Some(written) = std::env::var_os(TRANSLATION_ENV) else {
-        return Ok(Translation::default());
+        return Ok(Translation::of_back_end(declared.to_vec()));
     };
     let translation: Translation = serde_json::from_str(&written.to_string_lossy())
         .map_err(|error| format!("cannot read what `[translation]` decides: {error}"))?;
@@ -194,7 +197,8 @@ fn compiled(rustc_args: &[String]) -> Option<Compiled<'_>> {
 fn dependency_origin(
     rustc_args: &[String],
     crate_name: &str,
-    interface: &Interface,
+    interface: &Chosen,
+    generator: Generator<'_>,
 ) -> Result<(Origin, BTreeSet<ItemPath>), String> {
     let version = std::env::var("CARGO_PKG_VERSION").map_err(|error| {
         format!(
@@ -202,7 +206,13 @@ fn dependency_origin(
         )
     })?;
     let registry = Registry::load()?;
-    match registry.find(crate_name, &version, &features(rustc_args), interface) {
+    match registry.find(
+        crate_name,
+        &version,
+        &features(rustc_args),
+        interface,
+        generator,
+    ) {
         Some(entry) => Ok((
             Origin::Published {
                 specifier: entry.specifier.clone(),
@@ -269,7 +279,7 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
             packaging: None,
         },
         wasm,
-        translation: Translation::default(),
+        translation: Translation::of_back_end(TypeScript { wasm }.capabilities().decisions),
         links: None,
         after: Compilation::Stop,
         failed: false,

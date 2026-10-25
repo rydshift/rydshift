@@ -1,10 +1,10 @@
 //! What each library function is in the runtime: a member of a namespace, called with the
 //! same operands.
 
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::std_item::library::LibraryFunction;
 
 use super::RuntimeValue;
+use crate::decisions::IntegerHolding;
 
 /// `library_member`, the iterators whose items hold a byte offset counting in bigints for a
 /// crate whose `usize` is one.

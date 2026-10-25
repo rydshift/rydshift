@@ -1,11 +1,9 @@
 //! Rust numeric casts.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::IntegerHolding;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::translation::Single;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::super::TsCodegen;
@@ -15,6 +13,8 @@ use super::super::runtime::javascript::{CastSource, JavaScriptGlobal, MathMethod
 use super::super::runtime::vec::VecMethod;
 use super::super::runtime::{CharMethod, FloatMethod, RuntimeValue};
 use super::super::types::is_bigint;
+use crate::decisions::IntegerHolding;
+use crate::decisions::Single;
 
 impl<'a> TsCodegen<'_, 'a> {
     fn cast_source(&self, from: &Type, span: SpanId) -> Option<CastSource> {
@@ -176,7 +176,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // Where every integer is a number, a wider one is cast as the runtime holds it and
             // rounded, as anything past 2^53 is: a cast never panics.
             Type::Int(int)
-                if self.krate.program.integers == IntegerHolding::Number
+                if self.program.integers == IntegerHolding::Number
                     && is_bigint(*int, IntegerHolding::Exact) =>
             {
                 let exact = self.js.call(
@@ -199,7 +199,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 [value, self.js.string(source.as_str())],
             ),
             // An integer held as a `bigint` is rounded once, to the float it is cast to.
-            Type::Float(target) if matches!(from.peel_references(), Type::Int(int) if is_bigint(*int, self.krate.program.integers)) => {
+            Type::Float(target) if matches!(from.peel_references(), Type::Int(int) if is_bigint(*int, self.program.integers)) => {
                 self.js.call(
                     self.runtime_member(
                         RuntimeValue::of_float(*target),

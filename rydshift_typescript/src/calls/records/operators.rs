@@ -5,7 +5,6 @@ use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::operator::{BinaryOp, Overflow, UnaryOp};
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::translation::Single;
 use rydshift_ir::types::{FloatType, Type};
 
 use super::super::super::TsCodegen;
@@ -15,6 +14,7 @@ use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::javascript::ReferenceField;
 use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
+use crate::decisions::Single;
 
 /// The function of an integer's namespace that `op` is in a crate without overflow checks,
 /// where the operators of the standard library wrap; none where it is the same either way.
@@ -29,7 +29,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// is the operator applied to what the target holds.
     pub(super) fn operator_record(&self, bound: &Proof) -> Option<JsExpression<'a>> {
         let namespace = match bound.trait_ref.self_ty.peel_references() {
-            Type::Int(int) => RuntimeValue::of_int(*int, self.krate.program.integers),
+            Type::Int(int) => RuntimeValue::of_int(*int, self.program.integers),
             // An `f32` computed as an `f64` has the operators of one, which round nothing.
             Type::Float(FloatType::F32) if self.decided().single == Single::Double => {
                 RuntimeValue::of_float(FloatType::F64)

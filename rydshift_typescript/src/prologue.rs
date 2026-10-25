@@ -2,10 +2,11 @@
 //! any module of it may be the first one loaded.
 
 use oxc_ast::ast::Statement;
-use rydshift_ir::translation::{Panics, Strings};
+use rydshift_ir::translation::Panics;
 
 use super::TsCodegen;
 use super::runtime::RuntimeValue;
+use crate::decisions::Strings;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The calls that set what the program decides away from the runtime's defaults: that a
@@ -16,7 +17,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Panics::Abort => Some(RuntimeValue::AbortOnPanic),
             Panics::ImmediateAbort => Some(RuntimeValue::AbortImmediatelyOnPanic),
         };
-        let strings = match self.krate.program.strings {
+        let strings = match self.program.strings {
             Strings::Utf8 => None,
             Strings::Utf16 => Some(RuntimeValue::MeasureInUtf16),
         };

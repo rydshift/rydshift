@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The codec of the scalar `scalar`.
     pub(super) fn scalar_wire(&self, scalar: Scalar, span: SpanId) -> JsExpression<'a> {
-        match codec(scalar, self.krate.program.integers) {
+        match codec(scalar, self.program.integers) {
             Some(name) => self.runtime_member(RuntimeValue::Island, name),
             None => self.uncrossed(span, &format!("a `{}`", scalar.rust_name())),
         }

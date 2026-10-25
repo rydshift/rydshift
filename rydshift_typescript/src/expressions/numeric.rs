@@ -25,7 +25,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let namespace = match numeric {
-            Numeric::Int(int) => RuntimeValue::of_int(int, self.krate.program.integers),
+            Numeric::Int(int) => RuntimeValue::of_int(int, self.program.integers),
             Numeric::Float(float) => {
                 if let Some(kernel) = self.kernel(float, method, span) {
                     return kernel;
