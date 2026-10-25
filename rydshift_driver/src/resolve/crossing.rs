@@ -1,19 +1,16 @@
-//! Where the signature of a standard function has integers of its own that the program holds
-//! otherwise than the runtime, which a crate converts at each call: `isize` and `usize` where it
-//! holds them as bigints, the 64- and 128-bit integers where it holds them as numbers.
+//! Where the signature of a standard function has integers of its own, which a back end that
+//! holds an integer otherwise than its runtime converts at each call: every argument and value of
+//! a call with any is marked with where they are, whatever the back end.
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
     ClauseKind, IntTy, IsRigid, Ty, TyCtxt, TyKind, TypingEnv, UintTy, Unnormalized,
 };
 use rustc_span::sym;
-use rydshift_ir::IntegerHolding;
-use rydshift_ir::call::{CallItem, StdTraitMethodName, TraitMethodId};
-use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::crossing::{Crossing, CrossingStep, IntegerSite, IntegerSites, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::std_item::num::{NumFunction, Numeric};
-use rydshift_ir::std_item::{StdItem, StdType};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::Resolver;
@@ -23,27 +20,30 @@ use super::paths::std_key;
 /// deeper one holds no integer the runtime makes.
 const DEPTH: usize = 6;
 
-/// The integer type `ty` is, where a program holding integers as `holding` holds it otherwise
-/// than the runtime.
-fn crossing_int(ty: Ty<'_>, holding: IntegerHolding) -> Option<IntType> {
-    let int = match ty.kind() {
-        TyKind::Int(IntTy::Isize) => IntType::Isize,
-        TyKind::Uint(UintTy::Usize) => IntType::Usize,
+/// The integer type `ty` is, when it is one.
+fn own_int(ty: Ty<'_>) -> Option<IntType> {
+    Some(match ty.kind() {
+        TyKind::Int(IntTy::I8) => IntType::I8,
+        TyKind::Int(IntTy::I16) => IntType::I16,
+        TyKind::Int(IntTy::I32) => IntType::I32,
         TyKind::Int(IntTy::I64) => IntType::I64,
-        TyKind::Uint(UintTy::U64) => IntType::U64,
         TyKind::Int(IntTy::I128) => IntType::I128,
+        TyKind::Int(IntTy::Isize) => IntType::Isize,
+        TyKind::Uint(UintTy::U8) => IntType::U8,
+        TyKind::Uint(UintTy::U16) => IntType::U16,
+        TyKind::Uint(UintTy::U32) => IntType::U32,
+        TyKind::Uint(UintTy::U64) => IntType::U64,
         TyKind::Uint(UintTy::U128) => IntType::U128,
+        TyKind::Uint(UintTy::Usize) => IntType::Usize,
         _ => return None,
-    };
-    holding.crosses(int).then_some(int)
+    })
 }
 
-/// Every place in `ty` an integer is that crosses, through references, tuples, options and
-/// results, each after the steps in `steps`.
+/// Every place in `ty` an integer is, through references, tuples, options and results, each
+/// after the steps in `steps`.
 fn sites_in(
     tcx: TyCtxt<'_>,
     ty: Ty<'_>,
-    holding: IntegerHolding,
     steps: &mut Vec<CrossingStep>,
     found: &mut Vec<IntegerSite>,
 ) {
@@ -52,10 +52,10 @@ fn sites_in(
     }
     let mut within = |step: CrossingStep, inner: Ty<'_>, found: &mut Vec<IntegerSite>| {
         steps.push(step);
-        sites_in(tcx, inner, holding, steps, found);
+        sites_in(tcx, inner, steps, found);
         steps.pop();
     };
-    if let Some(int) = crossing_int(ty, holding) {
+    if let Some(int) = own_int(ty) {
         found.push(IntegerSite {
             steps: steps.clone(),
             int,
@@ -89,7 +89,6 @@ fn closure_sites<'tcx>(
     tcx: TyCtxt<'tcx>,
     def_id: DefId,
     param: Ty<'tcx>,
-    holding: IntegerHolding,
     found: &mut Vec<IntegerSite>,
 ) {
     let clauses = tcx.clauses_of(def_id).instantiate_identity(tcx).clauses;
@@ -106,7 +105,7 @@ fn closure_sites<'tcx>(
                     let of = arguments.len();
                     for (index, argument) in arguments.iter().enumerate() {
                         let step = CrossingStep::Argument { index, of };
-                        sites_in(tcx, argument, holding, &mut vec![step], found);
+                        sites_in(tcx, argument, &mut vec![step], found);
                     }
                 }
             }
@@ -115,13 +114,7 @@ fn closure_sites<'tcx>(
                     && tcx.lang_items().fn_once_output() == Some(projection.def_id()) =>
             {
                 if let Some(output) = projection.term.as_type() {
-                    sites_in(
-                        tcx,
-                        output,
-                        holding,
-                        &mut vec![CrossingStep::Returned],
-                        found,
-                    );
+                    sites_in(tcx, output, &mut vec![CrossingStep::Returned], found);
                 }
             }
             _ => {}
@@ -130,12 +123,11 @@ fn closure_sites<'tcx>(
 }
 
 /// The sites of the items of an iterator of the type `ty`, when it is one whose items have an
-/// integer of their own that crosses: `enumerate`'s count, `char_indices`' offset.
+/// integer of their own: `enumerate`'s count, `char_indices`' offset.
 fn item_sites<'tcx>(
     tcx: TyCtxt<'tcx>,
     typing_env: TypingEnv<'tcx>,
     ty: Ty<'tcx>,
-    holding: IntegerHolding,
     found: &mut Vec<IntegerSite>,
 ) {
     let Some(iterator) = tcx.get_diagnostic_item(sym::Iterator) else {
@@ -157,13 +149,7 @@ fn item_sites<'tcx>(
         tcx.try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(projection))
         && normalized != projection
     {
-        sites_in(
-            tcx,
-            normalized,
-            holding,
-            &mut vec![CrossingStep::Item],
-            found,
-        );
+        sites_in(tcx, normalized, &mut vec![CrossingStep::Item], found);
     }
 }
 
@@ -191,9 +177,8 @@ fn takes_index<'tcx>(tcx: TyCtxt<'tcx>, def_id: DefId, param: Ty<'tcx>) -> bool 
     )
 }
 
-/// The integers of the signature of the standard function `def_id` that cross, for a program
-/// holding them as `holding`.
-fn signature_sites(tcx: TyCtxt<'_>, def_id: DefId, holding: IntegerHolding) -> IntegerSites {
+/// The integers the signature of the standard function `def_id` has of its own.
+fn signature_sites(tcx: TyCtxt<'_>, def_id: DefId) -> IntegerSites {
     let typing_env = TypingEnv::post_analysis(tcx, def_id);
     let signature = tcx.instantiate_bound_regions_with_erased(
         tcx.fn_sig(def_id)
@@ -205,9 +190,9 @@ fn signature_sites(tcx: TyCtxt<'_>, def_id: DefId, holding: IntegerHolding) -> I
         .iter()
         .map(|input| {
             let mut found = Vec::new();
-            sites_in(tcx, *input, holding, &mut Vec::new(), &mut found);
+            sites_in(tcx, *input, &mut Vec::new(), &mut found);
             if let TyKind::Param(_) = input.kind() {
-                closure_sites(tcx, def_id, *input, holding, &mut found);
+                closure_sites(tcx, def_id, *input, &mut found);
             }
             found
         })
@@ -216,23 +201,14 @@ fn signature_sites(tcx: TyCtxt<'_>, def_id: DefId, holding: IntegerHolding) -> I
         .inputs()
         .iter()
         .enumerate()
-        // An index is a `usize`, which crosses only where `usize` is a bigint.
         .filter(|(_, input)| {
-            holding.crosses(IntType::Usize)
-                && matches!(input.kind(), TyKind::Param(_))
-                && takes_index(tcx, def_id, **input)
+            matches!(input.kind(), TyKind::Param(_)) && takes_index(tcx, def_id, **input)
         })
         .map(|(index, _)| index)
         .collect();
     let mut output = Vec::new();
-    sites_in(
-        tcx,
-        signature.output(),
-        holding,
-        &mut Vec::new(),
-        &mut output,
-    );
-    item_sites(tcx, typing_env, signature.output(), holding, &mut output);
+    sites_in(tcx, signature.output(), &mut Vec::new(), &mut output);
+    item_sites(tcx, typing_env, signature.output(), &mut output);
     IntegerSites {
         params,
         output,
@@ -278,19 +254,17 @@ fn index_sites(ty: &Type) -> Vec<IntegerSite> {
 
 impl<'tcx> Resolver<'tcx> {
     /// Notes where the standard function `def_id`, which a call reaches as `callee`, has
-    /// integers of its own that the program holds otherwise than the runtime.
+    /// integers of its own.
     pub(in crate::resolve) fn note_integer_sites(&self, callee: StdCallee, def_id: DefId) {
-        let holding = self.translation.integers();
-        if holding == IntegerHolding::Exact || self.integer_sites.borrow().contains_key(&callee) {
+        if self.integer_sites.borrow().contains_key(&callee) {
             return;
         }
-        let sites = signature_sites(self.tcx, def_id, holding);
+        let sites = signature_sites(self.tcx, def_id);
         self.integer_sites.borrow_mut().insert(callee, sites);
     }
 
-    /// `expression`, a call of `def_id`, with each integer of a standard function's own
-    /// signature that the program holds otherwise crossing between the program's and the
-    /// runtime's: its arguments into the runtime, and what it gives back out of it.
+    /// `expression`, a call of `def_id`, with each argument and its value marked with where the
+    /// integers of a standard function's own signature are in them.
     pub(in crate::resolve) fn crossing_integers(
         &self,
         expression: Expression,
@@ -298,29 +272,6 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Expression {
         let callee = match &expression.kind {
             ExpressionKind::Call { call, .. } => match &call.item {
-                // An integer's own functions and the conversions between integers are the
-                // namespace of each type, which takes and gives each as the program holds it. A
-                // float's are the runtime's, and `to_bits` gives a `u64` the runtime holds.
-                CallItem::Std(StdItem::Num(
-                    NumFunction::Method(Numeric::Int(_), _)
-                    | NumFunction::Ascii(_)
-                    | NumFunction::From
-                    | NumFunction::TryFrom
-                    | NumFunction::TryInto,
-                )) => return expression,
-                CallItem::TraitMethod {
-                    method: TraitMethodId::Std(method),
-                    ..
-                } if matches!(
-                    method.method,
-                    StdTraitMethodName::From
-                        | StdTraitMethodName::Into
-                        | StdTraitMethodName::TryFrom
-                        | StdTraitMethodName::TryInto
-                ) =>
-                {
-                    return expression;
-                }
                 CallItem::Std(item) => StdCallee::Item(*item),
                 CallItem::TraitMethod {
                     method: TraitMethodId::Std(method),
@@ -348,42 +299,29 @@ impl<'tcx> Resolver<'tcx> {
                 .into_iter()
                 .enumerate()
                 .map(|(index, argument)| {
-                    // A range of bounds a record gives is the runtime's range of numbers
-                    // once the back end makes it one.
-                    let of_bounds = matches!(
-                        argument.kind,
-                        ExpressionKind::Coerce {
-                            kind: CoercionKind::RangeBounds { .. },
-                            ..
-                        }
-                    );
-                    let by_type = if sites.indices.contains(&index) && !of_bounds {
+                    let by_type = if sites.indices.contains(&index) {
                         index_sites(&argument.ty)
                     } else {
                         Vec::new()
                     };
-                    (index, argument, by_type)
-                })
-                .map(|(index, argument, by_type)| match sites.params.get(index) {
-                    _ if !by_type.is_empty() => Expression {
+                    let own = match sites.params.get(index) {
+                        _ if !by_type.is_empty() => by_type,
+                        Some(own) => own.clone(),
+                        None => Vec::new(),
+                    };
+                    if own.is_empty() {
+                        return argument;
+                    }
+                    Expression {
                         ty: argument.ty.clone(),
                         span: argument.span,
                         kind: ExpressionKind::IntegerCrossing {
                             value: Box::new(argument),
-                            sites: by_type,
+                            sites: own,
                             crossing: Crossing::IntoRuntime,
+                            callee,
                         },
-                    },
-                    Some(own) if !own.is_empty() => Expression {
-                        ty: argument.ty.clone(),
-                        span: argument.span,
-                        kind: ExpressionKind::IntegerCrossing {
-                            value: Box::new(argument),
-                            sites: own.clone(),
-                            crossing: Crossing::IntoRuntime,
-                        },
-                    },
-                    Some(_) | None => argument,
+                    }
                 })
                 .collect();
         }
@@ -400,6 +338,7 @@ impl<'tcx> Resolver<'tcx> {
                 value: Box::new(call),
                 sites: sites.output,
                 crossing: Crossing::OutOfRuntime,
+                callee,
             },
             ty,
             span,

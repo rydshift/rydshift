@@ -57,6 +57,9 @@ pub mod std_item;
 pub mod symbol;
 pub mod translation;
 pub mod types;
+pub mod walk;
+
+use std::collections::BTreeMap;
 
 use call::Proof;
 use decisions::Decisions;
@@ -241,9 +244,26 @@ impl Crate {
         self.linked_crate(key).map(|linked| &linked.layouts)
     }
 
+    /// Takes where the spans of the crates it links are out of the crate, before a back end
+    /// generates it: a back end reports a `SpanId`, and the driver says where it is.
+    pub fn take_linked_locations(&mut self) -> LinkedLocations {
+        LinkedLocations(
+            self.linked
+                .iter_mut()
+                .map(|linked| (linked.key, std::mem::take(&mut linked.spans)))
+                .collect(),
+        )
+    }
+}
+
+/// Where the spans of the crates a crate links are in their sources.
+#[derive(Debug, Default)]
+pub struct LinkedLocations(BTreeMap<CrateKey, Vec<Location>>);
+
+impl LinkedLocations {
     /// Where `span` is in the source of the linked crate it belongs to.
-    pub fn linked_location(&self, span: SpanId) -> Option<&Location> {
-        self.linked_crate(span.krate)?.spans.get(span.index)
+    pub fn get(&self, span: SpanId) -> Option<&Location> {
+        self.0.get(&span.krate)?.get(span.index)
     }
 }
 

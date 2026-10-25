@@ -27,7 +27,7 @@ use rydshift_ir::reach::{UnitIndex, reach_from};
 use rydshift_ir::references::item_symbols;
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId};
 use rydshift_ir::translation::Translation;
-use rydshift_ir::{Crate, CrateKind, Linked, Origin};
+use rydshift_ir::{Crate, CrateKind, Linked, LinkedLocations, Origin};
 
 use crate::resolve::classify::classify;
 use crate::resolve::deferred::Errors;
@@ -274,22 +274,32 @@ impl Resolved<'_> {
 
     /// Runs a back end over the crate.
     pub fn generate(self, backend: &impl Backend) -> Generated {
-        let reporter = Reporter {
-            resolved: &self,
-            failure: Cell::new(None),
-        };
-        let files = backend.generate_crate(&self.krate, &reporter, Items::All);
-        let failure = self.failure.or(reporter.failure.get());
-        let unit = match self.krate.kind {
+        let Resolved {
+            tcx,
+            mut krate,
+            spans,
+            island,
+            failure,
+            ..
+        } = self;
+        let unit = match krate.kind {
             CrateKind::Library => Unit::Library,
             CrateKind::Binary { .. } => Unit::Binary,
         };
-        let artifact = backend.island_file(&self.krate);
+        let artifact = backend.island_file(&krate);
+        let name = krate.name.clone();
+        let linked = krate.take_linked_locations();
+        let reporter = Reporter {
+            tcx,
+            spans: &spans,
+            linked: &linked,
+            failure: Cell::new(None),
+        };
+        let files = backend.generate_crate(krate, &reporter, Items::All);
+        let failure = failure.or(reporter.failure.get());
         let output = files.iter().map(|file| file.path.clone()).collect();
         Generated {
-            island: self
-                .island
-                .map(|build| build.manifest(self.krate.name, unit, artifact, output)),
+            island: island.map(|build| build.manifest(name, unit, artifact, output)),
             files,
             failure,
         }
@@ -298,17 +308,18 @@ impl Resolved<'_> {
 
 /// Reports a back end's errors at the source positions the IR carries.
 struct Reporter<'r, 'tcx> {
-    resolved: &'r Resolved<'tcx>,
+    tcx: TyCtxt<'tcx>,
+    /// The crate's own spans.
+    spans: &'r SpanTable,
+    /// Where the spans of the crates it links are.
+    linked: &'r LinkedLocations,
     failure: Cell<Option<ErrorGuaranteed>>,
 }
 
 impl Diagnostics for Reporter<'_, '_> {
     fn error(&self, span: SpanId, message: String) {
-        let dcx = self.resolved.tcx.dcx();
-        let guarantee = match (
-            self.resolved.spans.get(span),
-            self.resolved.krate.linked_location(span),
-        ) {
+        let dcx = self.tcx.dcx();
+        let guarantee = match (self.spans.get(span), self.linked.get(span)) {
             (Some(span), _) => dcx.span_err(span, message),
             (None, Some(location)) => dcx.err(format!("{message}\n  --> {location}")),
             (None, None) => dcx.err(message),
@@ -317,15 +328,12 @@ impl Diagnostics for Reporter<'_, '_> {
     }
 
     fn error_unplaced(&self, message: String) {
-        self.failure.set(Some(self.resolved.tcx.dcx().err(message)));
+        self.failure.set(Some(self.tcx.dcx().err(message)));
     }
 
     fn note(&self, span: SpanId, message: String) {
-        let dcx = self.resolved.tcx.dcx();
-        match (
-            self.resolved.spans.get(span),
-            self.resolved.krate.linked_location(span),
-        ) {
+        let dcx = self.tcx.dcx();
+        match (self.spans.get(span), self.linked.get(span)) {
             (Some(span), _) => dcx.span_note(span, message),
             (None, Some(location)) => dcx.note(format!("{message}\n  --> {location}")),
             (None, None) => dcx.note(message),

@@ -223,10 +223,11 @@ pub trait Backend {
     /// crate that has one.
     fn island_file(&self, krate: &Crate) -> PathBuf;
 
-    /// The files of `items` of `krate`. A module none of whose items is generated has none.
+    /// The files of `items` of `krate`, which the back end may lower as it generates. A module
+    /// none of whose items is generated has none.
     fn generate_crate(
         &self,
-        krate: &Crate,
+        krate: Crate,
         diagnostics: &dyn Diagnostics,
         items: Items<'_>,
     ) -> Vec<OutputFile>;

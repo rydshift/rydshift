@@ -16,6 +16,7 @@ mod items;
 pub(crate) mod js;
 mod kernels;
 mod layouts;
+mod lowering;
 pub(crate) mod names;
 mod naming;
 mod paths;
@@ -77,10 +78,12 @@ impl Backend for TypeScript {
 
     fn generate_crate(
         &self,
-        krate: &Crate,
+        mut krate: Crate,
         diagnostics: &dyn Diagnostics,
         items: Items<'_>,
     ) -> Vec<OutputFile> {
+        lowering::lower(&mut krate);
+        let krate = &krate;
         let naming = Naming::of(krate);
         let index = CrateIndex::of(krate);
         let context = CrateContext {

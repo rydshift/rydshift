@@ -418,6 +418,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 sites,
                 crossing,
+                ..
             } => {
                 let compiled = self.compile_expr(value);
                 // Where `isize` and `usize` are bigints, an iterator whose items hold one is made

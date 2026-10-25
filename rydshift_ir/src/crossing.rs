@@ -1,14 +1,12 @@
-//! Where a standard function's own signature has an integer the program holds otherwise than
-//! the runtime (`IntegerHolding::crosses`): the runtime takes and gives `isize` and `usize` as
-//! numbers and the 64- and 128-bit integers as bigints, and a crate that holds them otherwise
-//! converts each at the call. A value of a type parameter that happens to be one is the crate's
-//! own and crosses as it is.
+//! Where a standard function's own signature has an integer: a back end whose program holds an
+//! integer otherwise than its runtime does converts it at the call. A value of a type parameter
+//! that happens to be one is the crate's own, and is not a site.
 
 use super::call::StdTraitMethod;
 use super::std_item::StdItem;
 use super::types::IntType;
 
-/// One step into a type, to where an integer that crosses is.
+/// One step into a type, to where an integer of a signature's own is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CrossingStep {
     /// Through a shared reference, which is the value it borrows.
@@ -31,21 +29,21 @@ pub enum CrossingStep {
     Range,
 }
 
-/// Where in a type an integer that crosses is, and which it is.
+/// Where in a type an integer of a signature's own is, and which it is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct IntegerSite {
     pub steps: Vec<CrossingStep>,
     pub int: IntType,
 }
 
-/// The integers of a standard function's signature that cross.
+/// The integers a standard function's signature has of its own.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Default, PartialEq, Eq, Debug)]
 pub struct IntegerSites {
     /// Each parameter's, by its position, the receiver first.
     pub params: Vec<Vec<IntegerSite>>,
     pub output: Vec<IntegerSite>,
     /// The parameters that take an index or a range of them, as a type the call chooses
-    /// (`SliceIndex`, `RangeBounds<usize>`): what crosses is what the argument is.
+    /// (`SliceIndex`, `RangeBounds<usize>`): the sites are those of the argument's type.
     pub indices: Vec<usize>,
 }
 
@@ -55,7 +53,7 @@ impl IntegerSites {
     }
 }
 
-/// Which way a value crosses between the crate and the runtime.
+/// Which way a value goes between the crate and the standard library.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Crossing {
     /// An argument the crate hands the runtime.

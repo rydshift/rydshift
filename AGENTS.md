@@ -338,10 +338,12 @@ are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still c
 under `number-unchecked`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
 exact up to 2^53, each bound the power of two nearest it, as `usize`'s is), and the runtime
 still holds them as bigints. The resolver notes where the signature of each standard function a
-call reaches has an integer of its own the program holds otherwise (`resolve/crossing.rs`: in its
-parameters, its output, the closures it calls and the items of the iterator it makes) and wraps
-the call's arguments and value in `IntegerCrossing`, which the back end converts through the
-runtime's `IntegerCrossing` (`rydshift_typescript/src/calls/crossing.rs`). An integer that reaches a
+call reaches has an integer of its own (`resolve/crossing.rs`: in its parameters, its output, the
+closures it calls and the items of the iterator it makes), whatever the back end, and wraps the
+call's arguments and value in `IntegerCrossing` with where they are. Before it generates, the back
+end keeps only the sites the program holds otherwise than the runtime
+(`rydshift_typescript/src/lowering.rs`, over `rydshift_ir`'s `walk.rs`), and converts each through
+the runtime's `IntegerCrossing` (`rydshift_typescript/src/calls/crossing.rs`). An integer that reaches a
 standard function as a type parameter is the program's own and crosses as it is. What no signature shows is handled where it is generated: an index the runtime reads
 (`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
 crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).

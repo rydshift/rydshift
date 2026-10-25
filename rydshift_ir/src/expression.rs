@@ -430,12 +430,14 @@ pub enum ExpressionKind {
         template: Vec<Piece>,
         arguments: Box<Expression>,
     },
-    /// `value`, crossing between a crate that holds `isize` and `usize` as bigints and the
-    /// runtime, which takes and gives them as numbers, at `sites`.
+    /// `value`, handed to the standard function `callee` or given by it, with where the integers
+    /// its signature has of its own are in it (`sites`): a back end whose program holds one of
+    /// them otherwise than its runtime does converts it there.
     IntegerCrossing {
         value: Box<Expression>,
         sites: Vec<super::crossing::IntegerSite>,
         crossing: super::crossing::Crossing,
+        callee: super::crossing::StdCallee,
     },
 }
 

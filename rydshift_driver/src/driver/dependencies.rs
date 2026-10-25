@@ -12,7 +12,7 @@ use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
 use rydshift_ir::link::{Library, PackageId};
 use rydshift_ir::reach::{UnitIndex, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
-use rydshift_ir::{Crate, CrateKind, Origin};
+use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
 use rydshift_typescript::{TypeScript, Wasm};
 
 use super::link::{Reach, read_library, read_reach};
@@ -83,12 +83,15 @@ pub(super) fn generate(
         if let (true, Some(program)) = (reaches_island, &program) {
             krate.island = IslandHome::Program(program.clone());
         }
+        let name = krate.name.clone();
+        let linked = krate.take_linked_locations();
         let reporter = Printed {
-            krate: &krate,
+            key: *key,
             locations: &locations,
+            linked: &linked,
             failed: Cell::new(false),
         };
-        let files = backend.generate_crate(&krate, &reporter, Items::Reached(items));
+        let files = backend.generate_crate(krate, &reporter, Items::Reached(items));
         // A dependency that could not be generated is not written: what was would be part of it.
         if reporter.failed.get() {
             failed = true;
@@ -104,8 +107,8 @@ pub(super) fn generate(
             output.push(file.path);
         }
         if let (true, Some((package, build))) = (reaches_island, built) {
-            with_islands.insert(*key, krate.name.clone());
-            let manifest = build.manifest(krate.name, Unit::Library, PathBuf::new(), output);
+            with_islands.insert(*key, name.clone());
+            let manifest = build.manifest(name, Unit::Library, PathBuf::new(), output);
             islands.manifests.push((package, manifest));
         }
     }
@@ -251,18 +254,21 @@ fn not_kept(key: CrateKey) -> String {
 
 /// Reports a back end's errors at the source locations the dependency's session kept.
 struct Printed<'krate> {
-    krate: &'krate Crate,
+    /// The crate generated.
+    key: CrateKey,
     /// Where each of the crate's own spans is.
     locations: &'krate [Location],
+    /// Where the spans of the crates it links are.
+    linked: &'krate LinkedLocations,
     failed: Cell<bool>,
 }
 
 impl Printed<'_> {
     fn location(&self, span: SpanId) -> Option<&Location> {
-        if span.krate == self.krate.key {
+        if span.krate == self.key {
             return self.locations.get(span.index);
         }
-        self.krate.linked_location(span)
+        self.linked.get(span)
     }
 }
 
