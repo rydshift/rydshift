@@ -436,7 +436,9 @@ lists as absent fails where it is reached. The entry names an absent item by its
 path from the crate's root with rustc's disambiguators: an item's key is rustc's hash of the
 crate's identity too, which cargo makes differently for each profile and dependency graph. The registry is `registry.toml`, built into
 rydshift, empty; `RYDSHIFT_REGISTRY` names another. `rydshift package` translates a library,
-every item of it that can be, into a package with a `jsr.json` and its registry entry, and
+every item of it that can be, into a package with what its back end describes it to its
+registry with (`Backend::package`: for TypeScript a `jsr.json`, and `jsr:<name>@<version>` as
+the specifier by default) and its registry entry, and
 refuses a library that uses a dependency with no published translation, and one with an island:
 a program that uses it would hold the statics its island functions share both in the package's
 island and in its own.

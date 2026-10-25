@@ -293,14 +293,12 @@ pub(super) fn build(
             let library = library.ok_or_else(|| {
                 format!("rydshift: the package `{package}` has no library to package")
             })?;
-            let specifier = specifier
-                .clone()
-                .unwrap_or_else(|| format!("jsr:{name}@{}", selected.version));
             packaging::finish(&packaging::Packaged {
                 crate_name: &library,
                 name,
                 version: &selected.version,
-                specifier: &specifier,
+                specifier: specifier.as_deref(),
+                back_end: &back_end,
                 links: &links,
                 reach: &reach,
                 packaged: &packaged,

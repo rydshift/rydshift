@@ -265,6 +265,22 @@ pub struct BuiltIsland<'built> {
     pub target: &'built IslandTarget,
 }
 
+/// A library packaged to publish.
+pub struct Package<'package> {
+    /// Its name in the output language's registry.
+    pub name: &'package str,
+    pub version: &'package str,
+    /// The files generated for it, relative to the package.
+    pub files: &'package [PathBuf],
+}
+
+/// What a back end writes beside a package's code to describe it to its registry, and what code
+/// imports it by unless the build says otherwise.
+pub struct Described {
+    pub files: Vec<OutputFile>,
+    pub specifier: String,
+}
+
 /// An output language: a resolved crate in, source files out.
 pub trait Backend {
     fn capabilities(&self) -> Capabilities;
@@ -285,4 +301,7 @@ pub trait Backend {
     /// What is wrong with `island`, when it is not the one its manifests ask for or its host
     /// cannot load it.
     fn check_island(&self, island: &BuiltIsland<'_>) -> Result<(), String>;
+
+    /// What describes `package` to the output language's registry.
+    fn package(&self, package: &Package<'_>) -> Result<Described, String>;
 }

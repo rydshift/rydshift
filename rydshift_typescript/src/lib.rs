@@ -20,6 +20,7 @@ mod layouts;
 mod lowering;
 pub(crate) mod names;
 mod naming;
+mod package;
 mod paths;
 mod patterns;
 mod place;
@@ -49,7 +50,7 @@ use paths::module_file;
 use runtime::{RuntimeType, RuntimeValue};
 use rydshift_ir::adt::Adt;
 use rydshift_ir::backend::{
-    Backend, BuiltIsland, Capabilities, Codegen, Diagnostics, Items, OutputFile,
+    Backend, BuiltIsland, Capabilities, Codegen, Described, Diagnostics, Items, OutputFile, Package,
 };
 use rydshift_ir::body::{Block, Body, PartStep, Statement as IrStatement};
 use rydshift_ir::expression::Expression;
@@ -82,6 +83,10 @@ impl Backend for TypeScript {
 
     fn check_island(&self, island: &BuiltIsland<'_>) -> Result<(), String> {
         island::check::check_island(island)
+    }
+
+    fn package(&self, package: &Package<'_>) -> Result<Described, String> {
+        package::package(package)
     }
 
     fn generate_crate(

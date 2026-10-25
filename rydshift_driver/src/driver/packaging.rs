@@ -1,11 +1,12 @@
 //! What a build that packages a library does once the library is analysed: it checks that each
-//! dependency the library uses is published, and writes the package's `jsr.json` and the entry
-//! to add to the registry.
+//! dependency the library uses is published, and writes what the back end describes the package
+//! to its registry with, and the entry to add to the registry.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::Origin;
+use rydshift_ir::backend::{Backend, Package};
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::link::{Failure, ItemPath};
 use rydshift_ir::symbol::CrateKey;
@@ -31,11 +32,13 @@ pub(super) struct Kept {
 pub(super) struct Packaged<'build> {
     /// The library's crate, as rustc names it.
     pub crate_name: &'build str,
-    /// The package's name on JSR.
+    /// The package's name in the output language's registry.
     pub name: &'build str,
     pub version: &'build str,
-    /// What generated code imports the package by.
-    pub specifier: &'build str,
+    /// What generated code imports the package by, where the build says.
+    pub specifier: Option<&'build str>,
+    /// The back end that generated it, which describes it to its registry.
+    pub back_end: &'build dyn Backend,
     pub links: &'build Path,
     pub reach: &'build Path,
     /// Where the library's session kept what it says of the package.
@@ -45,14 +48,6 @@ pub(super) struct Packaged<'build> {
     pub interface: Chosen,
     /// The back end that generated it, and by which conventions.
     pub generator: Generator<'build>,
-}
-
-/// `jsr.json`.
-#[derive(Serialize)]
-struct JsrManifest<'packaged> {
-    name: &'packaged str,
-    version: &'packaged str,
-    exports: BTreeMap<String, String>,
 }
 
 pub(super) fn finish(packaged: &Packaged<'_>) -> Result<(), String> {
@@ -81,19 +76,19 @@ pub(super) fn finish(packaged: &Packaged<'_>) -> Result<(), String> {
             );
         }
     }
-    let manifest = JsrManifest {
+    let described = packaged.back_end.package(&Package {
         name: packaged.name,
         version: packaged.version,
-        exports: exports(&kept.files),
-    };
-    let json = serde_json::to_string_pretty(&manifest)
-        .map_err(|error| format!("cannot write jsr.json: {error}"))?;
-    write(&packaged.out.join("jsr.json"), &json)?;
+        files: &kept.files,
+    })?;
+    for file in &described.files {
+        write(&packaged.out.join(&file.path), &file.code)?;
+    }
     let entry = entry_text(&Published {
         name: packaged.crate_name,
         version: packaged.version,
         features: &kept.features,
-        specifier: packaged.specifier,
+        specifier: packaged.specifier.unwrap_or(&described.specifier),
         absent: &kept.absent,
         interface: &packaged.interface,
         generator: packaged.generator,
@@ -121,53 +116,9 @@ fn unpublished(packaged: &Packaged<'_>) -> Result<BTreeSet<String>, String> {
     Ok(unpublished)
 }
 
-/// What the package exports: each module file, by its path without the extension, and the
-/// root module as the package itself.
-fn exports(files: &[PathBuf]) -> BTreeMap<String, String> {
-    files
-        .iter()
-        .filter(|file| file.extension().is_some_and(|extension| extension == "ts"))
-        .map(|file| {
-            let written = file.to_string_lossy().replace('\\', "/");
-            let key = match written.strip_suffix(".ts") {
-                Some("index") => ".".to_owned(),
-                Some(path) => format!("./{path}"),
-                None => format!("./{written}"),
-            };
-            (key, format!("./{written}"))
-        })
-        .collect()
-}
-
 fn write(path: &Path, text: &str) -> Result<(), String> {
     path.parent()
         .map_or(Ok(()), std::fs::create_dir_all)
         .and_then(|()| std::fs::write(path, text))
         .map_err(|error| format!("cannot write {}: {error}", path.display()))
-}
-
-#[cfg(test)]
-mod tests {
-    use std::collections::BTreeMap;
-    use std::path::PathBuf;
-
-    use super::exports;
-
-    #[test]
-    fn the_root_module_is_the_package_and_every_other_its_path() {
-        let files = [
-            PathBuf::from("index.ts"),
-            PathBuf::from("shapes.ts"),
-            PathBuf::from("a/b.ts"),
-            PathBuf::from("codec.wasm"),
-        ];
-        assert_eq!(
-            exports(&files),
-            BTreeMap::from([
-                (".".to_owned(), "./index.ts".to_owned()),
-                ("./a/b".to_owned(), "./a/b.ts".to_owned()),
-                ("./shapes".to_owned(), "./shapes.ts".to_owned()),
-            ])
-        );
-    }
 }
