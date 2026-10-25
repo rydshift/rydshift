@@ -10,13 +10,14 @@
 //! back end and never in the IR.
 
 use std::collections::BTreeSet;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
 use crate::adt::Adt;
 use crate::body::{Block, Statement};
 use crate::expression::Expression;
+use crate::island::manifest::Manifest;
 use crate::item::{Constant, Function, Impl, Item, Trait, TypeAlias};
 use crate::need::Need;
 use crate::pattern::Pattern;
@@ -156,28 +157,18 @@ pub enum IslandSupport {
     /// It sets such code aside when asked, and the build did not ask.
     OptIn(OptInHint),
     /// It sets such code aside, to be compiled by rustc and hosted by its runtime.
-    Enabled(IslandHost),
+    Enabled(Box<IslandHost>),
 }
 
-/// What hosts a back end's islands.
-#[derive(Clone, PartialEq, Eq, Debug)]
+/// What hosts a back end's islands: what rustc compiles them for, and how.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct IslandHost {
     /// What rustc compiles an island for.
     pub target: IslandTarget,
     /// What rustc compiles an island that runs threads for: one whose memory every thread
     /// shares.
     pub threaded: IslandTarget,
-    /// Everything the back end's runtime gives an island that asks for it. An island that
-    /// takes anything else cannot be loaded.
-    pub provides: Vec<HostImport>,
-}
-
-/// Something an island takes from whatever hosts it, as the island names it.
-#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
-#[serde(deny_unknown_fields)]
-pub struct HostImport {
-    pub module: String,
-    pub name: String,
 }
 
 /// What a back end says about a need it could set aside when the build has not opted in.
@@ -188,40 +179,73 @@ pub struct OptInHint {
     pub help: &'static str,
 }
 
-/// What rustc compiles an island for.
-#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub enum IslandTarget {
-    Wasm32Wasip1,
-    /// The same, with threads: atomics, and a memory every thread shares.
-    Wasm32Wasip1Threads,
+/// A target rustc compiles islands for, and how it compiles one.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct IslandTarget {
+    /// The target as rustc names it.
+    pub triple: String,
+    /// How many bits a pointer is on it, which the driver holds to what rustc says.
+    pub pointer_width: u32,
+    /// Whether the standard library is compiled for the island, with the runtime of the build's
+    /// panic strategy: one whose own standard library aborts on a panic cannot unwind otherwise.
+    pub build_std: bool,
+    /// How the island of a library is built.
+    pub library: IslandArtifact,
+    /// How the island of a binary is built: the program's.
+    pub binary: IslandArtifact,
 }
 
-impl IslandTarget {
-    /// The target as rustc names it.
-    pub fn triple(self) -> &'static str {
-        match self {
-            IslandTarget::Wasm32Wasip1 => "wasm32-wasip1",
-            IslandTarget::Wasm32Wasip1Threads => "wasm32-wasip1-threads",
-        }
-    }
+/// How rustc makes one island of a crate, and where cargo writes it.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct IslandArtifact {
+    /// What rustc makes of the crate, where it is not what its target is: a binary is an
+    /// executable.
+    pub crate_type: Option<CrateType>,
+    /// What rustc compiles the crate itself with besides, the crates it depends on not.
+    pub flags: Vec<String>,
+    /// The name of the file cargo writes, around the crate's own: `lib` and `.a` for a static
+    /// library on Unix.
+    pub prefix: String,
+    pub suffix: String,
+}
 
-    /// How many bits a pointer is in an island compiled for the target.
-    pub fn pointer_width(self) -> u32 {
-        match self {
-            IslandTarget::Wasm32Wasip1 | IslandTarget::Wasm32Wasip1Threads => 32,
-        }
+impl IslandArtifact {
+    /// The file cargo writes the island of the crate or the binary `name` to.
+    pub fn file_name(&self, name: &str) -> String {
+        format!("{}{name}{}", self.prefix, self.suffix)
     }
+}
 
-    /// The target of one island that holds what islands compiled for `self` and for `other`
-    /// hold: one with threads when either has them.
-    pub fn joined(self, other: IslandTarget) -> IslandTarget {
-        match (self, other) {
-            (IslandTarget::Wasm32Wasip1, IslandTarget::Wasm32Wasip1) => IslandTarget::Wasm32Wasip1,
-            (IslandTarget::Wasm32Wasip1Threads, _) | (_, IslandTarget::Wasm32Wasip1Threads) => {
-                IslandTarget::Wasm32Wasip1Threads
-            }
+/// What rustc makes of a library for an island.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CrateType {
+    /// A library to load at run time, as the host loads a WebAssembly module.
+    Cdylib,
+    /// A library to link into the program.
+    Staticlib,
+}
+
+impl CrateType {
+    /// The crate type as rustc names it.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            CrateType::Cdylib => "cdylib",
+            CrateType::Staticlib => "staticlib",
         }
     }
+}
+
+/// An island rustc built, which the back end checks before it is put beside the generated code.
+pub struct BuiltIsland<'built> {
+    /// Where cargo wrote it, and what it wrote.
+    pub path: &'built Path,
+    pub bytes: &'built [u8],
+    /// The manifests of the crates it holds, the crate it is built for last.
+    pub held: &'built [&'built Manifest],
+    /// What it was compiled for.
+    pub target: &'built IslandTarget,
 }
 
 /// An output language: a resolved crate in, source files out.
@@ -240,4 +264,8 @@ pub trait Backend {
         diagnostics: &dyn Diagnostics,
         items: Items<'_>,
     ) -> Vec<OutputFile>;
+
+    /// What is wrong with `island`, when it is not the one its manifests ask for or its host
+    /// cannot load it.
+    fn check_island(&self, island: &BuiltIsland<'_>) -> Result<(), String>;
 }

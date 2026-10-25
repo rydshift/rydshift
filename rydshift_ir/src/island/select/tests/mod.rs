@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use super::{Export, Rejection, select};
 use crate::backend::{
-    Capabilities, HostImport, IslandHost, IslandSupport, IslandTarget, OptInHint,
+    Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
 };
 use crate::island::classification::{
     Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety, Session,
@@ -103,20 +103,33 @@ pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
     }
 }
 
+/// A target of 32-bit pointers rustc builds islands for as libraries to load.
+fn target(triple: &str) -> IslandTarget {
+    let artifact = |crate_type| IslandArtifact {
+        crate_type,
+        flags: Vec::new(),
+        prefix: String::new(),
+        suffix: ".wasm".to_owned(),
+    };
+    IslandTarget {
+        triple: triple.to_owned(),
+        pointer_width: 32,
+        build_std: true,
+        library: artifact(Some(CrateType::Cdylib)),
+        binary: artifact(None),
+    }
+}
+
 pub(super) fn enabled() -> Capabilities {
     Capabilities {
         name: "test".to_owned(),
         conventions: 1,
         decisions: Vec::new(),
         expresses: BTreeSet::new(),
-        islands: IslandSupport::Enabled(IslandHost {
-            target: IslandTarget::Wasm32Wasip1,
-            threaded: IslandTarget::Wasm32Wasip1Threads,
-            provides: vec![HostImport {
-                module: "host".to_owned(),
-                name: "write".to_owned(),
-            }],
-        }),
+        islands: IslandSupport::Enabled(Box::new(IslandHost {
+            target: target("wasm32-wasip1"),
+            threaded: target("wasm32-wasip1-threads"),
+        })),
     }
 }
 

@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-use crate::backend::{HostImport, IslandTarget};
+use crate::backend::IslandTarget;
 use crate::translation::Panics;
 
 /// Which target of a package a crate is.
@@ -171,7 +171,8 @@ pub struct ForeignImport {
 #[serde(deny_unknown_fields)]
 pub struct IslandBuild {
     pub target: IslandTarget,
-    pub provides: Vec<HostImport>,
+    /// Whether anything set aside runs threads, which every crate the island holds then shares.
+    pub threads: bool,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
     pub panics: Panics,
@@ -198,12 +199,12 @@ impl IslandBuild {
             crate_name,
             unit,
             target: self.target,
+            threads: self.threads,
             overflow_checks: self.overflow_checks,
             debug_assertions: self.debug_assertions,
             panics: self.panics,
             artifact,
             exports: self.exports,
-            provides: self.provides,
             root: self.root,
             injections: self.injections,
             files: self.files,
@@ -221,6 +222,8 @@ pub struct Manifest {
     pub crate_name: String,
     pub unit: Unit,
     pub target: IslandTarget,
+    /// Whether anything set aside runs threads.
+    pub threads: bool,
     /// Whether the crate was analysed with overflow checks. The island is the same program
     /// only when it is compiled the same way.
     pub overflow_checks: bool,
@@ -231,8 +234,6 @@ pub struct Manifest {
     pub artifact: PathBuf,
     /// The export of every island function.
     pub exports: Vec<String>,
-    /// What the island may take from its host.
-    pub provides: Vec<HostImport>,
     /// The source file of the crate's root module.
     pub root: PathBuf,
     pub injections: Vec<Injection>,
@@ -251,6 +252,16 @@ impl Manifest {
     pub fn file_name(&self) -> String {
         manifest_file_name(self.unit, &self.crate_name)
     }
+}
+
+/// What the island that holds the crates of `held` is compiled for: one with threads when any
+/// of them runs threads, since they are one program in one memory, the target of the crate it
+/// is built for, the last, otherwise.
+pub fn held_target<'held>(held: &[&'held Manifest]) -> Option<&'held IslandTarget> {
+    held.iter()
+        .find(|manifest| manifest.threads)
+        .or_else(|| held.last())
+        .map(|manifest| &manifest.target)
 }
 
 #[cfg(test)]

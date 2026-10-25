@@ -48,7 +48,9 @@ use oxc_span::SPAN;
 use paths::module_file;
 use runtime::{RuntimeType, RuntimeValue};
 use rydshift_ir::adt::Adt;
-use rydshift_ir::backend::{Backend, Capabilities, Codegen, Diagnostics, Items, OutputFile};
+use rydshift_ir::backend::{
+    Backend, BuiltIsland, Capabilities, Codegen, Diagnostics, Items, OutputFile,
+};
 use rydshift_ir::body::{Block, Body, PartStep, Statement as IrStatement};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
@@ -76,6 +78,10 @@ impl Backend for TypeScript {
 
     fn island_file(&self, krate: &Crate) -> PathBuf {
         paths::island_file(krate)
+    }
+
+    fn check_island(&self, island: &BuiltIsland<'_>) -> Result<(), String> {
+        island::check::check_island(island)
     }
 
     fn generate_crate(

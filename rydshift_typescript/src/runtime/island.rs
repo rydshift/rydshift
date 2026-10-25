@@ -1,10 +1,10 @@
 //! The members of the runtime's `Island` namespace, and what the runtime gives an island.
 
-use rydshift_ir::backend::HostImport;
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::types::{FloatType, IntType};
 
 use crate::decisions::IntegerHolding;
+use crate::island::wasm::HostImport;
 
 /// The name the module that loads a crate's island exports it under.
 pub const ISLAND_BINDING: &str = "island";

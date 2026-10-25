@@ -102,7 +102,7 @@ fn refusal(
         return Some(CannotCross::Translated { name });
     }
     let analysed = session.pointer_width;
-    let island = host.target.pointer_width();
+    let island = host.target.pointer_width;
     candidate
         .pointer_sized
         .as_ref()

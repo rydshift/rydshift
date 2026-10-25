@@ -124,9 +124,9 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         Some((true, false))
     );
     assert_eq!(
-        build.map(|build| build.provides.len()),
-        Some(1),
-        "what the host provides goes with the build"
+        build.map(|build| (build.target.triple.as_str(), build.threads)),
+        Some(("wasm32-wasip1", false)),
+        "the island is compiled for the host's target, without threads"
     );
     let placed: Vec<(PathBuf, Position)> = build
         .map(|build| {

@@ -4,9 +4,9 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::island::manifest::{Injection, Manifest, Position, Unit};
+use rydshift_ir::island::manifest::{Injection, Manifest, Position, Unit, held_target};
 
-use super::build::{Built, Cargo, build_or_leave_out, clean_dependencies, held_target};
+use super::build::{Built, Cargo, build_or_leave_out, clean_dependencies};
 use super::{DEPENDENCIES, read_manifest, write_manifest};
 use crate::driver::dependencies::DependencyIslands;
 
@@ -99,7 +99,7 @@ pub(in crate::driver) fn build_islands(
     let triples: BTreeSet<&str> = islands
         .iter()
         .filter_map(|(_, held)| held_target(held))
-        .map(|target| target.triple())
+        .map(|target| target.triple.as_str())
         .collect();
     for triple in triples {
         clean_dependencies(cargo, triple)?;

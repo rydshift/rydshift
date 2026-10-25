@@ -3,7 +3,6 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use rydshift_ir::backend::Backend;
 use rydshift_typescript::{TypeScript, Wasm};
 use serde::Deserialize;
 
@@ -12,7 +11,8 @@ use super::registry::Generator;
 use super::toolchain::Toolchain;
 use super::{
     ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, PACKAGED_ENV,
-    REACH_ENV, TRANSLATION_ENV, WASM_ENV, dependencies, freshness, island, packaging, registry,
+    REACH_ENV, TRANSLATION_ENV, WASM_ENV, back_end, dependencies, freshness, island, packaging,
+    registry,
 };
 
 /// The parts of `cargo metadata` the build reads. Cargo adds fields over time, so unknown ones
@@ -129,7 +129,8 @@ pub(super) fn build(
     let package_directory = selected.manifest_path.parent().unwrap_or(Path::new("."));
     let config = Config::load(&[package_directory, &metadata.workspace_root])?;
     let wasm = if config.wasm { Wasm::Enabled } else { wasm };
-    let capabilities = TypeScript { wasm }.capabilities();
+    let back_end = TypeScript { wasm };
+    let capabilities = back_end::capabilities(&back_end)?;
     let translation = config.translation(capabilities.decisions.clone())?;
     let package = selected.name.clone();
     let library = selected
@@ -322,6 +323,7 @@ pub(super) fn build(
         .collect();
     let cargo = island::build::Cargo {
         toolchain: &toolchain,
+        back_end: &back_end,
         exe: &exe,
         common: &common,
         package: &package,

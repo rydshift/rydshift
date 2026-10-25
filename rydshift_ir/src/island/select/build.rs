@@ -98,8 +98,12 @@ pub(super) fn build<'selection>(
         .flat_map(|item| &item.sites)
         .any(|site| site.need == Need::Threads);
     IslandBuild {
-        target: if threads { host.threaded } else { host.target },
-        provides: host.provides.clone(),
+        target: if threads {
+            host.threaded.clone()
+        } else {
+            host.target.clone()
+        },
+        threads,
         overflow_checks: session.overflow_checks,
         debug_assertions: session.debug_assertions,
         panics: session.panics,

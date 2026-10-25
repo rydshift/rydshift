@@ -2,6 +2,8 @@
 
 use std::path::{Path, PathBuf};
 
+use rydshift_ir::backend::Backend;
+
 use super::super::toolchain::Toolchain;
 use super::build::Cargo;
 use super::program::build_islands;
@@ -113,6 +115,7 @@ impl FileCrate {
     pub(in crate::driver) fn build_islands(
         &self,
         toolchain: &Toolchain,
+        back_end: &dyn Backend,
         exe: &Path,
         out: &Path,
     ) -> Result<(), String> {
@@ -138,6 +141,7 @@ impl FileCrate {
         };
         let cargo = Cargo {
             toolchain,
+            back_end,
             exe,
             common: &common,
             package: &self.crate_name,

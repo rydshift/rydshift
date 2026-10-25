@@ -1,5 +1,6 @@
 //! Command line, cargo integration and rustc callbacks.
 
+mod back_end;
 mod build;
 mod callbacks;
 mod config;

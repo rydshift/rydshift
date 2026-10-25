@@ -2,6 +2,8 @@
 //! export of the crate's island and reads the answer. The island is loaded by a module of
 //! its own, which every module with such a function imports it from.
 
+pub(crate) mod check;
+pub(crate) mod wasm;
 mod wire;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};

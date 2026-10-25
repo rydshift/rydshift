@@ -9,13 +9,13 @@ use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_interface::interface::Compiler;
 use rustc_middle::ty::TyCtxt;
 use rydshift_ir::Origin;
-use rydshift_ir::backend::Backend;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::link::{ItemPath, PackageId};
 use rydshift_ir::translation::Translation;
 use rydshift_typescript::{TypeScript, Wasm};
 
+use super::back_end;
 use super::island::write_manifest;
 use super::link::{Reach, linked_crates, write_library, write_reach};
 use super::packaging::Kept;
@@ -122,10 +122,8 @@ impl Callbacks {
             Role::Package { forced, .. } => forced,
             Role::Dependency { .. } => &no_islands,
         };
-        let resolved = analyzed
-            .classify(forced)
-            .select(&backend.capabilities())
-            .resolve();
+        let capabilities = back_end::capabilities(&backend)?;
+        let resolved = analyzed.classify(forced).select(&capabilities).resolve();
         // A library is handed on to the crates that link it, which are analysed after it.
         if let Some(links) = &self.links
             && tcx.entry_fn(()).is_none()

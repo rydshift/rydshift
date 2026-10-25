@@ -13,6 +13,7 @@ use rydshift_ir::link::ItemPath;
 use rydshift_ir::translation::{Declared, Translation};
 use rydshift_typescript::{TypeScript, Wasm};
 
+use super::back_end;
 use super::callbacks::{Callbacks, Packaging, Role, run_rustc};
 use super::island::file::FileCrate;
 use super::island::session;
@@ -46,7 +47,13 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         return session::run(rustc_and_args.to_vec(), Path::new(&manifests));
     }
     let links = std::env::var_os(LINKS_ENV).map(PathBuf::from);
-    let capabilities = TypeScript { wasm }.capabilities();
+    let capabilities = match back_end::capabilities(&TypeScript { wasm }) {
+        Ok(capabilities) => capabilities,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
     let translation = match compiled
         .as_ref()
         .map(|compiled| translation_for(compiled.crate_name, &capabilities.decisions))
@@ -295,8 +302,8 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
             return ExitCode::FAILURE;
         }
     };
-    let built =
-        Toolchain::linked().and_then(|toolchain| alone.build_islands(&toolchain, &exe, out));
+    let built = Toolchain::linked()
+        .and_then(|toolchain| alone.build_islands(&toolchain, &TypeScript { wasm }, &exe, out));
     match built {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {

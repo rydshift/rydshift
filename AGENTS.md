@@ -53,23 +53,26 @@ code in the parity suite and the vanilla playground.
       `std_item/ownership.rs` says what each can drop inside the library.
     - `src/backend.rs`: `Codegen` (one module) and `Backend` (one crate), the
       traits an output language implements, and `Capabilities`: the needs its language
-      expresses and what it does with the rest. A back end with islands names the target
-      rustc compiles them for and everything its runtime gives one (`IslandHost`), and says
-      where in the output the island goes (`Backend::island_file`).
+      expresses and what it does with the rest. A back end with islands describes the targets
+      rustc compiles them for and how (`IslandHost`, `IslandTarget`: the triple, its pointer
+      width, which the driver holds to rustc's, whether the standard library is built, and the
+      crate type, flags and file of a library's island and a binary's), says where in the
+      output the island goes (`Backend::island_file`), and checks a built island before it is
+      kept (`Backend::check_island`).
     - `src/island/`: what classification reports and what is selected from it, given what
       a back end expresses. `home.rs` is where the IR has an island function compiled.
       `select/` decides which items are set aside and which of them an export reaches
       (`kept.rs`: the types whose values stay in the island; `build.rs`: what the island's
       build is told); `shim.rs` writes the exports as Rust, and the codec of each struct and
-      enum that crosses; `manifest.rs` is what the analysis hands the island's build;
-      `wasm.rs` reads what a built island declares.
+      enum that crosses; `manifest.rs` is what the analysis hands the island's build.
     - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
       its spans are, the key of each item (rustc's hash of its path), what cannot be
       translated in it, where its generated code is and how its island is built.
     - `src/translation/`: the translation decisions a build configures, read once into typed
       `Settings`.
 - `rydshift_typescript/`: the TypeScript back end. The only code that touches oxc
-  or knows what `@rydshift/mirror` exports (`runtime/`). `calls/` generates std calls
+  or knows what `@rydshift/mirror` exports (`runtime/`). `island/wasm.rs` reads what a built
+  WebAssembly island declares, and `island/check.rs` checks it. `calls/` generates std calls
   by family, `drops/` drop glue and live flags, `js/` the oxc AST builders, `host/` the
   platform's operations and the conversions around them (`callback.rs`: a closure the
   platform calls).
@@ -120,8 +123,8 @@ code in the parity suite and the vanilla playground.
   its parts. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making
   room may replace it. What
   the host provides is listed twice, here and as `WasiFunction` in the back end's
-  `runtime/island.rs`, which is what a built island's imports are checked against: add to
-  both. The host writes
+  `runtime/island.rs`, which is what a built island's imports are checked against
+  (`island/check.rs`): add to both. The host writes
   what the island writes through the io module, behind whatever of a line the program has
   waiting, so the two keep their order. A host import never throws, since Rust code is on
   the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return,
@@ -368,7 +371,7 @@ library compiled for it too, with the overflow checks and debug assertions of th
 crate was analysed with: run time is worth more than build time. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
 the build has one, and is a `build.rustflags` configuration otherwise. The result is
 refused unless it exports every island function, takes nothing its host does not provide
-and can unwind. It links with `--allow-undefined`, so a function the crate declares in an
+and can unwind, which the back end checks. It links with `--allow-undefined`, so a function the crate declares in an
 `extern` block and nothing defines becomes an import, and an import its host does not provide
 is reported where the crate declares it (`classify/foreign.rs`). When a crate's island cannot
 be built, every file generated for the crate is removed (`Manifest::output`): none of it can

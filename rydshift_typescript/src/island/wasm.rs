@@ -3,7 +3,12 @@
 
 use std::fmt;
 
-use crate::backend::HostImport;
+/// Something an island takes from whatever hosts it, as the island names it.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub struct HostImport {
+    pub module: String,
+    pub name: String,
+}
 
 /// What a module declares.
 #[derive(Default, PartialEq, Eq, Debug)]
@@ -189,8 +194,7 @@ pub fn declarations(bytes: &[u8]) -> Result<Declarations, Malformed> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Declarations, HEADER, Malformed, declarations};
-    use crate::backend::HostImport;
+    use super::{Declarations, HEADER, HostImport, Malformed, declarations};
 
     fn named(name: &str) -> Vec<u8> {
         let mut bytes = vec![u8::try_from(name.len()).unwrap_or(u8::MAX)];

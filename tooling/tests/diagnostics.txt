@@ -8,6 +8,7 @@
 environment: rydshift: cannot read the registry at {}: {error}
 environment: rydshift: cannot write {}: {error}
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
+environment: rydshift: the back end compiles islands for `{}`, which rustc does not know: {error}
 environment: rydshift: the island at {} cannot be read: {malformed}
 environment: rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with
 environment: rydshift: the island of {path} is not built: its path has a quote or a line break
@@ -213,6 +214,7 @@ internal: rydshift: str::parse into a type with no FromStr
 internal: rydshift: str::parse without a Result output
 internal: rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift
 internal: rydshift: the back end declares no `{value}` for `{key}`, which a scope set it to
+internal: rydshift: the back end says a pointer is {} bits on `{}`, where rustc says it is {}
 internal: rydshift: the discriminant of this type is not an integer
 internal: rydshift: the entry function is not an item
 internal: rydshift: the operator proof is unavailable

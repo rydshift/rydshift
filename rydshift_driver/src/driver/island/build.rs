@@ -4,11 +4,8 @@
 use std::path::Path;
 use std::process::Command as Process;
 
-use rydshift_ir::backend::IslandTarget;
-use rydshift_ir::island::manifest::{Manifest, crate_key};
-use rydshift_ir::island::shim::entry_exports;
-use rydshift_ir::island::wasm::{Declarations, declarations};
-use rydshift_ir::translation::Panics;
+use rydshift_ir::backend::{Backend, BuiltIsland};
+use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
 use super::panics::{PanicFlags, build_std, panic_flags};
@@ -17,6 +14,8 @@ use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 /// How cargo is run for the package being built.
 pub(in crate::driver) struct Cargo<'build> {
     pub toolchain: &'build Toolchain,
+    /// The back end the islands are for, which checks each before it is kept.
+    pub back_end: &'build dyn Backend,
     /// This program, which cargo runs in place of rustc.
     pub exe: &'build Path,
     /// The arguments every cargo run of the build takes: the package, where it is, and the
@@ -29,66 +28,6 @@ pub(in crate::driver) struct Cargo<'build> {
     /// The dependencies whose island functions an island holds, by the specifications cargo
     /// knows them by.
     pub dependencies: &'build [String],
-}
-
-/// What the island that holds the crates of `held` is compiled for: with threads when any of
-/// them runs threads, since they are one program in one memory.
-pub(super) fn held_target(held: &[&Manifest]) -> Option<IslandTarget> {
-    held.iter()
-        .map(|manifest| manifest.target)
-        .reduce(IslandTarget::joined)
-}
-
-/// What is wrong with the island `declared` describes, when it is not the one that holds the
-/// crates of `held`. The last of them is the crate the island is built for.
-fn check(held: &[&Manifest], declared: &Declarations) -> Result<(), String> {
-    let (Some(built), Some(target)) = (held.last(), held_target(held)) else {
-        return Ok(());
-    };
-    let name = &built.crate_name;
-    let triple = target.triple();
-    for manifest in held {
-        let entries = entry_exports(&crate_key(manifest.unit, &manifest.crate_name));
-        let missing = manifest
-            .exports
-            .iter()
-            .chain(&entries)
-            .find(|export| !declared.exports.contains(export));
-        if let Some(export) = missing {
-            return Err(format!(
-                "rydshift: the island of `{name}` has no export `{export}`: what it reaches is not compiled for {triple}"
-            ));
-        }
-    }
-    if let Some(import) = declared
-        .imports
-        .iter()
-        .find(|import| !built.provides.contains(import))
-    {
-        // An import the crate declares is reported where it is declared.
-        let declaration = held
-            .iter()
-            .flat_map(|manifest| &manifest.foreign)
-            .find(|foreign| foreign.module == import.module && foreign.name == import.name)
-            .map_or_else(String::new, |foreign| {
-                format!(
-                    "\n --> {}:{}:{}",
-                    foreign.file.display(),
-                    foreign.line,
-                    foreign.column
-                )
-            });
-        return Err(format!(
-            "rydshift: the island of `{name}` takes `{}` from `{}`, which its host does not provide{declaration}",
-            import.name, import.module
-        ));
-    }
-    if built.panics == Panics::Throw && !declared.tags {
-        return Err(format!(
-            "rydshift: the island of `{name}` aborts where it should unwind: `-C panic=unwind` did not reach its build, which a `rustflags` setting for {triple} in a cargo configuration keeps from it"
-        ));
-    }
-    Ok(())
 }
 
 fn run(mut cargo: Process, what: &str) -> Result<(), String> {
@@ -140,7 +79,7 @@ fn build_island(
         return Ok(());
     };
     let name = &manifest.crate_name;
-    let triple = target.triple();
+    let triple = target.triple.as_str();
     // Cargo does not know what is written into a crate, so nothing it kept of an earlier
     // island is the one these manifests describe.
     let mut clean = cargo.toolchain.cargo();
@@ -151,51 +90,47 @@ fn build_island(
     run(clean, "`cargo clean` for the island")?;
     let mut build = cargo.toolchain.cargo();
     build.arg("rustc").args(cargo.common);
-    let file = match built {
+    let (artifact, file) = match built {
         Built::Library => {
-            build.args(["--lib", "--crate-type", "cdylib"]);
-            format!("{name}.wasm")
+            build.arg("--lib");
+            (&target.library, target.library.file_name(name))
         }
-        Built::Binary(target) => {
-            build.args(["--bin", target]);
-            format!("{target}.wasm")
+        Built::Binary(binary) => {
+            build.args(["--bin", binary]);
+            (&target.binary, target.binary.file_name(binary))
         }
     };
+    if let Some(crate_type) = artifact.crate_type {
+        build.args(["--crate-type", crate_type.as_str()]);
+    }
     build.args(["--target", triple]);
-    match target {
-        IslandTarget::Wasm32Wasip1 | IslandTarget::Wasm32Wasip1Threads => {
-            build.arg(build_std(manifest.panics));
-            build.args([
-                // The island is compiled by LLVM whatever the profile's code generator is,
-                // carries no debug information to the page that loads it, and is optimized:
-                // what runs in it is code no back end could translate, and runs as fast as
-                // rustc makes it. Optimizing keeps the profile's overflow checks and debug
-                // assertions, which the island's session holds to the analysis's.
-                "-Zcodegen-backend",
-                "--config",
-                "profile.dev.codegen-backend=\"llvm\"",
-                "--config",
-                "profile.dev.debug=false",
-                "--config",
-                "profile.dev.opt-level=3",
-            ]);
-            match panic_flags(
-                manifest.panics,
-                std::env::var_os("CARGO_ENCODED_RUSTFLAGS"),
-                std::env::var_os("RUSTFLAGS"),
-            ) {
-                PanicFlags::Environment { name, value } => build.env(name, value),
-                PanicFlags::Configuration(setting) => build.args(["--config", &setting]),
-            };
-            // What the crate declares and nothing defines is asked of the host, which the
-            // check of the island's imports then names.
-            build.args(["--", "-Clink-arg=--allow-undefined"]);
-            // A binary's island is called into, and does not run its `main`: it is built
-            // as one that initialises itself and waits.
-            if let Built::Binary(_) = built {
-                build.arg("-Zwasi-exec-model=reactor");
-            }
-        }
+    if target.build_std {
+        build.arg(build_std(manifest.panics));
+    }
+    build.args([
+        // The island is compiled by LLVM whatever the profile's code generator is, carries no
+        // debug information, and is optimized: what runs in it is code no back end could
+        // translate, and runs as fast as rustc makes it. Optimizing keeps the profile's
+        // overflow checks and debug assertions, which the island's session holds to the
+        // analysis's.
+        "-Zcodegen-backend",
+        "--config",
+        "profile.dev.codegen-backend=\"llvm\"",
+        "--config",
+        "profile.dev.debug=false",
+        "--config",
+        "profile.dev.opt-level=3",
+    ]);
+    match panic_flags(
+        manifest.panics,
+        std::env::var_os("CARGO_ENCODED_RUSTFLAGS"),
+        std::env::var_os("RUSTFLAGS"),
+    ) {
+        PanicFlags::Environment { name, value } => build.env(name, value),
+        PanicFlags::Configuration(setting) => build.args(["--config", &setting]),
+    };
+    if !artifact.flags.is_empty() {
+        build.arg("--").args(&artifact.flags);
     }
     // Every crate of the island goes through the wrapper, a dependency with island functions
     // the package reaches too.
@@ -207,16 +142,15 @@ fn build_island(
         .env_remove(OUT_ENV)
         .env_remove(MANIFESTS_ENV);
     run(build, &format!("the build of the island of `{name}`"))?;
-    let artifact = cargo.target_dir.join(triple).join("debug").join(file);
-    let bytes = std::fs::read(&artifact)
-        .map_err(|error| format!("cannot read {}: {error}", artifact.display()))?;
-    let declared = declarations(&bytes).map_err(|malformed| {
-        format!(
-            "rydshift: the island at {} cannot be read: {malformed}",
-            artifact.display()
-        )
+    let path = cargo.target_dir.join(triple).join("debug").join(file);
+    let bytes =
+        std::fs::read(&path).map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+    cargo.back_end.check_island(&BuiltIsland {
+        path: &path,
+        bytes: &bytes,
+        held,
+        target,
     })?;
-    check(held, &declared)?;
     let destination = out.join(&manifest.artifact);
     destination
         .parent()
@@ -269,142 +203,4 @@ pub(super) fn build_or_leave_out(
             Some(Ok(())) | None => failure,
         }
     })
-}
-
-#[cfg(test)]
-mod tests {
-    use std::path::PathBuf;
-
-    use rydshift_ir::backend::{HostImport, IslandTarget};
-    use rydshift_ir::island::manifest::{Manifest, Unit};
-    use rydshift_ir::island::shim::entry_exports;
-    use rydshift_ir::island::wasm::Declarations;
-    use rydshift_ir::translation::Panics;
-
-    use super::check;
-
-    fn import(name: &str) -> HostImport {
-        HostImport {
-            module: "host".to_owned(),
-            name: name.to_owned(),
-        }
-    }
-
-    fn manifest() -> Manifest {
-        Manifest {
-            crate_name: "codec".to_owned(),
-            unit: Unit::Library,
-            target: IslandTarget::Wasm32Wasip1,
-            overflow_checks: true,
-            debug_assertions: true,
-            panics: Panics::Throw,
-            artifact: PathBuf::from("codec.wasm"),
-            exports: vec!["rydshift:lib:codec:island:4".to_owned()],
-            provides: vec![import("write")],
-            root: PathBuf::from("lib.rs"),
-            injections: Vec::new(),
-            files: Vec::new(),
-            foreign: Vec::new(),
-            output: Vec::new(),
-            layouts: Vec::new(),
-        }
-    }
-
-    /// The island the manifest asks for.
-    fn island() -> Declarations {
-        Declarations {
-            imports: vec![import("write")],
-            exports: ["_initialize", "rydshift:lib:codec:island:4"]
-                .into_iter()
-                .map(str::to_owned)
-                .chain(entry_exports("lib:codec"))
-                .collect(),
-            tags: true,
-        }
-    }
-
-    #[test]
-    fn the_island_asked_for_passes() {
-        assert_eq!(check(&[&manifest()], &island()), Ok(()));
-    }
-
-    #[test]
-    fn an_island_function_that_was_not_compiled_is_named() {
-        let mut declared = island();
-        declared
-            .exports
-            .retain(|export| export != "rydshift:lib:codec:island:4");
-        assert_eq!(
-            check(&[&manifest()], &declared),
-            Err("rydshift: the island of `codec` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm32-wasip1".to_owned())
-        );
-    }
-
-    #[test]
-    fn an_island_without_what_its_exports_stand_on_is_refused() {
-        let mut declared = island();
-        declared
-            .exports
-            .retain(|export| export != "rydshift:lib:codec:message");
-        assert!(
-            check(&[&manifest()], &declared).is_err_and(
-                |message| message.contains("has no export `rydshift:lib:codec:message`")
-            )
-        );
-    }
-
-    #[test]
-    fn a_binary_s_island_holds_its_library_s_island_functions_too() {
-        let binary = Manifest {
-            crate_name: "tool".to_owned(),
-            unit: Unit::Binary,
-            exports: vec!["rydshift:bin:tool:island:2".to_owned()],
-            ..manifest()
-        };
-        let mut declared = island();
-        declared
-            .exports
-            .push("rydshift:bin:tool:island:2".to_owned());
-        declared.exports.extend(entry_exports("bin:tool"));
-        assert_eq!(check(&[&manifest(), &binary], &declared), Ok(()));
-        // The binary's island without the library's island functions.
-        declared
-            .exports
-            .retain(|export| export != "rydshift:lib:codec:island:4");
-        assert_eq!(
-            check(&[&manifest(), &binary], &declared),
-            Err("rydshift: the island of `tool` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm32-wasip1".to_owned())
-        );
-    }
-
-    #[test]
-    fn what_the_host_does_not_provide_is_named() {
-        let mut declared = island();
-        declared.imports.push(import("random_get"));
-        assert_eq!(
-            check(&[&manifest()], &declared),
-            Err("rydshift: the island of `codec` takes `random_get` from `host`, which its host does not provide".to_owned())
-        );
-    }
-
-    #[test]
-    fn an_island_that_cannot_unwind_is_refused() {
-        let mut declared = island();
-        declared.tags = false;
-        assert!(
-            check(&[&manifest()], &declared)
-                .is_err_and(|message| message.contains("aborts where it should unwind"))
-        );
-    }
-
-    #[test]
-    fn an_island_that_aborts_as_its_program_does_needs_no_unwinding() {
-        let mut declared = island();
-        declared.tags = false;
-        let aborting = Manifest {
-            panics: Panics::Abort,
-            ..manifest()
-        };
-        assert_eq!(check(&[&aborting], &declared), Ok(()));
-    }
 }
