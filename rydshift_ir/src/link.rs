@@ -1,0 +1,218 @@
+//! What a crate hands the crates that link it: its IR, so that their translated code reaches its
+//! items as its own generated code has them. The session that analysed the crate writes it; the
+//! session of each crate that depends on it reads it.
+
+use serde::{Deserialize, Serialize};
+
+use crate::Program;
+use crate::crossing::{IntegerSites, StdCallee};
+use crate::decisions::Decisions;
+use crate::island::manifest::IslandBuild;
+use crate::layout::Layouts;
+use crate::symbol::{CrateKey, Location, Symbol, SymbolId};
+use crate::types::{FloatType, IntType};
+use crate::{Linked, Module, Origin, TableGroup, TargetFamily};
+
+/// An item as every session that reads its crate knows it: rustc's hash of the item's path.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+pub struct ItemKey(pub u64, pub u64);
+
+/// An item as every build of its crate knows it: its path from the crate root, with rustc's
+/// disambiguators (`::values::{impl#1}::add`). An `ItemKey` is not: cargo gives a crate another
+/// identity for each profile and dependency graph it is built in, and rustc hashes it into the
+/// key of every item.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+pub struct ItemPath(pub String);
+
+/// What a session found it cannot translate, kept where it was found.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct Diagnostic {
+    pub message: String,
+    pub location: Location,
+    pub help: Option<String>,
+    pub note: Option<String>,
+}
+
+/// An item of a dependency that cannot be translated. It is reported only where something
+/// translated reaches it.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Failure {
+    /// The item, and every item declared in it, which fails with it.
+    pub symbols: Vec<SymbolId>,
+    /// The item's path, as its crate names it.
+    pub path: String,
+    pub diagnostics: Vec<Diagnostic>,
+}
+
+/// A type as a session of another crate rebuilds it: an item by its key, a type parameter by
+/// its position among the generics of the item that needs the type.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum PortableType {
+    Parameter {
+        index: u32,
+        name: String,
+    },
+    Bool,
+    Char,
+    Str,
+    Never,
+    Int(IntType),
+    Float(FloatType),
+    Tuple(Vec<PortableType>),
+    Array {
+        element: Box<PortableType>,
+        length: PortableConst,
+    },
+    Slice(Box<PortableType>),
+    Reference {
+        mutable: bool,
+        pointee: Box<PortableType>,
+    },
+    Pointer {
+        mutable: bool,
+        pointee: Box<PortableType>,
+    },
+    Adt {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+    },
+    /// An associated type of a trait at its arguments.
+    Projection {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+    },
+    /// A type no other session can rebuild, such as a closure's: as rustc writes it.
+    Unportable(String),
+}
+
+/// A type an item needs the layout of, and whether its callers must hand it.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct PortableNeed {
+    pub ty: PortableType,
+    pub hard: bool,
+}
+
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum PortableArgument {
+    Type(PortableType),
+    Const(PortableConst),
+    /// A lifetime, which a layout does not depend on.
+    Lifetime,
+}
+
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum PortableConst {
+    Parameter {
+        index: u32,
+        name: String,
+    },
+    /// A value of an integer, `bool` or `char` type, as the bits of its scalar.
+    Value(u128),
+    /// A constant no other session can rebuild: as rustc writes it.
+    Unportable(String),
+}
+
+/// A package of cargo's, by its name and version.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct PackageId {
+    pub name: String,
+    pub version: String,
+}
+
+impl PackageId {
+    /// The specification cargo names the package by.
+    pub fn spec(&self) -> String {
+        format!("{}@{}", self.name, self.version)
+    }
+}
+
+/// A crate as the crates that link it read it.
+#[derive(Deserialize, Debug)]
+pub struct Library {
+    pub key: CrateKey,
+    pub name: String,
+    pub origin: Origin,
+    /// What its items are translated with.
+    pub decisions: Decisions,
+    pub program: Program,
+    pub integer_sites: Vec<(StdCallee, IntegerSites)>,
+    pub target_family: TargetFamily,
+    pub table_group: TableGroup,
+    /// The crates it links.
+    pub links: Vec<CrateKey>,
+    pub modules: Vec<Module>,
+    /// Where each of its spans is in its source.
+    pub spans: Vec<Location>,
+    /// Its items, by the index of their ids.
+    pub symbols: Vec<Symbol>,
+    /// The key of each of its items.
+    pub keys: Vec<(ItemKey, SymbolId)>,
+    /// Its items that cannot be translated, none of which is in its modules.
+    pub failures: Vec<Failure>,
+    /// The package it is of.
+    pub package: Option<PackageId>,
+    /// How its island is built, when it has island functions or hosts its dependencies'.
+    pub island: Option<IslandBuild>,
+    /// The layouts its items need and hand on.
+    pub layouts: Layouts,
+    /// The types each of its functions and impls needs the layouts of, in its own generics.
+    pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
+}
+
+impl Library {
+    /// The crate as the crate that links it holds it, and its items.
+    pub fn into_linked(self) -> LinkedParts {
+        LinkedParts {
+            linked: Linked {
+                key: self.key,
+                name: self.name,
+                origin: self.origin,
+                modules: self.modules,
+                spans: self.spans,
+                layouts: self.layouts,
+            },
+            symbols: self.symbols,
+            keys: self.keys,
+            failures: self.failures,
+            needs: self.needs,
+        }
+    }
+}
+
+/// A `Library` taken apart for the session that links it.
+pub struct LinkedParts {
+    pub linked: Linked,
+    pub symbols: Vec<Symbol>,
+    pub keys: Vec<(ItemKey, SymbolId)>,
+    pub failures: Vec<Failure>,
+    pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
+}
+
+/// `Library`, written from the session that holds the crate's IR.
+#[derive(Serialize, Debug)]
+pub struct LibraryRef<'ir> {
+    pub key: CrateKey,
+    pub name: &'ir str,
+    pub origin: &'ir Origin,
+    pub decisions: &'ir Decisions,
+    pub program: &'ir Program,
+    pub integer_sites: &'ir [(StdCallee, IntegerSites)],
+    pub target_family: TargetFamily,
+    pub table_group: TableGroup,
+    pub links: Vec<CrateKey>,
+    pub modules: &'ir [Module],
+    pub spans: &'ir [Location],
+    pub symbols: &'ir [Symbol],
+    pub keys: &'ir [(ItemKey, SymbolId)],
+    pub failures: &'ir [Failure],
+    pub package: Option<PackageId>,
+    pub island: Option<&'ir IslandBuild>,
+    pub layouts: &'ir Layouts,
+    pub needs: &'ir [(SymbolId, Vec<PortableNeed>)],
+}
+
+/// The file the crate `key` is kept in: two crates of one name, of two versions, never share
+/// one.
+pub fn file_name(key: CrateKey) -> String {
+    format!("lib-{:016x}.json", key.0)
+}

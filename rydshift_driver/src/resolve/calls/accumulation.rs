@@ -1,0 +1,156 @@
+//! A sum, a product, an extend or a collection through the record of a bound or of an impl of
+//! the crate's.
+
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::{GenericArgsRef, TraitRef, Ty};
+use rustc_span::{Span, sym};
+use rydshift_ir::call::{
+    Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
+};
+use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::vec::VecFunction;
+use rydshift_ir::std_item::{StdItem, StdTrait};
+
+use super::super::body::BodyResolver;
+use super::super::selection::std_trait_def;
+use super::site::CallSite;
+
+/// A method generic over an iterator or an iterable, whose trait a type implements to be
+/// made of the items, or to take them in.
+#[derive(Clone, Copy)]
+enum Accumulation {
+    Sum,
+    Product,
+    Extend,
+}
+
+impl Accumulation {
+    fn of(item: StdItem) -> Option<Self> {
+        if item == StdItem::Iter(IterFunction::Sum) {
+            Some(Self::Sum)
+        } else if item == StdItem::Iter(IterFunction::Product) {
+            Some(Self::Product)
+        } else if item == StdItem::Vec(VecFunction::Extend) {
+            Some(Self::Extend)
+        } else {
+            None
+        }
+    }
+
+    const fn method(self) -> StdTraitMethod {
+        let (trait_id, method) = match self {
+            Self::Sum => (StdTrait::Sum, StdTraitMethodName::Sum),
+            Self::Product => (StdTrait::Product, StdTraitMethodName::Product),
+            Self::Extend => (StdTrait::Extend, StdTraitMethodName::Extend),
+        };
+        StdTraitMethod { trait_id, method }
+    }
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// `Iterator::sum` or `product` into a type, or `Extend::extend` of one, whose impl a bound
+    /// hands in or the crate writes: a call of that impl's method, which is handed the iterator
+    /// or the iterable and its record. A standard library's impl stays the call it is.
+    pub(super) fn recorded_accumulation(
+        &self,
+        item: StdItem,
+        generic_args: GenericArgsRef<'tcx>,
+        site: &CallSite<'tcx>,
+    ) -> Option<Call> {
+        let accumulation = Accumulation::of(item)?;
+        let mut types = generic_args.types();
+        // `sum` and `product` are `Iterator`'s, generic over what they make, which takes the
+        // iterator's items; `extend` is the trait's own, generic over what it takes in.
+        let (self_ty, argument, taken, taken_trait) = match accumulation {
+            Accumulation::Sum | Accumulation::Product => {
+                let iterator = types.next()?;
+                let made = types.next()?;
+                let item = self.iterator_item(iterator, self.typing_env)?;
+                (made, item, iterator, StdTrait::Iterator)
+            }
+            Accumulation::Extend => {
+                let extended = types.next()?;
+                let element = types.next()?;
+                let iterable = types.next()?;
+                (extended, element, iterable, StdTrait::IntoIterator)
+            }
+        };
+        self.recorded_call(
+            accumulation.method(),
+            [self_ty, argument, taken],
+            taken_trait,
+            site.span,
+        )
+    }
+
+    /// `Iterator::collect`, or `FromIterator::from_iter`, the method `def_id`, into a type whose
+    /// `FromIterator` a bound hands in or the crate writes: a call of that impl's `from_iter`,
+    /// handed the iterable and its record. A standard library's impl stays the call it is.
+    pub(super) fn recorded_collection(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        site: &CallSite<'tcx>,
+    ) -> Option<Call> {
+        let tcx = self.resolver.tcx;
+        let mut types = generic_args.types();
+        // `collect` is `Iterator`'s, generic over what it makes of the iterator; `from_iter` is
+        // the trait's own, generic over the iterable it takes.
+        let (collected, item, taken) =
+            if tcx.trait_of_assoc(def_id) == tcx.get_diagnostic_item(sym::Iterator) {
+                let iterator = types.next()?;
+                let collected = types.next()?;
+                (
+                    collected,
+                    self.iterator_item(iterator, self.typing_env)?,
+                    iterator,
+                )
+            } else {
+                let collected = types.next()?;
+                let item = types.next()?;
+                (collected, item, types.next()?)
+            };
+        let method = StdTraitMethod {
+            trait_id: StdTrait::FromIterator,
+            method: StdTraitMethodName::FromIterator,
+        };
+        self.recorded_call(
+            method,
+            [collected, item, taken],
+            StdTrait::IntoIterator,
+            site.span,
+        )
+    }
+
+    /// A call of `method` of the impl of its trait for `self_ty` over `argument`, when a bound
+    /// or the crate makes it: handed `taken`, which `taken_trait`'s record says how to step.
+    fn recorded_call(
+        &self,
+        method: StdTraitMethod,
+        [self_ty, argument, taken]: [Ty<'tcx>; 3],
+        taken_trait: StdTrait,
+        span: Span,
+    ) -> Option<Call> {
+        let tcx = self.resolver.tcx;
+        let definition = std_trait_def(tcx, method.trait_id)?;
+        let proof = self.selected_proof(TraitRef::new(tcx, definition, [self_ty, argument]), span);
+        if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin) {
+            return None;
+        }
+        let taken_proof = self.prove(taken_trait, taken, &[], span);
+        Some(Call {
+            item: CallItem::TraitMethod {
+                trait_id: TraitId::Std(method.trait_id),
+                method: TraitMethodId::Std(method),
+            },
+            type_arguments: vec![
+                self.ty(self_ty, span),
+                self.ty(argument, span),
+                self.ty(taken, span),
+            ],
+            const_arguments: Vec::new(),
+            proofs: vec![proof, taken_proof],
+            layouts: None,
+        })
+    }
+}

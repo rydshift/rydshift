@@ -1,0 +1,394 @@
+//! Items.
+
+mod adts;
+mod bound_parameters;
+mod clone_call;
+mod clones;
+mod constants;
+mod copies;
+mod defaults;
+mod dictionaries;
+mod impl_records;
+mod method_generics;
+mod projections;
+mod promised;
+pub(super) mod substitutions;
+
+use std::collections::HashMap;
+
+use oxc_ast::ast::Statement;
+use rydshift_ir::backend::Codegen;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::decisions::Decided;
+use rydshift_ir::generics::GenericParamKind;
+use rydshift_ir::generics::Generics;
+use rydshift_ir::item::{Code, Function, TypeAlias};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::translation::Bounds;
+use rydshift_ir::types::{AssociatedTypeId, Captures, Cloning, StdAssociatedType, Type};
+
+use super::TsCodegen;
+use super::body::Dest;
+use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
+use super::names::{Positional, value_case};
+use super::runtime::RuntimeType;
+
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    pub fn type_alias_declaration(&self, alias: &TypeAlias) -> Option<Statement<'a>> {
+        let name = self.naming.symbols.get(&alias.symbol)?;
+        let type_params: Vec<_> = alias
+            .generics
+            .params
+            .iter()
+            .filter_map(|param| match param.kind {
+                GenericParamKind::Type => Some(self.generic_parameter(&param.id)),
+                GenericParamKind::Const(_) => None,
+            })
+            .collect();
+        Some(self.js.type_alias(
+            &name.binding,
+            self.naming.exports.contains(&alias.symbol),
+            &type_params,
+            self.compile_type(&alias.ty),
+        ))
+    }
+
+    fn callable_parameter_type(
+        &self,
+        ty: &Type,
+        parent: Option<&Generics>,
+        own: &Generics,
+    ) -> Option<Type> {
+        let Type::Parameter(parameter) = ty else {
+            return None;
+        };
+        let bound = parent
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .chain(&own.bounds)
+            .find(|bound| {
+                bound.self_ty == *ty
+                    && matches!(
+                        bound.trait_id,
+                        TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+                    )
+            })?;
+        let params = match bound.arguments.first() {
+            // A callable that takes nothing has the empty tuple for its arguments.
+            Some(Type::Unit) => &[],
+            Some(Type::Tuple(params)) => params.as_slice(),
+            Some(param) => std::slice::from_ref(param),
+            None => &[],
+        };
+        let output = parent
+            .into_iter()
+            .flat_map(|generics| &generics.projections)
+            .chain(&own.projections)
+            .find_map(|equality| match &equality.projection {
+                Type::Projection {
+                    trait_ref,
+                    associated: AssociatedTypeId::Std(StdAssociatedType::Output),
+                } if trait_ref.self_ty == Type::Parameter(parameter.clone()) => {
+                    Some(&equality.value)
+                }
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(_, _)
+                | Type::Std(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. } => None,
+            })?;
+        Some(Type::Function {
+            params: params.to_vec(),
+            output: Box::new(output.clone()),
+            captures: Captures::None,
+            cloning: Cloning::Shares,
+        })
+    }
+
+    pub(crate) fn hasher_parameter(
+        &self,
+        ty: &Type,
+        parent: Option<&Generics>,
+        own: &Generics,
+    ) -> bool {
+        let parameter = match ty {
+            Type::Parameter(parameter) => parameter,
+            Type::Reference { pointee, .. } => {
+                let Type::Parameter(parameter) = pointee.as_ref() else {
+                    return false;
+                };
+                parameter
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Projection { .. } => return false,
+        };
+        parent
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .chain(&own.bounds)
+            .any(|bound| {
+                bound.self_ty == Type::Parameter(parameter.clone())
+                    && bound.trait_id == TraitId::Std(StdTrait::Hasher)
+            })
+    }
+
+    /// Starts a function's names from the module's, with no locals bound.
+    fn start_function_names(&self) {
+        *self.names.borrow_mut() = self
+            .naming
+            .scopes
+            .get(&self.module.id)
+            .cloned()
+            .unwrap_or_default();
+        // What the module imports is bound for the whole module from the first function that
+        // names it, so no later function may bind its name to something else.
+        for local in self
+            .imports
+            .borrow()
+            .values()
+            .chain(self.type_imports.borrow().values())
+            .chain(self.island_local.borrow().as_ref())
+        {
+            self.names.borrow_mut().reserve(local);
+        }
+    }
+
+    /// Generates `body` as the code of `item`, whose translation decides what it does.
+    pub(crate) fn within_item<T>(&self, item: SymbolId, body: impl FnOnce() -> T) -> T {
+        let outer = self.item.replace(Some(item));
+        let generated = body();
+        self.item.set(outer);
+        generated
+    }
+
+    /// What the item being generated is translated with.
+    pub(crate) fn decided(&self) -> Decided {
+        self.krate.decisions.at(self.item.get())
+    }
+
+    /// Whether the item being generated indexes and unwraps on its author's word.
+    pub(crate) fn unchecked(&self) -> bool {
+        self.decided().bounds == Bounds::Unchecked
+    }
+
+    fn function(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
+        self.within_item(function.symbol, || self.function_code(function, parent))
+    }
+
+    fn function_code(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
+        self.start_function_names();
+        let (parameters, function_body) = match &function.code {
+            Code::Body { params, body } => (params, body),
+            Code::Island(island) => return self.island_binding(function, island),
+        };
+        // A const parameter is bound under its own name, which no temporary may take.
+        for param in parent
+            .into_iter()
+            .flat_map(|generics| &generics.params)
+            .chain(&function.generics.params)
+        {
+            if matches!(param.kind, GenericParamKind::Const(_)) {
+                self.names
+                    .borrow_mut()
+                    .reserve(&self.const_parameter(&param.id));
+            }
+        }
+        *self.locals.borrow_mut() = HashMap::new();
+        self.drop_flags.borrow_mut().clear();
+        self.part_flags.borrow_mut().clear();
+        self.matched_alternatives.borrow_mut().clear();
+        self.proof_dictionaries.borrow_mut().clear();
+        *self.bounds.borrow_mut() = parent
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .chain(&function.generics.bounds)
+            .cloned()
+            .collect();
+        self.projections.borrow_mut().clear();
+        self.projections.borrow_mut().extend(
+            parent
+                .into_iter()
+                .flat_map(|generics| &generics.projections)
+                .chain(&function.generics.projections)
+                .map(|equality| (equality.projection.clone(), equality.value.clone())),
+        );
+        self.projection_names.borrow_mut().clear();
+        let unresolved = self.unresolved_projections(
+            parent,
+            &function.generics,
+            parameters
+                .iter()
+                .map(|param| &param.ty)
+                .chain(std::iter::once(&function.output)),
+        );
+        self.projection_names.borrow_mut().extend(
+            unresolved.iter().enumerate().map(|(index, projection)| {
+                (projection.clone(), Positional::Associated.name(index))
+            }),
+        );
+        self.callable_parameters.borrow_mut().clear();
+        for param in parent
+            .into_iter()
+            .flat_map(|generics| &generics.params)
+            .chain(&function.generics.params)
+        {
+            if let GenericParamKind::Type = param.kind
+                && let Some(callable) = self.callable_parameter_type(
+                    &Type::Parameter(param.id.clone()),
+                    parent,
+                    &function.generics,
+                )
+            {
+                self.callable_parameters
+                    .borrow_mut()
+                    .insert(param.id.clone(), callable);
+            }
+        }
+        self.body.set(Some(function_body));
+        let mut params: Vec<JsParam<'a>> = parameters
+            .iter()
+            .map(|param| {
+                let wanted = function_body
+                    .local(param.local)
+                    .map_or_else(|| "_".to_string(), |local| value_case(&local.name));
+                JsParam {
+                    name: self.bind_local(param.local, &wanted),
+                    ty: Some(
+                        if self.hasher_parameter(&param.ty, parent, &function.generics) {
+                            self.runtime_type(RuntimeType::Hasher)
+                        } else {
+                            self.receiver_type(&param.ty, &param.ty)
+                        },
+                    ),
+                    optional: false,
+                }
+            })
+            .collect();
+        params.extend(
+            parent
+                .into_iter()
+                .flat_map(|generics| &generics.params)
+                .chain(&function.generics.params)
+                .filter_map(|param| {
+                    let GenericParamKind::Const(ty) = &param.kind else {
+                        return None;
+                    };
+                    Some(JsParam {
+                        name: self.const_parameter(&param.id),
+                        ty: Some(self.compile_type(ty)),
+                        optional: false,
+                    })
+                }),
+        );
+        self.append_bound_parameters(
+            parent
+                .into_iter()
+                .flat_map(|generics| generics.bounds.iter())
+                .chain(function.generics.bounds.iter()),
+            &mut params,
+        );
+        params.extend(self.bind_layouts(function.symbol));
+        params.extend(self.bind_parameter_glue(parent, &function.generics));
+        let body = self.bind_parameters(parameters, || {
+            self.expression_into(&function_body.value, &Dest::Return);
+        });
+        JsFunction {
+            type_params: parent
+                .into_iter()
+                .flat_map(|generics| &generics.params)
+                .chain(&function.generics.params)
+                .filter_map(|param| match param.kind {
+                    // A parameter that stands for a callable is one of its signature.
+                    GenericParamKind::Type => Some(TypeParam {
+                        name: self.generic_parameter(&param.id),
+                        constraint: self
+                            .callable_parameters
+                            .borrow()
+                            .get(&param.id)
+                            .map(|callable| self.compile_type(callable)),
+                    }),
+                    GenericParamKind::Const(_) => None,
+                })
+                .chain(unresolved.iter().enumerate().map(|(index, _)| TypeParam {
+                    name: Positional::Associated.name(index),
+                    constraint: None,
+                }))
+                .collect(),
+            params,
+            return_type: self.compile_type(&function.output),
+            body,
+        }
+    }
+
+    /// A free function declaration, and for one that gives a future, the function a
+    /// JavaScript caller gets a promise from. Associated functions are emitted on their host
+    /// object.
+    pub fn function_declarations(&self, function: &'ir Function) -> Vec<Statement<'a>> {
+        let Some(name) = self.naming.symbols.get(&function.symbol) else {
+            return Vec::new();
+        };
+        let visibility = if self.naming.exports.contains(&function.symbol) {
+            Visibility::Exported
+        } else {
+            Visibility::Local
+        };
+        let generated = self.function(function, None);
+        let promised = self
+            .naming
+            .promised
+            .get(&function.symbol)
+            .and_then(|public| {
+                let wrapper =
+                    self.promised_function(function, &generated, self.js.ident(&name.binding))?;
+                Some(self.js.function_decl(public, Visibility::Exported, wrapper))
+            });
+        let mut statements = vec![self.js.function_decl(&name.binding, visibility, generated)];
+        statements.extend(promised);
+        statements
+    }
+
+    pub fn generate_impl_function(
+        &self,
+        function: &'ir Function,
+        generics: &Generics,
+    ) -> Option<Statement<'a>> {
+        let name = self.naming.symbols.get(&function.symbol)?;
+        Some(self.js.function_decl(
+            &name.binding,
+            if self.naming.exports.contains(&function.symbol) {
+                Visibility::Exported
+            } else {
+                Visibility::Local
+            },
+            self.function(function, Some(generics)),
+        ))
+    }
+}

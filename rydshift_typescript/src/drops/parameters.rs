@@ -1,0 +1,306 @@
+//! Drop glue handed to generic items. A generic item cannot know what dropping a value of one
+//! of its type parameters does, so whoever names the type hands it that type's glue.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
+use rydshift_ir::backend::Codegen;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{AssociatedTypeId, Type};
+
+use super::TsCodegen;
+use crate::js::Param as JsParam;
+use crate::names::Positional;
+use crate::naming::associated_drop_member;
+use crate::runtime::records::RecordParameter;
+
+/// The type parameters of an item, its parent's first, and whether each is handed glue: one
+/// that may have some is.
+fn type_parameters<'g>(
+    parent: Option<&'g Generics>,
+    own: &'g Generics,
+) -> impl Iterator<Item = (&'g GenericParamId, bool)> {
+    parent
+        .into_iter()
+        .flat_map(|generics| &generics.params)
+        .chain(&own.params)
+        .filter(|param| matches!(param.kind, GenericParamKind::Type))
+        .map(|param| (&param.id, param.may_need_drop))
+}
+
+/// Whether the record of a bound by `trait_id` carries the drop glue of the trait's associated
+/// types: the record of a trait of the crate, and of a standard trait whose methods hand out
+/// a value of one.
+pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
+    match trait_id {
+        TraitId::User(_)
+        | TraitId::Std(
+            StdTrait::Iterator
+            | StdTrait::IntoIterator
+            | StdTrait::Future
+            | StdTrait::Binary(_)
+            | StdTrait::Unary(_)
+            | StdTrait::Index
+            | StdTrait::FromStr
+            | StdTrait::ToOwned,
+        ) => true,
+        TraitId::Std(
+            StdTrait::Copy
+            | StdTrait::From
+            | StdTrait::Clone
+            | StdTrait::PartialEq
+            | StdTrait::PartialOrd
+            | StdTrait::Ord
+            | StdTrait::Hash
+            | StdTrait::Default
+            | StdTrait::Assign(_)
+            | StdTrait::Fmt(_)
+            | StdTrait::Eq
+            | StdTrait::Hasher
+            | StdTrait::BuildHasher
+            | StdTrait::StructuralPartialEq
+            | StdTrait::TrivialClone
+            | StdTrait::Sized
+            | StdTrait::MetaSized
+            | StdTrait::Send
+            | StdTrait::Sync
+            | StdTrait::Unpin
+            | StdTrait::ConstParamTy
+            | StdTrait::DerefPure
+            | StdTrait::Any
+            | StdTrait::Deref
+            | StdTrait::DerefMut
+            | StdTrait::IndexMut
+            | StdTrait::Into
+            | StdTrait::TryFrom
+            | StdTrait::TryInto
+            | StdTrait::FromIterator
+            | StdTrait::Drop
+            | StdTrait::Fn
+            | StdTrait::FnMut
+            | StdTrait::FnOnce
+            | StdTrait::Error
+            | StdTrait::Destruct
+            | StdTrait::View(_)
+            | StdTrait::ToString
+            | StdTrait::DoubleEndedIterator
+            | StdTrait::ExactSizeIterator
+            | StdTrait::Sum
+            | StdTrait::Product
+            | StdTrait::Extend
+            | StdTrait::RangeBounds,
+        ) => false,
+    }
+}
+
+/// The type parameters an item is handed glue for.
+fn glue_parameters<'g>(
+    parent: Option<&'g Generics>,
+    own: &'g Generics,
+) -> impl Iterator<Item = &'g GenericParamId> {
+    type_parameters(parent, own)
+        .filter(|(_, handed)| *handed)
+        .map(|(parameter, _)| parameter)
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The glue parameters of an item, bound for the body that follows. They come last and are
+    /// optional, so a caller with no glue to hand over passes nothing.
+    pub(crate) fn bind_parameter_glue(
+        &self,
+        parent: Option<&Generics>,
+        own: &Generics,
+    ) -> Vec<JsParam<'a>> {
+        self.parameter_glue.borrow_mut().clear();
+        glue_parameters(parent, own)
+            .enumerate()
+            .map(|(index, parameter)| {
+                let name = Positional::Drop.name(index);
+                self.parameter_glue
+                    .borrow_mut()
+                    .insert(Type::Parameter(parameter.clone()), name.clone());
+                self.glue_parameter(name, &Type::Parameter(parameter.clone()))
+            })
+            .collect()
+    }
+
+    /// The glue this code holds for `ty`, a type parameter or an associated type: the
+    /// parameter it was handed for it, or the member the record of the bound that defines the
+    /// associated type carries. None where it holds none.
+    pub(crate) fn held_glue(&self, ty: &Type) -> Option<JsExpression<'a>> {
+        if let Some(name) = self.parameter_glue.borrow().get(ty) {
+            return Some(self.js.ident(name));
+        }
+        let Type::Projection {
+            trait_ref,
+            associated,
+        } = ty
+        else {
+            return None;
+        };
+        if !carries_associated_glue(trait_ref.trait_id) {
+            return None;
+        }
+        let record = self.bound_record(trait_ref)?;
+        let member = self.associated_drop_member_name(associated)?;
+        Some(self.js.member(record, &member))
+    }
+
+    /// The record this code holds for `bound`: the dictionary it was handed for a bound of
+    /// its item, or the member that the record of another bound keeps for a bound declared on
+    /// one of its trait's associated types.
+    fn bound_record(&self, bound: &TraitRef) -> Option<JsExpression<'a>> {
+        let handed = self
+            .bounds
+            .borrow()
+            .iter()
+            .position(|candidate| candidate == bound)
+            .and_then(|index| {
+                self.proof_dictionaries
+                    .borrow()
+                    .get(&index)
+                    .map(|dictionary| dictionary.name.clone())
+            });
+        if let Some(dictionary) = handed {
+            return Some(self.js.ident(&dictionary));
+        }
+        let Type::Projection {
+            trait_ref: outer,
+            associated,
+        } = &bound.self_ty
+        else {
+            return None;
+        };
+        let declared = self
+            .index
+            .user_trait(outer.trait_id)?
+            .associated_types
+            .iter()
+            .find(|declared| declared.id == *associated)?;
+        let position = declared
+            .bounds
+            .iter()
+            .position(|declared| declared.trait_id == bound.trait_id)?;
+        let member = self.associated_bound_member_name(associated, position)?;
+        Some(self.js.member(self.bound_record(outer)?, &member))
+    }
+
+    /// The member of a trait's record that holds the drop glue of `associated`.
+    pub(crate) fn associated_drop_member_name(
+        &self,
+        associated: &AssociatedTypeId,
+    ) -> Option<String> {
+        Some(associated_drop_member(match associated {
+            AssociatedTypeId::User(symbol) => self.krate.symbols.get(*symbol)?.name.as_str(),
+            AssociatedTypeId::Std(associated) => associated.as_str(),
+        }))
+    }
+
+    /// A parameter that takes the glue of `ty`.
+    pub(crate) fn glue_parameter(&self, name: String, ty: &Type) -> JsParam<'a> {
+        let glue = self.js.ty_function(
+            vec![JsParam {
+                name: RecordParameter::Value.as_str().to_string(),
+                ty: Some(self.compile_type(ty)),
+                optional: false,
+            }],
+            self.js.ty_void(),
+        );
+        JsParam {
+            name,
+            ty: Some(glue),
+            optional: true,
+        }
+    }
+
+    /// What a record's member hands the function of `parent` it forwards to: for each of the
+    /// parent's type parameters what `parent_glue` gives, and for each of the function's own
+    /// what `own_glue` gives.
+    pub(crate) fn forwarded_glue(
+        &self,
+        parent: &Generics,
+        own: &Generics,
+        parent_glue: impl Fn(&GenericParamId) -> Option<JsExpression<'a>>,
+        own_glue: impl Fn(&GenericParamId) -> Option<JsExpression<'a>>,
+    ) -> Vec<JsExpression<'a>> {
+        let glue = glue_parameters(Some(parent), own)
+            .map(|parameter| {
+                if own.params.iter().any(|param| param.id == *parameter) {
+                    own_glue(parameter)
+                } else {
+                    parent_glue(parameter)
+                }
+            })
+            .collect();
+        self.trailing_optional(glue)
+    }
+
+    /// The number of glue parameters an item with these generics takes.
+    pub(crate) fn glue_parameter_count(generics: &Generics) -> usize {
+        glue_parameters(None, generics).count()
+    }
+
+    /// The glue a method is handed for its own type parameters, where `arguments` are the
+    /// type arguments of `parent` and then its own.
+    pub(crate) fn own_glue_arguments(
+        &self,
+        parent: &Generics,
+        own: &Generics,
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let inherited = type_parameters(None, parent).count();
+        let glue = type_parameters(None, own)
+            .zip(arguments.iter().skip(inherited))
+            .filter(|((_, handed), _)| *handed)
+            .map(|(_, argument)| self.drop_function(argument, span))
+            .collect();
+        self.trailing_optional(glue)
+    }
+
+    /// The glue an item is handed for `arguments`, its type arguments in the order of its type
+    /// parameters. Trailing ones with no glue are left out.
+    pub(crate) fn glue_arguments(
+        &self,
+        parent: Option<&Generics>,
+        own: &Generics,
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let glue = type_parameters(parent, own)
+            .zip(arguments)
+            .filter(|((_, handed), _)| *handed)
+            .map(|(_, argument)| self.drop_function(argument, span))
+            .collect();
+        self.trailing_optional(glue)
+    }
+
+    /// `values` as arguments for optional parameters: the trailing absent ones left out, and
+    /// one in between written as `undefined`.
+    pub(crate) fn trailing_optional(
+        &self,
+        mut values: Vec<Option<JsExpression<'a>>>,
+    ) -> Vec<JsExpression<'a>> {
+        while values.last().is_some_and(Option::is_none) {
+            values.pop();
+        }
+        values
+            .into_iter()
+            .map(|value| value.unwrap_or_else(|| self.js.undefined()))
+            .collect()
+    }
+
+    /// Drops `value`, of a type parameter or an associated type, through the glue this code
+    /// holds for it, when there is some. None where it holds none.
+    pub(crate) fn held_drop(&self, ty: &Type, value: JsExpression<'a>) -> Option<Statement<'a>> {
+        let js = &self.js;
+        let handed = js.binary(
+            self.held_glue(ty)?,
+            BinaryOperator::StrictInequality,
+            js.undefined(),
+        );
+        let drop = js.call(self.held_glue(ty)?, [value]);
+        Some(js.if_stmt(handed, vec![js.expr_stmt(drop)], None))
+    }
+}

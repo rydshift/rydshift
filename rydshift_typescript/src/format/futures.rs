@@ -1,0 +1,153 @@
+//! The future and task operations async code is lowered to, and `future::ready`.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::constructor::TaggedVariant;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::future::FutureFunction;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::runtime::dynamic::DynField;
+use super::super::runtime::javascript::AdtField;
+use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::poll::PollMethod;
+use super::super::runtime::{FutureMethod, RuntimeValue};
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(super) fn future_call(
+        &self,
+        function: FutureFunction,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        match function {
+            FutureFunction::IntoFuture => match values.next() {
+                Some(value) => value,
+                None => self.rejected(span, "rydshift: IntoFuture::into_future without a value"),
+            },
+            FutureFunction::Poll
+                if impls
+                    .first()
+                    .is_some_and(|proof| matches!(proof.source, ProofSource::Vtable { .. })) =>
+            {
+                let (Some(future), Some(receiver)) = (values.next(), arguments.first()) else {
+                    return self.rejected(span, "rydshift: Future::poll without a future");
+                };
+                let object = self.spill("dyn", future, &receiver.ty);
+                let poll = js.member(
+                    js.member(js.ident(&object), DynField::Vtable.as_str()),
+                    TraitMethod::Poll.as_str(),
+                );
+                js.call(
+                    poll,
+                    std::iter::once(js.member(js.ident(&object), DynField::Data.as_str()))
+                        .chain(values),
+                )
+            }
+            FutureFunction::Poll => {
+                let record = match impls
+                    .first()
+                    .and_then(|proof| self.trait_record(proof, span))
+                {
+                    Some(record) => record,
+                    None => {
+                        self.runtime_member(RuntimeValue::Future, FutureMethod::Record.as_str())
+                    }
+                };
+                self.js
+                    .call(self.js.member(record, TraitMethod::Poll.as_str()), values)
+            }
+            FutureFunction::PinNewUnchecked | FutureFunction::GetContext => {
+                match values.next_back() {
+                    Some(value) => value,
+                    None => self.rejected(
+                        span,
+                        "rydshift: transparent future operation without a value",
+                    ),
+                }
+            }
+            FutureFunction::BoxPin | FutureFunction::PinAsMut => match values.next_back() {
+                Some(value) => value,
+                None => self.rejected(span, "rydshift: transparent pin operation without a value"),
+            },
+            FutureFunction::WakerNoop => self.js.call(
+                self.runtime_member(RuntimeValue::Waker, FutureMethod::Noop.as_str()),
+                [],
+            ),
+            FutureFunction::ContextFromWaker => self.js.call(
+                self.runtime_member(RuntimeValue::Context, FutureMethod::FromWaker.as_str()),
+                values,
+            ),
+            FutureFunction::ContextWaker => values.next().map_or_else(
+                || self.rejected(span, "rydshift: Context::waker without a context"),
+                |context| {
+                    let context = self.js.call(self.runtime(RuntimeValue::Deref), [context]);
+                    self.js.member(context, FutureMethod::Waker.as_str())
+                },
+            ),
+            FutureFunction::WakerWake => self.js.call(
+                self.runtime_member(RuntimeValue::Waker, FutureMethod::Wake.as_str()),
+                values.map(|waker| self.js.call(self.runtime(RuntimeValue::Deref), [waker])),
+            ),
+            FutureFunction::ThreadYield => self.js.undefined(),
+            // What it holds is dropped with it when it is dropped unpolled.
+            FutureFunction::Ready => {
+                let glue = arguments
+                    .first()
+                    .and_then(|value| self.drop_function(&value.ty, span));
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Future, FutureMethod::Ready.as_str()),
+                    values.chain(glue),
+                )
+            }
+            FutureFunction::PollMap => js.call(
+                self.runtime_member(RuntimeValue::Poll, PollMethod::Map.as_str()),
+                values,
+            ),
+            mapping @ (FutureFunction::PollMapOk | FutureFunction::PollMapErr) => {
+                // A `Poll` of an `Option` of a `Result` has methods of the same names.
+                let optional = arguments.first().is_some_and(|polled| {
+                    matches!(
+                        polled.ty.peel_references(),
+                        Type::Std(StdType::Poll, held)
+                            if matches!(held.first(), Some(Type::Std(StdType::Option, _)))
+                    )
+                });
+                let method = match (mapping == FutureFunction::PollMapOk, optional) {
+                    (true, false) => PollMethod::MapOk,
+                    (true, true) => PollMethod::MapOkOption,
+                    (false, false) => PollMethod::MapErr,
+                    (false, true) => PollMethod::MapErrOption,
+                };
+                js.call(
+                    self.runtime_member(RuntimeValue::Poll, method.as_str()),
+                    values,
+                )
+            }
+            tested @ (FutureFunction::PollIsReady | FutureFunction::PollIsPending) => {
+                let Some(polled) = values.next() else {
+                    return self.rejected(span, "rydshift: a poll test without its value");
+                };
+                let variant = if tested == FutureFunction::PollIsReady {
+                    TaggedVariant::PollReady
+                } else {
+                    TaggedVariant::PollPending
+                };
+                js.binary(
+                    js.member(
+                        js.call(self.runtime(RuntimeValue::Deref), [polled]),
+                        AdtField::Tag.as_str(),
+                    ),
+                    BinaryOperator::StrictEquality,
+                    js.string(variant.tag()),
+                )
+            }
+        }
+    }
+}

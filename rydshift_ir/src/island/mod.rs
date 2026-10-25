@@ -1,0 +1,12 @@
+//! Islands: what a back end cannot express is set aside, compiled by rustc for a target of
+//! the back end's choosing, and reached through generated bindings. This is the part that
+//! knows neither rustc nor any output language: what classification reports, and what is
+//! selected from it.
+
+pub mod classification;
+pub mod home;
+pub mod manifest;
+pub mod path;
+pub mod select;
+pub mod shim;
+pub mod wasm;

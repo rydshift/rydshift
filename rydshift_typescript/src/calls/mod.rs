@@ -1,0 +1,31 @@
+//! Standard-library call generation by family.
+
+mod accumulation;
+mod any;
+mod cells;
+pub(super) mod collection_methods;
+pub(crate) mod collections;
+pub(crate) mod cows;
+mod crossing;
+mod errors;
+mod flatten;
+mod hashers;
+pub(crate) mod instantiate;
+mod into_iterator;
+mod iterator_arguments;
+mod iterator_functions;
+mod iterator_records;
+mod iterators;
+mod memory;
+mod numeric;
+pub(super) mod option_result;
+mod owning;
+mod places;
+mod range_bounds;
+pub(crate) mod records;
+mod slices;
+mod std_traits;
+mod string;
+mod traits;
+pub(crate) mod vec;
+mod views;

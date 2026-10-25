@@ -1,0 +1,173 @@
+//! Trait implementations required by collection calls.
+
+use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
+use rustc_span::{Span, sym};
+use rydshift_ir::call::{Proof, StdTraitMethodName};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+
+use super::super::body::BodyResolver;
+use super::site::CallSite;
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The records of a collection function whose result is `ty`: for one that builds a
+    /// collection, `ty` is that collection.
+    pub(super) fn collection_impls(
+        &mut self,
+        function: CollectionFunction,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        let kind = match function {
+            CollectionFunction::From(kind)
+            | CollectionFunction::Collect(kind)
+            | CollectionFunction::CollectOption(kind)
+            | CollectionFunction::CollectResult(kind) => Some(kind),
+            CollectionFunction::OrDefault(_) => {
+                let value = match ty.kind() {
+                    TyKind::Ref(_, pointee, _) => *pointee,
+                    _ => ty,
+                };
+                return vec![self.prove(StdTrait::Default, value, &[], span)];
+            }
+            CollectionFunction::IntoIter(_)
+            | CollectionFunction::OrInsert(_)
+            | CollectionFunction::OrInsertWith(_)
+            | CollectionFunction::OrInsertWithKey(_)
+            | CollectionFunction::EntryKey(_)
+            | CollectionFunction::InsertEntry(_)
+            | CollectionFunction::OccupiedGet(_)
+            | CollectionFunction::OccupiedGetMut(_)
+            | CollectionFunction::OccupiedInsert(_)
+            | CollectionFunction::OccupiedRemove(_)
+            | CollectionFunction::OccupiedRemoveEntry(_)
+            | CollectionFunction::VacantIntoKey(_)
+            | CollectionFunction::AndModify(_)
+            | CollectionFunction::Index(_)
+            | CollectionFunction::ReverseNew => None,
+        };
+        let mut proofs = match (kind, self.container_element(ty)) {
+            (Some(kind), Some(element)) => self.building_proofs(kind, element, span),
+            (None, _) | (_, None) => return Vec::new(),
+        };
+        // A hash map or set gathered from values makes its hasher's state with `Default`.
+        if matches!(
+            function,
+            CollectionFunction::Collect(_)
+                | CollectionFunction::CollectOption(_)
+                | CollectionFunction::CollectResult(_)
+        ) {
+            proofs.extend(self.gathered_hasher_proofs(ty.peel_refs(), span));
+        }
+        proofs
+    }
+
+    /// The collection a conversion to `output` builds from values: `output` itself, or the
+    /// collection an `Option` or a `Result` holds when an iterator is gathered into one.
+    pub(super) fn built_collection(
+        &self,
+        method: StdTraitMethodName,
+        output: Ty<'tcx>,
+        span: Span,
+    ) -> Option<(CollectionKind, Ty<'tcx>)> {
+        let tcx = self.resolver.tcx;
+        let collection = match method {
+            StdTraitMethodName::FromIterator => match output.kind() {
+                TyKind::Adt(adt, arguments)
+                    if [sym::Option, sym::Result]
+                        .into_iter()
+                        .any(|item| tcx.is_diagnostic_item(item, adt.did())) =>
+                {
+                    arguments.types().next()?
+                }
+                _ => output,
+            },
+            StdTraitMethodName::From | StdTraitMethodName::Into => output,
+            StdTraitMethodName::Deref
+            | StdTraitMethodName::DerefMut
+            | StdTraitMethodName::IndexMut
+            | StdTraitMethodName::TryFrom
+            | StdTraitMethodName::TryInto
+            | StdTraitMethodName::IntoIterator
+            | StdTraitMethodName::Index
+            | StdTraitMethodName::Hash
+            | StdTraitMethodName::FromStr
+            | StdTraitMethodName::Format(_)
+            | StdTraitMethodName::View(_)
+            | StdTraitMethodName::ToString
+            | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::Sum
+            | StdTraitMethodName::Product
+            | StdTraitMethodName::Extend
+            | StdTraitMethodName::TypeId
+            | StdTraitMethodName::Source
+            | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::RangeBounds(_) => return None,
+        };
+        CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))
+    }
+
+    pub(super) fn collection_method_impls(
+        &mut self,
+        call: CollectionCall,
+        generic_args: GenericArgsRef<'tcx>,
+        site: &CallSite<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        if matches!(
+            call.operation,
+            CollectionOperation::New
+                | CollectionOperation::WithCapacity
+                | CollectionOperation::From
+        ) {
+            return match self.container_element(site.output) {
+                Some(element) => self.construction_proofs(call.kind, element, span),
+                None => Vec::new(),
+            };
+        }
+        // A map given the state it makes hashers of is built with what makes them.
+        if matches!(
+            call.operation,
+            CollectionOperation::WithHasher | CollectionOperation::WithCapacityAndHasher
+        ) {
+            let Some(element) = self.container_element(site.output) else {
+                return Vec::new();
+            };
+            let mut proofs = self.construction_proofs(call.kind, element, span);
+            proofs.extend(self.hasher_proofs(site.output, &[StdTrait::BuildHasher], span));
+            return proofs;
+        }
+        // A range of a tree checks that ends both excluded are not equal, by `PartialEq::eq`,
+        // and that its start is not past its end, by `PartialOrd::gt`, of what its bounds are
+        // of: the method's own first type parameter.
+        if matches!(
+            call.kind,
+            CollectionKind::BTreeMap | CollectionKind::BTreeSet
+        ) && call.operation == CollectionOperation::Range
+        {
+            return generic_args
+                .types()
+                .rev()
+                .nth(1)
+                .map(|bound| {
+                    vec![
+                        self.prove(StdTrait::PartialOrd, bound, &[], span),
+                        self.prove(StdTrait::PartialEq, bound, &[], span),
+                    ]
+                })
+                .unwrap_or_default();
+        }
+        // A deque is searched by comparing its elements.
+        if call.kind == CollectionKind::VecDeque && call.operation == CollectionOperation::Contains
+        {
+            return generic_args
+                .types()
+                .next()
+                .map(|element| self.prove(StdTrait::PartialEq, element, &[], span))
+                .into_iter()
+                .collect();
+        }
+        Vec::new()
+    }
+}

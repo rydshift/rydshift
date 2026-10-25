@@ -1,0 +1,12 @@
+[package]
+name = "rydshift_ir"
+version = "0.1.0"
+edition = "2024"
+description = "The Rydshift IR, the contract a back end implements, and island selection"
+
+[dependencies]
+mirror_island = { path = "../mirror/island", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+
+[lints]
+workspace = true

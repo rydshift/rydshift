@@ -18,13 +18,15 @@ code in the parity suite and the vanilla playground.
 
 ## Project structure
 
-- `rydshift/`: the compiler, a pipeline of stages.
+- `rydshift_driver/`: the compiler, a rustc driver and a pipeline of stages. Its binary is
+  `rydshift-driver`.
     - `src/driver/`: the command line (`build`, `compile`, `package`) in `mod.rs`; the build
       of a package in `build.rs`; the cargo wrapper mode, which tells a crate of the package
       from a dependency, in `wrapper.rs`, and the rustc callbacks that run the compiler after
       analysis in `callbacks.rs`. `dependencies.rs` generates what the package reaches of its
       dependencies once it is analysed; `registry.rs` reads the registry of published
-      translations and `packaging.rs` finishes a `package` build; `freshness.rs` clears the
+      translations (`registry.toml`, beside the crate's manifest) and `packaging.rs` finishes a
+      `package` build; `freshness.rs` clears the
       analysis when the compiler or the build's configuration changes. `island/` builds a
       crate's island: `build.rs` is the second cargo run and the checks on what it produced,
       `session.rs` the rustc session inside it, whose file loader writes the exports into the
@@ -37,36 +39,40 @@ code in the parity suite and the vanilla playground.
     - `src/resolve/`: rustc's THIR to the IR. The only code that touches rustc. Every
       decision about what the Rust means is made here: which impl a call selects, what
       a pattern moves, what a closure or a future owns. `classify/` runs first, before
-      anything is resolved: it reads each item's needs (`ir/need.rs`) off rustc's types
-      and THIR. `deferred.rs` keeps what cannot be translated in a dependency with the item
-      it is in. `host/` reads `#[rydshift::host(..)]` (`attribute.rs`, every attribute of
+      anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
+      types and THIR. `deferred.rs` keeps what cannot be translated in a dependency with the
+      item it is in. `host/` reads `#[rydshift::host(..)]` (`attribute.rs`, every attribute of
       the crate once, whether its item is used or not), works out how each value crosses
       between its Rust representation and the platform's (`conversion.rs`) and makes a
       binding's body and calls the operation (`call.rs`).
-    - `src/island/`: what classification reports and what is selected from it, given what
-      a back end expresses. It knows neither rustc nor any output language. `select/`
-      decides which items are set aside and which of them an export reaches (`kept.rs`: the
-      types whose values stay in the island; `build.rs`: what the island's build is told);
-      `shim.rs`
-      writes the exports as Rust, and the codec of each struct and enum that crosses;
-      `manifest.rs` is what the analysis hands the island's build; `wasm.rs` reads what a
-      built island declares.
-    - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
-      its spans are, the key of each item (rustc's hash of its path), what cannot be
-      translated in it, where its generated code is and how its island is built.
-    - `src/ir/`: the Rydshift IR. Owned data, independent of rustc and of any output
-      language. `ir/std_item/` holds the std library's items as enums, one file per
-      family; `ir/std_item/ownership.rs` says what each can drop inside the library.
-    - `src/codegen/traits.rs`: `Codegen` (one module) and `Backend` (one crate), the
+- `rydshift_ir/`: the Rydshift IR, the contract a back end implements, and island selection.
+  Stable Rust: it knows neither rustc nor any output language, and depends on `serde` and on
+  the text of `mirror/island`'s sources.
+    - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
+      language. `std_item/` holds the std library's items as enums, one file per family;
+      `std_item/ownership.rs` says what each can drop inside the library.
+    - `src/backend.rs`: `Codegen` (one module) and `Backend` (one crate), the
       traits an output language implements, and `Capabilities`: the needs its language
       expresses and what it does with the rest. A back end with islands names the target
       rustc compiles them for and everything its runtime gives one (`IslandHost`), and says
       where in the output the island goes (`Backend::island_file`).
-    - `src/codegen/typescript/`: the TypeScript back end. The only code that touches oxc
-      or knows what `@rydshift/mirror` exports (`runtime/`). `calls/` generates std calls
-      by family, `drops/` drop glue and live flags, `js/` the oxc AST builders, `host/` the
-      platform's operations and the conversions around them (`callback.rs`: a closure the
-      platform calls).
+    - `src/island/`: what classification reports and what is selected from it, given what
+      a back end expresses. `home.rs` is where the IR has an island function compiled.
+      `select/` decides which items are set aside and which of them an export reaches
+      (`kept.rs`: the types whose values stay in the island; `build.rs`: what the island's
+      build is told); `shim.rs` writes the exports as Rust, and the codec of each struct and
+      enum that crosses; `manifest.rs` is what the analysis hands the island's build;
+      `wasm.rs` reads what a built island declares.
+    - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
+      its spans are, the key of each item (rustc's hash of its path), what cannot be
+      translated in it, where its generated code is and how its island is built.
+    - `src/translation/`: the translation decisions a build configures, read once into typed
+      `Settings`.
+- `rydshift_typescript/`: the TypeScript back end. The only code that touches oxc
+  or knows what `@rydshift/mirror` exports (`runtime/`). `calls/` generates std calls
+  by family, `drops/` drop glue and live flags, `js/` the oxc AST builders, `host/` the
+  platform's operations and the conversions around them (`callback.rs`: a closure the
+  platform calls).
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
   imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
   functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it is itself
@@ -142,7 +148,7 @@ code in the parity suite and the vanilla playground.
   float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
   WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,
   so nothing is fetched. A build with WebAssembly calls those in place of the port
-  (`codegen/typescript/kernels.rs`, `runtime/kernels.rs`: which functions, and their names), and
+  (`rydshift_typescript/src/kernels.rs`, `runtime/kernels.rs`: which functions, and their names), and
   one without is told which it calls. Nothing else imports the entry.
 - `rydshift_browser/`: the browser for translated Rust. `src/sys/` is generated by
   `tooling/browser/` from webref's WebIDL, browser-compat-data and the specifications'
@@ -268,9 +274,9 @@ code in the parity suite and the vanilla playground.
 
 ```bash
 pixi run build
-./target/debug/rydshift build --manifest-path <Cargo.toml> [-p <package>] [--wasm] --out <dir>
-./target/debug/rydshift compile [--bin] [--wasm] <file.rs> --out <dir>
-./target/debug/rydshift package --manifest-path <Cargo.toml> [-p <package>] --name <@scope/name> [--specifier <specifier>] --out <dir>
+pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--wasm] --out <dir>
+pixi run rydshift compile [--bin] [--wasm] <file.rs> --out <dir>
+pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] --name <@scope/name> [--specifier <specifier>] --out <dir>
 ```
 
 `build` reads `rydshift.toml` beside the package manifest, then at the workspace root
@@ -300,34 +306,34 @@ decisions are only those with something to trade: how a value is written (an `Op
 never classes. The decisions: `integers`, `wrapping` or `checked`, which the crate's overflow mode
 carries for every item that differs from the rest of the crate, `bigint`, or
 `number-unchecked`, under which every integer is a number and an operator is JavaScript's own
-(`ir::operator::Overflow::Unchecked`, `expressions/construction/unchecked.rs`): a narrower scope
+(`rydshift_ir::operator::Overflow::Unchecked`, `expressions/construction/unchecked.rs`): a narrower scope
 sets `wrapping` or `checked` back; and `bounds`,
 `checked` or `unchecked`, where indexing by a position, `unwrap` and `expect` take the author's
 word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`). What an item is
-translated with of the decisions a narrower scope can set is `ir::decisions::Decided`, which
+translated with of the decisions a narrower scope can set is `rydshift_ir::decisions::Decided`, which
 `Decisions` keeps for the crate and every item that differs, and the back end reads through
 `TsCodegen::decided`; `f32`, `exact` or `f64`, where an `f32`'s arithmetic, casts and operator
-records are not rounded (`ir::decisions::Decided::single`); and `formatting`, `exact` or `template`, where `format_args!` is one
-template literal (`codegen/typescript/format/template.rs`): the array of arguments the macro
+records are not rounded (`rydshift_ir::decisions::Decided::single`); and `formatting`, `exact` or `template`, where `format_args!` is one
+template literal (`rydshift_typescript/src/format/template.rs`): the array of arguments the macro
 binds to a local is kept for it (`keeps_template_arguments`) in place of being emitted. Then `imports`, `ts` (the default), `js` or
 `none`: how the output's modules name one another, by their files, by the `.js` files they are
 compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
 bundler finds); and `runtime`, the specifier generated code imports the runtime by. Then
 `strings`, `utf8` or `utf16`, what text is measured in, which every module tells the runtime
-(`measureInUtf16`, `codegen/typescript/prologue.rs`); `panics`, `throw`, `abort` or
+(`measureInUtf16`, `rydshift_typescript/src/prologue.rs`); `panics`, `throw`, `abort` or
 `immediate-abort`, by default what the profile's `panic` says
 (`Resolver::program`): under an abort every module tells the runtime so first
 (`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
 compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
 host the panic's message before it traps. A strategy that decides how values are held
 (`bigint`, `number-unchecked`), how the output's files link, or what the runtime does is the program's
-(`ir::Program`, which every crate carries) and is set in `[translation]` alone: a value made
+(`rydshift_ir::Program`, which every crate carries) and is set in `[translation]` alone: a value made
 in one scope is read in another. What of it a published translation shares with the program
-that imports it (`ir::Interface`: how integers are held and the runtime's specifier) is in its
+that imports it (`rydshift_ir::Interface`: how integers are held and the runtime's specifier) is in its
 registry entry, and a program imports only one that shares it. Each decision's strategies are a `strategies!` table (`translation/strategy.rs`), and
 `Settings` has a field for each (`translation/settings.rs`).
 
-How a program holds its integers is `ir::IntegerHolding`. Under `bigint`, `isize` and `usize`
+How a program holds its integers is `rydshift_ir::IntegerHolding`. Under `bigint`, `isize` and `usize`
 are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still counts in numbers;
 under `number-unchecked`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
 exact up to 2^53, each bound the power of two nearest it, as `usize`'s is), and the runtime
@@ -335,7 +341,7 @@ still holds them as bigints. The resolver notes where the signature of each stan
 call reaches has an integer of its own the program holds otherwise (`resolve/crossing.rs`: in its
 parameters, its output, the closures it calls and the items of the iterator it makes) and wraps
 the call's arguments and value in `IntegerCrossing`, which the back end converts through the
-runtime's `IntegerCrossing` (`codegen/typescript/calls/crossing.rs`). An integer that reaches a
+runtime's `IntegerCrossing` (`rydshift_typescript/src/calls/crossing.rs`). An integer that reaches a
 standard function as a type parameter is the program's own and crosses as it is. What no signature shows is handled where it is generated: an index the runtime reads
 (`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
 crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
@@ -385,7 +391,7 @@ A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through 
 `Process`, with its modules under `<dir>/bin/<name>/`. A dependency's modules are laid out as a
 library's under `<dir>/deps/<crate>-<version>/`. A library's top-level module whose name,
 without its trailing underscores, is `index`, `bin` or `deps` takes one more underscore
-(`codegen/typescript/paths.rs`), so nothing two crates write is the same file. The runner's
+(`rydshift_typescript/src/paths.rs`), so nothing two crates write is the same file. The runner's
 `layout.rs` follows the same rule.
 
 An id of the IR names the crate it is of by rustc's `StableCrateId` (`CrateKey`), and an
@@ -569,7 +575,7 @@ pixi run npm run test:e2e   # build, then the browser spec
   the island's alone (`select/kept.rs`). What is given back
   may borrow at any depth, and not mutably. What crosses is decided on rustc's
   types in `resolve/classify/crossing/` and written as a codec from the IR's types in
-  `codegen/typescript/island/wire.rs`: a type added to one is added to the other, to the
+  `rydshift_typescript/src/island/wire.rs`: a type added to one is added to the other, to the
   two halves of the codec and to `corpus.txt`. Anything else is
   an error that names the item and the reason (`CannotCross`), unless nothing translated
   can reach the item: a private function, method of a type's own impl, constant or static
@@ -599,7 +605,7 @@ pixi run npm run test:e2e   # build, then the browser spec
   own `max`, `min` and `clamp`, and the runtime's `Cmp.lt` and the others call them where they
   are. The sorts are ports of Rust's (`mirror/typescript/src/slice/sort/`), which choose how
   they compare by the layout of what they sort: its size and whether it is `Copy` and
-  `Freeze` (`ir/layout.rs`). A layout also carries the type's name, as rustc writes it, which
+  `Freeze` (`rydshift_ir/src/layout.rs`). A layout also carries the type's name, as rustc writes it, which
   `PhantomData`'s `Debug` writes, so generic code is handed it the same way. Each call, and each proof of a local impl, names a site of the
   crate's `Layouts`; once every body is resolved, `resolve/layouts/` settles what each site
   hands on: the layout where the type is known, and otherwise a layout its function or impl is
@@ -616,8 +622,8 @@ pixi run npm run test:e2e   # build, then the browser spec
   `thread caused non-unwinding panic. aborting.`). A sequence of drops goes on after one that
   panics (`TsCodegen::continuing`, the runtime's `dropEach`), the rest run as the panic unwinds.
   The runtime's own cleanup does the same through `withCleanup` and `unwinding`.
-- **Std coverage** is an item in `ir/std_item/`, parsed from its definition path, what the
-  back end generates for it in `codegen/typescript/calls/`, and a runtime implementation in
+- **Std coverage** is an item in `rydshift_ir/src/std_item/`, parsed from its definition path, what the
+  back end generates for it in `rydshift_typescript/src/calls/`, and a runtime implementation in
   `mirror/typescript` with its own tests. A family whose members all become the same kind
   of call is one table (`named_methods!`, `parsed_items!`), not a match arm per member.
 - **Rust:** `cargo fmt`, and `cargo clippy --workspace --all-targets

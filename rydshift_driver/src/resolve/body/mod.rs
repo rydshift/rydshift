@@ -1,0 +1,314 @@
+//! One body: its locals, blocks, statements and patterns.
+
+mod bindings;
+mod deref_patterns;
+mod moves;
+mod patterns;
+pub(in crate::resolve) mod proofs;
+mod temporaries;
+
+use rustc_ast::ByRef;
+use rustc_data_structures::fx::FxHashMap;
+use rustc_hir::def_id::DefId;
+use rustc_middle::middle::region;
+use rustc_middle::thir::{BlockId, ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind, Thir};
+use rustc_middle::ty::{Ty, TyKind, TypingEnv};
+use rustc_span::{DesugaringKind, Span};
+use rydshift_ir::body::{Block, Body, Local, LocalInitialization, LocalUsage, Statement};
+use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
+use rydshift_ir::item::Param;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::{LocalId, ScopeId, SpanId, TargetId};
+use rydshift_ir::types::Type;
+
+use super::Resolver;
+use super::for_loops::ForIterable;
+
+pub struct BodyResolver<'r, 'tcx> {
+    pub resolver: &'r Resolver<'tcx>,
+    pub thir: &'r Thir<'tcx>,
+    pub(super) typing_env: TypingEnv<'tcx>,
+    pub(super) owner: DefId,
+    pub(super) locals: Vec<Local>,
+    pub(super) local_ids: FxHashMap<LocalVarId, LocalId>,
+    targets: FxHashMap<region::Scope, TargetId>,
+    next_target: usize,
+    /// The scopes a temporary of this body, or of a closure in it, is dropped at the end of.
+    pub(super) temporary_scopes: FxHashMap<region::Scope, ScopeId>,
+    /// The parts of enclosing locals that this closure body, or one it is in, took by value.
+    pub(in crate::resolve) captured_places: Vec<CapturedPlace>,
+}
+
+/// A part of a local, such as `root.0.1` or `(*root).0`, that a closure took by value into a
+/// local of its own.
+#[derive(Clone)]
+pub(in crate::resolve) struct CapturedPlace {
+    pub root: LocalVarId,
+    pub steps: Vec<CaptureStep>,
+    pub local: LocalId,
+}
+
+/// A step from a local to the part of it a closure took.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(in crate::resolve) enum CaptureStep {
+    Field(usize),
+    /// Into the box the value before it is.
+    Deref,
+}
+
+impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
+    pub fn new(resolver: &'r Resolver<'tcx>, thir: &'r Thir<'tcx>, owner: DefId) -> Self {
+        BodyResolver {
+            resolver,
+            thir,
+            typing_env: TypingEnv::post_analysis(resolver.tcx, owner),
+            owner,
+            locals: Vec::new(),
+            local_ids: FxHashMap::default(),
+            targets: FxHashMap::default(),
+            next_target: 0,
+            temporary_scopes: FxHashMap::default(),
+            captured_places: Vec::new(),
+        }
+    }
+
+    pub fn finish(mut self, params: &[Param], value: Expression) -> Body {
+        let moves = moves::record_local_usage(params, &value, &mut self.locals);
+        Body {
+            locals: self.locals,
+            unsupported_moves: moves.unsupported,
+            partial_moves: moves.partial,
+            value,
+        }
+    }
+
+    pub(super) fn record_capture(&mut self, local: LocalId, span: SpanId) {
+        moves::record_capture(local, span, &mut self.locals);
+    }
+
+    pub fn ty(&self, ty: Ty<'tcx>, span: Span) -> Type {
+        self.resolver.resolve_type(ty, span)
+    }
+
+    pub(super) fn declare(
+        &mut self,
+        var: Option<LocalVarId>,
+        name: &str,
+        ty: Type,
+        mutable: bool,
+        span: Span,
+    ) -> LocalId {
+        let id = LocalId(self.locals.len());
+        self.locals.push(Local {
+            name: name.to_string(),
+            ty,
+            mutable,
+            span: self.resolver.span(span),
+            usage: LocalUsage {
+                initialization: LocalInitialization::Initialized,
+                moves: Vec::new(),
+                capture: None,
+            },
+            extended: None,
+        });
+        if let Some(var) = var {
+            self.local_ids.insert(var, id);
+        }
+        id
+    }
+
+    pub fn local(&self, var: LocalVarId) -> Option<LocalId> {
+        self.local_ids.get(&var).copied()
+    }
+
+    pub fn break_target(&self, scope: region::Scope) -> Option<TargetId> {
+        self.targets.get(&scope).copied()
+    }
+
+    fn new_target(&mut self) -> TargetId {
+        let id = TargetId(self.next_target);
+        self.next_target = self.next_target.saturating_add(1);
+        id
+    }
+
+    /// The `loop` `looped`, which a `break` names by `scope` where it has one. One rustc wrote
+    /// for an `.await` says so.
+    pub fn loop_expression(
+        &mut self,
+        scope: Option<region::Scope>,
+        looped: ExprId,
+    ) -> ExpressionKind {
+        let ExprKind::Loop { body } = self.thir[looped].kind else {
+            return self.unresolved(looped, "a loop").kind;
+        };
+        let source = match self.thir[looped].span.desugaring_kind() {
+            Some(DesugaringKind::Await) => LoopSource::Await,
+            _ => LoopSource::Loop,
+        };
+        let id = self.new_target();
+        if let Some(scope) = scope {
+            self.targets.insert(scope, id);
+        }
+        let body = Box::new(self.expr(body));
+        if let Some(scope) = scope {
+            self.targets.remove(&scope);
+        }
+        ExpressionKind::Loop { id, body, source }
+    }
+
+    /// A labelled block: a `break` names it by the block's own scope.
+    pub fn labelled_block(&mut self, block: BlockId, ty: Type, span: SpanId) -> ExpressionKind {
+        let id = self.new_target();
+        let scope = self.thir[block].region_scope;
+        self.targets.insert(scope, id);
+        let kind = ExpressionKind::Block(self.block(block));
+        self.targets.remove(&scope);
+        ExpressionKind::Labelled {
+            id,
+            body: Box::new(Expression { kind, ty, span }),
+        }
+    }
+
+    pub fn for_expression(
+        &mut self,
+        scope: Option<region::Scope>,
+        iterable: ForIterable,
+        pattern: &Pat<'tcx>,
+        body: ExprId,
+    ) -> ExpressionKind {
+        let id = self.new_target();
+        if let Some(scope) = scope {
+            self.targets.insert(scope, id);
+        }
+        // The standard library's collections and iterators are looped over as they are. Any
+        // other iterator is made by its own `into_iter` and yields through its own `next`.
+        let iterator_ty = self.thir[iterable.iterator].ty;
+        let span = self.thir[iterable.iterator].span;
+        let own = match iterator_ty.peel_refs().kind() {
+            TyKind::Adt(adt, _) => self.resolver.is_user(adt.did()),
+            TyKind::Param(_) | TyKind::Alias(..) => true,
+            _ => false,
+        };
+        let (iterable, iterator) = if own {
+            (
+                self.expr(iterable.iterator),
+                Some(self.prove(StdTrait::Iterator, iterator_ty, &[], span)),
+            )
+        } else {
+            (self.expr(iterable.collection), None)
+        };
+        let iterable = Box::new(iterable);
+        let ty = self.ty(pattern.ty, pattern.span);
+        let item = Box::new(self.binder(Some(pattern), ty, pattern.span, "item"));
+        let body = Box::new(self.expr(body));
+        if let Some(scope) = scope {
+            self.targets.remove(&scope);
+        }
+        ExpressionKind::For {
+            id,
+            item,
+            iterable,
+            body,
+            iterator,
+        }
+    }
+
+    pub fn params(&mut self, skip_environment: bool) -> Vec<Param> {
+        let thir = self.thir;
+        let mut params = Vec::new();
+        for (index, param) in thir.params.iter().enumerate() {
+            if skip_environment && index == 0 {
+                continue;
+            }
+            let span = param
+                .pat
+                .as_deref()
+                .map_or(rustc_span::DUMMY_SP, |pattern| pattern.span);
+            let ty = self.ty(param.ty, span);
+            params.push(self.binder(param.pat.as_deref(), ty, span, "parameter"));
+        }
+        params
+    }
+
+    /// The local a parameter or a loop's item is bound to, and the pattern that takes it apart
+    /// when the pattern is more than a name: the local is then one of its own, called
+    /// `synthetic`.
+    fn binder(
+        &mut self,
+        pattern: Option<&Pat<'tcx>>,
+        ty: Type,
+        span: Span,
+        synthetic: &str,
+    ) -> Param {
+        let (local, pattern) = match pattern.map(|pattern| &pattern.kind) {
+            Some(PatKind::Binding {
+                var,
+                name,
+                mode,
+                subpattern: None,
+                ..
+            }) if mode.0 == ByRef::No => (
+                self.declare(Some(*var), name.as_str(), ty.clone(), mode.1.is_mut(), span),
+                None,
+            ),
+            Some(PatKind::Wild | PatKind::Missing) | None => {
+                (self.declare(None, "_", ty.clone(), false, span), None)
+            }
+            Some(_) => {
+                let local = self.declare(None, synthetic, ty.clone(), false, span);
+                (local, pattern.map(|pattern| self.pattern(pattern)))
+            }
+        };
+        Param {
+            local,
+            ty,
+            span: self.resolver.span(span),
+            pattern,
+        }
+    }
+
+    pub fn block(&mut self, block: BlockId) -> Block {
+        let thir = self.thir;
+        let mut statements = Vec::new();
+        for statement in thir[block].stmts.iter() {
+            match &thir[*statement].kind {
+                StmtKind::Expr { expr, scope } => {
+                    let value = self.expr(*expr);
+                    let value = self.held(*expr, value);
+                    statements.push(Statement::Expression(self.close_scope(*scope, value)));
+                }
+                StmtKind::Let {
+                    pattern,
+                    initializer,
+                    else_block,
+                    init_scope,
+                    remainder_scope,
+                    ..
+                } => {
+                    let value = initializer.map(|initializer| self.expr(initializer));
+                    let consumed = self.pattern_consumes(pattern);
+                    let declared = pattern;
+                    let pattern = self.pattern_for_initializer(pattern, value.as_ref());
+                    self.extend_local(declared, *remainder_scope);
+                    let initializer = match (*initializer, value) {
+                        (Some(id), Some(value)) => {
+                            let value = self.matched(id, value, [&pattern], consumed);
+                            Some(self.close_scope(*init_scope, value))
+                        }
+                        (_, value) => value,
+                    };
+                    let otherwise = else_block.map(|block| self.block(block));
+                    statements.push(Statement::Let {
+                        pattern,
+                        initializer: initializer.map(Box::new),
+                        otherwise,
+                    });
+                }
+            }
+        }
+        Block {
+            statements,
+            tail: thir[block].expr.map(|tail| Box::new(self.expr(tail))),
+        }
+    }
+}

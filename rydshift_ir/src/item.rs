@@ -1,0 +1,277 @@
+//! Items and the declarations owned by traits and impls.
+
+use std::borrow::Cow;
+
+use super::adt::Adt;
+use super::body::Body;
+use super::call::{ConstArgument, Proof};
+use super::expression::{Expression, ExpressionKind};
+use super::generics::{Generics, TraitRef};
+use super::symbol::{LocalId, SpanId, SymbolId};
+use super::types::{AssociatedTypeId, Type};
+use crate::island::home::Island;
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub enum Item {
+    Adt(Adt),
+    TypeAlias(TypeAlias),
+    Constant(Constant),
+    Function(Function),
+    Trait(Trait),
+    Impl(Impl),
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct TypeAlias {
+    pub symbol: SymbolId,
+    pub generics: Generics,
+    pub ty: Type,
+    pub reachable: bool,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Constant {
+    pub symbol: SymbolId,
+    pub ty: Type,
+    pub value: Box<super::expression::Expression>,
+    pub kind: ConstantKind,
+    pub reachable: bool,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ConstantKind {
+    Const(ConstantRead),
+    Static { mutable: bool },
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ConstantRead {
+    Shared,
+    Copied,
+    Fresh,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Function {
+    pub symbol: SymbolId,
+    pub kind: FunctionKind,
+    pub generics: Generics,
+    pub output: Type,
+    pub code: Code,
+    /// Whether code outside this crate can call the function.
+    pub reachable: bool,
+}
+
+/// What Rust declared a function as.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FunctionKind {
+    Function,
+    /// A generic constant: Rust evaluates it again wherever it is read, so it is a function
+    /// of its generics, of no parameters, called at each read. It keeps the name Rust gives it.
+    Constant,
+}
+
+/// What a function is made of: a body to translate, or an export of an island to reach.
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub enum Code {
+    /// The parameters bind locals of the body.
+    Body {
+        params: Vec<Param>,
+        body: Box<Body>,
+    },
+    Island(Island),
+}
+
+impl Function {
+    /// The declared type of each parameter, in order: what whoever uses the function from
+    /// outside needs of its parameters, and all it needs.
+    pub fn parameter_types(&self) -> Vec<Cow<'_, Type>> {
+        match &self.code {
+            Code::Body { params, .. } => params
+                .iter()
+                .map(|param| Cow::Borrowed(&param.ty))
+                .collect(),
+            Code::Island(island) => island
+                .params
+                .iter()
+                .map(|param| Cow::Borrowed(&param.ty))
+                .collect(),
+        }
+    }
+
+    /// The declared type of the parameter at `index`.
+    pub fn parameter_type(&self, index: usize) -> Option<Cow<'_, Type>> {
+        self.parameter_types().into_iter().nth(index)
+    }
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Trait {
+    pub symbol: SymbolId,
+    pub generics: Generics,
+    pub supertraits: Vec<TraitRef>,
+    pub methods: Vec<TraitMethod>,
+    pub associated_types: Vec<AssociatedTypeDeclaration>,
+    pub associated_constants: Vec<AssociatedConstantDeclaration>,
+    pub reachable: bool,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct TraitMethod {
+    pub symbol: SymbolId,
+    pub generics: Generics,
+    pub params: Vec<Type>,
+    pub output: Type,
+    pub default: Option<Function>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct AssociatedTypeDeclaration {
+    pub id: AssociatedTypeId,
+    pub bounds: Vec<TraitRef>,
+    pub default: Option<Type>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct AssociatedConstantDeclaration {
+    pub symbol: SymbolId,
+    pub ty: Type,
+    pub default: Option<Constant>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Impl {
+    pub symbol: SymbolId,
+    pub trait_ref: Option<TraitRef>,
+    pub self_ty: Type,
+    pub generics: Generics,
+    pub functions: Vec<Function>,
+    pub associated_types: Vec<AssociatedTypeValue>,
+    pub associated_constants: Vec<Constant>,
+    /// Parts of `Self` that a `Copy` impl copies through a bound. Empty for every other impl.
+    pub copy_parts: Vec<Proof>,
+    /// The bounds the trait declares, proved for this impl, in the order the trait lists them.
+    /// A default method is called with them. The bound of `Self` by the trait itself has none:
+    /// the impl is that proof.
+    pub trait_bounds: Vec<Option<Proof>>,
+    /// The const arguments the impl gives the trait, which a default method is handed before
+    /// its own. Empty for an impl of no trait.
+    pub trait_consts: Vec<ConstArgument>,
+}
+
+impl Impl {
+    /// Whether its functions are members of its type's object: an impl of no trait for a type
+    /// of a crate. A type of the platform's has no object, and the functions of an impl of it
+    /// are functions of the impl's module, as a trait impl's are.
+    pub fn on_its_type(&self) -> bool {
+        self.trait_ref.is_none() && matches!(self.self_ty.peel_references(), Type::Adt(..))
+    }
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct AssociatedTypeValue {
+    pub id: AssociatedTypeId,
+    pub ty: Type,
+    pub proofs: Vec<Proof>,
+}
+
+impl Item {
+    /// The item's own symbol.
+    pub fn symbol(&self) -> SymbolId {
+        match self {
+            Item::Adt(adt) => adt.symbol,
+            Item::TypeAlias(alias) => alias.symbol,
+            Item::Constant(constant) => constant.symbol,
+            Item::Function(function) => function.symbol,
+            Item::Trait(trait_item) => trait_item.symbol,
+            Item::Impl(implementation) => implementation.symbol,
+        }
+    }
+
+    /// The item's own symbol and those of what is declared in it: an impl's functions and
+    /// associated items, a trait's methods and associated items.
+    pub fn declared_symbols(&self) -> Vec<SymbolId> {
+        let mut symbols = vec![self.symbol()];
+        match self {
+            Item::Trait(trait_item) => {
+                for method in &trait_item.methods {
+                    symbols.push(method.symbol);
+                    symbols.extend(method.default.as_ref().map(|function| function.symbol));
+                }
+                for constant in &trait_item.associated_constants {
+                    symbols.push(constant.symbol);
+                    symbols.extend(constant.default.as_ref().map(|value| value.symbol));
+                }
+                symbols.extend(trait_item.associated_types.iter().filter_map(|associated| {
+                    match associated.id {
+                        AssociatedTypeId::User(symbol) => Some(symbol),
+                        AssociatedTypeId::Std(_) => None,
+                    }
+                }));
+            }
+            Item::Impl(implementation) => {
+                symbols.extend(
+                    implementation
+                        .functions
+                        .iter()
+                        .map(|function| function.symbol),
+                );
+                symbols.extend(
+                    implementation
+                        .associated_constants
+                        .iter()
+                        .map(|constant| constant.symbol),
+                );
+                symbols.extend(
+                    implementation.associated_types.iter().filter_map(
+                        |associated| match associated.id {
+                            AssociatedTypeId::User(symbol) => Some(symbol),
+                            AssociatedTypeId::Std(_) => None,
+                        },
+                    ),
+                );
+            }
+            Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) | Item::Function(_) => {}
+        }
+        symbols
+    }
+
+    pub fn function(&self, symbol: SymbolId) -> Option<&Function> {
+        match self {
+            Item::Function(function) if function.symbol == symbol => Some(function),
+            Item::Impl(implementation) => implementation
+                .functions
+                .iter()
+                .find(|function| function.symbol == symbol),
+            Item::Trait(trait_item) => trait_item.methods.iter().find_map(|method| {
+                method
+                    .default
+                    .as_ref()
+                    .filter(|function| function.symbol == symbol)
+            }),
+            Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) | Item::Function(_) => None,
+        }
+    }
+}
+
+/// A parameter: the local it binds and its type.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct Param {
+    pub local: LocalId,
+    pub ty: Type,
+    pub span: SpanId,
+    /// An irrefutable pattern destructured from the temporary parameter binding.
+    pub pattern: Option<super::pattern::Pattern>,
+}
+
+impl Param {
+    /// What the pattern is matched against: the local, read where the parameter is bound. The
+    /// parts the pattern takes move out of it there.
+    pub fn scrutinee(&self) -> Expression {
+        Expression {
+            kind: ExpressionKind::Local(self.local),
+            ty: self.ty.clone(),
+            span: self.span,
+        }
+    }
+}

@@ -1,0 +1,234 @@
+//! The rustc session that compiles an island: the crate as it is, with an export for each
+//! island function and what the exports stand on written into the source as it is read.
+
+use std::collections::BTreeMap;
+use std::io;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+use std::sync::Arc;
+
+use rustc_driver::Compilation;
+use rustc_interface::interface::{Compiler, Config};
+use rustc_middle::ty::TyCtxt;
+use rustc_span::source_map::{FileLoader, RealFileLoader};
+use rydshift_ir::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
+
+use super::super::tool::{declare_tool, for_target};
+use super::{DEPENDENCIES, read_manifest};
+use crate::resolve::classify::layout::layout_facts;
+
+/// Reads source files from disk, writes into the ones the manifest names, and serves the
+/// files it lists that are not on disk.
+struct Loader {
+    /// What is written into each file, by the file as it is found on disk.
+    injections: BTreeMap<PathBuf, Vec<Injection>>,
+    /// The source of each file that is not on disk, by where it would be.
+    files: BTreeMap<PathBuf, String>,
+}
+
+impl Loader {
+    fn new(manifest: &Manifest) -> Self {
+        let mut injections: BTreeMap<PathBuf, Vec<Injection>> = BTreeMap::new();
+        for injection in &manifest.injections {
+            injections
+                .entry(injection.file.clone())
+                .or_default()
+                .push(injection.clone());
+        }
+        let files = manifest
+            .files
+            .iter()
+            .map(|file| (file.path.clone(), file.source.clone()))
+            .collect();
+        Loader { injections, files }
+    }
+
+    /// The source of the file at `path` when it is one of those that are not on disk. Such
+    /// a file is found by the directory that is: rustc names it by the path it was given the
+    /// crate's root by, which need not be the one the manifest has.
+    fn served(&self, path: &Path) -> Option<&String> {
+        let absolute = RealFileLoader.current_directory().ok()?.join(path);
+        let mut missing = Vec::new();
+        let mut existing = absolute.as_path();
+        let found = loop {
+            match std::fs::canonicalize(existing) {
+                Ok(found) => break found,
+                Err(_) => {
+                    missing.push(existing.file_name()?);
+                    existing = existing.parent()?;
+                }
+            }
+        };
+        self.files.get(
+            &missing
+                .iter()
+                .rev()
+                .fold(found, |path, part| path.join(part)),
+        )
+    }
+}
+
+impl FileLoader for Loader {
+    fn file_exists(&self, path: &Path) -> bool {
+        self.served(path).is_some() || RealFileLoader.file_exists(path)
+    }
+
+    fn read_file(&self, path: &Path) -> io::Result<String> {
+        if let Some(source) = self.served(path) {
+            return Ok(source.clone());
+        }
+        let text = RealFileLoader.read_file(path)?;
+        match self.injections.get(&std::fs::canonicalize(path)?) {
+            Some(injections) => inject(text, injections)
+                .map_err(|misplaced| io::Error::other(format!("rydshift: {misplaced}"))),
+            None => Ok(text),
+        }
+    }
+
+    fn read_binary_file(&self, path: &Path) -> io::Result<Arc<[u8]>> {
+        RealFileLoader.read_binary_file(path)
+    }
+
+    fn current_directory(&self) -> io::Result<PathBuf> {
+        RealFileLoader.current_directory()
+    }
+}
+
+struct Callbacks {
+    manifest: Manifest,
+    /// The loader, until the session takes it.
+    loader: Option<Loader>,
+    failed: bool,
+}
+
+impl rustc_driver::Callbacks for Callbacks {
+    fn config(&mut self, config: &mut Config) {
+        if let Some(loader) = self.loader.take() {
+            config.file_loader = Some(Box::new(loader));
+        }
+    }
+
+    fn after_crate_root_parsing(
+        &mut self,
+        compiler: &Compiler,
+        _krate: &mut rustc_ast::Crate,
+    ) -> Compilation {
+        let session = &compiler.sess;
+        let same = session.overflow_checks() == self.manifest.overflow_checks
+            && session.opts.debug_assertions == self.manifest.debug_assertions;
+        if same {
+            return Compilation::Continue;
+        }
+        session.dcx().err(
+            "rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with",
+        );
+        self.failed = true;
+        Compilation::Stop
+    }
+
+    fn after_analysis<'tcx>(&mut self, _compiler: &Compiler, tcx: TyCtxt<'tcx>) -> Compilation {
+        if tcx.dcx().has_errors().is_some() {
+            return Compilation::Stop;
+        }
+        // A type is laid out for the island's target here, and was laid out for another when
+        // the crate was analysed.
+        for (fact, span) in layout_facts(tcx) {
+            let disagreement = self
+                .manifest
+                .layouts
+                .iter()
+                .filter(|analysed| fact.is_asked_where(analysed))
+                .find_map(|analysed| fact.disagreement(analysed));
+            if let Some(message) = disagreement {
+                tcx.dcx().span_err(span, message);
+                self.failed = true;
+            }
+        }
+        if self.failed {
+            Compilation::Stop
+        } else {
+            Compilation::Continue
+        }
+    }
+}
+
+/// The value rustc is given for `flag`.
+fn value_of<'args>(args: &'args [String], flag: &str) -> Option<&'args str> {
+    args.iter()
+        .skip_while(|argument| *argument != flag)
+        .nth(1)
+        .map(String::as_str)
+}
+
+/// Compiles the crate these rustc arguments name for an island, with what its manifest in
+/// `manifests` says is written into it. A crate of the package with no manifest has nothing
+/// set aside, and is compiled as it is: a binary's island holds its library whether or not
+/// the library has island functions of its own.
+pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCode {
+    let rustc_args = args.get(1..).unwrap_or_default();
+    let unit = match value_of(rustc_args, "--crate-type") {
+        Some("bin") => Unit::Binary,
+        _ => Unit::Library,
+    };
+    let crate_name = value_of(rustc_args, "--crate-name").unwrap_or_default();
+    let name = manifest_file_name(unit, crate_name);
+    // A crate of the package's manifest, or else a dependency's.
+    let Some(path) = [
+        manifests.join(&name),
+        manifests.join(DEPENDENCIES).join(&name),
+    ]
+    .into_iter()
+    .find(|path| path.is_file()) else {
+        return compiled_as_it_is(args);
+    };
+    let manifest = match read_manifest(&path) {
+        Ok(manifest) => manifest,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
+    // The crate's lints ran when it was analysed, and what is written into it is not the
+    // crate's to answer for.
+    if !args.iter().any(|argument| argument == "--cap-lints") {
+        args.extend(["--cap-lints".to_string(), "allow".to_string()]);
+    }
+    // The bodies are read again after analysis, for what they ask of layouts.
+    args.push("-Zno-steal-thir".to_string());
+    // A formatter lent to the island is made from the options the host hands over.
+    args.push("-Zcrate-attr=feature(formatting_options)".to_string());
+    // The island compiles the code the analysis read.
+    declare_tool(&mut args);
+    let mut callbacks = Callbacks {
+        loader: Some(Loader::new(&manifest)),
+        manifest,
+        failed: false,
+    };
+    let code = rustc_driver::catch_with_exit_code(|| {
+        rustc_driver::compiler_entrypoint(&args, &mut callbacks)
+    });
+    if callbacks.failed {
+        return ExitCode::FAILURE;
+    }
+    code
+}
+
+/// Runs rustc on `args` as cargo asked, with nothing written into the crate: the code the
+/// analysis read, so a crate for the target is told of the tool as the analysis told it.
+fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
+    if for_target(&args) {
+        declare_tool(&mut args);
+    }
+    let Some((rustc, rustc_args)) = args.split_first() else {
+        eprintln!("error: the rustc wrapper was run without a compiler");
+        return ExitCode::FAILURE;
+    };
+    match std::process::Command::new(rustc).args(rustc_args).status() {
+        Ok(status) if status.success() => ExitCode::SUCCESS,
+        Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
+        Err(error) => {
+            eprintln!("error: cannot run rustc: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}

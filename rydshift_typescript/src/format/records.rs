@@ -1,0 +1,256 @@
+//! Formatting trait records selected for concrete types.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_span::SPAN;
+use rydshift_ir::TargetFamily;
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::calls::records::fixed::fixed_namespace;
+use super::super::js::Param as JsParam;
+use super::super::runtime::dynamic::DynRecord;
+use super::super::runtime::fmt::{WriterMethod, fmt_record};
+use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::vec::SortLayoutField;
+use super::super::runtime::{RuntimeType, RuntimeValue};
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The function a formatting bound formats through: `$I32.Display.fmt`.
+    pub(crate) fn fmt_formatter(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        let record = self.fmt_record_for_bound(bound, span)?;
+        Some(self.js.member(record, TraitMethod::Fmt.as_str()))
+    }
+
+    pub(crate) fn fmt_record_for_bound(
+        &self,
+        bound: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        // A trait object behind runtime wrappers is the wrappers beside a vtable: the wrappers'
+        // record is built over a binding the runtime points at that vtable.
+        if let TraitId::Std(StdTrait::Fmt(formatting)) = bound.trait_ref.trait_id
+            && self.fat_tail(&bound.trait_ref.self_ty).is_some()
+            && self.dyn_record.borrow().is_none()
+        {
+            let inner = self.temp("inner");
+            self.dyn_record.replace(Some(inner.clone()));
+            let erased = self.erase_dyn.replace(true);
+            let thin = self.fmt_record_for_bound(bound, span);
+            self.erase_dyn.set(erased);
+            self.dyn_record.replace(None);
+            let build = self.js.arrow_expr(
+                vec![JsParam {
+                    name: inner,
+                    ty: None,
+                    optional: false,
+                }],
+                thin?,
+            );
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Dyn, DynRecord::Wrapped.as_str()),
+                [self.js.string(fmt_record(formatting).as_str()), build],
+            ));
+        }
+        if matches!(bound.source, ProofSource::Vtable { .. })
+            && let Some(inner) = self.dyn_record.borrow().clone()
+        {
+            return Some(self.js.ident(&inner));
+        }
+        if matches!(bound.source, ProofSource::Vtable { .. })
+            && let TraitId::Std(StdTrait::Fmt(formatting)) = bound.trait_ref.trait_id
+        {
+            let record = self.runtime_member(RuntimeValue::Dyn, fmt_record(formatting).as_str());
+            return Some(JsExpression::new_ts_as_expression(
+                SPAN,
+                record,
+                self.std_dictionary_type(&bound.trait_ref),
+                &self.js,
+            ));
+        }
+        if matches!(
+            bound.source,
+            ProofSource::EnclosingBound { .. }
+                | ProofSource::AssociatedTypeBound { .. }
+                | ProofSource::Local(_)
+        ) {
+            return self.trait_record(bound, span);
+        }
+        if let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
+            && let [nested] = bound.nested.as_slice()
+            && nested.trait_ref.trait_id == bound.trait_ref.trait_id
+        {
+            let record = self.fmt_record_for_bound(nested, span)?;
+            return Some(self.record_of_reference(*mutable, pointee, bound, record));
+        }
+        match bound.trait_ref.trait_id {
+            TraitId::Std(StdTrait::Fmt(formatting)) => {
+                // `PhantomData` writes its own name and the name of the type it marks, whatever
+                // the formatter's options.
+                // In generic code the name is that of the layout the site hands on.
+                let name = match &bound.source {
+                    ProofSource::TypeName(name) => Some(self.js.string(name)),
+                    ProofSource::HandedTypeName(site) => {
+                        let handed = self.site_layouts(Some(*site), span).into_iter().next()?;
+                        Some(self.js.member(handed, SortLayoutField::Name.as_str()))
+                    }
+                    ProofSource::Local(_)
+                    | ProofSource::Standard
+                    | ProofSource::Builtin
+                    | ProofSource::EnclosingBound { .. }
+                    | ProofSource::AssociatedTypeBound { .. }
+                    | ProofSource::Vtable { .. } => None,
+                };
+                if let Some(name) = name {
+                    let value = JsParam {
+                        name: "value".to_string(),
+                        ty: Some(self.js.ty_undefined()),
+                        optional: false,
+                    };
+                    let formatter = JsParam {
+                        name: "formatter".to_string(),
+                        ty: Some(self.runtime_type(RuntimeType::Formatter)),
+                        optional: false,
+                    };
+                    let body = self.js.call(
+                        self.runtime_member(RuntimeValue::Formatter, WriterMethod::Text.as_str()),
+                        [
+                            self.js.ident(&formatter.name),
+                            self.js.binary(
+                                self.js.binary(
+                                    self.js.string("PhantomData<"),
+                                    BinaryOperator::Addition,
+                                    name,
+                                ),
+                                BinaryOperator::Addition,
+                                self.js.string(">"),
+                            ),
+                        ],
+                    );
+                    return Some(self.js.object([(
+                        TraitMethod::Fmt.as_str().to_string(),
+                        self.js.arrow_expr(vec![value, formatter], body),
+                    )]));
+                }
+                if let Some(record) = self.nested_std_record(bound, fmt_record(formatting), span) {
+                    return Some(record);
+                }
+                self.fixed_fmt_record(formatting, &bound.trait_ref.self_ty, span)
+            }
+            TraitId::Std(
+                StdTrait::Clone
+                | StdTrait::Copy
+                | StdTrait::PartialEq
+                | StdTrait::Eq
+                | StdTrait::PartialOrd
+                | StdTrait::Ord
+                | StdTrait::Hash
+                | StdTrait::Hasher
+                | StdTrait::BuildHasher
+                | StdTrait::Default
+                | StdTrait::StructuralPartialEq
+                | StdTrait::TrivialClone
+                | StdTrait::Iterator
+                | StdTrait::Sized
+                | StdTrait::MetaSized
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::Unpin
+                | StdTrait::ConstParamTy
+                | StdTrait::DerefPure
+                | StdTrait::Any
+                | StdTrait::Binary(_)
+                | StdTrait::Assign(_)
+                | StdTrait::Unary(_)
+                | StdTrait::Deref
+                | StdTrait::DerefMut
+                | StdTrait::Index
+                | StdTrait::IndexMut
+                | StdTrait::From
+                | StdTrait::FromStr
+                | StdTrait::TryFrom
+                | StdTrait::Into
+                | StdTrait::TryInto
+                | StdTrait::IntoIterator
+                | StdTrait::FromIterator
+                | StdTrait::Drop
+                | StdTrait::Future
+                | StdTrait::Fn
+                | StdTrait::FnMut
+                | StdTrait::FnOnce
+                | StdTrait::Error
+                | StdTrait::Destruct
+                | StdTrait::View(_)
+                | StdTrait::ToString
+                | StdTrait::ToOwned
+                | StdTrait::DoubleEndedIterator
+                | StdTrait::ExactSizeIterator
+                | StdTrait::Sum
+                | StdTrait::Product
+                | StdTrait::Extend
+                | StdTrait::RangeBounds,
+            ) => {
+                self.error(span, "rydshift: this trait is not a formatting trait");
+                None
+            }
+            TraitId::User(_) => {
+                self.error(span, "rydshift: this formatting impl is not generated");
+                None
+            }
+        }
+    }
+
+    fn fixed_fmt_record(
+        &self,
+        formatting: FmtTrait,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        // An `ExitCode` is written as the target it is compiled for holds it.
+        if matches!(ty.peel_references(), Type::Std(StdType::ExitCode, _))
+            && formatting == FmtTrait::Debug
+        {
+            let record = match self.krate.target_family {
+                TargetFamily::Unix => ExitCodeRecord::DebugUnix,
+                TargetFamily::Other => ExitCodeRecord::Debug,
+            };
+            return Some(self.runtime_member(RuntimeValue::ExitCode, record.as_str()));
+        }
+        // A discriminant's `Debug` names the integer it is, which generic code is handed alike.
+        if matches!(ty.peel_references(), Type::Std(StdType::Discriminant, _))
+            && formatting == FmtTrait::Debug
+        {
+            return self.fixed_trait_record(TraitRecordMember::Debug, ty);
+        }
+        let Some(namespace) = fixed_namespace(ty, self.krate.program.integers) else {
+            self.error(
+                span,
+                format!(
+                    "rydshift: formatting this type with `{}` is not generated",
+                    formatting.placeholder()
+                ),
+            );
+            return None;
+        };
+        Some(self.runtime_member(namespace, fmt_record(formatting).as_str()))
+    }
+}
+
+/// The `Debug` records of the runtime's `ExitCode`, one for each way a target holds the status.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum ExitCodeRecord {
+    DebugUnix,
+    Debug,
+}
+
+impl ExitCodeRecord {
+    const fn as_str(self) -> &'static str {
+        match self {
+            Self::DebugUnix => "DebugUnix",
+            Self::Debug => "Debug",
+        }
+    }
+}

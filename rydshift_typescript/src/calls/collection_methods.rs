@@ -1,0 +1,312 @@
+//! Methods of maps, sets, deques and heaps by collection and operation.
+
+use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::Proof;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::cmp::CmpFunction;
+use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::option_result::OptionResultFunction;
+use rydshift_ir::std_item::{StdItem, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::collection_method::{EntryGlue, ValueMember, collection_member};
+use super::super::types::boxed_mutable_reference;
+use super::iterator_functions::hands_item_glue;
+use super::vec::hands_element_glue;
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(crate) fn collection_method(
+        &self,
+        call: CollectionCall,
+        impls: &[Proof],
+        layouts: Option<LayoutSite>,
+        arguments: &[&Expression],
+        mut values: Vec<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let namespace = match call.kind {
+            CollectionKind::HashMap => RuntimeValue::HashMap,
+            CollectionKind::HashSet => RuntimeValue::HashSet,
+            CollectionKind::BTreeMap => RuntimeValue::BTreeMap,
+            CollectionKind::BTreeSet => RuntimeValue::BTreeSet,
+            CollectionKind::VecDeque => RuntimeValue::VecDeque,
+            CollectionKind::BinaryHeap => RuntimeValue::BinaryHeap,
+        };
+        let operation = call.operation;
+        // A collection is built with the records its keys or elements hash and compare by.
+        if matches!(
+            operation,
+            CollectionOperation::New
+                | CollectionOperation::WithCapacity
+                | CollectionOperation::WithHasher
+                | CollectionOperation::WithCapacityAndHasher
+                | CollectionOperation::From
+        ) {
+            values.extend(
+                impls
+                    .iter()
+                    .filter_map(|proof| self.trait_record(proof, span)),
+            );
+            // An empty hash map grows by the size of its entries, in groups of the target's.
+            if operation != CollectionOperation::From {
+                values.extend(self.site_layouts(layouts, span));
+                if matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet) {
+                    values.push(self.table_group());
+                }
+            }
+            let member = collection_member(operation);
+            return js.call(self.runtime_member(namespace, member), values);
+        }
+        let ordered = matches!(
+            call.kind,
+            CollectionKind::BTreeMap | CollectionKind::BTreeSet
+        );
+        let parts: &[Type] = match arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references())
+        {
+            Some(Type::Std(_, parts)) => parts,
+            Some(_) | None => &[],
+        };
+        let (first, second) = (parts.first(), parts.get(1));
+        let map = matches!(
+            call.kind,
+            CollectionKind::HashMap | CollectionKind::BTreeMap
+        );
+        // Values that are objects are handed out themselves, not through a reference object.
+        let direct_values = if map { second } else { first }
+            .is_some_and(|value| !boxed_mutable_reference(value, self.index));
+        let value_member = if map && operation == CollectionOperation::GetMut {
+            Some(ValueMember::Get)
+        } else if map && operation == CollectionOperation::GetOrInsertWith {
+            Some(ValueMember::GetOrInsertWith)
+        } else if map && operation == CollectionOperation::ValuesMut {
+            Some(ValueMember::ValuesMut)
+        } else if map && operation == CollectionOperation::Retain {
+            Some(ValueMember::Retain)
+        } else if (map || call.kind == CollectionKind::VecDeque)
+            && operation == CollectionOperation::IterMut
+        {
+            Some(ValueMember::IterMut)
+        } else {
+            None
+        };
+        let member = match value_member {
+            Some(member) if direct_values => member.as_str(),
+            Some(_) | None => collection_member(operation),
+        };
+        let takes_range = operation == CollectionOperation::Range
+            || (operation == CollectionOperation::Drain && call.kind == CollectionKind::VecDeque);
+        if takes_range
+            && !arguments.get(1).is_some_and(|range| {
+                matches!(
+                    range.ty,
+                    Type::Std(
+                        StdType::Range
+                            | StdType::RangeInclusive
+                            | StdType::RangeFrom
+                            | StdType::RangeTo
+                            | StdType::RangeToInclusive
+                            | StdType::RangeFull
+                            | StdType::RangeView,
+                        _
+                    )
+                )
+            })
+        {
+            return self.rejected(
+                span,
+                "rydshift: this method takes a standard range value; other range bounds are not translated",
+            );
+        }
+        // A range of a tree compares its bounds by the records of what they are of: their order,
+        // then their equality.
+        if ordered && operation == CollectionOperation::Range {
+            let (Some(order), Some(equal)) = (
+                impls
+                    .first()
+                    .and_then(|proof| self.trait_record(proof, span)),
+                impls
+                    .get(1)
+                    .and_then(|proof| self.trait_record(proof, span)),
+            ) else {
+                return self.rejected(span, "rydshift: a range of a tree without its record");
+            };
+            values.push(order);
+            values.push(equal);
+        }
+        if call.kind == CollectionKind::VecDeque && operation == CollectionOperation::Contains {
+            let Some(record) = impls
+                .first()
+                .and_then(|proof| self.trait_record(proof, span))
+            else {
+                return self.rejected(span, "rydshift: VecDeque::contains without its record");
+            };
+            values.push(record);
+        }
+        // The runtime drops what a method removes with the glue it is handed.
+        let glue = |ty: Option<&Type>| ty.and_then(|ty| self.drop_function(ty, span));
+        let entry_glue = || self.entry_glue(first, second, span);
+        // A hash map that makes room may move its entries, and drops those a hash that panics
+        // leaves unplaced.
+        let removes_entries = matches!(
+            operation,
+            CollectionOperation::Clear
+                | CollectionOperation::Retain
+                | CollectionOperation::Extend
+                | CollectionOperation::Append
+                | CollectionOperation::Reserve
+        );
+        match call.kind {
+            CollectionKind::HashMap | CollectionKind::BTreeMap => {
+                // An insert drops the key of an occupied entry, and both when a comparison
+                // panics; a removal drops the key it takes out; an entry the key it is given.
+                // A hash map's entry makes room, which drops the entries a hash that panics
+                // leaves unplaced.
+                let hashed_entry =
+                    call.kind == CollectionKind::HashMap && operation == CollectionOperation::Entry;
+                if hashed_entry
+                    || matches!(
+                        operation,
+                        CollectionOperation::Insert | CollectionOperation::Remove
+                    )
+                {
+                    values.extend(entry_glue());
+                } else if operation == CollectionOperation::Entry {
+                    values.extend(glue(first));
+                } else if operation == CollectionOperation::Drain {
+                    if let (Some(key), Some(value)) = (first, second) {
+                        let entry = Type::Tuple(vec![key.clone(), value.clone()]);
+                        values.extend(self.drop_function(&entry, span));
+                    }
+                } else if removes_entries {
+                    values.extend(entry_glue());
+                }
+            }
+            CollectionKind::HashSet | CollectionKind::BTreeSet => {
+                if removes_entries
+                    || matches!(
+                        operation,
+                        CollectionOperation::Insert
+                            | CollectionOperation::Remove
+                            | CollectionOperation::Drain
+                    )
+                {
+                    values.extend(glue(first));
+                }
+            }
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => {
+                // A heap's pop drops the greatest, and `into_sorted_vec` the heap, when a
+                // comparison panics.
+                let heap_drops = call.kind == CollectionKind::BinaryHeap
+                    && matches!(
+                        operation,
+                        CollectionOperation::Pop | CollectionOperation::IntoSortedVec
+                    );
+                if heap_drops
+                    || matches!(
+                        operation,
+                        CollectionOperation::Clear
+                            | CollectionOperation::Truncate
+                            | CollectionOperation::Drain
+                            | CollectionOperation::Retain
+                    )
+                {
+                    values.extend(glue(first));
+                }
+            }
+        }
+        js.call(self.runtime_member(namespace, member), values)
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The glue of a map's keys and values, for the entries the runtime drops. `None` when
+    /// neither has any.
+    pub(crate) fn entry_glue(
+        &self,
+        key: Option<&Type>,
+        value: Option<&Type>,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let fields: Vec<(String, JsExpression<'a>)> =
+            [(EntryGlue::Key, key), (EntryGlue::Value, value)]
+                .into_iter()
+                .filter_map(|(part, ty)| {
+                    Some((part.as_str().to_string(), self.drop_function(ty?, span)?))
+                })
+                .collect();
+        (!fields.is_empty()).then(|| self.js.object(fields))
+    }
+}
+
+/// Whether the runtime is handed the drop glue of what this function drops. A keyed collection
+/// is not for the entries it is built from.
+pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
+    match item {
+        StdItem::CollectionMethod(call) => {
+            !(call.keyed() && call.operation == CollectionOperation::From)
+        }
+        // The payload an insert replaces is dropped with the glue it is handed.
+        StdItem::OptionResult(function) => matches!(
+            function,
+            OptionResultFunction::OptionInsert
+                | OptionResultFunction::OptionIntoIter
+                | OptionResultFunction::ResultIntoIter
+        ),
+        StdItem::Vec(function) => hands_element_glue(function),
+        // The value a `repeat_n` holds is dropped with the glue it is handed too.
+        StdItem::Iter(function) => hands_item_glue(function) || function == IterFunction::RepeatN,
+        // A collection built from values drops the ones a later one replaces, and an entry
+        // the value it does not keep.
+        StdItem::Collection(function) => matches!(
+            function,
+            CollectionFunction::From(_)
+                | CollectionFunction::Collect(_)
+                | CollectionFunction::CollectOption(_)
+                | CollectionFunction::CollectResult(_)
+                | CollectionFunction::OrInsert(_)
+                | CollectionFunction::InsertEntry(_)
+                | CollectionFunction::OccupiedRemove(_)
+        ),
+        // The value an ordered choice does not give back is dropped with the glue it is handed.
+        StdItem::Cmp(function) => matches!(
+            function,
+            CmpFunction::Max
+                | CmpFunction::Min
+                | CmpFunction::MaxMethod
+                | CmpFunction::MinMethod
+                | CmpFunction::Clamp
+        ),
+        StdItem::Library(function) => matches!(
+            function,
+            LibraryFunction::CmpMaxBy
+                | LibraryFunction::CmpMinBy
+                | LibraryFunction::CmpMaxByKey
+                | LibraryFunction::CmpMinByKey
+        ),
+        StdItem::Cell(_)
+        | StdItem::Any(_)
+        | StdItem::Char(_)
+        | StdItem::Clone(_)
+        | StdItem::Duration(_)
+        | StdItem::Fmt(_)
+        | StdItem::Future(_)
+        | StdItem::Hint(_)
+        | StdItem::Mem(_)
+        | StdItem::Num(_)
+        | StdItem::Ops(_)
+        | StdItem::Panic(_)
+        | StdItem::Range(_)
+        | StdItem::Slice(_)
+        | StdItem::String(_) => false,
+    }
+}

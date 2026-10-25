@@ -24,7 +24,7 @@ pub(super) struct ProcessOutput {
 }
 
 fn is_root(path: &Path) -> bool {
-    path.join("rydshift").is_dir() && path.join("fixtures").is_dir()
+    path.join("rydshift_driver").is_dir() && path.join("fixtures").is_dir()
 }
 
 pub(super) fn workspace_root() -> Result<PathBuf, RunnerError> {

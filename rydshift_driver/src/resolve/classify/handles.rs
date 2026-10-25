@@ -1,0 +1,121 @@
+//! The types of the crate whose values stay in an island: what is written there for each, or
+//! why none can be.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
+
+use rustc_hir::def::DefKind;
+use rustc_hir::def_id::LocalDefId;
+use rustc_middle::ty::{TyCtxt, TypingEnv};
+use rydshift_ir::island::classification::{HandleType, Owner, Why};
+use rydshift_ir::symbol::SymbolId;
+
+use super::home::place;
+use crate::resolve::Resolver;
+
+/// What the struct, enum or union `def` is when its values stay in an island, or why it
+/// cannot be one whose values do.
+fn handle_type(
+    tcx: TyCtxt<'_>,
+    def: LocalDefId,
+    shared: &BTreeSet<PathBuf>,
+) -> Result<HandleType, Why> {
+    if tcx.generics_of(def).count() != 0 {
+        return Err(Why::Generic);
+    }
+    let module = tcx.local_parent(def);
+    if tcx.def_kind(module) != DefKind::Mod {
+        return Err(Why::Local);
+    }
+    let ty = tcx.type_of(def).instantiate_identity().skip_normalization();
+    if tcx.type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), ty) {
+        return Err(Why::Copy);
+    }
+    Ok(HandleType {
+        name: tcx.item_ident(def).to_string(),
+        place: place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
+        exposed: tcx.effective_visibilities(()).is_reachable(def),
+    })
+}
+
+/// Every impl of a trait for each of `handles`, and everything in it.
+pub(super) fn trait_impls(
+    resolver: &Resolver<'_>,
+    handles: &BTreeMap<SymbolId, Result<HandleType, Why>>,
+) -> BTreeMap<SymbolId, BTreeSet<SymbolId>> {
+    let tcx = resolver.tcx;
+    let of_trait = |def: LocalDefId| tcx.def_kind(def) == (DefKind::Impl { of_trait: true });
+    let mut impls: BTreeMap<SymbolId, BTreeSet<SymbolId>> = BTreeMap::new();
+    for (def, symbol) in resolver.symbol_ids.borrow().iter() {
+        let Some(local) = def.as_local() else {
+            continue;
+        };
+        let implementation = if of_trait(local) {
+            local
+        } else {
+            match tcx.opt_local_parent(local) {
+                Some(parent) if of_trait(parent) => parent,
+                Some(_) | None => continue,
+            }
+        };
+        let implemented = tcx
+            .type_of(implementation)
+            .instantiate_identity()
+            .skip_normalization();
+        if let Some(adt) = implemented
+            .ty_adt_def()
+            .and_then(|adt| resolver.symbol_of(adt.did()))
+            .filter(|adt| handles.contains_key(adt))
+        {
+            impls.entry(adt).or_default().insert(*symbol);
+        }
+    }
+    impls
+}
+
+/// The destructor of each of `handles` that has one, with the impl it is in: the island runs it
+/// when it drops a value, and nothing else can.
+pub(super) fn destructors(
+    resolver: &Resolver<'_>,
+    handles: &BTreeMap<SymbolId, Result<HandleType, Why>>,
+) -> BTreeMap<SymbolId, BTreeSet<SymbolId>> {
+    let tcx = resolver.tcx;
+    resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(_, symbol)| handles.contains_key(symbol))
+        .filter_map(|(def, symbol)| {
+            let destructor = tcx.adt_destructor(*def)?.did;
+            let implementation = tcx.parent(destructor);
+            let declared: BTreeSet<SymbolId> = [destructor, implementation]
+                .into_iter()
+                .filter_map(|def| resolver.symbol_of(def))
+                .collect();
+            Some((*symbol, declared))
+        })
+        .collect()
+}
+
+/// Each struct, enum and union of the crate that something in `needy` charges a need to.
+pub(super) fn handle_types(
+    resolver: &Resolver<'_>,
+    needy: &BTreeSet<Owner>,
+    shared: &BTreeSet<PathBuf>,
+) -> BTreeMap<SymbolId, Result<HandleType, Why>> {
+    let tcx = resolver.tcx;
+    resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(_, symbol)| needy.contains(&Owner::Item(**symbol)))
+        .filter_map(|(def, symbol)| {
+            let local = def.as_local()?;
+            matches!(
+                tcx.def_kind(local),
+                DefKind::Struct | DefKind::Enum | DefKind::Union
+            )
+            .then(|| (*symbol, handle_type(tcx, local, shared)))
+        })
+        .collect()
+}

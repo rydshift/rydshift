@@ -117,8 +117,8 @@ pixi run build
 Compile a crate, one TypeScript module per Rust module:
 
 ```bash
-./target/debug/rydshift build --manifest-path path/to/Cargo.toml --out out/
-./target/debug/rydshift build -p my_crate --out out/      # one package of a workspace
+pixi run rydshift build --manifest-path path/to/Cargo.toml --out out/
+pixi run rydshift build -p my_crate --out out/      # one package of a workspace
 ```
 
 A library's root module is `out/index.ts`, and its module `a::b` is
@@ -137,8 +137,8 @@ generated code imports the library's modules from the same output.
 Compile a single file, as a library or as a binary:
 
 ```bash
-./target/debug/rydshift compile src/shapes.rs --out out/
-./target/debug/rydshift compile --bin src/main.rs --out out/
+pixi run rydshift compile src/shapes.rs --out out/
+pixi run rydshift compile --bin src/main.rs --out out/
 ```
 
 Rust that TypeScript cannot express exactly (raw pointers, unions, memory layout
@@ -229,13 +229,14 @@ comments name, each at its line. Pass module names to run a subset:
 ## Project structure
 
 ```
-rydshift/            the compiler: a rustc driver
+rydshift_driver/     the compiler: a rustc driver
   src/driver/        command line, cargo integration, rustc callbacks, island builds
   src/resolve/       rustc's THIR to the Rydshift IR, and what each item needs
-  src/ir/            the IR, independent of rustc and of the output language
+rydshift_ir/         the IR, independent of rustc and of the output language, and
+                     the contract a back end implements
   src/island/        what a back end cannot express, what is set aside for it,
                      and the exports that reach it
-  src/codegen/       back ends; typescript/ prints the IR through an oxc AST
+rydshift_typescript/ the TypeScript back end: prints the IR through an oxc AST
 mirror/typescript/   @rydshift/mirror, the runtime library
 mirror/island/       the Rust every island is compiled with
 rydshift_browser/    the browser for translated Rust: the platform's API, generated

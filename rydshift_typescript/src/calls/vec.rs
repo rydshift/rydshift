@@ -1,0 +1,203 @@
+//! Vec, array, and slice standard-library calls.
+
+use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::Proof;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::vec::VecFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::ReferenceField;
+use super::super::runtime::vec::VecMethod;
+use super::super::types::boxed_mutable_reference;
+
+/// The element type of a vector, an array or a slice, behind any references.
+pub(crate) fn element_of(ty: &Type) -> Option<&Type> {
+    match ty.peel_references() {
+        Type::Array { element, .. } | Type::Slice(element) => Some(element),
+        Type::Std(StdType::Vec, arguments) => arguments.first(),
+        _ => None,
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(crate) fn vec_call(
+        &self,
+        function: VecFunction,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        values: std::vec::IntoIter<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let mut values: Vec<JsExpression<'a>> = values.collect();
+        if function == VecFunction::Extend
+            && let Some(kind) = arguments
+                .first()
+                .and_then(|receiver| CollectionKind::of(&receiver.ty))
+        {
+            let call = CollectionCall {
+                kind,
+                operation: CollectionOperation::Extend,
+            };
+            return self.collection_method(call, impls, None, arguments, values, span);
+        }
+        if function == VecFunction::WithCapacity {
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Vec, VecMethod::New.as_str()),
+                [],
+            );
+        }
+        let receiver_ty = arguments.first().map(|receiver| &receiver.ty);
+        if let (Some(receiver_ty), Some(receiver)) = (receiver_ty, values.first_mut())
+            && matches!(
+                receiver_ty,
+                Type::Reference { mutable: true, pointee }
+                    if boxed_mutable_reference(pointee, self.index)
+            )
+        {
+            let taken = std::mem::replace(receiver, self.js.null());
+            *receiver = self.js.member(taken, ReferenceField::Value.as_str());
+        }
+        // `from_elem` is given the element itself.
+        let element = if function == VecFunction::FromElem {
+            receiver_ty
+        } else {
+            receiver_ty.and_then(element_of)
+        };
+        // A mutable borrow of an element that is an object is the object itself.
+        let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
+        let method = match function {
+            VecFunction::BoxIntoVec | VecFunction::BoxNew | VecFunction::AsSlice => {
+                return match values.into_iter().next() {
+                    Some(value) => value,
+                    None => self.rejected(span, "rydshift: Vec wrapper without a value"),
+                };
+            }
+            VecFunction::WriteBoxViaMove => {
+                return match values.into_iter().nth(1) {
+                    Some(value) => value,
+                    None => self.rejected(span, "rydshift: Box write without a value"),
+                };
+            }
+            VecFunction::New | VecFunction::WithCapacity | VecFunction::BoxNewUninit => {
+                VecMethod::New
+            }
+            // A borrowed vector is iterated in place; an owned one hands its elements over.
+            VecFunction::IntoIter => match receiver_ty {
+                Some(Type::Reference { mutable: true, .. }) if objects => VecMethod::IterMutObjects,
+                Some(Type::Reference { mutable: true, .. }) => VecMethod::IterMut,
+                Some(Type::Reference { mutable: false, .. }) => VecMethod::Iter,
+                Some(_) | None => VecMethod::IntoIter,
+            },
+            VecFunction::Push => VecMethod::Push,
+            VecFunction::Len => VecMethod::Len,
+            VecFunction::Iter => VecMethod::Iter,
+            VecFunction::Pop => VecMethod::Pop,
+            VecFunction::Clear => VecMethod::Clear,
+            VecFunction::First => VecMethod::First,
+            VecFunction::IsEmpty => VecMethod::IsEmpty,
+            VecFunction::ToVec => VecMethod::ToVec,
+            VecFunction::Insert => VecMethod::Insert,
+            VecFunction::Remove => VecMethod::Remove,
+            VecFunction::SwapRemove => VecMethod::SwapRemove,
+            VecFunction::Dedup => VecMethod::Dedup,
+            VecFunction::DedupByKey if objects => VecMethod::DedupByKeyObjects,
+            VecFunction::DedupByKey => VecMethod::DedupByKey,
+            VecFunction::DedupBy if objects => VecMethod::DedupByObjects,
+            VecFunction::DedupBy => VecMethod::DedupBy,
+            VecFunction::Retain => VecMethod::Retain,
+            VecFunction::RetainMut if objects => VecMethod::RetainMutObjects,
+            VecFunction::RetainMut => VecMethod::RetainMut,
+            VecFunction::Truncate => VecMethod::Truncate,
+            VecFunction::Drain => VecMethod::Drain,
+            VecFunction::Splice => VecMethod::Splice,
+            VecFunction::Extend => VecMethod::Extend,
+            VecFunction::ExtendFromSlice => VecMethod::ExtendFromSlice,
+            VecFunction::SplitOff => VecMethod::SplitOff,
+            VecFunction::FromElem => VecMethod::FromElem,
+            VecFunction::Resize => VecMethod::Resize,
+            VecFunction::ResizeWith => VecMethod::ResizeWith,
+        };
+        if matches!(
+            function,
+            VecFunction::Dedup
+                | VecFunction::DedupByKey
+                | VecFunction::ExtendFromSlice
+                | VecFunction::FromElem
+                | VecFunction::Resize
+                | VecFunction::ToVec
+        ) && let Some(record) = impls
+            .first()
+            .and_then(|bound| self.trait_record(bound, span))
+        {
+            values.push(record);
+        }
+        // The runtime drops the elements a method removes with the glue it is handed.
+        if hands_element_glue(function)
+            && method != VecMethod::Iter
+            && method != VecMethod::IterMut
+            && method != VecMethod::IterMutObjects
+        {
+            let element_glue = element.and_then(|element| self.drop_function(element, span));
+            let key_glue = (function == VecFunction::DedupByKey)
+                .then(|| self.key_glue(impls, StdTrait::PartialEq, span))
+                .flatten();
+            match key_glue {
+                Some(key_glue) => {
+                    values.push(element_glue.unwrap_or_else(|| self.js.undefined()));
+                    values.push(key_glue);
+                }
+                None => values.extend(element_glue),
+            }
+        }
+        self.js.call(
+            self.runtime_member(RuntimeValue::Vec, method.as_str()),
+            values,
+        )
+    }
+}
+
+/// Whether the runtime is handed the drop glue of the elements this function drops.
+pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
+    match function {
+        VecFunction::IntoIter
+        | VecFunction::Clear
+        | VecFunction::Dedup
+        | VecFunction::DedupByKey
+        | VecFunction::DedupBy
+        | VecFunction::Retain
+        | VecFunction::RetainMut
+        | VecFunction::Truncate
+        | VecFunction::Drain
+        | VecFunction::Splice
+        | VecFunction::Resize
+        | VecFunction::ResizeWith
+        // What a clone that panics leaves behind is dropped.
+        | VecFunction::ToVec
+        | VecFunction::FromElem => true,
+        VecFunction::New
+        | VecFunction::WithCapacity
+        | VecFunction::BoxIntoVec
+        | VecFunction::Push
+        | VecFunction::WriteBoxViaMove
+        | VecFunction::BoxNewUninit
+        | VecFunction::BoxNew
+        | VecFunction::Len
+        | VecFunction::Iter
+        | VecFunction::Pop
+        | VecFunction::First
+        | VecFunction::IsEmpty
+        | VecFunction::AsSlice
+        | VecFunction::Insert
+        | VecFunction::Remove
+        | VecFunction::SwapRemove
+        | VecFunction::Extend
+        | VecFunction::ExtendFromSlice
+        | VecFunction::SplitOff => false,
+    }
+}

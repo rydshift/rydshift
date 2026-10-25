@@ -1,0 +1,292 @@
+//! String standard calls.
+
+use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::IntegerHolding;
+use rydshift_ir::call::Proof;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::string::StringFunction;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::runtime::integer::IntMethod;
+use super::super::runtime::javascript::ReferenceField;
+use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::{FloatMethod, RuntimeValue, StrMethod};
+use super::records::fixed::fixed_namespace;
+
+/// How a string function reaches the runtime.
+enum StrCall {
+    /// `Str.method(operands)`.
+    Value(StrMethod),
+    /// `text = Str.method(text, operands)`: the runtime returns the text as it is afterwards.
+    Update(StrMethod),
+    /// `[text, result] = Str.method(text, operands)`: the text afterwards, and what the
+    /// function returns.
+    UpdateWithResult(StrMethod),
+    /// `String::new()`.
+    Empty,
+    /// One text value seen as another: the operand itself.
+    Identity,
+    Parse,
+}
+
+fn str_call(function: StringFunction) -> StrCall {
+    match function {
+        StringFunction::New => StrCall::Empty,
+        StringFunction::Deref => StrCall::Identity,
+        StringFunction::Parse => StrCall::Parse,
+        StringFunction::Contains => StrCall::Value(StrMethod::Contains),
+        StringFunction::Trim => StrCall::Value(StrMethod::Trim),
+        StringFunction::IsEmpty => StrCall::Value(StrMethod::IsEmpty),
+        StringFunction::StartsWith => StrCall::Value(StrMethod::StartsWith),
+        StringFunction::Len => StrCall::Value(StrMethod::Len),
+        StringFunction::ToUppercase => StrCall::Value(StrMethod::ToUppercase),
+        StringFunction::StripPrefix => StrCall::Value(StrMethod::StripPrefix),
+        StringFunction::Chars => StrCall::Value(StrMethod::Chars),
+        StringFunction::CharIndices => StrCall::Value(StrMethod::CharIndices),
+        StringFunction::Bytes => StrCall::Value(StrMethod::Bytes),
+        StringFunction::Get => StrCall::Value(StrMethod::GetRange),
+        StringFunction::Find => StrCall::Value(StrMethod::Find),
+        StringFunction::Rfind => StrCall::Value(StrMethod::Rfind),
+        StringFunction::Split => StrCall::Value(StrMethod::Split),
+        StringFunction::SplitWhitespace => StrCall::Value(StrMethod::SplitWhitespace),
+        StringFunction::Lines => StrCall::Value(StrMethod::Lines),
+        StringFunction::TrimStart => StrCall::Value(StrMethod::TrimStart),
+        StringFunction::TrimEnd => StrCall::Value(StrMethod::TrimEnd),
+        StringFunction::TrimMatches => StrCall::Value(StrMethod::TrimMatches),
+        StringFunction::TrimStartMatches => StrCall::Value(StrMethod::TrimStartMatches),
+        StringFunction::TrimEndMatches => StrCall::Value(StrMethod::TrimEndMatches),
+        StringFunction::StripSuffix => StrCall::Value(StrMethod::StripSuffix),
+        StringFunction::Replace => StrCall::Value(StrMethod::Replace),
+        StringFunction::ToLowercase => StrCall::Value(StrMethod::ToLowercase),
+        StringFunction::EndsWith => StrCall::Value(StrMethod::EndsWith),
+        StringFunction::Repeat => StrCall::Value(StrMethod::Repeat),
+        StringFunction::SplitOnce => StrCall::Value(StrMethod::SplitOnce),
+        StringFunction::AsBytes => StrCall::Value(StrMethod::AsBytes),
+        StringFunction::ToAsciiUppercase => StrCall::Value(StrMethod::ToAsciiUppercase),
+        StringFunction::ToAsciiLowercase => StrCall::Value(StrMethod::ToAsciiLowercase),
+        StringFunction::EqIgnoreAsciiCase => StrCall::Value(StrMethod::EqIgnoreAsciiCase),
+        StringFunction::Index => StrCall::Value(StrMethod::SliceRange),
+        StringFunction::Push => StrCall::Update(StrMethod::Push),
+        StringFunction::PushStr => StrCall::Update(StrMethod::PushStr),
+        StringFunction::Insert => StrCall::Update(StrMethod::Insert),
+        StringFunction::InsertStr => StrCall::Update(StrMethod::InsertStr),
+        StringFunction::Truncate => StrCall::Update(StrMethod::Truncate),
+        StringFunction::Clear => StrCall::Update(StrMethod::Clear),
+        StringFunction::Retain => StrCall::Update(StrMethod::Retain),
+        StringFunction::Remove => StrCall::UpdateWithResult(StrMethod::Remove),
+        StringFunction::Pop => StrCall::UpdateWithResult(StrMethod::Pop),
+        StringFunction::SplitOff => StrCall::UpdateWithResult(StrMethod::SplitOff),
+        StringFunction::Drain => StrCall::UpdateWithResult(StrMethod::DrainIterRange),
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(crate) fn string_call(
+        &self,
+        function: StringFunction,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        output: &Type,
+        span: SpanId,
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let call = match (str_call(function), self.krate.program.integers) {
+            (StrCall::Value(StrMethod::CharIndices), IntegerHolding::Bigint) => {
+                StrCall::Value(StrMethod::CharIndicesWide)
+            }
+            (call, _) => call,
+        };
+        match call {
+            // A slice of text is read at the range it is indexed by.
+            StrCall::Value(StrMethod::SliceRange) => js.call(
+                self.runtime_member(RuntimeValue::Str, StrMethod::SliceRange.as_str()),
+                self.indexed_operands(values, arguments),
+            ),
+            StrCall::Value(method) => js.call(
+                self.runtime_member(RuntimeValue::Str, method.as_str()),
+                values,
+            ),
+            StrCall::Update(method) => {
+                let Some((text, updated)) = self.string_update(method, arguments, values) else {
+                    return self.rejected(span, "rydshift: a string mutation without a receiver");
+                };
+                let target = js.target_member(js.ident(&text), ReferenceField::Value.as_str());
+                self.push(js.expr_stmt(js.assign(target, updated)));
+                js.undefined()
+            }
+            StrCall::UpdateWithResult(method) => {
+                let Some((text, updated)) = self.string_update(method, arguments, values) else {
+                    return self.rejected(span, "rydshift: a string mutation without a receiver");
+                };
+                let pair = self.spill(
+                    "stringMutation",
+                    updated,
+                    &Type::Tuple(vec![Type::Std(StdType::String, Vec::new()), output.clone()]),
+                );
+                let target = js.target_member(js.ident(&text), ReferenceField::Value.as_str());
+                self.push(
+                    js.expr_stmt(js.assign(target, js.index(js.ident(&pair), js.number(0.0)))),
+                );
+                js.index(js.ident(&pair), js.number(1.0))
+            }
+            StrCall::Empty => js.string(""),
+            StrCall::Identity => match values.next() {
+                Some(value) => value,
+                None => self.rejected(span, "rydshift: a text conversion without a value"),
+            },
+            StrCall::Parse => self.string_parse(impls, output, span, values),
+        }
+    }
+
+    /// The receiver of a mutating `String` method, held in a binding, and the runtime call
+    /// that computes the text it holds afterwards.
+    fn string_update(
+        &self,
+        method: StrMethod,
+        arguments: &[&Expression],
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+    ) -> Option<(String, JsExpression<'a>)> {
+        let js = &self.js;
+        let (receiver, argument) = (values.next()?, arguments.first()?);
+        let text = self.spill("string", receiver, &argument.ty);
+        let mut operands = vec![js.member(js.ident(&text), ReferenceField::Value.as_str())];
+        operands.extend(values);
+        let updated = js.call(
+            self.runtime_member(RuntimeValue::Str, method.as_str()),
+            operands,
+        );
+        Some((text, updated))
+    }
+
+    fn string_parse(
+        &self,
+        impls: &[Proof],
+        output: &Type,
+        span: SpanId,
+        values: std::vec::IntoIter<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let Type::Std(StdType::Result, arguments) = output.peel_references() else {
+            return self.rejected(span, "rydshift: str::parse without a Result output");
+        };
+        match arguments.first() {
+            Some(Type::Int(int)) => js.call(self.int_method(*int, IntMethod::FromStr), values),
+            Some(Type::Float(float)) => js.call(
+                self.runtime_member(
+                    RuntimeValue::of_float(*float),
+                    FloatMethod::FromStr.as_str(),
+                ),
+                values,
+            ),
+            // Any other type is parsed by its own `FromStr`: one of the program's, one generic
+            // code is handed, and `bool`, `char` and `String`, whose records the runtime has.
+            Some(
+                Type::Adt(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Bool
+                | Type::Char
+                | Type::Std(StdType::String, _),
+            ) => {
+                let Some(record) = impls
+                    .first()
+                    .and_then(|proof| self.trait_record(proof, span))
+                else {
+                    return self.rejected(span, "rydshift: str::parse has no FromStr proof");
+                };
+                js.call(js.member(record, TraitMethod::FromStr.as_str()), values)
+            }
+            Some(
+                Type::Unit
+                | Type::Never
+                | Type::Str
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Std(_, _),
+            )
+            | None => self.rejected(span, "rydshift: str::parse into a type with no FromStr"),
+        }
+    }
+
+    /// `AddAssign::add_assign(&mut target, value)` and its like: the target is read through
+    /// its reference, combined, and written back.
+    pub(crate) fn compound_assign_call(
+        &self,
+        op: BinaryOp,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let (Some(receiver), Some(operand), Some(argument)) =
+            (values.next(), values.next(), arguments.first())
+        else {
+            return self.rejected(span, "rydshift: compound assignment without its operands");
+        };
+        let target_ty = argument.ty.peel_references();
+        // A type parameter assigns through the record of its bound.
+        if matches!(target_ty, Type::Parameter(_) | Type::Projection { .. }) {
+            let (Some(record), Some(method)) = (
+                impls
+                    .first()
+                    .and_then(|proof| self.trait_record(proof, span)),
+                TraitMethod::of_assign(op),
+            ) else {
+                return self.rejected(span, "rydshift: compound assignment without its record");
+            };
+            return self
+                .js
+                .call(self.js.member(record, method.as_str()), [receiver, operand]);
+        }
+        let name = self.spill("target", receiver, &argument.ty);
+        let current = self
+            .js
+            .member(self.js.ident(&name), ReferenceField::Value.as_str());
+        let value = match (op, target_ty) {
+            (BinaryOp::Add, Type::Std(StdType::String, _)) => self.js.call(
+                self.runtime_member(RuntimeValue::Str, StrMethod::PushStr.as_str()),
+                [current, operand],
+            ),
+            (_, Type::Int(_) | Type::Float(_) | Type::Bool) => {
+                self.binary(op, current, operand, target_ty, None, span)
+            }
+            (_, Type::Std(StdType::Duration | StdType::Instant | StdType::SystemTime, _)) => {
+                let (Some(namespace), Some(record), Some(method)) = (
+                    fixed_namespace(target_ty, self.krate.program.integers),
+                    TraitRecordMember::of_binary(op),
+                    TraitMethod::of_binary(op),
+                ) else {
+                    return self.rejected(span, "rydshift: a comparison is not an assignment");
+                };
+                self.js.call(
+                    self.js.member(
+                        self.runtime_member(namespace, record.as_str()),
+                        method.as_str(),
+                    ),
+                    [current, operand],
+                )
+            }
+            _ => {
+                return self.rejected(
+                    span,
+                    "rydshift: this compound assignment on a standard type is not generated",
+                );
+            }
+        };
+        let target = self
+            .js
+            .target_member(self.js.ident(&name), ReferenceField::Value.as_str());
+        self.push(self.js.expr_stmt(self.js.assign(target, value)));
+        self.js.undefined()
+    }
+}

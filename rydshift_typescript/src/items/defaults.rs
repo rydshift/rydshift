@@ -1,0 +1,401 @@
+//! Built-in `Copy` and `Default` behavior.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_span::SPAN;
+use rydshift_ir::adt::{Adt, AdtKind};
+use rydshift_ir::backend::Codegen;
+use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::calls::instantiate::instantiate_type;
+use super::super::js::Param as JsParam;
+use super::super::runtime::javascript::{ArrayMember, ResultField};
+use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::{RuntimeValue, TupleMethod};
+use super::super::types::is_bigint;
+use super::super::{TsCodegen, index_number};
+use super::copies::{ResultVariantCopy, bound_part};
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(crate) fn copy_value(
+        &self,
+        value: JsExpression<'a>,
+        ty: &Type,
+        bound_parts: &[Proof],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if let Some(proof) = bound_part(bound_parts, ty) {
+            return self.copy_through_proof(value, proof, span);
+        }
+        if matches!(ty, Type::Reference { .. } | Type::Function { .. }) {
+            return value;
+        }
+        match ty.peel_references() {
+            Type::Parameter(_) => self.rejected(span, "rydshift: a Copy parameter has no proof"),
+            Type::Projection { .. } => {
+                self.rejected(span, "rydshift: a Copy projection has no proof")
+            }
+            // A value that stays in an island is never `Copy`, and is copied by none of these.
+            Type::Adt(symbol, _)
+                if self
+                    .index
+                    .adt(*symbol)
+                    .and_then(Adt::fields)
+                    .is_some_and(|adt| {
+                        adt.variants.iter().all(|variant| variant.fields.is_empty())
+                    }) =>
+            {
+                value
+            }
+            Type::Adt(symbol, arguments)
+                if self
+                    .index
+                    .adt(*symbol)
+                    .and_then(Adt::fields)
+                    .is_some_and(|adt| adt.kind == AdtKind::Struct && adt.variants.len() == 1) =>
+            {
+                let name = self.spill("copy", value, ty);
+                let Some(adt) = self.index.adt(*symbol).and_then(Adt::fields) else {
+                    return self.rejected(span, "rydshift: copied type has no declaration");
+                };
+                let Some(variant) = adt.variants.first() else {
+                    return self.rejected(span, "rydshift: copied struct has no variant");
+                };
+                let fields: Option<Vec<_>> = variant
+                    .fields
+                    .iter()
+                    .enumerate()
+                    .map(|(index, field)| {
+                        let key = self.naming.fields.get(&(*symbol, 0, index))?.clone();
+                        let field_ty = instantiate_type(&field.ty, arguments);
+                        let value = self.js.member(self.js.ident(&name), &key);
+                        Some((key, self.copy_value(value, &field_ty, bound_parts, span)))
+                    })
+                    .collect();
+                let Some(fields) = fields else {
+                    return self.rejected(span, "rydshift: copied field has no output name");
+                };
+                self.checked_adt_literal(self.js.object(fields), ty, false)
+            }
+            Type::Adt(symbol, arguments)
+                if self
+                    .index
+                    .adt(*symbol)
+                    .and_then(Adt::fields)
+                    .is_some_and(|adt| {
+                        adt.kind == AdtKind::Enum
+                            && adt
+                                .variants
+                                .iter()
+                                .any(|variant| !variant.fields.is_empty())
+                    }) =>
+            {
+                match self.copy_enum(value, *symbol, arguments, ty, bound_parts, span) {
+                    Some(value) => value,
+                    None => self.rejected(span, "rydshift: copied enum is incomplete"),
+                }
+            }
+            Type::Array { element, length: _ } if self.identity_clone(element) => self
+                .js
+                .call(self.js.member(value, ArrayMember::Slice.as_str()), []),
+            Type::Array { element, .. } => {
+                let parameter = self.temp("element");
+                let mut copied = None;
+                let mut statements = self.collect(|| {
+                    copied = Some(self.copy_value(
+                        self.js.ident(&parameter),
+                        element,
+                        bound_parts,
+                        span,
+                    ));
+                });
+                statements.push(self.js.ret(copied));
+                self.js.call(
+                    self.js.member(value, ArrayMember::Map.as_str()),
+                    [self.js.arrow(
+                        vec![JsParam {
+                            name: parameter,
+                            ty: Some(self.compile_type(element)),
+                            optional: false,
+                        }],
+                        Some(self.compile_type(element)),
+                        statements,
+                    )],
+                )
+            }
+            Type::Tuple(fields) if fields.iter().all(|field| self.identity_clone(field)) => {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Tuple, TupleMethod::Copy.as_str()),
+                    [value],
+                )
+            }
+            Type::Tuple(fields) => {
+                let name = self.spill("copy", value, ty);
+                let copied = self
+                    .js
+                    .array(fields.iter().enumerate().map(|(index, field)| {
+                        let value = self
+                            .js
+                            .index(self.js.ident(&name), self.js.number(index_number(index)));
+                        self.copy_value(value, field, bound_parts, span)
+                    }));
+                JsExpression::new_ts_as_expression(SPAN, copied, self.compile_type(ty), &self.js)
+            }
+            Type::Std(StdType::ExitCode | StdType::Utf8Error, _) => value,
+            Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop, arguments) => {
+                match arguments.first() {
+                    Some(held) => self.copy_value(value, held, bound_parts, span),
+                    None => {
+                        self.rejected(span, "rydshift: a copied wrapper without its value's type")
+                    }
+                }
+            }
+            Type::Std(StdType::Option, arguments)
+                if arguments
+                    .iter()
+                    .all(|argument| self.identity_clone(argument)) =>
+            {
+                value
+            }
+            Type::Std(StdType::Option, arguments) => {
+                let Some(payload) = arguments.first() else {
+                    return self.rejected(span, "rydshift: Option without a payload type");
+                };
+                let name = self.spill("copy", value, ty);
+                let absent = self.js.binary(
+                    self.js.ident(&name),
+                    BinaryOperator::StrictEquality,
+                    self.js.null(),
+                );
+                self.js.conditional(
+                    absent,
+                    self.js.null(),
+                    self.copy_option_present(&name, payload, ty, bound_parts, span),
+                )
+            }
+            Type::Std(StdType::Result, arguments)
+                if arguments
+                    .iter()
+                    .all(|argument| self.identity_clone(argument)) =>
+            {
+                self.js.object_with_spread(value, Vec::new())
+            }
+            Type::Std(StdType::Result, arguments) => {
+                let (Some(ok_ty), Some(error_ty)) = (arguments.first(), arguments.get(1)) else {
+                    return self.rejected(span, "rydshift: Result without both payload types");
+                };
+                let name = self.spill("result", value, ty);
+                self.js.conditional(
+                    self.js
+                        .member(self.js.ident(&name), ResultField::Ok.as_str()),
+                    self.copy_result_variant(ResultVariantCopy {
+                        name: &name,
+                        field: ResultField::Value,
+                        payload_ty: ok_ty,
+                        constructor: RuntimeValue::Ok,
+                        result_ty: ty,
+                        bound_parts,
+                        span,
+                    }),
+                    self.copy_result_variant(ResultVariantCopy {
+                        name: &name,
+                        field: ResultField::Error,
+                        payload_ty: error_ty,
+                        constructor: RuntimeValue::Err,
+                        result_ty: ty,
+                        bound_parts,
+                        span,
+                    }),
+                )
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Function { .. }
+            | Type::Std(
+                StdType::String
+                | StdType::Ordering
+                | StdType::Alignment
+                | StdType::FmtArgument
+                | StdType::Context
+                | StdType::Duration
+                | StdType::Instant
+                | StdType::SystemTime
+                | StdType::PhantomData
+                | StdType::TryFromIntError
+                | StdType::CharTryFromError,
+                _,
+            ) => value,
+            // A `Poll` and a `Bound` are never changed in place, so one of values that are their
+            // own copies is its own copy.
+            Type::Std(StdType::Poll | StdType::Bound, arguments)
+                if arguments
+                    .iter()
+                    .all(|argument| self.identity_clone(argument)) =>
+            {
+                value
+            }
+            Type::Std(StdType::Bound, arguments) => {
+                self.copy_holder(value, RuntimeValue::Bound, arguments, bound_parts, span)
+            }
+            Type::Std(StdType::Reverse, arguments) => {
+                self.copy_holder(value, RuntimeValue::Reverse, arguments, bound_parts, span)
+            }
+            Type::Std(StdType::Range, arguments) => {
+                self.copy_holder(value, RuntimeValue::Range, arguments, bound_parts, span)
+            }
+            Type::Std(StdType::RangeInclusive, arguments) => self.copy_holder(
+                value,
+                RuntimeValue::RangeInclusive,
+                arguments,
+                bound_parts,
+                span,
+            ),
+            Type::Std(StdType::RangeFrom, arguments) => {
+                self.copy_holder(value, RuntimeValue::RangeFrom, arguments, bound_parts, span)
+            }
+            Type::Std(StdType::RangeTo, arguments) => {
+                self.copy_holder(value, RuntimeValue::RangeTo, arguments, bound_parts, span)
+            }
+            Type::Std(StdType::RangeToInclusive, arguments) => self.copy_holder(
+                value,
+                RuntimeValue::RangeToInclusive,
+                arguments,
+                bound_parts,
+                span,
+            ),
+            Type::Std(StdType::RangeFull, _) => self.js.call(
+                self.js.member(
+                    self.runtime_member(RuntimeValue::RangeFull, TraitRecordMember::Clone.as_str()),
+                    TraitMethod::Clone.as_str(),
+                ),
+                [value],
+            ),
+            Type::Adt(_, _)
+            | Type::Slice(_)
+            | Type::TraitObject(_)
+            | Type::Std(_, _)
+            | Type::Host(_) => self.rejected(
+                span,
+                "rydshift: copying a value of this type is not generated",
+            ),
+        }
+    }
+
+    /// Copies a parameter or a projection by the record its own proof names.
+    /// A range or a `Reverse` copied through the runtime record of its kind, given the record of
+    /// what it holds.
+    fn copy_holder(
+        &self,
+        value: JsExpression<'a>,
+        namespace: RuntimeValue,
+        arguments: &[Type],
+        bound_parts: &[Proof],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(element) = arguments.first() else {
+            return self.rejected(
+                span,
+                "rydshift: a copied range or `Reverse` has no type of what it holds",
+            );
+        };
+        let record = match bound_part(bound_parts, element) {
+            Some(proof) => self.trait_record(proof, span),
+            None => self.fixed_trait_record(TraitRecordMember::Clone, element),
+        };
+        let Some(record) = record else {
+            return self.rejected(
+                span,
+                "rydshift: what a copied range or `Reverse` holds has no Copy proof",
+            );
+        };
+        self.js.call(
+            self.js.member(
+                self.js.call(
+                    self.runtime_member(namespace, TraitRecordMember::Clone.as_str()),
+                    [record],
+                ),
+                TraitMethod::Clone.as_str(),
+            ),
+            [value],
+        )
+    }
+
+    fn copy_through_proof(
+        &self,
+        value: JsExpression<'a>,
+        proof: &Proof,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(record) = self.trait_record(proof, span) else {
+            return self.js.undefined();
+        };
+        self.js
+            .call(self.js.member(record, TraitMethod::Clone.as_str()), [value])
+    }
+
+    /// The default value of `ty`. One the language gives is written out; any other is the
+    /// `default` of the impl that `proof` selects.
+    pub(crate) fn proved_default(
+        &self,
+        ty: &Type,
+        proof: Option<&Proof>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if let Some(value) = self.written_default(ty) {
+            return value;
+        }
+        let Some(record) = proof.and_then(|proof| self.trait_record(proof, span)) else {
+            return self.rejected(span, "rydshift: `Default` for this type has no proof");
+        };
+        self.js
+            .call(self.js.member(record, TraitMethod::Default.as_str()), [])
+    }
+
+    pub(crate) fn default_value(&self, ty: &Type, span: SpanId) -> JsExpression<'a> {
+        self.written_default(ty).unwrap_or_else(|| {
+            self.rejected(span, "rydshift: `Default` for this type is not generated")
+        })
+    }
+
+    /// The default value of a type whose default is a literal.
+    fn written_default(&self, ty: &Type) -> Option<JsExpression<'a>> {
+        Some(match ty {
+            Type::Bool => self.js.bool(false),
+            Type::Char | Type::Str | Type::Std(StdType::String, _) => self.js.string(""),
+            Type::Int(int) if !is_bigint(*int, self.krate.program.integers) => self.js.number(0.0),
+            Type::Float(_) => self.js.number(0.0),
+            Type::Std(StdType::Option, _) => self.js.null(),
+            Type::Std(StdType::Vec, _) => self.js.array([]),
+            Type::Reference { pointee, .. } if matches!(pointee.peel_references(), Type::Str) => {
+                self.js.string("")
+            }
+            Type::Reference { pointee, .. }
+                if matches!(pointee.peel_references(), Type::Slice(_)) =>
+            {
+                self.js.array([])
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Int(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Std(_, _) => return None,
+        })
+    }
+}

@@ -17,7 +17,13 @@ codegen-backend = "cranelift"
 # unwind through the driver, fixture panics are compared against the generated
 # code's, and what an island stands on catches the panics of the code it runs.
 # Cranelift does not emit unwind tables.
-[profile.dev.package.rydshift]
+[profile.dev.package.rydshift_driver]
+codegen-backend = "llvm"
+
+[profile.dev.package.rydshift_ir]
+codegen-backend = "llvm"
+
+[profile.dev.package.rydshift_typescript]
 codegen-backend = "llvm"
 
 [profile.dev.package.mirror_island]

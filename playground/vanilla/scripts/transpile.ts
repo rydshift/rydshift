@@ -60,8 +60,8 @@ async function main(): Promise<void> {
 
 	console.log("[2/3] Compiling Rust to TypeScript...");
 	await run(
-		"cargo",
-		["run", "--quiet", "--bin", "rydshift", "--", "build", "--manifest-path", MANIFEST, "--out", GENERATED_DIR],
+		"pixi",
+		["run", "rydshift", "build", "--manifest-path", MANIFEST, "--out", GENERATED_DIR],
 		ROOT_DIR,
 	);
 

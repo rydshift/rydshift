@@ -39,7 +39,7 @@ fn run(config: Config) -> Result<bool, RunnerError> {
     let started = Instant::now();
     let root = workspace_root()?;
     let tools = Tools {
-        rydshift: required_binary(&root, "rydshift")?,
+        rydshift: required_binary(&root, "rydshift-driver")?,
         fixture_probe: required_binary(&root, "fixture-probe")?,
         root,
     };

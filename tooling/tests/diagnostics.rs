@@ -8,13 +8,19 @@ use std::path::{Path, PathBuf};
 
 const PREFIX: &str = "rydshift: ";
 const LISTED: &str = "tests/diagnostics.txt";
+/// The crates of the compiler, whose sources give the diagnostics.
+const COMPILER: [&str; 3] = ["rydshift_driver", "rydshift_ir", "rydshift_typescript"];
 
 #[test]
 fn every_diagnostic_is_expected_by_a_program_or_listed() -> Result<(), String> {
     let tooling = Path::new(env!("CARGO_MANIFEST_DIR"));
     let root = tooling.join("..");
     let mut messages = BTreeSet::new();
-    for file in files(&root.join("rydshift/src"))? {
+    let mut sources = Vec::new();
+    for krate in COMPILER {
+        sources.extend(files(&root.join(krate).join("src"))?);
+    }
+    for file in sources {
         // A module of unit tests holds their inputs.
         if file.components().any(|part| part.as_os_str() == "tests") {
             continue;

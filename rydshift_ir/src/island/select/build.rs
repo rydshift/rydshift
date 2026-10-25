@@ -1,0 +1,117 @@
+//! What the build of an island is told: what is written into which module, and what every
+//! export stands on.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+use super::super::classification::{Candidate, Classification, Place, Record};
+use super::super::manifest::{Injection, IslandBuild, Position, crate_key};
+use super::super::shim::{
+    Exported, Released, entries_module, exports_module, support_module, wire_files, wire_module,
+};
+use super::Export;
+use crate::backend::IslandHost;
+use crate::need::Need;
+use crate::symbol::SymbolId;
+
+/// What is written into one module.
+#[derive(Default)]
+struct Written<'selection> {
+    functions: Vec<Exported<'selection>>,
+    records: Vec<&'selection Record>,
+    released: Vec<Released<'selection>>,
+}
+
+/// The build of the island `islands` are exports of: an export for each beside the function
+/// it reaches, the codec of each struct and enum that crosses beside its type, the export
+/// that drops each value that stays in the island beside its type, and what those stand on
+/// in the crate's root.
+pub(super) fn build<'selection>(
+    host: &IslandHost,
+    classification: &'selection Classification,
+    root: &Path,
+    islands: &[(&'selection Export, &'selection Candidate)],
+    opaque: &'selection BTreeMap<SymbolId, Option<String>>,
+) -> IslandBuild {
+    let session = &classification.session;
+    let mut modules: BTreeMap<&Place, Written<'_>> = BTreeMap::new();
+    let mut crossing: BTreeSet<SymbolId> = BTreeSet::new();
+    for (export, candidate) in islands {
+        modules
+            .entry(&candidate.home.place)
+            .or_default()
+            .functions
+            .push(Exported {
+                export: &export.name,
+                function: format!("island_{}", export.symbol.index),
+                crossing: &candidate.crossing,
+                home: &candidate.home,
+            });
+        crossing.extend(&candidate.records);
+    }
+    for record in crossing
+        .iter()
+        .filter_map(|symbol| classification.records.get(symbol))
+    {
+        modules
+            .entry(&record.place)
+            .or_default()
+            .records
+            .push(record);
+    }
+    let mut released = Vec::new();
+    for (symbol, export) in opaque {
+        if let (Some(export), Some(Ok(handle))) = (export, classification.handles.get(symbol)) {
+            released.push(export.clone());
+            modules
+                .entry(&handle.place)
+                .or_default()
+                .released
+                .push(Released {
+                    export,
+                    function: format!("drop_{}", symbol.index),
+                    name: &handle.name,
+                });
+        }
+    }
+    let mut injections: Vec<Injection> = modules
+        .into_iter()
+        .map(|(place, written)| Injection {
+            file: place.file.clone(),
+            position: place.position,
+            source: exports_module(&written.functions, &written.records, &written.released),
+        })
+        .collect();
+    let key = crate_key(session.unit, &session.crate_name);
+    for source in [support_module(), wire_module(), entries_module(&key)] {
+        injections.push(Injection {
+            file: root.to_path_buf(),
+            position: Position::End,
+            source,
+        });
+    }
+    // Whatever is set aside is compiled into the island, so one item with threads is enough
+    // for every thread of it to share its memory.
+    let threads = classification
+        .needs
+        .iter()
+        .flat_map(|item| &item.sites)
+        .any(|site| site.need == Need::Threads);
+    IslandBuild {
+        target: if threads { host.threaded } else { host.target },
+        provides: host.provides.clone(),
+        overflow_checks: session.overflow_checks,
+        debug_assertions: session.debug_assertions,
+        panics: session.panics,
+        exports: islands
+            .iter()
+            .map(|(export, _)| export.name.clone())
+            .chain(released)
+            .collect(),
+        root: root.to_path_buf(),
+        injections,
+        files: wire_files(root),
+        layouts: classification.layouts.clone(),
+        foreign: classification.foreign.clone(),
+    }
+}

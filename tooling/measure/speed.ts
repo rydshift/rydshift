@@ -24,7 +24,7 @@ const { values, positionals } = parseArgs({
 if (positionals.length === 0 || values.mirror.length === 0) {
 	throw new Error("usage: node speed.ts --mirror <label>=<index.ts> [--mirror ...] <program.rs> ...");
 }
-const RYDSHIFT = process.env.RYDSHIFT_BIN ?? resolve(ROOT, "target/debug/rydshift");
+const RYDSHIFT = process.env.RYDSHIFT_BIN ?? resolve(ROOT, "target/debug/rydshift-driver");
 const WORK = resolve(ROOT, "target/measure");
 
 interface Runtime { label: string; index: string }

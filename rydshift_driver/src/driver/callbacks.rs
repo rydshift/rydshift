@@ -1,0 +1,270 @@
+//! What rydshift does inside a rustc session, once rustc has analysed the crate.
+
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+use rustc_driver::Compilation;
+use rustc_hir::def_id::LOCAL_CRATE;
+use rustc_interface::interface::Compiler;
+use rustc_middle::ty::TyCtxt;
+use rydshift_ir::Origin;
+use rydshift_ir::backend::Backend;
+use rydshift_ir::island::manifest::{Manifest, Unit};
+use rydshift_ir::island::path::Forced;
+use rydshift_ir::link::{ItemPath, PackageId};
+use rydshift_ir::translation::Translation;
+use rydshift_typescript::{TypeScript, Wasm};
+
+use super::island::write_manifest;
+use super::link::{Reach, linked_crates, write_library, write_reach};
+use super::packaging::Kept;
+use crate::pipeline::{Analyzed, Resolved};
+use crate::resolve::local_crate_key;
+
+/// What the crate a session analyses is to the build.
+pub(super) enum Role {
+    /// A crate of the package being built, translated whole and written to `out`.
+    Package {
+        out: PathBuf,
+        /// What `[island]` sets aside of the crate.
+        forced: Forced,
+        /// Where the manifest of a crate with an island is kept for the build that follows,
+        /// when one follows.
+        manifests: Option<PathBuf>,
+        /// Where the crate says which items of its dependencies it reaches, when it has
+        /// dependencies that are generated after it.
+        reach: Option<PathBuf>,
+        /// What the build is told of the crate when it packages it to publish.
+        packaging: Option<Packaging>,
+    },
+    /// A crate the package depends on. Its IR is kept for the crates that link it, and what
+    /// they reach of it is generated once the build has analysed them, at `origin`.
+    Dependency {
+        origin: Origin,
+        /// The items a published translation of it does not have.
+        absent: BTreeSet<ItemPath>,
+    },
+}
+
+/// A library packaged to publish: every item of it that can be translated is generated, and
+/// what cannot be is left out of the package rather than failing the build.
+pub(super) struct Packaging {
+    /// Where the session keeps what it says of the package.
+    pub(super) kept: PathBuf,
+    /// The features the library is built with.
+    pub(super) features: Vec<String>,
+}
+
+pub(super) struct Callbacks {
+    pub(super) role: Role,
+    pub(super) wasm: Wasm,
+    /// What `[translation]` decides of the crate.
+    pub(super) translation: Translation,
+    /// Where each crate leaves its IR for the crates that link it, when it is built with them.
+    pub(super) links: Option<PathBuf>,
+    pub(super) after: Compilation,
+    pub(super) failed: bool,
+}
+
+/// Runs rustc with `callbacks`, which are told what it analyses.
+pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> ExitCode {
+    args.push("-Zno-steal-thir".to_string());
+    super::tool::declare_tool(&mut args);
+    let code = rustc_driver::catch_with_exit_code(|| {
+        rustc_driver::compiler_entrypoint(&args, &mut callbacks)
+    });
+    if callbacks.failed {
+        return ExitCode::FAILURE;
+    }
+    code
+}
+
+impl rustc_driver::Callbacks for Callbacks {
+    fn after_analysis<'tcx>(&mut self, _compiler: &Compiler, tcx: TyCtxt<'tcx>) -> Compilation {
+        if tcx.dcx().has_errors().is_some() {
+            return Compilation::Stop;
+        }
+        match self.analyse(tcx) {
+            Ok(()) if !self.failed => self.after,
+            Ok(()) => Compilation::Stop,
+            Err(message) => {
+                tcx.dcx().err(message);
+                self.failed = true;
+                Compilation::Stop
+            }
+        }
+    }
+}
+
+impl Callbacks {
+    fn analyse(&mut self, tcx: TyCtxt<'_>) -> Result<(), String> {
+        let backend = TypeScript { wasm: self.wasm };
+        let mut analyzed = match &self.role {
+            Role::Package {
+                packaging: None, ..
+            } => Analyzed::new(tcx),
+            Role::Package {
+                packaging: Some(_), ..
+            } => Analyzed::packaged(tcx),
+            Role::Dependency { origin, absent } => {
+                Analyzed::dependency(tcx, origin.clone(), absent.clone())
+            }
+        };
+        if let Some(links) = &self.links {
+            let linked =
+                linked_crates(links, tcx).map_err(|message| format!("rydshift: {message}"))?;
+            analyzed = analyzed.linking(linked);
+        }
+        analyzed = analyzed.translating(self.translation.clone());
+        let no_islands = Forced::default();
+        let forced = match &self.role {
+            Role::Package { forced, .. } => forced,
+            Role::Dependency { .. } => &no_islands,
+        };
+        let resolved = analyzed
+            .classify(forced)
+            .select(&backend.capabilities())
+            .resolve();
+        // A library is handed on to the crates that link it, which are analysed after it.
+        if let Some(links) = &self.links
+            && tcx.entry_fn(()).is_none()
+        {
+            // Cargo names the package a crate is of in every session it runs.
+            let package = std::env::var("CARGO_PKG_NAME")
+                .ok()
+                .zip(std::env::var("CARGO_PKG_VERSION").ok())
+                .map(|(name, version)| PackageId { name, version });
+            write_library(
+                links,
+                local_crate_key(tcx),
+                &resolved.library(&resolved.locations(), package),
+            )
+            .map_err(|message| format!("rydshift: {message}"))?;
+        }
+        match &self.role {
+            Role::Dependency { .. } => Ok(()),
+            Role::Package {
+                out,
+                manifests,
+                reach,
+                packaging,
+                ..
+            } => {
+                if let Some(reach) = reach {
+                    let unit = match tcx.entry_fn(()) {
+                        Some(_) => Unit::Binary,
+                        None => Unit::Library,
+                    };
+                    let crate_reach = Reach {
+                        crate_name: tcx.crate_name(LOCAL_CRATE).to_string(),
+                        unit,
+                        symbols: resolved.reached_dependencies(),
+                    };
+                    write_reach(reach, local_crate_key(tcx), &crate_reach)
+                        .map_err(|message| format!("rydshift: {message}"))?;
+                }
+                // A program that uses a published package holds the package's island beside its
+                // own, which would hold the statics the package's island functions share again.
+                if packaging.is_some() && resolved.has_island() {
+                    return Err(format!(
+                        "rydshift: `{}` has functions set aside for an island, and cannot be packaged: a program that uses the package would hold their statics both in the package's island and in its own, so it is translated in each build that uses it",
+                        tcx.crate_name(LOCAL_CRATE)
+                    ));
+                }
+                let kept = packaging.as_ref().map(|packaging| {
+                    (
+                        &packaging.kept,
+                        Kept {
+                            absent: resolved.absent_paths().to_vec(),
+                            features: packaging.features.clone(),
+                            failures: resolved.failures().to_vec(),
+                            files: Vec::new(),
+                        },
+                    )
+                });
+                let generation = generate(tcx, resolved, &backend, out, manifests.as_deref());
+                self.failed |= generation.failed;
+                if let Some((path, mut kept)) = kept {
+                    kept.files = generation.files;
+                    let text = serde_json::to_string(&kept).map_err(|error| {
+                        format!("rydshift: cannot keep what was packaged: {error}")
+                    })?;
+                    std::fs::write(path, text).map_err(|error| {
+                        format!("rydshift: cannot write {}: {error}", path.display())
+                    })?;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+/// What generating a crate of the package did: the files it wrote, and whether anything failed,
+/// which was reported.
+struct Generation {
+    files: Vec<PathBuf>,
+    failed: bool,
+}
+
+/// Generates a crate of the package into `out`, and keeps how its island is built.
+fn generate(
+    tcx: TyCtxt<'_>,
+    resolved: Resolved<'_>,
+    backend: &TypeScript,
+    out: &Path,
+    manifests: Option<&Path>,
+) -> Generation {
+    let generated = resolved.generate(backend);
+    // A crate that could not be generated is not written: what was would be part of a program.
+    if generated.failure.is_some() {
+        return Generation {
+            files: Vec::new(),
+            failed: true,
+        };
+    }
+    let mut failed = false;
+    // A crate whose island cannot be built is not written: its code would load nothing.
+    if let Some(manifest) = &generated.island
+        && let Err(message) = keep(manifests, manifest)
+    {
+        tcx.dcx().err(message);
+        return Generation {
+            files: Vec::new(),
+            failed: true,
+        };
+    }
+    let mut files = Vec::with_capacity(generated.files.len());
+    for file in generated.files {
+        let path = out.join(&file.path);
+        files.push(file.path.clone());
+        let written = path
+            .parent()
+            .map_or(Ok(()), std::fs::create_dir_all)
+            .and_then(|()| std::fs::write(&path, file.code));
+        if let Err(error) = written {
+            tcx.dcx().err(format!(
+                "rydshift: cannot write {}: {error}",
+                path.display()
+            ));
+            failed = true;
+        }
+    }
+    if let Some(manifest) = &generated.island {
+        files.push(manifest.artifact.clone());
+    }
+    Generation { files, failed }
+}
+
+/// Hands the crate's island on to the build that compiles it.
+fn keep(manifests: Option<&Path>, manifest: &Manifest) -> Result<(), String> {
+    match manifests {
+        Some(directory) => {
+            write_manifest(directory, manifest).map_err(|message| format!("rydshift: {message}"))
+        }
+        None => Err(format!(
+            "rydshift: `{}` has functions that need an island, and this build has nowhere to keep how to build it",
+            manifest.crate_name
+        )),
+    }
+}

@@ -1,0 +1,344 @@
+//! IR types as TypeScript types.
+
+pub mod dynamic;
+mod iterators;
+mod standard;
+
+use oxc_ast::ast::TSType;
+use rydshift_ir::IntegerHolding;
+use rydshift_ir::adt::Adt;
+use rydshift_ir::backend::Codegen;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
+
+use super::TsCodegen;
+use super::index::CrateIndex;
+use super::js::Param as JsParam;
+use super::runtime::RuntimeType;
+use super::runtime::javascript::CallableMember;
+
+/// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
+pub(crate) fn size_hint_type() -> Type {
+    let usize = Type::Int(IntType::Usize);
+    Type::Tuple(vec![usize.clone(), Type::Std(StdType::Option, vec![usize])])
+}
+
+/// Whether an integer type is held as a `bigint`: the widths a JavaScript number cannot hold,
+/// unless every integer is a number, and `isize` and `usize` where the program holds them so.
+pub const fn is_bigint(int: IntType, holding: IntegerHolding) -> bool {
+    match int {
+        IntType::I64 | IntType::I128 | IntType::U64 | IntType::U128 => {
+            !matches!(holding, IntegerHolding::Number)
+        }
+        IntType::Isize | IntType::Usize => matches!(holding, IntegerHolding::Bigint),
+        IntType::I8 | IntType::I16 | IntType::I32 | IntType::U8 | IntType::U16 | IntType::U32 => {
+            false
+        }
+    }
+}
+
+pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
+    // A box, `MaybeUninit` and `ManuallyDrop` are the value they hold, so a borrow of one is a
+    // borrow of that value.
+    if let Type::Std(StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop, held) =
+        pointee.peel_references()
+        && let Some(held) = held.first()
+    {
+        return boxed_mutable_reference(held, index);
+    }
+    // An enum of names alone is the name of its variant, which is a value and no object.
+    if let Type::Adt(symbol, _) = pointee.peel_references()
+        && index.adt(*symbol).is_some_and(Adt::is_fieldless_enum)
+    {
+        return true;
+    }
+    !matches!(
+        pointee.peel_references(),
+        Type::Adt(_, _)
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            // A closure's state lives in the function, which a borrow reaches directly.
+            | Type::Function { .. }
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Std(
+                StdType::Vec
+                    | StdType::Formatter
+                    | StdType::DebugStruct
+                    | StdType::DebugTuple
+                    | StdType::DebugList
+                    | StdType::DebugSet
+                    | StdType::DebugMap
+                    | StdType::Pin
+                    | StdType::Context
+                    | StdType::Waker
+                    | StdType::SliceIter
+                    | StdType::SliceIterMut
+                    | StdType::Range
+                    | StdType::RangeInclusive
+                    | StdType::RangeFrom
+                    | StdType::VecSplice
+                    | StdType::Windows
+                    | StdType::Chunks
+                    | StdType::Chars
+                    | StdType::CharIndices
+                    | StdType::Bytes
+                    | StdType::StrSplit
+                    | StdType::SplitWhitespace
+                    | StdType::Lines
+                    | StdType::Peekable
+                    | StdType::Iterator
+                    | StdType::OptionIter
+                    | StdType::HashMapIter
+                    | StdType::HashMapIntoIter
+                    | StdType::MapValues
+                    | StdType::MapKeys
+                    | StdType::Iterated(_)
+                    | StdType::BTreeMapRange
+                    | StdType::CharToLowercase
+                    | StdType::CharToUppercase
+                    | StdType::HashMap
+                    | StdType::HashSet
+                    | StdType::BTreeMap
+                    | StdType::BTreeSet
+                    | StdType::VecDeque
+                    | StdType::BinaryHeap
+                    | StdType::HashEntry(_)
+                    | StdType::BTreeEntry(_)
+                    | StdType::Rc
+                    | StdType::Weak
+                    | StdType::Mutex
+                    | StdType::MutexGuard
+                    | StdType::RwLock
+                    | StdType::RwLockReadGuard
+                    | StdType::RwLockWriteGuard
+                    | StdType::Instant
+                    | StdType::SystemTime
+                    | StdType::DefaultHasher
+                    | StdType::RandomState
+                    | StdType::BuildHasherDefault
+                    | StdType::Cow
+                    | StdType::RefCell
+                    | StdType::Ref
+                    | StdType::RefMut,
+                _,
+            )
+    )
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// Whether `ty` is a mutable reference to a type parameter or an associated type. Generic
+    /// code cannot know whether its caller holds such a value behind a reference object or as
+    /// an object in place, so the reference is either, and is read and written through the
+    /// runtime.
+    pub(crate) fn generic_reference(&self, ty: &Type) -> bool {
+        matches!(
+            ty,
+            Type::Reference { mutable: true, pointee }
+                if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
+                    && self.reference_is_boxed(pointee)
+        )
+    }
+
+    /// Whether a mutable borrow of `pointee` is a reference object. A type parameter that
+    /// stands for a callable is a function, and a type parameter or an associated type that
+    /// stands for an iterator is an object: what `into_iter` makes, or what a bound says is
+    /// one. A borrow reaches either directly.
+    pub(crate) fn reference_is_boxed(&self, pointee: &Type) -> bool {
+        let peeled = pointee.peel_references();
+        let callable = matches!(peeled, Type::Parameter(parameter)
+            if self.callable_parameters.borrow().contains_key(parameter));
+        let iterator = match peeled {
+            Type::Projection {
+                trait_ref,
+                associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+            } if trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator) => true,
+            Type::Parameter(_) | Type::Projection { .. } => {
+                self.bounds.borrow().iter().any(|bound| {
+                    bound.trait_id == TraitId::Std(StdTrait::Iterator) && bound.self_ty == *peeled
+                })
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => false,
+        };
+        if callable || iterator {
+            return false;
+        }
+        boxed_mutable_reference(pointee, self.index)
+    }
+
+    /// The type of a method's receiver parameter whose declared type is `declared` and which
+    /// is `ty` here. A default method takes `&mut Self` as a reference object when the
+    /// implementing type is value-like and as the object itself otherwise.
+    pub(crate) fn receiver_type(&self, declared: &Type, ty: &Type) -> TSType<'a> {
+        let by_mutable_self = matches!(
+            declared,
+            Type::Reference { mutable: true, pointee }
+                if matches!(pointee.as_ref(), Type::Parameter(parameter) if parameter.is_self)
+        );
+        match ty {
+            Type::Reference { pointee, .. } if by_mutable_self => self.js.ty_union(vec![
+                self.compile_type(pointee),
+                self.runtime_type_with_arguments(
+                    RuntimeType::Ref,
+                    vec![self.compile_type(pointee)],
+                ),
+            ]),
+            _ => self.compile_type(ty),
+        }
+    }
+
+    pub fn ts_type(&self, ty: &Type) -> TSType<'a> {
+        let js = &self.js;
+        // A trait object behind a runtime wrapper: the vtable travels with the outermost
+        // pointer, beside the wrapper that holds the value.
+        if !self.erase_dyn.get()
+            && let Some(object) = self.fat_tail(ty)
+        {
+            let vtable = if let Type::TraitObject(object) = &object {
+                self.dyn_vtable_type(object)
+            } else {
+                None
+            }
+            .unwrap_or_else(|| js.ty_unknown());
+            let outer = self.erase_dyn.replace(true);
+            let thin = self.ts_type(ty);
+            self.erase_dyn.set(outer);
+            return self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable, thin]);
+        }
+        match ty {
+            Type::Unit => js.ty_undefined(),
+            Type::Never => js.ty_never(),
+            Type::Host(host) => self.host_type(host),
+            Type::Bool => js.ty_boolean(),
+            Type::Char | Type::Str => js.ty_string(),
+            Type::Int(int) if is_bigint(*int, self.held_integers()) => js.ty_bigint(),
+            Type::Int(_) | Type::Float(_) => js.ty_number(),
+            Type::Parameter(param) => js.ty_ref(&self.generic_parameter(param), Vec::new()),
+            Type::Projection { .. } => match self.projections.borrow().get(ty).cloned() {
+                Some(value) => self.compile_type(&value),
+                None => self
+                    .projection_names
+                    .borrow()
+                    .get(ty)
+                    .map_or_else(|| js.ty_never(), |name| js.ty_ref(name, Vec::new())),
+            },
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(pointee.peel_references(), Type::Slice(_)) => {
+                let Type::Slice(element) = pointee.peel_references() else {
+                    return js.ty_never();
+                };
+                js.ty_union(vec![
+                    js.ty_array(self.compile_type(element)),
+                    self.runtime_type_with_arguments(
+                        RuntimeType::SliceMut,
+                        vec![self.compile_type(element)],
+                    ),
+                ])
+            }
+            Type::Reference { pointee, .. } if self.generic_reference(ty) => js.ty_union(vec![
+                self.compile_type(pointee),
+                self.runtime_type_with_arguments(
+                    RuntimeType::Ref,
+                    vec![self.compile_type(pointee)],
+                ),
+            ]),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if self.reference_is_boxed(pointee) => {
+                self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(pointee)])
+            }
+            // A shared reference, or a mutable reference to an object, is represented by its value.
+            Type::Reference { pointee, .. } => self.compile_type(pointee),
+            Type::Tuple(fields) => js.ty_tuple(
+                fields
+                    .iter()
+                    .map(|field| self.compile_type(field))
+                    .collect(),
+            ),
+            Type::Array { element, .. } => js.ty_array(self.compile_type(element)),
+            Type::Slice(element) => js.ty_array(self.compile_type(element)),
+            Type::Function {
+                params,
+                output,
+                cloning,
+                ..
+            } => {
+                let parameters = params
+                    .iter()
+                    .enumerate()
+                    .map(|(index, param)| JsParam {
+                        name: format!("arg{index}"),
+                        ty: Some(self.compile_type(param)),
+                        optional: false,
+                    })
+                    .collect();
+                let output = self.compile_type(output);
+                let function = if params.iter().any(|param| self.generic_reference(param)) {
+                    // A function handed to generic code takes a reference in the one form its
+                    // own caller keeps. A method signature checks its parameters both ways, so
+                    // it fits a parameter that allows either form.
+                    let member = CallableMember::Call.as_str();
+                    js.ty_indexed(
+                        js.ty_literal(vec![js.method_signature(
+                            member,
+                            Vec::new(),
+                            parameters,
+                            output,
+                        )]),
+                        js.ty_string_literal(member),
+                    )
+                } else {
+                    js.ty_function(parameters, output)
+                };
+                match cloning {
+                    Cloning::Shares => function,
+                    Cloning::Remakes => {
+                        self.runtime_type_with_arguments(RuntimeType::Remade, vec![function])
+                    }
+                }
+            }
+            // Inside the wrappers of a fat pointer the value is the concrete one.
+            // An object of an iterator trait is the runtime's iterator of its items.
+            Type::TraitObject(object) if let Some(item) = object.iterator_item() => {
+                self.runtime_type_with_arguments(RuntimeType::Iter, vec![self.compile_type(item)])
+            }
+            Type::TraitObject(_) if self.erase_dyn.get() => js.ty_unknown(),
+            Type::TraitObject(object) => match self.dyn_vtable_type(object) {
+                Some(vtable) => self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable]),
+                None => js.ty_unknown(),
+            },
+            Type::Adt(symbol, arguments) => {
+                let Some(span) = self.symbol_span(*symbol) else {
+                    return js.ty_never();
+                };
+                js.ty_ref(
+                    &self.type_name(*symbol, span),
+                    arguments
+                        .iter()
+                        .map(|argument| self.compile_type(argument))
+                        .collect(),
+                )
+            }
+            Type::Std(_, _) => self.ts_std_type(ty),
+        }
+    }
+}

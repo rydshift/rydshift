@@ -1,0 +1,291 @@
+//! Tuples, arrays, algebraic data types and their fields.
+
+use rustc_middle::thir::{ExprId, ExprKind};
+use rustc_middle::ty::{ConstKind, Ty, TyKind};
+use rustc_span::Span;
+use rydshift_ir::call::{Call, CallItem};
+use rydshift_ir::constructor::StdConstructor;
+use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue, StdField};
+use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::std_item::range::RangeFunction;
+use rydshift_ir::std_item::{StdItem, StdType};
+use rydshift_ir::types::ArrayLength;
+
+use super::super::body::BodyResolver;
+use super::super::paths::{is_text_cow, is_transparent_wrapper, std_path};
+use super::helpers::{UpdateBase, adt_base};
+
+/// Why a field of a value cannot be read.
+pub(in crate::resolve) enum FieldFailure {
+    /// What is not supported, to report.
+    Unsupported(&'static str),
+    /// Already reported.
+    Reported,
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// Field `field` of variant `variant` of `base`, a value of type `base_ty`.
+    pub(in crate::resolve) fn field_access(
+        &self,
+        base_ty: Ty<'tcx>,
+        base: Expression,
+        variant: usize,
+        field: usize,
+        span: Span,
+    ) -> Result<ExpressionKind, FieldFailure> {
+        let adt = match base_ty.kind() {
+            TyKind::Tuple(_) => {
+                return Ok(ExpressionKind::TupleField {
+                    base: Box::new(base),
+                    index: field,
+                });
+            }
+            TyKind::Adt(adt, _) => adt,
+            _ => return Err(FieldFailure::Unsupported("this field access")),
+        };
+        let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.did()));
+        let std_field =
+            if field == 0 && matches!(std_type, Some(StdType::Range | StdType::RangeFrom)) {
+                Some(StdField::RangeStart)
+            } else if (field == 1 && std_type == Some(StdType::Range))
+                || (field == 0
+                    && matches!(std_type, Some(StdType::RangeTo | StdType::RangeToInclusive)))
+            {
+                Some(StdField::RangeEnd)
+            } else if field == 0 && std_type == Some(StdType::Reverse) {
+                Some(StdField::ReverseValue)
+            } else {
+                None
+            };
+        if let Some(std_field) = std_field {
+            return Ok(ExpressionKind::StdField {
+                base: Box::new(base),
+                field: std_field,
+            });
+        }
+        if self.resolver.reject_linked_fields(adt.did(), span) {
+            return Err(FieldFailure::Reported);
+        }
+        let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
+            return Err(FieldFailure::Unsupported("a field of an unresolved type"));
+        };
+        Ok(ExpressionKind::Field {
+            base: Box::new(base),
+            symbol,
+            variant,
+            field,
+        })
+    }
+
+    pub(super) fn aggregate_expression(&mut self, id: ExprId, copied_place: bool) -> Expression {
+        let thir = self.thir;
+        let expr = &thir[id];
+        let span = expr.span;
+        let kind = match &expr.kind {
+            ExprKind::Tuple { fields } if fields.is_empty() => {
+                ExpressionKind::Literal(Literal::Unit)
+            }
+            ExprKind::Tuple { fields } => {
+                ExpressionKind::Tuple(fields.iter().map(|field| self.expr(*field)).collect())
+            }
+            ExprKind::Array { fields } => {
+                ExpressionKind::Array(fields.iter().map(|field| self.expr(*field)).collect())
+            }
+            ExprKind::Repeat { value, count } => {
+                let length = match count.kind() {
+                    ConstKind::Param(param) => Some(ArrayLength::Parameter(GenericParamId {
+                        index: param.index,
+                        name: param.name.to_string(),
+                        is_self: false,
+                    })),
+                    _ => count
+                        .try_to_target_usize(self.resolver.tcx)
+                        .map(ArrayLength::Constant),
+                };
+                match length {
+                    Some(length) => {
+                        let element = self.thir[*value].ty;
+                        let bound_parts = self.copy_bound_parts(element, span);
+                        let each = if self.is_constant(*value) {
+                            RepeatedValue::Evaluated
+                        } else {
+                            RepeatedValue::Copied
+                        };
+                        ExpressionKind::Repeat {
+                            value: Box::new(self.expr(*value)),
+                            length,
+                            bound_parts,
+                            each,
+                        }
+                    }
+                    None => return self.unresolved(id, "an array repeat length"),
+                }
+            }
+            ExprKind::Adt(adt) if self.resolver.is_user(adt.adt_def.did()) => {
+                if self.resolver.reject_linked_fields(adt.adt_def.did(), span) {
+                    return self.unresolved_expression(id);
+                }
+                let Some(symbol) = self.resolver.symbol_of(adt.adt_def.did()) else {
+                    return self.unresolved(id, "an unresolved algebraic data type");
+                };
+                let UpdateBase {
+                    base,
+                    copied_fields: copied_base_fields,
+                    bound_parts,
+                } = match adt_base(self, &adt.base) {
+                    Ok(base) => base,
+                    Err(()) => {
+                        return self.unresolved(id, "a struct literal with default fields");
+                    }
+                };
+                ExpressionKind::Adt {
+                    symbol,
+                    variant: adt.variant_index.as_usize(),
+                    destructor: self.destructor_proofs(adt.adt_def.did(), adt.args, span),
+                    fields: adt
+                        .fields
+                        .iter()
+                        .map(|field| (field.name.as_usize(), self.expr(field.expr)))
+                        .collect(),
+                    base,
+                    copied_base_fields,
+                    bound_parts,
+                }
+            }
+            ExprKind::Adt(adt)
+                if is_transparent_wrapper(self.resolver.tcx, adt.adt_def.did())
+                    && let [wrapped] = &*adt.fields =>
+            {
+                return self.expr(wrapped.expr);
+            }
+            // A `Cow` of `str` is its text, borrowed or owned alike.
+            ExprKind::Adt(adt)
+                if is_text_cow(self.resolver.tcx, expr.ty)
+                    && let [text] = &*adt.fields =>
+            {
+                let text = self.expr(text.expr);
+                return Expression {
+                    ty: self.ty(expr.ty, span),
+                    ..text
+                };
+            }
+            ExprKind::Adt(adt) => {
+                let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.adt_def.did()));
+                if std_type == Some(StdType::Range) {
+                    let mut fields = adt.fields.iter();
+                    let (Some(start), Some(end)) = (fields.next(), fields.next()) else {
+                        return self.unresolved(id, "a malformed range");
+                    };
+                    ExpressionKind::Range {
+                        start: Box::new(self.expr(start.expr)),
+                        end: Box::new(self.expr(end.expr)),
+                    }
+                } else {
+                    if matches!(
+                        std_type,
+                        Some(
+                            StdType::RangeFrom
+                                | StdType::RangeTo
+                                | StdType::RangeToInclusive
+                                | StdType::Reverse
+                        )
+                    ) {
+                        let item = if std_type == Some(StdType::RangeFrom) {
+                            StdItem::Range(RangeFunction::From)
+                        } else if std_type == Some(StdType::RangeTo) {
+                            StdItem::Range(RangeFunction::To)
+                        } else if std_type == Some(StdType::RangeToInclusive) {
+                            StdItem::Range(RangeFunction::ToInclusive)
+                        } else {
+                            StdItem::Collection(CollectionFunction::ReverseNew)
+                        };
+                        return Expression {
+                            kind: ExpressionKind::Call {
+                                call: Call {
+                                    item: CallItem::Std(item),
+                                    type_arguments: Vec::new(),
+                                    const_arguments: Vec::new(),
+                                    proofs: Vec::new(),
+                                    layouts: None,
+                                },
+                                arguments: adt
+                                    .fields
+                                    .iter()
+                                    .map(|field| self.expr(field.expr))
+                                    .collect(),
+                            },
+                            ty: self.ty(expr.ty, span),
+                            span: self.resolver.span(span),
+                        };
+                    }
+                    let variant = adt.adt_def.variant(adt.variant_index).name.as_str();
+                    let Some(constructor) =
+                        std_type.and_then(|ty| StdConstructor::parse(ty, variant))
+                    else {
+                        let named = self
+                            .resolver
+                            .tcx
+                            .def_path_str(adt.adt_def.variant(adt.variant_index).def_id);
+                        return self.unresolved(id, &format!("the constructor `{named}`"));
+                    };
+                    ExpressionKind::StdAdt {
+                        constructor,
+                        fields: adt
+                            .fields
+                            .iter()
+                            .map(|field| self.expr(field.expr))
+                            .collect(),
+                    }
+                }
+            }
+            ExprKind::Field {
+                lhs,
+                variant_index,
+                name,
+            } => {
+                let base = self.place_operand(*lhs);
+                match self.field_access(
+                    thir[*lhs].ty,
+                    base,
+                    variant_index.as_usize(),
+                    name.as_usize(),
+                    span,
+                ) {
+                    Ok(kind) => kind,
+                    Err(FieldFailure::Unsupported(what)) => return self.unresolved(id, what),
+                    Err(FieldFailure::Reported) => return self.unresolved_expression(id),
+                }
+            }
+            _ => return self.unresolved(id, "this expression"),
+        };
+        let expression = Expression {
+            kind,
+            ty: self.ty(expr.ty, span),
+            span: self.resolver.span(span),
+        };
+        if copied_place {
+            Expression {
+                ty: expression.ty.clone(),
+                span: expression.span,
+                kind: ExpressionKind::Copy {
+                    operand: Box::new(expression),
+                    bound_parts: self.copy_bound_parts(expr.ty, span),
+                },
+            }
+        } else {
+            expression
+        }
+    }
+}
+
+impl BodyResolver<'_, '_> {
+    /// Whether `id`, under the scopes around it, is a constant: a named one or an inline block.
+    fn is_constant(&self, id: ExprId) -> bool {
+        match &self.thir[id].kind {
+            ExprKind::Scope { value, .. } => self.is_constant(*value),
+            ExprKind::NamedConst { .. } | ExprKind::ConstBlock { .. } => true,
+            _ => false,
+        }
+    }
+}

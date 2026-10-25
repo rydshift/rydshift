@@ -35,8 +35,8 @@ async function main(): Promise<void> {
 	// A module the crate no longer has must not leave its file behind.
 	await emptied(OUT_DIR);
 	await run(
-		"cargo",
-		["run", "--quiet", "--bin", "rydshift", "--", "build", "--manifest-path", MANIFEST, "--out", OUT_DIR],
+		"pixi",
+		["run", "rydshift", "build", "--manifest-path", MANIFEST, "--out", OUT_DIR],
 		ROOT_DIR,
 	);
 	console.log("Translation complete.");

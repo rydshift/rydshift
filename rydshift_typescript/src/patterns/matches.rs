@@ -1,0 +1,84 @@
+//! Match expression control flow.
+
+use oxc_ast::ast::LogicalOperator;
+use rydshift_ir::backend::Codegen;
+use rydshift_ir::body::MoveSite;
+use rydshift_ir::expression::{Expression, MatchArm};
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::body::Dest;
+use super::super::place::PatternPlace;
+use super::super::runtime::RuntimeValue;
+
+impl TsCodegen<'_, '_> {
+    fn mark_matched(&self, matched: &str) {
+        self.push(
+            self.js.expr_stmt(
+                self.js
+                    .assign(self.js.target_ident(matched), self.js.bool(true)),
+            ),
+        );
+    }
+
+    pub(crate) fn match_into(&self, scrutinee: &Expression, arms: &[MatchArm], dest: &Dest) {
+        if self.reject_untracked_move(scrutinee) {
+            return;
+        }
+        let scrutinee_place = PatternPlace::of_expression(self, scrutinee);
+        let matched = self.temp("matched");
+        self.push(self.js.let_decl(
+            &matched,
+            Some(self.js.ty_boolean()),
+            Some(self.js.bool(false)),
+            false,
+        ));
+        for arm in arms {
+            self.declare_pattern_bindings(&arm.pattern);
+            let pattern = self.pattern_place_condition(&arm.pattern, &scrutinee_place);
+            let condition = self.js.logical(
+                self.js.not(self.js.ident(&matched)),
+                LogicalOperator::And,
+                pattern,
+            );
+            let body = self.collect(|| {
+                if let Some(guard) = &arm.guard {
+                    let guard = self.compile_expr(guard);
+                    let guarded = self.collect(|| {
+                        self.mark_matched(&matched);
+                        self.mark_moved_parts(MoveSite::Matched(arm.body.span));
+                        self.expression_into(&arm.body, dest);
+                    });
+                    self.push(self.js.if_stmt(guard, guarded, None));
+                } else {
+                    self.mark_matched(&matched);
+                    self.mark_moved_parts(MoveSite::Matched(arm.body.span));
+                    self.expression_into(&arm.body, dest);
+                }
+            });
+            let mut drop_locals = Vec::new();
+            self.pattern_drop_locals(&arm.pattern, &mut drop_locals);
+            let body = self.wrap_local_drops(&drop_locals, body);
+            self.push(self.js.if_stmt(condition, body, None));
+        }
+        let fallback = self.collect(|| {
+            let unreachable = self.js.call(
+                self.runtime(RuntimeValue::Panic),
+                [self
+                    .js
+                    .string("internal error: entered unreachable code: no match arm matched")],
+            );
+            self.deliver(dest, unreachable, &Type::Never);
+        });
+        if matches!(dest, Dest::Return) {
+            for statement in fallback {
+                self.push(statement);
+            }
+        } else {
+            self.push(
+                self.js
+                    .if_stmt(self.js.not(self.js.ident(&matched)), fallback, None),
+            );
+        }
+    }
+}

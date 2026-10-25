@@ -1,0 +1,386 @@
+//! Where a bound's proof comes from: a bound of the enclosing item, or a bound declared on an
+//! associated type, and the supertrait steps from that bound.
+
+use rustc_hir::def_id::{DefId, LocalDefId};
+use rustc_middle::ty::{Clause, GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_span::{Span, sym};
+use rydshift_ir::Termination;
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
+
+use super::ProofCx;
+use crate::resolve::Resolver;
+use crate::resolve::items::associated_type_id;
+use crate::resolve::paths::std_key;
+use crate::resolve::selection::type_key;
+
+impl<'tcx> ProofCx<'_, 'tcx> {
+    pub(super) fn associated_type_bound_source(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<ProofSource> {
+        let tcx = self.resolver.tcx;
+        let TyKind::Alias(_, alias) = selected.self_ty().kind() else {
+            return None;
+        };
+        let associated_def = alias.kind.try_to_projection()?;
+        let trait_def = tcx.trait_of_assoc(associated_def)?;
+        let parent = RustTraitRef::from_assoc(tcx, trait_def, alias.args);
+        let associated = associated_type_id(self.resolver, associated_def)?;
+        for (bound_index, (clause, _, _)) in self
+            .associated_runtime_clauses(associated_def, alias.args)
+            .into_iter()
+            .enumerate()
+        {
+            let Some(supertraits) = self.supertrait_steps(clause, selected, span) else {
+                continue;
+            };
+            return Some(ProofSource::AssociatedTypeBound {
+                source: Box::new(self.selected_proof(parent, span)),
+                associated,
+                bound_index,
+                supertraits,
+            });
+        }
+        None
+    }
+
+    fn associated_runtime_clauses(
+        &self,
+        associated_def: DefId,
+        args: GenericArgsRef<'tcx>,
+    ) -> Vec<(Clause<'tcx>, RustTraitRef<'tcx>, Span)> {
+        let tcx = self.resolver.tcx;
+        tcx.explicit_item_bounds(associated_def)
+            .iter_instantiated_copied(tcx, args)
+            .map(|clause| clause.skip_normalization())
+            .filter_map(|(clause, span)| {
+                let trait_clause = clause.as_trait_clause()?;
+                let trait_ref = tcx
+                    .instantiate_bound_regions_with_erased(trait_clause)
+                    .trait_ref;
+                self.runtime_trait(trait_ref.def_id)
+                    .then_some((clause, trait_ref, span))
+            })
+            .collect()
+    }
+
+    pub(super) fn enclosing_bound_source(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<(usize, Vec<TraitId>)> {
+        // The bound itself is taken before one that only implies it.
+        let mut implied = None;
+        for (index, clause) in self.enclosing_rust_clauses().into_iter().enumerate() {
+            let Some(steps) = self.supertrait_steps(clause, selected, span) else {
+                continue;
+            };
+            if steps.is_empty() {
+                return Some((index, steps));
+            }
+            implied.get_or_insert((index, steps));
+        }
+        implied
+    }
+
+    /// The supertraits to step through, in order, to get from the bound `clause` to `selected`.
+    /// `None` when the bound does not imply it.
+    fn supertrait_steps(
+        &self,
+        clause: Clause<'tcx>,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<Vec<TraitId>> {
+        let root = self
+            .resolver
+            .tcx
+            .instantiate_bound_regions_with_erased(clause.as_trait_clause()?)
+            .trait_ref;
+        let path = self.supertrait_path(root, selected)?;
+        Some(
+            path.into_iter()
+                .filter_map(|step| self.resolver.resolve_trait_ref(step, span))
+                .map(|step| step.trait_id)
+                .collect(),
+        )
+    }
+
+    /// The chain of record supertraits from `root` to `target`, without `root` itself.
+    /// A trait with no record of its own is not a step: the path names the records it holds.
+    pub(super) fn supertrait_path(
+        &self,
+        root: RustTraitRef<'tcx>,
+        target: RustTraitRef<'tcx>,
+    ) -> Option<Vec<RustTraitRef<'tcx>>> {
+        let tcx = self.resolver.tcx;
+        if type_key(tcx, root) == type_key(tcx, target) {
+            return Some(Vec::new());
+        }
+        self.record_supertraits(root)
+            .into_iter()
+            .find_map(|supertrait| {
+                let mut path = vec![supertrait];
+                path.extend(self.supertrait_path(supertrait, target)?);
+                Some(path)
+            })
+    }
+
+    /// Supertraits whose records this trait's record holds. A supertrait that has a record is
+    /// held itself; one that does not is replaced by the records it holds. `Copy`'s record does
+    /// not hold `Clone`, so `Clone` is held where `Copy` is.
+    pub(super) fn record_supertraits(
+        &self,
+        trait_ref: RustTraitRef<'tcx>,
+    ) -> Vec<RustTraitRef<'tcx>> {
+        if self.copy_trait(trait_ref.def_id) {
+            return Vec::new();
+        }
+        let mut held = Vec::new();
+        self.collect_record_supertraits(trait_ref, &mut Vec::new(), &mut held);
+        held
+    }
+
+    fn collect_record_supertraits(
+        &self,
+        trait_ref: RustTraitRef<'tcx>,
+        stack: &mut Vec<DefId>,
+        held: &mut Vec<RustTraitRef<'tcx>>,
+    ) {
+        for supertrait in self.direct_supertraits(trait_ref) {
+            if self.copy_trait(supertrait.def_id) {
+                if self.hold(supertrait, held) {
+                    self.collect_record_supertraits(supertrait, stack, held);
+                }
+                continue;
+            }
+            if self.runtime_trait(supertrait.def_id) {
+                self.hold(supertrait, held);
+                continue;
+            }
+            if stack.contains(&supertrait.def_id) {
+                continue;
+            }
+            stack.push(supertrait.def_id);
+            self.collect_record_supertraits(supertrait, stack, held);
+            let _frame = stack.pop();
+        }
+    }
+
+    fn copy_trait(&self, def_id: DefId) -> bool {
+        self.resolver.tcx.lang_items().copy_trait() == Some(def_id)
+    }
+
+    /// Returns whether `supertrait` was newly held.
+    fn hold(&self, supertrait: RustTraitRef<'tcx>, held: &mut Vec<RustTraitRef<'tcx>>) -> bool {
+        let tcx = self.resolver.tcx;
+        if held
+            .iter()
+            .any(|existing| type_key(tcx, *existing) == type_key(tcx, supertrait))
+        {
+            return false;
+        }
+        held.push(supertrait);
+        true
+    }
+
+    /// The bounds a trait declares on `Self`. A bound it declares on another type is not implied
+    /// by a bound on the trait.
+    fn direct_supertraits(&self, trait_ref: RustTraitRef<'tcx>) -> Vec<RustTraitRef<'tcx>> {
+        let tcx = self.resolver.tcx;
+        self.resolver
+            .clauses(trait_ref.def_id, trait_ref.args)
+            .into_iter()
+            .filter_map(|clause| clause.as_trait_clause())
+            .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
+            .filter(|supertrait| {
+                supertrait.def_id != trait_ref.def_id
+                    && type_key(tcx, supertrait.self_ty()) == type_key(tcx, trait_ref.self_ty())
+            })
+            .collect()
+    }
+
+    fn enclosing_rust_clauses(&self) -> Vec<Clause<'tcx>> {
+        let tcx = self.resolver.tcx;
+        let mut owners = vec![tcx.typeck_root_def_id(self.owner)];
+        while let Some(owner) = owners.last().copied() {
+            let Some(parent) = tcx.generics_of(owner).parent else {
+                break;
+            };
+            owners.push(parent);
+        }
+        // Each item's own clauses, outermost first, with the records they imply: the bounds of
+        // the item and of the items it is in, in the order the IR declares them.
+        owners
+            .into_iter()
+            .rev()
+            .flat_map(|owner| {
+                let span = tcx.def_span(owner);
+                let identity = GenericArgs::identity_for_item(tcx, owner);
+                let clauses = self
+                    .resolver
+                    .own_clauses(owner, identity)
+                    .into_iter()
+                    .filter(|(clause, _clause_span)| clause.as_trait_clause().is_some())
+                    .map(|(clause, _clause_span)| (clause, span))
+                    .collect();
+                self.resolver.with_implied_records(clauses, true)
+            })
+            .map(|(clause, _clause_span)| clause)
+            .collect()
+    }
+}
+
+pub(in crate::resolve) fn trait_record_supertraits(
+    resolver: &Resolver<'_>,
+    def_id: LocalDefId,
+) -> Vec<TraitRef> {
+    let tcx = resolver.tcx;
+    let identity = RustTraitRef::new(
+        tcx,
+        def_id.to_def_id(),
+        GenericArgs::identity_for_item(tcx, def_id.to_def_id()),
+    );
+    let span = tcx.def_span(def_id);
+    ProofCx::new(resolver, def_id.to_def_id())
+        .record_supertraits(identity)
+        .into_iter()
+        .filter_map(|supertrait| resolver.resolve_trait_ref(supertrait, span))
+        .collect()
+}
+
+pub(in crate::resolve) fn associated_item_bounds(
+    resolver: &Resolver<'_>,
+    associated_def: DefId,
+) -> Vec<TraitRef> {
+    let tcx = resolver.tcx;
+    let args = GenericArgs::identity_for_item(tcx, associated_def);
+    let span = tcx.def_span(associated_def);
+    ProofCx::new(resolver, associated_def)
+        .associated_runtime_clauses(associated_def, args)
+        .into_iter()
+        .filter_map(|(_, trait_ref, _)| resolver.resolve_trait_ref(trait_ref, span))
+        .collect()
+}
+
+pub(in crate::resolve) fn associated_value_proofs(
+    resolver: &Resolver<'_>,
+    impl_id: LocalDefId,
+    associated_declaration: DefId,
+    impl_associated: LocalDefId,
+    span: Span,
+) -> Vec<Proof> {
+    let tcx = resolver.tcx;
+    let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
+        return Vec::new();
+    };
+    let trait_ref = trait_ref.instantiate_identity().skip_normalization();
+    let concrete = tcx
+        .type_of(impl_associated)
+        .instantiate_identity()
+        .skip_normalization();
+    let cx = ProofCx::new(resolver, impl_id.to_def_id());
+    cx.associated_runtime_clauses(associated_declaration, trait_ref.args)
+        .into_iter()
+        .map(|(_, bound, bound_span)| {
+            let proof_span = if bound_span.is_dummy() {
+                span
+            } else {
+                bound_span
+            };
+            cx.selected_proof(bound.with_replaced_self_ty(tcx, concrete), proof_span)
+        })
+        .collect()
+}
+
+/// The bounds the trait of `impl_id` declares, proved at the impl's trait arguments. A bound on
+/// the implementing type itself is not proved here.
+pub(in crate::resolve) fn trait_bound_proofs(
+    resolver: &Resolver<'_>,
+    impl_id: LocalDefId,
+) -> Vec<Option<Proof>> {
+    let tcx = resolver.tcx;
+    let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
+        return Vec::new();
+    };
+    let trait_ref = trait_ref.instantiate_identity().skip_normalization();
+    let span = tcx.def_span(impl_id);
+    let cx = ProofCx::new(resolver, impl_id.to_def_id());
+    // The record holds the trait itself and the supertraits it carries; any other bound on
+    // `Self` a record is handed for, such as `PartialOrd` below a supertrait `Ord`, is proved
+    // here.
+    let held: Vec<DefId> = std::iter::once(trait_ref.def_id)
+        .chain(
+            cx.record_supertraits(trait_ref)
+                .into_iter()
+                .map(|supertrait| supertrait.def_id),
+        )
+        .collect();
+    resolver
+        .elaborated_trait_refs(trait_ref.def_id, trait_ref.args, span)
+        .into_iter()
+        .map(|bound| {
+            (type_key(tcx, bound.self_ty()) != type_key(tcx, trait_ref.self_ty())
+                || (cx.runtime_trait(bound.def_id) && !held.contains(&bound.def_id)))
+            .then(|| cx.selected_proof(bound, span))
+        })
+        .collect()
+}
+
+/// What `main` returns, which ends the process. `None`, with an error, for a type that ends it
+/// in a way that is not generated.
+pub(in crate::resolve) fn termination(resolver: &Resolver<'_>, main: DefId) -> Option<Termination> {
+    let tcx = resolver.tcx;
+    let output = tcx
+        .instantiate_bound_regions_with_erased(
+            tcx.fn_sig(main).instantiate_identity().skip_normalization(),
+        )
+        .output();
+    termination_of(resolver, main, output)
+}
+
+fn termination_of<'tcx>(
+    resolver: &Resolver<'tcx>,
+    main: DefId,
+    ty: Ty<'tcx>,
+) -> Option<Termination> {
+    let tcx = resolver.tcx;
+    let span = tcx.def_span(main);
+    match ty.kind() {
+        TyKind::Tuple(fields) if fields.is_empty() => return Some(Termination::Unit),
+        TyKind::Never => return Some(Termination::Unit),
+        TyKind::Adt(adt, arguments) if tcx.is_diagnostic_item(sym::Result, adt.did()) => {
+            let (Some(ok), Some(error)) = (arguments.types().next(), arguments.types().nth(1))
+            else {
+                resolver.error(span, "rydshift: a `Result` without both of its types");
+                return None;
+            };
+            let ok = termination_of(resolver, main, ok)?;
+            let _owner = resolver.enter(main);
+            let error = ProofCx::new(resolver, main).prove(
+                StdTrait::Fmt(FmtTrait::Debug),
+                error,
+                &[],
+                span,
+            );
+            return Some(Termination::Result {
+                ok: Box::new(ok),
+                error: Box::new(error),
+            });
+        }
+        TyKind::Adt(adt, _)
+            if StdType::parse(&std_key(tcx, adt.did())) == Some(StdType::ExitCode) =>
+        {
+            return Some(Termination::ExitCode);
+        }
+        _ => {}
+    }
+    resolver.error(
+        span,
+        format!("rydshift: a `main` that returns `{ty}` is not generated"),
+    );
+    None
+}

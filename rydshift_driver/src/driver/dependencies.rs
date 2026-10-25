@@ -1,0 +1,289 @@
+//! The dependencies of a build, generated once every crate of the package is analysed: what the
+//! package reaches of each, and whatever that reaches in turn. Code generation reads only the
+//! IR the dependencies' sessions kept, so no rustc session is needed here.
+
+use std::cell::Cell;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
+
+use rydshift_ir::backend::{Backend, Diagnostics, Items};
+use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
+use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
+use rydshift_ir::link::{Library, PackageId};
+use rydshift_ir::reach::{UnitIndex, reach_from};
+use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
+use rydshift_ir::{Crate, CrateKind, Origin};
+use rydshift_typescript::{TypeScript, Wasm};
+
+use super::link::{Reach, read_library, read_reach};
+
+/// What generating a build's dependencies did.
+pub(super) struct Generated {
+    /// Whether anything failed, which was reported.
+    pub failed: bool,
+    /// What the islands of the package's crates hold of the dependencies.
+    pub islands: DependencyIslands,
+}
+
+/// The dependencies whose island functions the package reaches, which are compiled into the
+/// islands of the package's crates: a program has one island.
+#[derive(Default)]
+pub(super) struct DependencyIslands {
+    /// How each such dependency's island functions are compiled, and the package it is of.
+    pub manifests: Vec<(Option<PackageId>, Manifest)>,
+    /// For each crate of the package, the dependencies its island holds, by crate name.
+    pub held: BTreeMap<(Unit, String), BTreeSet<String>>,
+}
+
+/// Generates into `out` what the package's crates, whose reach is in `reach`, reach of the
+/// crates kept in `links`.
+pub(super) fn generate(
+    links: &Path,
+    reach: &Path,
+    out: &Path,
+    wasm: Wasm,
+) -> Result<Generated, String> {
+    let reaches = read_reach(reach)?;
+    let mut crates = Crates {
+        links,
+        libraries: BTreeMap::new(),
+    };
+    let mut reached: BTreeMap<CrateKey, BTreeSet<SymbolId>> = BTreeMap::new();
+    let mut crates_of: Vec<(Unit, String, BTreeSet<CrateKey>)> = Vec::new();
+    for crate_reach in &reaches {
+        let own = crates.reach(crate_reach.symbols.iter().copied().collect())?;
+        crates_of.push((
+            crate_reach.unit,
+            crate_reach.crate_name.clone(),
+            own.keys().copied().collect(),
+        ));
+        for (key, items) in own {
+            reached.entry(key).or_default().extend(items);
+        }
+    }
+    let program = program_island(&reaches);
+    let backend = TypeScript { wasm };
+    let mut directories: BTreeMap<String, CrateKey> = BTreeMap::new();
+    let mut failed = false;
+    let mut islands = DependencyIslands::default();
+    let mut with_islands: BTreeMap<CrateKey, String> = BTreeMap::new();
+    for (key, items) in &reached {
+        let (mut krate, locations, built) = crates.assemble(*key)?;
+        if let Origin::Dependency { directory } = &krate.origin
+            && let Some(other) = directories.insert(directory.clone(), *key)
+            && other != *key
+        {
+            return Err(format!(
+                "rydshift: two dependencies of the build are generated in `deps/{directory}`: two crates `{}` of one version",
+                krate.name
+            ));
+        }
+        let reaches_island =
+            reaches_island_functions(krate.modules.iter().flat_map(|module| &module.items), items);
+        if let (true, Some(program)) = (reaches_island, &program) {
+            krate.island = IslandHome::Program(program.clone());
+        }
+        let reporter = Printed {
+            krate: &krate,
+            locations: &locations,
+            failed: Cell::new(false),
+        };
+        let files = backend.generate_crate(&krate, &reporter, Items::Reached(items));
+        // A dependency that could not be generated is not written: what was would be part of it.
+        if reporter.failed.get() {
+            failed = true;
+            continue;
+        }
+        let mut output = Vec::with_capacity(files.len());
+        for file in files {
+            let path = out.join(&file.path);
+            path.parent()
+                .map_or(Ok(()), std::fs::create_dir_all)
+                .and_then(|()| std::fs::write(&path, file.code))
+                .map_err(|error| format!("rydshift: cannot write {}: {error}", path.display()))?;
+            output.push(file.path);
+        }
+        if let (true, Some((package, build))) = (reaches_island, built) {
+            with_islands.insert(*key, krate.name.clone());
+            let manifest = build.manifest(krate.name, Unit::Library, PathBuf::new(), output);
+            islands.manifests.push((package, manifest));
+        }
+    }
+    // A crate's island holds the dependencies it reaches whose island functions are reached; a
+    // binary's holds its library's too, since it holds its library.
+    let held_of = |crates: &BTreeSet<CrateKey>| -> BTreeSet<String> {
+        crates
+            .iter()
+            .filter_map(|key| with_islands.get(key).cloned())
+            .collect()
+    };
+    let library: BTreeSet<String> = crates_of
+        .iter()
+        .filter(|(unit, _, _)| *unit == Unit::Library)
+        .flat_map(|(_, _, crates)| held_of(crates))
+        .collect();
+    for (unit, name, crates) in &crates_of {
+        let mut held = held_of(crates);
+        if *unit == Unit::Binary {
+            held.extend(library.iter().cloned());
+        }
+        islands.held.insert((*unit, name.clone()), held);
+    }
+    Ok(Generated { failed, islands })
+}
+
+/// Where the program's island is, which a dependency's island functions are compiled into: the
+/// library's, or else the binary's, which a binary claims before anything loads an island.
+fn program_island(reaches: &[Reach]) -> Option<PathBuf> {
+    let library = reaches.iter().find(|reach| reach.unit == Unit::Library);
+    let host = library.or_else(|| reaches.first())?;
+    Some(match host.unit {
+        Unit::Library => PathBuf::from(format!("{}.wasm", host.crate_name)),
+        Unit::Binary => PathBuf::from("bin").join(format!("{}.wasm", host.crate_name)),
+    })
+}
+
+/// A dependency as a crate of its own, where its spans are, and how its island is built.
+type Assembled = (
+    Crate,
+    Vec<Location>,
+    Option<(Option<PackageId>, IslandBuild)>,
+);
+
+/// The crates of the build, read from their link files as they are needed.
+struct Crates<'path> {
+    links: &'path Path,
+    libraries: BTreeMap<CrateKey, Indexed>,
+}
+
+/// A crate's IR, and the units it is reached by.
+struct Indexed {
+    library: Library,
+    units: UnitIndex,
+}
+
+impl Crates<'_> {
+    fn library(&mut self, key: CrateKey) -> Result<&Indexed, String> {
+        if !self.libraries.contains_key(&key) {
+            let library = read_library(self.links, key)?.ok_or_else(|| not_kept(key))?;
+            let units = UnitIndex::new(&library.modules);
+            self.libraries.insert(key, Indexed { library, units });
+        }
+        self.libraries.get(&key).ok_or_else(|| not_kept(key))
+    }
+
+    /// The items of each dependency generated in the build that `roots` reach.
+    fn reach(
+        &mut self,
+        roots: BTreeSet<SymbolId>,
+    ) -> Result<BTreeMap<CrateKey, BTreeSet<SymbolId>>, String> {
+        let units = reach_from(roots, |symbol| {
+            let indexed = self.library(symbol.krate)?;
+            if !matches!(indexed.library.origin, Origin::Dependency { .. }) {
+                return Ok(None);
+            }
+            let Some(unit) = indexed.units.unit(symbol) else {
+                // Every item a session reaches of a dependency resolved there: one that did
+                // not is a failure, and the item that reaches it failed with it.
+                return Err(format!(
+                    "rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift",
+                    indexed.library.name
+                ));
+            };
+            Ok(Some((unit.symbol, unit.uses.iter().copied().collect())))
+        })?;
+        let mut reached: BTreeMap<CrateKey, BTreeSet<SymbolId>> = BTreeMap::new();
+        for unit in units {
+            reached.entry(unit.krate).or_default().insert(unit);
+        }
+        Ok(reached)
+    }
+
+    /// The dependency `key` as a crate of its own, with the crates it links, where its spans
+    /// are, and how its island is built when it has one.
+    fn assemble(&self, key: CrateKey) -> Result<Assembled, String> {
+        let own = read_library(self.links, key)?.ok_or_else(|| not_kept(key))?;
+        let mut symbols = SymbolTable::new(key);
+        let mut linked = Vec::with_capacity(own.links.len());
+        for link in &own.links {
+            let library = read_library(self.links, *link)?.ok_or_else(|| not_kept(*link))?;
+            let parts = library.into_linked();
+            symbols.link(parts.linked.key, parts.symbols);
+            linked.push(parts.linked);
+        }
+        let name = own.name.clone();
+        let origin = own.origin.clone();
+        let decisions = own.decisions.clone();
+        let program = own.program.clone();
+        let integer_sites = own.integer_sites.clone();
+        let target_family = own.target_family;
+        let table_group = own.table_group;
+        let built = own.island.clone().map(|build| (own.package.clone(), build));
+        let parts = own.into_linked();
+        symbols.link(key, parts.symbols);
+        let krate = Crate {
+            name,
+            key,
+            origin,
+            island: IslandHome::None,
+            kind: CrateKind::Library,
+            decisions,
+            program,
+            integer_sites,
+            target_family,
+            table_group,
+            modules: parts.linked.modules,
+            linked,
+            symbols,
+            layouts: parts.linked.layouts,
+        };
+        Ok((krate, parts.linked.spans, built))
+    }
+}
+
+/// That the session of the crate `key`, which the build reaches, kept no IR of it.
+fn not_kept(key: CrateKey) -> String {
+    format!(
+        "rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift",
+        key.0
+    )
+}
+
+/// Reports a back end's errors at the source locations the dependency's session kept.
+struct Printed<'krate> {
+    krate: &'krate Crate,
+    /// Where each of the crate's own spans is.
+    locations: &'krate [Location],
+    failed: Cell<bool>,
+}
+
+impl Printed<'_> {
+    fn location(&self, span: SpanId) -> Option<&Location> {
+        if span.krate == self.krate.key {
+            return self.locations.get(span.index);
+        }
+        self.krate.linked_location(span)
+    }
+}
+
+impl Diagnostics for Printed<'_> {
+    fn error(&self, span: SpanId, message: String) {
+        self.failed.set(true);
+        match self.location(span) {
+            Some(location) => eprintln!("error: {message}\n  --> {location}\n"),
+            None => eprintln!("error: {message}\n"),
+        }
+    }
+
+    fn error_unplaced(&self, message: String) {
+        self.failed.set(true);
+        eprintln!("error: {message}\n");
+    }
+
+    fn note(&self, span: SpanId, message: String) {
+        match self.location(span) {
+            Some(location) => eprintln!("note: {message}\n  --> {location}\n"),
+            None => eprintln!("note: {message}\n"),
+        }
+    }
+}

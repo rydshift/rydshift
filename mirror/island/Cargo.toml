@@ -7,6 +7,11 @@ description = "What a crate with islands stands on; its source is injected into 
 
 [lib]
 
+[features]
+default = ["compiled"]
+# The support and the codec as modules of this crate, to compile and test them.
+compiled = []
+
 [lints.clippy]
 unwrap_used = "deny"
 expect_used = "deny"

@@ -1,0 +1,17 @@
+[package]
+name = "rydshift_typescript"
+version = "0.1.0"
+edition = "2024"
+description = "The TypeScript back end of Rydshift"
+
+[dependencies]
+convert_case = "0.12.0"
+oxc_allocator = "0.155.0"
+oxc_ast = "0.155.0"
+oxc_codegen = "0.155.0"
+oxc_span = "0.155.0"
+oxc_str = "0.155.0"
+rydshift_ir = { path = "../rydshift_ir" }
+
+[lints]
+workspace = true

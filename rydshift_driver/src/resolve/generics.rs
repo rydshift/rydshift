@@ -1,0 +1,277 @@
+//! Generic declarations from rustc metadata.
+
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::{
+    self, EarlyBinder, GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef, TypingEnv,
+    Upcast,
+};
+use rustc_span::{Span, kw};
+use rustc_type_ir::elaborate::supertraits;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{
+    GenericParam, GenericParamId, GenericParamKind, Generics, ProjectionEquality, TraitRef,
+};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
+
+use super::Resolver;
+use super::selection::type_key;
+
+impl<'tcx> Resolver<'tcx> {
+    pub(super) fn generics(&self, def_id: DefId) -> Generics {
+        let definitions = self.tcx.generics_of(def_id);
+        let params = definitions
+            .own_params
+            .iter()
+            .filter_map(|param| {
+                let kind = match param.kind {
+                    GenericParamDefKind::Lifetime => return None,
+                    GenericParamDefKind::Type { .. } => GenericParamKind::Type,
+                    GenericParamDefKind::Const { .. } => GenericParamKind::Const(
+                        self.resolve_type(
+                            self.tcx
+                                .type_of(param.def_id)
+                                .instantiate_identity()
+                                .skip_normalization(),
+                            self.tcx.def_span(param.def_id),
+                        ),
+                    ),
+                };
+                // rustc answers in the item's own environment, so a parameter that is `Copy`
+                // through a supertrait or a where clause is known to have no glue.
+                let may_need_drop = matches!(param.kind, GenericParamDefKind::Type { .. })
+                    && ty::Ty::new_param(self.tcx, param.index, param.name)
+                        .needs_drop(self.tcx, TypingEnv::post_analysis(self.tcx, def_id));
+                Some(GenericParam {
+                    id: GenericParamId {
+                        index: param.index,
+                        name: param.name.to_string(),
+                        is_self: param.name == kw::SelfUpper,
+                    },
+                    kind,
+                    may_need_drop,
+                })
+            })
+            .collect();
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        let clauses = self.own_clauses(def_id, identity);
+        let trait_clauses = clauses
+            .iter()
+            .filter(|(clause, _span)| clause.as_trait_clause().is_some())
+            .copied()
+            .collect();
+        let bounds = self
+            .with_implied_records(trait_clauses, true)
+            .into_iter()
+            .filter_map(|(clause, span)| {
+                let trait_clause = clause.as_trait_clause()?;
+                let trait_ref = self
+                    .tcx
+                    .instantiate_bound_regions_with_erased(trait_clause)
+                    .trait_ref;
+                self.resolve_trait_ref(trait_ref, span)
+            })
+            .collect();
+        let projections = clauses
+            .into_iter()
+            .filter_map(|(clause, span)| {
+                let projection = self
+                    .tcx
+                    .instantiate_bound_regions_with_erased(clause.as_projection_clause()?);
+                let value = projection.term.as_type()?;
+                let ty = ty::Ty::new_projection(
+                    self.tcx,
+                    ty::IsRigid::No,
+                    projection.def_id(),
+                    projection.projection_term.args,
+                );
+                Some(ProjectionEquality {
+                    projection: self.resolve_type(ty, span),
+                    value: self.resolve_type(value, span),
+                })
+            })
+            .collect();
+        Generics {
+            params,
+            bounds,
+            projections,
+        }
+    }
+
+    pub(super) fn resolve_trait_ref(
+        &self,
+        trait_ref: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<TraitRef> {
+        let trait_id = if self.is_user(trait_ref.def_id) {
+            TraitId::User(self.symbol_of(trait_ref.def_id)?)
+        } else {
+            let path = super::paths::std_path(self.tcx, trait_ref.def_id);
+            let Some(trait_id) = StdTrait::parse(&path) else {
+                self.error(
+                    span,
+                    format!(
+                        "rydshift: trait `{}` is not supported",
+                        self.tcx.def_path_str(trait_ref.def_id)
+                    ),
+                );
+                return None;
+            };
+            TraitId::Std(trait_id)
+        };
+        let mut types = trait_ref.args.types();
+        let self_ty = self.resolve_type(types.next()?, span);
+        Some(TraitRef {
+            trait_id,
+            self_ty,
+            arguments: types.map(|ty| self.resolve_type(ty, span)).collect(),
+        })
+    }
+
+    /// A bound on a parameter or a projection by a standard trait takes, beside its own
+    /// record, the record of each standard supertrait that has one: `Clone` beside `Copy`,
+    /// `PartialOrd` and `PartialEq` beside `Ord`. A standard record does not hold them.
+    ///
+    /// The bounds of a standard function take only `Clone` beside `Copy`: the runtime's
+    /// functions are called with the records they ask for.
+    pub(super) fn with_implied_records(
+        &self,
+        clauses: Vec<(ty::Clause<'tcx>, Span)>,
+        local: bool,
+    ) -> Vec<(ty::Clause<'tcx>, Span)> {
+        let tcx = self.tcx;
+        let mut present: Vec<_> = clauses
+            .iter()
+            .filter_map(|(clause, _)| trait_ref_of(tcx, *clause))
+            .map(|trait_ref| type_key(tcx, trait_ref))
+            .collect();
+        let mut elaborated = Vec::with_capacity(clauses.len());
+        for (clause, span) in clauses {
+            elaborated.push((clause, span));
+            let Some(bound) = trait_ref_of(tcx, clause)
+                .filter(|bound| !self.is_user(bound.def_id) && dictionary_self(*bound))
+            else {
+                continue;
+            };
+            for supertrait in supertraits(tcx, ty::Binder::dummy(bound)) {
+                let supertrait = tcx.instantiate_bound_regions_with_erased(supertrait);
+                let copied = tcx.lang_items().copy_trait() == Some(bound.def_id)
+                    && tcx.lang_items().clone_trait() == Some(supertrait.def_id);
+                if supertrait.def_id == bound.def_id
+                    || !self.record_supertrait(supertrait.def_id)
+                    || !(local || copied)
+                {
+                    continue;
+                }
+                let key = type_key(tcx, supertrait);
+                if present.contains(&key) {
+                    continue;
+                }
+                present.push(key);
+                let implied: ty::Clause<'tcx> = supertrait.upcast(tcx);
+                elaborated.push((implied, span));
+            }
+        }
+        elaborated
+    }
+
+    /// Whether a standard trait that another one implies has a record of its own.
+    fn record_supertrait(&self, trait_id: DefId) -> bool {
+        matches!(
+            StdTrait::parse(&super::paths::std_path(self.tcx, trait_id)),
+            Some(
+                StdTrait::Clone
+                    | StdTrait::PartialEq
+                    | StdTrait::PartialOrd
+                    | StdTrait::Fmt(_)
+                    | StdTrait::View(ViewTrait::Borrow)
+                    | StdTrait::Iterator
+                    | StdTrait::Deref
+                    | StdTrait::Index
+            )
+        )
+    }
+
+    /// Trait clauses of `def_id` with the records their standard bounds imply, instantiated at
+    /// `generic_args`. What is implied is decided on the identity clause: a monomorphic use
+    /// still passes every record.
+    pub(super) fn elaborated_trait_refs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<RustTraitRef<'tcx>> {
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        let clauses = self
+            .clauses(def_id, identity)
+            .into_iter()
+            .filter(|clause| clause.as_trait_clause().is_some())
+            .map(|clause| (clause, span))
+            .collect();
+        self.instantiated_trait_refs(def_id, clauses, generic_args)
+    }
+
+    /// As `elaborated_trait_refs`, for the clauses `def_id` declares itself and not those of
+    /// the trait or impl it is in.
+    pub(super) fn own_elaborated_trait_refs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<RustTraitRef<'tcx>> {
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        let clauses = self
+            .own_clauses(def_id, identity)
+            .into_iter()
+            .filter(|(clause, _clause_span)| clause.as_trait_clause().is_some())
+            .map(|(clause, _clause_span)| (clause, span))
+            .collect();
+        self.instantiated_trait_refs(def_id, clauses, generic_args)
+    }
+
+    fn instantiated_trait_refs(
+        &self,
+        def_id: DefId,
+        clauses: Vec<(ty::Clause<'tcx>, Span)>,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Vec<RustTraitRef<'tcx>> {
+        self.with_implied_records(clauses, self.is_user(def_id))
+            .into_iter()
+            // A bound on a concrete type is proved where it is written: the item is handed
+            // nothing for it, as it declares nothing for it.
+            .filter(|(clause, _)| trait_ref_of(self.tcx, *clause).is_some_and(dictionary_self))
+            .filter_map(|(clause, _clause_span)| {
+                let trait_clause = clause.as_trait_clause()?;
+                let trait_ref = self
+                    .tcx
+                    .instantiate_bound_regions_with_erased(trait_clause)
+                    .trait_ref;
+                Some(
+                    EarlyBinder::bind(self.tcx, trait_ref)
+                        .instantiate(self.tcx, generic_args)
+                        .skip_normalization(),
+                )
+            })
+            .collect()
+    }
+}
+
+fn trait_ref_of<'tcx>(
+    tcx: ty::TyCtxt<'tcx>,
+    clause: ty::Clause<'tcx>,
+) -> Option<RustTraitRef<'tcx>> {
+    let trait_clause = clause.as_trait_clause()?;
+    Some(
+        tcx.instantiate_bound_regions_with_erased(trait_clause)
+            .trait_ref,
+    )
+}
+
+/// Dictionary parameters exist for a parameter or a projection. A concrete bound is proved
+/// where it is written and is not a record the item receives.
+fn dictionary_self(trait_ref: RustTraitRef<'_>) -> bool {
+    matches!(
+        trait_ref.self_ty().kind(),
+        ty::TyKind::Param(_) | ty::TyKind::Alias(..)
+    )
+}

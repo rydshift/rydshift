@@ -1,0 +1,167 @@
+//! Integer operators under `integers = "number-unchecked"`: JavaScript's own, which give what
+//! Rust's give wherever nothing overflows, every integer being a number.
+
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use rydshift_ir::IntegerHolding;
+use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::IntType;
+
+use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::crossing::CrossingMethod;
+use super::super::super::runtime::integer::IntMethod;
+use super::super::super::runtime::javascript::{JavaScriptGlobal, MathMethod};
+
+/// How an operator of an integer type is written inline.
+enum Inline {
+    /// The operator as it is.
+    Plain(BinaryOperator),
+    /// A division, its quotient truncated as an integer's is.
+    Truncated,
+    /// The operator, its result read as unsigned: a `u32`'s bits past 31 are a JavaScript bit
+    /// operator's sign.
+    Unsigned(BinaryOperator),
+}
+
+/// How `op` of `int` is written inline, or none where JavaScript's operator does not give what
+/// Rust's does for every value in range: a bit operator and a shift of a type wider than 32
+/// bits, which JavaScript reads as 32 bits.
+fn inline(op: BinaryOp, int: IntType) -> Option<Inline> {
+    let (narrow, signed, unsigned_32) = match int {
+        IntType::I8 | IntType::I16 | IntType::I32 => (true, true, false),
+        IntType::U8 | IntType::U16 => (true, false, false),
+        IntType::U32 => (true, false, true),
+        IntType::I64
+        | IntType::I128
+        | IntType::Isize
+        | IntType::U64
+        | IntType::U128
+        | IntType::Usize => (false, false, false),
+    };
+    let bitwise = |operator: BinaryOperator| {
+        if unsigned_32 {
+            Inline::Unsigned(operator)
+        } else {
+            Inline::Plain(operator)
+        }
+    };
+    Some(match op {
+        BinaryOp::Add => Inline::Plain(BinaryOperator::Addition),
+        BinaryOp::Sub => Inline::Plain(BinaryOperator::Subtraction),
+        BinaryOp::Mul => Inline::Plain(BinaryOperator::Multiplication),
+        BinaryOp::Rem => Inline::Plain(BinaryOperator::Remainder),
+        BinaryOp::Div => Inline::Truncated,
+        BinaryOp::BitAnd | BinaryOp::BitOr | BinaryOp::BitXor | BinaryOp::Shl | BinaryOp::Shr
+            if !narrow =>
+        {
+            return None;
+        }
+        BinaryOp::BitAnd => bitwise(BinaryOperator::BitwiseAnd),
+        BinaryOp::BitOr => bitwise(BinaryOperator::BitwiseOR),
+        BinaryOp::BitXor => bitwise(BinaryOperator::BitwiseXOR),
+        BinaryOp::Shl => bitwise(BinaryOperator::ShiftLeft),
+        BinaryOp::Shr if signed => Inline::Plain(BinaryOperator::ShiftRight),
+        BinaryOp::Shr => Inline::Plain(BinaryOperator::ShiftRightZeroFill),
+        BinaryOp::Eq | BinaryOp::Ne | BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge => {
+            return None;
+        }
+    })
+}
+
+/// How a value of `int` is handed to the runtime as the bigint it holds it as: a width of 64 or
+/// 128 bits; none for another, which it holds as the program does.
+fn into_bigint(int: IntType) -> Option<CrossingMethod> {
+    match int {
+        IntType::U64 => Some(CrossingMethod::BigU64),
+        IntType::I64 => Some(CrossingMethod::BigI64),
+        IntType::U128 => Some(CrossingMethod::BigU128),
+        IntType::I128 => Some(CrossingMethod::BigI128),
+        IntType::I8
+        | IntType::I16
+        | IntType::I32
+        | IntType::Isize
+        | IntType::U8
+        | IntType::U16
+        | IntType::U32
+        | IntType::Usize => None,
+    }
+}
+
+/// Whether `op` of `int` is written inline under `number-unchecked`.
+pub(super) fn is_inline(op: BinaryOp, int: IntType) -> bool {
+    inline(op, int).is_some()
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// `method` of `int` under `number-unchecked`, where `int` is 64 or 128 bits: computed by
+    /// the runtime on the bigints it holds them as, its first `widened` operands handed over as
+    /// such, and rounded back, as anything past 2^53 is. None for another width.
+    pub(crate) fn rounded_wide(
+        &self,
+        int: IntType,
+        method: IntMethod,
+        operands: Vec<JsExpression<'a>>,
+        widened: usize,
+    ) -> Result<JsExpression<'a>, Vec<JsExpression<'a>>> {
+        let Some(into) = into_bigint(int) else {
+            return Err(operands);
+        };
+        let js = &self.js;
+        let crossing = |method: CrossingMethod| {
+            self.runtime_member(RuntimeValue::IntegerCrossing, method.as_str())
+        };
+        let handed: Vec<JsExpression<'a>> = operands
+            .into_iter()
+            .enumerate()
+            .map(|(position, operand)| {
+                if position < widened {
+                    js.call(crossing(into), [operand])
+                } else {
+                    operand
+                }
+            })
+            .collect();
+        let computed = js.call(
+            self.runtime_member(
+                RuntimeValue::of_int(int, IntegerHolding::Exact),
+                method.as_str(),
+            ),
+            handed,
+        );
+        Ok(js.call(crossing(CrossingMethod::Rounded), [computed]))
+    }
+
+    /// `left op right` of `int`, written inline, which `is_inline` says it is.
+    pub(super) fn unchecked_binary(
+        &self,
+        op: BinaryOp,
+        int: IntType,
+        left: JsExpression<'a>,
+        right: JsExpression<'a>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let Some(inline) = inline(op, int) else {
+            return self.rejected(
+                span,
+                "rydshift: an integer operator written inline that is not",
+            );
+        };
+        match inline {
+            Inline::Plain(operator) => js.binary(left, operator, right),
+            Inline::Truncated => js.call(
+                js.member(
+                    js.ident(JavaScriptGlobal::Math.as_str()),
+                    MathMethod::Trunc.as_str(),
+                ),
+                [js.binary(left, BinaryOperator::Division, right)],
+            ),
+            Inline::Unsigned(operator) => js.binary(
+                js.binary(left, operator, right),
+                BinaryOperator::ShiftRightZeroFill,
+                js.number(0.0),
+            ),
+        }
+    }
+}

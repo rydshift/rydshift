@@ -707,7 +707,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "rydshift"
+name = "rydshift_browser"
+version = "0.1.0"
+
+[[package]]
+name = "rydshift_driver"
+version = "0.1.0"
+dependencies = [
+ "rydshift_ir",
+ "rydshift_typescript",
+ "serde",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
+name = "rydshift_ir"
+version = "0.1.0"
+dependencies = [
+ "mirror_island",
+ "serde",
+]
+
+[[package]]
+name = "rydshift_typescript"
 version = "0.1.0"
 dependencies = [
  "convert_case",
@@ -716,14 +739,8 @@ dependencies = [
  "oxc_codegen",
  "oxc_span",
  "oxc_str",
- "serde",
- "serde_json",
- "toml",
+ "rydshift_ir",
 ]
-
-[[package]]
-name = "rydshift_browser"
-version = "0.1.0"
 
 [[package]]
 name = "self_cell"

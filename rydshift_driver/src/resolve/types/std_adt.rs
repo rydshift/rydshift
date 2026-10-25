@@ -1,0 +1,281 @@
+//! Standard library algebraic data types.
+
+use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
+use rustc_span::{Span, sym};
+use rydshift_ir::std_item::iterator_type::{NamedTypes, StdIterator};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::StdAssociatedType;
+use rydshift_ir::types::Type;
+
+use super::super::Resolver;
+use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
+use super::super::selection::{select_impl, std_trait_def};
+
+impl<'tcx> Resolver<'tcx> {
+    pub(super) fn std_adt_type(
+        &self,
+        adt: &AdtDef<'tcx>,
+        args: GenericArgsRef<'tcx>,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Type {
+        if is_transparent_wrapper(self.tcx, adt.did())
+            && let Some(wrapped) = args.types().next()
+        {
+            return self.resolve_type(wrapped, span);
+        }
+        // A `Cow` of `str` is its text, which nothing translated tells borrowed from owned: its
+        // variants are not matched. Any other borrows or owns, which the runtime tells apart.
+        if is_cow(self.tcx, adt.did()) {
+            let Some(borrowed) = args.types().next() else {
+                return self.unresolved_type(ty, span);
+            };
+            if matches!(borrowed.kind(), TyKind::Str) {
+                return Type::Std(StdType::String, Vec::new());
+            }
+            let owned = self.owned_type(borrowed, span);
+            return Type::Std(StdType::Cow, vec![self.resolve_type(borrowed, span), owned]);
+        }
+        let path = std_path(self.tcx, adt.did());
+        // `future::ready`'s future is a future of what it holds, which it drops unpolled.
+        if path == "core::future::ready::Ready"
+            && let Some(held) = args.types().next()
+        {
+            let output = self.resolve_type(held, span);
+            let mut arguments = vec![output.clone()];
+            if held.needs_drop(self.tcx, self.typing_env()) {
+                arguments.push(output);
+            }
+            return Type::Std(StdType::Future, arguments);
+        }
+        match StdType::parse(&path) {
+            Some(kind @ (StdType::Peekable | StdType::VecSplice)) => self
+                .std_iterator_type(kind, ty, span)
+                .unwrap_or_else(|| self.unresolved_type(ty, span)),
+            Some(std_type) => {
+                let arity = match std_type {
+                    StdType::Option | StdType::Discriminant => 1,
+                    StdType::Result => 2,
+                    StdType::Vec
+                    | StdType::SliceIter
+                    | StdType::SliceIterMut
+                    | StdType::OptionIter => 1,
+                    StdType::VecSplice | StdType::Windows | StdType::Chunks => 1,
+                    StdType::RangeInclusive => 1,
+                    StdType::Range => 1,
+                    StdType::RangeFrom => 1,
+                    StdType::Box
+                    | StdType::Rc
+                    | StdType::Weak
+                    | StdType::Mutex
+                    | StdType::MutexGuard
+                    | StdType::RwLock
+                    | StdType::RwLockReadGuard
+                    | StdType::RwLockWriteGuard
+                    | StdType::PoisonError
+                    | StdType::TryLockError
+                    | StdType::Cell
+                    | StdType::RefCell
+                    | StdType::Ref
+                    | StdType::RefMut
+                    | StdType::MaybeUninit
+                    | StdType::ManuallyDrop => 1,
+                    StdType::String
+                    | StdType::FmtArguments
+                    | StdType::FmtArgument
+                    | StdType::ExitCode => 0,
+                    StdType::ParseIntError
+                    | StdType::Utf8Error
+                    | StdType::FromUtf8Error
+                    | StdType::TryFromIntError
+                    | StdType::CharTryFromError
+                    | StdType::Duration
+                    | StdType::ParseFloatError
+                    | StdType::ParseBoolError
+                    | StdType::ParseCharError
+                    | StdType::Ordering
+                    | StdType::TypeId
+                    | StdType::Alignment
+                    | StdType::AssertKind
+                    | StdType::Chars
+                    | StdType::CharToLowercase
+                    | StdType::CharToUppercase
+                    | StdType::Instant
+                    | StdType::SystemTime
+                    | StdType::SystemTimeError
+                    | StdType::DefaultHasher
+                    | StdType::RandomState
+                    | StdType::RangeFull => 0,
+                    StdType::BuildHasherDefault => 1,
+                    StdType::PhantomData => 1,
+                    StdType::Future => 1,
+                    StdType::Context => 0,
+                    StdType::Waker => 0,
+                    StdType::Poll => 1,
+                    StdType::Bound | StdType::RangeView => 1,
+                    StdType::Cow => 2,
+                    StdType::Pin => 1,
+                    StdType::CharIndices
+                    | StdType::Bytes
+                    | StdType::StrSplit
+                    | StdType::SplitWhitespace
+                    | StdType::Lines => 0,
+                    StdType::FmtError
+                    | StdType::Formatter
+                    | StdType::DebugStruct
+                    | StdType::DebugTuple
+                    | StdType::DebugList
+                    | StdType::DebugSet
+                    | StdType::DebugMap => 0,
+                    // A hash map or set keeps what builds its hashers.
+                    StdType::HashMap => 3,
+                    StdType::HashSet => 2,
+                    StdType::BTreeMap => 2,
+                    StdType::BTreeSet
+                    | StdType::VecDeque
+                    | StdType::BinaryHeap
+                    | StdType::Reverse => 1,
+                    StdType::HashMapIntoIter
+                    | StdType::HashMapIter
+                    | StdType::MapValues
+                    | StdType::MapKeys
+                    | StdType::BTreeMapRange => 2,
+                    StdType::HashEntry(_) | StdType::BTreeEntry(_) => 2,
+                    StdType::RangeTo => 1,
+                    StdType::RangeToInclusive => 1,
+                    StdType::Peekable | StdType::Iterator | StdType::Iterated(_) => 1,
+                };
+                Type::Std(
+                    std_type,
+                    args.types()
+                        .take(arity)
+                        .map(|argument| self.resolve_type(argument, span))
+                        .collect(),
+                )
+            }
+            // An iterator of a type the IR names keeps that name, which says what it is.
+            None => self
+                .std_iterator_type(
+                    StdIterator::parse(&path).map_or(StdType::Iterator, StdType::Iterated),
+                    ty,
+                    span,
+                )
+                .unwrap_or_else(|| self.unresolved_type(ty, span)),
+        }
+    }
+
+    /// The type of a standard iterator: what it yields, then what it owns. `None` when `ty`
+    /// is not an iterator.
+    fn std_iterator_type(&self, kind: StdType, ty: Ty<'tcx>, span: Span) -> Option<Type> {
+        let tcx = self.tcx;
+        let typing_env = self.typing_env();
+        let item = self.iterator_item(ty)?;
+        let item_type = self.resolve_type(item, span);
+        let mut arguments = vec![item_type.clone()];
+        if let StdType::Iterated(iterator) = kind {
+            arguments.extend(self.named_types(iterator, ty, span)?);
+        }
+        let named = arguments.len();
+        self.owned_by_iterator(ty, span, &mut arguments);
+        // An adapter may hold items it took from what it adapts: a peeked one, the rest of an
+        // inner collection.
+        if ty.needs_drop(tcx, typing_env)
+            && item.needs_drop(tcx, typing_env)
+            && !arguments
+                .get(named..)
+                .unwrap_or_default()
+                .contains(&item_type)
+        {
+            arguments.push(item_type);
+        }
+        Some(Type::Std(kind, arguments))
+    }
+
+    /// What an iterator of type `ty` yields. `None` when `ty` is not an iterator.
+    fn iterator_item(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let tcx = self.tcx;
+        let typing_env = self.typing_env();
+        let iterator = tcx.get_diagnostic_item(sym::Iterator)?;
+        let item = tcx.get_diagnostic_item(sym::IteratorItem)?;
+        select_impl(tcx, typing_env, TraitRef::new(tcx, iterator, [ty]))?;
+        let projection = Ty::new_projection(tcx, IsRigid::No, item, [ty]);
+        tcx.try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(projection))
+            .ok()
+    }
+
+    /// The types a back end names a standard iterator `iterator` of type `ty` by beside its
+    /// item: what the iterator it adapts gives, then what its closure gives or what it keeps.
+    fn named_types(&self, iterator: StdIterator, ty: Ty<'tcx>, span: Span) -> Option<Vec<Type>> {
+        let TyKind::Adt(_, args) = ty.kind() else {
+            return None;
+        };
+        let mut types = args.types();
+        let named = match iterator.named_types() {
+            NamedTypes::Item => Vec::new(),
+            NamedTypes::Source => vec![self.iterator_item(types.next()?)?],
+            NamedTypes::SourceAndOutput | NamedTypes::SourceAndState => {
+                let source = self.iterator_item(types.next()?)?;
+                vec![source, types.next()?]
+            }
+        };
+        Some(
+            named
+                .into_iter()
+                .map(|named| self.resolve_type(named, span))
+                .collect(),
+        )
+    }
+
+    /// The types of the values a standard iterator owns: those of its type arguments that are
+    /// dropped with it. An iterator it adapts counts for what that one owns, and a closure
+    /// for nothing, since what a closure captures is dropped where it was made.
+    fn owned_by_iterator(&self, ty: Ty<'tcx>, span: Span, owned: &mut Vec<Type>) {
+        let tcx = self.tcx;
+        let typing_env = self.typing_env();
+        if !ty.needs_drop(tcx, typing_env) {
+            return;
+        }
+        let TyKind::Adt(_, args) = ty.kind() else {
+            return;
+        };
+        for argument in args.types() {
+            match argument.kind() {
+                TyKind::Closure(..) | TyKind::FnDef(..) | TyKind::FnPtr(..) => {}
+                TyKind::Adt(inner, _)
+                    if !self.is_user(inner.did())
+                        && StdType::parse(&std_path(tcx, inner.did()))
+                            .is_none_or(|std_type| std_type == StdType::Peekable) =>
+                {
+                    self.owned_by_iterator(argument, span, owned);
+                }
+                _ if argument.needs_drop(tcx, typing_env) => {
+                    owned.push(self.resolve_type(argument, span));
+                }
+                _ => {}
+            }
+        }
+    }
+
+    /// `<borrowed as ToOwned>::Owned`: the type that owns a `borrowed`.
+    fn owned_type(&self, borrowed: Ty<'tcx>, span: Span) -> Type {
+        let tcx = self.tcx;
+        let owned = std_trait_def(tcx, StdTrait::ToOwned).and_then(|to_owned| {
+            tcx.associated_item_def_ids(to_owned)
+                .iter()
+                .copied()
+                .find(|item| {
+                    StdAssociatedType::parse(tcx.item_name(*item).as_str())
+                        == Some(StdAssociatedType::Owned)
+                })
+        });
+        let Some(owned) = owned else {
+            self.error(span, "rydshift: `ToOwned` has no `Owned`");
+            return Type::Never;
+        };
+        let projection = Ty::new_projection(tcx, IsRigid::No, owned, [borrowed]);
+        let normalized = tcx
+            .try_normalize_erasing_regions(self.typing_env(), Unnormalized::new_wip(projection))
+            .unwrap_or(projection);
+        self.resolve_type(normalized, span)
+    }
+}
