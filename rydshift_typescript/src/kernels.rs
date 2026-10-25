@@ -7,19 +7,19 @@ use std::collections::BTreeSet;
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::backend::Diagnostics;
+use rydshift_ir::plugin::Islands;
 use rydshift_ir::std_item::num::NumMethod;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::translation::listed;
 use rydshift_ir::types::FloatType;
 
 use super::TsCodegen;
-use super::capabilities::Wasm;
 use super::runtime::RuntimeValue;
 use super::runtime::kernels::{has_kernel, kernel_member};
 
 /// How a crate calls the float functions that have a kernel.
 pub(super) struct KernelUse {
-    wasm: Wasm,
+    islands: Islands,
     /// Each such function a crate without WebAssembly calls, as Rust names it.
     ported: RefCell<BTreeSet<String>>,
     /// Where the first of them is called.
@@ -27,9 +27,9 @@ pub(super) struct KernelUse {
 }
 
 impl KernelUse {
-    pub(super) fn new(wasm: Wasm) -> Self {
+    pub(super) fn new(islands: Islands) -> Self {
         KernelUse {
-            wasm,
+            islands,
             ported: RefCell::default(),
             first: Cell::new(None),
         }
@@ -47,7 +47,7 @@ impl KernelUse {
         diagnostics.note(
             first,
             format!(
-                "{} {verb} faster as Rust's own code compiled to WebAssembly: a build with it (`wasm = true`, or `--wasm`) calls that in place of the TypeScript port",
+                "{} {verb} faster as Rust's own code compiled to WebAssembly: a build with it (`islands = true`, or `--islands`) calls that in place of the TypeScript port",
                 listed(&names)
             ),
         );
@@ -65,11 +65,11 @@ impl<'a> TsCodegen<'_, 'a> {
         if !has_kernel(float, method) {
             return None;
         }
-        match self.kernels.wasm {
-            Wasm::Enabled => {
+        match self.kernels.islands {
+            Islands::Enabled => {
                 Some(self.runtime_member(RuntimeValue::Kernels, &kernel_member(float, method)))
             }
-            Wasm::Disabled => {
+            Islands::Disabled => {
                 self.kernels.ported.borrow_mut().insert(format!(
                     "{}::{}",
                     float.name(),

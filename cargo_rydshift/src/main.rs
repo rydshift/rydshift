@@ -9,10 +9,11 @@ use std::process::ExitCode;
 
 const USAGE: &str = "usage:
   cargo rydshift build [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                       [--wasm] --out <dir>
-  cargo rydshift compile [--bin] [--wasm] <file.rs> --out <dir>
+                       [--backend <name>] [--islands] --out <dir>
+  cargo rydshift compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
   cargo rydshift package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                         [--wasm] --name <name> [--specifier <specifier>] --out <dir>
+                         [--backend <name>] [--islands] --name <name> [--specifier <specifier>]
+                         --out <dir>
 
   Each runs the driver; `rydshift-driver` without arguments says what each does.";
 

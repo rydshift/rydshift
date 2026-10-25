@@ -3,11 +3,11 @@
 use std::collections::BTreeSet;
 use std::fs::File;
 use std::io::{BufReader, BufWriter, ErrorKind};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use rustc_middle::ty::TyCtxt;
 use rydshift_ir::island::manifest::Unit;
-use rydshift_ir::link::{Library, LibraryRef, file_name};
+use rydshift_ir::link::{Library, LibraryRef, file_name, read_library};
 use rydshift_ir::symbol::{CrateKey, SymbolId};
 use serde::{Deserialize, Serialize};
 
@@ -38,19 +38,6 @@ pub(super) fn linked_crates(directory: &Path, tcx: TyCtxt<'_>) -> Result<Vec<Lib
     Ok(linked)
 }
 
-/// The crate `key`, when it was kept in `directory`.
-pub(super) fn read_library(directory: &Path, key: CrateKey) -> Result<Option<Library>, String> {
-    let path = directory.join(file_name(key));
-    let file = match File::open(&path) {
-        Ok(file) => file,
-        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
-        Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
-    };
-    serde_json::from_reader(BufReader::new(file))
-        .map(Some)
-        .map_err(|error| format!("cannot read {}: {error}", path.display()))
-}
-
 /// What a crate of the package reaches of its dependencies.
 #[derive(Serialize, Deserialize, Debug)]
 pub(super) struct Reach {
@@ -58,6 +45,9 @@ pub(super) struct Reach {
     /// Whether it is the package's library or one of its binaries.
     pub unit: Unit,
     pub symbols: BTreeSet<SymbolId>,
+    /// Where the back end puts the crate's island, which holds its dependencies' island
+    /// functions too.
+    pub island_file: Option<PathBuf>,
 }
 
 /// Keeps what the crate `key` reaches of its dependencies in `directory`, for the build that

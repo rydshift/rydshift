@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // The intrinsics of the machine the crate is analysed on do not exist where an island runs:
 // rustc says so where they are named.
 //~? ERROR rydshift: the build of the island of `island_native_simd` failed

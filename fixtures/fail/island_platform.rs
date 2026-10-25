@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // An island is WebAssembly, where there is no browser: a host binding there would run what it
 // runs in a native build, where there is no platform either. Island code that calls one is an
 // error where it does; translated code calls the platform as it is.

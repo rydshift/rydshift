@@ -19,11 +19,31 @@ fn scratch(name: &str) -> Result<PathBuf, String> {
     Ok(directory)
 }
 
+/// The back end the tests generate with, as a command names it after its subcommand.
+const BACK_END: [&str; 2] = ["--backend", "typescript"];
+
+/// The driver, with the TypeScript back end's plugin built beside it.
+fn driver() -> Command {
+    let driver = Path::new(env!("CARGO_BIN_EXE_rydshift-driver"));
+    let plugin = driver.with_file_name(format!(
+        "rydshift-typescript{}",
+        std::env::consts::EXE_SUFFIX
+    ));
+    let mut command = Command::new(driver);
+    command.env("RYDSHIFT_PLUGIN", plugin);
+    command
+}
+
 /// Runs the compiler with `arguments`. Every file compiled alone builds its island under one
 /// directory, so the standard library for the island's target is compiled once for all.
 fn rydshift(arguments: &[&str]) -> Result<Output, String> {
-    Command::new(env!("CARGO_BIN_EXE_rydshift-driver"))
-        .args(arguments)
+    let mut command = driver();
+    // The back end is named right after the command, so an option left without its value is
+    // still the last.
+    if let Some((subcommand, rest)) = arguments.split_first() {
+        command.arg(subcommand).args(BACK_END).args(rest);
+    }
+    command
         .env(
             "RYDSHIFT_COMPILE_DIR",
             Path::new(env!("CARGO_TARGET_TMPDIR")).join("compile"),
@@ -72,7 +92,7 @@ fn a_library_compiled_alone_has_its_island_built_beside_it() -> Result<(), Strin
     let out = directory.join("out");
     let compiled = rydshift(&[
         "compile",
-        "--wasm",
+        "--islands",
         &source.display().to_string(),
         "--out",
         &out.display().to_string(),
@@ -124,7 +144,7 @@ fn main() {
     let compiled = rydshift(&[
         "compile",
         "--bin",
-        "--wasm",
+        "--islands",
         &source.display().to_string(),
         "--out",
         &out.display().to_string(),
@@ -162,7 +182,7 @@ fn a_file_that_needs_no_island_has_none() -> Result<(), String> {
     let out = directory.join("out");
     let compiled = rydshift(&[
         "compile",
-        "--wasm",
+        "--islands",
         &source.display().to_string(),
         "--out",
         &out.display().to_string(),
@@ -257,9 +277,11 @@ fn package(directory: &Path, source: &str, settings: Option<&str>) -> Result<Pat
 /// `rydshift build` of the package at `manifest`, with `RYDSHIFT_CONFIG` set when `config` is
 /// given.
 fn build(manifest: &Path, out: &Path, config: Option<&Path>) -> Result<Output, String> {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_rydshift-driver"));
+    let mut command = driver();
     command
-        .args(["build", "--manifest-path"])
+        .arg("build")
+        .args(BACK_END)
+        .arg("--manifest-path")
         .arg(manifest)
         .arg("--out")
         .arg(out)
@@ -279,19 +301,19 @@ fn the_settings_beside_the_manifest_are_read_and_the_environment_overrides_them(
     let manifest = package(
         &directory.join("package"),
         LIBRARY,
-        Some("wasm = true\nwasm_island = 1\n"),
+        Some("islands = true\nislands_on = 1\n"),
     )?;
     let beside = build(&manifest, &directory.join("out"), None)?;
     assert_eq!(beside.status.code(), Some(1));
     let stderr = text(&beside.stderr);
     assert!(stderr.contains("rydshift.toml"), "{stderr}");
-    assert!(stderr.contains("wasm_island"), "{stderr}");
+    assert!(stderr.contains("islands_on"), "{stderr}");
 
     // The environment's file is read in place of the one beside the manifest, which would
     // have opted in.
     let overriding = directory.join("override.toml");
     write(&overriding, "")?;
-    write(&directory.join("package/rydshift.toml"), "wasm = true\n")?;
+    write(&directory.join("package/rydshift.toml"), "islands = true\n")?;
     let overridden = build(&manifest, &directory.join("out"), Some(&overriding))?;
     assert_eq!(overridden.status.code(), Some(1));
     let stderr = text(&overridden.stderr);

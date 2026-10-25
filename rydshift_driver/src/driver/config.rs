@@ -16,8 +16,10 @@ const CONFIG_FILE: &str = "rydshift.toml";
 #[derive(Deserialize, Default)]
 #[serde(deny_unknown_fields)]
 struct Written {
+    /// The back end the build generates with.
+    backend: Option<String>,
     #[serde(default)]
-    wasm: bool,
+    islands: bool,
     #[serde(default)]
     island: IslandTable,
     /// `[translation]`, read into typed settings by `translation`: what it holds is keyed by
@@ -93,10 +95,11 @@ fn paths(written: &[String]) -> Result<Vec<ItemPath>, String> {
 }
 
 /// The settings of a build. What `[translation]` decides is read once the back end is known,
-/// which `wasm` decides the capabilities of.
+/// whose capabilities follow from the opt-in.
 #[derive(Default, Debug, PartialEq)]
 pub(super) struct Config {
-    pub wasm: bool,
+    pub back_end: Option<String>,
+    pub islands: bool,
     pub forced: Forced,
     translation: toml::Table,
     /// The file the settings were read from, for a message.
@@ -107,7 +110,8 @@ impl Config {
     fn parse(text: &str) -> Result<Config, String> {
         let written: Written = toml::from_str(text).map_err(|error| error.to_string())?;
         Ok(Config {
-            wasm: written.wasm,
+            back_end: written.backend,
+            islands: written.islands,
             forced: Forced {
                 functions: paths(&written.island.functions)?,
                 modules: paths(&written.island.modules)?,
@@ -163,16 +167,17 @@ mod tests {
     use super::Config;
 
     #[test]
-    fn config_defaults_to_no_wasm() {
+    fn config_defaults_to_no_islands() {
         assert_eq!(Config::parse(""), Ok(Config::default()));
     }
 
     #[test]
-    fn config_opts_in_to_wasm() {
+    fn config_opts_in_to_islands_and_names_its_back_end() {
         assert_eq!(
-            Config::parse("wasm = true\n"),
+            Config::parse("backend = \"typescript\"\nislands = true\n"),
             Ok(Config {
-                wasm: true,
+                back_end: Some("typescript".to_owned()),
+                islands: true,
                 ..Config::default()
             })
         );
@@ -180,24 +185,24 @@ mod tests {
 
     #[test]
     fn config_rejects_unknown_keys() {
-        let error = Config::parse("wsam = true\n");
+        let error = Config::parse("islnads = true\n");
         assert!(
             error
                 .as_ref()
-                .is_err_and(|message| message.contains("wsam")),
+                .is_err_and(|message| message.contains("islnads")),
             "{error:?}"
         );
     }
 
     #[test]
     fn config_rejects_a_wrong_type() {
-        assert!(Config::parse("wasm = \"yes\"\n").is_err());
+        assert!(Config::parse("islands = \"yes\"\n").is_err());
     }
 
     #[test]
     fn config_sets_items_aside_by_path() {
         let parsed = Config::parse(
-            "wasm = true\n[island]\nfunctions = [\"codec::tables::decode\"]\nmodules = [\"codec::simd\"]\n",
+            "islands = true\n[island]\nfunctions = [\"codec::tables::decode\"]\nmodules = [\"codec::simd\"]\n",
         );
         let path = |segments: &[&str]| ItemPath {
             crate_name: "codec".to_owned(),

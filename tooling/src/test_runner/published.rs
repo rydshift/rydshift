@@ -9,7 +9,9 @@ use std::path::{Path, PathBuf};
 use serde::Deserialize;
 
 use super::arguments::RunnerError;
-use super::process::{BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command};
+use super::process::{
+    BACK_END, BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command,
+};
 use super::suites::Suite;
 
 /// A dependency packaged with `rydshift package`, which the registry a build reads names.
@@ -150,6 +152,7 @@ pub(super) fn publish(
         let mut command = rydshift.command();
         command
             .arg("package")
+            .args(BACK_END)
             .arg("--manifest-path")
             .arg(Path::new(published.directory).join("Cargo.toml"))
             .args(["--name", published.name, "--specifier", published.name])

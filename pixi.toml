@@ -11,10 +11,10 @@ version = "0.1.0"
 
 [tasks]
 build = "cargo build"
-"build:compiler" = "cargo build --quiet -p rydshift_driver -p cargo_rydshift"
-# The launcher and the driver built from the tree:
+"build:compiler" = "cargo build --quiet -p rydshift_driver -p cargo_rydshift -p rydshift_typescript"
+# The launcher, the driver and the TypeScript back end's plugin built from the tree:
 # `pixi run rydshift build --manifest-path <Cargo.toml> --out <dir>`.
-rydshift = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-driver $PIXI_PROJECT_ROOT/target/debug/cargo-rydshift", depends-on = ["build:compiler"] }
+rydshift = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-driver RYDSHIFT_PLUGIN=$PIXI_PROJECT_ROOT/target/debug/rydshift-typescript $PIXI_PROJECT_ROOT/target/debug/cargo-rydshift", depends-on = ["build:compiler"] }
 test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kernels"] }
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
@@ -42,7 +42,7 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 "test:sorts" = { cmd = "deno run -A mirror/kernel/sorts.ts", depends-on = ["build:sort-oracle"] }
 "test:btrees" = { cmd = "deno run -A mirror/kernel/btrees.ts", depends-on = ["build:btree-oracle"] }
 "generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
-"test:unit" = "cargo test --workspace"
+"test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }
 # The crates published for stable Rust, checked by the stable toolchain. Cargo reads its
 # configuration from the directory it runs in, and the repository's is nightly's, so it runs
 # from cargo's home.

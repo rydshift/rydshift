@@ -9,8 +9,8 @@ use super::arguments::{Config, RunnerError};
 use super::fixture_modules::fixture_modules;
 use super::layout::module_file;
 use super::process::{
-    BUILD_TIMEOUT, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure, remove_directory,
-    require_success, run_command, text,
+    BACK_END, BUILD_TIMEOUT, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure,
+    remove_directory, require_success, run_command, text,
 };
 use super::published::Variant;
 use super::suite::Tools;
@@ -184,6 +184,7 @@ pub(super) fn compile_fixtures(
     let mut command = tools.rydshift.command();
     command
         .arg("build")
+        .args(BACK_END)
         .arg("--manifest-path")
         .arg(package_directory.join("Cargo.toml"))
         .arg("--out")

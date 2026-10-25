@@ -9,13 +9,13 @@ use std::path::{Path, PathBuf};
 use rydshift_ir::backend::{Backend, Diagnostics, Items};
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
-use rydshift_ir::link::{Library, PackageId};
+use rydshift_ir::link::{Library, PackageId, read_library};
 use rydshift_ir::reach::{UnitIndex, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
-use rydshift_typescript::{TypeScript, Wasm};
 
-use super::link::{Reach, read_library, read_reach};
+use super::back_end::Plugin;
+use super::link::{Reach, read_reach};
 
 /// What generating a build's dependencies did.
 pub(super) struct Generated {
@@ -41,7 +41,7 @@ pub(super) fn generate(
     links: &Path,
     reach: &Path,
     out: &Path,
-    wasm: Wasm,
+    backend: &Plugin,
 ) -> Result<Generated, String> {
     let reaches = read_reach(reach)?;
     let mut crates = Crates {
@@ -62,7 +62,6 @@ pub(super) fn generate(
         }
     }
     let program = program_island(&reaches);
-    let backend = TypeScript { wasm };
     let mut directories: BTreeMap<String, CrateKey> = BTreeMap::new();
     let mut failed = false;
     let mut islands = DependencyIslands::default();
@@ -91,7 +90,13 @@ pub(super) fn generate(
             linked: &linked,
             failed: Cell::new(false),
         };
-        let files = backend.generate_crate(krate, &reporter, &Items::Reached(items.clone()));
+        let files = match backend.generate_crate(krate, &reporter, &Items::Reached(items.clone())) {
+            Ok(generated) => generated.files,
+            Err(message) => {
+                reporter.error_unplaced(message);
+                Vec::new()
+            }
+        };
         // A dependency that could not be generated is not written: what was would be part of it.
         if reporter.failed.get() {
             failed = true;
@@ -139,11 +144,7 @@ pub(super) fn generate(
 /// library's, or else the binary's, which a binary claims before anything loads an island.
 fn program_island(reaches: &[Reach]) -> Option<PathBuf> {
     let library = reaches.iter().find(|reach| reach.unit == Unit::Library);
-    let host = library.or_else(|| reaches.first())?;
-    Some(match host.unit {
-        Unit::Library => PathBuf::from(format!("{}.wasm", host.crate_name)),
-        Unit::Binary => PathBuf::from("bin").join(format!("{}.wasm", host.crate_name)),
-    })
+    library.or_else(|| reaches.first())?.island_file.clone()
 }
 
 /// A dependency as a crate of its own, where its spans are, and how its island is built.

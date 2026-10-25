@@ -1,8 +1,9 @@
 # Rydshift
 
-Rydshift compiles Rust to TypeScript. It is a rustc driver: it runs inside the
+Rydshift compiles Rust to other languages. It is a rustc driver: it runs inside the
 compiler, reads each body's THIR after analysis, resolves it to an IR of its own,
-and a back end prints that IR as TypeScript through an oxc AST. The generated code
+and a back end, a plugin the driver runs in a process of its own, turns that IR into an
+output language: TypeScript, through an oxc AST, is the one in this repository. The generated code
 must behave exactly like the Rust source; anything that cannot be translated
 exactly is an error at its span. The design is in `docs/whitepaper.md`.
 
@@ -39,7 +40,12 @@ code in the parity suite and the vanilla playground.
       `session.rs` the rustc session inside it, whose file loader writes the exports into the
       source as it is read, `file.rs` the package written around a file `compile` is given.
       `link.rs` keeps each crate's IR for the crates that link it and finds it for one, and
-      keeps what each crate of the package reaches of its dependencies.
+      keeps what each crate of the package reaches of its dependencies. `back_end.rs` is the
+      plugin as a `Backend`: the build names it (`--backend`, or `backend =` in rydshift.toml,
+      which has no default), finds it (`RYDSHIFT_PLUGIN`), holds its capabilities to the driver's
+      `rydshift_ir` and to rustc's targets, and hands every session the plugin and what it can
+      do (`RYDSHIFT_CAPABILITIES`); a session asks it to generate. The driver is built of no back
+      end, which `tooling/tests/back_ends.rs` holds it to.
     - `src/pipeline.rs`: the stages as types, each consumed to make the next:
       `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
       (what is translated) → `Resolved` (the IR) → `Generated` (files).
@@ -64,7 +70,7 @@ code in the parity suite and the vanilla playground.
       rustc compiles them for and how (`IslandHost`, `IslandTarget`: the triple, its pointer
       width, which the driver holds to rustc's, whether the standard library is built, and the
       crate type, flags and file of a library's island and a binary's), says where in the
-      output the island goes (`Backend::island_file`), and checks a built island before it is
+      output the island goes (`GeneratedCrate::island_file`), and checks a built island before it is
       kept (`Backend::check_island`).
     - `src/island/`: what classification reports and what is selected from it, given what
       a back end expresses. `home.rs` is where the IR has an island function compiled.
@@ -72,13 +78,20 @@ code in the parity suite and the vanilla playground.
       (`kept.rs`: the types whose values stay in the island; `build.rs`: what the island's
       build is told); `shim.rs` writes the exports as Rust, and the codec of each struct and
       enum that crosses; `manifest.rs` is what the analysis hands the island's build.
+    - `src/plugin.rs`: the contract between the driver and a back end: one request on the
+      plugin's standard input and one answer on its standard output, each JSON, with the
+      build's options (`Islands`); `serve` is a plugin's `main`. A crate crosses without the
+      crates it links (`Crate::unlink`), which the plugin reads from where each was kept
+      (`Crate::relink`), so a link file is never written twice. A plugin is built against one
+      `rydshift_ir` (`IR_VERSION`), and the driver runs only one built against its own.
     - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
       its spans are, the key of each item (rustc's hash of its path), what cannot be
       translated in it, where its generated code is and how its island is built.
     - `src/translation/`: the translation decisions a build configures, read once into typed
       `Settings`.
-- `rydshift_typescript/`: the TypeScript back end. The only code that touches oxc
-  or knows what `@rydshift/mirror` exports (`runtime/`). `island/wasm.rs` reads what a built
+- `rydshift_typescript/`: the TypeScript back end, and its plugin, `rydshift-typescript`
+  (`main.rs`). The only code that touches oxc or knows what `@rydshift/mirror` exports
+  (`runtime/`). `island/wasm.rs` reads what a built
   WebAssembly island declares, and `island/check.rs` checks it. `calls/` generates std calls
   by family, `drops/` drop glue and live flags, `js/` the oxc AST builders, `host/` the
   platform's operations and the conversions around them (`callback.rs`: a closure the
@@ -228,7 +241,7 @@ code in the parity suite and the vanilla playground.
   `crates/` holds packages that pin the output layout: each lists in its `layout.txt` every file
   its build writes.
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
-  in to WebAssembly: its modules have functions set aside for an island. `wrapping/` is one
+  in to islands: its modules have functions set aside for an island. `wrapping/` is one
   (`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the
   workspace manifest sets for the package: an integer that overflows wraps there, in the
   operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
@@ -250,7 +263,7 @@ code in the parity suite and the vanilla playground.
   nothing reaches, and a build script. `dependency_derive/` is a derive both use, which runs on
   the host. `either_two/` is a crate named `either` of a later major version than the one from
   crates.io `fixtures_dependent` also uses: two crates of one name in one build. `islands_dependency/` is a dependency of `fixtures_islands` with functions
-  set aside for an island. `threads/` (`fixtures_threads`) opts in to WebAssembly and runs
+  set aside for an island. `threads/` (`fixtures_threads`) opts in to islands and runs
   threads, so its island is compiled for them, apart from `fixtures_islands`, whose island
   is not.
   `abort/` (`fixtures_abort`) is a workspace of its own whose profile aborts on a panic, which
@@ -284,14 +297,15 @@ code in the parity suite and the vanilla playground.
 
 ```bash
 pixi run build
-pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--target-dir <dir>] [--wasm] --out <dir>
-pixi run rydshift compile [--bin] [--wasm] <file.rs> --out <dir>
-pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] --name <@scope/name> [--specifier <specifier>] --out <dir>
+pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--target-dir <dir>] [--backend <name>] [--islands] --out <dir>
+pixi run rydshift compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
+pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] [--backend <name>] --name <@scope/name> [--specifier <specifier>] --out <dir>
 ```
 
 `build` reads `rydshift.toml` beside the package manifest, then at the workspace root
-(`RYDSHIFT_CONFIG` overrides the path; `driver/config.rs`). `wasm = true` is the same as
-`--wasm`. An `[island]` table sets items aside for the island whatever they need:
+(`RYDSHIFT_CONFIG` overrides the path; `driver/config.rs`). `backend = "<name>"` names the back
+end, as `--backend` does, and a build that names none is an error. `islands = true` is the same as
+`--islands`. An `[island]` table sets items aside for the island whatever they need:
 `functions` lists paths to functions and methods (`codec::tables::Table::lookup`), `modules`
 paths to modules whose every function and method goes, the modules in them too. Each path is
 read once into its crate and names (`island/path.rs`), handed to the wrapper as
@@ -484,7 +498,7 @@ output with TypeScript 7 (`strict`, `noUncheckedIndexedAccess`,
 `exactOptionalPropertyTypes`), then runs every entry natively and under Deno, several at a
 time, and compares stdout and stderr byte for byte, the exit code, and the message of the
 panic that ended the run, which each side writes to a file of its own. With no modules named,
-it also builds a package that has no `rydshift.toml` again with `--wasm` and requires the
+it also builds a package that has no `rydshift.toml` again with `--islands` and requires the
 same files, but for the kernels they call in place of the port (`test_runner/identity.rs`), and
 builds `fixtures_dependent` again with `fixtures_dependency_base` packaged by
 `rydshift package` and named by a registry (`test_runner/published.rs`): the type-check finds
@@ -504,7 +518,7 @@ exactly the diagnostics its comments name, each at the line of its comment:
 An error nothing expects fails the fixture, and so does a compiler crash. A package that
 `test_runner/published.rs` lists is built against some of its dependencies packaged and named by
 a registry, or is packaged with `rydshift package` in place of being built. A reject fixture is
-a single file, which may start with `//@ flags: --wasm` or `//@ kind: bin` and must leave no
+a single file, which may start with `//@ flags: --islands` or `//@ kind: bin` and must leave no
 output, or a package directory built through its manifest and its `rydshift.toml`.
 
 Every `"rydshift: …"` message in the compiler's source is either expected by a reject fixture
@@ -515,7 +529,7 @@ compiler no longer has. A new diagnostic a program can reach gets a reject fixtu
 
 With no modules named, it also builds each package in `fixtures/crates/` through its manifest and
 requires the files it writes to be exactly those its `layout.txt` lists, one path per line from
-the output directory: a crate opted in to WebAssembly with nothing set aside, modules in files of
+the output directory: a crate opted in to islands with nothing set aside, modules in files of
 their own, top-level modules named as the root, the binaries and the dependencies, and a library
 with binaries.
 
@@ -534,7 +548,7 @@ pixi run npx playwright test
 pixi run npm run check      # translate, then type-check the specs and the generated code
 ```
 
-The playground's crate opts in to WebAssembly and has an island, which the page loads from
+The playground's crate opts in to islands and has an island, which the page loads from
 `generated/` and calls: `e2e/islands.spec.ts` is the one check that an island runs in a
 browser.
 
@@ -566,7 +580,7 @@ pixi run npm run test:e2e   # build, then the browser spec
   nothing outside that body can name it. A set-aside item is never resolved, so nothing
   else in it is reported. Where the back end has no islands for the build, a set-aside
   item is an error, reported once per need per item and worded by the back end (for
-  TypeScript, by whether the build opted in to WebAssembly). A need met during resolution
+  TypeScript, by whether the build opted in to islands). A need met during resolution
   is a defect of the classifier and is reported as one.
 - **An island function is exactly the function.** The outermost set-aside item is reached
   through an export when it is a function of a module or a method of an impl, not generic,

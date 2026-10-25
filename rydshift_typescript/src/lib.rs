@@ -31,9 +31,7 @@ mod types;
 
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::path::PathBuf;
 
-pub use capabilities::Wasm;
 use decisions::{ItemDecisions, TsProgram};
 use drops::temporaries::{Holder, TemporaryFrame, WaitingOperand};
 use host::worker_modules;
@@ -50,20 +48,22 @@ use paths::module_file;
 use runtime::{RuntimeType, RuntimeValue};
 use rydshift_ir::adt::Adt;
 use rydshift_ir::backend::{
-    Backend, BuiltIsland, Capabilities, Codegen, Described, Diagnostics, Items, OutputFile, Package,
+    Backend, BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items,
+    OutputFile, Package,
 };
 use rydshift_ir::body::{Block, Body, PartStep, Statement as IrStatement};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::item::{Constant, Function, Impl, Trait, TypeAlias};
 use rydshift_ir::pattern::{AlternativesId, Pattern};
+use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, CrateKind, Module};
 
-/// The TypeScript output language.
+/// The TypeScript output language, for a build that opted in to islands or not.
 pub struct TypeScript {
-    pub wasm: Wasm,
+    pub islands: Islands,
 }
 
 /// An index or count as the number literal that holds it. Exact below 2^53, which every index
@@ -73,12 +73,8 @@ pub fn index_number(index: usize) -> f64 {
 }
 
 impl Backend for TypeScript {
-    fn capabilities(&self) -> Capabilities {
-        capabilities::capabilities(self.wasm)
-    }
-
-    fn island_file(&self, krate: &Crate) -> PathBuf {
-        paths::island_file(krate)
+    fn capabilities(&self) -> Result<Capabilities, String> {
+        Ok(capabilities::capabilities(self.islands))
     }
 
     fn check_island(&self, island: &BuiltIsland<'_>) -> Result<(), String> {
@@ -94,16 +90,10 @@ impl Backend for TypeScript {
         mut krate: Crate,
         diagnostics: &dyn Diagnostics,
         items: &Items,
-    ) -> Vec<OutputFile> {
-        let decided = TsProgram::of(&krate.program)
-            .and_then(|program| Ok((program, ItemDecisions::of(&krate.decisions)?)));
-        let (program, decisions) = match decided {
-            Ok(decided) => decided,
-            Err(message) => {
-                diagnostics.error_unplaced(message);
-                return Vec::new();
-            }
-        };
+    ) -> Result<GeneratedCrate, String> {
+        let program = TsProgram::of(&krate.program)?;
+        let decisions = ItemDecisions::of(&krate.decisions)?;
+        let island_file = paths::island_file(&krate);
         lowering::lower(&mut krate, program.integers);
         let krate = &krate;
         let naming = Naming::of(krate);
@@ -116,7 +106,7 @@ impl Backend for TypeScript {
             index: &index,
             diagnostics,
             items,
-            kernels: KernelUse::new(self.wasm),
+            kernels: KernelUse::new(self.islands),
         };
         let mut files: Vec<OutputFile> = krate
             .modules
@@ -144,7 +134,7 @@ impl Backend for TypeScript {
         }
         files.extend(worker_modules(&context));
         context.kernels.note_ported(diagnostics);
-        files
+        Ok(GeneratedCrate { files, island_file })
     }
 }
 

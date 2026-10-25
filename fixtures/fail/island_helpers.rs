@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // A function that only island code names needs no export, whatever it takes and gives. One
 // that translated code names, or that code outside the crate can call, has to be reached
 // through one.

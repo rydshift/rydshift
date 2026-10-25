@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // Assembly written for the machine the crate is analysed on is compiled into an island like
 // the rest of the function, and the island is not that machine: rustc says so where it is.
 //~? ERROR rydshift: the build of the island of `island_native_asm` failed

@@ -199,8 +199,8 @@ mod tests {
     fn directives_set_flags_and_kind() {
         let file = Path::new("program.rs");
         let (directives, _) =
-            parse_program("//@ flags: --wasm\n//@ kind: bin\n", file, file).expect("directives");
-        assert_eq!(directives.flags, vec!["--wasm".to_owned()]);
+            parse_program("//@ flags: --islands\n//@ kind: bin\n", file, file).expect("directives");
+        assert_eq!(directives.flags, vec!["--islands".to_owned()]);
         assert!(directives.binary);
         assert!(parse_program("//@ edition: 2021\n", file, file).is_err());
     }

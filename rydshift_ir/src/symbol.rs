@@ -111,6 +111,12 @@ impl SymbolTable {
         self.crates.get(&id.krate)?.get(id.index)
     }
 
+    /// Drops the items of every crate the table's crate links.
+    pub fn retain_own(&mut self) {
+        let own = self.own;
+        self.crates.retain(|krate, _| *krate == own);
+    }
+
     /// The items of the table's own crate, in the order they were named.
     pub fn own(&self) -> &[Symbol] {
         self.crates.get(&self.own).map_or(&[], Vec::as_slice)

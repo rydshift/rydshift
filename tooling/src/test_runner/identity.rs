@@ -6,7 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use super::arguments::RunnerError;
-use super::process::{BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command};
+use super::process::{
+    BACK_END, BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command,
+};
 use super::suites::Suite;
 use super::typecheck::TSCONFIG;
 use super::written::files;
@@ -99,9 +101,9 @@ fn difference(
 ) -> Option<String> {
     for (path, content) in plain {
         match opted.get(path) {
-            None => return Some(format!("{} is not written with --wasm", path.display())),
+            None => return Some(format!("{} is not written with --islands", path.display())),
             Some(other) if !same_file(content, other) => {
-                return Some(format!("{} differs with --wasm", path.display()));
+                return Some(format!("{} differs with --islands", path.display()));
             }
             Some(_) => {}
         }
@@ -109,10 +111,10 @@ fn difference(
     opted
         .keys()
         .find(|path| !plain.contains_key(*path))
-        .map(|path| format!("{} is written only with --wasm", path.display()))
+        .map(|path| format!("{} is written only with --islands", path.display()))
 }
 
-/// Builds `suite` again with `--wasm` and compares the result with the build in
+/// Builds `suite` again with `--islands` and compares the result with the build in
 /// `plain_directory`. Returns what differs, if anything does.
 pub(super) fn check_wasm_identity(
     suite: &Suite,
@@ -128,15 +130,16 @@ pub(super) fn check_wasm_identity(
     let mut command = rydshift.command();
     command
         .arg("build")
+        .args(BACK_END)
         .arg("--manifest-path")
         .arg(Path::new(suite.directory).join("Cargo.toml"))
-        .arg("--wasm")
+        .arg("--islands")
         .arg("--out")
         .arg(&opted_directory);
     let build = run_command(command, root, BUILD_TIMEOUT, verbose)?;
     if !build.status.success() || build.timed_out {
         return Ok(Some(format!(
-            "the build of `{}` with --wasm failed\n{}",
+            "the build of `{}` with --islands failed\n{}",
             suite.package,
             process_failure(&build)
         )));
@@ -145,7 +148,7 @@ pub(super) fn check_wasm_identity(
     // The runner's own file, which the compiler did not write.
     plain.remove(Path::new(TSCONFIG));
     Ok(difference(&plain, &files(&opted_directory)?)
-        .map(|problem| format!("`{}` built with --wasm: {problem}", suite.package)))
+        .map(|problem| format!("`{}` built with --islands: {problem}", suite.package)))
 }
 
 #[cfg(test)]
@@ -174,7 +177,7 @@ mod tests {
         let opted = tree(&[("index.ts", "export { island };")]);
         assert_eq!(
             difference(&plain, &opted),
-            Some("index.ts differs with --wasm".to_owned())
+            Some("index.ts differs with --islands".to_owned())
         );
     }
 
@@ -203,7 +206,7 @@ mod tests {
         )]);
         assert_eq!(
             difference(&plain, &opted),
-            Some("index.ts differs with --wasm".to_owned())
+            Some("index.ts differs with --islands".to_owned())
         );
         let unimported = tree(&[(
             "index.ts",
@@ -211,7 +214,7 @@ mod tests {
         )]);
         assert_eq!(
             difference(&plain, &unimported),
-            Some("index.ts differs with --wasm".to_owned())
+            Some("index.ts differs with --islands".to_owned())
         );
     }
 
@@ -221,11 +224,11 @@ mod tests {
         let opted = tree(&[("index.ts", "export {};"), ("fixtures.wasm", "")]);
         assert_eq!(
             difference(&plain, &opted),
-            Some("fixtures.wasm is written only with --wasm".to_owned())
+            Some("fixtures.wasm is written only with --islands".to_owned())
         );
         assert_eq!(
             difference(&opted, &plain),
-            Some("fixtures.wasm is not written with --wasm".to_owned())
+            Some("fixtures.wasm is not written with --islands".to_owned())
         );
     }
 }

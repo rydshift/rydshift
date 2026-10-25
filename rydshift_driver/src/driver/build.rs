@@ -3,15 +3,16 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use rydshift_typescript::{TypeScript, Wasm};
+use rydshift_ir::plugin::{Islands, Options};
 use serde::Deserialize;
 
+use super::back_end::{CAPABILITIES_ENV, PLUGIN_ENV, Plugin};
 use super::config::Config;
 use super::registry::Generator;
 use super::toolchain::Toolchain;
 use super::{
-    ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, PACKAGED_ENV,
-    REACH_ENV, TRANSLATION_ENV, WASM_ENV, back_end, dependencies, freshness, island, packaging,
+    ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
+    PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV, back_end, dependencies, freshness, island, packaging,
     registry,
 };
 
@@ -119,12 +120,19 @@ pub(super) struct Selection<'selection> {
     pub target_dir: Option<&'selection Path>,
 }
 
+/// What a build generates with, where the command line says: the back end, and whether the build
+/// opts in to islands.
+pub(super) struct Generation<'generation> {
+    pub back_end: Option<&'generation str>,
+    pub islands: Islands,
+}
+
 /// A build: cargo runs this binary as rustc for every crate of the target, which analyses the
 /// package's crates and its dependencies. A crate with functions set aside for an island is
 /// then compiled once more, for the island's target.
 pub(super) fn build(
     selection: &Selection<'_>,
-    wasm: Wasm,
+    generation: &Generation<'_>,
     out: &Path,
     purpose: &Purpose,
 ) -> Result<ExitCode, String> {
@@ -136,9 +144,18 @@ pub(super) fn build(
     let selected = select_package(&metadata, manifest_path, selection.package)?;
     let package_directory = selected.manifest_path.parent().unwrap_or(Path::new("."));
     let config = Config::load(&[package_directory, &metadata.workspace_root])?;
-    let wasm = if config.wasm { Wasm::Enabled } else { wasm };
-    let back_end = TypeScript { wasm };
-    let capabilities = back_end::capabilities(&back_end)?;
+    let islands = if config.islands {
+        Islands::Enabled
+    } else {
+        generation.islands
+    };
+    let name = generation
+        .back_end
+        .or(config.back_end.as_deref())
+        .ok_or("rydshift: the build names no back end: set `backend = \"<name>\"` in rydshift.toml, or pass `--backend <name>`")?;
+    let options = Options { islands };
+    let plugin = Plugin::named(name, options)?;
+    let capabilities = back_end::named_capabilities(&plugin, name)?;
     let translation = config.translation(capabilities.decisions.clone())?;
     let package = selected.name.clone();
     let library = selected
@@ -183,9 +200,9 @@ pub(super) fn build(
             scoped.module, scoped.module.crate_name
         ));
     }
-    if !config.forced.is_empty() && matches!(wasm, Wasm::Disabled) {
+    if !config.forced.is_empty() && islands == Islands::Disabled {
         return Err(
-            "rydshift: `[island]` sets items aside for the island, and the build has not opted in to WebAssembly: set `wasm = true`"
+            "rydshift: `[island]` sets items aside for the island, and the build has not opted in to islands: set `islands = true`"
                 .to_owned(),
         );
     }
@@ -212,15 +229,21 @@ pub(super) fn build(
     let links = target_dir.join("links");
     let reach = target_dir.join("reach");
     let packaged = target_dir.join("packaged.json");
-    let wasm_setting = match wasm {
-        Wasm::Enabled => "wasm",
-        Wasm::Disabled => "typescript",
+    let plugin = plugin.linking(Some(links.clone()));
+    let capabilities_json = serde_json::to_string(&capabilities)
+        .map_err(|error| format!("cannot keep the back end's capabilities: {error}"))?;
+    let islands_setting = match islands {
+        Islands::Enabled => "islands",
+        Islands::Disabled => "no islands",
     };
     let registry = registry::Registry::text()?;
+    // What the crates are classified against is the back end's: its executable, and what it
+    // says it does for this build.
     let stamp = freshness::analysis_stamp(
-        &exe,
+        &[&exe, plugin.path()],
         &[
-            wasm_setting,
+            islands_setting,
+            &capabilities_json,
             &forced,
             &translation_json,
             &registry,
@@ -276,10 +299,12 @@ pub(super) fn build(
         .env(REACH_ENV, &reach)
         .env(ISLANDS_ENV, &forced)
         .env(TRANSLATION_ENV, &translation_json)
+        .env(PLUGIN_ENV, plugin.path())
+        .env(CAPABILITIES_ENV, &capabilities_json)
         .env_remove(ISLAND_ENV);
-    match wasm {
-        Wasm::Enabled => check.env(WASM_ENV, "1"),
-        Wasm::Disabled => check.env_remove(WASM_ENV),
+    match islands {
+        Islands::Enabled => check.env(OPT_IN_ENV, "1"),
+        Islands::Disabled => check.env_remove(OPT_IN_ENV),
     };
     match purpose {
         Purpose::Generate => check.env_remove(PACKAGED_ENV),
@@ -296,7 +321,7 @@ pub(super) fn build(
     let mut dependency_islands = dependencies::DependencyIslands::default();
     match purpose {
         Purpose::Generate => {
-            let generated = dependencies::generate(&links, &reach, &out, wasm)?;
+            let generated = dependencies::generate(&links, &reach, &out, &plugin)?;
             if generated.failed {
                 return Ok(ExitCode::FAILURE);
             }
@@ -311,7 +336,7 @@ pub(super) fn build(
                 name,
                 version: &selected.version,
                 specifier: specifier.as_deref(),
-                back_end: &back_end,
+                back_end: &plugin,
                 links: &links,
                 reach: &reach,
                 packaged: &packaged,
@@ -334,7 +359,7 @@ pub(super) fn build(
         .collect();
     let cargo = island::build::Cargo {
         toolchain: &toolchain,
-        back_end: &back_end,
+        back_end: &plugin,
         exe: &exe,
         common: &common,
         package: &package,

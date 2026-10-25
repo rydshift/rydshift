@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // An island takes from its host only what the runtime gives it, the system interface it is
 // built for: an import of anything else is refused where it is declared.
 

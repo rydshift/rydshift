@@ -5,33 +5,29 @@ use std::collections::BTreeSet;
 use rydshift_ir::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
 };
+use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
 use super::decisions::declared;
 
-/// Whether the build may compile what TypeScript cannot express to WebAssembly.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Wasm {
-    Disabled,
-    Enabled,
-}
-
 /// TypeScript has values, references and calls, and nothing of memory: every need is set
 /// aside, as a WebAssembly island when the build opted in.
-pub(super) fn capabilities(wasm: Wasm) -> Capabilities {
+pub(super) fn capabilities(islands: Islands) -> Capabilities {
     Capabilities {
         name: "typescript".to_owned(),
+        version: env!("CARGO_PKG_VERSION").to_owned(),
+        ir_version: IR_VERSION.to_owned(),
         conventions: CONVENTIONS,
         expresses: BTreeSet::new(),
-        islands: match wasm {
-            Wasm::Enabled => IslandSupport::Enabled(Box::new(IslandHost {
+        islands: match islands {
+            Islands::Enabled => IslandSupport::Enabled(Box::new(IslandHost {
                 target: wasm_target("wasm32-wasip1"),
                 // The same, with atomics and a memory every thread shares.
                 threaded: wasm_target("wasm32-wasip1-threads"),
             })),
-            Wasm::Disabled => IslandSupport::OptIn(OptInHint {
+            Islands::Disabled => IslandSupport::OptIn(OptInHint {
                 error: "rydshift: Rust code too complex to compile without wasm ({need}): opt in to wasm, or simplify the code or its dependencies".to_owned(),
-                help: "set `wasm = true` in rydshift.toml, or pass `--wasm`".to_owned(),
+                help: "set `islands = true` in rydshift.toml, or pass `--islands`".to_owned(),
             }),
         },
         decisions: declared(),

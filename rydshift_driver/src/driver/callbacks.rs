@@ -13,9 +13,8 @@ use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::link::{ItemPath, PackageId};
 use rydshift_ir::translation::Translation;
-use rydshift_typescript::{TypeScript, Wasm};
 
-use super::back_end;
+use super::back_end::{self, Plugin};
 use super::island::write_manifest;
 use super::link::{Reach, linked_crates, write_library, write_reach};
 use super::packaging::Kept;
@@ -58,7 +57,8 @@ pub(super) struct Packaging {
 
 pub(super) struct Callbacks {
     pub(super) role: Role,
-    pub(super) wasm: Wasm,
+    /// The back end the crate is generated with.
+    pub(super) back_end: Plugin,
     /// What `[translation]` decides of the crate.
     pub(super) translation: Translation,
     /// Where each crate leaves its IR for the crates that link it, when it is built with them.
@@ -99,7 +99,6 @@ impl rustc_driver::Callbacks for Callbacks {
 
 impl Callbacks {
     fn analyse(&mut self, tcx: TyCtxt<'_>) -> Result<(), String> {
-        let backend = TypeScript { wasm: self.wasm };
         let mut analyzed = match &self.role {
             Role::Package {
                 packaging: None, ..
@@ -122,7 +121,7 @@ impl Callbacks {
             Role::Package { forced, .. } => forced,
             Role::Dependency { .. } => &no_islands,
         };
-        let capabilities = back_end::capabilities(&backend)?;
+        let capabilities = back_end::capabilities(&self.back_end)?;
         let resolved = analyzed.classify(forced).select(&capabilities).resolve();
         // A library is handed on to the crates that link it, which are analysed after it.
         if let Some(links) = &self.links
@@ -149,19 +148,7 @@ impl Callbacks {
                 packaging,
                 ..
             } => {
-                if let Some(reach) = reach {
-                    let unit = match tcx.entry_fn(()) {
-                        Some(_) => Unit::Binary,
-                        None => Unit::Library,
-                    };
-                    let crate_reach = Reach {
-                        crate_name: tcx.crate_name(LOCAL_CRATE).to_string(),
-                        unit,
-                        symbols: resolved.reached_dependencies(),
-                    };
-                    write_reach(reach, local_crate_key(tcx), &crate_reach)
-                        .map_err(|message| format!("rydshift: {message}"))?;
-                }
+                let reached = resolved.reached_dependencies();
                 // A program that uses a published package holds the package's island beside its
                 // own, which would hold the statics the package's island functions share again.
                 if packaging.is_some() && resolved.has_island() {
@@ -181,8 +168,22 @@ impl Callbacks {
                         },
                     )
                 });
-                let generation = generate(tcx, resolved, &backend, out, manifests.as_deref());
+                let generation = generate(tcx, resolved, &self.back_end, out, manifests.as_deref());
                 self.failed |= generation.failed;
+                if let Some(reach) = reach {
+                    let unit = match tcx.entry_fn(()) {
+                        Some(_) => Unit::Binary,
+                        None => Unit::Library,
+                    };
+                    let crate_reach = Reach {
+                        crate_name: tcx.crate_name(LOCAL_CRATE).to_string(),
+                        unit,
+                        symbols: reached,
+                        island_file: generation.island_file.clone(),
+                    };
+                    write_reach(reach, local_crate_key(tcx), &crate_reach)
+                        .map_err(|message| format!("rydshift: {message}"))?;
+                }
                 if let Some((path, mut kept)) = kept {
                     kept.files = generation.files;
                     let text = serde_json::to_string(&kept).map_err(|error| {
@@ -198,10 +199,11 @@ impl Callbacks {
     }
 }
 
-/// What generating a crate of the package did: the files it wrote, and whether anything failed,
-/// which was reported.
+/// What generating a crate of the package did: the files it wrote, where the back end puts its
+/// island, and whether anything failed, which was reported.
 struct Generation {
     files: Vec<PathBuf>,
+    island_file: Option<PathBuf>,
     failed: bool,
 }
 
@@ -209,15 +211,17 @@ struct Generation {
 fn generate(
     tcx: TyCtxt<'_>,
     resolved: Resolved<'_>,
-    backend: &TypeScript,
+    backend: &Plugin,
     out: &Path,
     manifests: Option<&Path>,
 ) -> Generation {
     let generated = resolved.generate(backend);
+    let island_file = generated.island_file.clone();
     // A crate that could not be generated is not written: what was would be part of a program.
     if generated.failure.is_some() {
         return Generation {
             files: Vec::new(),
+            island_file,
             failed: true,
         };
     }
@@ -229,6 +233,7 @@ fn generate(
         tcx.dcx().err(message);
         return Generation {
             files: Vec::new(),
+            island_file,
             failed: true,
         };
     }
@@ -251,7 +256,11 @@ fn generate(
     if let Some(manifest) = &generated.island {
         files.push(manifest.artifact.clone());
     }
-    Generation { files, failed }
+    Generation {
+        files,
+        island_file,
+        failed,
+    }
 }
 
 /// Hands the crate's island on to the build that compiles it.

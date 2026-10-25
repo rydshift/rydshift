@@ -21,7 +21,9 @@ use std::process::Command;
 
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
-use super::process::{BUILD_TIMEOUT, Compiler, ProcessOutput, remove_directory, run_command, text};
+use super::process::{
+    BACK_END, BUILD_TIMEOUT, Compiler, ProcessOutput, remove_directory, run_command, text,
+};
 use super::published::{Rejected, publish, rejected};
 use diagnostics::{Diagnostic, parse_diagnostics};
 use expectations::{Directives, Expectation, Level, read_program};
@@ -115,10 +117,10 @@ fn rejection(
         }
         match rejected(&name) {
             None => {
-                command.arg("build");
+                command.arg("build").args(BACK_END);
             }
             Some(Rejected::Packaged(package)) => {
-                command.args(["package", "--name", package]);
+                command.args(["package", "--name", package]).args(BACK_END);
             }
             Some(Rejected::Against(packages)) => {
                 let variant = publish(&name, packages, root, rydshift, verbose)?
@@ -126,7 +128,7 @@ fn rejection(
                 if let Some(registry) = variant.registry {
                     command.env("RYDSHIFT_REGISTRY", registry);
                 }
-                command.arg("build");
+                command.arg("build").args(BACK_END);
             }
         }
         // A target directory outside the fixture, so building one leaves nothing in the tree.
@@ -148,7 +150,7 @@ fn rejection(
     }
     let located = fixture.file_name().map_or(fixture, Path::new);
     let (directives, expected) = read_program(fixture, located)?;
-    command.arg("compile");
+    command.arg("compile").args(BACK_END);
     if directives.binary {
         command.arg("--bin");
     }

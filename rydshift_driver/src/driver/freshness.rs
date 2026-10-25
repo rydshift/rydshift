@@ -6,12 +6,18 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
 
-/// The stamp of an analysis by the compiler at `exe` of a build configured as `configuration`.
-pub(super) fn analysis_stamp(exe: &Path, configuration: &[&str]) -> Result<String, String> {
-    let compiler = std::fs::read(exe)
-        .map_err(|error| format!("cannot read the rydshift executable: {error}"))?;
+/// The stamp of an analysis by the executables at `executables`, the driver and its back end, of
+/// a build configured as `configuration`.
+pub(super) fn analysis_stamp(
+    executables: &[&Path],
+    configuration: &[&str],
+) -> Result<String, String> {
     let mut hasher = DefaultHasher::new();
-    compiler.hash(&mut hasher);
+    for executable in executables {
+        let bytes = std::fs::read(executable)
+            .map_err(|error| format!("cannot read {}: {error}", executable.display()))?;
+        bytes.hash(&mut hasher);
+    }
     configuration.hash(&mut hasher);
     Ok(format!("{:016x}", hasher.finish()))
 }
@@ -84,23 +90,32 @@ mod tests {
     fn the_stamp_follows_the_compiler_and_the_configuration() -> Result<(), String> {
         let directory = scratch("stamp")?;
         let exe = directory.join("rydshift");
+        let plugin = directory.join("plugin");
         write(&exe, "one compiler")?;
-        let first = analysis_stamp(&exe, &["wasm", "", "registry"])?;
-        assert_eq!(analysis_stamp(&exe, &["wasm", "", "registry"])?, first);
-        assert_ne!(analysis_stamp(&exe, &["no-wasm", "", "registry"])?, first);
+        write(&plugin, "one back end")?;
+        let both: [&Path; 2] = [&exe, &plugin];
+        let first = analysis_stamp(&both, &["islands", "", "registry"])?;
+        assert_eq!(analysis_stamp(&both, &["islands", "", "registry"])?, first);
         assert_ne!(
-            analysis_stamp(&exe, &["wasm", "forced", "registry"])?,
+            analysis_stamp(&both, &["no islands", "", "registry"])?,
             first
         );
-        assert_ne!(analysis_stamp(&exe, &["wasm", "", "another"])?, first);
+        assert_ne!(
+            analysis_stamp(&both, &["islands", "forced", "registry"])?,
+            first
+        );
+        assert_ne!(analysis_stamp(&both, &["islands", "", "another"])?, first);
         // The parts of the configuration are told apart, not run together.
         assert_ne!(
-            analysis_stamp(&exe, &["ab", "c"])?,
-            analysis_stamp(&exe, &["a", "bc"])?
+            analysis_stamp(&both, &["ab", "c"])?,
+            analysis_stamp(&both, &["a", "bc"])?
         );
+        write(&plugin, "another back end")?;
+        assert_ne!(analysis_stamp(&both, &["islands", "", "registry"])?, first);
+        write(&plugin, "one back end")?;
         write(&exe, "another compiler")?;
-        assert_ne!(analysis_stamp(&exe, &["wasm", "", "registry"])?, first);
-        assert!(analysis_stamp(&directory.join("absent"), &[]).is_err());
+        assert_ne!(analysis_stamp(&both, &["islands", "", "registry"])?, first);
+        assert!(analysis_stamp(&[&directory.join("absent")], &[]).is_err());
         std::fs::remove_dir_all(&directory).map_err(|error| error.to_string())
     }
 

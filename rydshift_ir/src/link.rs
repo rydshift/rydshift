@@ -2,6 +2,10 @@
 //! items as its own generated code has them. The session that analysed the crate writes it; the
 //! session of each crate that depends on it reads it.
 
+use std::fs::File;
+use std::io::{BufReader, ErrorKind};
+use std::path::Path;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Program;
@@ -215,4 +219,17 @@ pub struct LibraryRef<'ir> {
 /// one.
 pub fn file_name(key: CrateKey) -> String {
     format!("lib-{:016x}.json", key.0)
+}
+
+/// The crate `key`, when it was kept in `directory`.
+pub fn read_library(directory: &Path, key: CrateKey) -> Result<Option<Library>, String> {
+    let path = directory.join(file_name(key));
+    let file = match File::open(&path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
+    };
+    serde_json::from_reader(BufReader::new(file))
+        .map(Some)
+        .map_err(|error| format!("cannot read {}: {error}", path.display()))
 }

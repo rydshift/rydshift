@@ -9,16 +9,23 @@ environment: rydshift: `rustup {}` failed: {}
 environment: rydshift: cannot read the registry at {}: {error}
 environment: rydshift: cannot run cargo to install the driver: {error}
 environment: rydshift: cannot run rustup, which installs the driver's toolchain: {error}
+environment: rydshift: cannot run the back end at {}: {error}
 environment: rydshift: cannot run the driver at {}: {error}
 environment: rydshift: cannot write {}: {error}
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
+environment: rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install`, or name its executable with {PLUGIN_ENV}
+environment: rydshift: the back end `{}` {} is built against rydshift_ir {}, and the driver against {IR_VERSION}
+environment: rydshift: the back end at {} cannot be waited on: {error}
+environment: rydshift: the back end at {} failed ({}): {}
 environment: rydshift: the back end compiles islands for `{}`, which rustc does not know: {error}
+environment: rydshift: the build names no back end: set `backend = "<name>"` in rydshift.toml, or pass `--backend <name>`
 environment: rydshift: the driver {VERSION} could not be installed into {}
 environment: rydshift: the island at {} cannot be read: {malformed}
 environment: rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with
 environment: rydshift: the island of {path} is not built: its path has a quote or a line break
 environment: rydshift: the library was not packaged: cannot read {}: {error}
 environment: rydshift: the package `{package}` has no library to package
+environment: rydshift: the plugin at {} is the back end `{}`, and the build names `{name}`
 environment: rydshift: the published translation of its crate does not have `{}`, which the compiler that published it could not translate
 environment: rydshift: the package has no binary target for the crate `{}`
 environment: rydshift: the registry cannot be read: {error}
@@ -47,6 +54,7 @@ internal: rydshift: ManuallyDrop without a value
 internal: rydshift: Option without a payload type
 internal: rydshift: Option::unzip takes a pair
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
+internal: rydshift: a crate that links others was handed over without where they are kept
 internal: rydshift: a tagged variant without its value
 internal: rydshift: RangeFrom without a start value
 internal: rydshift: RangeFrom without an argument type
@@ -219,12 +227,18 @@ internal: rydshift: standard trait method without its proof
 internal: rydshift: str::parse has no FromStr proof
 internal: rydshift: str::parse into a type with no FromStr
 internal: rydshift: str::parse without a Result output
+internal: rydshift: the IR of the crate {:016x}, which a crate links, was not kept
 internal: rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift
+internal: rydshift: the back end answered a request for {asked} with something else
+internal: rydshift: the back end at {} answered what is not an answer: {error}
 internal: rydshift: the back end declares no `{value}` for `{key}`, which a scope set it to
 internal: rydshift: the back end says a pointer is {} bits on `{}`, where rustc says it is {}
+internal: rydshift: the back end's input was not opened
+internal: rydshift: the build named no plugin in {PLUGIN_ENV}
 internal: rydshift: the discriminant of this type is not an integer
 internal: rydshift: the entry function is not an item
 internal: rydshift: the operator proof is unavailable
+internal: rydshift: the request to the back end was not written
 internal: rydshift: the selected `Deref` impl is unavailable
 internal: rydshift: the standard library has no method of `Deref` for a deref pattern
 internal: rydshift: this associated item is not local

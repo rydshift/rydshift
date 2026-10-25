@@ -51,6 +51,7 @@ pub mod link;
 pub mod need;
 pub mod operator;
 pub mod pattern;
+pub mod plugin;
 pub mod reach;
 pub mod references;
 pub mod std_item;
@@ -182,6 +183,34 @@ impl Crate {
             return Some(&self.layouts);
         }
         self.linked_crate(key).map(|linked| &linked.layouts)
+    }
+
+    /// Takes the crates it links out of the crate, with their items, and gives their keys in the
+    /// order it links them: what crosses to a back end in another process, which reads them from
+    /// where each was kept (`relink`).
+    pub fn unlink(&mut self) -> Vec<CrateKey> {
+        self.symbols.retain_own();
+        std::mem::take(&mut self.linked)
+            .into_iter()
+            .map(|linked| linked.key)
+            .collect()
+    }
+
+    /// Links the crates `keys`, in their order, from where each was kept in `links`, as the
+    /// session that resolved the crate linked them.
+    pub fn relink(&mut self, links: &std::path::Path, keys: &[CrateKey]) -> Result<(), String> {
+        for key in keys {
+            let library = link::read_library(links, *key)?.ok_or_else(|| {
+                format!(
+                    "rydshift: the IR of the crate {:016x}, which a crate links, was not kept",
+                    key.0
+                )
+            })?;
+            let parts = library.into_linked();
+            self.symbols.link(parts.linked.key, parts.symbols);
+            self.linked.push(parts.linked);
+        }
+        Ok(())
     }
 
     /// Takes where the spans of the crates it links are out of the crate, before a back end

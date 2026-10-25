@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // A static that holds state is one value of the program. When island code and translated code
 // both reach one, each would hold a copy of its own, and neither would see what the other
 // changed. A static that holds no state is the same value on both sides, and one that only

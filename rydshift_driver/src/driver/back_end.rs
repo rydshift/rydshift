@@ -1,13 +1,238 @@
-//! What the driver holds a back end's capabilities to before anything is classified by them.
+//! The back end a build generates with: a plugin, a process of its own that the driver asks one
+//! request at a time (`rydshift_ir::plugin`), and what the driver holds its capabilities to
+//! before anything is classified by them.
+
+use std::cell::OnceCell;
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 
 use rustc_session::config::Sysroot;
 use rustc_target::spec::{Target, TargetTuple};
-use rydshift_ir::backend::{Backend, Capabilities, IslandSupport, IslandTarget};
+use rydshift_ir::Crate;
+use rydshift_ir::backend::{
+    Backend, BuiltIsland, Capabilities, Described, Diagnostics, GeneratedCrate, IslandSupport,
+    IslandTarget, Items, Package,
+};
+use rydshift_ir::plugin::{
+    Answer, CheckIsland, Envelope, Generate, IR_VERSION, Options, PackageRequest, Request,
+};
 
-/// The capabilities of `back_end`, each target it compiles islands for one rustc knows, with the
-/// pointers rustc says it has: an island function's integers cross by that width.
+/// The plugin a build generates with, as a path to its executable.
+pub(super) const PLUGIN_ENV: &str = "RYDSHIFT_PLUGIN";
+/// A build's back end's capabilities, as JSON, which every session of it reads in place of
+/// asking again.
+pub(super) const CAPABILITIES_ENV: &str = "RYDSHIFT_CAPABILITIES";
+
+/// A back end in a process of its own.
+#[derive(Clone)]
+pub(super) struct Plugin {
+    path: PathBuf,
+    options: Options,
+    /// Where the crates of the build keep their IR, which a crate crosses without.
+    links: Option<PathBuf>,
+    capabilities: OnceCell<Capabilities>,
+}
+
+impl Plugin {
+    /// The plugin of the back end `name`, for a build with `options`.
+    pub(super) fn named(name: &str, options: Options) -> Result<Plugin, String> {
+        let Some(path) = std::env::var_os(PLUGIN_ENV) else {
+            return Err(format!(
+                "rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install`, or name its executable with {PLUGIN_ENV}"
+            ));
+        };
+        // Every session of the build runs it, from wherever cargo runs the session.
+        let path = std::path::absolute(&path)
+            .map_err(|error| format!("cannot resolve {}: {error}", Path::new(&path).display()))?;
+        Ok(Plugin {
+            path,
+            options,
+            links: None,
+            capabilities: OnceCell::new(),
+        })
+    }
+
+    /// The plugin the build a session is of generates with, and the capabilities it kept of it.
+    pub(super) fn of_build(options: Options) -> Result<Plugin, String> {
+        let path = std::env::var_os(PLUGIN_ENV)
+            .ok_or_else(|| format!("rydshift: the build named no plugin in {PLUGIN_ENV}"))?;
+        let plugin = Plugin {
+            path: PathBuf::from(path),
+            options,
+            links: None,
+            capabilities: OnceCell::new(),
+        };
+        if let Some(kept) = std::env::var_os(CAPABILITIES_ENV) {
+            let capabilities: Capabilities = serde_json::from_str(&kept.to_string_lossy())
+                .map_err(|error| format!("cannot read the back end's capabilities: {error}"))?;
+            // Only this function sets the cell, once, before anything asks.
+            plugin.capabilities.get_or_init(|| capabilities);
+        }
+        Ok(plugin)
+    }
+
+    /// The same plugin, for crates that keep their IR in `links`.
+    pub(super) fn linking(self, links: Option<PathBuf>) -> Plugin {
+        Plugin { links, ..self }
+    }
+
+    /// The executable, whose bytes the analysis of a build depends on.
+    pub(super) fn path(&self) -> &Path {
+        &self.path
+    }
+
+    /// Asks `request`. The plugin is given no deadline: what it generates is bounded by the crate
+    /// it is handed, as what rustc compiles is.
+    fn ask(&self, request: Request) -> Result<Answer, String> {
+        let envelope = Envelope {
+            options: self.options,
+            request,
+        };
+        let bytes = serde_json::to_vec(&envelope)
+            .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
+        let mut child = Command::new(&self.path)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .map_err(|error| {
+                format!(
+                    "rydshift: cannot run the back end at {}: {error}",
+                    self.path.display()
+                )
+            })?;
+        let mut input = child
+            .stdin
+            .take()
+            .ok_or("rydshift: the back end's input was not opened")?;
+        // Written beside the reading of its answer, so neither waits on a full pipe.
+        let writer = std::thread::spawn(move || input.write_all(&bytes));
+        let output = child.wait_with_output().map_err(|error| {
+            format!(
+                "rydshift: the back end at {} cannot be waited on: {error}",
+                self.path.display()
+            )
+        })?;
+        let written = writer
+            .join()
+            .map_err(|_| "rydshift: the request to the back end was not written".to_owned())?;
+        if !output.status.success() {
+            return Err(format!(
+                "rydshift: the back end at {} failed ({}): {}",
+                self.path.display(),
+                output.status,
+                String::from_utf8_lossy(&output.stderr).trim()
+            ));
+        }
+        written.map_err(|error| format!("cannot write the request to the back end: {error}"))?;
+        match serde_json::from_slice(&output.stdout) {
+            Ok(Answer::Failed(message)) => Err(message),
+            Ok(answer) => Ok(answer),
+            Err(error) => Err(format!(
+                "rydshift: the back end at {} answered what is not an answer: {error}",
+                self.path.display()
+            )),
+        }
+    }
+}
+
+/// That the back end answered `asked` with another answer.
+fn unanswered(asked: &str) -> String {
+    format!("rydshift: the back end answered a request for {asked} with something else")
+}
+
+impl Backend for Plugin {
+    fn capabilities(&self) -> Result<Capabilities, String> {
+        if let Some(capabilities) = self.capabilities.get() {
+            return Ok(capabilities.clone());
+        }
+        let Answer::Capabilities(capabilities) = self.ask(Request::Capabilities)? else {
+            return Err(unanswered("its capabilities"));
+        };
+        Ok(self.capabilities.get_or_init(|| *capabilities).clone())
+    }
+
+    fn generate_crate(
+        &self,
+        mut krate: Crate,
+        diagnostics: &dyn Diagnostics,
+        items: &Items,
+    ) -> Result<GeneratedCrate, String> {
+        let linked = krate.unlink();
+        let request = Request::Generate(Box::new(Generate {
+            krate,
+            links: self.links.clone(),
+            linked,
+            items: items.clone(),
+        }));
+        let Answer::Generated {
+            generated,
+            reported,
+        } = self.ask(request)?
+        else {
+            return Err(unanswered("a crate's code"));
+        };
+        for report in reported {
+            report.replay(diagnostics);
+        }
+        Ok(generated)
+    }
+
+    fn check_island(&self, island: &BuiltIsland<'_>) -> Result<(), String> {
+        let request = Request::CheckIsland(CheckIsland {
+            path: island.path.to_path_buf(),
+            held: island
+                .held
+                .iter()
+                .map(|manifest| (*manifest).clone())
+                .collect(),
+            target: island.target.clone(),
+        });
+        match self.ask(request)? {
+            Answer::Checked => Ok(()),
+            _ => Err(unanswered("the check of an island")),
+        }
+    }
+
+    fn package(&self, package: &Package<'_>) -> Result<Described, String> {
+        let request = Request::Package(PackageRequest {
+            name: package.name.to_owned(),
+            version: package.version.to_owned(),
+            files: package.files.to_vec(),
+        });
+        match self.ask(request)? {
+            Answer::Packaged(described) => Ok(described),
+            _ => Err(unanswered("what describes a package")),
+        }
+    }
+}
+
+/// The capabilities of `plugin`, the back end a build names `name`, as `capabilities` does.
+pub(super) fn named_capabilities(plugin: &Plugin, name: &str) -> Result<Capabilities, String> {
+    let capabilities = capabilities(plugin)?;
+    if capabilities.name == name {
+        Ok(capabilities)
+    } else {
+        Err(format!(
+            "rydshift: the plugin at {} is the back end `{}`, and the build names `{name}`",
+            plugin.path().display(),
+            capabilities.name
+        ))
+    }
+}
+
+/// The capabilities of `back_end`, built against the `rydshift_ir` of the driver, each target it
+/// compiles islands for one rustc knows, with the pointers rustc says it has: an island
+/// function's integers cross by that width.
 pub(super) fn capabilities(back_end: &dyn Backend) -> Result<Capabilities, String> {
-    let capabilities = back_end.capabilities();
+    let capabilities = back_end.capabilities()?;
+    if capabilities.ir_version != IR_VERSION {
+        return Err(format!(
+            "rydshift: the back end `{}` {} is built against rydshift_ir {}, and the driver against {IR_VERSION}",
+            capabilities.name, capabilities.version, capabilities.ir_version
+        ));
+    }
     if let IslandSupport::Enabled(host) = &capabilities.islands {
         for target in [&host.target, &host.threaded] {
             held_to_rustc(target)?;

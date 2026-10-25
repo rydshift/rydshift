@@ -1,4 +1,4 @@
-//! The cargo rustc wrapper and the callbacks that emit TypeScript.
+//! The cargo rustc wrapper, and the file `compile` is given.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -6,22 +6,22 @@ use std::process::{Command as Process, ExitCode};
 
 use rustc_driver::Compilation;
 use rydshift_ir::Origin;
-use rydshift_ir::backend::Backend;
+use rydshift_ir::backend::Capabilities;
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::link::ItemPath;
+use rydshift_ir::plugin::{Islands, Options};
 use rydshift_ir::translation::{Declared, Translation};
-use rydshift_typescript::{TypeScript, Wasm};
 
-use super::back_end;
+use super::back_end::{self, Plugin};
 use super::callbacks::{Callbacks, Packaging, Role, run_rustc};
 use super::island::file::FileCrate;
 use super::island::session;
 use super::registry::{Generator, Registry};
 use super::toolchain::Toolchain;
 use super::{
-    CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV,
-    PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV, WASM_ENV,
+    CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
+    PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV,
 };
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
@@ -35,10 +35,12 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         return ExitCode::FAILURE;
     };
     let out = std::env::var_os(OUT_ENV).map(PathBuf::from);
-    let wasm = if std::env::var_os(WASM_ENV).is_some() {
-        Wasm::Enabled
-    } else {
-        Wasm::Disabled
+    let options = Options {
+        islands: if std::env::var_os(OPT_IN_ENV).is_some() {
+            Islands::Enabled
+        } else {
+            Islands::Disabled
+        },
     };
     let compiled = compiled(rustc_args);
     // An island is compiled with what its manifests write into the package's crates and into
@@ -47,23 +49,16 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         return session::run(rustc_and_args.to_vec(), Path::new(&manifests));
     }
     let links = std::env::var_os(LINKS_ENV).map(PathBuf::from);
-    let capabilities = match back_end::capabilities(&TypeScript { wasm }) {
-        Ok(capabilities) => capabilities,
-        Err(message) => {
-            eprintln!("error: {message}");
-            return ExitCode::FAILURE;
-        }
-    };
-    let translation = match compiled
-        .as_ref()
-        .map(|compiled| translation_for(compiled.crate_name, &capabilities.decisions))
-    {
-        Some(Ok(translation)) => translation,
-        Some(Err(message)) => {
-            eprintln!("error: {message}");
-            return ExitCode::FAILURE;
-        }
-        None => Translation::of_back_end(capabilities.decisions.clone()),
+    // Only a crate rydshift analyses is classified against the back end.
+    let generating = match &compiled {
+        Some(compiled) => match generating_with(options, links.clone(), compiled.crate_name) {
+            Ok(generating) => Some(generating),
+            Err(message) => {
+                eprintln!("error: {message}");
+                return ExitCode::FAILURE;
+            }
+        },
+        None => None,
     };
     let role = match (compiled, out) {
         (_, _) if std::env::var_os(ISLAND_ENV).is_some() => None,
@@ -96,8 +91,12 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             }),
             Some(_),
         ) if links.is_some() => {
-            let generator = Generator::of(&capabilities);
-            match dependency_origin(rustc_args, crate_name, &translation.interface(), generator) {
+            let Some(generating) = &generating else {
+                return ExitCode::FAILURE;
+            };
+            let generator = Generator::of(&generating.capabilities);
+            let interface = generating.translation.interface();
+            match dependency_origin(rustc_args, crate_name, &interface, generator) {
                 Ok((origin, absent)) => Some(Role::Dependency { origin, absent }),
                 Err(message) => {
                     eprintln!("error: {message}");
@@ -107,19 +106,19 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         }
         _ => None,
     };
-    match role {
-        Some(role) => run_rustc(
+    match (role, generating) {
+        (Some(role), Some(generating)) => run_rustc(
             rustc_and_args.to_vec(),
             Callbacks {
                 role,
-                wasm,
-                translation,
+                back_end: generating.plugin,
+                translation: generating.translation,
                 links,
                 after: Compilation::Continue,
                 failed: false,
             },
         ),
-        None => match Process::new(rustc).args(rustc_args).status() {
+        (None, _) | (_, None) => match Process::new(rustc).args(rustc_args).status() {
             Ok(status) if status.success() => ExitCode::SUCCESS,
             Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
             Err(error) => {
@@ -128,6 +127,31 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             }
         },
     }
+}
+
+/// What a session that analyses a crate generates with: the build's back end, what it can do,
+/// and what decides the crate's translation.
+struct Generating {
+    plugin: Plugin,
+    capabilities: Capabilities,
+    translation: Translation,
+}
+
+/// What the session of the crate `crate_name` generates with, its crates keeping their IR in
+/// `links`.
+fn generating_with(
+    options: Options,
+    links: Option<PathBuf>,
+    crate_name: &str,
+) -> Result<Generating, String> {
+    let plugin = Plugin::of_build(options)?.linking(links);
+    let capabilities = back_end::capabilities(&plugin)?;
+    let translation = translation_for(crate_name, &capabilities.decisions)?;
+    Ok(Generating {
+        plugin,
+        capabilities,
+        translation,
+    })
 }
 
 /// What `[island]` sets aside of the crate `crate_name`.
@@ -251,7 +275,27 @@ pub(super) fn features(rustc_args: &[String]) -> Vec<String> {
 
 /// `rydshift compile`: the file is analysed here, as a crate of its own. When something in
 /// it needs an island, the island is built from a package written around the file.
-pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path) -> ExitCode {
+pub(super) fn compile_file(
+    file: &Path,
+    kind: CrateKind,
+    back_end: &str,
+    islands: Islands,
+    out: &Path,
+) -> ExitCode {
+    let plugin = match Plugin::named(back_end, Options { islands }) {
+        Ok(plugin) => plugin,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let capabilities = match back_end::named_capabilities(&plugin, back_end) {
+        Ok(capabilities) => capabilities,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
     let crate_type = match kind {
         CrateKind::Library => "lib",
         CrateKind::Binary => "bin",
@@ -285,8 +329,8 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
             reach: None,
             packaging: None,
         },
-        wasm,
-        translation: Translation::of_back_end(TypeScript { wasm }.capabilities().decisions),
+        back_end: plugin.clone(),
+        translation: Translation::of_back_end(capabilities.decisions),
         links: None,
         after: Compilation::Stop,
         failed: false,
@@ -303,7 +347,7 @@ pub(super) fn compile_file(file: &Path, kind: CrateKind, wasm: Wasm, out: &Path)
         }
     };
     let built = Toolchain::linked()
-        .and_then(|toolchain| alone.build_islands(&toolchain, &TypeScript { wasm }, &exe, out));
+        .and_then(|toolchain| alone.build_islands(&toolchain, &plugin, &exe, out));
     match built {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {

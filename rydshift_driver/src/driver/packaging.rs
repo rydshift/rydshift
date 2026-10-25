@@ -8,11 +8,11 @@ use std::path::{Path, PathBuf};
 use rydshift_ir::Origin;
 use rydshift_ir::backend::{Backend, Package};
 use rydshift_ir::decisions::Chosen;
-use rydshift_ir::link::{Failure, ItemPath};
+use rydshift_ir::link::{Failure, ItemPath, read_library};
 use rydshift_ir::symbol::CrateKey;
 use serde::{Deserialize, Serialize};
 
-use super::link::{read_library, read_reach};
+use super::link::read_reach;
 use super::registry::{Generator, Published, entry_text};
 
 /// What the session of a packaged library keeps for the build.

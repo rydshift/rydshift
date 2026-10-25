@@ -1,8 +1,9 @@
-# Rydshift: Configurable Rust-to-TypeScript Translation
+# Rydshift: Configurable Rust Translation
 
 ## Abstract
 
-Rydshift translates Rust source into TypeScript. Rust and
+Rydshift translates Rust source into other languages through back ends, each a plugin of
+its driver; this document describes the driver and its TypeScript back end. Rust and
 JavaScript disagree on fundamentals: integers have widths and overflow rules in
 Rust and do not exist in JavaScript, Rust values are copied and moved while
 JavaScript objects are shared by reference, and trait dispatch has no direct
@@ -92,6 +93,12 @@ oxc AST ── oxc_codegen ──► TypeScript, one module per Rust module
   Rydshift IR and decides everything that depends on what the Rust means: the impl a
   call selects, what a pattern or a closure moves, what an iterator or a future owns.
   The IR names no output language, so another back end starts from the same IR.
+- **A back end is a plugin.** The driver runs it as a process of its own and hands it the
+  IR of each crate as JSON; it answers with the files it generated and what it reports at
+  the spans the IR carries. It says what its language expresses, how it hosts what it
+  does not, and the decisions of how its output is written, which the driver reads from
+  every scope beside its own. A build names its back end. What follows is the TypeScript
+  back end, the one in the repository.
 - **The back end** turns expression-oriented Rust into statement-oriented TypeScript
   without changing control flow. Blocks, `match`, `if`, `loop` and `?` in value
   position write into a destination (a variable, a return, or nothing), loops and
@@ -532,7 +539,7 @@ one that keeps exact parity.
 - **Scope:** Rust that JavaScript cannot express exactly: `unsafe` memory, raw
   pointers, unions, layout queries, SIMD, threads. WebAssembly is not a way to consume a
   dependency; dependencies are translated (5.15).
-- **Opt-in:** `wasm = true` in `rydshift.toml`. Without it, code that needs
+- **Opt-in:** `islands = true` in `rydshift.toml`, or `--islands`. Without it, code that needs
   WebAssembly is rejected at its span: the Rust is too complex to compile without
   WebAssembly, and the fix is to opt in or to simplify the code or its
   dependencies.

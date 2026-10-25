@@ -153,7 +153,7 @@ pub fn greet(name: &str) -> String {
 }
 
 // ============================================================================
-// Island: memory as bytes, which TypeScript has no form for. With `wasm = true`
+// Island: memory as bytes, which TypeScript has no form for. With `islands = true`
 // in rydshift.toml these are compiled to WebAssembly and called from the page.
 // ============================================================================
 

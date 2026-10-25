@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // A `usize` is as wide as a pointer of what it is compiled for, and an island is compiled
 // for a target of its own: a value of it would not be the same value on the other side.
 

@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // A function with a need is reached through an export of an island. What it takes and gives
 // crosses as itself or as bytes, and a function with a value that is neither, or one that
 // cannot be reached through an export at all, has its need reported with why.

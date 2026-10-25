@@ -12,6 +12,7 @@
 use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::convert::Infallible;
+use std::path::PathBuf;
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
@@ -286,7 +287,6 @@ impl Resolved<'_> {
             CrateKind::Library => Unit::Library,
             CrateKind::Binary { .. } => Unit::Binary,
         };
-        let artifact = backend.island_file(&krate);
         let name = krate.name.clone();
         let linked = krate.take_linked_locations();
         let reporter = Reporter {
@@ -295,11 +295,20 @@ impl Resolved<'_> {
             linked: &linked,
             failure: Cell::new(None),
         };
-        let files = backend.generate_crate(krate, &reporter, &Items::All);
+        let (files, island_file) = match backend.generate_crate(krate, &reporter, &Items::All) {
+            Ok(generated) => (generated.files, Some(generated.island_file)),
+            Err(message) => {
+                reporter.error_unplaced(message);
+                (Vec::new(), None)
+            }
+        };
         let failure = failure.or(reporter.failure.get());
         let output = files.iter().map(|file| file.path.clone()).collect();
         Generated {
-            island: island.map(|build| build.manifest(name, unit, artifact, output)),
+            island: island
+                .zip(island_file.clone())
+                .map(|(build, artifact)| build.manifest(name, unit, artifact, output)),
+            island_file,
             files,
             failure,
         }
@@ -345,6 +354,8 @@ impl Diagnostics for Reporter<'_, '_> {
 /// `Resolved::generate` makes one.
 pub struct Generated {
     pub files: Vec<OutputFile>,
+    /// Where the back end puts the crate's island, when it generated the crate.
+    pub island_file: Option<PathBuf>,
     /// The build of the crate's island, when the crate has one.
     pub island: Option<Manifest>,
     pub failure: Option<ErrorGuaranteed>,

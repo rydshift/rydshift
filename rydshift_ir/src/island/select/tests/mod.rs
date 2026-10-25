@@ -93,6 +93,8 @@ fn classification() -> Classification {
 pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
     Capabilities {
         name: "test".to_owned(),
+        version: "0.0.0".to_owned(),
+        ir_version: crate::plugin::IR_VERSION.to_owned(),
         conventions: 1,
         decisions: Vec::new(),
         expresses: expresses.iter().copied().collect(),
@@ -123,6 +125,8 @@ fn target(triple: &str) -> IslandTarget {
 pub(super) fn enabled() -> Capabilities {
     Capabilities {
         name: "test".to_owned(),
+        version: "0.0.0".to_owned(),
+        ir_version: crate::plugin::IR_VERSION.to_owned(),
         conventions: 1,
         decisions: Vec::new(),
         expresses: BTreeSet::new(),

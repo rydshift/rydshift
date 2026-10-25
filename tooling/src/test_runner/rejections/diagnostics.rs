@@ -89,7 +89,7 @@ error: rydshift: unions need an island
 1 | pub union Bits {
   | ^^^^^^^^^^^^^^
   |
-  = help: set `wasm = true` in rydshift.toml, or pass `--wasm`
+  = help: set `islands = true` in rydshift.toml, or pass `--islands`
 
 error: invalid /work/rydshift.toml: TOML parse error at line 1, column 1
 unknown field `wsam`, expected `wasm`
@@ -119,7 +119,7 @@ error: could not compile `fixtures` (lib) due to 2 previous errors
         let diagnostics = parse_diagnostics(STDERR);
         let helped: Vec<bool> = diagnostics
             .iter()
-            .map(|diagnostic| diagnostic.helps("pass `--wasm`"))
+            .map(|diagnostic| diagnostic.helps("pass `--islands`"))
             .collect();
         assert_eq!(helped, vec![false, true, false]);
     }

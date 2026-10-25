@@ -17,34 +17,34 @@ pub(super) mod wrapper;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use rydshift_typescript::Wasm;
+use rydshift_ir::plugin::Islands;
 
 pub const USAGE: &str = "usage:
   rydshift-driver build [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                        [--wasm] --out <dir>
-      Compile a package's library and binaries. The library becomes one TypeScript module per
-      Rust module under <dir>; each binary goes under <dir>/bin/ and runs its `main` when loaded.
-      What they reach of each dependency goes under <dir>/deps/<crate>-<version>/, unless the
-      registry has a published translation of it. Settings come from rydshift.toml beside the
-      package manifest or at the workspace root.
-  rydshift-driver compile [--bin] [--wasm] <file.rs> --out <dir>
+                        [--backend <name>] [--islands] --out <dir>
+      Compile a package's library and binaries with a back end, the one named or the one
+      rydshift.toml names. What they reach of each dependency is generated with them, unless
+      the registry has a published translation of it. Settings come from rydshift.toml beside
+      the package manifest or at the workspace root.
+  rydshift-driver compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
       Compile a single file as a library crate, or as a binary with --bin.
   rydshift-driver package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                          [--wasm] --name <@scope/name> [--specifier <specifier>] --out <dir>
+                          [--backend <name>] [--islands] --name <name> [--specifier <specifier>]
+                          --out <dir>
       Compile a package's library, every item of it that can be translated, into a package to
-      publish to JSR as <name>, with its jsr.json and the entry to add to the registry. Code
-      imports it by <specifier>, `jsr:<name>@<version>` by default. Every dependency it uses
-      must be published first.
+      publish to the output language's registry as <name>, with what describes it there and the
+      entry to add to rydshift's registry. Code imports it by <specifier>, or by what the back
+      end says. Every dependency it uses must be published first.
 
-  --wasm opts in to WebAssembly for code TypeScript cannot express, like `wasm = true` in
-  rydshift.toml. Without it such code is an error.";
+  --islands opts in to islands, compiled by rustc, for code the output language cannot express,
+  like `islands = true` in rydshift.toml. Without it such code is an error.";
 
 /// Where the wrapper writes output; set by `rydshift build` for the cargo-run wrapper.
 const OUT_ENV: &str = "RYDSHIFT_OUT";
 /// The package the wrapper translates; other crates are compiled normally.
 const PACKAGE_ENV: &str = "RYDSHIFT_PACKAGE";
-/// Set for the wrapper when the build opted in to WebAssembly.
-const WASM_ENV: &str = "RYDSHIFT_WASM";
+/// Set for the wrapper when the build opted in to islands.
+const OPT_IN_ENV: &str = "RYDSHIFT_OPT_IN";
 /// Where the wrapper keeps the manifest of each crate that has an island, for the build of
 /// the islands that follows the analysis.
 const MANIFESTS_ENV: &str = "RYDSHIFT_ISLAND_MANIFESTS";
@@ -74,20 +74,23 @@ pub enum Command {
         manifest_path: Option<PathBuf>,
         package: Option<String>,
         target_dir: Option<PathBuf>,
-        wasm: Wasm,
+        back_end: Option<String>,
+        islands: Islands,
         out: PathBuf,
     },
     Compile {
         file: PathBuf,
         kind: CrateKind,
-        wasm: Wasm,
+        back_end: String,
+        islands: Islands,
         out: PathBuf,
     },
     Package {
         manifest_path: Option<PathBuf>,
         package: Option<String>,
         target_dir: Option<PathBuf>,
-        wasm: Wasm,
+        back_end: Option<String>,
+        islands: Islands,
         out: PathBuf,
         name: String,
         specifier: Option<String>,
@@ -104,7 +107,8 @@ impl Command {
         let mut out = None;
         let mut file = None;
         let mut kind = CrateKind::Library;
-        let mut wasm = Wasm::Disabled;
+        let mut islands = Islands::Disabled;
+        let mut back_end = None;
         let mut name = None;
         let mut specifier = None;
         while let Some(argument) = rest.next() {
@@ -128,7 +132,10 @@ impl Command {
                 "--specifier" => {
                     specifier = Some(rest.next().ok_or("--specifier needs a value")?.clone())
                 }
-                "--wasm" => wasm = Wasm::Enabled,
+                "--islands" => islands = Islands::Enabled,
+                "--backend" => {
+                    back_end = Some(rest.next().ok_or("--backend needs a value")?.clone())
+                }
                 other if other.starts_with('-') => return Err(format!("unknown option `{other}`")),
                 other => {
                     if file.replace(PathBuf::from(other)).is_some() {
@@ -143,20 +150,23 @@ impl Command {
                 manifest_path,
                 package,
                 target_dir,
-                wasm,
+                back_end,
+                islands,
                 out,
             }),
             "compile" => Ok(Command::Compile {
                 file: file.ok_or("missing input file")?,
                 kind,
-                wasm,
+                back_end: back_end.ok_or("--backend is required")?,
+                islands,
                 out,
             }),
             "package" => Ok(Command::Package {
                 manifest_path,
                 package,
                 target_dir,
-                wasm,
+                back_end,
+                islands,
                 out,
                 name: name.ok_or("--name is required")?,
                 specifier,
@@ -171,7 +181,8 @@ impl Command {
                 manifest_path,
                 package,
                 target_dir,
-                wasm,
+                back_end,
+                islands,
                 out,
             } => reported(build::build(
                 &build::Selection {
@@ -179,21 +190,26 @@ impl Command {
                     package: package.as_deref(),
                     target_dir: target_dir.as_deref(),
                 },
-                wasm,
+                &build::Generation {
+                    back_end: back_end.as_deref(),
+                    islands,
+                },
                 &out,
                 &build::Purpose::Generate,
             )),
             Command::Compile {
                 file,
                 kind,
-                wasm,
+                back_end,
+                islands,
                 out,
-            } => wrapper::compile_file(&file, kind, wasm, &out),
+            } => wrapper::compile_file(&file, kind, &back_end, islands, &out),
             Command::Package {
                 manifest_path,
                 package,
                 target_dir,
-                wasm,
+                back_end,
+                islands,
                 out,
                 name,
                 specifier,
@@ -203,7 +219,10 @@ impl Command {
                     package: package.as_deref(),
                     target_dir: target_dir.as_deref(),
                 },
-                wasm,
+                &build::Generation {
+                    back_end: back_end.as_deref(),
+                    islands,
+                },
                 &out,
                 &build::Purpose::Package { name, specifier },
             )),

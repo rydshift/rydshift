@@ -146,8 +146,8 @@ pixi run rydshift compile --bin src/main.rs --out out/
 
 Rust that TypeScript cannot express exactly (raw pointers, unions, memory layout
 queries, `transmute`, SIMD, foreign functions) can only run as WebAssembly, which
-is opt-in: set `wasm = true` in a `rydshift.toml` beside the package manifest or
-at the workspace root, or pass `--wasm`. Without the opt-in such code is an error
+is opt-in: set `islands = true` in a `rydshift.toml` beside the package manifest or
+at the workspace root, or pass `--islands`. Without the opt-in such code is an error
 that says so.
 
 With it, `rydshift build` sets each function that has such code aside, compiles
@@ -195,7 +195,8 @@ Functions that need no island can be put in one by path, for instance where
 Rust compiled to WebAssembly is faster than the translation:
 
 ```toml
-wasm = true
+backend = "typescript"
+islands = true
 
 [island]
 functions = ["codec::tables::decode", "codec::tables::Table::lookup"]

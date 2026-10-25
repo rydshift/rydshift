@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // A struct, an enum or a union with a need keeps its values in the island, and translated code
 // holds each by a handle. A handle crosses by itself, by reference, or given back in an option
 // or a result, and nothing that crosses holds one. A type whose values are copied, or that is

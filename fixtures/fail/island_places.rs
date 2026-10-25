@@ -1,4 +1,4 @@
-//@ flags: --wasm
+//@ flags: --islands
 // The export of an island function is written into the module that declares the function.
 // A function declared where nothing can be written, or where writing would move the code
 // around it, cannot be an island.

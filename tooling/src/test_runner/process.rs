@@ -69,10 +69,15 @@ pub(super) fn required_binary(root: &Path, name: &str) -> Result<PathBuf, Runner
     }
 }
 
-/// The compiler as the runner runs it: the launcher, with the driver built in the tree.
+/// The back end the runner builds with, as each command names it after its subcommand.
+pub(super) const BACK_END: [&str; 2] = ["--backend", "typescript"];
+
+/// The compiler as the runner runs it: the launcher, with the driver and the back end's plugin
+/// built in the tree.
 pub(super) struct Compiler {
     launcher: PathBuf,
     driver: PathBuf,
+    plugin: PathBuf,
 }
 
 impl Compiler {
@@ -80,13 +85,16 @@ impl Compiler {
         Ok(Compiler {
             launcher: required_binary(root, "cargo-rydshift")?,
             driver: required_binary(root, "rydshift-driver")?,
+            plugin: required_binary(root, "rydshift-typescript")?,
         })
     }
 
     /// A run of the compiler, to be given its command and arguments.
     pub(super) fn command(&self) -> Command {
         let mut command = Command::new(&self.launcher);
-        command.env("RYDSHIFT_DRIVER", &self.driver);
+        command
+            .env("RYDSHIFT_DRIVER", &self.driver)
+            .env("RYDSHIFT_PLUGIN", &self.plugin);
         command
     }
 }

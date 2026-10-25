@@ -7,7 +7,9 @@ use std::path::Path;
 
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
-use super::process::{BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command};
+use super::process::{
+    BACK_END, BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command,
+};
 use super::rejections::list_fixtures;
 use super::written::files;
 
@@ -48,6 +50,7 @@ pub(super) fn check_layouts(
         let mut command = rydshift.command();
         command
             .arg("build")
+            .args(BACK_END)
             .arg("--manifest-path")
             .arg(fixture.join("Cargo.toml"))
             .arg("--out")
