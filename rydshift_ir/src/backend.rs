@@ -27,6 +27,8 @@ use crate::types::Type;
 use crate::{Crate, Module};
 
 /// One generated source file.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct OutputFile {
     /// Relative to the output directory.
     pub path: PathBuf,
@@ -34,16 +36,16 @@ pub struct OutputFile {
 }
 
 /// Which items of a crate are generated.
-#[derive(Clone, Copy, Debug)]
-pub enum Items<'reached> {
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum Items {
     /// Every one: the crate is the package's.
     All,
     /// Those something generated reaches: the crate is a dependency.
-    Reached(&'reached BTreeSet<SymbolId>),
+    Reached(BTreeSet<SymbolId>),
 }
 
-impl Items<'_> {
-    pub fn includes(self, symbol: SymbolId) -> bool {
+impl Items {
+    pub fn includes(&self, symbol: SymbolId) -> bool {
         match self {
             Items::All => true,
             Items::Reached(reached) => reached.contains(&symbol),
@@ -82,7 +84,7 @@ pub trait Codegen<'ir> {
     fn generate_module(&self) -> Self::Output;
 
     /// Which of the module's items are generated.
-    fn items(&self) -> Items<'_>;
+    fn items(&self) -> &Items;
 
     /// Every item of the module that is generated, in order.
     fn generate_items(&self) -> Vec<Self::ItemOutput> {
@@ -138,6 +140,8 @@ pub trait Codegen<'ir> {
 
 /// What a back end's language has an exact form for, and what the back end does with the
 /// rest. The crate is classified against this before any of it is resolved.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct Capabilities {
     /// The back end's name, by which a registry entry names the back end its translation is of.
     pub name: String,
@@ -153,6 +157,7 @@ pub struct Capabilities {
 }
 
 /// How a back end runs what its language cannot express.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum IslandSupport {
     /// It sets such code aside when asked, and the build did not ask.
     OptIn(OptInHint),
@@ -172,11 +177,23 @@ pub struct IslandHost {
 }
 
 /// What a back end says about a need it could set aside when the build has not opted in.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct OptInHint {
-    /// The error for one need.
-    pub error: fn(Need) -> String,
+    /// The error for one need, which names it where it says `{need}`.
+    pub error: String,
     /// How to opt in.
-    pub help: &'static str,
+    pub help: String,
+}
+
+/// Where the error of an opt-in hint names the need.
+const NEED: &str = "{need}";
+
+impl OptInHint {
+    /// The error for `need`.
+    pub fn error(&self, need: Need) -> String {
+        self.error.replace(NEED, need.plural())
+    }
 }
 
 /// A target rustc compiles islands for, and how it compiles one.
@@ -262,7 +279,7 @@ pub trait Backend {
         &self,
         krate: Crate,
         diagnostics: &dyn Diagnostics,
-        items: Items<'_>,
+        items: &Items,
     ) -> Vec<OutputFile>;
 
     /// What is wrong with `island`, when it is not the one its manifests ask for or its host

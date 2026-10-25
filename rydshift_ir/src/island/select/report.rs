@@ -41,7 +41,7 @@ pub(super) fn reported(
         let report = |need: Need| -> Option<(String, Option<String>)> {
             match (&capabilities.islands, item.owner) {
                 (IslandSupport::OptIn(hint), _) => {
-                    Some(((hint.error)(need), Some(hint.help.to_owned())))
+                    Some((hint.error(need), Some(hint.help.clone())))
                 }
                 // A declaration that is not an item of the IR is compiled into the island with
                 // everything else, and needs no export of its own.

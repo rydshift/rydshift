@@ -88,7 +88,7 @@ impl Backend for TypeScript {
         &self,
         mut krate: Crate,
         diagnostics: &dyn Diagnostics,
-        items: Items<'_>,
+        items: &Items,
     ) -> Vec<OutputFile> {
         let decided = TsProgram::of(&krate.program)
             .and_then(|program| Ok((program, ItemDecisions::of(&krate.decisions)?)));
@@ -159,7 +159,7 @@ struct CrateContext<'ir> {
     index: &'ir CrateIndex<'ir>,
     diagnostics: &'ir dyn Diagnostics,
     /// Which items of the crate are generated.
-    items: Items<'ir>,
+    items: &'ir Items,
     kernels: KernelUse,
 }
 
@@ -176,7 +176,7 @@ pub struct TsCodegen<'ir, 'a> {
     /// What each item is translated with.
     decisions: &'ir ItemDecisions,
     /// Which items of the crate are generated.
-    items: Items<'ir>,
+    items: &'ir Items,
     module: &'ir Module,
     naming: &'ir Naming,
     index: &'ir CrateIndex<'ir>,
@@ -385,7 +385,7 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
         self.module
     }
 
-    fn items(&self) -> Items<'_> {
+    fn items(&self) -> &Items {
         self.items
     }
 

@@ -97,8 +97,8 @@ pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
         decisions: Vec::new(),
         expresses: expresses.iter().copied().collect(),
         islands: IslandSupport::OptIn(OptInHint {
-            error: |need| format!("no {} without the opt-in", need.plural()),
-            help: "opt in",
+            error: "no {need} without the opt-in".to_owned(),
+            help: "opt in".to_owned(),
         }),
     }
 }

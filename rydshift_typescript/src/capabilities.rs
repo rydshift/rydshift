@@ -5,7 +5,6 @@ use std::collections::BTreeSet;
 use rydshift_ir::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
 };
-use rydshift_ir::need::Need;
 
 use super::CONVENTIONS;
 use super::decisions::declared;
@@ -15,13 +14,6 @@ use super::decisions::declared;
 pub enum Wasm {
     Disabled,
     Enabled,
-}
-
-fn without_wasm(need: Need) -> String {
-    format!(
-        "rydshift: Rust code too complex to compile without wasm ({}): opt in to wasm, or simplify the code or its dependencies",
-        need.plural()
-    )
 }
 
 /// TypeScript has values, references and calls, and nothing of memory: every need is set
@@ -38,8 +30,8 @@ pub(super) fn capabilities(wasm: Wasm) -> Capabilities {
                 threaded: wasm_target("wasm32-wasip1-threads"),
             })),
             Wasm::Disabled => IslandSupport::OptIn(OptInHint {
-                error: without_wasm,
-                help: "set `wasm = true` in rydshift.toml, or pass `--wasm`",
+                error: "rydshift: Rust code too complex to compile without wasm ({need}): opt in to wasm, or simplify the code or its dependencies".to_owned(),
+                help: "set `wasm = true` in rydshift.toml, or pass `--wasm`".to_owned(),
             }),
         },
         decisions: declared(),

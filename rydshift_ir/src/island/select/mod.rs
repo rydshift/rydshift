@@ -354,7 +354,7 @@ pub fn select(
                             "rydshift: `[island]` sets `{}` aside, and this build has no islands",
                             symbol.name
                         ),
-                        help: Some(hint.help.to_owned()),
+                        help: Some(hint.help.clone()),
                         note: None,
                     }),
             );

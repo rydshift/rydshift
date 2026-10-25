@@ -91,7 +91,7 @@ pub(super) fn generate(
             linked: &linked,
             failed: Cell::new(false),
         };
-        let files = backend.generate_crate(krate, &reporter, Items::Reached(items));
+        let files = backend.generate_crate(krate, &reporter, &Items::Reached(items.clone()));
         // A dependency that could not be generated is not written: what was would be part of it.
         if reporter.failed.get() {
             failed = true;

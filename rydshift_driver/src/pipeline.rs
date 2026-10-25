@@ -295,7 +295,7 @@ impl Resolved<'_> {
             linked: &linked,
             failure: Cell::new(None),
         };
-        let files = backend.generate_crate(krate, &reporter, Items::All);
+        let files = backend.generate_crate(krate, &reporter, &Items::All);
         let failure = failure.or(reporter.failure.get());
         let output = files.iter().map(|file| file.path.clone()).collect();
         Generated {
