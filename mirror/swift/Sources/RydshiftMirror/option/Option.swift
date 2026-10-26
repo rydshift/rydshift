@@ -65,6 +65,7 @@ public enum Option<T> {
 
     public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
         public typealias Value = T?
+        public typealias Comparing = Option<T>.PartialOrd<Element.Comparing>
 
         public static func cmp(_ value: T?, _ other: T?) throws(Panic) -> Ordering {
             switch (value, other) {

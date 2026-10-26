@@ -134,6 +134,7 @@ public struct TuplePartialOrd<each Field: PartialOrdWitness>: PartialOrdWitness 
 /// `Ord`: `cmp` field by field until one is not equal.
 public struct TupleOrd<each Field: OrdWitness>: OrdWitness {
     public typealias Value = (repeat (each Field).Value)
+    public typealias Comparing = TuplePartialOrd<repeat (each Field).Comparing>
 
     public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
         for (field, compared, witness) in repeat (each value, each other, (each Field).self) {

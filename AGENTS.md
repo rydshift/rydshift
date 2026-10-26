@@ -140,8 +140,9 @@ code in the parity suite and the vanilla playground.
   own iterator), an object, so a `&mut` of one is the iterator; each adapter and consumer is a
   method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
   stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
-  (`Stepped`, and `Borrowed` behind a `&mut`), and what is only `IntoIterator` is made one as its
-  impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
+  (`Stepped`, and `Borrowed` behind a `&mut`), a `&mut` of a standard one that a method takes by
+  value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
+  `IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
   library's types (`collect.rs`). A shared borrow of a slice is a Swift
   `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
   reads it by position and slices it at a range as Rust's `Index` checks one
@@ -165,7 +166,11 @@ code in the parity suite and the vanilla playground.
   classes (`RustString`, `Vec`) that hold what they own alone, so a move shares the object and
   a `&mut` of one is the object; its iterators (`iter/`) are subclasses of `Iter`, each adapter
   and source ported from the standard library of the pinned toolchain, which is what they are
-  held to; its `Formatter` writes to a sink as Rust's does, and a float
+  held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,
+  `nth`, `fold`, `try_fold` and their kin) and forwards them as it does, so the program's
+  closures run on the items and in the order Rust's do, and says whether it is `TrustedLen` and
+  how it may be read by position (`Access`, Rust's `TrustedRandomAccess`), which choose the
+  paths Rust's `zip`, `eq` and `collect` take; its `Formatter` writes to a sink as Rust's does, and a float
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion
   (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside

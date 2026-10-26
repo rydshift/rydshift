@@ -218,6 +218,37 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
 }
 
 impl SwiftCodegen<'_> {
+    /// Whether `ty` is `Copy`, as far as the standard library tells what its iterators may
+    /// read by position: a primitive, a shared reference, and a tuple, an array or an option
+    /// of such, or a type of the crate's with an impl of `Copy`.
+    pub(crate) fn is_copy(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { mutable: false, .. } => true,
+            Type::Tuple(parts) => parts.iter().all(|part| self.is_copy(part)),
+            Type::Array { element, .. } => self.is_copy(element),
+            Type::Std(StdType::Option, parts) => parts.iter().all(|part| self.is_copy(part)),
+            Type::Adt(symbol, _) => self
+                .context
+                .index
+                .implements(*symbol, TraitId::Std(StdTrait::Copy)),
+            Type::Str
+            | Type::Reference { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => false,
+        }
+    }
+
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
     pub(crate) fn swift_type(&self, ty: &Type, span: Option<SpanId>) -> Option<SwiftType> {
         Some(match ty {

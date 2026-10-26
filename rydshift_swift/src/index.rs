@@ -157,6 +157,17 @@ impl<'ir> CrateIndex<'ir> {
         })
     }
 
+    /// The crate's impl of `trait_id` for exactly `ty`.
+    pub(crate) fn impl_of(&self, trait_id: TraitId, ty: &Type) -> Option<&'ir Impl> {
+        self.impls.values().copied().find(|implementation| {
+            implementation
+                .trait_ref
+                .as_ref()
+                .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
+                && implementation.self_ty == *ty
+        })
+    }
+
     pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {
         self.impls.get(&symbol).copied()
     }

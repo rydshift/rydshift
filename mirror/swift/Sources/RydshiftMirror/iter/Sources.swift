@@ -1,24 +1,30 @@
-/// The elements of an array, a vector or a slice, from both ends: what `iter` lends of a slice
-/// and `into_iter` gives up of an array or a vector.
+/// The elements of an array, a vector, a slice or an option, from both ends: what `iter` lends of
+/// a slice and `into_iter` gives up of the others. How the standard library may read it by
+/// position is its Rust type's: a slice's iterator wherever, a vector's or an array's where its
+/// elements are `Copy`, an option's not at all.
 public final class Elements<Item>: Iter<Item> {
     let elements: ArraySlice<Item>
+    let reading: Access
     var front: Swift.Int
     var back: Swift.Int
 
-    public init(_ elements: ArraySlice<Item>) {
+    public init(_ elements: ArraySlice<Item>, _ reading: Access) {
         self.elements = elements
+        self.reading = reading
         front = elements.startIndex
         back = elements.endIndex
     }
 
-    public convenience init(_ elements: [Item]) {
-        self.init(elements[...])
+    public convenience init(_ elements: [Item], _ reading: Access) {
+        self.init(elements[...], reading)
     }
 
     /// What an `Option` gives up: its payload, where it has one.
     public convenience init(optional: Item?) {
-        self.init(optional.map { (payload: Item) in [payload] } ?? [])
+        self.init(optional.map { (payload: Item) in [payload] } ?? [], .sequential)
     }
+
+    var left: Swift.UInt { Swift.UInt(back - front) }
 
     override public func next() throws(Panic) -> Item? {
         guard front < back else { return nil }
@@ -32,32 +38,26 @@ public final class Elements<Item>: Iter<Item> {
         return elements[back]
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
-        let left = Swift.UInt(back - front)
-        return (left, left)
+    override public func sizeHint() throws(Panic) -> SizeHint { (left, left) }
+    override public func len() throws(Panic) -> Swift.UInt { left }
+    override public var trustedLen: Swift.Bool { true }
+    override public var access: Access { reading }
+    override public var sideEffects: Swift.Bool { false }
+
+    override public func item(at index: Swift.UInt) throws(Panic) -> Item {
+        elements[front + Swift.Int(index)]
     }
 
-    override public func len() throws(Panic) -> Swift.UInt {
-        Swift.UInt(back - front)
+    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        let step = Swift.min(count, left)
+        front += Swift.Int(step)
+        return count - step
     }
 
-    /// As Rust's: it steps past the items it skips without reading them.
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
-        guard index < Swift.UInt(back - front) else {
-            front = back
-            return nil
-        }
-        front += Swift.Int(index)
-        return try next()
-    }
-
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? {
-        guard index < Swift.UInt(back - front) else {
-            back = front
-            return nil
-        }
-        back -= Swift.Int(index)
-        return try nextBack()
+    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        let step = Swift.min(count, left)
+        back -= Swift.Int(step)
+        return count - step
     }
 }
 
@@ -72,7 +72,8 @@ public final class FromFn<Item>: Iter<Item> {
     override public func next() throws(Panic) -> Item? { try producer() }
 }
 
-/// `iter::repeat`: a clone of the value, again and again.
+/// `iter::repeat`: a clone of the value, again and again. Skipping clones nothing, and it has
+/// no end to count or to take the last of.
 public final class Repeat<Item>: Iter<Item> {
     let value: Item
     let clone: (Item) throws(Panic) -> Item
@@ -85,6 +86,13 @@ public final class Repeat<Item>: Iter<Item> {
     override public func next() throws(Panic) -> Item? { try clone(value) }
     override public func nextBack() throws(Panic) -> Item? { try clone(value) }
     override public func sizeHint() throws(Panic) -> SizeHint { (Swift.UInt.max, nil) }
+    override public var trustedLen: Swift.Bool { true }
+    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { 0 }
+    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { 0 }
+    override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
+    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
+    override public func last() throws(Panic) -> Item? { try Panics.raise("iterator is infinite") }
+    override public func count() throws(Panic) -> Swift.UInt { try Panics.raise("iterator is infinite") }
 }
 
 /// `iter::repeat_n`: clones of the value, then the value itself last.
@@ -99,20 +107,60 @@ public final class RepeatN<Item>: Iter<Item> {
         self.clone = clone
     }
 
+    /// The value, which it no longer holds.
+    private func taken() -> Item? {
+        let held = value
+        value = nil
+        remaining = 0
+        return held
+    }
+
     override public func next() throws(Panic) -> Item? {
         guard let held = value else { return nil }
-        remaining -= 1
-        if remaining > 0 { return try clone(held) }
-        value = nil
-        return held
+        if remaining > 1 {
+            let copy = try clone(held)
+            remaining -= 1
+            return copy
+        }
+        return taken()
     }
 
     override public func nextBack() throws(Panic) -> Item? { try next() }
     override public func sizeHint() throws(Panic) -> SizeHint { (remaining, remaining) }
     override public func len() throws(Panic) -> Swift.UInt { remaining }
+    override public var trustedLen: Swift.Bool { true }
+
+    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        guard value != nil else { return count }
+        if count < remaining {
+            remaining -= count
+            return 0
+        }
+        let held = remaining
+        _ = taken()
+        return count - held
+    }
+
+    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { try advanceBy(count) }
+    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try nth(index) }
+    override public func last() throws(Panic) -> Item? { taken() }
+    override public func count() throws(Panic) -> Swift.UInt { remaining }
+
+    override public func rfold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        try fold(initial, folder)
+    }
+
+    override public func tryRfold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try tryFold(initial, folder)
+    }
 }
 
-/// `iter::successors`: the first value, then what the closure makes of each.
+/// `iter::successors`: the first value, then what the closure makes of each, which it has
+/// given up before the closure runs.
 public final class Successors<Item>: Iter<Item> {
     var pending: Item?
     let successor: (Item) throws(Panic) -> Item?
@@ -124,6 +172,7 @@ public final class Successors<Item>: Iter<Item> {
 
     override public func next() throws(Panic) -> Item? {
         guard let current = pending else { return nil }
+        pending = nil
         pending = try successor(current)
         return current
     }
@@ -136,12 +185,12 @@ public final class Successors<Item>: Iter<Item> {
 extension Iter {
     /// `iter::once`.
     public static func once(_ value: Item) -> Elements<Item> {
-        Elements([value])
+        Elements([value], .sequential)
     }
 
     /// `iter::empty`.
     public static func empty() -> Elements<Item> {
-        Elements([])
+        Elements([], .sequential)
     }
 
     /// `iter::repeat`, cloning by `Cloning`.

@@ -67,6 +67,11 @@ impl<'ir> Lowering<'ir, '_> {
                 mutable: true,
                 pointee,
             } => (true, pointee.as_ref()),
+            // A shared reference is the value it refers to.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } => (false, pointee.as_ref()),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -74,7 +79,6 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Str
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Reference { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -172,21 +176,35 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Projection { .. }
             | Type::Host(_) => (Borrow::Owned, ty),
         };
+        // What a borrowing iterator lends the standard library reads by position wherever,
+        // and what an owning one gives up only uncoerced, and only where it is `Copy`.
+        let owned = |element: Option<&Type>| {
+            if element.is_some_and(|element| self.module.is_copy(element)) {
+                Reading::Positional
+            } else {
+                Reading::Sequential
+            }
+        };
         Some(match (held, borrow) {
             // What a `&mut` of a vector lends is the place of each element, or the element
             // itself where it is an object of the runtime's.
             (Type::Std(StdType::Vec, arguments), Borrow::Mutable) => {
                 if arguments.first().is_some_and(changed_in_place) {
-                    elements(value.member("elements"))
+                    elements(value.member("elements"), Reading::Coercible)
                 } else {
-                    elements(value.member("places").call(Vec::new()))
+                    elements(value.member("places").call(Vec::new()), Reading::Coercible)
                 }
             }
-            (Type::Std(StdType::Vec, _), Borrow::Owned | Borrow::Shared) => {
-                elements(value.member("elements"))
+            (Type::Std(StdType::Vec, _), Borrow::Shared) => {
+                elements(value.member("elements"), Reading::Coercible)
             }
-            (Type::Array { .. }, Borrow::Owned | Borrow::Shared)
-            | (Type::Slice(_), Borrow::Shared) => elements(value),
+            (Type::Std(StdType::Vec, arguments), Borrow::Owned) => {
+                elements(value.member("elements"), owned(arguments.first()))
+            }
+            (Type::Array { element, .. }, Borrow::Owned) => elements(value, owned(Some(element))),
+            (Type::Array { .. }, Borrow::Shared) | (Type::Slice(_), Borrow::Shared) => {
+                elements(value, Reading::Coercible)
+            }
             (Type::Std(StdType::Option, _), Borrow::Owned | Borrow::Shared) => {
                 SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
                     .call_labelled("optional", value)
@@ -211,7 +229,15 @@ impl<'ir> Lowering<'ir, '_> {
                 | Type::Projection { .. }
                 | Type::Host(_),
                 Borrow::Owned | Borrow::Shared | Borrow::Mutable,
-            ) => return self.as_iter(value, ty, proofs, span),
+            ) => {
+                let iterator = self.as_iter(value, ty, proofs, span)?;
+                // A `&mut` of an iterator of the standard library's is Rust's `&mut I`.
+                if matches!(borrow, Borrow::Mutable) && yielded(held).is_some() {
+                    iterator.member("byRef").call(Vec::new())
+                } else {
+                    iterator
+                }
+            }
         })
     }
 }
@@ -224,7 +250,28 @@ enum Borrow {
     Mutable,
 }
 
-/// The runtime's iterator over the elements `of` holds.
-fn elements(of: SwiftExpression) -> SwiftExpression {
-    SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new())).call(vec![of])
+/// How the standard library may read an iterator by position: the runtime's `Access`.
+#[derive(Clone, Copy)]
+pub(super) enum Reading {
+    Sequential,
+    Positional,
+    Coercible,
+}
+
+impl Reading {
+    fn case(self) -> &'static str {
+        match self {
+            Reading::Sequential => "sequential",
+            Reading::Positional => "positional",
+            Reading::Coercible => "coercible",
+        }
+    }
+}
+
+/// The runtime's iterator over the elements `of` holds, read by position as `reading` says.
+fn elements(of: SwiftExpression, reading: Reading) -> SwiftExpression {
+    SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new())).call(vec![
+        of,
+        SwiftExpression::Implicit(reading.case().to_owned()),
+    ])
 }

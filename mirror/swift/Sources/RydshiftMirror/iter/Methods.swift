@@ -34,8 +34,8 @@ extension Iter {
         EnumerateIter(self)
     }
 
-    public func zip<Other>(_ other: Iter<Other>) -> ZipIter<Item, Other> {
-        ZipIter(self, other)
+    public func zip<Other>(_ other: Iter<Other>) throws(Panic) -> ZipIter<Item, Other> {
+        try ZipIter(self, other)
     }
 
     public func chain(_ other: Iter<Item>) -> ChainIter<Item> {
@@ -78,21 +78,25 @@ extension Iter {
         Peekable(self)
     }
 
-    /// `flatten`, each item made an iterator by `into`; `fixed` is how many every item holds,
-    /// where each is an array of one length.
-    public func flatten<Inner>(_ into: @escaping (Item) throws(Panic) -> Iter<Inner>, fixed: Swift.UInt?)
+    /// `flatten`, each item made an iterator by `into`, holding as many as `holds` says.
+    public func flatten<Inner>(_ into: @escaping (Item) throws(Panic) -> Iter<Inner>, _ holds: Holds)
         -> FlattenIter<Item, Inner>
     {
-        FlattenIter(self, into, fixed: fixed)
+        FlattenIter(self, into, holds)
     }
 
     /// `flat_map`: `flatten` of the closure mapped over the iterator, as Rust's is.
     public func flatMap<Mapped, Inner>(
         _ mapper: @escaping (Item) throws(Panic) -> Mapped,
         _ into: @escaping (Mapped) throws(Panic) -> Iter<Inner>,
-        fixed: Swift.UInt?
+        _ holds: Holds
     ) -> FlattenIter<Mapped, Inner> {
-        FlattenIter(MapIter(self, mapper), into, fixed: fixed)
+        FlattenIter(MapIter(self, mapper), into, holds)
+    }
+
+    /// `by_ref`, and an iterator a method that takes it by value is handed through a `&mut`.
+    public func byRef() -> ByRef<Item> {
+        ByRef(self)
     }
 
     /// `cloned`, by `Cloning`.

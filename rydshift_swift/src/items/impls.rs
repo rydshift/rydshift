@@ -5,13 +5,14 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::generics::Protocol;
 use crate::index::witness_name;
-use crate::swift::Declaration;
+use crate::swift::{Declaration, Type as SwiftType};
 use crate::types::parameter;
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -67,6 +68,13 @@ impl<'ir> SwiftCodegen<'ir> {
             members.push(Declaration::TypeAlias {
                 name: "Item".to_owned(),
                 ty: self.swift_type(&item.ty, span)?,
+            });
+        }
+        // An `Ord` impl's defaults compare by the crate's `PartialOrd` of the same type.
+        if trait_id == TraitId::Std(StdTrait::Ord) {
+            members.push(Declaration::TypeAlias {
+                name: "Comparing".to_owned(),
+                ty: self.partial_ord_witness(implementation, place)?,
             });
         }
         for function in &implementation.functions {
@@ -134,5 +142,30 @@ impl<'ir> SwiftCodegen<'ir> {
             path,
             members,
         })])
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// The witness of the crate's `PartialOrd` of the type `implementation`, an impl of `Ord`,
+    /// is of: the supertrait its defaults compare by.
+    fn partial_ord_witness(&self, implementation: &Impl, place: SpanId) -> Option<SwiftType> {
+        if !implementation.generics.params.is_empty() {
+            return self.unsupported(Some(place), "an impl of `Ord` of a generic type");
+        }
+        let Some(partial) = self
+            .context
+            .index
+            .impl_of(TraitId::Std(StdTrait::PartialOrd), &implementation.self_ty)
+        else {
+            self.error(
+                place,
+                "rydshift: an impl of `Ord` of a type the crate has no `PartialOrd` of",
+            );
+            return None;
+        };
+        if !partial.generics.params.is_empty() {
+            return self.unsupported(Some(place), "an impl of `Ord` of a generic type");
+        }
+        self.impl_witness(partial, &[], &[], place)
     }
 }

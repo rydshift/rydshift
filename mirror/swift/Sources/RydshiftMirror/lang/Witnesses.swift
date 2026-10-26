@@ -119,9 +119,11 @@ extension PartialOrdWitness {
 }
 
 /// `Ord` of `Value`, whose `max`, `min` and `clamp` are the impl's own where it writes them,
-/// and otherwise Rust's defaults over `cmp`.
+/// and otherwise Rust's defaults, which compare by the `PartialOrd` it is bound by
+/// (`Comparing`).
 public protocol OrdWitness {
     associatedtype Value
+    associatedtype Comparing: PartialOrdWitness where Comparing.Value == Value, Comparing.Other == Value
     static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering
     static func max(_ value: Value, _ other: Value) throws(Panic) -> Value
     static func min(_ value: Value, _ other: Value) throws(Panic) -> Value
@@ -129,20 +131,20 @@ public protocol OrdWitness {
 }
 
 extension OrdWitness {
-    /// `max_by(value, other, cmp)`: the second where the two are equal.
+    /// `if other < self { self } else { other }`: the second where the two are equal.
     public static func max(_ value: Value, _ other: Value) throws(Panic) -> Value {
-        try cmp(value, other) == .Greater ? value : other
+        try Comparing.lt(other, value) ? value : other
     }
 
-    /// `min_by(value, other, cmp)`: the first where the two are equal.
+    /// `if other < self { other } else { self }`: the first where the two are equal.
     public static func min(_ value: Value, _ other: Value) throws(Panic) -> Value {
-        try cmp(value, other) == .Greater ? other : value
+        try Comparing.lt(other, value) ? other : value
     }
 
     public static func clamp(_ value: Value, _ low: Value, _ high: Value) throws(Panic) -> Value {
-        if try cmp(low, high) == .Greater { try Panics.raise("assertion failed: min <= max") }
-        if try cmp(value, low) == .Less { return low }
-        if try cmp(value, high) == .Greater { return high }
+        if !(try Comparing.le(low, high)) { try Panics.raise("assertion failed: min <= max") }
+        if try Comparing.lt(value, low) { return low }
+        if try Comparing.gt(value, high) { return high }
         return value
     }
 }
@@ -151,6 +153,7 @@ extension OrdWitness {
 public enum Ordered<T: Comparable>: PartialOrdWitness, OrdWitness {
     public typealias Value = T
     public typealias Other = T
+    public typealias Comparing = Ordered<T>
 
     @inlinable
     public static func partialCmp(_ value: T, _ other: T) throws(Panic) -> Ordering? {

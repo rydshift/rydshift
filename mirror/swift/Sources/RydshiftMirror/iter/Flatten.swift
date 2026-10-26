@@ -1,0 +1,313 @@
+/// How many items each item a flattening flattens holds, as Rust's `FlattenCompat` tells from its
+/// type: any number; as many as an array's length (`ConstSizeIntoIterator`); or at most one
+/// (`OneShot`: an option or a result, or an array of no item or one), which it reads without
+/// holding the inner iterator.
+public enum Holds {
+    case many
+    case fixed(Swift.UInt)
+    case atMostOne(fixed: Swift.UInt?)
+}
+
+/// `flatten`, and `flat_map`, which is `flatten` of the closure mapped over the source: a fused
+/// source, each of its items made an iterator by `into`, and the inner iterators at the front
+/// and the back, each let go of once it ends.
+public final class FlattenIter<Source, Item>: Iter<Item> {
+    let source: FuseIter<Source>
+    let into: (Source) throws(Panic) -> Iter<Item>
+    let holds: Holds
+    var front: Iter<Item>?
+    var back: Iter<Item>?
+
+    init(_ source: Iter<Source>, _ into: @escaping (Source) throws(Panic) -> Iter<Item>, _ holds: Holds) {
+        self.source = FuseIter(source)
+        self.into = into
+        self.holds = holds
+    }
+
+    var oneShot: Swift.Bool {
+        if case .atMostOne = holds { return true }
+        return false
+    }
+
+    /// The only item an item of the source holds, where it holds one.
+    private func only(_ item: Source) throws(Panic) -> Item? {
+        try into(item).next()
+    }
+
+    /// `and_then_or_clear` of the inner iterator in `slot`.
+    private func inner(_ slot: End, _ step: (Iter<Item>) throws(Panic) -> Item?) throws(Panic) -> Item? {
+        let held = slot == .front ? front : back
+        guard let iterator = held else { return nil }
+        if let value = try step(iterator) { return value }
+        if slot == .front { front = nil } else { back = nil }
+        return nil
+    }
+
+    override public func next() throws(Panic) -> Item? {
+        if oneShot {
+            while let item = try source.next() {
+                if let value = try only(item) { return value }
+            }
+            return nil
+        }
+        let forward = { (iterator: Iter<Item>) throws(Panic) -> Item? in try iterator.next() }
+        while true {
+            if let value = try inner(.front, forward) { return value }
+            guard let item = try source.next() else { return try inner(.back, forward) }
+            front = try into(item)
+        }
+    }
+
+    override public func nextBack() throws(Panic) -> Item? {
+        if oneShot {
+            while let item = try source.nextBack() {
+                if let value = try only(item) { return value }
+            }
+            return nil
+        }
+        let backward = { (iterator: Iter<Item>) throws(Panic) -> Item? in try iterator.nextBack() }
+        while true {
+            if let value = try inner(.back, backward) { return value }
+            guard let item = try source.nextBack() else { return try inner(.front, backward) }
+            back = try into(item)
+        }
+    }
+
+    override public func sizeHint() throws(Panic) -> SizeHint {
+        let (sourceLower, sourceUpper) = try source.sizeHint()
+        switch holds {
+        case .atMostOne(fixed: 0): return (0, 0)
+        case .atMostOne(fixed: 1): return (sourceLower, sourceUpper)
+        case .atMostOne: return (0, sourceUpper)
+        case .many, .fixed: break
+        }
+        let (frontLower, frontUpper) = try front?.sizeHint() ?? (0, 0)
+        let (backLower, backUpper) = try back?.sizeHint() ?? (0, 0)
+        let lower = saturatingAdd(frontLower, backLower)
+        if case .fixed(let size) = holds {
+            let (spread, overflow) = sourceLower.multipliedReportingOverflow(by: size)
+            var upper: Swift.UInt? = nil
+            if let frontBound = frontUpper, let backBound = backUpper, let sourceBound = sourceUpper {
+                let (held, beyond) = size.multipliedReportingOverflow(by: sourceBound)
+                if !beyond, let inner = checkedAdd(frontBound, backBound) { upper = checkedAdd(inner, held) }
+            }
+            return (saturatingAdd(overflow ? Swift.UInt.max : spread, lower), upper)
+        }
+        if sourceLower == 0, sourceUpper == 0, let frontBound = frontUpper, let backBound = backUpper {
+            return (lower, checkedAdd(frontBound, backBound))
+        }
+        return (lower, nil)
+    }
+
+    override public var trustedLen: Swift.Bool {
+        switch holds {
+        case .fixed, .atMostOne(fixed: _?): return source.trustedLen
+        case .many, .atMostOne(fixed: nil): return false
+        }
+    }
+
+    /// `iter_try_fold`: `step` of each inner iterator, from the front.
+    private func innerTryFold<Accumulated, Stop>(
+        _ initial: Accumulated, _ step: (Accumulated, Iter<Item>) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        var accumulated = initial
+        if let iterator = front {
+            switch try step(accumulated, iterator) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        front = nil
+        let flow = try source.tryFold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
+            let iterator = try into(item)
+            front = iterator
+            return try step(accumulated, iterator)
+        }
+        switch flow {
+        case .proceed(let folded): accumulated = folded
+        case .stop(let stop): return .stop(stop)
+        }
+        front = nil
+        if let iterator = back {
+            switch try step(accumulated, iterator) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        back = nil
+        return .proceed(accumulated)
+    }
+
+    /// `iter_try_rfold`: `step` of each inner iterator, from the back.
+    private func innerTryRfold<Accumulated, Stop>(
+        _ initial: Accumulated, _ step: (Accumulated, Iter<Item>) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        var accumulated = initial
+        if let iterator = back {
+            switch try step(accumulated, iterator) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        back = nil
+        let flow = try source.tryRfold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
+            let iterator = try into(item)
+            back = iterator
+            return try step(accumulated, iterator)
+        }
+        switch flow {
+        case .proceed(let folded): accumulated = folded
+        case .stop(let stop): return .stop(stop)
+        }
+        back = nil
+        if let iterator = front {
+            switch try step(accumulated, iterator) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        front = nil
+        return .proceed(accumulated)
+    }
+
+    /// `iter_fold`: `step` of each inner iterator, the one at the front first.
+    private func innerFold<Accumulated>(
+        _ initial: Accumulated, _ step: (Accumulated, Iter<Item>) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var accumulated = initial
+        if let iterator = front { accumulated = try step(accumulated, iterator) }
+        accumulated = try source.fold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
+            try step(accumulated, try into(item))
+        }
+        if let iterator = back { accumulated = try step(accumulated, iterator) }
+        return accumulated
+    }
+
+    private func innerRfold<Accumulated>(
+        _ initial: Accumulated, _ step: (Accumulated, Iter<Item>) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var accumulated = initial
+        if let iterator = back { accumulated = try step(accumulated, iterator) }
+        accumulated = try source.rfold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
+            try step(accumulated, try into(item))
+        }
+        if let iterator = front { accumulated = try step(accumulated, iterator) }
+        return accumulated
+    }
+
+    override public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        if oneShot {
+            return try source.tryFold(initial) { (accumulated: Accumulated, item: Source) throws(Panic) in
+                guard let value = try only(item) else { return .proceed(accumulated) }
+                return try folder(accumulated, value)
+            }
+        }
+        return try innerTryFold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
+            try iterator.tryFold(accumulated, folder)
+        }
+    }
+
+    override public func tryRfold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        if oneShot {
+            return try source.tryRfold(initial) { (accumulated: Accumulated, item: Source) throws(Panic) in
+                guard let value = try only(item) else { return .proceed(accumulated) }
+                return try folder(accumulated, value)
+            }
+        }
+        return try innerTryRfold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
+            try iterator.tryRfold(accumulated, folder)
+        }
+    }
+
+    override public func fold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        if oneShot {
+            return try source.fold(initial) { (accumulated: Accumulated, item: Source) throws(Panic) in
+                guard let value = try only(item) else { return accumulated }
+                return try folder(accumulated, value)
+            }
+        }
+        return try innerFold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
+            try iterator.fold(accumulated, folder)
+        }
+    }
+
+    override public func rfold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        if oneShot {
+            return try source.rfold(initial) { (accumulated: Accumulated, item: Source) throws(Panic) in
+                guard let value = try only(item) else { return accumulated }
+                return try folder(accumulated, value)
+            }
+        }
+        return try innerRfold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
+            try iterator.rfold(accumulated, folder)
+        }
+    }
+
+    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        if oneShot {
+            guard count != 0 else { return try source.advanceBy(0) }
+            let flow: Flow<Swift.UInt, Void> = try source.tryFold(count) { (left: Swift.UInt, item: Source) throws(Panic) in
+                guard try only(item) != nil else { return .proceed(left) }
+                return left == 1 ? .stop(()) : .proceed(left - 1)
+            }
+            guard case .proceed(let left) = flow else { return 0 }
+            return left
+        }
+        let flow: Flow<Swift.UInt, Void> = try innerTryFold(count) { (left: Swift.UInt, iterator: Iter<Item>) throws(Panic) in
+            let remaining = try iterator.advanceBy(left)
+            return remaining == 0 ? .stop(()) : .proceed(remaining)
+        }
+        guard case .proceed(let left) = flow else { return 0 }
+        return left
+    }
+
+    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        if oneShot {
+            guard count != 0 else { return try source.advanceBackBy(0) }
+            let flow: Flow<Swift.UInt, Void> = try source.tryRfold(count) { (left: Swift.UInt, item: Source) throws(Panic) in
+                guard try only(item) != nil else { return .proceed(left) }
+                return left == 1 ? .stop(()) : .proceed(left - 1)
+            }
+            guard case .proceed(let left) = flow else { return 0 }
+            return left
+        }
+        let flow: Flow<Swift.UInt, Void> = try innerTryRfold(count) { (left: Swift.UInt, iterator: Iter<Item>) throws(Panic) in
+            let remaining = try iterator.advanceBackBy(left)
+            return remaining == 0 ? .stop(()) : .proceed(remaining)
+        }
+        guard case .proceed(let left) = flow else { return 0 }
+        return left
+    }
+
+    override public func count() throws(Panic) -> Swift.UInt {
+        if oneShot {
+            return try source.fold(0) { (counted: Swift.UInt, item: Source) throws(Panic) in
+                try only(item) == nil ? counted : try Integer<Swift.UInt>.add(counted, 1)
+            }
+        }
+        return try innerFold(0) { (counted: Swift.UInt, iterator: Iter<Item>) throws(Panic) in
+            try Integer<Swift.UInt>.add(counted, try iterator.count())
+        }
+    }
+
+    override public func last() throws(Panic) -> Item? {
+        if oneShot {
+            return try source.fold(nil) { (last: Item?, item: Source) throws(Panic) in try only(item) ?? last }
+        }
+        return try innerFold(nil) { (last: Item?, iterator: Iter<Item>) throws(Panic) in try iterator.last() ?? last }
+    }
+}
+
+/// Which end of an iterator is stepped.
+enum End {
+    case front
+    case back
+}

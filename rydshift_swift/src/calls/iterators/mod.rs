@@ -79,7 +79,18 @@ impl<'ir> Lowering<'ir, '_> {
         if function == IterFunction::ByRef {
             return Some(receiver_value);
         }
-        let iterator = self.as_iter(receiver_value, &receiver.ty, &call.proofs, span)?;
+        let mut iterator = self.as_iter(receiver_value, &receiver.ty, &call.proofs, span)?;
+        // A method that takes the iterator by value, called through a `&mut` of one of the
+        // standard library's, steps it as Rust's `impl Iterator for &mut I` does.
+        if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = &receiver.ty
+            && yielded(pointee).is_some()
+            && takes_by_value(function)
+        {
+            iterator = iterator.member("byRef").call(Vec::new());
+        }
         let rest: Vec<SwiftExpression> = values.collect();
         let others = arguments.get(1..).unwrap_or_default();
         let call_method = |name: &str, arguments: Vec<SwiftExpression>, panics: Panics| {
@@ -141,12 +152,13 @@ impl<'ir> Lowering<'ir, '_> {
             ),
             IterFunction::Zip | IterFunction::Chain => {
                 let other = self.other_iterator(rest, others, call, span)?;
-                let name = if function == IterFunction::Zip {
-                    "zip"
+                // A zip reads how many each side holds where it reads them by position.
+                let (name, panics) = if function == IterFunction::Zip {
+                    ("zip", Panics::May)
                 } else {
-                    "chain"
+                    ("chain", Panics::Never)
                 };
-                call_method(name, vec![other], Panics::Never)
+                call_method(name, vec![other], panics)
             }
             IterFunction::Scan => {
                 let state = others.first().map(|state| &state.ty);
@@ -162,16 +174,13 @@ impl<'ir> Lowering<'ir, '_> {
             | IterFunction::FlattenFused
             | IterFunction::FlatMap
             | IterFunction::FlatMapFused => {
-                let (into, fixed) = self.flattened(function, output, call, span)?;
+                let (into, holds) = self.flattened(function, output, call, span)?;
                 let mut called = rest
                     .into_iter()
                     .map(Argument::unlabelled)
                     .collect::<Vec<_>>();
                 called.push(Argument::unlabelled(into));
-                called.push(Argument {
-                    label: Some("fixed".to_owned()),
-                    value: fixed,
-                });
+                called.push(Argument::unlabelled(holds));
                 let name = if function.maps_then_flattens() {
                     "flatMap"
                 } else {
@@ -322,8 +331,8 @@ impl<'ir> Lowering<'ir, '_> {
         self.iterator_of(value, &other.ty, &call.proofs, span)
     }
 
-    /// What `flatten` or `flat_map` makes each item an iterator by, and how many items each
-    /// holds where every one is an array of one length.
+    /// What `flatten` or `flat_map` makes each item an iterator by, and what the runtime's
+    /// `Holds` says each item holds.
     fn flattened(
         &mut self,
         function: IterFunction,
@@ -357,22 +366,63 @@ impl<'ir> Lowering<'ir, '_> {
             output: Runtime::Iter.ty(vec![self.ty(&item, span)?]),
             body: vec![Statement::Return(Some(made))],
         };
-        let fixed = if let Type::Array {
-            length: ArrayLength::Constant(length),
-            ..
-        } = inner.peel_references()
-        {
-            SwiftExpression::Typed {
-                literal: Literal::Integer {
-                    magnitude: u128::from(*length),
-                    negative: false,
-                },
-                ty: integer(IntType::Usize),
-            }
-        } else {
-            SwiftExpression::Literal(Literal::Nil)
+        let holds = self.holds(inner);
+        Some((into, holds))
+    }
+}
+
+impl Lowering<'_, '_> {
+    /// What each item of `inner` holds, as Rust's flattening tells from its type: as many as an
+    /// array's length, or at most one for an option, a result or an array of no item or one
+    /// given up.
+    fn holds(&self, inner: &Type) -> SwiftExpression {
+        let holds = SwiftExpression::TypeName(Runtime::Holds.ty(Vec::new()));
+        let length = |length: u64| SwiftExpression::Typed {
+            literal: Literal::Integer {
+                magnitude: u128::from(length),
+                negative: false,
+            },
+            ty: integer(IntType::Usize),
         };
-        Some((into, fixed))
+        // An array given up of no item or one is read without its iterator being held; a
+        // borrowed one is a slice's iterator, which is.
+        if let Type::Array {
+            length: ArrayLength::Constant(size),
+            ..
+        } = inner
+            && *size <= 1
+        {
+            return holds
+                .member("atMostOne")
+                .call_labelled("fixed", length(*size));
+        }
+        match inner.peel_references() {
+            Type::Array {
+                length: ArrayLength::Constant(size),
+                ..
+            } => holds.member("fixed").call(vec![length(*size)]),
+            Type::Std(StdType::Option | StdType::Result, _) => holds
+                .member("atMostOne")
+                .call_labelled("fixed", SwiftExpression::Literal(Literal::Nil)),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => holds.member("many"),
+        }
     }
 }
 
@@ -381,6 +431,38 @@ pub(super) fn proof_of(proofs: &[Proof], by: StdTrait) -> Option<&Proof> {
     proofs
         .iter()
         .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))
+}
+
+/// Whether the method takes the iterator by value, where every other takes it through a `&mut`
+/// or a `&`.
+fn takes_by_value(function: IterFunction) -> bool {
+    !matches!(
+        function,
+        IterFunction::Next
+            | IterFunction::NextBack
+            | IterFunction::Nth
+            | IterFunction::NthBack
+            | IterFunction::Find
+            | IterFunction::Rfind
+            | IterFunction::FindMap
+            | IterFunction::All
+            | IterFunction::Any
+            | IterFunction::Position
+            | IterFunction::Rposition
+            | IterFunction::TryFold
+            | IterFunction::TryFoldOption
+            | IterFunction::TryFoldResult
+            | IterFunction::TryForEach
+            | IterFunction::TryForEachOption
+            | IterFunction::TryForEachResult
+            | IterFunction::Peek
+            | IterFunction::NextIf
+            | IterFunction::NextIfEq
+            | IterFunction::SizeHint
+            | IterFunction::Len
+            | IterFunction::ByRef
+            | IterFunction::IntoIter
+    )
 }
 
 /// Whether `output` is a pair of vectors, which `partition` and `unzip` gather into.

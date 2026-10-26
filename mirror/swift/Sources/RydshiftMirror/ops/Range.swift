@@ -91,6 +91,40 @@ public final class RustRange<T: FixedWidthInteger>: Iter<T> {
         return (steps, steps)
     }
 
+    override public var trustedLen: Swift.Bool { true }
+    /// Rust reads a range of integers to 64 bits by position.
+    override public var access: Access { T.bitWidth <= 64 ? .coercible : .sequential }
+    override public var sideEffects: Swift.Bool { false }
+
+    override public func item(at index: Swift.UInt) throws(Panic) -> T {
+        T(truncatingIfNeeded: T.Magnitude(truncatingIfNeeded: start) &+ T.Magnitude(truncatingIfNeeded: index))
+    }
+
+    /// What is left of `count` once it has stepped as far as it holds.
+    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        guard start < end else { return count }
+        let available = stepsBetween(start, end) ?? Swift.UInt.max
+        let taken = Swift.min(available, count)
+        start = forwardChecked(start, taken) ?? end
+        return count - taken
+    }
+
+    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        guard start < end else { return count }
+        let available = stepsBetween(start, end) ?? Swift.UInt.max
+        let taken = Swift.min(available, count)
+        end = backwardChecked(end, taken) ?? start
+        return count - taken
+    }
+
+    override public func count() throws(Panic) -> Swift.UInt {
+        guard start < end else { return 0 }
+        guard let steps = stepsBetween(start, end) else { try Panics.raise("count overflowed usize") }
+        return steps
+    }
+
+    override public func last() throws(Panic) -> T? { try nextBack() }
+
     public func contains(_ value: T) -> Swift.Bool {
         start <= value && value < end
     }
@@ -175,6 +209,71 @@ public final class RustRangeInclusive<T: FixedWidthInteger>: Iter<T> {
         guard !isEmpty else { return (0, 0) }
         guard let steps = stepsBetween(start, end) else { return (Swift.UInt.max, nil) }
         return (saturatingAdd(steps, 1), checkedAdd(steps, 1))
+    }
+
+    override public var trustedLen: Swift.Bool { true }
+
+    override public func count() throws(Panic) -> Swift.UInt {
+        guard !isEmpty else { return 0 }
+        guard let steps = stepsBetween(start, end), let counted = checkedAdd(steps, 1) else {
+            try Panics.raise("count overflowed usize")
+        }
+        return counted
+    }
+
+    override public func last() throws(Panic) -> T? { try nextBack() }
+
+    /// As Rust's: each item but the last steps its start, and the last exhausts it.
+    override public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        guard !isEmpty else { return .proceed(initial) }
+        var accumulated = initial
+        while start < end {
+            let current = start
+            start &+= 1
+            switch try folder(accumulated, current) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        exhausted = true
+        if start == end { return try folder(accumulated, start) }
+        return .proceed(accumulated)
+    }
+
+    override public func tryRfold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        guard !isEmpty else { return .proceed(initial) }
+        var accumulated = initial
+        while start < end {
+            let current = end
+            end &-= 1
+            switch try folder(accumulated, current) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        exhausted = true
+        if start == end { return try folder(accumulated, start) }
+        return .proceed(accumulated)
+    }
+
+    override public func fold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        folded(try tryFold(initial) { (accumulated: Accumulated, item: T) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder(accumulated, item))
+        })
+    }
+
+    override public func rfold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        folded(try tryRfold(initial) { (accumulated: Accumulated, item: T) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder(accumulated, item))
+        })
     }
 
     /// Once exhausted it contains nothing, whatever its ends became.

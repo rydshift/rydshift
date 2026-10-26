@@ -15,9 +15,15 @@ public final class Peekable<Item>: Iter<Item> {
         return value
     }
 
-    override public func next() throws(Panic) -> Item? {
-        guard let held = peeked else { return try source.next() }
+    /// What was peeked at, which it no longer holds.
+    private func taken() -> Item?? {
+        let held = peeked
         peeked = nil
+        return held
+    }
+
+    override public func next() throws(Panic) -> Item? {
+        guard let held = taken() else { return try source.next() }
         return held
     }
 
@@ -36,28 +42,30 @@ public final class Peekable<Item>: Iter<Item> {
         try nextIf { (next: Item) throws(Panic) in try Compared.eq(next, expected) }
     }
 
-    /// As Rust's: an end it peeked at ends it from the back too.
-    override public func nextBack() throws(Panic) -> Item? {
-        switch peeked {
-        case .some(.some(let held)):
-            if let value = try source.nextBack() { return value }
-            peeked = nil
-            return held
-        case .some(.none): return nil
-        case .none: return try source.nextBack()
+    override public func count() throws(Panic) -> Swift.UInt {
+        switch taken() {
+        case .some(.none): return 0
+        case .some(.some): return try Integer<Swift.UInt>.add(1, try source.count())
+        case .none: return try source.count()
         }
     }
 
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
-        switch peeked {
-        case .some(.none):
-            peeked = nil
-            return nil
-        case .some(.some(let held)):
-            peeked = nil
-            return index == 0 ? held : try source.nth(index - 1)
+        switch taken() {
+        case .some(.none): return nil
+        case .some(.some(let held)): return index == 0 ? held : try source.nth(index - 1)
         case .none: return try source.nth(index)
         }
+    }
+
+    override public func last() throws(Panic) -> Item? {
+        let held: Item?
+        switch taken() {
+        case .some(.none): return nil
+        case .some(.some(let value)): held = value
+        case .none: held = nil
+        }
+        return try source.last() ?? held
     }
 
     override public func sizeHint() throws(Panic) -> SizeHint {
@@ -70,95 +78,73 @@ public final class Peekable<Item>: Iter<Item> {
         let (lower, upper) = try source.sizeHint()
         return (saturatingAdd(lower, held), upper.flatMap { (bound: Swift.UInt) in checkedAdd(bound, held) })
     }
-}
 
-/// What `flatten` and `flat_map` share, as Rust's `FlattenCompat`: a fused source, each of its
-/// items made an iterator by `into`, and the inner iterators at the front and the back, each let
-/// go of once it ends.
-public final class FlattenIter<Source, Item>: Iter<Item> {
-    var source: Iter<Source>?
-    let into: (Source) throws(Panic) -> Iter<Item>
-    /// How many items every one of the source's holds, where each is an array of one length.
-    let fixed: Swift.UInt?
-    var front: Iter<Item>?
-    var back: Iter<Item>?
+    override public var trustedLen: Swift.Bool { source.trustedLen }
 
-    init(_ source: Iter<Source>, _ into: @escaping (Source) throws(Panic) -> Iter<Item>, fixed: Swift.UInt?) {
-        self.source = source
-        self.into = into
-        self.fixed = fixed
-    }
-
-    /// The source's next item from `end`, through its fuse.
-    private func pull(_ end: End) throws(Panic) -> Source? {
-        guard let running = source else { return nil }
-        let value: Source?
-        switch end {
-        case .front: value = try running.next()
-        case .back: value = try running.nextBack()
-        }
-        if value == nil { source = nil }
-        return value
-    }
-
-    override public func next() throws(Panic) -> Item? {
-        while true {
-            if let inner = front {
-                if let value = try inner.next() { return value }
-                front = nil
+    override public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        var accumulated = initial
+        switch taken() {
+        case .some(.none): return .proceed(accumulated)
+        case .some(.some(let held)):
+            switch try folder(accumulated, held) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
             }
-            guard let item = try pull(.front) else {
-                guard let inner = back else { return nil }
-                if let value = try inner.next() { return value }
-                back = nil
-                return nil
-            }
-            front = try into(item)
+        case .none: break
         }
+        return try source.tryFold(accumulated, folder)
     }
 
+    override public func fold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var accumulated = initial
+        switch peeked {
+        case .some(.none): return accumulated
+        case .some(.some(let held)): accumulated = try folder(accumulated, held)
+        case .none: break
+        }
+        return try source.fold(accumulated, folder)
+    }
+
+    /// As Rust's: the peeked item comes last from the back, and once it is given the end it
+    /// stands for stays.
     override public func nextBack() throws(Panic) -> Item? {
-        while true {
-            if let inner = back {
-                if let value = try inner.nextBack() { return value }
-                back = nil
-            }
-            guard let item = try pull(.back) else {
-                guard let inner = front else { return nil }
-                if let value = try inner.nextBack() { return value }
-                front = nil
-                return nil
-            }
-            back = try into(item)
+        switch peeked {
+        case .some(.some(let held)):
+            if let value = try source.nextBack() { return value }
+            peeked = .some(nil)
+            return held
+        case .some(.none): return nil
+        case .none: return try source.nextBack()
         }
     }
 
-    /// What the inner iterators hold, and, where every item of the source is an array of one
-    /// length, what the source's items will hold.
-    override public func sizeHint() throws(Panic) -> SizeHint {
-        let (frontLower, frontUpper) = try front?.sizeHint() ?? (0, 0)
-        let (backLower, backUpper) = try back?.sizeHint() ?? (0, 0)
-        let lower = saturatingAdd(frontLower, backLower)
-        var inner: Swift.UInt? = nil
-        if let frontBound = frontUpper, let backBound = backUpper {
-            inner = checkedAdd(frontBound, backBound)
-        }
-        let (sourceLower, sourceUpper) = try source?.sizeHint() ?? (0, 0)
-        if let length = fixed {
-            let (spread, overflow) = sourceLower.multipliedReportingOverflow(by: length)
-            var upper: Swift.UInt? = nil
-            if let innerBound = inner, let sourceBound = sourceUpper {
-                let (held, beyond) = sourceBound.multipliedReportingOverflow(by: length)
-                upper = beyond ? nil : checkedAdd(innerBound, held)
+    override public func tryRfold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        switch taken() {
+        case .some(.none): return .proceed(initial)
+        case .some(.some(let held)):
+            switch try source.tryRfold(initial, folder) {
+            case .proceed(let accumulated): return try folder(accumulated, held)
+            case .stop(let stop):
+                peeked = .some(held)
+                return .stop(stop)
             }
-            return (saturatingAdd(overflow ? Swift.UInt.max : spread, lower), upper)
+        case .none: return try source.tryRfold(initial, folder)
         }
-        return (lower, sourceLower == 0 && sourceUpper == 0 ? inner : nil)
     }
-}
 
-/// Which end of an iterator is stepped.
-enum End {
-    case front
-    case back
+    override public func rfold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        switch peeked {
+        case .some(.none): return initial
+        case .some(.some(let held)): return try folder(try source.rfold(initial, folder), held)
+        case .none: return try source.rfold(initial, folder)
+        }
+    }
 }
