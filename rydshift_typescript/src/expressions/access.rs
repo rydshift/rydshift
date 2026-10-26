@@ -1,7 +1,6 @@
 //! Index and field reads, and the place they read.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::symbol::SymbolId;

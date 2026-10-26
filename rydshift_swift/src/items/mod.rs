@@ -9,7 +9,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function};
 
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::body::{Dest, Lowering};
 use crate::generics::{erased, runtime_bound};
 use crate::runtime::panic_type;
@@ -63,7 +63,7 @@ fn camel_case(name: &str) -> String {
     camel
 }
 
-impl<'ir> ModuleCodegen<'ir> {
+impl<'ir> SwiftCodegen<'ir> {
     /// A function, a static member of its module's namespace, of its type, or of its impl's:
     /// what its type parameters bound by a trait a closure meets are is known while it is.
     pub(crate) fn function(

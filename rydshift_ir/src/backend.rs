@@ -1,9 +1,8 @@
 //! What a back end is.
 //!
-//! A back end turns the Rydshift IR into code in one output language. `Codegen` is that job
-//! for one module, spelled out: every kind of item, type, pattern, block, statement and
-//! expression of the IR has a method that says what it becomes. `Backend` is the same for a
-//! whole crate.
+//! A back end turns the Rydshift IR into code in one output language. `Codegen` is what the
+//! driver asks of it: what the language can express, the files of each crate it transpiles,
+//! and the checks and packaging around them.
 //!
 //! A back end reads the IR and nothing else. Whatever is specific to its language (how a value
 //! is represented, what its runtime library is called, how names are spelled) lives in the
@@ -14,17 +13,11 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-use crate::adt::Adt;
-use crate::body::{Block, Statement};
-use crate::expression::Expression;
+use crate::Crate;
 use crate::island::manifest::Manifest;
-use crate::item::{Constant, Function, Impl, Item, Trait, TypeAlias};
 use crate::need::Need;
-use crate::pattern::Pattern;
 use crate::symbol::{SpanId, SymbolId};
 use crate::translation::Declared;
-use crate::types::Type;
-use crate::{Crate, Module};
 
 /// One generated source file.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
@@ -60,82 +53,6 @@ pub trait Diagnostics {
     fn error_unplaced(&self, message: String);
     /// What the author may want to know, at `span`: nothing is wrong.
     fn note(&self, span: SpanId, message: String);
-}
-
-/// The code generator of one module of the IR, in one output language.
-pub trait Codegen<'ir> {
-    /// A whole generated module.
-    type Output;
-    /// What one item is in the output language.
-    type ItemOutput;
-    /// One expression.
-    type ExprOutput;
-    /// One type.
-    type TypeOutput;
-    /// A pattern matched against a value.
-    type PatternOutput;
-    /// The statements of a block, or of one statement.
-    type BlockOutput;
-
-    /// The module being generated.
-    fn module(&self) -> &'ir Module;
-
-    /// The module's code: its items in order, with whatever the language puts around them.
-    fn generate_module(&self) -> Self::Output;
-
-    /// Which of the module's items are generated.
-    fn items(&self) -> &Items;
-
-    /// Every item of the module that is generated, in order.
-    fn generate_items(&self) -> Vec<Self::ItemOutput> {
-        self.module()
-            .items
-            .iter()
-            .filter(|item| self.items().includes(item.symbol()))
-            .map(|item| self.generate_item(item))
-            .collect()
-    }
-
-    /// One item, by its kind.
-    fn generate_item(&self, item: &'ir Item) -> Self::ItemOutput {
-        match item {
-            Item::Adt(adt) => self.generate_adt(adt),
-            Item::TypeAlias(alias) => self.generate_type_alias(alias),
-            Item::Constant(constant) => self.generate_constant(constant),
-            Item::Function(function) => self.generate_function(function),
-            Item::Trait(trait_item) => self.generate_trait(trait_item),
-            Item::Impl(implementation) => self.generate_impl(implementation),
-        }
-    }
-
-    /// A struct or an enum.
-    fn generate_adt(&self, adt: &'ir Adt) -> Self::ItemOutput;
-
-    fn generate_type_alias(&self, alias: &'ir TypeAlias) -> Self::ItemOutput;
-
-    /// A `const` or a `static`.
-    fn generate_constant(&self, constant: &'ir Constant) -> Self::ItemOutput;
-
-    /// A free function.
-    fn generate_function(&self, function: &'ir Function) -> Self::ItemOutput;
-
-    /// A trait.
-    fn generate_trait(&self, trait_item: &'ir Trait) -> Self::ItemOutput;
-
-    /// An impl, inherent or of a trait.
-    fn generate_impl(&self, implementation: &'ir Impl) -> Self::ItemOutput;
-
-    fn compile_expr(&self, expression: &Expression) -> Self::ExprOutput;
-
-    fn compile_type(&self, ty: &Type) -> Self::TypeOutput;
-
-    /// Whether `value` matches `pattern`, binding what the pattern names when it does.
-    fn compile_pattern(&self, pattern: &Pattern, value: Self::ExprOutput) -> Self::PatternOutput;
-
-    /// A block run for its effects.
-    fn compile_block(&self, block: &Block) -> Self::BlockOutput;
-
-    fn compile_statement(&self, statement: &Statement) -> Self::BlockOutput;
 }
 
 /// What a back end's language has an exact form for, and what the back end does with the
@@ -299,11 +216,12 @@ pub struct GeneratedCrate {
 
 /// An output language: a resolved crate in, source files out. A back end in another process is
 /// one of these to the driver, so each can fail as that process can.
-pub trait Backend {
+pub trait Codegen {
     fn capabilities(&self) -> Result<Capabilities, String>;
 
-    /// The files of `items` of `krate`, which the back end may lower as it generates.
-    fn generate_crate(
+    /// The files `krate` is transpiled to, of its `items`. The crate is the back end's to change
+    /// before it transpiles it.
+    fn transpile_crate(
         &self,
         krate: Crate,
         diagnostics: &dyn Diagnostics,

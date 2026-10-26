@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::Origin;
-use rydshift_ir::backend::{Backend, Package};
+use rydshift_ir::backend::{Codegen, Package};
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::link::{Failure, ItemPath, read_library};
 use rydshift_ir::symbol::CrateKey;
@@ -38,7 +38,7 @@ pub(super) struct Packaged<'build> {
     /// What generated code imports the package by, where the build says.
     pub specifier: Option<&'build str>,
     /// The back end that generated it, which describes it to its registry.
-    pub back_end: &'build dyn Backend,
+    pub back_end: &'build dyn Codegen,
     pub links: &'build Path,
     pub reach: &'build Path,
     /// Where the library's session kept what it says of the package.

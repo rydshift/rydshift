@@ -1,7 +1,6 @@
 //! Match expression control flow.
 
 use oxc_ast::ast::LogicalOperator;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::{Expression, MatchArm};
 use rydshift_ir::types::Type;

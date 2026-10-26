@@ -7,7 +7,6 @@ mod standard;
 use std::collections::HashSet;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;

@@ -49,13 +49,13 @@ use paths::module_file;
 use runtime::{RuntimeType, RuntimeValue};
 use rydshift_ir::adt::Adt;
 use rydshift_ir::backend::{
-    Backend, BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items,
-    OutputFile, Package,
+    BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
+    Package,
 };
 use rydshift_ir::body::{Block, Body, PartStep, Statement as IrStatement};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
-use rydshift_ir::item::{Constant, Function, Impl, Trait, TypeAlias};
+use rydshift_ir::item::{Constant, Function, Impl, Item, Trait, TypeAlias};
 use rydshift_ir::pattern::{AlternativesId, Pattern};
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
@@ -73,7 +73,7 @@ pub fn index_number(index: usize) -> f64 {
     index.to_string().parse().unwrap_or_default()
 }
 
-impl Backend for TypeScript {
+impl Codegen for TypeScript {
     fn capabilities(&self) -> Result<Capabilities, String> {
         Ok(capabilities::capabilities(self.islands))
     }
@@ -86,7 +86,7 @@ impl Backend for TypeScript {
         package::package(package)
     }
 
-    fn generate_crate(
+    fn transpile_crate(
         &self,
         mut krate: Crate,
         diagnostics: &dyn Diagnostics,
@@ -369,20 +369,27 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 }
 
-impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
-    type Output = Program<'a>;
-    type ItemOutput = Vec<Statement<'a>>;
-    type ExprOutput = JsExpression<'a>;
-    type TypeOutput = TSType<'a>;
-    type PatternOutput = JsExpression<'a>;
-    type BlockOutput = Vec<Statement<'a>>;
-
-    fn module(&self) -> &'ir Module {
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    /// Every item of the module that is transpiled, in order.
+    fn generate_items(&self) -> Vec<Vec<Statement<'a>>> {
         self.module
+            .items
+            .iter()
+            .filter(|item| self.items.includes(item.symbol()))
+            .map(|item| self.generate_item(item))
+            .collect()
     }
 
-    fn items(&self) -> &Items {
-        self.items
+    /// One item, by its kind.
+    fn generate_item(&self, item: &'ir Item) -> Vec<Statement<'a>> {
+        match item {
+            Item::Adt(adt) => self.generate_adt(adt),
+            Item::TypeAlias(alias) => self.generate_type_alias(alias),
+            Item::Constant(constant) => self.generate_constant(constant),
+            Item::Function(function) => self.generate_function(function),
+            Item::Trait(trait_item) => self.generate_trait(trait_item),
+            Item::Impl(implementation) => self.generate_impl(implementation),
+        }
     }
 
     fn generate_adt(&self, adt: &'ir Adt) -> Vec<Statement<'a>> {
@@ -415,7 +422,7 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
         if !implementation.on_its_type() {
             // A dependency's impl of a platform type is generated as far as it is reached.
             for function in implementation.functions.iter().filter(|function| {
-                implementation.trait_ref.is_some() || self.items().includes(function.symbol)
+                implementation.trait_ref.is_some() || self.items.includes(function.symbol)
             }) {
                 statements.extend(self.generate_impl_function(function, &implementation.generics));
             }
@@ -423,7 +430,7 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
         for constant in implementation
             .associated_constants
             .iter()
-            .filter(|constant| self.items().includes(constant.symbol))
+            .filter(|constant| self.items.includes(constant.symbol))
         {
             statements.extend(self.constant_declaration(constant));
         }
@@ -431,7 +438,7 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
         statements
     }
 
-    fn generate_module(&self) -> Program<'a> {
+    pub(crate) fn generate_module(&self) -> Program<'a> {
         let mut body: Vec<Statement<'a>> = self.generate_items().into_iter().flatten().collect();
         if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
             body.extend(self.entry_statement(entry));
@@ -456,23 +463,27 @@ impl<'ir, 'a> Codegen<'ir> for TsCodegen<'ir, 'a> {
         )
     }
 
-    fn compile_expr(&self, expression: &Expression) -> JsExpression<'a> {
+    pub(crate) fn compile_expr(&self, expression: &Expression) -> JsExpression<'a> {
         self.expression(expression)
     }
 
-    fn compile_type(&self, ty: &Type) -> TSType<'a> {
+    pub(crate) fn compile_type(&self, ty: &Type) -> TSType<'a> {
         self.ts_type(ty)
     }
 
-    fn compile_pattern(&self, pattern: &Pattern, value: JsExpression<'a>) -> JsExpression<'a> {
+    pub(crate) fn compile_pattern(
+        &self,
+        pattern: &Pattern,
+        value: JsExpression<'a>,
+    ) -> JsExpression<'a> {
         self.pattern_condition(pattern, value)
     }
 
-    fn compile_block(&self, block: &Block) -> Vec<Statement<'a>> {
+    pub(crate) fn compile_block(&self, block: &Block) -> Vec<Statement<'a>> {
         self.collect(|| self.block_into(block, &body::Dest::Discard, &Type::Unit))
     }
 
-    fn compile_statement(&self, statement: &IrStatement) -> Vec<Statement<'a>> {
+    pub(crate) fn compile_statement(&self, statement: &IrStatement) -> Vec<Statement<'a>> {
         self.collect(|| self.emit_ir_statement(statement))
     }
 }

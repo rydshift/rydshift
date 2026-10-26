@@ -7,7 +7,7 @@ use rydshift_ir::adt::{Adt, AdtKind, Field, Variant};
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::types::{IntType, Type};
 
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Case, Declaration, Expression, Literal, Param, Statement, Type as SwiftType,
@@ -53,7 +53,7 @@ fn case_value(variant: &Variant, values: Vec<Expression>) -> Expression {
     }
 }
 
-impl<'ir> ModuleCodegen<'ir> {
+impl<'ir> SwiftCodegen<'ir> {
     /// A struct or an enum of the module.
     pub(crate) fn adt(&self, adt: &'ir Adt) -> Option<Declaration> {
         let span = self.symbol_span(adt.symbol);

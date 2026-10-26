@@ -2,7 +2,6 @@
 //! not know that glue, so the part is dropped here, once the call is over.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::{StdItem, StdType};

@@ -2,7 +2,6 @@
 //! function of the runtime's for each type, handed the records its `Clone` impl's bounds select.
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::iterator_type::{ClonePart, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};

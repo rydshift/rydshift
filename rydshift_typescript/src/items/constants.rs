@@ -1,7 +1,6 @@
 //! Constants and statics, each the function that gives its value.
 
 use oxc_ast::ast::{BinaryOperator, Expression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::item::{Constant, ConstantKind, ConstantRead};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 

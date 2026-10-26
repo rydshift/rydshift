@@ -10,7 +10,6 @@ mod structures;
 mod worker;
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::{Conversion, HostCall, HostOperation, RuntimeOperation};

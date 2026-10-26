@@ -2,7 +2,6 @@
 //! `FromIterator`: each steps what it is handed through that one's record.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::std_item::iter::IterFunction;

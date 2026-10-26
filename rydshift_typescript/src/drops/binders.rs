@@ -2,7 +2,6 @@
 //! may take it apart. What the pattern binds is dropped before what is left of the value.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::item::Param;
 use rydshift_ir::symbol::LocalId;
 

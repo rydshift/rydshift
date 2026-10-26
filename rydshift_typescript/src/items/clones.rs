@@ -3,7 +3,6 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use oxc_span::SPAN;
 use rydshift_ir::adt::Adt;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;

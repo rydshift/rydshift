@@ -1,7 +1,6 @@
 //! Rust places used while matching patterns.
 
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::pattern::ReferenceMutability;
 use rydshift_ir::std_item::StdType;

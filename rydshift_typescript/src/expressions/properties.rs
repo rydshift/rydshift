@@ -3,7 +3,6 @@
 use oxc_ast::ast::{
     AssignmentTarget, Expression as JsExpression, LogicalOperator, Statement, UnaryOperator,
 };
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::LogicalOp;
 use rydshift_ir::types::Type;

@@ -3,7 +3,6 @@
 //! the poll itself, looped until it is not `Pending`.
 
 use oxc_ast::ast::BinaryOperator;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::body::Statement;
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::{Expression, ExpressionKind};

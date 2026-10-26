@@ -1,7 +1,6 @@
 //! Left-to-right operand evaluation.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::Expression;
 
 use super::super::TsCodegen;

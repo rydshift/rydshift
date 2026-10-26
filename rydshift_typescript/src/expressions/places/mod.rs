@@ -2,7 +2,6 @@
 
 mod assign;
 
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;

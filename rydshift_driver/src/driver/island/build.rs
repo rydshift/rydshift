@@ -4,7 +4,7 @@
 use std::path::Path;
 use std::process::Command as Process;
 
-use rydshift_ir::backend::{Backend, BuiltIsland};
+use rydshift_ir::backend::{BuiltIsland, Codegen};
 use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
@@ -15,7 +15,7 @@ use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 pub(in crate::driver) struct Cargo<'build> {
     pub toolchain: &'build Toolchain,
     /// The back end the islands are for, which checks each before it is kept.
-    pub back_end: &'build dyn Backend,
+    pub back_end: &'build dyn Codegen,
     /// This program, which cargo runs in place of rustc.
     pub exe: &'build Path,
     /// The arguments every cargo run of the build takes: the package, where it is, and the

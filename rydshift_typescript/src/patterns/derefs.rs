@@ -1,7 +1,6 @@
 //! The condition of a deref pattern on a type that is not a box.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::{Pattern, ReferenceMutability};
 use rydshift_ir::symbol::LocalId;

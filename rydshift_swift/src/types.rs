@@ -7,7 +7,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::Type as SwiftType;
 
@@ -105,7 +105,7 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
     )
 }
 
-impl ModuleCodegen<'_> {
+impl SwiftCodegen<'_> {
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
     pub(crate) fn swift_type(&self, ty: &Type, span: Option<SpanId>) -> Option<SwiftType> {
         Some(match ty {

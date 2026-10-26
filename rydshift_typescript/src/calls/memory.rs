@@ -1,7 +1,6 @@
 //! `core::mem` operations on resolved places.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::expression::ExpressionKind;

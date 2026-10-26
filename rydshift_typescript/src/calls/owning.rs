@@ -1,7 +1,6 @@
 //! `ToString` and `ToOwned`: a value written as text, and an owned value made from a borrow.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::fmt::FmtTrait;

@@ -4,7 +4,6 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use rydshift_ir::adt::{Adt, AdtKind, Representation, Variant};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;

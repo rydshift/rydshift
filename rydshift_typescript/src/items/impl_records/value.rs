@@ -1,7 +1,6 @@
 //! The record a local impl is at run time: each method of the trait, bound to the impl's.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, Trait};

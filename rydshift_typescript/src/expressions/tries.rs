@@ -1,7 +1,6 @@
 //! `?`: the value it gives, and the failure it returns as what the function gives.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, TryType};
 use rydshift_ir::std_item::StdType;

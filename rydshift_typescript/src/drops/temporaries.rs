@@ -1,7 +1,6 @@
 //! Temporaries: values held in place and dropped where their scope ends.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::{Expression, TemporaryScope};
 use rydshift_ir::symbol::{LocalId, ScopeId, SpanId};

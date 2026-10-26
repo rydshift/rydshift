@@ -12,7 +12,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::drops::Glue;
 use crate::runtime::Runtime;
 use crate::swift::{Expression, Generic, Param, Requirement, Type as SwiftType};
@@ -110,7 +110,7 @@ pub(crate) struct Witnesses {
     pub(crate) params: Vec<Param>,
 }
 
-impl ModuleCodegen<'_> {
+impl SwiftCodegen<'_> {
     /// The protocol a bound by `trait_id` is witnessed by.
     pub(crate) fn witness_protocol(&self, trait_id: TraitId, span: SpanId) -> Option<SwiftType> {
         match self.protocol(trait_id, span)? {

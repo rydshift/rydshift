@@ -9,7 +9,7 @@ use rustc_session::config::Sysroot;
 use rustc_target::spec::{Target, TargetTuple};
 use rydshift_ir::Crate;
 use rydshift_ir::backend::{
-    Backend, BuiltIsland, Capabilities, Described, Diagnostics, GeneratedCrate, IslandSupport,
+    BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, IslandSupport,
     IslandTarget, Items, Package,
 };
 use rydshift_ir::plugin::{
@@ -124,7 +124,7 @@ fn unanswered(asked: &str) -> String {
     format!("rydshift: the back end answered a request for {asked} with something else")
 }
 
-impl Backend for Plugin {
+impl Codegen for Plugin {
     fn capabilities(&self) -> Result<Capabilities, String> {
         if let Some(capabilities) = self.capabilities.get() {
             return Ok(capabilities.clone());
@@ -135,7 +135,7 @@ impl Backend for Plugin {
         Ok(self.capabilities.get_or_init(|| *capabilities).clone())
     }
 
-    fn generate_crate(
+    fn transpile_crate(
         &self,
         mut krate: Crate,
         diagnostics: &dyn Diagnostics,
@@ -207,7 +207,7 @@ pub(super) fn named_capabilities(plugin: &Plugin, name: &str) -> Result<Capabili
 /// The capabilities of `back_end`, built against the `rydshift_ir` of the driver, each target it
 /// compiles islands for one rustc knows, with the pointers rustc says it has: an island
 /// function's integers cross by that width.
-pub(super) fn capabilities(back_end: &dyn Backend) -> Result<Capabilities, String> {
+pub(super) fn capabilities(back_end: &dyn Codegen) -> Result<Capabilities, String> {
     let capabilities = back_end.capabilities()?;
     if capabilities.ir_version != IR_VERSION {
         return Err(format!(

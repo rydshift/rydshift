@@ -22,7 +22,7 @@ use std::collections::BTreeMap;
 use index::CrateIndex;
 use items::{Member, Placed};
 use rydshift_ir::backend::{
-    Backend, BuiltIsland, Capabilities, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
+    BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
     Package,
 };
 use rydshift_ir::decisions::Decided;
@@ -42,7 +42,7 @@ pub struct Swift {
 /// calls what another crate generated changes.
 const CONVENTIONS: u32 = 1;
 
-impl Backend for Swift {
+impl Codegen for Swift {
     fn capabilities(&self) -> Result<Capabilities, String> {
         capabilities::capabilities(self.islands)
     }
@@ -55,7 +55,7 @@ impl Backend for Swift {
         Err("rydshift: the Swift back end packages no library".to_owned())
     }
 
-    fn generate_crate(
+    fn transpile_crate(
         &self,
         mut krate: Crate,
         diagnostics: &dyn Diagnostics,
@@ -80,7 +80,7 @@ impl Backend for Swift {
                         .iter()
                         .any(|item| items.includes(item.symbol()))
             })
-            .filter_map(|module| ModuleCodegen::new(&context, module).generate())
+            .filter_map(|module| SwiftCodegen::new(&context, module).generate())
             .collect();
         Ok(GeneratedCrate {
             files,
@@ -100,7 +100,7 @@ pub(crate) struct CrateContext<'ir> {
 }
 
 /// The code generator of one module.
-pub(crate) struct ModuleCodegen<'ir> {
+pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) context: &'ir CrateContext<'ir>,
     pub(crate) module: &'ir Module,
     /// Whether anything in this module could not be generated, which leaves it without a file.
@@ -112,9 +112,9 @@ pub(crate) struct ModuleCodegen<'ir> {
     pub(crate) erased: RefCell<Vec<generics::Erased>>,
 }
 
-impl<'ir> ModuleCodegen<'ir> {
+impl<'ir> SwiftCodegen<'ir> {
     fn new(context: &'ir CrateContext<'ir>, module: &'ir Module) -> Self {
-        ModuleCodegen {
+        SwiftCodegen {
             context,
             module,
             failed: Cell::new(false),

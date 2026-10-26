@@ -2,7 +2,6 @@
 //! record's member declares them as its method's function does, so a call through a bound
 //! hands them over.
 
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::types::Type;

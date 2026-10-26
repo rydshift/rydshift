@@ -1,7 +1,6 @@
 //! The record of an `Iterator` bound: how a generic item steps an iterator it is handed.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};

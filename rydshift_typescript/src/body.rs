@@ -1,7 +1,6 @@
 //! Statements: where the value of an expression goes, and the statement lists it is built in.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::body::{Block, MoveSite, Statement as IrStatement};
 use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
 use rydshift_ir::pattern::Pattern;

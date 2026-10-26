@@ -6,7 +6,7 @@ use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::backend::{Backend, Diagnostics, Items};
+use rydshift_ir::backend::{Codegen, Diagnostics, Items};
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
 use rydshift_ir::link::{Library, PackageId, read_library};
@@ -90,7 +90,8 @@ pub(super) fn generate(
             linked: &linked,
             failed: Cell::new(false),
         };
-        let files = match backend.generate_crate(krate, &reporter, &Items::Reached(items.clone())) {
+        let files = match backend.transpile_crate(krate, &reporter, &Items::Reached(items.clone()))
+        {
             Ok(generated) => generated.files,
             Err(message) => {
                 reporter.error_unplaced(message);

@@ -8,13 +8,13 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
 
 use super::{Member, Placed};
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::generics::Protocol;
 use crate::index::witness_name;
 use crate::swift::Declaration;
 use crate::types::parameter;
 
-impl<'ir> ModuleCodegen<'ir> {
+impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn implementation(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
         match &implementation.trait_ref {
             Some(trait_ref) => self.trait_impl(implementation, trait_ref.trait_id),

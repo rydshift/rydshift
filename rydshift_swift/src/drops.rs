@@ -8,7 +8,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
@@ -46,7 +46,7 @@ impl Glue {
     }
 }
 
-impl ModuleCodegen<'_> {
+impl SwiftCodegen<'_> {
     /// What dropping a value of `ty` runs. A type parameter's is nothing: no generic item is
     /// handed a type with glue for one that may need it.
     pub(crate) fn glue(&self, ty: &Type) -> Glue {

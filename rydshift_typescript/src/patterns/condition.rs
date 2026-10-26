@@ -2,7 +2,6 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use rydshift_ir::adt::AdtKind;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::{BindingRead, Pattern, SliceKind, SliceRest, SliceRestView};
 use rydshift_ir::symbol::{LocalId, SymbolId};

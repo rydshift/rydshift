@@ -1,7 +1,6 @@
 //! What `flatten` and `flat_map` turn the items they flatten into iterators with.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};

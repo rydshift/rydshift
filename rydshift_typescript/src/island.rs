@@ -7,7 +7,7 @@ pub(crate) mod wasm;
 mod wire;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::backend::{Codegen, OutputFile};
+use rydshift_ir::backend::OutputFile;
 use rydshift_ir::island::home::{Convention, Island, IslandHome, Scalar};
 use rydshift_ir::island::manifest::{Unit, crate_key};
 use rydshift_ir::item::Function;

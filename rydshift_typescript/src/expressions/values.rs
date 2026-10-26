@@ -3,7 +3,6 @@
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::adt::AdtKind;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{Expression, RepeatedValue};

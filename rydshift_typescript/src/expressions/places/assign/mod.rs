@@ -3,7 +3,6 @@
 mod dropping;
 
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::symbol::SpanId;

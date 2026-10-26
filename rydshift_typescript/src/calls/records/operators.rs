@@ -1,7 +1,6 @@
 //! Records of the operator traits for the types the runtime has a namespace for.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::operator::{BinaryOp, Overflow, UnaryOp};
 use rydshift_ir::std_item::{StdTrait, StdType};

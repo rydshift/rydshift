@@ -19,7 +19,6 @@ mod values;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::crossing::{CrossingStep, IntegerSite};

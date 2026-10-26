@@ -1,7 +1,6 @@
 //! Stores into a place whose old value has drop glue.
 
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;

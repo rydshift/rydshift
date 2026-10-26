@@ -5,7 +5,6 @@ mod unchecked;
 
 use oxc_ast::ast::{Expression as JsExpression, UnaryOperator};
 use rydshift_ir::adt::AdtKind;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::{Overflow, UnaryOp};

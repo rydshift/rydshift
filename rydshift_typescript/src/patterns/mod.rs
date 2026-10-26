@@ -7,7 +7,6 @@ mod matches;
 mod standard;
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::pattern::Pattern;
 

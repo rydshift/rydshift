@@ -17,7 +17,6 @@ pub(super) mod substitutions;
 use std::collections::HashMap;
 
 use oxc_ast::ast::Statement;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::generics::Generics;

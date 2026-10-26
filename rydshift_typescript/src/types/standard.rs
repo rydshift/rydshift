@@ -1,7 +1,6 @@
 //! Standard-library IR types as TypeScript types.
 
 use oxc_ast::ast::TSType;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 

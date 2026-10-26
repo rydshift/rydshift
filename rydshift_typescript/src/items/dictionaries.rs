@@ -4,7 +4,6 @@ mod place_records;
 mod std_records;
 
 use oxc_ast::ast::{TSSignature, TSType};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};

@@ -2,7 +2,6 @@
 //! of its type parameters does, so whoever names the type hands it that type's glue.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::std_item::StdTrait;

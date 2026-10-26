@@ -1,7 +1,6 @@
 //! Option and Result calls dispatched from the standard-call entry point.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;

@@ -3,7 +3,6 @@
 
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;

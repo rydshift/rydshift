@@ -2,7 +2,6 @@
 //! its own, which become the closure's arguments, and takes back what the closure gives.
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::host::{CallbackKind, Conversion};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;

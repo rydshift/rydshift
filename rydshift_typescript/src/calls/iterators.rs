@@ -1,7 +1,6 @@
 //! Iterator construction, adapters, and consumers.
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;

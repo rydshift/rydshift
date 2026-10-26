@@ -2,7 +2,6 @@
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use oxc_span::SPAN;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{
     Call, CallItem, ConstArgument, Proof, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
 };

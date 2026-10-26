@@ -10,7 +10,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::generics::{runtime_bound, witness_parameter};
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
@@ -68,7 +68,7 @@ fn runtime_type(runtime: Runtime, arguments: Vec<SwiftType>) -> SwiftType {
     }
 }
 
-impl ModuleCodegen<'_> {
+impl SwiftCodegen<'_> {
     /// The witness of the impl `proof` selects.
     pub(crate) fn witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         match &proof.source {

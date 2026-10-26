@@ -1,7 +1,6 @@
 //! `AsRef`, `AsMut`, `Borrow` and `BorrowMut`: a borrow of one type as another that shares it.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;

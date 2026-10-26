@@ -2,7 +2,6 @@
 //! program's, makes an iterator of a value and steps it.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::std_item::StdTrait;

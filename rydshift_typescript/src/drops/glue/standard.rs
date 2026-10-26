@@ -2,7 +2,6 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use oxc_span::SPAN;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::StdType;

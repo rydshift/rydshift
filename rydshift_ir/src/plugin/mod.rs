@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::Crate;
 use crate::backend::{
-    Backend, BuiltIsland, Capabilities, Described, Diagnostics, GeneratedCrate, IslandTarget,
+    BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, IslandTarget,
     Items, Package,
 };
 use crate::island::manifest::Manifest;
@@ -135,7 +135,7 @@ impl Diagnostics for Kept {
 }
 
 /// Answers `request` with `back_end`.
-fn answer(back_end: &dyn Backend, request: Request) -> Result<Answer, String> {
+fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
     match request {
         Request::Capabilities => Ok(Answer::Capabilities(Box::new(back_end.capabilities()?))),
         Request::Generate(generate) => {
@@ -156,7 +156,7 @@ fn answer(back_end: &dyn Backend, request: Request) -> Result<Answer, String> {
                 }
             }
             let kept = Kept::default();
-            let generated = back_end.generate_crate(krate, &kept, &items)?;
+            let generated = back_end.transpile_crate(krate, &kept, &items)?;
             Ok(Answer::Generated {
                 generated,
                 reported: kept.0.into_inner(),
@@ -271,7 +271,7 @@ impl Installed {
 
 /// Answers the request on standard input with the back end `make` makes for the build's options,
 /// on standard output.
-pub fn serve<B: Backend>(make: impl FnOnce(Options) -> B) -> ExitCode {
+pub fn serve<B: Codegen>(make: impl FnOnce(Options) -> B) -> ExitCode {
     let mut input = Vec::new();
     if let Err(error) = std::io::stdin().lock().read_to_end(&mut input) {
         eprintln!("error: cannot read the request: {error}");

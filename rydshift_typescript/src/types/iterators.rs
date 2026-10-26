@@ -1,7 +1,6 @@
 //! The standard library's iterators as the runtime's `Iter`.
 
 use oxc_ast::ast::TSType;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::types::Type;

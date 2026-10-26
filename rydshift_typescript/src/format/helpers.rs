@@ -1,7 +1,6 @@
 //! Small formatting runtime helpers.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::format::{Align, Count, DebugHex, Piece};
 use rydshift_ir::std_item::StdItem;

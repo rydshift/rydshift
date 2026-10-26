@@ -45,7 +45,7 @@ code in the parity suite and the vanilla playground.
       source as it is read, `file.rs` the package written around a file `compile` is given.
       `link.rs` keeps each crate's IR for the crates that link it and finds it for one, and
       keeps what each crate of the package reaches of its dependencies. `back_end.rs` is the
-      plugin as a `Backend`: the build names it (`--backend`, or `backend =` in rydshift.toml,
+      plugin as a `Codegen`: the build names it (`--backend`, or `backend =` in rydshift.toml,
       which has no default), finds it (`RYDSHIFT_PLUGIN`, or the one listed under the launcher's
       home), holds its capabilities to the driver's
       `rydshift_ir` and to rustc's targets, and hands every session the plugin and what it can
@@ -69,14 +69,14 @@ code in the parity suite and the vanilla playground.
     - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
       language. `std_item/` holds the std library's items as enums, one file per family;
       `std_item/ownership.rs` says what each can drop inside the library.
-    - `src/backend.rs`: `Codegen` (one module) and `Backend` (one crate), the
-      traits an output language implements, and `Capabilities`: the needs its language
+    - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can
+      express, the files it transpiles each crate to, and `Capabilities`: the needs its language
       expresses and what it does with the rest. A back end with islands describes the targets
       rustc compiles them for and how (`IslandHost`, `IslandTarget`: the triple, its pointer
       width, which the driver holds to rustc's, whether the standard library is built, and the
       crate type, flags and file of a library's island and a binary's), says where in the
       output the island goes (`GeneratedCrate::island_file`), and checks a built island before it is
-      kept (`Backend::check_island`).
+      kept (`Codegen::check_island`).
     - `src/island/`: what classification reports and what is selected from it, given what
       a back end expresses. `home.rs` is where the IR has an island function compiled.
       `select/` decides which items are set aside and which of them an export reaches
@@ -532,7 +532,7 @@ path from the crate's root with rustc's disambiguators: an item's key is rustc's
 crate's identity too, which cargo makes differently for each profile and dependency graph. The registry is `registry.toml`, built into
 rydshift, empty; `RYDSHIFT_REGISTRY` names another. `rydshift package` translates a library,
 every item of it that can be, into a package with what its back end describes it to its
-registry with (`Backend::package`: for TypeScript a `jsr.json`, and `jsr:<name>@<version>` as
+registry with (`Codegen::package`: for TypeScript a `jsr.json`, and `jsr:<name>@<version>` as
 the specifier by default) and its registry entry, and
 refuses a library that uses a dependency with no published translation, and one with an island:
 a program that uses it would hold the statics its island functions share both in the package's

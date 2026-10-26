@@ -24,7 +24,7 @@ use rydshift_ir::body::Body;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 
@@ -52,7 +52,7 @@ struct Target {
 
 /// The lowering of one body.
 pub(crate) struct Lowering<'ir, 'module> {
-    pub(crate) module: &'module ModuleCodegen<'ir>,
+    pub(crate) module: &'module SwiftCodegen<'ir>,
     pub(crate) body: &'ir Body,
     /// The item the body is of, whose translation decides what its code does.
     pub(crate) item: SymbolId,
@@ -65,11 +65,7 @@ pub(crate) struct Lowering<'ir, 'module> {
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
-    pub(crate) fn new(
-        module: &'module ModuleCodegen<'ir>,
-        body: &'ir Body,
-        item: SymbolId,
-    ) -> Self {
+    pub(crate) fn new(module: &'module SwiftCodegen<'ir>, body: &'ir Body, item: SymbolId) -> Self {
         Lowering {
             module,
             body,

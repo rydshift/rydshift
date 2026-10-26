@@ -17,7 +17,7 @@ use std::path::PathBuf;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
-use rydshift_ir::backend::{Backend, Capabilities, Diagnostics, Items, OutputFile};
+use rydshift_ir::backend::{Capabilities, Codegen, Diagnostics, Items, OutputFile};
 use rydshift_ir::island::classification::{Classification, Hosting};
 use rydshift_ir::island::home::{IslandHome, has_island_functions, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
@@ -274,7 +274,7 @@ impl Resolved<'_> {
     }
 
     /// Runs a back end over the crate.
-    pub fn generate(self, backend: &impl Backend) -> Generated {
+    pub fn generate(self, backend: &impl Codegen) -> Generated {
         let Resolved {
             tcx,
             mut krate,
@@ -295,7 +295,7 @@ impl Resolved<'_> {
             linked: &linked,
             failure: Cell::new(None),
         };
-        let (files, island_file) = match backend.generate_crate(krate, &reporter, &Items::All) {
+        let (files, island_file) = match backend.transpile_crate(krate, &reporter, &Items::All) {
             Ok(generated) => (generated.files, Some(generated.island_file)),
             Err(message) => {
                 reporter.error_unplaced(message);

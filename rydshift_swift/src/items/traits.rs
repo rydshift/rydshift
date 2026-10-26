@@ -6,12 +6,12 @@
 use rydshift_ir::item::{Trait, TraitMethod};
 
 use super::{Member, Placed};
-use crate::ModuleCodegen;
+use crate::SwiftCodegen;
 use crate::generics::{own_bound, runtime_bound};
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Function as SwiftFunction, Param};
 
-impl<'ir> ModuleCodegen<'ir> {
+impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn trait_protocol(&self, trait_item: &'ir Trait) -> Option<Vec<Placed>> {
         let span = self.symbol_span(trait_item.symbol);
         let Some(place) = span else {

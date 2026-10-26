@@ -1,6 +1,5 @@
 //! Dictionary parameters for generic bounds.
 
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;

@@ -1,7 +1,6 @@
 //! `for` loops, and the drops of the items they take.
 
 use oxc_ast::ast::{BinaryOperator, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::item::Param;

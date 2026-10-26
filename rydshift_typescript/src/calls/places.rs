@@ -2,7 +2,6 @@
 //! `Index` and `IndexMut`, and the runtime function a standard `index` or `index_mut` calls.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};

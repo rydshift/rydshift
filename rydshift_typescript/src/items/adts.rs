@@ -3,7 +3,6 @@
 use oxc_ast::ast::{Expression, Statement, TSType};
 use oxc_span::SPAN;
 use rydshift_ir::adt::{Adt, AdtKind, Fields, Representation};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::item::{Function, Item};
 use rydshift_ir::types::Type;
@@ -149,7 +148,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let reached = implementation
                     .functions
                     .iter()
-                    .filter(|function| self.items().includes(function.symbol));
+                    .filter(|function| self.items.includes(function.symbol));
                 Some(reached.flat_map(|function| {
                     self.method_members(function, &implementation.generics, &name.binding)
                 }))

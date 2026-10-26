@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::backend::Backend;
+use rydshift_ir::backend::Codegen;
 
 use super::super::toolchain::Toolchain;
 use super::build::Cargo;
@@ -115,7 +115,7 @@ impl FileCrate {
     pub(in crate::driver) fn build_islands(
         &self,
         toolchain: &Toolchain,
-        back_end: &dyn Backend,
+        back_end: &dyn Codegen,
         exe: &Path,
         out: &Path,
     ) -> Result<(), String> {

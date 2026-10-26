@@ -6,7 +6,6 @@ mod standard;
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::adt::Adt;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};

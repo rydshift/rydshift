@@ -1,7 +1,6 @@
 //! The records of standard impls of the conversion traits: `Into`, `TryFrom` and `TryInto`.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;

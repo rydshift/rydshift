@@ -1,7 +1,6 @@
 //! Closure expressions.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{MethodArguments, Proof};
 use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;

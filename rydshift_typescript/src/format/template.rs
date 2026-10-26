@@ -2,7 +2,6 @@
 //! arguments are, of templates whose every placeholder is a plain `{}` of `Display`.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::backend::Codegen;
 use rydshift_ir::call::{Call, CallItem, Proof};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::{Piece, Placeholder};
