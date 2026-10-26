@@ -318,6 +318,13 @@ impl<'ir> Lowering<'ir, '_> {
             Some(PlaceStep::Index { base, index }) => self.indexed(base, index, span, out),
             Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
             Some(PlaceStep::Copy(operand)) => self.place(operand, out),
+            None if matches!(
+                expression.kind,
+                ExpressionKind::Static(_) | ExpressionKind::StaticMut(_)
+            ) =>
+            {
+                self.module.unsupported(Some(span), "a static")
+            }
             None => {
                 self.module
                     .error(span, "rydshift: an assignment to a value that is no place");
