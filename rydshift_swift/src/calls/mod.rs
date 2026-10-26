@@ -5,6 +5,7 @@ pub(crate) mod fmt;
 mod functions;
 mod indexing;
 mod iterators;
+mod numbers;
 mod ops;
 mod options;
 mod panic;
@@ -97,6 +98,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::OptionResult(function) => {
                 self.option_result_call(function, call, arguments, span, out)
             }
+            StdItem::Num(function) => self.num_call(function, arguments, &expression.ty, span, out),
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
@@ -107,7 +109,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StdItem::Duration(_)
             | StdItem::Future(_)
             | StdItem::Mem(_)
-            | StdItem::Num(_)
             | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module

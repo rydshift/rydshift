@@ -97,7 +97,7 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
                 body = exact.rounded(keeping: exact.point + precision).fixed(precision)
             } else if style == .display {
                 let shown = shortest(value)
-                body = shown.fixed(max(shown.digits.count - shown.point, 0))
+                body = shown.fixed(Swift.max(shown.digits.count - shown.point, 0))
             } else {
                 let magnitude = value.magnitude
                 let large: T = 1e16
@@ -106,7 +106,7 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
                     body = scientific(shortest(value), [0x65])
                 } else {
                     let shown = shortest(value)
-                    body = shown.fixed(max(shown.digits.count - shown.point, 1))
+                    body = shown.fixed(Swift.max(shown.digits.count - shown.point, 1))
                 }
             }
         case .lowerExponent, .upperExponent:

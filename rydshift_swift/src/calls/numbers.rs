@@ -1,0 +1,301 @@
+//! The numeric types' methods, and the conversions between primitives that `From` and
+//! `TryFrom` make.
+
+use convert_case::{Case, Casing};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::num::{NumFunction, NumMethod, Numeric};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{IntType, Type};
+
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::{float, integer};
+
+impl<'ir> Lowering<'ir, '_> {
+    pub(crate) fn num_call(
+        &mut self,
+        function: NumFunction,
+        arguments: &'ir [Expression],
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        match function {
+            NumFunction::Method(numeric, method) => {
+                // These inherit the crate's overflow checks: without them, they wrap.
+                let method = match numeric {
+                    Numeric::Int(_) if !self.overflow().checks() => {
+                        method.without_overflow_checks().unwrap_or(method)
+                    }
+                    Numeric::Int(_) | Numeric::Float(_) => method,
+                };
+                if method == NumMethod::FromStrRadix {
+                    return self
+                        .module
+                        .unsupported(Some(span), "parsing text as a number");
+                }
+                let values = self.operands(arguments.iter(), out)?;
+                let namespace = match numeric {
+                    Numeric::Int(int) => Runtime::Integer.ty(vec![integer(int)]),
+                    Numeric::Float(float_type) => Runtime::Floating.ty(vec![float(float_type)]),
+                };
+                let called = SwiftExpression::TypeName(namespace)
+                    .member(&member_name(method.name()))
+                    .call(values);
+                Some(if throws(numeric, method) {
+                    called.tried()
+                } else {
+                    called
+                })
+            }
+            NumFunction::Ascii(method) => {
+                let values = self.operands(arguments.iter(), out)?;
+                Some(
+                    SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(IntType::U8)]))
+                        .member(&member_name(method.name()))
+                        .call(values),
+                )
+            }
+            NumFunction::From => {
+                let source = arguments.first().map(|argument| &argument.ty)?;
+                let value = self.one(arguments, span, out)?;
+                self.converted(value, source, output, span)
+            }
+            NumFunction::TryFrom | NumFunction::TryInto => {
+                let source = arguments.first().map(|argument| &argument.ty)?;
+                let value = self.one(arguments, span, out)?;
+                let Type::Std(StdType::Result, parts) = output.peel_references() else {
+                    self.module.error(
+                        span,
+                        "rydshift: a fallible conversion that gives no `Result`",
+                    );
+                    return None;
+                };
+                let target = parts.first()?;
+                self.try_converted(value, source, target, span)
+            }
+        }
+    }
+
+    /// `value`, of `source`, as `target` by the standard library's `From`: a `String` of text,
+    /// or a primitive of another, which never loses a value.
+    pub(crate) fn converted(
+        &self,
+        value: SwiftExpression,
+        source: &Type,
+        target: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let pair = (source.peel_references(), target.peel_references());
+        if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::String, _)) = pair {
+            return Some(self.owned_text(value, Some(source)));
+        }
+        if let (Type::Int(_) | Type::Float(_), Type::Int(_) | Type::Float(_))
+        | (Type::Int(IntType::U8), Type::Char) = pair
+        {
+            let ty = self.module.swift_type(target, Some(span))?;
+            return Some(SwiftExpression::TypeName(ty).call(vec![value]));
+        }
+        if let (Type::Bool, Type::Int(int)) = pair {
+            return Some(
+                SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
+                    .member("of")
+                    .call(vec![value]),
+            );
+        }
+        if let (Type::Char, Type::Int(int)) = pair {
+            return Some(
+                SwiftExpression::TypeName(integer(*int)).call(vec![value.member("value")]),
+            );
+        }
+        self.module
+            .unsupported(Some(span), "this conversion of the standard library's")
+    }
+
+    /// `value`, of `source`, as `target` by the standard library's `TryFrom`: a `Result` of the
+    /// value where it fits, and of the error the conversion reports where it does not.
+    pub(crate) fn try_converted(
+        &self,
+        value: SwiftExpression,
+        source: &Type,
+        target: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let pair = (source.peel_references(), target.peel_references());
+        let namespace = if let (Type::Int(_), Type::Int(int)) = pair {
+            Runtime::Integer.ty(vec![integer(*int)])
+        } else if let (Type::Int(IntType::U32), Type::Char) = pair {
+            Runtime::Char.ty(Vec::new())
+        } else {
+            return self.module.unsupported(
+                Some(span),
+                "this fallible conversion of the standard library's",
+            );
+        };
+        Some(
+            SwiftExpression::TypeName(namespace)
+                .member("tryFrom")
+                .call(vec![value]),
+        )
+    }
+}
+
+/// The runtime's name for the standard library's method `name`.
+fn member_name(name: &str) -> String {
+    name.from_case(Case::Snake).to_case(Case::Camel)
+}
+
+/// Whether the runtime's form of `method` of `numeric` may panic, as the standard library's
+/// does: on a zero divisor, an argument out of its domain, or an overflow the crate checks.
+fn throws(numeric: Numeric, method: NumMethod) -> bool {
+    let integral = matches!(numeric, Numeric::Int(_));
+    match method {
+        NumMethod::Abs | NumMethod::DivEuclid | NumMethod::RemEuclid => integral,
+        NumMethod::Isqrt => matches!(numeric, Numeric::Int(width) if width.is_signed()),
+        NumMethod::Pow
+        | NumMethod::NextPowerOfTwo
+        | NumMethod::WrappingDiv
+        | NumMethod::WrappingRem
+        | NumMethod::SaturatingDiv
+        | NumMethod::OverflowingDiv
+        | NumMethod::OverflowingRem
+        | NumMethod::Ilog
+        | NumMethod::Ilog2
+        | NumMethod::Ilog10
+        | NumMethod::FromStrRadix
+        | NumMethod::Clamp => true,
+        NumMethod::CheckedAbs
+        | NumMethod::WrappingAbs
+        | NumMethod::SaturatingAbs
+        | NumMethod::OverflowingAbs
+        | NumMethod::UnsignedAbs
+        | NumMethod::CheckedAdd
+        | NumMethod::CheckedSub
+        | NumMethod::CheckedMul
+        | NumMethod::CheckedDiv
+        | NumMethod::CheckedRem
+        | NumMethod::CheckedDivEuclid
+        | NumMethod::CheckedRemEuclid
+        | NumMethod::CheckedNeg
+        | NumMethod::CheckedShl
+        | NumMethod::CheckedShr
+        | NumMethod::CheckedPow
+        | NumMethod::WrappingAdd
+        | NumMethod::WrappingSub
+        | NumMethod::WrappingMul
+        | NumMethod::WrappingNeg
+        | NumMethod::WrappingShl
+        | NumMethod::WrappingShr
+        | NumMethod::WrappingPow
+        | NumMethod::SaturatingAdd
+        | NumMethod::SaturatingSub
+        | NumMethod::SaturatingMul
+        | NumMethod::SaturatingNeg
+        | NumMethod::SaturatingPow
+        | NumMethod::OverflowingAdd
+        | NumMethod::OverflowingSub
+        | NumMethod::OverflowingMul
+        | NumMethod::OverflowingNeg
+        | NumMethod::OverflowingShl
+        | NumMethod::OverflowingShr
+        | NumMethod::OverflowingPow
+        | NumMethod::CountOnes
+        | NumMethod::CountZeros
+        | NumMethod::LeadingOnes
+        | NumMethod::LeadingZeros
+        | NumMethod::TrailingOnes
+        | NumMethod::TrailingZeros
+        | NumMethod::RotateLeft
+        | NumMethod::RotateRight
+        | NumMethod::SwapBytes
+        | NumMethod::ReverseBits
+        | NumMethod::Signum
+        | NumMethod::IsPositive
+        | NumMethod::IsNegative
+        | NumMethod::AbsDiff
+        | NumMethod::CheckedIsqrt
+        | NumMethod::CheckedIlog
+        | NumMethod::CheckedIlog2
+        | NumMethod::CheckedIlog10
+        | NumMethod::ToLeBytes
+        | NumMethod::ToBeBytes
+        | NumMethod::ToNeBytes
+        | NumMethod::FromLeBytes
+        | NumMethod::FromBeBytes
+        | NumMethod::FromNeBytes
+        | NumMethod::IsPowerOfTwo
+        | NumMethod::IsMultipleOf
+        | NumMethod::CheckedNextPowerOfTwo
+        | NumMethod::WrappingNextPowerOfTwo
+        | NumMethod::Floor
+        | NumMethod::Ceil
+        | NumMethod::Round
+        | NumMethod::RoundTiesEven
+        | NumMethod::Trunc
+        | NumMethod::Fract
+        | NumMethod::Sqrt
+        | NumMethod::Cbrt
+        | NumMethod::Powi
+        | NumMethod::Powf
+        | NumMethod::Exp
+        | NumMethod::Exp2
+        | NumMethod::ExpMinusOne
+        | NumMethod::Ln
+        | NumMethod::LnOnePlus
+        | NumMethod::Log
+        | NumMethod::Log2
+        | NumMethod::Log10
+        | NumMethod::Sin
+        | NumMethod::Cos
+        | NumMethod::Tan
+        | NumMethod::Asin
+        | NumMethod::Acos
+        | NumMethod::Atan
+        | NumMethod::Atan2
+        | NumMethod::SinCos
+        | NumMethod::Sinh
+        | NumMethod::Cosh
+        | NumMethod::Tanh
+        | NumMethod::Asinh
+        | NumMethod::Acosh
+        | NumMethod::Atanh
+        | NumMethod::Hypot
+        | NumMethod::Copysign
+        | NumMethod::MulAdd
+        | NumMethod::Min
+        | NumMethod::Max
+        | NumMethod::Minimum
+        | NumMethod::Maximum
+        | NumMethod::ToDegrees
+        | NumMethod::ToRadians
+        | NumMethod::Recip
+        | NumMethod::IsNan
+        | NumMethod::IsInfinite
+        | NumMethod::IsFinite
+        | NumMethod::IsNormal
+        | NumMethod::IsSubnormal
+        | NumMethod::IsSignPositive
+        | NumMethod::IsSignNegative
+        | NumMethod::TotalCmp
+        | NumMethod::ToBits
+        | NumMethod::FromBits
+        | NumMethod::NextUp
+        | NumMethod::NextDown => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::member_name;
+
+    #[test]
+    fn names_a_method_as_the_runtime_does() {
+        assert_eq!(member_name("checked_add"), "checkedAdd");
+        assert_eq!(member_name("ln_1p"), "ln1p");
+        assert_eq!(member_name("exp_m1"), "expM1");
+        assert_eq!(member_name("sqrt"), "sqrt");
+        assert_eq!(member_name("is_ascii_hexdigit"), "isAsciiHexdigit");
+    }
+}

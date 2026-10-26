@@ -156,6 +156,9 @@ code in the parity suite and the vanilla playground.
   one path. What is not generated yet (a temporary, a partial move or an assignment of a value
   with glue, generic code handed one) is an error at its span. Every function and
   closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+  A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
+  name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
+  is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
   `conformance/` answers the conformance runner: it builds the runtime with SwiftPM, compiles a
   build's library as a Swift module with `swiftc -O -wmo`, its entries into one program that

@@ -15,6 +15,7 @@ pub(crate) enum Runtime {
     Borrowed,
     Bounds,
     Char,
+    CharTryFromError,
     Chars,
     CloneWitness,
     Copied,
@@ -65,6 +66,7 @@ pub(crate) enum Runtime {
     TupleOrd,
     TuplePartialEq,
     TuplePartialOrd,
+    TryFromIntError,
     Unit,
     Vec,
 }
@@ -79,6 +81,7 @@ impl Runtime {
             Runtime::Borrowed => "Borrowed",
             Runtime::Bounds => "Bounds",
             Runtime::Char => "Char",
+            Runtime::CharTryFromError => "CharTryFromError",
             Runtime::Chars => "Chars",
             Runtime::CloneWitness => "CloneWitness",
             Runtime::Copied => "Copied",
@@ -129,6 +132,7 @@ impl Runtime {
             Runtime::TupleOrd => "TupleOrd",
             Runtime::TuplePartialEq => "TuplePartialEq",
             Runtime::TuplePartialOrd => "TuplePartialOrd",
+            Runtime::TryFromIntError => "TryFromIntError",
             Runtime::Unit => "Unit",
             Runtime::Vec => "Vec",
         }

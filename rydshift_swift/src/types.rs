@@ -340,6 +340,8 @@ impl SwiftCodegen<'_> {
                 .map(|argument| self.swift_type(argument, span))
                 .collect::<Option<_>>()?),
             Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
+            Type::Std(StdType::TryFromIntError, _) => Runtime::TryFromIntError.ty(Vec::new()),
+            Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
             Type::TraitObject(object)
                 if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>

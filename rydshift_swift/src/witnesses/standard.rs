@@ -218,6 +218,22 @@ impl SwiftCodegen<'_> {
                     | Witnessed::Ord => return unsupported(),
                 }
             }
+            Type::Std(error @ (StdType::TryFromIntError | StdType::CharTryFromError), _) => {
+                let runtime = if *error == StdType::TryFromIntError {
+                    Runtime::TryFromIntError
+                } else {
+                    Runtime::CharTryFromError
+                };
+                match witnessed {
+                    Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+                    | Witnessed::Clone
+                    | Witnessed::Copy
+                    | Witnessed::PartialEq => primitive(runtime),
+                    Witnessed::Format(_) | Witnessed::PartialOrd | Witnessed::Ord => {
+                        return unsupported();
+                    }
+                }
+            }
             Type::Std(StdType::Ordering, _) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::Clone

@@ -45,21 +45,25 @@ impl<'ir> Lowering<'ir, '_> {
                 self.borrowed_place(element, &base.ty, span)
             }
             StdTraitMethodName::From | StdTraitMethodName::Into => {
-                let target = match method.method {
-                    StdTraitMethodName::From => self_type,
-                    _ => call.type_arguments.get(1),
+                // `From`'s `Self` is what it makes, and `Into`'s what it is called on.
+                let target = if method.method == StdTraitMethodName::From {
+                    call.type_arguments.first()
+                } else {
+                    call.type_arguments.get(1)
                 };
+                let (source, target) = self.conversion(target, arguments, span)?;
                 let value = self.one(arguments, span, out)?;
-                match target {
-                    Some(Type::Std(StdType::String, _))
-                        if arguments.first().is_some_and(|argument| text(&argument.ty)) =>
-                    {
-                        Some(self.owned_text(value, arguments.first().map(|argument| &argument.ty)))
-                    }
-                    _ => self
-                        .module
-                        .unsupported(Some(span), "this conversion of the standard library's"),
-                }
+                self.converted(value, source, target, span)
+            }
+            StdTraitMethodName::TryFrom | StdTraitMethodName::TryInto => {
+                let target = if method.method == StdTraitMethodName::TryFrom {
+                    call.type_arguments.first()
+                } else {
+                    call.type_arguments.get(1)
+                };
+                let (source, target) = self.conversion(target, arguments, span)?;
+                let value = self.one(arguments, span, out)?;
+                self.try_converted(value, source, target, span)
             }
             StdTraitMethodName::ToString | StdTraitMethodName::ToOwned
                 if self_type.is_some_and(text) =>
@@ -120,8 +124,6 @@ impl<'ir> Lowering<'ir, '_> {
             StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
             | StdTraitMethodName::ToOwned
-            | StdTraitMethodName::TryFrom
-            | StdTraitMethodName::TryInto
             | StdTraitMethodName::FromIterator
             | StdTraitMethodName::Hash
             | StdTraitMethodName::FromStr
@@ -143,9 +145,27 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
+    /// What a conversion converts from, its argument's type, and to, `target`.
+    fn conversion(
+        &self,
+        target: Option<&'ir Type>,
+        arguments: &'ir [Expression],
+        span: SpanId,
+    ) -> Option<(&'ir Type, &'ir Type)> {
+        let source = arguments.first().map(|argument| &argument.ty);
+        let (Some(source), Some(target)) = (source, target) else {
+            self.module.error(
+                span,
+                "rydshift: a conversion without what it converts or to what",
+            );
+            return None;
+        };
+        Some((source, target))
+    }
+
     /// A `String` of `value`, text of the type `ty`: a copy of a `str`'s bytes, or of a
     /// `String`'s.
-    fn owned_text(&self, value: SwiftExpression, ty: Option<&Type>) -> SwiftExpression {
+    pub(super) fn owned_text(&self, value: SwiftExpression, ty: Option<&Type>) -> SwiftExpression {
         let text =
             if ty.is_some_and(|ty| matches!(ty.peel_references(), Type::Std(StdType::String, _))) {
                 value.member("str")
