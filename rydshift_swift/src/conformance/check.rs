@@ -1,0 +1,264 @@
+//! The check of a build's output: its library compiled as a Swift module, the entries the
+//! runner names compiled into one program that runs each by name, and each binary into a
+//! program of its own. What `swiftc` reports is attributed to the module or binary it is in.
+
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
+
+use super::toolchain::swiftc;
+use super::{build_directory, description};
+use crate::paths::{EXTENSION, ROOT};
+
+/// The program that runs one entry of the output by name.
+pub(super) const ENTRIES: &str = "entries";
+
+/// The Swift files directly in `directory`, in order.
+fn swift_files(directory: &Path) -> Result<Vec<PathBuf>, String> {
+    if !directory.is_dir() {
+        return Ok(Vec::new());
+    }
+    let listing = std::fs::read_dir(directory)
+        .map_err(|error| format!("cannot list {}: {error}", directory.display()))?;
+    let mut files = Vec::new();
+    for entry in listing {
+        let path = entry
+            .map_err(|error| format!("cannot list {}: {error}", directory.display()))?
+            .path();
+        if path
+            .extension()
+            .is_some_and(|extension| extension == EXTENSION)
+        {
+            files.push(path);
+        }
+    }
+    files.sort();
+    Ok(files)
+}
+
+/// Runs `command`; what it reported when it failed.
+fn compiled(mut command: Command) -> Result<Option<String>, String> {
+    let output = command
+        .output()
+        .map_err(|error| format!("cannot run swiftc: {error}"))?;
+    if output.status.success() {
+        return Ok(None);
+    }
+    Ok(Some(format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    )))
+}
+
+/// `name` as a Swift identifier, whatever word it is.
+fn quoted(name: &str) -> String {
+    format!("`{name}`")
+}
+
+/// The source of the program that runs one of `cases` of the crate `krate` by name.
+fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
+    let mut source = format!(
+        "import RydshiftMirror\nimport {krate}\n\n@main\nenum ConformanceEntries {{\n    \
+         static func main() {{\n        let arguments = CommandLine.arguments\n        \
+         guard arguments.count == 4 else {{\n            \
+         Io.writeStderr(Array(\"usage: entries <module> <entry> <panic file>\\n\".utf8))\n            \
+         Io.exit(2)\n        }}\n        switch (arguments[1], arguments[2]) {{\n"
+    );
+    for (module, entry) in cases {
+        source.push_str(&format!(
+            "        case ({module:?}, {entry:?}):\n            \
+             Process.runEntry({{ () throws(Panic) in _ = try {}.{}.{}.{}() }}, panicFile: arguments[3])\n",
+            quoted(krate),
+            ROOT,
+            quoted(module),
+            quoted(entry),
+        ));
+    }
+    source.push_str(
+        "        default:\n            \
+         Io.writeStderr(Array(\"no entry \\(arguments[1])::\\(arguments[2])\\n\".utf8))\n            \
+         Io.exit(2)\n        }\n    }\n}\n",
+    );
+    source
+}
+
+/// Where a diagnostic of `swiftc` at `path` belongs: a fixture module of the output, a binary,
+/// or neither.
+enum Owner {
+    Module(String),
+    Binary(String),
+    Global,
+}
+
+fn owner(out: &Path, path: &Path) -> Owner {
+    let Ok(relative) = path.strip_prefix(out) else {
+        return Owner::Global;
+    };
+    let mut parts = relative
+        .components()
+        .map(|part| part.as_os_str().to_string_lossy().into_owned());
+    match (parts.next(), parts.next()) {
+        (Some(directory), Some(file)) if directory == "bin" => {
+            let name = file.trim_end_matches(&format!(".{EXTENSION}")).to_owned();
+            Owner::Binary(name)
+        }
+        (Some(file), None) => {
+            let stem = file.trim_end_matches(&format!(".{EXTENSION}"));
+            let top = stem.split('.').next().unwrap_or(stem);
+            if top == "lib" {
+                return Owner::Global;
+            }
+            let reserved = description()
+                .layout
+                .reserved
+                .iter()
+                .any(|name| top.trim_end_matches('_') == name && top.ends_with('_'));
+            let module = if reserved {
+                top.strip_suffix('_').unwrap_or(top)
+            } else {
+                top
+            };
+            Owner::Module(module.to_owned())
+        }
+        _ => Owner::Global,
+    }
+}
+
+/// Files each error `swiftc` reported to where it belongs.
+fn attribute(out: &Path, reported: &str, report: &mut CheckReport) {
+    let mut found = false;
+    for line in reported.lines() {
+        let Some((location, message)) = line.split_once(": error: ") else {
+            continue;
+        };
+        found = true;
+        let file = location.split(':').next().unwrap_or(location);
+        let path = Path::new(file);
+        let position = location.get(file.len()..).unwrap_or_default();
+        let shown = path.strip_prefix(out).map_or_else(
+            |_| line.to_owned(),
+            |relative| format!("{}{position}: error: {message}", relative.display()),
+        );
+        match owner(out, path) {
+            Owner::Module(module) => report.per_module.entry(module).or_default().push(shown),
+            Owner::Binary(binary) => report.per_binary.entry(binary).or_default().push(shown),
+            Owner::Global => report.global.push(shown),
+        }
+    }
+    if !found {
+        report.global.push(reported.to_owned());
+    }
+}
+
+pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
+    let root = arguments.root()?;
+    let out = required(arguments.out.as_deref(), "--out")?;
+    let krate = required(arguments.krate.as_deref(), "--crate")?;
+    let build = build_directory(out);
+    if build.exists() {
+        std::fs::remove_dir_all(&build)
+            .map_err(|error| format!("cannot empty {}: {error}", build.display()))?;
+    }
+    let modules_directory = build.join("Modules");
+    std::fs::create_dir_all(&modules_directory)
+        .map_err(|error| format!("cannot make {}: {error}", modules_directory.display()))?;
+    let mut report = CheckReport::default();
+    // The library is compiled of its root and the modules checked, so one that is not checked
+    // cannot stop the build of one that is.
+    let checked: BTreeSet<&str> = arguments.modules.iter().map(String::as_str).collect();
+    let library: Vec<PathBuf> = swift_files(out)?
+        .into_iter()
+        .filter(|file| match owner(out, file) {
+            Owner::Module(module) => checked.contains(module.as_str()),
+            Owner::Binary(_) | Owner::Global => true,
+        })
+        .collect();
+    if !library.is_empty() {
+        let mut command = swiftc(root);
+        command
+            .args([
+                "-parse-as-library",
+                "-emit-library",
+                "-static",
+                "-emit-module",
+            ])
+            .args(["-module-name", krate])
+            .arg("-emit-module-path")
+            .arg(modules_directory.join(format!("{krate}.swiftmodule")))
+            .arg("-o")
+            .arg(build.join(format!("lib{krate}.a")))
+            .args(&library);
+        if let Some(reported) = compiled(command)? {
+            attribute(out, &reported, &mut report);
+            return Ok(report);
+        }
+    }
+    let cases: Vec<(String, String)> = arguments
+        .cases
+        .iter()
+        .filter(|(module, _)| {
+            checked.contains(module.as_str())
+                && library.iter().any(
+                    |file| matches!(owner(out, file), Owner::Module(written) if written == *module),
+                )
+        })
+        .cloned()
+        .collect();
+    if !library.is_empty() && !cases.is_empty() {
+        let source = build.join(format!("{ENTRIES}.{EXTENSION}"));
+        std::fs::write(&source, entries_source(krate, &cases))
+            .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
+        let mut command = swiftc(root);
+        command
+            .args(["-parse-as-library", "-module-name", "conformance_entries"])
+            .arg("-I")
+            .arg(&modules_directory)
+            .arg("-L")
+            .arg(&build)
+            .args(["-lRydshiftMirror", &format!("-l{krate}")])
+            .arg(&source)
+            .arg("-o")
+            .arg(build.join(ENTRIES));
+        if let Some(reported) = compiled(command)? {
+            attribute(out, &reported, &mut report);
+        }
+    }
+    for binary in &arguments.binaries {
+        let mut files = vec![out.join("bin").join(format!("{binary}.{EXTENSION}"))];
+        files.extend(swift_files(&out.join("bin").join(binary))?);
+        let program = build.join("bin").join(binary);
+        if let Some(parent) = program.parent() {
+            std::fs::create_dir_all(parent)
+                .map_err(|error| format!("cannot make {}: {error}", parent.display()))?;
+        }
+        let mut command = swiftc(root);
+        command
+            .args(["-parse-as-library", "-module-name", binary])
+            .arg("-I")
+            .arg(&modules_directory)
+            .arg("-L")
+            .arg(&build)
+            .arg("-lRydshiftMirror");
+        if !library.is_empty() {
+            command.arg(format!("-l{krate}"));
+        }
+        command.args(&files).arg("-o").arg(&program);
+        if let Some(reported) = compiled(command)? {
+            let mut binary_report = CheckReport::default();
+            attribute(out, &reported, &mut binary_report);
+            let mut errors: Vec<String> =
+                binary_report.per_binary.into_values().flatten().collect();
+            errors.extend(binary_report.per_module.into_values().flatten());
+            errors.extend(binary_report.global);
+            report
+                .per_binary
+                .entry(binary.clone())
+                .or_default()
+                .extend(errors);
+        }
+    }
+    Ok(report)
+}

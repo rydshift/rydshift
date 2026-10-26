@@ -105,6 +105,24 @@ code in the parity suite and the vanilla playground.
   conformance <command>`): how its output is laid out and named, which strategies a suite is
   built with again, the runtime's build, the type-check, a run of an entry under Deno through
   `conformance/driver.ts`, and whether a build with islands generated the same files.
+- `rydshift_swift/`: the Swift back end, and its plugin, `rydshift-swift` (`main.rs`). The
+  only code that knows what generated Swift looks like or what `RydshiftMirror` declares
+  (`runtime.rs`). `swift/` is its syntax tree and printer; `body/` lowers a function's body,
+  each expression as a value or into where its value goes (`Dest`), Rust's expression blocks,
+  `if`s, `match`es and loops becoming Swift statements; `calls/` generates std calls by family.
+  Rust's `crate::a::b` is Swift's `crate.a.b`: each module is a caseless enum its file declares
+  in its parent, so nested modules' files are named by their path joined with dots, since a
+  Swift module rejects two files of one name. A shared reference is the value it refers to;
+  every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the
+  runtime's `Integer<T>`. It hosts no islands, and a build opted in to them is refused.
+  `conformance/` answers the conformance runner: it builds the runtime with SwiftPM, compiles a
+  build's library as a Swift module with `swiftc -O -wmo`, its entries into one program that
+  runs each by name, and each binary into its own.
+- `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, a SwiftPM package
+  tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
+  `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`), its `Formatter` writes to a
+  sink as Rust's does, and its `char/UnicodeTables.swift` is generated beside
+  `mirror/typescript`'s (`pixi run generate:unicode`).
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
   imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
   functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it is itself
@@ -135,7 +153,7 @@ code in the parity suite and the vanilla playground.
   and `f64.ts`) are generated: `pixi run generate:numeric` writes
   them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
   `src/char/unicode.ts` is generated too: `pixi run generate:unicode` asks Rust's standard
-  library about every code point and writes what the runtime classifies and maps characters by,
+  library about every code point and writes what each runtime classifies and maps characters by,
   so a program reads text as the Rust it was translated from does, whatever Unicode the
   JavaScript running it knows. No function of the runtime asks JavaScript's built-in Unicode
   tables.
@@ -498,6 +516,7 @@ APIs moved, and in `resolve/format.rs` if the `format_args!` template encoding c
 pixi run test          # build, then the parity suite
 pixi run test:verbose  # with full diagnostics and stdout diffs
 pixi run test:mirror   # runtime library tests: builds the island probe, type-checks, then Vitest
+pixi run test:mirror-swift # the Swift runtime's tests, with Swift Testing
 pixi run test:float    # the float math port against Rust's own, two million inputs per function
 pixi run test:integers # every width's integer operations against Rust's, at the edges of each
 pixi run test:text     # float formatting and parsing, and every character, against Rust's

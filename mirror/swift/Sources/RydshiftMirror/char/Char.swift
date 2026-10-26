@@ -1,0 +1,43 @@
+/// `char`: a Unicode scalar value.
+public enum Char {
+    /// The UTF-8 of `character`.
+    static func utf8(_ character: Unicode.Scalar) -> [UInt8] {
+        Array(Swift.String(Character(character)).utf8)
+    }
+
+    /// `character` as `Debug` writes it between `quote`s.
+    static func escapedDebug(_ character: Unicode.Scalar, quote: Unicode.Scalar) -> [UInt8] {
+        switch character {
+        case quote: return [0x5C] + utf8(quote)
+        case "\\": return Array("\\\\".utf8)
+        case "\n": return Array("\\n".utf8)
+        case "\r": return Array("\\r".utf8)
+        case "\t": return Array("\\t".utf8)
+        case "\0": return Array("\\0".utf8)
+        default:
+            if UnicodeTable.contains(UnicodeTables.ESCAPED, Int32(character.value)) {
+                return Array("\\u{\(Swift.String(character.value, radix: 16))}".utf8)
+            }
+            return utf8(character)
+        }
+    }
+
+    public enum Display {
+        public static func fmt(_ value: Unicode.Scalar, _ formatter: Formatter) throws(Panic)
+            -> FmtResult
+        {
+            if formatter.width == nil && formatter.precision == nil {
+                return try formatter.written(utf8(value))
+            }
+            return try formatter.pad(utf8(value))
+        }
+    }
+
+    public enum Debug {
+        public static func fmt(_ value: Unicode.Scalar, _ formatter: Formatter) throws(Panic)
+            -> FmtResult
+        {
+            try formatter.written([0x27] + escapedDebug(value, quote: "'") + [0x27])
+        }
+    }
+}

@@ -52,7 +52,7 @@ pub(super) struct Config {
 }
 
 /// The back ends of the repository, which the runner checks when none is named.
-pub(super) const BACK_ENDS: [&str; 1] = ["typescript"];
+pub(super) const BACK_ENDS: [&str; 2] = ["typescript", "swift"];
 
 impl Config {
     /// The back ends the run checks.

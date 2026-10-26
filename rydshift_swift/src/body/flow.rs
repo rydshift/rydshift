@@ -1,0 +1,307 @@
+//! Where control goes: blocks' values, `if`s, loops, `break`s, `return`s and assignments.
+
+//! Expressions, as values and into where their values go.
+
+use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
+use rydshift_ir::types::Type;
+
+use super::expressions::{holds_value, settled, single, tuple_field};
+use super::{Dest, Lowering, Target};
+use crate::swift::{Expression as SwiftExpression, Statement};
+
+impl<'ir> Lowering<'ir, '_> {
+    /// Lowers `expression` so its value goes to `dest`.
+    pub(crate) fn lower_into(
+        &mut self,
+        expression: &'ir Expression,
+        dest: &Dest,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let span = expression.span;
+        match &expression.kind {
+            ExpressionKind::Block(block) => self.block(block, dest, out),
+            ExpressionKind::Scope { value, .. } => self.lower_into(value, dest, out),
+            ExpressionKind::If {
+                condition,
+                then,
+                otherwise,
+                ..
+            } if super::patterns::contains_let(condition) => {
+                self.lower_if_let(condition, then, otherwise.as_deref(), dest, out)
+            }
+            ExpressionKind::Match { scrutinee, arms } => {
+                self.lower_match(scrutinee, arms, dest, out)
+            }
+            ExpressionKind::If {
+                condition,
+                then,
+                otherwise,
+                ..
+            } => {
+                let condition = self.value(condition, out)?;
+                let mut then_statements = Vec::new();
+                let then_flows = self.lower_into(then, dest, &mut then_statements);
+                let mut otherwise_statements = Vec::new();
+                let otherwise_flows = match otherwise {
+                    Some(otherwise) => self.lower_into(otherwise, dest, &mut otherwise_statements),
+                    None => self.deliver(
+                        SwiftExpression::Tuple(Vec::new()),
+                        &Type::Unit,
+                        dest,
+                        &mut otherwise_statements,
+                    ),
+                };
+                out.push(Statement::If {
+                    condition,
+                    then: then_statements,
+                    otherwise: (!otherwise_statements.is_empty()).then_some(otherwise_statements),
+                });
+                then_flows.or(otherwise_flows)
+            }
+            ExpressionKind::Loop { id, body, .. } => {
+                let label = self.label();
+                self.targets.insert(
+                    *id,
+                    Target {
+                        label: label.clone(),
+                        value: dest.clone(),
+                        broken: false,
+                    },
+                );
+                let mut statements = Vec::new();
+                // What the body gives is dropped as the loop goes round.
+                let _ = self.lower_into(body, &Dest::Discard, &mut statements);
+                out.push(Statement::Loop {
+                    label: Some(label),
+                    body: statements,
+                });
+                // A loop that nothing breaks never ends.
+                self.targets
+                    .get(id)
+                    .filter(|target| target.broken)
+                    .map(|_| ())
+            }
+            ExpressionKind::Labelled { id, body } => {
+                let label = self.label();
+                self.targets.insert(
+                    *id,
+                    Target {
+                        label: label.clone(),
+                        value: dest.clone(),
+                        broken: false,
+                    },
+                );
+                let mut statements = Vec::new();
+                let flows = self.lower_into(body, dest, &mut statements);
+                out.push(Statement::Do {
+                    label: Some(label),
+                    body: statements,
+                    catch: None,
+                });
+                let broken = self.targets.get(id).is_some_and(|target| target.broken);
+                flows.or(broken.then_some(()))
+            }
+            ExpressionKind::Break { target, value } => {
+                let Some(Target {
+                    label,
+                    value: target_dest,
+                    ..
+                }) = self.targets.get(target)
+                else {
+                    self.module
+                        .error(span, "rydshift: a `break` out of nothing the body holds");
+                    return None;
+                };
+                let (label, target_dest) = (label.clone(), target_dest.clone());
+                match value {
+                    Some(value) => self.lower_into(value, &target_dest, out)?,
+                    None => self.deliver(
+                        SwiftExpression::Tuple(Vec::new()),
+                        &Type::Unit,
+                        &target_dest,
+                        out,
+                    )?,
+                }
+                if let Some(target) = self.targets.get_mut(target) {
+                    target.broken = true;
+                }
+                out.push(Statement::Break(Some(label)));
+                None
+            }
+            ExpressionKind::Continue { target } => {
+                let Some(Target { label, .. }) = self.targets.get(target) else {
+                    self.module
+                        .error(span, "rydshift: a `continue` of nothing the body holds");
+                    return None;
+                };
+                out.push(Statement::Continue(Some(label.clone())));
+                None
+            }
+            ExpressionKind::Return(value) => {
+                match value {
+                    Some(value) => self.lower_into(value, &Dest::Return, out)?,
+                    None => out.push(Statement::Return(None)),
+                }
+                None
+            }
+            ExpressionKind::Assign { target, value } => {
+                // Rust evaluates what is assigned before the place it goes to.
+                let value = self.value(value, out)?;
+                let value = if settled(&value) {
+                    value
+                } else {
+                    self.spill(value, out)
+                };
+                let place = self.place(target)?;
+                out.push(Statement::Assign {
+                    target: place,
+                    value,
+                });
+                self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
+            }
+            ExpressionKind::AssignOp { op, target, value } => {
+                let value = self.value(value, out)?;
+                let value = if settled(&value) {
+                    value
+                } else {
+                    self.spill(value, out)
+                };
+                let place = self.place(target)?;
+                let combined = self.combine(*op, place.clone(), value, &target.ty, span)?;
+                out.push(Statement::Assign {
+                    target: place,
+                    value: combined,
+                });
+                self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
+            }
+            ExpressionKind::Literal(_)
+            | ExpressionKind::Local(_)
+            | ExpressionKind::Item(_)
+            | ExpressionKind::Static(_)
+            | ExpressionKind::StaticMut(_)
+            | ExpressionKind::Function(_)
+            | ExpressionKind::Constructor { .. }
+            | ExpressionKind::Constant { .. }
+            | ExpressionKind::TraitFunction { .. }
+            | ExpressionKind::Unary { .. }
+            | ExpressionKind::Cast(_)
+            | ExpressionKind::Coerce { .. }
+            | ExpressionKind::Copy { .. }
+            | ExpressionKind::Binary { .. }
+            | ExpressionKind::Logical { .. }
+            | ExpressionKind::Let { .. }
+            | ExpressionKind::Call { .. }
+            | ExpressionKind::CallValue { .. }
+            | ExpressionKind::Closure { .. }
+            | ExpressionKind::Yield(_)
+            | ExpressionKind::Try { .. }
+            | ExpressionKind::Temporary { .. }
+            | ExpressionKind::For { .. }
+            | ExpressionKind::Borrow { .. }
+            | ExpressionKind::Deref(_)
+            | ExpressionKind::Tuple(_)
+            | ExpressionKind::Array(_)
+            | ExpressionKind::Repeat { .. }
+            | ExpressionKind::Adt { .. }
+            | ExpressionKind::StdAdt { .. }
+            | ExpressionKind::TupleField { .. }
+            | ExpressionKind::Field { .. }
+            | ExpressionKind::StdField { .. }
+            | ExpressionKind::Index { .. }
+            | ExpressionKind::Range { .. }
+            | ExpressionKind::FormatArguments { .. }
+            | ExpressionKind::IntegerCrossing { .. } => {
+                let value = self.value(expression, out);
+                if matches!(expression.ty, Type::Never) {
+                    if let Some(value) = value {
+                        out.push(Statement::Expression(value));
+                    }
+                    return None;
+                }
+                self.deliver(value?, &expression.ty, dest, out)
+            }
+        }
+    }
+
+    /// Puts `value`, of `ty`, where `dest` says.
+    pub(crate) fn deliver(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        dest: &Dest,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let effectful = matches!(
+            value,
+            SwiftExpression::Try(_) | SwiftExpression::Call { .. }
+        );
+        match dest {
+            Dest::Discard => {
+                if effectful {
+                    out.push(if holds_value(ty) {
+                        Statement::Assign {
+                            target: SwiftExpression::name("_"),
+                            value,
+                        }
+                    } else {
+                        Statement::Expression(value)
+                    });
+                }
+            }
+            Dest::Return => {
+                if holds_value(ty) {
+                    out.push(Statement::Return(Some(value)));
+                } else {
+                    if effectful {
+                        out.push(Statement::Expression(value));
+                    }
+                    out.push(Statement::Return(None));
+                }
+                return None;
+            }
+            Dest::Assign(target) => {
+                if holds_value(ty) {
+                    out.push(Statement::Assign {
+                        target: target.clone(),
+                        value,
+                    });
+                } else if effectful {
+                    out.push(Statement::Expression(value));
+                }
+            }
+        }
+        Some(())
+    }
+
+    /// The place `expression` names, as an assignment's target.
+    fn place(&mut self, expression: &'ir Expression) -> Option<SwiftExpression> {
+        let span = expression.span;
+        match expression.place_step() {
+            Some(PlaceStep::Local(local)) => self.local(local, span).map(SwiftExpression::Name),
+            Some(PlaceStep::Field(base)) => {
+                let ExpressionKind::TupleField { index, .. } = &expression.kind else {
+                    return self
+                        .module
+                        .unsupported(Some(span), "an assignment to a field");
+                };
+                let single = single(&base.ty);
+                Some(tuple_field(self.place(base)?, *index, single))
+            }
+            Some(PlaceStep::StdField(_)) => self
+                .module
+                .unsupported(Some(span), "an assignment to a field"),
+            Some(PlaceStep::Index { .. }) => self
+                .module
+                .unsupported(Some(span), "an assignment to an index"),
+            Some(PlaceStep::Deref(_)) => self
+                .module
+                .unsupported(Some(span), "an assignment through a reference"),
+            Some(PlaceStep::Copy(operand)) => self.place(operand),
+            None => {
+                self.module
+                    .error(span, "rydshift: an assignment to a value that is no place");
+                None
+            }
+        }
+    }
+}

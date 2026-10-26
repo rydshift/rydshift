@@ -1,0 +1,147 @@
+/// A width or precision of a placeholder: written in it, or taken from an argument.
+public enum Count {
+    case literal(Int)
+    case argument(Int)
+}
+
+/// One `{...}` of a template, with what it asks of the argument it writes.
+public struct Placeholder {
+    public let argument: Int
+    public let fill: Unicode.Scalar
+    public let align: Alignment?
+    public let signPlus: Bool
+    public let signMinus: Bool
+    public let alternate: Bool
+    public let zeroPad: Bool
+    public let debugHex: DebugHex?
+    public let width: Count?
+    public let precision: Count?
+
+    public init(
+        argument: Int, fill: Unicode.Scalar, align: Alignment?, signPlus: Bool, signMinus: Bool,
+        alternate: Bool, zeroPad: Bool, debugHex: DebugHex?, width: Count?, precision: Count?
+    ) {
+        self.argument = argument
+        self.fill = fill
+        self.align = align
+        self.signPlus = signPlus
+        self.signMinus = signMinus
+        self.alternate = alternate
+        self.zeroPad = zeroPad
+        self.debugHex = debugHex
+        self.width = width
+        self.precision = precision
+    }
+}
+
+/// A part of a `format_args!` template: text written as it is, or a placeholder.
+public enum Piece {
+    case literal(StaticString)
+    /// Text the program made, as `Arguments::from_str` is given.
+    case text(Str)
+    case placeholder(Placeholder)
+}
+
+/// `fmt::rt::Argument`: a value with how it writes itself, or a count a placeholder reads.
+public struct Argument {
+    enum Kind {
+        case render((Formatter) throws(Panic) -> FmtResult)
+        case count(Int)
+    }
+
+    let kind: Kind
+
+    /// A value that `render` writes to a formatter.
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult) {
+        kind = .render(render)
+    }
+
+    /// `Argument::from_usize`: a count.
+    public init(count: Int) {
+        kind = .count(count)
+    }
+}
+
+/// `fmt::Arguments`: a template and the arguments its placeholders write.
+public struct Arguments {
+    let template: [Piece]
+    let arguments: [Argument]
+
+    public init(_ template: [Piece], _ arguments: [Argument]) {
+        self.template = template
+        self.arguments = arguments
+    }
+
+    /// `Arguments::from_str`: a template that is only `text`.
+    public init(text: Str) {
+        template = [.text(text)]
+        arguments = []
+    }
+
+    /// `fmt::write`: writes each piece of the template to `sink`, each placeholder by its
+    /// argument with a formatter set to what the placeholder asks.
+    func write(to sink: FormatSink) throws(Panic) -> FmtResult {
+        let formatter = Formatter(sink)
+        for piece in template {
+            switch piece {
+            case .literal(let text):
+                let bytes = text.withUTF8Buffer { buffer in Array(buffer) }
+                if !(try sink.write(bytes[...])) { return .err(FmtError()) }
+            case .text(let text):
+                if !(try sink.write(text.bytes)) { return .err(FmtError()) }
+            case .placeholder(let placeholder):
+                formatter.fill = placeholder.fill
+                formatter.align = placeholder.align
+                formatter.signPlus = placeholder.signPlus
+                formatter.signMinus = placeholder.signMinus
+                formatter.alternate = placeholder.alternate
+                formatter.zeroPad = placeholder.zeroPad
+                formatter.debugHex = placeholder.debugHex
+                formatter.width = try count(placeholder.width)
+                formatter.precision = try count(placeholder.precision)
+                guard case .render(let render) = try argument(placeholder.argument).kind else {
+                    try Panics.raise("format placeholder refers to a count argument")
+                }
+                if case .err(let error) = try render(formatter) { return .err(error) }
+            }
+        }
+        return .ok(())
+    }
+
+    func argument(_ index: Int) throws(Panic) -> Argument {
+        guard arguments.indices.contains(index) else {
+            try Panics.raise("format argument index out of range")
+        }
+        return arguments[index]
+    }
+
+    func count(_ count: Count?) throws(Panic) -> Int? {
+        switch count {
+        case nil: return nil
+        case .literal(let value): return value
+        case .argument(let index):
+            guard case .count(let value) = try argument(index).kind else {
+                try Panics.raise("format count argument was not created with count()")
+            }
+            return value
+        }
+    }
+
+    /// What the arguments write, and whether an implementation failed on its own part way,
+    /// which a writer that keeps all it is given never makes it do.
+    func written() throws(Panic) -> (bytes: [UInt8], failed: Bool) {
+        let sink = ByteSink()
+        let result = try write(to: sink)
+        if case .err = result { return (sink.bytes, true) }
+        return (sink.bytes, false)
+    }
+
+    /// The text of the arguments, for a panic's message, which shows what they wrote whether an
+    /// implementation failed or not.
+    func text() throws(Panic) -> [UInt8] {
+        try written().bytes
+    }
+}
+
+/// What `format!` and printing panic with when an implementation fails on its own.
+let streamDidNot = "a formatting trait implementation returned an error when the underlying stream did not"

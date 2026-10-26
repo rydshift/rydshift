@@ -1,0 +1,143 @@
+//! A function's body as Swift statements.
+//!
+//! Each expression is lowered as a value (`value`) or into where its value goes (`lower_into`). Rust's
+//! blocks, `if`s and loops are expressions, Swift's are statements: one of them is lowered into
+//! a variable that holds its value. A lowering gives `None` where control does not reach past
+//! what it lowered, a `return`, a `break` or a panic, so nothing after it is written.
+
+mod blocks;
+mod expressions;
+mod flow;
+mod literals;
+mod operators;
+mod patterns;
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use rydshift_ir::body::Body;
+use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
+use rydshift_ir::types::Type;
+
+use crate::ModuleCodegen;
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+
+/// Where a lowered expression's value goes.
+#[derive(Clone)]
+pub(crate) enum Dest {
+    /// Nowhere: it is computed for its effects.
+    Discard,
+    /// Out of the function, as what it returns.
+    Return,
+    /// Into a variable declared before it.
+    Assign(SwiftExpression),
+}
+
+/// What a `break` or a `continue` of the body leaves: its label, and where a `break` with a
+/// value puts it.
+struct Target {
+    label: String,
+    value: Dest,
+    /// Whether a `break` leaves it, without which a loop never ends.
+    broken: bool,
+}
+
+/// The lowering of one body.
+pub(crate) struct Lowering<'ir, 'module> {
+    pub(crate) module: &'module ModuleCodegen<'ir>,
+    pub(crate) body: &'ir Body,
+    /// The item the body is of, whose translation decides what its code does.
+    pub(crate) item: SymbolId,
+    /// Every name the function's Swift declares, so none is declared twice.
+    names: BTreeSet<String>,
+    locals: BTreeMap<LocalId, String>,
+    targets: BTreeMap<TargetId, Target>,
+}
+
+impl<'ir, 'module> Lowering<'ir, 'module> {
+    pub(crate) fn new(
+        module: &'module ModuleCodegen<'ir>,
+        body: &'ir Body,
+        item: SymbolId,
+    ) -> Self {
+        Lowering {
+            module,
+            body,
+            item,
+            names: BTreeSet::new(),
+            locals: BTreeMap::new(),
+            targets: BTreeMap::new(),
+        }
+    }
+
+    /// A name for `wanted` that nothing in the function declares yet.
+    pub(crate) fn fresh(&mut self, wanted: &str) -> String {
+        let mut name = wanted.to_owned();
+        let mut suffix = 0_u32;
+        while self.names.contains(&name) {
+            suffix = suffix.saturating_add(1);
+            name = format!("{wanted}_{suffix}");
+        }
+        self.names.insert(name.clone());
+        name
+    }
+
+    /// Declares the Swift name of `local`, bound at `span`.
+    pub(crate) fn declare(&mut self, local: LocalId, span: SpanId) -> String {
+        let wanted = match self.body.local(local) {
+            Some(declared) => declared.name.clone(),
+            None => {
+                self.module.error(
+                    span,
+                    "rydshift: a binding of a local its body does not declare",
+                );
+                "local".to_owned()
+            }
+        };
+        let name = self.fresh(&wanted);
+        self.locals.insert(local, name.clone());
+        name
+    }
+
+    /// Declares `local` again under a fresh name like `name`, which it is read by from now on.
+    pub(crate) fn redeclare(&mut self, local: LocalId, name: &str) -> String {
+        let renamed = self.fresh(name);
+        self.locals.insert(local, renamed.clone());
+        renamed
+    }
+
+    /// The Swift name of `local`, which a binding declared.
+    pub(crate) fn local(&self, local: LocalId, span: SpanId) -> Option<String> {
+        let name = self.locals.get(&local).cloned();
+        if name.is_none() {
+            self.module.error(
+                span,
+                "rydshift: a local read before the Swift back end declared it",
+            );
+        }
+        name
+    }
+
+    /// The Swift type of `ty`, reported at `span` when it has none.
+    pub(crate) fn ty(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        self.module.swift_type(ty, Some(span))
+    }
+
+    /// Declares `value` in a constant of its own, so what runs after it cannot change it.
+    pub(crate) fn spill(
+        &mut self,
+        value: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) -> SwiftExpression {
+        let name = self.fresh("value");
+        out.push(Statement::Let {
+            name: name.clone(),
+            ty: None,
+            value: Some(value),
+        });
+        SwiftExpression::Name(name)
+    }
+
+    pub(crate) fn label(&mut self) -> String {
+        self.fresh("block")
+    }
+}

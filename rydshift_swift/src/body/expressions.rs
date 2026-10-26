@@ -1,0 +1,227 @@
+//! Expressions as values.
+
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::format::Piece;
+use rydshift_ir::types::Type;
+
+use super::{Dest, Lowering};
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
+
+/// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.
+pub(super) fn holds_value(ty: &Type) -> bool {
+    !matches!(ty, Type::Unit | Type::Never) && !matches!(ty, Type::Tuple(parts) if parts.is_empty())
+}
+
+/// Whether `value` can be evaluated later than written with the same result: nothing that runs
+/// between can change a literal.
+pub(super) fn settled(value: &SwiftExpression) -> bool {
+    matches!(
+        value,
+        SwiftExpression::Literal(_) | SwiftExpression::Typed { .. } | SwiftExpression::Implicit(_)
+    )
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `expression` as a Swift value, after the statements its evaluation needs.
+    pub(crate) fn value(
+        &mut self,
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let span = expression.span;
+        match &expression.kind {
+            ExpressionKind::Literal(literal) => self.literal(literal, &expression.ty, span),
+            ExpressionKind::Local(local) => self.local(*local, span).map(SwiftExpression::Name),
+            ExpressionKind::Copy { operand, .. } => self.value(operand, out),
+            // A shared reference is the value it refers to.
+            ExpressionKind::Borrow {
+                mutable: false,
+                place,
+            } => self.value(place, out),
+            ExpressionKind::Deref(inner)
+                if matches!(inner.ty, Type::Reference { mutable: false, .. }) =>
+            {
+                self.value(inner, out)
+            }
+            ExpressionKind::TupleField { base, index } => {
+                let single = single(&base.ty);
+                Some(tuple_field(self.value(base, out)?, *index, single))
+            }
+            ExpressionKind::Binary { op, lhs, rhs, .. } => self.binary(*op, lhs, rhs, span, out),
+            ExpressionKind::Unary { op, operand } => self.unary(*op, operand, span, out),
+            ExpressionKind::Logical { op, lhs, rhs } => self.logical(*op, lhs, rhs, out),
+            ExpressionKind::Call { call, arguments } => self.call(call, arguments, expression, out),
+            ExpressionKind::Tuple(parts) => {
+                let values = self.operands(parts.iter(), out)?;
+                Some(match values.as_slice() {
+                    [] => SwiftExpression::Tuple(Vec::new()),
+                    [_] => Runtime::Tuple1.value().call(values),
+                    _ => SwiftExpression::Tuple(values),
+                })
+            }
+            ExpressionKind::Array(elements) => {
+                Some(SwiftExpression::Array(self.operands(elements.iter(), out)?))
+            }
+            ExpressionKind::FormatArguments {
+                template,
+                arguments,
+            } => {
+                let arguments = self.value(arguments, out)?;
+                let pieces = template.iter().map(piece).collect();
+                Some(
+                    Runtime::Arguments
+                        .value()
+                        .call(vec![SwiftExpression::Array(pieces), arguments]),
+                )
+            }
+            ExpressionKind::Temporary { value, local, .. } => {
+                let held = self.value(value, out)?;
+                let name = self.declare(*local, span);
+                let mutable = self
+                    .body
+                    .local(*local)
+                    .is_some_and(|declared| declared.mutable);
+                let ty = self.ty(&value.ty, span)?;
+                out.push(if mutable {
+                    Statement::Var {
+                        name: name.clone(),
+                        ty: Some(ty),
+                        value: Some(held),
+                    }
+                } else {
+                    Statement::Let {
+                        name: name.clone(),
+                        ty: Some(ty),
+                        value: Some(held),
+                    }
+                });
+                Some(SwiftExpression::Name(name))
+            }
+            ExpressionKind::Block(_)
+            | ExpressionKind::If { .. }
+            | ExpressionKind::Loop { .. }
+            | ExpressionKind::Labelled { .. }
+            | ExpressionKind::Break { .. }
+            | ExpressionKind::Continue { .. }
+            | ExpressionKind::Return(_)
+            | ExpressionKind::Scope { .. }
+            | ExpressionKind::Match { .. }
+            | ExpressionKind::Assign { .. }
+            | ExpressionKind::AssignOp { .. } => self.held(expression, out),
+            ExpressionKind::Borrow { mutable: true, .. } => {
+                self.module.unsupported(Some(span), "a mutable borrow")
+            }
+            ExpressionKind::Deref(_) => self.module.unsupported(Some(span), "this dereference"),
+            ExpressionKind::Item(_)
+            | ExpressionKind::Function(_)
+            | ExpressionKind::TraitFunction { .. }
+            | ExpressionKind::Constructor { .. } => {
+                self.module.unsupported(Some(span), "an item as a value")
+            }
+            ExpressionKind::Static(_) | ExpressionKind::StaticMut(_) => {
+                self.module.unsupported(Some(span), "a static")
+            }
+            ExpressionKind::Constant { .. } => self.module.unsupported(Some(span), "a constant"),
+            ExpressionKind::Cast(_) => self.module.unsupported(Some(span), "a cast"),
+            ExpressionKind::Coerce { .. } => self.module.unsupported(Some(span), "a coercion"),
+            ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
+            ExpressionKind::For { .. } => self.module.unsupported(Some(span), "a `for` loop"),
+            ExpressionKind::CallValue { .. } => {
+                self.module.unsupported(Some(span), "a call of a value")
+            }
+            ExpressionKind::Closure { .. } => self.module.unsupported(Some(span), "a closure"),
+            ExpressionKind::Yield(_) => self.module.unsupported(Some(span), "a `yield`"),
+            ExpressionKind::Try { .. } => self.module.unsupported(Some(span), "`?`"),
+            ExpressionKind::Repeat { .. } => self.module.unsupported(Some(span), "an array repeat"),
+            ExpressionKind::Field { .. } | ExpressionKind::StdField { .. } => {
+                self.module.unsupported(Some(span), "a field")
+            }
+            ExpressionKind::Index { .. } => self.module.unsupported(Some(span), "an index"),
+            ExpressionKind::Range { .. } => self.module.unsupported(Some(span), "a range"),
+            ExpressionKind::Adt { .. } | ExpressionKind::StdAdt { .. } => {
+                self.module.unsupported(Some(span), "a struct or an enum")
+            }
+            ExpressionKind::IntegerCrossing { value, .. } => self.value(value, out),
+        }
+    }
+
+    /// An expression that is a statement in Swift, held in a variable of its own where it has a
+    /// value.
+    fn held(
+        &mut self,
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if !holds_value(&expression.ty) {
+            self.lower_into(expression, &Dest::Discard, out)?;
+            return Some(SwiftExpression::Tuple(Vec::new()));
+        }
+        let ty = self.ty(&expression.ty, expression.span)?;
+        let name = self.fresh("value");
+        out.push(Statement::Var {
+            name: name.clone(),
+            ty: Some(ty),
+            value: None,
+        });
+        self.lower_into(
+            expression,
+            &Dest::Assign(SwiftExpression::Name(name.clone())),
+            out,
+        )?;
+        Some(SwiftExpression::Name(name))
+    }
+
+    /// The values of `operands`, in Rust's order: one whose evaluation needs statements has
+    /// each before it held first, so those statements cannot change them.
+    pub(crate) fn operands(
+        &mut self,
+        operands: impl Iterator<Item = &'ir Expression>,
+        out: &mut Vec<Statement>,
+    ) -> Option<Vec<SwiftExpression>> {
+        let mut values: Vec<SwiftExpression> = Vec::new();
+        for operand in operands {
+            let mut needed = Vec::new();
+            let value = self.value(operand, &mut needed);
+            if !needed.is_empty() {
+                for earlier in &mut values {
+                    if !settled(earlier) {
+                        *earlier = self.spill(earlier.clone(), out);
+                    }
+                }
+                out.extend(needed);
+            }
+            values.push(value?);
+        }
+        Some(values)
+    }
+}
+
+/// Whether `ty` is a tuple of one field, which Swift has no tuple for.
+pub(super) fn single(ty: &Type) -> bool {
+    matches!(ty, Type::Tuple(parts) if parts.len() == 1)
+}
+
+/// The field `index` of a tuple, which is `_0` of the runtime's `Tuple1` for a tuple of one.
+pub(super) fn tuple_field(base: SwiftExpression, index: usize, single: bool) -> SwiftExpression {
+    if single {
+        base.member("_0")
+    } else {
+        base.member(&index.to_string())
+    }
+}
+
+/// A part of a template as the runtime's `Piece`.
+fn piece(piece: &Piece) -> SwiftExpression {
+    match piece {
+        Piece::Literal(text) => {
+            Runtime::Piece
+                .value()
+                .member("literal")
+                .call(vec![SwiftExpression::Literal(SwiftLiteral::String(
+                    text.clone(),
+                ))])
+        }
+        Piece::Placeholder(placeholder) => crate::calls::fmt::placeholder(placeholder),
+    }
+}

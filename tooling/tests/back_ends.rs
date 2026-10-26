@@ -5,7 +5,7 @@ use std::path::Path;
 use std::process::Command;
 
 /// The back ends of the repository, by their packages.
-const BACK_ENDS: [&str; 1] = ["rydshift_typescript"];
+const BACK_ENDS: [&str; 2] = ["rydshift_swift", "rydshift_typescript"];
 
 #[test]
 fn the_driver_is_built_of_no_back_end() -> Result<(), String> {

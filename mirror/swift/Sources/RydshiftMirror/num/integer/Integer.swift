@@ -1,0 +1,134 @@
+/// What every integer type of Rust does, for each width: `Integer<Swift.Int32>` is `i32`.
+public enum Integer<T: FixedWidthInteger> {
+    /// `+` with overflow checks.
+    @inlinable
+    public static func add(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        let (value, overflow) = lhs.addingReportingOverflow(rhs)
+        if overflow { try Panics.raise("attempt to add with overflow") }
+        return value
+    }
+
+    /// `-` with overflow checks.
+    @inlinable
+    public static func sub(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        let (value, overflow) = lhs.subtractingReportingOverflow(rhs)
+        if overflow { try Panics.raise("attempt to subtract with overflow") }
+        return value
+    }
+
+    /// `*` with overflow checks.
+    @inlinable
+    public static func mul(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        let (value, overflow) = lhs.multipliedReportingOverflow(by: rhs)
+        if overflow { try Panics.raise("attempt to multiply with overflow") }
+        return value
+    }
+
+    /// `/`, which panics on a zero divisor, and on the one quotient that overflows, whatever
+    /// the build checks.
+    @inlinable
+    public static func div(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        if rhs == 0 { try Panics.raise("attempt to divide by zero") }
+        let (value, overflow) = lhs.dividedReportingOverflow(by: rhs)
+        if overflow { try Panics.raise("attempt to divide with overflow") }
+        return value
+    }
+
+    /// `%`, which panics as `/` does.
+    @inlinable
+    public static func rem(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        if rhs == 0 {
+            try Panics.raise("attempt to calculate the remainder with a divisor of zero")
+        }
+        let (value, overflow) = lhs.remainderReportingOverflow(dividingBy: rhs)
+        if overflow { try Panics.raise("attempt to calculate the remainder with overflow") }
+        return value
+    }
+
+    /// Unary `-` with overflow checks.
+    @inlinable
+    public static func neg(_ operand: T) throws(Panic) -> T {
+        let (value, overflow) = T.zero.subtractingReportingOverflow(operand)
+        if overflow { try Panics.raise("attempt to negate with overflow") }
+        return value
+    }
+
+    /// `<<` with overflow checks: a shift by the width or more, or by less than nothing.
+    @inlinable
+    public static func shl<R: BinaryInteger>(_ lhs: T, _ rhs: R) throws(Panic) -> T {
+        if rhs < 0 || rhs >= T.bitWidth { try Panics.raise("attempt to shift left with overflow") }
+        return lhs << rhs
+    }
+
+    /// `>>` with overflow checks.
+    @inlinable
+    public static func shr<R: BinaryInteger>(_ lhs: T, _ rhs: R) throws(Panic) -> T {
+        if rhs < 0 || rhs >= T.bitWidth { try Panics.raise("attempt to shift right with overflow") }
+        return lhs >> rhs
+    }
+
+    /// `<<` that wraps: the shift is taken modulo the width, as Rust's does without checks.
+    @inlinable
+    public static func wrappingShl<R: BinaryInteger>(_ lhs: T, _ rhs: R) -> T {
+        lhs &<< T(truncatingIfNeeded: rhs)
+    }
+
+    /// `>>` that wraps.
+    @inlinable
+    public static func wrappingShr<R: BinaryInteger>(_ lhs: T, _ rhs: R) -> T {
+        lhs &>> T(truncatingIfNeeded: rhs)
+    }
+
+    /// The digits of `value` in `radix`, of its bits as an unsigned number of its width: how
+    /// `{:x}`, `{:o}` and `{:b}` write a negative number.
+    static func digits(_ value: T, radix: Int, uppercase: Bool) -> [UInt8] {
+        Array(
+            Swift.String(T.Magnitude(truncatingIfNeeded: value), radix: radix, uppercase: uppercase)
+                .utf8)
+    }
+
+    public enum Display {
+        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.padIntegral(
+                value.signum() >= 0, [], Array(Swift.String(value.magnitude).utf8))
+        }
+    }
+
+    public enum Debug {
+        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            switch formatter.debugHex {
+            case .lower: return try LowerHex.fmt(value, formatter)
+            case .upper: return try UpperHex.fmt(value, formatter)
+            case nil: return try Display.fmt(value, formatter)
+            }
+        }
+    }
+
+    public enum LowerHex {
+        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.padIntegral(
+                true, Array("0x".utf8), digits(value, radix: 16, uppercase: false))
+        }
+    }
+
+    public enum UpperHex {
+        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.padIntegral(
+                true, Array("0x".utf8), digits(value, radix: 16, uppercase: true))
+        }
+    }
+
+    public enum Octal {
+        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.padIntegral(
+                true, Array("0o".utf8), digits(value, radix: 8, uppercase: false))
+        }
+    }
+
+    public enum Binary {
+        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.padIntegral(
+                true, Array("0b".utf8), digits(value, radix: 2, uppercase: false))
+        }
+    }
+}
