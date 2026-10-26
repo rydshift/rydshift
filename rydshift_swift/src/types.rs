@@ -8,7 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use crate::ModuleCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::Type as SwiftType;
 
 /// The Swift type of an integer type.
@@ -162,10 +162,22 @@ impl ModuleCodegen<'_> {
                         .collect::<Option<_>>()?,
                 }
             }
-            Type::Parameter(id) => SwiftType::Named {
-                path: vec![parameter(id)],
-                arguments: Vec::new(),
-            },
+            Type::Parameter(id) => {
+                // A parameter bound by a trait a closure meets is the function type it spells.
+                let erased = self
+                    .erased
+                    .borrow()
+                    .iter()
+                    .find(|erased| erased.param == *id)
+                    .cloned();
+                match erased {
+                    Some(erased) => self.function_type(&erased.params, &erased.output, span)?,
+                    None => SwiftType::Named {
+                        path: vec![parameter(id)],
+                        arguments: Vec::new(),
+                    },
+                }
+            }
             Type::Std(StdType::Option, arguments) => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],
                 arguments: arguments
@@ -205,12 +217,30 @@ impl ModuleCodegen<'_> {
                 path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
                 arguments: vec![self.swift_type(element, span)?],
             },
-            Type::Function { .. } => return self.unsupported(span, "a closure or function value"),
+            Type::Function { params, output, .. } => self.function_type(params, output, span)?,
             Type::TraitObject(_) => return self.unsupported(span, "a trait object"),
             Type::Std(std_type, _) => {
                 return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));
             }
             Type::Host(_) => return self.unsupported(span, "a type of the platform"),
+        })
+    }
+
+    /// The Swift type of a function of `params` giving `output`, which may panic.
+    pub(crate) fn function_type(
+        &self,
+        params: &[Type],
+        output: &Type,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        let mut swift_params = Vec::new();
+        for param in params {
+            swift_params.push(self.swift_type(param, span)?);
+        }
+        Some(SwiftType::Function {
+            params: swift_params,
+            throws: Some(Box::new(panic_type())),
+            output: Box::new(self.swift_type(output, span)?),
         })
     }
 }

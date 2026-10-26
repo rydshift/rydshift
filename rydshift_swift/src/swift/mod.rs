@@ -122,6 +122,12 @@ pub enum Type {
     Tuple(Vec<Type>),
     /// The metatype of a type: `W.Type`.
     Metatype(Box<Type>),
+    /// A function or a closure: `(A, B) throws(E) -> R`.
+    Function {
+        params: Vec<Type>,
+        throws: Option<Box<Type>>,
+        output: Box<Type>,
+    },
     /// The type that conforms to the protocol an extension is of: `Self`.
     Conforming,
     /// A type declared in another, with its own generic arguments:

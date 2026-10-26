@@ -7,6 +7,7 @@
 
 mod adts;
 mod blocks;
+mod closures;
 mod coercions;
 mod expressions;
 mod flow;
@@ -118,21 +119,53 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         renamed
     }
 
-    /// Whether `local` is a Swift variable: Rust changes it, and as itself, or as a value
-    /// Swift copies. A local of an object of the runtime's that changes in place is changed
-    /// through the object.
+    /// Whether `local` is a Swift variable: Rust changes its value in place, or assigns to it as
+    /// itself where it is an object of the runtime's, which changes in place through itself.
     pub(crate) fn variable(&self, local: LocalId) -> bool {
         let Some(declared) = self.body.local(local) else {
             return false;
         };
+        let Some(changes) = self.module.context.changes.get(&self.item) else {
+            return declared.mutable;
+        };
         declared.mutable
-            && (!changed_in_place(&declared.ty)
-                || self
-                    .module
-                    .context
-                    .assigned
-                    .get(&self.item)
-                    .is_some_and(|assigned| assigned.contains(&local)))
+            && if changed_in_place(&declared.ty) {
+                changes.assigned(local)
+            } else {
+                changes.changed(local)
+            }
+    }
+
+    /// Whether a closure's copy of `local`, which it took by value, is a Swift variable.
+    pub(crate) fn copy_variable(&self, local: LocalId) -> bool {
+        let Some(declared) = self.body.local(local) else {
+            return false;
+        };
+        let Some(changes) = self.module.context.changes.get(&self.item) else {
+            return declared.mutable;
+        };
+        if changed_in_place(&declared.ty) {
+            changes.copy_assigned(local)
+        } else {
+            changes.copy_changed(local)
+        }
+    }
+
+    /// The Swift name `local` is read by while `name` holds it, and the one it was read by.
+    pub(crate) fn rename(&mut self, local: LocalId, name: String) -> Option<String> {
+        self.locals.insert(local, name)
+    }
+
+    /// Restores `previous` as the name `local` is read by.
+    pub(crate) fn restore(&mut self, local: LocalId, previous: Option<String>) {
+        match previous {
+            Some(name) => {
+                self.locals.insert(local, name);
+            }
+            None => {
+                self.locals.remove(&local);
+            }
+        }
     }
 
     /// The Swift name of `local`, which a binding declared.

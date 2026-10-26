@@ -16,8 +16,8 @@ pub(crate) mod swift;
 mod types;
 mod witnesses;
 
-use std::cell::Cell;
-use std::collections::{BTreeMap, BTreeSet};
+use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
 
 use index::CrateIndex;
 use items::{Member, Placed};
@@ -28,7 +28,7 @@ use rydshift_ir::backend::{
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
-use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::{Crate, Module};
 use swift::{Declaration, File};
 
@@ -61,14 +61,14 @@ impl Backend for Swift {
         diagnostics: &dyn Diagnostics,
         items: &Items,
     ) -> Result<GeneratedCrate, String> {
-        let assigned = assigned::assigned_locals(&mut krate);
+        let changes = assigned::changed_locals(&mut krate);
         let index = CrateIndex::of(&krate);
         let context = CrateContext {
             krate: &krate,
             index: &index,
             diagnostics,
             items,
-            assigned: &assigned,
+            changes: &changes,
         };
         let files = krate
             .modules
@@ -95,8 +95,8 @@ pub(crate) struct CrateContext<'ir> {
     pub(crate) index: &'ir CrateIndex<'ir>,
     pub(crate) diagnostics: &'ir dyn Diagnostics,
     pub(crate) items: &'ir Items,
-    /// The locals each function assigns to as themselves.
-    pub(crate) assigned: &'ir BTreeMap<SymbolId, BTreeSet<LocalId>>,
+    /// How each function changes its locals.
+    pub(crate) changes: &'ir BTreeMap<SymbolId, assigned::Changes>,
 }
 
 /// The code generator of one module.
@@ -108,6 +108,8 @@ pub(crate) struct ModuleCodegen<'ir> {
     /// The index of the bound of a trait by itself, while one of its default methods is
     /// generated: its witness is the protocol's `Self`.
     pub(crate) self_bound: Cell<Option<usize>>,
+    /// The type parameters of the item being generated that it takes as function types.
+    pub(crate) erased: RefCell<Vec<generics::Erased>>,
 }
 
 impl<'ir> ModuleCodegen<'ir> {
@@ -117,6 +119,7 @@ impl<'ir> ModuleCodegen<'ir> {
             module,
             failed: Cell::new(false),
             self_bound: Cell::new(None),
+            erased: RefCell::new(Vec::new()),
         }
     }
 

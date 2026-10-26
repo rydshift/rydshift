@@ -6,7 +6,7 @@
 use rydshift_ir::adt::{Adt, AdtKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Captures, Type};
 
 use crate::ModuleCodegen;
 use crate::body::references::mut_ref;
@@ -114,9 +114,22 @@ impl ModuleCodegen<'_> {
             | Type::Slice(_)
             | Type::Parameter(_)
             | Type::Projection { .. }
-            | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => Glue::Nothing,
+            Type::Function { captures, .. } => match captures {
+                Captures::None => Glue::Nothing,
+                Captures::Owned(owned) => match parts(owned, visiting) {
+                    Glue::Nothing => Glue::Nothing,
+                    Glue::Runs | Glue::Untranslated(_) | Glue::UntranslatedStd(_) => {
+                        Glue::Untranslated(
+                            "the drop of a closure that owns a value with a destructor",
+                        )
+                    }
+                },
+                Captures::Unknown => Glue::Untranslated(
+                    "the drop of a function value that may own a value with a destructor",
+                ),
+            },
         };
         visiting.pop();
         glue

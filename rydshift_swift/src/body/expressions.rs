@@ -1,5 +1,6 @@
 //! Expressions as values.
 
+use rydshift_ir::expression::ClosureKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::Piece;
 use rydshift_ir::types::Type;
@@ -112,8 +113,8 @@ impl<'ir> Lowering<'ir, '_> {
                 place,
             } => self.mutable_borrow(place, span, out),
             ExpressionKind::Deref(inner) => self.dereference(inner, span, out),
+            ExpressionKind::Function(call) => self.function_value(call, span),
             ExpressionKind::Item(_)
-            | ExpressionKind::Function(_)
             | ExpressionKind::TraitFunction { .. }
             | ExpressionKind::Constructor { .. } => {
                 self.module.unsupported(Some(span), "an item as a value")
@@ -125,10 +126,20 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Cast(_) => self.module.unsupported(Some(span), "a cast"),
             ExpressionKind::Coerce { kind, operand } => self.coerce(kind, operand, span, out),
             ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
-            ExpressionKind::CallValue { .. } => {
-                self.module.unsupported(Some(span), "a call of a value")
-            }
-            ExpressionKind::Closure { .. } => self.module.unsupported(Some(span), "a closure"),
+            ExpressionKind::CallValue {
+                callee, arguments, ..
+            } => self.call_value(callee, arguments, span, out),
+            ExpressionKind::Closure {
+                kind: ClosureKind::Function,
+                params,
+                body,
+                captures,
+                ..
+            } => self.closure(params, body, captures, &expression.ty, span, out),
+            ExpressionKind::Closure {
+                kind: ClosureKind::Coroutine,
+                ..
+            } => self.module.unsupported(Some(span), "a coroutine"),
             ExpressionKind::Yield(_) => self.module.unsupported(Some(span), "a `yield`"),
             ExpressionKind::Try {
                 operand,

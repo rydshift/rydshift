@@ -4,13 +4,13 @@
 //! metatype, which a call passes the witness its proof selects. Its index among the item's
 //! bounds, the impl's before the function's own, names it: `Witness<index>`.
 
-use rydshift_ir::call::{Call, TraitId};
-use rydshift_ir::generics::{GenericParam, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::ModuleCodegen;
 use crate::drops::Glue;
@@ -24,12 +24,64 @@ pub(crate) fn witness_parameter(index: usize) -> String {
 }
 
 /// Whether a bound by `trait_id` hands on a proof: it is a trait of the crate's, or one of the
-/// standard library's that is no marker.
+/// standard library's that is no marker and that a closure does not meet.
 pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
     match trait_id {
         TraitId::User(_) => true,
-        TraitId::Std(trait_id) => !trait_id.is_marker(),
+        TraitId::Std(trait_id) => !trait_id.is_marker() && !callable(TraitId::Std(trait_id)),
     }
+}
+
+/// Whether `trait_id` is one of the traits a closure meets: generic code takes a type parameter
+/// bound by one as the function type the bound spells out, and is handed no witness of it.
+pub(crate) fn callable(trait_id: TraitId) -> bool {
+    matches!(
+        trait_id,
+        TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+    )
+}
+
+/// A type parameter generic code takes as a function type: the parameters and the output its
+/// bound by a trait a closure meets spells out.
+#[derive(Clone)]
+pub(crate) struct Erased {
+    pub(crate) param: GenericParamId,
+    pub(crate) params: Vec<Type>,
+    pub(crate) output: Type,
+}
+
+/// The type parameters of `generics` bound by a trait a closure meets.
+pub(crate) fn erased(generics: &Generics) -> Vec<Erased> {
+    let mut erased: Vec<Erased> = Vec::new();
+    for bound in &generics.bounds {
+        let Type::Parameter(param) = &bound.self_ty else {
+            continue;
+        };
+        if !callable(bound.trait_id) || erased.iter().any(|known| known.param == *param) {
+            continue;
+        }
+        let params = match bound.arguments.first() {
+            Some(Type::Tuple(parts)) => parts.clone(),
+            Some(_) | None => Vec::new(),
+        };
+        let output = generics
+            .projections
+            .iter()
+            .find(|equality| {
+                matches!(
+                    &equality.projection,
+                    Type::Projection { trait_ref, associated: AssociatedTypeId::Std(StdAssociatedType::Output) }
+                        if trait_ref.self_ty == bound.self_ty
+                )
+            })
+            .map_or(Type::Unit, |equality| equality.value.clone());
+        erased.push(Erased {
+            param: param.clone(),
+            params,
+            output,
+        });
+    }
+    erased
 }
 
 /// The position among the bounds of `trait_item` of its own, `Self: Trait`, by which its default
@@ -143,6 +195,14 @@ impl ModuleCodegen<'_> {
         Some(())
     }
 
+    /// Whether the item being generated takes `param` as a function type.
+    pub(crate) fn is_erased(&self, param: &GenericParamId) -> bool {
+        self.erased
+            .borrow()
+            .iter()
+            .any(|erased| erased.param == *param)
+    }
+
     /// What an item with `generics` declares before the witnesses of its bounds: its type
     /// parameters, as Swift's.
     pub(crate) fn type_parameters(&self, generics: &Generics) -> Witnesses {
@@ -151,6 +211,7 @@ impl ModuleCodegen<'_> {
                 .params
                 .iter()
                 .filter(|param| !param.id.is_self)
+                .filter(|param| !self.is_erased(&param.id))
                 .map(|param| Generic {
                     name: parameter(&param.id),
                     conforms: None,
@@ -186,7 +247,13 @@ impl ModuleCodegen<'_> {
         call: &Call,
         span: SpanId,
     ) -> Option<Vec<Expression>> {
-        if bounds.filter(|bound| runtime_bound(bound.trait_id)).count() != call.proofs.len() {
+        // A proof of a bound a closure meets hands on nothing.
+        let proofs: Vec<&Proof> = call
+            .proofs
+            .iter()
+            .filter(|proof| !callable(proof.trait_ref.trait_id))
+            .collect();
+        if bounds.filter(|bound| runtime_bound(bound.trait_id)).count() != proofs.len() {
             self.error(
                 span,
                 "rydshift: a call with other than a proof of each of its bounds",
@@ -194,7 +261,7 @@ impl ModuleCodegen<'_> {
             return None;
         }
         let mut witnesses = Vec::new();
-        for proof in &call.proofs {
+        for proof in proofs {
             witnesses.push(Expression::Metatype(self.witness_type(proof, span)?));
         }
         Some(witnesses)

@@ -1,18 +1,108 @@
-//! Which locals of each function are assigned to, as themselves: what a Swift variable needs
-//! where a constant is otherwise enough. A local of an object of the runtime's that changes in
-//! place, which Rust declares `mut` to change through it, needs a variable only then.
+//! How each function changes its locals, which decides where a Swift variable is needed and a
+//! constant is not enough. Rust declares `mut` a local it changes in place, and one only a closure
+//! that took it changes, or one only called mutably: a Swift variable is needed where the value is
+//! changed in place, and for an object of the runtime's, which changes in place through itself,
+//! only where the local is assigned to as itself. A closure that takes a local by value reads its
+//! own copy through the local, so what its body changes of it is the copy's.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 use rydshift_ir::Crate;
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::item::{Function, Item};
 use rydshift_ir::symbol::{LocalId, SymbolId};
-use rydshift_ir::walk::function_expressions;
+use rydshift_ir::walk::{expression_tree, function_expressions};
 
-/// The locals each function of `krate` assigns to as themselves, by the function.
-pub(crate) fn assigned_locals(krate: &mut Crate) -> BTreeMap<SymbolId, BTreeSet<LocalId>> {
-    let mut assigned = BTreeMap::new();
+/// What a body does to one local.
+#[derive(Clone, Copy, Default)]
+struct Counts {
+    /// Assignments to it as itself.
+    assigned: usize,
+    /// Assignments to it as itself or through a part.
+    written: usize,
+    /// Mutable borrows of it.
+    borrowed: usize,
+    /// Mutable borrows of it to call it.
+    called: usize,
+}
+
+impl Counts {
+    fn changed(self) -> bool {
+        self.written > 0 || self.borrowed > self.called
+    }
+
+    fn without(self, other: Counts) -> Counts {
+        Counts {
+            assigned: self.assigned.saturating_sub(other.assigned),
+            written: self.written.saturating_sub(other.written),
+            borrowed: self.borrowed.saturating_sub(other.borrowed),
+            called: self.called.saturating_sub(other.called),
+        }
+    }
+
+    fn with(self, other: Counts) -> Counts {
+        Counts {
+            assigned: self.assigned.saturating_add(other.assigned),
+            written: self.written.saturating_add(other.written),
+            borrowed: self.borrowed.saturating_add(other.borrowed),
+            called: self.called.saturating_add(other.called),
+        }
+    }
+}
+
+/// How a function changes its locals.
+#[derive(Default)]
+pub(crate) struct Changes {
+    /// What the whole body does to each local.
+    all: BTreeMap<LocalId, Counts>,
+    /// What the bodies of closures that took a local by value do to their copy of it.
+    copies: BTreeMap<LocalId, Counts>,
+}
+
+impl Changes {
+    fn own(&self, local: LocalId) -> Counts {
+        let all = self.all.get(&local).copied().unwrap_or_default();
+        all.without(self.copies.get(&local).copied().unwrap_or_default())
+    }
+
+    fn copy(&self, local: LocalId) -> Counts {
+        self.copies.get(&local).copied().unwrap_or_default()
+    }
+
+    /// Whether `local` is assigned to as itself.
+    pub(crate) fn assigned(&self, local: LocalId) -> bool {
+        self.own(local).assigned > 0
+    }
+
+    /// Whether `local`'s value is changed in place.
+    pub(crate) fn changed(&self, local: LocalId) -> bool {
+        self.own(local).changed()
+    }
+
+    /// Whether a closure's copy of `local` is assigned to as itself.
+    pub(crate) fn copy_assigned(&self, local: LocalId) -> bool {
+        self.copy(local).assigned > 0
+    }
+
+    /// Whether a closure's copy of `local` is changed in place.
+    pub(crate) fn copy_changed(&self, local: LocalId) -> bool {
+        self.copy(local).changed()
+    }
+}
+
+/// The local `place` is a part of, where no dereference stands between them.
+fn root(place: &Expression) -> Option<LocalId> {
+    match place.place_step()? {
+        PlaceStep::Local(local) => Some(local),
+        PlaceStep::Field(base) | PlaceStep::StdField(base) | PlaceStep::Copy(base) => root(base),
+        PlaceStep::Index { base, .. } => root(base),
+        PlaceStep::Deref(_) => None,
+    }
+}
+
+/// How each function of `krate` changes its locals, by the function.
+pub(crate) fn changed_locals(krate: &mut Crate) -> BTreeMap<SymbolId, Changes> {
+    let mut changes = BTreeMap::new();
     for module in &mut krate.modules {
         for item in &mut module.items {
             let functions: Vec<&mut Function> = match item {
@@ -26,18 +116,64 @@ pub(crate) fn assigned_locals(krate: &mut Crate) -> BTreeMap<SymbolId, BTreeSet<
                 Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => Vec::new(),
             };
             for function in functions {
-                let mut locals = BTreeSet::new();
+                let mut found = Changes::default();
                 function_expressions(function, &mut |expression: &mut Expression| {
-                    if let ExpressionKind::Assign { target, .. }
-                    | ExpressionKind::AssignOp { target, .. } = &expression.kind
-                        && let ExpressionKind::Local(local) = target.kind
-                    {
-                        locals.insert(local);
-                    }
+                    note(&expression.kind, &mut found.all);
+                    copies(expression, &mut found.copies);
                 });
-                assigned.insert(function.symbol, locals);
+                changes.insert(function.symbol, found);
             }
         }
     }
-    assigned
+    changes
+}
+
+/// What the body of `expression`, where it is a closure, does to its copy of each local it takes
+/// by value.
+fn copies(expression: &mut Expression, copies: &mut BTreeMap<LocalId, Counts>) {
+    let ExpressionKind::Closure { captures, body, .. } = &mut expression.kind else {
+        return;
+    };
+    let mut inside = BTreeMap::new();
+    expression_tree(body, &mut |inner: &mut Expression| {
+        note(&inner.kind, &mut inside)
+    });
+    for capture in captures.iter() {
+        let counts = inside.get(&capture.local).copied().unwrap_or_default();
+        let copy = copies.entry(capture.local).or_default();
+        *copy = copy.with(counts);
+    }
+}
+
+/// What `kind` does to the locals.
+fn note(kind: &ExpressionKind, counts: &mut BTreeMap<LocalId, Counts>) {
+    if let ExpressionKind::Assign { target, .. } | ExpressionKind::AssignOp { target, .. } = kind {
+        if let ExpressionKind::Local(local) = target.kind {
+            let entry = counts.entry(local).or_default();
+            entry.assigned = entry.assigned.saturating_add(1);
+        }
+        if let Some(local) = root(target) {
+            let entry = counts.entry(local).or_default();
+            entry.written = entry.written.saturating_add(1);
+        }
+    }
+    if let ExpressionKind::Borrow {
+        mutable: true,
+        place,
+    } = kind
+        && let Some(local) = root(place)
+    {
+        let entry = counts.entry(local).or_default();
+        entry.borrowed = entry.borrowed.saturating_add(1);
+    }
+    if let ExpressionKind::CallValue { callee, .. } = kind
+        && let ExpressionKind::Borrow {
+            mutable: true,
+            place,
+        } = &callee.kind
+        && let Some(local) = root(place)
+    {
+        let entry = counts.entry(local).or_default();
+        entry.called = entry.called.saturating_add(1);
+    }
 }

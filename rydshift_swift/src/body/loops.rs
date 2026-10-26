@@ -71,7 +71,7 @@ impl<'ir> Lowering<'ir, '_> {
         let item_type = self.ty(&item.ty, item.span)?;
         match iterated {
             Iterated::Elements(sequence) => {
-                let (name, mut statements) = self.item_binding(item)?;
+                let (name, mut statements) = self.param_binding(item)?;
                 let _ = self.lower_into(body, &Dest::Discard, &mut statements);
                 out.push(Statement::ForIn {
                     label: Some(label),
@@ -83,7 +83,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Iterated::Places(vector) => {
                 let index = self.fresh("index");
-                let (name, mut statements) = self.item_binding(item)?;
+                let (name, mut statements) = self.param_binding(item)?;
                 statements.insert(
                     0,
                     Statement::Let {
@@ -115,7 +115,7 @@ impl<'ir> Lowering<'ir, '_> {
                     }
                     Place::Borrowed(reference) => reference,
                 };
-                let (name, mut statements) = self.item_binding(item)?;
+                let (name, mut statements) = self.param_binding(item)?;
                 let _ = self.lower_into(body, &Dest::Discard, &mut statements);
                 out.push(Statement::WhileLet {
                     label: Some(label),
@@ -278,7 +278,7 @@ impl<'ir> Lowering<'ir, '_> {
             }),
             value: Some(integers("rangeStart", vec![start, end.clone()])),
         });
-        let (name, mut statements) = self.item_binding(item)?;
+        let (name, mut statements) = self.param_binding(item)?;
         statements.insert(
             0,
             assign(
@@ -297,9 +297,9 @@ impl<'ir> Lowering<'ir, '_> {
         Some(())
     }
 
-    /// The name a loop binds each item to, and what its body begins with: a variable of the
-    /// item where Rust changes it, and the locals its pattern binds.
-    fn item_binding(&mut self, item: &'ir Param) -> Option<(String, Vec<Statement>)> {
+    /// The name a loop or a closure binds `item` to, and what its body begins with: a variable
+    /// of it where Rust changes it, and the locals its pattern binds.
+    pub(super) fn param_binding(&mut self, item: &'ir Param) -> Option<(String, Vec<Statement>)> {
         let mut statements = Vec::new();
         let bound = self.declare(item.local, item.span);
         if self.variable(item.local) {

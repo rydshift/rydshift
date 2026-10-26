@@ -11,7 +11,7 @@ use rydshift_ir::item::{Code, Function};
 
 use crate::ModuleCodegen;
 use crate::body::{Dest, Lowering};
-use crate::generics::runtime_bound;
+use crate::generics::{erased, runtime_bound};
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Statement};
 
@@ -64,8 +64,28 @@ fn camel_case(name: &str) -> String {
 }
 
 impl<'ir> ModuleCodegen<'ir> {
-    /// A function, a static member of its module's namespace, of its type, or of its impl's.
+    /// A function, a static member of its module's namespace, of its type, or of its impl's:
+    /// what its type parameters bound by a trait a closure meets are is known while it is.
     pub(crate) fn function(
+        &self,
+        function: &'ir Function,
+        member: Member<'ir>,
+    ) -> Option<Declaration> {
+        let parent = match member {
+            Member::Module => None,
+            Member::Inherent(parent)
+            | Member::TraitImpl { parent, .. }
+            | Member::TraitDefault(parent) => Some(parent),
+        };
+        let mut functions = parent.map(erased).unwrap_or_default();
+        functions.extend(erased(&function.generics));
+        let previous = self.erased.replace(functions);
+        let declared = self.declared_function(function, member);
+        self.erased.replace(previous);
+        declared
+    }
+
+    fn declared_function(
         &self,
         function: &'ir Function,
         member: Member<'ir>,

@@ -151,8 +151,14 @@ pub(super) fn param_text(param: &Param) -> String {
         None => "_ ".to_owned(),
     };
     let inout = if param.inout { "inout " } else { "" };
+    // A function a parameter takes may be kept, as a Rust closure may be.
+    let escaping = if matches!(param.ty, Type::Function { .. }) {
+        "@escaping "
+    } else {
+        ""
+    };
     format!(
-        "{label}{}: {inout}{}",
+        "{label}{}: {inout}{escaping}{}",
         identifier(&param.name),
         type_text(&param.ty)
     )
@@ -176,6 +182,17 @@ pub fn type_text(ty: &Type) -> String {
             format!("({})", parts.join(", "))
         }
         Type::Metatype(base) => format!("{}.Type", type_text(base)),
+        Type::Function {
+            params,
+            throws,
+            output,
+        } => {
+            let params: Vec<String> = params.iter().map(type_text).collect();
+            let throws = throws.as_ref().map_or_else(String::new, |thrown| {
+                format!(" throws({})", type_text(thrown))
+            });
+            format!("({}){throws} -> {}", params.join(", "), type_text(output))
+        }
         Type::Conforming => "Self".to_owned(),
         Type::Member {
             base,

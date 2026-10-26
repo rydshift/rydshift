@@ -53,6 +53,11 @@ pub fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut 
     }
 }
 
+/// Hands `visit` every expression of `value`, each after the expressions in it, `value` last.
+pub fn expression_tree(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
+    expression(value, visit);
+}
+
 fn block(block: &mut Block, visit: &mut dyn FnMut(&mut Expression)) {
     for statement in &mut block.statements {
         match statement {
