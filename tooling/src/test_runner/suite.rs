@@ -9,7 +9,7 @@ use super::arguments::{Config, RunnerError};
 use super::binaries::{BinaryReport, list_binaries, native_binaries, run_binary};
 use rydshift_ir::plugin::conformance::CheckReport;
 
-use super::check::check;
+use super::check::{Checked, check};
 use super::compare::EntryRunner;
 use super::fixtures::{FixtureCompilation, compile_fixtures};
 use super::identity::check_islands_identity;
@@ -149,8 +149,12 @@ pub(super) fn run_suite(
         &tools.back_end,
         root,
         &generated_directory,
-        &compiled,
-        &compiled_binaries,
+        &Checked {
+            krate: suite.package,
+            modules: &compiled,
+            entries,
+            binaries: &compiled_binaries,
+        },
         variant,
         config.verbose,
     )?;

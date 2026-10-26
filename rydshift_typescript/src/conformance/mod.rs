@@ -8,11 +8,12 @@ mod identity;
 mod packages;
 mod run;
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::ExitCode;
 
-use rydshift_ir::plugin::conformance::{Description, EntryNames, Layout, Strategy};
-use serde::Serialize;
+use rydshift_ir::plugin::conformance::{
+    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, Strategy, answer,
+};
 
 /// The fixture driver, which runs one entry of a module and writes the message of a panic that
 /// ends it to a file of its own.
@@ -22,67 +23,6 @@ const GLOBALS: &str = include_str!("../../conformance/globals.d.ts");
 
 /// Where the runner's output directories are, under the root, and this back end's files there.
 const SUPPORT: &str = "target/conformance/typescript";
-
-/// What a conformance command is told, as the runner writes it.
-#[derive(Default)]
-struct Arguments {
-    root: Option<PathBuf>,
-    out: Option<PathBuf>,
-    modules: Vec<String>,
-    binaries: Vec<String>,
-    /// Each published package the output imports: its specifier and where it was packaged.
-    packages: Vec<(String, PathBuf)>,
-    /// The options of the strategy the output was built with.
-    options: Vec<String>,
-    file: Option<PathBuf>,
-    entry: Option<String>,
-    panic_file: Option<PathBuf>,
-    plain: Option<PathBuf>,
-    islands: Option<PathBuf>,
-}
-
-impl Arguments {
-    fn parse(arguments: &[String]) -> Result<Arguments, String> {
-        let mut parsed = Arguments::default();
-        let mut rest = arguments.iter();
-        while let Some(argument) = rest.next() {
-            let mut value = || {
-                rest.next()
-                    .cloned()
-                    .ok_or_else(|| format!("{argument} needs a value"))
-            };
-            match argument.as_str() {
-                "--root" => parsed.root = Some(PathBuf::from(value()?)),
-                "--out" => parsed.out = Some(PathBuf::from(value()?)),
-                "--module" => parsed.modules.push(value()?),
-                "--binary" => parsed.binaries.push(value()?),
-                "--package" => {
-                    let written = value()?;
-                    let (specifier, directory) = written
-                        .split_once('=')
-                        .ok_or_else(|| format!("`{written}` is not <specifier>=<directory>"))?;
-                    parsed
-                        .packages
-                        .push((specifier.to_owned(), PathBuf::from(directory)));
-                }
-                "--option" => parsed.options.push(value()?),
-                "--file" => parsed.file = Some(PathBuf::from(value()?)),
-                "--entry" => parsed.entry = Some(value()?),
-                "--panic-file" => parsed.panic_file = Some(PathBuf::from(value()?)),
-                "--plain" => parsed.plain = Some(PathBuf::from(value()?)),
-                "--islands" => parsed.islands = Some(PathBuf::from(value()?)),
-                other => return Err(format!("unknown argument `{other}`")),
-            }
-        }
-        Ok(parsed)
-    }
-
-    fn root(&self) -> Result<&Path, String> {
-        self.root
-            .as_deref()
-            .ok_or_else(|| "--root is required".to_owned())
-    }
-}
 
 /// What the runner must know of TypeScript output.
 fn description() -> Description {
@@ -118,13 +58,6 @@ fn description() -> Description {
     }
 }
 
-/// Prints `value` as JSON.
-fn printed(value: &impl Serialize) -> Result<(), String> {
-    let text = serde_json::to_string(value).map_err(|error| error.to_string())?;
-    println!("{text}");
-    Ok(())
-}
-
 /// The support files the runner's runs of entries name, written under the root.
 fn prepare(root: &Path) -> Result<(), String> {
     let support = root.join(SUPPORT);
@@ -138,26 +71,36 @@ fn prepare(root: &Path) -> Result<(), String> {
     check::build_runtime(root)
 }
 
+/// The TypeScript back end's answers to the conformance runner.
+struct TypeScriptConformance;
+
+impl Conformance for TypeScriptConformance {
+    fn describe(&self) -> Description {
+        description()
+    }
+
+    fn prepare(&self, arguments: &Arguments) -> Result<(), String> {
+        prepare(arguments.root()?)
+    }
+
+    fn check(&self, arguments: &Arguments) -> Result<CheckReport, String> {
+        check::check(arguments)
+    }
+
+    fn run_entry(&self, arguments: &Arguments) -> Result<(), String> {
+        run::entry(arguments)
+    }
+
+    fn run_binary(&self, arguments: &Arguments) -> Result<(), String> {
+        run::binary(arguments)
+    }
+
+    fn identical(&self, arguments: &Arguments) -> Result<Option<String>, String> {
+        identity::difference_of(arguments)
+    }
+}
+
 /// Answers `<plugin> conformance <command> <arguments>`.
 pub fn main(arguments: &[String]) -> ExitCode {
-    let Some((command, rest)) = arguments.split_first() else {
-        eprintln!("error: conformance needs a command");
-        return ExitCode::from(2);
-    };
-    let answered = Arguments::parse(rest).and_then(|arguments| match command.as_str() {
-        "describe" => printed(&description()),
-        "prepare" => prepare(arguments.root()?),
-        "check" => printed(&check::check(&arguments)?),
-        "run-entry" => run::entry(&arguments),
-        "run-binary" => run::binary(&arguments),
-        "identical" => printed(&identity::difference_of(&arguments)?),
-        other => Err(format!("unknown conformance command `{other}`")),
-    });
-    match answered {
-        Ok(()) => ExitCode::SUCCESS,
-        Err(message) => {
-            eprintln!("error: {message}");
-            ExitCode::FAILURE
-        }
-    }
+    answer(&TypeScriptConformance, arguments)
 }

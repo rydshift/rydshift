@@ -6,10 +6,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-use rydshift_ir::plugin::conformance::CheckReport;
+use rydshift_ir::plugin::conformance::{Arguments, CheckReport};
 
 use super::packages::{Read, resolutions};
-use super::{Arguments, SUPPORT, description};
+use super::{SUPPORT, description};
 
 /// The configuration written beside the generated files.
 const TSCONFIG: &str = "tsconfig.json";

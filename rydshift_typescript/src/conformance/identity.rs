@@ -5,9 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::plugin::conformance::written;
-
-use super::Arguments;
+use rydshift_ir::plugin::conformance::{Arguments, written};
 
 /// How a module that calls a kernel imports the runtime's kernels.
 const KERNELS_IMPORT: &str = "import { Kernels } from \"@rydshift/mirror/kernels\";";

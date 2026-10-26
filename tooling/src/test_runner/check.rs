@@ -1,6 +1,7 @@
 //! The back end's check of a build's output, which it attributes to the fixture modules and
 //! binaries it is in.
 
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use rydshift_ir::plugin::conformance::CheckReport;
@@ -9,22 +10,39 @@ use super::arguments::RunnerError;
 use super::process::{BackEnd, TOOL_TIMEOUT, process_failure, run_command};
 use super::published::Variant;
 
-/// Checks the modules and binaries the build of `variant` wrote under `output`.
+/// What the back end checks of a build: the crate it is of, and the modules, each with its
+/// entries, and the binaries it wrote.
+pub(super) struct Checked<'checked> {
+    pub(super) krate: &'checked str,
+    pub(super) modules: &'checked [String],
+    pub(super) entries: &'checked BTreeMap<String, Vec<String>>,
+    pub(super) binaries: &'checked [String],
+}
+
+/// Checks what the build of `variant` wrote under `output`.
 pub(super) fn check(
     back_end: &BackEnd,
     root: &Path,
     output: &Path,
-    modules: &[String],
-    binaries: &[String],
+    checked: &Checked<'_>,
     variant: &Variant,
     verbose: bool,
 ) -> Result<CheckReport, RunnerError> {
     let mut command = back_end.conformance("check", root);
-    command.arg("--out").arg(output);
-    for module in modules {
+    command
+        .arg("--out")
+        .arg(output)
+        .args(["--crate", checked.krate]);
+    for module in checked.modules {
         command.args(["--module", module]);
+        for entry in checked.entries.get(module).into_iter().flatten() {
+            command.arg("--case").arg(format!(
+                "{module}::{}",
+                back_end.description.entries.name(entry)
+            ));
+        }
     }
-    for binary in binaries {
+    for binary in checked.binaries {
         command.args(["--binary", binary]);
     }
     command.args(variant.conformance_arguments());

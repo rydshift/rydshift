@@ -5,9 +5,8 @@ use std::collections::BTreeMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
 
+use rydshift_ir::plugin::conformance::Arguments;
 use serde::Deserialize;
-
-use super::Arguments;
 
 /// An option that names the runtime otherwise than `@rydshift/mirror`: `runtime-as=<specifier>`.
 pub(super) const RUNTIME_AS: &str = "runtime-as=";

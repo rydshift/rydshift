@@ -123,6 +123,9 @@ pub(super) fn run_binary(
     let description = &back_end.description;
     let mut generated_command = back_end.conformance("run-binary", root);
     generated_command
+        .arg("--out")
+        .arg(output_directory)
+        .args(["--binary", name])
         .arg("--file")
         .arg(description.layout.binary_file(output_directory, name))
         .args(conformance_arguments);

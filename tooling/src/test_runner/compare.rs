@@ -324,6 +324,9 @@ impl EntryRunner<'_> {
         let description = &self.back_end.description;
         let mut generated_command = self.back_end.conformance("run-entry", self.root);
         generated_command
+            .arg("--out")
+            .arg(self.output_directory)
+            .args(["--module", module])
             .arg("--file")
             .arg(
                 description

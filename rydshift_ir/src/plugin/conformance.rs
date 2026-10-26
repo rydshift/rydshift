@@ -7,6 +7,7 @@
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+use std::process::ExitCode;
 
 use serde::{Deserialize, Serialize};
 
@@ -136,6 +137,137 @@ pub fn written(directory: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>, String> {
         }
     }
     Ok(found)
+}
+
+/// What a conformance command is told, as the runner writes it.
+#[derive(Default, Debug)]
+pub struct Arguments {
+    pub root: Option<PathBuf>,
+    pub out: Option<PathBuf>,
+    /// The library crate the output is of.
+    pub krate: Option<String>,
+    pub modules: Vec<String>,
+    pub binaries: Vec<String>,
+    /// Each entry of the modules the output is checked for, by its module.
+    pub cases: Vec<(String, String)>,
+    /// Each published package the output imports: its specifier and where it was packaged.
+    pub packages: Vec<(String, PathBuf)>,
+    /// The options of the strategy the output was built with.
+    pub options: Vec<String>,
+    pub file: Option<PathBuf>,
+    pub module: Option<String>,
+    pub entry: Option<String>,
+    pub panic_file: Option<PathBuf>,
+    pub plain: Option<PathBuf>,
+    pub islands: Option<PathBuf>,
+}
+
+impl Arguments {
+    pub fn parse(arguments: &[String]) -> Result<Arguments, String> {
+        let mut parsed = Arguments::default();
+        let mut rest = arguments.iter();
+        while let Some(argument) = rest.next() {
+            let mut value = || {
+                rest.next()
+                    .cloned()
+                    .ok_or_else(|| format!("{argument} needs a value"))
+            };
+            match argument.as_str() {
+                "--root" => parsed.root = Some(PathBuf::from(value()?)),
+                "--out" => parsed.out = Some(PathBuf::from(value()?)),
+                "--crate" => parsed.krate = Some(value()?),
+                "--module" => {
+                    let module = value()?;
+                    parsed.modules.push(module.clone());
+                    parsed.module = Some(module);
+                }
+                "--binary" => parsed.binaries.push(value()?),
+                "--case" => {
+                    let written = value()?;
+                    let (module, entry) = written
+                        .split_once("::")
+                        .ok_or_else(|| format!("`{written}` is not <module>::<entry>"))?;
+                    parsed.cases.push((module.to_owned(), entry.to_owned()));
+                }
+                "--package" => {
+                    let written = value()?;
+                    let (specifier, directory) = written
+                        .split_once('=')
+                        .ok_or_else(|| format!("`{written}` is not <specifier>=<directory>"))?;
+                    parsed
+                        .packages
+                        .push((specifier.to_owned(), PathBuf::from(directory)));
+                }
+                "--option" => parsed.options.push(value()?),
+                "--file" => parsed.file = Some(PathBuf::from(value()?)),
+                "--entry" => parsed.entry = Some(value()?),
+                "--panic-file" => parsed.panic_file = Some(PathBuf::from(value()?)),
+                "--plain" => parsed.plain = Some(PathBuf::from(value()?)),
+                "--islands" => parsed.islands = Some(PathBuf::from(value()?)),
+                other => return Err(format!("unknown argument `{other}`")),
+            }
+        }
+        Ok(parsed)
+    }
+
+    pub fn root(&self) -> Result<&Path, String> {
+        required(self.root.as_deref(), "--root")
+    }
+}
+
+/// What a command was given for `name`, which it needs.
+pub fn required<'value, T: ?Sized>(
+    value: Option<&'value T>,
+    name: &str,
+) -> Result<&'value T, String> {
+    value.ok_or_else(|| format!("{name} is required"))
+}
+
+/// A back end's answers to the conformance runner.
+pub trait Conformance {
+    /// What the runner must know of the back end's output.
+    fn describe(&self) -> Description;
+    /// Readies what the output runs on.
+    fn prepare(&self, arguments: &Arguments) -> Result<(), String>;
+    /// What is wrong with a build's output.
+    fn check(&self, arguments: &Arguments) -> Result<CheckReport, String>;
+    /// Runs one entry of a module as the process the runner compares with Rust's.
+    fn run_entry(&self, arguments: &Arguments) -> Result<(), String>;
+    /// Runs a binary as the process the runner compares with Rust's.
+    fn run_binary(&self, arguments: &Arguments) -> Result<(), String>;
+    /// What differs between a build and the same build opted in to islands, if anything.
+    fn identical(&self, arguments: &Arguments) -> Result<Option<String>, String>;
+}
+
+/// Prints `value` as JSON.
+fn printed(value: &impl Serialize) -> Result<(), String> {
+    let text = serde_json::to_string(value).map_err(|error| error.to_string())?;
+    println!("{text}");
+    Ok(())
+}
+
+/// Answers `<plugin> conformance <command> <arguments>` with `conformance`.
+pub fn answer(conformance: &impl Conformance, arguments: &[String]) -> ExitCode {
+    let Some((command, rest)) = arguments.split_first() else {
+        eprintln!("error: conformance needs a command");
+        return ExitCode::from(2);
+    };
+    let answered = Arguments::parse(rest).and_then(|arguments| match command.as_str() {
+        "describe" => printed(&conformance.describe()),
+        "prepare" => conformance.prepare(&arguments),
+        "check" => printed(&conformance.check(&arguments)?),
+        "run-entry" => conformance.run_entry(&arguments),
+        "run-binary" => conformance.run_binary(&arguments),
+        "identical" => printed(&conformance.identical(&arguments)?),
+        other => Err(format!("unknown conformance command `{other}`")),
+    });
+    match answered {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(message) => {
+            eprintln!("error: {message}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
 #[cfg(test)]

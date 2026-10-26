@@ -5,8 +5,10 @@
 use std::path::Path;
 use std::process::Command;
 
+use rydshift_ir::plugin::conformance::{Arguments, required};
+
+use super::SUPPORT;
 use super::packages::import_map;
-use super::{Arguments, SUPPORT};
 
 /// An option for output whose modules name one another by other than their files, which Deno
 /// resolves only with sloppy imports.
@@ -46,10 +48,6 @@ fn become_process(mut command: Command) -> Result<(), String> {
         .status()
         .map_err(|error| format!("cannot run {command:?}: {error}"))?;
     std::process::exit(status.code().unwrap_or(1))
-}
-
-fn required<'value, T: ?Sized>(value: Option<&'value T>, name: &str) -> Result<&'value T, String> {
-    value.ok_or_else(|| format!("{name} is required"))
 }
 
 /// Runs one entry of a module through the fixture driver, which writes the message of a panic
