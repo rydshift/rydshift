@@ -28,7 +28,14 @@ pub(super) fn check_layouts(
     back_end: &BackEnd,
     config: &Config,
 ) -> Result<Vec<LayoutReport>, RunnerError> {
-    let crates = list_fixtures(&root.join("fixtures/crates"))?;
+    let crates: Vec<_> = list_fixtures(&root.join("fixtures/crates"))?
+        .into_iter()
+        .filter(|fixture| {
+            fixture
+                .file_name()
+                .is_some_and(|name| back_end.landed.layout(&name.to_string_lossy()))
+        })
+        .collect();
     run_in_pool(crates, config.jobs, |fixture| {
         let name = fixture
             .file_name()

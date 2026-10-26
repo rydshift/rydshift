@@ -7,6 +7,7 @@ use std::process::{Command, ExitStatus};
 
 use super::arguments::{Config, RunnerError};
 use super::fixture_modules::fixture_modules;
+use super::landed::landing_package;
 use super::process::{
     BUILD_TIMEOUT, BackEnd, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure,
     remove_directory, require_success, run_command, text,
@@ -174,10 +175,24 @@ pub(super) fn compile_fixtures(
 ) -> Result<FixtureCompilation, RunnerError> {
     remove_directory(output_directory)?;
     let package_directory = PathBuf::from(suite.directory);
+    // A back end still landing builds a package of only what it is held to: one module it
+    // cannot translate leaves the whole crate unwritten.
+    let manifest = if tools.back_end.landed.is_listed() {
+        landing_package(
+            &tools.back_end.output(&tools.root, "landing"),
+            &tools.root,
+            suite,
+            modules,
+            binaries,
+        )?
+        .join("Cargo.toml")
+    } else {
+        package_directory.join("Cargo.toml")
+    };
     let mut command = tools.rydshift.command(&tools.back_end, "build");
     command
         .arg("--manifest-path")
-        .arg(package_directory.join("Cargo.toml"))
+        .arg(manifest)
         .arg("--out")
         .arg(output_directory);
     if let Some(registry) = &variant.registry {

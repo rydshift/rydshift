@@ -249,7 +249,11 @@ code in the parity suite and the vanilla playground.
   does the same through the runtime's `Future.drive`.
   `fail/` holds programs the compiler must reject, each a single file or a package directory.
   `crates/` holds packages that pin the output layout: each lists in its `layout/<back end>.txt`
-  every file its build writes with that back end.
+  every file its build writes with that back end. `landed/<back end>.txt` lists what a back end
+  that is still landing is held to (`test_runner/landed.rs`): only those modules, binaries,
+  published runs, reject fixtures and layouts run for it, and its suites are built from a
+  package of only the modules listed, whose sources are the suite's own, since one module a
+  back end cannot translate leaves its whole crate unwritten.
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
   in to islands: its modules have functions set aside for an island. `wrapping/` is one
   (`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the

@@ -264,7 +264,14 @@ pub(super) fn check_rejections(
     back_end: &BackEnd,
     config: &Config,
 ) -> Result<Vec<RejectReport>, RunnerError> {
-    let fixtures = list_fixtures(&root.join("fixtures/fail"))?;
+    let fixtures: Vec<_> = list_fixtures(&root.join("fixtures/fail"))?
+        .into_iter()
+        .filter(|fixture| {
+            fixture
+                .file_stem()
+                .is_some_and(|name| back_end.landed.rejection(&name.to_string_lossy()))
+        })
+        .collect();
     let judged = run_in_pool(fixtures, config.jobs, |fixture| {
         let Some(Rejection {
             name,

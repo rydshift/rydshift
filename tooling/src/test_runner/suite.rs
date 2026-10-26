@@ -80,6 +80,9 @@ pub(super) fn run_suite(
     let root = tools.root.as_path();
     let binary_names = if config.is_full() {
         list_binaries(root, suite)?
+            .into_iter()
+            .filter(|binary| tools.back_end.landed.binary(suite.package, binary))
+            .collect()
     } else {
         Vec::new()
     };

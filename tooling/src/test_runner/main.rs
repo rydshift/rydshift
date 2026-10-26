@@ -8,6 +8,7 @@ mod compare;
 mod fixture_modules;
 mod fixtures;
 mod identity;
+mod landed;
 mod layouts;
 mod pool;
 mod process;
@@ -75,18 +76,28 @@ fn run(config: Config) -> Result<bool, RunnerError> {
 /// Runs every suite with the back end of `tools`, and reports what each did.
 fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<bool, RunnerError> {
     let mut reports = Vec::new();
+    let landed = |suite: &Suite| -> Vec<String> {
+        select_modules(config, suite, entries)
+            .into_iter()
+            .filter(|module| tools.back_end.landed.module(suite.package, module))
+            .collect()
+    };
     for suite in SUITES {
-        let modules = select_modules(config, suite, entries);
+        let modules = landed(suite);
         // A suite of binaries alone runs whenever binaries do.
-        let binaries_only =
-            suite.run == Run::Binaries && config.is_full() && config.names_suite(suite.package);
+        let binaries_only = suite.run == Run::Binaries
+            && config.is_full()
+            && config.names_suite(suite.package)
+            && tools.back_end.landed.any_binary(suite.package);
         let Some(suite_entries) = entries
             .get(suite.package)
             .filter(|_| !modules.is_empty() || binaries_only)
         else {
             continue;
         };
-        let republished = published::has_published(suite) && config.is_full();
+        let republished = published::has_published(suite)
+            && config.is_full()
+            && tools.back_end.landed.published(suite.package);
         let named = republished.then(|| modules.clone());
         reports.push(run_suite(
             suite,
@@ -102,14 +113,8 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
         if config.is_full() {
             for strategy in strategies::strategies_of(&tools.back_end, suite) {
                 let variant = strategies::variant(strategy, &tools.back_end, &tools.root)?;
-                let mut report = run_suite(
-                    suite,
-                    select_modules(config, suite, entries),
-                    suite_entries,
-                    tools,
-                    config,
-                    &variant,
-                )?;
+                let mut report =
+                    run_suite(suite, landed(suite), suite_entries, tools, config, &variant)?;
                 report.name_for(&strategy.suffix);
                 reports.push(report);
             }
