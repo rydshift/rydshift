@@ -29,6 +29,11 @@ public final class Vec<T> {
         elements.isEmpty
     }
 
+    /// The place of the element at `index`, which is in range: what `iter_mut` yields of it.
+    public func place(_ index: Swift.Int) -> MutRef<T> {
+        MutRef(get: { self.elements[index] }, set: { self.elements[index] = $0 })
+    }
+
     public func push(_ value: T) {
         elements.append(value)
     }

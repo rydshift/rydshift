@@ -262,6 +262,40 @@ impl Printer {
                 self.block(body);
                 self.line("}");
             }
+            Statement::ForIn {
+                label,
+                name,
+                ty,
+                sequence,
+                body,
+            } => {
+                self.line(&format!(
+                    "{}for {}: {} in {} {{",
+                    label_text(label.as_deref()),
+                    identifier(name),
+                    type_text(ty),
+                    self.expression(sequence, Position::Alone)
+                ));
+                self.block(body);
+                self.line("}");
+            }
+            Statement::WhileLet {
+                label,
+                name,
+                ty,
+                value,
+                body,
+            } => {
+                self.line(&format!(
+                    "{}while let {}: {} = {} {{",
+                    label_text(label.as_deref()),
+                    identifier(name),
+                    type_text(ty),
+                    self.expression(value, Position::Alone)
+                ));
+                self.block(body);
+                self.line("}");
+            }
             Statement::Break(label) => match label {
                 Some(label) => self.line(&format!("break {label}")),
                 None => self.line("break"),

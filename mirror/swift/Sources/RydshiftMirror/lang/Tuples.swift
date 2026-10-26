@@ -1,0 +1,137 @@
+// The standard library's impls for tuples of two fields or more, each over the impls of its
+// fields, in their order. A witness of a tuple is a type no value is made of: Swift declares
+// type packs in structs alone.
+
+/// `Debug`: the fields between parentheses, as `debug_tuple("")` writes them.
+public struct TupleDebug<each Field: DebugWitness>: DebugWitness {
+    public typealias Value = (repeat (each Field).Value)
+
+    public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        var fields: [DynDebug] = []
+        for (field, witness) in repeat (each value, (each Field).self) {
+            fields.append(DynDebug { (inner: Formatter) throws(Panic) in try witness.fmt(field, inner) })
+        }
+        return try Formatter.debugTuple(formatter, Str(""), fields)
+    }
+}
+
+public struct TupleClone<each Field: CloneWitness>: CloneWitness {
+    public typealias Value = (repeat (each Field).Value)
+
+    public static func clone(_ value: Value) throws(Panic) -> Value {
+        (repeat try (each Field).clone(each value))
+    }
+}
+
+public struct TupleCopy<each Field: CopyWitness>: CopyWitness {
+    public typealias Value = (repeat (each Field).Value)
+}
+
+/// `PartialEq`: `eq` while each field is equal, and `ne` until one is not, as Rust's chain
+/// `&&` and `||` over its fields.
+public struct TuplePartialEq<each Field: PartialEqWitness>: PartialEqWitness {
+    public typealias Value = (repeat (each Field).Value)
+    public typealias Other = (repeat (each Field).Other)
+
+    public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            if !(try witness.eq(field, compared)) { return false }
+        }
+        return true
+    }
+
+    public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            if try witness.ne(field, compared) { return true }
+        }
+        return false
+    }
+}
+
+/// `PartialOrd`, lexically: `partial_cmp` field by field until one is not equal, and each
+/// comparison the chaining comparison of each field but the last, whose own it is.
+public struct TuplePartialOrd<each Field: PartialOrdWitness>: PartialOrdWitness {
+    public typealias Value = (repeat (each Field).Value)
+    public typealias Other = (repeat (each Field).Other)
+
+    public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            let ordering = try witness.partialCmp(field, compared)
+            if ordering != .Equal { return ordering }
+        }
+        return .Equal
+    }
+
+    // Each comparison loops over the fields itself: Swift's compiler fails on a tuple of a
+    // type pack handed to another function.
+    public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        var remaining = 0
+        for _ in repeat each value { remaining += 1 }
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            remaining -= 1
+            if remaining == 0 { return try witness.lt(field, compared) }
+            if let decided = try witness.chainingLess(field, compared) { return decided }
+        }
+        return false
+    }
+
+    public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        var remaining = 0
+        for _ in repeat each value { remaining += 1 }
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            remaining -= 1
+            if remaining == 0 { return try witness.le(field, compared) }
+            if let decided = try witness.chainingLess(field, compared) { return decided }
+        }
+        return false
+    }
+
+    public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        var remaining = 0
+        for _ in repeat each value { remaining += 1 }
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            remaining -= 1
+            if remaining == 0 { return try witness.gt(field, compared) }
+            if let decided = try witness.chainingGreater(field, compared) { return decided }
+        }
+        return false
+    }
+
+    public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        var remaining = 0
+        for _ in repeat each value { remaining += 1 }
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            remaining -= 1
+            if remaining == 0 { return try witness.ge(field, compared) }
+            if let decided = try witness.chainingGreater(field, compared) { return decided }
+        }
+        return false
+    }
+
+    public static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            if let decided = try witness.chainingLess(field, compared) { return decided }
+        }
+        return nil
+    }
+
+    public static func chainingGreater(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            if let decided = try witness.chainingGreater(field, compared) { return decided }
+        }
+        return nil
+    }
+}
+
+/// `Ord`: `cmp` field by field until one is not equal.
+public struct TupleOrd<each Field: OrdWitness>: OrdWitness {
+    public typealias Value = (repeat (each Field).Value)
+
+    public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
+        for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
+            let ordering = try witness.cmp(field, compared)
+            if ordering != .Equal { return ordering }
+        }
+        return .Equal
+    }
+}

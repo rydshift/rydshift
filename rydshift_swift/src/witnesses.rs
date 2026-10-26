@@ -105,8 +105,23 @@ impl ModuleCodegen<'_> {
                     }
                 })
             }
-            ProofSource::Builtin
-            | ProofSource::AssociatedTypeBound { .. }
+            ProofSource::Builtin => {
+                // The compiler's own `Clone` and `Copy` of a tuple are those of its fields.
+                if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
+                    Witnessed::of(proof.trait_ref.trait_id)
+                    && matches!(proof.trait_ref.self_ty, Type::Tuple(_))
+                {
+                    return self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span);
+                }
+                self.unsupported(
+                    Some(span),
+                    &format!(
+                        "the compiler's own impl of `{:?}` of this type",
+                        proof.trait_ref.trait_id
+                    ),
+                )
+            }
+            ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_) => {
@@ -246,6 +261,50 @@ impl ModuleCodegen<'_> {
                     return unsupported();
                 }
             },
+            Type::Std(StdType::Option, arguments) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => {
+                    let payload = arguments
+                        .iter()
+                        .take(1)
+                        .map(|payload| self.swift_type(payload, Some(span)));
+                    Runtime::Option
+                        .ty(payload.collect::<Option<_>>()?)
+                        .member(name, vec![nested(0)?])
+                }
+                Witnessed::Format(_) => return unsupported(),
+            },
+            Type::Tuple(fields) if let [field] = fields.as_slice() => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq => Runtime::Tuple1
+                    .ty(vec![self.swift_type(field, Some(span))?])
+                    .member(name, vec![nested(0)?]),
+                Witnessed::Format(_) | Witnessed::PartialOrd | Witnessed::Ord => {
+                    return unsupported();
+                }
+            },
+            Type::Tuple(fields) if fields.len() > 1 => {
+                let runtime = match witnessed {
+                    Witnessed::Format(FmtTrait::Debug) => Runtime::TupleDebug,
+                    Witnessed::Clone => Runtime::TupleClone,
+                    Witnessed::Copy => Runtime::TupleCopy,
+                    Witnessed::PartialEq => Runtime::TuplePartialEq,
+                    Witnessed::PartialOrd => Runtime::TuplePartialOrd,
+                    Witnessed::Ord => Runtime::TupleOrd,
+                    Witnessed::Format(_) => return unsupported(),
+                };
+                let mut witnesses = Vec::new();
+                for index in 0..fields.len() {
+                    witnesses.push(nested(index)?);
+                }
+                runtime_type(runtime, witnesses)
+            }
             Type::Std(StdType::Ordering, _) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::Clone

@@ -129,7 +129,12 @@ code in the parity suite and the vanilla playground.
   whose `Value` is the bound's type, and a parameter of its metatype after the function's own,
   which a call passes the witness its proof selects (`witnesses.rs`): the crate's impl's, at
   the proof's types and nested proofs, or the runtime's, a generic one at the witnesses its
-  nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). Every function and
+  nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). A tuple's are
+  structs over a type pack of its fields' witnesses (`lang/Tuples.swift`: `TupleDebug`,
+  `TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
+  `Option<T>`. A `for` loop (`body/loops.rs`) is Swift's own over an array's or a vector's
+  elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
+  an iterator of the crate's impl's `next` gives. Every function and
   closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
   `conformance/` answers the conformance runner: it builds the runtime with SwiftPM, compiles a

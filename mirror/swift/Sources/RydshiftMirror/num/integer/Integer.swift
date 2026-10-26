@@ -1,5 +1,19 @@
 /// What every integer type of Rust does, for each width: `Integer<Swift.Int32>` is `i32`.
 public enum Integer<T: FixedWidthInteger> {
+    /// The first item of the range `start..end`: none where it is empty.
+    @inlinable
+    public static func rangeStart(_ start: T, _ end: T) -> T? {
+        start < end ? start : nil
+    }
+
+    /// The item after `item` of a range that ends at `end`, which `item` is below, so the
+    /// step cannot overflow.
+    @inlinable
+    public static func rangeNext(_ item: T, _ end: T) -> T? {
+        let next = item &+ 1
+        return next < end ? next : nil
+    }
+
     /// `+` with overflow checks.
     @inlinable
     public static func add(_ lhs: T, _ rhs: T) throws(Panic) -> T {

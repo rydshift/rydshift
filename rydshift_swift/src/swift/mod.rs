@@ -188,6 +188,22 @@ pub enum Statement {
         label: Option<String>,
         body: Vec<Statement>,
     },
+    /// `for name: ty in sequence { .. }`.
+    ForIn {
+        label: Option<String>,
+        name: String,
+        ty: Type,
+        sequence: Expression,
+        body: Vec<Statement>,
+    },
+    /// `while let name: ty = value { .. }`: until `value`, an optional, is `nil`.
+    WhileLet {
+        label: Option<String>,
+        name: String,
+        ty: Type,
+        value: Expression,
+        body: Vec<Statement>,
+    },
     Break(Option<String>),
     Continue(Option<String>),
     /// `if case .name(let a, _) = value { .. }`: a binding of each field named, `_` for each

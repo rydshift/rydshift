@@ -21,6 +21,11 @@ pub(crate) struct Matched {
 }
 
 impl Matched {
+    /// Whether the pattern asks anything of the value, so that it may not match.
+    pub(crate) fn refutable(&self) -> bool {
+        !self.conditions.is_empty()
+    }
+
     /// Asks that `condition` holds.
     pub(crate) fn condition(&mut self, condition: SwiftExpression) {
         self.conditions.push(condition);

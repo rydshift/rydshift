@@ -94,6 +94,7 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Block(_)
             | ExpressionKind::If { .. }
             | ExpressionKind::Loop { .. }
+            | ExpressionKind::For { .. }
             | ExpressionKind::Labelled { .. }
             | ExpressionKind::Break { .. }
             | ExpressionKind::Continue { .. }
@@ -120,7 +121,6 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Cast(_) => self.module.unsupported(Some(span), "a cast"),
             ExpressionKind::Coerce { kind, operand } => self.coerce(kind, operand, span, out),
             ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
-            ExpressionKind::For { .. } => self.module.unsupported(Some(span), "a `for` loop"),
             ExpressionKind::CallValue { .. } => {
                 self.module.unsupported(Some(span), "a call of a value")
             }

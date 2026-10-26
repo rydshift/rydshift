@@ -49,7 +49,17 @@ impl<'ir> Lowering<'ir, '_> {
             return self.value(place, out);
         }
         let target = self.place(place, out)?;
-        let ty = self.ty(&place.ty, span)?;
+        self.place_reference(target, &place.ty, span)
+    }
+
+    /// The `MutRef` of the Swift place `target`, of `ty`: it reads and writes the place.
+    pub(crate) fn place_reference(
+        &mut self,
+        target: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let ty = self.ty(ty, span)?;
         let written = self.fresh("written");
         Some(SwiftExpression::Call {
             callee: Box::new(Runtime::MutRef.value()),

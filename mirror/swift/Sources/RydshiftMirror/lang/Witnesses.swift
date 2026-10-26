@@ -80,9 +80,25 @@ public protocol PartialOrdWitness {
     static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
     static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
     static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    /// `PartialOrd::__chaining_less`, which a tuple compares each field but its last by: nil
+    /// where the two are equal, and otherwise whether `value` is less.
+    static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool?
+    /// `PartialOrd::__chaining_greater`: the same for greater.
+    static func chainingGreater(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool?
 }
 
 extension PartialOrdWitness {
+    /// Rust's default: one `partial_cmp`, unordered being neither less nor greater.
+    public static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+        let ordering = try partialCmp(value, other)
+        return ordering == .Equal ? nil : ordering == .Less
+    }
+
+    public static func chainingGreater(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+        let ordering = try partialCmp(value, other)
+        return ordering == .Equal ? nil : ordering == .Greater
+    }
+
     public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
         try partialCmp(value, other) == .Less
     }
@@ -157,4 +173,15 @@ public enum Ordered<T: Comparable>: PartialOrdWitness, OrdWitness {
 
     @inlinable
     public static func ge(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value >= other }
+
+    /// A primitive's own: equal, or else `<`.
+    @inlinable
+    public static func chainingLess(_ value: T, _ other: T) throws(Panic) -> Swift.Bool? {
+        value == other ? nil : value < other
+    }
+
+    @inlinable
+    public static func chainingGreater(_ value: T, _ other: T) throws(Panic) -> Swift.Bool? {
+        value == other ? nil : value > other
+    }
 }

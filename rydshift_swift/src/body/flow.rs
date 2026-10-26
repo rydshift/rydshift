@@ -1,7 +1,5 @@
 //! Where control goes: blocks' values, `if`s, loops, `break`s, `return`s and assignments.
 
-//! Expressions, as values and into where their values go.
-
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
@@ -32,6 +30,16 @@ impl<'ir> Lowering<'ir, '_> {
             }
             ExpressionKind::Match { scrutinee, arms } => {
                 self.lower_match(scrutinee, arms, dest, out)
+            }
+            ExpressionKind::For {
+                id,
+                item,
+                iterable,
+                body,
+                iterator,
+            } => {
+                self.for_loop(*id, item, iterable, body, iterator.as_ref(), out)?;
+                self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::If {
                 condition,
@@ -197,7 +205,6 @@ impl<'ir> Lowering<'ir, '_> {
             | ExpressionKind::Yield(_)
             | ExpressionKind::Try { .. }
             | ExpressionKind::Temporary { .. }
-            | ExpressionKind::For { .. }
             | ExpressionKind::Borrow { .. }
             | ExpressionKind::Deref(_)
             | ExpressionKind::Tuple(_)

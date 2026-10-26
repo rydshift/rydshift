@@ -11,6 +11,7 @@ mod coercions;
 mod expressions;
 mod flow;
 mod literals;
+mod loops;
 mod operators;
 mod patterns;
 mod references;

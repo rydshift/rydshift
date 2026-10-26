@@ -1,0 +1,370 @@
+//! `for` loops, by what they iterate: an array or a vector is Swift's own loop over its
+//! elements, an integer range a loop over the integers it holds, and an iterator of the crate's
+//! a loop over what its impl's `next` gives.
+
+use rydshift_ir::call::{CallItem, Proof, ProofSource, StdTraitMethodName, TraitMethodId};
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::item::Param;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::{SpanId, TargetId};
+use rydshift_ir::types::Type;
+
+use super::patterns::Matched;
+use super::{Dest, Lowering, Target};
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::changed_in_place;
+
+/// How a loop reaches each item of what it iterates.
+enum Iterated<'ir> {
+    /// Swift's own loop over the elements of an array, or of a vector's.
+    Elements(SwiftExpression),
+    /// The place of each element of a vector, borrowed mutably.
+    Places(SwiftExpression),
+    /// The integers from `start` up to `end`.
+    Integers(Bounds<'ir>),
+    /// What the `next` of the impl `proof` selects gives of the iterator in `place`.
+    Next { proof: &'ir Proof, place: Place },
+}
+
+/// The bounds of an integer range, which the loop evaluates once, in order.
+struct Bounds<'ir> {
+    start: &'ir Expression,
+    end: &'ir Expression,
+}
+
+/// Where an iterator of the crate's is, which its `next` changes.
+enum Place {
+    /// A variable of the loop's, holding the iterator it took.
+    Owned(SwiftExpression),
+    /// What the iterable borrows mutably.
+    Borrowed(SwiftExpression),
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    pub(crate) fn for_loop(
+        &mut self,
+        id: TargetId,
+        item: &'ir Param,
+        iterable: &'ir Expression,
+        body: &'ir Expression,
+        iterator: Option<&'ir Proof>,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let span = iterable.span;
+        let iterated = self.iterated(iterable, iterator, out)?;
+        let label = self.label();
+        self.targets.insert(
+            id,
+            Target {
+                label: label.clone(),
+                value: Dest::Discard,
+                broken: false,
+            },
+        );
+        let item_type = self.ty(&item.ty, item.span)?;
+        match iterated {
+            Iterated::Elements(sequence) => {
+                let (name, mut statements) = self.item_binding(item)?;
+                let _ = self.lower_into(body, &Dest::Discard, &mut statements);
+                out.push(Statement::ForIn {
+                    label: Some(label),
+                    name,
+                    ty: item_type,
+                    sequence,
+                    body: statements,
+                });
+            }
+            Iterated::Places(vector) => {
+                let index = self.fresh("index");
+                let (name, mut statements) = self.item_binding(item)?;
+                statements.insert(
+                    0,
+                    Statement::Let {
+                        name: name.clone(),
+                        ty: Some(item_type),
+                        value: Some(
+                            vector
+                                .clone()
+                                .member("place")
+                                .call(vec![SwiftExpression::Name(index.clone())]),
+                        ),
+                    },
+                );
+                let _ = self.lower_into(body, &Dest::Discard, &mut statements);
+                out.push(Statement::ForIn {
+                    label: Some(label),
+                    name: index,
+                    ty: SwiftType::named("Swift", &["Int"]),
+                    sequence: vector.member("elements").member("indices"),
+                    body: statements,
+                });
+            }
+            Iterated::Integers(bounds) => self.integer_loop(label, item, bounds, body, out)?,
+            Iterated::Next { proof, place } => {
+                let witness = self.witness(proof, span)?;
+                let receiver = match place {
+                    Place::Owned(variable) => {
+                        self.mutable_variable(variable, &iterable.ty, span)?
+                    }
+                    Place::Borrowed(reference) => reference,
+                };
+                let (name, mut statements) = self.item_binding(item)?;
+                let _ = self.lower_into(body, &Dest::Discard, &mut statements);
+                out.push(Statement::WhileLet {
+                    label: Some(label),
+                    name,
+                    ty: item_type,
+                    value: witness.member("next").call(vec![receiver]).tried(),
+                    body: statements,
+                });
+            }
+        }
+        self.targets.remove(&id);
+        Some(())
+    }
+
+    /// How the loop reaches the items of `iterable`, whose value is held where it must be.
+    fn iterated(
+        &mut self,
+        iterable: &'ir Expression,
+        iterator: Option<&'ir Proof>,
+        out: &mut Vec<Statement>,
+    ) -> Option<Iterated<'ir>> {
+        let span = iterable.span;
+        if let Some(proof) = iterator {
+            // An iterator is its own `IntoIterator`: the loop takes the iterator itself.
+            let taken = into_iterator_argument(iterable).unwrap_or(iterable);
+            return self.crate_iterator(proof, taken, out);
+        }
+        match (&iterable.kind, &iterable.ty) {
+            (ExpressionKind::Range { start, end }, Type::Std(StdType::Range, arguments))
+                if matches!(arguments.first(), Some(Type::Int(_))) =>
+            {
+                Some(Iterated::Integers(Bounds { start, end }))
+            }
+            (_, Type::Array { .. } | Type::Std(StdType::Vec, _)) => {
+                let value = self.value(iterable, out)?;
+                Some(Iterated::Elements(elements(value, &iterable.ty)))
+            }
+            (
+                _,
+                Type::Reference {
+                    mutable: false,
+                    pointee,
+                },
+            ) if matches!(**pointee, Type::Array { .. } | Type::Std(StdType::Vec, _)) => {
+                let value = self.value(iterable, out)?;
+                Some(Iterated::Elements(elements(value, pointee)))
+            }
+            (
+                _,
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                },
+            ) if matches!(&**pointee, Type::Std(StdType::Vec, arguments)
+                if arguments.first().is_some_and(changed_in_place)) =>
+            {
+                // A `&mut` of an object that changes in place is the object.
+                let value = self.value(iterable, out)?;
+                Some(Iterated::Elements(value.member("elements")))
+            }
+            (
+                _,
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                },
+            ) if matches!(**pointee, Type::Std(StdType::Vec, _)) => {
+                let value = self.value(iterable, out)?;
+                let vector = self.spill(value, out);
+                Some(Iterated::Places(vector))
+            }
+            _ => self
+                .module
+                .unsupported(Some(span), "a `for` loop over this iterable"),
+        }
+    }
+
+    /// The loop over the iterator of the crate's `taken`, which `proof` says how to step.
+    fn crate_iterator(
+        &mut self,
+        proof: &'ir Proof,
+        taken: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<Iterated<'ir>> {
+        let span = taken.span;
+        match (&proof.source, &taken.ty) {
+            (ProofSource::Local(_), Type::Adt(..)) => {
+                let value = self.value(taken, out)?;
+                let name = self.fresh("iterator");
+                let ty = self.ty(&taken.ty, span)?;
+                out.push(Statement::Var {
+                    name: name.clone(),
+                    ty: Some(ty),
+                    value: Some(value),
+                });
+                Some(Iterated::Next {
+                    proof,
+                    place: Place::Owned(SwiftExpression::Name(name)),
+                })
+            }
+            // `&mut I` steps the `I` it borrows, by the impl of `I` the proof holds.
+            (
+                ProofSource::Standard,
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                },
+            ) if matches!(**pointee, Type::Adt(..)) => {
+                let Some(inner) = proof
+                    .nested
+                    .first()
+                    .filter(|inner| matches!(inner.source, ProofSource::Local(_)))
+                else {
+                    return self
+                        .module
+                        .unsupported(Some(span), "a `for` loop over this iterator");
+                };
+                let reference = self.value(taken, out)?;
+                Some(Iterated::Next {
+                    proof: inner,
+                    place: Place::Borrowed(reference),
+                })
+            }
+            _ => self
+                .module
+                .unsupported(Some(span), "a `for` loop over this iterator"),
+        }
+    }
+
+    /// `for item in start..end`: each integer from `start` up to `end`, as the runtime's
+    /// `Integer` steps through them.
+    fn integer_loop(
+        &mut self,
+        label: String,
+        item: &'ir Param,
+        bounds: Bounds<'ir>,
+        body: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let item_type = self.ty(&item.ty, item.span)?;
+        let start = self.value(bounds.start, out)?;
+        let start = self.spill(start, out);
+        let end = self.value(bounds.end, out)?;
+        let end = self.spill(end, out);
+        let next = self.fresh("next");
+        let integers = |member: &str, arguments: Vec<SwiftExpression>| {
+            SwiftExpression::TypeName(Runtime::Integer.ty(vec![item_type.clone()]))
+                .member(member)
+                .call(arguments)
+        };
+        out.push(Statement::Var {
+            name: next.clone(),
+            ty: Some(SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                arguments: vec![item_type.clone()],
+            }),
+            value: Some(integers("rangeStart", vec![start, end.clone()])),
+        });
+        let (name, mut statements) = self.item_binding(item)?;
+        statements.insert(
+            0,
+            assign(
+                &next,
+                integers("rangeNext", vec![SwiftExpression::Name(name.clone()), end]),
+            ),
+        );
+        let _ = self.lower_into(body, &Dest::Discard, &mut statements);
+        out.push(Statement::WhileLet {
+            label: Some(label),
+            name,
+            ty: item_type,
+            value: SwiftExpression::Name(next),
+            body: statements,
+        });
+        Some(())
+    }
+
+    /// The name a loop binds each item to, and what its body begins with: a variable of the
+    /// item where Rust changes it, and the locals its pattern binds.
+    fn item_binding(&mut self, item: &'ir Param) -> Option<(String, Vec<Statement>)> {
+        let mut statements = Vec::new();
+        let bound = self.declare(item.local, item.span);
+        if self.variable(item.local) {
+            let ty = self.ty(&item.ty, item.span)?;
+            let variable = self.redeclare(item.local, &bound);
+            statements.push(Statement::Var {
+                name: variable,
+                ty: Some(ty),
+                value: Some(SwiftExpression::Name(bound.clone())),
+            });
+        }
+        if let Some(pattern) = &item.pattern {
+            let place = SwiftExpression::Name(self.local(item.local, item.span)?);
+            let mut matched = Matched::default();
+            self.pattern(pattern, place, &item.ty, item.span, &mut matched)?;
+            if matched.refutable() {
+                self.module.error(
+                    item.span,
+                    "rydshift: the pattern of a `for` loop's item may not match",
+                );
+                return None;
+            }
+            self.bind(matched, item.span, &mut statements)?;
+        }
+        Some((bound, statements))
+    }
+
+    /// A `&mut` of the iterator in `variable`, of `ty`, for its `next`.
+    fn mutable_variable(
+        &mut self,
+        variable: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if changed_in_place(ty) {
+            return Some(variable);
+        }
+        self.place_reference(variable, ty, span)
+    }
+}
+
+/// The argument of `IntoIterator::into_iter` that `iterable` calls, where it is that call.
+fn into_iterator_argument(iterable: &Expression) -> Option<&Expression> {
+    let ExpressionKind::Call { call, arguments } = &iterable.kind else {
+        return None;
+    };
+    let CallItem::TraitMethod {
+        method: TraitMethodId::Std(method),
+        ..
+    } = &call.item
+    else {
+        return None;
+    };
+    if method.trait_id != StdTrait::IntoIterator
+        || method.method != StdTraitMethodName::IntoIterator
+    {
+        return None;
+    }
+    match arguments.as_slice() {
+        [argument] => Some(argument),
+        _ => None,
+    }
+}
+
+/// The elements of `value`, an array or a vector.
+fn elements(value: SwiftExpression, ty: &Type) -> SwiftExpression {
+    match ty {
+        Type::Std(StdType::Vec, _) => value.member("elements"),
+        _ => value,
+    }
+}
+
+fn assign(variable: &str, value: SwiftExpression) -> Statement {
+    Statement::Assign {
+        target: SwiftExpression::Name(variable.to_owned()),
+        value,
+    }
+}
