@@ -302,7 +302,13 @@ impl<'ir> Lowering<'ir, '_> {
             }),
             value: Some(integers("rangeStart", vec![start, end.clone()])),
         });
-        let (name, mut statements) = self.param_binding(item)?;
+        let (bound, mut statements) = self.param_binding(item)?;
+        // The loop reads its item to step past it, which Swift cannot do of `_`.
+        let name = if bound == "_" {
+            self.fresh("item")
+        } else {
+            bound
+        };
         statements.insert(
             0,
             assign(
