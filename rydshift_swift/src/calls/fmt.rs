@@ -3,7 +3,8 @@
 use rydshift_ir::call::{Call, Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::format::{Align, Count, DebugHex, Placeholder};
-use rydshift_ir::std_item::fmt::{FmtFunction, FmtTrait};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::fmt::{FmtFunction, FmtTrait, FormatterMethod, Written};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -27,9 +28,9 @@ pub(crate) fn placeholder(placeholder: &Placeholder) -> SwiftExpression {
         optional(count.map(|count| {
             match count {
                 Count::Literal(value) => SwiftExpression::Implicit("literal".to_owned())
-                    .call(vec![integer(u128::from(value))]),
+                    .call(vec![SwiftExpression::index(usize::from(value))]),
                 Count::Argument(index) => SwiftExpression::Implicit("argument".to_owned())
-                    .call(vec![integer(u128::from(index))]),
+                    .call(vec![SwiftExpression::index(usize::from(index))]),
             }
         }))
     };
@@ -57,7 +58,7 @@ pub(crate) fn placeholder(placeholder: &Placeholder) -> SwiftExpression {
         arguments: vec![Argument::unlabelled(SwiftExpression::Call {
             callee: Box::new(Runtime::Placeholder.value()),
             arguments: vec![
-                labelled("argument", integer(widened(placeholder.argument))),
+                labelled("argument", SwiftExpression::index(placeholder.argument)),
                 labelled(
                     "fill",
                     SwiftExpression::Literal(Literal::Scalar(placeholder.fill)),
@@ -72,23 +73,6 @@ pub(crate) fn placeholder(placeholder: &Placeholder) -> SwiftExpression {
                 labelled("precision", count(placeholder.precision)),
             ],
         })],
-    }
-}
-
-/// `value` as the magnitude of an integer literal. No platform's `usize` is wider than 128
-/// bits, so it always fits.
-fn widened(value: usize) -> u128 {
-    u128::try_from(value).unwrap_or(u128::MAX)
-}
-
-/// A count or an index of a template, as Swift's `Int`.
-fn integer(value: u128) -> SwiftExpression {
-    SwiftExpression::Typed {
-        literal: Literal::Integer {
-            magnitude: value,
-            negative: false,
-        },
-        ty: SwiftType::named("Swift", &["Int"]),
     }
 }
 
@@ -172,42 +156,171 @@ impl<'ir> Lowering<'ir, '_> {
                 let text = self.one(arguments, span, out)?;
                 Some(Runtime::Arguments.value().call_labelled("text", text))
             }
+            FmtFunction::Write(written) => {
+                let [receiver, value] = arguments else {
+                    self.module.error(
+                        span,
+                        "rydshift: a write of other than one value to its writer",
+                    );
+                    return None;
+                };
+                if !matches!(
+                    receiver.ty.peel_references(),
+                    Type::Std(StdType::Formatter, _)
+                ) {
+                    return self
+                        .module
+                        .unsupported(Some(span), "a write to this writer");
+                }
+                let mut values = self
+                    .operands([receiver, value].into_iter(), out)?
+                    .into_iter();
+                let (Some(formatter), Some(value)) = (values.next(), values.next()) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a write of other than one value to its writer",
+                    );
+                    return None;
+                };
+                let method = match written {
+                    Written::Arguments => "writeFmt",
+                    Written::Text => "writeStr",
+                    Written::Char => "writeChar",
+                };
+                Some(formatter.member(method).call(vec![value]).tried())
+            }
+            FmtFunction::DebugStructFinish(_) => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a `Debug` of a struct without its formatter",
+                    );
+                    return None;
+                };
+                let rest: Vec<SwiftExpression> = values.collect();
+                let mut fields = Vec::new();
+                for (pair, proof) in rest.chunks(2).zip(&call.proofs) {
+                    let [name, value] = pair else {
+                        self.module.error(
+                            span,
+                            "rydshift: a field of a `Debug` of a struct without its name",
+                        );
+                        return None;
+                    };
+                    let shown = self.debug_of(value.clone(), proof, span, out)?;
+                    fields.push(SwiftExpression::Tuple(vec![name.clone(), shown]));
+                }
+                Some(
+                    Runtime::Formatter
+                        .value()
+                        .member("debugStruct")
+                        .call(vec![formatter, name, SwiftExpression::Array(fields)])
+                        .tried(),
+                )
+            }
+            FmtFunction::DebugTupleFinish(_) => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
+                    self.module
+                        .error(span, "rydshift: a `Debug` of a tuple without its formatter");
+                    return None;
+                };
+                let mut fields = Vec::new();
+                for (value, proof) in values.zip(&call.proofs) {
+                    fields.push(self.debug_of(value, proof, span, out)?);
+                }
+                Some(
+                    Runtime::Formatter
+                        .value()
+                        .member("debugTuple")
+                        .call(vec![formatter, name, SwiftExpression::Array(fields)])
+                        .tried(),
+                )
+            }
+            FmtFunction::Formatter(FormatterMethod::WriteStr) => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(formatter), Some(text)) = (values.next(), values.next()) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a `write_str` without its formatter and text",
+                    );
+                    return None;
+                };
+                Some(formatter.member("writeStr").call(vec![text]).tried())
+            }
             FmtFunction::ArgumentsAsStr
             | FmtFunction::Format
-            | FmtFunction::Write(_)
-            | FmtFunction::Formatter(_)
-            | FmtFunction::DebugStructFinish(_)
-            | FmtFunction::DebugTupleFinish(_)
+            | FmtFunction::Formatter(
+                FormatterMethod::Pad
+                | FormatterMethod::PadIntegral
+                | FormatterMethod::Alternate
+                | FormatterMethod::Width
+                | FormatterMethod::Precision
+                | FormatterMethod::Fill
+                | FormatterMethod::Align
+                | FormatterMethod::SignPlus
+                | FormatterMethod::SignMinus
+                | FormatterMethod::SignAwareZeroPad
+                | FormatterMethod::DebugStructFieldsFinish
+                | FormatterMethod::DebugStruct
+                | FormatterMethod::DebugTuple
+                | FormatterMethod::DebugList
+                | FormatterMethod::DebugSet
+                | FormatterMethod::DebugMap,
+            )
             | FmtFunction::Builder(..) => self
                 .module
-                .unsupported(Some(span), "this function of `std::fmt`"),
+                .unsupported(Some(span), &format!("`std::fmt`'s `{function:?}`")),
         }
     }
 
-    /// The runtime's `Argument` that writes `value` by the implementation `witness`. The value
-    /// is held where it is evaluated, which the argument then writes when it is formatted.
+    /// The runtime's `Argument` that writes `value` by the implementation `witness`.
     pub(crate) fn fmt_argument(
         &mut self,
         witness: &SwiftExpression,
         value: SwiftExpression,
         out: &mut Vec<Statement>,
     ) -> SwiftExpression {
+        self.written_by(Runtime::Argument, witness, value, out)
+    }
+
+    /// The runtime's `wrapper` that writes `value` by the implementation `witness`: an
+    /// `Argument`, or a `DynDebug`. The value is held where it is evaluated, which the wrapper
+    /// then writes when it is formatted.
+    pub(crate) fn written_by(
+        &mut self,
+        wrapper: Runtime,
+        witness: &SwiftExpression,
+        value: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) -> SwiftExpression {
         let value = self.spill(value, out);
         let formatter = self.fresh("formatter");
-        Runtime::Argument
-            .value()
-            .call(vec![SwiftExpression::Closure {
-                params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
-                throws: Some(panic_type()),
-                output: Runtime::FmtResult.ty(Vec::new()),
-                body: vec![Statement::Return(Some(
-                    witness
-                        .clone()
-                        .member("fmt")
-                        .call(vec![value, SwiftExpression::Name(formatter)])
-                        .tried(),
-                ))],
-            }])
+        wrapper.value().call(vec![SwiftExpression::Closure {
+            params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
+            throws: Some(panic_type()),
+            output: Runtime::FmtResult.ty(Vec::new()),
+            body: vec![Statement::Return(Some(
+                witness
+                    .clone()
+                    .member("fmt")
+                    .call(vec![value, SwiftExpression::Name(formatter)])
+                    .tried(),
+            ))],
+        }])
+    }
+
+    /// `value` as a `&dyn Debug`, which writes it by the impl `proof` selects.
+    fn debug_of(
+        &mut self,
+        value: SwiftExpression,
+        proof: &Proof,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let witness = self.fmt_witness(FmtTrait::Debug, proof, span)?;
+        Some(self.written_by(Runtime::DynDebug, &witness, value, out))
     }
 
     /// The value of the one argument of a call.
@@ -235,8 +348,8 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match &proof.source {
             ProofSource::Standard => self.standard_fmt(trait_id, &proof.trait_ref.self_ty, span),
-            ProofSource::Local(_)
-            | ProofSource::Builtin
+            ProofSource::Local(implementation) => self.local_witness(*implementation, span),
+            ProofSource::Builtin
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }

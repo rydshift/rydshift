@@ -62,21 +62,37 @@ internal: rydshift: Option without a payload type
 internal: rydshift: Option::unzip takes a pair
 internal: rydshift: `black_box` without a value
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
+internal: rydshift: a `Debug` of a struct without its formatter
+internal: rydshift: a `Debug` of a tuple without its formatter
 internal: rydshift: a `break` out of nothing the body holds
 internal: rydshift: a `continue` of nothing the body holds
 internal: rydshift: a `let` of a local its body does not declare
+internal: rydshift: a `let` of a pattern that may not match, with no `else`
+internal: rydshift: a `let` of a pattern with no value to match
+internal: rydshift: a `write_str` without its formatter and text
+internal: rydshift: a binding `let` of a pattern that is no binding
 internal: rydshift: a binding of a local its body does not declare
+internal: rydshift: a call of `Clone` or `Default` without its impl
 internal: rydshift: a call of a function the crate does not have
+internal: rydshift: a call of an operator's method without its impl
 internal: rydshift: a call of one argument with other than one
+internal: rydshift: a comparison of other than two values
 internal: rydshift: a compound assignment of a comparison
 internal: rydshift: a crate that links others was handed over without where they are kept
 internal: rydshift: a displayed panic without its `Display` impl
+internal: rydshift: a field of a `Debug` of a struct without its name
+internal: rydshift: a field of a type the crate does not declare
+internal: rydshift: a field step of what is no field
 internal: rydshift: a formatting argument without its impl
 internal: rydshift: a function the symbol table does not name
 internal: rydshift: a function with no path to it
 internal: rydshift: a local read before the Swift back end declared it
 internal: rydshift: a module came to the Swift back end with no namespace
 internal: rydshift: a pattern binds a local its body does not declare
+internal: rydshift: a pattern of a field its type does not declare
+internal: rydshift: a pattern of a payload its variant does not hold
+internal: rydshift: a pattern of a type the crate does not declare
+internal: rydshift: a struct with no variant
 internal: rydshift: a tagged variant without its value
 internal: rydshift: RangeFrom without a start value
 internal: rydshift: RangeFrom without an argument type
@@ -135,13 +151,19 @@ internal: rydshift: a string mutation without a receiver
 internal: rydshift: a sum or a product of what the resolver never hands on
 internal: rydshift: a temporary of type `{}` is dropped here, and temporary drops are not generated yet
 internal: rydshift: a text conversion without a value
+internal: rydshift: a trait impl the crate does not have
 internal: rydshift: a tree built without the layout it sorts by
 internal: rydshift: a tuple pattern of a field the tuple lacks
 internal: rydshift: a tuple pattern of what is no tuple
+internal: rydshift: a type of the crate's the Swift back end cannot name
+internal: rydshift: a type the symbol table does not name
 internal: rydshift: a union is translated only where its values stay in an island
+internal: rydshift: a value of a type the crate does not declare
 internal: rydshift: a value of type `{}` is dropped at the end of a scope that is not generated yet
 internal: rydshift: a value that is not one value of the machine was selected to cross to an island as one
 internal: rydshift: a vtable record cannot be used without its trait-object receiver
+internal: rydshift: a write of other than one value to its writer
+internal: rydshift: a write through a shared reference
 internal: rydshift: a write without its operands
 internal: rydshift: an `Any` proof of no one type
 internal: rydshift: an `IntoIterator` proof without the proof of what it makes
@@ -152,6 +174,8 @@ internal: rydshift: an array pattern without the length of its array
 internal: rydshift: an assignment to a value that is no place
 internal: rydshift: an entry's variant without its entry
 internal: rydshift: an identity read as a downcast
+internal: rydshift: an impl of a type the Swift back end cannot name
+internal: rydshift: an impl of a type the crate does not have
 internal: rydshift: an integer of 32 bits or fewer, which every program holds as the runtime does, crossing
 internal: rydshift: an integer operator written inline that is not
 internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift
@@ -256,6 +280,7 @@ internal: rydshift: str::parse without a Result output
 internal: rydshift: the IR of the crate {:016x}, which a crate links, was not kept
 internal: rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift
 internal: rydshift: the Swift back end hosts no islands
+internal: rydshift: the `else` of a `let` that ends where it began
 internal: rydshift: the back end answered a request for {asked} with something else
 internal: rydshift: the back end at {} answered what is not an answer: {error}
 internal: rydshift: the back end declares no `{value}` for `{key}`, which a scope set it to

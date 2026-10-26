@@ -1,6 +1,9 @@
 //! Rust's types as Swift writes them.
 
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
@@ -34,6 +37,68 @@ pub(crate) fn float(ty: FloatType) -> SwiftType {
     }
 }
 
+/// The Swift name of a type parameter: the one Rust gives it where Swift reads it as a name, and
+/// one by its position otherwise.
+pub(crate) fn parameter(id: &GenericParamId) -> String {
+    let mut characters = id.name.chars();
+    let identifier = characters
+        .next()
+        .is_some_and(|first| first.is_alphabetic() || first == '_')
+        && characters.all(|character| character.is_alphanumeric() || character == '_');
+    if identifier && !id.is_self {
+        id.name.clone()
+    } else {
+        format!("T{}", id.index)
+    }
+}
+
+/// `ty`, a type written with the parameters `params`, at `arguments`.
+pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]) -> Type {
+    let each = |types: &[Type]| -> Vec<Type> {
+        types
+            .iter()
+            .map(|part| substituted(part, params, arguments))
+            .collect()
+    };
+    match ty {
+        Type::Parameter(id) => params
+            .iter()
+            .position(|param| param.id == *id)
+            .and_then(|position| arguments.get(position))
+            .cloned()
+            .unwrap_or_else(|| ty.clone()),
+        Type::Reference { mutable, pointee } => Type::Reference {
+            mutable: *mutable,
+            pointee: Box::new(substituted(pointee, params, arguments)),
+        },
+        Type::Tuple(parts) => Type::Tuple(each(parts)),
+        Type::Array { element, length } => Type::Array {
+            element: Box::new(substituted(element, params, arguments)),
+            length: length.clone(),
+        },
+        Type::Slice(element) => Type::Slice(Box::new(substituted(element, params, arguments))),
+        Type::Adt(symbol, parts) => Type::Adt(*symbol, each(parts)),
+        Type::Std(std_type, parts) => Type::Std(*std_type, each(parts)),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Projection { .. }
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_) => ty.clone(),
+    }
+}
+
+/// Whether a value of `ty` is an object of the runtime's that the program changes in place, so
+/// that a mutable reference to one is the object itself.
+pub(crate) fn changed_in_place(ty: &Type) -> bool {
+    matches!(ty, Type::Std(StdType::Formatter, _))
+}
+
 impl ModuleCodegen<'_> {
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
     pub(crate) fn swift_type(&self, ty: &Type, span: Option<SpanId>) -> Option<SwiftType> {
@@ -61,23 +126,67 @@ impl ModuleCodegen<'_> {
                         .collect::<Option<_>>()?,
                 ),
             },
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if changed_in_place(pointee) => self.swift_type(pointee, span)?,
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
+            Type::Adt(_, arguments) => {
+                let Some(path) = self.context.index.type_path(self.context.krate, ty) else {
+                    self.error_at(
+                        span,
+                        "rydshift: a type of the crate's the Swift back end cannot name",
+                    );
+                    return None;
+                };
+                SwiftType::Named {
+                    path,
+                    arguments: arguments
+                        .iter()
+                        .map(|argument| self.swift_type(argument, span))
+                        .collect::<Option<_>>()?,
+                }
+            }
+            Type::Parameter(id) => SwiftType::Named {
+                path: vec![parameter(id)],
+                arguments: Vec::new(),
+            },
+            Type::Std(StdType::Option, arguments) => SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                arguments: arguments
+                    .iter()
+                    .map(|argument| self.swift_type(argument, span))
+                    .collect::<Option<_>>()?,
+            },
+            Type::Std(StdType::Result, arguments) => Runtime::RustResult.ty(arguments
+                .iter()
+                .map(|argument| self.swift_type(argument, span))
+                .collect::<Option<_>>()?),
+            Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
+            Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
+            Type::TraitObject(object)
+                if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>
+            {
+                Runtime::DynDebug.ty(Vec::new())
+            }
             Type::Array { element, .. } => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Array".to_owned()],
                 arguments: vec![self.swift_type(element, span)?],
             },
             Type::Std(StdType::FmtArguments, _) => Runtime::Arguments.ty(Vec::new()),
             Type::Std(StdType::FmtArgument, _) => Runtime::Argument.ty(Vec::new()),
-            Type::Reference { mutable: true, .. } => {
-                return self.unsupported(span, "a mutable reference");
-            }
-            Type::Parameter(_) | Type::Projection { .. } => {
-                return self.unsupported(span, "a generic type");
+            Type::Projection { .. } => {
+                return self.unsupported(span, "an associated type");
             }
             Type::Slice(_) => return self.unsupported(span, "a slice"),
             Type::Function { .. } => return self.unsupported(span, "a closure or function value"),
             Type::TraitObject(_) => return self.unsupported(span, "a trait object"),
-            Type::Adt(..) => return self.unsupported(span, "a struct or an enum"),
-            Type::Std(..) => return self.unsupported(span, "this type of the standard library"),
+            Type::Std(std_type, _) => {
+                return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));
+            }
             Type::Host(_) => return self.unsupported(span, "a type of the platform"),
         })
     }

@@ -17,11 +17,44 @@ pub enum Declaration {
         name: String,
         members: Vec<Declaration>,
     },
-    /// What a file adds to a namespace another file declares: the type at `path`.
+    /// What a file adds to a type another declaration declares: the type at `path`.
     Extension {
         path: Vec<String>,
         members: Vec<Declaration>,
     },
+    Struct {
+        name: String,
+        generics: Vec<String>,
+        members: Vec<Declaration>,
+    },
+    Enum {
+        name: String,
+        generics: Vec<String>,
+        cases: Vec<Case>,
+        members: Vec<Declaration>,
+    },
+    /// A stored property of a value of the type.
+    Stored {
+        name: String,
+        ty: Type,
+    },
+    /// A computed property: what reading it runs, and what writing it runs with `newValue`.
+    Computed {
+        name: String,
+        ty: Type,
+        get: Vec<Statement>,
+        set: Option<Vec<Statement>>,
+    },
+    Initializer {
+        params: Vec<Param>,
+        body: Vec<Statement>,
+    },
+}
+
+/// A case of an enum: its name and what it holds, each labelled or not.
+pub struct Case {
+    pub name: String,
+    pub fields: Vec<(Option<String>, Type)>,
 }
 
 pub struct Function {
@@ -102,6 +135,14 @@ pub enum Statement {
     },
     Break(Option<String>),
     Continue(Option<String>),
+    /// `if case .name(let a, _) = value { .. }`: a binding of each field named, `_` for each
+    /// other; no fields at all matches the case whatever it holds.
+    IfCase {
+        case: String,
+        bindings: Vec<Option<String>>,
+        value: Expression,
+        then: Vec<Statement>,
+    },
     /// `do { .. }`, labelled where a `break` leaves it, with what a throw in it runs.
     Do {
         label: Option<String>,
@@ -143,6 +184,10 @@ pub enum Expression {
     TypeName(Type),
     /// A member of the type the context expects: `.left`.
     Implicit(String),
+    /// The value a member is of: `self`.
+    SelfValue,
+    /// What an optional holds, which it is known to hold: `value!`.
+    Forced(Box<Expression>),
     /// A literal read as `ty`: `(5 as Swift.Int32)`. Swift gives a literal the type of its
     /// context, which this makes the one Rust gave it.
     Typed {
@@ -217,6 +262,18 @@ impl Expression {
 
     pub fn tried(self) -> Expression {
         Expression::Try(Box::new(self))
+    }
+
+    /// `index`, a position or a count, as a Swift `Int`. No platform's `usize` is wider than
+    /// 128 bits, so its magnitude always fits.
+    pub fn index(index: usize) -> Expression {
+        Expression::Typed {
+            literal: Literal::Integer {
+                magnitude: u128::try_from(index).unwrap_or(u128::MAX),
+                negative: false,
+            },
+            ty: Type::named("Swift", &["Int"]),
+        }
     }
 
     /// `root` and its members `members` as an expression: `RydshiftMirror.Io.print`.

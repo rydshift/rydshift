@@ -1,0 +1,119 @@
+//! Mutable references: a `&mut` of a place is the runtime's `MutRef`, which reads and writes the
+//! place by closures that capture the variable it is in. A shared reference is the value it
+//! refers to, and a mutable one of an object of the runtime's that changes in place is the
+//! object.
+
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::changed_in_place;
+
+/// The reference `ty` is, mutable or not, with what it refers to.
+fn reference(ty: &Type) -> Option<(bool, &Type)> {
+    if let Type::Reference { mutable, pointee } = ty {
+        Some((*mutable, pointee))
+    } else {
+        None
+    }
+}
+
+/// `expression` without a by-value read around it: a place is borrowed where it is.
+fn without_copy(expression: &Expression) -> &Expression {
+    if let ExpressionKind::Copy { operand, .. } = &expression.kind {
+        without_copy(operand)
+    } else {
+        expression
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `&mut place`.
+    pub(crate) fn mutable_borrow(
+        &mut self,
+        place: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let place = without_copy(place);
+        // A borrow again of what a mutable reference refers to is the reference.
+        if let ExpressionKind::Deref(inner) = &place.kind
+            && reference(&inner.ty).is_some_and(|(mutable, _)| mutable)
+        {
+            return self.value(inner, out);
+        }
+        if changed_in_place(&place.ty) {
+            return self.value(place, out);
+        }
+        let target = self.place(place, out)?;
+        let ty = self.ty(&place.ty, span)?;
+        let written = self.fresh("written");
+        Some(SwiftExpression::Call {
+            callee: Box::new(Runtime::MutRef.value()),
+            arguments: vec![
+                Argument {
+                    label: Some("get".to_owned()),
+                    value: SwiftExpression::Closure {
+                        params: Vec::new(),
+                        throws: None,
+                        output: ty.clone(),
+                        body: vec![Statement::Return(Some(target.clone()))],
+                    },
+                },
+                Argument {
+                    label: Some("set".to_owned()),
+                    value: SwiftExpression::Closure {
+                        params: vec![(written.clone(), ty)],
+                        throws: None,
+                        output: SwiftType::unit(),
+                        body: vec![Statement::Assign {
+                            target,
+                            value: SwiftExpression::Name(written),
+                        }],
+                    },
+                },
+            ],
+        })
+    }
+
+    /// `*inner`, read.
+    pub(crate) fn dereference(
+        &mut self,
+        inner: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        match reference(&inner.ty) {
+            Some((false, _)) => self.value(inner, out),
+            Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
+            Some((true, _)) => Some(self.value(inner, out)?.member("value")),
+            None => self.module.unsupported(Some(span), "this dereference"),
+        }
+    }
+
+    /// The place `*inner` names, to be written.
+    pub(crate) fn dereferenced_place(
+        &mut self,
+        inner: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        match reference(&inner.ty) {
+            Some((true, pointee)) if !changed_in_place(pointee) => {
+                Some(self.value(inner, out)?.member("value"))
+            }
+            Some((true, _)) => self.value(inner, out),
+            Some((false, _)) => {
+                self.module
+                    .error(span, "rydshift: a write through a shared reference");
+                None
+            }
+            None => self
+                .module
+                .unsupported(Some(span), "a write through this dereference"),
+        }
+    }
+}

@@ -1,8 +1,9 @@
 //! Rust's operators on primitive values.
 
+use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::{BinaryOp, LogicalOp, Overflow, UnaryOp};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::Lowering;
@@ -126,9 +127,24 @@ impl<'ir> Lowering<'ir, '_> {
         op: BinaryOp,
         lhs: &'ir Expression,
         rhs: &'ir Expression,
+        proof: Option<&'ir Proof>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let local = proof.and_then(|proof| match &proof.source {
+            ProofSource::Local(implementation) => Some(*implementation),
+            ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_) => None,
+        });
+        if let Some(implementation) = local {
+            let values = self.operands([lhs, rhs].into_iter(), out)?;
+            return self.local_operator(op, implementation, values, span);
+        }
         let Some(primitive) = Primitive::of(&lhs.ty) else {
             return self
                 .module
@@ -146,6 +162,62 @@ impl<'ir> Lowering<'ir, '_> {
                 self.arithmetic(arithmetic, left, right, primitive, span)
             }
         }
+    }
+
+    /// `op` of `values` by the impl `implementation` of the crate's: the method of the trait
+    /// the operator is, or what its trait's default method does where the impl has none.
+    fn local_operator(
+        &mut self,
+        op: BinaryOp,
+        implementation: SymbolId,
+        values: Vec<SwiftExpression>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let witness = self.local_witness(implementation, span)?;
+        let defined = |name: &str| {
+            self.module
+                .context
+                .index
+                .implementation(implementation)
+                .is_some_and(|found| {
+                    found.functions.iter().any(|function| {
+                        self.module
+                            .context
+                            .krate
+                            .symbols
+                            .get(function.symbol)
+                            .is_some_and(|symbol| symbol.name == name)
+                    })
+                })
+        };
+        let method = match op {
+            BinaryOp::Add => "add",
+            BinaryOp::Sub => "sub",
+            BinaryOp::Mul => "mul",
+            BinaryOp::Div => "div",
+            BinaryOp::Rem => "rem",
+            BinaryOp::BitAnd => "bitand",
+            BinaryOp::BitOr => "bitor",
+            BinaryOp::BitXor => "bitxor",
+            BinaryOp::Shl => "shl",
+            BinaryOp::Shr => "shr",
+            BinaryOp::Eq => "eq",
+            // `PartialEq::ne` is `!eq` unless the impl writes its own.
+            BinaryOp::Ne if defined("ne") => "ne",
+            BinaryOp::Ne => {
+                return Some(prefix("!", witness.member("eq").call(values).tried()));
+            }
+            BinaryOp::Lt if defined("lt") => "lt",
+            BinaryOp::Le if defined("le") => "le",
+            BinaryOp::Gt if defined("gt") => "gt",
+            BinaryOp::Ge if defined("ge") => "ge",
+            BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge => {
+                return self
+                    .module
+                    .unsupported(Some(span), "a comparison by the crate's `partial_cmp`");
+            }
+        };
+        Some(witness.member(method).call(values).tried())
     }
 
     /// `left op right` of values of `primitive`, both already evaluated.

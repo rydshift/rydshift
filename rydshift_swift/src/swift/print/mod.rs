@@ -1,0 +1,278 @@
+//! Swift source from the syntax tree.
+
+mod expressions;
+mod text;
+
+use super::{Catch, Declaration, Expression, File, Function, Statement, Type};
+use expressions::Position;
+pub use text::type_text;
+use text::{case_text, generics_text, identifier, label_text, param_text, throws_text};
+
+/// The source of `file`.
+pub fn print_file(file: &File) -> String {
+    let mut printer = Printer::default();
+    for import in &file.imports {
+        printer.line(&format!("import {import}"));
+    }
+    for declaration in &file.declarations {
+        printer.line("");
+        printer.declaration(declaration);
+    }
+    printer.output
+}
+
+#[derive(Default)]
+struct Printer {
+    output: String,
+    depth: usize,
+}
+
+impl Printer {
+    fn line(&mut self, text: &str) {
+        if !text.is_empty() {
+            for _ in 0..self.depth {
+                self.output.push_str("    ");
+            }
+            self.output.push_str(text);
+        }
+        self.output.push('\n');
+    }
+
+    fn indented(&mut self, write: impl FnOnce(&mut Printer)) {
+        self.depth = self.depth.saturating_add(1);
+        write(self);
+        self.depth = self.depth.saturating_sub(1);
+    }
+
+    fn declaration(&mut self, declaration: &Declaration) {
+        match declaration {
+            Declaration::Function(function) => self.function(function),
+            Declaration::Namespace { name, members } => {
+                self.line(&format!("public enum {} {{", identifier(name)));
+                self.members(members);
+                self.line("}");
+            }
+            Declaration::Extension { path, members } => {
+                let path: Vec<String> = path.iter().map(|part| identifier(part)).collect();
+                self.line(&format!("extension {} {{", path.join(".")));
+                self.members(members);
+                self.line("}");
+            }
+            Declaration::Struct {
+                name,
+                generics,
+                members,
+            } => {
+                self.line(&format!(
+                    "public struct {}{} {{",
+                    identifier(name),
+                    generics_text(generics)
+                ));
+                self.members(members);
+                self.line("}");
+            }
+            Declaration::Enum {
+                name,
+                generics,
+                cases,
+                members,
+            } => {
+                self.line(&format!(
+                    "public enum {}{} {{",
+                    identifier(name),
+                    generics_text(generics)
+                ));
+                self.indented(|printer| {
+                    for case in cases {
+                        printer.line(&case_text(case));
+                    }
+                });
+                if !cases.is_empty() && !members.is_empty() {
+                    self.line("");
+                }
+                self.members(members);
+                self.line("}");
+            }
+            Declaration::Stored { name, ty } => {
+                self.line(&format!(
+                    "public var {}: {}",
+                    identifier(name),
+                    type_text(ty)
+                ));
+            }
+            Declaration::Computed { name, ty, get, set } => {
+                self.line(&format!(
+                    "public var {}: {} {{",
+                    identifier(name),
+                    type_text(ty)
+                ));
+                self.indented(|printer| {
+                    printer.line("get {");
+                    printer.block(get);
+                    printer.line("}");
+                    if let Some(set) = set {
+                        printer.line("set {");
+                        printer.block(set);
+                        printer.line("}");
+                    }
+                });
+                self.line("}");
+            }
+            Declaration::Initializer { params, body } => {
+                let params: Vec<String> = params.iter().map(param_text).collect();
+                self.line(&format!("public init({}) {{", params.join(", ")));
+                self.block(body);
+                self.line("}");
+            }
+        }
+    }
+
+    fn members(&mut self, members: &[Declaration]) {
+        self.indented(|printer| {
+            for (index, member) in members.iter().enumerate() {
+                if index != 0 {
+                    printer.line("");
+                }
+                printer.declaration(member);
+            }
+        });
+    }
+
+    fn function(&mut self, function: &Function) {
+        let generics = generics_text(&function.generics);
+        let params: Vec<String> = function.params.iter().map(param_text).collect();
+        let modifiers = if function.is_static { "static " } else { "" };
+        self.line(&format!(
+            "public {modifiers}func {}{generics}({}){} -> {} {{",
+            identifier(&function.name),
+            params.join(", "),
+            throws_text(function.throws.as_ref()),
+            type_text(&function.output)
+        ));
+        self.block(&function.body);
+        self.line("}");
+    }
+
+    fn block(&mut self, statements: &[Statement]) {
+        self.indented(|printer| {
+            for statement in statements {
+                printer.statement(statement);
+            }
+        });
+    }
+
+    fn statement(&mut self, statement: &Statement) {
+        match statement {
+            Statement::Let { name, ty, value } => {
+                self.binding("let", name, ty.as_ref(), value.as_ref())
+            }
+            Statement::Var { name, ty, value } => {
+                self.binding("var", name, ty.as_ref(), value.as_ref())
+            }
+            Statement::Expression(expression) => {
+                let text = self.expression(expression, Position::Alone);
+                self.line(&text);
+            }
+            Statement::Assign { target, value } => {
+                let text = format!(
+                    "{} = {}",
+                    self.expression(target, Position::Operand),
+                    self.expression(value, Position::Alone)
+                );
+                self.line(&text);
+            }
+            Statement::Return(value) => match value {
+                Some(value) => {
+                    let text = format!("return {}", self.expression(value, Position::Alone));
+                    self.line(&text);
+                }
+                None => self.line("return"),
+            },
+            Statement::If {
+                condition,
+                then,
+                otherwise,
+            } => {
+                let text = format!("if {} {{", self.expression(condition, Position::Alone));
+                self.line(&text);
+                self.block(then);
+                match otherwise {
+                    Some(otherwise) => {
+                        self.line("} else {");
+                        self.block(otherwise);
+                        self.line("}");
+                    }
+                    None => self.line("}"),
+                }
+            }
+            Statement::Loop { label, body } => {
+                self.line(&format!("{}while true {{", label_text(label.as_deref())));
+                self.block(body);
+                self.line("}");
+            }
+            Statement::Break(label) => match label {
+                Some(label) => self.line(&format!("break {label}")),
+                None => self.line("break"),
+            },
+            Statement::Continue(label) => match label {
+                Some(label) => self.line(&format!("continue {label}")),
+                None => self.line("continue"),
+            },
+            Statement::IfCase {
+                case,
+                bindings,
+                value,
+                then,
+            } => {
+                let pattern = if bindings.is_empty() {
+                    format!(".{}", identifier(case))
+                } else {
+                    let bindings: Vec<String> = bindings
+                        .iter()
+                        .map(|binding| match binding {
+                            Some(name) => format!("let {}", identifier(name)),
+                            None => "_".to_owned(),
+                        })
+                        .collect();
+                    format!(".{}({})", identifier(case), bindings.join(", "))
+                };
+                let text = format!(
+                    "if case {pattern} = {} {{",
+                    self.expression(value, Position::Alone)
+                );
+                self.line(&text);
+                self.block(then);
+                self.line("}");
+            }
+            Statement::Do { label, body, catch } => {
+                self.line(&format!("{}do {{", label_text(label.as_deref())));
+                self.block(body);
+                match catch {
+                    Some(Catch { name, body }) => {
+                        self.line(&format!("}} catch let {} {{", identifier(name)));
+                        self.block(body);
+                        self.line("}");
+                    }
+                    None => self.line("}"),
+                }
+            }
+        }
+    }
+
+    fn binding(
+        &mut self,
+        keyword: &str,
+        name: &str,
+        ty: Option<&Type>,
+        value: Option<&Expression>,
+    ) {
+        let mut text = format!("{keyword} {}", identifier(name));
+        if let Some(ty) = ty {
+            text.push_str(&format!(": {}", type_text(ty)));
+        }
+        if let Some(value) = value {
+            text.push_str(&format!(" = {}", self.expression(value, Position::Alone)));
+        }
+        self.line(&text);
+    }
+}

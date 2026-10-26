@@ -1,5 +1,10 @@
 //! The items of a module as Swift declarations.
 
+mod adts;
+mod impls;
+
+pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
+use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function};
 
 use crate::ModuleCodegen;
@@ -7,12 +12,28 @@ use crate::body::{Dest, Lowering};
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Statement};
 
+/// Where a declaration of an item goes in its module's file.
+pub(crate) enum Placed {
+    /// In the module's namespace.
+    Member(Declaration),
+    /// At the file's top, as an extension of a type must be.
+    FileScope(Declaration),
+}
+
 impl<'ir> ModuleCodegen<'ir> {
-    /// A function of the module, a static member of its namespace.
-    pub(crate) fn function(&self, function: &'ir Function) -> Option<Declaration> {
+    /// A function, a static member of its module's namespace, of its type, or of its impl's;
+    /// `parent` is what the impl it is in declares.
+    pub(crate) fn function(
+        &self,
+        function: &'ir Function,
+        parent: &Generics,
+    ) -> Option<Declaration> {
         let span = self.symbol_span(function.symbol);
         if !function.generics.params.is_empty() || !function.generics.bounds.is_empty() {
             return self.unsupported(span, "a generic function");
+        }
+        if !parent.bounds.is_empty() {
+            return self.unsupported(span, "a function of an impl with bounds");
         }
         let Code::Body { params, body } = &function.code else {
             return self.unsupported(span, "an island function");

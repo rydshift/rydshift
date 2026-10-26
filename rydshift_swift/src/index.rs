@@ -2,20 +2,66 @@
 
 use std::collections::BTreeMap;
 
+use rydshift_ir::adt::Adt;
+use rydshift_ir::item::{Impl, Item};
 use rydshift_ir::symbol::{CrateKey, ModuleId, SymbolId};
+use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
 
 use crate::paths;
+
+/// What a function is a member of in Swift.
+#[derive(Clone, Copy)]
+pub(crate) enum Owner<'ir> {
+    /// Its module's namespace.
+    Module,
+    /// The type an impl of no trait is of: a static member of the type.
+    Inherent(&'ir Impl),
+    /// The namespace of the trait impl it is in.
+    TraitImpl(&'ir Impl),
+}
 
 pub(crate) struct CrateIndex<'ir> {
     own: CrateKey,
     modules: BTreeMap<ModuleId, &'ir Module>,
     /// The Swift module of each crate the crate links, by its key.
     crates: BTreeMap<CrateKey, &'ir str>,
+    adts: BTreeMap<SymbolId, &'ir Adt>,
+    owners: BTreeMap<SymbolId, Owner<'ir>>,
+    impls: BTreeMap<SymbolId, &'ir Impl>,
+}
+
+/// The namespace of a trait impl's methods, named for the impl.
+pub(crate) fn witness_name(implementation: SymbolId) -> String {
+    format!("impl_{}", implementation.index)
 }
 
 impl<'ir> CrateIndex<'ir> {
     pub(crate) fn of(krate: &'ir Crate) -> Self {
+        let mut adts = BTreeMap::new();
+        let mut owners = BTreeMap::new();
+        let mut impls = BTreeMap::new();
+        for item in krate.all_modules().flat_map(|module| &module.items) {
+            match item {
+                Item::Adt(adt) => {
+                    adts.insert(adt.symbol, adt);
+                }
+                Item::Function(function) => {
+                    owners.insert(function.symbol, Owner::Module);
+                }
+                Item::Impl(implementation) => {
+                    impls.insert(implementation.symbol, implementation);
+                    let owner = match implementation.trait_ref {
+                        Some(_) => Owner::TraitImpl(implementation),
+                        None => Owner::Inherent(implementation),
+                    };
+                    for function in &implementation.functions {
+                        owners.insert(function.symbol, owner);
+                    }
+                }
+                Item::TypeAlias(_) | Item::Constant(_) | Item::Trait(_) => {}
+            }
+        }
         CrateIndex {
             own: krate.key,
             modules: krate
@@ -27,12 +73,19 @@ impl<'ir> CrateIndex<'ir> {
                 .iter()
                 .map(|linked| (linked.key, linked.name.as_str()))
                 .collect(),
+            adts,
+            owners,
+            impls,
         }
     }
 
-    /// The Swift path of the item `symbol` names, from the module `krate` is generated in: its
-    /// namespace and its name, and for another crate's, that crate's Swift module first.
-    pub(crate) fn path(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {
+    pub(crate) fn adt(&self, symbol: SymbolId) -> Option<&'ir Adt> {
+        self.adts.get(&symbol).copied()
+    }
+
+    /// The Swift path of the namespace of the module `symbol` is declared in, from the module
+    /// `krate` is generated in: for another crate's, that crate's Swift module first.
+    fn namespace(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {
         let declared = krate.symbols.get(symbol)?;
         let module = self.modules.get(&declared.module)?;
         let mut path = Vec::new();
@@ -40,7 +93,41 @@ impl<'ir> CrateIndex<'ir> {
             path.push((*self.crates.get(&symbol.krate)?).to_owned());
         }
         path.extend(paths::namespace(module));
-        path.push(declared.name.clone());
         Some(path)
+    }
+
+    /// The Swift path of the item `symbol` names: a type, a function, or a method of an impl.
+    pub(crate) fn path(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {
+        let name = krate.symbols.get(symbol)?.name.clone();
+        let mut path = match self.owners.get(&symbol) {
+            Some(Owner::Inherent(implementation)) => {
+                self.type_path(krate, &implementation.self_ty)?
+            }
+            Some(Owner::TraitImpl(implementation)) => self.witness(krate, implementation.symbol)?,
+            Some(Owner::Module) | None => self.namespace(krate, symbol)?,
+        };
+        path.push(name);
+        Some(path)
+    }
+
+    /// The Swift path of the type a type of the crate's is, without its arguments.
+    pub(crate) fn type_path(&self, krate: &Crate, ty: &Type) -> Option<Vec<String>> {
+        let Type::Adt(symbol, _) = ty.peel_references() else {
+            return None;
+        };
+        let mut path = self.namespace(krate, *symbol)?;
+        path.push(krate.symbols.get(*symbol)?.name.clone());
+        Some(path)
+    }
+
+    /// The Swift path of the namespace of the trait impl `implementation`.
+    pub(crate) fn witness(&self, krate: &Crate, implementation: SymbolId) -> Option<Vec<String>> {
+        let mut path = self.namespace(krate, implementation)?;
+        path.push(witness_name(implementation));
+        Some(path)
+    }
+
+    pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {
+        self.impls.get(&symbol).copied()
     }
 }

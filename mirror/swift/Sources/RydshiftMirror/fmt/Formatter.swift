@@ -180,3 +180,10 @@ enum Utf8 {
         return bytes[...]
     }
 }
+
+extension Formatter {
+    /// `Formatter::write_char`.
+    public func writeChar(_ character: Unicode.Scalar) throws(Panic) -> FmtResult {
+        try written(Char.utf8(character))
+    }
+}

@@ -4,6 +4,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::Piece;
 use rydshift_ir::types::Type;
 
+use super::adts::VariantOf;
 use super::{Dest, Lowering};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
@@ -48,7 +49,12 @@ impl<'ir> Lowering<'ir, '_> {
                 let single = single(&base.ty);
                 Some(tuple_field(self.value(base, out)?, *index, single))
             }
-            ExpressionKind::Binary { op, lhs, rhs, .. } => self.binary(*op, lhs, rhs, span, out),
+            ExpressionKind::Binary {
+                op,
+                lhs,
+                rhs,
+                proof,
+            } => self.binary(*op, lhs, rhs, proof.as_ref(), span, out),
             ExpressionKind::Unary { op, operand } => self.unary(*op, operand, span, out),
             ExpressionKind::Logical { op, lhs, rhs } => self.logical(*op, lhs, rhs, out),
             ExpressionKind::Call { call, arguments } => self.call(call, arguments, expression, out),
@@ -75,26 +81,15 @@ impl<'ir> Lowering<'ir, '_> {
                         .call(vec![SwiftExpression::Array(pieces), arguments]),
                 )
             }
+            // A temporary is a variable: it is a place a mutable borrow may reach.
             ExpressionKind::Temporary { value, local, .. } => {
                 let held = self.value(value, out)?;
                 let name = self.declare(*local, span);
-                let mutable = self
-                    .body
-                    .local(*local)
-                    .is_some_and(|declared| declared.mutable);
                 let ty = self.ty(&value.ty, span)?;
-                out.push(if mutable {
-                    Statement::Var {
-                        name: name.clone(),
-                        ty: Some(ty),
-                        value: Some(held),
-                    }
-                } else {
-                    Statement::Let {
-                        name: name.clone(),
-                        ty: Some(ty),
-                        value: Some(held),
-                    }
+                out.push(Statement::Var {
+                    name: name.clone(),
+                    ty: Some(ty),
+                    value: Some(held),
                 });
                 Some(SwiftExpression::Name(name))
             }
@@ -109,10 +104,11 @@ impl<'ir> Lowering<'ir, '_> {
             | ExpressionKind::Match { .. }
             | ExpressionKind::Assign { .. }
             | ExpressionKind::AssignOp { .. } => self.held(expression, out),
-            ExpressionKind::Borrow { mutable: true, .. } => {
-                self.module.unsupported(Some(span), "a mutable borrow")
-            }
-            ExpressionKind::Deref(_) => self.module.unsupported(Some(span), "this dereference"),
+            ExpressionKind::Borrow {
+                mutable: true,
+                place,
+            } => self.mutable_borrow(place, span, out),
+            ExpressionKind::Deref(inner) => self.dereference(inner, span, out),
             ExpressionKind::Item(_)
             | ExpressionKind::Function(_)
             | ExpressionKind::TraitFunction { .. }
@@ -124,7 +120,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             ExpressionKind::Constant { .. } => self.module.unsupported(Some(span), "a constant"),
             ExpressionKind::Cast(_) => self.module.unsupported(Some(span), "a cast"),
-            ExpressionKind::Coerce { .. } => self.module.unsupported(Some(span), "a coercion"),
+            ExpressionKind::Coerce { kind, operand } => self.coerce(kind, operand, span, out),
             ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
             ExpressionKind::For { .. } => self.module.unsupported(Some(span), "a `for` loop"),
             ExpressionKind::CallValue { .. } => {
@@ -132,16 +128,48 @@ impl<'ir> Lowering<'ir, '_> {
             }
             ExpressionKind::Closure { .. } => self.module.unsupported(Some(span), "a closure"),
             ExpressionKind::Yield(_) => self.module.unsupported(Some(span), "a `yield`"),
-            ExpressionKind::Try { .. } => self.module.unsupported(Some(span), "`?`"),
+            ExpressionKind::Try {
+                operand,
+                returns,
+                error_conversion,
+            } => self.try_value(operand, *returns, error_conversion.as_ref(), span, out),
             ExpressionKind::Repeat { .. } => self.module.unsupported(Some(span), "an array repeat"),
-            ExpressionKind::Field { .. } | ExpressionKind::StdField { .. } => {
-                self.module.unsupported(Some(span), "a field")
+            ExpressionKind::Field {
+                base,
+                symbol,
+                variant,
+                field,
+            } => {
+                let member = self.field_member(*symbol, *variant, *field, span)?;
+                Some(self.value(base, out)?.member(&member))
             }
+            ExpressionKind::StdField { .. } => self
+                .module
+                .unsupported(Some(span), "a field of the standard library's"),
             ExpressionKind::Index { .. } => self.module.unsupported(Some(span), "an index"),
             ExpressionKind::Range { .. } => self.module.unsupported(Some(span), "a range"),
-            ExpressionKind::Adt { .. } | ExpressionKind::StdAdt { .. } => {
-                self.module.unsupported(Some(span), "a struct or an enum")
-            }
+            ExpressionKind::Adt {
+                symbol,
+                variant,
+                fields,
+                base,
+                ..
+            } => self.construct(
+                VariantOf {
+                    symbol: *symbol,
+                    variant: *variant,
+                },
+                fields,
+                base.as_deref(),
+                &expression.ty,
+                span,
+                out,
+            ),
+            ExpressionKind::StdAdt {
+                constructor,
+                fields,
+                ..
+            } => self.construct_std(constructor, fields, &expression.ty, span, out),
             ExpressionKind::IntegerCrossing { value, .. } => self.value(value, out),
         }
     }

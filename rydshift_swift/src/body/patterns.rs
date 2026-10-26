@@ -6,6 +6,7 @@ use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
+use super::adts::VariantOf;
 use super::{Dest, Lowering};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
@@ -17,6 +18,13 @@ pub(crate) struct Matched {
     conditions: Vec<SwiftExpression>,
     /// Each local the pattern binds, with what it binds it to.
     bindings: Vec<(LocalId, SwiftExpression)>,
+}
+
+impl Matched {
+    /// Asks that `condition` holds.
+    pub(crate) fn condition(&mut self, condition: SwiftExpression) {
+        self.conditions.push(condition);
+    }
 }
 
 fn infix(operator: &'static str, lhs: SwiftExpression, rhs: SwiftExpression) -> SwiftExpression {
@@ -159,9 +167,27 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(())
             }
             Pattern::Slice { .. } => self.module.unsupported(Some(span), "a slice pattern"),
-            Pattern::Adt { .. } | Pattern::StdAdt { .. } => self
-                .module
-                .unsupported(Some(span), "a pattern of a struct or an enum"),
+            Pattern::Adt {
+                symbol,
+                variant,
+                fields,
+                ty,
+            } => self.adt_pattern(
+                VariantOf {
+                    symbol: *symbol,
+                    variant: *variant,
+                },
+                fields,
+                ty,
+                place,
+                span,
+                matched,
+            ),
+            Pattern::StdAdt {
+                constructor,
+                fields,
+                ty,
+            } => self.std_pattern(constructor, fields, ty, place, span, matched),
             Pattern::DerefCall { .. } => self.module.unsupported(Some(span), "a deref pattern"),
         }
     }
@@ -210,6 +236,49 @@ impl<'ir> Lowering<'ir, '_> {
         Some(())
     }
 
+    /// `let pattern = initializer else { otherwise };`: the pattern's bindings, once it matched,
+    /// and where it does not, the `else`, which never ends where it began.
+    pub(crate) fn destructure(
+        &mut self,
+        pattern: &'ir Pattern,
+        initializer: &'ir Expression,
+        otherwise: Option<&'ir rydshift_ir::body::Block>,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let span = initializer.span;
+        let value = self.value(initializer, out)?;
+        let place = self.spill(value, out);
+        let mut matched = Matched::default();
+        self.pattern(pattern, place, &initializer.ty, span, &mut matched)?;
+        let conditions = std::mem::take(&mut matched.conditions);
+        if !conditions.is_empty() {
+            let Some(otherwise) = otherwise else {
+                self.module.error(
+                    span,
+                    "rydshift: a `let` of a pattern that may not match, with no `else`",
+                );
+                return None;
+            };
+            let mut diverging = Vec::new();
+            if self
+                .block(otherwise, &Dest::Discard, &mut diverging)
+                .is_some()
+            {
+                self.module.error(
+                    span,
+                    "rydshift: the `else` of a `let` that ends where it began",
+                );
+                return None;
+            }
+            out.push(Statement::If {
+                condition: not(all(conditions)),
+                then: diverging,
+                otherwise: None,
+            });
+        }
+        self.bind(matched, span, out)
+    }
+
     /// A `match`: each arm in a block of its own, which a pattern or guard that fails leaves,
     /// in a block the arm that matched leaves.
     pub(crate) fn lower_match(
@@ -224,6 +293,8 @@ impl<'ir> Lowering<'ir, '_> {
         let matched_label = self.label();
         let mut statements = Vec::new();
         let mut flows = false;
+        // Whether the last arm matches whatever reaches it, after which nothing is reached.
+        let mut covered = false;
         for arm in arms {
             let arm_label = self.label();
             let mut arm_statements = Vec::new();
@@ -236,6 +307,7 @@ impl<'ir> Lowering<'ir, '_> {
                 &mut matched,
             )?;
             let conditions = std::mem::take(&mut matched.conditions);
+            covered = conditions.is_empty() && arm.guard.is_none();
             if !conditions.is_empty() {
                 arm_statements.push(Statement::If {
                     condition: not(all(conditions)),
@@ -273,9 +345,11 @@ impl<'ir> Lowering<'ir, '_> {
             });
         }
         // Rust has checked that an arm matches whatever the value is.
-        statements.push(Statement::Expression(
-            Runtime::Panics.value().member("unmatched").call(Vec::new()),
-        ));
+        if !covered {
+            statements.push(Statement::Expression(
+                Runtime::Panics.value().member("unmatched").call(Vec::new()),
+            ));
+        }
         out.push(Statement::Do {
             label: Some(matched_label),
             body: statements,

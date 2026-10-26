@@ -32,17 +32,25 @@ impl<'ir> Lowering<'ir, '_> {
                 pattern,
                 initializer,
                 otherwise,
-            } => {
-                if otherwise.is_some() {
-                    let span = initializer.as_deref().map(|initializer| initializer.span);
-                    return self.module.unsupported(span, "`let` with `else`");
+            } => match (pattern, initializer, otherwise) {
+                (Pattern::Binding { .. }, _, None) => {
+                    self.binding(pattern, initializer.as_deref(), out)
                 }
-                self.binding(pattern, initializer.as_deref(), out)
-            }
+                (_, Some(initializer), _) => {
+                    self.destructure(pattern, initializer, otherwise.as_ref(), out)
+                }
+                // `let _: T;`, which a derive writes to check a type, does nothing.
+                (Pattern::Wildcard, None, None) => Some(()),
+                (_, None, _) => {
+                    self.module
+                        .error_unplaced("rydshift: a `let` of a pattern with no value to match");
+                    None
+                }
+            },
         }
     }
 
-    /// `let pattern = initializer;`, for a pattern that names its whole value.
+    /// `let pattern = initializer;`, for a pattern that is one binding of the whole value.
     fn binding(
         &mut self,
         pattern: &'ir Pattern,
@@ -50,8 +58,9 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<()> {
         let Pattern::Binding { local, read } = pattern else {
-            let span = initializer.map(|initializer| initializer.span);
-            return self.module.unsupported(span, "this pattern in a `let`");
+            self.module
+                .error_unplaced("rydshift: a binding `let` of a pattern that is no binding");
+            return None;
         };
         let Some(declared) = self.body.local(*local) else {
             self.module

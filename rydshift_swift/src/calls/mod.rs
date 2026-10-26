@@ -1,6 +1,8 @@
 //! Calls: of the crate's functions, and of the standard library's, by family.
 
+mod clone;
 pub(crate) mod fmt;
+mod ops;
 mod panic;
 
 use rydshift_ir::call::{Call, CallItem};
@@ -86,19 +88,19 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 value
             }
+            StdItem::Clone(function) => self.clone_call(function, call, arguments, span, out),
+            StdItem::Ops(function) => self.ops_call(function, call, arguments, span, out),
+            StdItem::Cmp(function) => self.cmp_call(function, call, arguments, span, out),
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
-            | StdItem::Clone(_)
             | StdItem::Collection(_)
-            | StdItem::Cmp(_)
             | StdItem::Duration(_)
             | StdItem::Future(_)
             | StdItem::Iter(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
-            | StdItem::Ops(_)
             | StdItem::Range(_)
             | StdItem::Slice(_)
             | StdItem::String(_)
@@ -106,7 +108,7 @@ impl<'ir> Lowering<'ir, '_> {
             | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module
-                .unsupported(Some(span), "this function of the standard library"),
+                .unsupported(Some(span), &format!("the standard library's `{item:?}`")),
         }
     }
 }

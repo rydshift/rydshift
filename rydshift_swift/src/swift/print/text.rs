@@ -1,0 +1,189 @@
+//! Names, types and literals as Swift writes them.
+
+use super::super::{Case, Literal, Param, Type};
+
+/// The words Swift reserves, which a name takes in backticks.
+const KEYWORDS: &[&str] = &[
+    "Any",
+    "Protocol",
+    "Self",
+    "Type",
+    "as",
+    "associatedtype",
+    "break",
+    "case",
+    "catch",
+    "class",
+    "continue",
+    "default",
+    "defer",
+    "deinit",
+    "do",
+    "else",
+    "enum",
+    "extension",
+    "fallthrough",
+    "false",
+    "fileprivate",
+    "for",
+    "func",
+    "guard",
+    "if",
+    "import",
+    "in",
+    "init",
+    "inout",
+    "internal",
+    "is",
+    "let",
+    "nil",
+    "open",
+    "operator",
+    "private",
+    "protocol",
+    "public",
+    "repeat",
+    "rethrows",
+    "return",
+    "self",
+    "some",
+    "static",
+    "struct",
+    "subscript",
+    "super",
+    "switch",
+    "throw",
+    "throws",
+    "true",
+    "try",
+    "typealias",
+    "var",
+    "where",
+    "while",
+    "any",
+    "await",
+];
+
+/// `name` as Swift reads it.
+pub(super) fn identifier(name: &str) -> String {
+    if KEYWORDS.contains(&name) {
+        format!("`{name}`")
+    } else {
+        name.to_owned()
+    }
+}
+
+pub(super) fn generics_text(generics: &[String]) -> String {
+    if generics.is_empty() {
+        String::new()
+    } else {
+        let names: Vec<String> = generics.iter().map(|name| identifier(name)).collect();
+        format!("<{}>", names.join(", "))
+    }
+}
+
+pub(super) fn case_text(case: &Case) -> String {
+    if case.fields.is_empty() {
+        return format!("case {}", identifier(&case.name));
+    }
+    let fields: Vec<String> = case
+        .fields
+        .iter()
+        .map(|(label, ty)| match label {
+            Some(label) => format!("{}: {}", identifier(label), type_text(ty)),
+            None => type_text(ty),
+        })
+        .collect();
+    format!("case {}({})", identifier(&case.name), fields.join(", "))
+}
+
+pub(super) fn label_text(label: Option<&str>) -> String {
+    label.map(|label| format!("{label}: ")).unwrap_or_default()
+}
+
+pub(super) fn param_text(param: &Param) -> String {
+    let label = match &param.label {
+        Some(label) if *label == param.name => String::new(),
+        Some(label) => format!("{} ", identifier(label)),
+        None => "_ ".to_owned(),
+    };
+    let inout = if param.inout { "inout " } else { "" };
+    format!(
+        "{label}{}: {inout}{}",
+        identifier(&param.name),
+        type_text(&param.ty)
+    )
+}
+
+pub(super) fn throws_text(throws: Option<&Type>) -> String {
+    throws
+        .map(|error| format!(" throws({})", type_text(error)))
+        .unwrap_or_default()
+}
+
+/// The source of `ty`.
+pub fn type_text(ty: &Type) -> String {
+    match ty {
+        Type::Named { path, arguments } => {
+            let path: Vec<String> = path.iter().map(|part| identifier(part)).collect();
+            let path = path.join(".");
+            if arguments.is_empty() {
+                path
+            } else {
+                let arguments: Vec<String> = arguments.iter().map(type_text).collect();
+                format!("{path}<{}>", arguments.join(", "))
+            }
+        }
+        Type::Tuple(parts) => {
+            let parts: Vec<String> = parts.iter().map(type_text).collect();
+            format!("({})", parts.join(", "))
+        }
+    }
+}
+
+pub(super) fn literal_text(literal: &Literal) -> String {
+    match literal {
+        Literal::Bool(value) => value.to_string(),
+        Literal::Integer {
+            magnitude,
+            negative,
+        } => {
+            if *negative {
+                format!("-{magnitude}")
+            } else {
+                magnitude.to_string()
+            }
+        }
+        Literal::Float(text) => text.clone(),
+        Literal::String(text) => {
+            let mut quoted = String::from("\"");
+            for character in text.chars() {
+                escape(character, &mut quoted);
+            }
+            quoted.push('"');
+            quoted
+        }
+        Literal::Nil => "nil".to_owned(),
+        Literal::Scalar(character) => {
+            let mut quoted = String::from("\"");
+            escape(*character, &mut quoted);
+            quoted.push('"');
+            quoted
+        }
+    }
+}
+
+/// `character` as a Swift string literal holds it.
+fn escape(character: char, quoted: &mut String) {
+    match character {
+        '\\' => quoted.push_str("\\\\"),
+        '"' => quoted.push_str("\\\""),
+        '\n' => quoted.push_str("\\n"),
+        '\r' => quoted.push_str("\\r"),
+        '\t' => quoted.push_str("\\t"),
+        character if character.is_control() || !character.is_ascii() => {
+            quoted.push_str(&format!("\\u{{{:x}}}", u32::from(character)));
+        }
+        character => quoted.push(character),
+    }
+}

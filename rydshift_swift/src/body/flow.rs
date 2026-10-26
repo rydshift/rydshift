@@ -152,7 +152,7 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     self.spill(value, out)
                 };
-                let place = self.place(target)?;
+                let place = self.place(target, out)?;
                 out.push(Statement::Assign {
                     target: place,
                     value,
@@ -166,7 +166,7 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     self.spill(value, out)
                 };
-                let place = self.place(target)?;
+                let place = self.place(target, out)?;
                 let combined = self.combine(*op, place.clone(), value, &target.ty, span)?;
                 out.push(Statement::Assign {
                     target: place,
@@ -274,29 +274,42 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The place `expression` names, as an assignment's target.
-    fn place(&mut self, expression: &'ir Expression) -> Option<SwiftExpression> {
+    pub(crate) fn place(
+        &mut self,
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         let span = expression.span;
         match expression.place_step() {
             Some(PlaceStep::Local(local)) => self.local(local, span).map(SwiftExpression::Name),
             Some(PlaceStep::Field(base)) => {
-                let ExpressionKind::TupleField { index, .. } = &expression.kind else {
-                    return self
-                        .module
-                        .unsupported(Some(span), "an assignment to a field");
+                if let ExpressionKind::TupleField { index, .. } = &expression.kind {
+                    let single = single(&base.ty);
+                    return Some(tuple_field(self.place(base, out)?, *index, single));
+                }
+                let ExpressionKind::Field {
+                    symbol,
+                    variant,
+                    field,
+                    ..
+                } = &expression.kind
+                else {
+                    self.module
+                        .error(span, "rydshift: a field step of what is no field");
+                    return None;
                 };
-                let single = single(&base.ty);
-                Some(tuple_field(self.place(base)?, *index, single))
+                let member = self.field_member(*symbol, *variant, *field, span)?;
+                Some(self.place(base, out)?.member(&member))
             }
-            Some(PlaceStep::StdField(_)) => self
-                .module
-                .unsupported(Some(span), "an assignment to a field"),
+            Some(PlaceStep::StdField(_)) => self.module.unsupported(
+                Some(span),
+                "an assignment to a field of the standard library's",
+            ),
             Some(PlaceStep::Index { .. }) => self
                 .module
                 .unsupported(Some(span), "an assignment to an index"),
-            Some(PlaceStep::Deref(_)) => self
-                .module
-                .unsupported(Some(span), "an assignment through a reference"),
-            Some(PlaceStep::Copy(operand)) => self.place(operand),
+            Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
+            Some(PlaceStep::Copy(operand)) => self.place(operand, out),
             None => {
                 self.module
                     .error(span, "rydshift: an assignment to a value that is no place");

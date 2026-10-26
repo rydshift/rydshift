@@ -112,9 +112,14 @@ code in the parity suite and the vanilla playground.
   `if`s, `match`es and loops becoming Swift statements; `calls/` generates std calls by family.
   Rust's `crate::a::b` is Swift's `crate.a.b`: each module is a caseless enum its file declares
   in its parent, so nested modules' files are named by their path joined with dots, since a
-  Swift module rejects two files of one name. A shared reference is the value it refers to;
-  every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the
-  runtime's `Integer<T>`. It hosts no islands, and a build opted in to them is refused.
+  Swift module rejects two files of one name. A struct is a Swift struct, and an enum a Swift
+  enum whose variants' fields are reached through its accessors (`_Variant_field`, and
+  `_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
+  type; a trait impl is a namespace of its methods named for the impl (`impl_<index>`), which a
+  proof that selects it names. A shared reference is the value it refers to, and a `&mut` of a
+  place the runtime's `MutRef`, which reads and writes the place through closures that capture
+  its variable (`body/references.rs`). Every function and closure throws a `Panic`, and integer
+  arithmetic that Rust checks is the runtime's `Integer<T>`. It hosts no islands, and a build opted in to them is refused.
   `conformance/` answers the conformance runner: it builds the runtime with SwiftPM, compiles a
   build's library as a Swift module with `swiftc -O -wmo`, its entries into one program that
   runs each by name, and each binary into its own.

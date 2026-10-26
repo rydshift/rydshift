@@ -15,11 +15,13 @@ mod types;
 use std::cell::Cell;
 
 use index::CrateIndex;
+use items::Placed;
 use rydshift_ir::backend::{
     Backend, BuiltIsland, Capabilities, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
     Package,
 };
 use rydshift_ir::decisions::Decided;
+use rydshift_ir::generics::Generics;
 use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -108,13 +110,20 @@ impl<'ir> ModuleCodegen<'ir> {
 
     /// The module's file, unless something in it could not be generated.
     fn generate(&self) -> Option<OutputFile> {
-        let members: Vec<Declaration> = self
+        let mut members = Vec::new();
+        let mut file_scope = Vec::new();
+        for item in self
             .module
             .items
             .iter()
             .filter(|item| self.context.items.includes(item.symbol()))
-            .filter_map(|item| self.item(item))
-            .collect();
+        {
+            match self.item(item) {
+                Some(Placed::Member(declaration)) => members.push(declaration),
+                Some(Placed::FileScope(declaration)) => file_scope.push(declaration),
+                None => {}
+            }
+        }
         let namespace = paths::namespace(self.module);
         let declaration = match namespace.split_last() {
             Some((name, [])) => Declaration::Namespace {
@@ -140,7 +149,7 @@ impl<'ir> ModuleCodegen<'ir> {
         }
         let file = File {
             imports: vec![runtime::MODULE.to_owned()],
-            declarations: vec![declaration],
+            declarations: std::iter::once(declaration).chain(file_scope).collect(),
         };
         Some(OutputFile {
             path: paths::module_file(self.context.krate, self.module),
@@ -148,10 +157,13 @@ impl<'ir> ModuleCodegen<'ir> {
         })
     }
 
-    fn item(&self, item: &'ir Item) -> Option<Declaration> {
+    fn item(&self, item: &'ir Item) -> Option<Placed> {
         match item {
-            Item::Function(function) => self.function(function),
-            Item::Adt(adt) => self.unsupported(self.symbol_span(adt.symbol), "a struct or an enum"),
+            Item::Function(function) => self
+                .function(function, &Generics::default())
+                .map(Placed::Member),
+            Item::Adt(adt) => self.adt(adt).map(Placed::Member),
+            Item::Impl(implementation) => self.implementation(implementation),
             Item::TypeAlias(alias) => {
                 self.unsupported(self.symbol_span(alias.symbol), "a type alias")
             }
@@ -160,9 +172,6 @@ impl<'ir> ModuleCodegen<'ir> {
             }
             Item::Trait(trait_item) => {
                 self.unsupported(self.symbol_span(trait_item.symbol), "a trait")
-            }
-            Item::Impl(implementation) => {
-                self.unsupported(self.symbol_span(implementation.symbol), "an impl")
             }
         }
     }
@@ -199,13 +208,20 @@ impl<'ir> ModuleCodegen<'ir> {
         self.context.diagnostics.error_unplaced(message.into());
     }
 
-    /// Reports that the Swift back end does not translate `what`, at `span` where it has one.
-    pub(crate) fn unsupported<T>(&self, span: Option<SpanId>, what: &str) -> Option<T> {
-        let message = format!("rydshift: the Swift back end does not translate {what}");
+    /// Reports `message` at `span` where there is one.
+    pub(crate) fn error_at(&self, span: Option<SpanId>, message: impl Into<String>) {
         match span {
             Some(span) => self.error(span, message),
             None => self.error_unplaced(message),
         }
+    }
+
+    /// Reports that the Swift back end does not translate `what`, at `span` where it has one.
+    pub(crate) fn unsupported<T>(&self, span: Option<SpanId>, what: &str) -> Option<T> {
+        self.error_at(
+            span,
+            format!("rydshift: the Swift back end does not translate {what}"),
+        );
         None
     }
 }

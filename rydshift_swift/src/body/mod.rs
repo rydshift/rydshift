@@ -5,12 +5,15 @@
 //! a variable that holds its value. A lowering gives `None` where control does not reach past
 //! what it lowered, a `return`, a `break` or a panic, so nothing after it is written.
 
+mod adts;
 mod blocks;
+mod coercions;
 mod expressions;
 mod flow;
 mod literals;
 mod operators;
 mod patterns;
+mod references;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -84,6 +87,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
     /// Declares the Swift name of `local`, bound at `span`.
     pub(crate) fn declare(&mut self, local: LocalId, span: SpanId) -> String {
         let wanted = match self.body.local(local) {
+            // Swift reserves `self`, which a method's receiver is named in Rust.
+            Some(declared) if declared.name == "self" => "this".to_owned(),
             Some(declared) => declared.name.clone(),
             None => {
                 self.module.error(
