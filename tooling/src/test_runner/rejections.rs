@@ -11,6 +11,8 @@
 //!
 //! A single file may start with `//@ flags: <arguments>` and `//@ kind: bin`. A package may be
 //! built against some of its dependencies published, or packaged, as `published.rs` says.
+//! `//@ backend: <name>`, in a file or in any source of a package, holds only that back end to
+//! the expectations: they are worded by it, or follow from what it expresses.
 
 mod diagnostics;
 mod expectations;
@@ -22,11 +24,11 @@ use std::process::Command;
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
 use super::process::{
-    BACK_END, BUILD_TIMEOUT, Compiler, ProcessOutput, remove_directory, run_command, text,
+    BUILD_TIMEOUT, BackEnd, Compiler, ProcessOutput, remove_directory, run_command, text,
 };
 use super::published::{Rejected, publish, rejected};
 use diagnostics::{Diagnostic, parse_diagnostics};
-use expectations::{Directives, Expectation, Level, read_program};
+use expectations::{Expectation, Level, read_program};
 
 pub(super) struct RejectReport {
     pub(super) name: String,
@@ -86,51 +88,64 @@ fn rust_sources(directory: &Path, sources: &mut Vec<PathBuf>) -> Result<(), Runn
     Ok(())
 }
 
+/// Whether `back_end` is held to expectations a fixture says are `of` one back end, or of all.
+fn holds(of: Option<&str>, back_end: &BackEnd) -> bool {
+    of.is_none_or(|name| name == back_end.name)
+}
+
+/// How `fixture` is compiled and what it must report, or `None` when its expectations are
+/// another back end's.
 fn rejection(
     fixture: &Path,
     root: &Path,
     rydshift: &Compiler,
+    back_end: &BackEnd,
     verbose: bool,
-) -> Result<Rejection, RunnerError> {
+) -> Result<Option<Rejection>, RunnerError> {
     let name = fixture
         .file_stem()
         .map(|stem| stem.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let output_directory = root.join("target/rydshift-fail").join(&name);
+    let output_directory = back_end.output(root, "fail").join(&name);
     remove_directory(&output_directory)?;
-    let mut command = rydshift.command();
     if fixture.is_dir() {
         let mut sources = Vec::new();
         rust_sources(&fixture.join("src"), &mut sources)?;
         sources.sort();
         let mut expected = Vec::new();
+        let mut of = None;
         for source in sources {
             let located = source.strip_prefix(fixture).unwrap_or(&source);
             let (directives, expectations) = read_program(&source, located)?;
-            if directives != Directives::default() {
+            if directives.compile_a_file() {
                 return Err(RunnerError::Message(format!(
                     "{}: a package is configured by its manifest and rydshift.toml, not by directives",
                     source.display()
                 )));
             }
+            of = of.or(directives.back_end);
             expected.extend(expectations);
         }
-        match rejected(&name) {
-            None => {
-                command.arg("build").args(BACK_END);
-            }
+        if !holds(of.as_deref(), back_end) {
+            return Ok(None);
+        }
+        let mut command = match rejected(&name) {
+            None => rydshift.command(back_end, "build"),
             Some(Rejected::Packaged(package)) => {
-                command.args(["package", "--name", package]).args(BACK_END);
+                let mut command = rydshift.command(back_end, "package");
+                command.args(["--name", package]);
+                command
             }
             Some(Rejected::Against(packages)) => {
-                let variant = publish(&name, packages, root, rydshift, verbose)?
+                let variant = publish(&name, packages, root, rydshift, back_end, verbose)?
                     .map_err(|failure| RunnerError::Message(format!("{name}: {failure}")))?;
+                let mut command = rydshift.command(back_end, "build");
                 if let Some(registry) = variant.registry {
                     command.env("RYDSHIFT_REGISTRY", registry);
                 }
-                command.arg("build").args(BACK_END);
+                command
             }
-        }
+        };
         // A target directory outside the fixture, so building one leaves nothing in the tree.
         command
             .arg("--manifest-path")
@@ -139,18 +154,21 @@ fn rejection(
             .arg(&output_directory)
             .env(
                 "CARGO_TARGET_DIR",
-                root.join("target/rydshift-fail-build").join(&name),
+                back_end.output(root, "fail-build").join(&name),
             );
-        return Ok(Rejection {
+        return Ok(Some(Rejection {
             name,
             command,
             expected,
             unwritten: None,
-        });
+        }));
     }
     let located = fixture.file_name().map_or(fixture, Path::new);
     let (directives, expected) = read_program(fixture, located)?;
-    command.arg("compile").args(BACK_END);
+    if !holds(directives.back_end.as_deref(), back_end) {
+        return Ok(None);
+    }
+    let mut command = rydshift.command(back_end, "compile");
     if directives.binary {
         command.arg("--bin");
     }
@@ -159,12 +177,12 @@ fn rejection(
         .arg(fixture)
         .arg("--out")
         .arg(&output_directory);
-    Ok(Rejection {
+    Ok(Some(Rejection {
         name,
         command,
         expected,
         unwritten: Some(output_directory),
-    })
+    }))
 }
 
 fn matches(diagnostic: &Diagnostic, expectation: &Expectation) -> bool {
@@ -238,29 +256,36 @@ fn judge(
     (!problems.is_empty()).then(|| problems.join("; "))
 }
 
-/// Compiles each program in `fixtures/fail/`, several at a time, and checks that the compiler
-/// rejects it with exactly the expected diagnostics.
+/// Compiles each program in `fixtures/fail/` that `back_end` is held to, several at a time, and
+/// checks that the compiler rejects it with exactly the expected diagnostics.
 pub(super) fn check_rejections(
     root: &Path,
     rydshift: &Compiler,
+    back_end: &BackEnd,
     config: &Config,
 ) -> Result<Vec<RejectReport>, RunnerError> {
     let fixtures = list_fixtures(&root.join("fixtures/fail"))?;
-    run_in_pool(fixtures, config.jobs, |fixture| {
-        let Rejection {
+    let judged = run_in_pool(fixtures, config.jobs, |fixture| {
+        let Some(Rejection {
             name,
             command,
             expected,
             unwritten,
-        } = rejection(&fixture, root, rydshift, config.verbose)?;
+        }) = rejection(&fixture, root, rydshift, back_end, config.verbose)?
+        else {
+            return Ok(None);
+        };
         let output = run_command(command, root, BUILD_TIMEOUT, config.verbose)?;
-        Ok(RejectReport {
+        Ok(Some(RejectReport {
             name,
             problem: judge(&expected, unwritten.as_deref(), &output),
-        })
-    })?
-    .into_iter()
-    .collect()
+        }))
+    })?;
+    let mut reports = Vec::new();
+    for report in judged {
+        reports.extend(report?);
+    }
+    Ok(reports)
 }
 
 #[cfg(test)]

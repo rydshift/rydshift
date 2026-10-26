@@ -4,7 +4,7 @@ use super::arguments::Config;
 use super::compare::EntryReport;
 use super::fixtures::CompileFailure;
 use super::layouts::LayoutReport;
-use super::process::text;
+use super::process::{BackEnd, text};
 use super::rejections::RejectReport;
 use super::suite::SuiteReport;
 
@@ -140,6 +140,7 @@ fn verdict(passed: bool) -> &'static str {
 }
 
 pub(super) fn print_reports(
+    back_end: &BackEnd,
     suites: &[SuiteReport],
     rejections: &[RejectReport],
     layouts: &[LayoutReport],
@@ -196,7 +197,8 @@ pub(super) fn print_reports(
         .count();
     println!();
     let mut totals = format!(
-        "Totals: {passed_modules} modules passed, {failed_modules} modules failed, {passed_entries} entries passed, {failed_entries} entries failed, {rejected}/{} rejections",
+        "Totals for {}: {passed_modules} modules passed, {failed_modules} modules failed, {passed_entries} entries passed, {failed_entries} entries failed, {rejected}/{} rejections",
+        back_end.name,
         rejections.len()
     );
     if binaries != 0 {

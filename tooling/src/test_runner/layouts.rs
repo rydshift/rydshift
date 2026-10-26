@@ -1,20 +1,19 @@
 //! The layout suite: each crate under `fixtures/crates/` is built through its manifest, and must
-//! write exactly the files its `layout.txt` lists, one path per line from the output directory.
+//! write exactly the files its `layout/<back end>.txt` lists, one path per line from the output
+//! directory.
 
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
 
+use rydshift_ir::plugin::conformance::written;
+
 use super::arguments::{Config, RunnerError};
 use super::pool::run_in_pool;
 use super::process::{
-    BACK_END, BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command,
+    BUILD_TIMEOUT, BackEnd, Compiler, process_failure, remove_directory, run_command,
 };
 use super::rejections::list_fixtures;
-use super::written::files;
-
-/// The file a crate fixture lists what its build writes in.
-const LAYOUT: &str = "layout.txt";
 
 pub(super) struct LayoutReport {
     pub(super) name: String,
@@ -26,6 +25,7 @@ pub(super) struct LayoutReport {
 pub(super) fn check_layouts(
     root: &Path,
     rydshift: &Compiler,
+    back_end: &BackEnd,
     config: &Config,
 ) -> Result<Vec<LayoutReport>, RunnerError> {
     let crates = list_fixtures(&root.join("fixtures/crates"))?;
@@ -34,9 +34,11 @@ pub(super) fn check_layouts(
             .file_name()
             .map(|name| name.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let output_directory = root.join("target/rydshift-layout").join(&name);
+        let output_directory = back_end.output(root, "layout").join(&name);
         remove_directory(&output_directory)?;
-        let layout = fixture.join(LAYOUT);
+        let layout = fixture
+            .join("layout")
+            .join(format!("{}.txt", back_end.name));
         let listed = fs::read_to_string(&layout).map_err(|error| {
             RunnerError::io(format!("failed to read {}", layout.display()), error)
         })?;
@@ -47,23 +49,22 @@ pub(super) fn check_layouts(
             .map(str::to_owned)
             .collect();
         // A target directory outside the fixture, so building one leaves nothing in the tree.
-        let mut command = rydshift.command();
+        let mut command = rydshift.command(back_end, "build");
         command
-            .arg("build")
-            .args(BACK_END)
             .arg("--manifest-path")
             .arg(fixture.join("Cargo.toml"))
             .arg("--out")
             .arg(&output_directory)
             .env(
                 "CARGO_TARGET_DIR",
-                root.join("target/rydshift-layout-build").join(&name),
+                back_end.output(root, "layout-build").join(&name),
             );
         let output = run_command(command, root, BUILD_TIMEOUT, config.verbose)?;
         let problem = if !output.status.success() || output.timed_out {
             Some(format!("the build failed\n{}", process_failure(&output)))
         } else {
-            let written: BTreeSet<String> = files(&output_directory)?
+            let written: BTreeSet<String> = written(&output_directory)
+                .map_err(RunnerError::Message)?
                 .into_keys()
                 .map(|path| {
                     path.components()

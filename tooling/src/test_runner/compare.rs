@@ -6,14 +6,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::RunnerError;
-use super::layout::module_file;
-use super::process::{ProcessOutput, RUN_TIMEOUT, run_command, text};
+use super::process::{BackEnd, ProcessOutput, RUN_TIMEOUT, run_command, text};
 
 /// What Rust prints after a panic's message when no backtrace was asked for.
 const BACKTRACE_NOTE: &str =
     "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace";
-/// What the runtime's `Process` prints before a panic's message.
-const GENERATED_PANIC_HEADER: &str = "\nthread 'main' panicked:\n";
 
 pub(super) struct EntryReport {
     pub(super) name: String,
@@ -31,22 +28,6 @@ impl EntryReport {
             full_detail,
         }
     }
-}
-
-fn camel_case(name: &str) -> String {
-    let mut output = String::new();
-    let mut uppercase = false;
-    for character in name.chars() {
-        if character == '_' {
-            uppercase = true;
-        } else if uppercase {
-            output.extend(character.to_uppercase());
-            uppercase = false;
-        } else {
-            output.push(character);
-        }
-    }
-    output
 }
 
 /// The message of a native binary's panic: the lines between Rust's panic header and its
@@ -79,10 +60,10 @@ fn native_panics(stderr: &[u8]) -> Vec<String> {
     messages(&text(stderr), |line| line.contains(" panicked at "))
 }
 
-/// The messages of the panics before an abort, as the runtime reports them, and as a thread
-/// of an island does, through Rust's own hook.
-fn generated_panics(stderr: &[u8]) -> Vec<String> {
-    let header = GENERATED_PANIC_HEADER.trim_matches('\n');
+/// The messages of the panics before an abort, as the output reports them after `header`, and as
+/// a thread of an island does, through Rust's own hook.
+fn generated_panics(stderr: &[u8], header: &str) -> Vec<String> {
+    let header = header.trim_matches('\n');
     messages(&text(stderr), |line| {
         line == header || line.contains(" panicked at ")
     })
@@ -114,11 +95,11 @@ fn messages(output: &str, header: impl Fn(&str) -> bool) -> Vec<String> {
     found
 }
 
-/// The message of a generated binary's panic: what follows the header `Process` prints.
-fn generated_panic(stderr: &[u8]) -> Result<String, String> {
+/// The message of a generated binary's panic: what follows the output's `header`.
+fn generated_panic(stderr: &[u8], header: &str) -> Result<String, String> {
     let output = text(stderr);
-    let Some((_, message)) = output.split_once(GENERATED_PANIC_HEADER) else {
-        return Err(format!("TypeScript exit 101 had no panic header: {output}"));
+    let Some((_, message)) = output.split_once(header) else {
+        return Err(format!("generated exit 101 had no panic header: {output}"));
     };
     Ok(message.strip_suffix('\n').unwrap_or(message).to_owned())
 }
@@ -176,7 +157,7 @@ impl Outcome {
 fn compare_entry(name: &str, native: &Outcome, generated: &Outcome) -> EntryReport {
     let outcome = if native.process.timed_out || generated.process.timed_out {
         Err(format!(
-            "timeout: native={}, TypeScript={}",
+            "timeout: native={}, generated={}",
             native.process.timed_out, generated.process.timed_out
         ))
     } else if native.process.stdout != generated.process.stdout {
@@ -187,7 +168,7 @@ fn compare_entry(name: &str, native: &Outcome, generated: &Outcome) -> EntryRepo
         ))
     } else if native.process.status.code() != generated.process.status.code() {
         Err(format!(
-            "outcome mismatch: native exit {:?}, TypeScript exit {:?}",
+            "outcome mismatch: native exit {:?}, generated exit {:?}",
             native.process.status.code(),
             generated.process.status.code()
         ))
@@ -212,19 +193,22 @@ fn compare_entry(name: &str, native: &Outcome, generated: &Outcome) -> EntryRepo
         format!(
             "{}\n{}",
             native.detail("native"),
-            generated.detail("TypeScript")
+            generated.detail("generated")
         ),
     )
 }
 
+/// A binary passes when both sides wrote the same stdout, ended alike, and panicked with the same
+/// message, which the output writes after `header`, or wrote the same stderr.
 pub(super) fn compare_binary(
     name: &str,
     native: &ProcessOutput,
     generated: &ProcessOutput,
+    header: &str,
 ) -> EntryReport {
     let outcome = if native.timed_out || generated.timed_out {
         Err(format!(
-            "timeout: native={}, TypeScript={}",
+            "timeout: native={}, generated={}",
             native.timed_out, generated.timed_out
         ))
     } else if native.stdout != generated.stdout {
@@ -235,13 +219,13 @@ pub(super) fn compare_binary(
         ))
     } else if native.status != generated.status {
         Err(format!(
-            "exit status mismatch: native {}, TypeScript {}",
+            "exit status mismatch: native {}, generated {}",
             native.status, generated.status
         ))
     } else if native.status.code() == Some(101) {
         match (
             native_panic(&native.stderr),
-            generated_panic(&generated.stderr),
+            generated_panic(&generated.stderr, header),
         ) {
             (Ok(expected), Ok(actual)) if expected == actual => Ok(()),
             (Ok(expected), Ok(actual)) => Err(format!(
@@ -254,7 +238,7 @@ pub(super) fn compare_binary(
         // An abort ends the panics that led to it: each names its source location, which only
         // the native side can, so their messages are compared, then the abort itself.
         let expected = native_panics(&native.stderr);
-        let actual = generated_panics(&generated.stderr);
+        let actual = generated_panics(&generated.stderr, header);
         if expected == actual {
             Ok(())
         } else {
@@ -278,23 +262,23 @@ pub(super) fn compare_binary(
         format!(
             "{}\n{}",
             run_detail("native", native),
-            run_detail("TypeScript", generated)
+            run_detail("generated", generated)
         ),
     )
 }
 
-/// Runs the entries of one suite, natively through the probe and generated through the driver.
+/// Runs the entries of one suite, natively through the probe and generated through the back end.
 pub(super) struct EntryRunner<'run> {
     pub(super) root: &'run Path,
     pub(super) fixture_probe: &'run Path,
+    pub(super) back_end: &'run BackEnd,
     pub(super) package: &'run str,
     /// The suite's generated modules.
     pub(super) output_directory: &'run Path,
     /// Where each side of an entry leaves its panic message.
     pub(super) panic_directory: &'run Path,
-    /// What Deno runs the generated code with: the import map of the published packages it
-    /// imports, and sloppy imports where it names its modules by other than their files.
-    pub(super) deno_arguments: &'run [std::ffi::OsString],
+    /// What the back end runs the output of the suite's variant with.
+    pub(super) conformance_arguments: &'run [std::ffi::OsString],
     pub(super) verbose: bool,
 }
 
@@ -337,15 +321,19 @@ impl EntryRunner<'_> {
             .env("RUST_BACKTRACE", "0");
         let native = self.outcome(native_command, &native_panic)?;
         let generated_panic = self.panic_file(module, entry, "generated")?;
-        let mut generated_command = Command::new("deno");
+        let description = &self.back_end.description;
+        let mut generated_command = self.back_end.conformance("run-entry", self.root);
         generated_command
-            .args(["run", "-A"])
-            .args(self.deno_arguments);
-        generated_command
-            .arg("tooling/fixture-driver.ts")
-            .arg(module_file(self.output_directory, module))
-            .arg(camel_case(entry))
-            .arg(&generated_panic);
+            .arg("--file")
+            .arg(
+                description
+                    .layout
+                    .module_file(self.output_directory, module),
+            )
+            .args(["--entry", &description.entries.name(entry)])
+            .arg("--panic-file")
+            .arg(&generated_panic)
+            .args(self.conformance_arguments);
         let generated = self.outcome(generated_command, &generated_panic)?;
         Ok(compare_entry(entry, &native, &generated))
     }
@@ -411,7 +399,7 @@ mod tests {
                 &outcome(101, "", "", Some("boom")),
                 &outcome(1, "", "TypeError\n", None)
             ),
-            "outcome mismatch: native exit Some(101), TypeScript exit Some(1)"
+            "outcome mismatch: native exit Some(101), generated exit Some(1)"
         );
     }
 
@@ -430,13 +418,19 @@ mod tests {
         assert!(native_panic(b"no header here\n").is_err());
     }
 
+    /// What the TypeScript back end's output writes before a panic's message.
+    const HEADER: &str = "\nthread 'main' panicked:\n";
+
     #[test]
     fn a_generated_panic_message_follows_the_first_header() {
         assert_eq!(
-            generated_panic(b"before\n\nthread 'main' panicked:\nit said panicked: twice\n"),
+            generated_panic(
+                b"before\n\nthread 'main' panicked:\nit said panicked: twice\n",
+                HEADER
+            ),
             Ok("it said panicked: twice".to_owned())
         );
-        assert!(generated_panic(b"panicked: old form\n").is_err());
+        assert!(generated_panic(b"panicked: old form\n", HEADER).is_err());
     }
 
     #[test]
@@ -448,10 +442,10 @@ mod tests {
             &format!("\nthread 'main' (1) panicked at src/bin/tool.rs:2:5:\nboom\n{note}\n"),
         );
         let generated = finished(101, "", "\nthread 'main' panicked:\nboom\n");
-        assert!(compare_binary("tool", &native, &generated).passed);
+        assert!(compare_binary("tool", &native, &generated, HEADER).passed);
         let quiet = finished(0, "", "");
         let noisy = finished(0, "", "Error: oops\n");
-        assert!(!compare_binary("tool", &quiet, &noisy).passed);
+        assert!(!compare_binary("tool", &quiet, &noisy, HEADER).passed);
     }
 
     #[test]
@@ -465,6 +459,6 @@ mod tests {
             "thread caused non-unwinding panic. aborting.".to_owned(),
         ];
         assert_eq!(native_panics(native.as_bytes()), expected);
-        assert_eq!(generated_panics(generated.as_bytes()), expected);
+        assert_eq!(generated_panics(generated.as_bytes(), HEADER), expected);
     }
 }

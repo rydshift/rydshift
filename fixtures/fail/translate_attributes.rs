@@ -1,3 +1,4 @@
+//@ backend: typescript
 // `#[rydshift::translate(..)]` holds `decision = "strategy"` entries, each a decision there
 // is and one of its strategies, each decision once.
 

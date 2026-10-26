@@ -3,25 +3,29 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use super::arguments::{Config, RunnerError};
 use super::binaries::{BinaryReport, list_binaries, native_binaries, run_binary};
+use rydshift_ir::plugin::conformance::CheckReport;
+
+use super::check::check;
 use super::compare::EntryRunner;
 use super::fixtures::{FixtureCompilation, compile_fixtures};
-use super::identity::check_wasm_identity;
+use super::identity::check_islands_identity;
 use super::pool::run_in_pool;
-use super::process::{Compiler, remove_directory, text};
+use super::process::{BackEnd, Compiler, remove_directory, text};
 use super::published::Variant;
 use super::reports::{ModuleReport, Verdict};
 use super::suites::{Run, Suite};
-use super::typecheck::{TypeCheckReport, type_check};
 
 /// The programs every suite is run with.
 pub(super) struct Tools {
     pub(super) root: PathBuf,
     pub(super) rydshift: Compiler,
     pub(super) fixture_probe: PathBuf,
+    /// The back end checked.
+    pub(super) back_end: BackEnd,
 }
 
 pub(super) struct SuiteReport {
@@ -50,17 +54,19 @@ impl SuiteReport {
     }
 }
 
-/// What a suite's output is named, in `target/`.
+/// What a suite's output is named, among the back end's.
 fn output_name(suite: &Suite, variant: &Variant) -> String {
-    match variant.suffix {
-        Some(suffix) => format!("rydshift-{}-{suffix}", suite.package),
-        None => format!("rydshift-{}", suite.package),
+    match &variant.suffix {
+        Some(suffix) => format!("{}-{suffix}", suite.package),
+        None => suite.package.to_owned(),
     }
 }
 
-/// Where a suite's generated code goes, relative to the workspace root.
-fn output_directory(suite: &Suite, variant: &Variant) -> PathBuf {
-    Path::new("target").join(output_name(suite, variant))
+/// Where a suite's generated code goes.
+fn output_directory(suite: &Suite, variant: &Variant, tools: &Tools) -> PathBuf {
+    tools
+        .back_end
+        .output(&tools.root, &output_name(suite, variant))
 }
 
 pub(super) fn run_suite(
@@ -77,7 +83,7 @@ pub(super) fn run_suite(
     } else {
         Vec::new()
     };
-    let generated_directory = output_directory(suite, variant);
+    let generated_directory = output_directory(suite, variant, tools);
     let FixtureCompilation {
         modules: mut failures,
         binaries: mut binary_failures,
@@ -87,7 +93,7 @@ pub(super) fn run_suite(
         &modules,
         &binary_names,
         tools,
-        &root.join(&generated_directory),
+        &generated_directory,
         variant,
         config.verbose,
     )?;
@@ -135,16 +141,17 @@ pub(super) fn run_suite(
         .filter(|report| report.compile_failure.is_none())
         .map(|report| report.name.clone())
         .collect();
-    let TypeCheckReport {
+    let CheckReport {
         per_module: mut type_errors,
         per_binary: mut binary_type_errors,
         global: global_type_errors,
-    } = type_check(
+    } = check(
+        &tools.back_end,
         root,
         &generated_directory,
         &compiled,
         &compiled_binaries,
-        &variant.resolutions,
+        variant,
         config.verbose,
     )?;
     global.extend(global_type_errors);
@@ -176,16 +183,16 @@ pub(super) fn run_suite(
     let plain = variant.suffix.is_none();
     if plain
         && !has_settings
+        && tools.back_end.description.identity
         && suite.run == Run::Compared
         && config.is_full()
         && global.is_empty()
         && compiled_everything
     {
-        global.extend(check_wasm_identity(
+        global.extend(check_islands_identity(
             suite,
-            root,
-            &tools.rydshift,
-            &root.join(&generated_directory),
+            tools,
+            &generated_directory,
             config.verbose,
         )?);
     }
@@ -206,8 +213,8 @@ fn run_binaries(
 ) -> Result<(), RunnerError> {
     let root = tools.root.as_path();
     let native = native_binaries(root, suite, config.verbose)?;
-    let generated_directory = root.join(output_directory(suite, variant));
-    let deno_arguments = variant.deno_arguments();
+    let generated_directory = output_directory(suite, variant, tools);
+    let conformance_arguments = variant.conformance_arguments();
     let names: Vec<(usize, String)> = reports
         .iter()
         .enumerate()
@@ -222,7 +229,8 @@ fn run_binaries(
                 &native,
                 root,
                 &generated_directory,
-                &deno_arguments,
+                &tools.back_end,
+                &conformance_arguments,
                 config.verbose,
             ),
         )
@@ -245,9 +253,10 @@ fn run_entries(
     variant: &Variant,
 ) -> Result<(), RunnerError> {
     let root = tools.root.as_path();
-    let deno_arguments = variant.deno_arguments();
-    let panic_directory = root
-        .join("target/rydshift-run")
+    let conformance_arguments = variant.conformance_arguments();
+    let panic_directory = tools
+        .back_end
+        .output(root, "run")
         .join(output_name(suite, variant));
     remove_directory(&panic_directory)?;
     fs::create_dir_all(&panic_directory).map_err(|error| {
@@ -256,14 +265,15 @@ fn run_entries(
             error,
         )
     })?;
-    let generated_directory = root.join(output_directory(suite, variant));
+    let generated_directory = output_directory(suite, variant, tools);
     let runner = EntryRunner {
         root,
         fixture_probe: &tools.fixture_probe,
+        back_end: &tools.back_end,
         package: suite.package,
         output_directory: &generated_directory,
         panic_directory: &panic_directory,
-        deno_arguments: &deno_arguments,
+        conformance_arguments: &conformance_arguments,
         verbose: config.verbose,
     };
     let mut jobs = Vec::new();

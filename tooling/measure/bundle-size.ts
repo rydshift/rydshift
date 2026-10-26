@@ -10,7 +10,7 @@ const { values, positionals } = parseArgs({
 	allowPositionals: true,
 	options: {
 		mirror: { type: "string", default: resolve(ROOT, "mirror/typescript/src/index.ts") },
-		fixtures: { type: "string", default: resolve(ROOT, "target/rydshift-fixtures") },
+		fixtures: { type: "string", default: resolve(ROOT, "target/conformance/typescript/fixtures") },
 		sources: { type: "boolean", default: false },
 	},
 });

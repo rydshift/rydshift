@@ -1,3 +1,4 @@
+//@ backend: typescript
 //@ flags: --islands
 // A function the crate declares and nothing defines is asked of the island's host, which has
 // only what its runtime gives: the island is refused where the function is declared.

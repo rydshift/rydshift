@@ -1,3 +1,4 @@
+//@ backend: typescript
 //! A table of `[translation.modules]` names a module of the crate, and decides nothing of how
 //! values are held. A path that names no module, or a function, and a table that decides how
 //! values are held are errors with no place in the source.

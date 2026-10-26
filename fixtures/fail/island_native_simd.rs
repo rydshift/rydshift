@@ -1,3 +1,4 @@
+//@ backend: typescript
 //@ flags: --islands
 // The intrinsics of the machine the crate is analysed on do not exist where an island runs:
 // rustc says so where they are named.

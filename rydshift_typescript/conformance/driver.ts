@@ -14,7 +14,7 @@ async function writeError(message: string): Promise<void> {
 
 const [modulePath, exportName, panicFile, ...extraArguments] = Deno.args;
 if (modulePath === undefined || exportName === undefined || extraArguments.length !== 0) {
-  await writeError("usage: fixture-driver.ts <module.ts> <exportName> [<panicFile>]\n");
+  await writeError("usage: driver.ts <module.ts> <exportName> [<panicFile>]\n");
   Deno.exit(2);
 }
 

@@ -83,12 +83,13 @@ code in the parity suite and the vanilla playground.
       (`kept.rs`: the types whose values stay in the island; `build.rs`: what the island's
       build is told); `shim.rs` writes the exports as Rust, and the codec of each struct and
       enum that crosses; `manifest.rs` is what the analysis hands the island's build.
-    - `src/plugin.rs`: the contract between the driver and a back end: one request on the
+    - `src/plugin/`: the contract between the driver and a back end: one request on the
       plugin's standard input and one answer on its standard output, each JSON, with the
       build's options (`Islands`); `serve` is a plugin's `main`. A crate crosses without the
       crates it links (`Crate::unlink`), which the plugin reads from where each was kept
       (`Crate::relink`), so a link file is never written twice. A plugin is built against one
       `rydshift_ir` (`IR_VERSION`), and the driver runs only one built against its own.
+      `conformance.rs` is what a plugin tells the conformance runner of its output.
     - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
       its spans are, the key of each item (rustc's hash of its path), what cannot be
       translated in it, where its generated code is and how its island is built.
@@ -100,7 +101,10 @@ code in the parity suite and the vanilla playground.
   WebAssembly island declares, and `island/check.rs` checks it. `calls/` generates std calls
   by family, `drops/` drop glue and live flags, `js/` the oxc AST builders, `host/` the
   platform's operations and the conversions around them (`callback.rs`: a closure the
-  platform calls).
+  platform calls). `conformance/` answers the conformance runner (`rydshift-typescript
+  conformance <command>`): how its output is laid out and named, which strategies a suite is
+  built with again, the runtime's build, the type-check, a run of an entry under Deno through
+  `conformance/driver.ts`, and whether a build with islands generated the same files.
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
   imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
   functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it is itself
@@ -241,10 +245,11 @@ code in the parity suite and the vanilla playground.
 - `fixtures/`: the parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
   module whose `pub fn main()` and `pub fn panic_case_*()` are test entries. An entry may be
   an `async fn`: the fixture probe polls its future with a waker that does nothing until it is
-  ready, and the Deno driver does the same through the runtime's `Future.drive`.
+  ready, and the TypeScript back end's fixture driver (`rydshift_typescript/conformance/driver.ts`)
+  does the same through the runtime's `Future.drive`.
   `fail/` holds programs the compiler must reject, each a single file or a package directory.
-  `crates/` holds packages that pin the output layout: each lists in its `layout.txt` every file
-  its build writes.
+  `crates/` holds packages that pin the output layout: each lists in its `layout/<back end>.txt`
+  every file its build writes with that back end.
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
   in to islands: its modules have functions set aside for an island. `wrapping/` is one
   (`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the
@@ -275,8 +280,8 @@ code in the parity suite and the vanilla playground.
   no package of the main workspace can ask for alone: it has binaries only, which the runner
   builds natively itself (`Run::Binaries`), and its translation and its island abort because
   the profile says so.
-- `tooling/`: `test-runner`, `fixture-probe` (runs fixture entries natively),
-  `fixture-driver.ts` (runs them under Deno), `generate-numeric-modules.ts` (writes the
+- `tooling/`: `test-runner`, the conformance runner, `fixture-probe` (runs fixture entries
+  natively), `generate-numeric-modules.ts` (writes the
   runtime's numeric modules, from the generators in `numeric-modules/`), `measure/` (bundle
   size and speed of generated code against a build of the runtime, bundled with Vite) and
   `browser/`, the generator of `rydshift_browser`'s bindings (`pixi run generate:browser`; its
@@ -384,7 +389,8 @@ standard function as a type parameter is the program's own and crosses as it is.
 crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
 A registry entry says how its translation holds them, and a program imports only one held alike.
 The runner builds `fixtures` a second time under `holding = "bigint"`, again with `imports = "js"` and
-`runtime` named otherwise, which Deno runs with sloppy imports (`test_runner/strategies.rs`).
+`runtime` named otherwise, which Deno runs with sloppy imports: the strategies the back end's
+conformance description lists (`rydshift_typescript/src/conformance/mod.rs`).
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
 `wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs threads (an island
@@ -428,8 +434,9 @@ A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through 
 `Process`, with its modules under `<dir>/bin/<name>/`. A dependency's modules are laid out as a
 library's under `<dir>/deps/<crate>-<version>/`. A library's top-level module whose name,
 without its trailing underscores, is `index`, `bin` or `deps` takes one more underscore
-(`rydshift_typescript/src/paths.rs`), so nothing two crates write is the same file. The runner's
-`layout.rs` follows the same rule.
+(`rydshift_typescript/src/paths.rs`), so nothing two crates write is the same file. The runner
+finds a module's file by the layout the back end describes (`rydshift_ir`'s
+`plugin/conformance.rs`), which follows the same rule.
 
 An id of the IR names the crate it is of by rustc's `StableCrateId` (`CrateKey`), and an
 index in it. Each crate's session writes its resolved IR under the build's target directory
@@ -494,23 +501,32 @@ pixi run test:sorts    # the sorts, selection and binary heap against Rust's, co
 pixi run test:btrees   # BTreeMap and BTreeSet against Rust's, comparison by comparison and drop by drop
 pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics, unwinding)
 pixi run test:generator # the browser bindings generator's rules, on samples of IDL and spec text
-./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]
+./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [--backend <name>] [MODULE ...]
 ```
 
-The runner compiles each fixture package once into an emptied output directory and fails
-the suite when the build's exit status and the files it wrote disagree. It type-checks the
-output with TypeScript 7 (`strict`, `noUncheckedIndexedAccess`,
-`exactOptionalPropertyTypes`), then runs every entry natively and under Deno, several at a
-time, and compares stdout and stderr byte for byte, the exit code, and the message of the
-panic that ended the run, which each side writes to a file of its own. With no modules named,
-it also builds a package that has no `rydshift.toml` again with `--islands` and requires the
-same files, but for the kernels they call in place of the port (`test_runner/identity.rs`), and
-builds `fixtures_dependent` again with `fixtures_dependency_base` packaged by
-`rydshift package` and named by a registry (`test_runner/published.rs`): the type-check finds
-the package through tsconfig `paths` and Deno through an import map, and every entry and
-binary is run again. The type-check is against the language's own library and nothing of a platform;
-the two globals the module that loads an island names are declared in
-`tooling/generated-globals.d.ts`.
+The runner is the conformance runner: it checks every back end in the tree, or those `--backend`
+names, one after another, and knows nothing of an output language. What it must know of one it
+asks the back end's plugin (`rydshift-<name> conformance <command>`, `rydshift_ir`'s
+`plugin/conformance.rs`): `describe` says how the output is laid out, how an entry is named, the
+header a generated panic writes and which suites are built again with which settings; `prepare`
+readies what the output runs on; `check` checks a build's output; `run-entry` and `run-binary`
+become the process that runs it; `identical` compares two builds. Everything it builds goes under
+`target/conformance/<back end>/`.
+
+It compiles each fixture package once into an emptied output directory and fails the suite when
+the build's exit status and the files it wrote disagree. It has the back end check the output
+(for TypeScript, a type-check with TypeScript 7, `strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`, against the language's own library and nothing of a platform, the
+two globals the module that loads an island names declared in
+`rydshift_typescript/conformance/globals.d.ts`), then runs every entry natively and through the
+back end, several at a time, and compares stdout and stderr byte for byte, the exit code, and
+the message of the panic that ended the run, which each side writes to a file of its own. With
+no modules named, it also builds a package that has no `rydshift.toml` again with `--islands`
+and has the back end judge the two builds (`test_runner/identity.rs`; for TypeScript the same
+files, but for the kernels they call in place of the port), and builds `fixtures_dependent`
+again with `fixtures_dependency_base` packaged by `rydshift package` and named by a registry
+(`test_runner/published.rs`): the TypeScript check finds the package through tsconfig `paths`
+and Deno through an import map, and every entry and binary is run again.
 
 With no modules named, it checks that every program in `fixtures/fail/` is rejected with
 exactly the diagnostics its comments name, each at the line of its comment:
@@ -524,7 +540,10 @@ An error nothing expects fails the fixture, and so does a compiler crash. A pack
 `test_runner/published.rs` lists is built against some of its dependencies packaged and named by
 a registry, or is packaged with `rydshift package` in place of being built. A reject fixture is
 a single file, which may start with `//@ flags: --islands` or `//@ kind: bin` and must leave no
-output, or a package directory built through its manifest and its `rydshift.toml`.
+output, or a package directory built through its manifest and its `rydshift.toml`. A fixture
+whose expectations are one back end's, worded by it or following from what it expresses, says
+so with `//@ backend: <name>`, in the file or in any source of the package, and only that back
+end is held to it.
 
 Every `"rydshift: …"` message in the compiler's source is either expected by a reject fixture
 or listed in `tooling/tests/diagnostics.txt`, as `internal` (a step met what an earlier one never
@@ -533,13 +552,13 @@ hands on) or `environment` (the machine, the toolchain or the build's configurat
 compiler no longer has. A new diagnostic a program can reach gets a reject fixture.
 
 With no modules named, it also builds each package in `fixtures/crates/` through its manifest and
-requires the files it writes to be exactly those its `layout.txt` lists, one path per line from
-the output directory: a crate opted in to islands with nothing set aside, modules in files of
+requires the files it writes to be exactly those its `layout/<back end>.txt` lists, one path per
+line from the output directory: a crate opted in to islands with nothing set aside, modules in files of
 their own, top-level modules named as the root, the binaries and the dependencies, and a library
 with binaries.
 
 Each program in `fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
-runner runs each natively and under Deno and compares stdout and stderr byte for byte and the
+runner runs each natively and through the back end and compares stdout and stderr byte for byte and the
 exit status; for a program that panics it compares the panic message in place of stderr.
 
 The parity suite runs under Deno only. The end-to-end check is the vanilla playground, whose

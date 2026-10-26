@@ -224,13 +224,14 @@ pixi run test:mirror   # the runtime library's own tests
 pixi run test:unit     # Rust unit tests
 ```
 
-The parity suite compiles each fixtures crate with rydshift, type-checks the
-output with TypeScript 7, then runs every `main` and `panic_case_*` entry both
-natively and under Deno and compares stdout and stderr byte for byte, the exit
-code, and the panic message. It also compiles each program in `fixtures/fail/`
+The parity suite is a conformance runner: for each back end it compiles each
+fixtures crate with rydshift, has the back end check the output (TypeScript
+type-checks it with TypeScript 7), then runs every `main` and `panic_case_*`
+entry both natively and through the back end (Deno, for TypeScript) and compares
+stdout and stderr byte for byte, the exit code, and the panic message. It also compiles each program in `fixtures/fail/`
 and checks that rydshift rejects it with exactly the diagnostics its `//~ ERROR`
 comments name, each at its line. Pass module names to run a subset:
-`./target/debug/test-runner strings iterators`.
+`./target/debug/test-runner strings iterators`, and `--backend <name>` for one back end.
 
 ## Project structure
 
@@ -250,7 +251,7 @@ rydshift_browser/    the browser for translated Rust: the platform's API, genera
 fixtures/            the parity fixtures crate, islands/ for functions set aside,
                      wrapping/ without overflow checks, edition2021/ for the
                      older edition, and fail/ for rejected programs
-tooling/             test runner, the native fixture probe, and browser/, the
+tooling/             conformance runner, the native fixture probe, and browser/, the
                      generator of rydshift_browser's bindings
 playground/          SvelteKit and vanilla JavaScript demos
 docs/                whitepaper and design notes

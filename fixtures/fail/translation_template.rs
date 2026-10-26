@@ -1,3 +1,4 @@
+//@ backend: typescript
 // `formatting = "template"` writes plain `{}`s of `Display` alone: anything else is the
 // runtime's to write.
 

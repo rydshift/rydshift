@@ -1,3 +1,4 @@
+//@ backend: typescript
 // A layout query in an island is answered for the target the island is compiled for. Where
 // that is not the answer the crate was analysed with, the island would not be the program the
 // crate is, and its build stops at the query.

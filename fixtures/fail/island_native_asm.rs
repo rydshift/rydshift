@@ -1,3 +1,4 @@
+//@ backend: typescript
 //@ flags: --islands
 // Assembly written for the machine the crate is analysed on is compiled into an island like
 // the rest of the function, and the island is not that machine: rustc says so where it is.

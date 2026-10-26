@@ -1,3 +1,4 @@
+//@ backend: typescript
 // A function written inside another cannot be named from outside it, so a need in it sets
 // aside the function around it too. A function that is set aside is never resolved: the
 // `std::process::id` in each one below would be an error if it were, and only the last is

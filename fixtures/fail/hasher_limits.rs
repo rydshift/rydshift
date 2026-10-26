@@ -1,3 +1,4 @@
+//@ backend: typescript
 // A hasher of the crate's reaches generic code as the runtime's wrapper of it, which forwards
 // to its impl. Generic code that could make one of its own, hold it otherwise than as a hasher,
 // or give it back would hold the wrapper where it holds the crate's value.

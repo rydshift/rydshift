@@ -1,3 +1,4 @@
+//@ backend: typescript
 pub fn pause() {
     // SAFETY: `nop` reads and writes nothing.
     unsafe { core::arch::asm!("nop") }

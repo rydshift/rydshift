@@ -7,9 +7,8 @@ use std::process::{Command, ExitStatus};
 
 use super::arguments::{Config, RunnerError};
 use super::fixture_modules::fixture_modules;
-use super::layout::module_file;
 use super::process::{
-    BACK_END, BUILD_TIMEOUT, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure,
+    BUILD_TIMEOUT, BackEnd, ProcessOutput, RUN_TIMEOUT, TOOL_TIMEOUT, process_failure,
     remove_directory, require_success, run_command, text,
 };
 use super::published::Variant;
@@ -129,17 +128,11 @@ pub(super) fn select_modules(config: &Config, suite: &Suite, entries: &Entries) 
         .collect()
 }
 
-pub(super) fn build_mirror(root: &Path, verbose: bool) -> Result<(), RunnerError> {
-    let mut command = Command::new("deno");
-    command.args([
-        "run",
-        "-A",
-        "npm:typescript@7.0.2/tsc",
-        "-p",
-        "mirror/typescript",
-    ]);
+/// Readies what the back end's output runs on: its runtime, and its own support files.
+pub(super) fn prepare(back_end: &BackEnd, root: &Path, verbose: bool) -> Result<(), RunnerError> {
+    let command = back_end.conformance("prepare", root);
     let output = run_command(command, root, TOOL_TIMEOUT, verbose)?;
-    require_success("mirror runtime build", output)
+    require_success(&format!("the preparation of `{}`", back_end.name), output)
 }
 
 /// Why one module or binary of a build did not compile, or `None` when it did: its file is
@@ -181,10 +174,8 @@ pub(super) fn compile_fixtures(
 ) -> Result<FixtureCompilation, RunnerError> {
     remove_directory(output_directory)?;
     let package_directory = PathBuf::from(suite.directory);
-    let mut command = tools.rydshift.command();
+    let mut command = tools.rydshift.command(&tools.back_end, "build");
     command
-        .arg("build")
-        .args(BACK_END)
         .arg("--manifest-path")
         .arg(package_directory.join("Cargo.toml"))
         .arg("--out")
@@ -200,7 +191,11 @@ pub(super) fn compile_fixtures(
     for module in modules {
         let failure = target_failure(
             &build,
-            &module_file(output_directory, module),
+            &tools
+                .back_end
+                .description
+                .layout
+                .module_file(output_directory, module),
             &package_directory.join("src").join(format!("{module}.rs")),
         );
         module_failures.extend(failure.map(|failure| (module.clone(), failure)));
@@ -209,7 +204,11 @@ pub(super) fn compile_fixtures(
     for binary in binaries {
         let failure = target_failure(
             &build,
-            &output_directory.join("bin").join(format!("{binary}.ts")),
+            &tools
+                .back_end
+                .description
+                .layout
+                .binary_file(output_directory, binary),
             &package_directory
                 .join("src/bin")
                 .join(format!("{binary}.rs")),

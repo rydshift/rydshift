@@ -1,3 +1,4 @@
+//@ backend: typescript
 // `mem::discriminant` reads the variant of an enum of the program's: generic code cannot name
 // the enum, and a standard type's variants are the runtime's.
 

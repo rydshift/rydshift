@@ -1,3 +1,4 @@
+//@ backend: typescript
 pub struct Pair {
     pub low: u16,
     pub high: u32,

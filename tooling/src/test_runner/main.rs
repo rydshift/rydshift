@@ -2,12 +2,12 @@
 
 mod arguments;
 mod binaries;
+mod check;
 mod compare;
 #[path = "../fixture_modules.rs"]
 mod fixture_modules;
 mod fixtures;
 mod identity;
-mod layout;
 mod layouts;
 mod pool;
 mod process;
@@ -18,16 +18,14 @@ mod strategies;
 mod suite;
 #[path = "../suites.rs"]
 mod suites;
-mod typecheck;
-mod written;
 
 use std::collections::BTreeMap;
 use std::time::Instant;
 
 use arguments::{Arguments, Config, RunnerError, USAGE, parse_arguments};
-use fixtures::{build_mirror, check_requests, declared_modules, list_entries, select_modules};
+use fixtures::{Entries, check_requests, declared_modules, list_entries, prepare, select_modules};
 use layouts::check_layouts;
-use process::{Compiler, required_binary, workspace_root};
+use process::{BackEnd, Compiler, required_binary, workspace_root};
 use published::Variant;
 use rejections::check_rejections;
 use reports::print_reports;
@@ -38,22 +36,16 @@ use suites::{Run, SUITES};
 fn run(config: Config) -> Result<bool, RunnerError> {
     let started = Instant::now();
     let root = workspace_root()?;
-    let tools = Tools {
-        rydshift: Compiler::of(&root)?,
-        fixture_probe: required_binary(&root, "fixture-probe")?,
-        root,
-    };
-    let mut entries = list_entries(&tools.fixture_probe, &tools.root, config.verbose)?;
+    let rydshift = Compiler::of(&root)?;
+    let fixture_probe = required_binary(&root, "fixture-probe")?;
+    let mut entries = list_entries(&fixture_probe, &root, config.verbose)?;
     // The probe lists what it runs; a suite that never runs has its modules and no entries,
     // and one of binaries alone has neither.
     for suite in SUITES {
         match suite.run {
             Run::Compared => {}
             Run::Never => {
-                entries.insert(
-                    suite.package.to_string(),
-                    declared_modules(&tools.root, suite)?,
-                );
+                entries.insert(suite.package.to_string(), declared_modules(&root, suite)?);
             }
             Run::Binaries => {
                 entries.insert(suite.package.to_string(), BTreeMap::new());
@@ -61,10 +53,30 @@ fn run(config: Config) -> Result<bool, RunnerError> {
         }
     }
     check_requests(&config, &entries)?;
-    build_mirror(&tools.root, config.verbose)?;
+    let mut passed = true;
+    for name in config.back_ends() {
+        let back_end = BackEnd::of(&root, &name, config.verbose)?;
+        prepare(&back_end, &root, config.verbose)?;
+        let tools = Tools {
+            root: root.clone(),
+            rydshift: rydshift.clone(),
+            fixture_probe: fixture_probe.clone(),
+            back_end,
+        };
+        passed &= run_back_end(&tools, &config, &entries)?;
+    }
+    println!(
+        "Ran in {:.1}s with {} jobs",
+        started.elapsed().as_secs_f64(),
+        config.jobs
+    );
+    Ok(passed)
+}
+/// Runs every suite with the back end of `tools`, and reports what each did.
+fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<bool, RunnerError> {
     let mut reports = Vec::new();
     for suite in SUITES {
-        let modules = select_modules(&config, suite, &entries);
+        let modules = select_modules(config, suite, entries);
         // A suite of binaries alone runs whenever binaries do.
         let binaries_only =
             suite.run == Run::Binaries && config.is_full() && config.names_suite(suite.package);
@@ -80,31 +92,25 @@ fn run(config: Config) -> Result<bool, RunnerError> {
             suite,
             modules,
             suite_entries,
-            &tools,
-            &config,
+            tools,
+            config,
             &Variant::plain(),
         )?);
         if let Some(modules) = named {
-            reports.push(run_published(
-                suite,
-                modules.clone(),
-                suite_entries,
-                &tools,
-                &config,
-            )?);
+            reports.push(run_published(suite, modules, suite_entries, tools, config)?);
         }
         if config.is_full() {
-            for strategy in strategies::strategies_of(suite) {
-                let variant = strategies::variant(strategy, &tools.root)?;
+            for strategy in strategies::strategies_of(&tools.back_end, suite) {
+                let variant = strategies::variant(strategy, &tools.back_end, &tools.root)?;
                 let mut report = run_suite(
                     suite,
-                    select_modules(&config, suite, &entries),
+                    select_modules(config, suite, entries),
                     suite_entries,
-                    &tools,
-                    &config,
+                    tools,
+                    config,
                     &variant,
                 )?;
-                report.name_for(strategy.suffix);
+                report.name_for(&strategy.suffix);
                 reports.push(report);
             }
         }
@@ -113,21 +119,16 @@ fn run(config: Config) -> Result<bool, RunnerError> {
     // suites.
     let everything = config.is_full() && config.requested_suites.is_empty();
     let rejections = if everything {
-        check_rejections(&tools.root, &tools.rydshift, &config)?
+        check_rejections(&tools.root, &tools.rydshift, &tools.back_end, config)?
     } else {
         Vec::new()
     };
     let layouts = if everything {
-        check_layouts(&tools.root, &tools.rydshift, &config)?
+        check_layouts(&tools.root, &tools.rydshift, &tools.back_end, config)?
     } else {
         Vec::new()
     };
-    print_reports(&reports, &rejections, &layouts, &config);
-    println!(
-        "Ran in {:.1}s with {} jobs",
-        started.elapsed().as_secs_f64(),
-        config.jobs
-    );
+    print_reports(&tools.back_end, &reports, &rejections, &layouts, config);
     Ok(reports.iter().all(|report| report.passed(config.no_run))
         && rejections
             .iter()
@@ -143,15 +144,20 @@ fn run_published(
     tools: &Tools,
     config: &Config,
 ) -> Result<SuiteReport, RunnerError> {
-    let mut report =
-        match published::publish_suite(suite, &tools.root, &tools.rydshift, config.verbose)? {
-            Ok(variant) => run_suite(suite, modules, entries, tools, config, &variant)?,
-            Err(failure) => SuiteReport {
-                modules: Vec::new(),
-                binaries: Vec::new(),
-                global: vec![failure],
-            },
-        };
+    let mut report = match published::publish_suite(
+        suite,
+        &tools.root,
+        &tools.rydshift,
+        &tools.back_end,
+        config.verbose,
+    )? {
+        Ok(variant) => run_suite(suite, modules, entries, tools, config, &variant)?,
+        Err(failure) => SuiteReport {
+            modules: Vec::new(),
+            binaries: Vec::new(),
+            global: vec![failure],
+        },
+    };
     report.name_for("published");
     Ok(report)
 }

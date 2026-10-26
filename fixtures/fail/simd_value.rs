@@ -1,3 +1,4 @@
+//@ backend: typescript
 use std::arch::x86_64::__m128i;
 
 pub fn pass(lanes: __m128i) -> __m128i {

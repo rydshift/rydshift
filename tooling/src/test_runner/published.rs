@@ -1,16 +1,15 @@
 //! A suite built a second time with some of its dependencies published: `rydshift package`
 //! packages each, a registry names them, and the suite's code imports them from the packages,
-//! which must behave as their translation in the build does.
+//! which must behave as their translation in the build does. How the output finds a package is
+//! the back end's: the runner tells it where each was packaged.
 
-use std::collections::BTreeMap;
+use std::ffi::OsString;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use serde::Deserialize;
-
 use super::arguments::RunnerError;
 use super::process::{
-    BACK_END, BUILD_TIMEOUT, Compiler, process_failure, remove_directory, run_command,
+    BUILD_TIMEOUT, BackEnd, Compiler, process_failure, remove_directory, run_command,
 };
 use super::suites::Suite;
 
@@ -76,30 +75,31 @@ pub(super) fn has_published(suite: &Suite) -> bool {
 /// How a suite is built and run.
 pub(super) struct Variant {
     /// What the suite's output is named for besides its package, when it is not the plain build.
-    pub(super) suffix: Option<&'static str>,
+    pub(super) suffix: Option<String>,
     /// The registry the build reads, in place of the one rydshift is built with.
     pub(super) registry: Option<PathBuf>,
-    /// The file each specifier a published package is imported by names.
-    pub(super) resolutions: BTreeMap<String, PathBuf>,
-    /// The import map the generated code runs with, which names those files.
-    pub(super) import_map: Option<PathBuf>,
     /// The settings the build reads, in place of the package's `rydshift.toml`.
     pub(super) config: Option<PathBuf>,
-    /// Whether the generated code names its modules by other than their `.ts` files, which
-    /// Deno resolves only with sloppy imports.
-    pub(super) sloppy_imports: bool,
+    /// Each published package the output imports: what it is imported by, and where it was
+    /// packaged.
+    pub(super) packages: Vec<(String, PathBuf)>,
+    /// What the back end checks and runs the output with, its own options.
+    pub(super) options: Vec<String>,
 }
 
 impl Variant {
-    /// What Deno runs the generated code with, beside `-A`.
-    pub(super) fn deno_arguments(&self) -> Vec<std::ffi::OsString> {
-        let mut arguments = Vec::new();
-        if let Some(import_map) = &self.import_map {
-            arguments.push("--import-map".into());
-            arguments.push(import_map.clone().into_os_string());
+    /// What the back end's conformance commands are told of the variant.
+    pub(super) fn conformance_arguments(&self) -> Vec<OsString> {
+        let mut arguments: Vec<OsString> = Vec::new();
+        for (specifier, directory) in &self.packages {
+            arguments.push("--package".into());
+            let mut written = OsString::from(format!("{specifier}="));
+            written.push(directory);
+            arguments.push(written);
         }
-        if self.sloppy_imports {
-            arguments.push("--sloppy-imports".into());
+        for option in &self.options {
+            arguments.push("--option".into());
+            arguments.push(option.into());
         }
         arguments
     }
@@ -109,18 +109,11 @@ impl Variant {
         Variant {
             suffix: None,
             registry: None,
-            resolutions: BTreeMap::new(),
-            import_map: None,
             config: None,
-            sloppy_imports: false,
+            packages: Vec::new(),
+            options: Vec::new(),
         }
     }
-}
-
-/// `jsr.json`, of which the runner reads what the package exports.
-#[derive(Deserialize)]
-struct JsrManifest {
-    exports: BTreeMap<String, String>,
 }
 
 /// Packages the dependencies `suite` names as published, and the variant that builds the suite
@@ -129,9 +122,17 @@ pub(super) fn publish_suite(
     suite: &Suite,
     root: &Path,
     rydshift: &Compiler,
+    back_end: &BackEnd,
     verbose: bool,
 ) -> Result<Result<Variant, String>, RunnerError> {
-    publish(suite.package, published_of(suite), root, rydshift, verbose)
+    publish(
+        suite.package,
+        published_of(suite),
+        root,
+        rydshift,
+        back_end,
+        verbose,
+    )
 }
 
 /// Packages each of `packages` for what is named `name`, and the variant that builds it against
@@ -141,60 +142,41 @@ pub(super) fn publish(
     packages: &[Published],
     root: &Path,
     rydshift: &Compiler,
+    back_end: &BackEnd,
     verbose: bool,
 ) -> Result<Result<Variant, String>, RunnerError> {
-    let directory = root.join("target/rydshift-published").join(name);
+    let directory = back_end.output(root, "published").join(name);
     remove_directory(&directory)?;
     let mut registry = String::new();
-    let mut resolutions = BTreeMap::new();
+    let mut packaged = Vec::new();
     for published in packages {
         let out = directory.join(published.package);
-        let mut command = rydshift.command();
+        let mut command = rydshift.command(back_end, "package");
         command
-            .arg("package")
-            .args(BACK_END)
             .arg("--manifest-path")
             .arg(Path::new(published.directory).join("Cargo.toml"))
             .args(["--name", published.name, "--specifier", published.name])
             .arg("--out")
             .arg(&out);
-        let packaged = run_command(command, root, BUILD_TIMEOUT, verbose)?;
-        if !packaged.status.success() || packaged.timed_out {
+        let output = run_command(command, root, BUILD_TIMEOUT, verbose)?;
+        if !output.status.success() || output.timed_out {
             return Ok(Err(format!(
                 "packaging `{}` failed\n{}",
                 published.package,
-                process_failure(&packaged)
+                process_failure(&output)
             )));
         }
         registry.push_str(&read(&out.join("registry.toml"))?);
-        let manifest: JsrManifest =
-            serde_json::from_str(&read(&out.join("jsr.json"))?).map_err(|error| {
-                RunnerError::Message(format!("{}: {error}", out.join("jsr.json").display()))
-            })?;
-        for (export, file) in manifest.exports {
-            let specifier = match export.strip_prefix("./") {
-                Some(path) => format!("{}/{path}", published.name),
-                None => published.name.to_owned(),
-            };
-            resolutions.insert(specifier, out.join(file.trim_start_matches("./")));
-        }
+        packaged.push((published.name.to_owned(), out));
     }
     let registry_path = directory.join("registry.toml");
     write(&registry_path, &registry)?;
-    let imports: BTreeMap<&str, String> = resolutions
-        .iter()
-        .map(|(specifier, file)| (specifier.as_str(), file.display().to_string()))
-        .collect();
-    let import_map = directory.join("import-map.json");
-    let map = serde_json::json!({ "imports": imports });
-    write(&import_map, &map.to_string())?;
     Ok(Ok(Variant {
-        suffix: Some("published"),
+        suffix: Some("published".to_owned()),
         registry: Some(registry_path),
-        resolutions,
-        import_map: Some(import_map),
         config: None,
-        sloppy_imports: false,
+        packages: packaged,
+        options: Vec::new(),
     }))
 }
 

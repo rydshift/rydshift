@@ -1,3 +1,4 @@
+//@ backend: typescript
 #[repr(C)]
 pub struct Halves {
     pub low: u16,

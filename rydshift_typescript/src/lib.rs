@@ -5,6 +5,7 @@ mod awaits;
 mod body;
 mod calls;
 mod capabilities;
+pub mod conformance;
 mod decisions;
 mod drops;
 pub(crate) mod expressions;

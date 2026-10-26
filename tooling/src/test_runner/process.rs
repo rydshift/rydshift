@@ -8,6 +8,8 @@ use std::process::{Command, ExitStatus, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use rydshift_ir::plugin::conformance::Description;
+
 use super::arguments::RunnerError;
 
 pub(super) const RUN_TIMEOUT: Duration = Duration::from_secs(30);
@@ -69,15 +71,11 @@ pub(super) fn required_binary(root: &Path, name: &str) -> Result<PathBuf, Runner
     }
 }
 
-/// The back end the runner builds with, as each command names it after its subcommand.
-pub(super) const BACK_END: [&str; 2] = ["--backend", "typescript"];
-
-/// The compiler as the runner runs it: the launcher, with the driver and the back end's plugin
-/// built in the tree.
+/// The compiler as the runner runs it: the launcher, with the driver built in the tree.
+#[derive(Clone)]
 pub(super) struct Compiler {
     launcher: PathBuf,
     driver: PathBuf,
-    plugin: PathBuf,
 }
 
 impl Compiler {
@@ -85,17 +83,65 @@ impl Compiler {
         Ok(Compiler {
             launcher: required_binary(root, "cargo-rydshift")?,
             driver: required_binary(root, "rydshift-driver")?,
-            plugin: required_binary(root, "rydshift-typescript")?,
         })
     }
 
-    /// A run of the compiler, to be given its command and arguments.
-    pub(super) fn command(&self) -> Command {
+    /// A run of the compiler's `subcommand` with `back_end`, to be given its arguments.
+    pub(super) fn command(&self, back_end: &BackEnd, subcommand: &str) -> Command {
         let mut command = Command::new(&self.launcher);
         command
+            .arg(subcommand)
+            .args(["--backend", &back_end.name])
             .env("RYDSHIFT_DRIVER", &self.driver)
-            .env("RYDSHIFT_PLUGIN", &self.plugin);
+            .env("RYDSHIFT_PLUGIN", &back_end.plugin);
         command
+    }
+}
+
+/// A back end the runner checks: its plugin, built in the tree, and what it says of its output.
+pub(super) struct BackEnd {
+    pub(super) name: String,
+    plugin: PathBuf,
+    pub(super) description: Description,
+}
+
+impl BackEnd {
+    /// The back end `name`, whose plugin is `rydshift-<name>`.
+    pub(super) fn of(root: &Path, name: &str, verbose: bool) -> Result<BackEnd, RunnerError> {
+        let plugin = required_binary(root, &format!("rydshift-{name}"))?;
+        let mut command = Command::new(&plugin);
+        command.args(["conformance", "describe"]);
+        let output = run_command(command, root, TOOL_TIMEOUT, verbose)?;
+        if !output.status.success() || output.timed_out {
+            return Err(RunnerError::Message(format!(
+                "the back end `{name}` did not describe its output\n{}",
+                process_failure(&output)
+            )));
+        }
+        let description = serde_json::from_slice(&output.stdout).map_err(|error| {
+            RunnerError::Message(format!(
+                "the back end `{name}` described its output as what is not a description: {error}"
+            ))
+        })?;
+        Ok(BackEnd {
+            name: name.to_owned(),
+            plugin,
+            description,
+        })
+    }
+
+    /// A run of the plugin's conformance `command`, in the repository at `root`.
+    pub(super) fn conformance(&self, command: &str, root: &Path) -> Command {
+        let mut conformance = Command::new(&self.plugin);
+        conformance
+            .args(["conformance", command, "--root"])
+            .arg(root);
+        conformance
+    }
+
+    /// Where the runner keeps what is built for the back end under the name `name`.
+    pub(super) fn output(&self, root: &Path, name: &str) -> PathBuf {
+        root.join("target/conformance").join(&self.name).join(name)
     }
 }
 

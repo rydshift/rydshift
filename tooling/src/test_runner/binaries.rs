@@ -9,7 +9,7 @@ use std::process::Command;
 use super::arguments::RunnerError;
 use super::compare::{EntryReport, compare_binary};
 use super::fixtures::CompileFailure;
-use super::process::{BUILD_TIMEOUT, RUN_TIMEOUT, require_success, run_command};
+use super::process::{BUILD_TIMEOUT, BackEnd, RUN_TIMEOUT, require_success, run_command};
 use super::reports::Verdict;
 use super::suites::{Run, Suite};
 
@@ -99,12 +99,15 @@ pub(super) fn native_binaries(
     }
 }
 
+/// Runs the binary `name` natively and as the back end generated it under `output_directory`,
+/// and compares the two.
 pub(super) fn run_binary(
     name: &str,
     native_binaries: &Path,
     root: &Path,
     output_directory: &Path,
-    deno_arguments: &[std::ffi::OsString],
+    back_end: &BackEnd,
+    conformance_arguments: &[std::ffi::OsString],
     verbose: bool,
 ) -> Result<EntryReport, RunnerError> {
     let native_path = native_binaries.join(format!("{name}{}", env::consts::EXE_SUFFIX));
@@ -117,10 +120,17 @@ pub(super) fn run_binary(
     let mut native_command = Command::new(native_path);
     native_command.env("RUST_BACKTRACE", "0");
     let native = run_command(native_command, root, RUN_TIMEOUT, verbose)?;
-    let generated_path = output_directory.join("bin").join(format!("{name}.ts"));
-    let mut generated_command = Command::new("deno");
-    generated_command.arg("run").arg("-A").args(deno_arguments);
-    generated_command.arg(generated_path);
+    let description = &back_end.description;
+    let mut generated_command = back_end.conformance("run-binary", root);
+    generated_command
+        .arg("--file")
+        .arg(description.layout.binary_file(output_directory, name))
+        .args(conformance_arguments);
     let generated = run_command(generated_command, root, RUN_TIMEOUT, verbose)?;
-    Ok(compare_binary(name, &native, &generated))
+    Ok(compare_binary(
+        name,
+        &native,
+        &generated,
+        &description.panic_header,
+    ))
 }

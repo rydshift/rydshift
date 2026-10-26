@@ -47,9 +47,23 @@ pub(super) struct Config {
     /// The suites to run, by package; every suite when empty.
     pub(super) requested_suites: Vec<String>,
     pub(super) requested_modules: Vec<String>,
+    /// The back ends to check, by name; every one of the repository when empty.
+    pub(super) back_ends: Vec<String>,
 }
 
+/// The back ends of the repository, which the runner checks when none is named.
+pub(super) const BACK_ENDS: [&str; 1] = ["typescript"];
+
 impl Config {
+    /// The back ends the run checks.
+    pub(super) fn back_ends(&self) -> Vec<String> {
+        if self.back_ends.is_empty() {
+            BACK_ENDS.map(str::to_owned).to_vec()
+        } else {
+            self.back_ends.clone()
+        }
+    }
+
     /// Whether the run covers everything: only then do the checks that belong to no one
     /// module (binaries, rejections) run.
     pub(super) fn is_full(&self) -> bool {
@@ -67,7 +81,7 @@ pub(super) enum Arguments {
     Help,
 }
 
-pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--suite <package>] [MODULE ...]";
+pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--suite <package>] [--backend <name>] [MODULE ...]";
 
 pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut verbose = false;
@@ -75,6 +89,7 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut jobs = None;
     let mut requested_suites = Vec::new();
     let mut requested_modules = Vec::new();
+    let mut back_ends = Vec::new();
     let mut arguments = env::args().skip(1);
     while let Some(argument) = arguments.next() {
         match argument.as_str() {
@@ -94,6 +109,11 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
                 arguments
                     .next()
                     .ok_or_else(|| RunnerError::Message("--suite needs a package".to_owned()))?,
+            ),
+            "--backend" => back_ends.push(
+                arguments
+                    .next()
+                    .ok_or_else(|| RunnerError::Message("--backend needs a name".to_owned()))?,
             ),
             _ if argument.starts_with('-') => {
                 return Err(RunnerError::Message(format!(
@@ -115,5 +135,6 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
         jobs,
         requested_suites,
         requested_modules,
+        back_ends,
     }))
 }

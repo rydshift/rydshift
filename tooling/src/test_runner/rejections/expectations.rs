@@ -10,12 +10,22 @@ const DIRECTIVE: &str = "//@ ";
 const EXPECTATION: &str = "//~";
 
 /// How a single-file fixture is compiled.
-#[derive(Default, PartialEq, Eq)]
+#[derive(Default)]
 pub(super) struct Directives {
     /// Extra arguments for `rydshift compile`.
     pub(super) flags: Vec<String>,
     /// Whether the file is a binary crate.
     pub(super) binary: bool,
+    /// The back end whose wording or capabilities the expectations are of, which alone is held
+    /// to them; `None` when every back end must reject the program so.
+    pub(super) back_end: Option<String>,
+}
+
+impl Directives {
+    /// Whether these say how a single file is compiled, which a package's manifest says instead.
+    pub(super) fn compile_a_file(&self) -> bool {
+        !self.flags.is_empty() || self.binary
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -114,6 +124,7 @@ fn parse_program(
                     .flags
                     .extend(flags.split_whitespace().map(str::to_owned)),
                 Some(("kind", "bin")) => directives.binary = true,
+                Some(("backend", name)) => directives.back_end = Some(name.trim().to_owned()),
                 _ => return Err(malformed(source, line, "unknown directive")),
             }
         }
@@ -198,10 +209,15 @@ mod tests {
     #[test]
     fn directives_set_flags_and_kind() {
         let file = Path::new("program.rs");
-        let (directives, _) =
-            parse_program("//@ flags: --islands\n//@ kind: bin\n", file, file).expect("directives");
+        let (directives, _) = parse_program(
+            "//@ flags: --islands\n//@ kind: bin\n//@ backend: typescript\n",
+            file,
+            file,
+        )
+        .expect("directives");
         assert_eq!(directives.flags, vec!["--islands".to_owned()]);
         assert!(directives.binary);
+        assert_eq!(directives.back_end.as_deref(), Some("typescript"));
         assert!(parse_program("//@ edition: 2021\n", file, file).is_err());
     }
 }

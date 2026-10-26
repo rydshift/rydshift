@@ -3,6 +3,8 @@
 //! `main` is `serve`. A crate crosses without the crates it links, which the back end reads from
 //! where each was kept, as the driver did.
 
+pub mod conformance;
+
 use std::cell::RefCell;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};

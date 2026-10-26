@@ -1,3 +1,4 @@
+//@ backend: typescript
 // A value the back end does not generate: a number beyond what JavaScript holds exactly.
 
 pub fn big() -> usize {

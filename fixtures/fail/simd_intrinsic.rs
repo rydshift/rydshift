@@ -1,3 +1,4 @@
+//@ backend: typescript
 use std::arch::x86_64::{__m128i, _mm_add_epi32, _mm_set1_epi32};
 
 pub fn doubled(value: i32) -> __m128i {
