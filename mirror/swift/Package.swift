@@ -11,6 +11,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "RydshiftMirror", path: "Sources/RydshiftMirror"),
+        // Replays Rust's text of floats, which `mirror/kernel`'s `float_text_oracle` writes.
+        .executableTarget(
+            name: "FloatText", dependencies: ["RydshiftMirror"], path: "Oracles/FloatText"),
         .testTarget(
             name: "RydshiftMirrorTests",
             dependencies: ["RydshiftMirror"],

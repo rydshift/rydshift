@@ -1,24 +1,19 @@
 //! Rust's formatting and parsing of floats and its case mapping of characters, exported for
 //! the oracle that compares the runtime's against them.
 
+use crate::float_text::{f32_text, f64_text};
 use crate::output::{answer, debug, input};
 
 /// An `f32` given by its bits, as each placeholder the oracle checks writes it.
 #[unsafe(no_mangle)]
 pub extern "C" fn kernel_f32_text(bits: u32) -> u32 {
-    let value = f32::from_bits(bits);
-    answer(format!(
-        "{value} {value:?} {value:e} {value:E} {value:.0} {value:.1} {value:.3} {value:.9} {value:.2e} {value:.0e} {value:+} {value:>20} {value:<20.4} {value:020.3}"
-    ))
+    answer(f32_text(f32::from_bits(bits)))
 }
 
 /// An `f64` given by its bits, as each placeholder the oracle checks writes it.
 #[unsafe(no_mangle)]
 pub extern "C" fn kernel_f64_text(bits: u64) -> u32 {
-    let value = f64::from_bits(bits);
-    answer(format!(
-        "{value} {value:?} {value:e} {value:E} {value:.0} {value:.1} {value:.3} {value:.17} {value:.2e} {value:.0e} {value:+} {value:>30} {value:<30.4} {value:030.3}"
-    ))
+    answer(f64_text(f64::from_bits(bits)))
 }
 
 /// The input read as an `f32` and as an `f64`, by their bits, or the error.

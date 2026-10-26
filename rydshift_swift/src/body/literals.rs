@@ -79,6 +79,21 @@ fn float_literal(value: f64, float: FloatType) -> SwiftExpression {
             operand
         }
     };
+    // Swift warns of a subnormal literal: an `f64` one is its bits, and an `f32` one the
+    // `Double` it is exactly, which is normal.
+    let subnormal = match float {
+        FloatType::F64 => value.is_subnormal(),
+        FloatType::F32 => value != 0.0 && value.abs() < f64::from(f32::MIN_POSITIVE),
+    };
+    if subnormal {
+        return match float {
+            FloatType::F64 => bits(ty, value),
+            FloatType::F32 => SwiftExpression::TypeName(ty).call(vec![SwiftExpression::Typed {
+                literal: SwiftLiteral::Float(format!("{value:?}")),
+                ty: types::float(FloatType::F64),
+            }]),
+        };
+    }
     if value.is_finite() && value != 0.0 {
         return SwiftExpression::Typed {
             literal: SwiftLiteral::Float(format!("{value:?}")),
@@ -100,20 +115,25 @@ fn float_literal(value: f64, float: FloatType) -> SwiftExpression {
     }
     match float {
         // A NaN of `f64` keeps every bit of it.
-        FloatType::F64 => SwiftExpression::Call {
-            callee: Box::new(SwiftExpression::TypeName(ty)),
-            arguments: vec![Argument {
-                label: Some("bitPattern".to_owned()),
-                value: SwiftExpression::Typed {
-                    literal: SwiftLiteral::Integer {
-                        magnitude: u128::from(value.to_bits()),
-                        negative: false,
-                    },
-                    ty: SwiftType::named("Swift", &["UInt64"]),
-                },
-            }],
-        },
+        FloatType::F64 => bits(ty, value),
         // A NaN literal of `f32` is Rust's own NaN, which is Swift's, with its sign.
         FloatType::F32 => negated(SwiftExpression::TypeName(ty).member("nan"), negative),
+    }
+}
+
+/// The `f64` `value`, of the Swift type `ty`, by its bits.
+fn bits(ty: SwiftType, value: f64) -> SwiftExpression {
+    SwiftExpression::Call {
+        callee: Box::new(SwiftExpression::TypeName(ty)),
+        arguments: vec![Argument {
+            label: Some("bitPattern".to_owned()),
+            value: SwiftExpression::Typed {
+                literal: SwiftLiteral::Integer {
+                    magnitude: u128::from(value.to_bits()),
+                    negative: false,
+                },
+                ty: SwiftType::named("Swift", &["UInt64"]),
+            },
+        }],
     }
 }

@@ -152,7 +152,10 @@ code in the parity suite and the vanilla playground.
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String` and `Vec` are final
   classes (`RustString`, `Vec`) that hold what they own alone, so a move shares the object and
-  a `&mut` of one is the object; its `Formatter` writes to a sink as Rust's does, and its `char/UnicodeTables.swift` is generated beside
+  a `&mut` of one is the object; its `Formatter` writes to a sink as Rust's does, and a float
+  as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
+  further from zero, and every rounding on the float's exact decimal expansion
+  (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside
   `mirror/typescript`'s (`pixi run generate:unicode`).
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
   imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
@@ -263,7 +266,10 @@ code in the parity suite and the vanilla playground.
   `sort_oracle` is native: it runs Rust's sorts, selection and `BinaryHeap` on generated cases,
   for element types of every size and of each `Copy` and `Freeze`, with comparisons that order,
   answer at random and panic, and writes which elements each case compared, in order, how it
-  ended and where it left them; `sorts.ts` replays every case through the runtime. Native,
+  ended and where it left them; `sorts.ts` replays every case through the runtime. Its binary
+  `float_text_oracle` writes what each placeholder `text.ts` checks writes of the same floats
+  (`src/oracle/float_text.rs`, which the kernel's export shares), for the Swift runtime's
+  `FloatText` (`mirror/swift/Oracles/`) to replay. Native,
   since what a sort does follows the layout of the host the program stands in for, and a panic
   must unwind to show what it leaves. Its binary `btree_oracle` runs sequences of operations on
   `BTreeMap` and `BTreeSet`, with the same comparisons, and writes what each gave, which keys
@@ -551,6 +557,7 @@ pixi run test:mirror-swift # the Swift runtime's tests, with Swift Testing
 pixi run test:float    # the float math port against Rust's own, two million inputs per function
 pixi run test:integers # every width's integer operations against Rust's, at the edges of each
 pixi run test:text     # float formatting and parsing, and every character, against Rust's
+pixi run test:text-swift # the Swift runtime's float formatting, against Rust's
 pixi run test:sorts    # the sorts, selection and binary heap against Rust's, comparison by comparison
 pixi run test:btrees   # BTreeMap and BTreeSet against Rust's, comparison by comparison and drop by drop
 pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics, unwinding)

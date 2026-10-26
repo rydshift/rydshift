@@ -10,6 +10,7 @@ pub(crate) const MODULE: &str = "RydshiftMirror";
 pub(crate) enum Runtime {
     Argument,
     Arguments,
+    Arrays,
     Boolean,
     Bounds,
     Char,
@@ -20,6 +21,7 @@ pub(crate) enum Runtime {
     DefaultWitness,
     DisplayWitness,
     DynDebug,
+    Floating,
     FmtError,
     FmtResult,
     Formatter,
@@ -57,6 +59,7 @@ impl Runtime {
         match self {
             Runtime::Argument => "Argument",
             Runtime::Arguments => "Arguments",
+            Runtime::Arrays => "Arrays",
             Runtime::Boolean => "Boolean",
             Runtime::Bounds => "Bounds",
             Runtime::Char => "Char",
@@ -67,6 +70,7 @@ impl Runtime {
             Runtime::DefaultWitness => "DefaultWitness",
             Runtime::DisplayWitness => "DisplayWitness",
             Runtime::DynDebug => "DynDebug",
+            Runtime::Floating => "Floating",
             Runtime::FmtError => "FmtError",
             Runtime::FmtResult => "FmtResult",
             Runtime::Formatter => "Formatter",

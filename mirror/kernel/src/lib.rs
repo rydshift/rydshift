@@ -1,3 +1,5 @@
+#[path = "oracle/float_text.rs"]
+mod float_text;
 mod integers;
 mod output;
 mod text;

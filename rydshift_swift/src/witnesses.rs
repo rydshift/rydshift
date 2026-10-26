@@ -262,6 +262,46 @@ impl ModuleCodegen<'_> {
                     return unsupported();
                 }
             },
+            Type::Float(float) => match witnessed {
+                Witnessed::Format(
+                    FmtTrait::Display | FmtTrait::Debug | FmtTrait::LowerExp | FmtTrait::UpperExp,
+                )
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd => Runtime::Floating
+                    .ty(vec![types::float(*float)])
+                    .member(name, Vec::new()),
+                Witnessed::Format(_) | Witnessed::Ord => return unsupported(),
+            },
+            Type::Std(StdType::Result, arguments) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq => {
+                    let mut parts = Vec::new();
+                    for part in arguments {
+                        parts.push(self.swift_type(part, Some(span))?);
+                    }
+                    Runtime::RustResult
+                        .ty(parts)
+                        .member(name, vec![nested(0)?, nested(1)?])
+                }
+                Witnessed::Format(_) | Witnessed::PartialOrd | Witnessed::Ord => {
+                    return unsupported();
+                }
+            },
+            Type::Array { element, .. } => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq => Runtime::Arrays
+                    .ty(vec![self.swift_type(element, Some(span))?])
+                    .member(name, vec![nested(0)?]),
+                Witnessed::Format(_) | Witnessed::PartialOrd | Witnessed::Ord => {
+                    return unsupported();
+                }
+            },
             Type::Std(StdType::Option, arguments) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::Clone
@@ -316,11 +356,9 @@ impl ModuleCodegen<'_> {
                 Witnessed::Format(_) => return unsupported(),
             },
             Type::Never
-            | Type::Float(_)
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Tuple(_)
-            | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::Adt(..)

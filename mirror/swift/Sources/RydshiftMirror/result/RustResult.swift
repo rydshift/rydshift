@@ -25,3 +25,58 @@ public enum RustResult<T, E> {
         return error
     }
 }
+
+extension RustResult {
+    /// `Ok` or `Err` and what it holds, as a tuple struct.
+    public enum Debug<Held: DebugWitness, Failure: DebugWitness>: DebugWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+
+        public static func fmt(_ value: RustResult<T, E>, _ formatter: Formatter) throws(Panic)
+            -> FmtResult
+        {
+            switch value {
+            case .ok(let held):
+                return try Formatter.debugTuple(
+                    formatter, Str("Ok"),
+                    [DynDebug { (inner: Formatter) throws(Panic) in try Held.fmt(held, inner) }])
+            case .err(let failure):
+                return try Formatter.debugTuple(
+                    formatter, Str("Err"),
+                    [DynDebug { (inner: Formatter) throws(Panic) in try Failure.fmt(failure, inner) }])
+            }
+        }
+    }
+
+    public enum Clone<Held: CloneWitness, Failure: CloneWitness>: CloneWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+
+        public static func clone(_ value: RustResult<T, E>) throws(Panic) -> RustResult<T, E> {
+            switch value {
+            case .ok(let held): return .ok(try Held.clone(held))
+            case .err(let failure): return .err(try Failure.clone(failure))
+            }
+        }
+    }
+
+    public enum Copy<Held: CopyWitness, Failure: CopyWitness>: CopyWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+    }
+
+    /// Equal where both are `Ok` of equal values, or both `Err` of equal errors.
+    public enum PartialEq<Held: PartialEqWitness, Failure: PartialEqWitness>: PartialEqWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+        public typealias Other = RustResult<Held.Other, Failure.Other>
+
+        public static func eq(_ value: RustResult<T, E>, _ other: Other) throws(Panic) -> Swift.Bool {
+            switch (value, other) {
+            case (.ok(let left), .ok(let right)): return try Held.eq(left, right)
+            case (.err(let left), .err(let right)): return try Failure.eq(left, right)
+            case (.ok, .err), (.err, .ok): return false
+            }
+        }
+    }
+}
