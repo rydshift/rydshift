@@ -28,7 +28,7 @@ final class PadAdapter: FormatSink {
     func write(_ bytes: ArraySlice<UInt8>) throws(Panic) -> Bool {
         var start = bytes.startIndex
         while start < bytes.endIndex {
-            let end = bytes[start...].firstIndex(of: 0x0A).map { $0 + 1 } ?? bytes.endIndex
+            let end = bytes[start...].firstIndex(of: 0x0A).map { newline in newline + 1 } ?? bytes.endIndex
             if onNewline, !(try inner.write(Array("    ".utf8)[...])) { return false }
             onNewline = bytes[end - 1] == 0x0A
             if !(try inner.write(bytes[start..<end])) { return false }

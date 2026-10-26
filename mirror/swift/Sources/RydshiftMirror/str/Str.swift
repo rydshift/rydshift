@@ -90,12 +90,12 @@ extension Str {
     }
 
     public func trimStart() -> Str {
-        let first = scalars.first { !Char.isWhitespace($0.1) }
+        let first = scalars.first { entry in !Char.isWhitespace(entry.1) }
         return Str(bytes: bytes[(first?.0 ?? bytes.endIndex)...])
     }
 
     public func trimEnd() -> Str {
-        guard let last = scalars.last(where: { !Char.isWhitespace($0.1) }) else {
+        guard let last = scalars.last(where: { entry in !Char.isWhitespace(entry.1) }) else {
             return Str(bytes: bytes[bytes.startIndex..<bytes.startIndex])
         }
         return Str(bytes: bytes[..<(last.0 + Char.utf8(last.1).count)])

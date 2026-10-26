@@ -31,7 +31,7 @@ public final class Vec<T> {
 
     /// The place of the element at `index`, which is in range: what `iter_mut` yields of it.
     public func place(_ index: Swift.Int) -> MutRef<T> {
-        MutRef(get: { self.elements[index] }, set: { self.elements[index] = $0 })
+        MutRef(get: { self.elements[index] }, set: { written in self.elements[index] = written })
     }
 
     public func push(_ value: T) {
@@ -123,7 +123,8 @@ extension Vec {
         }
     }
 
-    /// `PartialEq` of vectors: as long, and each element equal to the other's at its position.
+    /// `PartialEq` of vectors: as long, and no element unequal to the other's at its position,
+    /// as Rust's slices compare by each element's `ne`.
     public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
         public typealias Value = Vec<T>
         public typealias Other = Vec<Element.Other>
@@ -133,7 +134,7 @@ extension Vec {
         {
             guard value.elements.count == other.elements.count else { return false }
             for (element, compared) in zip(value.elements, other.elements) {
-                if !(try Element.eq(element, compared)) { return false }
+                if try Element.ne(element, compared) { return false }
             }
             return true
         }
