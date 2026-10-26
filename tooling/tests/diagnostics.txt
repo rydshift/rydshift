@@ -83,6 +83,7 @@ internal: rydshift: a call of one argument with other than one
 internal: rydshift: a call with other than a proof of each of its bounds
 internal: rydshift: a compound assignment of a comparison
 internal: rydshift: a crate that links others was handed over without where they are kept
+internal: rydshift: a destructor the crate does not have
 internal: rydshift: a displayed panic without its `Display` impl
 internal: rydshift: a field of a `Debug` of a struct without its name
 internal: rydshift: a field of a type the crate does not declare
@@ -101,6 +102,8 @@ internal: rydshift: a pattern binds a local its body does not declare
 internal: rydshift: a pattern of a field its type does not declare
 internal: rydshift: a pattern of a payload its variant does not hold
 internal: rydshift: a pattern of a type the crate does not declare
+internal: rydshift: a scope owns a local its body does not declare
+internal: rydshift: a scope's drops were lost while it was lowered
 internal: rydshift: a struct with no variant
 internal: rydshift: a tagged variant without its value
 internal: rydshift: RangeFrom without a start value
@@ -249,6 +252,8 @@ internal: rydshift: discriminant query on a non-enum
 internal: rydshift: discriminant query on an enum with no variants
 internal: rydshift: discriminant query on an unknown enum
 internal: rydshift: discriminant query without a value
+internal: rydshift: drop glue of a type it has no glue for
+internal: rydshift: drop glue of a value an island keeps
 internal: rydshift: drop without a value
 internal: rydshift: dropping a value of type `{}` is not generated yet
 internal: rydshift: enclosing trait proof was not emitted

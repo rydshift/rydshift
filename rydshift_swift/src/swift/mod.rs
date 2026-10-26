@@ -1,6 +1,7 @@
 //! A small Swift syntax tree: what the back end builds, and `print` writes as source.
 
 mod print;
+pub mod throws;
 
 pub use print::print_file;
 
@@ -178,6 +179,8 @@ pub enum Statement {
         value: Expression,
     },
     Return(Option<Expression>),
+    /// `throw value`.
+    Throw(Expression),
     If {
         condition: Expression,
         then: Vec<Statement>,
@@ -226,6 +229,8 @@ pub enum Statement {
 #[derive(Clone, Debug)]
 pub struct Catch {
     pub name: String,
+    /// What the `do` throws, which the error is: `do throws(T)`.
+    pub thrown: Type,
     pub body: Vec<Statement>,
 }
 

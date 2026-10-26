@@ -222,6 +222,12 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             let ty = declared.ty.clone();
+            if self.module.has_glue(&ty, declared.span)? {
+                return self.module.unsupported(
+                    Some(declared.span),
+                    "a binding of a value with a destructor in a pattern",
+                );
+            }
             let mutable = self.variable(local);
             let swift_type = self.ty(&ty, span)?;
             let name = self.declare(local, span);
@@ -252,6 +258,12 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<()> {
         let span = initializer.span;
+        if self.module.has_glue(&initializer.ty, span)? {
+            return self.module.unsupported(
+                Some(span),
+                "a pattern that takes apart a value with a destructor",
+            );
+        }
         let value = self.value(initializer, out)?;
         let place = self.spill(value, out);
         let mut matched = Matched::default();

@@ -13,8 +13,9 @@ mod flow;
 mod literals;
 mod loops;
 mod operators;
+mod owned;
 mod patterns;
-mod references;
+pub(crate) mod references;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -44,6 +45,8 @@ struct Target {
     value: Dest,
     /// Whether a `break` leaves it, without which a loop never ends.
     broken: bool,
+    /// How many scopes owned locals where it began, which a jump to it leaves the rest of.
+    depth: usize,
 }
 
 /// The lowering of one body.
@@ -56,6 +59,8 @@ pub(crate) struct Lowering<'ir, 'module> {
     names: BTreeSet<String>,
     locals: BTreeMap<LocalId, String>,
     targets: BTreeMap<TargetId, Target>,
+    /// The scopes open where lowering is, each with the locals it owns that have drop glue.
+    drops: Vec<owned::DropScope>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -71,6 +76,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             names: BTreeSet::new(),
             locals: BTreeMap::new(),
             targets: BTreeMap::new(),
+            drops: Vec::new(),
         }
     }
 

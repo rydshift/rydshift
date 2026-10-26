@@ -13,6 +13,7 @@ use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::hint::HintFunction;
+use rydshift_ir::std_item::ownership::Drops;
 
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -52,6 +53,21 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
+        if item.drops() != Drops::Nothing {
+            let types = call
+                .type_arguments
+                .iter()
+                .chain(arguments.iter().map(|argument| &argument.ty))
+                .chain(std::iter::once(&expression.ty));
+            for ty in types {
+                if self.module.has_glue(ty, span)? {
+                    return self.module.unsupported(
+                        Some(span),
+                        "a function of the standard library that drops a value with a destructor",
+                    );
+                }
+            }
+        }
         match item {
             StdItem::Fmt(function) => self.fmt_call(function, call, arguments, span, out),
             StdItem::Panic(function) => self.panic_call(function, call, arguments, span, out),

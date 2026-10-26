@@ -33,7 +33,11 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         match &expression.kind {
             ExpressionKind::Literal(literal) => self.literal(literal, &expression.ty, span),
-            ExpressionKind::Local(local) => self.local(*local, span).map(SwiftExpression::Name),
+            ExpressionKind::Local(local) => {
+                let name = self.local(*local, span)?;
+                self.moved(*local, span, out);
+                Some(SwiftExpression::Name(name))
+            }
             ExpressionKind::Copy { operand, .. } => self.value(operand, out),
             // A shared reference is the value it refers to.
             ExpressionKind::Borrow {
@@ -206,9 +210,19 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Vec<SwiftExpression>> {
         let mut values: Vec<SwiftExpression> = Vec::new();
+        let mut owned_before = false;
         for operand in operands {
             let mut needed = Vec::new();
             let value = self.value(operand, &mut needed);
+            // An operand that owns a value is dropped where a later one panics, which is not
+            // generated.
+            if owned_before && !needed.is_empty() {
+                return self.module.unsupported(
+                    Some(operand.span),
+                    "an operand computed while one before it holds a value with a destructor",
+                );
+            }
+            owned_before = owned_before || self.module.has_glue(&operand.ty, operand.span)?;
             if !needed.is_empty() {
                 for earlier in &mut values {
                     if !settled(earlier) {

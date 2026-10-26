@@ -163,6 +163,7 @@ impl ModuleCodegen<'_> {
             );
             return None;
         };
+        self.refuse_handed_glue(implementation.generics.params.iter(), types, span)?;
         let mut arguments = Vec::new();
         for ty in types {
             arguments.push(self.swift_type(ty, Some(span))?);

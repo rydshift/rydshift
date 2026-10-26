@@ -36,6 +36,21 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let name = self.symbol_name(symbol, span)?;
+        let parent = match owner {
+            Owner::Inherent(implementation) | Owner::TraitImpl(implementation) => {
+                Some(&implementation.generics)
+            }
+            Owner::Trait(trait_item) => Some(&trait_item.generics),
+            Owner::Module => None,
+        };
+        self.module.refuse_handed_glue(
+            parent
+                .into_iter()
+                .flat_map(|generics| &generics.params)
+                .chain(&function.generics.params),
+            &call.type_arguments,
+            span,
+        )?;
         let (callee, witnesses) = match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let Some(callee) = context

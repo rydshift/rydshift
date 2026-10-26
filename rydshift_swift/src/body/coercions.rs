@@ -69,29 +69,32 @@ impl<'ir> Lowering<'ir, '_> {
         let tried = self.spill(value, out);
         match returns {
             TryType::Result => {
+                let mut then = Vec::new();
+                self.returning_settled(
+                    SwiftExpression::Implicit("err".to_owned())
+                        .call(vec![tried.clone().member("errValue")]),
+                    &mut then,
+                )?;
                 out.push(Statement::If {
                     condition: SwiftExpression::Prefix {
                         operator: "!",
                         operand: Box::new(tried.clone().member("isOk")),
                     },
-                    then: vec![Statement::Return(Some(
-                        SwiftExpression::Implicit("err".to_owned())
-                            .call(vec![tried.clone().member("errValue")]),
-                    ))],
+                    then,
                     otherwise: None,
                 });
                 Some(tried.member("okValue"))
             }
             TryType::Option => {
+                let mut then = Vec::new();
+                self.returning_settled(SwiftExpression::Literal(Literal::Nil), &mut then)?;
                 out.push(Statement::If {
                     condition: SwiftExpression::Binary {
                         operator: "==",
                         lhs: Box::new(tried.clone()),
                         rhs: Box::new(SwiftExpression::Literal(Literal::Nil)),
                     },
-                    then: vec![Statement::Return(Some(SwiftExpression::Literal(
-                        Literal::Nil,
-                    )))],
+                    then,
                     otherwise: None,
                 });
                 Some(SwiftExpression::Forced(Box::new(tried)))

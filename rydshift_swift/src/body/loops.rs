@@ -52,6 +52,11 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<()> {
         let span = iterable.span;
+        if self.module.has_glue(&item.ty, item.span)? || self.module.has_glue(&iterable.ty, span)? {
+            return self
+                .module
+                .unsupported(Some(span), "a `for` loop over values with a destructor");
+        }
         let iterated = self.iterated(iterable, iterator, out)?;
         let label = self.label();
         self.targets.insert(
@@ -60,6 +65,7 @@ impl<'ir> Lowering<'ir, '_> {
                 label: label.clone(),
                 value: Dest::Discard,
                 broken: false,
+                depth: self.drop_depth(),
             },
         );
         let item_type = self.ty(&item.ty, item.span)?;

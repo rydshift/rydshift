@@ -5,7 +5,7 @@
 
 use rydshift_ir::adt::{Adt, AdtKind, Field, Variant};
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::types::IntType;
+use rydshift_ir::types::{IntType, Type};
 
 use crate::ModuleCodegen;
 use crate::runtime::Runtime;
@@ -60,9 +60,6 @@ impl<'ir> ModuleCodegen<'ir> {
         let Some(fields) = adt.fields() else {
             return self.unsupported(span, "a type whose values stay in an island");
         };
-        if adt.destructor.is_some() {
-            return self.unsupported(span, "a type with a destructor");
-        }
         let mut generics = Vec::new();
         for param in &adt.generics.params {
             match param.kind {
@@ -82,18 +79,38 @@ impl<'ir> ModuleCodegen<'ir> {
             self.error_unplaced("rydshift: a type the symbol table does not name");
             return None;
         };
-        match fields.kind {
+        let mut declaration = match fields.kind {
             AdtKind::Struct => {
                 let Some(variant) = fields.variants.first() else {
                     self.error_at(span, "rydshift: a struct with no variant");
                     return None;
                 };
-                self.structure(name, generics, variant, span)
+                self.structure(name, generics, variant, span)?
             }
             AdtKind::Enum => {
-                self.enumeration(name, generics, fields.discriminant, &fields.variants, span)
+                self.enumeration(name, generics, fields.discriminant, &fields.variants, span)?
+            }
+        };
+        // A type with drop glue has a `_drop` that runs it.
+        let own = Type::Adt(
+            adt.symbol,
+            adt.generics
+                .params
+                .iter()
+                .map(|param| Type::Parameter(param.id.clone()))
+                .collect(),
+        );
+        if let Some(place) = span
+            && self.has_glue(&own, place)?
+        {
+            let dropped = self.adt_drop(adt, SwiftType::Conforming, place)?;
+            if let Declaration::Struct { members, .. } | Declaration::Enum { members, .. } =
+                &mut declaration
+            {
+                members.push(dropped);
             }
         }
+        Some(declaration)
     }
 
     fn structure(

@@ -6,6 +6,7 @@ mod body;
 mod calls;
 mod capabilities;
 pub mod conformance;
+mod drops;
 mod generics;
 mod index;
 mod items;

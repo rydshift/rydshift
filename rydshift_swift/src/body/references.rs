@@ -61,32 +61,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let ty = self.ty(ty, span)?;
         let written = self.fresh("written");
-        Some(SwiftExpression::Call {
-            callee: Box::new(Runtime::MutRef.value()),
-            arguments: vec![
-                Argument {
-                    label: Some("get".to_owned()),
-                    value: SwiftExpression::Closure {
-                        params: Vec::new(),
-                        throws: None,
-                        output: ty.clone(),
-                        body: vec![Statement::Return(Some(target.clone()))],
-                    },
-                },
-                Argument {
-                    label: Some("set".to_owned()),
-                    value: SwiftExpression::Closure {
-                        params: vec![(written.clone(), ty)],
-                        throws: None,
-                        output: SwiftType::unit(),
-                        body: vec![Statement::Assign {
-                            target,
-                            value: SwiftExpression::Name(written),
-                        }],
-                    },
-                },
-            ],
-        })
+        Some(mut_ref(target, ty, written))
     }
 
     /// `*inner`, read.
@@ -125,5 +100,36 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a write through this dereference"),
         }
+    }
+}
+
+/// The `MutRef` of the Swift place `target`, of `ty`, through closures that read it and write it
+/// with `written`.
+pub(crate) fn mut_ref(target: SwiftExpression, ty: SwiftType, written: String) -> SwiftExpression {
+    SwiftExpression::Call {
+        callee: Box::new(Runtime::MutRef.value()),
+        arguments: vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: ty.clone(),
+                    body: vec![Statement::Return(Some(target.clone()))],
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(written.clone(), ty)],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: vec![Statement::Assign {
+                        target,
+                        value: SwiftExpression::Name(written),
+                    }],
+                },
+            },
+        ],
     }
 }

@@ -138,8 +138,19 @@ impl<'ir> ModuleCodegen<'ir> {
         }
         swift_params.extend(witnesses.params);
         let output = self.swift_type(&function.output, span)?;
+        // The parameters are owned by the body, and dropped after its locals.
+        let owned = params
+            .iter()
+            .filter_map(|param| {
+                lowering
+                    .local(param.local, param.span)
+                    .map(|name| (param.local, name))
+            })
+            .collect();
         // What follows the body's value never runs: it returns, or never ends.
-        let _ = lowering.lower_into(&body.value, &Dest::Return, &mut statements);
+        let _ = lowering.owning(owned, place, &mut statements, |lowering, inner| {
+            lowering.lower_into(&body.value, &Dest::Return, inner)
+        });
         Some(Declaration::Function(SwiftFunction {
             name,
             is_static: true,

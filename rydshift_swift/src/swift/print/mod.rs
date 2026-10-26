@@ -296,6 +296,10 @@ impl Printer {
                 self.block(body);
                 self.line("}");
             }
+            Statement::Throw(value) => {
+                let text = format!("throw {}", self.expression(value, Position::Alone));
+                self.line(&text);
+            }
             Statement::Break(label) => match label {
                 Some(label) => self.line(&format!("break {label}")),
                 None => self.line("break"),
@@ -331,10 +335,13 @@ impl Printer {
                 self.line("}");
             }
             Statement::Do { label, body, catch } => {
-                self.line(&format!("{}do {{", label_text(label.as_deref())));
+                let thrown = catch.as_ref().map_or_else(String::new, |catch| {
+                    format!(" throws({})", type_text(&catch.thrown))
+                });
+                self.line(&format!("{}do{thrown} {{", label_text(label.as_deref())));
                 self.block(body);
                 match catch {
-                    Some(Catch { name, body }) => {
+                    Some(Catch { name, body, .. }) => {
                         self.line(&format!("}} catch let {} {{", identifier(name)));
                         self.block(body);
                         self.line("}");

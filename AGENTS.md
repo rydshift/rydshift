@@ -134,7 +134,15 @@ code in the parity suite and the vanilla playground.
   `TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
   `Option<T>`. A `for` loop (`body/loops.rs`) is Swift's own over an array's or a vector's
   elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
-  an iterator of the crate's impl's `next` gives. Every function and
+  an iterator of the crate's impl's `next` gives. A type's drop glue (`drops.rs`) is its `_drop`
+  for a struct or an enum, its destructor then its fields, and each part's for a tuple, an array
+  or a collection, the rest running as a panic unwinds once one panics. A local with glue
+  (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
+  it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
+  and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
+  a flag, read through `Live.holds` so Swift does not warn of a drop a move left unreachable on
+  one path. What is not generated yet (a temporary, a partial move or an assignment of a value
+  with glue, generic code handed one) is an error at its span. Every function and
   closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
   `conformance/` answers the conformance runner: it builds the runtime with SwiftPM, compiles a

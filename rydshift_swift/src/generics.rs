@@ -5,7 +5,7 @@
 //! bounds, the impl's before the function's own, names it: `Witness<index>`.
 
 use rydshift_ir::call::{Call, TraitId};
-use rydshift_ir::generics::{Generics, TraitRef};
+use rydshift_ir::generics::{GenericParam, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -13,6 +13,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::ModuleCodegen;
+use crate::drops::Glue;
 use crate::runtime::Runtime;
 use crate::swift::{Expression, Generic, Param, Requirement, Type as SwiftType};
 use crate::types::parameter;
@@ -158,6 +159,24 @@ impl ModuleCodegen<'_> {
             requirements: Vec::new(),
             params: Vec::new(),
         }
+    }
+
+    /// Reports generic code handed, for a type parameter of `params` that may need to drop its
+    /// values, a type of `arguments` with drop glue: generic code drops none.
+    pub(crate) fn refuse_handed_glue<'param>(
+        &self,
+        params: impl Iterator<Item = &'param GenericParam>,
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Option<()> {
+        let types = params.filter(|param| matches!(param.kind, GenericParamKind::Type));
+        for (param, argument) in types.zip(arguments) {
+            if param.may_need_drop && self.glue(argument) != Glue::Nothing {
+                return self
+                    .unsupported(Some(span), "generic code handed a type with a destructor");
+            }
+        }
+        Some(())
     }
 
     /// The witnesses a call of a function with `bounds` passes, from the call's proofs.

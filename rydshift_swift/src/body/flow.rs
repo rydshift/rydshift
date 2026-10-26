@@ -75,6 +75,7 @@ impl<'ir> Lowering<'ir, '_> {
                         label: label.clone(),
                         value: dest.clone(),
                         broken: false,
+                        depth: self.drops.len(),
                     },
                 );
                 let mut statements = Vec::new();
@@ -98,6 +99,7 @@ impl<'ir> Lowering<'ir, '_> {
                         label: label.clone(),
                         value: dest.clone(),
                         broken: false,
+                        depth: self.drops.len(),
                     },
                 );
                 let mut statements = Vec::new();
@@ -114,6 +116,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let Some(Target {
                     label,
                     value: target_dest,
+                    depth,
                     ..
                 }) = self.targets.get(target)
                 else {
@@ -121,7 +124,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a `break` out of nothing the body holds");
                     return None;
                 };
-                let (label, target_dest) = (label.clone(), target_dest.clone());
+                let (label, target_dest, depth) = (label.clone(), target_dest.clone(), *depth);
                 match value {
                     Some(value) => self.lower_into(value, &target_dest, out)?,
                     None => self.deliver(
@@ -134,26 +137,37 @@ impl<'ir> Lowering<'ir, '_> {
                 if let Some(target) = self.targets.get_mut(target) {
                     target.broken = true;
                 }
+                let exits = self.exits(depth)?;
+                out.extend(exits);
                 out.push(Statement::Break(Some(label)));
                 None
             }
             ExpressionKind::Continue { target } => {
-                let Some(Target { label, .. }) = self.targets.get(target) else {
+                let Some(Target { label, depth, .. }) = self.targets.get(target) else {
                     self.module
                         .error(span, "rydshift: a `continue` of nothing the body holds");
                     return None;
                 };
-                out.push(Statement::Continue(Some(label.clone())));
+                let (label, depth) = (label.clone(), *depth);
+                let exits = self.exits(depth)?;
+                out.extend(exits);
+                out.push(Statement::Continue(Some(label)));
                 None
             }
             ExpressionKind::Return(value) => {
                 match value {
                     Some(value) => self.lower_into(value, &Dest::Return, out)?,
-                    None => out.push(Statement::Return(None)),
+                    None => self.returning(None, out)?,
                 }
                 None
             }
             ExpressionKind::Assign { target, value } => {
+                if self.module.has_glue(&target.ty, span)? {
+                    return self.module.unsupported(
+                        Some(span),
+                        "an assignment that drops a value with a destructor",
+                    );
+                }
                 // Rust evaluates what is assigned before the place it goes to.
                 let value = self.value(value, out)?;
                 let value = if settled(&value) {
@@ -258,12 +272,12 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Dest::Return => {
                 if holds_value(ty) {
-                    out.push(Statement::Return(Some(value)));
+                    self.returning(Some((value, ty)), out)?;
                 } else {
                     if effectful {
                         out.push(Statement::Expression(value));
                     }
-                    out.push(Statement::Return(None));
+                    self.returning(None, out)?;
                 }
                 return None;
             }
@@ -348,6 +362,11 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<(String, SwiftType, SwiftExpression)> {
+        if self.module.has_glue(&value.ty, span)? {
+            return self
+                .module
+                .unsupported(Some(span), "a temporary with a destructor");
+        }
         let held = self.value(value, out)?;
         let name = self.declare(local, span);
         let ty = self.ty(&value.ty, span)?;
