@@ -4,8 +4,10 @@ mod clone;
 pub(crate) mod fmt;
 mod functions;
 mod indexing;
+mod iterators;
 mod ops;
 mod panic;
+mod ranges;
 mod slices;
 mod strings;
 mod traits;
@@ -90,17 +92,19 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Vec(function) => {
                 self.vec_call(function, call, arguments, &expression.ty, span, out)
             }
+            StdItem::Iter(function) => self.iter_call(function, call, arguments, expression, out),
+            StdItem::Range(function) => {
+                self.range_call(function, arguments, &expression.ty, span, out)
+            }
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
             | StdItem::Collection(_)
             | StdItem::Duration(_)
             | StdItem::Future(_)
-            | StdItem::Iter(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
-            | StdItem::Range(_)
             | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module

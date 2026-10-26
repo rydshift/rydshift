@@ -96,9 +96,14 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![slice, SwiftExpression::Metatype(witness)])
                     .tried()
             }
-            VecFunction::IntoIter
-            | VecFunction::BoxNew
-            | VecFunction::Iter
+            // `iter` of an array or a slice, and `into_iter` of a vector: its elements.
+            VecFunction::Iter | VecFunction::IntoIter => {
+                let (Some(value), Some(iterable)) = (receiver(), arguments.first()) else {
+                    return None;
+                };
+                return self.iterator_of(value, &iterable.ty, &call.proofs, span);
+            }
+            VecFunction::BoxNew
             | VecFunction::AsSlice
             | VecFunction::SwapRemove
             | VecFunction::Dedup

@@ -1,7 +1,7 @@
 //! Methods of the standard library's traits, called by name: `Index::index`, `From::from`,
 //! `ToString::to_string` and their kin, by the impl their proof selects.
 
-use rydshift_ir::call::{Call, StdTraitMethod, StdTraitMethodName};
+use rydshift_ir::call::{Call, ProofSource, StdTraitMethod, StdTraitMethodName};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -94,12 +94,34 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = self.one(arguments, span, out)?;
                 Some(SwiftExpression::Whole(Box::new(vector.member("elements"))))
             }
+            StdTraitMethodName::IntoIterator => {
+                let value = self.one(arguments, span, out)?;
+                let iterable = arguments.first().map(|iterable| &iterable.ty)?;
+                self.iterator_of(value, iterable, &call.proofs, span)
+            }
+            // A standard collection is gathered by the runtime, from what the iterable gives.
+            StdTraitMethodName::FromIterator
+                if call
+                    .proofs
+                    .first()
+                    .is_some_and(|proof| matches!(proof.source, ProofSource::Standard)) =>
+            {
+                let (Some(output), Some(iterable)) = (self_type, arguments.first()) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a collection gathered without what it gathers",
+                    );
+                    return None;
+                };
+                let value = self.one(arguments, span, out)?;
+                let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
+                self.gathered(iterator, output, &iterable.ty, span)
+            }
             StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
             | StdTraitMethodName::ToOwned
             | StdTraitMethodName::TryFrom
             | StdTraitMethodName::TryInto
-            | StdTraitMethodName::IntoIterator
             | StdTraitMethodName::FromIterator
             | StdTraitMethodName::Hash
             | StdTraitMethodName::FromStr

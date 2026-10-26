@@ -224,3 +224,18 @@ extension Formatter {
         return try fills(after)
     }
 }
+
+extension Floating {
+    /// Where a float's `Sum` starts: negative zero, which adding any value leaves that value.
+    public static var sumIdentity: T { -T.zero }
+
+    @inlinable
+    public static func add(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        lhs + rhs
+    }
+
+    @inlinable
+    public static func mul(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        lhs * rhs
+    }
+}

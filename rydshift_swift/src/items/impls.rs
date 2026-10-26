@@ -5,7 +5,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
@@ -54,6 +54,21 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: self.swift_type(other, span)?,
             });
         }
+        // An iterator's witness names the type of its items.
+        if trait_id == TraitId::Std(StdTrait::Iterator) {
+            let Some(item) = implementation
+                .associated_types
+                .iter()
+                .find(|associated| associated.id == AssociatedTypeId::Std(StdAssociatedType::Item))
+            else {
+                self.error(place, "rydshift: an impl of `Iterator` without its `Item`");
+                return None;
+            };
+            members.push(Declaration::TypeAlias {
+                name: "Item".to_owned(),
+                ty: self.swift_type(&item.ty, span)?,
+            });
+        }
         for function in &implementation.functions {
             members.push(self.function(
                 function,
@@ -64,7 +79,7 @@ impl<'ir> SwiftCodegen<'ir> {
             )?);
         }
         let mut witnesses = self.type_parameters(&implementation.generics);
-        self.bound_witnesses(&implementation.generics.bounds, 0, place, &mut witnesses)?;
+        self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)?;
         Some(vec![Placed::Member(Declaration::Witness {
             name: witness_name(implementation.symbol),
             generics: witnesses.generics,

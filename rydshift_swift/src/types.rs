@@ -102,7 +102,119 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
     matches!(
         ty,
         Type::Std(StdType::Formatter | StdType::String | StdType::Vec, _)
-    )
+    ) || yielded(ty).is_some()
+}
+
+/// What `ty` yields, where it is an iterator of the standard library's: an adapter, a source, a
+/// slice's or a string's, or a range of integers, which is its own.
+pub(crate) fn yielded(ty: &Type) -> Option<Type> {
+    let Type::Std(std_type, arguments) = ty else {
+        return None;
+    };
+    let first = arguments.first();
+    match std_type {
+        StdType::Iterated(_) | StdType::Iterator | StdType::Peekable => first.cloned(),
+        StdType::SliceIter => first.map(|element| Type::Reference {
+            mutable: false,
+            pointee: Box::new(element.clone()),
+        }),
+        StdType::SliceIterMut => first.map(|element| Type::Reference {
+            mutable: true,
+            pointee: Box::new(element.clone()),
+        }),
+        StdType::Chars => Some(Type::Char),
+        StdType::Range | StdType::RangeInclusive => {
+            first.filter(|bound| matches!(bound, Type::Int(_))).cloned()
+        }
+        StdType::Option
+        | StdType::Result
+        | StdType::String
+        | StdType::Vec
+        | StdType::OptionIter
+        | StdType::RangeFrom
+        | StdType::Box
+        | StdType::Rc
+        | StdType::Weak
+        | StdType::Mutex
+        | StdType::MutexGuard
+        | StdType::RwLock
+        | StdType::RwLockReadGuard
+        | StdType::RwLockWriteGuard
+        | StdType::PoisonError
+        | StdType::TryLockError
+        | StdType::Instant
+        | StdType::SystemTime
+        | StdType::SystemTimeError
+        | StdType::DefaultHasher
+        | StdType::RandomState
+        | StdType::BuildHasherDefault
+        | StdType::Cell
+        | StdType::RefCell
+        | StdType::Ref
+        | StdType::RefMut
+        | StdType::MaybeUninit
+        | StdType::ManuallyDrop
+        | StdType::ExitCode
+        | StdType::FmtArguments
+        | StdType::FmtArgument
+        | StdType::ParseIntError
+        | StdType::Utf8Error
+        | StdType::FromUtf8Error
+        | StdType::TryFromIntError
+        | StdType::CharTryFromError
+        | StdType::Duration
+        | StdType::ParseFloatError
+        | StdType::ParseBoolError
+        | StdType::ParseCharError
+        | StdType::Ordering
+        | StdType::Alignment
+        | StdType::AssertKind
+        | StdType::CharToLowercase
+        | StdType::CharToUppercase
+        | StdType::RangeFull
+        | StdType::PhantomData
+        | StdType::Future
+        | StdType::Context
+        | StdType::Waker
+        | StdType::Poll
+        | StdType::Bound
+        | StdType::Cow
+        | StdType::RangeView
+        | StdType::Pin
+        | StdType::VecSplice
+        | StdType::Windows
+        | StdType::Chunks
+        | StdType::CharIndices
+        | StdType::Bytes
+        | StdType::StrSplit
+        | StdType::SplitWhitespace
+        | StdType::Lines
+        | StdType::FmtError
+        | StdType::Formatter
+        | StdType::DebugStruct
+        | StdType::DebugTuple
+        | StdType::DebugList
+        | StdType::DebugSet
+        | StdType::DebugMap
+        | StdType::HashMap
+        | StdType::HashSet
+        | StdType::BTreeMap
+        | StdType::BTreeSet
+        | StdType::VecDeque
+        | StdType::BinaryHeap
+        | StdType::Reverse
+        | StdType::HashMapIntoIter
+        | StdType::HashMapIter
+        | StdType::MapValues
+        | StdType::MapKeys
+        | StdType::BTreeMapRange
+        | StdType::HashEntry(_)
+        | StdType::BTreeEntry(_)
+        | StdType::RangeTo
+        | StdType::RangeToInclusive
+        | StdType::TypeId
+        | StdType::Discriminant => None,
+    }
 }
 
 impl SwiftCodegen<'_> {
@@ -208,6 +320,24 @@ impl SwiftCodegen<'_> {
                 arguments: vec![self.swift_type(element, span)?],
             },
             Type::Std(StdType::FmtArguments, _) => Runtime::Arguments.ty(Vec::new()),
+            Type::Std(StdType::Range, arguments) if let [Type::Int(int)] = arguments.as_slice() => {
+                Runtime::RustRange.ty(vec![integer(*int)])
+            }
+            Type::Std(StdType::RangeInclusive, arguments)
+                if let [Type::Int(int)] = arguments.as_slice() =>
+            {
+                Runtime::RustRangeInclusive.ty(vec![integer(*int)])
+            }
+            Type::Std(StdType::Peekable, arguments) => {
+                let Some(item) = arguments.first() else {
+                    self.error_at(span, "rydshift: a `Peekable` without the type of its items");
+                    return None;
+                };
+                Runtime::Peekable.ty(vec![self.swift_type(item, span)?])
+            }
+            Type::Std(..) if let Some(item) = yielded(ty) => {
+                Runtime::Iter.ty(vec![self.swift_type(&item, span)?])
+            }
             Type::Std(StdType::FmtArgument, _) => Runtime::Argument.ty(Vec::new()),
             Type::Projection { .. } => {
                 return self.unsupported(span, "an associated type");

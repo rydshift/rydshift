@@ -140,7 +140,7 @@ fn integer(int: IntType) -> SwiftExpression {
 
 impl<'ir> Lowering<'ir, '_> {
     /// How the item being lowered computes integers that overflow.
-    fn overflow(&self) -> Overflow {
+    pub(crate) fn overflow(&self) -> Overflow {
         self.module.decided(self.item).overflow
     }
 

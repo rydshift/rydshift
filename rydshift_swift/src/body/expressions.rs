@@ -1,7 +1,7 @@
 //! Expressions as values.
 
 use rydshift_ir::expression::ClosureKind;
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::format::Piece;
 use rydshift_ir::types::Type;
 
@@ -9,6 +9,7 @@ use super::adts::VariantOf;
 use super::{Dest, Lowering};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
+use crate::types::yielded;
 
 /// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.
 pub(super) fn holds_value(ty: &Type) -> bool {
@@ -156,10 +157,29 @@ impl<'ir> Lowering<'ir, '_> {
                 let member = self.field_member(*symbol, *variant, *field, span)?;
                 Some(self.value(base, out)?.member(&member))
             }
-            ExpressionKind::StdField { .. } => self
+            ExpressionKind::StdField {
+                base,
+                field: field @ (StdField::RangeStart | StdField::RangeEnd),
+            } => {
+                let member = if *field == StdField::RangeStart {
+                    "start"
+                } else {
+                    "end"
+                };
+                Some(self.value(base, out)?.member(member))
+            }
+            ExpressionKind::StdField {
+                field: StdField::ReverseValue,
+                ..
+            } => self
                 .module
                 .unsupported(Some(span), "a field of the standard library's"),
             ExpressionKind::Index { base, index, .. } => self.indexed(base, index, span, out),
+            // A range of integers is the runtime's, which is its own iterator.
+            ExpressionKind::Range { start, end } if yielded(&expression.ty).is_some() => {
+                let ends = self.operands([start.as_ref(), end.as_ref()].into_iter(), out)?;
+                Some(SwiftExpression::TypeName(self.ty(&expression.ty, span)?).call(ends))
+            }
             ExpressionKind::Range { .. } => self.module.unsupported(Some(span), "a range"),
             ExpressionKind::Adt {
                 symbol,

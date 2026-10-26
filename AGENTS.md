@@ -134,7 +134,15 @@ code in the parity suite and the vanilla playground.
   `TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
   `Option<T>`. A `for` loop (`body/loops.rs`) is Swift's own over an array's or a vector's
   elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
-  an iterator of the crate's impl's `next` gives. A shared borrow of a slice is a Swift
+  an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
+  otherwise the runtime's. Every iterator of the standard library is the runtime's `Iter` of its
+  items (`Peekable` its own class, and an integer range the runtime's `RustRange`, which is its
+  own iterator), an object, so a `&mut` of one is the iterator; each adapter and consumer is a
+  method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
+  stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
+  (`Stepped`, and `Borrowed` behind a `&mut`), and what is only `IntoIterator` is made one as its
+  impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
+  library's types (`collect.rs`). A shared borrow of a slice is a Swift
   `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
   reads it by position and slices it at a range as Rust's `Index` checks one
   (`calls/indexing.rs`); a mutable one is not translated yet. A type's drop glue (`drops.rs`) is its `_drop`
@@ -155,7 +163,9 @@ code in the parity suite and the vanilla playground.
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String` and `Vec` are final
   classes (`RustString`, `Vec`) that hold what they own alone, so a move shares the object and
-  a `&mut` of one is the object; its `Formatter` writes to a sink as Rust's does, and a float
+  a `&mut` of one is the object; its iterators (`iter/`) are subclasses of `Iter`, each adapter
+  and source ported from the standard library of the pinned toolchain, which is what they are
+  held to; its `Formatter` writes to a sink as Rust's does, and a float
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion
   (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside

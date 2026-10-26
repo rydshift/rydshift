@@ -80,6 +80,14 @@ impl SwiftCodegen<'_> {
                 };
                 self.impl_witness(implementation, &proof.type_arguments, &proof.nested, span)
             }
+            // A standard iterator is stepped by its own `next`.
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                    && let Some(item) =
+                        types::yielded(proof.trait_ref.self_ty.peel_references()) =>
+            {
+                Some(Runtime::Iterating.ty(vec![self.swift_type(&item, Some(span))?]))
+            }
             ProofSource::Standard => {
                 let Some(witnessed) = Witnessed::of(proof.trait_ref.trait_id) else {
                     return self.unsupported(
@@ -361,6 +369,23 @@ impl SwiftCodegen<'_> {
                     witnesses.push(nested(index)?);
                 }
                 runtime_type(runtime, witnesses)
+            }
+            Type::Std(StdType::Range | StdType::RangeInclusive, bounds)
+                if matches!(bounds.as_slice(), [Type::Int(_)]) =>
+            {
+                let range = self.swift_type(ty, Some(span))?;
+                match witnessed {
+                    Witnessed::Format(FmtTrait::Debug) => range.member(name, vec![nested(0)?]),
+                    Witnessed::Clone => range.member(name, Vec::new()),
+                    Witnessed::PartialEq if matches!(ty, Type::Std(StdType::Range, _)) => {
+                        range.member(name, Vec::new())
+                    }
+                    Witnessed::Format(_)
+                    | Witnessed::PartialEq
+                    | Witnessed::Copy
+                    | Witnessed::PartialOrd
+                    | Witnessed::Ord => return unsupported(),
+                }
             }
             Type::Std(StdType::Ordering, _) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)

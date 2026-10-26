@@ -34,6 +34,11 @@ public final class Vec<T> {
         MutRef(get: { self.elements[index] }, set: { written in self.elements[index] = written })
     }
 
+    /// The place of each element: what `iter_mut` yields.
+    public func places() -> [MutRef<T>] {
+        elements.indices.map { (index: Swift.Int) in place(index) }
+    }
+
     public func push(_ value: T) {
         elements.append(value)
     }

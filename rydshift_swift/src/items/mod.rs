@@ -112,7 +112,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let parent = match member {
             Member::Module => None,
             Member::Inherent(parent) => {
-                self.bound_witnesses(&parent.bounds, 0, place, &mut witnesses)?;
+                self.bound_witnesses(parent, 0, place, &mut witnesses)?;
                 Some(parent)
             }
             Member::TraitImpl { parent, .. } | Member::TraitDefault(parent) => Some(parent),
@@ -126,7 +126,7 @@ impl<'ir> SwiftCodegen<'ir> {
         if own_bounds && matches!(member, Member::TraitImpl { .. } | Member::TraitDefault(_)) {
             return self.unsupported(span, "a generic method of a trait");
         }
-        self.bound_witnesses(&function.generics.bounds, offset, place, &mut witnesses)?;
+        self.bound_witnesses(&function.generics, offset, place, &mut witnesses)?;
         let name = match member {
             Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
             Member::Module | Member::Inherent(_) | Member::TraitDefault(_) => rust_name,

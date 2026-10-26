@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 
 use rydshift_ir::adt::Adt;
+use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{Function, Impl, Item, Trait};
 use rydshift_ir::symbol::{CrateKey, ModuleId, SymbolId};
 use rydshift_ir::types::Type;
@@ -143,6 +144,17 @@ impl<'ir> CrateIndex<'ir> {
         let mut path = self.namespace(krate, implementation)?;
         path.push(witness_name(implementation));
         Some(path)
+    }
+
+    /// Whether the crate has an impl of `trait_id` for the type `adt`, at any arguments.
+    pub(crate) fn implements(&self, adt: SymbolId, trait_id: TraitId) -> bool {
+        self.impls.values().any(|implementation| {
+            implementation
+                .trait_ref
+                .as_ref()
+                .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
+                && matches!(implementation.self_ty, Type::Adt(symbol, _) if symbol == adt)
+        })
     }
 
     pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {

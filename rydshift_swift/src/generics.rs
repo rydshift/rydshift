@@ -143,20 +143,21 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::PartialOrd) => Runtime::PartialOrdWitness,
             TraitId::Std(StdTrait::Ord) => Runtime::OrdWitness,
             TraitId::Std(StdTrait::Default) => Runtime::DefaultWitness,
+            TraitId::Std(StdTrait::Iterator) => Runtime::IteratorWitness,
             TraitId::Std(_) => return Some(Protocol::Unwitnessed),
         };
         Some(Protocol::Of(runtime.ty(Vec::new())))
     }
 
-    /// The witnesses of `bounds`, the first at `offset` among the item's.
+    /// The witnesses of the bounds of `generics`, the first at `offset` among the item's.
     pub(crate) fn bound_witnesses(
         &self,
-        bounds: &[TraitRef],
+        generics: &Generics,
         offset: usize,
         span: SpanId,
         witnesses: &mut Witnesses,
     ) -> Option<()> {
-        for (position, bound) in bounds.iter().enumerate() {
+        for (position, bound) in generics.bounds.iter().enumerate() {
             if !runtime_bound(bound.trait_id) {
                 continue;
             }
@@ -179,6 +180,21 @@ impl SwiftCodegen<'_> {
                 witnesses.requirements.push(Requirement {
                     left: witness.clone().member("Other", Vec::new()),
                     right: self.swift_type(other, Some(span))?,
+                });
+            }
+            // An iterator's items are what the item's projections say they are.
+            if bound.trait_id == TraitId::Std(StdTrait::Iterator)
+                && let Some(item) = generics.projections.iter().find(|equality| {
+                    matches!(
+                        &equality.projection,
+                        Type::Projection { trait_ref, associated: AssociatedTypeId::Std(StdAssociatedType::Item) }
+                            if trait_ref.self_ty == bound.self_ty
+                    )
+                })
+            {
+                witnesses.requirements.push(Requirement {
+                    left: witness.clone().member("Item", Vec::new()),
+                    right: self.swift_type(&item.value, Some(span))?,
                 });
             }
             witnesses.generics.push(Generic {

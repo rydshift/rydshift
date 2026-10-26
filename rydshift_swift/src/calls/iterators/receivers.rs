@@ -1,0 +1,230 @@
+//! What an iterator method is called on, as the runtime's `Iter`: a standard iterator is one,
+//! an iterator of the crate's or one a bound hands in is stepped by its impl, and what is only
+//! `IntoIterator` is made one as its impl makes it.
+
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::Expression as SwiftExpression;
+use crate::types::{changed_in_place, yielded};
+
+/// The proof among `proofs`, or nested in one, that `ty` is an iterator.
+pub(super) fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
+    proofs.iter().find_map(|proof| {
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+            && proof.trait_ref.self_ty == *ty
+        {
+            Some(proof)
+        } else {
+            iterator_proof(&proof.nested, ty)
+        }
+    })
+}
+
+/// What `iterable` yields made an iterator by its `IntoIterator`, where it is known here: an
+/// iterator's items, a collection's elements, or a borrow of each where it is borrowed.
+pub(super) fn iterable_item(iterable: &Type) -> Option<Type> {
+    if let Some(item) = yielded(iterable.peel_references()) {
+        return Some(item);
+    }
+    let (mutable, held) = if let Type::Reference { mutable, pointee } = iterable {
+        (Some(*mutable), pointee.as_ref())
+    } else {
+        (None, iterable)
+    };
+    let element = if let Type::Std(StdType::Vec | StdType::Option, parts) = held {
+        parts.first()?
+    } else if let Type::Array { element, .. } | Type::Slice(element) = held {
+        element.as_ref()
+    } else {
+        return None;
+    };
+    Some(match mutable {
+        Some(mutable) => Type::Reference {
+            mutable,
+            pointee: Box::new(element.clone()),
+        },
+        None => element.clone(),
+    })
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `value`, of `ty`, as an iterator of the runtime's: `None` once what it cannot be one of
+    /// is reported at `span`.
+    pub(super) fn as_iter(
+        &self,
+        value: SwiftExpression,
+        ty: &Type,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let (borrowed, iterator) = match ty {
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => (true, pointee.as_ref()),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => (false, ty),
+        };
+        // An iterator of the runtime's is an object, which a `&mut` of is.
+        if yielded(iterator).is_some() {
+            return Some(value);
+        }
+        let Some(proof) = iterator_proof(proofs, iterator) else {
+            return self
+                .module
+                .unsupported(Some(span), "an iterator of this type");
+        };
+        if let (ProofSource::Local(_), Type::Adt(symbol, _)) = (&proof.source, iterator) {
+            // What the runtime's adapters ask of an iterator beside its `next` is Rust's
+            // default, which an impl of the crate's of these would not be.
+            for extension in [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator] {
+                if self
+                    .module
+                    .context
+                    .index
+                    .implements(*symbol, TraitId::Std(extension))
+                {
+                    return self.module.unsupported(
+                        Some(span),
+                        "an iterator of the crate's that is double-ended or knows its length",
+                    );
+                }
+            }
+        }
+        if !matches!(
+            proof.source,
+            ProofSource::Local(_) | ProofSource::EnclosingBound { .. }
+        ) {
+            return self
+                .module
+                .unsupported(Some(span), "an iterator of this type");
+        }
+        // The adapter that holds it would drop it, which is not generated.
+        if self.module.has_glue(iterator, span)? {
+            return self.module.unsupported(
+                Some(span),
+                "an iterator with a destructor handed to the standard library",
+            );
+        }
+        let witness = self.module.witness_type(proof, span)?;
+        let holder = if borrowed {
+            Runtime::Borrowed
+        } else {
+            Runtime::Stepped
+        };
+        Some(SwiftExpression::TypeName(holder.ty(vec![witness])).call(vec![value]))
+    }
+
+    /// `value`, of `ty`, made an iterator as its `IntoIterator` makes one: an iterator is its
+    /// own, a collection gives up its elements, or lends them where it is borrowed.
+    pub(crate) fn iterator_of(
+        &self,
+        value: SwiftExpression,
+        ty: &Type,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let (borrow, held) = match ty {
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => (Borrow::Mutable, pointee.as_ref()),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } => (Borrow::Shared, pointee.as_ref()),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => (Borrow::Owned, ty),
+        };
+        Some(match (held, borrow) {
+            // What a `&mut` of a vector lends is the place of each element, or the element
+            // itself where it is an object of the runtime's.
+            (Type::Std(StdType::Vec, arguments), Borrow::Mutable) => {
+                if arguments.first().is_some_and(changed_in_place) {
+                    elements(value.member("elements"))
+                } else {
+                    elements(value.member("places").call(Vec::new()))
+                }
+            }
+            (Type::Std(StdType::Vec, _), Borrow::Owned | Borrow::Shared) => {
+                elements(value.member("elements"))
+            }
+            (Type::Array { .. }, Borrow::Owned | Borrow::Shared)
+            | (Type::Slice(_), Borrow::Shared) => elements(value),
+            (Type::Std(StdType::Option, _), Borrow::Owned | Borrow::Shared) => {
+                SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
+                    .call_labelled("optional", value)
+            }
+            (
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Host(_),
+                Borrow::Owned | Borrow::Shared | Borrow::Mutable,
+            ) => return self.as_iter(value, ty, proofs, span),
+        })
+    }
+}
+
+/// How an iterable is held.
+#[derive(Clone, Copy)]
+enum Borrow {
+    Owned,
+    Shared,
+    Mutable,
+}
+
+/// The runtime's iterator over the elements `of` holds.
+fn elements(of: SwiftExpression) -> SwiftExpression {
+    SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new())).call(vec![of])
+}

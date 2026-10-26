@@ -161,3 +161,17 @@ public enum Integer<T: FixedWidthInteger> {
         }
     }
 }
+
+extension Integer {
+    /// `+` that wraps, as an integer's `Sum` adds in a build without overflow checks.
+    @inlinable
+    public static func wrappingAdd(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        lhs &+ rhs
+    }
+
+    /// `*` that wraps.
+    @inlinable
+    public static func wrappingMul(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+        lhs &* rhs
+    }
+}

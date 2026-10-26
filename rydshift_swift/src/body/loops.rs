@@ -13,7 +13,7 @@ use super::patterns::Matched;
 use super::{Dest, Lowering, Target};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::changed_in_place;
+use crate::types::{changed_in_place, yielded};
 
 /// How a loop reaches each item of what it iterates.
 enum Iterated<'ir> {
@@ -25,6 +25,8 @@ enum Iterated<'ir> {
     Integers(Bounds<'ir>),
     /// What the `next` of the impl `proof` selects gives of the iterator in `place`.
     Next { proof: &'ir Proof, place: Place },
+    /// What the `next` of an iterator of the runtime's gives.
+    Stepped(SwiftExpression),
 }
 
 /// The bounds of an integer range, which the loop evaluates once, in order.
@@ -107,6 +109,17 @@ impl<'ir> Lowering<'ir, '_> {
                 });
             }
             Iterated::Integers(bounds) => self.integer_loop(label, item, bounds, body, out)?,
+            Iterated::Stepped(iterator) => {
+                let (name, mut statements) = self.param_binding(item)?;
+                let _ = self.lower_into(body, &Dest::Discard, &mut statements);
+                out.push(Statement::WhileLet {
+                    label: Some(label),
+                    name,
+                    ty: item_type,
+                    value: iterator.member("next").call(Vec::new()).tried(),
+                    body: statements,
+                });
+            }
             Iterated::Next { proof, place } => {
                 let witness = self.witness(proof, span)?;
                 let receiver = match place {
@@ -191,6 +204,16 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = self.spill(value, out);
                 Some(Iterated::Places(vector))
             }
+            // An iterator of the runtime's, an option's, and what an iterator of the crate's
+            // gives through an adapter, are stepped by the runtime.
+            (_, ty)
+                if yielded(ty.peel_references()).is_some()
+                    || matches!(ty.peel_references(), Type::Std(StdType::Option, _)) =>
+            {
+                let value = self.value(iterable, out)?;
+                let iterator = self.iterator_of(value, ty, &[], span)?;
+                Some(Iterated::Stepped(self.spill(iterator, out)))
+            }
             _ => self
                 .module
                 .unsupported(Some(span), "a `for` loop over this iterable"),
@@ -206,7 +229,8 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Iterated<'ir>> {
         let span = taken.span;
         match (&proof.source, &taken.ty) {
-            (ProofSource::Local(_), Type::Adt(..)) => {
+            (ProofSource::Local(_), Type::Adt(..))
+            | (ProofSource::EnclosingBound { .. }, Type::Parameter(_)) => {
                 let value = self.value(taken, out)?;
                 let name = self.fresh("iterator");
                 let ty = self.ty(&taken.ty, span)?;

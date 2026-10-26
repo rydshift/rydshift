@@ -57,11 +57,11 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::Trim => receiver()?.member("trim").call(Vec::new()),
             StringFunction::TrimStart => receiver()?.member("trimStart").call(Vec::new()),
             StringFunction::TrimEnd => receiver()?.member("trimEnd").call(Vec::new()),
+            StringFunction::Chars => Runtime::Chars.value().call(vec![receiver()?]),
             StringFunction::AsBytes
             | StringFunction::Parse
             | StringFunction::ToUppercase
             | StringFunction::StripPrefix
-            | StringFunction::Chars
             | StringFunction::Insert
             | StringFunction::CharIndices
             | StringFunction::Bytes
