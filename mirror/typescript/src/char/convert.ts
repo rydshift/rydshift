@@ -1,6 +1,7 @@
 import type { Debug, Display, FromStr } from "../lang/traits.ts";
 import type { Result } from "../result/index.ts";
-import { writeStrFormatter } from "../fmt/fmt.ts";
+import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple, pad, writeStrFormatter } from "../fmt/fmt.ts";
+import { DebugUnit } from "../lang/unit.ts";
 
 export class ParseCharError extends Error {
   readonly kind: "EmptyString" | "TooManyChars";
@@ -16,11 +17,18 @@ export class ParseCharError extends Error {
 }
 
 export const DisplayParseCharError: Display<ParseCharError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter, value.message),
+  fmt: (value, formatter) => pad(formatter, value.message),
 };
 
+/** The kind's name, as its derived `Debug` writes a fieldless variant. */
+const DebugCharErrorKind: Debug<"EmptyString" | "TooManyChars"> = {
+  fmt: (kind, formatter) => writeStrFormatter(formatter, kind),
+};
+
+/** As its derive writes it: a struct of the kind. */
 export const DebugParseCharError: Debug<ParseCharError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter, `ParseCharError { kind: ${value.kind} }`),
+  fmt: (value, formatter) =>
+    finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "ParseCharError"), "kind", value.kind, DebugCharErrorKind)),
 };
 
 export class CharTryFromError extends Error {
@@ -31,11 +39,12 @@ export class CharTryFromError extends Error {
 }
 
 export const DisplayCharTryFromError: Display<CharTryFromError> = {
-  fmt: (_value, formatter) => writeStrFormatter(formatter, "converted integer out of range for `char`"),
+  fmt: (_value, formatter) => pad(formatter, "converted integer out of range for `char`"),
 };
 
+/** As its derive writes it: a tuple struct of a unit. */
 export const DebugCharTryFromError: Debug<CharTryFromError> = {
-  fmt: (_value, formatter) => writeStrFormatter(formatter, "CharTryFromError(())"),
+  fmt: (_value, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "CharTryFromError"), undefined, DebugUnit)),
 };
 
 /** `str::parse::<char>`: the one character `value` is. */

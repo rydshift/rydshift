@@ -2,7 +2,11 @@ import {
 	type Formatter,
 	OK_UNIT,
 	align as alignFormatter,
+	debugStruct,
+	fieldDebugStruct,
 	fillFormatter,
+	finishDebugStruct,
+	pad,
 	precision as precisionFormatter,
 	signPlus as signPlusFormatter,
 	widthFormatter,
@@ -97,13 +101,18 @@ export class TryFromFloatSecsError extends Error {
 }
 
 export const DisplayTryFromFloatSecsError: Display<TryFromFloatSecsError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter, value.message),
+  fmt: (value, formatter) => pad(formatter, value.message),
 };
 
+/** The kind's name, as its derived `Debug` writes a fieldless variant. */
+const DebugFloatSecsErrorKind: Debug<FloatSecsErrorKind> = {
+  fmt: (kind, formatter) => writeStrFormatter(formatter, kind),
+};
+
+/** As its derive writes it: a struct of the kind. */
 export const DebugTryFromFloatSecsError: Debug<TryFromFloatSecsError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter,
-    `TryFromFloatSecsError { kind: ${value.kind} }`,
-  ),
+  fmt: (value, formatter) =>
+    finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "TryFromFloatSecsError"), "kind", value.kind, DebugFloatSecsErrorKind)),
 };
 
 export const CloneTryFromFloatSecsError: Clone<TryFromFloatSecsError> = {

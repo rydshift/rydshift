@@ -1,6 +1,6 @@
 import type { Debug, Display } from "../../lang/traits.ts";
 import type { Result } from "../../result/index.ts";
-import { writeStrFormatter } from "../../fmt/fmt.ts";
+import { debugStruct, fieldDebugStruct, finishDebugStruct, pad, writeStrFormatter } from "../../fmt/fmt.ts";
 import { decimalSide, roundToF32 } from "./narrow.ts";
 
 /** Why text is no float: there is none, or it is not a float's. */
@@ -16,12 +16,18 @@ export class ParseFloatError extends Error {
 }
 
 export const DisplayParseFloatError: Display<ParseFloatError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter, value.message),
+  fmt: (value, formatter) => pad(formatter, value.message),
 };
 
+/** The kind's name, as its derived `Debug` writes a fieldless variant. */
+const DebugFloatErrorKind: Debug<ParseFloatErrorKind> = {
+  fmt: (kind, formatter) => writeStrFormatter(formatter, kind),
+};
+
+/** As its derive writes it: a struct of the kind. */
 export const DebugParseFloatError: Debug<ParseFloatError> = {
   fmt: (value, formatter) =>
-    writeStrFormatter(formatter, `ParseFloatError { kind: ${value.kind} }`),
+    finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "ParseFloatError"), "kind", value.kind, DebugFloatErrorKind)),
 };
 
 /** A NaN with its sign bit set, which `-NaN` reads as. */

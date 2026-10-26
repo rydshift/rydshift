@@ -1,5 +1,5 @@
 import type { Debug, Display } from "../../lang/traits.ts";
-import { debugStruct, fieldDebugStruct, finishDebugStruct, writeStrFormatter } from "../../fmt/fmt.ts";
+import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple, pad, writeStrFormatter } from "../../fmt/fmt.ts";
 
 export type ParseIntErrorKind =
   | "Empty"
@@ -25,18 +25,18 @@ export class ParseIntError extends Error {
 }
 
 export const DisplayParseIntError: Display<ParseIntError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter, value.message),
+  fmt: (value, formatter) => pad(formatter, value.message),
 };
 
 /** The kind's name, as its derived `Debug` writes a fieldless variant. */
-const DebugParseIntErrorKind: Debug<ParseIntErrorKind> = {
+const DebugIntErrorKind: Debug<ParseIntErrorKind> = {
   fmt: (kind, formatter) => writeStrFormatter(formatter, kind),
 };
 
 export const DebugParseIntError: Debug<ParseIntError> = {
   fmt: (value, formatter) =>
     finishDebugStruct(
-      fieldDebugStruct(debugStruct(formatter, "ParseIntError"), "kind", value.kind, DebugParseIntErrorKind),
+      fieldDebugStruct(debugStruct(formatter, "ParseIntError"), "kind", value.kind, DebugIntErrorKind),
     ),
 };
 
@@ -53,9 +53,11 @@ export class TryFromIntError extends Error {
 }
 
 export const DisplayTryFromIntError: Display<TryFromIntError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter, value.message),
+  fmt: (value, formatter) => pad(formatter, value.message),
 };
 
+/** As its derive writes it: a tuple struct of the kind. */
 export const DebugTryFromIntError: Debug<TryFromIntError> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter, `TryFromIntError(${value.kind})`),
+  fmt: (value, formatter) =>
+    finishDebugTuple(fieldDebugTuple<ParseIntErrorKind>(debugTuple(formatter, "TryFromIntError"), value.kind, DebugIntErrorKind)),
 };
