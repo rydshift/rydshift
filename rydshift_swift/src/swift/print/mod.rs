@@ -6,7 +6,10 @@ mod text;
 use super::{Catch, Declaration, Expression, File, Function, Statement, Type};
 use expressions::Position;
 pub use text::type_text;
-use text::{case_text, generics_text, identifier, label_text, param_text, throws_text};
+use text::{
+    case_text, generic_params_text, generics_text, identifier, label_text, param_text,
+    requirements_text, throws_text,
+};
 
 /// The source of `file`.
 pub fn print_file(file: &File) -> String {
@@ -118,6 +121,43 @@ impl Printer {
                 });
                 self.line("}");
             }
+            Declaration::Protocol { name, members } => {
+                self.line(&format!("public protocol {} {{", identifier(name)));
+                self.members(members);
+                self.line("}");
+            }
+            Declaration::AssociatedType { name } => {
+                self.line(&format!("associatedtype {}", identifier(name)));
+            }
+            Declaration::TypeAlias { name, ty } => {
+                self.line(&format!(
+                    "public typealias {} = {}",
+                    identifier(name),
+                    type_text(ty)
+                ));
+            }
+            Declaration::Witness {
+                name,
+                generics,
+                conforms,
+                requirements,
+                members,
+            } => {
+                let conforms = if conforms.is_empty() {
+                    String::new()
+                } else {
+                    let conforms: Vec<String> = conforms.iter().map(type_text).collect();
+                    format!(": {}", conforms.join(", "))
+                };
+                self.line(&format!(
+                    "public enum {}{}{conforms}{} {{",
+                    identifier(name),
+                    generic_params_text(generics),
+                    requirements_text(requirements)
+                ));
+                self.members(members);
+                self.line("}");
+            }
             Declaration::Initializer { params, body } => {
                 let params: Vec<String> = params.iter().map(param_text).collect();
                 self.line(&format!("public init({}) {{", params.join(", ")));
@@ -139,18 +179,30 @@ impl Printer {
     }
 
     fn function(&mut self, function: &Function) {
-        let generics = generics_text(&function.generics);
         let params: Vec<String> = function.params.iter().map(param_text).collect();
         let modifiers = if function.is_static { "static " } else { "" };
-        self.line(&format!(
-            "public {modifiers}func {}{generics}({}){} -> {} {{",
+        let access = if function.body.is_some() {
+            "public "
+        } else {
+            ""
+        };
+        let signature = format!(
+            "{access}{modifiers}func {}{}({}){} -> {}{}",
             identifier(&function.name),
+            generic_params_text(&function.generics),
             params.join(", "),
             throws_text(function.throws.as_ref()),
-            type_text(&function.output)
-        ));
-        self.block(&function.body);
-        self.line("}");
+            type_text(&function.output),
+            requirements_text(&function.requirements)
+        );
+        match &function.body {
+            Some(body) => {
+                self.line(&format!("{signature} {{"));
+                self.block(body);
+                self.line("}");
+            }
+            None => self.line(&signature),
+        }
     }
 
     fn block(&mut self, statements: &[Statement]) {

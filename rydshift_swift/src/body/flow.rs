@@ -3,11 +3,12 @@
 //! Expressions, as values and into where their values go.
 
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
+use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
 use super::expressions::{holds_value, settled, single, tuple_field};
 use super::{Dest, Lowering, Target};
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
     /// Lowers `expression` so its value goes to `dest`.
@@ -280,6 +281,15 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
+        if let ExpressionKind::Temporary { value, local, .. } = &expression.kind {
+            let (name, ty, held) = self.temporary(value, *local, span, out)?;
+            out.push(Statement::Var {
+                name: name.clone(),
+                ty: Some(ty),
+                value: Some(held),
+            });
+            return Some(SwiftExpression::Name(name));
+        }
         match expression.place_step() {
             Some(PlaceStep::Local(local)) => self.local(local, span).map(SwiftExpression::Name),
             Some(PlaceStep::Field(base)) => {
@@ -314,5 +324,19 @@ impl<'ir> Lowering<'ir, '_> {
                 None
             }
         }
+    }
+
+    /// The name, type and value of a temporary holding `value` as `local`.
+    pub(super) fn temporary(
+        &mut self,
+        value: &'ir Expression,
+        local: LocalId,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<(String, SwiftType, SwiftExpression)> {
+        let held = self.value(value, out)?;
+        let name = self.declare(local, span);
+        let ty = self.ty(&value.ty, span)?;
+        Some((name, ty, held))
     }
 }

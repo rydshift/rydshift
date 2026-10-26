@@ -85,6 +85,11 @@ public enum Integer<T: FixedWidthInteger> {
     /// `PartialEq` of an integer.
     public typealias PartialEq = Primitive<T>
 
+    /// `PartialOrd` and `Ord` of an integer.
+    public typealias PartialOrd = Ordered<T>
+    public typealias Ord = Ordered<T>
+    public typealias Copy = Copied<T>
+
     /// The digits of `value` in `radix`, of its bits as an unsigned number of its width: how
     /// `{:x}`, `{:o}` and `{:b}` write a negative number.
     static func digits(_ value: T, radix: Int, uppercase: Bool) -> [UInt8] {

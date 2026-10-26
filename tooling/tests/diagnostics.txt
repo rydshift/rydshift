@@ -72,12 +72,15 @@ internal: rydshift: a `let` of a pattern with no value to match
 internal: rydshift: a `write_str` without its formatter and text
 internal: rydshift: a binding `let` of a pattern that is no binding
 internal: rydshift: a binding of a local its body does not declare
+internal: rydshift: a bound by a trait the crate does not have
 internal: rydshift: a box written with nothing
 internal: rydshift: a call of `Clone` or `Default` without its impl
+internal: rydshift: a call of a default method without the impl it is of
 internal: rydshift: a call of a function the crate does not have
+internal: rydshift: a call of an item the symbol table does not name
 internal: rydshift: a call of an operator's method without its impl
 internal: rydshift: a call of one argument with other than one
-internal: rydshift: a comparison of other than two values
+internal: rydshift: a call with other than a proof of each of its bounds
 internal: rydshift: a compound assignment of a comparison
 internal: rydshift: a crate that links others was handed over without where they are kept
 internal: rydshift: a displayed panic without its `Display` impl
@@ -87,9 +90,12 @@ internal: rydshift: a field step of what is no field
 internal: rydshift: a formatting argument without its impl
 internal: rydshift: a function the symbol table does not name
 internal: rydshift: a function with no path to it
+internal: rydshift: a function with no place in the source
 internal: rydshift: a local read before the Swift back end declared it
+internal: rydshift: a method of `Ordering` without its receiver
 internal: rydshift: a method of a vector without the vector
 internal: rydshift: a method of text without the text
+internal: rydshift: a method the symbol table does not name
 internal: rydshift: a module came to the Swift back end with no namespace
 internal: rydshift: a pattern binds a local its body does not declare
 internal: rydshift: a pattern of a field its type does not declare
@@ -155,6 +161,12 @@ internal: rydshift: a sum or a product of what the resolver never hands on
 internal: rydshift: a temporary of type `{}` is dropped here, and temporary drops are not generated yet
 internal: rydshift: a text conversion without a value
 internal: rydshift: a trait impl the crate does not have
+internal: rydshift: a trait impl with no place in the source
+internal: rydshift: a trait impl without its trait
+internal: rydshift: a trait the Swift back end cannot name
+internal: rydshift: a trait the symbol table does not name
+internal: rydshift: a trait with no place in the source
+internal: rydshift: a trait without its bound of `Self`
 internal: rydshift: a tree built without the layout it sorts by
 internal: rydshift: a tuple pattern of a field the tuple lacks
 internal: rydshift: a tuple pattern of what is no tuple
@@ -178,6 +190,7 @@ internal: rydshift: an assignment to a value that is no place
 internal: rydshift: an entry's variant without its entry
 internal: rydshift: an identity read as a downcast
 internal: rydshift: an impl of a generic type without its parameter's
+internal: rydshift: an impl of a trait without its parameters or the proofs of its bounds
 internal: rydshift: an impl of a type the Swift back end cannot name
 internal: rydshift: an impl of a type the crate does not have
 internal: rydshift: an index with other than a base and a position

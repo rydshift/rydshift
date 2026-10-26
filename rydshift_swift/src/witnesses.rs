@@ -1,15 +1,17 @@
 //! The witness of the impl a proof selects: the Swift type whose static functions are the
-//! impl's methods. An impl of the crate's is its namespace; one of the standard library's is
-//! the runtime's, a generic one at the witnesses of what it is generic over, which the proof's
-//! nested proofs select.
+//! impl's methods. An impl of the crate's is the witness generated for it, and one of the standard
+//! library's the runtime's; a generic one is at the types and the witnesses of what it is generic
+//! over, which the proof's type arguments and nested proofs select.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::ModuleCodegen;
+use crate::generics::{runtime_bound, witness_parameter};
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
@@ -19,7 +21,10 @@ use crate::types;
 enum Witnessed {
     Format(FmtTrait),
     Clone,
+    Copy,
     PartialEq,
+    PartialOrd,
+    Ord,
 }
 
 impl Witnessed {
@@ -27,7 +32,10 @@ impl Witnessed {
         match trait_id {
             TraitId::Std(StdTrait::Fmt(format)) => Some(Witnessed::Format(format)),
             TraitId::Std(StdTrait::Clone) => Some(Witnessed::Clone),
+            TraitId::Std(StdTrait::Copy) => Some(Witnessed::Copy),
             TraitId::Std(StdTrait::PartialEq) => Some(Witnessed::PartialEq),
+            TraitId::Std(StdTrait::PartialOrd) => Some(Witnessed::PartialOrd),
+            TraitId::Std(StdTrait::Ord) => Some(Witnessed::Ord),
             TraitId::Std(_) | TraitId::User(_) => None,
         }
     }
@@ -44,7 +52,10 @@ impl Witnessed {
             Witnessed::Format(FmtTrait::LowerExp) => "LowerExp",
             Witnessed::Format(FmtTrait::UpperExp) => "UpperExp",
             Witnessed::Clone => "Clone",
+            Witnessed::Copy => "Copy",
             Witnessed::PartialEq => "PartialEq",
+            Witnessed::PartialOrd => "PartialOrd",
+            Witnessed::Ord => "Ord",
         }
     }
 }
@@ -62,18 +73,12 @@ impl ModuleCodegen<'_> {
     pub(crate) fn witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         match &proof.source {
             ProofSource::Local(implementation) => {
-                let Some(path) = self
-                    .context
-                    .index
-                    .witness(self.context.krate, *implementation)
+                let Some(implementation) = self.context.index.implementation(*implementation)
                 else {
                     self.error(span, "rydshift: a trait impl the crate does not have");
                     return None;
                 };
-                Some(SwiftType::Named {
-                    path,
-                    arguments: Vec::new(),
-                })
+                self.impl_witness(implementation, &proof.type_arguments, &proof.nested, span)
             }
             ProofSource::Standard => {
                 let Some(witnessed) = Witnessed::of(proof.trait_ref.trait_id) else {
@@ -87,8 +92,20 @@ impl ModuleCodegen<'_> {
                 };
                 self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
             }
+            ProofSource::EnclosingBound { supertraits, .. } if !supertraits.is_empty() => {
+                self.unsupported(Some(span), "the impl of a supertrait a bound hands on")
+            }
+            ProofSource::EnclosingBound { index, .. } => {
+                Some(if self.self_bound.get() == Some(*index) {
+                    SwiftType::Conforming
+                } else {
+                    SwiftType::Named {
+                        path: vec![witness_parameter(*index)],
+                        arguments: Vec::new(),
+                    }
+                })
+            }
             ProofSource::Builtin
-            | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
@@ -96,6 +113,49 @@ impl ModuleCodegen<'_> {
                 self.unsupported(Some(span), "an impl a generic item is handed")
             }
         }
+    }
+
+    /// The witness generated for the impl `implementation` of the crate's, at `type_arguments`
+    /// and the witnesses `proofs` select for its bounds.
+    pub(crate) fn impl_witness(
+        &self,
+        implementation: &Impl,
+        type_arguments: &[Type],
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Some(path) = self
+            .context
+            .index
+            .witness(self.context.krate, implementation.symbol)
+        else {
+            self.error(span, "rydshift: a trait impl the crate does not have");
+            return None;
+        };
+        let parameters = implementation.generics.params.len();
+        let bounds = implementation
+            .generics
+            .bounds
+            .iter()
+            .filter(|bound| runtime_bound(bound.trait_id))
+            .count();
+        let (Some(types), Some(witnesses)) =
+            (type_arguments.get(..parameters), proofs.get(..bounds))
+        else {
+            self.error(
+                span,
+                "rydshift: an impl of a trait without its parameters or the proofs of its bounds",
+            );
+            return None;
+        };
+        let mut arguments = Vec::new();
+        for ty in types {
+            arguments.push(self.swift_type(ty, Some(span))?);
+        }
+        for witness in witnesses {
+            arguments.push(self.witness_type(witness, span)?);
+        }
+        Some(SwiftType::Named { path, arguments })
     }
 
     /// The witness of the impl of `witnessed` the standard library has for `ty`, whose nested
@@ -129,11 +189,14 @@ impl ModuleCodegen<'_> {
         Some(match ty {
             Type::Reference { pointee, .. } => match witnessed {
                 // A reference is formatted and compared as what it refers to.
-                Witnessed::Format(_) | Witnessed::PartialEq => {
+                Witnessed::Format(_)
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => {
                     return self.standard_witness(witnessed, pointee, proof, span);
                 }
-                // A shared reference is cloned by Swift's copy of it.
-                Witnessed::Clone => {
+                // A shared reference is copied by Swift's copy of it.
+                Witnessed::Clone | Witnessed::Copy => {
                     runtime_type(Runtime::Copied, vec![self.swift_type(ty, Some(span))?])
                 }
             },
@@ -148,7 +211,12 @@ impl ModuleCodegen<'_> {
             Type::Unit => self.primitive_witness(Runtime::Unit, ty, witnessed, span)?,
             Type::TraitObject(_) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug) => primitive(Runtime::DynDebug),
-                Witnessed::Format(_) | Witnessed::Clone | Witnessed::PartialEq => {
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => {
                     return unsupported();
                 }
             },
@@ -165,13 +233,26 @@ impl ModuleCodegen<'_> {
                 Witnessed::Clone | Witnessed::Format(FmtTrait::Display | FmtTrait::Debug) => {
                     primitive(Runtime::RustString)
                 }
-                Witnessed::Format(_) => return unsupported(),
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::PartialOrd | Witnessed::Ord => {
+                    return unsupported();
+                }
             },
             Type::Std(StdType::Vec, _) => match witnessed {
                 Witnessed::Clone | Witnessed::PartialEq | Witnessed::Format(FmtTrait::Debug) => {
                     self.swift_type(ty, Some(span))?
                         .member(name, vec![nested(0)?])
                 }
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::PartialOrd | Witnessed::Ord => {
+                    return unsupported();
+                }
+            },
+            Type::Std(StdType::Ordering, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => primitive(Runtime::Ordering),
                 Witnessed::Format(_) => return unsupported(),
             },
             Type::Never
@@ -201,10 +282,18 @@ impl ModuleCodegen<'_> {
             Witnessed::Format(FmtTrait::Display | FmtTrait::Debug) => {
                 Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
             }
-            Witnessed::Clone => Some(runtime_type(
+            Witnessed::Clone | Witnessed::Copy => Some(runtime_type(
                 Runtime::Copied,
                 vec![self.swift_type(ty, Some(span))?],
             )),
+            // Swift orders scalars by their values, as Rust orders `char`s.
+            Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Char => Some(
+                runtime_type(Runtime::Ordered, vec![self.swift_type(ty, Some(span))?]),
+            ),
+            Witnessed::PartialOrd | Witnessed::Ord => self.unsupported(
+                Some(span),
+                &format!("the standard library's `{}` of this type", witnessed.name()),
+            ),
             Witnessed::PartialEq => Some(runtime_type(
                 Runtime::Primitive,
                 vec![self.swift_type(ty, Some(span))?],

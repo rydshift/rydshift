@@ -81,12 +81,10 @@ impl<'ir> Lowering<'ir, '_> {
                         .call(vec![SwiftExpression::Array(pieces), arguments]),
                 )
             }
-            // A temporary is a variable: it is a place a mutable borrow may reach.
+            // A temporary read as a value is a constant; one reached as a place, a variable.
             ExpressionKind::Temporary { value, local, .. } => {
-                let held = self.value(value, out)?;
-                let name = self.declare(*local, span);
-                let ty = self.ty(&value.ty, span)?;
-                out.push(Statement::Var {
+                let (name, ty, held) = self.temporary(value, *local, span, out)?;
+                out.push(Statement::Let {
                     name: name.clone(),
                     ty: Some(ty),
                     value: Some(held),

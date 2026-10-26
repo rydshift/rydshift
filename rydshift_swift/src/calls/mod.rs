@@ -2,6 +2,7 @@
 
 mod clone;
 pub(crate) mod fmt;
+mod functions;
 mod ops;
 mod panic;
 mod strings;
@@ -26,51 +27,16 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let span = expression.span;
         match &call.item {
-            CallItem::Function(symbol) => {
-                if !call.type_arguments.is_empty()
-                    || !call.const_arguments.is_empty()
-                    || !call.proofs.is_empty()
-                {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a call of a generic function");
-                }
-                let Some(path) = self
-                    .module
-                    .context
-                    .index
-                    .path(self.module.context.krate, *symbol)
-                else {
-                    self.module.error(
-                        span,
-                        "rydshift: a call of a function the crate does not have",
-                    );
-                    return None;
-                };
-                let Some((root, members)) = path.split_first() else {
-                    self.module
-                        .error(span, "rydshift: a function with no path to it");
-                    return None;
-                };
-                let values = self.operands(arguments.iter(), out)?;
-                let callee = members
-                    .iter()
-                    .fold(SwiftExpression::name(root), |callee, member| {
-                        callee.member(member)
-                    });
-                Some(callee.call(values).tried())
-            }
+            CallItem::Function(symbol) => self.function_call(*symbol, call, arguments, span, out),
             CallItem::Std(item) => self.std_call(*item, call, arguments, expression, out),
             CallItem::TraitMethod {
                 method: TraitMethodId::Std(method),
                 ..
             } => self.std_trait_method(*method, call, arguments, span, out),
             CallItem::TraitMethod {
-                method: TraitMethodId::User(_),
+                method: TraitMethodId::User(method),
                 ..
-            } => self
-                .module
-                .unsupported(Some(span), "a call of a trait's method"),
+            } => self.trait_method_call(*method, call, arguments, span, out),
             CallItem::Host(_) => self
                 .module
                 .unsupported(Some(span), "an operation of the platform"),

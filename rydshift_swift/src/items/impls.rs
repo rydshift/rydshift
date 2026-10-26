@@ -1,31 +1,81 @@
-//! Impls: an impl of no trait adds its functions to its type, and a trait impl is a namespace of
-//! its methods, named for the impl, which a proof that selects it names.
+//! Impls: an impl of no trait adds its functions to its type, and a trait impl is a witness of
+//! its trait, generic at the type parameters and the witnesses of the bounds the impl declares,
+//! whose methods are the impl's.
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::item::Impl;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
 
-use super::Placed;
+use super::{Member, Placed};
 use crate::ModuleCodegen;
+use crate::generics::Protocol;
 use crate::index::witness_name;
 use crate::swift::Declaration;
 use crate::types::parameter;
 
 impl<'ir> ModuleCodegen<'ir> {
-    pub(crate) fn implementation(&self, implementation: &'ir Impl) -> Option<Placed> {
+    pub(crate) fn implementation(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
+        match &implementation.trait_ref {
+            Some(trait_ref) => self.trait_impl(implementation, trait_ref.trait_id),
+            None => self.inherent_impl(implementation),
+        }
+    }
+
+    fn trait_impl(&self, implementation: &'ir Impl, trait_id: TraitId) -> Option<Vec<Placed>> {
         let span = self.symbol_span(implementation.symbol);
+        let Some(place) = span else {
+            self.error_unplaced("rydshift: a trait impl with no place in the source");
+            return None;
+        };
+        // A marker trait has no protocol, and its impl nothing to witness.
+        if let TraitId::Std(std_trait) = trait_id
+            && std_trait.is_marker()
+        {
+            return Some(Vec::new());
+        }
         let mut members = Vec::new();
+        let conforms = match self.protocol(trait_id, place)? {
+            Protocol::Of(protocol) => vec![protocol],
+            Protocol::Unwitnessed => Vec::new(),
+        };
+        members.push(Declaration::TypeAlias {
+            name: "Value".to_owned(),
+            ty: self.swift_type(&implementation.self_ty, span)?,
+        });
+        if let TraitId::Std(StdTrait::PartialEq | StdTrait::PartialOrd) = trait_id {
+            let other = implementation
+                .trait_ref
+                .as_ref()
+                .and_then(|trait_ref| trait_ref.arguments.first())
+                .unwrap_or(&implementation.self_ty);
+            members.push(Declaration::TypeAlias {
+                name: "Other".to_owned(),
+                ty: self.swift_type(other, span)?,
+            });
+        }
         for function in &implementation.functions {
-            members.push(self.function(function, &implementation.generics)?);
+            members.push(self.function(
+                function,
+                Member::TraitImpl {
+                    parent: &implementation.generics,
+                    trait_id,
+                },
+            )?);
         }
-        if implementation.trait_ref.is_some() {
-            if !implementation.generics.params.is_empty() {
-                return self.unsupported(span, "a generic impl of a trait");
-            }
-            return Some(Placed::Member(Declaration::Namespace {
-                name: witness_name(implementation.symbol),
-                members,
-            }));
-        }
+        let mut witnesses = self.type_parameters(&implementation.generics);
+        self.bound_witnesses(&implementation.generics.bounds, 0, place, &mut witnesses)?;
+        Some(vec![Placed::Member(Declaration::Witness {
+            name: witness_name(implementation.symbol),
+            generics: witnesses.generics,
+            conforms,
+            requirements: witnesses.requirements,
+            members,
+        })])
+    }
+
+    fn inherent_impl(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
+        let span = self.symbol_span(implementation.symbol);
         let Type::Adt(symbol, arguments) = &implementation.self_ty else {
             return self.unsupported(span, "an impl of a type that is not the crate's");
         };
@@ -61,6 +111,13 @@ impl<'ir> ModuleCodegen<'ir> {
             );
             return None;
         };
-        Some(Placed::FileScope(Declaration::Extension { path, members }))
+        let mut members = Vec::new();
+        for function in &implementation.functions {
+            members.push(self.function(function, Member::Inherent(&implementation.generics))?);
+        }
+        Some(vec![Placed::FileScope(Declaration::Extension {
+            path,
+            members,
+        })])
     }
 }

@@ -161,8 +161,12 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::FmtError => Some(Runtime::FmtError.value().call(Vec::new())),
             StdConstructor::OrderingLess
             | StdConstructor::OrderingEqual
-            | StdConstructor::OrderingGreater
-            | StdConstructor::Alignment(_)
+            | StdConstructor::OrderingGreater => Some(
+                Runtime::Ordering
+                    .value()
+                    .member(ordering_case(constructor)?),
+            ),
+            StdConstructor::Alignment(_)
             | StdConstructor::AssertEq
             | StdConstructor::AssertNe
             | StdConstructor::AssertMatch
@@ -289,8 +293,20 @@ impl<'ir> Lowering<'ir, '_> {
             ),
             StdConstructor::OrderingLess
             | StdConstructor::OrderingEqual
-            | StdConstructor::OrderingGreater
-            | StdConstructor::Alignment(_)
+            | StdConstructor::OrderingGreater => (
+                SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(
+                        Runtime::Ordering
+                            .value()
+                            .member(ordering_case(constructor)?),
+                    ),
+                },
+                None,
+                None,
+            ),
+            StdConstructor::Alignment(_)
             | StdConstructor::AssertEq
             | StdConstructor::AssertNe
             | StdConstructor::AssertMatch
@@ -319,5 +335,29 @@ impl<'ir> Lowering<'ir, '_> {
             self.pattern(pattern, payload, &payload_type, span, matched)?;
         }
         Some(())
+    }
+}
+
+/// The case of the runtime's `Ordering` that `constructor`, one of `Ordering`'s, is.
+fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
+    match constructor {
+        StdConstructor::OrderingLess => Some("Less"),
+        StdConstructor::OrderingEqual => Some("Equal"),
+        StdConstructor::OrderingGreater => Some("Greater"),
+        StdConstructor::OptionSome
+        | StdConstructor::OptionNone
+        | StdConstructor::ResultOk
+        | StdConstructor::ResultErr
+        | StdConstructor::Alignment(_)
+        | StdConstructor::AssertEq
+        | StdConstructor::AssertNe
+        | StdConstructor::AssertMatch
+        | StdConstructor::Reverse
+        | StdConstructor::RangeFull
+        | StdConstructor::PhantomData
+        | StdConstructor::FmtError
+        | StdConstructor::Tagged(_)
+        | StdConstructor::EntryOccupied(_)
+        | StdConstructor::EntryVacant(_) => None,
     }
 }

@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use rydshift_ir::adt::Adt;
-use rydshift_ir::item::{Impl, Item};
+use rydshift_ir::item::{Function, Impl, Item, Trait};
 use rydshift_ir::symbol::{CrateKey, ModuleId, SymbolId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
@@ -17,8 +17,10 @@ pub(crate) enum Owner<'ir> {
     Module,
     /// The type an impl of no trait is of: a static member of the type.
     Inherent(&'ir Impl),
-    /// The namespace of the trait impl it is in.
+    /// The witness of the trait impl it is in.
     TraitImpl(&'ir Impl),
+    /// The extension of the protocol of the trait it is a default method of.
+    Trait(&'ir Trait),
 }
 
 pub(crate) struct CrateIndex<'ir> {
@@ -28,6 +30,7 @@ pub(crate) struct CrateIndex<'ir> {
     crates: BTreeMap<CrateKey, &'ir str>,
     adts: BTreeMap<SymbolId, &'ir Adt>,
     owners: BTreeMap<SymbolId, Owner<'ir>>,
+    functions: BTreeMap<SymbolId, &'ir Function>,
     impls: BTreeMap<SymbolId, &'ir Impl>,
 }
 
@@ -40,6 +43,7 @@ impl<'ir> CrateIndex<'ir> {
     pub(crate) fn of(krate: &'ir Crate) -> Self {
         let mut adts = BTreeMap::new();
         let mut owners = BTreeMap::new();
+        let mut functions = BTreeMap::new();
         let mut impls = BTreeMap::new();
         for item in krate.all_modules().flat_map(|module| &module.items) {
             match item {
@@ -48,6 +52,7 @@ impl<'ir> CrateIndex<'ir> {
                 }
                 Item::Function(function) => {
                     owners.insert(function.symbol, Owner::Module);
+                    functions.insert(function.symbol, function);
                 }
                 Item::Impl(implementation) => {
                     impls.insert(implementation.symbol, implementation);
@@ -57,9 +62,20 @@ impl<'ir> CrateIndex<'ir> {
                     };
                     for function in &implementation.functions {
                         owners.insert(function.symbol, owner);
+                        functions.insert(function.symbol, function);
                     }
                 }
-                Item::TypeAlias(_) | Item::Constant(_) | Item::Trait(_) => {}
+                Item::Trait(trait_item) => {
+                    for default in trait_item
+                        .methods
+                        .iter()
+                        .filter_map(|method| method.default.as_ref())
+                    {
+                        owners.insert(default.symbol, Owner::Trait(trait_item));
+                        functions.insert(default.symbol, default);
+                    }
+                }
+                Item::TypeAlias(_) | Item::Constant(_) => {}
             }
         }
         CrateIndex {
@@ -75,6 +91,7 @@ impl<'ir> CrateIndex<'ir> {
                 .collect(),
             adts,
             owners,
+            functions,
             impls,
         }
     }
@@ -104,6 +121,7 @@ impl<'ir> CrateIndex<'ir> {
                 self.type_path(krate, &implementation.self_ty)?
             }
             Some(Owner::TraitImpl(implementation)) => self.witness(krate, implementation.symbol)?,
+            Some(Owner::Trait(trait_item)) => self.path(krate, trait_item.symbol)?,
             Some(Owner::Module) | None => self.namespace(krate, symbol)?,
         };
         path.push(name);
@@ -129,5 +147,10 @@ impl<'ir> CrateIndex<'ir> {
 
     pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {
         self.impls.get(&symbol).copied()
+    }
+
+    /// The function `symbol` names, with what it is a member of.
+    pub(crate) fn function(&self, symbol: SymbolId) -> Option<(Owner<'ir>, &'ir Function)> {
+        Some((*self.owners.get(&symbol)?, *self.functions.get(&symbol)?))
     }
 }

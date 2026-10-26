@@ -2,13 +2,16 @@
 
 mod adts;
 mod impls;
+mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function};
 
 use crate::ModuleCodegen;
 use crate::body::{Dest, Lowering};
+use crate::generics::runtime_bound;
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Statement};
 
@@ -20,25 +23,58 @@ pub(crate) enum Placed {
     FileScope(Declaration),
 }
 
+/// What a function is a member of, which decides who hands it the witnesses of its bounds.
+#[derive(Clone, Copy)]
+pub(crate) enum Member<'ir> {
+    /// Its module's namespace: it is handed each.
+    Module,
+    /// The type of an impl of no trait: it is handed the impl's and its own.
+    Inherent(&'ir Generics),
+    /// The witness of a trait impl, which holds the impl's: it is handed only its own, and
+    /// is named as the trait's protocol names it.
+    TraitImpl {
+        parent: &'ir Generics,
+        trait_id: TraitId,
+    },
+    /// The extension of a trait's protocol, whose `Self` witnesses the trait.
+    TraitDefault(&'ir Generics),
+}
+
+/// The name of a method of an impl as its witness declares it: a method of a trait of the standard
+/// library's as the runtime's protocol names it (`partial_cmp` as `partialCmp`), and any other as
+/// it is.
+pub(crate) fn method_name(name: &str, trait_id: TraitId) -> String {
+    match trait_id {
+        TraitId::Std(_) => camel_case(name),
+        TraitId::User(_) => name.to_owned(),
+    }
+}
+
+fn camel_case(name: &str) -> String {
+    let mut parts = name.split('_');
+    let mut camel = parts.next().unwrap_or_default().to_owned();
+    for part in parts {
+        let mut characters = part.chars();
+        if let Some(first) = characters.next() {
+            camel.extend(first.to_uppercase());
+            camel.push_str(characters.as_str());
+        }
+    }
+    camel
+}
+
 impl<'ir> ModuleCodegen<'ir> {
-    /// A function, a static member of its module's namespace, of its type, or of its impl's;
-    /// `parent` is what the impl it is in declares.
+    /// A function, a static member of its module's namespace, of its type, or of its impl's.
     pub(crate) fn function(
         &self,
         function: &'ir Function,
-        parent: &Generics,
+        member: Member<'ir>,
     ) -> Option<Declaration> {
         let span = self.symbol_span(function.symbol);
-        if !function.generics.params.is_empty() || !function.generics.bounds.is_empty() {
-            return self.unsupported(span, "a generic function");
-        }
-        if !parent.bounds.is_empty() {
-            return self.unsupported(span, "a function of an impl with bounds");
-        }
         let Code::Body { params, body } = &function.code else {
             return self.unsupported(span, "an island function");
         };
-        let Some(name) = self
+        let Some(rust_name) = self
             .context
             .krate
             .symbols
@@ -47,6 +83,33 @@ impl<'ir> ModuleCodegen<'ir> {
         else {
             self.error_unplaced("rydshift: a function the symbol table does not name");
             return None;
+        };
+        let Some(place) = span.or_else(|| params.first().map(|param| param.span)) else {
+            self.error_unplaced("rydshift: a function with no place in the source");
+            return None;
+        };
+        let mut witnesses = self.type_parameters(&function.generics);
+        let parent = match member {
+            Member::Module => None,
+            Member::Inherent(parent) => {
+                self.bound_witnesses(&parent.bounds, 0, place, &mut witnesses)?;
+                Some(parent)
+            }
+            Member::TraitImpl { parent, .. } | Member::TraitDefault(parent) => Some(parent),
+        };
+        let offset = parent.map_or(0, |parent| parent.bounds.len());
+        let own_bounds = function
+            .generics
+            .bounds
+            .iter()
+            .any(|bound| runtime_bound(bound.trait_id));
+        if own_bounds && matches!(member, Member::TraitImpl { .. } | Member::TraitDefault(_)) {
+            return self.unsupported(span, "a generic method of a trait");
+        }
+        self.bound_witnesses(&function.generics.bounds, offset, place, &mut witnesses)?;
+        let name = match member {
+            Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
+            Member::Module | Member::Inherent(_) | Member::TraitDefault(_) => rust_name,
         };
         let mut lowering = Lowering::new(self, body, function.symbol);
         let mut swift_params = Vec::new();
@@ -73,17 +136,19 @@ impl<'ir> ModuleCodegen<'ir> {
                 inout: false,
             });
         }
+        swift_params.extend(witnesses.params);
         let output = self.swift_type(&function.output, span)?;
         // What follows the body's value never runs: it returns, or never ends.
         let _ = lowering.lower_into(&body.value, &Dest::Return, &mut statements);
         Some(Declaration::Function(SwiftFunction {
             name,
             is_static: true,
-            generics: Vec::new(),
+            generics: witnesses.generics,
             params: swift_params,
             throws: Some(panic_type()),
             output,
-            body: statements,
+            requirements: witnesses.requirements,
+            body: Some(statements),
         }))
     }
 }

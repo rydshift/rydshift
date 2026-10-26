@@ -1,9 +1,10 @@
 //! The methods of the operator traits and of `PartialEq`, called by name, and the discriminant an
 //! enum's derived comparisons read.
 
-use rydshift_ir::call::{Call, Proof};
+use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::cmp::CmpFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::SpanId;
@@ -13,9 +14,18 @@ use crate::items::DISCRIMINANT;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
-    /// The proof of the impl a call of an operator's method selects.
-    fn operator_proof(&self, call: &'ir Call, span: SpanId) -> Option<&'ir Proof> {
-        let proof = call.proofs.first();
+    /// The proof of the impl of `trait_id` a call of one of its methods selects: the call has
+    /// one of each bound the method declares, its trait's supertraits too.
+    fn operator_proof(
+        &self,
+        call: &'ir Call,
+        trait_id: StdTrait,
+        span: SpanId,
+    ) -> Option<&'ir Proof> {
+        let proof = call
+            .proofs
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(trait_id));
         if proof.is_none() {
             self.module.error(
                 span,
@@ -52,7 +62,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match function {
             OpsFunction::Binary(op) => {
-                let proof = self.operator_proof(call, span)?;
+                let proof = self.operator_proof(call, operator_trait(op), span)?;
                 self.operator_by(op, proof, arguments, span, out)
             }
             OpsFunction::Assign(_)
@@ -75,48 +85,95 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        match function {
-            CmpFunction::PartialEq | CmpFunction::PartialNe => {
-                let proof = self.operator_proof(call, span)?;
-                let op = if function == CmpFunction::PartialEq {
-                    BinaryOp::Eq
-                } else {
-                    BinaryOp::Ne
-                };
-                let [lhs, rhs] = arguments else {
-                    self.module
-                        .error(span, "rydshift: a comparison of other than two values");
+        match Comparison::of(function) {
+            Comparison::Operator(op) => {
+                let proof = self.operator_proof(call, operator_trait(op), span)?;
+                self.operator_by(op, proof, arguments, span, out)
+            }
+            Comparison::Witness(method, trait_id) => {
+                let proof = self.operator_proof(call, trait_id, span)?;
+                let witness = self.witness(proof, span)?;
+                let values = self.operands(arguments.iter(), out)?;
+                Some(witness.member(method).call(values).tried())
+            }
+            Comparison::Ordering(method) => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let Some(ordering) = values.next() else {
+                    self.module.error(
+                        span,
+                        "rydshift: a method of `Ordering` without its receiver",
+                    );
                     return None;
                 };
-                self.binary(op, lhs, rhs, Some(proof), span, out)
+                Some(ordering.member(method).call(values.collect()))
             }
-            CmpFunction::DiscriminantValue => {
+            Comparison::Discriminant => {
                 let value = self.one(arguments, span, out)?;
                 Some(value.member(DISCRIMINANT))
             }
-            CmpFunction::Max
-            | CmpFunction::Min
-            | CmpFunction::MinMethod
-            | CmpFunction::MaxMethod
-            | CmpFunction::Clamp
-            | CmpFunction::PartialLt
-            | CmpFunction::PartialLe
-            | CmpFunction::PartialGt
-            | CmpFunction::PartialGe
-            | CmpFunction::PartialCmp
-            | CmpFunction::OrdCmp
-            | CmpFunction::OrderingThen
-            | CmpFunction::OrderingThenWith
-            | CmpFunction::OrderingReverse
-            | CmpFunction::OrderingIsLt
-            | CmpFunction::OrderingIsLe
-            | CmpFunction::OrderingIsGt
-            | CmpFunction::OrderingIsGe
-            | CmpFunction::OrderingIsEq
-            | CmpFunction::OrderingIsNe => self.module.unsupported(
+            Comparison::Unsupported => self.module.unsupported(
                 Some(span),
                 &format!("the standard library's `{function:?}`"),
             ),
         }
+    }
+}
+
+/// How a function of `cmp` is translated.
+enum Comparison {
+    /// As the operator, by the impl its proof selects.
+    Operator(BinaryOp),
+    /// As this method of the witness of `trait_id` its proof selects.
+    Witness(&'static str, StdTrait),
+    /// As this method of the runtime's `Ordering`, on the first argument.
+    Ordering(&'static str),
+    /// As the discriminant an enum's derived comparisons read.
+    Discriminant,
+    Unsupported,
+}
+
+impl Comparison {
+    fn of(function: CmpFunction) -> Comparison {
+        match function {
+            CmpFunction::PartialEq => Comparison::Operator(BinaryOp::Eq),
+            CmpFunction::PartialNe => Comparison::Operator(BinaryOp::Ne),
+            CmpFunction::PartialLt => Comparison::Operator(BinaryOp::Lt),
+            CmpFunction::PartialLe => Comparison::Operator(BinaryOp::Le),
+            CmpFunction::PartialGt => Comparison::Operator(BinaryOp::Gt),
+            CmpFunction::PartialGe => Comparison::Operator(BinaryOp::Ge),
+            CmpFunction::PartialCmp => Comparison::Witness("partialCmp", StdTrait::PartialOrd),
+            CmpFunction::OrdCmp => Comparison::Witness("cmp", StdTrait::Ord),
+            CmpFunction::Max | CmpFunction::MaxMethod => Comparison::Witness("max", StdTrait::Ord),
+            CmpFunction::Min | CmpFunction::MinMethod => Comparison::Witness("min", StdTrait::Ord),
+            CmpFunction::Clamp => Comparison::Witness("clamp", StdTrait::Ord),
+            CmpFunction::OrderingThen => Comparison::Ordering("then"),
+            CmpFunction::OrderingReverse => Comparison::Ordering("reverse"),
+            CmpFunction::OrderingIsLt => Comparison::Ordering("isLt"),
+            CmpFunction::OrderingIsLe => Comparison::Ordering("isLe"),
+            CmpFunction::OrderingIsGt => Comparison::Ordering("isGt"),
+            CmpFunction::OrderingIsGe => Comparison::Ordering("isGe"),
+            CmpFunction::OrderingIsEq => Comparison::Ordering("isEq"),
+            CmpFunction::OrderingIsNe => Comparison::Ordering("isNe"),
+            CmpFunction::DiscriminantValue => Comparison::Discriminant,
+            CmpFunction::OrderingThenWith => Comparison::Unsupported,
+        }
+    }
+}
+
+/// The trait whose method `op` is.
+fn operator_trait(op: BinaryOp) -> StdTrait {
+    match op {
+        BinaryOp::Eq | BinaryOp::Ne => StdTrait::PartialEq,
+        BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge => StdTrait::PartialOrd,
+        BinaryOp::Add
+        | BinaryOp::Sub
+        | BinaryOp::Mul
+        | BinaryOp::Div
+        | BinaryOp::Rem
+        | BinaryOp::BitAnd
+        | BinaryOp::BitOr
+        | BinaryOp::BitXor
+        | BinaryOp::Shl
+        | BinaryOp::Shr => StdTrait::Binary(op),
     }
 }

@@ -25,6 +25,7 @@ public protocol PartialEqWitness {
     associatedtype Value
     associatedtype Other
     static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
 }
 
 extension PartialEqWitness {
@@ -54,4 +55,106 @@ public enum Primitive<T: Equatable>: PartialEqWitness {
     public static func eq(_ value: T, _ other: T) throws(Panic) -> Swift.Bool {
         value == other
     }
+}
+
+/// `Copy`: a value Swift copies. A bound by it hands on nothing a copy calls.
+public protocol CopyWitness {
+    associatedtype Value
+}
+
+extension Copied: CopyWitness {}
+
+/// `Default`.
+public protocol DefaultWitness {
+    associatedtype Value
+    static func `default`() throws(Panic) -> Value
+}
+
+/// `PartialOrd<Other>` of `Value`. Each comparison is a method of the impl's own where it
+/// writes one, and otherwise what Rust's default makes of `partial_cmp`.
+public protocol PartialOrdWitness {
+    associatedtype Value
+    associatedtype Other
+    static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering?
+    static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+}
+
+extension PartialOrdWitness {
+    public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        try partialCmp(value, other) == .Less
+    }
+
+    public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        let ordering = try partialCmp(value, other)
+        return ordering == .Less || ordering == .Equal
+    }
+
+    public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        try partialCmp(value, other) == .Greater
+    }
+
+    public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        let ordering = try partialCmp(value, other)
+        return ordering == .Greater || ordering == .Equal
+    }
+}
+
+/// `Ord` of `Value`, whose `max`, `min` and `clamp` are the impl's own where it writes them,
+/// and otherwise Rust's defaults over `cmp`.
+public protocol OrdWitness {
+    associatedtype Value
+    static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering
+    static func max(_ value: Value, _ other: Value) throws(Panic) -> Value
+    static func min(_ value: Value, _ other: Value) throws(Panic) -> Value
+    static func clamp(_ value: Value, _ low: Value, _ high: Value) throws(Panic) -> Value
+}
+
+extension OrdWitness {
+    /// `max_by(value, other, cmp)`: the second where the two are equal.
+    public static func max(_ value: Value, _ other: Value) throws(Panic) -> Value {
+        try cmp(value, other) == .Greater ? value : other
+    }
+
+    /// `min_by(value, other, cmp)`: the first where the two are equal.
+    public static func min(_ value: Value, _ other: Value) throws(Panic) -> Value {
+        try cmp(value, other) == .Greater ? other : value
+    }
+
+    public static func clamp(_ value: Value, _ low: Value, _ high: Value) throws(Panic) -> Value {
+        if try cmp(low, high) == .Greater { try Panics.raise("assertion failed: min <= max") }
+        if try cmp(value, low) == .Less { return low }
+        if try cmp(value, high) == .Greater { return high }
+        return value
+    }
+}
+
+/// `PartialOrd` and `Ord` of what Swift orders as Rust does: an integer, a `bool`, a `char`.
+public enum Ordered<T: Comparable>: PartialOrdWitness, OrdWitness {
+    public typealias Value = T
+    public typealias Other = T
+
+    @inlinable
+    public static func partialCmp(_ value: T, _ other: T) throws(Panic) -> Ordering? {
+        Ordering.of(value, other)
+    }
+
+    @inlinable
+    public static func cmp(_ value: T, _ other: T) throws(Panic) -> Ordering {
+        Ordering.of(value, other)
+    }
+
+    @inlinable
+    public static func lt(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value < other }
+
+    @inlinable
+    public static func le(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value <= other }
+
+    @inlinable
+    public static func gt(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value > other }
+
+    @inlinable
+    public static func ge(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value >= other }
 }

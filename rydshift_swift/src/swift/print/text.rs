@@ -1,6 +1,6 @@
 //! Names, types and literals as Swift writes them.
 
-use super::super::{Case, Literal, Param, Type};
+use super::super::{Case, Generic, Literal, Param, Requirement, Type};
 
 /// The words Swift reserves, which a name takes in backticks.
 const KEYWORDS: &[&str] = &[
@@ -92,6 +92,39 @@ pub(super) fn generics_text(generics: &[String]) -> String {
     }
 }
 
+/// `<T, W0: P>` of generic parameters, or nothing for none.
+pub(super) fn generic_params_text(generics: &[Generic]) -> String {
+    if generics.is_empty() {
+        return String::new();
+    }
+    let generics: Vec<String> = generics
+        .iter()
+        .map(|generic| match &generic.conforms {
+            Some(conforms) => format!("{}: {}", identifier(&generic.name), type_text(conforms)),
+            None => identifier(&generic.name),
+        })
+        .collect();
+    format!("<{}>", generics.join(", "))
+}
+
+/// ` where A == B, ..` of same-type requirements, or nothing for none.
+pub(super) fn requirements_text(requirements: &[Requirement]) -> String {
+    if requirements.is_empty() {
+        return String::new();
+    }
+    let requirements: Vec<String> = requirements
+        .iter()
+        .map(|requirement| {
+            format!(
+                "{} == {}",
+                type_text(&requirement.left),
+                type_text(&requirement.right)
+            )
+        })
+        .collect();
+    format!(" where {}", requirements.join(", "))
+}
+
 pub(super) fn case_text(case: &Case) -> String {
     if case.fields.is_empty() {
         return format!("case {}", identifier(&case.name));
@@ -142,6 +175,8 @@ pub fn type_text(ty: &Type) -> String {
             let parts: Vec<String> = parts.iter().map(type_text).collect();
             format!("({})", parts.join(", "))
         }
+        Type::Metatype(base) => format!("{}.Type", type_text(base)),
+        Type::Conforming => "Self".to_owned(),
         Type::Member {
             base,
             name,

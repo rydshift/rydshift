@@ -49,6 +49,39 @@ pub enum Declaration {
         params: Vec<Param>,
         body: Vec<Statement>,
     },
+    /// A protocol: what a type that conforms to it has.
+    Protocol {
+        name: String,
+        members: Vec<Declaration>,
+    },
+    /// `associatedtype name` of a protocol.
+    AssociatedType {
+        name: String,
+    },
+    TypeAlias {
+        name: String,
+        ty: Type,
+    },
+    /// A caseless enum that conforms to `conforms`: the witness of an impl.
+    Witness {
+        name: String,
+        generics: Vec<Generic>,
+        conforms: Vec<Type>,
+        requirements: Vec<Requirement>,
+        members: Vec<Declaration>,
+    },
+}
+
+/// A generic parameter, with the protocol it conforms to.
+pub struct Generic {
+    pub name: String,
+    pub conforms: Option<Type>,
+}
+
+/// `left == right`, of a `where` clause.
+pub struct Requirement {
+    pub left: Type,
+    pub right: Type,
 }
 
 /// A case of an enum: its name and what it holds, each labelled or not.
@@ -60,12 +93,14 @@ pub struct Case {
 pub struct Function {
     pub name: String,
     pub is_static: bool,
-    pub generics: Vec<String>,
+    pub generics: Vec<Generic>,
     pub params: Vec<Param>,
     /// The error the function throws, when it throws.
     pub throws: Option<Type>,
     pub output: Type,
-    pub body: Vec<Statement>,
+    pub requirements: Vec<Requirement>,
+    /// What it runs; none for a protocol's requirement.
+    pub body: Option<Vec<Statement>>,
 }
 
 pub struct Param {
@@ -84,6 +119,10 @@ pub enum Type {
         arguments: Vec<Type>,
     },
     Tuple(Vec<Type>),
+    /// The metatype of a type: `W.Type`.
+    Metatype(Box<Type>),
+    /// The type that conforms to the protocol an extension is of: `Self`.
+    Conforming,
     /// A type declared in another, with its own generic arguments:
     /// `RydshiftMirror.Vec<Swift.Int32>.Debug<..>`.
     Member {
@@ -297,6 +336,18 @@ impl Expression {
             },
             ty: Type::named("Swift", &["Int"]),
         }
+    }
+
+    /// What `path` names, from its first part: `crate.shapes.describe`. None for an empty path.
+    pub fn qualified(path: &[String]) -> Option<Expression> {
+        let (root, members) = path.split_first()?;
+        Some(
+            members
+                .iter()
+                .fold(Expression::name(root), |expression, member| {
+                    expression.member(member)
+                }),
+        )
     }
 
     /// `root` and its members `members` as an expression: `RydshiftMirror.Io.print`.

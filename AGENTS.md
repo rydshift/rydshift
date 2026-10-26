@@ -115,13 +115,20 @@ code in the parity suite and the vanilla playground.
   Swift module rejects two files of one name. A struct is a Swift struct, and an enum a Swift
   enum whose variants' fields are reached through its accessors (`_Variant_field`, and
   `_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
-  type; a trait impl is a namespace of its methods named for the impl (`impl_<index>`), which a
-  proof that selects it names. A shared reference is the value it refers to, and a `&mut` of a
-  place the runtime's `MutRef`, which reads and writes the place through closures that capture
-  its variable (`body/references.rs`). A trait of the standard library is a witness protocol of
-  the runtime's (`DebugWitness`, `CloneWitness`, `PartialEqWitness`), and an impl a type with no
-  values whose static functions are its methods: the witness a proof selects (`witnesses.rs`)
-  is the crate's namespace of the impl, or the runtime's, a generic one at the witnesses its
+  type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
+  `MutRef`, which reads and writes the place through closures that capture its variable
+  (`body/references.rs`). A trait is a protocol whose `Value` is its `Self` and whose methods
+  are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
+  default methods an extension of the protocol, in which the witness of the trait's own bound
+  is `Self`), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`).
+  A trait impl is its witness, a caseless enum named for the impl (`impl_<index>`) that
+  conforms to the protocol, generic at the impl's type parameters and the witnesses of its
+  bounds (`items/impls.rs`), whose methods are named as the protocol names them
+  (`partialCmp`). Generic code is handed the witness of each bound that is no marker
+  (`generics.rs`): a type parameter `Witness<index>` that conforms to the bound's protocol,
+  whose `Value` is the bound's type, and a parameter of its metatype after the function's own,
+  which a call passes the witness its proof selects (`witnesses.rs`): the crate's impl's, at
+  the proof's types and nested proofs, or the runtime's, a generic one at the witnesses its
   nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). Every function and
   closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.

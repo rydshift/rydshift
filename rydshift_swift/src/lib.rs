@@ -6,6 +6,7 @@ mod body;
 mod calls;
 mod capabilities;
 pub mod conformance;
+mod generics;
 mod index;
 mod items;
 mod paths;
@@ -18,13 +19,12 @@ use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
 
 use index::CrateIndex;
-use items::Placed;
+use items::{Member, Placed};
 use rydshift_ir::backend::{
     Backend, BuiltIsland, Capabilities, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
     Package,
 };
 use rydshift_ir::decisions::Decided;
-use rydshift_ir::generics::Generics;
 use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
@@ -104,6 +104,9 @@ pub(crate) struct ModuleCodegen<'ir> {
     pub(crate) module: &'ir Module,
     /// Whether anything in this module could not be generated, which leaves it without a file.
     failed: Cell<bool>,
+    /// The index of the bound of a trait by itself, while one of its default methods is
+    /// generated: its witness is the protocol's `Self`.
+    pub(crate) self_bound: Cell<Option<usize>>,
 }
 
 impl<'ir> ModuleCodegen<'ir> {
@@ -112,6 +115,7 @@ impl<'ir> ModuleCodegen<'ir> {
             context,
             module,
             failed: Cell::new(false),
+            self_bound: Cell::new(None),
         }
     }
 
@@ -125,10 +129,11 @@ impl<'ir> ModuleCodegen<'ir> {
             .iter()
             .filter(|item| self.context.items.includes(item.symbol()))
         {
-            match self.item(item) {
-                Some(Placed::Member(declaration)) => members.push(declaration),
-                Some(Placed::FileScope(declaration)) => file_scope.push(declaration),
-                None => {}
+            for placed in self.item(item) {
+                match placed {
+                    Placed::Member(declaration) => members.push(declaration),
+                    Placed::FileScope(declaration) => file_scope.push(declaration),
+                }
             }
         }
         let namespace = paths::namespace(self.module);
@@ -164,12 +169,13 @@ impl<'ir> ModuleCodegen<'ir> {
         })
     }
 
-    fn item(&self, item: &'ir Item) -> Option<Placed> {
-        match item {
+    /// The declarations of `item`: none where it could not be generated, which is reported.
+    fn item(&self, item: &'ir Item) -> Vec<Placed> {
+        let placed = match item {
             Item::Function(function) => self
-                .function(function, &Generics::default())
-                .map(Placed::Member),
-            Item::Adt(adt) => self.adt(adt).map(Placed::Member),
+                .function(function, Member::Module)
+                .map(|function| vec![Placed::Member(function)]),
+            Item::Adt(adt) => self.adt(adt).map(|adt| vec![Placed::Member(adt)]),
             Item::Impl(implementation) => self.implementation(implementation),
             Item::TypeAlias(alias) => {
                 self.unsupported(self.symbol_span(alias.symbol), "a type alias")
@@ -177,10 +183,9 @@ impl<'ir> ModuleCodegen<'ir> {
             Item::Constant(constant) => {
                 self.unsupported(self.symbol_span(constant.symbol), "a constant or a static")
             }
-            Item::Trait(trait_item) => {
-                self.unsupported(self.symbol_span(trait_item.symbol), "a trait")
-            }
-        }
+            Item::Trait(trait_item) => self.trait_protocol(trait_item),
+        };
+        placed.unwrap_or_default()
     }
 
     /// What `symbol` is translated with.

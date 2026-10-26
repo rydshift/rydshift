@@ -38,14 +38,17 @@ pub(crate) fn float(ty: FloatType) -> SwiftType {
 }
 
 /// The Swift name of a type parameter: the one Rust gives it where Swift reads it as a name, and
-/// one by its position otherwise.
+/// one by its position otherwise. A trait's `Self` is the `Value` of its protocol.
 pub(crate) fn parameter(id: &GenericParamId) -> String {
+    if id.is_self {
+        return "Value".to_owned();
+    }
     let mut characters = id.name.chars();
     let identifier = characters
         .next()
         .is_some_and(|first| first.is_alphabetic() || first == '_')
         && characters.all(|character| character.is_alphanumeric() || character == '_');
-    if identifier && !id.is_self {
+    if identifier {
         id.name.clone()
     } else {
         format!("T{}", id.index)
@@ -176,6 +179,7 @@ impl ModuleCodegen<'_> {
                 .map(|argument| self.swift_type(argument, span))
                 .collect::<Option<_>>()?),
             Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
+            Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
             Type::TraitObject(object)
                 if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>
             {
