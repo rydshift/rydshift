@@ -46,13 +46,6 @@ public final class Vec<T> {
         elements.removeAll(keepingCapacity: true)
     }
 
-    public func first() -> T? {
-        elements.first
-    }
-
-    public func last() -> T? {
-        elements.last
-    }
 
     /// The position of `index` in the elements, which indexing panics where it is out of
     /// bounds, as Rust's does.
@@ -129,14 +122,28 @@ extension Vec {
         public typealias Value = Vec<T>
         public typealias Other = Vec<Element.Other>
 
-        public static func eq(_ value: Vec<T>, _ other: Vec<Element.Other>) throws(Panic)
-            -> Swift.Bool
-        {
-            guard value.elements.count == other.elements.count else { return false }
-            for (element, compared) in zip(value.elements, other.elements) {
-                if try Element.ne(element, compared) { return false }
-            }
-            return true
+        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try equal(value.elements, other.elements, Element.self)
+        }
+    }
+
+    /// A vector against an array.
+    public enum PartialEqArray<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
+        public typealias Value = Vec<T>
+        public typealias Other = [Element.Other]
+
+        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try equal(value.elements, other, Element.self)
+        }
+    }
+
+    /// A vector against a slice.
+    public enum PartialEqSlice<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
+        public typealias Value = Vec<T>
+        public typealias Other = ArraySlice<Element.Other>
+
+        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try equal(value.elements, other, Element.self)
         }
     }
 }

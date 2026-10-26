@@ -6,6 +6,7 @@ use rydshift_ir::expression::{Expression, TryType};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::Lowering;
 use crate::runtime::Runtime;
@@ -38,6 +39,16 @@ impl<'ir> Lowering<'ir, '_> {
             CoercionKind::TraitObject { .. } => self
                 .module
                 .unsupported(Some(span), "a trait object of this trait"),
+            // A shared borrow of an array as a slice is a view of all of it.
+            CoercionKind::Unsize
+                if matches!(
+                    &operand.ty,
+                    Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Array { .. })
+                ) =>
+            {
+                let array = self.value(operand, out)?;
+                Some(SwiftExpression::Whole(Box::new(array)))
+            }
             CoercionKind::Unsize
             | CoercionKind::ReifyFunctionPointer
             | CoercionKind::ClosureFunctionPointer

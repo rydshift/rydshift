@@ -159,7 +159,11 @@ impl<'ir> Lowering<'ir, '_> {
                     mutable: false,
                     pointee,
                 },
-            ) if matches!(**pointee, Type::Array { .. } | Type::Std(StdType::Vec, _)) => {
+            ) if matches!(
+                **pointee,
+                Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
+            ) =>
+            {
                 let value = self.value(iterable, out)?;
                 Some(Iterated::Elements(elements(value, pointee)))
             }

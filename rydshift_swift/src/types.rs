@@ -135,6 +135,12 @@ impl ModuleCodegen<'_> {
             Type::Reference {
                 mutable: true,
                 pointee,
+            } if matches!(**pointee, Type::Slice(_)) => {
+                return self.unsupported(span, "a mutable slice");
+            }
+            Type::Reference {
+                mutable: true,
+                pointee,
             } if changed_in_place(pointee) => self.swift_type(pointee, span)?,
             Type::Reference {
                 mutable: true,
@@ -194,7 +200,11 @@ impl ModuleCodegen<'_> {
             Type::Projection { .. } => {
                 return self.unsupported(span, "an associated type");
             }
-            Type::Slice(_) => return self.unsupported(span, "a slice"),
+            // A shared borrow of a slice is a view of what it borrows.
+            Type::Slice(element) => SwiftType::Named {
+                path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
+                arguments: vec![self.swift_type(element, span)?],
+            },
             Type::Function { .. } => return self.unsupported(span, "a closure or function value"),
             Type::TraitObject(_) => return self.unsupported(span, "a trait object"),
             Type::Std(std_type, _) => {

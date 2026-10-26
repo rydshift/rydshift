@@ -5,12 +5,11 @@ use rydshift_ir::call::{Call, StdTraitMethod, StdTraitMethodName};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::translation::Bounds;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement};
 
 /// Whether `ty`, a type behind any references, is text: a `str` or a `String`.
 fn text(ty: &Type) -> bool {
@@ -90,6 +89,11 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 Some(self.one(arguments, span, out)?.member("str"))
             }
+            // A shared borrow of a vector as a slice is a view of its elements.
+            StdTraitMethodName::Deref if matches!(self_type, Some(Type::Std(StdType::Vec, _))) => {
+                let vector = self.one(arguments, span, out)?;
+                Some(SwiftExpression::Whole(Box::new(vector.member("elements"))))
+            }
             StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
             | StdTraitMethodName::ToOwned
@@ -127,102 +131,5 @@ impl<'ir> Lowering<'ir, '_> {
                 value
             };
         Runtime::RustString.value().call(vec![text])
-    }
-
-    /// The element of `base`, a vector or an array, at `index`: checked to be in bounds as
-    /// Rust's indexing is, unless the item takes the author's word that it is.
-    pub(crate) fn indexed(
-        &mut self,
-        base: &'ir Expression,
-        index: &'ir Expression,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let Type::Int(_) = index.ty.peel_references() else {
-            return self.module.unsupported(Some(span), "an index by a range");
-        };
-        let indexed = base.ty.peel_references();
-        let vector = matches!(indexed, Type::Std(StdType::Vec, _));
-        if !vector && !matches!(indexed, Type::Array { .. }) {
-            return self.module.unsupported(Some(span), "an index of this type");
-        }
-        let mut values = self.operands([base, index].into_iter(), out)?.into_iter();
-        let (Some(base), Some(position)) = (values.next(), values.next()) else {
-            self.module.error(
-                span,
-                "rydshift: an index with other than a base and a position",
-            );
-            return None;
-        };
-        let base = self.spill(base, out);
-        let elements = if vector {
-            base.clone().member("elements")
-        } else {
-            base.clone()
-        };
-        let checked = match self.module.decided(self.item).bounds {
-            Bounds::Checked => Runtime::Bounds
-                .value()
-                .member("checked")
-                .call(vec![position, elements.clone().member("count")])
-                .tried(),
-            Bounds::Unchecked => {
-                SwiftExpression::TypeName(SwiftType::named("Swift", &["Int"])).call(vec![position])
-            }
-        };
-        let position = self.spill(checked, out);
-        Some(SwiftExpression::Subscript {
-            base: Box::new(elements),
-            index: Box::new(position),
-        })
-    }
-
-    /// A `&mut` of `place`, an element of a value of `ty`, which the program changes there.
-    fn borrowed_place(
-        &mut self,
-        place: SwiftExpression,
-        ty: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let element = if let Type::Std(StdType::Vec, arguments) = ty.peel_references() {
-            arguments.first()
-        } else if let Type::Array { element, .. } = ty.peel_references() {
-            Some(element.as_ref())
-        } else {
-            None
-        };
-        let Some(element) = element else {
-            return self
-                .module
-                .unsupported(Some(span), "a mutable index of this type");
-        };
-        let element_type = self.ty(element, span)?;
-        let written = self.fresh("written");
-        Some(SwiftExpression::Call {
-            callee: Box::new(Runtime::MutRef.value()),
-            arguments: vec![
-                Argument {
-                    label: Some("get".to_owned()),
-                    value: SwiftExpression::Closure {
-                        params: Vec::new(),
-                        throws: None,
-                        output: element_type.clone(),
-                        body: vec![Statement::Return(Some(place.clone()))],
-                    },
-                },
-                Argument {
-                    label: Some("set".to_owned()),
-                    value: SwiftExpression::Closure {
-                        params: vec![(written.clone(), element_type)],
-                        throws: None,
-                        output: SwiftType::unit(),
-                        body: vec![Statement::Assign {
-                            target: place,
-                            value: SwiftExpression::Name(written),
-                        }],
-                    },
-                },
-            ],
-        })
     }
 }

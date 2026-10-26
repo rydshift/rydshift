@@ -25,16 +25,33 @@ public enum Arrays<T> {
     }
 
     /// No element unequal to the other's at its position, as Rust's slices compare by each
-    /// element's `ne`; the two are of one length.
+    /// element's `ne`.
     public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
         public typealias Value = [T]
         public typealias Other = [Element.Other]
 
-        public static func eq(_ value: [T], _ other: [Element.Other]) throws(Panic) -> Swift.Bool {
-            for (element, compared) in zip(value, other) {
-                if try Element.ne(element, compared) { return false }
-            }
-            return true
+        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try equal(value, other, Element.self)
+        }
+    }
+
+    /// An array against a slice: unequal to one of another length.
+    public enum PartialEqSlice<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
+        public typealias Value = [T]
+        public typealias Other = ArraySlice<Element.Other>
+
+        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try equal(value, other, Element.self)
+        }
+    }
+
+    /// An array against a vector.
+    public enum PartialEqVec<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
+        public typealias Value = [T]
+        public typealias Other = Vec<Element.Other>
+
+        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try equal(value, other.elements, Element.self)
         }
     }
 }

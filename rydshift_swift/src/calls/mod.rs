@@ -3,8 +3,10 @@
 mod clone;
 pub(crate) mod fmt;
 mod functions;
+mod indexing;
 mod ops;
 mod panic;
+mod slices;
 mod strings;
 mod traits;
 mod vecs;
@@ -84,6 +86,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Ops(function) => self.ops_call(function, call, arguments, span, out),
             StdItem::Cmp(function) => self.cmp_call(function, call, arguments, span, out),
             StdItem::String(function) => self.string_call(function, call, arguments, span, out),
+            StdItem::Slice(function) => self.slice_call(function, call, arguments, span, out),
             StdItem::Vec(function) => {
                 self.vec_call(function, call, arguments, &expression.ty, span, out)
             }
@@ -98,7 +101,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Range(_)
-            | StdItem::Slice(_)
             | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module

@@ -7,13 +7,14 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn vec_call(
         &mut self,
         function: VecFunction,
-        _call: &'ir Call,
+        call: &'ir Call,
         arguments: &'ir [Expression],
         ty: &Type,
         span: SpanId,
@@ -61,7 +62,8 @@ impl<'ir> Lowering<'ir, '_> {
             }
             VecFunction::Pop => receiver()?.member("pop").call(Vec::new()),
             VecFunction::Clear => receiver()?.member("clear").call(Vec::new()),
-            VecFunction::First => receiver()?.member("first").call(Vec::new()),
+            // `first` is a slice's.
+            VecFunction::First => receiver()?.member("first"),
             VecFunction::Insert => {
                 let vector = receiver()?;
                 vector.member("insert").call(values.collect()).tried()
@@ -74,10 +76,29 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = receiver()?;
                 vector.member("truncate").call(values.collect())
             }
+            // `to_vec` is a slice's: a vector of each element's clone.
+            VecFunction::ToVec => {
+                let Some(Type::Slice(element)) =
+                    arguments.first().map(|slice| slice.ty.peel_references())
+                else {
+                    return self.module.unsupported(Some(span), "`to_vec` of this type");
+                };
+                let Some(proof) = call.proofs.first() else {
+                    self.module
+                        .error(span, "rydshift: `to_vec` without the `Clone` it clones by");
+                    return None;
+                };
+                let witness = self.module.witness_type(proof, span)?;
+                let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
+                let slice = receiver()?;
+                SwiftExpression::TypeName(slices)
+                    .member("toVec")
+                    .call(vec![slice, SwiftExpression::Metatype(witness)])
+                    .tried()
+            }
             VecFunction::IntoIter
             | VecFunction::BoxNew
             | VecFunction::Iter
-            | VecFunction::ToVec
             | VecFunction::AsSlice
             | VecFunction::SwapRemove
             | VecFunction::Dedup

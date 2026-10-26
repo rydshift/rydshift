@@ -264,6 +264,8 @@ pub enum Expression {
     SelfValue,
     /// What an optional holds, which it is known to hold: `value!`.
     Forced(Box<Expression>),
+    /// Every element of `base`, as a slice: `base[...]`.
+    Whole(Box<Expression>),
     /// `base[index]`.
     Subscript {
         base: Box<Expression>,

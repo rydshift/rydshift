@@ -2,7 +2,7 @@
 //! enum's derived comparisons read.
 
 use rydshift_ir::call::{Call, Proof, TraitId};
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::cmp::CmpFunction;
@@ -65,8 +65,29 @@ impl<'ir> Lowering<'ir, '_> {
                 let proof = self.operator_proof(call, operator_trait(op), span)?;
                 self.operator_by(op, proof, arguments, span, out)
             }
-            OpsFunction::Assign(_)
-            | OpsFunction::Unary(_)
+            // `AddAssign::add_assign(&mut place, value)` of a primitive is `place += value`.
+            OpsFunction::Assign(op) => {
+                let [target, value] = arguments else {
+                    self.module.error(
+                        span,
+                        "rydshift: a compound assignment of other than two operands",
+                    );
+                    return None;
+                };
+                let ExpressionKind::Borrow {
+                    mutable: true,
+                    place,
+                } = &target.kind
+                else {
+                    return self.module.unsupported(
+                        Some(span),
+                        "a compound assignment through a mutable reference",
+                    );
+                };
+                self.compound_assign(op, place, value, span, out)?;
+                Some(SwiftExpression::Tuple(Vec::new()))
+            }
+            OpsFunction::Unary(_)
             | OpsFunction::Index
             | OpsFunction::IndexMut
             | OpsFunction::DerefMut

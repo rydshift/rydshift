@@ -61,7 +61,9 @@ internal: rydshift: ManuallyDrop without a value
 internal: rydshift: Option without a payload type
 internal: rydshift: Option::unzip takes a pair
 internal: rydshift: `black_box` without a value
+internal: rydshift: `contains` without the `PartialEq` it compares by
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
+internal: rydshift: `to_vec` without the `Clone` it clones by
 internal: rydshift: a `Debug` of a struct without its formatter
 internal: rydshift: a `Debug` of a tuple without its formatter
 internal: rydshift: a `break` out of nothing the body holds
@@ -82,6 +84,7 @@ internal: rydshift: a call of an operator's method without its impl
 internal: rydshift: a call of one argument with other than one
 internal: rydshift: a call with other than a proof of each of its bounds
 internal: rydshift: a compound assignment of a comparison
+internal: rydshift: a compound assignment of other than two operands
 internal: rydshift: a crate that links others was handed over without where they are kept
 internal: rydshift: a destructor the crate does not have
 internal: rydshift: a displayed panic without its `Display` impl
@@ -196,6 +199,7 @@ internal: rydshift: an impl of a generic type without its parameter's
 internal: rydshift: an impl of a trait without its parameters or the proofs of its bounds
 internal: rydshift: an impl of a type the Swift back end cannot name
 internal: rydshift: an impl of a type the crate does not have
+internal: rydshift: an index with no base
 internal: rydshift: an index with other than a base and a position
 internal: rydshift: an integer of 32 bits or fewer, which every program holds as the runtime does, crossing
 internal: rydshift: an integer operator written inline that is not

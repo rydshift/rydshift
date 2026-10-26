@@ -134,7 +134,10 @@ code in the parity suite and the vanilla playground.
   `TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
   `Option<T>`. A `for` loop (`body/loops.rs`) is Swift's own over an array's or a vector's
   elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
-  an iterator of the crate's impl's `next` gives. A type's drop glue (`drops.rs`) is its `_drop`
+  an iterator of the crate's impl's `next` gives. A shared borrow of a slice is a Swift
+  `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
+  reads it by position and slices it at a range as Rust's `Index` checks one
+  (`calls/indexing.rs`); a mutable one is not translated yet. A type's drop glue (`drops.rs`) is its `_drop`
   for a struct or an enum, its destructor then its fields, and each part's for a tuple, an array
   or a collection, the rest running as a panic unwinds once one panics. A local with glue
   (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops

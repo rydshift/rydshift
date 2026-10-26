@@ -43,7 +43,9 @@ fn statement_throws(statement: &Statement) -> bool {
 fn expression_throws(expression: &Expression) -> bool {
     match expression {
         Expression::Try(_) => true,
-        Expression::Member(base, _) | Expression::Forced(base) => expression_throws(base),
+        Expression::Member(base, _) | Expression::Forced(base) | Expression::Whole(base) => {
+            expression_throws(base)
+        }
         Expression::Call { callee, arguments } => {
             expression_throws(callee)
                 || arguments

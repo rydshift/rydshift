@@ -75,6 +75,7 @@ impl Printer {
             Expression::TypeName(ty) => type_text(ty),
             Expression::Implicit(member) => format!(".{}", identifier(member)),
             Expression::SelfValue => "self".to_owned(),
+            Expression::Whole(base) => format!("{}[...]", self.expression(base, Position::Operand)),
             Expression::Subscript { base, index } => format!(
                 "{}[{}]",
                 self.expression(base, Position::Operand),

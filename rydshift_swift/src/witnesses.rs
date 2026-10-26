@@ -204,12 +204,18 @@ impl ModuleCodegen<'_> {
             |runtime: Runtime| runtime_type(runtime, Vec::new()).member(name, Vec::new());
         Some(match ty {
             Type::Reference { pointee, .. } => match witnessed {
-                // A reference is formatted and compared as what it refers to.
+                // A reference is formatted and compared as what it refers to, by the impl its
+                // own holds for that.
                 Witnessed::Format(_)
                 | Witnessed::PartialEq
                 | Witnessed::PartialOrd
                 | Witnessed::Ord => {
-                    return self.standard_witness(witnessed, pointee, proof, span);
+                    let referred = proof
+                        .nested
+                        .first()
+                        .filter(|inner| inner.trait_ref.self_ty == **pointee)
+                        .unwrap_or(proof);
+                    return self.standard_witness(witnessed, pointee, referred, span);
                 }
                 // A shared reference is copied by Swift's copy of it.
                 Witnessed::Clone | Witnessed::Copy => {
@@ -256,7 +262,7 @@ impl ModuleCodegen<'_> {
             Type::Std(StdType::Vec, _) => match witnessed {
                 Witnessed::Clone | Witnessed::PartialEq | Witnessed::Format(FmtTrait::Debug) => {
                     self.swift_type(ty, Some(span))?
-                        .member(name, vec![nested(0)?])
+                        .member(sequence_witness(witnessed, proof), vec![nested(0)?])
                 }
                 Witnessed::Format(_) | Witnessed::Copy | Witnessed::PartialOrd | Witnessed::Ord => {
                     return unsupported();
@@ -291,13 +297,23 @@ impl ModuleCodegen<'_> {
                     return unsupported();
                 }
             },
+            Type::Slice(element) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) | Witnessed::PartialEq => Runtime::Slices
+                    .ty(vec![self.swift_type(element, Some(span))?])
+                    .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => return unsupported(),
+            },
             Type::Array { element, .. } => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::Clone
                 | Witnessed::Copy
                 | Witnessed::PartialEq => Runtime::Arrays
                     .ty(vec![self.swift_type(element, Some(span))?])
-                    .member(name, vec![nested(0)?]),
+                    .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
                 Witnessed::Format(_) | Witnessed::PartialOrd | Witnessed::Ord => {
                     return unsupported();
                 }
@@ -359,7 +375,6 @@ impl ModuleCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Tuple(_)
-            | Type::Slice(_)
             | Type::Function { .. }
             | Type::Adt(..)
             | Type::Std(..)
@@ -401,5 +416,23 @@ impl ModuleCodegen<'_> {
                 &format!("the standard library's `{}` of this type", witnessed.name()),
             ),
         }
+    }
+}
+
+/// The name of the witness of `witnessed` of a sequence: one of `PartialEq` by the shape of what
+/// it is compared with, which is a vector, an array or a slice of the same shape otherwise.
+fn sequence_witness(witnessed: Witnessed, proof: &Proof) -> &'static str {
+    if witnessed != Witnessed::PartialEq {
+        return witnessed.name();
+    }
+    let compared = proof.trait_ref.arguments.first().map(Type::peel_references);
+    let own = proof.trait_ref.self_ty.peel_references();
+    match compared {
+        Some(Type::Array { .. }) if !matches!(own, Type::Array { .. }) => "PartialEqArray",
+        Some(Type::Slice(_)) if !matches!(own, Type::Slice(_)) => "PartialEqSlice",
+        Some(Type::Std(StdType::Vec, _)) if !matches!(own, Type::Std(StdType::Vec, _)) => {
+            "PartialEqVec"
+        }
+        Some(_) | None => "PartialEq",
     }
 }

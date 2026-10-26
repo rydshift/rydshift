@@ -1,6 +1,7 @@
 //! Where control goes: blocks' values, `if`s, loops, `break`s, `return`s and assignments.
 
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
+use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -183,18 +184,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::AssignOp { op, target, value } => {
-                let value = self.value(value, out)?;
-                let value = if settled(&value) {
-                    value
-                } else {
-                    self.spill(value, out)
-                };
-                let place = self.place(target, out)?;
-                let combined = self.combine(*op, place.clone(), value, &target.ty, span)?;
-                out.push(Statement::Assign {
-                    target: place,
-                    value: combined,
-                });
+                self.compound_assign(*op, target, value, span, out)?;
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::Literal(_)
@@ -371,5 +361,29 @@ impl<'ir> Lowering<'ir, '_> {
         let name = self.declare(local, span);
         let ty = self.ty(&value.ty, span)?;
         Some((name, ty, held))
+    }
+
+    /// `target op= value`: `value` first, then the place it combines into.
+    pub(crate) fn compound_assign(
+        &mut self,
+        op: BinaryOp,
+        target: &'ir Expression,
+        value: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let value = self.value(value, out)?;
+        let value = if settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        let place = self.place(target, out)?;
+        let combined = self.combine(op, place.clone(), value, &target.ty, span)?;
+        out.push(Statement::Assign {
+            target: place,
+            value: combined,
+        });
+        Some(())
     }
 }
